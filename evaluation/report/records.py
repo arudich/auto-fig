@@ -196,6 +196,12 @@ def records():
         rows.append(dict(path=str(path.relative_to(ROOT)),group='local headline edits',topic=edit['room'],
                          model='local',arm='apply suggestion',status='complete',first=None,end=None,scores=None,
                          image=str((rooms/'images'/(edit['imageSha256']+'.png')).relative_to(ROOT)),note=edit['headline'],readerSlideReady=None))
+    for path in sorted((rooms/'suggestions').glob('*/*.json')):
+        audit=json.loads(path.read_bytes())
+        rows.append(dict(path=str(path.relative_to(ROOT)),group='review studio suggestions',topic=audit['room'],
+                         model=audit['model'].split('-')[-1],arm='visual edit',status=audit['status'],first=None,
+                         end=audit['elapsedMs']/1000,scores=None,image=None,readerSlideReady=None,
+                         note=audit.get('review',{}).get('instruction') or audit.get('error')))
     for path in sorted((rooms/'checks').glob('*/*.json')):
         audit=json.loads(path.read_bytes())
         rows.append(dict(path=str(path.relative_to(ROOT)),group='live headline reviews',topic=audit['room'],

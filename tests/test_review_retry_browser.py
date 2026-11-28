@@ -17,7 +17,7 @@ BROWSER=next((p for n in ('chromium','google-chrome','/Applications/Google Chrom
               if (p:=shutil.which(n))),None)
 PAGE="""<!doctype html><iframe id=f src="/review.html?room=graph-diffusion&v=initial"></iframe><script>
 const frame=document.getElementById('f'),wait=ms=>new Promise(r=>setTimeout(r,ms));
-async function until(fn){for(let i=0;i<220;i++){if(fn())return;await wait(50)}throw Error('Timeout waiting for UI');}
+async function until(fn){for(let i=0;i<220;i++){if(fn())return;await wait(50)}throw Error('Timeout: '+fn.toString()+' '+el('status')?.textContent+' '+el('attempt')?.textContent);}
 const el=id=>frame.contentDocument?.getElementById(id);
 async function send(text){
  const w=el('words');w.value=text;w.dispatchEvent(new Event('input'));el('revise').click();
@@ -39,6 +39,14 @@ async function send(text){
  await until(()=>frame.contentDocument!==partialPage);
  await until(()=>el('attempt')?.textContent.includes('Malformed trailing command'));
  if(el('words').value!=='Retry the saved instructions')throw Error('Partial revision lost retry draft');
+ el('reviewerChoices').querySelectorAll('button')[1].click();
+ if(el('models').querySelector('[aria-pressed=true]').textContent!=='Luna')throw Error('Reviewer changed drawer');
+ el('suggest').click();
+ await until(()=>el('designReview').querySelector('button') && !el('suggest').disabled);
+ el('designReview').querySelector('button').click();
+ if(!el('words').value.includes('Draw the missing connection.'))throw Error('Suggestion not in draft');
+ el('note').click();
+ await until(()=>!el('note').disabled && el('logbook').textContent.includes('Draw the missing connection.'));
  await fetch('/finished',{method:'POST',body:'ok'});
 }catch(e){await fetch('/finished',{method:'POST',body:e.message})}})();
 </script>"""
@@ -71,7 +79,8 @@ class RetryBrowserTests(unittest.TestCase):
                     self.send_response(200);self.send_header('Content-Type','application/x-ndjson');self.end_headers()
                     self.wfile.write(('\n'.join(map(json.dumps,data))+'\n').encode());return
                 return super().do_POST()
-        with TemporaryDirectory() as tmp,patch.dict(os.environ,{'AUTOFIG_REVIEW_DB':str(Path(tmp)/'review.db')}),patch('project_exports.sync_reviews'):
+        with TemporaryDirectory() as tmp,patch.dict(os.environ,{'AUTOFIG_REVIEW_DB':str(Path(tmp)/'review.db')}),patch('project_exports.sync_reviews'),patch('visual_review.review',return_value=dict(
+                decision='revise',trace='Two states',observation='A missing link',instruction='Draw the missing connection.',preserve='The graph.')):
             with ThreadingHTTPServer(('127.0.0.1',0),Fixture) as server:
                 thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
                 proc=subprocess.Popen([BROWSER,'--headless','--disable-gpu','--no-first-run','--use-mock-keychain',
@@ -84,6 +93,10 @@ class RetryBrowserTests(unittest.TestCase):
                     room=review_studio.get('graph-diffusion')
                     terminal=[json.loads(e['value'])['state'] for e in room['machineEvents'] if e['kind']=='machine-draw-end']
                     self.assertEqual(terminal,['failed','no-change','partial'])
+                    suggestion=next(json.loads(e['value']) for e in room['machineEvents'] if e['kind']=='machine-design-end')
+                    self.assertEqual(suggestion['model'],'gpt-6.2-sol')
+                    used=next(json.loads(e['value']) for e in room['machineEvents'] if e['kind']=='machine-suggestion-used')
+                    self.assertEqual(used['readerText'],'Retry the saved instructions')
                 finally:
                     proc.terminate()
                     try:proc.wait(timeout=4)

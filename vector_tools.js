@@ -108,5 +108,14 @@ const fig = (() => {
       marks.push(['endViewport', {}, '']);
     });
   }
-  return {frame,grid,text,line,path,arrow,circle,couplings,snapshots};
+  // Center on the existing header baseline. Reserve one line above the evidence.
+  function section(x, y, width, marker, label, color = '#355f97') {
+    if (![x,y,width].every(Number.isFinite) || width < 120 || !String(marker).trim() || !String(label).trim())
+      throw Error('A section heading needs a position, width, marker and label.');
+    draw('rect',{x,y:y-15,width,height:30,fill:'#eef3f7'});
+    circle(x+17,y,12,color);
+    text(x+17,y,marker,16,'#ffffff');
+    text(x+40,y,label,19,ink,'start');
+  }
+  return {frame,grid,text,line,path,arrow,circle,couplings,snapshots,section};
 })();

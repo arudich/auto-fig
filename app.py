@@ -45,6 +45,7 @@ def session(key, model=MODEL):
 
 def events(chunks, report_progress=False, scene=(), *, vector_data=None, payload_kind=None):
     displayed={p["id"]:p for p in scene}
+    vector_edits={}
     decoder = json.JSONDecoder()
     buffer = ""
     count = chars = consecutive_noops = 0
@@ -80,12 +81,12 @@ def events(chunks, report_progress=False, scene=(), *, vector_data=None, payload
                 subtype = command.get('kind',op)
                 if isinstance(subtype,str) and (subtype==op or subtype not in figures.DRAW):
                     command=dict(command,kind=op,op='panel')
-            if not isinstance(command,dict) or command.get('op') not in ('panel','delete','noop','restyle','caption'):
+            if not isinstance(command,dict) or command.get('op') not in ('panel','delete','noop','restyle','caption','editVector'):
                 raise ValueError('The model returned an unsupported drawing command.')
             consecutive_noops = consecutive_noops + 1 if command['op'] == 'noop' else 0
             if consecutive_noops >= 3:
                 raise ValueError('Stopped a repeating no-change stream. Any completed panels are preserved.')
-            commands=edited_panels(command,displayed) if command['op'] in ('restyle','caption') else [command]
+            commands=edited_panels(command,displayed,vector_edits.get(str(command.get('id')))) if command['op'] in ('restyle','caption','editVector') else [command]
             for resolved in commands:
                 if resolved['op']!='noop' and not re.fullmatch(r'[A-Za-z0-9_-]{1,80}',str(resolved.get('id',''))):
                     raise ValueError('The model returned an invalid object ID.')
@@ -116,6 +117,10 @@ def events(chunks, report_progress=False, scene=(), *, vector_data=None, payload
                     started=time.perf_counter()
                     # Validate the panel data first. A discarded draft headline is never displayed.
                     event['svg']=figures.render(dict(resolved,headline='') if builder else resolved)
+                    if command['op']=='editVector':
+                        vector_edits[resolved['id']]=(resolved['program'],{(e['find'],e['put']) for e in command['edits']})
+                    elif prior.get('program')!=resolved.get('program'):
+                        vector_edits.pop(resolved['id'],None)
                     event['renderMs']=(time.perf_counter()-started)*1000
                     if builder:
                         resolved=dict(resolved,headline=builder(resolved))
@@ -250,6 +255,8 @@ class Handler(SimpleHTTPRequestHandler):
                 action = self.path.rsplit('/',1)[1]
                 if action=='apply-title':
                     result=review_studio.retitle(review_studio.token(data['room']),review_studio.token(data['parent']),review_studio.token(data['id']))
+                elif action=='suggest-edit':
+                    result=review_studio.suggest_visual_edit(review_studio.token(data['room']),review_studio.token(data['id']),data.get('focus',''),data.get('model'))
                 elif action=='check-title':
                     result=review_studio.check_title(review_studio.token(data['room']),review_studio.token(data['id']))
                 else:
@@ -312,7 +319,7 @@ class Handler(SimpleHTTPRequestHandler):
             usage={}
             if capture:
                 emit(dict(type='context',provider=provider,model=model,revision=harness.revision(),
-                          prompt=prompt,instructions=harness.instructions() if provider=='codex' else harness.for_turn(prompt),
+                          prompt=prompt,instructions=harness.instructions()+'\n'+harness.REVISION_GUIDE if provider=='codex' else harness.for_turn(prompt),
                           local=bool(local_edit)))
             if local_edit:
                 chunks=[json.dumps(local_edit)]

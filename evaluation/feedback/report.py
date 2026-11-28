@@ -71,6 +71,8 @@ def collect(human=HUMAN, config=HERE, exports=ROOT/'exports'):
 
     for path in sorted((human / 'reader-rooms').glob('*.json')):
         room = read(path)
+        assisted={item['request']:item['readerText'] for e in room.get('machineEvents',[]) if e['kind']=='machine-suggestion-used'
+                  for item in [json.loads(e['value'])]}
         for event in room['feedback']:
             if event['kind'] not in ('request', 'comment'):
                 continue
@@ -79,7 +81,8 @@ def collect(human=HUMAN, config=HERE, exports=ROOT/'exports'):
             if mirrored and triage.get(mirrored[1]) == 'annotated':
                 continue
             if source not in room_annotations:
-                queue(source, room['title'], event['value'], room['id']+'/'+event['revision'])
+                quote=assisted.get(source,event['value'])
+                if quote:queue(source, room['title'], quote, room['id']+'/'+event['revision'])
                 continue
             for annotation in room_annotations[source]:
                 a, b = annotation['span']

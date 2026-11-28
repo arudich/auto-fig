@@ -1,0 +1,63 @@
+import json
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+from app import events
+from presentation import edited_panels
+import review_studio
+import visual_review
+from evaluation.human import capture
+
+
+class VisualRevisionTests(unittest.TestCase):
+    def test_atomic_body_edit_uses_existing_data_and_clears_subtitle(self):
+        panel=dict(op='panel',id='a',kind='vector',height=200,headline='Weighted Samples',
+                   title='Read These Steps',titleRole='subtitle',data={'sample':43},
+                   program="fig.text(40,30,'Input');fig.circle(data.sample,85,6);")
+        change=dict(op='editVector',id='a',title='',edits=[dict(find="fig.text(40,30,'Input')",
+                    put="fig.section(30,30,520,1,'Observe the Input')")])
+        result=next(e for e in events([json.dumps(change)],scene=[panel]) if e['type']=='command')
+        self.assertIn('Observe the Input',result['svg'])
+        self.assertIn('43',result['svg'])
+        self.assertNotIn('titleRole',result['command'])
+        self.assertEqual(review_studio.edit_extent([panel],[result['command']]),'body')
+        self.assertEqual(review_studio.edit_extent([panel],[dict(panel,title='Other')]),'captions')
+        relabeled=dict(panel,program=panel['program'].replace('Input','Signal'))
+        self.assertEqual(review_studio.edit_extent([panel],[relabeled]),'labels')
+        repeated=list(events([json.dumps(change)*2],scene=[panel]))
+        self.assertEqual([e['command'] for e in repeated if e['type']=='command'],[result['command']]*2)
+        invalid=dict(change,edits=[*change['edits'],dict(find='missing',put='nothing')])
+        with self.assertRaisesRegex(ValueError,'exactly once'):
+            edited_panels(invalid,{'a':panel})
+        self.assertIn("fig.text(40,30,'Input')",panel['program'])
+
+    def test_visual_suggestions_are_bound_to_model_focus_and_revision(self):
+        with TemporaryDirectory() as folder,patch.dict(os.environ,{'AUTOFIG_REVIEW_DB':str(Path(folder)/'studio.db')}),patch.object(capture,'HERE',Path(folder)/'archive'):
+            original=review_studio.get('graph-diffusion')
+            def fake(objective,png,focus,record,*,model):
+                self.assertTrue(png.startswith(b'\x89PNG'))
+                self.assertEqual(objective,original['originalObjective'])
+                return dict(decision='revise',trace='The same vertices appear.',observation='The flow is hard to trace.',
+                            instruction='Draw the flow on the graph.',preserve='Keep all vertex temperatures.')
+            with patch.object(visual_review,'review',side_effect=fake) as reviewer:
+                for focus,model in [('','gpt-6-luna'),('','gpt-6-luna'),('Compare states','gpt-6-luna'),('','gpt-6.2-sol')]:
+                    self.assertEqual(review_studio.suggest_visual_edit('graph-diffusion','initial',focus,model)['status'],'complete')
+                self.assertEqual(reviewer.call_count,3)
+            room=review_studio.get('graph-diffusion',export=True)
+            self.assertEqual(room['feedback'],original['feedback'])
+            suggestion=next(e for e in room['machineEvents'] if e['kind']=='machine-design-end')
+            review_studio.post('feedback',dict(room='graph-diffusion',revision='initial',id='assisted',kind='request',model='gpt-6-luna',
+                              value='Show the bottleneck.\n\nDraw the flow on the graph.\nPreserve: Keep all vertex temperatures.',
+                              suggestions=[suggestion['id']]))
+            room=review_studio.get('graph-diffusion',export=True)
+            used=next(json.loads(e['value']) for e in room['machineEvents'] if e['kind']=='machine-suggestion-used')
+            self.assertEqual(used['readerText'],'Show the bottleneck.')
+            capture.import_reader_room(room)
+            self.assertEqual(len(list((capture.HERE/'reader-rooms/suggestions/graph-diffusion').glob('*.json'))),3)
+            with patch.object(visual_review,'review',side_effect=ValueError('Malformed review')):
+                self.assertEqual(review_studio.suggest_visual_edit('graph-diffusion','initial','another focus')['status'],'failed')
+            with patch.object(visual_review,'review',side_effect=fake):
+                self.assertEqual(review_studio.suggest_visual_edit('graph-diffusion','initial','another focus')['status'],'complete')

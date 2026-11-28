@@ -19,6 +19,7 @@ const params=new URLSearchParams(location.search),room=params.get('room')||'grap
 const endpoint='reviews?room='+encodeURIComponent(room);
 const {finishDictation,addMicrophone}=dictationControls(make,api,status);
 let data,selected,busy=false,model='gpt-6-luna';
+let reviewer='gpt-6-luna';
 const names={'gpt-6-luna':'Luna','gpt-6.1-terra':'Terra','gpt-6.2-sol':'Sol'};
 const pick=(box,text,on,handler)=>{
   const b=make('button',text,'grade-option');b.type='button';b.setAttribute('aria-pressed',String(on));
@@ -26,6 +27,8 @@ const pick=(box,text,on,handler)=>{
 };
 const imageUrl=id=>'/api/'+endpoint+'&image='+encodeURIComponent(id);
 const number=id=>data.revisions.findIndex(r=>r.id===id)+1;
+const suggestionIds=()=>JSON.parse(localStorage.getItem(draftKey()+'.suggestions')||'[]');
+const clearDraft=()=>{localStorage.removeItem(draftKey());localStorage.removeItem(draftKey()+'.suggestions');};
 const draftKey=()=>JSON.stringify(['autofig.review.draft',room,selected.id]);
 function addEntry(title,body){
   const div=make('div','','entry');div.append(make('strong',title),document.createTextNode(body));$('logbook').append(div);
@@ -47,6 +50,8 @@ function lineage(){
 function render(){
   $('title').textContent=data.title;
   $('version').textContent='Revision '+number(selected.id)+' · '+(names[selected.model]||selected.model);
+  const extent=data.editExtents?.[selected.id];
+  if(extent)$('version').textContent+=' · '+({captions:'Captions changed; drawing identical',appearance:'Presentation changed',labels:'Labels inside the drawing changed',body:'Figure body changed','same artwork':'Identical vector artwork',unchanged:'Identical scene'}[extent]);
   $('compare').hidden=!selected.parent;$('compare').disabled=busy;
   $('compare').textContent=$('comparison').hidden?'Compare with parent':'Show selected revision';
   const pairVote=$('pairVote');pairVote.hidden=$('comparison').hidden;pairVote.replaceChildren();
@@ -64,7 +69,33 @@ function render(){
     const b=pick($('versions'),String(number(r.id)),r===selected,()=>select(r.id));
     b.setAttribute('aria-label','View revision '+number(r.id));b.title=r.parent?'From revision '+number(r.parent):'Starting figure';
   }
-  const records=(data.machineEvents||[]).map(f=>({...JSON.parse(f.value),kind:f.kind,revision:f.revision}));
+  const records=(data.machineEvents||[]).map(f=>({...JSON.parse(f.value),eventId:f.id,kind:f.kind,revision:f.revision}));
+  const choices=$('reviewerChoices');choices.replaceChildren(make('span','Reviewer'));
+  for(const m of ['gpt-6-luna','gpt-6.2-sol']){
+    const choice=pick(choices,names[m],reviewer===m,()=>{reviewer=m;render();});choice.type='button';
+  }
+  const suggestion=records.filter(e=>e.kind==='machine-design-end'&&e.revision===selected.id&&e.model===reviewer).at(-1);
+  const designBox=$('designReview');designBox.replaceChildren();
+  if(suggestion?.review){
+    const r=suggestion.review;
+    designBox.append(make('strong',r.decision==='finish'?'Reviewer would keep this figure':names[reviewer]+'’s suggested edit'),
+      make('p',r.observation));
+    if(r.decision==='revise'){
+      designBox.append(make('p',r.instruction));
+      const use=make('button','Add suggestion to draft','secondary');use.type='button';use.disabled=busy;
+      use.onclick=()=>{
+        const field=$('words'),instruction=r.instruction+'\nPreserve: '+r.preserve;
+        if(!field.value.includes(instruction)){
+          const draft=[field.value.trim(),instruction].filter(Boolean).join('\n\n');
+          if(draft.length>field.maxLength){status('Shorten your draft before adding the suggestion.');return;}
+          field.value=draft;field.dispatchEvent(new Event('input'));
+          localStorage.setItem(draftKey()+'.suggestions',JSON.stringify([...new Set([...suggestionIds(),suggestion.eventId])]));
+        }
+        field.focus();
+      };
+      designBox.append(use);
+    }
+  }else if(suggestion?.error){designBox.append(make('p','Visual review failed · '+suggestion.error));}
   const request=data.feedback.filter(f=>f.revision===selected.id&&f.kind==='request').at(-1);
   const attempt=request&&(records.find(f=>f.request===request.id&&f.kind==='machine-draw-end')||
     records.find(f=>f.request===request.id&&f.kind==='machine-stream-error'));
@@ -146,11 +177,12 @@ function render(){
   }
   $('models').replaceChildren(make('span','Draw with'));
   for(const [id,name] of Object.entries(names))pick($('models'),name,id===model,()=>{model=id;render();});
-  for(const id of ['words','note','revise','expand'])$(id).disabled=busy;
+  for(const id of ['words','note','revise','expand','suggest'])$(id).disabled=busy;
   for(const b of $('micActions').querySelectorAll('button'))b.disabled=busy;
 }
 async function feedback(id,kind,value){
   const event={id,revision:selected.id,room,kind,value,...(kind==='request'?{model}:{})};
+  if(['request','comment'].includes(kind)&&suggestionIds().length)event.suggestions=suggestionIds();
   await api('reviews/feedback',event);data.feedback.push(event);
 }
 async function recordGrade(kind,value){
@@ -211,9 +243,9 @@ async function edit(draw){
       if(changed&&scene.size&&JSON.stringify([...scene.values()])!==JSON.stringify(selected.scene)){
         await api('reviews/revision',{room,id,parent,text,model,partialReason,scene:[...scene.values()],png:await snapshotPng(plate)});
         saved=true;
-        if(!partialReason)localStorage.removeItem(draftKey());
+        const used=suggestionIds();if(!partialReason)clearDraft();
         data=await (await api(endpoint)).json();select(id);
-        if(partialReason){$('words').value=text;localStorage.setItem(draftKey(),text);}
+        if(partialReason){$('words').value=text;localStorage.setItem(draftKey(),text);localStorage.setItem(draftKey()+'.suggestions',JSON.stringify(used));}
         status((partialReason?'Partial revision ':'Revision ')+number(id)+' saved.'+(partialReason?' '+partialReason:''));
         api('reviews/check-title',{room,id}).then(async()=>{
           data=await (await api(endpoint)).json();render();
@@ -225,7 +257,7 @@ async function edit(draw){
         data=await (await api(endpoint)).json();select(parent);status(detail);return;
       }
     }else status('Comment saved to revision '+number(parent)+'.');
-    $('words').value='';localStorage.removeItem(draftKey());
+    $('words').value='';clearDraft();
   }catch(err){
     let detail=(saved?'Figure saved. Refresh failed: ':'No new figure. ')+err.message;
     if(requested&&!saved){
@@ -238,7 +270,17 @@ async function edit(draw){
   }
   finally{busy=false;render();}
 }
-$('words').oninput=()=>localStorage.setItem(draftKey(),$('words').value);
+$('suggest').onclick=async()=>{
+  if(busy)return;
+  finishDictation($('words'));busy=true;render();status('Reviewing this figure and your draft…');
+  try{
+    const res=await (await api('reviews/suggest-edit',{room,id:selected.id,focus:$('words').value,model:reviewer})).json();
+    data=await (await api(endpoint)).json();
+    status(res.status==='pending'?'Visual review is running. Check again shortly.':
+           res.status==='failed'?'Visual review failed. Your draft is saved.':'Visual review ready.');
+  }catch(err){status('Visual review unavailable · '+err.message);}finally{busy=false;render();}
+};
+$('words').oninput=()=>{if($('words').value)localStorage.setItem(draftKey(),$('words').value);else clearDraft();};
 $('compose').onsubmit=e=>{e.preventDefault();edit(true);};$('note').onclick=()=>edit(false);
 $('compare').onclick=()=>{
   const panel=$('comparison');panel.hidden=!panel.hidden;$('paperView').hidden=!panel.hidden;panel.replaceChildren();

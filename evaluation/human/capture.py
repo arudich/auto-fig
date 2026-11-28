@@ -147,9 +147,10 @@ def import_reader_room(data):
                  headline=next((p['headline'] for p in r['scene'] if p.get('headline')),data['title']),
                  parentSha256=revisions[r['parent']]['sha'],imageSha256=r['sha']))
     for e in archive.get('machineEvents',[]):
-        if e['kind']=='machine-title-end':
+        if e['kind'] in ('machine-title-end','machine-design-end'):
             if not re.fullmatch(r'[A-Za-z0-9_-]{1,100}',e['id']):raise ValueError('Invalid title check ID')
-            save(folder/'checks'/data['id']/(e['id']+'.json'),
+            category='suggestions' if e['kind']=='machine-design-end' else 'checks'
+            save(folder/category/data['id']/(e['id']+'.json'),
                  dict(room=data['id'],revision=e['revision'],event=e['id'],**json.loads(e['value'])))
     telemetry={}
     for e in archive.get('machineEvents',[]):
@@ -160,12 +161,14 @@ def import_reader_room(data):
                 attempt['streamError']=value['detail']
                 if 'state' in attempt:continue
             attempt.update(value,updated=e['created'])
+    assisted={v['request']:v for e in archive.get('machineEvents',[]) if e['kind']=='machine-suggestion-used' for v in [json.loads(e['value'])]}
     for event in archive['feedback']:
         if event['kind']!='request':continue
         if not re.fullmatch(r'[A-Za-z0-9_-]{1,100}',event['id']):raise ValueError('Invalid revision request ID')
         version=revisions.get(event['id'])
         save(folder/'turns'/data['id']/(event['id']+'.json'),dict(room=data['id'],title=data['title'],
             parent=event['revision'],event=event['id'],text=event['value'],created=event['created'],
+            **({'suggestionUse':assisted[event['id']]} if event['id'] in assisted else {}),
             model=version['model'] if version else telemetry.get(event['id'],{}).get('model'),imageSha256=version['sha'] if version else None,
             **({'attempt':telemetry[event['id']]} if event['id'] in telemetry else {})))
 

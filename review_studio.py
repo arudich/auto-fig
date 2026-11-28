@@ -3,6 +3,7 @@ import argparse
 import base64
 from contextlib import closing, contextmanager
 from datetime import datetime, timezone
+from functools import lru_cache
 import hashlib
 import io
 import json
@@ -105,6 +106,43 @@ def register(db,room,title,path,prompt=None,parent=None,ident=None):
     if parent:revision(db,room,ident,token(parent),text,*args)
     else:create(db,room,title,text,*args)
 
+@lru_cache(maxsize=128)
+def vector_signatures(encoded):
+    from xml.etree import ElementTree as ET
+    from vector_panel import vector
+    rendered=vector(json.loads(encoded))
+    root=ET.fromstring(rendered)
+    for element in root.iter('{http://www.w3.org/2000/svg}text'):
+        element.text=''
+    return hashlib.sha256(rendered.encode()).digest(),hashlib.sha256(ET.tostring(root)).digest()
+
+
+def edit_extent(before,after):
+    """Compare the actual panel specifications; a changed body is not a quality judgment."""
+    if before==after:return 'unchanged'
+    captions={'headline','title','key','titleRole'}
+    def without(scene,keys):return [{k:v for k,v in p.items() if k not in keys} for p in scene]
+    if without(before,captions)==without(after,captions):return 'captions'
+    if without(before,captions|{'appearance'})==without(after,captions|{'appearance'}):return 'appearance'
+    # Compare the drawn marks of changed custom programs; labels can be inside the
+    # artwork itself. Unknown layouts conservatively retain the general body label.
+    a,b=without(before,captions),without(after,captions)
+    if len(a)==len(b):
+        changed_text=False
+        for old,new in zip(a,b):
+            if old==new:continue
+            if old.get('kind')!='vector' or without([old],{'program','data'})!=without([new],{'program','data'}):return 'body'
+            try:
+                left,right=(vector_signatures(json.dumps({k:p[k] for k in ('program','data','height') if k in p},
+                                                            sort_keys=True)) for p in (old,new))
+            except (TypeError,ValueError):return 'body'
+            if left[1]!=right[1]:return 'body'
+            changed_text|=left[0]!=right[0]
+        if changed_text:return 'labels'
+        return 'same artwork'
+    return 'body'
+
+
 def get(room=None,ident=None,export=False):
     with database() as db:
         if not db.execute('SELECT 1 FROM rooms WHERE id=?',('graph-diffusion',)).fetchone():
@@ -141,6 +179,7 @@ def get(room=None,ident=None,export=False):
         if not export:
             # Bind the question to the archived pair, so a later edit never inherits it.
             revisions={r['id']: r for r in result['revisions']}
+            result['editExtents']={r['id']:edit_extent(revisions[r['parent']]['scene'],r['scene']) for r in revisions.values() if r['parent']}
             questions={}
             for manifest in (ROOT/'evaluation/grader').glob('*/manifest.json'):
                 queue=manifest.with_name('queue.json')
@@ -224,6 +263,49 @@ def retitle(room,parent,ident):
     return {'saved':True,'headline':new}
 
 
+def suggest_visual_edit(room, ident, focus, model=None):
+    """Read the exact revision with an optional reader question; keep proposals separate from grades."""
+    from time import monotonic
+    import visual_review
+    if not isinstance(focus,str) or len(focus)>12000:
+        raise ValueError('A review focus must fit in the feedback field.')
+    model=model or visual_review.MODEL
+    if model not in visual_review.MODELS:raise ValueError('Unknown visual reviewer.')
+    focus=focus.strip()
+    with database() as db:
+        row=db.execute('SELECT r.png,r.sha,COALESCE(o.text,m.prompt) AS objective FROM revisions r '
+                       'JOIN rooms m ON m.id=r.room LEFT JOIN objectives o ON o.room=m.id WHERE r.room=? AND r.id=?',
+                       (room,ident)).fetchone()
+        if not row:raise ValueError('Unknown revision.')
+        signature=hashlib.sha256(json.dumps([ident,row['sha'],row['objective'],focus,model,
+                                             visual_review.instructions()]).encode()).hexdigest()
+        db.execute('BEGIN IMMEDIATE')
+        prior=db.execute("SELECT kind,value,created FROM feedback WHERE room=? AND revision=? "
+                         "AND kind IN ('machine-design-start','machine-design-end') ORDER BY rowid DESC",(room,ident))
+        previous=next(((r,json.loads(r['value'])) for r in prior if json.loads(r['value']).get('signature')==signature),None)
+        request=signature
+        if previous:
+            event,old=previous
+            if old.get('status')=='complete':return old
+            if event['kind']=='machine-design-start' and (datetime.now(timezone.utc)-datetime.fromisoformat(event['created'])).total_seconds()<240:
+                return dict(status='pending')
+            request=hashlib.sha256((old['request']+'-retry').encode()).hexdigest()
+        record=dict(signature=signature,model=model,focus=focus,sha256=row['sha'])
+        technical_event(db,room,ident,request,'design-start',record)
+        dirty(db,room)
+    start=monotonic()
+    try:
+        record['review']=visual_review.review(row['objective'],row['png'],focus,record,model=model)
+        record['status']='complete'
+    except Exception as error:
+        record.update(status='failed',error=str(error)[:1600])
+    record['elapsedMs']=round(1000*(monotonic()-start))
+    with database() as db:
+        technical_event(db,room,ident,request,'design-end',record)
+        dirty(db,room)
+    return record
+
+
 def check_title(room,ident):
     from title_review import headline,review,MODEL,RULE
     from time import monotonic
@@ -288,6 +370,18 @@ def post(action,data):
                        (*values,datetime.now(timezone.utc).isoformat()))
             if tuple(db.execute('SELECT room,revision,id,kind,value FROM feedback WHERE room=? AND id=?',(room,values[2])).fetchone())!=values:
                 raise ValueError('Feedback ID already used')
+            if kind in ('comment','request') and data.get('suggestions'):
+                refs=data['suggestions']
+                if not isinstance(refs,list) or len(refs)>20:raise ValueError('Invalid suggestion references.')
+                reader_words=v
+                for ref in refs:
+                    saved=db.execute("SELECT value FROM feedback WHERE room=? AND id=? AND kind='machine-design-end'",(room,token(ref))).fetchone()
+                    if not saved:raise ValueError('Unknown visual suggestion.')
+                    suggestion=json.loads(saved[0])['review']
+                    addition=suggestion['instruction']+'\nPreserve: '+suggestion['preserve']
+                    # User-edited machine prose cannot be reliably attributed word by word.
+                    reader_words=reader_words.replace(addition,'',1) if addition in reader_words else ''
+                technical_event(db,room,values[1],values[2],'suggestion-used',dict(sources=refs,readerText=reader_words.strip()))
             if kind=='request' and data.get('model'):
                 technical_event(db,room,values[1],values[2],'draw-start',dict(model=words(data['model'],120)))
         else:raise ValueError('Unknown review operation')

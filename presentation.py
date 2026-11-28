@@ -2,11 +2,39 @@
 from figures import TONES, words
 
 
-def edited_panels(command, scene):
+def edited_panels(command, scene, previous_vector_edit=None):
     target = command.get('id', '*')
     panels = [p for p in scene.values() if p.get('op') == 'panel' and target in ('*', p['id'])]
     if not panels:
         raise ValueError('No displayed panel matches the edit.')
+    if command['op'] == 'editVector':
+        if target=='*' or panels[0].get('kind')!='vector':
+            raise ValueError('Select one displayed vector panel to edit.')
+        edits=command.get('edits')
+        if not isinstance(edits,list) or not 1<=len(edits)<=24:
+            raise ValueError('Supply 1–24 exact program replacements.')
+        panel=dict(panels[0])
+        program=panel['program']
+        acknowledged=set()
+        if previous_vector_edit and previous_vector_edit[0]==program:
+            acknowledged=previous_vector_edit[1]
+        for edit in edits:
+            if not isinstance(edit,dict) or not isinstance(edit.get('find'),str) or not edit['find'] or not isinstance(edit.get('put'),str):
+                raise ValueError('Each vector edit needs a nonempty find string and a replacement string.')
+            if edit['find'] not in program and (edit['find'],edit['put']) in acknowledged:
+                continue
+            if program.count(edit['find'])!=1:
+                raise ValueError('Vector edit anchor must occur exactly once in the current program.')
+            program=program.replace(edit['find'],edit['put'],1)
+        panel['program']=program
+        if 'title' in command:
+            title=command['title']
+            if not isinstance(title,str):raise ValueError('Expected a panel title string.')
+            words(title,80)
+            panel['title']=title
+            if not title:panel.pop('titleRole',None)
+        if 'height' in command:panel['height']=command['height']
+        return [panel]
     if command['op'] == 'caption':
         field = command.get('field')
         if target == '*' or field not in ('title', 'headline', 'key'):

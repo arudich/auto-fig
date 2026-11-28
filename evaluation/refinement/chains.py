@@ -86,6 +86,9 @@ def chain(topic,drawer,critic,retry=False,protocol='baseline'):
     stop='Round limit reached'
     for ix in range(1,ROUNDS+1):
         critic_rubric=(HERE/'critic.txt').read_text()
+        if protocol=='design':
+            from visual_review import instructions as design_instructions
+            critic_rubric=design_instructions()
         if protocol=='verified':critic_rubric+='\n'+(HERE/'verified-critic.txt').read_text()
         def critique(rec,path):
             with closing(stream_http('direct',objective,lambda u:rec.update(usage=u),model=MODELS[critic],
@@ -158,7 +161,7 @@ if __name__=='__main__':
     parser.add_argument('drawer',choices=MODELS)
     parser.add_argument('critic',choices=MODELS)
     parser.add_argument('--retry',action='store_true',help='Allow one new attempt for a failed or interrupted stage')
-    parser.add_argument('--protocol',choices=['baseline','verified'],default='baseline')
+    parser.add_argument('--protocol',choices=['baseline','verified','design'],default='baseline')
     parser.add_argument('--topics',nargs='+',choices=[k for k,r in BANK.items() if assigned_stage(r)=='development'],default=TOPICS)
     args=parser.parse_args()
     if (args.drawer,args.critic) not in ARMS:parser.error('Choose a declared study arm.')

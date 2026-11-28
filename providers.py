@@ -11,7 +11,7 @@ import urllib.request
 from pathlib import Path
 
 import auth
-from harness import for_turn, instructions
+from harness import for_turn, instructions, REVISION_GUIDE
 
 ROOT = Path(__file__).resolve().parent
 MODEL = os.getenv("AUTOFIG_MODEL", "gpt-6-luna")
@@ -158,7 +158,7 @@ class Codex:
         threading.Thread(target=pump,args=(self.proc.stdout,self.events),daemon=True).start()
         self.call("initialize", {"clientInfo": {"name":os.getenv("AUTOFIG_NAME","Auto Fig"),"title":os.getenv("AUTOFIG_NAME","Auto Fig"),"version":"0.1.0"}})
         self.send({"method":"initialized"})
-        params = {"model":self.model,"sandbox":"read-only","approvalPolicy":"never","baseInstructions":instructions()}
+        params = {"model":self.model,"sandbox":"read-only","approvalPolicy":"never","baseInstructions":instructions()+"\n"+REVISION_GUIDE}
         if self.thread:
             params["threadId"] = self.thread
         result = self.call("thread/resume" if self.thread else "thread/start", params)
@@ -181,7 +181,7 @@ class Codex:
             thread = self.thread
             if isolated:
                 params = {"model":self.model,"sandbox":"read-only","approvalPolicy":"never",
-                          "baseInstructions":instructions(),"ephemeral":True}
+                          "baseInstructions":instructions()+"\n"+REVISION_GUIDE,"ephemeral":True}
                 thread = self.call("thread/start",params)["thread"]["id"]
             try:
                 inputs=[{"type":"text","text":prompt}]
