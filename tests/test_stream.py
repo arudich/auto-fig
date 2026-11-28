@@ -51,6 +51,24 @@ class StreamingTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"disconnected"):
                 list(stream_http("ollama","a passage"))
 
+class RepetitiveStreams(unittest.TestCase):
+    def test_repeated_no_change_tail_stops_without_consuming_more_chunks(self):
+        noop = json.dumps(dict(op='noop'))
+        panel = dict(op='panel', kind='array', id='trace', title='Trace', values=['1'])
+        def stream():
+            yield json.dumps(panel)
+            yield noop * 3
+            self.fail('Consumed the rest of a stuck stream')
+        it = events(stream())
+        self.assertEqual(next(it)['command'], panel)
+        self.assertEqual(next(it)['command']['op'], 'noop')
+        self.assertEqual(next(it)['command']['op'], 'noop')
+        with self.assertRaisesRegex(ValueError, 'repeating'):
+            next(it)
+        result = list(events([noop, json.dumps(panel), noop, noop]))
+        self.assertEqual(result[-1]['type'], 'done')
+
+
 class PresentationEdits(unittest.TestCase):
     def test_chained_figure_wide_edits_use_current_colors(self):
         panels=[dict(op='panel',id=i,kind='array',title='Find X',values=['A','X'],highlight=[1]) for i in ['a','b']]

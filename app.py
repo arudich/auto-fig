@@ -43,7 +43,7 @@ def events(chunks, report_progress=False, scene=(), *, vector_data=None, payload
     displayed={p["id"]:p for p in scene}
     decoder = json.JSONDecoder()
     buffer = ""
-    count = chars = 0
+    count = chars = consecutive_noops = 0
     first = None
     for chunk in chunks:
         if not chunk:
@@ -74,6 +74,9 @@ def events(chunks, report_progress=False, scene=(), *, vector_data=None, payload
                 command=dict(command,kind=command['op'],op='panel')
             if not isinstance(command,dict) or command.get('op') not in ('panel','delete','noop','restyle','caption'):
                 raise ValueError('The model returned an unsupported drawing command.')
+            consecutive_noops = consecutive_noops + 1 if command['op'] == 'noop' else 0
+            if consecutive_noops >= 3:
+                raise ValueError('Stopped a repeating no-change stream. Any completed panels are preserved.')
             commands=edited_panels(command,displayed) if command['op'] in ('restyle','caption') else [command]
             for resolved in commands:
                 if resolved['op']!='noop' and not re.fullmatch(r'[A-Za-z0-9_-]{1,80}',str(resolved.get('id',''))):
@@ -241,6 +244,8 @@ class Handler(SimpleHTTPRequestHandler):
                 for event in events(recorded(chunks) if capture else chunks, report_progress=not local_edit, scene=data["scene"]):
                     emit(event)
             finally:
+                if hasattr(chunks, 'close'):
+                    chunks.close()
                 if capture:
                     emit(dict(type='record',output=''.join(output),usage=usage))
         except (BrokenPipeError,ConnectionResetError):

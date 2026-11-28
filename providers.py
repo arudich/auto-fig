@@ -194,6 +194,15 @@ class Codex:
                         if p["turn"]["status"] != "completed":
                             raise ValueError((p["turn"].get("error") or {}).get("message","Codex turn interrupted"))
                         return
+            except GeneratorExit:
+                # The consumer stopped reading mid-turn (e.g. a repetitive drawing).
+                # Free the active turn but retain the conversation for the next edit.
+                if self.proc and self.proc.poll() is None:
+                    try:
+                        self.call("turn/interrupt", {"threadId": thread, "turnId": turn})
+                    except (OSError, ValueError):
+                        pass
+                raise
             finally:
                 if isolated and self.proc and self.proc.poll() is None:
                     self.call("thread/unsubscribe",{"threadId":thread})
