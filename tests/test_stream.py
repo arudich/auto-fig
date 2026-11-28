@@ -74,3 +74,16 @@ class PresentationEdits(unittest.TestCase):
         self.assertEqual(quick_recolor(phrase,scene)['to'],'blue')
         self.assertIsNone(quick_recolor(phrase,[]))
         self.assertIsNone(quick_recolor(phrase+' Also change the title.',scene))
+
+    def test_first_routing_headline_uses_counts_and_caption_edits_still_work(self):
+        panel=dict(op='panel',id='route',kind='cohort',headline='rises '*30,title='Follow the jobs',
+                   population='Incoming jobs',selection='Second pool',destinations=['First','Second'],
+                   groups=[dict(label='Short',total=80,selected=8),dict(label='Long',total=40,selected=16)],
+                   focus='Short')
+        first=next(events([json.dumps(panel)]))['command']
+        self.assertEqual(first['headline'],'Incoming jobs · Short: 66.7% → 33.3%')
+        edit=dict(op='caption',id='route',field='headline',text='Queues on Two Workers')
+        custom=next(events([json.dumps(edit)],scene=[first]))['command']
+        self.assertEqual(next(events([json.dumps(custom)],scene=[custom]))['command']['headline'],edit['text'])
+        none=dict(panel,groups=[dict(g,selected=0) for g in panel['groups']])
+        self.assertIn('empty selection',next(events([json.dumps(none)]))['command']['headline'])

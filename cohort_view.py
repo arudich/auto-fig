@@ -4,6 +4,17 @@ from textwrap import fill
 from matplotlib.patches import FancyBboxPatch, Polygon, Rectangle
 
 
+def share_headline(panel):
+    """Use validated route counts for the headline of a newly generated focal comparison."""
+    groups = panel['groups']
+    group = next(g for g in groups if str(g['label']) == panel['focus'])
+    total = sum(g['total'] for g in groups)
+    selected = sum(g['selected'] for g in groups)
+    incoming = f"{100 * group['total'] / total:.3g}%"
+    outgoing = f"{100 * group['selected'] / selected:.3g}%" if selected else 'empty selection'
+    return f"{panel['population']} · {panel['focus']}: {incoming} → {outgoing}"
+
+
 def cohort(ax, panel):
     from figures import INK, LINE, MUTED, items, tone, words
     groups=items(panel['groups'],4,2)
