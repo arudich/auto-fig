@@ -1,0 +1,125 @@
+{
+  "draws": [
+    {
+      "case": "lbfgs",
+      "arm": "candidate",
+      "drawer": "gpt-6-luna",
+      "critic": "gpt-6-luna",
+      "critique": "Replace the loosely linked arithmetic rows with a compact two-loop recursion diagram: show each stored pair feeding the recursion, the initial gradient entering, and the resulting approximate inverse-Hessian product becoming the descent direction; connect that direction explicitly to the orange arrow or remove the unscaled contour comparison. This lets readers follow the claimed input–operation–output relationship directly rather than infer it from adjacent examples.",
+      "scope": "unchanged",
+      "status": "failed",
+      "error": "Unsupported vector element or attribute on defs.",
+      "firstMs": null,
+      "figure": null,
+      "record": "evaluation/refinement/runs/lbfgs--structural-candidate/draw-attempt-1.json"
+    },
+    {
+      "case": "lbfgs",
+      "arm": "design",
+      "drawer": "gpt-6-luna",
+      "critic": "gpt-6-luna",
+      "critique": "Replace the arithmetic panel with a compact, labeled two-loop recursion that shows each stored pair’s dot-product/scaling contribution and how the resulting vector becomes the orange descent direction; retain the contour sketch as intuition. Check the revised figure by tracing the labeled operations from the starting gradient to the displayed direction, with the numerical steps internally consistent.",
+      "scope": "unchanged",
+      "status": "failed",
+      "error": "Select one displayed vector panel to edit.",
+      "firstMs": null,
+      "figure": null,
+      "record": "evaluation/refinement/runs/lbfgs--structural-design/draw-attempt-1.json"
+    },
+    {
+      "case": "lbfgs",
+      "arm": "prior",
+      "drawer": "gpt-6-luna",
+      "critic": "gpt-6-luna",
+      "critique": "Correct the arithmetic and replace the loosely connected calculation with a labeled two-loop schematic showing each stored pair’s curvature coefficient and the successive recursion passes; explicitly show that the result is an approximate inverse-Hessian times the gradient, with no dense matrix formed. Keep the headline’s general claim, but make the contour sketch clearly illustrative rather than evidence for the recursion.",
+      "scope": "unchanged",
+      "status": "failed",
+      "error": "Vector calculation failed: SyntaxError: expecting ','\n    at <input>:10",
+      "firstMs": null,
+      "figure": null,
+      "record": "evaluation/refinement/runs/lbfgs--structural-prior/draw-attempt-1.json"
+    },
+    {
+      "case": "pulse",
+      "arm": "candidate",
+      "drawer": "gpt-6-luna",
+      "critic": "gpt-6-luna",
+      "critique": "Replace the instructional subtitle with a short conceptual takeaway, such as “A sliding pulse-shaped template scores highest when it aligns with the pulse.” Keep the step explanations in the numbered sections, and connect the candidate windows to the score curve with consistent start markers or alignment guides so readers can follow the comparison directly.",
+      "scope": "captions",
+      "status": "failed",
+      "error": "Vector calculation failed: ReferenceError: P is not initialized\n    at <anonymous> (<input>)\n    at forEach (native)\n    at <anonymous> (<input>:1)\n    at <eval> (<input>:2)",
+      "firstMs": 2050,
+      "figure": "evaluation/refinement/runs/pulse--structural-candidate/draw-attempt-1.png",
+      "record": "evaluation/refinement/runs/pulse--structural-candidate/draw-attempt-1.json"
+    },
+    {
+      "case": "pulse",
+      "arm": "design",
+      "drawer": "gpt-6-luna",
+      "critic": "gpt-6-luna",
+      "critique": "Replace the long subtitle with a short idea-focused subtitle, such as “The best-aligned window produces the strongest score,” and keep the three numbered operations as separate, clearly delineated steps beneath it; check that the subtitle reads as one idea and the steps are easy to scan independently.",
+      "scope": "captions",
+      "status": "complete",
+      "error": null,
+      "firstMs": 2812,
+      "figure": "evaluation/refinement/runs/pulse--structural-design/draw-attempt-1.png",
+      "record": "evaluation/refinement/runs/pulse--structural-design/draw-attempt-1.json"
+    },
+    {
+      "case": "pulse",
+      "arm": "design-sol",
+      "drawer": "gpt-6.2-sol",
+      "critic": "gpt-6-luna",
+      "critique": "Replace the long subtitle with a short idea-focused subtitle, such as “The best-aligned window produces the strongest score,” and keep the three numbered operations as separate, clearly delineated steps beneath it; check that the subtitle reads as one idea and the steps are easy to scan independently.",
+      "scope": "captions",
+      "status": "complete",
+      "error": null,
+      "firstMs": 2201,
+      "figure": "evaluation/refinement/runs/pulse--structural-design-sol/draw-attempt-1.png",
+      "record": "evaluation/refinement/runs/pulse--structural-design-sol/draw-attempt-1.json"
+    },
+    {
+      "case": "pulse",
+      "arm": "prior",
+      "drawer": "gpt-6-luna",
+      "critic": "gpt-6-luna",
+      "critique": "Replace the subtitle with a concise explanatory claim, such as “A window scores highest when its samples align with the pulse template”; keep the numbered sections as the procedural walkthrough.",
+      "scope": "captions",
+      "status": "complete",
+      "error": null,
+      "firstMs": 2133,
+      "figure": "evaluation/refinement/runs/pulse--structural-prior/draw-attempt-1.png",
+      "record": "evaluation/refinement/runs/pulse--structural-prior/draw-attempt-1.json"
+    },
+    {
+      "case": "pulse",
+      "arm": "sol-review",
+      "drawer": "gpt-6-luna",
+      "critic": "gpt-6.2-sol",
+      "critique": "Use the takeaway “The score peaks where the pulse best matches the template” as the subtitle, and move the procedural wording into the three numbered panel headers: “1. Slide the template,” “2. Multiply and sum,” and “3. Find the peak.” Check that the top reads as title plus takeaway and that each action sits directly above the marks that show it.",
+      "scope": "labels",
+      "status": "failed",
+      "error": "Vector edit anchor must occur exactly once in the current program.",
+      "firstMs": 2451,
+      "figure": "evaluation/refinement/runs/pulse--structural-sol-review/draw-attempt-1.png",
+      "record": "evaluation/refinement/runs/pulse--structural-sol-review/draw-attempt-1.json"
+    }
+  ],
+  "examples": [
+    {
+      "key": "Recovered Luna revision",
+      "path": "evaluation/engineering/structural-revision/pulse--luna--replay.png"
+    }
+  ],
+  "recoveredRedesign": {
+    "path": "evaluation/engineering/structural-revision/lbfgs--luna--inspection.png",
+    "change": "Offline native-arrow replay of an actual failed Luna draft. Shows stored pairs, backward pass, scaling, forward pass and resulting vector.",
+    "defect": "The current point is drawn at the center of every loss contour although the stated gradient is (3,18). The picture puts the search at a stationary point. The comparison with steepest descent was also lost."
+  },
+  "historicalAccepted": "381a4f72-ac04-4a3a-a27d-1a600ff98559",
+  "historicalDecision": "5c3d0225-2fb1-40a0-b727-faf65c608c9f",
+  "scope": "Two previously exposed development prompts; editorial usefulness judged by inspection, with no human verdict on these candidates.",
+  "observed": "On the same Luna advice, both Luna and Sol changed only the subtitle. With Sol advice Luna also changed three section headings. The fresh run ended partial. Its exact stream finished on a local replay after the duplicate edit fix.",
+  "limit": "The recovered figure has short action labels. It adds no geometry and does not establish broad redesign ability. Three L-BFGS draws yielded no new image, including a proposed two-loop recursion diagram.",
+  "next": "Test whether an edit teaches the missing relation on a new subject before automatically applying reviewer suggestions."
+}

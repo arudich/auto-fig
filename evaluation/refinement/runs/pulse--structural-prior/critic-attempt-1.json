@@ -1,0 +1,80 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "image": "evaluation/human/reader-rooms/images/f5eb750599e69b988f09d33b294a58912f104b7181a77172c74415fa2d5f1c8f.png",
+  "imageSha256": "f5eb750599e69b988f09d33b294a58912f104b7181a77172c74415fa2d5f1c8f",
+  "status": "complete",
+  "prompt": "{\"originalQuestion\": \"How does a matched filter locate a pulse in noise?\", \"readerRequest\": \"The subtitle is currently a sequence of instructions.  That is not the proper idea for a subtitle.  A sequence of instructions could best use separate lines, color, clear delineation and numbering, etc.\"}",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n",
+  "usage": {
+    "input_tokens": 6852,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 218,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7070,
+    "attribution": {
+      "items": {
+        "msg_07bad309b1a718ec016b0b59318d8487d28eb711346db8e65c": {
+          "input_tokens": 6548,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 66,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 6482,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_07bad309b1a718ec016b0b5932274c87d2843fdf9f84c744ea": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 218,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 218
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 302,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The reader can follow two candidate windows in the noisy signal, compare their input samples with the template weights, see signed contributions summed, and then see the larger score marked at start 54. The title answers the original question, but the subtitle repeats the method as a sequence of commands rather than stating the idea the comparison demonstrates.\",\"observation\":\"The visual evidence supports that the pulse-shaped window at 54 scores higher than the noise-only window at 17; the headline’s “Slide One Template, Multiply Sample by Sample, and Pick the Largest Sum” is an example-independent recipe, but is overly instructional as a subtitle. No technical error is established by the displayed evidence.\",\"instruction\":\"Replace the subtitle with a concise explanatory claim, such as “A window scores highest when its samples align with the pulse template”; keep the numbered sections as the procedural walkthrough.\",\"preserve\":\"Keep the original question, noisy signal, contrasting candidate windows, sample/weight/contribution plots, score comparison, and note that scores are indexed by window start.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The reader can follow two candidate windows in the noisy signal, compare their input samples with the template weights, see signed contributions summed, and then see the larger score marked at start 54. The title answers the original question, but the subtitle repeats the method as a sequence of commands rather than stating the idea the comparison demonstrates.",
+    "observation": "The visual evidence supports that the pulse-shaped window at 54 scores higher than the noise-only window at 17; the headline’s “Slide One Template, Multiply Sample by Sample, and Pick the Largest Sum” is an example-independent recipe, but is overly instructional as a subtitle. No technical error is established by the displayed evidence.",
+    "instruction": "Replace the subtitle with a concise explanatory claim, such as “A window scores highest when its samples align with the pulse template”; keep the numbered sections as the procedural walkthrough.",
+    "preserve": "Keep the original question, noisy signal, contrasting candidate windows, sample/weight/contribution plots, score comparison, and note that scores are indexed by window start."
+  },
+  "elapsedMs": 4982
+}

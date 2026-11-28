@@ -1,0 +1,80 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "image": "evaluation/human/reader-rooms/images/8306f52481c8378abe6a17e94245383079e6ed47c4309c6a317d0895593dbfcd.png",
+  "imageSha256": "8306f52481c8378abe6a17e94245383079e6ed47c4309c6a317d0895593dbfcd",
+  "status": "complete",
+  "prompt": "{\"originalQuestion\": \"L-BFGS keeps a few recent changes in parameters and gradients. Those pairs encode directional curvature. Its two-loop recursion applies an approximate inverse Hessian to the gradient without forming a dense matrix.\", \"readerRequest\": \"\"}",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n",
+  "usage": {
+    "input_tokens": 4862,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 341,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5203,
+    "attribution": {
+      "items": {
+        "msg_0523f71690e43554016b0b59488ecc87d2ade220afafbda428": {
+          "input_tokens": 4465,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 53,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 4412,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0523f71690e43554016b0b594a259487d2a6f72c369458657d": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 341,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 341
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 395,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The headline says recent curvature is reused to approximate the inverse Hessian; the figure then shows two stored Δx/Δg pairs, a contour plot with steepest-descent and L-BFGS arrows, and a numerical recipe starting from a gradient and applying the pairs. These marks suggest the relationship, but do not visibly connect the stored directional changes to curvature or explain how the two-loop operations produce the plotted direction.\",\"observation\":\"The first unsupported leap is from the table’s changes and arithmetic to an orange L-BFGS direction: no equation or mapping shows how those operations are the two-loop inverse-Hessian application, and the contour plot has no axes, scale, or correspondence to the listed vectors. The headline is general rather than an example-specific answer, but the example does not establish its central claim; also, the arithmetic checks out: the operations yield (−3, −2.16), then the descent sign gives (3, 2.16).\",\"instruction\":\"Replace the loosely linked arithmetic rows with a compact two-loop recursion diagram: show each stored pair feeding the recursion, the initial gradient entering, and the resulting approximate inverse-Hessian product becoming the descent direction; connect that direction explicitly to the orange arrow or remove the unscaled contour comparison. This lets readers follow the claimed input–operation–output relationship directly rather than infer it from adjacent examples.\",\"preserve\":\"Keep the original claim, the two recent parameter/gradient-change pairs and their values, and the point that L-BFGS uses limited storage instead of a dense Hessian; retain the contour illustration only if its arrows are clearly tied to the computation.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The headline says recent curvature is reused to approximate the inverse Hessian; the figure then shows two stored Δx/Δg pairs, a contour plot with steepest-descent and L-BFGS arrows, and a numerical recipe starting from a gradient and applying the pairs. These marks suggest the relationship, but do not visibly connect the stored directional changes to curvature or explain how the two-loop operations produce the plotted direction.",
+    "observation": "The first unsupported leap is from the table’s changes and arithmetic to an orange L-BFGS direction: no equation or mapping shows how those operations are the two-loop inverse-Hessian application, and the contour plot has no axes, scale, or correspondence to the listed vectors. The headline is general rather than an example-specific answer, but the example does not establish its central claim; also, the arithmetic checks out: the operations yield (−3, −2.16), then the descent sign gives (3, 2.16).",
+    "instruction": "Replace the loosely linked arithmetic rows with a compact two-loop recursion diagram: show each stored pair feeding the recursion, the initial gradient entering, and the resulting approximate inverse-Hessian product becoming the descent direction; connect that direction explicitly to the orange arrow or remove the unscaled contour comparison. This lets readers follow the claimed input–operation–output relationship directly rather than infer it from adjacent examples.",
+    "preserve": "Keep the original claim, the two recent parameter/gradient-change pairs and their values, and the point that L-BFGS uses limited storage instead of a dense Hessian; retain the contour illustration only if its arrows are clearly tied to the computation."
+  },
+  "elapsedMs": 8324
+}

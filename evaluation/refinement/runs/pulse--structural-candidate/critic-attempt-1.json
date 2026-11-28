@@ -1,0 +1,80 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "image": "evaluation/human/reader-rooms/images/f5eb750599e69b988f09d33b294a58912f104b7181a77172c74415fa2d5f1c8f.png",
+  "imageSha256": "f5eb750599e69b988f09d33b294a58912f104b7181a77172c74415fa2d5f1c8f",
+  "status": "complete",
+  "prompt": "{\"originalQuestion\": \"How does a matched filter locate a pulse in noise?\", \"readerRequest\": \"The subtitle is currently a sequence of instructions.  That is not the proper idea for a subtitle.  A sequence of instructions could best use separate lines, color, clear delineation and numbering, etc.\"}",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n",
+  "usage": {
+    "input_tokens": 6945,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 281,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7226,
+    "attribution": {
+      "items": {
+        "msg_0891d03b5ec1857c016b0b593a21e887d28267361a239661ec": {
+          "input_tokens": 6548,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 66,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 6482,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0891d03b5ec1857c016b0b593c120487d29e0a15c18ce24996": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 281,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 281
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 395,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The figure shows two candidate windows, their input samples and template weights, the resulting signed contributions and sums (0.0115 versus 1.47), then a score curve whose marked maximum is at start 54. The visual evidence supports the idea that a window aligned with the pulse produces a larger score; the headline answers the original question in general terms rather than naming this example’s result.\",\"observation\":\"The subtitle is a run-on set of instructions, not a concise statement of the idea, as the reader notes. More importantly, the central relationship is hard to discover: the panels make the reader compare two detailed stacks before seeing the score curve, and the top chart’s colored windows do not clearly link their spans to the lower panels’ sample positions; no arithmetic error is verifiable from the rendered values alone.\",\"instruction\":\"Replace the instructional subtitle with a short conceptual takeaway, such as “A sliding pulse-shaped template scores highest when it aligns with the pulse.” Keep the step explanations in the numbered sections, and connect the candidate windows to the score curve with consistent start markers or alignment guides so readers can follow the comparison directly.\",\"preserve\":\"Keep the noisy signal, both contrasting candidate alignments, signed-contribution evidence, the score-versus-start curve, and the note that the score is indexed by window start rather than pulse crest.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The figure shows two candidate windows, their input samples and template weights, the resulting signed contributions and sums (0.0115 versus 1.47), then a score curve whose marked maximum is at start 54. The visual evidence supports the idea that a window aligned with the pulse produces a larger score; the headline answers the original question in general terms rather than naming this example’s result.",
+    "observation": "The subtitle is a run-on set of instructions, not a concise statement of the idea, as the reader notes. More importantly, the central relationship is hard to discover: the panels make the reader compare two detailed stacks before seeing the score curve, and the top chart’s colored windows do not clearly link their spans to the lower panels’ sample positions; no arithmetic error is verifiable from the rendered values alone.",
+    "instruction": "Replace the instructional subtitle with a short conceptual takeaway, such as “A sliding pulse-shaped template scores highest when it aligns with the pulse.” Keep the step explanations in the numbered sections, and connect the candidate windows to the score curve with consistent start markers or alignment guides so readers can follow the comparison directly.",
+    "preserve": "Keep the noisy signal, both contrasting candidate alignments, signed-contribution evidence, the score-versus-start curve, and the note that the score is indexed by window start rather than pulse crest."
+  },
+  "elapsedMs": 7772
+}

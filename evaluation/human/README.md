@@ -1,6 +1,6 @@
 # Human Figure Reviews
 
-60 annotated conversation turns, 13 additional Studio follow-ups and 3 marked branch preferences. Each observation links an editorial interpretation to the original words or selection event. An approval applies to the version and scope the reader actually judged.
+61 annotated conversation turns, 13 additional Studio follow-ups and 3 marked branch preferences. Each observation links an editorial interpretation to the original words or selection event. An approval applies to the version and scope the reader actually judged.
 
 [Historical comparisons](comparisons.json) · [Human observations](observations.jsonl) · [Image provenance](evidence.json) · [Blind-review results](summary.json) · [Original conversation](transcripts/) · [Studio histories](studio/) · [Recording the next review](MAINTENANCE.md)
 
@@ -69,7 +69,10 @@ Sealed grader prediction versus the latest explicit choice on the original pair:
 | [Revision 2](reader-rooms/images/2b883eaa3006b57d6bdd460d4a648e0232c83d9493e34dd27af4b04d582631a9.png) | revise | current |
 | [Revision 3](reader-rooms/images/c8b7990e73478266612119436c22d4723a734e4a0cdea0cedd566dfd471858c2.png) | revise | current |
 | [Revision 4](reader-rooms/images/9fdd62fc86146bd0e4e768f111a8829f6841f07fa30c214a6337db5bcbaae09a.png) | revise | parent |
-| [Revision 5](reader-rooms/images/f5eb750599e69b988f09d33b294a58912f104b7181a77172c74415fa2d5f1c8f.png) | — | — |
+| [Revision 5](reader-rooms/images/f5eb750599e69b988f09d33b294a58912f104b7181a77172c74415fa2d5f1c8f.png) | revise | current |
+| [Revision 6](reader-rooms/images/5ac03eca29ec7731b2b320e58967d08abca44b6472b1b0dbc55404ef75e4094c.png) | revise | parent |
+| [Revision 7](reader-rooms/images/bcd1638334386e2380882f4ef72def817c5c56d3e11665fb7a59e5739966d5f9.png) | revise | current |
+| [Revision 8](reader-rooms/images/c686fdff5ef61c555fc4aab025616939cdf4df726ba3559902914c2f76713e6b.png) | slide-ready | current |
 
 Sealed grader prediction versus the latest explicit choice on the original pair: **abstain**.
 
@@ -997,5 +1000,18 @@ Never mind, actually. Just keep going with this new style of updating the harnes
 <details><summary>Original words</summary>
 
 exported.  A failure to fulfill a very simple style standard on the title has been an incredibly common complaint of mine. You will see that in the review. Also, Luna just failed quietly twice. But this is the kind of repeated failure with the same comment where I really want you to be able to track and flag this sort of thing without me having to tell you it's coming up over and over again. So far, I have no evidence that you are actually doing that, and I want you to alter project guidelines and your data collection pattern so that I don't have repeated complaints that never get addressed effectively. I find it impossible to believe that the reviewer cannot learn to judge whether a title matches the style guide, but they have so far not learned that.
+
+</details>
+
+### Revising the visual explanation
+
+**T118**
+
+- Change · process — The reader repeatedly experiences revisions that fail to change the original composition.
+- Change · visual evidence — The reader wants the reviewer to propose a visible improvement to the explanation.
+
+<details><summary>Original words</summary>
+
+Exported.  I've noticed a sort of trend where Luna doesn't seem capable of any major modifications to its first pass. Like here, I needed Sol in order to add the— make the subtitle into the instructions on the figure for better clarity. Luna just could not make sense of the instruction. Ideally, the reviewer has an eye for not only how the existing prompt is violating style correctness and clearness rules, but also is able to suggest what would make the plot meaningfully better.
 
 </details>

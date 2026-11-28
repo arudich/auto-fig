@@ -1,0 +1,80 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "image": "evaluation/human/reader-rooms/images/8306f52481c8378abe6a17e94245383079e6ed47c4309c6a317d0895593dbfcd.png",
+  "imageSha256": "8306f52481c8378abe6a17e94245383079e6ed47c4309c6a317d0895593dbfcd",
+  "status": "complete",
+  "prompt": "{\"originalQuestion\": \"L-BFGS keeps a few recent changes in parameters and gradients. Those pairs encode directional curvature. Its two-loop recursion applies an approximate inverse Hessian to the gradient without forming a dense matrix.\", \"readerRequest\": \"\"}",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n",
+  "usage": {
+    "input_tokens": 4769,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 286,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5055,
+    "attribution": {
+      "items": {
+        "msg_05fa675dd56f6dcd016b0b597dbf1487d2a0fc888dc032dc1f": {
+          "input_tokens": 4465,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 53,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 4412,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_05fa675dd56f6dcd016b0b597e759087d2b521a707855518ca": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 286,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 286
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 302,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The table shows two stored step–gradient-change pairs, then arithmetic that transforms a starting gradient into a vector and combines it with a step; the contour sketch contrasts steepest descent with an L-BFGS direction. The original question asks how those pairs encode directional curvature and how the two-loop recursion applies an approximate inverse Hessian without a dense matrix.\",\"observation\":\"The central relationship is not actually demonstrated: the table gives pairs and the arithmetic, but never connects their dot products or scaling to curvature, nor explains why these operations represent the two-loop recursion. Worse, the displayed calculation is inconsistent: subtracting along newer Δg=(−1,0) from (3,18) gives (3,18), not (0,18); later steps therefore do not follow from the stated inputs, so the reader cannot trust the claimed direction.\",\"instruction\":\"Correct the arithmetic and replace the loosely connected calculation with a labeled two-loop schematic showing each stored pair’s curvature coefficient and the successive recursion passes; explicitly show that the result is an approximate inverse-Hessian times the gradient, with no dense matrix formed. Keep the headline’s general claim, but make the contour sketch clearly illustrative rather than evidence for the recursion.\",\"preserve\":\"Keep the original inputs and pair values, the no-dense-matrix claim, and the useful distinction between stored changes and the resulting search direction.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The table shows two stored step–gradient-change pairs, then arithmetic that transforms a starting gradient into a vector and combines it with a step; the contour sketch contrasts steepest descent with an L-BFGS direction. The original question asks how those pairs encode directional curvature and how the two-loop recursion applies an approximate inverse Hessian without a dense matrix.",
+    "observation": "The central relationship is not actually demonstrated: the table gives pairs and the arithmetic, but never connects their dot products or scaling to curvature, nor explains why these operations represent the two-loop recursion. Worse, the displayed calculation is inconsistent: subtracting along newer Δg=(−1,0) from (3,18) gives (3,18), not (0,18); later steps therefore do not follow from the stated inputs, so the reader cannot trust the claimed direction.",
+    "instruction": "Correct the arithmetic and replace the loosely connected calculation with a labeled two-loop schematic showing each stored pair’s curvature coefficient and the successive recursion passes; explicitly show that the result is an approximate inverse-Hessian times the gradient, with no dense matrix formed. Keep the headline’s general claim, but make the contour sketch clearly illustrative rather than evidence for the recursion.",
+    "preserve": "Keep the original inputs and pair values, the no-dense-matrix claim, and the useful distinction between stored changes and the resulting search direction."
+  },
+  "elapsedMs": 7160
+}

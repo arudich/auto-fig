@@ -1,0 +1,80 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "image": "evaluation/human/reader-rooms/images/8306f52481c8378abe6a17e94245383079e6ed47c4309c6a317d0895593dbfcd.png",
+  "imageSha256": "8306f52481c8378abe6a17e94245383079e6ed47c4309c6a317d0895593dbfcd",
+  "status": "complete",
+  "prompt": "{\"originalQuestion\": \"L-BFGS keeps a few recent changes in parameters and gradients. Those pairs encode directional curvature. Its two-loop recursion applies an approximate inverse Hessian to the gradient without forming a dense matrix.\", \"readerRequest\": \"\"}",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.",
+  "usage": {
+    "input_tokens": 4972,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 300,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5272,
+    "attribution": {
+      "items": {
+        "msg_0078d651fef6d912016b0b59b15fb087d2acfedce8647d5533": {
+          "input_tokens": 4465,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 53,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 4412,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0078d651fef6d912016b0b59b20ad487d2a0badb89ec19f2c2": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 300,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 300
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 505,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The contour plot shows a current iterate, two colored step segments, a steepest-descent arrow, and an L-BFGS direction; the table lists older and newer parameter/gradient changes and then arithmetic labeled subtract, scale, add, and reverse sign. The intended relationship is that stored change pairs encode curvature information used to transform the gradient into a descent direction, without constructing a dense inverse Hessian.\",\"observation\":\"The headline accurately states the general idea, but the figure never connects the listed vector operations to an explicitly identified two-loop recursion or shows how the pairs encode directional curvature; the reader must infer that the table’s arithmetic explains the orange arrow. Worse, the displayed arithmetic appears inconsistent: subtracting newer Δg=(−1,0) from (3,18) gives (4,18), not (0,18), so the subsequent results cannot be verified as shown.\",\"instruction\":\"Replace the arithmetic panel with a compact, labeled two-loop recursion that shows each stored pair’s dot-product/scaling contribution and how the resulting vector becomes the orange descent direction; retain the contour sketch as intuition. Check the revised figure by tracing the labeled operations from the starting gradient to the displayed direction, with the numerical steps internally consistent.\",\"preserve\":\"Keep the general headline, the older/newer parameter–gradient pairs, the contour valley, current iterate, minimum, and comparison with steepest descent; these establish the inputs and qualitative outcome.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The contour plot shows a current iterate, two colored step segments, a steepest-descent arrow, and an L-BFGS direction; the table lists older and newer parameter/gradient changes and then arithmetic labeled subtract, scale, add, and reverse sign. The intended relationship is that stored change pairs encode curvature information used to transform the gradient into a descent direction, without constructing a dense inverse Hessian.",
+    "observation": "The headline accurately states the general idea, but the figure never connects the listed vector operations to an explicitly identified two-loop recursion or shows how the pairs encode directional curvature; the reader must infer that the table’s arithmetic explains the orange arrow. Worse, the displayed arithmetic appears inconsistent: subtracting newer Δg=(−1,0) from (3,18) gives (4,18), not (0,18), so the subsequent results cannot be verified as shown.",
+    "instruction": "Replace the arithmetic panel with a compact, labeled two-loop recursion that shows each stored pair’s dot-product/scaling contribution and how the resulting vector becomes the orange descent direction; retain the contour sketch as intuition. Check the revised figure by tracing the labeled operations from the starting gradient to the displayed direction, with the numerical steps internally consistent.",
+    "preserve": "Keep the general headline, the older/newer parameter–gradient pairs, the contour valley, current iterate, minimum, and comparison with steepest descent; these establish the inputs and qualitative outcome."
+  },
+  "elapsedMs": 6530
+}
