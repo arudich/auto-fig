@@ -1,6 +1,6 @@
 # Human Figure Reviews
 
-59 annotated conversation turns, 13 additional Studio follow-ups and 3 marked branch preferences. Each observation links an editorial interpretation to the original words or selection event. An approval applies to the version and scope the reader actually judged.
+60 annotated conversation turns, 13 additional Studio follow-ups and 3 marked branch preferences. Each observation links an editorial interpretation to the original words or selection event. An approval applies to the version and scope the reader actually judged.
 
 [Historical comparisons](comparisons.json) · [Human observations](observations.jsonl) · [Image provenance](evidence.json) · [Blind-review results](summary.json) · [Original conversation](transcripts/) · [Studio histories](studio/) · [Recording the next review](MAINTENANCE.md)
 
@@ -67,6 +67,9 @@ Sealed grader prediction versus the latest explicit choice on the original pair:
 |---|---|---|
 | [Revision 1](reader-rooms/images/d90859b22fbba06d81a71ba4ed7e2c074a6be67a8697182d17fdc52244529a04.png) | revise | — |
 | [Revision 2](reader-rooms/images/2b883eaa3006b57d6bdd460d4a648e0232c83d9493e34dd27af4b04d582631a9.png) | revise | current |
+| [Revision 3](reader-rooms/images/c8b7990e73478266612119436c22d4723a734e4a0cdea0cedd566dfd471858c2.png) | revise | current |
+| [Revision 4](reader-rooms/images/9fdd62fc86146bd0e4e768f111a8829f6841f07fa30c214a6337db5bcbaae09a.png) | revise | parent |
+| [Revision 5](reader-rooms/images/f5eb750599e69b988f09d33b294a58912f104b7181a77172c74415fa2d5f1c8f.png) | — | — |
 
 Sealed grader prediction versus the latest explicit choice on the original pair: **abstain**.
 
@@ -980,5 +983,19 @@ So, so far I'm getting the sense that you are ridiculously overfitting these har
 <details><summary>Original words</summary>
 
 Never mind, actually. Just keep going with this new style of updating the harnesses, and start with a very critical self-review of how you've updated the harnesses so far. Are you establishing signals for improvement and documenting what types of modifications lead to a successful harness? If you're not, it should be part of the project instructions that you are responsible for gathering, parsing, and understanding how to best improve these harnesses from data, not just taking guesses blindly. Additionally, it should be a project instruction that when I repeat the same complaint across multiple reviews or within one review, that you should target the nature of my complaint extra hard in your update of the harness. So far, I have had the same complaint many times about How the figure does not tell a visual story and does not guide me on what order I'm trying to learn the components. It doesn't guide me into understanding progressions over time, etc. You should also be maintaining a log of my most common types of complaints with live report about specifically how well those are influenced by data.
+
+</details>
+
+### Review reliability
+
+**T117**
+
+- Change · process — Reader explicitly identified recurring headline violations; count the actual figure reviews separately.
+- Change · process — The reader reports two silent Luna attempts. Historical requests lack terminal telemetry.
+- Change · process — Track recurrence automatically and link repeated reports to engineering verification.
+
+<details><summary>Original words</summary>
+
+exported.  A failure to fulfill a very simple style standard on the title has been an incredibly common complaint of mine. You will see that in the review. Also, Luna just failed quietly twice. But this is the kind of repeated failure with the same comment where I really want you to be able to track and flag this sort of thing without me having to tell you it's coming up over and over again. So far, I have no evidence that you are actually doing that, and I want you to alter project guidelines and your data collection pattern so that I don't have repeated complaints that never get addressed effectively. I find it impossible to believe that the reviewer cannot learn to judge whether a title matches the style guide, but they have so far not learned that.
 
 </details>
