@@ -11,13 +11,11 @@ SCORES=('fidelity_0_2','evidence_0_2','legibility_0_2')
 
 
 def records():
-    accepted={}
-    for file in ('slide-calibration.json','sampling-calibration.json'):
-        calibration=json.loads((ENG/file).read_text())
-        answer=calibration['reader_answer']
-        candidates=calibration['candidates']
-        if answer in (*candidates,'Both','Neither'):
-            accepted.update({path:answer in ('Both',name) for name,path in candidates.items()})
+    calibration=json.loads((ENG/'slide-calibration.json').read_text())
+    answer=calibration['reader_answer']
+    candidates=calibration['candidates']
+    accepted={path:answer in ('Both',name) for name,path in candidates.items()
+              if answer in (*candidates,'Both','Neither')}
     cache=json.loads((ENG/'cache-calibration.json').read_text())
     if cache['reader_answer'] == 'No, as a standalone slide':
         accepted[cache['candidate']]=False
@@ -25,6 +23,10 @@ def records():
     accepted[route['candidate']]=route['readerSlideReady']
     qualifications={route['candidate']:route['reader_answer'],
                     cache['color_review']['candidate']:cache['color_review']['preference']}
+    sampling=json.loads((ENG/'sampling-calibration.json').read_text())
+    preferred=sampling['reader_answer']
+    if preferred in sampling['candidates']:
+        qualifications[sampling['candidates'][preferred]]='Reader preferred '+preferred+' for tracing a draw on the number line'
     reviews={}
     for file in sorted(ENG.rglob('reviews.csv')):
         with file.open() as stream:
@@ -48,7 +50,11 @@ def records():
             batch=path.parent.name
             topic=d.get('id') or d.get('topic') or (path.stem.split('--')[0] if engineering else rel.parts[1])
             replay=d.get('mode')=='offline'
-            if replay:
+            if replay and path.parent==OUT/'authors':
+                original=json.loads((path.parent/d['source']).read_text())
+                model=original['model']
+                condition='offline replay'
+            elif replay:
                 original=json.loads((ENG/d.get('sourceBatch','runs')/d['source']).read_text())
                 model=original['model']
                 condition=original['condition']

@@ -18,6 +18,7 @@ from trial import measure
 
 MODEL='gpt-6.2-sol'
 REQUESTS={
+ 'scale-transfer': """Draw a brief visual handoff from Sol. Our reader preferred Steps because they could trace a draw from the number line to the outcome. Mark that decision as settled. On a new distribution, 0.48 selects Interactive and 0.49, exactly on a cutoff, starts Retry. The initial live 0.48 headline was wrong and cutoff labels were missing; the updated library labels the selected bounds and computes the headline. Distinguish the local boundary replay from the fresh verification of 0.48. Then show the new task: why a nearby sensor threshold makes an error. The original custom Luna figure falsely claimed a point switched sides, fixed by computing predictions. Show paired seconds to first drawing on the same prompt in a small chart. One live run each, illustrative readings differ. Give the actual new standalone classifier PNG nearly full width using exactly one evidenceSlots rectangle keyed "Decision stump" with its natural aspect ratio. Keep report text and this specimen visibly distinct. Identify the goal, evidence and next step succinctly. Ask only if the classifier specimen works as a standalone introduction to a decision stump. If it does, it becomes a reference for moving cutoffs on a fixed scale. Prefer compact headings, at most a few short labels per section. Avoid overlapping labels and stay inside the canvas. No need to review the sampler again.""",
  'sampling-choice': """Create a reader decision sheet. Lead with the exact decision the reader owns: which diagram makes the 70% chance of C intuitive? The two complete candidate PNGs are provided through evidenceSlots and will be embedded after inference. Show Strip first and Steps second, stacked at near full width at their natural aspect ratios. Label each unambiguously outside the reserved image rectangle. The outside plate already provides headline and title. Readers have been confused by mixing report design with candidates: use a strong distinction. Add one concise line saying these are the same saved Luna drawing with only layout varied between candidates. Use a small two-point speed comparison showing the time from the server request to the first rendered inverse-sampling drawing, custom versus computed, one live run each; both finished. Keep the timings subordinate. In a single line explain that the reader choice sets the default for short labeled intervals, and we will test it on a different distribution. Keep output within 1000 x 1800, leave margins and avoid reprinting captions. Exactly two evidenceSlots, keyed Strip and Steps. No other decision or report for the reader to review.""",
  'outcome-color': """Design a concise visual note whose main content is the actual revised Luna cache slide, provided through evidenceSlots. Give the outer plate a short headline about using color to distinguish an adverse result from simple emphasis, and a brief title crediting the Sol report and Luna slide. Reserve nearly the full width for the actual figure, preserving its aspect ratio; use one evidenceSlots entry with the exact example key. Below it, a compact visual key compares the cache miss (muted red) with an inspection route (neutral, no value judgment). Both saved drawings were replayed locally with no new Luna inference. Keep the fact that only the original explanation was reader-reviewed clear. Mention the next test briefly: an unseen routing prompt with unspecified valence. Do not ask the user to approve again. Be spare, no dashboard, no extra plot or unneeded header labels. Read the facts from data and avoid duplicating the figure’s counts in the report.""",
  'cache-review': """Create a compact project report for the person who found our cache slide confusing. This report is by Sol. The reader will receive Luna’s actual cache slide separately at full size. Do not embed or imitate the candidate. Make the hierarchy unmistakable: a small 'Sol · experiment report' credit; a headline naming the experiment; one large central visual contrasting the rejected zoom representation with a clearly labeled fork to cache and memory. In the original gray bar, viewers could not identify what the gray meant; label it from the reader’s perspective. In the replacement sketch mark both destination counts and the reason the mix changes. Use the actual numbers in data, with units. Include a short, plain-language task above the schematic. Show the single failed initial draw, the time until the retry first produced a drawing, its stream warning, and the separate wording-edit time as small evidence. Declare this a quality correction. The next test is whether a reader can follow the two paths in an unfamiliar routing problem. No request to review this report, generic progress dashboard, or technical jargon. Keep labels within the canvas and plenty of separation between text and arrows. Use structured marks and short labels. The outside plate supplies the headline and title, so leave them out of your drawing code.""",
@@ -80,8 +81,39 @@ The local renderer binds the supplied JSON object as the JavaScript variable dat
         raise RuntimeError(report['error'])
     print(file.name,report['elapsedMs'],flush=True)
 
+def replay_report(name,source_attempt,attempt):
+    source=OUT/'authors'/f'{name}-{source_attempt}.json'
+    dest=OUT/'authors'/f'{name}-{attempt}.json'
+    original=json.loads(source.read_text())
+    if dest.exists() or not original.get('rawOutput'):
+        raise ValueError('Use a new attempt number and an original with saved output.')
+    report={k:original[k] for k in ('model','purpose','prompt','instructionsSha256','figureImages') if k in original}
+    report.update(mode='offline',source=source.name,commands=[])
+    try:
+        measure([original['rawOutput']],report,vector_data=original['prompt']['data'])
+        export(report,dest.with_suffix('.png'))
+    except Exception as exc:
+        report['error']=str(exc)
+        raise
+    finally:
+        dest.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
+
+
 def data_for(name):
     rows=records()
+    if name=='scale-transfer':
+        from PIL import Image
+        calibration=json.loads((ENG/'threshold-calibration.json').read_text())
+        path=ROOT/calibration['candidate']
+        with Image.open(path) as im:
+            example=dict(key='Decision stump',path=calibration['candidate'],width=im.width,height=im.height,sha256=calibration['sha256'])
+        times={}
+        for batch in ('scale-transfer','threshold-verification','sampling-verification'):
+            row=next(r for r in rows if r['group']==batch)
+            times[batch]=dict(firstSeconds=row['first'],stream=row['status'])
+        return dict(examples=[example],readerChoice=json.loads((ENG/'sampling-calibration.json').read_text())['reader_answer'],
+                    times=times,inside=dict(draw=.48,bounds=[.46,.49],outcome='Interactive'),
+                    boundary=dict(draw=.49,bounds=[.49,.51],outcome='Retry'),question=calibration['question'])
     if name=='sampling-choice':
         from PIL import Image
         decision=json.loads((ENG/'sampling-calibration.json').read_text())
@@ -215,9 +247,13 @@ if __name__=='__main__':
     parser.add_argument('name',choices=[*REQUESTS,'handoff'])
     parser.add_argument('--attempt',type=int,default=1)
     parser.add_argument('--feedback',default='')
+    parser.add_argument('--replay-attempt',type=int,help='Render a saved report response locally.')
     args=parser.parse_args()
     name=args.name
     if name=='handoff':
         approved=json.loads((OUT/'approved.json').read_text())
         name=json.loads((OUT/'authors'/approved['handoff']).read_text())['purpose']
-    draw(name,data_for(name),args.attempt,args.feedback)
+    if args.replay_attempt is not None:
+        replay_report(name,args.replay_attempt,args.attempt)
+    else:
+        draw(name,data_for(name),args.attempt,args.feedback)

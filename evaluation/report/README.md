@@ -2,7 +2,7 @@
 
 [![Progress and the slide-quality decision](progress.png)](progress.png)
 
-[Strip at full size](../engineering/sampling-strip/inverse-cdf--luna--current.png) · [Steps at full size](../engineering/sampling-steps/inverse-cdf--luna--current.png) · [Report source](authors/sampling-choice-1.json)
+[Decision stump at full size](../engineering/threshold-verification/decision-stump--luna--current.png) · [Report source](authors/scale-transfer-2.json)
 
 <details><summary>Experiment plots and complete run atlas</summary>
 
@@ -116,21 +116,26 @@ Each keyed row links to its saved record and, when available, its exported figur
 |---|---|---|---|---|
 | [R042](../engineering/round2-replays/critical-path--luna--fieldguide.json) | critical-path | luna · fieldguide | — | Replay still rejected: Use labels of at most 20 characters. |
 | [R112](../engineering/lifetime-replay/immutable-snapshot--luna--payload.json) | immutable-snapshot | luna · payload | [PNG](../engineering/lifetime-replay/immutable-snapshot--luna--payload.png) | Offline editorial correction marks Y absent before allocation. The same original node layout now shows when Y is created and all three readings stay checkable. |
-| [R155](../engineering/sampling-steps/inverse-cdf--luna--current.json) | inverse-cdf | luna · current | [PNG](../engineering/sampling-steps/inverse-cdf--luna--current.png) | Same counts and draw. Shared editorial captions. Aligned names and chances plus the dotted projection identify C. |
+| [R155](../engineering/sampling-steps/inverse-cdf--luna--current.json) | inverse-cdf | luna · current | [PNG](../engineering/sampling-steps/inverse-cdf--luna--current.png) · Reader preferred Steps for tracing a draw on the number line | Same counts and draw. Shared editorial captions. Aligned names and chances plus the dotted projection identify C. |
 | [R156](../engineering/sampling-strip/inverse-cdf--luna--current.json) | inverse-cdf | luna · current | [PNG](../engineering/sampling-strip/inverse-cdf--luna--current.png) | Same counts and draw. Shared editorial captions. Contiguous lengths and the pointer identify C. |
 | [R148](../engineering/focus-recovery/jobs-long--luna--current.json) | jobs-long | luna · current | [PNG](../engineering/focus-recovery/jobs-long--luna--current.png) | Saved response. Correct numeric headline, original trailing error persists. |
 | [R149](../engineering/focus-recovery/jobs-short--luna--current.json) | jobs-short | luna · current | [PNG](../engineering/focus-recovery/jobs-short--luna--current.png) | Saved failed response. Validation applies to the displayed headline and recovers the correct first figure. |
 | [R017](../engineering/replays/lbfgs--luna--computed.json) | lbfgs | luna · computed | [PNG](../engineering/replays/lbfgs--luna--computed.png) | — |
-| [R120](../engineering/window-replay/sampling-jitter--luna--payload.json) | sampling-jitter | luna · payload | [PNG](../engineering/window-replay/sampling-jitter--luna--payload.png) · Reader accepted | Same original Luna commands. Equal-scale detail windows expose both measured errors and their 15.9-fold ratio. |
-| [R109](../engineering/transfer-replays/shaft-encoder--luna--payload.json) | shaft-encoder | luna · payload | [PNG](../engineering/transfer-replays/shaft-encoder--luna--payload.png) | The original two cosine expressions agree at all six 10 Hz encoder ticks. The measured residual is at floating-point roundoff. Recovered offline. |
-| [R018](../engineering/replays/svd--luna--compact.json) | svd | luna · compact | [PNG](../engineering/replays/svd--luna--compact.png) | — |
+| [R158](../engineering/sampling-cutoffs/queue-boundary--luna--current.json) | queue-boundary | luna · current | [PNG](../engineering/sampling-cutoffs/queue-boundary--luna--current.png) | Number-line projection, both limits, and selected class agree. Offline replay. Both limits are explicit; the interior case repeats one tick. |
+| [R160](../engineering/sampling-labels/queue-boundary--luna--current.json) | queue-boundary | luna · current | [PNG](../engineering/sampling-labels/queue-boundary--luna--current.png) | Number-line projection, both limits, and selected class agree. Final offline typography labels each internal cutoff once. |
+| [R159](../engineering/sampling-cutoffs/queue-threshold--luna--current.json) | queue-threshold | luna · current | [PNG](../engineering/sampling-cutoffs/queue-threshold--luna--current.png) | Number-line projection, both limits, and selected class agree. Offline replay. Both limits are explicit; the interior case repeats one tick. |
 
 ### Offline replays · page 3 of 3
 
-[![Offline replays · page 3 of 3](atlas/offline-replays-R019.png)](atlas/offline-replays-R019.png)
+[![Offline replays · page 3 of 3](atlas/offline-replays-R161.png)](atlas/offline-replays-R161.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R161](../engineering/sampling-labels/queue-threshold--luna--current.json) | queue-threshold | luna · current | [PNG](../engineering/sampling-labels/queue-threshold--luna--current.png) | Number-line projection, both limits, and selected class agree. Final offline typography labels each internal cutoff once. |
+| [R120](../engineering/window-replay/sampling-jitter--luna--payload.json) | sampling-jitter | luna · payload | [PNG](../engineering/window-replay/sampling-jitter--luna--payload.png) · Reader accepted | Same original Luna commands. Equal-scale detail windows expose both measured errors and their 15.9-fold ratio. |
+| [R168](authors/scale-transfer-2.json) | scale-transfer | 6.2-sol · attempt 2 | [PNG](authors/scale-transfer-2.png) | — |
+| [R109](../engineering/transfer-replays/shaft-encoder--luna--payload.json) | shaft-encoder | luna · payload | [PNG](../engineering/transfer-replays/shaft-encoder--luna--payload.png) | The original two cosine expressions agree at all six 10 Hz encoder ticks. The measured residual is at floating-point roundoff. Recovered offline. |
+| [R018](../engineering/replays/svd--luna--compact.json) | svd | luna · compact | [PNG](../engineering/replays/svd--luna--compact.png) | — |
 | [R019](../engineering/replays/svd--terra--computed.json) | svd | terra · computed | [PNG](../engineering/replays/svd--terra--computed.png) | — |
 | [R043](../engineering/round2-replays/trie--luna--native.json) | trie | luna · native | — | Replay still rejected: Invalid figure panel field: 'nodes' |
 | [R044](../engineering/round2-replays/trust-region--luna--native.json) | trust-region | luna · native | — | Replay still rejected: Vector calculation failed: TypeError: not a function |
@@ -367,6 +372,31 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R077](../engineering/runs/svd--terra--baseline.json) | svd | terra · baseline | [PNG](../engineering/runs/svd--terra--baseline.png) | The displayed vectors and singular values describe a different map. Ellipses run into neighboring stages. |
 | [R078](../engineering/runs/svd--terra--computed.json) | svd | terra · computed | — | Correct matrix specification in the wrong command envelope. Offline replay later recovered it. |
 
+### Sampling-transfer · page 1 of 1
+
+[![Sampling-transfer · page 1 of 1](atlas/sampling-transfer-R162.png)](atlas/sampling-transfer-R162.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R162](../engineering/sampling-transfer/queue-boundary--luna--current.json) | queue-boundary | luna · current | [PNG](../engineering/sampling-transfer/queue-boundary--luna--current.png) | Correct selected class; 0.49 and 0.51 are not labeled as endpoints of the highlighted interval. |
+| [R163](../engineering/sampling-transfer/queue-threshold--luna--current.json) | queue-threshold | luna · current | [PNG](../engineering/sampling-transfer/queue-threshold--luna--current.png) | The dot and footer say Interactive, but the streamed headline incorrectly says Retry. The 0.49 endpoint is absent. |
+
+### Sampling-verification · page 1 of 1
+
+[![Sampling-verification · page 1 of 1](atlas/sampling-verification-R164.png)](atlas/sampling-verification-R164.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R164](../engineering/sampling-verification/queue-threshold--luna--current.json) | queue-threshold | luna · current | [PNG](../engineering/sampling-verification/queue-threshold--luna--current.png) | Number-line projection, both limits, and selected class agree. Fresh first-panel headline correctly selects Interactive. |
+
+### Scale-transfer · page 1 of 1
+
+[![Scale-transfer · page 1 of 1](atlas/scale-transfer-R165.png)](atlas/scale-transfer-R165.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R165](../engineering/scale-transfer/decision-stump--luna--current.json) | decision-stump | luna · current | [PNG](../engineering/scale-transfer/decision-stump--luna--current.png) | Six visible readings but both 5 and 6.5 are in the same empty gap. S5 at 9 cannot change side. The text claims one error. |
+
 ### Selection · page 1 of 1
 
 [![Selection · page 1 of 1](atlas/selection-R079.png)](atlas/selection-R079.png)
@@ -398,6 +428,14 @@ Each keyed row links to its saved record and, when available, its exported figur
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
 | [R131](../engineering/tangent-transfer/newton--luna--current.json) | newton | luna · current | [PNG](../engineering/tangent-transfer/newton--luna--current.png) | On x squared minus one, slopes 3.2 and 0.1 give the shown intercepts 1.1125 and 10.025. The full jumps fit a common axis and match the two sites. A malformed trailing response prevents a strict completion. |
+
+### Threshold-verification · page 1 of 1
+
+[![Threshold-verification · page 1 of 1](atlas/threshold-verification-R166.png)](atlas/threshold-verification-R166.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R166](../engineering/threshold-verification/decision-stump--luna--current.json) | decision-stump | luna · current | [PNG](../engineering/threshold-verification/decision-stump--luna--current.png) | Six readings stay fixed. At cutoff 5 all are correct; at cutoff 3 only the low reading 4 becomes high. Colors and shapes identify truth, the red ring locates the mistake. |
 
 ### Value-check · page 1 of 1
 
@@ -431,6 +469,7 @@ Each keyed row links to its saved record and, when available, its exported figur
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
 | [R157](authors/sampling-choice-1.json) | sampling-choice | 6.2-sol · attempt 1 | [PNG](authors/sampling-choice-1.png) | — |
+| [R167](authors/scale-transfer-1.json) | scale-transfer | 6.2-sol · attempt 1 | — | — |
 | [R090](authors/selection-1.json) | selection | 6.2-sol · attempt 1 | [PNG](authors/selection-1.png) | — |
 
 </details>
