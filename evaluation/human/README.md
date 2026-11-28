@@ -1,6 +1,6 @@
 # Human Figure Reviews
 
-55 annotated conversation turns, 13 additional Studio follow-ups and 3 marked branch preferences. Each observation links an editorial interpretation to the original words or selection event. An approval applies to the version and scope the reader actually judged.
+56 annotated conversation turns, 13 additional Studio follow-ups and 3 marked branch preferences. Each observation links an editorial interpretation to the original words or selection event. An approval applies to the version and scope the reader actually judged.
 
 [Historical comparisons](comparisons.json) · [Human observations](observations.jsonl) · [Image provenance](evidence.json) · [Blind-review results](summary.json) · [Original conversation](transcripts/) · [Studio histories](studio/) · [Recording the next review](MAINTENANCE.md)
 
@@ -40,7 +40,7 @@ Sealed grader prediction versus the latest explicit choice on the original pair:
 |---|---|---|
 | [Revision 1](reader-rooms/images/8cad4986dca1bf40272c49918e61ccdd0fa7752c39c130c05e79e47d551e6829.png) | — | — |
 | [Revision 2](reader-rooms/images/8ec21e6c1be200809dfcd5fff7b485fdf86f6b1a170c4389904e06b8b02de0c7.png) | — | parent |
-| [Revision 3](reader-rooms/images/a685d8a6f9839a6f7cf99b77b2db757a8d2c0d23bfd833d9d12cf3081c77f775.png) | — | — |
+| [Revision 3](reader-rooms/images/a685d8a6f9839a6f7cf99b77b2db757a8d2c0d23bfd833d9d12cf3081c77f775.png) | slide-ready | — |
 
 Sealed grader prediction versus the latest explicit choice on the original pair: **match**.
 
@@ -901,5 +901,17 @@ All right, how fast the Fourier transform reuses two smaller sums. Measure two f
 <details><summary>Original words</summary>
 
 Okay, looking at the first one, I think the title and subtitle make it very clear. However, they don't use our style standards of capitalizing on titles and subtitles. Then where exchange begins, I think that's very good. One synchronous update, I think that is very poor. It says, okay, A goes from 10 to 4, but, like, if we're showing one update, just show it. Show the whole—you could show the whole graph again in the same space, and it would be much more clear, rather than having to do, like, a mental mapping back to the old graph. And then two rates of equalization, I don't know what—oh, largest gap within a group and gap between group means. Difference, first steps. Okay, yeah, that bottom makes enough sense. It's probably—it's not ideal, but okay. Then, oh, whoa. Okay, yeah. So the main thing I was complaining about in number two, or in number one, was the top right half of the first figure. And then two rates of equalization I thought was readable. In option number two, it's the same top half, which I have the same complaints about, and then the rates of equalization thing is terribly unreadable. The plot was way better.
+
+</details>
+
+**T105** [heat-whole-network reviewed PNG snapshot](images/a685d8a6f9839a6f7cf99b77b2db757a8d2c0d23bfd833d9d12cf3081c77f775.png)
+
+- Accept · whole figure — Would use the displayed whole-network slide without narrating the first transfer.
+- Change · causal explanation — The large weight contrast confounds the claim about connectivity.
+- Change · control — Demonstrate the topology effect with identical edge weights.
+
+<details><summary>Original words</summary>
+
+I would. The only reservation I have really is that you say the point of the figure is that heat spreads quickly within clusters and slowly between them. But then the figure just assigns a very tiny weight between clusters and a very huge weight within them. And that seems like it's driving the diffusion rate, not the title of the slide. Like if everything had even weights, then we would see that effect play out more realistically.
 
 </details>
