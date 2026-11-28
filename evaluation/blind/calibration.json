@@ -1,0 +1,114 @@
+{
+  "rubricSha256": "6ceb62e934077a69f0b53f61ba3651db3036242b10414dcecb77685d89fa3578",
+  "decisionRule": "Predict slide-ready when all four scores are at least 2 and both mechanism and evidence score 3. Rank within a pair by total score. Report ties separately.",
+  "references": {
+    "fft": [
+      "Splitting samples by even and odd index makes two half-size transforms. The same pair of partial results produces frequency bins k and k+N/2 using a twiddle factor and opposite signs.",
+      [
+        "Split even and odd sample indices into two smaller transforms",
+        "Reuse their results at frequencies half a record apart with opposite signs on the weighted odd contribution"
+      ]
+    ],
+    "cache": [
+      "A cache saw 180 reads and 20 writes. Nine reads and six writes missed. Of the accesses that reached memory, how many were writes? Show why that fraction differs from the write share of incoming traffic. Assume only misses reach memory.",
+      [
+        "Only misses go to memory",
+        "A higher write miss rate raises the write share from 10% of accesses to 40% of misses"
+      ]
+    ],
+    "jitter": [
+      "Place equal timing errors at a zero crossing and a peak of the same sinusoid. Show the resulting amplitude errors.",
+      [
+        "Compare equal time shifts at a crossing and a peak of the same wave",
+        "The steeper crossing causes a larger amplitude error"
+      ]
+    ],
+    "sampling": [
+      "Use a lopsided discrete distribution to show how a uniform random number becomes a biased sample. Mark where 0.63 ends up.",
+      [
+        "Map a uniform draw to outcomes using probability-sized intervals",
+        "Trace the specified draw of 0.63 to its outcome"
+      ]
+    ]
+  },
+  "figures": [
+    {
+      "id": "F01",
+      "family": "fft",
+      "name": "FFT",
+      "path": "evaluation/engineering/mechanism-examples/fft--luna--current.png",
+      "sha256": "2bc4b93324fb4fc981c5f7b6479a7a4bdd71af65bf69f3cd19daff16e341cc65",
+      "humanSlideReady": false,
+      "humanNote": "The reader could not identify the Fourier sum, what the bins measure, or why reversing the odd contribution matters to the FFT."
+    },
+    {
+      "id": "F02",
+      "family": "fft",
+      "name": "FFT",
+      "path": "evaluation/engineering/fft-pair-rule/fft--luna--current.png",
+      "sha256": "1bff9a3dd7beb2e329add9c2d02871a6aa40f21c02ae7a8f24b8e97d8ceb74c5",
+      "humanSlideReady": true,
+      "humanNote": "“This is overall fantastic.” The reader followed both partial sums and the sign change from the arrows. They requested a one-line headline and removal of the extra-cycles sentence above the arrows."
+    },
+    {
+      "id": "F03",
+      "family": "cache",
+      "name": "Cache misses",
+      "path": "evaluation/engineering/cohort-replays/cache-misses--luna--current.png",
+      "sha256": "cc90607736bd0731fb2fb849a722bce3aa867003ec968c6238519bd64db771fb",
+      "humanSlideReady": false,
+      "humanNote": "The reader identified the white inset as the specimen but had to infer the task. The title failed to introduce cache traffic. The gray portion had no clear meaning or scale, and the enlargement did not explain which accesses stop at cache and which go on to memory."
+    },
+    {
+      "id": "F04",
+      "family": "cache",
+      "name": "Cache misses",
+      "path": "evaluation/engineering/destination-edit/cache-misses--reviewed.png",
+      "sha256": "bb684de36602f815b9c5977fdeac861e477b57a701d99d53de209f4be4f8594e",
+      "humanSlideReady": true,
+      "humanNote": "The reader understood the two destinations and the six writes among 15 misses. Green suggested that a miss was favorable. Acceptance refers to the explanation in the reviewed image."
+    },
+    {
+      "id": "F05",
+      "family": "jitter",
+      "name": "Timing jitter",
+      "path": "evaluation/engineering/payload/sampling-jitter--luna--payload.png",
+      "sha256": "1c066e9b0064ad3ebbe666fba26b79ba8d39bf2b30c34e01fc812ac8c6051eb1",
+      "humanSlideReady": false,
+      "humanNote": "The reader chose only Close-ups for a slide."
+    },
+    {
+      "id": "F06",
+      "family": "jitter",
+      "name": "Timing jitter",
+      "path": "evaluation/engineering/window-replay/sampling-jitter--luna--payload.png",
+      "sha256": "7400200204c58dd97585ee4b506f3f724463f34722130a5ce116af4b0cad7e61",
+      "humanSlideReady": true,
+      "humanNote": "The reader chose only Close-ups for a slide."
+    },
+    {
+      "id": "F07",
+      "family": "sampling",
+      "name": "Inverse sampling",
+      "path": "evaluation/engineering/sampling-strip/inverse-cdf--luna--current.png",
+      "sha256": "45016370a069e05c092853b175c26a9a5b2dc9cb89e4a7e43d7bd9fc96ee4be1",
+      "humanSlideReady": null,
+      "humanNote": "The strip conveyed the probabilities and the width of C. The stepped view connected each probability directly to its interval on the number line; the reader valued being able to follow that relationship."
+    },
+    {
+      "id": "F08",
+      "family": "sampling",
+      "name": "Inverse sampling",
+      "path": "evaluation/engineering/sampling-steps/inverse-cdf--luna--current.png",
+      "sha256": "145a9c74f60c5dcf1b0a7e999bf471e57bb3b189a350469d1a48cceaed233662",
+      "humanSlideReady": null,
+      "humanNote": "The strip conveyed the probabilities and the width of C. The stepped view connected each probability directly to its interval on the number line; the reader valued being able to follow that relationship."
+    }
+  ],
+  "preferred": {
+    "fft": "F02",
+    "cache": "F04",
+    "jitter": "F06",
+    "sampling": "F08"
+  }
+}
