@@ -148,6 +148,25 @@ class EngineeringFigures(unittest.TestCase):
         cohort(ax,spec)
         self.assertIn('Empty selection',[label.get_text() for label in ax.texts])
 
+    def test_cohort_routes_account_for_both_destinations(self):
+        from cohort_view import cohort
+        spec = dict(population='Incoming', selection='Forwarded', destinations=['Stay', 'Go'],
+                    focus='B', groups=[dict(label='A',total=90,selected=5),
+                                       dict(label='B',total=10,selected=5)])
+        def labels():
+            ax = Figure().subplots()
+            cohort(ax, spec)
+            return {text.get_text() for text in ax.texts}
+        self.assertTrue({'90','10','85 of 90 A · 94.4%','5 of 10 B · 50%',
+                         '10%  (10/100)','50%  (5/10)'}.issubset(labels()))
+        spec['selection'] = 'Bottles sent to a person for inspection'
+        for group in spec['groups']:
+            group['selected'] = 0
+        self.assertIn('No items', labels())
+        spec['focus'] = 'absent'
+        with self.assertRaises(ValueError):
+            labels()
+
     def test_linear_prediction_ruler_includes_both_tangent_intercepts(self):
         from linearization_view import linearization
         ax=Figure().subplots()

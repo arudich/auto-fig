@@ -1,0 +1,106 @@
+{
+  "id": "cache-misses",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "passage": "A cache saw 180 reads and 20 writes. Nine reads and six writes missed. Of the accesses that reached memory, how many were writes? Show why that fraction differs from the write share of incoming traffic. Assume only misses reach memory.",
+  "source": "evaluation/engineering/destination-example/cache-misses--luna--current.json",
+  "review": "Write for a reader seeing the cache for the first time. Give the figure a crisp headline naming both the cache and why writes are overrepresented in main memory. Use a concrete question under it. Label each destination so a newcomer understands what a hit and miss mean. The figure already shows both fractions; let the key be empty. Keep labels concise.",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "mix",
+      "kind": "cohort",
+      "headline": "Cache Misses Make Writes 40% of Memory Traffic",
+      "title": "Question: Of the accesses reaching memory, how many are writes?",
+      "population": "Incoming cache accesses",
+      "selection": "Misses that reach memory",
+      "groups": [
+        {
+          "label": "Reads",
+          "total": 180,
+          "selected": 9,
+          "tone": "blue"
+        },
+        {
+          "label": "Writes",
+          "total": 20,
+          "selected": 6,
+          "tone": "orange"
+        }
+      ],
+      "destinations": [
+        "Hit — served by cache",
+        "Miss — sent to memory"
+      ],
+      "focus": "Writes",
+      "key": ""
+    }
+  ],
+  "contractSha256": "b1c83278cb3d819506a4de860d9ad5024d94e676b8b8ff1d96a51d972e9dc28f",
+  "firstTextMs": 823,
+  "usage": {
+    "input_tokens": 4497,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 55,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 4552,
+    "attribution": {
+      "items": {
+        "msg_023ec5c1ba363cd7016b0aedad32e887d2bfa00e2752ed66d8": {
+          "input_tokens": 367,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 367,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_023ec5c1ba363cd7016b0aedad9b2887d2909aba32f1d78778": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 55,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 55
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 4128,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 1925,
+  "firstRenderedPanelMs": 1925,
+  "editedFields": [
+    "headline",
+    "title",
+    "destinations",
+    "key"
+  ],
+  "elapsedMs": 1926
+}
