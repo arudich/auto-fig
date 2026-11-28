@@ -9,3 +9,5 @@ Lead project handoffs with a Sol-authored figure that opens directly from the re
 A reader’s answer closes that review. Record it and resume the next engineering experiment in the same turn. Use progress updates for routine checkpoints. When a new reader decision is needed, identify the exact figure, the question only the reader can answer, and how the answer will change the drawing guidance.
 
 Prioritize new evaluations that connect several mathematical or algorithmic ideas in one worked example. Keep simple tasks as regression fixtures. Verify that the figure exposes a consequential relationship the reader would otherwise have to reconstruct.
+
+Write each reader question for someone first opening the handoff. Give the original task in plain language, name the figure and where to look, and say what answer will change. For a causal explanation, identify what changes, what stays fixed, and the specific visible effect. Keep internal rubric labels out of reader questions.

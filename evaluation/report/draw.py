@@ -18,6 +18,7 @@ from trial import measure
 
 MODEL='gpt-6.2-sol'
 REQUESTS={
+ 'fft-reader-review': """Make a standalone review sheet for someone seeing this FFT experiment for the first time. The reader is deciding whether Luna's picture explains a particular sign change. Use a short headline and lead with the original assignment in plain language: use the same eight signal samples to measure two frequencies. Explain what bin 1 and bin 5 mean; give the expected effect on even and odd samples, so the reader knows what to look for. Label the inset as Luna’s figure and embed the exact, uncropped supplied PNG at nearly full width, maintaining its aspect ratio, using one evidenceSlots rectangle keyed Luna FFT. Under it set the one reader question prominently; identify the bottom section by its name. Explain in plain words what each answer will change. Keep a single subordinate timing line, identified as first-panel times from individual runs. No rubric, numeric grade, unrelated experiments, or request to verify the math. The context and question must make sense without the chat. Fit all labels to their available widths; break long lines yourself. Short Title Case headings.""",
  'advanced-mechanisms': """Make a compact Sol experiment report about whether Luna can expose a difficult dependency in a standalone picture. Embed the actual Fourier figure prominently in exactly one evidenceSlots rectangle keyed FFT candidate; keep its aspect ratio. The outside plate supplies the headline and title, so avoid repeating headers. Show three measured FFT first-panel times with short explanatory labels: baseline missing cross-connections, first computed version with a zero contribution, final distinct outputs. A small separate row should show the result of the reserved sparse elimination test: correct matrix arithmetic but the erased vertex remained in the drawing. Give the decision and next experiment from data. Credit Luna for the embedded image. Keep the labels short and leave margins. Single-run timings in seconds. No request to regrade the simple cutoff.""",
  'threshold-legend': """Make a brief Sol visual handoff for the reader who requested the threshold slide edits. Let the actual updated Luna-derived slide dominate the report. Embed its exact PNG, using one evidenceSlots rectangle keyed Revised slide, with generous width and its natural aspect ratio. Above or below it, compactly show the measured before/after pair of visible spaces between legend entries in the same 2400-pixel export. Use the measured numbers from data. Describe the related symbols, simplified rule and unchanged classification result plainly. The next check with unequal label widths has already been done; show its result succinctly. Future threshold drawings will use the revised layout. The user's feedback resolved this change; no review question. Use a short headline and title and avoid redundant prose or charts crowding the slide.""",
  'scale-transfer': """Draw a brief visual handoff from Sol. Our reader preferred Steps because they could trace a draw from the number line to the outcome. Mark that decision as settled. On a new distribution, 0.48 selects Interactive and 0.49, exactly on a cutoff, starts Retry. The initial live 0.48 headline was wrong and cutoff labels were missing; the updated library labels the selected bounds and computes the headline. Distinguish the local boundary replay from the fresh verification of 0.48. Then show the new task: why a nearby sensor threshold makes an error. The original custom Luna figure falsely claimed a point switched sides, fixed by computing predictions. Show paired seconds to first drawing on the same prompt in a small chart. One live run each, illustrative readings differ. Give the actual new standalone classifier PNG nearly full width using exactly one evidenceSlots rectangle keyed "Decision stump" with its natural aspect ratio. Keep report text and this specimen visibly distinct. Identify the goal, evidence and next step succinctly. Ask only if the classifier specimen works as a standalone introduction to a decision stump. If it does, it becomes a reference for moving cutoffs on a fixed scale. Prefer compact headings, at most a few short labels per section. Avoid overlapping labels and stay inside the canvas. No need to review the sampler again.""",
@@ -102,6 +103,18 @@ def replay_report(name,source_attempt,attempt):
 
 
 def data_for(name):
+    if name=='fft-reader-review':
+        experiment=data_for('advanced-mechanisms')
+        candidate=dict(experiment['examples'][0],key='Luna FFT')
+        run=json.loads((ROOT/candidate['path']).with_suffix('.json').read_text())
+        return dict(examples=[candidate],originalPrompt=run['prompt'],
+                    assignment='Show how eight samples give two frequency measurements.',
+                    comparison='Bin 1 measures one cycle across the samples. Bin 5 measures five.',
+                    expected='The even-index contribution stays the same. The odd-index contribution switches sign.',
+                    question='Does “Why the Sign Flips” show you why the odd contribution reverses when you move from bin 1 to bin 5?',
+                    ifClear='Keep the compact wheel for this explanation.',
+                    ifUnclear='Redraw one even sample and one odd sample so you can compare their turns directly.',
+                    firstPanelSeconds=[experiment['fftFirstPanelSeconds'][i] for i in (0,2)])
     rows=records()
     if name=='advanced-mechanisms':
         from PIL import Image
@@ -114,7 +127,7 @@ def data_for(name):
         return dict(examples=[image],fftFirstPanelSeconds=times,
                     checks=['Missing cross-connections','Zero odd contribution; equal outputs','Both contributions visible; distinct outputs'],
                     reservedResult='Sparse elimination: correct −¼ matrix entry; eliminated vertex still drawn.',
-                    decision='Score whether the picture predicts the consequence.',
+                    decision='Use an FFT example in which the odd samples contribute to both outputs with opposite signs.',
                     nextExperiment='Trace a graph edit and its matrix change from a single saved state.')
     if name=='threshold-legend':
         from PIL import Image
