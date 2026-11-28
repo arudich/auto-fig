@@ -18,6 +18,7 @@ from trial import measure
 
 MODEL='gpt-6.2-sol'
 REQUESTS={
+ 'fft-pairs': """Make a short visual handoff for a reader who correctly suspected the FFT also pairs 2 with 6. Keep the existing title and subtitle on the embedded standalone figure. Give that supplied PNG almost the entire available width, preserving its aspect ratio. Use exactly one evidenceSlots rectangle keyed Revised FFT. Outside it, a concise measured check compares the half-sums for 1/5 with those for 2/6 on the identical input. If color is used, E is blue and T is orange. Explain in one short line that a half-record frequency separation adds half a turn per sample step. Use the supplied next experiment briefly. Keep the outer text subordinate and in bounds; avoid repeating the headline in the program.""",
  'fft-groups': """Make a compact visual handoff. Embed the supplied full standalone PNG nearly full width in one evidenceSlots rectangle keyed Two smaller sums. Preserve its aspect ratio. The reader liked the original title and needs to see its two named quantities first. Outside the actual figure, use very little text. Match its blue even positions and orange odd positions in every mark using the supplied palettes. Use the data to show that both subsets have four input positions and both bins reuse them. Report the independent cosine check compactly and the next experiment. No request to grade a sign flip; no chapter of prose. Draw the outer report through the normal vector API and avoid a duplicate heading inside the program.""",
  'fft-sum': """Give the reader one visual handoff about the revised Fourier figure. They wanted to know what a frequency bin measures and why the sign matters. Let the supplied standalone figure dominate using one evidenceSlots rectangle keyed Fourier sum preserving its aspect ratio. Use a short headline identifying the two ideas of measuring a frequency and computing it efficiently. In very little outside copy say that the same saved eight samples were replayed locally, and both lengths were checked against a direct Fourier sum. Put the two lengths beside their bin labels as concise evidence. Include the next experiment from data in a small line. No rubric, latency claims or generic review request. Keep all text within the drawing area.""",
  'fft-reader-review': """Make a standalone review sheet for someone seeing this FFT experiment for the first time. The reader is deciding whether Luna's picture explains a particular sign change. Use a short headline and lead with the original assignment in plain language: use the same eight signal samples to measure two frequencies. Explain what bin 1 and bin 5 mean; give the expected effect on even and odd samples, so the reader knows what to look for. Label the inset as Luna’s figure and embed the exact, uncropped supplied PNG at nearly full width, maintaining its aspect ratio, using one evidenceSlots rectangle keyed Luna FFT. Under it set the one reader question prominently; identify the bottom section by its name. Explain in plain words what each answer will change. Keep a single subordinate timing line, identified as first-panel times from individual runs. No rubric, numeric grade, unrelated experiments, or request to verify the math. The context and question must make sense without the chat. Fit all labels to their available widths; break long lines yourself. Short Title Case headings.""",
@@ -105,6 +106,19 @@ def replay_report(name,source_attempt,attempt):
 
 
 def data_for(name):
+    if name=='fft-pairs':
+        from PIL import Image
+        from butterfly import display,fft_pair
+        path=ENG/'fft-pair-rule/fft--luna--current.png'
+        cmd=json.loads(path.with_suffix('.json').read_text())['commands'][-1]
+        with Image.open(path) as im:
+            example=dict(key='Revised FFT',path=str(path.relative_to(ROOT)),width=im.width,height=im.height,
+                         sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+        pairs=[]
+        for k in (1,2):
+            even,_,odd,_,_=fft_pair(cmd['samples'],k)
+            pairs.append(dict(indices=[k,k+len(cmd['samples'])//2],even=display(even),odd=display(odd)))
+        return dict(examples=[example],pairs=pairs,nextExperiment='Check the same pairing rule with sixteen samples.')
     if name=='fft-groups':
         from PIL import Image
         path=ENG/'fft-shared-sums/fft--luna--current.png'
