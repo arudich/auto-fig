@@ -1,0 +1,94 @@
+{
+  "id": "sparse-fill",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "fill-in",
+      "kind": "vector",
+      "headline": "Eliminating the middle variable creates a new matrix entry between its neighbors",
+      "title": "Sparse SPD elimination: neighbors create fill-in",
+      "height": 650,
+      "program": "const ink='#243447', muted='#607080', blue='#355f97', red='#a12e36', pale='#f3f6f8';\n// Before: graph\nfig.text(245,48,'BEFORE · nonzero pattern',18,ink);\nfig.text(745,48,'ELIMINATE variable 2',18,ink);\n// graph edges and nodes\nfig.line([115,155],[245,155],blue,4); fig.line([245,155],[375,155],blue,4);\nfig.circle(115,155,27,'#d9e8fa'); fig.circle(245,155,27,'#d9e8fa'); fig.circle(375,155,27,'#d9e8fa');\nfig.text(115,160,'1',18,ink); fig.text(245,160,'2',18,ink); fig.text(375,160,'3',18,ink);\nfig.text(245,205,'neighbors of 2',15,muted);\nfig.text(245,240,'No edge 1–3 yet',15,red);\n// before matrix\nfig.text(245,282,'A =',17,ink);\nconst x0=305,y0=260,cw=76,ch=42; const before=[['4','1','0'],['1','4','1'],['0','1','4']];\nfor(let r=0;r<3;r++)for(let c=0;c<3;c++){let x=x0+c*cw,y=y0+r*ch;draw('rect',{x,y,width:cw,height:ch,fill:(r===0&&c===2)||(r===2&&c===0)?'#fff1f0':'#ffffff',stroke:'#9aa8b5','stroke-width':1});fig.text(x+cw/2,y+ch/2+1,before[r][c],17,(r===0&&c===2)||(r===2&&c===0)?red:ink);}\nfig.text(745,105,'Schur-complement update',16,muted);\nfig.text(745,145,'a′₁₃ = a₁₃ − a₁₂ a₂₃ / a₂₂',19,ink);\nfig.text(745,185,'= 0 − (1×1)/4 = −¼',19,red);\nfig.text(745,226,'Both neighbors connect to 2,',15,ink);\nfig.text(745,249,'so eliminating 2 couples them.',15,ink);\n// after graph\nfig.line([615,320],[745,320],blue,4); fig.line([745,320],[875,320],blue,4); fig.line([615,320],[875,320],red,4);\nfig.circle(615,320,27,'#d9e8fa'); fig.circle(745,320,27,'#d9e8fa'); fig.circle(875,320,27,'#d9e8fa');\nfig.text(615,325,'1',18,ink); fig.text(745,325,'2',18,ink); fig.text(875,325,'3',18,ink);\nfig.circle(745,320,34,'none');\nfig.text(745,371,'new edge 1–3 = fill-in',16,red);\n// resulting matrix\nfig.text(245,445,'After eliminating 2, the reduced matrix is',16,ink);\nfig.text(245,484,'A′ =',17,ink);\nconst xx=305,yy=462,ww=100,hh=46;const after=[['15/4','−1/4'],['−1/4','15/4']];\nfor(let r=0;r<2;r++)for(let c=0;c<2;c++){let x=xx+c*ww,y=yy+r*hh;let fill=(r===0&&c===1)||(r===1&&c===0)?'#f9d9d8':'#ffffff';draw('rect',{x,y,width:ww,height:hh,fill,stroke:'#9aa8b5','stroke-width':1});fig.text(x+ww/2,y+hh/2+1,after[r][c],17,(r===0&&c===1)||(r===1&&c===0)?red:ink);}\nfig.text(745,475,'The zero at (1,3) becomes −¼.',16,red);\nfig.text(745,507,'The diagonal updates too: 4 − 1/4 = 15/4.',15,ink);\nfig.text(245,585,'Example: A = [[4,1,0],[1,4,1],[0,1,4]] is symmetric positive definite.',15,muted);\nfig.text(245,612,'Eliminating the middle row/column leaves variables 1 and 3.',15,muted);"
+    }
+  ],
+  "prompt": "Start with a sparse symmetric positive definite matrix. Highlight one entry that becomes nonzero during elimination and show which neighbors caused it.",
+  "instructionsSha256": "d3a3c32dcb3cee93881a50e0b498f3582ab46566b77c5ecb3ae8d27661b74081",
+  "reasoningEffort": "low",
+  "firstTextMs": 4504,
+  "firstRenderedPanelMs": 24892,
+  "panels": [
+    {
+      "id": "fill-in",
+      "kind": "vector",
+      "readyMs": 24892,
+      "renderMs": 128.5
+    }
+  ],
+  "usage": {
+    "input_tokens": 4816,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1308,
+    "output_tokens_details": {
+      "reasoning_tokens": 174
+    },
+    "total_tokens": 6124,
+    "attribution": {
+      "items": {
+        "msg_07e6dc9cef247eb5016b0afdbc439c87d2bd42545518b696da": {
+          "input_tokens": 42,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 42,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_07e6dc9cef247eb5016b0afdc04fb487d28ada11078ed25870": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1134,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1134
+            }
+          ]
+        },
+        "rs_07e6dc9cef247eb5016b0afdc02f7087d298629066bcab9e96": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 174
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 4772,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 24893,
+  "charsPerSecond": 134,
+  "elapsedMs": 24894
+}

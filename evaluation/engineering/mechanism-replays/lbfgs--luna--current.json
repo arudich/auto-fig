@@ -1,0 +1,165 @@
+{
+  "source": "lbfgs--luna--current.json",
+  "sourceBatch": "mechanism-verification",
+  "mode": "offline",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "lbfgs",
+      "kind": "curvature",
+      "headline": "L-BFGS Uses Recent Curvature Pairs to Rescale a Gradient",
+      "title": "Two-loop recursion applies an inverse-Hessian approximation on a quadratic loss surface",
+      "matrix": [
+        [
+          5,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "path": [
+        [
+          2,
+          1
+        ],
+        [
+          1.2,
+          0.8
+        ],
+        [
+          0.7,
+          0.5
+        ]
+      ]
+    },
+    {
+      "op": "panel",
+      "id": "memory",
+      "kind": "vector",
+      "title": "What each stored pair contributes",
+      "height": 430,
+      "program": "const x0=220,y0=100; draw('text',{x:500,y:38,'font-size':22,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'Store changes between successive iterates'); const boxes=[{x:130,label:'s = xₖ₊₁ − xₖ',sub:'parameter change',c:'#d9e8fa'},{x:500,label:'y = gₖ₊₁ − gₖ',sub:'gradient change',c:'#c4e8dd'},{x:790,label:'(s, y)',sub:'one curvature pair',c:'#f3f3f3'}]; for(const b of boxes){draw('rect',{x:b.x-110,y:90,width:220,height:90,rx:12,fill:b.c,stroke:'#444','stroke-width':2}); draw('text',{x:b.x,y:128,'font-size':21,'font-weight':'bold','text-anchor':'middle',fill:'#222'},b.label); draw('text',{x:b.x,y:157,'font-size':16,'text-anchor':'middle',fill:'#333'},b.sub);} draw('arrow',{x1:240,y1:135,x2:370,y2:135,stroke:'#555','stroke-width':2,'marker-end':'url(#arrow)' }); draw('arrow',{x1:610,y1:135,x2:680,y2:135,stroke:'#555','stroke-width':2,'marker-end':'url(#arrow)' }); draw('text',{x:500,y:240,'font-size':19,'text-anchor':'middle',fill:'#222'},'Directional curvature:  sᵀy  (gradient change along the step)'); draw('rect',{x:135,y:280,width:730,height:90,rx:10,fill:'#fafafa',stroke:'#888','stroke-width':2}); draw('text',{x:500,y:318,'font-size':20,'text-anchor':'middle',fill:'#222'},'Two-loop recursion reuses a short history of these pairs'); draw('text',{x:500,y:350,'font-size':17,'text-anchor':'middle',fill:'#444'},'to approximate H⁻¹g without storing or forming a dense Hessian.');"
+    },
+    {
+      "op": "delete",
+      "id": "memory"
+    },
+    {
+      "op": "panel",
+      "id": "lbfgs",
+      "kind": "curvature",
+      "headline": "L-BFGS Rescales the Gradient Using Recent Curvature",
+      "title": "Two-loop recursion on an elongated quadratic loss surface",
+      "matrix": [
+        [
+          5,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "path": [
+        [
+          2,
+          1
+        ],
+        [
+          1.2,
+          0.8
+        ],
+        [
+          0.7,
+          0.5
+        ]
+      ]
+    },
+    {
+      "op": "panel",
+      "id": "memory",
+      "kind": "vector",
+      "title": "Recent (s, y) pairs encode curvature along the steps",
+      "height": 480,
+      "program": "draw('text',{x:500,y:42,'font-size':23,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'Keep the last two steps and their gradient changes'); const cards=[{x:250,s:'sₖ₋₁ = xₖ − xₖ₋₁',y:'yₖ₋₁ = gₖ − gₖ₋₁'},{x:750,s:'sₖ = xₖ₊₁ − xₖ',y:'yₖ = gₖ₊₁ − gₖ'}]; for(let i=0;i<cards.length;i++){let b=cards[i],c=i?'#c4e8dd':'#d9e8fa'; draw('rect',{x:b.x-205,y:80,width:410,height:140,rx:12,fill:c,stroke:'#444','stroke-width':2}); draw('text',{x:b.x,y:122,'font-size':21,'font-weight':'bold','text-anchor':'middle',fill:'#222'},b.s); draw('text',{x:b.x,y:160,'font-size':21,'font-weight':'bold','text-anchor':'middle',fill:'#222'},b.y); draw('text',{x:b.x,y:197,'font-size':16,'text-anchor':'middle',fill:'#333'},'step s and gradient change y');} draw('text',{x:500,y:268,'font-size':21,'text-anchor':'middle',fill:'#222'},'Each pair estimates curvature only along its step:  sᵀy'); draw('line',{x1:250,y1:230,x2:250,y2:300,stroke:'#555','stroke-width':2}); draw('line',{x1:750,y1:230,x2:750,y2:300,stroke:'#555','stroke-width':2}); draw('rect',{x:135,y:318,width:730,height:108,rx:10,fill:'#f7f7f7',stroke:'#888','stroke-width':2}); draw('text',{x:500,y:356,'font-size':20,'text-anchor':'middle',fill:'#222'},'Two-loop recursion combines these few directional clues'); draw('text',{x:500,y:391,'font-size':18,'text-anchor':'middle',fill:'#444'},'to approximate H⁻¹g, without forming a dense Hessian.');"
+    },
+    {
+      "op": "delete",
+      "id": "memory"
+    },
+    {
+      "op": "panel",
+      "id": "lbfgs",
+      "kind": "curvature",
+      "headline": "L-BFGS Reuses Recent Steps to Rescale the Gradient",
+      "title": "Two-loop recursion approximates H⁻¹g on an elongated quadratic loss",
+      "matrix": [
+        [
+          5,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "path": [
+        [
+          2,
+          1
+        ],
+        [
+          1.2,
+          0.8
+        ],
+        [
+          0.7,
+          0.5
+        ]
+      ]
+    },
+    {
+      "op": "noop"
+    },
+    {
+      "op": "noop"
+    }
+  ],
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 41,
+  "panels": [
+    {
+      "id": "lbfgs",
+      "kind": "curvature",
+      "readyMs": 41,
+      "renderMs": 41.4
+    },
+    {
+      "id": "memory",
+      "kind": "vector",
+      "readyMs": 154,
+      "renderMs": 112.22
+    },
+    {
+      "id": "lbfgs",
+      "kind": "curvature",
+      "readyMs": 195,
+      "renderMs": 41.57
+    },
+    {
+      "id": "memory",
+      "kind": "vector",
+      "readyMs": 303,
+      "renderMs": 107.26
+    },
+    {
+      "id": "lbfgs",
+      "kind": "curvature",
+      "readyMs": 344,
+      "renderMs": 40.83
+    }
+  ],
+  "error": "Stopped a repeating no-change stream. Any completed panels are preserved."
+}

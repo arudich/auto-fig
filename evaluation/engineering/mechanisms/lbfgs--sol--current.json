@@ -1,0 +1,101 @@
+{
+  "id": "lbfgs",
+  "model": "gpt-6.2-sol",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "lbfgs",
+      "kind": "vector",
+      "span": "full",
+      "headline": "L-BFGS Applies an Inverse-Hessian Estimate Without Building a Matrix",
+      "title": "Follow one gradient through the same two stored pairs in reverse orders",
+      "height": 710,
+      "program": "const ink='#202c39',muted='#526171',grid='#e5eaf0',blue='#355f97',teal='#146c5a'; const dot=(a,b)=>a[0]*b[0]+a[1]*b[1], plus=(a,k,b)=>a.map((v,i)=>v+k*b[i]), fmt=a=>'('+a.join(', ')+')'; const P=[{s:[1,1],y:[1,2],c:blue,bg:'#d9e8fa',age:'Older'},{s:[1,0],y:[1,0],c:teal,bg:'#c4e8dd',age:'Newer'}],g=[3,9]; const gamma=dot(P[1].s,P[1].y)/dot(P[1].y,P[1].y); let q=g,r; for(let i=1;i>=0;i--){const p=P[i];p.qIn=q;p.a=dot(p.s,q)/dot(p.s,p.y);q=plus(q,-p.a,p.y);p.qOut=q;} const seed=q.map(v=>gamma*v);r=seed;for(const p of P){p.rIn=r;p.b=dot(p.y,r)/dot(p.s,p.y);r=plus(r,p.a-p.b,p.s);p.rOut=r;} const T=(x,y,t,z=18,c=ink,a='middle')=>fig.text(x,y,t,z,c,a);const L=(x,y,X,Y,c,w=1)=>fig.line([x,y],[X,Y],c,w);const box=(x,y,w,h,fill)=>draw('rect',{x,y,width:w,height:h,rx:11,fill});const point=(p,c)=>draw('circle',{cx:p[0],cy:p[1],r:4.5,fill:c,stroke:'white','stroke-width':1}); T(500,26,'Illustrative 2D example: each pair records a step s = Δx and its gradient change y = Δg.',19);P.forEach((p,i)=>{const x=45+i*465,j=i===0?'₁':'₂';box(x,52,445,66,p.bg);T(x+20,73,p.age+' pair '+(i+1),17,p.c,'start');T(x+20,99,'s'+j+' = '+fmt(p.s)+'     y'+j+' = '+fmt(p.y),21,p.c,'start');}); T(246,153,'1   Backward Pass: Newer → Older',22);T(754,153,'2   Forward Pass: Older → Newer',22);T(246,181,'Subtract multiples of the gradient changes y.',17,muted);T(754,181,'Add multiples of the parameter steps s.',17,muted);const frame=o=>{const f=fig.frame([o-108,213,216,270],[-4,4],[0,10]);for(let x=-4;x<=4;x++){f.line([x,0],[x,10],x===0?'#aeb9c6':grid,x===0?1.6:1);if(x%2===0)T(f.at(x,0)[0],497,String(x),13,muted);}for(let y=0;y<=10;y++){f.line([-4,y],[4,y],y===0?'#aeb9c6':grid,y===0?1.6:1);if(y%2===0)T(o-121,f.at(0,y)[1],String(y),13,muted,'end');}return f;};const A=frame(225),B=frame(730);function step(f,a,b,c){const u=f.at(...a),v=f.at(...b);fig.arrow(u,v,c);point(u,ink);point(v,ink);}step(A,P[1].qIn,P[1].qOut,teal);step(A,P[0].qIn,P[0].qOut,blue);step(B,P[0].rIn,P[0].rOut,blue);step(B,P[1].rIn,P[1].rOut,teal);T(318,240,'g = '+fmt(g),17,ink,'start');T(222,222,fmt(P[1].qOut),16);T(266,271,'−'+P[1].a+'y₂',17,teal);T(174,325,'−'+P[0].a+'y₁',17,blue,'end');T(151,433,'q = '+fmt(q),17);T(658,433,'r = '+fmt(seed),17);T(673,352,'+'+(P[0].a-P[0].b)+'s₁',17,blue,'end');T(757,331,'+'+(P[1].a-P[1].b)+'s₂',17,teal);T(824,375,'r = '+fmt(r),17,ink,'start');box(391,361,199,90,'#f0f3f7');T(490,379,'Between the passes',15,muted);T(490,404,'r ← γq',22);T(490,430,'γ = (s₂·y₂)/(y₂·y₂) = '+gamma,15);fig.arrow([344,407],[385,407],muted);fig.arrow([596,407],[639,407],muted);L(45,520,955,520,grid,2);T(55,549,'αᵢ = (sᵢ·q)/(sᵢ·yᵢ)     q ← q − αᵢyᵢ',19,ink,'start');T(55,578,'Start at q = g. Save α₂ = '+P[1].a+' and α₁ = '+P[0].a+'.',17,muted,'start');T(515,549,'βᵢ = (yᵢ·r)/(sᵢ·yᵢ)     r ← r + (αᵢ − βᵢ)sᵢ',19,ink,'start');T(515,578,'Reuse the saved α’s. Here β₁ = '+P[0].b+' and β₂ = '+P[1].b+'.',17,muted,'start');box(45,617,910,69,'#f0f3f7');T(500,640,'Result: r = '+fmt(r)+' ≈ H⁻¹g. The search direction is −r = '+fmt(r.map(v=>-v))+'.',21);T(500,667,'Each arrow uses a dot product and a scaled vector addition. No dense matrix is formed.',17,muted);"
+    }
+  ],
+  "prompt": "L-BFGS keeps a few recent changes in parameters and gradients. Those pairs encode directional curvature. Its two-loop recursion applies an approximate inverse Hessian to the gradient without forming a dense matrix.",
+  "instructionsSha256": "9268f4d6b2e193e9b0f0bc5e823e1a73d0009037974a490af2bc9410636244d7",
+  "reasoningEffort": "provider default",
+  "firstTextMs": 21439,
+  "firstRenderedPanelMs": 52192,
+  "panels": [
+    {
+      "id": "lbfgs",
+      "kind": "vector",
+      "readyMs": 52192,
+      "renderMs": 140.6
+    }
+  ],
+  "usage": {
+    "input_tokens": 4616,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 2537,
+    "output_tokens_details": {
+      "reasoning_tokens": 999
+    },
+    "total_tokens": 7153,
+    "attribution": {
+      "items": {
+        "msg_0f8b35b3ca97c7e0016b0afc560d1487d2a188399c3916f8bf": {
+          "input_tokens": 56,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 56,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0f8b35b3ca97c7e0016b0afc6b106087d2a92f34e5d107e3ac": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1538,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1538
+            }
+          ]
+        },
+        "rs_0f8b35b3ca97c7e0016b0afc6148bc87d29a79a1beb9a5ba10": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        },
+        "rs_0f8b35b3ca97c7e0016b0afc6b106487d2886071292b0e8297": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 483
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 4558,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 52193,
+  "charsPerSecond": 110,
+  "elapsedMs": 52193
+}

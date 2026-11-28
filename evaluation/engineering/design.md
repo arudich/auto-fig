@@ -20,3 +20,7 @@ Repeat both sides of the two largest apparent Luna improvements once, before sco
 ## Reader calibration
 
 The reader accepted the timing-error close-ups and declined the original. Both earned full technical marks. For a comparison whose deciding difference is hard to see, check whether a reader can locate its source, follow the same item into the detail, and read the consequence at a comparable scale. A single clear view may already do all three. Record this editorial judgment separately from the technical rubric and from an actual reader decision. [Accepted example](window-replay/sampling-jitter--luna--payload.png)
+
+## Current evaluation priority
+
+Start new evaluations with a coupled mechanism whose behavior would be hard to predict from a single diagram or formula. The first sample connects Fourier phase to shared computations and optimization geometry to the two-loop memory trace. Compare the same object in the different views. Check whether the figure exposes the consequence of changing it. Keep the accepted cutoff and sampling slides for regression. [Study and criteria](mechanisms/design.md)

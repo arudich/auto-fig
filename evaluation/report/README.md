@@ -2,7 +2,7 @@
 
 [![Progress and the slide-quality decision](progress.png)](progress.png)
 
-[Revised slide at full size](../engineering/threshold-final/decision-stump--luna--current.png) · [Report source](authors/threshold-legend-1.json)
+[FFT candidate at full size](../engineering/mechanism-examples/fft--luna--current.png) · [Report source](authors/advanced-mechanisms-1.json)
 
 <details><summary>Experiment plots and complete run atlas</summary>
 
@@ -115,7 +115,7 @@ Each keyed row links to its saved record and, when available, its exported figur
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
 | [R042](../engineering/round2-replays/critical-path--luna--fieldguide.json) | critical-path | luna · fieldguide | — | Replay still rejected: Use labels of at most 20 characters. |
-| [R169](../engineering/threshold-final/decision-stump--luna--current.json) | decision-stump | luna · current | [PNG](../engineering/threshold-final/decision-stump--luna--current.png) | Actual PNG has equal inter-entry gaps of 45 px at 2400 px wide. The red ring identifies reading 4. |
+| [R169](../engineering/threshold-final/decision-stump--luna--current.json) | decision-stump | luna · current | [PNG](../engineering/threshold-final/decision-stump--luna--current.png) · Reader accepted | Actual PNG has equal inter-entry gaps of 45 px at 2400 px wide. The red ring identifies reading 4. |
 | [R170](../engineering/threshold-label-width/decision-stump--luna--current.json) | decision-stump | luna · current | [PNG](../engineering/threshold-label-width/decision-stump--luna--current.png) | A longer first label exposes the mismatch between plotting and export font metrics. |
 | [R171](../engineering/threshold-legend/decision-stump--luna--current.json) | decision-stump | luna · current | [PNG](../engineering/threshold-legend/decision-stump--luna--current.png) | Correct outcomes and single-branch rules. Gaps still differ in the browser because of font substitution. |
 | [R172](../engineering/threshold-width-final/decision-stump--luna--current.json) | decision-stump | luna · current | [PNG](../engineering/threshold-width-final/decision-stump--luna--current.png) | With Ventilation needed and OK, the exported entry gaps are 45 and 47 px at 2400 px wide. |
@@ -132,6 +132,8 @@ Each keyed row links to its saved record and, when available, its exported figur
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
 | [R017](../engineering/replays/lbfgs--luna--computed.json) | lbfgs | luna · computed | [PNG](../engineering/replays/lbfgs--luna--computed.png) | — |
+| [R177](../engineering/mechanism-replays/lbfgs--luna--current.json) | lbfgs | luna · current | [PNG](../engineering/mechanism-replays/lbfgs--luna--current.png) | Preserved the final useful panel, including both stored pairs and opposite-order passes. Parser reports the no-change loop on the third consecutive noop. |
+| [R178](../engineering/mechanism-replays/lbfgs--luna--payload.json) | lbfgs | luna · payload | [PNG](../engineering/mechanism-replays/lbfgs--luna--payload.png) | Replay honors the supplied quadratic. The orange direction is slightly rotated from vertical, and the tightly packed numeric trail takes work to read. |
 | [R158](../engineering/sampling-cutoffs/queue-boundary--luna--current.json) | queue-boundary | luna · current | [PNG](../engineering/sampling-cutoffs/queue-boundary--luna--current.png) | Number-line projection, both limits, and selected class agree. Offline replay. Both limits are explicit; the interior case repeats one tick. |
 | [R160](../engineering/sampling-labels/queue-boundary--luna--current.json) | queue-boundary | luna · current | [PNG](../engineering/sampling-labels/queue-boundary--luna--current.png) | Number-line projection, both limits, and selected class agree. Final offline typography labels each internal cutoff once. |
 | [R159](../engineering/sampling-cutoffs/queue-threshold--luna--current.json) | queue-threshold | luna · current | [PNG](../engineering/sampling-cutoffs/queue-threshold--luna--current.png) | Number-line projection, both limits, and selected class agree. Offline replay. Both limits are explicit; the interior case repeats one tick. |
@@ -139,15 +141,15 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R120](../engineering/window-replay/sampling-jitter--luna--payload.json) | sampling-jitter | luna · payload | [PNG](../engineering/window-replay/sampling-jitter--luna--payload.png) · Reader accepted | Same original Luna commands. Equal-scale detail windows expose both measured errors and their 15.9-fold ratio. |
 | [R168](authors/scale-transfer-2.json) | scale-transfer | 6.2-sol · attempt 2 | [PNG](authors/scale-transfer-2.png) | — |
 | [R109](../engineering/transfer-replays/shaft-encoder--luna--payload.json) | shaft-encoder | luna · payload | [PNG](../engineering/transfer-replays/shaft-encoder--luna--payload.png) | The original two cosine expressions agree at all six 10 Hz encoder ticks. The measured residual is at floating-point roundoff. Recovered offline. |
-| [R018](../engineering/replays/svd--luna--compact.json) | svd | luna · compact | [PNG](../engineering/replays/svd--luna--compact.png) | — |
-| [R019](../engineering/replays/svd--terra--computed.json) | svd | terra · computed | [PNG](../engineering/replays/svd--terra--computed.png) | — |
 
 ### Offline replays · page 4 of 4
 
-[![Offline replays · page 4 of 4](atlas/offline-replays-R043.png)](atlas/offline-replays-R043.png)
+[![Offline replays · page 4 of 4](atlas/offline-replays-R018.png)](atlas/offline-replays-R018.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R018](../engineering/replays/svd--luna--compact.json) | svd | luna · compact | [PNG](../engineering/replays/svd--luna--compact.png) | — |
+| [R019](../engineering/replays/svd--terra--computed.json) | svd | terra · computed | [PNG](../engineering/replays/svd--terra--computed.png) | — |
 | [R043](../engineering/round2-replays/trie--luna--native.json) | trie | luna · native | — | Replay still rejected: Invalid figure panel field: 'nodes' |
 | [R044](../engineering/round2-replays/trust-region--luna--native.json) | trust-region | luna · native | — | Replay still rejected: Vector calculation failed: TypeError: not a function |
 | [R110](../engineering/transfer-replays/union-find--luna--shortlist.json) | union-find | luna · shortlist | [PNG](../engineering/transfer-replays/union-find--luna--shortlist.png) | The longer heading now renders. Two after-state arrows point past the root into empty space even though the caption states the correct parents. |
@@ -239,6 +241,58 @@ Each keyed row links to its saved record and, when available, its exported figur
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
 | [R151](../engineering/inverse-sampling/inverse-cdf--luna--current.json) | inverse-cdf | luna · current | [PNG](../engineering/inverse-sampling/inverse-cdf--luna--current.png) | Correct interval widths and 0.63 in C. The pointer crosses the C label; the A label crowds its edges and the cut-point caption is close to the ticks. |
+
+### Mechanism-examples · page 1 of 1
+
+[![Mechanism-examples · page 1 of 1](atlas/mechanism-examples-R174.png)](atlas/mechanism-examples-R174.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R174](../engineering/mechanism-examples/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/mechanism-examples/fft--luna--current.png) | Both contributions reach both ports. The two outputs match the full DFT; phase reversal is visible. The headline assumes familiarity with bins. |
+| [R175](../engineering/mechanism-examples/lbfgs--luna--current.json) | lbfgs | luna · current | [PNG](../engineering/mechanism-examples/lbfgs--luna--current.png) | The directions visibly differ, but the final two displacements are collinear. The older pair adds no new directional evidence. Repeated revisions timed out. |
+
+### Mechanism-networks · page 1 of 1
+
+[![Mechanism-networks · page 1 of 1](atlas/mechanism-networks-R186.png)](atlas/mechanism-networks-R186.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R186](../engineering/mechanism-networks/graph-laplacian--luna--current.json) | graph-laplacian | luna · current | [PNG](../engineering/mechanism-networks/graph-laplacian--luna--current.png) | Model used fig.couplings. Graph and adjacency agree; warming rates +2,+1,−3 conserve total temperature. The temperatures and direction of heat flow live in separate lines of prose. |
+
+### Mechanism-payload · page 1 of 1
+
+[![Mechanism-payload · page 1 of 1](atlas/mechanism-payload-R176.png)](atlas/mechanism-payload-R176.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R176](../engineering/mechanism-payload/lbfgs--luna--payload.json) | lbfgs | luna · payload | [PNG](../engineering/mechanism-payload/lbfgs--luna--payload.png) | The stream finished, but the renderer drew its fallback quadratic instead of the supplied nested matrix and path. |
+
+### Mechanism-transfer · page 1 of 1
+
+[![Mechanism-transfer · page 1 of 1](atlas/mechanism-transfer-R179.png)](atlas/mechanism-transfer-R179.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R179](../engineering/mechanism-transfer/sparse-fill--luna--current.json) | sparse-fill | luna · current | [PNG](../engineering/mechanism-transfer/sparse-fill--luna--current.png) | The Schur update is correct, but the eliminated vertex remains in the after graph and covers the new edge. |
+
+### Mechanism-verification · page 1 of 1
+
+[![Mechanism-verification · page 1 of 1](atlas/mechanism-verification-R180.png)](atlas/mechanism-verification-R180.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R180](../engineering/mechanism-verification/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/mechanism-verification/fft--luna--current.png) | Both paths reach both outputs. A zero odd partial and zero phase leave both outputs identical. |
+| [R181](../engineering/mechanism-verification/lbfgs--luna--current.json) | lbfgs | luna · current | [PNG](../engineering/mechanism-verification/lbfgs--luna--current.png) | Saved pairs match the landscape and opposite-order traces. Small numeric labels limit reading distance. Timed out after hundreds of noops. |
+
+### Mechanisms · page 1 of 1
+
+[![Mechanisms · page 1 of 1](atlas/mechanisms-R182.png)](atlas/mechanisms-R182.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R182](../engineering/mechanisms/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/mechanisms/fft--luna--current.png) | Printed FFT signs are correct. Cross-connections are absent, input wires miss their parity groups, and labels overlap. |
+| [R183](../engineering/mechanisms/lbfgs--luna--current.json) | lbfgs | luna · current | — | — |
+| [R184](../engineering/mechanisms/lbfgs--sol--current.json) | lbfgs | sol · current | [PNG](../engineering/mechanisms/lbfgs--sol--current.png) | Two ordered vector walks are numerically correct. The picture lacks a loss surface to explain the changed search direction. |
 
 ### Named-focus · page 1 of 1
 
@@ -458,10 +512,11 @@ Each keyed row links to its saved record and, when available, its exported figur
 
 ### Sol report generation · page 1 of 2
 
-[![Sol report generation · page 1 of 2](atlas/Sol-report-generation-R087.png)](atlas/Sol-report-generation-R087.png)
+[![Sol report generation · page 1 of 2](atlas/Sol-report-generation-R185.png)](atlas/Sol-report-generation-R185.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R185](authors/advanced-mechanisms-1.json) | advanced-mechanisms | 6.2-sol · attempt 1 | [PNG](authors/advanced-mechanisms-1.png) | — |
 | [R087](authors/atlas-1.json) | atlas | 6.2-sol · attempt 1 | [PNG](authors/atlas-1.png) | — |
 | [R138](authors/cache-review-1.json) | cache-review | 6.2-sol · attempt 1 | [PNG](authors/cache-review-1.png) | — |
 | [R132](authors/calibrated-1.json) | calibrated | 6.2-sol · attempt 1 | [PNG](authors/calibrated-1.png) | — |
@@ -471,14 +526,14 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R089](authors/history-1.json) | history | 6.2-sol · attempt 1 | [PNG](authors/history-1.png) | — |
 | [R111](authors/latency-1.json) | latency | 6.2-sol · attempt 1 | [PNG](authors/latency-1.png) | — |
 | [R142](authors/outcome-color-1.json) | outcome-color | 6.2-sol · attempt 1 | [PNG](authors/outcome-color-1.png) | — |
-| [R143](authors/outcome-color-2.json) | outcome-color | 6.2-sol · attempt 2 | [PNG](authors/outcome-color-2.png) | — |
 
 ### Sol report generation · page 2 of 2
 
-[![Sol report generation · page 2 of 2](atlas/Sol-report-generation-R157.png)](atlas/Sol-report-generation-R157.png)
+[![Sol report generation · page 2 of 2](atlas/Sol-report-generation-R143.png)](atlas/Sol-report-generation-R143.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R143](authors/outcome-color-2.json) | outcome-color | 6.2-sol · attempt 2 | [PNG](authors/outcome-color-2.png) | — |
 | [R157](authors/sampling-choice-1.json) | sampling-choice | 6.2-sol · attempt 1 | [PNG](authors/sampling-choice-1.png) | — |
 | [R167](authors/scale-transfer-1.json) | scale-transfer | 6.2-sol · attempt 1 | — | — |
 | [R090](authors/selection-1.json) | selection | 6.2-sol · attempt 1 | [PNG](authors/selection-1.png) | — |

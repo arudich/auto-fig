@@ -1,0 +1,421 @@
+{
+  "id": "lbfgs",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "lbfgs",
+      "kind": "curvature",
+      "headline": "L-BFGS Uses Recent Curvature Pairs Without Building a Hessian",
+      "title": "Two stored steps reshape the gradient direction"
+    },
+    {
+      "op": "panel",
+      "id": "landscape",
+      "kind": "vector",
+      "title": "On an elongated loss valley",
+      "height": 650,
+      "program": "const f=fig.frame([100,70,570,500],[-3,3],[-3,3]);\n// elongated quadratic contours, f=x^2+8y^2\nfor (const level of [1,2,4,7,10]) { const rx=Math.sqrt(level), ry=Math.sqrt(level/8); let pts=[]; for(let i=0;i<=180;i++){let t=2*Math.PI*i/180; pts.push(f.at(rx*Math.cos(t),ry*Math.sin(t)));} let d=pts.map((p,i)=>(i?'L':'M')+p[0]+','+p[1]).join(' ')+' Z'; draw('path',{d,fill:'none',stroke:'#c8cdd3','stroke-width':2}); }\nfunction arrow(a,b,color,w=4){f.arrow(a,b,color,w)}\nconst x0=[1.8,1.25], x1=[0.7,0.35], x2=[0.15,-0.12];\nconst p0=f.at(...x0),p1=f.at(...x1),p2=f.at(...x2);\ndraw('polyline',{points:[p0,p1,p2].map(p=>p.join(',')).join(' '),fill:'none',stroke:'#355f97','stroke-width':4});\nfor(const [p,l] of [[p0,'x₀'],[p1,'x₁'],[p2,'x₂']]){draw('circle',{cx:p[0],cy:p[1],r:7,fill:'#355f97'});draw('text',{x:p[0]+12,y:p[1]-10,'font-size':20,fill:'#222'},l)}\nconst g=[3.6,20]; const q=f.at(...x2), e=f.at(x2[0]+g[0]*.075,x2[1]+g[1]*.075); arrow(x2,[x2[0]+g[0]*.075,x2[1]+g[1]*.075],'#a12e36',4); draw('text',{x:q[0]+48,y:q[1]-45,'font-size':17,fill:'#a12e36'},'∇f: steep uphill');\n// show one retained displacement and gradient difference as curvature evidence\nconst s=[x2[0]-x1[0],x2[1]-x1[1]], y=[2*(x2[0]-x1[0]),16*(x2[1]-x1[1])];\nconst bx=710; draw('text',{x:bx,y:108,'font-size':22,'font-weight':'bold',fill:'#222'},'Memory: recent pairs');\ndraw('text',{x:bx,y:153,'font-size':18,fill:'#355f97'},'s = xᵢ − xᵢ₋₁  (parameter change)');\ndraw('text',{x:bx,y:184,'font-size':18,fill:'#355f97'},`s = (${s[0].toFixed(2)}, ${s[1].toFixed(2)})`);\ndraw('text',{x:bx,y:232,'font-size':18,fill:'#146c5a'},'y = ∇fᵢ − ∇fᵢ₋₁');\ndraw('text',{x:bx,y:263,'font-size':18,fill:'#146c5a'},`y = (${y[0].toFixed(2)}, ${y[1].toFixed(2)})`);\ndraw('text',{x:bx,y:317,'font-size':18,fill:'#222'},'Two-loop recursion uses these');draw('text',{x:bx,y:345,'font-size':18,fill:'#222'},'pairs to scale and correct −∇f.');\ndraw('line',{x1:bx,y1:383,x2:950,y2:383,stroke:'#aaa','stroke-width':1});\ndraw('text',{x:bx,y:426,'font-size':17,fill:'#222'},'No dense Hessian stored:');draw('text',{x:bx,y:455,'font-size':17,fill:'#222'},'memory grows with pair count,');draw('text',{x:bx,y:484,'font-size':17,fill:'#222'},'not parameter count squared.');"
+    },
+    {
+      "op": "panel",
+      "id": "lbfgs",
+      "kind": "curvature",
+      "headline": "L-BFGS Uses Recent Curvature Pairs Without Building a Hessian",
+      "title": "Two stored steps reshape the gradient direction"
+    },
+    {
+      "op": "panel",
+      "id": "landscape",
+      "kind": "vector",
+      "title": "On an elongated loss valley",
+      "height": 650,
+      "program": "const f=fig.frame([100,70,570,500],[-3,3],[-3,3]);\n// elongated quadratic contours, f=x^2+8y^2\nfor (const level of [1,2,4,7,10]) { const rx=Math.sqrt(level), ry=Math.sqrt(level/8); let pts=[]; for(let i=0;i<=180;i++){let t=2*Math.PI*i/180; pts.push(f.at(rx*Math.cos(t),ry*Math.sin(t)));} let d=pts.map((p,i)=>(i?'L':'M')+p[0]+','+p[1]).join(' ')+' Z'; draw('path',{d,fill:'none',stroke:'#c8cdd3','stroke-width':2}); }\nfunction arrow(a,b,color,w=4){f.arrow(a,b,color,w)}\nconst x0=[1.8,1.25], x1=[0.7,0.35], x2=[0.15,-0.12];\nconst p0=f.at(...x0),p1=f.at(...x1),p2=f.at(...x2);\ndraw('polyline',{points:[p0,p1,p2].map(p=>p.join(',')).join(' '),fill:'none',stroke:'#355f97','stroke-width':4});\nfor(const [p,l] of [[p0,'x₀'],[p1,'x₁'],[p2,'x₂']]){draw('circle',{cx:p[0],cy:p[1],r:7,fill:'#355f97'});draw('text',{x:p[0]+12,y:p[1]-10,'font-size':20,fill:'#222'},l)}\nconst g=[3.6,20]; const q=f.at(...x2), e=f.at(x2[0]+g[0]*.075,x2[1]+g[1]*.075); arrow(x2,[x2[0]+g[0]*.075,x2[1]+g[1]*.075],'#a12e36',4); draw('text',{x:q[0]+48,y:q[1]-45,'font-size':17,fill:'#a12e36'},'∇f: steep uphill');\n// show one retained displacement and gradient difference as curvature evidence\nconst s=[x2[0]-x1[0],x2[1]-x1[1]], y=[2*(x2[0]-x1[0]),16*(x2[1]-x1[1])];\nconst bx=710; draw('text',{x:bx,y:108,'font-size':22,'font-weight':'bold',fill:'#222'},'Memory: recent pairs');\ndraw('text',{x:bx,y:153,'font-size':18,fill:'#355f97'},'s = xᵢ − xᵢ₋₁  (parameter change)');\ndraw('text',{x:bx,y:184,'font-size':18,fill:'#355f97'},`s = (${s[0].toFixed(2)}, ${s[1].toFixed(2)})`);\ndraw('text',{x:bx,y:232,'font-size':18,fill:'#146c5a'},'y = ∇fᵢ − ∇fᵢ₋₁');\ndraw('text',{x:bx,y:263,'font-size':18,fill:'#146c5a'},`y = (${y[0].toFixed(2)}, ${y[1].toFixed(2)})`);\ndraw('text',{x:bx,y:317,'font-size':18,fill:'#222'},'Two-loop recursion uses these');draw('text',{x:bx,y:345,'font-size':18,fill:'#222'},'pairs to scale and correct −∇f.');\ndraw('line',{x1:bx,y1:383,x2:950,y2:383,stroke:'#aaa','stroke-width':1});\ndraw('text',{x:bx,y:426,'font-size':17,fill:'#222'},'No dense Hessian stored:');draw('text',{x:bx,y:455,'font-size':17,fill:'#222'},'memory grows with pair count,');draw('text',{x:bx,y:484,'font-size':17,fill:'#222'},'not parameter count squared.');"
+    },
+    {
+      "op": "panel",
+      "id": "lbfgs",
+      "kind": "curvature",
+      "headline": "L-BFGS Uses Recent Curvature Pairs Without Building a Hessian",
+      "title": "Two stored steps reshape the gradient direction"
+    },
+    {
+      "op": "panel",
+      "id": "landscape",
+      "kind": "vector",
+      "title": "On an elongated loss valley",
+      "height": 650,
+      "program": "const f=fig.frame([100,70,570,500],[-3,3],[-3,3]);\nfor (const level of [1,2,4,7,10]) { const rx=Math.sqrt(level), ry=Math.sqrt(level/8); let pts=[]; for(let i=0;i<=180;i++){let t=2*Math.PI*i/180; pts.push(f.at(rx*Math.cos(t),ry*Math.sin(t)));} let d=pts.map((p,i)=>(i?'L':'M')+p[0]+','+p[1]).join(' ')+' Z'; draw('path',{d,fill:'none',stroke:'#c8cdd3','stroke-width':2}); }\nconst x0=[1.8,1.25], x1=[0.7,0.35], x2=[0.15,-0.12]; const p0=f.at(...x0),p1=f.at(...x1),p2=f.at(...x2);\ndraw('polyline',{points:[p0,p1,p2].map(p=>p.join(',')).join(' '),fill:'none',stroke:'#355f97','stroke-width':4});\nfor(const [p,l] of [[p0,'x₀'],[p1,'x₁'],[p2,'x₂']]){draw('circle',{cx:p[0],cy:p[1],r:7,fill:'#355f97'});draw('text',{x:p[0]+12,y:p[1]-10,'font-size':20,fill:'#222'},l)}\nconst g=[0.3,-1.92], end=[x2[0]-0.12*g[0],x2[1]-0.12*g[1]]; f.arrow(x2,end,'#a12e36',4); const q=f.at(...x2); draw('text',{x:q[0]+46,y:q[1]-42,'font-size':17,fill:'#a12e36'},'−∇f: steepest descent');\nconst s=[x2[0]-x1[0],x2[1]-x1[1]], y=[2*s[0],16*s[1]], inv=[g[0]/2,g[1]/16], pre=[x2[0]-0.12*inv[0],x2[1]-0.12*inv[1]];\nf.arrow(x2,pre,'#146c5a',4); const pp=f.at(...pre); draw('text',{x:pp[0]-10,y:pp[1]+31,'font-size':17,fill:'#146c5a'},'−H⁻¹∇f: valley-aware');\nconst bx=710; draw('text',{x:bx,y:108,'font-size':22,'font-weight':'bold',fill:'#222'},'One retained pair');\ndraw('text',{x:bx,y:153,'font-size':18,fill:'#355f97'},`s = x₂ − x₁ = (${s[0].toFixed(2)}, ${s[1].toFixed(2)})`);\ndraw('text',{x:bx,y:184,'font-size':18,fill:'#146c5a'},`y = ∇f₂ − ∇f₁ = (${y[0].toFixed(2)}, ${y[1].toFixed(2)})`);\ndraw('text',{x:bx,y:235,'font-size':17,fill:'#222'},'On this quadratic, H = diag(2,16).');draw('text',{x:bx,y:264,'font-size':17,fill:'#222'},'Exact inverse: H⁻¹g = (gₓ/2, gᵧ/16).');\ndraw('text',{x:bx,y:321,'font-size':18,'font-weight':'bold',fill:'#222'},'Two-loop recursion');draw('text',{x:bx,y:354,'font-size':17,fill:'#222'},'uses recent (s,y) pairs to');draw('text',{x:bx,y:381,'font-size':17,fill:'#222'},'approximate that inverse action.');\ndraw('line',{x1:bx,y1:417,x2:950,y2:417,stroke:'#aaa','stroke-width':1});draw('text',{x:bx,y:457,'font-size':17,fill:'#222'},'Stores a few vectors, not a');draw('text',{x:bx,y:486,'font-size':17,fill:'#222'},'dense parameter-by-parameter H.');"
+    },
+    {
+      "op": "delete",
+      "id": "lbfgs"
+    },
+    {
+      "op": "panel",
+      "id": "landscape",
+      "kind": "vector",
+      "title": "L-BFGS Bends the Gradient Along a Loss Valley",
+      "headline": "L-BFGS Uses Recent Curvature Pairs Without Building a Hessian",
+      "height": 650,
+      "program": "const f=fig.frame([100,70,570,500],[-3,3],[-3,3]);\nfor (const level of [1,2,4,7,10]) { const rx=Math.sqrt(level), ry=Math.sqrt(level/8); let pts=[]; for(let i=0;i<=180;i++){let t=2*Math.PI*i/180; pts.push(f.at(rx*Math.cos(t),ry*Math.sin(t)));} let d=pts.map((p,i)=>(i?'L':'M')+p[0]+','+p[1]).join(' ')+' Z'; draw('path',{d,fill:'none',stroke:'#c8cdd3','stroke-width':2}); }\nconst x0=[1.8,1.25], x1=[0.7,0.35], x2=[0.15,-0.12]; const p0=f.at(...x0),p1=f.at(...x1),p2=f.at(...x2);\ndraw('polyline',{points:[p0,p1,p2].map(p=>p.join(',')).join(' '),fill:'none',stroke:'#355f97','stroke-width':4});\nfor(const [p,l] of [[p0,'x₀'],[p1,'x₁'],[p2,'x₂']]){draw('circle',{cx:p[0],cy:p[1],r:7,fill:'#355f97'});draw('text',{x:p[0]+12,y:p[1]-10,'font-size':20,fill:'#222'},l)}\nconst g=[0.3,-1.92], end=[x2[0]-0.12*g[0],x2[1]-0.12*g[1]]; f.arrow(x2,end,'#a12e36',4); const q=f.at(...x2); draw('text',{x:q[0]+46,y:q[1]-42,'font-size':17,fill:'#a12e36'},'−∇f: steepest descent');\nconst inv=[g[0]/2,g[1]/16], pre=[x2[0]-0.12*inv[0],x2[1]-0.12*inv[1]]; f.arrow(x2,pre,'#146c5a',4); const pp=f.at(...pre); draw('text',{x:pp[0]-10,y:pp[1]+31,'font-size':17,fill:'#146c5a'},'−H⁻¹∇f: valley-aware');\nconst s=[x2[0]-x1[0],x2[1]-x1[1]], y=[2*s[0],16*s[1]], bx=710; draw('text',{x:bx,y:108,'font-size':22,'font-weight':'bold',fill:'#222'},'One retained pair');\ndraw('text',{x:bx,y:153,'font-size':18,fill:'#355f97'},`s = x₂ − x₁ = (${s[0].toFixed(2)}, ${s[1].toFixed(2)})`);draw('text',{x:bx,y:184,'font-size':18,fill:'#146c5a'},`y = ∇f₂ − ∇f₁ = (${y[0].toFixed(2)}, ${y[1].toFixed(2)})`);\ndraw('text',{x:bx,y:235,'font-size':17,fill:'#222'},'Illustrative loss: f = x² + 8y²');draw('text',{x:bx,y:264,'font-size':17,fill:'#222'},'H = diag(2,16); H⁻¹g = (gₓ/2, gᵧ/16).');draw('text',{x:bx,y:321,'font-size':18,'font-weight':'bold',fill:'#222'},'Two-loop recursion');draw('text',{x:bx,y:354,'font-size':17,fill:'#222'},'uses recent (s,y) pairs to');draw('text',{x:bx,y:381,'font-size':17,fill:'#222'},'approximate this inverse action.');draw('line',{x1:bx,y1:417,x2:950,y2:417,stroke:'#aaa','stroke-width':1});draw('text',{x:bx,y:457,'font-size':17,fill:'#222'},'Stores a few vectors, not a');draw('text',{x:bx,y:486,'font-size':17,fill:'#222'},'dense parameter-by-parameter H.');"
+    },
+    {
+      "op": "delete",
+      "id": "lbfgs"
+    },
+    {
+      "op": "delete",
+      "id": "landscape"
+    },
+    {
+      "op": "panel",
+      "id": "lbfgs",
+      "kind": "curvature",
+      "headline": "L-BFGS Uses Recent Curvature Pairs Without Building a Hessian",
+      "title": "Two stored steps reshape the gradient direction",
+      "matrix": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "path": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0.5
+        ],
+        [
+          0.2,
+          0.1
+        ]
+      ]
+    },
+    {
+      "op": "panel",
+      "id": "lbfgs",
+      "kind": "curvature",
+      "headline": "L-BFGS Uses Recent Curvature Pairs Without Building a Hessian",
+      "title": "Two stored steps reshape the gradient direction",
+      "matrix": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "path": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0.5
+        ],
+        [
+          0.2,
+          0.1
+        ]
+      ]
+    },
+    {
+      "op": "panel",
+      "id": "lbfgs",
+      "kind": "curvature",
+      "headline": "L-BFGS Uses Recent Curvature Pairs Without Building a Hessian",
+      "title": "Two stored steps reshape the gradient direction",
+      "matrix": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "path": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0.5
+        ],
+        [
+          0.2,
+          0.1
+        ]
+      ]
+    },
+    {
+      "op": "panel",
+      "id": "lbfgs",
+      "kind": "curvature",
+      "headline": "L-BFGS Uses Recent Curvature Pairs Without Building a Hessian",
+      "title": "Two stored steps reshape the gradient direction",
+      "matrix": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "path": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0.5
+        ],
+        [
+          0.2,
+          0.1
+        ]
+      ]
+    },
+    {
+      "op": "panel",
+      "id": "lbfgs",
+      "kind": "curvature",
+      "headline": "L-BFGS Uses Recent Curvature Pairs Without Building a Hessian",
+      "title": "Two stored steps reshape the gradient direction",
+      "matrix": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "path": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0.5
+        ],
+        [
+          0.2,
+          0.1
+        ]
+      ]
+    },
+    {
+      "op": "panel",
+      "id": "lbfgs",
+      "kind": "curvature",
+      "headline": "L-BFGS Uses Recent Curvature Pairs Without Building a Hessian",
+      "title": "Two stored steps reshape the gradient direction",
+      "matrix": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "path": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0.5
+        ],
+        [
+          0.2,
+          0.1
+        ]
+      ]
+    },
+    {
+      "op": "panel",
+      "id": "lbfgs",
+      "kind": "curvature",
+      "headline": "L-BFGS Uses Recent Curvature Pairs Without Building a Hessian",
+      "title": "Two stored steps reshape the gradient direction",
+      "matrix": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "path": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0.5
+        ],
+        [
+          0.2,
+          0.1
+        ]
+      ]
+    },
+    {
+      "op": "panel",
+      "id": "lbfgs",
+      "kind": "curvature",
+      "headline": "L-BFGS Uses Recent Curvature Pairs Without Building a Hessian",
+      "title": "Two stored steps reshape the gradient direction",
+      "matrix": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "path": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          0.5
+        ],
+        [
+          0.2,
+          0.1
+        ]
+      ]
+    }
+  ],
+  "prompt": "L-BFGS keeps a few recent changes in parameters and gradients. Those pairs encode directional curvature. Its two-loop recursion applies an approximate inverse Hessian to the gradient without forming a dense matrix.",
+  "instructionsSha256": "1253c61ed24b2ee6163c8f5c390a388d319b72d05ac7aae0310c06e783b23622",
+  "reasoningEffort": "low",
+  "firstTextMs": 1116,
+  "firstRenderedPanelMs": 2040,
+  "panels": [
+    {
+      "id": "lbfgs",
+      "kind": "curvature",
+      "readyMs": 2040,
+      "renderMs": 86.47
+    },
+    {
+      "id": "landscape",
+      "kind": "vector",
+      "readyMs": 19995,
+      "renderMs": 146.83
+    },
+    {
+      "id": "lbfgs",
+      "kind": "curvature",
+      "readyMs": 20656,
+      "renderMs": 0.13
+    },
+    {
+      "id": "landscape",
+      "kind": "vector",
+      "readyMs": 38530,
+      "renderMs": 0.05
+    },
+    {
+      "id": "lbfgs",
+      "kind": "curvature",
+      "readyMs": 39252,
+      "renderMs": 0.02
+    },
+    {
+      "id": "landscape",
+      "kind": "vector",
+      "readyMs": 57995,
+      "renderMs": 114.6
+    },
+    {
+      "id": "landscape",
+      "kind": "vector",
+      "readyMs": 77255,
+      "renderMs": 116.4
+    },
+    {
+      "id": "lbfgs",
+      "kind": "curvature",
+      "readyMs": 78893,
+      "renderMs": 61.13
+    },
+    {
+      "id": "lbfgs",
+      "kind": "curvature",
+      "readyMs": 80252,
+      "renderMs": 0.06
+    },
+    {
+      "id": "lbfgs",
+      "kind": "curvature",
+      "readyMs": 81657,
+      "renderMs": 0.06
+    },
+    {
+      "id": "lbfgs",
+      "kind": "curvature",
+      "readyMs": 83079,
+      "renderMs": 0.06
+    },
+    {
+      "id": "lbfgs",
+      "kind": "curvature",
+      "readyMs": 84500,
+      "renderMs": 0.05
+    },
+    {
+      "id": "lbfgs",
+      "kind": "curvature",
+      "readyMs": 86021,
+      "renderMs": 0.06
+    },
+    {
+      "id": "lbfgs",
+      "kind": "curvature",
+      "readyMs": 87346,
+      "renderMs": 0.05
+    },
+    {
+      "id": "lbfgs",
+      "kind": "curvature",
+      "readyMs": 88748,
+      "renderMs": 0.05
+    }
+  ],
+  "error": "Inference exceeded 90 seconds.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"lbfgs\",\"kind\":\"curvature\",\"headline\":\"L-BFGS Uses Recent Curvature Pairs Without Building a Hessian\",\"title\":\"Two stored steps reshape the gradient direction\"} \n{\"op\":\"panel\",\"id\":\"landscape\",\"kind\":\"vector\",\"title\":\"On an elongated loss valley\",\"height\":650,\"program\":\"const f=fig.frame([100,70,570,500],[-3,3],[-3,3]);\\n// elongated quadratic contours, f=x^2+8y^2\\nfor (const level of [1,2,4,7,10]) { const rx=Math.sqrt(level), ry=Math.sqrt(level/8); let pts=[]; for(let i=0;i<=180;i++){let t=2*Math.PI*i/180; pts.push(f.at(rx*Math.cos(t),ry*Math.sin(t)));} let d=pts.map((p,i)=>(i?'L':'M')+p[0]+','+p[1]).join(' ')+' Z'; draw('path',{d,fill:'none',stroke:'#c8cdd3','stroke-width':2}); }\\nfunction arrow(a,b,color,w=4){f.arrow(a,b,color,w)}\\nconst x0=[1.8,1.25], x1=[0.7,0.35], x2=[0.15,-0.12];\\nconst p0=f.at(...x0),p1=f.at(...x1),p2=f.at(...x2);\\ndraw('polyline',{points:[p0,p1,p2].map(p=>p.join(',')).join(' '),fill:'none',stroke:'#355f97','stroke-width':4});\\nfor(const [p,l] of [[p0,'x₀'],[p1,'x₁'],[p2,'x₂']]){draw('circle',{cx:p[0],cy:p[1],r:7,fill:'#355f97'});draw('text',{x:p[0]+12,y:p[1]-10,'font-size':20,fill:'#222'},l)}\\nconst g=[3.6,20]; const q=f.at(...x2), e=f.at(x2[0]+g[0]*.075,x2[1]+g[1]*.075); arrow(x2,[x2[0]+g[0]*.075,x2[1]+g[1]*.075],'#a12e36',4); draw('text',{x:q[0]+48,y:q[1]-45,'font-size':17,fill:'#a12e36'},'∇f: steep uphill');\\n// show one retained displacement and gradient difference as curvature evidence\\nconst s=[x2[0]-x1[0],x2[1]-x1[1]], y=[2*(x2[0]-x1[0]),16*(x2[1]-x1[1])];\\nconst bx=710; draw('text',{x:bx,y:108,'font-size':22,'font-weight':'bold',fill:'#222'},'Memory: recent pairs');\\ndraw('text',{x:bx,y:153,'font-size':18,fill:'#355f97'},'s = xᵢ − xᵢ₋₁  (parameter change)');\\ndraw('text',{x:bx,y:184,'font-size':18,fill:'#355f97'},`s = (${s[0].toFixed(2)}, ${s[1].toFixed(2)})`);\\ndraw('text',{x:bx,y:232,'font-size':18,fill:'#146c5a'},'y = ∇fᵢ − ∇fᵢ₋₁');\\ndraw('text',{x:bx,y:263,'font-size':18,fill:'#146c5a'},`y = (${y[0].toFixed(2)}, ${y[1].toFixed(2)})`);\\ndraw('text',{x:bx,y:317,'font-size':18,fill:'#222'},'Two-loop recursion uses these');draw('text',{x:bx,y:345,'font-size':18,fill:'#222'},'pairs to scale and correct −∇f.');\\ndraw('line',{x1:bx,y1:383,x2:950,y2:383,stroke:'#aaa','stroke-width':1});\\ndraw('text',{x:bx,y:426,'font-size':17,fill:'#222'},'No dense Hessian stored:');draw('text',{x:bx,y:455,'font-size':17,fill:'#222'},'memory grows with pair count,');draw('text',{x:bx,y:484,'font-size':17,fill:'#222'},'not parameter count squared.');\"} \n{\"op\":\"panel\",\"id\":\"lbfgs\",\"kind\":\"curvature\",\"headline\":\"L-BFGS Uses Recent Curvature Pairs Without Building a Hessian\",\"title\":\"Two stored steps reshape the gradient direction\"}\n{\"op\":\"panel\",\"id\":\"landscape\",\"kind\":\"vector\",\"title\":\"On an elongated loss valley\",\"height\":650,\"program\":\"const f=fig.frame([100,70,570,500],[-3,3],[-3,3]);\\n// elongated quadratic contours, f=x^2+8y^2\\nfor (const level of [1,2,4,7,10]) { const rx=Math.sqrt(level), ry=Math.sqrt(level/8); let pts=[]; for(let i=0;i<=180;i++){let t=2*Math.PI*i/180; pts.push(f.at(rx*Math.cos(t),ry*Math.sin(t)));} let d=pts.map((p,i)=>(i?'L':'M')+p[0]+','+p[1]).join(' ')+' Z'; draw('path',{d,fill:'none',stroke:'#c8cdd3','stroke-width':2}); }\\nfunction arrow(a,b,color,w=4){f.arrow(a,b,color,w)}\\nconst x0=[1.8,1.25], x1=[0.7,0.35], x2=[0.15,-0.12];\\nconst p0=f.at(...x0),p1=f.at(...x1),p2=f.at(...x2);\\ndraw('polyline',{points:[p0,p1,p2].map(p=>p.join(',')).join(' '),fill:'none',stroke:'#355f97','stroke-width':4});\\nfor(const [p,l] of [[p0,'x₀'],[p1,'x₁'],[p2,'x₂']]){draw('circle',{cx:p[0],cy:p[1],r:7,fill:'#355f97'});draw('text',{x:p[0]+12,y:p[1]-10,'font-size':20,fill:'#222'},l)}\\nconst g=[3.6,20]; const q=f.at(...x2), e=f.at(x2[0]+g[0]*.075,x2[1]+g[1]*.075); arrow(x2,[x2[0]+g[0]*.075,x2[1]+g[1]*.075],'#a12e36',4); draw('text',{x:q[0]+48,y:q[1]-45,'font-size':17,fill:'#a12e36'},'∇f: steep uphill');\\n// show one retained displacement and gradient difference as curvature evidence\\nconst s=[x2[0]-x1[0],x2[1]-x1[1]], y=[2*(x2[0]-x1[0]),16*(x2[1]-x1[1])];\\nconst bx=710; draw('text',{x:bx,y:108,'font-size':22,'font-weight':'bold',fill:'#222'},'Memory: recent pairs');\\ndraw('text',{x:bx,y:153,'font-size':18,fill:'#355f97'},'s = xᵢ − xᵢ₋₁  (parameter change)');\\ndraw('text',{x:bx,y:184,'font-size':18,fill:'#355f97'},`s = (${s[0].toFixed(2)}, ${s[1].toFixed(2)})`);\\ndraw('text',{x:bx,y:232,'font-size':18,fill:'#146c5a'},'y = ∇fᵢ − ∇fᵢ₋₁');\\ndraw('text',{x:bx,y:263,'font-size':18,fill:'#146c5a'},`y = (${y[0].toFixed(2)}, ${y[1].toFixed(2)})`);\\ndraw('text',{x:bx,y:317,'font-size':18,fill:'#222'},'Two-loop recursion uses these');draw('text',{x:bx,y:345,'font-size':18,fill:'#222'},'pairs to scale and correct −∇f.');\\ndraw('line',{x1:bx,y1:383,x2:950,y2:383,stroke:'#aaa','stroke-width':1});\\ndraw('text',{x:bx,y:426,'font-size':17,fill:'#222'},'No dense Hessian stored:');draw('text',{x:bx,y:455,'font-size':17,fill:'#222'},'memory grows with pair count,');draw('text',{x:bx,y:484,'font-size':17,fill:'#222'},'not parameter count squared.');\"} \n{\"op\":\"panel\",\"id\":\"lbfgs\",\"kind\":\"curvature\",\"headline\":\"L-BFGS Uses Recent Curvature Pairs Without Building a Hessian\",\"title\":\"Two stored steps reshape the gradient direction\"} \n{\"op\":\"panel\",\"id\":\"landscape\",\"kind\":\"vector\",\"title\":\"On an elongated loss valley\",\"height\":650,\"program\":\"const f=fig.frame([100,70,570,500],[-3,3],[-3,3]);\\nfor (const level of [1,2,4,7,10]) { const rx=Math.sqrt(level), ry=Math.sqrt(level/8); let pts=[]; for(let i=0;i<=180;i++){let t=2*Math.PI*i/180; pts.push(f.at(rx*Math.cos(t),ry*Math.sin(t)));} let d=pts.map((p,i)=>(i?'L':'M')+p[0]+','+p[1]).join(' ')+' Z'; draw('path',{d,fill:'none',stroke:'#c8cdd3','stroke-width':2}); }\\nconst x0=[1.8,1.25], x1=[0.7,0.35], x2=[0.15,-0.12]; const p0=f.at(...x0),p1=f.at(...x1),p2=f.at(...x2);\\ndraw('polyline',{points:[p0,p1,p2].map(p=>p.join(',')).join(' '),fill:'none',stroke:'#355f97','stroke-width':4});\\nfor(const [p,l] of [[p0,'x₀'],[p1,'x₁'],[p2,'x₂']]){draw('circle',{cx:p[0],cy:p[1],r:7,fill:'#355f97'});draw('text',{x:p[0]+12,y:p[1]-10,'font-size':20,fill:'#222'},l)}\\nconst g=[0.3,-1.92], end=[x2[0]-0.12*g[0],x2[1]-0.12*g[1]]; f.arrow(x2,end,'#a12e36',4); const q=f.at(...x2); draw('text',{x:q[0]+46,y:q[1]-42,'font-size':17,fill:'#a12e36'},'−∇f: steepest descent');\\nconst s=[x2[0]-x1[0],x2[1]-x1[1]], y=[2*s[0],16*s[1]], inv=[g[0]/2,g[1]/16], pre=[x2[0]-0.12*inv[0],x2[1]-0.12*inv[1]];\\nf.arrow(x2,pre,'#146c5a',4); const pp=f.at(...pre); draw('text',{x:pp[0]-10,y:pp[1]+31,'font-size':17,fill:'#146c5a'},'−H⁻¹∇f: valley-aware');\\nconst bx=710; draw('text',{x:bx,y:108,'font-size':22,'font-weight':'bold',fill:'#222'},'One retained pair');\\ndraw('text',{x:bx,y:153,'font-size':18,fill:'#355f97'},`s = x₂ − x₁ = (${s[0].toFixed(2)}, ${s[1].toFixed(2)})`);\\ndraw('text',{x:bx,y:184,'font-size':18,fill:'#146c5a'},`y = ∇f₂ − ∇f₁ = (${y[0].toFixed(2)}, ${y[1].toFixed(2)})`);\\ndraw('text',{x:bx,y:235,'font-size':17,fill:'#222'},'On this quadratic, H = diag(2,16).');draw('text',{x:bx,y:264,'font-size':17,fill:'#222'},'Exact inverse: H⁻¹g = (gₓ/2, gᵧ/16).');\\ndraw('text',{x:bx,y:321,'font-size':18,'font-weight':'bold',fill:'#222'},'Two-loop recursion');draw('text',{x:bx,y:354,'font-size':17,fill:'#222'},'uses recent (s,y) pairs to');draw('text',{x:bx,y:381,'font-size':17,fill:'#222'},'approximate that inverse action.');\\ndraw('line',{x1:bx,y1:417,x2:950,y2:417,stroke:'#aaa','stroke-width':1});draw('text',{x:bx,y:457,'font-size':17,fill:'#222'},'Stores a few vectors, not a');draw('text',{x:bx,y:486,'font-size':17,fill:'#222'},'dense parameter-by-parameter H.');\"}\n{\"op\":\"delete\",\"id\":\"lbfgs\"}{\"op\":\"panel\",\"id\":\"landscape\",\"kind\":\"vector\",\"title\":\"L-BFGS Bends the Gradient Along a Loss Valley\",\"headline\":\"L-BFGS Uses Recent Curvature Pairs Without Building a Hessian\",\"height\":650,\"program\":\"const f=fig.frame([100,70,570,500],[-3,3],[-3,3]);\\nfor (const level of [1,2,4,7,10]) { const rx=Math.sqrt(level), ry=Math.sqrt(level/8); let pts=[]; for(let i=0;i<=180;i++){let t=2*Math.PI*i/180; pts.push(f.at(rx*Math.cos(t),ry*Math.sin(t)));} let d=pts.map((p,i)=>(i?'L':'M')+p[0]+','+p[1]).join(' ')+' Z'; draw('path',{d,fill:'none',stroke:'#c8cdd3','stroke-width':2}); }\\nconst x0=[1.8,1.25], x1=[0.7,0.35], x2=[0.15,-0.12]; const p0=f.at(...x0),p1=f.at(...x1),p2=f.at(...x2);\\ndraw('polyline',{points:[p0,p1,p2].map(p=>p.join(',')).join(' '),fill:'none',stroke:'#355f97','stroke-width':4});\\nfor(const [p,l] of [[p0,'x₀'],[p1,'x₁'],[p2,'x₂']]){draw('circle',{cx:p[0],cy:p[1],r:7,fill:'#355f97'});draw('text',{x:p[0]+12,y:p[1]-10,'font-size':20,fill:'#222'},l)}\\nconst g=[0.3,-1.92], end=[x2[0]-0.12*g[0],x2[1]-0.12*g[1]]; f.arrow(x2,end,'#a12e36',4); const q=f.at(...x2); draw('text',{x:q[0]+46,y:q[1]-42,'font-size':17,fill:'#a12e36'},'−∇f: steepest descent');\\nconst inv=[g[0]/2,g[1]/16], pre=[x2[0]-0.12*inv[0],x2[1]-0.12*inv[1]]; f.arrow(x2,pre,'#146c5a',4); const pp=f.at(...pre); draw('text',{x:pp[0]-10,y:pp[1]+31,'font-size':17,fill:'#146c5a'},'−H⁻¹∇f: valley-aware');\\nconst s=[x2[0]-x1[0],x2[1]-x1[1]], y=[2*s[0],16*s[1]], bx=710; draw('text',{x:bx,y:108,'font-size':22,'font-weight':'bold',fill:'#222'},'One retained pair');\\ndraw('text',{x:bx,y:153,'font-size':18,fill:'#355f97'},`s = x₂ − x₁ = (${s[0].toFixed(2)}, ${s[1].toFixed(2)})`);draw('text',{x:bx,y:184,'font-size':18,fill:'#146c5a'},`y = ∇f₂ − ∇f₁ = (${y[0].toFixed(2)}, ${y[1].toFixed(2)})`);\\ndraw('text',{x:bx,y:235,'font-size':17,fill:'#222'},'Illustrative loss: f = x² + 8y²');draw('text',{x:bx,y:264,'font-size':17,fill:'#222'},'H = diag(2,16); H⁻¹g = (gₓ/2, gᵧ/16).');draw('text',{x:bx,y:321,'font-size':18,'font-weight':'bold',fill:'#222'},'Two-loop recursion');draw('text',{x:bx,y:354,'font-size':17,fill:'#222'},'uses recent (s,y) pairs to');draw('text',{x:bx,y:381,'font-size':17,fill:'#222'},'approximate this inverse action.');draw('line',{x1:bx,y1:417,x2:950,y2:417,stroke:'#aaa','stroke-width':1});draw('text',{x:bx,y:457,'font-size':17,fill:'#222'},'Stores a few vectors, not a');draw('text',{x:bx,y:486,'font-size':17,fill:'#222'},'dense parameter-by-parameter H.');\"}\n{\"op\":\"delete\",\"id\":\"lbfgs\"}{\"op\":\"delete\",\"id\":\"landscape\"}{\"op\":\"panel\",\"id\":\"lbfgs\",\"kind\":\"curvature\",\"headline\":\"L-BFGS Uses Recent Curvature Pairs Without Building a Hessian\",\"title\":\"Two stored steps reshape the gradient direction\",\"matrix\":[[1,0],[0,12]],\"path\":[[2,1],[1,0.5],[0.2,0.1]]}{\"op\":\"panel\",\"id\":\"lbfgs\",\"kind\":\"curvature\",\"headline\":\"L-BFGS Uses Recent Curvature Pairs Without Building a Hessian\",\"title\":\"Two stored steps reshape the gradient direction\",\"matrix\":[[1,0],[0,12]],\"path\":[[2,1],[1,0.5],[0.2,0.1]]} \n{\"op\":\"panel\",\"id\":\"lbfgs\",\"kind\":\"curvature\",\"headline\":\"L-BFGS Uses Recent Curvature Pairs Without Building a Hessian\",\"title\":\"Two stored steps reshape the gradient direction\",\"matrix\":[[1,0],[0,12]],\"path\":[[2,1],[1,0.5],[0.2,0.1]]} \n{\"op\":\"panel\",\"id\":\"lbfgs\",\"kind\":\"curvature\",\"headline\":\"L-BFGS Uses Recent Curvature Pairs Without Building a Hessian\",\"title\":\"Two stored steps reshape the gradient direction\",\"matrix\":[[1,0],[0,12]],\"path\":[[2,1],[1,0.5],[0.2,0.1]]} \n{\"op\":\"panel\",\"id\":\"lbfgs\",\"kind\":\"curvature\",\"headline\":\"L-BFGS Uses Recent Curvature Pairs Without Building a Hessian\",\"title\":\"Two stored steps reshape the gradient direction\",\"matrix\":[[1,0],[0,12]],\"path\":[[2,1],[1,0.5],[0.2,0.1]]} \n{\"op\":\"panel\",\"id\":\"lbfgs\",\"kind\":\"curvature\",\"headline\":\"L-BFGS Uses Recent Curvature Pairs Without Building a Hessian\",\"title\":\"Two stored steps reshape the gradient direction\",\"matrix\":[[1,0],[0,12]],\"path\":[[2,1],[1,0.5],[0.2,0.1]]} \n{\"op\":\"panel\",\"id\":\"lbfgs\",\"kind\":\"curvature\",\"headline\":\"L-BFGS Uses Recent Curvature Pairs Without Building a Hessian\",\"title\":\"Two stored steps reshape the gradient direction\",\"matrix\":[[1,0],[0,12]],\"path\":[[2,1],[1,0.5],[0.2,0.1]]} \n{\"op\":\"panel\",\"id\":\"lbfgs\",\"kind\":\"curvature\",\"headline\":\"L-BFGS Uses Recent Curvature Pairs Without Building a Hessian\",\"title\":\"Two stored steps reshape the gradient direction\",\"matrix\":[[1,0],[0,12]],\"path\":[[2,1],[1,0.5],[0.2,0.1]]} \n{\"op\":\"panel\",\"id\":\"lbfgs\",\"kind\":\"curvature\",\"headline\":\"L-BFGS Uses Recent Curvature Pairs Without Building a Hessian\",\"title\":\"Two stored steps reshape the gradient direction\",\"matrix\":[[1,0],[0,12]],\"path\":[[2,1],[1",
+  "elapsedMs": 90004
+}

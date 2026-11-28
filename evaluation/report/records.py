@@ -29,6 +29,8 @@ def records():
         qualifications[sampling['candidates'][preferred]]='Reader preferred '+preferred+' for tracing a draw on the number line'
     threshold=json.loads((ENG/'threshold-calibration.json').read_text())
     qualifications[threshold['candidate']]=threshold['reader_answer']
+    revised=threshold['revised_review']
+    accepted[revised['candidate']]=revised['readerSlideReady']
     reviews={}
     for file in sorted(ENG.rglob('reviews.csv')):
         with file.open() as stream:

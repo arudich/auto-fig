@@ -1,0 +1,95 @@
+{
+  "id": "fft",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "fft-butterfly",
+      "kind": "vector",
+      "title": "One pair of bins from the even/odd split",
+      "headline": "An 8-point FFT reuses each even/odd result pair to make bins k and k+4",
+      "height": 620,
+      "key": "W₈ᵏ = e⁻²πik/8; the same E[k] and O[k] feed both outputs. Repeat for k = 0, 1, 2, 3.",
+      "program": "const c='#355f97', teal='#146c5a', orange='#c36b18', ink='#263238', muted='#68747c';\n// input samples\nfig.text(115,52,'8 input samples',22,ink);\nfor(let i=0;i<8;i++){let y=96+i*38;draw('rect',{x:44,y:y-16,width:142,height:30,rx:5,fill:i%2?'#f4f7fa':'#e8f2ef',stroke:i%2?c:teal,'stroke-width':2});fig.text(115,y+1,`x${i}  ·  index ${i}`,16,ink);}\n// split connectors converge toward partial transforms\nfig.text(355,52,'Two 4-point transforms',21,ink);\nfor(let j=0;j<4;j++){\n let y=112+j*88;\n let ye=96+(2*j)*38, yo=96+(2*j+1)*38;\n fig.arrow([188,ye],[280,y-8],teal); fig.arrow([188,yo],[280,y+8],c);\n}\ndraw('rect',{x:280,y:78,width:150,height:155,rx:12,fill:'#c4e8dd',stroke:teal,'stroke-width':2});\nfig.text(355,119,'E[k]',25,teal);fig.text(355,151,'FFT₄(x₀,x₂,x₄,x₆)',14,ink);fig.text(355,190,'even indices',15,teal);\ndraw('rect',{x:280,y:300,width:150,height:155,rx:12,fill:'#d9e8fa',stroke:c,'stroke-width':2});\nfig.text(355,341,'O[k]',25,c);fig.text(355,373,'FFT₄(x₁,x₃,x₅,x₇)',14,ink);fig.text(355,412,'odd indices',15,c);\n// butterfly chosen k=1, with shared multiply\nfig.text(560,52,'Butterfly for k = 1',21,ink);\nfig.arrow([430,145],[510,145],teal); fig.arrow([430,367],[470,367],c);\ndraw('circle',{cx:510,cy:367,r:5,fill:c});\nfig.text(520,339,'O[1]',17,c,'start');\nfig.arrow([515,367],[565,367],c);\ndraw('rect',{x:565,y:338,width:120,height:58,rx:10,fill:'#fff1df',stroke:orange,'stroke-width':2});\nfig.text(625,368,'× W₈¹',21,orange);\nfig.arrow([685,367],[730,367],orange);\ndraw('circle',{cx:730,cy:367,r:5,fill:orange});\n// plus/minus nodes\nfig.arrow([510,145],[730,145],teal);\nfig.arrow([730,145],[775,145],teal);fig.arrow([730,367],[775,367],orange);\ndraw('circle',{cx:775,cy:145,r:22,fill:'#fff',stroke:ink,'stroke-width':2});fig.text(775,146,'+',22,ink);\ndraw('circle',{cx:775,cy:367,r:22,fill:'#fff',stroke:ink,'stroke-width':2});fig.text(775,368,'−',22,ink);\nfig.arrow([797,145],[850,145],teal);fig.arrow([797,367],[850,367],orange);\ndraw('rect',{x:850,y:111,width:118,height:68,rx:10,fill:'#c4e8dd',stroke:teal,'stroke-width':2});fig.text(909,146,'X[1]',23,teal);\ndraw('rect',{x:850,y:333,width:118,height:68,rx:10,fill:'#f4e5d5',stroke:orange,'stroke-width':2});fig.text(909,368,'X[5]',23,orange);\n// equations and note\nfig.text(545,490,'X[1] = E[1] + W₈¹ O[1]',21,ink,'start');\nfig.text(545,526,'X[5] = E[1] − W₈¹ O[1]',21,ink,'start');\ndraw('line',{x1:44,y1:492,x2:470,y2:492,stroke:'#b8c2c9','stroke-width':2});\nfig.text(44,528,'Even and odd samples are transformed separately; each k pair shares both partial results.',16,muted,'start');\nfig.text(44,568,'For k = 0…3, the same butterfly makes X[k] and X[k+4]; only the twiddle factor changes.',16,muted,'start');"
+    }
+  ],
+  "prompt": "Splitting samples by even and odd index makes two half-size transforms. The same pair of partial results produces frequency bins k and k+N/2 using a twiddle factor and opposite signs.",
+  "instructionsSha256": "9268f4d6b2e193e9b0f0bc5e823e1a73d0009037974a490af2bc9410636244d7",
+  "reasoningEffort": "low",
+  "firstTextMs": 5945,
+  "firstRenderedPanelMs": 27673,
+  "panels": [
+    {
+      "id": "fft-butterfly",
+      "kind": "vector",
+      "readyMs": 27673,
+      "renderMs": 140.19
+    }
+  ],
+  "usage": {
+    "input_tokens": 4616,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1480,
+    "output_tokens_details": {
+      "reasoning_tokens": 266
+    },
+    "total_tokens": 6096,
+    "attribution": {
+      "items": {
+        "msg_0118f9d773a21aae016b0afc738a4887d28a26741f12fd75c1": {
+          "input_tokens": 56,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 56,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0118f9d773a21aae016b0afc78ee8087d29392d62491f819fb": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1214,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1214
+            }
+          ]
+        },
+        "rs_0118f9d773a21aae016b0afc78c98c87d2b184d23b508c2ad6": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 266
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 4558,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 27674,
+  "charsPerSecond": 139,
+  "elapsedMs": 27674
+}
