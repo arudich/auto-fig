@@ -1,0 +1,3 @@
+# Transfer of the accepted comparison style
+
+On two previously untried development prompts, Bayes and Newton, compare the frozen pre-calibration contract with the current one on Luna. One call per cell, fresh context, same renderer, alternating order. Send only the original bank prompt and drawing instructions. No reference PNG is sent. Check the existing technical rubric separately from our editorial judgment. For Bayes, locate the flagged components within the population and check that 10 of 100 flags are faulty. For Newton, follow each tangent intercept on the horizontal axis and verify the two step sizes independently. The explanatory connection may be shown directly or with a detail view. Preserve failures and do not infer a general win from two prompts.

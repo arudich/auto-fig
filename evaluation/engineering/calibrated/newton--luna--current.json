@@ -1,0 +1,103 @@
+{
+  "id": "newton",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "newton",
+      "kind": "vector",
+      "title": "Newton Steps: Stable vs. Huge Jump",
+      "headline": "Why Newton’s Step Explodes Near a Flat Tangent",
+      "key": "Tangent intersection gives the next guess: xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ). Same height, smaller slope → much larger jump.",
+      "height": 620,
+      "program": "const W=1000; const panels=[{left:65,right:475,top:90,bottom:520,title:'Working well: steep tangent',x0:2.2,fn:x=>x*x-2,df:x=>2*x,xr:[0,2.8],yr:[-2,6],tone:'#146c5a'},{left:535,right:945,top:90,bottom:520,title:'Huge jump: nearly horizontal tangent',x0:0.08,fn:x=>x*x*x-1,df:x=>3*x*x,xr:[-2,3],yr:[-2,3],tone:'#a12e36'}];\nfunction text(x,y,s,size=18,color='#263238',anchor='middle',weight='normal'){draw('text',{x,y,'font-size':size,fill:color,'text-anchor':anchor,'font-weight':weight},s)}\nfor(const p of panels){const X=x=>p.left+(x-p.xr[0])/(p.xr[1]-p.xr[0])*(p.right-p.left), Y=y=>p.bottom-(y-p.yr[0])/(p.yr[1]-p.yr[0])*(p.bottom-p.top);text((p.left+p.right)/2,50,p.title,21,'#263238','middle','bold');draw('line',{x1:p.left,y1:Y(0),x2:p.right,y2:Y(0),stroke:'#9aa4aa','stroke-width':1.5});draw('line',{x1:X(0),y1:p.top,x2:X(0),y2:p.bottom,stroke:'#9aa4aa','stroke-width':1.5});let d='';for(let i=0;i<=220;i++){let x=p.xr[0]+(p.xr[1]-p.xr[0])*i/220,y=p.fn(x);d+=(i?'L':'M')+X(x)+','+Y(y)}draw('path',{d,fill:'none',stroke:'#355f97','stroke-width':3});const x0=p.x0,y0=p.fn(x0),s=p.df(x0),x1=x0-y0/s;const xa=x0-(x1-x0)*0.20,xb=x1+(x1-x0)*0.20;draw('line',{x1:X(xa),y1:Y(y0+s*(xa-x0)),x2:X(xb),y2:Y(y0+s*(xb-x0)),stroke:p.tone,'stroke-width':3});draw('circle',{cx:X(x0),cy:Y(y0),r:7,fill:p.tone});draw('circle',{cx:X(x1),cy:Y(0),r:7,fill:p.tone});draw('line',{x1:X(x0),y1:Y(0)+15,x2:X(x0),y2:Y(0)-15,stroke:p.tone,'stroke-width':2});draw('line',{x1:X(x1),y1:Y(0)+15,x2:X(x1),y2:Y(0)-15,stroke:p.tone,'stroke-width':2});text(X(x0),Y(y0)-18,'(xₙ, f(xₙ))',15,p.tone);text(X(x1),Y(0)+30,'xₙ₊₁',16,p.tone);text((p.left+p.right)/2,560,`xₙ=${x0}   f′(xₙ)=${s.toFixed(3)}   →   xₙ₊₁=${x1.toFixed(2)}`,17,'#263238');text((p.left+p.right)/2,590,`f(x)=${p===panels[0]?'x² − 2':'x³ − 1'}   ·   tangent slope shown in ${p.tone==='#146c5a'?'teal':'red'}`,15,'#66727a')}\ndraw('line',{x1:500,y1:75,x2:500,y2:605,stroke:'#d5dadd','stroke-width':1});"
+    }
+  ],
+  "prompt": "Show one Newton root-finding step working well and another taking a huge jump near a horizontal tangent.",
+  "instructionsSha256": "4f6a35a80b77e763ed7b7ccd84d028d6c7d18c5aad2b9da4fbc0d4e4a1ce654f",
+  "reasoningEffort": "low",
+  "firstTextMs": 723,
+  "firstRenderedPanelMs": 18511,
+  "panels": [
+    {
+      "id": "newton",
+      "kind": "vector",
+      "readyMs": 18511,
+      "renderMs": 137.6
+    }
+  ],
+  "usage": {
+    "input_tokens": 3768,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 4666,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 8434,
+    "attribution": {
+      "items": {
+        "msg_0c849276d918013e016b0ae6811f1487d280afd4225eaaa6fa": {
+          "input_tokens": 37,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 37,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0c849276d918013e016b0ae68175d887d28e0f42f6559d924c": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 3703,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 3703
+            }
+          ]
+        },
+        "msg_0c849276d918013e016b0ae6c421b887d2aab940e93db50858": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 963,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 963
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 3729,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"newton\",\"kind\":\"vector\",\"title\":\"Newton Steps: Stable vs. Huge Jump\",\"headline\":\"Why Newton’s Step Explodes Near a Flat Tangent\",\"key\":\"Tangent intersection gives the next guess: xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ). Same height, smaller slope → much larger jump.\",\"height\":620,\"program\":\"const W=1000; const panels=[{left:65,right:475,top:90,bottom:520,title:'Working well: steep tangent',x0:2.2,fn:x=>x*x-2,df:x=>2*x,xr:[0,2.8],yr:[-2,6],tone:'#146c5a'},{left:535,right:945,top:90,bottom:520,title:'Huge jump: nearly horizontal tangent',x0:0.08,fn:x=>x*x*x-1,df:x=>3*x*x,xr:[-2,3],yr:[-2,3],tone:'#a12e36'}];\\nfunction text(x,y,s,size=18,color='#263238',anchor='middle',weight='normal'){draw('text',{x,y,'font-size':size,fill:color,'text-anchor':anchor,'font-weight':weight},s)}\\nfor(const p of panels){const X=x=>p.left+(x-p.xr[0])/(p.xr[1]-p.xr[0])*(p.right-p.left), Y=y=>p.bottom-(y-p.yr[0])/(p.yr[1]-p.yr[0])*(p.bottom-p.top);text((p.left+p.right)/2,50,p.title,21,'#263238','middle','bold');draw('line',{x1:p.left,y1:Y(0),x2:p.right,y2:Y(0),stroke:'#9aa4aa','stroke-width':1.5});draw('line',{x1:X(0),y1:p.top,x2:X(0),y2:p.bottom,stroke:'#9aa4aa','stroke-width':1.5});let d='';for(let i=0;i<=220;i++){let x=p.xr[0]+(p.xr[1]-p.xr[0])*i/220,y=p.fn(x);d+=(i?'L':'M')+X(x)+','+Y(y)}draw('path',{d,fill:'none',stroke:'#355f97','stroke-width':3});const x0=p.x0,y0=p.fn(x0),s=p.df(x0),x1=x0-y0/s;const xa=x0-(x1-x0)*0.20,xb=x1+(x1-x0)*0.20;draw('line',{x1:X(xa),y1:Y(y0+s*(xa-x0)),x2:X(xb),y2:Y(y0+s*(xb-x0)),stroke:p.tone,'stroke-width':3});draw('circle',{cx:X(x0),cy:Y(y0),r:7,fill:p.tone});draw('circle',{cx:X(x1),cy:Y(0),r:7,fill:p.tone});draw('line',{x1:X(x0),y1:Y(0)+15,x2:X(x0),y2:Y(0)-15,stroke:p.tone,'stroke-width':2});draw('line',{x1:X(x1),y1:Y(0)+15,x2:X(x1),y2:Y(0)-15,stroke:p.tone,'stroke-width':2});text(X(x0),Y(y0)-18,'(xₙ, f(xₙ))',15,p.tone);text(X(x1),Y(0)+30,'xₙ₊₁',16,p.tone);text((p.left+p.right)/2,560,`xₙ=${x0}   f′(xₙ)=${s.toFixed(3)}   →   xₙ₊₁=${x1.toFixed(2)}`,17,'#263238');text((p.left+p.right)/2,590,`f(x)=${p===panels[0]?'x² − 2':'x³ − 1'}   ·   tangent slope shown in ${p.tone==='#146c5a'?'teal':'red'}`,15,'#66727a')}\\ndraw('line',{x1:500,y1:75,x2:500,y2:605,stroke:'#d5dadd','stroke-width':1});\"}-\n{\"op\":\"panel\",\"id\":\"newton\",\"kind\":\"vector\",\"title\":\"Newton Steps: Stable vs. Huge Jump\",\"headline\":\"Why Newton’s Step Explodes Near a Flat Tangent\",\"key\":\"Tangent intersection gives the next guess: xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ). Same height, smaller slope → much larger jump.\",\"height\":620,\"program\":\"const panels=[{left:65,right:475,top:90,bottom:520,title:'Working well: steep tangent',x0:2.2,fn:x=>x*x-2,df:x=>2*x,xr:[0,2.8],yr:[-2,6],tone:'#146c5a'},{left:535,right:945,top:90,bottom:520,title:'Huge jump: nearly horizontal tangent',x0:0.08,fn:x=>x*x*x-1,df:x=>3*x*x,xr:[-2,3],yr:[-2,3],tone:'#a12e36'}];function text(x,y,s,size=18,color='#263238',anchor='middle',weight='normal'){draw('text',{x,y,'font-size':size,fill:color,'text-anchor':anchor,'font-weight':weight},s)}for(const p of panels){const X=x=>p.left+(x-p.xr[0])/(p.xr[1]-p.xr[0])*(p.right-p.left),Y=y=>p.bottom-(y-p.yr[0])/(p.yr[1]-p.yr[0])*(p.bottom-p.top);text((p.left+p.right)/2,50,p.title,21,'#263238','middle','bold');draw('line',{x1:p.left,y1:Y(0),x2:p.right,y2:Y(0),stroke:'#9aa4aa','stroke-width':1.5});draw('line',{x1:X(0),y1:p.top,x2:X(0),y2:p.bottom,stroke:'#9aa4aa','stroke-width':1.5});let d='';for(let i=0;i<=220;i++){let x=p.xr[0]+(p.xr[1]-p.xr[0])*i/220,y=p.fn(x);d+=(i?'L':'M')+X(x)+','+Y(y)}draw('path',{d,fill:'none',stroke:'#355f97','stroke-width':3});const x0=p.x0,y0=p.fn(x0),s=p.df(x0),x1=x0-y0/s;const xa=Math.min(x0,x1)-Math.abs(x1-x0)*.12,xb=Math.max(x0,x1)+Math.abs(x1-x0)*.12;draw('line',{x1:X(xa),y1:Y(y0+s*(xa-x0)),x2:X(xb),y2:Y(y0+s*(xb-x0)),stroke:p.tone,'stroke-width':3});draw('circle',{cx:X(x0),cy:Y(y0),r:7,fill:p.tone});draw('circle',{cx:X(x1),cy:Y(0),r:7,fill:p.tone});draw('line',{x1:X(x0),y1:Y(0)+15,x2:X(x0),y2:Y(0)-15,stroke:p.tone,'stroke-width':2});draw('line',{x1:X(x1),y1:Y(0)+15,x2:X(x1),y2:Y(0)-15,stroke:p.tone,'stroke-width':2});text(X(x0),Y(y0)-18,'(xₙ, f(xₙ))',15,p.tone);text(X(x1),Y(0)+30,'xₙ₊₁',16,p.tone);text((p.left+p.right)/2,560,`xₙ=${x0}   f′(xₙ)=${s.toFixed(3)}   →   xₙ₊₁=${x1.toFixed(2)}`,17,'#263238');text((p.left+p.right)/2,590,`f(x)=${p===panels[0]?'x² − 2':'x³ − 1'}  |  tangent intersection gives next guess`,14,'#66727a')}draw('line',{x1:500,y1:75,x2:500,y2:605,stroke:'#d5dadd','stroke-width':1});\"}-\n{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-{\"op\":\"noop\"}-\"}]}\"}\"]}\n{\"op\":\"panel\",\"id\":\"newton\",\"kind\":\"vector\",\"title\":\"Newton Steps: Stable vs. Huge Jump\",\"headline\":\"Why Newton’s Step Can Explode Near a Flat Tangent\",\"key\":\"The tangent’s x-intercept is the next guess: xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ). A small slope makes the step large.\",\"height\":620,\"program\":\"const panels=[{left:65,right:475,top:90,bottom:520,title:'Working well: steeper tangent',x0:2.2,fn:x=>x*x-2,df:x=>2*x,xr:[0,2.8],yr:[-2,6],tone:'#146c5a',fname:'x² − 2'},{left:535,right:945,top:90,bottom:520,title:'Huge jump: nearly horizontal tangent',x0:0.08,fn:x=>x*x*x-1,df:x=>3*x*x,xr:[-2,3],yr:[-2,3],tone:'#a12e36',fname:'x³ − 1'}];function txt(x,y,s,size=17,color='#263238',anchor='middle',weight='normal'){draw('text',{x,y,'font-size':size,fill:color,'text-anchor':anchor,'font-weight':weight},s)}for(const p of panels){const X=x=>p.left+(x-p.xr[0])/(p.xr[1]-p.xr[0])*(p.right-p.left),Y=y=>p.bottom-(y-p.yr[0])/(p.yr[1]-p.yr[0])*(p.bottom-p.top);txt((p.left+p.right)/2,50,p.title,20,'#263238','middle','bold');draw('line',{x1:p.left,y1:Y(0),x2:p.right,y2:Y(0),stroke:'#9aa4aa','stroke-width':1.5});draw('line',{x1:X(0),y1:p.top,x2:X(0),y2:p.bottom,stroke:'#9aa4aa','stroke-width':1.5});let d='';for(let i=0;i<=240;i++){const x=p.xr[0]+(p.xr[1]-p.xr[0])*i/240;d+=(i?'L':'M')+X(x)+','+Y(p.fn(x))}draw('path',{d,fill:'none',stroke:'#355f97','stroke-width':3});const x0=p.x0,y0=p.fn(x0),s=p.df(x0),x1=x0-y0/s,xa=Math.min(x0,x1)-.1*Math.abs(x1-x0),xb=Math.max(x0,x1)+.1*Math.abs(x1-x0);draw('line',{x1:X(xa),y1:Y(y0+s*(xa-x0)),x2:X(xb),y2:Y(y0+s*(xb-x0)),stroke:p.tone,'stroke-width':3});draw('circle',{cx:X(x0),cy:Y(y0),r:7,fill:p.tone});draw('circle',{cx:X(x1),cy:Y(0),r:7,fill:p.tone});draw('line',{x1:X(x0),y1:Y(0)-13,x2:X(x0),y2:Y(0)+13,stroke:p.tone,'stroke-width':2});draw('line',{x1:X(x1),y1:Y(0)-13,x2:X(x1),y2:Y(0)+13,stroke:p.tone,'stroke-width':2});txt(X(x0),Y(y0)-18,'start (xₙ, f(xₙ))',14,p.tone);txt(X(x1),Y(0)+30,'next guess xₙ₊₁',14,p.tone);txt((p.left+p.right)/2,559,`xₙ = ${x0}   |   f′(xₙ) = ${s.toFixed(3)}   |   xₙ₊₁ = ${x1.toFixed(2)}`,16,'#263238');txt((p.left+p.right)/2,588,`f(x) = ${p.fname}`,15,'#66727a')}draw('line',{x1:500,y1:75,x2:500,y2:605,stroke:'#d5dadd','stroke-width':1});\"}",
+  "elapsedMs": 84777
+}

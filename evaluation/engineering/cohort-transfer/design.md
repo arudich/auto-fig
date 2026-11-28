@@ -1,0 +1,3 @@
+# Displaying both denominators
+
+The prompt-only Bayes revision omitted the initial 1,000. Add a general count/subset view to the catalog. Repeat Bayes once and run one fresh cache prompt with the current full catalog on Luna. Record tool selection, technical scores and time to first picture. Bayes requires 10/100 and the link to 1,000. Cache requires 6/15 (=40%) writes among misses versus 20/200 (=10%) in incoming traffic. A subgroup-only picture leaves that second claim unsupported. No example figures or answers enter the model context. Changes here are development checks, with one draw per prompt.

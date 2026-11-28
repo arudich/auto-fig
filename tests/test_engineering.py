@@ -129,3 +129,36 @@ class EngineeringFigures(unittest.TestCase):
             links(ax,dict(nodes=nodes,states=[dict(first,edges=[['reader','new']])]))
         with self.assertRaises(ValueError):
             links(ax,dict(nodes=nodes,states=[dict(first,values={'new':'22'})]))
+
+    def test_cohort_keeps_selected_counts_when_changing_denominators(self):
+        from cohort_view import cohort
+        from matplotlib.patches import Rectangle
+        ax=Figure().subplots()
+        spec=dict(population='Incoming',selection='Misses',groups=[
+            dict(label='Reads',total=180,selected=9),dict(label='Writes',total=20,selected=6)])
+        cohort(ax,spec)
+        bars=[p.get_width() for p in ax.patches if isinstance(p,Rectangle)]
+        np.testing.assert_allclose(bars,np.array([1,9/200,9/15,6/200,6/15])*.94)
+        spec['groups'][1]['selected']=21
+        with self.assertRaises(ValueError):
+            cohort(ax,spec)
+        for group in spec['groups']:
+            group['selected']=0
+        ax=Figure().subplots()
+        cohort(ax,spec)
+        self.assertIn('Empty selection',[label.get_text() for label in ax.texts])
+
+    def test_linear_prediction_ruler_includes_both_tangent_intercepts(self):
+        from linearization_view import linearization
+        ax=Figure().subplots()
+        linearization(ax,dict(domain=[-1,3],expr='x^2-1',at=[.05,1.5]))
+        first,second,ruler=ax.child_axes
+        self.assertEqual(first.get_ylim(),second.get_ylim())
+        hits=[ruler.collections[i].get_offsets()[0,0] for i in (1,3)]
+        np.testing.assert_allclose(hits,[10.025,1.5-1.25/3])
+        self.assertGreater(ruler.get_xlim()[1],max(hits))
+        ax=Figure().subplots()
+        linearization(ax,dict(domain=[0,1],expr='2',at=[.5],target=1))
+        self.assertTrue(any('no crossing' in a.get_text() for a in ax.child_axes[-1].texts))
+        with self.assertRaises(ValueError):
+            linearization(ax,dict(domain=[-1,1],expr='abs(x)',at=[0]))

@@ -1,0 +1,33 @@
+{
+  "id": "newton",
+  "model": "gpt-6-luna",
+  "condition": "before-calibration",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "newton",
+      "kind": "vector",
+      "headline": "Newton’s Step Depends on the Slope",
+      "title": "Same rule: shallow slopes create huge jumps",
+      "key": "Tangent-line x-intercept is the next estimate",
+      "height": 680,
+      "program": "const axes='#555';\ndraw('line',{x1:90,y1:560,x2:930,y2:560,stroke:axes,'stroke-width':2});draw('line',{x1:140,y1:610,x2:140,y2:80,stroke:axes,'stroke-width':2});\ndraw('text',{x:900,y:590,'font-size':18,fill:'#333'},'x');draw('text',{x:110,y:95,'font-size':18,fill:'#333'},'f(x)');\n// A well-behaved step: f(x)=x^2-1 at x=1.5, tangent intercept 1.0833\nconst X=x=>140+(x+1)*180, Y=y=>560-y*95;\nlet pts=[];for(let i=0;i<=180;i++){let x=-0.7+i*0.02;pts.push([X(x),Y(x*x-1)]);}draw('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#355f97','stroke-width':4});\n// tangent line at x=1.5, slope 3.0, root intercept 1.0833\nlet xa=1.5, ya=1.25, m=3, xn=xa-ya/m;draw('line',{x1:X(0.55),y1:Y(ya+m*(0.55-xa)),x2:X(1.72),y2:Y(ya+m*(1.72-xa)),stroke:'#146c5a','stroke-width':3,'stroke-dasharray':'8 6'});\ndraw('circle',{cx:X(xa),cy:Y(ya),r:7,fill:'#146c5a'});draw('circle',{cx:X(xn),cy:Y(0),r:8,fill:'#146c5a'});draw('text',{x:X(xa)+12,y:Y(ya)-12,'font-size':18,fill:'#146c5a'},'x₀=1.5');draw('text',{x:X(xn)-20,y:Y(0)+30,'font-size':18,fill:'#146c5a'},'x₁≈1.08');draw('text',{x:620,y:200,'font-size':18,fill:'#355f97'},'steep here → modest step');\n// shallow tangent example f(x)=x^2 near x=0.1; tangent intercept -0.05, while root is 0\nconst x2=0.1,y2=0.01,m2=0.2,xnext=x2-y2/m2;\n// show second local case as inset with its own enlarged axes\nlet L=600,T=350,W=330,H=230;draw('rect',{x:L,y:T,width:W,height:H,fill:'#fff',stroke:'#999','stroke-width':2});draw('text',{x:L+15,y:T+28,'font-size':19,'font-weight':'bold',fill:'#222'},'Near horizontal tangent');\nlet sx=x=>L+35+(x+0.25)*520, sy=y=>T+180-y*5200;\ndraw('line',{x1:sx(-0.25),y1:sy(0),x2:sx(0.35),y2:sy(0),stroke:'#777','stroke-width':1.5});\nlet q=[];for(let i=0;i<=100;i++){let x=-0.15+i*0.005;q.push([sx(x),sy(x*x)]);}draw('polyline',{points:q.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#355f97','stroke-width':3});\ndraw('line',{x1:sx(-0.1),y1:sy(0.04+0.2*(-0.1-0.2)),x2:sx(0.3),y2:sy(0.04+0.2*(0.3-0.2)),stroke:'#a12e36','stroke-width':3,'stroke-dasharray':'7 5'});\ndraw('circle',{cx:sx(0.2),cy:sy(0.04),r:6,fill:'#a12e36'});draw('circle',{cx:sx(-0.0),cy:sy(0),r:7,fill:'#a12e36'});draw('text',{x:sx(0.2)+10,y:sy(0.04)-8,'font-size':16,fill:'#a12e36'},'x₀=0.2');draw('text',{x:sx(0)-12,y:sy(0)+25,'font-size':16,fill:'#a12e36'},'root & x₁=0');\ndraw('text',{x:690,y:625,'font-size':20,'font-weight':'bold',fill:'#a12e36'},'Actually tiny step: 0.2 → 0');draw('text',{x:690,y:653,'font-size':17,fill:'#333'},'f=x²: f/f′ = 0.04/0.4 = 0.1');"
+    }
+  ],
+  "prompt": "Show one Newton root-finding step working well and another taking a huge jump near a horizontal tangent.",
+  "instructionsSha256": "65e955ad2f0aaae088475daa7260a3971ef2fd68fa3fcbce43d3ab0cf715f207",
+  "reasoningEffort": "low",
+  "firstTextMs": 1088,
+  "firstRenderedPanelMs": 22758,
+  "panels": [
+    {
+      "id": "newton",
+      "kind": "vector",
+      "readyMs": 22758,
+      "renderMs": 136.24
+    }
+  ],
+  "error": "The model returned an unsupported drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"newton\",\"kind\":\"vector\",\"headline\":\"Newton’s Step Depends on the Slope\",\"title\":\"Same rule: shallow slopes create huge jumps\",\"key\":\"Tangent-line x-intercept is the next estimate\",\"height\":680,\"program\":\"const axes='#555';\\ndraw('line',{x1:90,y1:560,x2:930,y2:560,stroke:axes,'stroke-width':2});draw('line',{x1:140,y1:610,x2:140,y2:80,stroke:axes,'stroke-width':2});\\ndraw('text',{x:900,y:590,'font-size':18,fill:'#333'},'x');draw('text',{x:110,y:95,'font-size':18,fill:'#333'},'f(x)');\\n// A well-behaved step: f(x)=x^2-1 at x=1.5, tangent intercept 1.0833\\nconst X=x=>140+(x+1)*180, Y=y=>560-y*95;\\nlet pts=[];for(let i=0;i<=180;i++){let x=-0.7+i*0.02;pts.push([X(x),Y(x*x-1)]);}draw('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#355f97','stroke-width':4});\\n// tangent line at x=1.5, slope 3.0, root intercept 1.0833\\nlet xa=1.5, ya=1.25, m=3, xn=xa-ya/m;draw('line',{x1:X(0.55),y1:Y(ya+m*(0.55-xa)),x2:X(1.72),y2:Y(ya+m*(1.72-xa)),stroke:'#146c5a','stroke-width':3,'stroke-dasharray':'8 6'});\\ndraw('circle',{cx:X(xa),cy:Y(ya),r:7,fill:'#146c5a'});draw('circle',{cx:X(xn),cy:Y(0),r:8,fill:'#146c5a'});draw('text',{x:X(xa)+12,y:Y(ya)-12,'font-size':18,fill:'#146c5a'},'x₀=1.5');draw('text',{x:X(xn)-20,y:Y(0)+30,'font-size':18,fill:'#146c5a'},'x₁≈1.08');draw('text',{x:620,y:200,'font-size':18,fill:'#355f97'},'steep here → modest step');\\n// shallow tangent example f(x)=x^2 near x=0.1; tangent intercept -0.05, while root is 0\\nconst x2=0.1,y2=0.01,m2=0.2,xnext=x2-y2/m2;\\n// show second local case as inset with its own enlarged axes\\nlet L=600,T=350,W=330,H=230;draw('rect',{x:L,y:T,width:W,height:H,fill:'#fff',stroke:'#999','stroke-width':2});draw('text',{x:L+15,y:T+28,'font-size':19,'font-weight':'bold',fill:'#222'},'Near horizontal tangent');\\nlet sx=x=>L+35+(x+0.25)*520, sy=y=>T+180-y*5200;\\ndraw('line',{x1:sx(-0.25),y1:sy(0),x2:sx(0.35),y2:sy(0),stroke:'#777','stroke-width':1.5});\\nlet q=[];for(let i=0;i<=100;i++){let x=-0.15+i*0.005;q.push([sx(x),sy(x*x)]);}draw('polyline',{points:q.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#355f97','stroke-width':3});\\ndraw('line',{x1:sx(-0.1),y1:sy(0.04+0.2*(-0.1-0.2)),x2:sx(0.3),y2:sy(0.04+0.2*(0.3-0.2)),stroke:'#a12e36','stroke-width':3,'stroke-dasharray':'7 5'});\\ndraw('circle',{cx:sx(0.2),cy:sy(0.04),r:6,fill:'#a12e36'});draw('circle',{cx:sx(-0.0),cy:sy(0),r:7,fill:'#a12e36'});draw('text',{x:sx(0.2)+10,y:sy(0.04)-8,'font-size':16,fill:'#a12e36'},'x₀=0.2');draw('text',{x:sx(0)-12,y:sy(0)+25,'font-size':16,fill:'#a12e36'},'root & x₁=0');\\ndraw('text',{x:690,y:625,'font-size':20,'font-weight':'bold',fill:'#a12e36'},'Actually tiny step: 0.2 → 0');draw('text',{x:690,y:653,'font-size':17,fill:'#333'},'f=x²: f/f′ = 0.04/0.4 = 0.1');\"} \n14",
+  "elapsedMs": 22759
+}

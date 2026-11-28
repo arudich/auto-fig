@@ -1,0 +1,103 @@
+{
+  "id": "bayes",
+  "model": "gpt-6-luna",
+  "condition": "before-calibration",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "flags",
+      "kind": "vector",
+      "title": "A Flag Is a Lead, Not a Verdict",
+      "headline": "Inspect the flagged 100: 10 faulty, 90 good",
+      "key": "Red = faulty · teal = good · orange outline = flagged",
+      "height": 600,
+      "program": "const x0=95,y0=125,s=24,g=5,cols=40; for(let i=0;i<1000;i++){let c=i%cols,r=Math.floor(i/cols),x=x0+c*(s+g),y=y0+r*(s+g),bad=i<10,flag=bad||i<100; draw('rect',{x,y,width:s,height:s,rx:3,fill:bad?'#a12e36':'#146c5a',stroke:flag?'#e28a22':'#ffffff','stroke-width':flag?2:0.5});} draw('text',{x:95,y:75,'font-size':24,'font-weight':'bold'},'1,000 components · each square = 1'); draw('rect',{x:95,y:512,width:18,height:18,fill:'#a12e36'}); draw('text',{x:122,y:527,'font-size':18},'10 faulty (all flagged)'); draw('rect',{x:385,y:512,width:18,height:18,fill:'#146c5a',stroke:'#e28a22','stroke-width':2}); draw('text',{x:412,y:527,'font-size':18},'90 good but flagged'); draw('rect',{x:695,y:512,width:18,height:18,fill:'#146c5a'}); draw('text',{x:722,y:527,'font-size':18},'900 good, not flagged'); draw('path',{d:'M95 112 L95 108 L3840 108 L3840 112',stroke:'#e28a22','stroke-width':3,fill:'none'}); draw('text',{x:520,y:570,'font-size':24,'font-weight':'bold',fill:'#a12e36'},'A flag means “check this,” not “faulty.”');"
+    }
+  ],
+  "prompt": "Out of 1,000 components, 10 are faulty. A test flags all 10 and also flags 90 good ones. Make it immediately obvious what a flag tells the inspector.",
+  "instructionsSha256": "65e955ad2f0aaae088475daa7260a3971ef2fd68fa3fcbce43d3ab0cf715f207",
+  "reasoningEffort": "low",
+  "firstTextMs": 1476,
+  "firstRenderedPanelMs": 10056,
+  "panels": [
+    {
+      "id": "flags",
+      "kind": "vector",
+      "readyMs": 10056,
+      "renderMs": 157.62
+    }
+  ],
+  "usage": {
+    "input_tokens": 3745,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 905,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 4650,
+    "attribution": {
+      "items": {
+        "msg_03189a26f4d80247016b0ae658fb7887d2b0de2274c700448a": {
+          "input_tokens": 55,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 55,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_03189a26f4d80247016b0ae6597e1087d28e17db3acc9380f2": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 478,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 478
+            }
+          ]
+        },
+        "msg_03189a26f4d80247016b0ae6621d3087d291c9c970f769f84f": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 427,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 427
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 3688,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"flags\",\"kind\":\"vector\",\"title\":\"A Flag Is a Lead, Not a Verdict\",\"headline\":\"Inspect the flagged 100: 10 faulty, 90 good\",\"key\":\"Red = faulty · teal = good · orange outline = flagged\",\"height\":600,\"program\":\"const x0=95,y0=125,s=24,g=5,cols=40; for(let i=0;i<1000;i++){let c=i%cols,r=Math.floor(i/cols),x=x0+c*(s+g),y=y0+r*(s+g),bad=i<10,flag=bad||i<100; draw('rect',{x,y,width:s,height:s,rx:3,fill:bad?'#a12e36':'#146c5a',stroke:flag?'#e28a22':'#ffffff','stroke-width':flag?2:0.5});} draw('text',{x:95,y:75,'font-size':24,'font-weight':'bold'},'1,000 components · each square = 1'); draw('rect',{x:95,y:512,width:18,height:18,fill:'#a12e36'}); draw('text',{x:122,y:527,'font-size':18},'10 faulty (all flagged)'); draw('rect',{x:385,y:512,width:18,height:18,fill:'#146c5a',stroke:'#e28a22','stroke-width':2}); draw('text',{x:412,y:527,'font-size':18},'90 good but flagged'); draw('rect',{x:695,y:512,width:18,height:18,fill:'#146c5a'}); draw('text',{x:722,y:527,'font-size':18},'900 good, not flagged'); draw('path',{d:'M95 112 L95 108 L3840 108 L3840 112',stroke:'#e28a22','stroke-width':3,fill:'none'}); draw('text',{x:520,y:570,'font-size':24,'font-weight':'bold',fill:'#a12e36'},'A flag means “check this,” not “faulty.”');\"}}\n(start:end)\n\n (analysis){\"op\":\"panel\",\"id\":\"flags\",\"kind\":\"vector\",\"title\":\"A Flag Is a Lead, Not a Verdict\",\"headline\":\"A flag means “inspect this,” not “it’s faulty.”\",\"key\":\"Red = faulty · teal = good · orange outline = flagged\",\"height\":600,\"program\":\"const x0=95,y0=125,s=24,g=5,cols=40; for(let i=0;i<1000;i++){let c=i%cols,r=Math.floor(i/cols),x=x0+c*(s+g),y=y0+r*(s+g),bad=i<10,flag=i<100; draw('rect',{x,y,width:s,height:s,rx:3,fill:bad?'#a12e36':'#146c5a',stroke:flag?'#e28a22':'#ffffff','stroke-width':flag?2:0.5});} draw('text',{x:95,y:75,'font-size':24,'font-weight':'bold'},'1,000 components · one square = one component'); draw('rect',{x:95,y:512,width:18,height:18,fill:'#a12e36'}); draw('text',{x:122,y:527,'font-size':18},'10 faulty · all flagged'); draw('rect',{x:395,y:512,width:18,height:18,fill:'#146c5a',stroke:'#e28a22','stroke-width':2}); draw('text',{x:422,y:527,'font-size':18},'90 good · flagged'); draw('rect',{x:695,y:512,width:18,height:18,fill:'#146c5a'}); draw('text',{x:722,y:527,'font-size':18},'900 good · not flagged'); draw('text',{x:95,y:575,'font-size':21,'font-weight':'bold',fill:'#a12e36'},'Among the 100 flagged components, only 10 are faulty.');\"}}\n",
+  "elapsedMs": 17904
+}

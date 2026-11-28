@@ -1,0 +1,102 @@
+{
+  "id": "bayes",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "flags",
+      "kind": "vector",
+      "title": "A flag is a lead—not a verdict",
+      "headline": "Inspect the flagged parts: 10 faulty, 90 good",
+      "height": 720,
+      "program": "const W=1000; const x0=120,y0=170, cell=27,gap=2, cols=10, rows=10; const red='#a12e36', pale='#f9d9d8', teal='#146c5a', mint='#c4e8dd', dark='#253746';\n// 100 flagged components: 10 faulty and 90 good, displayed as a concrete 10×10 sample of the flagged set.\ndraw('text',{x:500,y:55,'font-size':27,'font-weight':'700','text-anchor':'middle',fill:dark},'TEST FLAGS · 100 PARTS TO INSPECT');\ndraw('text',{x:500,y:91,'font-size':18,'text-anchor':'middle',fill:dark},'Every tile below was flagged; only the red tiles are faulty');\nfor(let i=0;i<100;i++){let r=Math.floor(i/cols),c=i%cols; let faulty=i<10; draw('rect',{x:x0+c*(cell+gap),y:y0+r*(cell+gap),width:cell,height:cell,rx:3,fill:faulty?red:mint,stroke:faulty?'#7c2028':'#83b9a8','stroke-width':1});}\n// concise category labels\n draw('text',{x:500,y:495,'font-size':20,'font-weight':'700','text-anchor':'middle',fill:red},'10 faulty flags');\n draw('text',{x:500,y:528,'font-size':20,'font-weight':'700','text-anchor':'middle',fill:teal},'90 good parts also flagged');\n// Show the inspector's actual odds as a proportional bar.\nconst bx=190,by=590,bw=620,bh=34; draw('rect',{x:bx,y:by,width:bw,height:bh,rx:8,fill:mint}); draw('rect',{x:bx,y:by,width:bw*.1,height:bh,rx:8,fill:red});\ndraw('text',{x:500,y:650,'font-size':21,'font-weight':'700','text-anchor':'middle',fill:dark},'Among flagged parts: 1 in 10 is faulty (10%); 9 in 10 are good');\ndraw('text',{x:500,y:690,'font-size':16,'text-anchor':'middle',fill:'#52616b'},'A flag means “inspect this part,” not “this part is faulty.”');"
+    }
+  ],
+  "prompt": "Out of 1,000 components, 10 are faulty. A test flags all 10 and also flags 90 good ones. Make it immediately obvious what a flag tells the inspector.",
+  "instructionsSha256": "4f6a35a80b77e763ed7b7ccd84d028d6c7d18c5aad2b9da4fbc0d4e4a1ce654f",
+  "reasoningEffort": "low",
+  "firstTextMs": 1099,
+  "firstRenderedPanelMs": 11903,
+  "panels": [
+    {
+      "id": "flags",
+      "kind": "vector",
+      "readyMs": 11903,
+      "renderMs": 136.69
+    }
+  ],
+  "usage": {
+    "input_tokens": 3786,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1090,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 4876,
+    "attribution": {
+      "items": {
+        "msg_06d505cdf25e7872016b0ae66b5ac087d2bdb0295525b00154": {
+          "input_tokens": 55,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 55,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_06d505cdf25e7872016b0ae66c0edc87d2bcd2093c367a01fe": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 600,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 600
+            }
+          ]
+        },
+        "msg_06d505cdf25e7872016b0ae676ed3487d29f05faa4f660b93a": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 490,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 490
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 3729,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"flags\",\"kind\":\"vector\",\"title\":\"A flag is a lead—not a verdict\",\"headline\":\"Inspect the flagged parts: 10 faulty, 90 good\",\"height\":720,\"program\":\"const W=1000; const x0=120,y0=170, cell=27,gap=2, cols=10, rows=10; const red='#a12e36', pale='#f9d9d8', teal='#146c5a', mint='#c4e8dd', dark='#253746';\\n// 100 flagged components: 10 faulty and 90 good, displayed as a concrete 10×10 sample of the flagged set.\\ndraw('text',{x:500,y:55,'font-size':27,'font-weight':'700','text-anchor':'middle',fill:dark},'TEST FLAGS · 100 PARTS TO INSPECT');\\ndraw('text',{x:500,y:91,'font-size':18,'text-anchor':'middle',fill:dark},'Every tile below was flagged; only the red tiles are faulty');\\nfor(let i=0;i<100;i++){let r=Math.floor(i/cols),c=i%cols; let faulty=i<10; draw('rect',{x:x0+c*(cell+gap),y:y0+r*(cell+gap),width:cell,height:cell,rx:3,fill:faulty?red:mint,stroke:faulty?'#7c2028':'#83b9a8','stroke-width':1});}\\n// concise category labels\\n draw('text',{x:500,y:495,'font-size':20,'font-weight':'700','text-anchor':'middle',fill:red},'10 faulty flags');\\n draw('text',{x:500,y:528,'font-size':20,'font-weight':'700','text-anchor':'middle',fill:teal},'90 good parts also flagged');\\n// Show the inspector's actual odds as a proportional bar.\\nconst bx=190,by=590,bw=620,bh=34; draw('rect',{x:bx,y:by,width:bw,height:bh,rx:8,fill:mint}); draw('rect',{x:bx,y:by,width:bw*.1,height:bh,rx:8,fill:red});\\ndraw('text',{x:500,y:650,'font-size':21,'font-weight':'700','text-anchor':'middle',fill:dark},'Among flagged parts: 1 in 10 is faulty (10%); 9 in 10 are good');\\ndraw('text',{x:500,y:690,'font-size':16,'text-anchor':'middle',fill:'#52616b'},'A flag means “inspect this part,” not “this part is faulty.”');\"}}\n(editor?) \n{\"op\":\"panel\",\"id\":\"flags\",\"kind\":\"vector\",\"title\":\"A flag is a lead—not a verdict\",\"headline\":\"Inspect the flagged parts: 10 faulty, 90 good\",\"height\":720,\"program\":\"const x0=365,y0=170,cell=27,gap=2,cols=10; const red='#a12e36',mint='#c4e8dd',teal='#146c5a',dark='#253746'; draw('text',{x:500,y:55,'font-size':27,'font-weight':'700','text-anchor':'middle',fill:dark},'100 FLAGGED COMPONENTS'); draw('text',{x:500,y:91,'font-size':18,'text-anchor':'middle',fill:dark},'Each tile is one part the test flagged'); for(let i=0;i<100;i++){let r=Math.floor(i/cols),c=i%cols,faulty=i<10;draw('rect',{x:x0+c*(cell+gap),y:y0+r*(cell+gap),width:cell,height:cell,rx:3,fill:faulty?red:mint,stroke:faulty?'#7c2028':'#83b9a8','stroke-width':1});} draw('text',{x:500,y:495,'font-size':21,'font-weight':'700','text-anchor':'middle',fill:red},'10 faulty'); draw('text',{x:500,y:528,'font-size':21,'font-weight':'700','text-anchor':'middle',fill:teal},'90 good'); const bx=190,by=585,bw=620,bh=34;draw('rect',{x:bx,y:by,width:bw,height:bh,rx:8,fill:mint});draw('rect',{x:bx,y:by,width:bw*.1,height:bh,rx:8,fill:red});draw('text',{x:500,y:650,'font-size':21,'font-weight':'700','text-anchor':'middle',fill:dark},'Of the flagged parts, 1 in 10 is faulty');draw('text',{x:500,y:689,'font-size':17,'text-anchor':'middle',fill:dark},'A flag is a reason to inspect—not proof of a fault.');\"}",
+  "elapsedMs": 20766
+}

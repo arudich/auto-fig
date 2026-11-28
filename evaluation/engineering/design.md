@@ -16,3 +16,7 @@ The discovery CDF shaded the integral curve instead of the original density. The
 
 ## Replication
 Repeat both sides of the two largest apparent Luna improvements once, before scoring the batch. Compare baseline with native on CDF, and baseline with discovery on SVD. Reverse the order within the two pairs. Run sequentially within each pair and concurrently across pairs; each run has a 90-second inference limit. Keep these in a separate folder and report all four, including failures.
+
+## Reader calibration
+
+The reader accepted the timing-error close-ups and declined the original. Both earned full technical marks. For a comparison whose deciding difference is hard to see, check whether a reader can locate its source, follow the same item into the detail, and read the consequence at a comparable scale. A single clear view may already do all three. Record this editorial judgment separately from the technical rubric and from an actual reader decision. [Accepted example](window-replay/sampling-jitter--luna--payload.png)

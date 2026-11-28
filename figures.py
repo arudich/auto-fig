@@ -417,10 +417,12 @@ from elimination import elimination
 
 from vector_panel import vector
 from linear_map import linear_map
+from cohort_view import cohort
+from linearization_view import linearization
 from sampled_views import accumulation, sampled
 from relationship_views import links
 
-DRAW={'links':links,'sampled':sampled,'accumulation':accumulation,'schedule':schedule,'linear-map':linear_map,'vector':vector,'elimination':elimination,'codebook':codebook,'cycle':cycle,'strips':strips,'spatial':spatial_views,'pointmap':pointmap,'trace':trace,'layers3d':layers3d,'geometry':geometry,'matrix':matrix,'array':array,'plot':plot,'tree':tree}
+DRAW={'linearization':linearization,'cohort':cohort,'links':links,'sampled':sampled,'accumulation':accumulation,'schedule':schedule,'linear-map':linear_map,'vector':vector,'elimination':elimination,'codebook':codebook,'cycle':cycle,'strips':strips,'spatial':spatial_views,'pointmap':pointmap,'trace':trace,'layers3d':layers3d,'geometry':geometry,'matrix':matrix,'array':array,'plot':plot,'tree':tree}
 
 
 @lru_cache(maxsize=96)
@@ -443,10 +445,14 @@ def _render(encoded):
             width,height=10,max(3.5,.9*(len(items(p['probes'],12))+int(bool(p.get('linear')))))
         if kind=='codebook':
             width,height=9,5.7+(3.4 if p.get('ring') else 0)+.85*(len(items(p.get('setup',[]),8,0))+len(items(p.get('proof',[]),3,0)))
-        if kind in ('linear-map','schedule','accumulation'):
+        if kind in ('linear-map','schedule','accumulation','cohort'):
             width,height=10,3.5
+        if kind=='cohort':
+            width,height=10,3.4+1.15*((len(items(p['groups'],4,2))+1)//2)
         if kind=='links':
             width,height=9,1.65*len(items(p['states'],3))+.15
+        if kind=='linearization':
+            width,height=10,4.7
         if kind=='sampled':
             width,height=8,4.5
         if kind=='cycle':
@@ -468,7 +474,7 @@ def _render(encoded):
         fig=Figure(figsize=(width,height),facecolor='white')
         canvas=FigureCanvasSVG(fig)
         ax=fig.add_axes([.13,.20,.84,.75] if kind=='plot' else [.025,.04,.95,.92])
-        if kind in ('linear-map','schedule','accumulation'):
+        if kind in ('linear-map','schedule','accumulation','cohort'):
             ax.set_position([.025,.04,.95,.85])
         DRAW[kind](ax,p)
         if kind in ('geometry','pointmap'):
