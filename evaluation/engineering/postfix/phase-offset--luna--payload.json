@@ -1,0 +1,104 @@
+{
+  "id": "phase-offset",
+  "model": "gpt-6-luna",
+  "condition": "payload",
+  "commands": [
+    {
+      "op": "panel",
+      "kind": "sampled",
+      "id": "main",
+      "headline": "Two 1 Hz vibrations sampled at 4 Hz",
+      "title": "Compare the readings at each sample time",
+      "domain": [
+        0,
+        1
+      ],
+      "period": 0.25,
+      "series": [
+        {
+          "label": "Sine, rising from zero",
+          "expr": "sin(2*pi*x)"
+        },
+        {
+          "label": "Cosine, starting at maximum",
+          "expr": "cos(2*pi*x)"
+        }
+      ],
+      "x": "Time (s)",
+      "y": "Amplitude"
+    }
+  ],
+  "prompt": "A sensor samples two 1 Hz vibrations at 4 Hz for one second, starting at time zero. One is a sine wave starting at zero and rising, the other a cosine wave starting at its maximum. Both have unit amplitude. Could the observer distinguish them? Show the readings that settle it.",
+  "instructionsSha256": "9969566752bb80f684f6fb5b59744dce8d322a610e7cace0e46ad46ba81f6ad9",
+  "reasoningEffort": "low",
+  "payloadKind": "sampled",
+  "firstTextMs": 1007,
+  "firstRenderedPanelMs": 2535,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "sampled",
+      "readyMs": 2535,
+      "renderMs": 73.46
+    }
+  ],
+  "usage": {
+    "input_tokens": 858,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 91,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 949,
+    "attribution": {
+      "items": {
+        "msg_06eaecd1bdf6f37f016b0ae21c1a0c87d29cfd6f51179dd364": {
+          "input_tokens": 77,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 77,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_06eaecd1bdf6f37f016b0ae21ca00c87d29661422d51306aaa": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 91,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 91
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 779,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 2536,
+  "charsPerSecond": 189,
+  "elapsedMs": 2536
+}

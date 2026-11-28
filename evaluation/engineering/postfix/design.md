@@ -1,0 +1,5 @@
+# After the parser repair
+
+Compare the installed full catalog and experimental data payload on two unseen variants, one per computed operation. The sampler must now demonstrate distinguishable observations. The changing-links view must preserve a third reference across three states. Use the same production renderer, Luna, a fresh context and a 90-second deadline for each of four requests. Run the full catalog first for phase, second for sharing. Freeze this design before inference. No retries. Keep earlier failures in the record.
+
+For phase, check observations at t = 0, .25, .5, .75, 1 against sine [0,1,0,-1,0] and cosine [1,0,-1,0,1], and inspect whether a reader can see why they are distinguishable. For sharing, check all three references at each transition and identify what happens to the snapshot. Score the established rubric on the PNG and the full stream. Timing is server-side time to first panel. Two probes cannot validate a general routing default. These probes and the mathematical checks are engineering work. A separate reader judgment measures whether technically passing figures meet the user's standalone-slide standard.

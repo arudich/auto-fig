@@ -1,0 +1,147 @@
+{
+  "id": "shared-snapshot",
+  "model": "gpt-6-luna",
+  "condition": "payload",
+  "commands": [
+    {
+      "op": "panel",
+      "kind": "links",
+      "id": "main",
+      "headline": "Editor tabs and shared buffers",
+      "title": "Track which buffer each reference points to",
+      "nodes": [
+        "A",
+        "B",
+        "S",
+        "X",
+        "Y"
+      ],
+      "states": [
+        {
+          "label": "Initial",
+          "edges": [
+            [
+              "A",
+              "X"
+            ],
+            [
+              "B",
+              "X"
+            ],
+            [
+              "S",
+              "X"
+            ]
+          ]
+        },
+        {
+          "label": "After B switches",
+          "edges": [
+            [
+              "A",
+              "X"
+            ],
+            [
+              "B",
+              "Y"
+            ],
+            [
+              "S",
+              "X"
+            ]
+          ]
+        },
+        {
+          "label": "After A switches",
+          "edges": [
+            [
+              "A",
+              "Y"
+            ],
+            [
+              "B",
+              "Y"
+            ],
+            [
+              "S",
+              "X"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "A and B are editor tabs and S is a saved snapshot. All three hold a pointer to text buffer X. After B edits a character, B switches to a new buffer Y. Then A switches to Y as well. Show which references share the same storage at each moment and whether the saved snapshot changes.",
+  "instructionsSha256": "67fcd3d044685abe39322b2b72353a90eee6c75d5bcf89668c8bc56d4d4a0a91",
+  "reasoningEffort": "low",
+  "payloadKind": "links",
+  "firstTextMs": 754,
+  "firstRenderedPanelMs": 2700,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "links",
+      "readyMs": 2700,
+      "renderMs": 65.05
+    }
+  ],
+  "usage": {
+    "input_tokens": 789,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 110,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 899,
+    "attribution": {
+      "items": {
+        "msg_0236f757daa7d99a016b0ae24bf7d087d2bd59acf0e86e429a": {
+          "input_tokens": 79,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 79,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0236f757daa7d99a016b0ae24c55fc87d298b0f57b33cc0769": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 110,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 110
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 708,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 2701,
+  "charsPerSecond": 174,
+  "elapsedMs": 2701
+}

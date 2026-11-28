@@ -1,0 +1,174 @@
+{
+  "id": "immutable-snapshot",
+  "model": "gpt-6-luna",
+  "condition": "payload",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "snapshot",
+      "kind": "links",
+      "title": "Redirecting Tabs Does Not Change the Snapshot",
+      "headline": "A and B can move to Y; S still points to X",
+      "key": "Arrows show references; buffer contents stay fixed. X = CAT · Y = BAT",
+      "nodes": [
+        "A",
+        "B",
+        "S",
+        "X",
+        "Y"
+      ],
+      "states": [
+        {
+          "label": "Initially",
+          "edges": [
+            [
+              "A",
+              "X"
+            ],
+            [
+              "B",
+              "X"
+            ],
+            [
+              "S",
+              "X"
+            ]
+          ],
+          "values": {
+            "A": "reads CAT",
+            "B": "reads CAT",
+            "S": "reads CAT",
+            "X": "CAT",
+            "Y": "BAT"
+          }
+        },
+        {
+          "label": "B writes BAT",
+          "edges": [
+            [
+              "A",
+              "X"
+            ],
+            [
+              "B",
+              "Y"
+            ],
+            [
+              "S",
+              "X"
+            ]
+          ],
+          "values": {
+            "A": "reads CAT",
+            "B": "reads BAT",
+            "S": "reads CAT",
+            "X": "CAT",
+            "Y": "BAT"
+          }
+        },
+        {
+          "label": "A redirects to Y",
+          "edges": [
+            [
+              "A",
+              "Y"
+            ],
+            [
+              "B",
+              "Y"
+            ],
+            [
+              "S",
+              "X"
+            ]
+          ],
+          "values": {
+            "A": "reads BAT",
+            "B": "reads BAT",
+            "S": "reads CAT",
+            "X": "CAT",
+            "Y": "BAT"
+          }
+        }
+      ]
+    }
+  ],
+  "prompt": "Editor tabs A and B and saved snapshot S initially point to immutable buffer X containing CAT. B writes by allocating buffer Y containing BAT and redirecting only B to it. Then A redirects to Y. Show the three states, the text each tab reads, and why S still reads CAT.",
+  "instructionsSha256": "b126fc23e9402c3144903b1f5598063a7f0815133c456c6f66fd0ec8312b5842",
+  "reasoningEffort": "low",
+  "firstTextMs": 2768,
+  "firstRenderedPanelMs": 6932,
+  "panels": [
+    {
+      "id": "snapshot",
+      "kind": "links",
+      "readyMs": 6932,
+      "renderMs": 71.68
+    }
+  ],
+  "usage": {
+    "input_tokens": 3727,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 333,
+    "output_tokens_details": {
+      "reasoning_tokens": 102
+    },
+    "total_tokens": 4060,
+    "attribution": {
+      "items": {
+        "msg_0ba4b0fd2943e46e016b0ae2e2c37487d29802a328e1783048": {
+          "input_tokens": 75,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 75,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0ba4b0fd2943e46e016b0ae2e5231087d2aef3ca63b3968e3e": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 231,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 231
+            }
+          ]
+        },
+        "rs_0ba4b0fd2943e46e016b0ae2e5078087d29484196c6acf3c44": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 102
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 3650,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 7087,
+  "charsPerSecond": 164,
+  "elapsedMs": 7087
+}

@@ -76,7 +76,9 @@ class EngineeringFigures(unittest.TestCase):
         ax=Figure().subplots()
         sampled(ax,dict(domain=[0,1],times=[0,.25],offset=.02,
                         series=[dict(expr='sin(2*pi*x)',label='Signal')]))
-        residual=ax.child_axes[1].collections[-1].get_offsets()[:,1]
+        _,first_window,second_window=ax.child_axes
+        self.assertEqual(first_window.get_ylim(),second_window.get_ylim())
+        residual=[window.collections[-1].get_offsets()[0,1] for window in (first_window,second_window)]
         np.testing.assert_allclose(residual,[np.sin(.04*np.pi),np.cos(.04*np.pi)-1])
         with self.assertRaises(ValueError):
             sampled(ax,dict(domain=[0,1],times=[.25,.2],series=[dict(expr='x',label='Rate')]))
@@ -110,3 +112,20 @@ class EngineeringFigures(unittest.TestCase):
             next(events([json.dumps(dict(descriptive,kind='tree'))],payload_kind='links'))
         custom=dict(kind='vector',title='Geometry',program='fig.circle(2,2,1);')
         self.assertEqual(next(events([json.dumps(custom)],payload_kind='sampled'))['command']['kind'],'vector')
+
+    def test_node_contents_and_lifetime_share_stable_positions(self):
+        from relationship_views import links
+        nodes=['reader','old','new']
+        first=dict(label='Before',edges=[['reader','old']],absent=['new'],values={'old':'17'})
+        second=dict(label='After',edges=[['reader','new']],values={'old':'17','new':'22'})
+        ax=Figure().subplots()
+        links(ax,dict(nodes=nodes,states=[first,second]))
+        labels=[{t.get_text():t.get_position() for t in band.texts} for band in ax.child_axes]
+        self.assertNotIn('new',labels[0])
+        self.assertEqual(labels[0]['old'],labels[1]['old'])
+        self.assertEqual(labels[0]['17'],labels[1]['17'])
+        self.assertEqual(labels[1]['new'][0],labels[1]['22'][0])
+        with self.assertRaises(ValueError):
+            links(ax,dict(nodes=nodes,states=[dict(first,edges=[['reader','new']])]))
+        with self.assertRaises(ValueError):
+            links(ax,dict(nodes=nodes,states=[dict(first,values={'new':'22'})]))

@@ -1,0 +1,89 @@
+{
+  "id": "shared-snapshot",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "refs",
+      "kind": "vector",
+      "title": "Shared Buffers, Then Copy-on-Write",
+      "headline": "A and B share edits until B switches buffers; snapshot S stays on X",
+      "key": "Arrows show pointers. After B edits X, both tabs see the edit. Switching tabs changes pointers—not buffer contents.",
+      "height": 600,
+      "program": "const c={ink:'#263746',blue:'#d9e8fa',blueLine:'#355f97',teal:'#c4e8dd',tealLine:'#146c5a',orange:'#f9d9d8',orangeLine:'#a12e36',muted:'#667788'}; function box(x,y,w,h,label,sub,fill,stroke){draw('rect',{x,y,width:w,height:h,rx:14,fill,stroke,'stroke-width':3});draw('text',{x:x+w/2,y:y+31,'text-anchor':'middle','font-size':22,'font-weight':'bold',fill:c.ink},label);draw('text',{x:x+w/2,y:y+62,'text-anchor':'middle','font-size':17,fill:c.ink},sub)} function arrow(x1,y1,x2,y2,color){draw('line',{x1,y1,x2,y2,stroke:color,'stroke-width':3});let a=Math.atan2(y2-y1,x2-x1);draw('polygon',{points:`${x2},${y2} ${x2-11*Math.cos(a-.45)},${y2-11*Math.sin(a-.45)} ${x2-11*Math.cos(a+.45)},${y2-11*Math.sin(a+.45)}`,fill:color})} function scene(y,stage,refs,buffers,note){draw('text',{x:48,y:y+22,'font-size':21,'font-weight':'bold',fill:c.ink},stage);let xs={A:175,B:390,S:605};for(const [name,x] of Object.entries(xs)){draw('rect',{x:x-42,y:y+38,width:84,height:48,rx:9,fill:'#f1f3f5',stroke:'#8593a0','stroke-width':2});draw('text',{x,y:y+69,'text-anchor':'middle','font-size':20,'font-weight':'bold',fill:c.ink},name)}for(const [name,x] of Object.entries(xs)){let target=refs[name],tx=target==='X'?320:780,ty=y+148;arrow(x,y+86,tx,ty-30,target==='X'?c.blueLine:c.tealLine)}box(240,y+120,160,76,'X',buffers.X,c.blue,c.blueLine);if(buffers.Y)box(700,y+120,160,76,'Y',buffers.Y,c.teal,c.tealLine);draw('text',{x:48,y:y+224,'font-size':17,fill:c.muted},note)}scene(28,'1 · Initially: every reference points to X',{A:'X',B:'X',S:'X'},{X:'\"cat\"'},'A, B and saved snapshot S share the same stored text.');scene(270,'2 · B edits a character in X, then switches to Y',{A:'X',B:'Y',S:'X'},{X:'\"bat\" · edited',Y:'\"bat\" · B copy'},'The edit to shared X is visible through A and S. B then switches to a new buffer Y; X is unchanged by that switch.');scene(512,'3 · A switches to Y too',{A:'Y',B:'Y',S:'X'},{X:'\"bat\" · saved view',Y:'\"bat\"'},'A and B now share Y. S still points to X, so it remains on the saved snapshot.');"
+    }
+  ],
+  "prompt": "A and B are editor tabs and S is a saved snapshot. All three hold a pointer to text buffer X. After B edits a character, B switches to a new buffer Y. Then A switches to Y as well. Show which references share the same storage at each moment and whether the saved snapshot changes.",
+  "instructionsSha256": "1b4969dabf8ea05b741b13b08ae2656f9267bf0587a7001432f2cb85799f538d",
+  "reasoningEffort": "low",
+  "firstTextMs": 1076,
+  "firstRenderedPanelMs": 15849,
+  "panels": [
+    {
+      "id": "refs",
+      "kind": "vector",
+      "readyMs": 15849,
+      "renderMs": 137.26
+    }
+  ],
+  "usage": {
+    "input_tokens": 3682,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 821,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 4503,
+    "attribution": {
+      "items": {
+        "msg_07e666fb401951fd016b0ae24f9ac487d2a35bf9fb4feb1681": {
+          "input_tokens": 79,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 79,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_07e666fb401951fd016b0ae2503ae887d2b1b6023562933fcf": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 821,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 821
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 3601,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 16030,
+  "charsPerSecond": 156,
+  "elapsedMs": 16030
+}

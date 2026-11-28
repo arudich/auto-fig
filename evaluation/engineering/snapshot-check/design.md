@@ -1,0 +1,3 @@
+# Snapshot diagnostic
+
+The first transfer prompt specifies a redirect after an edit but leaves the order of mutation and copying ambiguous. An unchanged pointer alone cannot establish unchanged text. Preserve those results. Run the same two conditions once on a diagnostic with explicit immutable contents, after seeing the first results. This is a follow-up on a known failure, separate from the fresh prompts. Demand three complete states, bindings to both buffers, visible CAT/BAT contents and an unchanged S→X. Read either buffer labels or handle values. Penalize clipped final state, unsupported claims and missing evidence. Counterbalance the earlier snapshot pair by issuing current then payload. Two Luna calls; use saved commands for subsequent layout experiments.

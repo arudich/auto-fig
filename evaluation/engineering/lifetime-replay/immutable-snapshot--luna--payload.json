@@ -1,0 +1,111 @@
+{
+  "mode": "offline",
+  "source": "immutable-snapshot--luna--payload.json",
+  "sourceBatch": "value-check",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "snapshot",
+      "kind": "links",
+      "title": "Redirecting Tabs Does Not Change the Snapshot",
+      "headline": "A and B can move to Y; S still points to X",
+      "key": "Arrows show references; buffer contents stay fixed. X = CAT · Y = BAT",
+      "nodes": [
+        "A",
+        "B",
+        "S",
+        "X",
+        "Y"
+      ],
+      "states": [
+        {
+          "label": "Initially",
+          "edges": [
+            [
+              "A",
+              "X"
+            ],
+            [
+              "B",
+              "X"
+            ],
+            [
+              "S",
+              "X"
+            ]
+          ],
+          "values": {
+            "A": "reads CAT",
+            "B": "reads CAT",
+            "S": "reads CAT",
+            "X": "CAT"
+          },
+          "absent": [
+            "Y"
+          ]
+        },
+        {
+          "label": "B writes BAT",
+          "edges": [
+            [
+              "A",
+              "X"
+            ],
+            [
+              "B",
+              "Y"
+            ],
+            [
+              "S",
+              "X"
+            ]
+          ],
+          "values": {
+            "A": "reads CAT",
+            "B": "reads BAT",
+            "S": "reads CAT",
+            "X": "CAT",
+            "Y": "BAT"
+          }
+        },
+        {
+          "label": "A redirects to Y",
+          "edges": [
+            [
+              "A",
+              "Y"
+            ],
+            [
+              "B",
+              "Y"
+            ],
+            [
+              "S",
+              "X"
+            ]
+          ],
+          "values": {
+            "A": "reads BAT",
+            "B": "reads BAT",
+            "S": "reads CAT",
+            "X": "CAT",
+            "Y": "BAT"
+          }
+        }
+      ]
+    }
+  ],
+  "edit": "Manual correction to the first state only: record Y as absent until allocation and remove its premature value.",
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 43,
+  "panels": [
+    {
+      "id": "snapshot",
+      "kind": "links",
+      "readyMs": 43,
+      "renderMs": 42.87
+    }
+  ],
+  "totalMs": 43,
+  "charsPerSecond": 18565
+}

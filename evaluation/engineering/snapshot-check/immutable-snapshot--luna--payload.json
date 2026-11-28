@@ -1,0 +1,89 @@
+{
+  "id": "immutable-snapshot",
+  "model": "gpt-6-luna",
+  "condition": "payload",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "states",
+      "kind": "vector",
+      "title": "Copy-on-write preserves the saved snapshot",
+      "headline": "Immutable Buffers: Redirecting Tabs, Not Rewriting Text",
+      "key": "A, B and S are references; writing creates a new buffer and redirects only B.",
+      "height": 600,
+      "program": "const x=260,y=190; const boxes={X:{x:360,y:150,w:190,h:90,label:'Buffer X',text:'CAT',tone:'#d9e8fa',edge:'#355f97'},Y:{x:650,y:150,w:190,h:90,label:'Buffer Y',text:'BAT',tone:'#c4e8dd',edge:'#146c5a'}}; function box(k){const b=boxes[k];draw('rect',{x:b.x,y:b.y,width:b.w,height:b.h,rx:10,fill:b.tone,stroke:b.edge,'stroke-width':3});draw('text',{x:b.x+b.w/2,y:b.y+31,'text-anchor':'middle','font-size':20,'font-weight':'bold',fill:'#222'},b.label);draw('text',{x:b.x+b.w/2,y:b.y+67,'text-anchor':'middle','font-size':28,'font-weight':'bold',fill:'#222'},b.text)} function tab(label,px,py,target){draw('rect',{x:px-48,y:py-24,width:96,height:48,rx:8,fill:'#fff',stroke:'#555','stroke-width':2});draw('text',{x:px,y:py+7,'text-anchor':'middle','font-size':21,'font-weight':'bold',fill:'#222'},label);const b=boxes[target];draw('line',{x1:px,y1:py+26,x2:b.x+b.w/2,y2:b.y,stroke:'#555','stroke-width':2});draw('polygon',{points:`${b.x+b.w/2-6},${b.y+8} ${b.x+b.w/2+6},${b.y+8} ${b.x+b.w/2},${b.y-2}`,fill:'#555'})} function state(y0,note,targets,showY){draw('rect',{x:35,y:y0,width:930,height:155,rx:12,fill:'#fafafa',stroke:'#ddd','stroke-width':2});draw('text',{x:55,y:y0+28,'font-size':18,'font-weight':'bold',fill:'#333'},note);const oldY=boxes.X.y,newY=boxes.Y.y;boxes.X.y=y0+45;boxes.Y.y=y0+45;box('X');if(showY)box('Y');tab('A',120,y0+93,targets[0]);tab('B',230,y0+93,targets[1]);tab('S',120,y0+139,targets[2]);boxes.X.y=oldY;boxes.Y.y=newY} state(25,'1  Before: all references share X',['X','X','X'],false);state(215,'2  B writes BAT: allocate Y; redirect B only',['X','Y','X'],true);state(405,'3  A redirects to Y: S remains on X',['Y','Y','X'],true);draw('text',{x:500,y:585,'text-anchor':'middle','font-size':20,'font-weight':'bold',fill:'#333'},'Read result: A = BAT   ·   B = BAT   ·   S = CAT')"
+    }
+  ],
+  "prompt": "Editor tabs A and B and saved snapshot S initially point to immutable buffer X containing CAT. B writes by allocating buffer Y containing BAT and redirecting only B to it. Then A redirects to Y. Show the three states, the text each tab reads, and why S still reads CAT.",
+  "instructionsSha256": "1b4969dabf8ea05b741b13b08ae2656f9267bf0587a7001432f2cb85799f538d",
+  "reasoningEffort": "low",
+  "firstTextMs": 697,
+  "firstRenderedPanelMs": 14209,
+  "panels": [
+    {
+      "id": "states",
+      "kind": "vector",
+      "readyMs": 14209,
+      "renderMs": 138.8
+    }
+  ],
+  "usage": {
+    "input_tokens": 3678,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 749,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 4427,
+    "attribution": {
+      "items": {
+        "msg_011bb1c4456c8d25016b0ae2a88b3087d29f0970056744cd13": {
+          "input_tokens": 75,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 75,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_011bb1c4456c8d25016b0ae2a8ed2487d2bcb352f1afc2b580": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 749,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 749
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 3601,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 14210,
+  "charsPerSecond": 154,
+  "elapsedMs": 14210
+}

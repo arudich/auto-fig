@@ -12,11 +12,16 @@ def links(ax,p):
     states=items(p['states'],3)
     sets=[]
     for state in states:
+        absent=state.get('absent',[])
+        if not isinstance(absent,list) or any(name not in nodes for name in absent):
+            raise ValueError('Absent nodes must be listed in the global node order.')
         edges=set()
         for pair in items(state['edges'],18,0):
             a,b=items(pair,2,2)
             if a not in nodes or b not in nodes:
                 raise ValueError('Edges must refer to listed nodes.')
+            if a in absent or b in absent:
+                raise ValueError('An absent node cannot have an edge.')
             edges.add((nodes.index(a),nodes.index(b)))
         sets.append(edges)
     n=len(nodes)
@@ -50,7 +55,15 @@ def links(ax,p):
             band.add_patch(FancyArrowPatch(path=path,arrowstyle='-|>',mutation_scale=12,
                                           lw=2 if fresh or removed else 1.4,color=color,
                                           linestyle='--' if removed else '-'))
+        values=state.get('values',{})
+        if not isinstance(values,dict) or any(node not in nodes or node in state.get('absent',[]) for node in values):
+            raise ValueError('State values must name listed nodes.')
         for j,name in enumerate(nodes):
+            if name in state.get('absent',[]):
+                continue
             band.text(j,.015,name,ha='center',va='center',fontsize=10.5,weight='bold',
                       color=INK,bbox=dict(boxstyle='round,pad=.3',facecolor='white',edgecolor=LINE))
+            if name in values:
+                band.text(j,-.245,words(values[name],12),ha='center',va='center',fontsize=10,
+                          weight='bold',color=tone('blue')[1])
     ax.axis('off')

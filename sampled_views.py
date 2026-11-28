@@ -39,6 +39,76 @@ def accumulation(ax, panel):
             ha='center',va='center',weight='bold',color=edge,fontsize=12,transform=ax.transAxes)
 
 
+def _shift_windows(ax, p, curve, times, offset, domain):
+    """Compare two local changes with matched horizontal and vertical scales."""
+    import re
+    from curves import values_at
+    from figures import INK, MUTED, tone, words
+    _,expr=curve
+    blue=tone('blue')[1]
+    orange=tone('orange')[1]
+    axis=words(p.get('x','Time'),32)
+    unit=re.search(r'\(([^()]*)\)\s*$',axis)
+    suffix=' '+unit[1] if unit else ''
+    y_axis=words(p.get('y','Amplitude'),32)
+    t=np.linspace(*domain,SAMPLES)
+    wave=values_at(expr,t)
+    ontime=values_at(expr,times)
+    shifted=values_at(expr,times+offset)
+
+    overview=ax.inset_axes([.10,.62,.86,.32])
+    overview.plot(t,wave,color=blue,lw=2.1)
+    overview.scatter(times,ontime,s=37,facecolor='white',edgecolor=blue,zorder=4)
+    overview.scatter(times+offset,shifted,s=27,color=orange,marker='D',zorder=5)
+    overview.set_ylabel(y_axis,fontsize=10)
+    overview.set_xlabel(axis,fontsize=10,labelpad=1)
+    overview.margins(x=.025,y=.16)
+    overview.spines[['top','right']].set_visible(False)
+    overview.tick_params(labelsize=9,colors=MUTED)
+    # Labels share the top margin but keep their horizontal order for nearby events.
+    tag_x=np.array([overview.transAxes.inverted().transform(overview.transData.transform((x,0)))[0] for x in times])
+    if tag_x[1]-tag_x[0]<.12:
+        center=np.clip(tag_x.mean(),.065,.935)
+        tag_x=center+np.array([-.06,.06])
+    for i,(x,y,tag) in enumerate(zip(times,ontime,tag_x)):
+        overview.annotate('AB'[i],xy=(x,y),xytext=(tag,1.06),textcoords='axes fraction',
+                          ha='center',weight='bold',fontsize=10,color=INK,
+                          arrowprops=dict(arrowstyle='-',color=MUTED,lw=.8,shrinkB=4))
+
+    # Subtract each on-time reading. Equal screen distances mean equal amplitude errors.
+    elapsed=np.linspace(0,offset,129)
+    changes=[values_at(expr,x+elapsed)-y for x,y in zip(times,ontime)]
+    low=min(0,min(v.min() for v in changes))
+    high=max(0,max(v.max() for v in changes))
+    pad=(high-low)*.18 or .1
+    errors=np.abs(shifted-ontime)
+    order=np.argsort(errors)
+    small,big=errors[order]
+    if small>64*np.finfo(float).eps*max(np.max(np.abs(ontime)),big) and big>1.05*small:
+        site='AB'[order[1]]
+        ax.text(.5,.457,f'Same time shift   ·   {big/small:.3g}× larger change at {site}',
+                transform=ax.transAxes,ha='center',va='center',fontsize=12,color=INK,weight='bold')
+    for i,(x,change) in enumerate(zip(times,changes)):
+        chart=ax.inset_axes([.11+i*.48,.14,.34,.23])
+        chart.set_title(f'{"AB"[i]}   At {x:g}{suffix}',fontsize=11,weight='bold',loc='left',color=INK,pad=6)
+        chart.axhline(0,color=MUTED,lw=.8)
+        chart.plot(elapsed,change,color=blue,lw=2)
+        chart.scatter(0,0,facecolor='white',edgecolor=blue,s=40,zorder=4)
+        delta=shifted[i]-ontime[i]
+        chart.vlines(offset,0,delta,colors=orange,lw=1.6,linestyles='--')
+        chart.scatter(offset,delta,color=orange,marker='D',s=32,zorder=5)
+        chart.set_xlim(-.08*offset,offset*1.09)
+        chart.set_ylim(low-pad,high+pad)
+        chart.set_xticks([0,offset],['On time',f'{offset:+g}{suffix}'])
+        if i==0:
+            chart.set_ylabel('Change',fontsize=10)
+        chart.spines[['top','right']].set_visible(False)
+        chart.tick_params(labelsize=9,colors=MUTED)
+        chart.text(.5,-.53,f'{y_axis} change  {delta:+.4g}',transform=chart.transAxes,
+                   color=orange,weight='bold',fontsize=11,ha='center')
+    ax.axis('off')
+
+
 def sampled(ax,p):
     """Draw analytic curves and evaluate observations at their actual sample times."""
     from figures import INK,MUTED,items,number,point,tone,words
@@ -75,6 +145,9 @@ def sampled(ax,p):
     if offset and (len(series)!=1 or min(times+offset)<lo or max(times+offset)>hi):
         raise ValueError('Offset samples need one curve and must stay inside the domain.')
     curves=[(words(s['label'],36),s['expr']) for s in series]
+    if offset and len(times)==2:
+        _shift_windows(ax,p,curves[0],times,offset,(lo,hi))
+        return
     t=np.linspace(lo,hi,SAMPLES)
     samples=[]
     main=ax.inset_axes([.08,.43,.89,.47])
