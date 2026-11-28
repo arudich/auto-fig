@@ -248,7 +248,13 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.reply(project_exports.from_web(data))
             if self.path.startswith("/api/reviews/"):
                 action = self.path.rsplit('/',1)[1]
-                result = review_studio.post(action,data)
+                if action=='apply-title':
+                    result=review_studio.retitle(review_studio.token(data['room']),review_studio.token(data['parent']),review_studio.token(data['id']))
+                elif action=='check-title':
+                    result=review_studio.check_title(review_studio.token(data['room']),review_studio.token(data['id']))
+                else:
+                    result=review_studio.post(action,data)
+                project_exports.sync_reviews(data['room'])
                 if action=='feedback' and data.get('kind') in ('scope','preference'):
                     # Save the two exact images and event IDs with each comparative judgment.
                     result['export'] = project_exports.from_web({'kind':'review','room':data['room']})
@@ -294,6 +300,9 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Content-Type","application/x-ndjson")
         self.send_header("Cache-Control","no-store")
         self.end_headers()
+        def fail_attempt(reason):
+            if data.get('reviewRoom'):
+                review_studio.stream_error(data['reviewRoom'],data['session'],reason)
         def emit(event):
             self.wfile.write(json.dumps(event).encode() + b"\n")
             self.wfile.flush()
@@ -323,10 +332,13 @@ class Handler(SimpleHTTPRequestHandler):
                 if capture:
                     emit(dict(type='record',output=''.join(output),usage=usage))
         except (BrokenPipeError,ConnectionResetError):
-            pass
+            fail_attempt('Connection closed before the figure was saved.')
         except urllib.error.HTTPError as e:
-            emit({"type":"error","message":f"Provider returned HTTP {e.code}. Check access, model selection and usage limits."})
+            message=f"Provider returned HTTP {e.code}. Check access, model selection and usage limits."
+            fail_attempt(message)
+            emit({"type":"error","message":message})
         except Exception as e:
+            fail_attempt(str(e) or type(e).__name__)
             emit({"type":"error","message":str(e)})
 
 

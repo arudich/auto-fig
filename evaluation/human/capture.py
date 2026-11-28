@@ -12,7 +12,12 @@ FIRST='01a21ef9-525f-79b3-89af-453022ae3440'
 
 def save(path, obj):
     path.parent.mkdir(parents=True,exist_ok=True)
-    path.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n')
+    from tempfile import NamedTemporaryFile
+    content=(json.dumps(obj,ensure_ascii=False,indent=2)+'\n').encode()
+    if path.exists() and path.read_bytes()==content:return
+    with NamedTemporaryFile(dir=path.parent,delete=False) as tmp:
+        tmp.write(content)
+    Path(tmp.name).replace(path)
 
 def snapshot(key, path):
     """Keep the reviewed PNG intact even when its working path is overwritten."""
@@ -111,6 +116,7 @@ def import_reader_room(data):
         archive['automatedChain']=data['automatedChain']
     if data.get('originalObjective'):
         archive['originalObjective']=data['originalObjective']
+    if data.get('machineEvents'):archive['machineEvents']=data['machineEvents']
     archive['revisions']=[]
     pictures={}
     for revision in data['revisions']:
@@ -124,21 +130,44 @@ def import_reader_room(data):
         archive['revisions'].append({k:v for k,v in revision.items() if k!='png'})
     if dest.exists():
         prior=json.loads(dest.read_text())
-        for key in ('revisions','feedback'):
-            if prior[key]!=archive[key][:len(prior[key])]:raise ValueError('Historical review data diverged')
+        for key in ('revisions','feedback','machineEvents'):
+            previous=prior.get(key,[])
+            incoming=archive.get(key,[])
+            if previous!=incoming[:len(previous)]:raise ValueError('Historical review data diverged')
     (folder/'images').mkdir(parents=True,exist_ok=True)
     for digest,image in pictures.items():
         png=folder/'images'/(digest+'.png')
         if not png.exists():png.write_bytes(image)
     save(dest,archive)
     revisions={r['id']:r for r in archive['revisions']}
+    for r in revisions.values():
+        if r['model']=='Local headline edit':
+            if not re.fullmatch(r'[A-Za-z0-9_-]{1,100}',r['id']):raise ValueError('Invalid headline edit ID')
+            save(folder/'edits'/data['id']/(r['id']+'.json'),dict(room=data['id'],parent=r['parent'],revision=r['id'],
+                 headline=next((p['headline'] for p in r['scene'] if p.get('headline')),data['title']),
+                 parentSha256=revisions[r['parent']]['sha'],imageSha256=r['sha']))
+    for e in archive.get('machineEvents',[]):
+        if e['kind']=='machine-title-end':
+            if not re.fullmatch(r'[A-Za-z0-9_-]{1,100}',e['id']):raise ValueError('Invalid title check ID')
+            save(folder/'checks'/data['id']/(e['id']+'.json'),
+                 dict(room=data['id'],revision=e['revision'],event=e['id'],**json.loads(e['value'])))
+    telemetry={}
+    for e in archive.get('machineEvents',[]):
+        if e['kind'] in ('machine-draw-start','machine-stream-error','machine-draw-end'):
+            value=json.loads(e['value'])
+            attempt=telemetry.setdefault(value['request'],{})
+            if e['kind']=='machine-stream-error':
+                attempt['streamError']=value['detail']
+                if 'state' in attempt:continue
+            attempt.update(value,updated=e['created'])
     for event in archive['feedback']:
         if event['kind']!='request':continue
         if not re.fullmatch(r'[A-Za-z0-9_-]{1,100}',event['id']):raise ValueError('Invalid revision request ID')
         version=revisions.get(event['id'])
         save(folder/'turns'/data['id']/(event['id']+'.json'),dict(room=data['id'],title=data['title'],
             parent=event['revision'],event=event['id'],text=event['value'],created=event['created'],
-            model=version['model'] if version else None,imageSha256=version['sha'] if version else None))
+            model=version['model'] if version else telemetry.get(event['id'],{}).get('model'),imageSha256=version['sha'] if version else None,
+            **({'attempt':telemetry[event['id']]} if event['id'] in telemetry else {})))
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

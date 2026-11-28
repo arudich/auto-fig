@@ -102,8 +102,10 @@ def process_one(items,key):
             if existing.exists():
                 prior=json.loads(existing.read_text())
                 revisions=[{k:v for k,v in r.items() if k!='png'} for r in data['revisions']]
-                older=(revisions==prior['revisions'][:len(revisions)] and data['feedback']==prior['feedback'][:len(data['feedback'])] and
-                       (len(revisions)<len(prior['revisions']) or len(data['feedback'])<len(prior['feedback'])))
+                current=dict(data,revisions=revisions)
+                fields=('revisions','feedback','machineEvents')
+                older=(all(current.get(k,[])==prior.get(k,[])[:len(current.get(k,[]))] for k in fields)
+                       and any(len(current.get(k,[]))<len(prior.get(k,[])) for k in fields))
             if not older:capture.import_reader_room(data)
             ledger.publish()
             row['room']=room
@@ -120,7 +122,23 @@ def process_one(items,key):
         row.update(intake='pending',error=str(exc))
     checkpoint(items)
 
+def sync_reviews(room=None):
+    """Refresh the canonical, deduplicated review archive without minting a full export per comment."""
+    with locked():
+        with review_studio.database() as db:
+            rows=db.execute('SELECT room,generation FROM review_intake'+(' WHERE room=?' if room else ''),
+                        (room,) if room else ()).fetchall()
+        for name,generation in rows:
+            data=review_studio.get(name,export=True)
+            capture.import_reader_room(data)
+        if rows:
+            ledger.publish()
+            with review_studio.database() as db:
+                db.executemany('DELETE FROM review_intake WHERE room=? AND generation=?',rows)
+
+
 def pending():
+    sync_reviews()
     with locked():
         items=index()
         # A process can stop between writing the immutable artifact and its receipt.

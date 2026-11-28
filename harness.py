@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import re
+from title_review import RULE as HEADLINE_RULE
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -10,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 
 def instructions():
     index, schema = (ROOT / 'drawing-api.md').read_text().split('\n\n', 1)
-    return index + '\n\n' + (ROOT / 'drawing.md').read_text() + '\nDrawing API\n' + schema
+    return index + '\n\n' + (ROOT / 'drawing.md').read_text() + '\n'+HEADLINE_RULE+'\nDrawing API\n' + schema
 
 
 def input_context(recent,scene,text,objective=None):
@@ -63,7 +64,7 @@ def for_turn(prompt):
     prefixes = tuple(kind + ':' for kind in (*ROUTE_KINDS[route], 'vector'))
     catalog = (ROOT / 'drawing-api.md').read_text().splitlines()
     signatures = [line for line in catalog if line.startswith(prefixes)]
-    return ((ROOT / 'drawing.md').read_text() + '\nAvailable operations for this turn\n'
+    return ((ROOT / 'drawing.md').read_text() + '\n'+HEADLINE_RULE+'\nAvailable operations for this turn\n'
             + '\n'.join(signatures))
 
 

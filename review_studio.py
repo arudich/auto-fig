@@ -45,6 +45,7 @@ def database():
         db.execute('PRAGMA foreign_keys=ON')
         db.executescript("""
         CREATE TABLE IF NOT EXISTS rooms(id TEXT PRIMARY KEY,title TEXT NOT NULL,prompt TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS review_intake(room TEXT PRIMARY KEY REFERENCES rooms, generation INTEGER NOT NULL);
         CREATE TABLE IF NOT EXISTS objectives(room TEXT PRIMARY KEY REFERENCES rooms, text TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS revisions(room TEXT REFERENCES rooms,id TEXT,parent TEXT,text TEXT,model TEXT,scene TEXT,
           png BLOB,sha TEXT,created TEXT DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(room,id),
@@ -158,8 +159,96 @@ def get(room=None,ident=None,export=False):
                         questions[child['id']]=item['readerQuestion']
             if questions:
                 result['comparisonQuestions']=questions
+        events=result['feedback']
+        result['feedback']=[e for e in events if not e['kind'].startswith('machine-')]
+        machine=[e for e in events if e['kind'].startswith('machine-')]
+        if machine:result['machineEvents']=machine
         result['schema']='autofig.reader-room.v1'
         return result
+
+def technical_event(db,room,revision_id,request,phase,detail):
+    """Append machine telemetry separately from reader judgments in the event stream."""
+    event='machine-'+hashlib.sha256((request+'/'+phase).encode()).hexdigest()
+    payload=json.dumps(dict(request=request, **detail),ensure_ascii=False)
+    row=db.execute('INSERT OR IGNORE INTO feedback(room,revision,id,kind,value,created) VALUES(?,?,?,?,?,?)',
+               (room,revision_id,event,'machine-'+phase,payload,datetime.now(timezone.utc).isoformat()))
+    return bool(row.rowcount)
+
+
+def dirty(db,room):
+    db.execute('INSERT INTO review_intake VALUES(?,1) ON CONFLICT(room) DO UPDATE SET generation=generation+1',(room,))
+
+
+def attempt_end(db,room,request,state,detail):
+    request=token(request)
+    row=db.execute("SELECT revision FROM feedback WHERE room=? AND id=? AND kind='request'",(room,request)).fetchone()
+    if not row:raise ValueError('Missing parent request for this draw outcome.')
+    if state not in ('failed','no-change','saved','partial'):raise ValueError('Unknown draw outcome.')
+    return technical_event(db,room,row[0],request,'draw-end',dict(state=state,detail=words(detail,2000)))
+
+
+def stream_error(room,request,reason):
+    """A stream failure can still have a usable, separately saved partial revision."""
+    with database() as db:
+        row=db.execute("SELECT revision FROM feedback WHERE room=? AND id=? AND kind='request'",(room,request)).fetchone()
+        if row:
+            technical_event(db,room,row[0],request,'stream-error',dict(state='failed',detail=reason[:1800]))
+            dirty(db,room)
+
+
+def retitle(room,parent,ident):
+    """Apply the recorded editorial suggestion as an auditable child, preserving the drawing."""
+    from tempfile import TemporaryDirectory
+    from export_trial import export as export_png
+    from title_review import headline
+    with database() as db:
+        row=db.execute('SELECT scene,sha FROM revisions WHERE room=? AND id=?',(room,parent)).fetchone()
+        audits=db.execute("SELECT value FROM feedback WHERE room=? AND revision=? AND kind='machine-title-end' ORDER BY rowid DESC",
+                          (room,parent))
+        audit=next((json.loads(value) for (value,) in audits),None)
+        if not row or not audit or audit.get('review',{}).get('verdict')!='revise' or row['sha']!=audit['sha256']:raise ValueError('No verified headline suggestion for this revision.')
+        scene=json.loads(row['scene'])
+        fallback=db.execute('SELECT title FROM rooms WHERE id=?',(room,)).fetchone()[0]
+    old=headline(scene,fallback)
+    new=words(audit['review']['replacement'],120)
+    if not new or old==new or not scene:raise ValueError('No changed headline.')
+    panel=next((p for p in scene if p.get('headline')),scene[0])
+    panel['headline']=new
+    if panel.get('title')==old:panel['title']=new
+    with TemporaryDirectory() as tmp:
+        png=Path(tmp)/'figure.png'
+        export_png(dict(commands=scene),png)
+        with database() as db:
+            revision(db,room,ident,parent,'Apply the headline suggestion: '+new,'Local headline edit',scene,png.read_bytes())
+            dirty(db,room)
+    return {'saved':True,'headline':new}
+
+
+def check_title(room,ident):
+    from title_review import headline,review,MODEL,RULE
+    from time import monotonic
+    with database() as db:
+        row=db.execute('SELECT r.scene,r.sha,m.title,COALESCE(o.text,m.prompt) AS objective FROM revisions r '
+                       'JOIN rooms m ON m.id=r.room LEFT JOIN objectives o ON o.room=m.id WHERE r.room=? AND r.id=?',
+                       (room,ident)).fetchone()
+        if not row:raise ValueError('Unknown revision.')
+        title=headline(json.loads(row['scene']),row['title'])
+        audit=hashlib.sha256(json.dumps([ident,row['sha'],row['objective'],title,RULE,MODEL]).encode()).hexdigest()
+        if not technical_event(db,room,ident,audit,'title-start',dict(model=MODEL,title=title)):
+            return {'requested':False}
+        dirty(db,room)
+    record=dict(title=title,sha256=row['sha'])
+    started=monotonic()
+    try:
+        record.update(review=review(row['objective'],title,record),status='complete')
+    except Exception as error:
+        record.update(status='failed',error=str(error)[:1600])
+    record['elapsedMs']=round((monotonic()-started)*1000)
+    with database() as db:
+        technical_event(db,room,ident,audit,'title-end',record)
+        dirty(db,room)
+    return {'requested':True,'result':record}
+
 
 def post(action,data):
     room=token(data['room'])
@@ -169,6 +258,13 @@ def post(action,data):
             pin_objective(db,room,data.get('originalObjective',data['prompt']))
         elif action=='revision':
             revision(db,room,data['id'],token(data['parent']),data['text'],data['model'],data['scene'],base64.b64decode(data['png'],validate=True))
+            if db.execute("SELECT 1 FROM feedback WHERE room=? AND id=? AND kind='request'",(room,data['id'])).fetchone():
+                reason=data.get('partialReason')
+                attempt_end(db,room,data['id'],'partial' if reason else 'saved',
+                            'Partial revision saved. '+words(reason,1700) if reason else 'Figure saved.')
+        elif action=='draw-outcome':
+            if data['state'] not in ('failed','no-change'):raise ValueError('Invalid client draw status.')
+            attempt_end(db,room,data['id'],data['state'],data['detail'])
         elif action=='feedback':
             kind=data['kind'];v=words(data['value'],12000)
             if kind in RUBRIC_DIMENSIONS:
@@ -192,7 +288,10 @@ def post(action,data):
                        (*values,datetime.now(timezone.utc).isoformat()))
             if tuple(db.execute('SELECT room,revision,id,kind,value FROM feedback WHERE room=? AND id=?',(room,values[2])).fetchone())!=values:
                 raise ValueError('Feedback ID already used')
+            if kind=='request' and data.get('model'):
+                technical_event(db,room,values[1],values[2],'draw-start',dict(model=words(data['model'],120)))
         else:raise ValueError('Unknown review operation')
+        dirty(db,room)
     return {'saved':True}
 
 if __name__=='__main__':

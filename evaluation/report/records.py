@@ -191,6 +191,17 @@ def records():
                          end=run['elapsedMs']/1000 if 'elapsedMs' in run else None,scores=None,image=None,
                          comparedImages=[p['path'] for p in run['images']],readerSlideReady=None,
                          note=answer.get('reason') or answer.get('prediction') or run.get('error')))
+    for path in sorted((rooms/'edits').glob('*/*.json')):
+        edit=json.loads(path.read_bytes())
+        rows.append(dict(path=str(path.relative_to(ROOT)),group='local headline edits',topic=edit['room'],
+                         model='local',arm='apply suggestion',status='complete',first=None,end=None,scores=None,
+                         image=str((rooms/'images'/(edit['imageSha256']+'.png')).relative_to(ROOT)),note=edit['headline'],readerSlideReady=None))
+    for path in sorted((rooms/'checks').glob('*/*.json')):
+        audit=json.loads(path.read_bytes())
+        rows.append(dict(path=str(path.relative_to(ROOT)),group='live headline reviews',topic=audit['room'],
+                         model=audit['model'].split('-')[-1],arm='standalone title',status=audit['status'],
+                         first=None,end=audit['elapsedMs']/1000,scores=None,image=None,
+                         note=audit.get('review',{}).get('reason') or audit.get('error'),readerSlideReady=None))
     for path in sorted((rooms/'turns').glob('*/*.json')):
         turn=json.loads(path.read_text())
         history=json.loads((rooms/(turn['room']+'.json')).read_text())
@@ -199,8 +210,8 @@ def records():
         image=str((rooms/'images'/(digest+'.png')).relative_to(ROOT)) if digest else None
         rows.append(dict(path=str(path.relative_to(ROOT)),group='review studio revisions',topic=turn['title'],
                          arm='reader request',model=(turn['model'] or 'unknown').split('-')[-1],
-                         status='saved revision' if digest else 'no saved revision',first=None,end=None,
-                         scores=None,image=image,note=turn['text'],readerSlideReady={'slide-ready':True,'revise':False}.get(verdict)))
+                         status=turn.get('attempt',{}).get('state') or ('saved revision' if digest else 'no saved revision'),first=None,end=None,
+                         scores=None,image=image,note=turn['text']+(' · '+turn['attempt']['detail'] if turn.get('attempt',{}).get('detail') and turn['attempt'].get('state')!='saved' else ''),readerSlideReady={'slide-ready':True,'revise':False}.get(verdict)))
     for path in sorted((ROOT/'evaluation/refinement/export-checks').glob('*.json')):
         d=json.loads(path.read_text())
         rows.append(dict(path=str(path.relative_to(ROOT)),group='local PNG export',topic='L-BFGS formula layout',

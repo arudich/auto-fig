@@ -16,6 +16,35 @@ function show(data) {
   at('units').textContent = data.units;
   at('status').textContent = data.reviews + ' review units with classified change requests · ' +
     data.pending.length + ' awaiting classification · Refreshes every 15 seconds';
+  const repeats=at('repeats');repeats.replaceChildren(el('h2','Repeated Complaints'));
+  for(const flag of data.repeatFlags){
+    const row=el('details');row.id='repeat-'+flag.theme;row.open=open.has(row.id)||location.hash==='#'+row.id;
+    const state=flag.unverified.length?'Needs follow-up':flag.possible.length?'Possible recurrence':'Checked against recorded evidence';
+    row.append(el('summary',flag.label+' · '+state),el('p',flag.observations+' distinct observations across '+flag.units+' review units · '+flag.repeatedEntries+' repeated entries on the same revision.'));
+    if(flag.possible.length)row.append(el('p','Awaiting classification · '+flag.possible.join(', ')));
+    if(flag.unverified.length)row.append(el('p','Sources awaiting a linked check · '+flag.unverified.join(', ')));
+    const theme=data.themes.find(t=>t.id===flag.theme);
+    if(theme){
+      const seen=new Set();
+      for(const item of theme.evidence.slice().reverse()){
+        const key=item.review+' '+item.quote;
+        if(seen.has(key))continue;
+        seen.add(key);
+        const line=el('p',item.topic+' · “'+item.quote+'”');
+        if(item.review.includes('/')){
+          const [room,id]=item.review.split('/');
+          const link=el('a','Open revision');
+          link.href='/review.html?'+new URLSearchParams({room,v:id});
+          line.append(' ',link);
+        }
+        row.append(line);
+      }
+      for(const study of theme.interventions.map(id=>studies.get(id)).filter(s=>s.reviewedSources?.length)){
+        row.append(el('p',study.result),evidence('Inspect the recorded check',study.sources[0]));
+      }
+    }
+    repeats.append(row);
+  }
   const cards = data.themes.map(theme => {
     const card = el('details');
     card.id = theme.id;

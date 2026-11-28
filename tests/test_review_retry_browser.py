@@ -1,0 +1,91 @@
+"""Exercise the ordinary review page with a deterministic failed stream and no-op."""
+import json
+import os
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
+import threading
+import unittest
+from unittest.mock import patch
+
+from app import Handler
+import review_studio
+
+BROWSER=next((p for n in ('chromium','google-chrome','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+              if (p:=shutil.which(n))),None)
+PAGE="""<!doctype html><iframe id=f src="/review.html?room=graph-diffusion&v=initial"></iframe><script>
+const frame=document.getElementById('f'),wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function until(fn){for(let i=0;i<220;i++){if(fn())return;await wait(50)}throw Error('Timeout waiting for UI');}
+const el=id=>frame.contentDocument?.getElementById(id);
+async function send(text){
+ const w=el('words');w.value=text;w.dispatchEvent(new Event('input'));el('revise').click();
+ await until(()=>!el('revise').disabled && !el('attempt').hidden);
+}
+(async()=>{try{
+ await until(()=>el('version')?.textContent.includes('Revision 1'));
+ await send('The title should teach the method.');
+ if(!el('attempt').textContent.includes('Fixture provider error')||!el('words').value)throw Error('Failure lost');
+ await send('Revise as described');
+ if(!el('attempt').textContent.includes('no visible change')) throw Error('No-change outcome missing');
+ const previous=frame.contentDocument;frame.contentWindow.location.reload();
+ await until(()=>frame.contentDocument!==previous);
+ await until(()=>el('version')?.textContent.includes('Revision 1') && el('attempt')?.textContent.includes('no visible change'));
+ if(!el('logbook').textContent.includes('Fixture provider error'))throw Error('Historic failure missing');
+ await send('Retry the saved instructions');
+ if(!el('attempt').textContent.includes('Partial revision saved'))throw Error('Lost valid prefix: '+el('attempt').textContent+' '+el('status')?.textContent);
+ const partialPage=frame.contentDocument;frame.contentWindow.location.reload();
+ await until(()=>frame.contentDocument!==partialPage);
+ await until(()=>el('attempt')?.textContent.includes('Malformed trailing command'));
+ if(el('words').value!=='Retry the saved instructions')throw Error('Partial revision lost retry draft');
+ await fetch('/finished',{method:'POST',body:'ok'});
+}catch(e){await fetch('/finished',{method:'POST',body:e.message})}})();
+</script>"""
+
+
+@unittest.skipUnless(BROWSER,'Chrome required for the review-room integration check')
+class RetryBrowserTests(unittest.TestCase):
+    def test_error_and_no_change_remain_visible_across_reload(self):
+        payloads=[];finished=threading.Event();outcome=[]
+        class Fixture(Handler):
+            def log_message(self,*args):pass
+            def do_GET(self):
+                if self.path=='/fixture':
+                    self.send_response(200);self.send_header('Content-Type','text/html');self.end_headers();self.wfile.write(PAGE.encode());return
+                return super().do_GET()
+            def do_POST(self):
+                if self.path=='/finished':
+                    outcome.append(self.rfile.read(int(self.headers['Content-Length'])).decode())
+                    self.send_response(204);self.end_headers();finished.set();return
+                if self.path=='/api/reviews/check-title':
+                    self.rfile.read(int(self.headers['Content-Length']))
+                    self.send_response(200);self.end_headers();self.wfile.write(b'{}');return
+                if self.path=='/api/turn':
+                    payloads.append(json.loads(self.rfile.read(int(self.headers['Content-Length']))))
+                    data=([dict(type='error',message='Fixture provider error')] if len(payloads)==1 else
+                          [dict(type='command',command=dict(op='noop')),dict(type='done')])
+                    if len(payloads)==3:
+                        panel=dict(payloads[-1]['scene'][0],headline='A New Lesson')
+                        data=[dict(type='command',command=panel),dict(type='error',message='Malformed trailing command')]
+                    self.send_response(200);self.send_header('Content-Type','application/x-ndjson');self.end_headers()
+                    self.wfile.write(('\n'.join(map(json.dumps,data))+'\n').encode());return
+                return super().do_POST()
+        with TemporaryDirectory() as tmp,patch.dict(os.environ,{'AUTOFIG_REVIEW_DB':str(Path(tmp)/'review.db')}),patch('project_exports.sync_reviews'):
+            with ThreadingHTTPServer(('127.0.0.1',0),Fixture) as server:
+                thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+                proc=subprocess.Popen([BROWSER,'--headless','--disable-gpu','--no-first-run','--use-mock-keychain',
+                       '--disable-extensions','--disable-background-networking','--user-data-dir='+tmp+'/profile',
+                       'http://127.0.0.1:'+str(server.server_port)+'/fixture'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                try:
+                    self.assertTrue(finished.wait(40),'Browser did not finish')
+                    self.assertEqual(outcome,['ok'])
+                    self.assertIn('Earlier revision request: The title should teach the method.',payloads[1]['recent'])
+                    room=review_studio.get('graph-diffusion')
+                    terminal=[json.loads(e['value'])['state'] for e in room['machineEvents'] if e['kind']=='machine-draw-end']
+                    self.assertEqual(terminal,['failed','no-change','partial'])
+                finally:
+                    proc.terminate()
+                    try:proc.wait(timeout=4)
+                    except subprocess.TimeoutExpired:proc.kill();proc.wait()
+                    server.shutdown();thread.join()

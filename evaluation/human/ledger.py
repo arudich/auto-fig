@@ -96,7 +96,7 @@ def publish():
             image=HERE/'reader-rooms/images'/(digest+'.png')
             if sha256(image.read_bytes()).hexdigest()!=digest:raise ValueError('Reviewed PNG changed')
             events=[e for e in data['feedback'] if e['revision']==revision['id']]
-            latest={e['kind']:dict(value=e['value'],event=e['id']) for e in events if e['kind'] not in ('request','comment')}
+            latest={e['kind']:dict(value=e['value'],event=e['id']) for e in events if e['kind'] not in ('request','comment') and not e['kind'].startswith('machine-')}
             revisions[revision['id']]=dict(image=link(image),judgments=latest,
                 comments=[dict(event=e['id'],kind=e['kind'],words=e['value']) for e in events if e['kind'] in ('request','comment')])
         snapshot['exportedReviewRooms'][room]=dict(events=len(data['feedback']),revisions=revisions)

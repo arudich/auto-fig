@@ -4,6 +4,7 @@ from functools import lru_cache
 import json
 from pathlib import Path
 import re
+from evaluation.feedback.recurrence import flags
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -38,9 +39,9 @@ def collect(human=HUMAN, config=HERE, exports=ROOT/'exports'):
     def add(key, review, topic, source, quote):
         mentions[key].append(dict(review=review, topic=topic, source=source, quote=quote))
 
-    def queue(source, topic, quote):
+    def queue(source, topic, quote, unit=None):
         suggested = [row['label'] for row in themes.values() if re.search(row['suggest'], quote, re.I)]
-        pending.append(dict(source=source, topic=topic, quote=quote, suggested=suggested))
+        pending.append(dict(source=source, topic=topic, quote=quote, unit=unit or source, suggested=suggested))
 
     for row in notes:
         if row['judgment'] != 'change' or row['id'] in catalog['recaps']:
@@ -78,12 +79,13 @@ def collect(human=HUMAN, config=HERE, exports=ROOT/'exports'):
             if mirrored and triage.get(mirrored[1]) == 'annotated':
                 continue
             if source not in room_annotations:
-                queue(source, room['title'], event['value'])
+                queue(source, room['title'], event['value'], room['id']+'/'+event['revision'])
                 continue
             for annotation in room_annotations[source]:
                 a, b = annotation['span']
                 if event['value'][a:b] != annotation['quote']:
                     raise ValueError('Changed reader source ' + source)
+                if annotation.get('judgment','change')!='change':continue
                 add(annotation['theme'], room['id'] + '/' + event['revision'], room['title'],
                     source, annotation['quote'])
 
@@ -109,7 +111,7 @@ def collect(human=HUMAN, config=HERE, exports=ROOT/'exports'):
                          priority=catalog['priority'].get(key, []),
                          interventions=[c['id'] for c in changes if key in c['themes']]))
     rows.sort(key=lambda r: (-r['reviews'], -r['mentions'], r['id']))
-    return dict(themes=rows, interventions=changes, pending=pending,
+    return dict(themes=rows, interventions=changes, pending=pending, repeatFlags=flags(rows,pending,changes),
                 reviews=len({m['review'] for items in mentions.values() for m in items}),
                 units='A review unit is a conversation turn, Studio message, or reviewed revision in a review room. '
                       'Distinct quoted observations can recur within one unit. An observation can concern two themes. '

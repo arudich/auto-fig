@@ -1,3 +1,4 @@
+import {revisionContext} from './review-context.js';
 import {saveExport} from './project-exports.js';
 import {Plate} from './plates.js';
 import {apply} from './scene.js';
@@ -63,6 +64,46 @@ function render(){
     const b=pick($('versions'),String(number(r.id)),r===selected,()=>select(r.id));
     b.setAttribute('aria-label','View revision '+number(r.id));b.title=r.parent?'From revision '+number(r.parent):'Starting figure';
   }
+  const records=(data.machineEvents||[]).map(f=>({...JSON.parse(f.value),kind:f.kind,revision:f.revision}));
+  const request=data.feedback.filter(f=>f.revision===selected.id&&f.kind==='request').at(-1);
+  const attempt=request&&(records.find(f=>f.request===request.id&&f.kind==='machine-draw-end')||
+    records.find(f=>f.request===request.id&&f.kind==='machine-stream-error'));
+  const partial=records.find(f=>f.request===selected.id&&f.kind==='machine-draw-end'&&f.state==='partial');
+  const saved=request&&data.revisions.some(r=>r.id===request.id);
+  const start=request&&records.find(f=>f.request===request.id&&f.kind==='machine-draw-start');
+  const notice=$('attempt');
+  notice.hidden=!partial&&(!request||saved);
+  if(!notice.hidden) notice.textContent=partial?partial.detail:attempt?(names[start?.model]||start?.model||'Drawer')+' · '+attempt.detail:
+    (busy?'Drawing this revision…':'Request recorded. No saved figure or final outcome for this attempt.');
+  const audit=records.filter(r=>r.revision===selected.id&&r.kind==='machine-title-end').at(-1);
+  const checking=records.some(r=>r.revision===selected.id&&r.kind==='machine-title-start');
+  $('titleCheck').hidden=false;
+  if(!audit){
+    if(checking) $('titleCheck').textContent='Headline review requested. No verdict recorded yet.';
+    else {
+      const button=make('button','Check headline','secondary');button.disabled=busy;
+      button.onclick=async()=>{
+        const id=selected.id;button.disabled=true;button.textContent='Checking headline…';
+        try{await api('reviews/check-title',{room,id});data=await (await api(endpoint)).json();render();}
+        catch(error){status('Headline check unavailable: '+error.message);button.disabled=false;button.textContent='Check headline';}
+      };
+      $('titleCheck').replaceChildren(button);
+    }
+  }
+  if(audit) $('titleCheck').textContent=audit.review?'Headline check · '+audit.review.verdict+' · '+audit.review.reason:
+       'Headline check unavailable · '+(audit.error||'No verdict received.');
+  if(audit?.review?.verdict==='revise'){
+    const button=make('button','Use “'+audit.review.replacement+'”','secondary');
+    button.disabled=busy;
+    button.onclick=async()=>{
+      const parent=selected.id,id=crypto.randomUUID();busy=true;render();
+      try{
+        await api('reviews/apply-title',{room,parent,id});
+        data=await (await api(endpoint)).json();select(id);status('Headline edited. Revision '+number(id)+' saved.');
+      }catch(error){status(error.message);}finally{busy=false;render();}
+    };
+    $('titleCheck').append(document.createElement('br'),button);
+  }
   $('logbook').replaceChildren();
   for(const r of lineage()){
     addEntry(r.parent?'Revision '+number(r.id)+' · from '+number(r.parent):'Original prompt',r.text);
@@ -71,7 +112,8 @@ function render(){
     for(const f of data.feedback.filter(f=>f.revision===r.id&&['request','comment'].includes(f.kind))){
       // Successful requests are already the next revision's transcript entry.
       if(f.kind==='request'&&lineage().some(x=>x.id===f.id))continue;
-      addEntry((f.kind==='comment'?'Comment':'Revision request')+' · '+number(r.id),f.value);
+      const terminal=records.find(t=>t.request===f.id&&t.kind==='machine-draw-end')||records.find(t=>t.request===f.id&&t.kind==='machine-stream-error');
+      addEntry((f.kind==='comment'?'Comment':'Revision request')+' · '+number(r.id),f.value+(terminal?'\n'+terminal.detail:''));
     }
   }
   $('logbook').scrollTop=$('logbook').scrollHeight;
@@ -108,7 +150,7 @@ function render(){
   for(const b of $('micActions').querySelectorAll('button'))b.disabled=busy;
 }
 async function feedback(id,kind,value){
-  const event={id,revision:selected.id,room,kind,value};
+  const event={id,revision:selected.id,room,kind,value,...(kind==='request'?{model}:{})};
   await api('reviews/feedback',event);data.feedback.push(event);
 }
 async function recordGrade(kind,value){
@@ -125,23 +167,24 @@ async function edit(draw){
   const text=$('words').value.trim();if(!text){$('words').focus();return;}
   const parent=selected.id,id=crypto.randomUUID();
   busy=true;render();
+  let requested=false,saved=false;
   try{
     await feedback(id,draw?'request':'comment',text);
+    requested=draw;
     if(draw){
       $('comparison').hidden=true;$('paperView').hidden=false;
       status('Drawing from revision '+number(parent)+'…');
-      const recent=lineage().flatMap(r=>{
-        const critique=data.automatedChain?.stages.find(s=>s.id===r.id)?.critique;
-        return [r.text,...(critique?['Automated critic: '+critique.observation+' '+critique.instruction]:[]),
-          ...data.feedback.filter(f=>f.revision===r.id&&f.kind==='comment').map(f=>f.value)];
-      });
-      const scene=new Map(selected.scene.map(p=>[p.id,p]));
-      const payload={session:id,provider:'direct',model,text,recent:recent.join('\n').slice(-48000).split('\n'),
+      const recent=revisionContext(data,lineage(),id);
+      const titleEvent=(data.machineEvents||[]).filter(e=>e.revision===parent&&e.kind==='machine-title-end').at(-1);
+      const titleReview=titleEvent&&JSON.parse(titleEvent.value).review;
+      if(titleReview?.verdict==='revise')recent.push('Editorial headline check: '+titleReview.reason+' Suggested title: '+titleReview.replacement);
+      let scene=new Map(selected.scene.map(p=>[p.id,p]));
+      const payload={session:id,reviewRoom:room,provider:'direct',model,text,recent:recent.join('\n').slice(-48000).split('\n'),
         originalObjective:data.originalObjective||data.prompt,
         scene:selected.scene,preview:await previewPng(imageUrl(parent))};
       const res=await api('turn',payload),reader=res.body.pipeThrough(new TextDecoderStream()).getReader();
-      const plate=new Plate($('live'));let tail='',done=false,changed=false;
-      while(true){
+      const plate=new Plate($('live'));let tail='',done=false,changed=false,sawCommand=false,partialReason='';
+      try{while(true){
         const part=await reader.read();tail+=part.value||'';
         const lines=tail.split('\n');tail=lines.pop();
         if(part.done&&tail){lines.push(tail);tail='';}
@@ -149,24 +192,50 @@ async function edit(draw){
           const event=JSON.parse(line);
           if(event.type==='error')throw Error(event.message);
           if(event.type==='done')done=true;
-          if(event.type==='command'&&apply(scene,event.command)){
-            await plate.update(scene,data.title,event.command,event.svg);
+          if(event.type==='command')sawCommand=true;
+          if(event.type==='command'){
+            const nextScene=new Map(scene);
+            if(!apply(nextScene,event.command))continue;
+            await plate.update(nextScene,data.title,event.command,event.svg);
+            scene=nextScene;
             $('figure').hidden=true;$('live').hidden=false;changed=true;
           }
         }
         if(part.done)break;
       }
-      if(!done)throw Error('Revision interrupted. Your request is saved.');
-      if(changed&&scene.size){
-        await api('reviews/revision',{room,id,parent,text,model,scene:[...scene.values()],png:await snapshotPng(plate)});
-        localStorage.removeItem(draftKey());data=await (await api(endpoint)).json();select(id);
-        status('Revision '+number(id)+' saved.');
+      if(!done)throw Error('The response ended before the drawing stream completed.');
+      }catch(error){
+        if(!changed||!scene.size||JSON.stringify([...scene.values()])===JSON.stringify(selected.scene))throw error;
+        partialReason=String(error.message||error).slice(0,1600);
+      }
+      if(changed&&scene.size&&JSON.stringify([...scene.values()])!==JSON.stringify(selected.scene)){
+        await api('reviews/revision',{room,id,parent,text,model,partialReason,scene:[...scene.values()],png:await snapshotPng(plate)});
+        saved=true;
+        if(!partialReason)localStorage.removeItem(draftKey());
+        data=await (await api(endpoint)).json();select(id);
+        if(partialReason){$('words').value=text;localStorage.setItem(draftKey(),text);}
+        status((partialReason?'Partial revision ':'Revision ')+number(id)+' saved.'+(partialReason?' '+partialReason:''));
+        api('reviews/check-title',{room,id}).then(async()=>{
+          data=await (await api(endpoint)).json();render();
+        }).catch(err=>status('Figure saved. Headline check unavailable: '+err.message));
+        if(partialReason)return;
       }else{
-        select(parent);status('Your request was saved. The drawer returned no figure to review.');
+        const detail=sawCommand?'No new figure. The returned commands made no visible change. Your request is saved.':'No new figure. The response ended without a drawing command. Your request is saved.';
+        await api('reviews/draw-outcome',{room,id,state:'no-change',detail});
+        data=await (await api(endpoint)).json();select(parent);status(detail);return;
       }
     }else status('Comment saved to revision '+number(parent)+'.');
     $('words').value='';localStorage.removeItem(draftKey());
-  }catch(err){select(parent);status(err.message);}
+  }catch(err){
+    let detail=(saved?'Figure saved. Refresh failed: ':'No new figure. ')+err.message;
+    if(requested&&!saved){
+      try{
+        await api('reviews/draw-outcome',{room,id,state:'failed',detail});
+        data=await (await api(endpoint)).json();
+      }catch(saveError){ detail+=' Could not confirm the saved outcome: '+saveError.message; }
+    }
+    select(saved&&data.revisions.some(r=>r.id===id)?id:parent);status(detail);
+  }
   finally{busy=false;render();}
 }
 $('words').oninput=()=>localStorage.setItem(draftKey(),$('words').value);
