@@ -24,8 +24,19 @@ class AdvancedMechanisms(unittest.TestCase):
         even, _, rotated, first, second = fft_pair(samples, 1)
         np.testing.assert_allclose([even, rotated, first, second], [2, 2, 4, 0], atol=1e-12)
         svg = render(dict(kind='butterfly', title='One cosine', samples=samples, k=1))
-        for label in ('Sample x[n]', 'Weight at bin 1', 'Weight at bin 5', 'Arrow length  4', 'Arrow length  0'):
+        for label in ('Sample x[n]', 'Weight at frequency 1', 'Weight at frequency 5', 'Arrow length  4', 'Arrow length  0'):
             self.assertIn(label, svg)
+
+    def test_each_frequency_pair_uses_its_own_two_sums(self):
+        samples = [4,2,1.5,1,2,4,3.5,3]
+        spectrum = np.fft.fft(samples)
+        for k in (1,2):
+            even, _, odd, first, partner = fft_pair(samples,k)
+            weighted = samples * np.exp(-2j*np.pi*k*np.arange(8)/8)
+            np.testing.assert_allclose([even,odd],[sum(weighted[::2]),sum(weighted[1::2])])
+            np.testing.assert_allclose([first,partner],spectrum[[k,k+4]])
+        even2, _, odd2, _, _ = fft_pair(samples,2)
+        np.testing.assert_allclose([even2,odd2],[1,-2j],atol=1e-12)
 
     def test_two_passes_match_dense_inverse_bfgs_updates(self):
         spec = dict(matrix=[[5,1],[1,1]], path=[[2,1],[1.2,.8],[.7,.5]])

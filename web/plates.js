@@ -125,7 +125,16 @@ export class Plate {
     const svg=this.svg,root=node('g',{'font-family':'Arial, sans-serif'});
     const headline=specs.find(p=>p.headline)?.headline||(specs.length===1?specs[0].title:name);
     svg.replaceChildren(node('title',{},headline),root);
-    let y=label(root,headline,38,53,924,34,700,ink)+7;
+    const afterHeadline=label(root,headline,38,53,924,34,700,ink);
+    let y=afterHeadline+7;
+    const first=specs[0];
+    const hasSubtitle=first?.titleRole==='subtitle' ||
+      (specs.length===1 && first?.kind==='butterfly' && !first.titleRole);
+    const subtitle=hasSubtitle && first.title!==headline ? first : null;
+    if(subtitle){
+      // label returns the next baseline. Anchor the subtitle to the last title line.
+      y=label(root,subtitle.title,38,afterHeadline-10,924,27,600,ink)-3;
+    }
     const task=specs[0]?.titleRole==='task'&&specs[0].title!==headline?specs[0]:null;
     if(task){
       const header=node('g');root.append(header);
@@ -141,9 +150,9 @@ export class Plate {
       let bottom=y;
       row.forEach((p,j)=>{
         const x=38+j*478;
-        const start=p===task||p.title===headline?y:label(root,p.title,x,y+17,width,21,600,ink);
+        const start=p===subtitle||p===task||p.title===headline?y:label(root,p.title,x,y+17,width,21,600,ink);
         const art=artCache.get(JSON.stringify(p));
-        const h=p.kind==='curvature'?width*5/11:p.kind==='butterfly'?width*11.3/12:p.kind==='threshold'?width*4.2/9:p.kind==='partition'?width*(1.6+.55*p.bins.length)/9:p.kind==='linearization'?width*.47:p.kind==='cohort'?width*(3.4+1.15*Math.ceil(p.groups.length/2))/10:p.kind==='links'?width*(1.65*p.states.length+.15)/9:p.kind==='sampled'?width*4.5/8:p.kind==='vector'?width*(p.height??600)/1000:denseGeometry(p)?width*.6:p.kind==='elimination'?Math.max(324,84*(p.probes.length+Number(!!p.linear))):p.kind==='codebook'?580+(p.ring?350:0)+87*((p.setup?.length||0)+(p.proof?.length||0)):p.kind==='strips'?84*p.strips.length+18:p.kind==='spatial'?462:p.kind==='trace'?Math.max(300,98*p.steps.length):p.kind==='array'?101+33*(p.brackets?.length||0):pair?247:345;
+        const h=p.kind==='curvature'?width*5/11:p.kind==='butterfly'?width*13.55/12:p.kind==='threshold'?width*4.2/9:p.kind==='partition'?width*(1.6+.55*p.bins.length)/9:p.kind==='linearization'?width*.47:p.kind==='cohort'?width*(3.4+1.15*Math.ceil(p.groups.length/2))/10:p.kind==='links'?width*(1.65*p.states.length+.15)/9:p.kind==='sampled'?width*4.5/8:p.kind==='vector'?width*(p.height??600)/1000:denseGeometry(p)?width*.6:p.kind==='elimination'?Math.max(324,84*(p.probes.length+Number(!!p.linear))):p.kind==='codebook'?580+(p.ring?350:0)+87*((p.setup?.length||0)+(p.proof?.length||0)):p.kind==='strips'?84*p.strips.length+18:p.kind==='spatial'?462:p.kind==='trace'?Math.max(300,98*p.steps.length):p.kind==='array'?101+33*(p.brackets?.length||0):pair?247:345;
         if(art){
           const img=node('image',{x,y:start+4,width,height:h,preserveAspectRatio:'xMidYMid meet'});
           img.setAttributeNS(XLINK,'xlink:href',art);root.append(img);

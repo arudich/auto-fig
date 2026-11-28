@@ -456,7 +456,7 @@ def _render(encoded):
         if kind=='curvature':
             width,height=11,5
         if kind=='butterfly':
-            width,height=12,11.3
+            width,height=12,13.55
         if kind=='threshold':
             width,height=9,4.2
         if kind=='partition':
@@ -486,6 +486,9 @@ def _render(encoded):
         fig=Figure(figsize=(width,height),facecolor='white')
         canvas=FigureCanvasSVG(fig)
         ax=fig.add_axes([.13,.20,.84,.75] if kind=='plot' else [.025,.04,.95,.92])
+        if kind=='butterfly':
+            ax.set_position([.025,.018,.95,.972])
+            ax.set_anchor('N')
         if kind in ('linear-map','schedule','accumulation','cohort'):
             ax.set_position([.025,.04,.95,.85])
         DRAW[kind](ax,p)
