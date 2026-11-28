@@ -1,0 +1,89 @@
+{
+  "id": "consistent-hash",
+  "model": "gpt-6-luna",
+  "condition": "cold",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "ring",
+      "kind": "vector",
+      "title": "A new server takes only the keys in its slice",
+      "headline": "Consistent Hashing: A Join Moves One Slice",
+      "height": 620,
+      "key": "Clockwise arrows show increasing hash values. Each key goes to the first server at or after it; wrap from the last server to the first.",
+      "program": "const cx=500,cy=305,R=205; const servers=[{id:'A',a:210},{id:'B',a:330},{id:'C',a:70}]; const keys=[{id:'k1',a:230},{id:'k2',a:260},{id:'k3',a:285},{id:'k4',a:345},{id:'k5',a:20},{id:'k6',a:90},{id:'k7',a:155}]; function pt(a,r){let t=a*Math.PI/180;return [cx+r*Math.cos(t),cy+r*Math.sin(t)]} function txt(x,y,s,size=19,fill='#24313d',anchor='middle',weight='normal'){draw('text',{x,y,'font-size':size,fill,'text-anchor':anchor,'font-weight':weight},s)} draw('circle',{cx,cy,r:R,fill:'none',stroke:'#9aa8b4','stroke-width':3}); // direction arrow on ring\nlet p1=pt(145,R),p2=pt(153,R);draw('line',{x1:p1[0],y1:p1[1],x2:p2[0],y2:p2[1],stroke:'#667783','stroke-width':3,'marker-end':'url(#arrow)'}); txt(500,48,'hash ring · increasing clockwise',20,'#52616d');\n// keys and ownership arcs mapped to next server\nfor(const k of keys){let own=servers.find(s=>((s.a-k.a+360)%360)<180); // instead first clockwise angle delta minimum\nown=servers.reduce((best,s)=>(((s.a-k.a+360)%360)<((best.a-k.a+360)%360)?s:best),servers[0]);let [x,y]=pt(k.a,R);let [ox,oy]=pt(k.a,R+27);draw('circle',{cx:x,cy:y,r:8,fill:own.id==='D'?'#a12e36':'#355f97'});txt(ox,oy+6,k.id,16,own.id==='D'?'#a12e36':'#355f97','middle','bold')}\n// existing server nodes\nfor(const s of servers){let [x,y]=pt(s.a,R);let [lx,ly]=pt(s.a,R+57);draw('circle',{cx:x,cy:y,r:19,fill:'#355f97',stroke:'#fff','stroke-width':4});txt(lx,ly+7,s.id,22,'#355f97','middle','bold')}\n// joining D between A and B in clockwise order (210->330); transferred k1-k3\nlet [dx,dy]=pt(270,R);draw('circle',{cx:dx,cy:dy,r:20,fill:'#a12e36',stroke:'#fff','stroke-width':4});let [dlx,dly]=pt(270,R+61);txt(dlx,dly+7,'D joins',21,'#a12e36','middle','bold');\n// highlight interval from A to D as transferred slice\nlet a=210,b=270,pts=[];for(let q=a;q<=b;q+=3){let [x,y]=pt(q,R-16);pts.push(`${x},${y}`)}draw('polyline',{points:pts.join(' '),fill:'none',stroke:'#a12e36','stroke-width':9,opacity:.32,'stroke-linecap':'round'});\n// annotation\n draw('rect',{x:328,y:505,width:344,height:66,rx:14,fill:'#f9d9d8',stroke:'#a12e36','stroke-width':2});txt(500,532,'Only keys on A → D change owner',18,'#7c242b','middle','bold');txt(500,556,'k1–k3: A → D · all other keys stay put',16,'#7c242b');"
+    }
+  ],
+  "prompt": "Why does consistent hashing move relatively few keys when a server joins?",
+  "instructionsSha256": "e3d2f722e5436d566205d38dc46b849929e1ba31088c989469b74530296a8d1a",
+  "reasoningEffort": "low",
+  "firstTextMs": 828,
+  "firstRenderedPanelMs": 17897,
+  "panels": [
+    {
+      "id": "ring",
+      "kind": "vector",
+      "readyMs": 17897,
+      "renderMs": 128.33
+    }
+  ],
+  "usage": {
+    "input_tokens": 2744,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 941,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3685,
+    "attribution": {
+      "items": {
+        "msg_051d9ee674306cf7016b0b217e245087d28485ff824981fb99": {
+          "input_tokens": 30,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 30,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_051d9ee674306cf7016b0b217e918887d2ab6c690d9c00877c": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 941,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 941
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2712,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 17951,
+  "charsPerSecond": 149,
+  "elapsedMs": 17952
+}

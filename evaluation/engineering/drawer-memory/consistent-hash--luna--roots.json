@@ -1,0 +1,102 @@
+{
+  "id": "consistent-hash",
+  "model": "gpt-6-luna",
+  "condition": "roots",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "ring",
+      "kind": "vector",
+      "title": "A server joins; only its clockwise interval changes owner",
+      "headline": "Consistent hashing moves only keys in the new server’s interval",
+      "height": 620,
+      "program": "const cx=480,cy=305,R=220; const pt=(a,r=R)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)]; draw('circle',{cx,cy,r:R,fill:'none',stroke:'#777','stroke-width':3});\n// tokens around ring\nconst old=[['A',-2.45],['B',-0.75],['C',0.7],['D',2.5]]; const added=['E',-0.05];\n// interval E owns: clockwise from D? On visual angle increasing clockwise, predecessor D at 2.5 to E? E=-.05 wraps: interval D→E across top-left? Actually circular order angles ascending.\n// Mark key dots at angles and classify by clockwise-next server in increasing-angle order.\nconst servers=old.map(x=>x).concat([added]).sort((a,b)=>a[1]-b[1]);\nconst keys=[['k1',-2.1],['k2',-1.25],['k3',-0.4],['k4',0.25],['k5',1.4],['k6',2.9]];\nconst owner=(a,list)=>{for(const s of list){if(s[1]>=a)return s[0]}return list[0][0]};\n// draw unchanged ownership arcs as muted ring, moved keys orange\nfor(const [name,a] of old){let [x,y]=pt(a);draw('circle',{cx:x,cy:y,r:17,fill:'#d9e8fa',stroke:'#355f97','stroke-width':3});draw('text',{x,y:y+6,'font-size':18,'font-weight':'bold','text-anchor':'middle',fill:'#24466f'},name)}\nlet [ex,ey]=pt(added[1]);draw('circle',{cx:ex,cy:ey,r:18,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':4});draw('text',{x:ex,y:ey+6,'font-size':18,'font-weight':'bold','text-anchor':'middle',fill:'#146c5a'},'E joins');\nfor(const [id,a] of keys){const before=owner(a,old),after=owner(a,servers);const [x,y]=pt(a, R-40);const moved=before!==after;draw('circle',{cx:x,cy:y,r:9,fill:moved?'#f9d9d8':'#fff',stroke:moved?'#a12e36':'#555','stroke-width':3});draw('text',{x:x+ (x<cx?-14:14),y:y+5,'font-size':16,'text-anchor':x<cx?'end':'start',fill:'#222'},id);draw('text',{x:x+(x<cx?-14:14),y:y+22,'font-size':12,'text-anchor':x<cx?'end':'start',fill:moved?'#a12e36':'#555'},moved?before+' → E':after+' stays')}\ndraw('text',{x:480,y:30,'font-size':19,'text-anchor':'middle',fill:'#333'},'Each key goes to the next server clockwise');draw('text',{x:480,y:590,'font-size':16,'text-anchor':'middle',fill:'#333'},'Only keys between the new server’s predecessor and E change owner');"
+    }
+  ],
+  "prompt": "Why does consistent hashing move relatively few keys when a server joins?",
+  "instructionsSha256": "0094b9c26e8d98664cc85284d9818cfbe4a8542ef15313415c0069b776203c66",
+  "reasoningEffort": "low",
+  "firstTextMs": 1070,
+  "firstRenderedPanelMs": 15463,
+  "panels": [
+    {
+      "id": "ring",
+      "kind": "vector",
+      "readyMs": 15463,
+      "renderMs": 127.66
+    }
+  ],
+  "usage": {
+    "input_tokens": 5154,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1780,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6934,
+    "attribution": {
+      "items": {
+        "msg_0f005cc447da887c016b0b220170a487d2ad64f7e729f1c1c0": {
+          "input_tokens": 30,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 30,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0f005cc447da887c016b0b2202247087d286326c5a331bd61f": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1034,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1034
+            }
+          ]
+        },
+        "msg_0f005cc447da887c016b0b2214b81487d29c2a570b04c87d45": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 746,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 746
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 5122,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"ring\",\"kind\":\"vector\",\"title\":\"A server joins; only its clockwise interval changes owner\",\"headline\":\"Consistent hashing moves only keys in the new server’s interval\",\"height\":620,\"program\":\"const cx=480,cy=305,R=220; const pt=(a,r=R)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)]; draw('circle',{cx,cy,r:R,fill:'none',stroke:'#777','stroke-width':3});\\n// tokens around ring\\nconst old=[['A',-2.45],['B',-0.75],['C',0.7],['D',2.5]]; const added=['E',-0.05];\\n// interval E owns: clockwise from D? On visual angle increasing clockwise, predecessor D at 2.5 to E? E=-.05 wraps: interval D→E across top-left? Actually circular order angles ascending.\\n// Mark key dots at angles and classify by clockwise-next server in increasing-angle order.\\nconst servers=old.map(x=>x).concat([added]).sort((a,b)=>a[1]-b[1]);\\nconst keys=[['k1',-2.1],['k2',-1.25],['k3',-0.4],['k4',0.25],['k5',1.4],['k6',2.9]];\\nconst owner=(a,list)=>{for(const s of list){if(s[1]>=a)return s[0]}return list[0][0]};\\n// draw unchanged ownership arcs as muted ring, moved keys orange\\nfor(const [name,a] of old){let [x,y]=pt(a);draw('circle',{cx:x,cy:y,r:17,fill:'#d9e8fa',stroke:'#355f97','stroke-width':3});draw('text',{x,y:y+6,'font-size':18,'font-weight':'bold','text-anchor':'middle',fill:'#24466f'},name)}\\nlet [ex,ey]=pt(added[1]);draw('circle',{cx:ex,cy:ey,r:18,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':4});draw('text',{x:ex,y:ey+6,'font-size':18,'font-weight':'bold','text-anchor':'middle',fill:'#146c5a'},'E joins');\\nfor(const [id,a] of keys){const before=owner(a,old),after=owner(a,servers);const [x,y]=pt(a, R-40);const moved=before!==after;draw('circle',{cx:x,cy:y,r:9,fill:moved?'#f9d9d8':'#fff',stroke:moved?'#a12e36':'#555','stroke-width':3});draw('text',{x:x+ (x<cx?-14:14),y:y+5,'font-size':16,'text-anchor':x<cx?'end':'start',fill:'#222'},id);draw('text',{x:x+(x<cx?-14:14),y:y+22,'font-size':12,'text-anchor':x<cx?'end':'start',fill:moved?'#a12e36':'#555'},moved?before+' → E':after+' stays')}\\ndraw('text',{x:480,y:30,'font-size':19,'text-anchor':'middle',fill:'#333'},'Each key goes to the next server clockwise');draw('text',{x:480,y:590,'font-size':16,'text-anchor':'middle',fill:'#333'},'Only keys between the new server’s predecessor and E change owner');\"}, \"key\":\"Illustrative ring positions (not proportional to real key counts). Blue nodes are existing servers; green is the joining server; red keys move, other keys stay. Clockwise ownership means the next server encountered.\"} (The illustration has incorrect owner logic due to atan convention; does operation hold? Use angles increase clockwise since y=sin positive down, yes. Old server list sorted ascending. A key assigned next server angle >= key; consistent. New E angle -.05, keys -.4 previously B? old nodes -2.45(A),-.75(B),.7(C),2.5(D), so -.4=>C; after E at -.05=>C still. Which keys move? key at -1.25 previously B? next -.75 B; after -.05 E => moves B→E. -0.4 before C after E? key -.4 < -.05, next E yes, before C at .7, moves C→E. Current labels says based computed. Fine. Note interval predecessor B through E; move keys after B up to E, correct. But weird node label E joins and keys close positioning.{\"op\":\"panel\",\"id\":\"ring\",\"kind\":\"vector\",\"title\":\"A server joins; only its clockwise interval changes owner\",\"headline\":\"Consistent hashing moves only keys in the new server’s interval\",\"height\":620,\"program\":\"const cx=480,cy=305,R=220; const pt=(a,r=R)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)]; draw('circle',{cx,cy,r:R,fill:'none',stroke:'#777','stroke-width':3});\\nconst old=[['A',-2.45],['B',-0.75],['C',0.7],['D',2.5]], added=['E',-0.05]; const servers=old.concat([added]).sort((a,b)=>a[1]-b[1]);\\nconst keys=[['k1',-2.1],['k2',-1.25],['k3',-0.4],['k4',0.25],['k5',1.4],['k6',2.9]];\\nconst owner=(a,list)=>{for(const s of list){if(s[1]>=a)return s[0]}return list[0][0]};\\nfor(const [name,a] of old){let [x,y]=pt(a);draw('circle',{cx:x,cy:y,r:17,fill:'#d9e8fa',stroke:'#355f97','stroke-width':3});draw('text',{x,y:y+6,'font-size':18,'font-weight':'bold','text-anchor':'middle',fill:'#24466f'},name)}\\nlet [ex,ey]=pt(added[1]);draw('circle',{cx:ex,cy:ey,r:18,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':4});draw('text',{x:ex,y:ey+6,'font-size':15,'font-weight':'bold','text-anchor':'middle',fill:'#146c5a'},'E joins');\\nfor(const [id,a] of keys){const before=owner(a,old),after=owner(a,servers);const [x,y]=pt(a,R-40);const moved=before!==after;draw('circle',{cx:x,cy:y,r:9,fill:moved?'#f9d9d8':'#fff',stroke:moved?'#a12e36':'#555','stroke-width':3});draw('text',{x:x+(x<cx?-14:14),y:y+5,'font-size':16,'text-anchor':x<cx?'end':'start',fill:'#222'},id);draw('text',{x:x+(x<cx?-14:14),y:y+22,'font-size':12,'text-anchor':x<cx?'end':'start',fill:moved?'#a12e36':'#555'},moved?before+' → E':after+' stays')}\\ndraw('text',{x:480,y:30,'font-size':19,'text-anchor':'middle',fill:'#333'},'Each key goes to the next server clockwise');draw('text',{x:480,y:590,'font-size':16,'text-anchor':'middle',fill:'#333'},'Only keys between the new server’s predecessor and E change owner');\",\"key\":\"Illustrative ring positions—not proportional to real key counts. Blue nodes are existing servers; green is the joining server; red keys move. Each key belongs to the next server clockwise.\"}",
+  "elapsedMs": 33102
+}

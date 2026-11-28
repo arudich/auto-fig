@@ -1,0 +1,109 @@
+{
+  "id": "cross-validation",
+  "model": "gpt-6-luna",
+  "condition": "roots",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "leak",
+      "kind": "vector",
+      "headline": "How Preprocessing Leaks Across Cross-Validation Folds",
+      "title": "A held-out fold influences the scaler before it is tested",
+      "height": 700,
+      "key": "Fit preprocessing on training rows only; then transform train and held-out rows with that fit.",
+      "program": "// Two folds, fixed rows, one unusually large held-out value. Draw data rows and the two preprocessing routes.\ndraw('text',{x:500,y:55,'font-size':25,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'One validation fold must stay unseen during fitting');\ndraw('text',{x:55,y:115,'font-size':18,'font-weight':'bold',fill:'#222'},'Fold 1');\ndraw('text',{x:55,y:345,'font-size':18,'font-weight':'bold',fill:'#222'},'Fold 2');\n// left: rows and split\nconst xs=[210,300,390,480,570,660];\nfor(let r=0;r<2;r++){\n const y=150+r*230;\n draw('text',{x:55,y:y+28,'font-size':16,fill:'#444'},'rows');\n for(let i=0;i<6;i++){\n   const val= i===5 && r===0 ? '100' : String([2,4,5,6,7,100][i]);\n   const held=(r===0?i>=3:i<3);\n   draw('rect',{x:xs[i],y:y,width:72,height:48,rx:6,fill:held?'#f9d9d8':'#c4e8dd',stroke:held?'#a12e36':'#146c5a','stroke-width':2});\n   draw('text',{x:xs[i]+36,y:y+30,'font-size':17,'font-weight':'bold','text-anchor':'middle',fill:'#222'},val);\n }\n draw('text',{x:210,y:y+72,'font-size':14,fill:'#146c5a'},r===0?'fit rows':'fit rows');\n draw('text',{x:480,y:y+72,'font-size':14,fill:'#a12e36'},r===0?'held out':'held out');\n}\n// route panels\nfunction box(x,y,w,h,fill,stroke,label,detail){draw('rect',{x,y,width:w,height:h,rx:10,fill,stroke,'stroke-width':2});draw('text',{x:x+w/2,y:y+27,'font-size':17,'font-weight':'bold','text-anchor':'middle',fill:'#222'},label);draw('text',{x:x+w/2,y:y+53,'font-size':14,'text-anchor':'middle',fill:'#333'},detail)}\nbox(155,535,310,90,'#eef7f3','#146c5a','Correct: fit scaler on training rows','Fold 1 fit range 2–5; held 6, 7, 100 stay unseen');\nbox(535,535,310,90,'#fff0ef','#a12e36','Leak: fit scaler on all rows','Fold 1 fit range 2–100, including validation');\n// arrows from splits to fit procedures\nfig.arrow([350,225],[300,530],'#146c5a');fig.arrow([620,225],[680,530],'#a12e36');\n// consequence callouts\nbox(155,635,310,45,'#ffffff','#146c5a','Test scores reflect unseen data','Validation rows only transformed');\nbox(535,635,310,45,'#ffffff','#a12e36','Validation distribution shifts the fit','The held-out 100 changes mean / scale');"
+    }
+  ],
+  "prompt": "How can preprocessing leak information across cross-validation folds?",
+  "instructionsSha256": "0094b9c26e8d98664cc85284d9818cfbe4a8542ef15313415c0069b776203c66",
+  "reasoningEffort": "low",
+  "firstTextMs": 1111,
+  "firstRenderedPanelMs": 16269,
+  "panels": [
+    {
+      "id": "leak",
+      "kind": "vector",
+      "readyMs": 16269,
+      "renderMs": 138.86
+    }
+  ],
+  "usage": {
+    "input_tokens": 5151,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1878,
+    "output_tokens_details": {
+      "reasoning_tokens": 311
+    },
+    "total_tokens": 7029,
+    "attribution": {
+      "items": {
+        "msg_0aaf2bba6330de12016b0b225ea5b887d292189580323117dc": {
+          "input_tokens": 27,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 27,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0aaf2bba6330de12016b0b225f0fc087d2a9a8863fc6d5977c": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 841,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 841
+            }
+          ]
+        },
+        "msg_0aaf2bba6330de12016b0b2273d0c487d28a2f1dcd0333c054": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 726,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 726
+            }
+          ]
+        },
+        "rs_0aaf2bba6330de12016b0b2273b9d087d29b1dafc3ff0d6b78": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 311
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 5122,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"leak\",\"kind\":\"vector\",\"headline\":\"How Preprocessing Leaks Across Cross-Validation Folds\",\"title\":\"A held-out fold influences the scaler before it is tested\",\"height\":700,\"key\":\"Fit preprocessing on training rows only; then transform train and held-out rows with that fit.\",\"program\":\"// Two folds, fixed rows, one unusually large held-out value. Draw data rows and the two preprocessing routes.\\ndraw('text',{x:500,y:55,'font-size':25,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'One validation fold must stay unseen during fitting');\\ndraw('text',{x:55,y:115,'font-size':18,'font-weight':'bold',fill:'#222'},'Fold 1');\\ndraw('text',{x:55,y:345,'font-size':18,'font-weight':'bold',fill:'#222'},'Fold 2');\\n// left: rows and split\\nconst xs=[210,300,390,480,570,660];\\nfor(let r=0;r<2;r++){\\n const y=150+r*230;\\n draw('text',{x:55,y:y+28,'font-size':16,fill:'#444'},'rows');\\n for(let i=0;i<6;i++){\\n   const val= i===5 && r===0 ? '100' : String([2,4,5,6,7,100][i]);\\n   const held=(r===0?i>=3:i<3);\\n   draw('rect',{x:xs[i],y:y,width:72,height:48,rx:6,fill:held?'#f9d9d8':'#c4e8dd',stroke:held?'#a12e36':'#146c5a','stroke-width':2});\\n   draw('text',{x:xs[i]+36,y:y+30,'font-size':17,'font-weight':'bold','text-anchor':'middle',fill:'#222'},val);\\n }\\n draw('text',{x:210,y:y+72,'font-size':14,fill:'#146c5a'},r===0?'fit rows':'fit rows');\\n draw('text',{x:480,y:y+72,'font-size':14,fill:'#a12e36'},r===0?'held out':'held out');\\n}\\n// route panels\\nfunction box(x,y,w,h,fill,stroke,label,detail){draw('rect',{x,y,width:w,height:h,rx:10,fill,stroke,'stroke-width':2});draw('text',{x:x+w/2,y:y+27,'font-size':17,'font-weight':'bold','text-anchor':'middle',fill:'#222'},label);draw('text',{x:x+w/2,y:y+53,'font-size':14,'text-anchor':'middle',fill:'#333'},detail)}\\nbox(155,535,310,90,'#eef7f3','#146c5a','Correct: fit scaler on training rows','Fold 1 fit range 2–5; held 6, 7, 100 stay unseen');\\nbox(535,535,310,90,'#fff0ef','#a12e36','Leak: fit scaler on all rows','Fold 1 fit range 2–100, including validation');\\n// arrows from splits to fit procedures\\nfig.arrow([350,225],[300,530],'#146c5a');fig.arrow([620,225],[680,530],'#a12e36');\\n// consequence callouts\\nbox(155,635,310,45,'#ffffff','#146c5a','Test scores reflect unseen data','Validation rows only transformed');\\nbox(535,635,310,45,'#ffffff','#a12e36','Validation distribution shifts the fit','The held-out 100 changes mean / scale');\"} cусcommentary code\n{\"op\":\"panel\",\"id\":\"leak\",\"kind\":\"vector\",\"headline\":\"How Preprocessing Leaks Across Cross-Validation Folds\",\"title\":\"A held-out fold influences the scaler before it is tested\",\"height\":700,\"key\":\"Fit preprocessing on training rows only; then transform training and held-out rows using that fit.\",\"program\":\"draw('text',{x:500,y:55,'font-size':25,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'In Fold 1, validation values must not affect the fit');draw('text',{x:55,y:115,'font-size':18,'font-weight':'bold',fill:'#222'},'Fold 1');draw('text',{x:55,y:345,'font-size':18,'font-weight':'bold',fill:'#222'},'Fold 2');const xs=[210,300,390,480,570,660];for(let r=0;r<2;r++){const y=150+r*230;draw('text',{x:55,y:y+28,'font-size':16,fill:'#444'},'rows');for(let i=0;i<6;i++){const val=String([2,4,5,6,7,100][i]);const held=(r===0?i>=3:i<3);draw('rect',{x:xs[i],y:y,width:72,height:48,rx:6,fill:held?'#f9d9d8':'#c4e8dd',stroke:held?'#a12e36':'#146c5a','stroke-width':2});draw('text',{x:xs[i]+36,y:y+30,'font-size':17,'font-weight':'bold','text-anchor':'middle',fill:'#222'},val);}draw('text',{x:210,y:y+72,'font-size':14,fill:'#146c5a'},'training rows');draw('text',{x:480,y:y+72,'font-size':14,fill:'#a12e36'},'held-out rows');}function box(x,y,w,h,fill,stroke,label,detail){draw('rect',{x,y,width:w,height:h,rx:10,fill,stroke,'stroke-width':2});draw('text',{x:x+w/2,y:y+27,'font-size':17,'font-weight':'bold','text-anchor':'middle',fill:'#222'},label);draw('text',{x:x+w/2,y:y+53,'font-size':14,'text-anchor':'middle',fill:'#333'},detail);}box(120,535,360,90,'#eef7f3','#146c5a','Correct: fit on Fold 1 training rows','Mean = 3.67; validation values do not affect it');box(520,535,360,90,'#fff0ef','#a12e36','Leak: fit before making the folds','Mean = 20.67; held-out 100 shifts the fit');fig.arrow([350,225],[300,530],'#146c5a');fig.arrow([620,225],[700,530],'#a12e36');box(120,635,360,45,'#ffffff','#146c5a','Transform both sets with the training fit','Validation remains unseen during fitting');box(520,635,360,45,'#ffffff','#a12e36','Fold 1 score is contaminated','Its held-out values helped set the scaler');\"}",
+  "elapsedMs": 34903
+}
