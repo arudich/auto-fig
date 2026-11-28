@@ -86,7 +86,7 @@ def publish():
         for row,r in zip(data['rows'],chunk):
             source=link(ROOT/r['path'])
             fig='[PNG]('+link(ROOT/r['image'])+')' if r['image'] else '—'
-            if r['readerSlideReady'] is not None:
+            if r.get('readerQualification') or r['readerSlideReady'] is not None:
                 fig+=' · '+r.get('readerQualification', 'Reader accepted' if r['readerSlideReady'] else 'Reader declined')
             note=(r['note'] or '—').replace('|','\\|').replace('\n',' ')
             text.append(f"| [{row['key']}]({source}) | {r['topic']} | {r['model']} · {r['arm']} | {fig} | {note} |")

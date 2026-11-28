@@ -20,6 +20,8 @@ def records():
         accepted[cache['candidate']]=False
     route=cache['route_review']
     accepted[route['candidate']]=route['readerSlideReady']
+    qualifications={route['candidate']:route['reader_answer'],
+                    cache['color_review']['candidate']:cache['color_review']['preference']}
     reviews={}
     for file in sorted(ENG.rglob('reviews.csv')):
         with file.open() as stream:
@@ -69,7 +71,7 @@ def records():
             review=reviews.get(path)
             image=ENG/review['png'] if review and review['png'] else path.with_suffix('.png')
             image_path=str(image.relative_to(ROOT)) if image.is_file() else None
-            reader_note={'readerQualification':route['reader_answer']} if image_path==route['candidate'] else {}
+            reader_note={'readerQualification':qualifications[image_path]} if image_path in qualifications else {}
             rows.append(dict(path=str(rel),group='offline replays' if replay else 'Sol report generation' if path.parent==OUT/'authors' else batch if engineering else 'earlier trials',
                              topic=topic,model=model,arm=condition,status=state,first=None if first is None else first/1000,
                              end=None if complete is None else complete/1000,scores=[int(review[k]) for k in SCORES] if review else None,
