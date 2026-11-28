@@ -1,0 +1,200 @@
+{
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "purpose": "harness-transfer",
+  "source": "harness-transfer-2.json",
+  "sourceSha256": "0d7c944cc03039f99e7b21c5fa74c3297e52351fc7af749b9e6fea57d782b6a1",
+  "prompt": {
+    "recent": [],
+    "scene": [],
+    "text": "Make a concise standalone project handoff about making improvements transfer to unfamiliar figures. Lead with the enduring product decisions: what now governs drawer behavior, reviewer behavior and machine-checkable rendering. Then show the measured baseline/candidate drawer outcomes for each named prompt, distinguishing an incomplete stream with a surviving image from no figure. Briefly use the fixed-image reviewer evidence to explain how a critique can be more accurate. Close with the rollout decision and the next independent test. The cases are evidence, not figure redesign assignments. Use large type, lean wording, an easily scanned layout and a clearly visible decision; keep the entire figure legible at laptop width. No invented quality scores and no request for a slide grade. Return exactly one complete vector panel using the standard Auto Fig drawing API.\nThe local renderer binds the supplied JSON object as the JavaScript variable data. Read numbers and labels directly from data. Do not emit a copy, hardcode observed values, or declare data. Use fig.text or other supported marks. The outer plate supplies headline and title. All graphic design and drawing code are yours.",
+    "data": {
+      "study": "evaluation/engineering/generalization-check",
+      "trials": [
+        {
+          "family": "Manufacturing yield",
+          "checks": [
+            "The image makes both within-difficulty wins legible.",
+            "The image shows the reversal for the pooled parts with the correct totals or rates.",
+            "A reader can see the different mix of easy and hard parts that causes the reversal."
+          ],
+          "drawings": {
+            "prior": {
+              "complete": false,
+              "hasImage": true,
+              "firstPanelMs": 3691,
+              "assessment": "An image survived the failed stream. The footer gives both subgroup wins, the pooled reversal and its reason. The headline instead reports an unrelated subgroup share."
+            },
+            "shared": {
+              "complete": true,
+              "hasImage": true,
+              "firstPanelMs": 2824,
+              "assessment": "Finished with four panels. The subgroup counts and mixes are visible, but readers must assemble the central comparison across repeated panels; the headline gives an unrelated share."
+            }
+          },
+          "critics": {
+            "prior": {
+              "image": "358d948862ea95a473fde863eff330a30c0a3fdbe6c7b7ee687022dd5ee15b87",
+              "status": "complete",
+              "observation": "The bottom comparison is mathematically wrong and appears to use a different dataset: it labels Easy · A as 10/220 → 9/121, while the counts shown imply A 39/110 = 35.5% and B 82/110 = 74.5%."
+            },
+            "shared": {
+              "image": "358d948862ea95a473fde863eff330a30c0a3fdbe6c7b7ee687022dd5ee15b87",
+              "status": "complete",
+              "observation": "The prominent headline instead says “Parts processed · Easy · A: 4.55% → 7.44%,” and the bottom labels those figures “Parts processed” and “Parts passed.” But 10/220 = 4.55% and 9/121 = 7.44% are Easy A’s share of all processed and all passed parts—not Easy A’s yield, which is 9/10 = 90%. That misleading headline can make the reader mistake changing category shares for yield."
+            }
+          },
+          "criticFinding": "The old critic called the headline calculation wrong. The new critic correctly distinguished a valid subgroup share from the yield the reader asked about."
+        },
+        {
+          "family": "Rigid-body mechanics",
+          "checks": [
+            "The physical diagram locates the push, its height and a plausible tipping edge.",
+            "The competing thresholds are correctly derived or shown (slide 40 N, tip 60 or 30 N).",
+            "The reader can tell which motion begins first at each height and why."
+          ],
+          "drawings": {
+            "prior": {
+              "complete": true,
+              "hasImage": true,
+              "firstPanelMs": 22474,
+              "assessment": "Finished. Shows the two heights and both correct threshold comparisons. The edge bearing the tipping moment needs a clearer visual label."
+            },
+            "shared": {
+              "complete": false,
+              "hasImage": false,
+              "firstPanelMs": null,
+              "assessment": "No figure reached the canvas. Prose before the drawing command prevented the stream from being decoded."
+            }
+          },
+          "critics": {
+            "prior": {
+              "image": "f5d3b4bcee19a1dc05450b7ff18931678587f9973e547c7be680eaac296a4987",
+              "status": "complete",
+              "observation": "In the 0.5 m panel, the upward normal-force arrow is visibly left of the crate’s center, although a rightward push requires the floor’s resultant normal to shift right to balance its clockwise torque."
+            },
+            "shared": {
+              "image": "f5d3b4bcee19a1dc05450b7ff18931678587f9973e547c7be680eaac296a4987",
+              "status": "complete",
+              "observation": "The first major gap is that the diagrams do not clearly show the torque lever arms or the far base edge about which tipping begins; the vertical dimension marks push height, but the torque rule is left to a small footer note. Also, the 0.5 m panel’s upward normal-force arrow appears to float inside the crate rather than act at the floor, obscuring the support force. The thresholds themselves check out: sliding is 40 N in both cases, while tipping is 60 N at 0.5 m and 30 N at 1.0 m."
+            }
+          },
+          "criticFinding": "The old critic identified a misplaced support force. The new critic checked the thresholds and also identified the missing visual link between the pivot and torque."
+        }
+      ],
+      "design": "Two previously unused prompts, each drawn once by Luna under each editorial brief. Keep prompt, model, low effort and current renderer fixed. Alternate arm order. Four requests maximum, no retries. Score the exported pixels against all preregistered checks; preserve first-panel times, failures and missing evidence. These are engineering judgments, not human acceptance or reviewer calibration.",
+      "projectChanges": [
+        "Every project session starts with a charter for the drawer and reviewer. A proposal identifies a reader difficulty, its owning layer and how the check would work on two unrelated problems.",
+        "Drawer: all six API shortcuts and the general route carry the same editorial brief and offer freeform drawing.",
+        "Reviewer: infer the reader question from the pictured evidence, identify an unsupported inference, and choose a repair at the scope of the obstacle.",
+        "Renderer: valid mathematical body labels become typeset glyphs in both Matplotlib and custom SVG. Invalid equations are intercepted before a panel replaces the last one. Outer headings use Unicode."
+      ],
+      "decision": "Keep the general routing fix and equation guard. Retain the established drawing guidance. The shorter rewrite failed to earn a rollout.",
+      "limitations": "One Luna draw per arm per prompt. Both prompts exercised the general route. Four fixed-image critiques. Engineering observations only; no new human acceptance or reviewer calibration.",
+      "nextExperiment": "Freeze both reviewers and test their diagnoses against human comments withheld by topic. For the drawer, isolate the effect of API retrieval on different visual tasks while keeping the editorial brief fixed."
+    },
+    "review": "The previous report clipped the mechanics label and ran the reviewer heading into its paragraph. Redesign as a very short portrait figure. Use stacked blocks with a full-width heading on its own line, then generous space, no side labels or long single lines. Title: How Auto Fig Learns From a Review. Show the permanent cross-topic rule first. Give one short line apiece for drawer, reviewer, and render validation. Use two rows for the experiment with short row names Yield and Mechanics; simple old / shorter completion status including partial versus no image, no timings. Give ONE concrete reviewer finding in a two-line caption about correct math answering the wrong question. Finish with the release decision and a one-line next check. Use at most 115 words total. Keep all labels in their own reserved region. No needless subtitle or jargon."
+  },
+  "commands": [
+    {
+      "op": "panel",
+      "id": "transfer-handoff",
+      "kind": "vector",
+      "headline": "How Auto Fig Learns From a Review",
+      "title": "What Transfers Across Topics",
+      "span": "full",
+      "height": 1120,
+      "program": "const ink='#172b3a', muted='#415864', teal='#146c5a'; const box=(y,h,fill)=>draw('rect',{x:44,y,width:912,height:h,rx:18,fill}); const text=(y,s,size=32,color=ink,bold=false,x=76)=>draw('text',{x,y,fill:color,'font-size':size,'font-weight':bold?700:400},s); const head=(y,s)=>text(y,s,34,ink,true); box(20,280,'#eef4f7'); head(66,'Cross-Topic Rule'); text(115,'Name the reader’s obstacle, who owns it,'); text(154,'and how to test it on two unrelated tasks.'); text(205,'Drawer: One freeform brief across routes.',31); text(244,'Reviewer: Flag unsupported inferences; match the fix.',31); text(283,'Renderer: Typeset valid math; block invalid updates.',31); head(357,'Drawer Test'); const status=d=>d.complete?'Complete':d.hasImage?'Incomplete, image survived':'No image'; data.trials.forEach((t,i)=>{const y=381+i*106;const word=t.family.split(' ').pop();const name=word[0].toUpperCase()+word.slice(1);box(y,94,'#f0f4f7');text(y+36,name,31,ink,true);text(y+75,'Old: '+status(t.drawings.prior)+'  /  Shorter: '+status(t.drawings.shared),31,muted);}); head(644,'Same Image, Different Critique'); text(695,'The old reviewer called the math wrong.'); text(735,'The revised reviewer saw a correct share mistaken for yield.'); box(782,174,'#c4e8dd'); text(826,'Release Decision',34,teal,true); text(878,'Do Not Ship the Shorter Brief',42,ink,true); text(926,'Keep the routing fix, equation guard and old drawing brief.',30); head(1018,'Next Test'); text(1068,'Use human reviews from held-out topics; isolate API retrieval.',30);",
+      "data": {
+        "study": "evaluation/engineering/generalization-check",
+        "trials": [
+          {
+            "family": "Manufacturing yield",
+            "checks": [
+              "The image makes both within-difficulty wins legible.",
+              "The image shows the reversal for the pooled parts with the correct totals or rates.",
+              "A reader can see the different mix of easy and hard parts that causes the reversal."
+            ],
+            "drawings": {
+              "prior": {
+                "complete": false,
+                "hasImage": true,
+                "firstPanelMs": 3691,
+                "assessment": "An image survived the failed stream. The footer gives both subgroup wins, the pooled reversal and its reason. The headline instead reports an unrelated subgroup share."
+              },
+              "shared": {
+                "complete": true,
+                "hasImage": true,
+                "firstPanelMs": 2824,
+                "assessment": "Finished with four panels. The subgroup counts and mixes are visible, but readers must assemble the central comparison across repeated panels; the headline gives an unrelated share."
+              }
+            },
+            "critics": {
+              "prior": {
+                "image": "358d948862ea95a473fde863eff330a30c0a3fdbe6c7b7ee687022dd5ee15b87",
+                "status": "complete",
+                "observation": "The bottom comparison is mathematically wrong and appears to use a different dataset: it labels Easy · A as 10/220 → 9/121, while the counts shown imply A 39/110 = 35.5% and B 82/110 = 74.5%."
+              },
+              "shared": {
+                "image": "358d948862ea95a473fde863eff330a30c0a3fdbe6c7b7ee687022dd5ee15b87",
+                "status": "complete",
+                "observation": "The prominent headline instead says “Parts processed · Easy · A: 4.55% → 7.44%,” and the bottom labels those figures “Parts processed” and “Parts passed.” But 10/220 = 4.55% and 9/121 = 7.44% are Easy A’s share of all processed and all passed parts—not Easy A’s yield, which is 9/10 = 90%. That misleading headline can make the reader mistake changing category shares for yield."
+              }
+            },
+            "criticFinding": "The old critic called the headline calculation wrong. The new critic correctly distinguished a valid subgroup share from the yield the reader asked about."
+          },
+          {
+            "family": "Rigid-body mechanics",
+            "checks": [
+              "The physical diagram locates the push, its height and a plausible tipping edge.",
+              "The competing thresholds are correctly derived or shown (slide 40 N, tip 60 or 30 N).",
+              "The reader can tell which motion begins first at each height and why."
+            ],
+            "drawings": {
+              "prior": {
+                "complete": true,
+                "hasImage": true,
+                "firstPanelMs": 22474,
+                "assessment": "Finished. Shows the two heights and both correct threshold comparisons. The edge bearing the tipping moment needs a clearer visual label."
+              },
+              "shared": {
+                "complete": false,
+                "hasImage": false,
+                "firstPanelMs": null,
+                "assessment": "No figure reached the canvas. Prose before the drawing command prevented the stream from being decoded."
+              }
+            },
+            "critics": {
+              "prior": {
+                "image": "f5d3b4bcee19a1dc05450b7ff18931678587f9973e547c7be680eaac296a4987",
+                "status": "complete",
+                "observation": "In the 0.5 m panel, the upward normal-force arrow is visibly left of the crate’s center, although a rightward push requires the floor’s resultant normal to shift right to balance its clockwise torque."
+              },
+              "shared": {
+                "image": "f5d3b4bcee19a1dc05450b7ff18931678587f9973e547c7be680eaac296a4987",
+                "status": "complete",
+                "observation": "The first major gap is that the diagrams do not clearly show the torque lever arms or the far base edge about which tipping begins; the vertical dimension marks push height, but the torque rule is left to a small footer note. Also, the 0.5 m panel’s upward normal-force arrow appears to float inside the crate rather than act at the floor, obscuring the support force. The thresholds themselves check out: sliding is 40 N in both cases, while tipping is 60 N at 0.5 m and 30 N at 1.0 m."
+              }
+            },
+            "criticFinding": "The old critic identified a misplaced support force. The new critic checked the thresholds and also identified the missing visual link between the pivot and torque."
+          }
+        ],
+        "design": "Two previously unused prompts, each drawn once by Luna under each editorial brief. Keep prompt, model, low effort and current renderer fixed. Alternate arm order. Four requests maximum, no retries. Score the exported pixels against all preregistered checks; preserve first-panel times, failures and missing evidence. These are engineering judgments, not human acceptance or reviewer calibration.",
+        "projectChanges": [
+          "Every project session starts with a charter for the drawer and reviewer. A proposal identifies a reader difficulty, its owning layer and how the check would work on two unrelated problems.",
+          "Drawer: all six API shortcuts and the general route carry the same editorial brief and offer freeform drawing.",
+          "Reviewer: infer the reader question from the pictured evidence, identify an unsupported inference, and choose a repair at the scope of the obstacle.",
+          "Renderer: valid mathematical body labels become typeset glyphs in both Matplotlib and custom SVG. Invalid equations are intercepted before a panel replaces the last one. Outer headings use Unicode."
+        ],
+        "decision": "Keep the general routing fix and equation guard. Retain the established drawing guidance. The shorter rewrite failed to earn a rollout.",
+        "limitations": "One Luna draw per arm per prompt. Both prompts exercised the general route. Four fixed-image critiques. Engineering observations only; no new human acceptance or reviewer calibration.",
+        "nextExperiment": "Freeze both reviewers and test their diagnoses against human comments withheld by topic. For the drawer, isolate the effect of API retrieval on different visual tasks while keeping the editorial brief fixed."
+      }
+    }
+  ],
+  "proofCorrection": {
+    "original": "The shorter brief caught a valid share mistaken for yield.",
+    "display": "The revised reviewer saw a correct share mistaken for yield.",
+    "reason": "The shorter brief was a drawer treatment. The fixed-image critiques tested the revised reviewer."
+  }
+}
