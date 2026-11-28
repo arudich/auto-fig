@@ -25,7 +25,9 @@ def post(url, body, key=None):
     return urllib.request.urlopen(req, timeout=100)
 
 
-def stream_http(provider, prompt, on_usage=None, *, model=None, preview_png=None, example_png=None, instructions_override=None, output_limit=None):
+def stream_http(provider, prompt, on_usage=None, *, model=None, preview_png=None, example_png=None, instructions_override=None, output_limit=None, comparison_png=None):
+    if comparison_png is not None and (not preview_png or example_png or provider=='ollama'):
+        raise ValueError('Paired image review requires two images and a Responses provider.')
     preview=base64.b64encode(preview_png).decode("ascii") if preview_png else None
     if provider == "ollama":
         model = model or os.getenv("AUTOFIG_OLLAMA_MODEL", "qwen2.5:7b")
@@ -52,6 +54,10 @@ def stream_http(provider, prompt, on_usage=None, *, model=None, preview_png=None
                    {"type":"input_image","image_url":"data:image/png;base64,"+encoded}]
     if preview:
         content=[{"type":"input_text","text":prompt},{"type":"input_image","image_url":"data:image/png;base64,"+preview}]
+    if comparison_png is not None:
+        encoded=base64.b64encode(comparison_png).decode("ascii")
+        content.extend([{"type":"input_text","text":"Figure B"},
+                        {"type":"input_image","image_url":"data:image/png;base64,"+encoded}])
     body = {"model": model, "instructions": instructions_override or for_turn(prompt), "store": False, "stream": True,
             "input": [{"role": "user", "content": content}]}
     if output_limit is not None:

@@ -107,6 +107,31 @@ def records():
                              image=image_path,
                              note=review['review'] if review else None,
                              readerSlideReady=accepted.get(image_path),**reader_note))
+    blind=ROOT/'evaluation/blind'
+    cases={c['id']:c for c in json.loads((blind/'calibration.json').read_text())['figures']}
+    for path in sorted([*(blind/'runs').glob('*.json'),*(blind/'recoveries').glob('*.json')]):
+        run=json.loads(path.read_text())
+        case=cases[path.stem.split('--')[0]]
+        if case['sha256']!=run['imageSha256']:
+            raise ValueError('Reviewed PNG does not match specimen '+str(path))
+        review=run.get('review',{})
+        note=review.get('ambiguity') or run.get('error') or run['status']
+        rows.append(dict(path=str(path.relative_to(ROOT)),group='blind reader replays' if run.get('mode')=='offline' else 'blind readers',topic=case['name'],
+                         model=run['model'].split('-')[-1],arm=case['id'],status=run['status'],
+                         first=None,end=run['elapsedMs']/1000 if 'elapsedMs' in run else None,scores=None,image=case['path'],note=note,
+                         reviewDurationMs=run.get('elapsedMs'),blindRatings=review.get('ratings'),
+                         readerSlideReady=case['humanSlideReady']))
+    for path in sorted((blind/'pairs').glob('*.json')):
+        run=json.loads(path.read_text())
+        a,b=(cases[i] for i in run['order'])
+        if run['imageSha256']!=[a['sha256'],b['sha256']]:
+            raise ValueError('Paired review specimens changed')
+        review=run.get('review',{})
+        rows.append(dict(path=str(path.relative_to(ROOT)),group='paired blind readers',topic=a['name'],
+                         model=run['model'].split('-')[-1],arm='/'.join(run['order']),status=run['status'],
+                         first=None,end=run['elapsedMs']/1000 if 'elapsedMs' in run else None,scores=None,
+                         image=None,note=review.get('reason') or run.get('error'),readerSlideReady=None,
+                         comparedImages=[a['path'],b['path']],blindChoice=review.get('choice')))
     return rows
 
 

@@ -18,6 +18,7 @@ from trial import measure
 
 MODEL='gpt-6.2-sol'
 REQUESTS={
+ 'blind-readers': """Author a standalone visual answer to the person whose historical slide decisions were tested. Give a clear takeaway in the headline. First show how often Luna, Terra and Sol recognized three accepted figures and rejected three declined ones. Use aligned, directly labeled counts on the same 0–3 scales. Identify the three paired subjects and what the reviewers actually saw. Distinguish recognizing the subject from agreeing with the reader. Below, show each of the four actual outcomes when Sol compared two versions twice, reversing their order. Use plain language such as 'picked yours twice', 'split', 'picked the other twice'; name the version for FFT and sampling. Keep the conclusion and next trial short. Audience has no knowledge of internal metrics. Use full words, strong type, generous gaps, clear boundaries and few labels. Maximum width 1000; leave room for every label. No evidence slot. No decorative dashboard or generic review request.""",
  'fft-finish': """Make the revised FFT slide itself the visual handoff. Show it at nearly full width, uncropped and undistorted in exactly one evidenceSlots window keyed FFT figure. Use a concise headline and very little outside text. Identify the reader's decision about the eight-sample explanation, the measured change in title lines, and what the phase arrows communicate. Put the next experiment in a single short footer. Leave the evidence window clear and give labels room. The revised export is a local replay of the drawing the reader praised. No question for the reader.""",
  'fft-pairs': """Make a short visual handoff for a reader who correctly suspected the FFT also pairs 2 with 6. Keep the existing title and subtitle on the embedded standalone figure. Give that supplied PNG almost the entire available width, preserving its aspect ratio. Use exactly one evidenceSlots rectangle keyed Revised FFT. Outside it, a concise measured check compares the half-sums for 1/5 with those for 2/6 on the identical input. If color is used, E is blue and T is orange. Explain in one short line that a half-record frequency separation adds half a turn per sample step. Use the supplied next experiment briefly. Keep the outer text subordinate and in bounds; avoid repeating the headline in the program.""",
  'fft-groups': """Make a compact visual handoff. Embed the supplied full standalone PNG nearly full width in one evidenceSlots rectangle keyed Two smaller sums. Preserve its aspect ratio. The reader liked the original title and needs to see its two named quantities first. Outside the actual figure, use very little text. Match its blue even positions and orange odd positions in every mark using the supplied palettes. Use the data to show that both subsets have four input positions and both bins reuse them. Report the independent cosine check compactly and the next experiment. No request to grade a sign flip; no chapter of prose. Draw the outer report through the normal vector API and avoid a duplicate heading inside the program.""",
@@ -107,6 +108,25 @@ def replay_report(name,source_attempt,attempt):
 
 
 def data_for(name):
+    if name=='blind-readers':
+        import csv
+        blind=ROOT/'evaluation/blind'
+        study=json.loads((blind/'results.json').read_text())
+        with (blind/'prompt-audit.csv').open() as stream:
+            audit=list(csv.DictReader(stream))
+        config=json.loads((blind/'calibration.json').read_text())
+        counts=[]
+        for model,result in study['single'].items():
+            c=result['confusion']
+            counts.append(dict(model=model.title(),acceptedRecognized=c['truePositive'],declinedRecognized=c['trueNegative'],
+                               acceptedTotal=c['truePositive']+c['falseNegative'],declinedTotal=c['trueNegative']+c['falsePositive']))
+        pairs=[dict(topic=next(c['name'] for c in config['figures'] if c['family']==family),result=row['result'])
+               for family,row in study['paired'].items()]
+        return dict(counts=counts,pairs=pairs,topicsRecovered=sum(r['topic_identifiable']=='yes' for r in audit),
+                    reviews=len(audit),subjects='FFT, cache misses and timing jitter',
+                    fftChoice='Revised phase arrows',samplingChoice='Sol chose Strip; reader chose Steps',
+                    decision='Use blind readings to find ambiguities. Keep slide approval with the reader.',
+                    nextExperiment='Seal predictions on a new topic before the reader sees either version.')
     if name=='fft-finish':
         from PIL import Image
         path=ENG/'fft-accepted/fft--luna--current.png'

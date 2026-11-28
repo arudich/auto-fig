@@ -1,0 +1,101 @@
+{
+  "model": "gpt-6.2-sol",
+  "order": [
+    "F03",
+    "F04"
+  ],
+  "rubricSha256": "66c79b45100d10a190db7e4cf4c8fbb968502302c8837c7b5e43422f18ccb019",
+  "imageSha256": [
+    "cc90607736bd0731fb2fb849a722bce3aa867003ec968c6238519bd64db771fb",
+    "bb684de36602f815b9c5977fdeac861e477b57a701d99d53de209f4be4f8594e"
+  ],
+  "status": "complete",
+  "usage": {
+    "input_tokens": 8636,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 276,
+    "output_tokens_details": {
+      "reasoning_tokens": 50
+    },
+    "total_tokens": 8912,
+    "attribution": {
+      "items": {
+        "msg_074be34ca3e9e4b2016b0b1640619087d2b3c9d3e9d0d1df45": {
+          "input_tokens": 8470,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 5,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 4321,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 4142,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_074be34ca3e9e4b2016b0b16422fa487d2b671a280049cb9cb": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 226,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 226
+            }
+          ]
+        },
+        "rs_074be34ca3e9e4b2016b0b16422fa887d2b86d9f980dfb6903": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 50
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 164,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "review": {
+    "traceA": "Filter 200 cache accesses down to the 15 misses. The zoomed bar shows 9 read misses and 6 write misses. The write bars compare 6 of 15 (40%) with 20 of 200 (10%); the labels show that 30% of writes miss versus 5% of reads.",
+    "traceB": "Follow the 200 accesses through the split: 185 hits stay in the cache and 15 misses go to memory. The miss branch shows that 6 of 20 writes miss (30%) versus 9 of 180 reads (5%), so writes are 6 of 15 memory-bound accesses (40%) rather than 20 of 200 incoming accesses (10%).",
+    "reason": "B puts the unequal miss rates on the path labeled 'sent to memory,' making it easier to see why filtering for misses raises the write share. A shows the subset to scale, but the reader must connect the 'Selected' labels back to the miss zoom.",
+    "choice": "B"
+  },
+  "elapsedMs": 6862,
+  "raw": "{\n  \"traceA\": \"Filter 200 cache accesses down to the 15 misses. The zoomed bar shows 9 read misses and 6 write misses. The write bars compare 6 of 15 (40%) with 20 of 200 (10%); the labels show that 30% of writes miss versus 5% of reads.\",\n  \"traceB\": \"Follow the 200 accesses through the split: 185 hits stay in the cache and 15 misses go to memory. The miss branch shows that 6 of 20 writes miss (30%) versus 9 of 180 reads (5%), so writes are 6 of 15 memory-bound accesses (40%) rather than 20 of 200 incoming accesses (10%).\",\n  \"reason\": \"B puts the unequal miss rates on the path labeled 'sent to memory,' making it easier to see why filtering for misses raises the write share. A shows the subset to scale, but the reader must connect the 'Selected' labels back to the miss zoom.\",\n  \"choice\": \"B\"\n}"
+}
