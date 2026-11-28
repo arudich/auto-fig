@@ -98,3 +98,20 @@ class NetworkOperationsTests(unittest.TestCase):
         from figures import figure_title_case
         self.assertEqual(figure_title_case('heat transfer in 10 ms for x and Δt'),
                          'Heat Transfer in 10 ms for x and Δt')
+
+    def test_uniform_rate_control_preserves_rates_and_reveals_structural_bridge(self):
+        from diffusion_view import contrasts, weak_bridge_groups
+        links = [['A','B'],['A','C'],['B','C'],['C','D'],['D','E'],['D','F'],['E','F']]
+        spec = dict(rate=.3,edges=links,pulse=['A',10])
+        names,_,w,_,_,t,states = simulate(spec)
+        groups = weak_bridge_groups(w,names)
+        self.assertEqual(groups,[['A','B','C'],['D','E','F']])
+        inside,between,k = contrasts(groups,names,states)
+        self.assertEqual(t[k],1)
+        self.assertAlmostEqual(inside[k],1)
+        self.assertEqual(t[np.flatnonzero(between<=between[0]/2)[0]],6)
+        with self.assertRaisesRegex(ValueError,'conflicts with the shared rate'):
+            simulate(dict(spec,edges=links[:-1]+[['E','F',.01]]))
+        # A uniform path does not justify inventing two clusters.
+        names,_,w,*_ = simulate(dict(spec,edges=[['A','B'],['B','C'],['C','D']]))
+        self.assertIsNone(weak_bridge_groups(w,names))

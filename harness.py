@@ -25,7 +25,7 @@ def input_context(recent,scene,text):
     if not scene and ring and event and not re.search(r'counter.?clockwise|anti.?clockwise|predecessor|virtual nodes?|replica',text,re.I):
         data['drawing_contract'] = 'successor'
     exchange = re.search(r'diffus|exchang|spread|conduct|laplacian', text, re.I)
-    network = re.search(r'graph|network|neighbou?r|chambers?|reservoirs?', text, re.I)
+    network = re.search(r'graph|network|cluster|triangle|neighbou?r|chambers?|reservoirs?', text, re.I)
     substance = re.search(r'heat|thermal|dye|temperature|concentration', text, re.I)
     if not scene and exchange and network and substance and not re.search(r'one.way|directed|unequal|source term|nonlinear|advection',text,re.I):
         data['drawing_contract'] = 'diffusion'
@@ -49,12 +49,20 @@ def for_turn(prompt):
         api = (ROOT/'drawing-api.md').read_text().splitlines()
         kind = context['drawing_contract']
         signature = next(line for line in api if line.startswith(kind+':'))
-        example = ('For a free diffusion example use pulse and make the weak link join two internally '
-                   'connected groups.' if kind=='diffusion' and re.search(r'cluster|group',context.get('text',''),re.I)
+        example = ('When explaining connectivity, encode its control directly: rate is ONE shared scalar and edges are '
+                   'pairs of endpoints. Change where heat can travel. Use individual edge rates only to '
+                   'represent requested variation. For free starts use a localized pulse.' if kind=='diffusion'
                    else 'Keep any stated initial conditions exactly.')
+        structural = kind=='diffusion' and re.search(
+            r'\b(topology|shape|connectivity)\b|\b(equal|identical|uniform) (link |edge )?(weights?|rates?)\b',
+            context.get('text',''),re.I)
+        if structural and not re.search(r'heterogeneous|different rates|variable rates',context['text'],re.I):
+            example = ('Use a single rate for every link when isolating structure. An endpoint pair has exactly '
+                       'two node names. A bridge with fewer available routes can still have ordinary conductance. '
+                       'Retain any explicitly requested distinct coefficients when comparing cases.')
         fields = ('size, nodes, join OR leave, keys' if kind=='successor' else
                   'parents, find, mode' if kind=='parent-walk' else
-                  'edges, dt, unit, quantity, initial OR pulse, optional focus, optional groups')
+                  'edges, shared rate (unless rates vary), dt, unit, quantity, initial OR pulse, optional focus, optional groups')
         return (f'Your job is to supply the DATA for a {kind} figure. Output one JSON object. '
                 f'Start with "op":"panel","kind":"{kind}","id":"main", then the actual data fields: '
                 +fields+'. End with a short subject in headline and a title of at most 8 words. '

@@ -7,6 +7,16 @@ import numpy as np
 def simulate(panel):
     from figures import items, number, words
     edges = items(panel['edges'], 21)
+    if 'rate' in panel:
+        rate = number(panel['rate'])
+        # Redundant matching values are harmless. A conflicting rate invalidates a shared-rate control.
+        expanded = []
+        for edge in edges:
+            edge = items(edge,3,2)
+            if len(edge)==3 and number(edge[2])!=rate:
+                raise ValueError('An edge conflicts with the shared rate. Use pairs for a uniform experiment.')
+            expanded.append([edge[0],edge[1],rate])
+        edges = expanded
     if 'initial' in panel and 'pulse' in panel:
         raise ValueError('Choose explicit initial values or a single-node pulse.')
     if 'pulse' in panel:
@@ -63,22 +73,31 @@ def simulate(panel):
 
 
 def weak_bridge_groups(weights, names):
-    """A unique slow bridge may separate two internally connected multi-node groups."""
+    """Recognize a weak bridge or an unambiguous bridge between two cyclic regions."""
     edges = sorted((weights[i,j],i,j) for i in range(len(names)) for j in range(i) if weights[i,j])
-    if len(edges) < 3 or edges[1][0] < 3*edges[0][0]:
+    if len(edges) < 3:
         return None
-    _,a,b = edges[0]
-    connected, pending = {a}, [a]
-    while pending:
-        i = pending.pop()
-        for j in np.flatnonzero(weights[i]):
-            if (i == a and j == b) or j in connected:
-                continue
-            pending.append(j)
-            connected.add(j)
-    if b in connected or not 2 <= len(connected) <= len(names)-2:
-        return None
-    return [[name for i,name in enumerate(names) if (i in connected)==inside] for inside in (0 in connected,0 not in connected)]
+    weak = edges[1][0] >= 3*edges[0][0]
+    candidates = edges[:1] if weak else edges
+    partitions = []
+    for _,a,b in candidates:
+        connected, pending = {a}, [a]
+        while pending:
+            i = pending.pop()
+            for j in np.flatnonzero(weights[i]):
+                if (i == a and j == b) or j in connected:
+                    continue
+                pending.append(j)
+                connected.add(j)
+        if b in connected or not 2 <= len(connected) <= len(names)-2:
+            continue
+        sides = [[i for i in range(len(names)) if (i in connected)==inside]
+                 for inside in (0 in connected,0 not in connected)]
+        # An ordinary chain also has bridges. Infer clusters from topology only
+        # when there is a cycle on each side and the cut is unambiguous.
+        if weak or all(np.count_nonzero(weights[np.ix_(g,g)])//2 >= len(g) for g in sides):
+            partitions.append([[names[i] for i in group] for group in sides])
+    return partitions[0] if len(partitions)==1 else None
 
 
 def contrasts(groups, names, states):
@@ -91,7 +110,8 @@ def contrasts(groups, names, states):
     a, b = [[names.index(name) for name in group] for group in groups]
     inside = np.maximum(np.ptp(states[:,a],axis=1), np.ptp(states[:,b],axis=1))
     across = np.abs(np.mean(states[:,a],axis=1) - np.mean(states[:,b],axis=1))
-    early = next((i for i, value in enumerate(inside) if i and value <= inside[0]/10), 1)
+    tolerance = 32*np.finfo(float).eps*np.max(np.abs(states))
+    early = next((i for i, value in enumerate(inside) if i and value <= inside[0]/10 + tolerance), 1)
     return inside, across, early
 
 
@@ -187,7 +207,7 @@ def diffusion(ax, panel):
             graph.plot(*xy[[i,j]].T,color='#95a6ad',lw=.8+3.2*weights[i,j]/weights.max(),zorder=1)
         if len(crossing)==1 and not after:
             i,j=crossing[0]
-            graph.text(*((xy[i]+xy[j])*.5+[0,.16]),fmt(weights[i,j]),ha='center',va='center',
+            graph.text(*((xy[i]+xy[j])*.5+[0,.16]),('Bridge' if np.all(weights[weights>0]==weights[i,j]) else fmt(weights[i,j])),ha='center',va='center',
                        weight='bold',color=MUTED,fontsize=11)
         if after:
             for amount,source,dest in transfers[:4]:
@@ -222,7 +242,7 @@ def diffusion(ax, panel):
     else:
         label(.02,.49,quantity+' Over Time',17)
         label(.975,.49,f'Same total    {fmt(initial.sum())}  →  {fmt(first.sum())}',12,ha='right')
-    display = panel.get('view','snapshots' if step else 'trends')
+    display = panel.get('view','snapshots' if step and not grouped else 'trends')
     if display not in ('trends','snapshots'):
         raise ValueError('Use trends or snapshots.')
     if display == 'snapshots':
