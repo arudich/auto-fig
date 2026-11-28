@@ -14,11 +14,12 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
 from export_trial import export
 from harness import for_turn, input_context
+from operation_guide import focused, payload_contract, shortlist
 from providers import stream_http
 from trial import measure
 
 MODELS = {'luna':'gpt-6-luna', 'terra':'gpt-6.1-terra', 'sol':'gpt-6.2-sol'}
-CONDITIONS = sorted(p.stem for p in (HERE/'contracts').glob('*.txt')) + ['current']
+CONDITIONS = sorted(p.stem for p in (HERE/'contracts').glob('*.txt')) + ['current','shortlist','payload']
 
 
 @contextmanager
@@ -40,16 +41,25 @@ def run(row, model, condition, folder, timeout):
     name = f"{row['id']}--{model}--{condition}"
     report_path = folder / (name+'.json')
     context = input_context([], [], row['prompt'])
-    contract = (for_turn(context) if condition == 'current'
+    contract = (for_turn(context) if condition in ('current','shortlist','payload')
                 else (HERE/'contracts'/(condition+'.txt')).read_text())
+    if condition=='shortlist':
+        contract=focused(row['prompt']) or for_turn(context)
+    kind=None
+    if condition=='payload':
+        contract=payload_contract(row['prompt']) or for_turn(context)
+        names=shortlist(row['prompt'])
+        kind=names[0] if names else None
     digest = hashlib.sha256(contract.encode()).hexdigest()
-    if condition == 'current':
+    if condition in ('current','shortlist','payload'):
         contract_dir = folder/'contracts'
         contract_dir.mkdir(exist_ok=True)
         (contract_dir/(digest+'.txt')).write_text(contract)
     report = dict(id=row['id'],model=MODELS[model],condition=condition,commands=[],
                   prompt=row['prompt'],instructionsSha256=digest,
                   reasoningEffort=os.getenv('AUTOFIG_RESPONSES_EFFORT','low') if model=='luna' else 'provider default')
+    if kind:
+        report['payloadKind']=kind
     try:
         with report_path.open('x') as claim:
             json.dump(dict(report,status='running'),claim)
@@ -67,7 +77,7 @@ def run(row, model, condition, folder, timeout):
                     raw.append(chunk)
                     yield chunk
             try:
-                measure(capture(),report)
+                measure(capture(),report,payload_kind=kind)
             finally:
                 stream.close()
     except (Exception, KeyboardInterrupt) as exc:
@@ -96,11 +106,12 @@ if __name__ == '__main__':
     parser.add_argument('ids',nargs='+')
     parser.add_argument('--include-holdout',action='store_true',help='Explicitly score reserved prompts.')
     parser.add_argument('--timeout',type=int,default=90,help='Inference deadline in seconds per request.')
+    parser.add_argument('--prompts',type=Path,default=HERE/'prompts.json')
     parser.add_argument('--out',type=Path,default=HERE/'runs')
     args = parser.parse_args()
     if args.timeout<=0:
         parser.error('Choose a positive timeout.')
-    rows = {r['id']:r for r in json.loads((HERE/'prompts.json').read_text())}
+    rows = {r['id']:r for r in json.loads(args.prompts.read_text())}
     for key in args.ids:
         if key not in rows:
             parser.error('Unknown prompt ID: '+key)

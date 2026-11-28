@@ -12,10 +12,10 @@ from trial import measure
 
 def replay(path, output):
     source = json.loads(path.read_text())
-    report = dict(source=path.name, mode='offline', commands=[])
+    report = dict(source=path.name, sourceBatch=path.parent.name, mode='offline', commands=[])
     try:
         chunks = [source['rawOutput']] if 'rawOutput' in source else map(json.dumps,source['commands'])
-        measure(chunks, report)
+        measure(chunks, report, payload_kind=source.get('payloadKind'))
     except ValueError as exc:
         report['error'] = str(exc)
     output.mkdir(parents=True, exist_ok=True)

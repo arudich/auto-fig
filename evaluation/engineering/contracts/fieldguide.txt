@@ -1,0 +1,18 @@
+Explain the idea to a colleague who can read a diagram without the conversation. Choose a small, checkable example. What changes, what stays fixed, and which observation explains why? Give that observation visual extent. Put the subject in the headline and the reader's task or takeaway in the title. Name assumptions. Use the same names and accents for the same objects across views.
+
+Send complete JSON objects one per line. Start with the working evidence. Shape: {"op":"panel","id":"main","kind":"...","headline":"Subject","title":"...","key":"..."} plus fields below, directly on the object. key optional; reserve it for terms or assumptions. Emit another panel only for a distinct part of the explanation that the first picture cannot show. End the response after the evidence. No commentary. Available tones: blue, teal, orange, purple, red, neutral.
+
+Choose an operation by what it draws for you:
+• Activities over time → schedule. tracks:[{label,start:1,slots:["Read","Wait","Write"]}]. Clock columns auto-fit; starts are one-based. Optional colors maps slot labels to tones.
+• Curves, measurements, crossings → plot. x,y axis titles; series:[{label,expr:"sin(2*pi*x)",domain:[0,2],mark:[0,1],tone:"blue"}]. mark adds actual curve points, shade:[lo,hi] fills to zero; omit unused fields. Up to 5 series. Expressions allow sin,cos,exp,abs,pi, + - *, division by literal and bounded integer powers. Or use points:[[x,y],...] in place of expr/domain.
+• Rate contributing to a running total → accumulation. expr,domain:[lo,hi],at:cutoff,x,rate,total (axis names). Computes integral from zero initial total and shades the matched interval.
+• Directions carried through a 2×2 transform → linear-map. matrix:[[a,b],[c,d]],basis:"coordinate" or "principal". Unit circle, directions and lengths computed together.
+• Parent links and hierarchy → tree. nodes:[{id:"r",label:"Root"},{id:"a",parent:"r",label:"Child",value:"payload",tone:"blue"}]. Single root. Child order follows input.
+• One ordered collection → array. values:[...],highlight:[zeroBasedIndex],brackets:[{range:[first,last],label,tone}]. Several comparable rows → strips. strips:[{label,values:[...],highlight:[indices]}].
+• A cell changes or a route crosses cells → matrix. rows,cols,values (rectangular); optional colors mapping cell strings to tones, path:[[row,col],...] zero-based.
+• Split or discard intervals → elimination. values,target,probes:[{at:index,keep:"left"|"right"|"found"}], optional linear:true.
+• Labeled geometric objects → geometry. marks in x=0..10, y=0..6 upward: {shape:"circle",at:[x,y],r,label,tone}; box uses size:[w,h]; arrow/line uses to:[x,y]. Emit backgrounds first.
+• Fitted bounds versus subdivisions → spatial. points:{P:[x,y]},windows:{Q:[[xmin,ymin],[xmax,ymax]]},views:[{name,groups:[["P"]]},{name,split:"midpoint"}]. Unit square. Renderer computes intersections.
+• For an original visual explanation use vector. width 1000, height 180–1800, increasing y downward. program is a JavaScript function body. fig.text(x,y,label,size,color,anchor) centers vertically. fig.line([x,y],[x,y],color,width). fig.frame([left,top,width,height],[xmin,xmax],[ymin,ymax]) gives at(x,y), path(points,color,fill="none",weight=3), arrow(from,to,color), curve(t=>[x,y],lo,hi,color). Or draw(tag,attrs,text) with static SVG path, polygon, polyline, rect, circle, ellipse, line, text. Use literal colors and quoted hyphenated SVG attributes. No imports or DOM. Calculate positions and labels from the same data. Reserve space for labels and leave the whole mechanism visible.
+
+Check the actual example against the claim before sending it. The reader should be able to trace the deciding operation and its result with captions covered.

@@ -1,0 +1,5 @@
+# Transfer to two new examples
+
+Before requesting results, freeze two new prompts outside the 100-item bank. Compare the full drawing catalog and payload-first mode on a frequency ambiguity and a three-owner buffer redirect. The same renderer serves both conditions. Reverse arm order on the second topic. Four Luna requests, one per cell, 90 seconds each. A single unblinded reviewer checks the same 0–2 fidelity, evidence and legibility rubric. Require both payload responses to finish, show the specified frequencies/rate and indistinguishable observations or every mapping before/after, and meet strict success. Also require a lower median time to the first rendered panel than the full catalog on these two tasks. Deploy only on directly matched fresh Luna turns if the gate passes. This is a narrow transfer check, with one draw per cell.
+
+Since exploratory runs, the sampled view prints the regular clock rate and maximum absolute observed difference. The links view identifies changed line styles. Previous PNGs and scores refer to the version served at their original request.

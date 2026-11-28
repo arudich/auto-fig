@@ -1,0 +1,89 @@
+{
+  "id": "union-find",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "find",
+      "kind": "vector",
+      "title": "Find Compresses the Path, Not the Representative",
+      "headline": "Path Compression",
+      "key": "find(x) redirects visited nodes to the root; the root stays the representative.",
+      "height": 560,
+      "program": "// Parent chain before and after one find(x). Keep node positions fixed.\nconst xs=[130,340,550,760], y=165, r=37;\nconst names=['x','a','b','R'];\nfunction node(x,label,root=false){\n draw('circle',{cx:x,cy:y,r,fill:root?'#c4e8dd':'#e8eef5',stroke:root?'#146c5a':'#355f97','stroke-width':3});\n draw('text',{x,y:y+7,'font-size':22,'font-weight':700,'text-anchor':'middle',fill:'#172b3a'},label);\n}\nfunction arrow(x1,x2,yy,color,dash=false){\n draw('line',{x1:x1+39,y1:yy,x2:x2-45,y2:yy,stroke:color,'stroke-width':4,'stroke-dasharray':dash?'8 7':'none'});\n draw('polygon',{points:`${x2-45},${yy-7} ${x2-45},${yy+7} ${x2-34},${yy}`,fill:color});\n}\ndraw('text',{x:90,y:63,'font-size':23,'font-weight':700,fill:'#243746'},'Before find(x)');\ndraw('text',{x:90,y:105,'font-size':18,fill:'#526575'},'Parent pointers form a multi-level chain');\nfor(let i=0;i<4;i++) node(xs[i],names[i],i===3);\nfor(let i=0;i<3;i++) arrow(xs[i],xs[i+1],y,'#355f97');\ndraw('text',{x:760,y:235,'font-size':17,'text-anchor':'middle',fill:'#146c5a'},'representative');\n// divider\n draw('line',{x1:80,y1:290,x2:920,y2:290,stroke:'#d4dce3','stroke-width':2});\ndraw('text',{x:90,y:340,'font-size':23,'font-weight':700,fill:'#243746'},'After find(x)');\ndraw('text',{x:90,y:382,'font-size':18,fill:'#526575'},'Visited nodes now point straight to the same root');\nfor(let i=0;i<4;i++) node(xs[i],names[i],i===3);\n// compressed links run above nodes, converging on unchanged root\nconst yy=455;\nfor(let i=0;i<3;i++){\n const x=xs[i];\n draw('path',{d:`M ${x} ${y+40} L ${x} ${yy} L ${xs[3]-48} ${yy}`,fill:'none',stroke:'#146c5a','stroke-width':4});\n draw('polygon',{points:`${xs[3]-48},${yy-7} ${xs[3]-48},${yy+7} ${xs[3]-37},${yy}`,fill:'#146c5a'});\n}\ndraw('text',{x:450,y:505,'font-size':18,'text-anchor':'middle','font-weight':700,fill:'#146c5a'},'parent[x] = parent[a] = parent[b] = R');\ndraw('text',{x:760,y:535,'font-size':17,'text-anchor':'middle',fill:'#146c5a'},'same representative R');"
+    }
+  ],
+  "prompt": "Follow one find operation on a multi-level parent chain. Show which parent pointers change under path compression and which representative stays the same.",
+  "instructionsSha256": "7665bc5ab3c0c2eefaa5b8adcd7504819ada7879c752cd4e6095c8866c428314",
+  "reasoningEffort": "low",
+  "firstTextMs": 2074,
+  "firstRenderedPanelMs": 16234,
+  "panels": [
+    {
+      "id": "find",
+      "kind": "vector",
+      "readyMs": 16234,
+      "renderMs": 136.51
+    }
+  ],
+  "usage": {
+    "input_tokens": 3574,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 817,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 4391,
+    "attribution": {
+      "items": {
+        "msg_068b130c07d54f87016b0ada8d6a3887d28bb53aca44e98966": {
+          "input_tokens": 43,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 43,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_068b130c07d54f87016b0ada8e7c2087d2835b8a399feca6a8": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 817,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 817
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 3529,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 16582,
+  "charsPerSecond": 153,
+  "elapsedMs": 16582
+}

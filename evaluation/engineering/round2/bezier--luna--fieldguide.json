@@ -1,0 +1,13 @@
+{
+  "id": "bezier",
+  "model": "gpt-6-luna",
+  "condition": "fieldguide",
+  "commands": [],
+  "prompt": "Evaluate a cubic Bézier curve at t=1/3 using only straight lines between points. Keep the intermediate points visible.",
+  "instructionsSha256": "6039ff8c1a9fbcf15237dfd3e20f907bb06fe8d8fe9f7c3c461bdb70bfe224b0",
+  "reasoningEffort": "low",
+  "firstTextMs": 761,
+  "error": "Vector calculation failed: TypeError: not a function\n    at <anonymous> (<input>:10)\n    at <eval> (<input>:23)",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Cubic Bézier evaluation\",\"title\":\"Trace straight-line interpolations at t = 1/3\",\"key\":\"Assumption: the control points are P₀=(0,0), P₁=(3,6), P₂=(6,6), P₃=(9,0). Each new point divides its segment in the ratio 1:2 from left to right, so t=1/3. All construction lines are straight.\",\"width\":1000,\"height\":720,\"program\":\"const blue='#2563eb', teal='#0f766e', orange='#ea580c', gray='#9ca3af', dark='#111827';\\nconst P=[[0,0],[3,6],[6,6],[9,0]], t=1/3;\\nfunction mix(a,b){return [a[0]*(1-t)+b[0]*t,a[1]*(1-t)+b[1]*t]}\\nconst L1=[mix(P[0],P[1]),mix(P[1],P[2]),mix(P[2],P[3])];\\nconst L2=[mix(L1[0],L1[1]),mix(L1[1],L1[2])];\\nconst B=mix(L2[0],L2[1]);\\nconst f=fig.frame([80,55,840,570],[-1,10],[-1,8]);\\nconst panels=[{name:'1. Control polygon',pts:P,color:blue,y:90},{name:'2. Interpolate each edge',pts:L1,color:teal,y:245},{name:'3. Interpolate again',pts:L2,color:orange,y:400},{name:'4. Interpolate once more',pts:[B],color:'#7c3aed',y:555}];\\n// Main de Casteljau construction, sharing the same geometric coordinate system.\\nfor(let i=0;i<3;i++) f.line(P[i],P[i+1],gray,2);\\nfor(let i=0;i<2;i++) f.line(L1[i],L1[i+1],gray,2);\\nf.line(L2[0],L2[1],gray,2);\\nfor(let i=0;i<3;i++) f.arrow(P[i],L1[i],teal);\\nfor(let i=0;i<2;i++) f.arrow(L1[i],L2[i],orange);\\nf.arrow(L2[0],B,'#7c3aed');\\nfor(let i=0;i<4;i++){let q=f.at(...P[i]);fig.circle(q[0],q[1],7,blue);fig.text(q[0],q[1]-17,'P'+['₀','₁','₂','₃'][i],15,dark,'middle')}\\nfor(let i=0;i<3;i++){let q=f.at(...L1[i]);fig.circle(q[0],q[1],6,teal);fig.text(q[0],q[1]+20,'Q'+['₀','₁','₂'][i],14,teal,'middle')}\\nfor(let i=0;i<2;i++){let q=f.at(...L2[i]);fig.circle(q[0],q[1],6,orange);fig.text(q[0],q[1]-18,'R'+['₀','₁'][i],14,orange,'middle')}\\nlet q=f.at(...B);fig.circle(q[0],q[1],9,'#7c3aed');fig.text(q[0]+16,q[1]-15,'B(1/3) = (3,4)',16,'#7c3aed','start');\\n// Visible calculation and the invariant interpolation rule.\\nfig.text(500,650,'Qᵢ = (2Pᵢ + Pᵢ₊₁)/3     Rᵢ = (2Qᵢ + Qᵢ₊₁)/3     B = (2R₀ + R₁)/3',16,dark,'middle');\\nfig.text(500,685,'What changes: the points move to new segments. What stays fixed: every step uses the same 1:2 division.',14,dark,'middle');\"}",
+  "elapsedMs": 17657
+}

@@ -1,0 +1,123 @@
+{
+  "id": "critical-path",
+  "model": "gpt-6-luna",
+  "condition": "native",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "dag",
+      "kind": "vector",
+      "title": "Same DAG, equal task speedups",
+      "headline": "Only Speeding Up Critical Work Shortens the Finish",
+      "height": 500,
+      "program": "const nodes={A:[170,120],B:[400,120],C:[170,330],D:[400,330],E:[670,225]}; const edges=[['A','C'],['A','D'],['B','D'],['C','E'],['D','E']]; const drawScene=(ox,oy,fast)=>{for(const [u,v] of edges){const a=nodes[u],b=nodes[v]; const x1=ox+a[0],y1=oy+a[1],x2=ox+b[0],y2=oy+b[1];draw('line',{x1,y1,x2:x2-35,y2,stroke:'#718096','stroke-width':3,'marker-end':'url(#arrow)'});} for(const [id,p] of Object.entries(nodes)){let x=ox+p[0],y=oy+p[1]; let tone=(fast===id)?'#f9d9d8':'#c4e8dd'; draw('rect',{x:x-48,y:y-30,width:96,height:60,rx:10,fill:tone,stroke:fast===id?'#a12e36':'#146c5a','stroke-width':3}); draw('text',{x,y:y-4,'text-anchor':'middle','font-size':20,'font-weight':'bold',fill:'#17212b'},id);draw('text',{x,y:y+19,'text-anchor':'middle','font-size':15,fill:'#17212b'},({A:'2',B:'5',C:'6',D:'2',E:'1'})[id]+' time');}}; draw('text',{x:500,y:35,'text-anchor':'middle','font-size':22,'font-weight':'bold'},'Baseline · finish at 9');drawScene(0,45,null);draw('text',{x:500,y:445,'text-anchor':'middle','font-size':16},'Paths: A→C→E = 9   |   A→D→E = 5   |   B→D→E = 8');"
+    },
+    {
+      "op": "panel",
+      "id": "dag",
+      "kind": "vector",
+      "title": "Equal Speedups, Different Finish Times",
+      "headline": "Speed Up the Critical Task to Finish Earlier",
+      "height": 600,
+      "program": "const base={A:2,B:5,C:6,D:2,E:1}; const pos={A:[100,110],B:[100,255],C:[270,110],D:[270,255],E:[440,185]}; function scene(ox,oy,fast,finish,caption){draw('text',{x:ox+270,y:oy-24,'text-anchor':'middle','font-size':21,'font-weight':'bold',fill:'#17212b'},caption); const edges=[['A','C'],['A','D'],['B','D'],['C','E'],['D','E']]; for(const [u,v] of edges){const a=pos[u],b=pos[v];draw('line',{x1:ox+a[0]+34,y1:oy+a[1],x2:ox+b[0]-36,y2:oy+b[1],stroke:'#64748b','stroke-width':2.5});} for(const id of Object.keys(pos)){const [x,y]=pos[id],t=base[id]-(id===fast?1:0);draw('rect',{x:ox+x-36,y:oy+y-26,width:72,height:52,rx:8,fill:id===fast?'#f9d9d8':'#c4e8dd',stroke:id===fast?'#a12e36':'#146c5a','stroke-width':2});draw('text',{x:ox+x,y:oy+y-3,'text-anchor':'middle','font-size':18,'font-weight':'bold',fill:'#17212b'},id);draw('text',{x:ox+x,y:oy+y+17,'text-anchor':'middle','font-size':14,fill:'#17212b'},String(t));}draw('text',{x:ox+270,y:oy+330,'text-anchor':'middle','font-size':17,'font-weight':'bold',fill:'#17212b'},'Finish time = '+finish);draw('text',{x:ox+270,y:oy+358,'text-anchor':'middle','font-size':14,fill:'#334155'},fast==='D'?'Critical path A→C→E remains 9':'Critical path A→C→E becomes 8');} scene(0,75,'D',9,'Speed up D: 2 → 1');scene(540,75,'C',8,'Speed up C: 6 → 5');draw('text',{x:500,y:565,'text-anchor':'middle','font-size':16,fill:'#334155'},'Task times are inside nodes · both changes save 1 time unit');"
+    }
+  ],
+  "prompt": "Use one small task DAG twice: speed up a noncritical task and a critical task by the same amount. Compare finish times.",
+  "instructionsSha256": "62bdfd81976b6b202b2ee726ea21e05f84643fd13dbebe2850fbd8f56524109a",
+  "reasoningEffort": "low",
+  "firstTextMs": 765,
+  "firstRenderedPanelMs": 9677,
+  "panels": [
+    {
+      "id": "dag",
+      "kind": "vector",
+      "readyMs": 9677,
+      "renderMs": 113.84
+    },
+    {
+      "id": "dag",
+      "kind": "vector",
+      "readyMs": 23354,
+      "renderMs": 138.75
+    }
+  ],
+  "usage": {
+    "input_tokens": 3337,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1252,
+    "output_tokens_details": {
+      "reasoning_tokens": 152
+    },
+    "total_tokens": 4589,
+    "attribution": {
+      "items": {
+        "msg_0ef95c5eeefa2e3b016b0ad9272c8087d29768168f23f7e3ab": {
+          "input_tokens": 43,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 43,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0ef95c5eeefa2e3b016b0ad92793a487d2a68f9bf947613fef": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 494,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 494
+            }
+          ]
+        },
+        "msg_0ef95c5eeefa2e3b016b0ad93338d487d2b7530c7cb8c9602b": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 606,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 606
+            }
+          ]
+        },
+        "rs_0ef95c5eeefa2e3b016b0ad9331d4087d29d654bea3dbd74ee": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 152
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 3292,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 23523,
+  "charsPerSecond": 125,
+  "elapsedMs": 23523
+}

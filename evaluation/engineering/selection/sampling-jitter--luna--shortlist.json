@@ -1,0 +1,94 @@
+{
+  "id": "sampling-jitter",
+  "model": "gpt-6-luna",
+  "condition": "shortlist",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Equal timing error, unequal amplitude error",
+      "title": "Compare the amplitude change when the same sinusoid is sampled 0.02 s late.",
+      "height": 640,
+      "program": "const L=110,R=930,T=100,B=430; const X=t=>L+(R-L)*t; const Y=a=>T+(1-a)*165; draw('line',{x1:L,y1:Y(0),x2:R,y2:Y(0),stroke:'#777','stroke-width':2}); draw('line',{x1:L,y1:T,x2:L,y2:B,stroke:'#777','stroke-width':2}); for(let a=-1;a<=1;a+=0.5){let y=Y(a); draw('line',{x1:L-6,y1:y,x2:R,y2:y,stroke:a===0?'#bbb':'#e5e5e5','stroke-width':1}); draw('text',{x:L-14,y:y+6,'font-size':15,'text-anchor':'end',fill:'#444'},String(a));} for(let t=0;t<=1.0001;t+=0.25){let x=X(t);draw('line',{x1:x,y1:T,x2:x,y2:B,stroke:'#eee','stroke-width':1});draw('text',{x,y:B+24,'font-size':15,'text-anchor':'middle',fill:'#444'},t.toFixed(2));} let d=''; for(let i=0;i<=500;i++){let t=i/500;let x=X(t),y=Y(Math.sin(2*Math.PI*t));d+=(i?' L':'M')+x+' '+y;} draw('path',{d,fill:'none',stroke:'#355f97','stroke-width':4}); draw('text',{x:530,y:74,'font-size':19,'text-anchor':'middle',fill:'#355f97'},'Same signal: y(t) = sin(2πt), amplitude 1'); draw('text',{x:520,y:500,'font-size':17,'text-anchor':'middle',fill:'#333'},'Time (s)'); draw('text',{x:40,y:260,'font-size':17,'text-anchor':'middle',fill:'#333',transform:'rotate(-90 40 260)'},'Amplitude'); const cases=[{t:0,label:'Zero crossing',nom:0,late:0.02,nomText:'0',lateText:'+0.1253'},{t:0.25,label:'Peak',nom:1,late:0.27,nomText:'1',lateText:'0.9921'}]; for(const c of cases){let x0=X(c.t),x1=X(c.late),y0=Y(c.nom),y1=Y(Math.sin(2*Math.PI*c.late));draw('line',{x1:x0,y1:T,x2:x0,y2:B,stroke:'#146c5a','stroke-width':2,'stroke-dasharray':'6 5'});draw('line',{x1:x1,y1:T,x2:x1,y2:B,stroke:'#a12e36','stroke-width':2,'stroke-dasharray':'6 5'});draw('circle',{cx:x0,cy:y0,r:7,fill:'#146c5a',stroke:'#fff','stroke-width':2});draw('circle',{cx:x1,cy:y1,r:7,fill:'#a12e36',stroke:'#fff','stroke-width':2});draw('line',{x1:x0,y1:y0,x2:x1,y2:y1,stroke:'#a12e36','stroke-width':3});draw('text',{x:x0,y:B+52,'font-size':14,'text-anchor':'middle',fill:'#146c5a'},'nominal');draw('text',{x:x1+10,y:B+52,'font-size':14,'text-anchor':'middle',fill:'#a12e36'},'late');draw('text',{x:x0+72,y:c.t===0?Y(0)-35:Y(1)-20,'font-size':17,'text-anchor':'start','font-weight':'bold',fill:'#333'},c.label);draw('text',{x:x0+118,y:c.t===0?Y(0)+36:Y(1)+38,'font-size':16,'text-anchor':'start',fill:'#146c5a'},'nominal '+c.nomText);draw('text',{x:x0+118,y:c.t===0?Y(0)+59:Y(1)+61,'font-size':16,'text-anchor':'start',fill:'#a12e36'},'late '+c.lateText+'  (error '+(c.t===0?'+0.1253':'−0.0079')+')');} draw('text',{x:555,y:590,'font-size':17,'text-anchor':'middle',fill:'#333'},'Both observations are 0.02 s late; amplitude error = y(t + 0.02) − y(t).');"
+    }
+  ],
+  "prompt": "Place equal timing errors at a zero crossing and a peak of the same sinusoid. Show the resulting amplitude errors.",
+  "instructionsSha256": "b4f957647267abb051aa31d872c27b73bc0b89b4d44ad3d451322f533d32ed33",
+  "reasoningEffort": "low",
+  "firstTextMs": 6048,
+  "firstRenderedPanelMs": 25668,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 25668,
+      "renderMs": 139.68
+    }
+  ],
+  "usage": {
+    "input_tokens": 885,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1374,
+    "output_tokens_details": {
+      "reasoning_tokens": 288
+    },
+    "total_tokens": 2259,
+    "attribution": {
+      "items": {
+        "msg_00c43744cdab93e1016b0adaac1da487d281ab2ed263e26507": {
+          "input_tokens": 40,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 40,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_00c43744cdab93e1016b0adab1c06887d299d6c735a6b80532": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1086,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1086
+            }
+          ]
+        },
+        "rs_00c43744cdab93e1016b0adab1a4c087d2b8f27954e6af0751": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 288
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 843,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 25669,
+  "charsPerSecond": 141,
+  "elapsedMs": 25669
+}

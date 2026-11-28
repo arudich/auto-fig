@@ -1,0 +1,9 @@
+# Representation selection
+
+Compare the production full catalog (native) with a shorter first-turn contract (fieldguide) on six development tasks: pipeline, work stealing, aliasing, Bézier subdivision, union–find, and condition number. Both conditions use the same renderer, model, effort and raw prompt. The field guide organizes operations by the evidence a reader needs, gives the compact payload before the custom escape hatch, and asks the drawer to stop once the claim is demonstrated. This is a bundled intervention. No test examples, expected answers, or topic-specific routes go in the guide.
+
+One fresh Luna turn per cell. Reverse arm order on alternating tasks, interleave topics, cap each call at 90 seconds. Inspect exported PNGs and commands against the existing three 0–2 criteria. Record missing figures as zeros. A strict success is a clean stream with full fidelity and evidence and at least one readability point. Time to first panel is server-side. Compare paired quality, strict success, failures and latency. One draw per cell is exploratory.
+
+Freeze the guide before the first turn. Evaluate both arms once on three previously unused reserved tasks (critical path, trust region, trie) without retuning from them. Promote a general default only if strict success improves on development without decreasing on this transfer set, and conditional median first-panel latency does not increase. Existing special-purpose routes and conversational editing keep their contracts. Keep the alternative available for further evaluation if inconclusive.
+
+Budget: 18 Luna trials. Sol authors the reporting graphics in Auto Fig. Rendering, regression tests, scoring and replay use local compute. Plot all available benchmark attempts, including incomplete streams; keep offline recoveries and untimed references distinguishable from independent live trials.

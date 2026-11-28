@@ -1,0 +1,155 @@
+{
+  "id": "pipeline",
+  "model": "gpt-6-luna",
+  "condition": "native",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "pipeline",
+      "kind": "vector",
+      "title": "Throughput After Fill—and a Dependency Bubble",
+      "headline": "Several instructions can be in flight while one finishes each cycle",
+      "height": 680,
+      "program": "const x0=250, y0=155, cw=112, rh=72; const stages=['IF','ID','EX','MEM','WB']; const rows=[['I₁',0],['I₂',1],['I₃',2],['I₄',3],['I₅',4]]; draw('text',{x:500,y:52,'font-size':25,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'5-stage pipeline · each instruction still visits every stage'); for(let c=0;c<9;c++){draw('text',{x:x0+c*cw+cw/2,y:105,'font-size':17,'text-anchor':'middle',fill:'#333'},'Cycle '+(c+1));} for(let r=0;r<5;r++){let y=y0+r*rh; draw('text',{x:105,y:y+43,'font-size':20,'font-weight':'bold','text-anchor':'middle',fill:'#222'},rows[r][0]); for(let c=0;c<9;c++){let s=c-rows[r][1]; if(s>=0&&s<5){draw('rect',{x:x0+c*cw+4,y:y+8,width:cw-8,height:54,rx:8,fill:['#d9e8fa','#c4e8dd','#f9d9d8','#d9e8fa','#c4e8dd'][s],stroke:'#667','stroke-width':1}); draw('text',{x:x0+c*cw+cw/2,y:y+42,'font-size':19,'font-weight':'bold','text-anchor':'middle',fill:'#222'},stages[s]);}}} draw('text',{x:270,y:552,'font-size':20,'font-weight':'bold',fill:'#146c5a'},'After fill: WB completes I₁, I₂, I₃, I₄, I₅ on consecutive cycles'); draw('line',{x1:253,y1:573,x2:1160,y2:573,stroke:'#146c5a','stroke-width':3}); draw('text',{x:500,y:625,'font-size':19,'text-anchor':'middle',fill:'#333'},'Latency: 5 cycles per instruction · steady-state throughput: 1 instruction/cycle');"
+    },
+    {
+      "op": "panel",
+      "id": "bubble",
+      "kind": "schedule",
+      "title": "Dependency Delays the Dependent Instruction",
+      "key": "I₂ waits one cycle for I₁’s result; stages are unchanged.",
+      "span": "full",
+      "tracks": [
+        {
+          "label": "I₁ (producer)",
+          "start": 1,
+          "slots": [
+            "IF",
+            "ID",
+            "EX",
+            "MEM",
+            "WB"
+          ]
+        },
+        {
+          "label": "I₂ (depends on I₁)",
+          "start": 1,
+          "slots": [
+            "IF",
+            "ID",
+            "Wait",
+            "EX",
+            "MEM",
+            "WB"
+          ]
+        },
+        {
+          "label": "Stages / cycle",
+          "start": 1,
+          "slots": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "A pipeline can finish one instruction per cycle after filling, even though each takes several cycles to traverse. A dependency can force a bubble without changing the stages.",
+  "instructionsSha256": "62bdfd81976b6b202b2ee726ea21e05f84643fd13dbebe2850fbd8f56524109a",
+  "reasoningEffort": "low",
+  "firstTextMs": 861,
+  "firstRenderedPanelMs": 10763,
+  "panels": [
+    {
+      "id": "pipeline",
+      "kind": "vector",
+      "readyMs": 10763,
+      "renderMs": 137.84
+    },
+    {
+      "id": "bubble",
+      "kind": "schedule",
+      "readyMs": 13199,
+      "renderMs": 61.04
+    }
+  ],
+  "usage": {
+    "input_tokens": 3342,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1357,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 4699,
+    "attribution": {
+      "items": {
+        "msg_048fbdc05848e1d5016b0ad8d24acc87d29125e8bdda269c4c": {
+          "input_tokens": 48,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 48,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_048fbdc05848e1d5016b0ad8d2c5f087d2a5e33f20616a484c": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 686,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 686
+            }
+          ]
+        },
+        "msg_048fbdc05848e1d5016b0ad8df316087d2b40bf611aec19a27": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 671,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 671
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 3292,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"pipeline\",\"kind\":\"vector\",\"title\":\"Throughput After Fill—and a Dependency Bubble\",\"headline\":\"Several instructions can be in flight while one finishes each cycle\",\"height\":680,\"program\":\"const x0=250, y0=155, cw=112, rh=72; const stages=['IF','ID','EX','MEM','WB']; const rows=[['I₁',0],['I₂',1],['I₃',2],['I₄',3],['I₅',4]]; draw('text',{x:500,y:52,'font-size':25,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'5-stage pipeline · each instruction still visits every stage'); for(let c=0;c<9;c++){draw('text',{x:x0+c*cw+cw/2,y:105,'font-size':17,'text-anchor':'middle',fill:'#333'},'Cycle '+(c+1));} for(let r=0;r<5;r++){let y=y0+r*rh; draw('text',{x:105,y:y+43,'font-size':20,'font-weight':'bold','text-anchor':'middle',fill:'#222'},rows[r][0]); for(let c=0;c<9;c++){let s=c-rows[r][1]; if(s>=0&&s<5){draw('rect',{x:x0+c*cw+4,y:y+8,width:cw-8,height:54,rx:8,fill:['#d9e8fa','#c4e8dd','#f9d9d8','#d9e8fa','#c4e8dd'][s],stroke:'#667','stroke-width':1}); draw('text',{x:x0+c*cw+cw/2,y:y+42,'font-size':19,'font-weight':'bold','text-anchor':'middle',fill:'#222'},stages[s]);}}} draw('text',{x:270,y:552,'font-size':20,'font-weight':'bold',fill:'#146c5a'},'After fill: WB completes I₁, I₂, I₃, I₄, I₅ on consecutive cycles'); draw('line',{x1:253,y1:573,x2:1160,y2:573,stroke:'#146c5a','stroke-width':3}); draw('text',{x:500,y:625,'font-size':19,'text-anchor':'middle',fill:'#333'},'Latency: 5 cycles per instruction · steady-state throughput: 1 instruction/cycle');\"} \n{\"op\":\"panel\",\"id\":\"bubble\",\"kind\":\"schedule\",\"title\":\"Dependency Delays the Dependent Instruction\",\"key\":\"I₂ waits one cycle for I₁’s result; stages are unchanged.\",\"span\":\"full\",\"tracks\":[{\"label\":\"I₁ (producer)\",\"start\":1,\"slots\":[\"IF\",\"ID\",\"EX\",\"MEM\",\"WB\"]},{\"label\":\"I₂ (depends on I₁)\",\"start\":1,\"slots\":[\"IF\",\"ID\",\"Wait\",\"EX\",\"MEM\",\"WB\"]},{\"label\":\"Stages / cycle\",\"start\":1,\"slots\":[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\"]}]} \n\n хәлқара\n{\"op\":\"panel\",\"id\":\"pipeline\",\"kind\":\"vector\",\"title\":\"Throughput After Fill—and a Dependency Bubble\",\"headline\":\"Several instructions can be in flight while one finishes each cycle\",\"height\":680,\"program\":\"const x0=250,y0=155,cw=112,rh=72,stages=['IF','ID','EX','MEM','WB'],rows=[['I₁',0],['I₂',1],['I₃',2],['I₄',3],['I₅',4]];draw('text',{x:500,y:52,'font-size':25,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'5-stage pipeline · each instruction visits every stage');for(let c=0;c<9;c++)draw('text',{x:x0+c*cw+cw/2,y:105,'font-size':17,'text-anchor':'middle',fill:'#333'},'Cycle '+(c+1));for(let r=0;r<5;r++){let y=y0+r*rh;draw('text',{x:105,y:y+43,'font-size':20,'font-weight':'bold','text-anchor':'middle',fill:'#222'},rows[r][0]);for(let c=0;c<9;c++){let s=c-rows[r][1];if(s>=0&&s<5){draw('rect',{x:x0+c*cw+4,y:y+8,width:cw-8,height:54,rx:8,fill:['#d9e8fa','#c4e8dd','#f9d9d8','#d9e8fa','#c4e8dd'][s],stroke:'#667','stroke-width':1});draw('text',{x:x0+c*cw+cw/2,y:y+42,'font-size':19,'font-weight':'bold','text-anchor':'middle',fill:'#222'},stages[s]);}}}draw('text',{x:270,y:552,'font-size':20,'font-weight':'bold',fill:'#146c5a'},'After fill: I₁ through I₅ complete on consecutive cycles');draw('line',{x1:253,y1:573,x2:1160,y2:573,stroke:'#146c5a','stroke-width':3});draw('text',{x:620,y:625,'font-size':19,'text-anchor':'middle',fill:'#333'},'Latency: 5 cycles per instruction · steady-state throughput: 1 instruction/cycle');\"} \n{\"op\":\"panel\",\"id\":\"bubble\",\"kind\":\"schedule\",\"title\":\"A Dependency Inserts a Bubble, Not a New Stage\",\"key\":\"I₂ waits one cycle for I₁’s result; the five stages stay the same.\",\"span\":\"full\",\"tracks\":[{\"label\":\"I₁ (producer)\",\"start\":1,\"slots\":[\"IF\",\"ID\",\"EX\",\"MEM\",\"WB\"]},{\"label\":\"I₂ (depends on I₁)\",\"start\":1,\"slots\":[\"IF\",\"ID\",\"Bubble\",\"EX\",\"MEM\",\"WB\"]},{\"label\":\"Stage names\",\"start\":1,\"slots\":[\"IF\",\"ID\",\"EX\",\"MEM\",\"WB\",\"IF\",\"ID\"]}]}",
+  "elapsedMs": 25238
+}

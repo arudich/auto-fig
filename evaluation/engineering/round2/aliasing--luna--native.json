@@ -1,0 +1,151 @@
+{
+  "id": "aliasing",
+  "model": "gpt-6-luna",
+  "condition": "native",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "samples",
+      "kind": "plot",
+      "title": "Different Frequencies, Same Samples",
+      "headline": "Uniform Samples Can Hide a Different Frequency",
+      "key": "Illustrative example: 8 samples/s; the 3 Hz and 5 Hz sinusoids coincide at every sample.",
+      "x": "Time (s)",
+      "y": "Amplitude",
+      "series": [
+        {
+          "label": "3 Hz sinusoid",
+          "expr": "sin(6*pi*x)",
+          "domain": [
+            0,
+            1
+          ],
+          "tone": "blue"
+        },
+        {
+          "label": "5 Hz sinusoid",
+          "expr": "sin(10*pi*x)",
+          "domain": [
+            0,
+            1
+          ],
+          "tone": "orange"
+        },
+        {
+          "label": "Shared sample dots (8/s)",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0.125,
+              0.70710678
+            ],
+            [
+              0.25,
+              1
+            ],
+            [
+              0.375,
+              0.70710678
+            ],
+            [
+              0.5,
+              0
+            ],
+            [
+              0.625,
+              -0.70710678
+            ],
+            [
+              0.75,
+              -1
+            ],
+            [
+              0.875,
+              -0.70710678
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "tone": "teal"
+        }
+      ]
+    }
+  ],
+  "prompt": "Plot two different sinusoids passing through the same uniformly timed sample dots. State the actual frequencies and sample rate.",
+  "instructionsSha256": "62bdfd81976b6b202b2ee726ea21e05f84643fd13dbebe2850fbd8f56524109a",
+  "reasoningEffort": "low",
+  "firstTextMs": 1871,
+  "firstRenderedPanelMs": 5555,
+  "panels": [
+    {
+      "id": "samples",
+      "kind": "plot",
+      "readyMs": 5555,
+      "renderMs": 60.68
+    }
+  ],
+  "usage": {
+    "input_tokens": 3334,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 215,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3549,
+    "attribution": {
+      "items": {
+        "msg_0ca96cb9cb76944e016b0ad8d1aec087d2b7b8cc71c32db306": {
+          "input_tokens": 40,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 40,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0ca96cb9cb76944e016b0ad8d2d6f487d291ede61179c816a3": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 215,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 215
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 3292,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 5556,
+  "charsPerSecond": 169,
+  "elapsedMs": 5556
+}

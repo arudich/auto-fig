@@ -1,0 +1,28 @@
+{
+  "source": "union-find--luna--shortlist.json",
+  "sourceBatch": "selection",
+  "mode": "offline",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Path compression",
+      "title": "Trace find(x): which parent pointers change, and which representative stays the same?",
+      "height": 560,
+      "program": "draw('text',{x:250,y:42,'font-size':24,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'Before: find(x)'); draw('text',{x:750,y:42,'font-size':24,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'After: find(x)');\n// Same four nodes in both views; the root is r.\nconst nodes=[['x',90],['p',180],['q',270],['r',360]];\nfunction node(cx,cy,label,root){draw('circle',{cx,cy,r:27,fill:root?'#c4e8dd':'#d9e8fa',stroke:root?'#146c5a':'#355f97','stroke-width':3});draw('text',{x:cx,y:cy+7,'font-size':20,'font-weight':'bold','text-anchor':'middle',fill:'#222'},label);}\nfunction arrow(x1,y1,x2,y2,color,dash){const dy=y2-y1,dx=x2-x1,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len;const sx=x1+ux*29,sy=y1+uy*29,ex=x2-ux*31,ey=y2-uy*31;draw('line',{x1:sx,y1:sy,x2:ex,y2:ey,stroke:color,'stroke-width':4,'stroke-dasharray':dash||'none'});const a=Math.atan2(ey-sy,ex-sx),s=10;draw('polygon',{points:`${ex},${ey} ${ex-s*Math.cos(a-.5)},${ey-s*Math.sin(a-.5)} ${ex-s*Math.cos(a+.5)},${ey-s*Math.sin(a+.5)}`,fill:color});}\n// Before chain: x -> p -> q -> r.\nfor(const [label,y] of nodes)node(250,y,label,label==='r');\narrow(250,90,250,180,'#355f97');arrow(250,180,250,270,'#355f97');arrow(250,270,250,360,'#355f97');\ndraw('text',{x:250,y:430,'font-size':19,'text-anchor':'middle',fill:'#355f97'},'find(x) follows x → p → q → r');\n// After: only pointers on the traversed path are redirected to r.\nfor(const [label,y] of nodes)node(750,y,label,label==='r');\narrow(750,90,840,360,'#146c5a');arrow(750,180,795,360,'#146c5a');arrow(750,270,750,360,'#146c5a');\ndraw('text',{x:750,y:430,'font-size':19,'text-anchor':'middle',fill:'#146c5a'},'x.parent = r; p.parent = r; q.parent = r');\n// Evidence legend and unchanged representative.\ndraw('line',{x1:385,y1:492,x2:430,y2:492,stroke:'#355f97','stroke-width':4});draw('text',{x:440,y:499,'font-size':16,fill:'#222'},'old parent link');draw('line',{x1:600,y1:492,x2:645,y2:492,stroke:'#146c5a','stroke-width':4});draw('text',{x:655,y:499,'font-size':16,fill:'#222'},'compressed link');\ndraw('rect',{x:362,y:518,width:276,height:30,rx:8,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':2});draw('text',{x:500,y:540,'font-size':18,'font-weight':'bold','text-anchor':'middle',fill:'#146c5a'},'Representative before and after: r');"
+    }
+  ],
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 106,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 106,
+      "renderMs": 106.24
+    }
+  ],
+  "totalMs": 106,
+  "charsPerSecond": 23266
+}

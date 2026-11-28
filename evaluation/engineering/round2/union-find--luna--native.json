@@ -1,0 +1,102 @@
+{
+  "id": "union-find",
+  "model": "gpt-6-luna",
+  "condition": "native",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "find",
+      "kind": "vector",
+      "title": "Find compresses the path, not the representative",
+      "headline": "Path Compression Rewrites Links; The Root Stays Put",
+      "height": 690,
+      "program": "const xs=[150,330,510,690,870], y=220; const nodes=xs.map((x,i)=>({x,y,label:['A','B','C','D','R'][i]})); const line=(x1,y1,x2,y2,c,w=4)=>draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,'marker-end':'url(#none)'}); function arrow(x1,y1,x2,y2,color,width=4){draw('line',{x1,y1,x2,y2,stroke:color,'stroke-width':width}); const a=Math.atan2(y2-y1,x2-x1), L=12; draw('polygon',{points:`${x2},${y2} ${x2-L*Math.cos(a-.45)},${y2-L*Math.sin(a-.45)} ${x2-L*Math.cos(a+.45)},${y2-L*Math.sin(a+.45)}`,fill:color});} function txt(x,y,t,size=20,color='#243247',weight='normal',anchor='middle'){draw('text',{x,y,fill:color,'font-size':size,'font-weight':weight,'text-anchor':anchor},t)} function node(x,y,l,fill){draw('circle',{cx:x,cy:y,r:35,fill,stroke:'#334155','stroke-width':2});txt(x,y+7,l,24,'#162334','bold')} txt(500,65,'Before find(A)',28,'#243247','bold'); // before chain A->B->C->D->R\nfor(let i=0;i<4;i++) arrow(xs[i]+37, y, xs[i+1]-39,y,'#a12e36',4); nodes.forEach(n=>node(n.x,n.y,n.label,n.label==='R'?'#c4e8dd':'#f9d9d8')); txt(500,285,'parent links',17,'#64748b'); draw('line',{x1:70,y1:340,x2:930,y2:340,stroke:'#cbd5e1','stroke-width':2}); txt(500,390,'After find(A)',28,'#243247','bold'); // after all point directly to root\nfor(let i=0;i<4;i++){const sx=xs[i]+10, sy=425+(i%2)*10, tx=xs[4]-40, ty=425; const midx=(sx+tx)/2; draw('path',{d:`M ${sx} ${sy} Q ${midx} ${sy-75-i*12} ${tx} ${ty}`,fill:'none',stroke:'#146c5a','stroke-width':4}); const a=Math.atan2(ty-(sy-75-i*12),tx-midx); const ex=tx,ey=ty; draw('polygon',{points:`${ex},${ey} ${ex-12*Math.cos(a-.45)},${ey-12*Math.sin(a-.45)} ${ex-12*Math.cos(a+.45)},${ey-12*Math.sin(a+.45)}`,fill:'#146c5a'});} nodes.forEach(n=>node(n.x,n.y+225,n.label,n.label==='R'?'#c4e8dd':'#d9e8fa')); txt(500,605,'find(A) returns R in both views',22,'#146c5a','bold'); txt(500,644,'A, B, C, D now point to R; R remains its own parent.',18,'#334155');"
+    }
+  ],
+  "prompt": "Follow one find operation on a multi-level parent chain. Show which parent pointers change under path compression and which representative stays the same.",
+  "instructionsSha256": "62bdfd81976b6b202b2ee726ea21e05f84643fd13dbebe2850fbd8f56524109a",
+  "reasoningEffort": "low",
+  "firstTextMs": 1033,
+  "firstRenderedPanelMs": 15618,
+  "panels": [
+    {
+      "id": "find",
+      "kind": "vector",
+      "readyMs": 15618,
+      "renderMs": 138.07
+    }
+  ],
+  "usage": {
+    "input_tokens": 3337,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 835,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 4172,
+    "attribution": {
+      "items": {
+        "msg_009ab9a581691089016b0ad924d8c487d2a033f36306d38c7e": {
+          "input_tokens": 43,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 43,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_009ab9a581691089016b0ad9256ed887d296604755ae359cb8": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 829,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 829
+            }
+          ]
+        },
+        "msg_009ab9a581691089016b0ad9345cc087d2b4fd3fa901b4b24d": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 6,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 6
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 3292,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"find\",\"kind\":\"vector\",\"title\":\"Find compresses the path, not the representative\",\"headline\":\"Path Compression Rewrites Links; The Root Stays Put\",\"height\":690,\"program\":\"const xs=[150,330,510,690,870], y=220; const nodes=xs.map((x,i)=>({x,y,label:['A','B','C','D','R'][i]})); const line=(x1,y1,x2,y2,c,w=4)=>draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,'marker-end':'url(#none)'}); function arrow(x1,y1,x2,y2,color,width=4){draw('line',{x1,y1,x2,y2,stroke:color,'stroke-width':width}); const a=Math.atan2(y2-y1,x2-x1), L=12; draw('polygon',{points:`${x2},${y2} ${x2-L*Math.cos(a-.45)},${y2-L*Math.sin(a-.45)} ${x2-L*Math.cos(a+.45)},${y2-L*Math.sin(a+.45)}`,fill:color});} function txt(x,y,t,size=20,color='#243247',weight='normal',anchor='middle'){draw('text',{x,y,fill:color,'font-size':size,'font-weight':weight,'text-anchor':anchor},t)} function node(x,y,l,fill){draw('circle',{cx:x,cy:y,r:35,fill,stroke:'#334155','stroke-width':2});txt(x,y+7,l,24,'#162334','bold')} txt(500,65,'Before find(A)',28,'#243247','bold'); // before chain A->B->C->D->R\\nfor(let i=0;i<4;i++) arrow(xs[i]+37, y, xs[i+1]-39,y,'#a12e36',4); nodes.forEach(n=>node(n.x,n.y,n.label,n.label==='R'?'#c4e8dd':'#f9d9d8')); txt(500,285,'parent links',17,'#64748b'); draw('line',{x1:70,y1:340,x2:930,y2:340,stroke:'#cbd5e1','stroke-width':2}); txt(500,390,'After find(A)',28,'#243247','bold'); // after all point directly to root\\nfor(let i=0;i<4;i++){const sx=xs[i]+10, sy=425+(i%2)*10, tx=xs[4]-40, ty=425; const midx=(sx+tx)/2; draw('path',{d:`M ${sx} ${sy} Q ${midx} ${sy-75-i*12} ${tx} ${ty}`,fill:'none',stroke:'#146c5a','stroke-width':4}); const a=Math.atan2(ty-(sy-75-i*12),tx-midx); const ex=tx,ey=ty; draw('polygon',{points:`${ex},${ey} ${ex-12*Math.cos(a-.45)},${ey-12*Math.sin(a-.45)} ${ex-12*Math.cos(a+.45)},${ey-12*Math.sin(a+.45)}`,fill:'#146c5a'});} nodes.forEach(n=>node(n.x,n.y+225,n.label,n.label==='R'?'#c4e8dd':'#d9e8fa')); txt(500,605,'find(A) returns R in both views',22,'#146c5a','bold'); txt(500,644,'A, B, C, D now point to R; R remains its own parent.',18,'#334155');\"} , \"key\":\"Red: original parent chain. Teal: compressed links. The representative is R in both.\"}]} \n",
+  "elapsedMs": 16076
+}

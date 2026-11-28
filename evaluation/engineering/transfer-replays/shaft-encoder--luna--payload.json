@@ -1,0 +1,43 @@
+{
+  "source": "shaft-encoder--luna--payload.json",
+  "sourceBatch": "confirmation",
+  "mode": "offline",
+  "commands": [
+    {
+      "op": "panel",
+      "kind": "sampled",
+      "id": "shaft-aliasing",
+      "headline": "A 2 Hz and 12 Hz shaft vibration look identical to a 10 Hz encoder",
+      "title": "Compare both vibrations with the encoder’s readings over 0.5 seconds",
+      "domain": [
+        0,
+        0.5
+      ],
+      "period": 0.1,
+      "series": [
+        {
+          "label": "2 Hz vibration",
+          "expr": "cos(2*pi*2*x)"
+        },
+        {
+          "label": "12 Hz vibration",
+          "expr": "cos(2*pi*12*x)"
+        }
+      ],
+      "x": "Time (s)",
+      "y": "Normalized vibration"
+    }
+  ],
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 52,
+  "panels": [
+    {
+      "id": "shaft-aliasing",
+      "kind": "sampled",
+      "readyMs": 52,
+      "renderMs": 51.82
+    }
+  ],
+  "totalMs": 52,
+  "charsPerSecond": 7693
+}

@@ -1,0 +1,123 @@
+{
+  "id": "shaft-encoder",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "alias",
+      "kind": "sampled",
+      "title": "Same encoder readings, different vibration",
+      "headline": "At 10 Hz, 2 Hz and 12 Hz look identical at every sample",
+      "domain": [
+        0,
+        0.5
+      ],
+      "period": 0.1,
+      "waveHz": 2,
+      "replicaOrder": 1,
+      "x": "Time (s)",
+      "y": "Normalized displacement"
+    },
+    {
+      "op": "panel",
+      "id": "answer",
+      "kind": "vector",
+      "title": "What the encoder can—and cannot—tell",
+      "height": 340,
+      "program": "draw('rect',{x:80,y:45,width:840,height:210,rx:14,fill:'#f3f6f8',stroke:'#9aa8b3','stroke-width':2});draw('text',{x:500,y:92,'text-anchor':'middle','font-size':25,'font-weight':'bold',fill:'#253746'},'At each 0.1 s tick: identical position');draw('line',{x1:160,y1:155,x2:840,y2:155,stroke:'#667784','stroke-width':4});for(let i=0;i<=5;i++){let x=160+i*136;draw('line',{x1:x,y1:135,x2:x,y2:175,stroke:'#355f97','stroke-width':4});draw('circle',{cx:x,cy:155,r:10,fill:'#146c5a'});draw('text',{x,y:204,'text-anchor':'middle','font-size':17,fill:'#253746'},(i/10).toFixed(1)+' s')}draw('text',{x:500,y:290,'text-anchor':'middle','font-size':20,fill:'#253746'},'The samples reveal the shared sequence, not the vibration between ticks.');"
+    }
+  ],
+  "prompt": "An encoder samples a sinusoidal shaft vibration at 10 Hz. A 2 Hz vibration and a 12 Hz vibration both start at their maximum at time zero. Show what the encoder observes over half a second. Can its readings identify which vibration occurred?",
+  "instructionsSha256": "99dec26b41727f2f9ff6fd823aaf574a7b9c94978a1484a5da01a594c699f9c6",
+  "reasoningEffort": "low",
+  "firstTextMs": 797,
+  "firstRenderedPanelMs": 2338,
+  "panels": [
+    {
+      "id": "alias",
+      "kind": "sampled",
+      "readyMs": 2338,
+      "renderMs": 82.55
+    },
+    {
+      "id": "answer",
+      "kind": "vector",
+      "readyMs": 7764,
+      "renderMs": 135.41
+    }
+  ],
+  "usage": {
+    "input_tokens": 3647,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 499,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 4146,
+    "attribution": {
+      "items": {
+        "msg_0e4f101938b88dbc016b0adc478f8487d2a402627fd1963ccf": {
+          "input_tokens": 68,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 68,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0e4f101938b88dbc016b0adc47feb887d28f27f4f83b555618": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 413,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 413
+            }
+          ]
+        },
+        "msg_0e4f101938b88dbc016b0adc4f729487d288a5c1e0bf8b39eb": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 86,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 86
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 3577,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"alias\",\"kind\":\"sampled\",\"title\":\"Same encoder readings, different vibration\",\"headline\":\"At 10 Hz, 2 Hz and 12 Hz look identical at every sample\",\"domain\":[0,0.5],\"period\":0.1,\"waveHz\":2,\"replicaOrder\":1,\"x\":\"Time (s)\",\"y\":\"Normalized displacement\"}\n{\"op\":\"panel\",\"id\":\"answer\",\"kind\":\"vector\",\"title\":\"What the encoder can—and cannot—tell\",\"height\":340,\"program\":\"draw('rect',{x:80,y:45,width:840,height:210,rx:14,fill:'#f3f6f8',stroke:'#9aa8b3','stroke-width':2});draw('text',{x:500,y:92,'text-anchor':'middle','font-size':25,'font-weight':'bold',fill:'#253746'},'At each 0.1 s tick: identical position');draw('line',{x1:160,y1:155,x2:840,y2:155,stroke:'#667784','stroke-width':4});for(let i=0;i<=5;i++){let x=160+i*136;draw('line',{x1:x,y1:135,x2:x,y2:175,stroke:'#355f97','stroke-width':4});draw('circle',{cx:x,cy:155,r:10,fill:'#146c5a'});draw('text',{x,y:204,'text-anchor':'middle','font-size':17,fill:'#253746'},(i/10).toFixed(1)+' s')}draw('text',{x:500,y:290,'text-anchor':'middle','font-size':20,fill:'#253746'},'The samples reveal the shared sequence, not the vibration between ticks.');\"} \n presuming sampled computes alias conditions? waveHz=2 replicaOrder 1 period .1 gives 12. perfect. half second inclusive 6 readings.{\"op\":\"panel\",\"id\":\"alias\",\"kind\":\"sampled\",\"title\":\"Same encoder readings, different vibration\",\"headline\":\"At 10 Hz, 2 Hz and 12 Hz look identical at every sample\",\"domain\":[0,0.5],\"period\":0.1,\"waveHz\":2,\"replicaOrder\":1,\"x\":\"Time (s)\",\"y\":\"Normalized displacement\"}",
+  "elapsedMs": 9714
+}

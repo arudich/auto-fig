@@ -1,0 +1,88 @@
+{
+  "id": "copy-on-write",
+  "model": "gpt-6-luna",
+  "condition": "shortlist",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Copy-on-write",
+      "title": "Trace which frame each process sees before and after the write.",
+      "height": 540,
+      "program": "// Shared worked example: page value 0; writer P1 writes value 1.\ndraw('text',{x:500,y:38,'font-size':24,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'Before the write');\ndraw('text',{x:500,y:298,'font-size':24,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'After P1 writes 1');\n// Process labels and virtual page boxes\ndraw('text',{x:155,y:91,'font-size':20,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'P1 (writer)');\ndraw('text',{x:845,y:91,'font-size':20,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'P2');\ndraw('rect',{x:80,y:112,width:150,height:64,rx:10,fill:'#d9e8fa',stroke:'#355f97','stroke-width':2});\ndraw('rect',{x:770,y:112,width:150,height:64,rx:10,fill:'#d9e8fa',stroke:'#355f97','stroke-width':2});\ndraw('text',{x:155,y:151,'font-size':18,'text-anchor':'middle',fill:'#222'},'virtual page');\ndraw('text',{x:845,y:151,'font-size':18,'text-anchor':'middle',fill:'#222'},'virtual page');\n// Before: both mappings converge on one frame\ndraw('line',{x1:155,y1:176,x2:425,y2:218,stroke:'#355f97','stroke-width':4});draw('line',{x1:845,y1:176,x2:575,y2:218,stroke:'#355f97','stroke-width':4});\ndraw('rect',{x:370,y:218,width:260,height:72,rx:12,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':3});\ndraw('text',{x:500,y:248,'font-size':18,'font-weight':'bold','text-anchor':'middle',fill:'#146c5a'},'shared physical frame');draw('text',{x:500,y:274,'font-size':18,'text-anchor':'middle',fill:'#222'},'contents = 0');\n// After: separate mappings and frames\ndraw('text',{x:155,y:351,'font-size':20,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'P1 (writer)');draw('text',{x:845,y:351,'font-size':20,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'P2');\ndraw('rect',{x:80,y:372,width:150,height:64,rx:10,fill:'#d9e8fa',stroke:'#355f97','stroke-width':2});draw('rect',{x:770,y:372,width:150,height:64,rx:10,fill:'#d9e8fa',stroke:'#355f97','stroke-width':2});\ndraw('text',{x:155,y:411,'font-size':18,'text-anchor':'middle',fill:'#222'},'virtual page');draw('text',{x:845,y:411,'font-size':18,'text-anchor':'middle',fill:'#222'},'virtual page');\ndraw('line',{x1:155,y1:436,x2:335,y2:468,stroke:'#146c5a','stroke-width':4});draw('line',{x1:845,y1:436,x2:665,y2:468,stroke:'#355f97','stroke-width':4});\ndraw('rect',{x:220,y:468,width:260,height:58,rx:12,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':3});draw('rect',{x:520,y:468,width:260,height:58,rx:12,fill:'#d9e8fa',stroke:'#355f97','stroke-width':3});\ndraw('text',{x:350,y:491,'font-size':17,'font-weight':'bold','text-anchor':'middle',fill:'#146c5a'},'P1 private frame');draw('text',{x:350,y:515,'font-size':17,'text-anchor':'middle',fill:'#222'},'contents = 1');draw('text',{x:650,y:491,'font-size':17,'font-weight':'bold','text-anchor':'middle',fill:'#355f97'},'P2 original frame');draw('text',{x:650,y:515,'font-size':17,'text-anchor':'middle',fill:'#222'},'contents = 0');"
+    }
+  ],
+  "prompt": "Two processes initially map a page to the same physical frame. After one writes, the system gives the writer a private copy; the other still sees the original contents.",
+  "instructionsSha256": "3c7108fd3d21a0ea327e156ae0c765c7b5a51896d10aae50189b67f19789bf4e",
+  "reasoningEffort": "low",
+  "firstTextMs": 1332,
+  "firstRenderedPanelMs": 20689,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 20689,
+      "renderMs": 135.84
+    }
+  ],
+  "usage": {
+    "input_tokens": 773,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1074,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1847,
+    "attribution": {
+      "items": {
+        "msg_08b7c5763d25a8c7016b0adab3a36c87d2a32b3823b7b0784f": {
+          "input_tokens": 50,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 50,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_08b7c5763d25a8c7016b0adab49f7087d28eb81bbb459b9961": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1074,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1074
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 721,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 20690,
+  "charsPerSecond": 160,
+  "elapsedMs": 20690
+}

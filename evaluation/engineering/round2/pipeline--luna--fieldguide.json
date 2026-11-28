@@ -1,0 +1,185 @@
+{
+  "id": "pipeline",
+  "model": "gpt-6-luna",
+  "condition": "fieldguide",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "schedule",
+      "headline": "Five-stage pipeline",
+      "title": "Trace independent instructions: one completes each cycle after fill",
+      "tracks": [
+        {
+          "label": "I1",
+          "start": 1,
+          "slots": [
+            "IF",
+            "ID",
+            "EX",
+            "MEM",
+            "WB"
+          ]
+        },
+        {
+          "label": "I2",
+          "start": 2,
+          "slots": [
+            "IF",
+            "ID",
+            "EX",
+            "MEM",
+            "WB"
+          ]
+        },
+        {
+          "label": "I3",
+          "start": 3,
+          "slots": [
+            "IF",
+            "ID",
+            "EX",
+            "MEM",
+            "WB"
+          ]
+        }
+      ],
+      "key": "Each instruction traverses the same five fixed stages. Independent instructions overlap: completions are I1 at cycle 5, I2 at 6, I3 at 7—one per cycle after the first result. Assume one stage per cycle, no stalls, and a new independent instruction can enter each cycle."
+    },
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "schedule",
+      "headline": "Five-stage pipeline",
+      "title": "Trace independent instructions: one completes each cycle after fill",
+      "tracks": [
+        {
+          "label": "I1",
+          "start": 1,
+          "slots": [
+            "IF",
+            "ID",
+            "EX",
+            "MEM",
+            "WB"
+          ]
+        },
+        {
+          "label": "I2",
+          "start": 2,
+          "slots": [
+            "IF",
+            "ID",
+            "EX",
+            "MEM",
+            "WB"
+          ]
+        },
+        {
+          "label": "I3",
+          "start": 3,
+          "slots": [
+            "IF",
+            "ID",
+            "EX",
+            "MEM",
+            "WB"
+          ]
+        }
+      ],
+      "key": "Each instruction traverses the same five fixed stages. Independent instructions overlap: I1 completes at cycle 5, I2 at 6, I3 at 7—one per cycle after the first result. Assume one stage per cycle, no stalls, and a new independent instruction can enter each cycle."
+    }
+  ],
+  "prompt": "A pipeline can finish one instruction per cycle after filling, even though each takes several cycles to traverse. A dependency can force a bubble without changing the stages.",
+  "instructionsSha256": "6039ff8c1a9fbcf15237dfd3e20f907bb06fe8d8fe9f7c3c461bdb70bfe224b0",
+  "reasoningEffort": "low",
+  "firstTextMs": 843,
+  "firstRenderedPanelMs": 3932,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "schedule",
+      "readyMs": 3932,
+      "renderMs": 69.48
+    },
+    {
+      "id": "main",
+      "kind": "schedule",
+      "readyMs": 7022,
+      "renderMs": 27.28
+    }
+  ],
+  "usage": {
+    "input_tokens": 960,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 345,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1305,
+    "attribution": {
+      "items": {
+        "msg_0c199fa8effc50ab016b0ad8ec8af087d283c7521d21a3f4f2": {
+          "input_tokens": 48,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 48,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0c199fa8effc50ab016b0ad8ed02b487d2858b548409eb7d3c": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 173,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 173
+            }
+          ]
+        },
+        "msg_0c199fa8effc50ab016b0ad8f024b487d2b0ff124593e686d0": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 172,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 172
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 910,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 7033,
+  "charsPerSecond": 202,
+  "elapsedMs": 7033
+}

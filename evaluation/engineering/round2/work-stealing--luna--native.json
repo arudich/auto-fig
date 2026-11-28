@@ -1,0 +1,102 @@
+{
+  "id": "work-stealing",
+  "model": "gpt-6-luna",
+  "condition": "native",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "steal",
+      "kind": "vector",
+      "title": "Idle worker takes a ready task",
+      "headline": "Work Stealing Balances Uneven Parallel Work",
+      "height": 600,
+      "program": "const C={teal:'#146c5a',blue:'#355f97',red:'#a12e36',pale:'#c4e8dd',pblue:'#d9e8fa',pred:'#f9d9d8',ink:'#263238',gray:'#68747b',light:'#f2f5f6'}; function box(x,y,w,h,fill,stroke=C.ink,r=12){draw('rect',{x,y,width:w,height:h,rx:r,fill,stroke,'stroke-width':2});} function txt(x,y,s,size=20,color=C.ink,weight='normal',anchor='middle'){draw('text',{x,y,'font-size':size,fill:color,'font-weight':weight,'text-anchor':anchor,'font-family':'sans-serif'},s);} function line(x1,y1,x2,y2,color=C.gray,w=3,dash=''){draw('line',{x1,y1,x2,y2,stroke:color,'stroke-width':w,'stroke-dasharray':dash,'stroke-linecap':'round'});} // Before: uneven queues\n txt(250,48,'BEFORE · uneven queues',22,C.ink,'bold');\n txt(130,100,'Worker A',20,C.blue,'bold'); txt(385,100,'Worker B',20,C.teal,'bold');\n box(54,123,172,364,'#ffffff',C.blue); box(309,123,172,364,'#ffffff',C.teal);\n // queued tasks A: long, short, short, short; B: one short then idle\n const A=[['Long task','L'],['Task','1'],['Task','2'],['Task','3']];\n A.forEach((q,i)=>{box(75,145+i*78,130,58,i===0?C.pblue:C.light,C.blue,9);txt(140,170+i*78,q[0],17,C.ink,'bold');txt(140,193+i*78,q[1],16,C.blue,'bold');});\n box(330,145,130,58,C.pale,C.teal,9);txt(395,180,'Task 4',18,C.ink,'bold');\n txt(395,260,'idle',18,C.gray);line(347,282,443,282,C.gray,2,'5 6');\n txt(250,530,'A still has a backlog; B has no ready work.',20,C.ink,'bold');\n // divider\n line(520,70,520,548,'#cbd3d7',2);\n // After / key moment\n txt(760,48,'STEAL · one task moves',22,C.ink,'bold');\n txt(645,100,'Worker A',20,C.blue,'bold'); txt(895,100,'Worker B',20,C.teal,'bold');\n box(555,123,172,364,'#ffffff',C.blue); box(810,123,172,364,'#ffffff',C.teal);\n // A remaining tasks, long task actively running shown separately\n box(576,145,130,58,C.pblue,C.blue,9);txt(641,170,'running',17,C.ink,'bold');txt(641,193,'Long task',16,C.blue,'bold');\n [['Task','1'],['Task','2']].forEach((q,i)=>{box(576,225+i*78,130,58,C.light,C.blue,9);txt(641,250+i*78,q[0],17,C.ink,'bold');txt(641,273+i*78,q[1],16,C.blue,'bold');});\n box(831,145,130,58,C.pale,C.teal,9);txt(896,180,'Task 4',18,C.ink,'bold');\n box(831,270,130,58,C.pred,C.red,9);txt(896,295,'stolen task',17,C.ink,'bold');txt(896,318,'Task 3',16,C.red,'bold');\n // directed arrow from A's queue to B\n draw('path',{d:'M 708 354 C 755 382, 785 382, 829 330',fill:'none',stroke:C.red,'stroke-width':4,'marker-end':'url(#arrow)'});\n // use explicit arrowhead\n draw('polygon',{points:'829,330 815,337 820,348',fill:C.red});\n txt(767,402,'B takes ready work',17,C.red,'bold');\n txt(768,530,'Less waiting; the slow task still sets the finish.',19,C.ink,'bold');\n // footer assumptions\n txt(500,581,'Illustration: independent ready tasks; stealing moves work, not the running task.',15,C.gray);"
+    }
+  ],
+  "prompt": "How does work stealing help an uneven parallel computation?",
+  "instructionsSha256": "62bdfd81976b6b202b2ee726ea21e05f84643fd13dbebe2850fbd8f56524109a",
+  "reasoningEffort": "low",
+  "firstTextMs": 710,
+  "firstRenderedPanelMs": 20456,
+  "panels": [
+    {
+      "id": "steal",
+      "kind": "vector",
+      "readyMs": 20456,
+      "renderMs": 139.67
+    }
+  ],
+  "usage": {
+    "input_tokens": 3321,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 3784,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7105,
+    "attribution": {
+      "items": {
+        "msg_0cdb2bff5e9e8161016b0ad8deff0887d2a6801791959ae9fc": {
+          "input_tokens": 27,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 27,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0cdb2bff5e9e8161016b0ad8df5cbc87d2967119de610db352": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 3778,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 3778
+            }
+          ]
+        },
+        "msg_0cdb2bff5e9e8161016b0ad923625487d285850d82737555d2": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 6,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 6
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 3292,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"steal\",\"kind\":\"vector\",\"title\":\"Idle worker takes a ready task\",\"headline\":\"Work Stealing Balances Uneven Parallel Work\",\"height\":600,\"program\":\"const C={teal:'#146c5a',blue:'#355f97',red:'#a12e36',pale:'#c4e8dd',pblue:'#d9e8fa',pred:'#f9d9d8',ink:'#263238',gray:'#68747b',light:'#f2f5f6'}; function box(x,y,w,h,fill,stroke=C.ink,r=12){draw('rect',{x,y,width:w,height:h,rx:r,fill,stroke,'stroke-width':2});} function txt(x,y,s,size=20,color=C.ink,weight='normal',anchor='middle'){draw('text',{x,y,'font-size':size,fill:color,'font-weight':weight,'text-anchor':anchor,'font-family':'sans-serif'},s);} function line(x1,y1,x2,y2,color=C.gray,w=3,dash=''){draw('line',{x1,y1,x2,y2,stroke:color,'stroke-width':w,'stroke-dasharray':dash,'stroke-linecap':'round'});} // Before: uneven queues\\n txt(250,48,'BEFORE · uneven queues',22,C.ink,'bold');\\n txt(130,100,'Worker A',20,C.blue,'bold'); txt(385,100,'Worker B',20,C.teal,'bold');\\n box(54,123,172,364,'#ffffff',C.blue); box(309,123,172,364,'#ffffff',C.teal);\\n // queued tasks A: long, short, short, short; B: one short then idle\\n const A=[['Long task','L'],['Task','1'],['Task','2'],['Task','3']];\\n A.forEach((q,i)=>{box(75,145+i*78,130,58,i===0?C.pblue:C.light,C.blue,9);txt(140,170+i*78,q[0],17,C.ink,'bold');txt(140,193+i*78,q[1],16,C.blue,'bold');});\\n box(330,145,130,58,C.pale,C.teal,9);txt(395,180,'Task 4',18,C.ink,'bold');\\n txt(395,260,'idle',18,C.gray);line(347,282,443,282,C.gray,2,'5 6');\\n txt(250,530,'A still has a backlog; B has no ready work.',20,C.ink,'bold');\\n // divider\\n line(520,70,520,548,'#cbd3d7',2);\\n // After / key moment\\n txt(760,48,'STEAL · one task moves',22,C.ink,'bold');\\n txt(645,100,'Worker A',20,C.blue,'bold'); txt(895,100,'Worker B',20,C.teal,'bold');\\n box(555,123,172,364,'#ffffff',C.blue); box(810,123,172,364,'#ffffff',C.teal);\\n // A remaining tasks, long task actively running shown separately\\n box(576,145,130,58,C.pblue,C.blue,9);txt(641,170,'running',17,C.ink,'bold');txt(641,193,'Long task',16,C.blue,'bold');\\n [['Task','1'],['Task','2']].forEach((q,i)=>{box(576,225+i*78,130,58,C.light,C.blue,9);txt(641,250+i*78,q[0],17,C.ink,'bold');txt(641,273+i*78,q[1],16,C.blue,'bold');});\\n box(831,145,130,58,C.pale,C.teal,9);txt(896,180,'Task 4',18,C.ink,'bold');\\n box(831,270,130,58,C.pred,C.red,9);txt(896,295,'stolen task',17,C.ink,'bold');txt(896,318,'Task 3',16,C.red,'bold');\\n // directed arrow from A's queue to B\\n draw('path',{d:'M 708 354 C 755 382, 785 382, 829 330',fill:'none',stroke:C.red,'stroke-width':4,'marker-end':'url(#arrow)'});\\n // use explicit arrowhead\\n draw('polygon',{points:'829,330 815,337 820,348',fill:C.red});\\n txt(767,402,'B takes ready work',17,C.red,'bold');\\n txt(768,530,'Less waiting; the slow task still sets the finish.',19,C.ink,'bold');\\n // footer assumptions\\n txt(500,581,'Illustration: independent ready tasks; stealing moves work, not the running task.',15,C.gray);\"} 👎\n+{\"op\":\"caption\",\"id\":\"steal\",\"field\":\"title\",\"text\":\"An Idle Worker Steals a Ready Task\"}\n+{\"op\":\"delete\",\"id\":\"steal\"}\n+{\"op\":\"panel\",\"id\":\"balance\",\"kind\":\"vector\",\"title\":\"Same workload, before and after a steal\",\"headline\":\"Work Stealing Keeps Workers Busy\",\"height\":600,\"program\":\"const C={teal:'#146c5a',blue:'#355f97',red:'#a12e36',ink:'#263238',gray:'#68747b',light:'#f2f5f6',pblue:'#d9e8fa',pale:'#c4e8dd',pred:'#f9d9d8'}; function rect(x,y,w,h,fill,stroke,r=8){draw('rect',{x,y,width:w,height:h,rx:r,fill,stroke,'stroke-width':2});} function t(x,y,s,n=18,col=C.ink,b='normal',a='middle'){draw('text',{x,y,'font-size':n,fill:col,'font-weight':b,'text-anchor':a,'font-family':'sans-serif'},s);} function l(x1,y1,x2,y2,col=C.gray,w=2,d=''){draw('line',{x1,y1,x2,y2,stroke:col,'stroke-width':w,'stroke-dasharray':d,'stroke-linecap':'round'});} t(245,42,'BEFORE: uneven ready work',21,C.ink,'bold');t(750,42,'AFTER: steal from backlog',21,C.ink,'bold');l(500,65,500,555,'#cbd3d7',2);\\nfunction worker(x,y,name,color,items){t(x+85,y-15,name,18,color,'bold');rect(x,y,170,items.length*62+18,'#fff',color);items.forEach((it,i)=>{rect(x+15,y+12+i*62,140,48,it[2],it[3],7);t(x+85,y+31+i*62,it[0],16,C.ink,'bold');t(x+85,y+49+i*62,it[1],14,it[3]);});}\\n// left: one worker's queue long; other empties after single task\\nworker(45,110,'Worker A',C.blue,[['running','Long',C.pblue,C.blue],['ready','Task 1',C.light,C.blue],['ready','Task 2',C.light,C.blue],['ready','Task 3',C.light,C.blue]]);\\nworker(285,110,'Worker B',C.teal,[['running','Task 4',C.pale,C.teal]]);t(370,235,'then idle',17,C.gray);l(325,253,415,253,C.gray,2,'5 5');\\nt(250,445,'A has more work than it can finish alone.',17,C.ink,'bold');\\n// right: same tasks, task 3 transferred; preserve running items\\nworker(540,110,'Worker A',C.blue,[['running','Long',C.pblue,C.blue],['ready','Task 1',C.light,C.blue],['ready','Task 2',C.light,C.blue]]);\\nworker(780,110,'Worker B',C.teal,[['running','Task 4',C.pale,C.teal],['stolen','Task 3',C.pred,C.red]]);\\n// transfer arrow between task 3's old and new positions\\nl(278,395,772,344,C.red,4);draw('polygon',{points:'772,344 757,341 762,355',fill:C.red});t(535,380,'one ready task moves to B',17,C.red,'bold');\\nt(750,500,'B stays productive while A runs the long task.',17,C.ink,'bold');t(500,571,'Stealing redistributes ready tasks; it cannot split an indivisible running task.',15,C.gray);\"} 👎\n+{\"op\":\"panel\",\"id\":\"steal\",\"kind\":\"vector\",\"title\":\"One Task Moves from the Busy Queue\",\"headline\":\"Work Stealing Helps When Task Times Are Uneven\",\"height\":600,\"program\":\"const K={blue:'#355f97',teal:'#146c5a',red:'#a12e36',ink:'#263238',gray:'#68747b',pblue:'#d9e8fa',pale:'#c4e8dd',pred:'#f9d9d8',light:'#f2f5f6'};function text(x,y,s,n=18,c=K.ink,w='normal',a='middle'){draw('text',{x,y,'font-size':n,fill:c,'font-weight':w,'text-anchor':a,'font-family':'sans-serif'},s)}function box(x,y,w,h,fill,stroke,r=9){draw('rect',{x,y,width:w,height:h,rx:r,fill,stroke,'stroke-width':2})}function ln(x1,y1,x2,y2,c=K.gray,w=2,d=''){draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,'stroke-dasharray':d,'stroke-linecap':'round'})}\\n// Shared queue tracks, before/after. Task labels remain recognizable.\\ntext(255,45,'BEFORE · unequal queue lengths',20,K.ink,'bold');text(755,45,'AFTER · idle worker takes ready task',20,K.ink,'bold');ln(500,70,500,550,'#cbd3d7');\\nfunction lane(x,y,label,color,tasks){text(x+80,y-16,label,17,color,'bold');box(x,y,160,310,'#fff',color);tasks.forEach((q,i)=>{let yy=y+14+i*66;box(x+12,yy,136,52,q.fill,q.color);text(x+80,yy+22,q.name,16,K.ink,'bold');text(x+80,yy+42,q.state,13,q.color);});}\\nconst L=(name,state,fill,color)=>({name,state,fill,color});\\n// Before state at a moment: A's long task is running, three ready; B's only task finished and worker idle.\\nlane(60,125,'Worker A',K.blue,[L('Task L','RUNNING',K.pblue,K.blue),L('Task 1','READY',K.light,K.blue),L('Task 2','READY',K.light,K.blue),L('Task 3','READY',K.light,K.blue)]);\\nlane(290,125,'Worker B',K.teal,[L('Task 4','DONE',K.pale,K.teal)]);text(370,220,'no ready work',15,K.gray);ln(330,242,410,242,K.gray,2,'5 5');\\ntext(250,455,'B waits; A still has a backlog.',17,K.ink,'bold');\\n// After transfer: A's running long task unchanged; Task 3 moved to B and can run.\\nlane(535,125,'Worker A',K.blue,[L('Task L','RUNNING',K.pblue,K.blue),L('Task 1','READY',K.light,K.blue),L('Task 2','READY',K.light,K.blue)]);\\nlane(765,125,'Worker B',K.teal,[L('Task 4','DONE',K.pale,K.teal),L('Task 3','STOLEN → RUNNING',K.pred,K.red)]);\\n// Explicit origin-to-destination motion: queue slot to matching stolen task.\\nln(220,390,780,335,K.red,4);draw('polygon',{points:'780,335 765,330 769,345',fill:K.red});text(510,365,'same ready task moves',16,K.red,'bold');\\ntext(755,475,'B works instead of waiting.',17,K.ink,'bold');\\n// consequence and limit\\nbox(70,515,860,54,'#fff',K.gray,8);text(500,538,'More workers can share the ready backlog; the long task itself',16,K.ink,'bold');text(500,558,'still runs to completion and may determine the finish time.',16,K.ink);\"}👎\n+{\"op\":\"panel\",\"id\":\"steal\",\"kind\":\"vector\",\"title\":\"An Idle Worker Takes from a Busy Worker\",\"headline\":\"How Work Stealing Helps Uneven Parallel Work\",\"height\":620,\"program\":\"const C={blue:'#355f97',teal:'#146c5a',red:'#a12e36',ink:'#263238',gray:'#68747b',pblue:'#d9e8fa',pale:'#c4e8dd',pred:'#f9d9d8',light:'#f2f5f6'};function T(x,y,s,n=18,c=C.ink,b='normal',a='middle'){draw('text',{x,y,'font-size':n,fill:c,'font-weight':b,'text-anchor':a,'font-family':'sans-serif'},s)}function R(x,y,w,h,f,s,r=8){draw('rect',{x,y,width:w,height:h,rx:r,fill:f,stroke:s,'stroke-width':2})}function L(x1,y1,x2,y2,c=C.gray,w=2,d=''){draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,'stroke-dasharray':d,'stroke-linecap':'round'})}\\n// Both views use identical worker columns and task identities.\\nT(250,40,'BEFORE · ready work is uneven',20,C.ink,'bold');T(750,40,'AFTER · steal one ready task',20,C.ink,'bold');L(500,62,500,545,'#cbd3d7');\\nfunction lane(x,name,color,tasks){T(x+80,92,name,18,color,'bold');R(x,110,160,320,'#fff',color);tasks.forEach((q,i)=>{let y=127+i*68;R(x+12,y,136,54,q[2],q[3]);T(x+80,y+22,q[0],16,C.ink,'bold');T(x+80,y+43,q[1],13,q[3]);});}\\nconst task=(a,b,f,c)=>[a,b,f,c];lane(60,'Worker A',C.blue,[task('Long task','RUNNING',C.pblue,C.blue),task('Task 1','READY',C.light,C.blue),task('Task 2','READY',C.light,C.blue),task('Task 3','READY',C.light,C.blue)]);lane(290,'Worker B',C.teal,[task('Task 4','DONE',C.pale,C.teal)]);T(370,222,'idle',16,C.gray);L(336,242,404,242,C.gray,2,'5 5');\\n// After keeps long-running task and remaining queue at same relative positions.\\nlane(540,'Worker A',C.blue,[task('Long task','RUNNING',C.pblue,C.blue),task('Task 1','READY',C.light,C.blue),task('Task 2','READY',C.light,C.blue)]);lane(770,'Worker B',C.teal,[task('Task 4','DONE',C.pale,C.teal),task('Task 3','NOW RUNNING',C.pred,C.red)]);\\n// Transfer starts at the original Task 3 slot and ends at its new running slot.\\nL(230,365,782,278,C.red,4);draw('polygon',{points:'782,278 766,275 771,290',fill:C.red});T(505,335,'Task 3 moves to B',16,C.red,'bold');\\nT(250,460,'B waits while A has ready work.',17,C.ink,'bold');T(750,460,'B can work; the long task remains.',17,C.ink,'bold');\\nR(75,505,850,68,'#fff','#cbd3d7',8);T(500,530,'Stealing shares the backlog and reduces idle time—not the time',16,C.ink,'bold');T(500,552,'needed for an indivisible long-running task to finish.',16,C.ink);\"}👎\n+{\"op\":\"noop\"}目",
+  "elapsedMs": 68772
+}

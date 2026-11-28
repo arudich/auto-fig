@@ -1,0 +1,115 @@
+{
+  "id": "trust-region",
+  "model": "gpt-6-luna",
+  "condition": "fieldguide",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "plot",
+      "headline": "Trust-region quadratic model",
+      "title": "Compare predicted and actual reduction before accepting a trial step",
+      "key": "Assume current design x=0, f(0)=0, and model m(p)=-p+0.5p². Actual objective: f(p)=-p+0.5p²+p³. At p=0.25, predicted reduction is 0.219 and actual reduction is 0.203 (good agreement). At p=1, predicted reduction is 0.5 but actual reduction is -0.5 (the objective worsens): reject the step and shrink the radius.",
+      "x": "Trial step p",
+      "y": "Objective value (lower is better)",
+      "series": [
+        {
+          "label": "Actual f(p)",
+          "expr": "-x+0.5*x^2+x^3",
+          "domain": [
+            -0.2,
+            1.2
+          ],
+          "tone": "orange"
+        },
+        {
+          "label": "Quadratic model m(p)",
+          "expr": "-x+0.5*x^2",
+          "domain": [
+            -0.2,
+            1.2
+          ],
+          "tone": "blue"
+        }
+      ]
+    }
+  ],
+  "prompt": "A local quadratic model predicts improvement only near the current design. Compare actual and predicted reduction after a trial step; poor agreement can cause rejection and a smaller radius.",
+  "instructionsSha256": "6039ff8c1a9fbcf15237dfd3e20f907bb06fe8d8fe9f7c3c461bdb70bfe224b0",
+  "reasoningEffort": "low",
+  "firstTextMs": 10358,
+  "firstRenderedPanelMs": 14606,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "plot",
+      "readyMs": 14606,
+      "renderMs": 53.68
+    }
+  ],
+  "usage": {
+    "input_tokens": 961,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 753,
+    "output_tokens_details": {
+      "reasoning_tokens": 514
+    },
+    "total_tokens": 1714,
+    "attribution": {
+      "items": {
+        "msg_09e0202e37d48e36016b0ad966a7b887d2afd9dfb871dfaaed": {
+          "input_tokens": 49,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 49,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_09e0202e37d48e36016b0ad970a3f487d2b99ca6db2d5c621a": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 239,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 239
+            }
+          ]
+        },
+        "rs_09e0202e37d48e36016b0ad970886087d28bd5f63cef7ca03f": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 514
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 910,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 14607,
+  "charsPerSecond": 170,
+  "elapsedMs": 14607
+}

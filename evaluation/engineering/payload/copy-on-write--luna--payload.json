@@ -1,0 +1,121 @@
+{
+  "id": "copy-on-write",
+  "model": "gpt-6-luna",
+  "condition": "payload",
+  "commands": [
+    {
+      "op": "panel",
+      "kind": "links",
+      "id": "main",
+      "headline": "Copy-on-write separates shared pages",
+      "title": "Trace how the mappings change after one process writes",
+      "nodes": [
+        "Process A",
+        "Process B",
+        "Shared frame",
+        "Private copy"
+      ],
+      "states": [
+        {
+          "label": "Before write",
+          "edges": [
+            [
+              "Process A",
+              "Shared frame"
+            ],
+            [
+              "Process B",
+              "Shared frame"
+            ]
+          ]
+        },
+        {
+          "label": "After write",
+          "edges": [
+            [
+              "Process A",
+              "Private copy"
+            ],
+            [
+              "Process B",
+              "Shared frame"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "Two processes initially map a page to the same physical frame. After one writes, the system gives the writer a private copy; the other still sees the original contents.",
+  "instructionsSha256": "3292ba24efdf78cc41367178a628ea9cc74ac5ef6737cad96e7958a7be239266",
+  "reasoningEffort": "low",
+  "payloadKind": "links",
+  "firstTextMs": 942,
+  "firstRenderedPanelMs": 2481,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "links",
+      "readyMs": 2481,
+      "renderMs": 48.78
+    }
+  ],
+  "usage": {
+    "input_tokens": 736,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 89,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 825,
+    "attribution": {
+      "items": {
+        "msg_02986eed727ad446016b0adb59568c87d2a8faa5c767dd502c": {
+          "input_tokens": 50,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 50,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_02986eed727ad446016b0adb59cdc087d2ac7fc4e5e1c86f3e": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 89,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 89
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 684,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 2490,
+  "charsPerSecond": 243,
+  "elapsedMs": 2490
+}

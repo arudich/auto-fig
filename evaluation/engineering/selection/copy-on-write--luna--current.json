@@ -1,0 +1,103 @@
+{
+  "id": "copy-on-write",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "cow",
+      "kind": "vector",
+      "title": "Copy-on-Write: One Write, Two Frames",
+      "headline": "Copy-on-Write Keeps the Other Process on the Original Page",
+      "titleRole": "task",
+      "height": 600,
+      "program": "const ink='#263746', blue='#355f97', teal='#146c5a', red='#a12e36', pale='#e8eef4';\nfunction txt(x,y,s,size=20,color=ink,anchor='middle',weight=500){draw('text',{x,y,'font-size':size,fill:color,'text-anchor':anchor,'font-weight':weight,'font-family':'sans-serif'},s)}\nfunction box(x,y,w,h,fill,stroke=ink,sw=2){draw('rect',{x,y,width:w,height:h,rx:10,fill,stroke,'stroke-width':sw})}\nfunction arrow(x1,y1,x2,y2,color=blue,dash=false){draw('line',{x1,y1,x2,y2,stroke:color,'stroke-width':3,'marker-end':'url(#arrow)','stroke-dasharray':dash?'7 6':'none'})}\n// arrowheads drawn as explicit triangles\nfunction arr(x1,y1,x2,y2,color){draw('line',{x1,y1,x2,y2,stroke:color,'stroke-width':3});let a=Math.atan2(y2-y1,x2-x1), L=11,W=6;let p1=[x2,y2],p2=[x2-L*Math.cos(a)+W*Math.sin(a),y2-L*Math.sin(a)-W*Math.cos(a)],p3=[x2-L*Math.cos(a)-W*Math.sin(a),y2-L*Math.sin(a)+W*Math.cos(a)];draw('polygon',{points:p1.join(',')+' '+p2.join(',')+' '+p3.join(','),fill:color})}\nfunction proc(x,y,label){box(x,y,160,64,'#d9e8fa',blue,2);txt(x+80,y+29,label,22,blue,'middle',700);txt(x+80,y+51,'virtual page',15,ink)}\nfunction frame(x,y,contents,writer=false){box(x,y,190,96,writer?'#f9d9d8':'#c4e8dd',writer?red:teal,3);txt(x+95,y+29,'Physical frame',18,ink,'middle',700);txt(x+95,y+61,contents,22,writer?red:teal,'middle',700)}\n// Initial state\n txt(55,48,'BEFORE THE WRITE',19,blue,'start',700);proc(85,91,'Process A');proc(755,91,'Process B');frame(405,246,'value = 0');arr(165,155,455,237,blue);arr(835,155,545,237,blue);txt(500,221,'same frame',17,blue,'middle',700);txt(500,378,'Both page-table entries refer to one shared physical page',19,ink);\n// transition separator\n draw('line',{x1:70,y1:419,x2:930,y2:419,stroke:'#b8c4ce','stroke-width':2});txt(500,455,'A writes value = 1',22,red,'middle',700);\n// After\n txt(55,503,'AFTER COPY-ON-WRITE',19,teal,'start',700);proc(85,520,'Process A');proc(755,520,'Process B');frame(280,495,'value = 1',true);frame(530,495,'value = 0');arr(165,570,292,555,red);arr(835,570,712,555,teal);txt(500,590,'Writer gets a private copy; B stays on the original',17,ink);"
+    }
+  ],
+  "prompt": "Two processes initially map a page to the same physical frame. After one writes, the system gives the writer a private copy; the other still sees the original contents.",
+  "instructionsSha256": "7665bc5ab3c0c2eefaa5b8adcd7504819ada7879c752cd4e6095c8866c428314",
+  "reasoningEffort": "low",
+  "firstTextMs": 828,
+  "firstRenderedPanelMs": 16147,
+  "panels": [
+    {
+      "id": "cow",
+      "kind": "vector",
+      "readyMs": 16147,
+      "renderMs": 133.85
+    }
+  ],
+  "usage": {
+    "input_tokens": 3581,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1965,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5546,
+    "attribution": {
+      "items": {
+        "msg_068be15f41a71990016b0adaf5ad0087d2944c73a7918abda5": {
+          "input_tokens": 50,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 50,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_068be15f41a71990016b0adaf6262487d29a9076563b917295": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1214,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1214
+            }
+          ]
+        },
+        "msg_068be15f41a71990016b0adb0c04e887d2b12d9bc7aab3c780": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 751,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 751
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 3529,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"cow\",\"kind\":\"vector\",\"title\":\"Copy-on-Write: One Write, Two Frames\",\"headline\":\"Copy-on-Write Keeps the Other Process on the Original Page\",\"titleRole\":\"task\",\"height\":600,\"program\":\"const ink='#263746', blue='#355f97', teal='#146c5a', red='#a12e36', pale='#e8eef4';\\nfunction txt(x,y,s,size=20,color=ink,anchor='middle',weight=500){draw('text',{x,y,'font-size':size,fill:color,'text-anchor':anchor,'font-weight':weight,'font-family':'sans-serif'},s)}\\nfunction box(x,y,w,h,fill,stroke=ink,sw=2){draw('rect',{x,y,width:w,height:h,rx:10,fill,stroke,'stroke-width':sw})}\\nfunction arrow(x1,y1,x2,y2,color=blue,dash=false){draw('line',{x1,y1,x2,y2,stroke:color,'stroke-width':3,'marker-end':'url(#arrow)','stroke-dasharray':dash?'7 6':'none'})}\\n// arrowheads drawn as explicit triangles\\nfunction arr(x1,y1,x2,y2,color){draw('line',{x1,y1,x2,y2,stroke:color,'stroke-width':3});let a=Math.atan2(y2-y1,x2-x1), L=11,W=6;let p1=[x2,y2],p2=[x2-L*Math.cos(a)+W*Math.sin(a),y2-L*Math.sin(a)-W*Math.cos(a)],p3=[x2-L*Math.cos(a)-W*Math.sin(a),y2-L*Math.sin(a)+W*Math.cos(a)];draw('polygon',{points:p1.join(',')+' '+p2.join(',')+' '+p3.join(','),fill:color})}\\nfunction proc(x,y,label){box(x,y,160,64,'#d9e8fa',blue,2);txt(x+80,y+29,label,22,blue,'middle',700);txt(x+80,y+51,'virtual page',15,ink)}\\nfunction frame(x,y,contents,writer=false){box(x,y,190,96,writer?'#f9d9d8':'#c4e8dd',writer?red:teal,3);txt(x+95,y+29,'Physical frame',18,ink,'middle',700);txt(x+95,y+61,contents,22,writer?red:teal,'middle',700)}\\n// Initial state\\n txt(55,48,'BEFORE THE WRITE',19,blue,'start',700);proc(85,91,'Process A');proc(755,91,'Process B');frame(405,246,'value = 0');arr(165,155,455,237,blue);arr(835,155,545,237,blue);txt(500,221,'same frame',17,blue,'middle',700);txt(500,378,'Both page-table entries refer to one shared physical page',19,ink);\\n// transition separator\\n draw('line',{x1:70,y1:419,x2:930,y2:419,stroke:'#b8c4ce','stroke-width':2});txt(500,455,'A writes value = 1',22,red,'middle',700);\\n// After\\n txt(55,503,'AFTER COPY-ON-WRITE',19,teal,'start',700);proc(85,520,'Process A');proc(755,520,'Process B');frame(280,495,'value = 1',true);frame(530,495,'value = 0');arr(165,570,292,555,red);arr(835,570,712,555,teal);txt(500,590,'Writer gets a private copy; B stays on the original',17,ink);\"}A standalone picture encoded the shared-page-before and private-copy-after relationship, with distinct frame contents and process mappings. The code emits a helper that references `fig` only if invoked (it is not), and explicit drawing calls. The content is sound though diagram may have overlap: after process boxes y520-584, arrows at y570 cross boxes? Arrows from x165,570 to x292,555; begins at box's right edge, ends frame x280 and overlaps. Frame y495-591, etc. Process A box at x85 y520 size 160x64 ends x245. Frame x280 starts, arrow correctly. But frame positions overlap? first x280 width190 to470, second x530 to720. Process B starts 755, arrow 835 to712. Fine. Yet after title at y503 overlaps frame top y495 and title starts x55. Process A begins y520. In after, process label area x85 and frame title x375; fine. After frame content and bottom text at y590 overlaps frame boxes (bounds 495-591) and text at 590, bad. Need edit visual. Also title headline as headline. We can narrow edit preserve concept, move consequence caption below at y? canvas 600 impossible. Raise after segment and adjust. Currently divider 419, transition 455, after title 503, process 520; frames 495. Can use frames at 470 height86, process y490 height60; arrows y550; caption y585. Still overlap frame up to 556; caption y585 safe. \"AFTER\" at y464. transition at 440. Need edits via restyle? output fresh panel perhaps caption can't alter program. We can replace panel same id with revised full command, this is narrow edit.{\"op\":\"panel\",\"id\":\"cow\",\"kind\":\"vector\",\"title\":\"Copy-on-Write: One Write, Two Frames\",\"headline\":\"Copy-on-Write Keeps the Other Process on the Original Page\",\"titleRole\":\"task\",\"height\":600,\"program\":\"const ink='#263746',blue='#355f97',teal='#146c5a',red='#a12e36';function txt(x,y,s,z=20,c=ink,a='middle',w=500){draw('text',{x,y,'font-size':z,fill:c,'text-anchor':a,'font-weight':w,'font-family':'sans-serif'},s)}function box(x,y,w,h,f,s=ink,sw=2){draw('rect',{x,y,width:w,height:h,rx:10,fill:f,stroke:s,'stroke-width':sw})}function arr(x1,y1,x2,y2,c){draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':3});let a=Math.atan2(y2-y1,x2-x1),L=11,W=6,p2=[x2-L*Math.cos(a)+W*Math.sin(a),y2-L*Math.sin(a)-W*Math.cos(a)],p3=[x2-L*Math.cos(a)-W*Math.sin(a),y2-L*Math.sin(a)+W*Math.cos(a)];draw('polygon',{points:`${x2},${y2} ${p2[0]},${p2[1]} ${p3[0]},${p3[1]}`,fill:c})}function proc(x,y,s){box(x,y,160,64,'#d9e8fa',blue);txt(x+80,y+29,s,22,blue,'middle',700);txt(x+80,y+51,'virtual page',15)}function frame(x,y,s,privateCopy){box(x,y,190,86,privateCopy?'#f9d9d8':'#c4e8dd',privateCopy?red:teal,3);txt(x+95,y+27,'Physical frame',18,ink,'middle',700);txt(x+95,y+59,s,22,privateCopy?red:teal,'middle',700)}txt(55,48,'BEFORE THE WRITE',19,blue,'start',700);proc(85,91,'Process A');proc(755,91,'Process B');frame(405,246,'value = 0',false);arr(165,155,455,237,blue);arr(835,155,545,237,blue);txt(500,221,'same frame',17,blue,'middle',700);txt(500,378,'Both page-table entries refer to one shared physical page',19);draw('line',{x1:70,y1:419,x2:930,y2:419,stroke:'#b8c4ce','stroke-width':2});txt(500,454,'A writes value = 1',22,red,'middle',700);txt(55,478,'AFTER COPY-ON-WRITE',19,teal,'start',700);proc(85,490,'Process A');proc(755,490,'Process B');frame(280,476,'value = 1',true);frame(530,476,'value = 0',false);arr(245,542,280,535,red);arr(755,542,720,535,teal);txt(500,585,'Writer gets a private copy; B stays on the original',17,ink)}\"}",
+  "elapsedMs": 36250
+}
