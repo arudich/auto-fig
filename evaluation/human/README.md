@@ -1,6 +1,6 @@
 # Human Figure Reviews
 
-54 annotated conversation turns, 13 additional Studio follow-ups and 3 marked branch preferences. Each observation links an editorial interpretation to the original words or selection event. An approval applies to the version and scope the reader actually judged.
+55 annotated conversation turns, 13 additional Studio follow-ups and 3 marked branch preferences. Each observation links an editorial interpretation to the original words or selection event. An approval applies to the version and scope the reader actually judged.
 
 [Historical comparisons](comparisons.json) · [Human observations](observations.jsonl) · [Image provenance](evidence.json) · [Blind-review results](summary.json) · [Original conversation](transcripts/) · [Studio histories](studio/) · [Recording the next review](MAINTENANCE.md)
 
@@ -31,6 +31,18 @@ Open a review to read the complete original turn. Signal names and summaries are
 | [Revision 4](reader-rooms/images/6d8c5390d09ed0867f2b2044056bc3bb730c9349406246298318461be77cb8c3.png) | slide-ready | current |
 
 Sealed grader prediction versus the latest explicit choice on the original pair: **reverse**.
+
+### Heat Spreads at Two Speeds
+
+[Original transcript and every selection](reader-rooms/heat-slide.json)
+
+| Reviewed figure | Latest slide decision | Latest preference vs. parent |
+|---|---|---|
+| [Revision 1](reader-rooms/images/8cad4986dca1bf40272c49918e61ccdd0fa7752c39c130c05e79e47d551e6829.png) | — | — |
+| [Revision 2](reader-rooms/images/8ec21e6c1be200809dfcd5fff7b485fdf86f6b1a170c4389904e06b8b02de0c7.png) | — | parent |
+| [Revision 3](reader-rooms/images/a685d8a6f9839a6f7cf99b77b2db757a8d2c0d23bfd833d9d12cf3081c77f775.png) | — | — |
+
+Sealed grader prediction versus the latest explicit choice on the original pair: **match**.
 
 ### References
 
@@ -874,5 +886,20 @@ All right, the subtitle, measure two frequencies in the same eight samples, is r
 <details><summary>Original words</summary>
 
 All right, how fast the Fourier transform reuses two smaller sums. Measure two frequencies in the same eight samples. Good. I like the size of the subplot better. For the main title, this has been true the whole time. I think the main titles look better if they can keep it all to one line. Sometimes it's worth making the text a little smaller. If it's way more than a line, then it is worth it to make the title feel more visually balanced. Right now we have just one word on the second line, and that's what feels the most off to me. Then, okay, one output per frequency. Each frequency gets an output slot called a bin. X of k is the complex measurement in slot k. X of one tests one cycle across eight samples. Okay, I don't quite know what it means to test one cycle, but I'm following okay so far. Pair each frequency with one four slots away. With the one four slots away. Okay. One and five, two and six. Yeah, got it. That's good. And split the sum for frequency one by sample position. Okay, then you do the even and odd. Sum the even positions. Okay, the colors are helping me follow this really easily. That's great. Okay, sum the even positions, sum the odd positions. Okay. And yeah, that's good. Compute. All right, now use both sums twice. Compute E1 and T1 using frequency 1. The partner frequency 5 reuses both totals. It ends up being E1 minus T1. That's good. All right, why they share these sums? Four extra cycles: 5 minus 1 equals 4 extra cycles over 8 samples, or half extra turn per step. Read arrows clockwise from the right. I didn't understand one little bit of that subtitle. Everything in the figure has been really strong so far, but 5 minus 1 equals 4 extra cycles over 8 samples? I don't know what that's referring to. That's referring to— oh, is that referring to the difference between if you run this sum with frequency 5 versus frequency 1? Or I guess, yeah, what are— oh, because it's not. It would be like negative 2 pi i n over, you know, 2 pi i over 8 and 2 pi i times 5 over 8. Oh, sorry. Okay. It's saying that the different frequency at different buckets is a certain amount of— Extra, extra cycles if you are summing over eight samples. I'm kind of getting it, but yeah, that subtitle is just really bad. Okay, at N equals 2, which is even, we see the weight at frequency 1 is 2/8 of a turn, and the weight at frequency 5 is 10/8 of a turn. So they have the same, and N equals 1, we have an eighth of a turn versus five eighths of a turn. Okay, yeah, I get it without the subtitle. The subtitle only confused me. Now I'm seeing, like, ah, I see how in this sum I am getting the negative sum from the odd terms, and I'm getting the same sum for the even terms. Just the, yeah. So that subtitle was the only thing I didn't like. Half a turn more per step, preserves every even position weight and reverses every odd position weight. Pair 2 and 6, you would use these things. Okay, repeat at every split. All right, this is overall fantastic. Yeah, this is overall fantastic. I think it's very concise. If someone didn't know what a Fourier transform was at all, then I would think that this could include a plot of our sample data and then, like, a sum of the first three frequencies that we derive, or of the highest magnitude frequencies that we derive on our sample data, and then we would see how that, like, approximation happens. But I think that's outside of the scope of this figure, and I'm not telling you the figure should have done that. So yeah, this is overall great.
+
+</details>
+
+### Heat transfer across a weak bridge
+
+**T101** [heat-curves reviewed PNG snapshot](images/8cad4986dca1bf40272c49918e61ccdd0fa7752c39c130c05e79e47d551e6829.png) · [heat-snapshots reviewed PNG snapshot](images/8ec21e6c1be200809dfcd5fff7b485fdf86f6b1a170c4389904e06b8b02de0c7.png)
+
+- Keep · orientation — The opening identifies the two speeds clearly.
+- Change · typography — Apply Title Case to both levels of heading.
+- Change · local state — Show all updated node values in the same positions.
+- Prefer · time scales — The reader prefers the time curves over the node snapshots for the lower comparison.
+
+<details><summary>Original words</summary>
+
+Okay, looking at the first one, I think the title and subtitle make it very clear. However, they don't use our style standards of capitalizing on titles and subtitles. Then where exchange begins, I think that's very good. One synchronous update, I think that is very poor. It says, okay, A goes from 10 to 4, but, like, if we're showing one update, just show it. Show the whole—you could show the whole graph again in the same space, and it would be much more clear, rather than having to do, like, a mental mapping back to the old graph. And then two rates of equalization, I don't know what—oh, largest gap within a group and gap between group means. Difference, first steps. Okay, yeah, that bottom makes enough sense. It's probably—it's not ideal, but okay. Then, oh, whoa. Okay, yeah. So the main thing I was complaining about in number two, or in number one, was the top right half of the first figure. And then two rates of equalization I thought was readable. In option number two, it's the same top half, which I have the same complaints about, and then the rates of equalization thing is terribly unreadable. The plot was way better.
 
 </details>

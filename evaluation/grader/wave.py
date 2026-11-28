@@ -9,12 +9,14 @@ from pairs import run
 from review import ROOT,digest
 import review_studio
 
-def wave(manifest, live):
+def wave(manifest, live, *, readiness=False):
     plan=read(manifest)
     output=manifest.parent/'wave-results'
     output.mkdir(exist_ok=True)
     outcome=read(HERE/'outcome.json')
     rubric=(HERE/'navigation.txt' if outcome['shadowEligible'] else HERE.parent/'blind/pair-rubric.txt').read_text()
+    if readiness:
+        rubric=(HERE/'standalone.txt').read_text()
     queue_file=manifest.parent/'queue.json'
     prior={r['room']:r for r in read(queue_file)} if queue_file.exists() else {}
     entries=[]
@@ -27,7 +29,7 @@ def wave(manifest, live):
         votes=[]
         for pair in (cases,cases[::-1]):
             dest=output/(room+'--'+pair[0]['id']+'-first.json')
-            if not dest.exists() and live:run(pair,rubric,dest)
+            if not dest.exists() and live:run(pair,rubric,dest,readiness=readiness)
             if not dest.exists():continue
             record=read(dest)
             if record['rubricSha256']!=digest(rubric.encode()) or record['imageSha256']!=[c['sha256'] for c in pair]:
@@ -57,5 +59,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('manifest',type=Path)
     p.add_argument('--live',action='store_true',help='Up to two fresh judge calls per listed pair; register local rooms')
+    p.add_argument('--readiness',action='store_true',help='Also audit shared obstacles and standalone readiness in a new wave directory.')
     args=p.parse_args()
-    print(json.dumps(wave(args.manifest,args.live),indent=2))
+    print(json.dumps(wave(args.manifest,args.live,readiness=args.readiness),indent=2))

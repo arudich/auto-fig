@@ -1,0 +1,103 @@
+{
+  "id": "exchange",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "dye",
+      "kind": "vector",
+      "title": "B loses dye to A before C catches up",
+      "headline": "B initially drains toward A; the exchange rule conserves total dye",
+      "height": 650,
+      "key": "Illustrative one-second update; transfer amounts = rate × concentration difference. Equal-volume chambers, so concentrations add to total dye.",
+      "program": "const chambers=[{x:170,n:'A',c:0},{x:500,n:'B',c:100},{x:830,n:'C',c:0}];\nfunction chamber(x,y,n,c,max,tag){const h=210*c/max;draw('rect',{x:x-75,y:y-h,width:150,height:h,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':3});draw('rect',{x:x-75,y:y-210,width:150,height:210,fill:'none',stroke:'#555','stroke-width':3});draw('text',{x,y:y-230,'font-size':25,'font-weight':'bold','text-anchor':'middle'},n);draw('text',{x,y:y+32,'font-size':21,'text-anchor':'middle'},String(c));if(tag)draw('text',{x,y:y+60,'font-size':16,'text-anchor':'middle'},tag)}\ndraw('text',{x:500,y:42,'font-size':21,'font-weight':'bold','text-anchor':'middle'},'Before exchange · concentrations');\nchamber(170,300,'A',0,100,'');chamber(500,300,'B',100,100,'');chamber(830,300,'C',0,100,'');\ndraw('line',{x1:245,y1:195,x2:425,y2:195,stroke:'#355f97','stroke-width':4});draw('polygon',{points:'425,195 411,187 411,203',fill:'#355f97'});draw('text',{x:335,y:165,'font-size':19,'text-anchor':'middle'},'A–B: 0.4 × (100 − 0) = 40');\ndraw('line',{x1:575,y1:195,x2:755,y2:195,stroke:'#355f97','stroke-width':4});draw('polygon',{points:'755,195 741,187 741,203',fill:'#355f97'});draw('text',{x:665,y:165,'font-size':19,'text-anchor':'middle'},'B–C: 0.1 × (100 − 0) = 10');\ndraw('text',{x:500,y:365,'font-size':20,'font-weight':'bold','text-anchor':'middle'},'Same one-second snapshot · transfers out of B');\nchamber(170,570,'A',40,100,'+40 dye');chamber(500,570,'B',50,100,'−40 −10');chamber(830,570,'C',10,100,'+10 dye');\ndraw('text',{x:500,y:625,'font-size':20,'font-weight':'bold','text-anchor':'middle'},'Total: 100 before = 40 + 50 + 10 after');"
+    }
+  ],
+  "prompt": "Three equal-volume, well-mixed chambers A, B and C exchange dye with their neighbors. Each second the net transfer across A–B is 0.4 times their concentration difference, and across B–C it is 0.1 times their difference. Initially their concentrations are 0, 100 and 0. Explain how B can fall quickly even while C is still far from equilibrium. I want to see whether this rule creates or loses dye.",
+  "instructionsSha256": "8c708ecc3fdb21a956366499bdd7417d9f38886435e824cb3d4bc291cffb30fd",
+  "reasoningEffort": "low",
+  "firstTextMs": 1447,
+  "firstRenderedPanelMs": 13982,
+  "panels": [
+    {
+      "id": "dye",
+      "kind": "vector",
+      "readyMs": 13982,
+      "renderMs": 135.61
+    }
+  ],
+  "usage": {
+    "input_tokens": 5341,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1397,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6738,
+    "attribution": {
+      "items": {
+        "msg_0457f74022eadf36016b0b26b7652887d2aec3c1ec6bb0ff55": {
+          "input_tokens": 110,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 110,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0457f74022eadf36016b0b26b7f49087d2ae9d66cc97011649": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 707,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 707
+            }
+          ]
+        },
+        "msg_0457f74022eadf36016b0b26c4a52487d2945689cb93fee3c2": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 690,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 690
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 5229,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"dye\",\"kind\":\"vector\",\"title\":\"B loses dye to A before C catches up\",\"headline\":\"B initially drains toward A; the exchange rule conserves total dye\",\"height\":650,\"key\":\"Illustrative one-second update; transfer amounts = rate × concentration difference. Equal-volume chambers, so concentrations add to total dye.\",\"program\":\"const chambers=[{x:170,n:'A',c:0},{x:500,n:'B',c:100},{x:830,n:'C',c:0}];\\nfunction chamber(x,y,n,c,max,tag){const h=210*c/max;draw('rect',{x:x-75,y:y-h,width:150,height:h,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':3});draw('rect',{x:x-75,y:y-210,width:150,height:210,fill:'none',stroke:'#555','stroke-width':3});draw('text',{x,y:y-230,'font-size':25,'font-weight':'bold','text-anchor':'middle'},n);draw('text',{x,y:y+32,'font-size':21,'text-anchor':'middle'},String(c));if(tag)draw('text',{x,y:y+60,'font-size':16,'text-anchor':'middle'},tag)}\\ndraw('text',{x:500,y:42,'font-size':21,'font-weight':'bold','text-anchor':'middle'},'Before exchange · concentrations');\\nchamber(170,300,'A',0,100,'');chamber(500,300,'B',100,100,'');chamber(830,300,'C',0,100,'');\\ndraw('line',{x1:245,y1:195,x2:425,y2:195,stroke:'#355f97','stroke-width':4});draw('polygon',{points:'425,195 411,187 411,203',fill:'#355f97'});draw('text',{x:335,y:165,'font-size':19,'text-anchor':'middle'},'A–B: 0.4 × (100 − 0) = 40');\\ndraw('line',{x1:575,y1:195,x2:755,y2:195,stroke:'#355f97','stroke-width':4});draw('polygon',{points:'755,195 741,187 741,203',fill:'#355f97'});draw('text',{x:665,y:165,'font-size':19,'text-anchor':'middle'},'B–C: 0.1 × (100 − 0) = 10');\\ndraw('text',{x:500,y:365,'font-size':20,'font-weight':'bold','text-anchor':'middle'},'Same one-second snapshot · transfers out of B');\\nchamber(170,570,'A',40,100,'+40 dye');chamber(500,570,'B',50,100,'−40 −10');chamber(830,570,'C',10,100,'+10 dye');\\ndraw('text',{x:500,y:625,'font-size':20,'font-weight':'bold','text-anchor':'middle'},'Total: 100 before = 40 + 50 + 10 after');\"}\n, \"titleRole\":\"task\"}\"}]}{\"op\":\"panel\",\"id\":\"dye\",\"kind\":\"vector\",\"title\":\"B loses dye to A before C catches up\",\"headline\":\"B initially drains toward A; the exchange rule conserves total dye\",\"height\":650,\"key\":\"Illustrative one-second update; transfer amount = rate × concentration difference. Equal-volume chambers, so concentrations add to total dye.\",\"program\":\"const chambers=[{x:170,n:'A'},{x:500,n:'B'},{x:830,n:'C'}];\\nfunction chamber(x,y,n,c,max,tag){const h=210*c/max;draw('rect',{x:x-75,y:y-h,width:150,height:h,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':3});draw('rect',{x:x-75,y:y-210,width:150,height:210,fill:'none',stroke:'#555','stroke-width':3});draw('text',{x,y:y-230,'font-size':25,'font-weight':'bold','text-anchor':'middle'},n);draw('text',{x,y:y+32,'font-size':21,'text-anchor':'middle'},String(c));if(tag)draw('text',{x,y:y+60,'font-size':16,'text-anchor':'middle'},tag)}\\ndraw('text',{x:500,y:42,'font-size':21,'font-weight':'bold','text-anchor':'middle'},'Before exchange · concentrations');\\nchamber(170,300,'A',0,100,'');chamber(500,300,'B',100,100,'');chamber(830,300,'C',0,100,'');\\ndraw('line',{x1:245,y1:195,x2:425,y2:195,stroke:'#355f97','stroke-width':4});draw('polygon',{points:'425,195 411,187 411,203',fill:'#355f97'});draw('text',{x:335,y:165,'font-size':19,'text-anchor':'middle'},'A–B: 0.4 × (100 − 0) = 40');\\ndraw('line',{x1:575,y1:195,x2:755,y2:195,stroke:'#355f97','stroke-width':4});draw('polygon',{points:'755,195 741,187 741,203',fill:'#355f97'});draw('text',{x:665,y:165,'font-size':19,'text-anchor':'middle'},'B–C: 0.1 × (100 − 0) = 10');\\ndraw('text',{x:500,y:365,'font-size':20,'font-weight':'bold','text-anchor':'middle'},'After one second · net transfers out of B');\\nchamber(170,570,'A',40,100,'+40 dye');chamber(500,570,'B',50,100,'−40 −10');chamber(830,570,'C',10,100,'+10 dye');\\ndraw('text',{x:500,y:625,'font-size':20,'font-weight':'bold','text-anchor':'middle'},'Total dye: 100 before = 40 + 50 + 10 after');\"}\n",
+  "elapsedMs": 26463
+}

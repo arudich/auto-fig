@@ -148,3 +148,7 @@ This wave used 37 fresh Sol requests (24 calibration readings, 1 proposal and 8 
 ## Which Parts of the Paper Are Running for the Drawer?
 
 In the first matched drawer-memory experiment, Sol proposed and selected changes for four arms using the same Luna drawing task, union–find path compression. All four kept their parent. The three arms given today's starting instructions therefore had identical final contracts even though the optimizer received different memory. On eight reserved draws across consistent hashing and cross-validation leakage, six produced figures and one met the complete-stream technical pass rule. The pilot leaves the value of improvement memory open. [Protocol and limits](../drawer/README.md) · [Exact outcomes and the next engineering test](../drawer/findings.md)
+
+### First prompts about routing and exchange
+
+A computed clockwise lookup fixed an incorrect traversal, and a network exchange rule made delayed warming and dye conservation checkable. Asking for two time scales still produced an uninformative example until the library offered a localized input. The study includes the bad samples, two new transfer failures, their repairs, two further unseen checks, and a matched release draw on four prompts. [Experiment and limitations](diffusion-study/findings.md) · [Blinded comparisons](../grader/diffusion-final/queue.json)

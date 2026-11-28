@@ -1,0 +1,134 @@
+{
+  "id": "bottleneck",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "diffusion",
+      "headline": "Heat diffusion across two clusters",
+      "title": "Fast local mixing, slow global equilibration",
+      "initial": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 10,
+        "E": 10,
+        "F": 10
+      },
+      "edges": [
+        [
+          "A",
+          "B",
+          0.4
+        ],
+        [
+          "B",
+          "C",
+          0.4
+        ],
+        [
+          "C",
+          "A",
+          0.4
+        ],
+        [
+          "D",
+          "E",
+          0.4
+        ],
+        [
+          "E",
+          "F",
+          0.4
+        ],
+        [
+          "F",
+          "D",
+          0.4
+        ],
+        [
+          "C",
+          "D",
+          0.02
+        ]
+      ],
+      "dt": 1,
+      "unit": "s",
+      "quantity": "heat"
+    }
+  ],
+  "prompt": "Explain why heat can look almost evenly spread within two clusters of a network long before the whole network reaches equilibrium. Use one small weighted graph, show how an update works, and make the two time scales visible.",
+  "instructionsSha256": "4dd9d1d4ea1f42901a197c7c2babe58bf26552c86b01496e6de8237aa082b14a",
+  "reasoningEffort": "low",
+  "firstTextMs": 894,
+  "firstRenderedPanelMs": 3425,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "diffusion",
+      "readyMs": 3425,
+      "renderMs": 84.5
+    }
+  ],
+  "usage": {
+    "input_tokens": 733,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 141,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 874,
+    "attribution": {
+      "items": {
+        "msg_06a51c2d6827b8bf016b0b26e9cccc87d284fabbd8f597fcf6": {
+          "input_tokens": 66,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 66,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_06a51c2d6827b8bf016b0b26ea4f3487d29d8f016f326ef0f9": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 141,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 141
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 665,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 3425,
+  "charsPerSecond": 136,
+  "elapsedMs": 3425
+}

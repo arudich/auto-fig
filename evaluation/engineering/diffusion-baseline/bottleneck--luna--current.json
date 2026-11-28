@@ -1,0 +1,94 @@
+{
+  "id": "bottleneck",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "heat",
+      "kind": "vector",
+      "title": "Strong links smooth locally; the weak bridge delays global equilibrium",
+      "headline": "Strong links spread heat within each cluster long before the weak bridge equilibrates the network",
+      "height": 760,
+      "program": "const teal='#146c5a', blue='#355f97', red='#a12e36', orange='#c87520', ink='#263238', muted='#65747b';\nfig.text(500,42,'Illustrative heat diffusion · each step: xᵢ ← xᵢ + 0.2 Σⱼ wᵢⱼ(xⱼ − xᵢ)',20,ink);\n// graph at top\nfig.text(500,88,'Two strong internal links (w = 1); one weak bridge (w = 0.05)',17,muted);\nconst pts=[[260,172],[390,172],[610,172],[740,172]];\n// edges\nfig.line(pts[0],pts[1],blue,7); fig.line(pts[2],pts[3],blue,7); fig.line(pts[1],pts[2],orange,3);\n// simulate exact discrete updates\nlet x=[1,0,0,0]; const states={0:x.slice()};\nfor(let t=1;t<=200;t++){let y=x.slice(); const edges=[[0,1,1],[2,3,1],[1,2,.05]]; for(const [a,b,w] of edges){const d=.2*w*(x[b]-x[a]); y[a]+=d; y[b]-=d;} x=y; if([1,5,100,200].includes(t)) states[t]=x.slice();}\nconst colors=['#f9d9d8','#d9e8fa','#c4e8dd'];\nfor(let i=0;i<4;i++){let v=states[5][i]; let c=i===0?red:(i===1?orange:blue); fig.circle(pts[i][0],pts[i][1],30,c); fig.text(pts[i][0],pts[i][1]+6,v.toFixed(2),18,'#ffffff');}\nfig.text(325,230,'Cluster A',17,blue); fig.text(675,230,'Cluster B',17,blue);\nfig.text(500,270,'Same graph, temperatures at selected times (node order: A₁, A₂ | B₁, B₂)',16,ink);\n// timeline rows with computed values\nconst times=[0,1,5,100,200]; const left=275, top=310, col=145, row=66;\nfig.text(160,top+25,'steps',16,muted,'end');\nfor(let j=0;j<times.length;j++){const cx=left+j*col; fig.text(cx,top+25,String(times[j]),17,ink); const vals=states[times[j]]; for(let i=0;i<4;i++){const xx=cx-49+i*27; const tone=i<2?blue:teal; draw('rect',{x:xx,y:top+42,width:25,height:34,rx:5,fill:i===0&&times[j]===0?red:(i<2?'#d9e8fa':'#c4e8dd'),stroke:tone,'stroke-width':1}); fig.text(xx+12.5,top+64,vals[i].toFixed(2),12,ink);}}\n// annotations\nfig.text(500,465,'Within-cluster differences shrink quickly: the strong links exchange heat every step.',17,blue);\nfig.text(500,500,'But the clusters exchange heat only across the weak bridge.',17,orange);\n// quantitative scales\nfig.text(500,548,'Fast scale · strong-link contrast',16,ink);\nfig.line([250,578],[750,578],muted,2); fig.circle(270,578,7,red); fig.text(270,604,'1.00 initially',14,ink); fig.circle(420,578,7,orange); fig.text(420,604,'≈0.08 after 5 steps',14,ink);\nfig.text(500,646,'Slow scale · difference between cluster averages',16,ink);\nfig.line([250,676],[750,676],muted,2); fig.circle(270,676,7,orange); fig.text(270,702,'≈0.99 after 5',14,ink); fig.circle(750,676,7,teal); fig.text(750,702,'≈0.37 after 100',14,ink);\nfig.text(500,740,'Eventually all four nodes approach the conserved mean temperature: 0.25.',16,ink);"
+    }
+  ],
+  "prompt": "Explain why heat can look almost evenly spread within two clusters of a network long before the whole network reaches equilibrium. Use one small weighted graph, show how an update works, and make the two time scales visible.",
+  "instructionsSha256": "8c708ecc3fdb21a956366499bdd7417d9f38886435e824cb3d4bc291cffb30fd",
+  "reasoningEffort": "low",
+  "firstTextMs": 7222,
+  "firstRenderedPanelMs": 26078,
+  "panels": [
+    {
+      "id": "heat",
+      "kind": "vector",
+      "readyMs": 26078,
+      "renderMs": 139.54
+    }
+  ],
+  "usage": {
+    "input_tokens": 5290,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1390,
+    "output_tokens_details": {
+      "reasoning_tokens": 344
+    },
+    "total_tokens": 6680,
+    "attribution": {
+      "items": {
+        "msg_02f714ad344b5028016b0b269c261487d29623ebf4819c3c6a": {
+          "input_tokens": 59,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 59,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_02f714ad344b5028016b0b26a2ee4087d2b412953c05f67f3e": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1046,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1046
+            }
+          ]
+        },
+        "rs_02f714ad344b5028016b0b26a2d29487d29c03e5d44e5f4a23": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 344
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 5229,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 26079,
+  "charsPerSecond": 151,
+  "elapsedMs": 26079
+}

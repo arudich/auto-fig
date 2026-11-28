@@ -1,0 +1,119 @@
+{
+  "id": "four-reservoirs",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "kind": "diffusion",
+      "id": "main",
+      "edges": [
+        [
+          "A",
+          "B",
+          0.25
+        ],
+        [
+          "B",
+          "C",
+          0.25
+        ],
+        [
+          "C",
+          "D",
+          0.25
+        ],
+        [
+          "D",
+          "A",
+          0.25
+        ]
+      ],
+      "dt": 1,
+      "unit": "min",
+      "quantity": "dye concentration",
+      "initial": {
+        "A": 80,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      },
+      "focus": "C",
+      "headline": "Dye Diffusion Around a Square",
+      "title": "Simultaneous Dye Exchange",
+      "key": "C has no initially different neighbor, so its first transfer is zero; simultaneous updates conserve the total dye."
+    }
+  ],
+  "prompt": "Four equal-volume reservoirs on a square exchange dye with their two neighbors. In one minute each edge transfers a quarter of the difference in starting concentrations. A starts at 80 and B, C and D at zero, clockwise around the square. Explain why the opposite reservoir D's neighbor C only begins to rise on the second update. Show how simultaneous updates preserve the total.",
+  "instructionsSha256": "6cbb501d5866207fee13e49c9620d4f2b8fe0e5141fc1cf2d052c4a2666b5a36",
+  "reasoningEffort": "low",
+  "firstTextMs": 797,
+  "firstRenderedPanelMs": 3187,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "diffusion",
+      "readyMs": 3187,
+      "renderMs": 47.46
+    }
+  ],
+  "usage": {
+    "input_tokens": 487,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 135,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 622,
+    "attribution": {
+      "items": {
+        "msg_0f23c7bd71e7eba0016b0b287b621087d29d003ed1b10ce381": {
+          "input_tokens": 98,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 98,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0f23c7bd71e7eba0016b0b287bd5d087d2abd5c3208b0b57e4": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 135,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 135
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 387,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 3188,
+  "charsPerSecond": 174,
+  "elapsedMs": 3188
+}

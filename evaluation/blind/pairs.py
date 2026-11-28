@@ -6,7 +6,7 @@ from pathlib import Path
 from review import HERE, ROOT, MODELS, digest, pixels_only, stream_http
 
 
-def run(cases, rubric, out):
+def run(cases, rubric, out, *, readiness=False):
     images = [(ROOT/c['path']).read_bytes() for c in cases]
     if [digest(i) for i in images] != [c['sha256'] for c in cases]:
         raise ValueError('Specimens changed')
@@ -24,6 +24,9 @@ def run(cases, rubric, out):
         answer=json.loads(''.join(chunks))
         if answer['choice'] not in ('A','B','tie') or not all(isinstance(answer.get(k),str) and answer[k].strip() for k in ('traceA','traceB','reason')):
             raise ValueError('Invalid comparative verdict')
+        if readiness and (any(answer.get(k) not in ('ready','revise') for k in ('readinessA','readinessB'))
+                          or any(not isinstance(answer.get(k),str) or not answer[k].strip() for k in ('sharedObstacle','repair'))):
+            raise ValueError('Missing standalone judgment')
         record.update(status='complete',review=answer)
     except Exception as exc:
         record.update(status='failed',error=str(exc))

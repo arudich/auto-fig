@@ -150,7 +150,10 @@ def records():
                          model=run['model'].split('-')[-1],arm='/'.join(run['order']),status=run['status'],
                          first=None,end=run['elapsedMs']/1000 if 'elapsedMs' in run else None,scores=None,
                          image=None,note=review.get('reason') or run.get('error'),readerSlideReady=None,
-                         comparedImages=[a['path'],b['path']],blindChoice=review.get('choice')))
+                         comparedImages=[a['path'],b['path']],blindChoice=review.get('choice'),
+                         **({'agentReadiness':{case['id']:review['readiness'+letter] for case,letter in zip((a,b),'AB')},
+                             'sharedObstacle':review['sharedObstacle'],'suggestedRepair':review['repair']}
+                            if 'readinessA' in review else {})))
     for path in sorted(grader.glob('rounds/*/proposal.json')):
         proposal=json.loads(path.read_text())
         rows.append(dict(path=str(path.relative_to(ROOT)),group='grader proposals',topic='review rubric',

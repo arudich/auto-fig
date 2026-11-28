@@ -1,0 +1,3 @@
+Compare the production first turn on two unchanged prompts before and after adding a computed circular successor operation. The join question reproduces a known failure. The removal question tests transfer across the cycle boundary and an exact match. One Luna draw per condition per prompt. Repeat after a change only when a concrete defect warrants it.
+
+For each PNG check direction and ownership, the entire affected interval including endpoint inclusion, and evidence of both a moved and a stationary record. For removal also check the supplied positions and boundary example. Record first-panel and completion time, including failed streams. Show the unlabelled PNGs to a separate Sol judge in both orders. Human slide acceptance stays open until the reader grades a figure.
