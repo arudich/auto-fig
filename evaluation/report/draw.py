@@ -18,6 +18,7 @@ from trial import measure
 
 MODEL='gpt-6.2-sol'
 REQUESTS={
+ 'fft-sum': """Give the reader one visual handoff about the revised Fourier figure. They wanted to know what a frequency bin measures and why the sign matters. Let the supplied standalone figure dominate using one evidenceSlots rectangle keyed Fourier sum preserving its aspect ratio. Use a short headline identifying the two ideas of measuring a frequency and computing it efficiently. In very little outside copy say that the same saved eight samples were replayed locally, and both lengths were checked against a direct Fourier sum. Put the two lengths beside their bin labels as concise evidence. Include the next experiment from data in a small line. No rubric, latency claims or generic review request. Keep all text within the drawing area.""",
  'fft-reader-review': """Make a standalone review sheet for someone seeing this FFT experiment for the first time. The reader is deciding whether Luna's picture explains a particular sign change. Use a short headline and lead with the original assignment in plain language: use the same eight signal samples to measure two frequencies. Explain what bin 1 and bin 5 mean; give the expected effect on even and odd samples, so the reader knows what to look for. Label the inset as Luna’s figure and embed the exact, uncropped supplied PNG at nearly full width, maintaining its aspect ratio, using one evidenceSlots rectangle keyed Luna FFT. Under it set the one reader question prominently; identify the bottom section by its name. Explain in plain words what each answer will change. Keep a single subordinate timing line, identified as first-panel times from individual runs. No rubric, numeric grade, unrelated experiments, or request to verify the math. The context and question must make sense without the chat. Fit all labels to their available widths; break long lines yourself. Short Title Case headings.""",
  'advanced-mechanisms': """Make a compact Sol experiment report about whether Luna can expose a difficult dependency in a standalone picture. Embed the actual Fourier figure prominently in exactly one evidenceSlots rectangle keyed FFT candidate; keep its aspect ratio. The outside plate supplies the headline and title, so avoid repeating headers. Show three measured FFT first-panel times with short explanatory labels: baseline missing cross-connections, first computed version with a zero contribution, final distinct outputs. A small separate row should show the result of the reserved sparse elimination test: correct matrix arithmetic but the erased vertex remained in the drawing. Give the decision and next experiment from data. Credit Luna for the embedded image. Keep the labels short and leave margins. Single-run timings in seconds. No request to regrade the simple cutoff.""",
  'threshold-legend': """Make a brief Sol visual handoff for the reader who requested the threshold slide edits. Let the actual updated Luna-derived slide dominate the report. Embed its exact PNG, using one evidenceSlots rectangle keyed Revised slide, with generous width and its natural aspect ratio. Above or below it, compactly show the measured before/after pair of visible spaces between legend entries in the same 2400-pixel export. Use the measured numbers from data. Describe the related symbols, simplified rule and unchanged classification result plainly. The next check with unequal label widths has already been done; show its result succinctly. Future threshold drawings will use the revised layout. The user's feedback resolved this change; no review question. Use a short headline and title and avoid redundant prose or charts crowding the slide.""",
@@ -103,6 +104,23 @@ def replay_report(name,source_attempt,attempt):
 
 
 def data_for(name):
+    if name=='fft-sum':
+        from PIL import Image
+        import numpy as np
+        path=ENG/'fft-sums/fft--luna--current.png'
+        saved=json.loads(path.with_suffix('.json').read_text())
+        panel=next(c for c in saved['commands'] if c.get('kind')=='butterfly')
+        samples=np.array(panel['samples'])
+        n=len(samples)
+        bins=[panel['k'],panel['k']+n//2]
+        direct=[abs(np.sum(samples*np.exp(-2j*np.pi*k*np.arange(n)/n))) for k in bins]
+        with Image.open(path) as im:
+            example=dict(key='Fourier sum',path=str(path.relative_to(ROOT)),width=im.width,height=im.height,
+                         sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+        return dict(examples=[example],bins=bins,lengths=[float(f'{v:.3g}') for v in direct],
+                    assignment='Show what a Fourier coefficient measures and how the FFT obtains a pair of them.',
+                    decision='Connect each shared term to the frequency measurement it helps compute.',
+                    nextExperiment='Test those links on a signal that has a single tone.')
     if name=='fft-reader-review':
         experiment=data_for('advanced-mechanisms')
         candidate=dict(experiment['examples'][0],key='Luna FFT')

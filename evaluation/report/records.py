@@ -31,6 +31,9 @@ def records():
     qualifications[threshold['candidate']]=threshold['reader_answer']
     revised=threshold['revised_review']
     accepted[revised['candidate']]=revised['readerSlideReady']
+    fft=json.loads((ENG/'fft-calibration.json').read_text())
+    accepted[fft['candidate']]=fft['readerSlideReady']
+    qualifications[fft['candidate']]=fft['reason']
     reviews={}
     for file in sorted(ENG.rglob('reviews.csv')):
         with file.open() as stream:
