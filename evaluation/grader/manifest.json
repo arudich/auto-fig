@@ -1,0 +1,15 @@
+{
+  "problem": "Reviewers can reconstruct a mechanism using prior knowledge while missing how much work the picture imposes on a reader.",
+  "priorAttempts": [
+    {"edit":"Rank independent single-image rubric totals","context":"Eight historical revision families, Luna, Terra and Sol","evidence":"evaluation/human/summary.json","observed":"Of 24 model-pair comparisons, 7 matched the reader, 14 tied and 3 reversed."},
+    {"edit":"Compare the same two images directly in both presentation orders","context":"Sol on FFT, cache misses, timing jitter and inverse sampling","evidence":"evaluation/blind/results.json","observed":"One stable match, one stable reversal, two disagreements across order."}
+  ],
+  "candidate":"navigation.txt",
+  "incumbent":"../blind/pair-rubric.txt",
+  "prediction":"Tracing where the reader must supply a missing link will preserve the FFT choice and improve stable agreement on cache or jitter.",
+  "development":"../blind/calibration.json",
+  "transfer":"../human/comparison.json",
+  "selection":"Prefer higher stable matches minus stable reversals on development, with no increase in stable reversals. Keep incumbent on a tie or an incomplete batch.",
+  "promotion":"Require candidate development selection, at least three stable matches and zero stable reversals on four transfer pairs, and higher net stable agreement than the matched incumbent. Passing authorizes shadow ranking only. Prospective decisions on fresh topics are still needed for automatic approval.",
+  "budget":"Eight new development calls. If selected, sixteen transfer calls for matched candidate and incumbent. No automatic retries."
+}
