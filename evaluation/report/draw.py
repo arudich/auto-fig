@@ -18,6 +18,7 @@ from trial import measure
 
 MODEL='gpt-6.2-sol'
 REQUESTS={
+ 'lbfgs-reader-review': """Create a standalone editorial figure listing five priorities from one reader's L-BFGS review and the proposed response to each. This is a readback for agreement before implementing changes. Use the information in data.items and distinguish the reader's experience from our proposed action with clear column headings. Preserve the difference between the mathematical insight (what a stored step teaches) and the visual structure (keeping the same landscape in view). Use short active phrases, warm dark ink, aligned readable type, generous margins and a single uncluttered reading order. Use a spare diagram or small marks only where they shorten the route to understanding. Make the main takeaway immediately legible: show how remembered steps change where to search next. Put the actual disagreement between reader and grader in a compact evidence line, with the same two edits unambiguously identified. End with the one proposed test. No grades to fill out, invented quotes or model rankings. Give each row enough height and wrap text explicitly into short lines. No evidence slots. No text beyond the canvas. Aim for a polished vertical page readable at normal browser width.""",
  'critic-chains': """Create a concise visual experiment report about whether a drawer can improve its own draft with an independent critic. The reader wants actual successive drawings. Show the three supplied L-BFGS images in order with three generous distinct evidenceSlots keyed Draft, Edit 1, Edit 2. Never draw substitutes for the images. Below or above them give a very compact outcome matrix for the two prompts and four drawer/critic settings. Clearly label which model draws first and which critiques. Outcomes are Sol's masked endpoint choice, unchanged pixels or missing edit. Also show the separate order-reversed Terra comparison of the two edits and the next reader decision in data.readerQuestion. If judging orders split, say so. Explain that these small paired trials do not establish a model ranking. Use short labels, a generous 1000-unit canvas and sufficient height. No prose paragraphs or invented ratings.""",
  'revision-scope': """Make a compact project handoff about the heat review. Visually distinguish the two comparisons: within-group and between-group gaps over time on one network; versus the between-group gap on one-bridge and three-bridge networks. Use a minimal schematic with matched labels so the changed question is visible. No invented curves or measurements. Show the reader's accepted slide and scope exclusion as separate text labels. Show the named audit sample counts and the next independent check. No request to grade a slide. Read numbers from data.""",
  'equal-rates': """Draw a standalone scientific slide answering whether a single connection can slow heat exchange when every link conducts equally. Draw the two triangles with one versus three cross-links; make the changed routes visible. Preserve node names and topology. Use the SAME starting heat, time step, and link rate. Give the measured time to halve the gap between group means in each diagram and show both corresponding trajectories on ONE legible set of axes for seconds 0 through 8. Direct labels or clear legend, discrete samples and a half-gap guide. Use data for marks and numbers. Label the earlier weak bridge as a small contextual benchmark showing how much the old coefficient amplified the delay. Define the gap. Title Case headings and concise, large labels. Use as much height as needed, avoid overlaps. No evidenceSlots.""",
@@ -121,6 +122,16 @@ def replay_report(name,source_attempt,attempt):
 
 
 def data_for(name):
+    if name=='lbfgs-reader-review':
+        data=json.loads((ROOT/'evaluation/refinement/lbfgs-reader.json').read_text())
+        room=json.loads((ROOT/'evaluation/human/reader-rooms'/(data['room']+'.json')).read_text())
+        events={e['id']:e for e in room['feedback']}
+        cited=[key for item in data['items'] for key in item['events']]+data['calibrationEvents']
+        revisions={r['id']:r for r in room['revisions']}
+        data['sources']={key:dict(value=events[key]['value'],kind=events[key]['kind'],
+                                  imageSha256=revisions[events[key]['revision']]['sha']) for key in cited}
+        data['stepVotes']=room['automatedChain']['stepAssessments']
+        return data
     if name=='critic-chains':
         from evaluation.refinement.results import results
         return results()

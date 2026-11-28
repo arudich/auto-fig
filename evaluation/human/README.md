@@ -19,6 +19,20 @@ Across the initial and additional samples, each model reviewed 16 images from ei
 
 Open a review to read the complete original turn. Signal names and summaries are editorial annotations. A preference for a revision is a different judgment from accepting a slide as-is.
 
+### L-BFGS · Luna drawer / Luna critic · revised guidance
+
+[Original transcript and every selection](reader-rooms/chain-lbfgs--luna--luna--verified.json)
+
+| Reviewed figure | Latest slide decision | Latest preference vs. parent |
+|---|---|---|
+| [Revision 1](reader-rooms/images/8306f52481c8378abe6a17e94245383079e6ed47c4309c6a317d0895593dbfcd.png) | revise | — |
+| [Revision 2](reader-rooms/images/e0fc94b3b8f8c1315778bf2f29ee814a8953a92ba1a3d422cd1d3652a335780c.png) | revise | parent |
+| [Revision 3](reader-rooms/images/b11d37212d6c755e7e454212818d46c2d73e5e99f551f85aabc1e92b39ac0fb9.png) | revise | tie |
+| [Revision 4](reader-rooms/images/bdd66a183146464381d65201661a6198d2d19e809294c1e15a77b759fad97798.png) | — | current |
+| [Revision 5](reader-rooms/images/66b549e48c21e1e969d89258b560d73376f123974f863fdc3d6d8e15e721527b.png) | — | — |
+| [Revision 6](reader-rooms/images/82bc0765e2f2731c5ad29c92a49faa120415a31d3ed349b462edee916c4451dc.png) | — | parent |
+| [Revision 7](reader-rooms/images/c7c230e4d10bce97f93c1ea526ddb8b5d37a9b24ab97abd45474627b75a713a8.png) | revise | current |
+
 ### Heat Diffusion on a Graph
 
 [Original transcript and every selection](reader-rooms/graph-diffusion.json)
