@@ -1,5 +1,11 @@
 # Auto Fig Experiment Report
 
+[![Progress and the slide-quality decision](progress.png)](progress.png)
+
+[Original at full size](../engineering/payload/sampling-jitter--luna--payload.png) · [Close-ups at full size](../engineering/window-replay/sampling-jitter--luna--payload.png) · [Report source](authors/handoff-2.json)
+
+<details><summary>Experiment plots and complete run atlas</summary>
+
 Sol authored the plots through the Auto Fig drawing harness. Open a summary figure for the comparison, or use the atlas to inspect an individual attempt. Times are seconds from request start to a server-rendered panel. Each reviewed figure receives 0–2 points apiece for fidelity, visible evidence and legibility.
 
 [Engineering findings and experiment decisions](../engineering/results.md) · [Machine-readable observations](observations.json)
@@ -85,28 +91,6 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R006](../engineering/confirmation/shaft-encoder--luna--current.json) | shaft-encoder | luna · current | [PNG](../engineering/confirmation/shaft-encoder--luna--current.png) | Shows both specified frequencies over half a second with six coinciding readings and an explicit 10 Hz clock. The second panel is redundant and a malformed tail leaves the stream partial. |
 | [R007](../engineering/confirmation/shaft-encoder--luna--payload.json) | shaft-encoder | luna · payload | — | The wave inputs are correct but the response declares a sampled operation and a conflicting signal kind. No panel renders. |
 
-### Payload · page 1 of 1
-
-[![Payload · page 1 of 1](atlas/payload-R008.png)](atlas/payload-R008.png)
-
-| Run | Topic | Model · condition | Figure | Review |
-|---|---|---|---|---|
-| [R008](../engineering/payload/aliasing--luna--payload.json) | aliasing | luna · payload | [PNG](../engineering/payload/aliasing--luna--payload.png) | The two cosines and zero residual are consistent. The example asks for the sampling rate and the only way to obtain it is to infer it from the spacing. |
-| [R009](../engineering/payload/copy-on-write--luna--payload.json) | copy-on-write | luna · payload | [PNG](../engineering/payload/copy-on-write--luna--payload.png) | One process redirects its mapping to a private frame. Both states preserve the other process's link to the original frame. |
-| [R010](../engineering/payload/sampling-jitter--luna--payload.json) | sampling-jitter | luna · payload | [PNG](../engineering/payload/sampling-jitter--luna--payload.png) | Equal time offsets are applied at a zero crossing and peak. The signed error plot recomputes each observation and shows the size and sign difference. |
-| [R011](../engineering/payload/union-find--luna--payload.json) | union-find | luna · payload | [PNG](../engineering/payload/union-find--luna--payload.png) | The same nodes keep their positions. Removed and added arrows identify exactly which parent pointers change. |
-
-### Repeats · page 1 of 1
-
-[![Repeats · page 1 of 1](atlas/repeats-R012.png)](atlas/repeats-R012.png)
-
-| Run | Topic | Model · condition | Figure | Review |
-|---|---|---|---|---|
-| [R012](../engineering/repeats/cdf--luna--baseline.json) | cdf | luna · baseline | [PNG](../engineering/repeats/cdf--luna--baseline.png) | The area and CDF agree in two panels. The quarter-area annotation is small and the cutoff and formula crowd the first axis. |
-| [R013](../engineering/repeats/cdf--luna--native.json) | cdf | luna · native | [PNG](../engineering/repeats/cdf--luna--native.png) | Aligned scales and the half-time mark make the area-to-height correspondence readable in one panel. |
-| [R014](../engineering/repeats/svd--luna--baseline.json) | svd | luna · baseline | [PNG](../engineering/repeats/svd--luna--baseline.png) | The displayed matrix is symmetric despite the explicit request. The ellipse and displayed singular values also fail to describe that matrix. |
-| [R015](../engineering/repeats/svd--luna--discovery.json) | svd | luna · discovery | [PNG](../engineering/repeats/svd--luna--discovery.png) | The first computed panel is correct. Later diagrams repeat the transformation with new colors and a generic stretch that does not carry the original basis through. The stream ended in an error. |
-
 ### Offline replays · page 1 of 2
 
 [![Offline replays · page 1 of 2](atlas/offline-replays-R038.png)](atlas/offline-replays-R038.png)
@@ -119,21 +103,56 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R040](../engineering/round2-replays/condition-number--luna--fieldguide.json) | condition-number | luna · fieldguide | [PNG](../engineering/round2-replays/condition-number--luna--fieldguide.png) | The numeric 20-fold amplification is correct but the arrows use different scales and small labels collide. |
 | [R041](../engineering/round2-replays/condition-number--luna--native.json) | condition-number | luna · native | [PNG](../engineering/round2-replays/condition-number--luna--native.png) | The thin ellipse is visible. The noise arrow follows its long direction despite being labeled as amplified along the weak direction. Cropped heading. |
 | [R042](../engineering/round2-replays/critical-path--luna--fieldguide.json) | critical-path | luna · fieldguide | — | Replay still rejected: Use labels of at most 20 characters. |
+| [R112](../engineering/lifetime-replay/immutable-snapshot--luna--payload.json) | immutable-snapshot | luna · payload | [PNG](../engineering/lifetime-replay/immutable-snapshot--luna--payload.png) | Offline editorial correction marks Y absent before allocation. The same original node layout now shows when Y is created and all three readings stay checkable. |
 | [R017](../engineering/replays/lbfgs--luna--computed.json) | lbfgs | luna · computed | [PNG](../engineering/replays/lbfgs--luna--computed.png) | — |
+| [R120](../engineering/window-replay/sampling-jitter--luna--payload.json) | sampling-jitter | luna · payload | [PNG](../engineering/window-replay/sampling-jitter--luna--payload.png) | Same original Luna commands. Equal-scale detail windows expose both measured errors and their 15.9-fold ratio. Standalone-slide acceptance awaits reader calibration. |
 | [R109](../engineering/transfer-replays/shaft-encoder--luna--payload.json) | shaft-encoder | luna · payload | [PNG](../engineering/transfer-replays/shaft-encoder--luna--payload.png) | The original two cosine expressions agree at all six 10 Hz encoder ticks. The measured residual is at floating-point roundoff. Recovered offline. |
-| [R018](../engineering/replays/svd--luna--compact.json) | svd | luna · compact | [PNG](../engineering/replays/svd--luna--compact.png) | — |
-| [R019](../engineering/replays/svd--terra--computed.json) | svd | terra · computed | [PNG](../engineering/replays/svd--terra--computed.png) | — |
 
 ### Offline replays · page 2 of 2
 
-[![Offline replays · page 2 of 2](atlas/offline-replays-R043.png)](atlas/offline-replays-R043.png)
+[![Offline replays · page 2 of 2](atlas/offline-replays-R018.png)](atlas/offline-replays-R018.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R018](../engineering/replays/svd--luna--compact.json) | svd | luna · compact | [PNG](../engineering/replays/svd--luna--compact.png) | — |
+| [R019](../engineering/replays/svd--terra--computed.json) | svd | terra · computed | [PNG](../engineering/replays/svd--terra--computed.png) | — |
 | [R043](../engineering/round2-replays/trie--luna--native.json) | trie | luna · native | — | Replay still rejected: Invalid figure panel field: 'nodes' |
 | [R044](../engineering/round2-replays/trust-region--luna--native.json) | trust-region | luna · native | — | Replay still rejected: Vector calculation failed: TypeError: not a function |
 | [R110](../engineering/transfer-replays/union-find--luna--shortlist.json) | union-find | luna · shortlist | [PNG](../engineering/transfer-replays/union-find--luna--shortlist.png) | The longer heading now renders. Two after-state arrows point past the root into empty space even though the caption states the correct parents. |
 | [R045](../engineering/round2-replays/work-stealing--luna--fieldguide.json) | work-stealing | luna · fieldguide | [PNG](../engineering/round2-replays/work-stealing--luna--fieldguide.png) | The same five tasks make a four-slot versus three-slot schedule, visibly moving D to the idle worker. |
+
+### Payload · page 1 of 1
+
+[![Payload · page 1 of 1](atlas/payload-R008.png)](atlas/payload-R008.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R008](../engineering/payload/aliasing--luna--payload.json) | aliasing | luna · payload | [PNG](../engineering/payload/aliasing--luna--payload.png) | The two cosines and zero residual are consistent. The example asks for the sampling rate and the only way to obtain it is to infer it from the spacing. |
+| [R009](../engineering/payload/copy-on-write--luna--payload.json) | copy-on-write | luna · payload | [PNG](../engineering/payload/copy-on-write--luna--payload.png) | One process redirects its mapping to a private frame. Both states preserve the other process's link to the original frame. |
+| [R010](../engineering/payload/sampling-jitter--luna--payload.json) | sampling-jitter | luna · payload | [PNG](../engineering/payload/sampling-jitter--luna--payload.png) | Equal time offsets are applied at a zero crossing and peak. The signed error plot recomputes each observation and shows the size and sign difference. |
+| [R011](../engineering/payload/union-find--luna--payload.json) | union-find | luna · payload | [PNG](../engineering/payload/union-find--luna--payload.png) | The same nodes keep their positions. Removed and added arrows identify exactly which parent pointers change. |
+
+### Postfix · page 1 of 1
+
+[![Postfix · page 1 of 1](atlas/postfix-R113.png)](atlas/postfix-R113.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R113](../engineering/postfix/phase-offset--luna--current.json) | phase-offset | luna · current | [PNG](../engineering/postfix/phase-offset--luna--current.png) | Both sampled series and residuals are correct. The title says four samples while the key lists and plot shows five. |
+| [R114](../engineering/postfix/phase-offset--luna--payload.json) | phase-offset | luna · payload | [PNG](../engineering/postfix/phase-offset--luna--payload.png) | At all five 4 Hz ticks the sine and cosine are distinct. The markers and signed differences show it. |
+| [R115](../engineering/postfix/shared-snapshot--luna--current.json) | shared-snapshot | luna · current | [PNG](../engineering/postfix/shared-snapshot--luna--current.png) | The program chooses an in-place edit before copying, an assumption the prompt leaves open. The last state runs off the drawing area. |
+| [R116](../engineering/postfix/shared-snapshot--luna--payload.json) | shared-snapshot | luna · payload | [PNG](../engineering/postfix/shared-snapshot--luna--payload.png) | All three mappings are right. S keeps pointing to X. Unchanged contents cannot be established from those arrows alone; the prompt left mutation ambiguous. |
+
+### Repeats · page 1 of 1
+
+[![Repeats · page 1 of 1](atlas/repeats-R012.png)](atlas/repeats-R012.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R012](../engineering/repeats/cdf--luna--baseline.json) | cdf | luna · baseline | [PNG](../engineering/repeats/cdf--luna--baseline.png) | The area and CDF agree in two panels. The quarter-area annotation is small and the cutoff and formula crowd the first axis. |
+| [R013](../engineering/repeats/cdf--luna--native.json) | cdf | luna · native | [PNG](../engineering/repeats/cdf--luna--native.png) | Aligned scales and the half-time mark make the area-to-height correspondence readable in one panel. |
+| [R014](../engineering/repeats/svd--luna--baseline.json) | svd | luna · baseline | [PNG](../engineering/repeats/svd--luna--baseline.png) | The displayed matrix is symmetric despite the explicit request. The ellipse and displayed singular values also fail to describe that matrix. |
+| [R015](../engineering/repeats/svd--luna--discovery.json) | svd | luna · discovery | [PNG](../engineering/repeats/svd--luna--discovery.png) | The first computed panel is correct. Later diagrams repeat the transformation with new colors and a generic stretch that does not carry the original basis through. The stream ended in an error. |
 
 ### Round2 · page 1 of 2
 
@@ -243,6 +262,23 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R085](../engineering/selection/union-find--luna--current.json) | union-find | luna · current | [PNG](../engineering/selection/union-find--luna--current.png) | The chain and new root are named. Several after-state edges join a common line below the root and crowd the heading. |
 | [R086](../engineering/selection/union-find--luna--shortlist.json) | union-find | luna · shortlist | — | An 84-character panel title exceeded the renderer limit before the first panel. |
 
+### Snapshot-check · page 1 of 1
+
+[![Snapshot-check · page 1 of 1](atlas/snapshot-check-R117.png)](atlas/snapshot-check-R117.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R117](../engineering/snapshot-check/immutable-snapshot--luna--current.json) | immutable-snapshot | luna · current | [PNG](../engineering/snapshot-check/immutable-snapshot--luna--current.png) | All three states give correct bindings and read values. Several edges run through other handle labels. |
+| [R118](../engineering/snapshot-check/immutable-snapshot--luna--payload.json) | immutable-snapshot | luna · payload | [PNG](../engineering/snapshot-check/immutable-snapshot--luna--payload.png) | All three states and the final CAT/BAT readings can be verified. Several diagonal edges intersect node labels. |
+
+### Value-check · page 1 of 1
+
+[![Value-check · page 1 of 1](atlas/value-check-R119.png)](atlas/value-check-R119.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R119](../engineering/value-check/immutable-snapshot--luna--payload.json) | immutable-snapshot | luna · payload | [PNG](../engineering/value-check/immutable-snapshot--luna--payload.png) | All bindings and contents after allocation are correct. The first state prematurely shows Y containing BAT. Fails fidelity. |
+
 ### Sol report generation · page 1 of 1
 
 [![Sol report generation · page 1 of 1](atlas/Sol-report-generation-R087.png)](atlas/Sol-report-generation-R087.png)
@@ -251,6 +287,10 @@ Each keyed row links to its saved record and, when available, its exported figur
 |---|---|---|---|---|
 | [R087](authors/atlas-1.json) | atlas | 6.2-sol · attempt 1 | [PNG](authors/atlas-1.png) | — |
 | [R088](authors/comparison-1.json) | comparison | 6.2-sol · attempt 1 | [PNG](authors/comparison-1.png) | — |
+| [R121](authors/handoff-1.json) | handoff | 6.2-sol · attempt 1 | [PNG](authors/handoff-1.png) | — |
+| [R122](authors/handoff-2.json) | handoff | 6.2-sol · attempt 2 | [PNG](authors/handoff-2.png) | — |
 | [R089](authors/history-1.json) | history | 6.2-sol · attempt 1 | [PNG](authors/history-1.png) | — |
 | [R111](authors/latency-1.json) | latency | 6.2-sol · attempt 1 | [PNG](authors/latency-1.png) | — |
 | [R090](authors/selection-1.json) | selection | 6.2-sol · attempt 1 | [PNG](authors/selection-1.png) | — |
+
+</details>

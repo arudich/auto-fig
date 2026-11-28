@@ -2,6 +2,8 @@
 import argparse
 import base64
 import json
+import math
+from xml.etree import ElementTree as ET
 import re
 import shutil
 import subprocess
@@ -11,6 +13,38 @@ from pathlib import Path
 from figures import render
 
 ROOT=Path(__file__).resolve().parent
+
+
+def report_art(panel, images):
+    """Place archived PNGs into the evidence windows chosen by the report author."""
+    art=render(panel)
+    if not images:
+        return art
+    if panel.get('kind')!='vector':
+        raise ValueError('Evidence windows require a vector report.')
+    root=ET.fromstring(art)
+    ns='{http://www.w3.org/2000/svg}'
+    used=set()
+    for slot in panel.get('evidenceSlots',[]):
+        key=slot['key']
+        if key not in images or key in used:
+            raise ValueError('Each evidence window must name one distinct supplied PNG.')
+        used.add(key)
+        x,y,w,h=[slot[k] for k in ('x','y','width','height')]
+        if not all(type(v) in (int,float) and math.isfinite(v) for v in (x,y,w,h)):
+            raise ValueError('Evidence window coordinates must be finite.')
+        if min(x,y)<0 or min(w,h)<=0 or x+w>1000 or y+h>panel.get('height',600):
+            raise ValueError('Evidence window lies outside the report.')
+        encoded=images[key]
+        if not base64.b64decode(encoded,validate=True).startswith(b'\x89PNG\r\n\x1a\n'):
+            raise ValueError('Evidence must be an encoded PNG.')
+        attrs={k:str(slot[k]) for k in ('x','y','width','height')}
+        attrs['preserveAspectRatio']='xMidYMid meet'
+        attrs['{http://www.w3.org/1999/xlink}href']='data:image/png;base64,'+encoded
+        ET.SubElement(root,ns+'image',attrs)
+    if used!=set(images):
+        raise ValueError('The report did not place all its evidence.')
+    return ET.tostring(root,encoding='unicode')
 
 
 def export(report, output, first=False):
@@ -32,7 +66,7 @@ def export(report, output, first=False):
     with tempfile.TemporaryDirectory(prefix='autofig-export-') as folder:
         tmp=Path(folder)
         # Inline modules work on file URLs. Encode all generated content as data.
-        specs=json.dumps([[p,render(p)] for p in scene.values()]).replace('<','\\u003c')
+        specs=json.dumps([[p,report_art(p,report.get('figureImages'))] for p in scene.values()]).replace('<','\\u003c')
         code=(ROOT/'web/plates.js').read_text().replace('export class Plate','class Plate')
         code+='\nconst entries='+specs+""";
 for(const [spec, art] of entries) cache(spec,art);

@@ -40,3 +40,23 @@ class ReportDataTests(unittest.TestCase):
         self.assertEqual(len({row['key'] for row in by_path.values()}),3)
         self.assertIsNone(by_path['new.json']['first'])
         self.assertEqual(pages[-1][0]['maxSeconds'],.05)
+
+    def test_report_evidence_embeds_the_selected_png_at_the_authored_position(self):
+        import base64
+        import io
+        from PIL import Image
+        from export_trial import report_art
+        memory=io.BytesIO()
+        Image.new('RGB',(2,1)).save(memory,format='PNG')
+        asset=base64.b64encode(memory.getvalue()).decode('ascii')
+        slot=dict(key='Original',x=24,y=50,width=430,height=290)
+        panel=dict(kind='vector',title='Comparison',height=420,program="fig.text(10,10,'Compare');",
+                   evidenceSlots=[slot])
+        root=ElementTree.fromstring(report_art(panel,{'Original':asset}))
+        frame=root.find('{http://www.w3.org/2000/svg}image')
+        self.assertEqual(frame.get('width'),'430')
+        self.assertEqual(frame.get('{http://www.w3.org/1999/xlink}href'),'data:image/png;base64,'+asset)
+        with self.assertRaises(ValueError):
+            report_art(dict(panel,evidenceSlots=[dict(slot,x=800)]),{'Original':asset})
+        with self.assertRaises(ValueError):
+            report_art(panel,{'Wrong':asset})

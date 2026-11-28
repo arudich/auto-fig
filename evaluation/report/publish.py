@@ -4,6 +4,7 @@ from collections import Counter
 import hashlib
 import json
 import os
+import shutil
 import sys
 from pathlib import Path
 from xml.etree import ElementTree
@@ -32,8 +33,20 @@ def publish():
     cache_path=folder/'manifest.json'
     cache=json.loads(cache_path.read_text()) if cache_path.exists() else {}
     updates={}
-    text=['# Auto Fig Experiment Report','',
-          'Sol authored the plots through the Auto Fig drawing harness. Open a summary figure for the comparison, or use the atlas to inspect an individual attempt. Times are seconds from request start to a server-rendered panel. Each reviewed figure receives 0–2 points apiece for fidelity, visible evidence and legibility.','']
+    text=['# Auto Fig Experiment Report','']
+    if 'handoff' in authors:
+        entry=authors['handoff']
+        brief=json.loads(entry.read_text())
+        if brief['model']!='gpt-6.2-sol' or brief.get('error') or brief.get('exportError'):
+            raise ValueError('Select a completed Sol handoff.')
+        shutil.copyfile(entry.with_suffix('.png'),OUT/'progress.png')
+        text.extend(['[![Progress and the slide-quality decision](progress.png)](progress.png)',''])
+        specimens=brief['prompt']['data']['examples']
+        text.extend([' · '.join(f"[{e['key']} at full size]({link(ROOT/e['path'])})" for e in specimens)
+                     +f' · [Report source]({link(entry)})','',
+                     '<details><summary>Experiment plots and complete run atlas</summary>',''])
+    text.extend([
+          'Sol authored the plots through the Auto Fig drawing harness. Open a summary figure for the comparison, or use the atlas to inspect an individual attempt. Times are seconds from request start to a server-rendered panel. Each reviewed figure receives 0–2 points apiece for fidelity, visible evidence and legibility.',''])
     text.extend(['[Engineering findings and experiment decisions](../engineering/results.md) · [Machine-readable observations](observations.json)',''])
     order=[s for s in ('selection','latency','comparison','history') if s in authors]
     for name in order:
@@ -76,6 +89,8 @@ def publish():
             text.append(f"| [{row['key']}]({source}) | {r['topic']} | {r['model']} · {r['arm']} | {fig} | {note} |")
             manifest_rows.append(dict(key=row['key'],plot=link(png),**r))
         text.append('')
+    if 'handoff' in authors:
+        text.extend(['</details>',''])
     (OUT/'README.md').write_text('\n'.join(text).rstrip()+'\n')
     (OUT/'observations.json').write_text(json.dumps(manifest_rows,ensure_ascii=False,indent=2)+'\n')
     cache_path.write_text(json.dumps(updates,indent=2)+'\n')
