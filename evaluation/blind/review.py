@@ -87,6 +87,7 @@ if __name__ == '__main__':
     parser.add_argument('model', choices=MODELS)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument('--calibration', action='store_true')
+    source.add_argument('--history', action='store_true', help='Review the four additional historical revision pairs')
     source.add_argument('--image', type=Path)
     parser.add_argument('--out', type=Path, help='New result JSON for a single PNG')
     args = parser.parse_args()
@@ -95,13 +96,15 @@ if __name__ == '__main__':
         if not args.out:
             parser.error('--image requires --out')
         sys.exit(0 if run(args.image,args.model,args.out,rubric)['status']=='complete' else 1)
-    config = json.loads((HERE/'calibration.json').read_text())
+    config_path = ROOT/'evaluation/human/comparison.json' if args.history else HERE/'calibration.json'
+    config = json.loads(config_path.read_text())
     if digest(rubric.encode()) != config['rubricSha256']:
         parser.error('The historical calibration requires its frozen rubric.')
     cases = list(config['figures'])
     random.Random(4901).shuffle(cases)
     for case in cases:
-        out = HERE/'runs'/f"{case['id']}--{args.model}.json"
+        folder = HERE/('historical-runs' if args.history else 'runs')
+        out = folder/f"{case['id']}--{args.model}.json"
         if out.exists():
             continue
         record = run(ROOT/case['path'], args.model, out, rubric, case['sha256'])
