@@ -18,6 +18,8 @@ from trial import measure
 
 MODEL='gpt-6.2-sol'
 REQUESTS={
+ 'whole-network': """Make a visual engineering checkpoint with the actual revised heat slide as the dominant evidence. The reader has already chosen curves. Show what changed at the top: the entire graph at 0 and 1 seconds. In a compact secondary comparison show measured seconds to a first panel on the heat and dye prompts before and after the data-driven drawing library. Explain that the paired graphs shown here are an offline replay of the same Luna output; the times are from separate fresh Luna runs. Show the actual first-turn test on a different algorithm: how many parent links remain after halving versus how many halving iterations. End with the actual reader question about whether the new heat slide can stand alone, and identify the next experiment. Use concise Title Case headings and visibly separate the report from the specimen. Supply exactly one evidenceSlots entry keyed 'Updated heat slide' and preserve its aspect ratio, ideally at least 850 of the 1000 units wide. Avoid any duplicate heading/subtitle. Don't manufacture a human approval. Keep text generous and uncrowded.""",
+ 'network-refinement': """Draw a compact visual experiment report for a reader deciding how Auto Fig should explain change over time. They want strong slides from a first prompt. Lead with the goal and four matched Luna first-panel times, in seconds, baseline to release. Distinguish a missing image from a partial stream. Show the two untouched first-turn times separately. State what improved in the actual content and one failure the blind reviews caught. Finish with the reader decision about comparing the initial few seconds with the whole interval versus reading three node snapshots. Mention the next prospective experiment. Give evidence in short legible labels, ample margins, all within 1000 units. Design a single report panel; the candidate images have separate direct links. No evidence slots. Do not imply four pairs prove dataset-wide success or assign slide acceptance. Use data.matched and data.confirmation directly for the numbers.""",
  'project-exports': """Draw a short visual report to the reader who just exported a graph-diffusion review. Show what one Export click accomplishes in the local project and how a later engineering session knows which exports still need work. Use the actual accepted picture as the main evidence, with one evidenceSlots array entry keyed Approved revision preserving its aspect ratio. Show the number of revisions and feedback events, the decision on the final revision, and how the sealed grader compared with the reader's last preference on the ORIGINAL pair. Keep these two judgments visibly distinct. Use short direct labels and generous margins. The reader wants this to work without sending a file. State the next engineering use. No request to grade again.""",
  'drawer-memory': """Make a one-page scientific brief about testing improvement memory for the DRAWER. Show precisely where the memory is used: Sol proposes an instruction change, Luna draws, Sol inspects the drawings and selects an instruction, Luna tackles unseen prompts. Show the four branches in aligned rows with plain names. Use a compact comparison placing the two held-out tasks in separate columns, with 'pass', 'partial', or 'miss' at each cell (partial only when the stream is partial). Distinguish correct, visibly explained, readable finished images from mere stream completion. If multiple rows carried exactly the same selected instructions, label that and explain why variation between them cannot be an effect of memory in the drawer. Use the rejected edit to give one concrete reason the selectable change failed. Summarize the decision and next experiment. No claim of a winner; a single round per arm is very small. Short legible text, title and labels in clear hierarchies. Keep all text inside 1000 units; use data to generate the table. No image slots.""",
  'review-studio': """Make a compact standalone report on whether an automated judge can pick the diagram our reader prefers. Lead with the discrepancy between improvement on development topics and failure on other topics. Use a small aligned count display identifying the four pairs in each sample, and clearly distinguish match, opposite preference, and undetermined. Give the follow-up experiment's concrete win and losses. Then present the actual two new graph diffusion candidates at natural aspect ratio in evidenceSlots keyed exactly Original and Alternative. Keep them equally prominent and anonymous. Invite the reader to compare the diagrams in the linked room using the one concrete question in the data. Never suggest which one to prefer. Give the decision and next experiment clearly. Use large text and short lines, generous space, and a compact title.""",
@@ -113,6 +115,39 @@ def replay_report(name,source_attempt,attempt):
 
 
 def data_for(name):
+    if name=='whole-network':
+        from PIL import Image
+        p=ENG/'diffusion-marked-ticks/bottleneck--luna--current.png'
+        with Image.open(p) as im:
+            exemplar=dict(key='Updated heat slide',path=str(p.relative_to(ROOT)),width=im.width,height=im.height,
+                          sha256=hashlib.sha256(p.read_bytes()).hexdigest())
+        before=data_for('network-refinement')['matched']
+        run=json.loads((ENG/'parent-state/halving--luna--current.json').read_text())
+        return dict(examples=[exemplar],timing=before[2:],goal='A strong explanatory slide on the first prompt',
+                    human='Curves preferred over node snapshots. Full updated network requested.',
+                    sameExample='A starts at 10. One second later A has 4, B and C have 3 each. The other group still has zero.',
+                    pointerCheck=dict(seconds=round(run['firstRenderedPanelMs']/1000,2),linksBefore=5,linksAfter=3,secondLookupIterations=2),
+                    question='Would you use the revised heat slide without narrating the first transfer?',
+                    next='Test this shared-state design on a different multi-stage algorithm using independent reviewers.')
+    if name=='network-refinement':
+        def observation(folder,topic):
+            d=json.loads((ENG/folder/(topic+'--luna--current.json')).read_text())
+            t=d.get('firstRenderedPanelMs')
+            return dict(seconds=round(t/1000,2) if t is not None else None,
+                        stream='partial' if d.get('error') and t is not None else
+                               'failed' if d.get('error') else 'complete')
+        matched=[dict(topic=label,before=observation(base,topic),after=observation('network-release',topic))
+                 for base,topic,label in [('ring-baseline','join','Server joins'),
+                    ('ring-baseline','failover','Server leaves'),('diffusion-baseline','bottleneck','Heat across a bridge'),
+                    ('diffusion-baseline','exchange','Dye in three chambers')]]
+        confirmation=[dict(topic=label,**observation('network-confirmation',topic)) for topic,label in
+                      [('eviction','Four boundary lookups'),('half-step','Heat two hops away')]]
+        return dict(matched=matched,confirmation=confirmation,unit='seconds to first server-rendered panel',
+                    findings=['Computing owners fixed a traversal that skipped the wrong server.',
+                              'A judge spotted that temperatures already equal inside a group conceal fast mixing.',
+                              'A localized heat input makes both fast mixing and slow transfer measurable.'],
+                    choice=['Early and full time curves','Three snapshots by node'],
+                    next='Use the reader’s choice as a prior on an unfamiliar changing system; check a new prompt and independent judgment.')
     if name=='project-exports':
         from PIL import Image
         ledger=json.loads((ROOT/'evaluation/human/summary.json').read_text())
