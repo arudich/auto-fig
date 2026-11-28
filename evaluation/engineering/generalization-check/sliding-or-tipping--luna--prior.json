@@ -1,0 +1,89 @@
+{
+  "id": "sliding-or-tipping",
+  "model": "gpt-6-luna",
+  "condition": "prior",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "crate",
+      "kind": "vector",
+      "title": "Same Crate, Two Push Heights",
+      "headline": "A higher push tips the crate; a lower push slides it first",
+      "titleRole": "subtitle",
+      "height": 650,
+      "program": "// Matched free-body diagrams: same crate, floor, weight, friction and push; only push height changes.\nconst red='#a12e36', teal='#146c5a', ink='#25313b', muted='#607080', pale='#eef2f5';\nfunction text(x,y,s,size=19,color=ink,anchor='middle',weight='normal'){draw('text',{x,y,'font-size':size,fill:color,'text-anchor':anchor,'font-weight':weight},s)}\nfunction line(x1,y1,x2,y2,color=ink,w=3,dash=''){draw('line',{x1,y1,x2,y2,stroke:color,'stroke-width':w,...(dash?{'stroke-dasharray':dash}:{})})}\nfunction arrow(x1,y1,x2,y2,color=ink,w=4){line(x1,y1,x2,y2,color,w);const a=Math.atan2(y2-y1,x2-x1),h=12;draw('polygon',{points:`${x2},${y2} ${x2-h*Math.cos(a-0.48)},${y2-h*Math.sin(a-0.48)} ${x2-h*Math.cos(a+0.48)},${y2-h*Math.sin(a+0.48)}`,fill:color})}\n// Two panels share identical geometry and scale.\nconst panels=[{cx:280,h:0.5,label:'Push at 0.5 m',push:160,out:'SLIDES FIRST',accent:teal},{cx:720,h:1.0,label:'Push at 1.0 m',push:30,out:'TIPS FIRST',accent:red}];\nfor(const p of panels){\n const x0=p.cx-75,x1=p.cx+75, floor=420, top=170, yPush=floor-p.h*250;\n text(p.cx,72,p.label,24,ink,'middle','bold');\n // floor and crate\n line(p.cx-150,floor,p.cx+150,floor,ink,4); \n draw('rect',{x:x0,y:top,width:150,height:floor-top,fill:'#f3f5f7',stroke:ink,'stroke-width':3});\n text(p.cx,300,'100 N',22,ink,'middle','bold');\n // center of mass and weight\n draw('circle',{cx:p.cx,cy:295,r:6,fill:ink});\n arrow(p.cx,302,p.cx,390,ink,4);text(p.cx+20,350,'W = 100 N',18,ink,'start');\n // push and opposing friction at floor\n arrow(x0-90,yPush,x0-4,yPush,red,5);text(x0-96,yPush-12,`P at ${p.h.toFixed(1)} m`,17,red,'end','bold');\n arrow(x1+70,floor-5,x1+5,floor-5,teal,4);text(x1+76,floor-16,'friction',16,teal,'start');\n // normal force at the base, its position indicates whether balance is possible\n const contact=p.h===0.5? p.cx-35 : x1;\n arrow(contact,floor-5,contact,floor-90,muted,4);text(contact+12,floor-72,'N',17,muted,'start');\n // height dimension\n const dimx=x0-35;line(dimx,floor,dimx,yPush,muted,2);line(dimx-7,floor,dimx+7,floor,muted,2);line(dimx-7,yPush,dimx+7,yPush,muted,2);\n text(dimx-12,(floor+yPush)/2,`${p.h.toFixed(1)} m`,16,muted,'end');\n // outcome badge and threshold evidence\n draw('rect',{x:p.cx-105,y:455,width:210,height:44,rx:8,fill:p.accent===red?'#f9d9d8':'#c4e8dd',stroke:p.accent,'stroke-width':2});text(p.cx,484,p.out,19,p.accent,'middle','bold');\n if(p.h===0.5){text(p.cx,535,'Slide threshold: μW = 0.4 × 100 = 40 N',17,ink);text(p.cx,565,'Tip threshold: W(b/2)/h = 60 N',17,ink);text(p.cx,600,'40 N < 60 N → sliding starts first',19,teal,'middle','bold');}\n else{text(p.cx,535,'Slide threshold: μW = 40 N',17,ink);text(p.cx,565,'Tip threshold: W(b/2)/h = 100 × 0.3/1.0 = 30 N',16,ink);text(p.cx,600,'30 N < 40 N → tipping starts first',19,red,'middle','bold');}\n}\n// Shared condition note\ntext(500,638,'Slow push, level floor; tipping threshold balances torque about the far base edge.',16,muted);"
+    }
+  ],
+  "prompt": "Why might the same box slide when pushed near its base but tip when pushed higher? Consider a level floor and a uniform upright crate weighing 100 N, base width 0.6 m, with static friction coefficient 0.4. Push horizontally, very slowly, at either 0.5 m or 1.0 m above the floor.",
+  "instructionsSha256": "dfb603e262ff1cf288777698c3ec3adffb671bd404641c51c5c668efbcf09a8a",
+  "reasoningEffort": "low",
+  "firstTextMs": 1186,
+  "firstRenderedPanelMs": 22474,
+  "panels": [
+    {
+      "id": "crate",
+      "kind": "vector",
+      "readyMs": 22474,
+      "renderMs": 119.17
+    }
+  ],
+  "usage": {
+    "input_tokens": 5863,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1182,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7045,
+    "attribution": {
+      "items": {
+        "msg_0a784a7594b28f6f016b0b3fd0fca087d29cdfc4ba69bb3836": {
+          "input_tokens": 88,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 88,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0a784a7594b28f6f016b0b3fd180c887d2a22515803078c349": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1182,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1182
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 5773,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 22475,
+  "charsPerSecond": 149,
+  "elapsedMs": 22476
+}

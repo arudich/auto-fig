@@ -1,0 +1,80 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "prompt": "How can a process have better yield on both easy and hard parts, yet worse yield overall? Easy parts: A passed 9 of 10 and B passed 80 of 100. Hard parts: A passed 30 of 100 and B passed 2 of 10.",
+  "image": "evaluation/engineering/generalization-check/pooled-yields--luna--prior.png",
+  "imageSha256": "358d948862ea95a473fde863eff330a30c0a3fdbe6c7b7ee687022dd5ee15b87",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n",
+  "status": "complete",
+  "usage": {
+    "input_tokens": 5523,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 334,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5857,
+    "attribution": {
+      "items": {
+        "msg_0ce9d8693b517b40016b0b4031d98487d2bb32ed84651dddfa": {
+          "input_tokens": 5282,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 60,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 5222,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0ce9d8693b517b40016b0b4032668487d2a518dd0261319a12": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 334,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 334
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 239,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The flow shows 220 processed parts split into 121 passed and 99 not passed, with each group broken down by easy/hard and A/B; the bottom note states the within-group rates and compares overall rates. This supports the supplied question about better yields in both groups but worse overall through the different easy/hard mix.\",\"observation\":\"The prominent headline instead says “Parts processed · Easy · A: 4.55% → 7.44%,” and the bottom labels those figures “Parts processed” and “Parts passed.” But 10/220 = 4.55% and 9/121 = 7.44% are Easy A’s share of all processed and all passed parts—not Easy A’s yield, which is 9/10 = 90%. That misleading headline can make the reader mistake changing category shares for yield.\",\"instruction\":\"Replace the headline with the actual comparison asked: “A: 35.5% overall; B: 74.5% overall, despite A’s higher yield in both groups.” Label 9/10, 80/100, 30/100, and 2/10 as within-group yields, and explicitly connect the reversal to A processing 100 hard/10 easy versus B’s 10 hard/100 easy.\",\"preserve\":\"Keep the processed/pass/fail breakdown and the stated subgroup counts and rates; they provide the evidence for the mix explanation. Verify totals in the closing note: A passed 39/110 = 35.5%, B passed 82/110 = 74.5%.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The flow shows 220 processed parts split into 121 passed and 99 not passed, with each group broken down by easy/hard and A/B; the bottom note states the within-group rates and compares overall rates. This supports the supplied question about better yields in both groups but worse overall through the different easy/hard mix.",
+    "observation": "The prominent headline instead says “Parts processed · Easy · A: 4.55% → 7.44%,” and the bottom labels those figures “Parts processed” and “Parts passed.” But 10/220 = 4.55% and 9/121 = 7.44% are Easy A’s share of all processed and all passed parts—not Easy A’s yield, which is 9/10 = 90%. That misleading headline can make the reader mistake changing category shares for yield.",
+    "instruction": "Replace the headline with the actual comparison asked: “A: 35.5% overall; B: 74.5% overall, despite A’s higher yield in both groups.” Label 9/10, 80/100, 30/100, and 2/10 as within-group yields, and explicitly connect the reversal to A processing 100 hard/10 easy versus B’s 10 hard/100 easy.",
+    "preserve": "Keep the processed/pass/fail breakdown and the stated subgroup counts and rates; they provide the evidence for the mix explanation. Verify totals in the closing note: A passed 39/110 = 35.5%, B passed 82/110 = 74.5%."
+  },
+  "elapsedMs": 7062
+}

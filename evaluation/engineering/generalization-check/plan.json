@@ -1,0 +1,36 @@
+{
+  "baseline": "f48322201394fc32847fb088318b8f2ef1049c71",
+  "design": "Two previously unused prompts, each drawn once by Luna under each editorial brief. Keep prompt, model, low effort and current renderer fixed. Alternate arm order. Four requests maximum, no retries. Score the exported pixels against all preregistered checks; preserve first-panel times, failures and missing evidence. These are engineering judgments, not human acceptance or reviewer calibration.",
+  "cases": [
+    {
+      "id": "pooled-yields",
+      "prompt": "How can a process have better yield on both easy and hard parts, yet worse yield overall? Easy parts: A passed 9 of 10 and B passed 80 of 100. Hard parts: A passed 30 of 100 and B passed 2 of 10.",
+      "checks": [
+        "The image makes both within-difficulty wins legible.",
+        "The image shows the reversal for the pooled parts with the correct totals or rates.",
+        "A reader can see the different mix of easy and hard parts that causes the reversal."
+      ],
+      "family": "Manufacturing yield"
+    },
+    {
+      "id": "sliding-or-tipping",
+      "prompt": "Why might the same box slide when pushed near its base but tip when pushed higher? Consider a level floor and a uniform upright crate weighing 100 N, base width 0.6 m, with static friction coefficient 0.4. Push horizontally, very slowly, at either 0.5 m or 1.0 m above the floor.",
+      "checks": [
+        "The physical diagram locates the push, its height and a plausible tipping edge.",
+        "The competing thresholds are correctly derived or shown (slide 40 N, tip 60 or 30 N).",
+        "The reader can tell which motion begins first at each height and why."
+      ],
+      "family": "Rigid-body mechanics"
+    }
+  ],
+  "reviewerCheck": "Separate exploratory test, specified after inspecting the drawings: apply old and revised Luna critic to identical prior-arm pixels for each prompt. Record what visible obstacle each identifies. No feedback to the drawer, no user verdicts, no calibration claim. Four reviewer calls maximum, no retries.",
+  "arms": [
+    "prior",
+    "shared"
+  ],
+  "drawer": {
+    "name": "luna",
+    "model": "gpt-6-luna"
+  },
+  "fixedImageArm": "prior"
+}

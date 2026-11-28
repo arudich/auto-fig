@@ -1,0 +1,86 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "prompt": "Why might the same box slide when pushed near its base but tip when pushed higher? Consider a level floor and a uniform upright crate weighing 100 N, base width 0.6 m, with static friction coefficient 0.4. Push horizontally, very slowly, at either 0.5 m or 1.0 m above the floor.",
+  "image": "evaluation/engineering/generalization-check/sliding-or-tipping--luna--prior.png",
+  "imageSha256": "f5d3b4bcee19a1dc05450b7ff18931678587f9973e547c7be680eaac296a4987",
+  "instructions": "You are editing a standalone scientific figure for a reader. You have its original question and its current pixels. Read the actual marks, walk a concrete example and check its mathematics. Identify one consequential obstacle a reader faces. Say exactly where it occurs, why it matters to the original question and the smallest visual change that would fix it. Preserve evidence that already works. Avoid requesting extra topics, cosmetic churn or information that is already visible. When the figure already explains the original idea clearly and correctly, finish. Return one JSON object. Use one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n",
+  "status": "complete",
+  "usage": {
+    "input_tokens": 5369,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 703,
+    "output_tokens_details": {
+      "reasoning_tokens": 488
+    },
+    "total_tokens": 6072,
+    "attribution": {
+      "items": {
+        "msg_0d3608f8a18d2b3c016b0b403f8fa887d2bbae9ae6651077d9": {
+          "input_tokens": 5206,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 74,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 5132,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0d3608f8a18d2b3c016b0b404941b487d2bda74dac81fa45ba": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 215,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 215
+            }
+          ]
+        },
+        "rs_0d3608f8a18d2b3c016b0b4049261487d2816477f3c96aa8f2": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 488
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 161,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The thresholds check out: sliding begins at μW = 0.4×100 = 40 N; tipping begins at W(0.3 m)/h, giving 60 N at 0.5 m and 30 N at 1.0 m. Thus the lower push slides first, while the higher push tips first.\",\"observation\":\"In the 0.5 m panel, the upward normal-force arrow is visibly left of the crate’s center, although a rightward push requires the floor’s resultant normal to shift right to balance its clockwise torque.\",\"instruction\":\"Move the 0.5 m panel’s normal-force arrow to the right of the crate center; at the 40 N slide threshold, its line of action is 0.2 m right of center (from 40×0.5 = 100×0.2).\",\"preserve\":\"Keep the two threshold comparisons and the stated slide-first/tip-first outcomes; their calculations correctly answer the question.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The thresholds check out: sliding begins at μW = 0.4×100 = 40 N; tipping begins at W(0.3 m)/h, giving 60 N at 0.5 m and 30 N at 1.0 m. Thus the lower push slides first, while the higher push tips first.",
+    "observation": "In the 0.5 m panel, the upward normal-force arrow is visibly left of the crate’s center, although a rightward push requires the floor’s resultant normal to shift right to balance its clockwise torque.",
+    "instruction": "Move the 0.5 m panel’s normal-force arrow to the right of the crate center; at the 40 N slide threshold, its line of action is 0.2 m right of center (from 40×0.5 = 100×0.2).",
+    "preserve": "Keep the two threshold comparisons and the stated slide-first/tip-first outcomes; their calculations correctly answer the question."
+  },
+  "elapsedMs": 14096
+}

@@ -18,6 +18,7 @@ from trial import measure
 
 MODEL='gpt-6.2-sol'
 REQUESTS={
+ 'harness-transfer': """Make a concise standalone project handoff about making improvements transfer to unfamiliar figures. Lead with the enduring product decisions: what now governs drawer behavior, reviewer behavior and machine-checkable rendering. Then show the measured baseline/candidate drawer outcomes for each named prompt, distinguishing an incomplete stream with a surviving image from no figure. Briefly use the fixed-image reviewer evidence to explain how a critique can be more accurate. Close with the rollout decision and the next independent test. The cases are evidence, not figure redesign assignments. Use large type, lean wording, an easily scanned layout and a clearly visible decision; keep the entire figure legible at laptop width. No invented quality scores and no request for a slide grade.""",
  'lbfgs-reader-review': """Create a standalone editorial figure listing five priorities from one reader's L-BFGS review and the proposed response to each. This is a readback for agreement before implementing changes. Use the information in data.items and distinguish the reader's experience from our proposed action with clear column headings. Preserve the difference between the mathematical insight (what a stored step teaches) and the visual structure (keeping the same landscape in view). Use short active phrases, warm dark ink, aligned readable type, generous margins and a single uncluttered reading order. Use a spare diagram or small marks only where they shorten the route to understanding. Make the main takeaway immediately legible: show how remembered steps change where to search next. Put the actual disagreement between reader and grader in a compact evidence line, with the same two edits unambiguously identified. End with the one proposed test. No grades to fill out, invented quotes or model rankings. Give each row enough height and wrap text explicitly into short lines. No evidence slots. No text beyond the canvas. Aim for a polished vertical page readable at normal browser width.""",
  'critic-chains': """Create a concise visual experiment report about whether a drawer can improve its own draft with an independent critic. The reader wants actual successive drawings. Show the three supplied L-BFGS images in order with three generous distinct evidenceSlots keyed Draft, Edit 1, Edit 2. Never draw substitutes for the images. Below or above them give a very compact outcome matrix for the two prompts and four drawer/critic settings. Clearly label which model draws first and which critiques. Outcomes are Sol's masked endpoint choice, unchanged pixels or missing edit. Also show the separate order-reversed Terra comparison of the two edits and the next reader decision in data.readerQuestion. If judging orders split, say so. Explain that these small paired trials do not establish a model ranking. Use short labels, a generous 1000-unit canvas and sufficient height. No prose paragraphs or invented ratings.""",
  'revision-scope': """Make a compact project handoff about the heat review. Visually distinguish the two comparisons: within-group and between-group gaps over time on one network; versus the between-group gap on one-bridge and three-bridge networks. Use a minimal schematic with matched labels so the changed question is visible. No invented curves or measurements. Show the reader's accepted slide and scope exclusion as separate text labels. Show the named audit sample counts and the next independent check. No request to grade a slide. Read numbers from data.""",
@@ -121,7 +122,10 @@ def replay_report(name,source_attempt,attempt):
         dest.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
 
 
-def data_for(name):
+def data_for(name, study=None):
+    if name=='harness-transfer':
+        from transfer import transfer_evidence
+        return transfer_evidence((ROOT / (study or 'evaluation/engineering/generalization-check')).resolve())
     if name=='lbfgs-reader-review':
         data=json.loads((ROOT/'evaluation/refinement/lbfgs-reader.json').read_text())
         room=json.loads((ROOT/'evaluation/human/reader-rooms'/(data['room']+'.json')).read_text())
@@ -523,12 +527,16 @@ if __name__=='__main__':
     parser.add_argument('--attempt',type=int,default=1)
     parser.add_argument('--feedback',default='')
     parser.add_argument('--replay-attempt',type=int,help='Render a saved report response locally.')
+    parser.add_argument('--study',help='Project-relative matched study folder for a harness-transfer report.')
     args=parser.parse_args()
     name=args.name
     if name=='handoff':
         approved=json.loads((OUT/'approved.json').read_text())
-        name=json.loads((OUT/'authors'/approved['handoff']).read_text())['purpose']
+        previous=json.loads((OUT/'authors'/approved['handoff']).read_text())
+        name=previous['purpose']
+        if name=='harness-transfer' and not args.study:
+            args.study=previous['prompt']['data']['study']
     if args.replay_attempt is not None:
         replay_report(name,args.replay_attempt,args.attempt)
     else:
-        draw(name,data_for(name),args.attempt,args.feedback)
+        draw(name,data_for(name,args.study),args.attempt,args.feedback)

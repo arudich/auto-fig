@@ -1,0 +1,80 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "prompt": "How can a process have better yield on both easy and hard parts, yet worse yield overall? Easy parts: A passed 9 of 10 and B passed 80 of 100. Hard parts: A passed 30 of 100 and B passed 2 of 10.",
+  "image": "evaluation/engineering/generalization-check/pooled-yields--luna--prior.png",
+  "imageSha256": "358d948862ea95a473fde863eff330a30c0a3fdbe6c7b7ee687022dd5ee15b87",
+  "instructions": "You are editing a standalone scientific figure for a reader. You have its original question and its current pixels. Read the actual marks, walk a concrete example and check its mathematics. Identify one consequential obstacle a reader faces. Say exactly where it occurs, why it matters to the original question and the smallest visual change that would fix it. Preserve evidence that already works. Avoid requesting extra topics, cosmetic churn or information that is already visible. When the figure already explains the original idea clearly and correctly, finish. Return one JSON object. Use one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n",
+  "status": "complete",
+  "usage": {
+    "input_tokens": 5445,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 188,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5633,
+    "attribution": {
+      "items": {
+        "msg_0785f2ee5eca920c016b0b402bbffc87d2a69372c0b3fd1ef7": {
+          "input_tokens": 5282,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 60,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 5222,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0785f2ee5eca920c016b0b402df59c87d29042b0a52f70d7b4": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 188,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 188
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 161,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The counts show A passing 9/10 easy and 30/100 hard, versus B passing 80/100 easy and 2/10 hard; the mix can therefore reverse the within-group advantage.\",\"observation\":\"The bottom comparison is mathematically wrong and appears to use a different dataset: it labels Easy · A as 10/220 → 9/121, while the counts shown imply A 39/110 = 35.5% and B 82/110 = 74.5%.\",\"instruction\":\"Replace that bottom comparison with “Overall yield: A 39/110 = 35.5%; B 82/110 = 74.5%,” and retain the explanation that B processes many more easy parts.\",\"preserve\":\"Keep the easy/hard pass counts and rates, which correctly demonstrate A’s higher yield within both groups.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The counts show A passing 9/10 easy and 30/100 hard, versus B passing 80/100 easy and 2/10 hard; the mix can therefore reverse the within-group advantage.",
+    "observation": "The bottom comparison is mathematically wrong and appears to use a different dataset: it labels Easy · A as 10/220 → 9/121, while the counts shown imply A 39/110 = 35.5% and B 82/110 = 74.5%.",
+    "instruction": "Replace that bottom comparison with “Overall yield: A 39/110 = 35.5%; B 82/110 = 74.5%,” and retain the explanation that B processes many more easy parts.",
+    "preserve": "Keep the easy/hard pass counts and rates, which correctly demonstrate A’s higher yield within both groups."
+  },
+  "elapsedMs": 6253
+}

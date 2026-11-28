@@ -1,0 +1,89 @@
+{
+  "id": "sliding-or-tipping",
+  "model": "gpt-6-luna",
+  "condition": "shared",
+  "commands": [],
+  "prompt": "Why might the same box slide when pushed near its base but tip when pushed higher? Consider a level floor and a uniform upright crate weighing 100 N, base width 0.6 m, with static friction coefficient 0.4. Push horizontally, very slowly, at either 0.5 m or 1.0 m above the floor.",
+  "instructionsSha256": "f17aaf5677db46fe0ff852ad77dce4379af4329dba30cbfe4c44f8a3fdbfa0a2",
+  "reasoningEffort": "low",
+  "firstTextMs": 1458,
+  "usage": {
+    "input_tokens": 5132,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1309,
+    "output_tokens_details": {
+      "reasoning_tokens": 130
+    },
+    "total_tokens": 6441,
+    "attribution": {
+      "items": {
+        "msg_04a9c2cbe6f4d30e016b0b3fb7fcd087d29a1b9c15c544901e": {
+          "input_tokens": 88,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 88,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_04a9c2cbe6f4d30e016b0b3fb8b1b887d2a03776aea618f1a6": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 30,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 30
+            }
+          ]
+        },
+        "msg_04a9c2cbe6f4d30e016b0b3fbb92f487d2a445a665ca7f86fc": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1149,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1149
+            }
+          ]
+        },
+        "rs_04a9c2cbe6f4d30e016b0b3fbb7bf087d2b18c436f4d98542c": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 130
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 5042,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "I’ll make the tipping-versus-sliding thresholds visible on the same force scale, using the stated crate dimensions and friction.{\"op\":\"panel\",\"id\":\"crate\",\"kind\":\"vector\",\"headline\":\"Push Low: It Slides; Push High: It Tips\",\"title\":\"Compare the first-motion thresholds for the same crate\",\"height\":760,\"program\":\"const ink='#263746', muted='#607080', teal='#146c5a', red='#a12e36', blue='#355f97', pale='#eef3f6';\\ndraw('text',{x:500,y:34,'text-anchor':'middle','font-size':19,'font-weight':'600',fill:ink},'Uniform crate · weight 100 N · base 0.6 m · μₛ = 0.4');\\n// Two matched scenes\\nconst scenes=[{x:255,h:0.5,slide:40,tip:60,first:'SLIDES FIRST',color:blue},{x:745,h:1.0,slide:40,tip:30,first:'TIPS FIRST',color:red}];\\nfor(const s of scenes){\\n draw('text',{x:s.x,y:82,'text-anchor':'middle','font-size':21,'font-weight':'700',fill:s.color},'Push at '+s.h.toFixed(1)+' m');\\n const floor=490, left=s.x-72, right=s.x+72, top=floor-250;\\n draw('line',{x1:s.x-150,y1:floor,x2:s.x+150,y2:floor,stroke:ink,'stroke-width':3});\\n draw('rect',{x:left,y:top,width:144,height:250,fill:'#e7edf2',stroke:ink,'stroke-width':2});\\n // center of mass and weight\\n draw('circle',{cx:s.x,cy:top+125,r:5,fill:ink});\\n draw('line',{x1:s.x,y1:top+125,x2:s.x,y2:top+190,stroke:ink,'stroke-width':2});\\n draw('polygon',{points:`${s.x-6},${top+182} ${s.x+6},${top+182} ${s.x},${top+194}`,fill:ink});\\n draw('text',{x:s.x+12,y:top+165,'font-size':15,fill:ink},'W = 100 N');\\n // push arrow at stated height\\n const py=floor-s.h*250;\\n draw('line',{x1:left-85,y1:py,x2:left-8,y2:py,stroke:teal,'stroke-width':4});\\n draw('polygon',{points:`${left-8},${py} ${left-20},${py-7} ${left-20},${py+7}`,fill:teal});\\n draw('text',{x:left-88,y:py-12,'font-size':15,fill:teal},'horizontal push');\\n draw('text',{x:right+10,y:floor-8,'font-size':14,fill:muted},'floor');\\n draw('text',{x:s.x,y:520,'text-anchor':'middle','font-size':18,'font-weight':'700',fill:s.color},s.first);\\n}\\n// shared threshold scale\\nconst x0=130,x1=870,y=600,scale=(x1-x0)/70;\\ndraw('text',{x:500,y:557,'text-anchor':'middle','font-size':18,'font-weight':'600',fill:ink},'First motion occurs at the lower threshold');\\ndraw('line',{x1:x0,y1:y,x2:x1,y2:y,stroke:ink,'stroke-width':2});\\nfor(let v=0;v<=70;v+=10){const x=x0+v*scale;draw('line',{x1:x,y1:y-5,x2:x,y2:y+5,stroke:ink,'stroke-width':1});draw('text',{x,y:y+24,'text-anchor':'middle','font-size':14,fill:muted},String(v));}\\ndraw('text',{x:500,y:656,'text-anchor':'middle','font-size':16,fill:ink},'Applied force (N)');\\n// thresholds: sliding at 40, tipping low push at 60; high push tipping at 30\\nconst marks=[{v:30,label:'1.0 m: tip 30 N',c:red,yy:578},{v:40,label:'slide 40 N',c:blue,yy:700},{v:60,label:'0.5 m: tip 60 N',c:muted,yy:578}];\\nfor(const m of marks){const x=x0+m.v*scale;draw('line',{x1:x,y1:585,x2:x,y2:615,stroke:m.c,'stroke-width':4});draw('circle',{cx:x,cy:y,r:7,fill:m.c});draw('text',{x,y:m.yy,'text-anchor':'middle','font-size':15,'font-weight':'600',fill:m.c},m.label);}\\ndraw('text',{x:500,y:742,'text-anchor':'middle','font-size':16,fill:ink},'$F_{slide}=μₛW=40\\\\,N$   ·   $F_{tip}=W(b/2)/h$');\"}",
+  "elapsedMs": 25051
+}
