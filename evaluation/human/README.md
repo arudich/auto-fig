@@ -1,6 +1,6 @@
 # Human Figure Reviews
 
-62 annotated conversation turns, 13 additional Studio follow-ups and 3 marked branch preferences. Each observation links an editorial interpretation to the original words or selection event. An approval applies to the version and scope the reader actually judged.
+63 annotated conversation turns, 13 additional Studio follow-ups and 3 marked branch preferences. Each observation links an editorial interpretation to the original words or selection event. An approval applies to the version and scope the reader actually judged.
 
 [Historical comparisons](comparisons.json) · [Human observations](observations.jsonl) · [Image provenance](evidence.json) · [Blind-review results](summary.json) · [Original conversation](transcripts/) · [Studio histories](studio/) · [Recording the next review](MAINTENANCE.md)
 
@@ -58,6 +58,17 @@ Sealed grader prediction versus the latest explicit choice on the original pair:
 | [Revision 4](reader-rooms/images/2fba9d38eb4c6f8aeb80c7422885feff40a6ce17a83b493c242bc6270d8a2650.png) | — | Excluded · different question |
 
 Sealed grader prediction versus the latest explicit choice on the original pair: **match**.
+
+### How Do Stored Curvature Pairs Turn a Search Step?
+
+[Original transcript and every selection](reader-rooms/lbfgs-direction-detail.json)
+
+| Reviewed figure | Latest slide decision | Latest preference vs. parent |
+|---|---|---|
+| [Revision 1](reader-rooms/images/91b4ad5b0ba1c05a90a23c98d1803e163bcdfe90d39fe223ad80fe84adaec88e.png) | revise | — |
+| [Revision 2](reader-rooms/images/a153541e91ceff9a20a7c9006b2186d2b5388a7e7d85e17c6a3ca3210011c20c.png) | revise | current |
+
+Sealed grader prediction versus the latest explicit choice on the original pair: **abstain**.
 
 ### How Does a Matched Filter Find a Pulse in Noise?
 
@@ -1025,5 +1036,18 @@ Exported.  I've noticed a sort of trend where Luna doesn't seem capable of any m
 <details><summary>Original words</summary>
 
 Once again, you have returned control to me without giving me any action items or context even for offering you guidance. I'm happy to offer guidance if you need it, but you are supposed to be in charge of this project. Please update the project guidelines so that we don't have this misunderstanding again.
+
+</details>
+
+### L-BFGS reference
+
+**T120**
+
+- Change · visual evidence — Acceptance requires seeing the geometric meaning of the matrix operations.
+- Change · experiment design — Use this unusually difficult example as a stretch family. A personally drawn candidate may be promoted after reader review.
+
+<details><summary>Original words</summary>
+
+Okay, I've exported the review. I think of this LBFGS one as an extremely hard prompt. It seems almost unfair, because I'm only going to be satisfied when these multiple, complicated, multi-dimensional matrix equations actually have their meaning illustrated through the figure, and I don't know that that is even tractable unless tasked to an agent who is highly capable and spends a long time on it. I don't really know. So let's treat this problem accordingly and not make it too central to our training data, unless you think you personally could make that extremely clear figure that illuminates all of the matrix math in a visual manner. If you can make that, then you should, and we will use it as a golden example.
 
 </details>

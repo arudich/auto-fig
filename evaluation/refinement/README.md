@@ -12,7 +12,7 @@ Sol saw each changed draft/endpoint pair once, with the original prompt, anonymo
 
 ## Reproduce or extend
 
-Run from the repository root with the project Python. For example:
+The default chain now runs the red-black-tree task. Reproduce the original two-family study by naming the L-BFGS challenge explicitly:
 
 ```sh
 .venv/bin/python evaluation/refinement/chains.py luna terra --topics lbfgs red-black-tree

@@ -44,7 +44,8 @@ def metadata(path, mtime, size):
 def coverage():
     bank = read(BANK)
     prompts = {row['prompt']: row['id'] for row in bank}
-    assignments = manifest()['assignments']
+    split = manifest()
+    assignments = split['assignments']
     exact, related, complete = defaultdict(list), defaultdict(list), defaultdict(list)
     unreadable = []
     for base in (ROOT / 'evaluation', ROOT / 'examples'):
@@ -67,7 +68,7 @@ def coverage():
             elif recorded_id in assignments:
                 related[recorded_id].append(ref)
     rows = [dict(id=k, domain=row['domain'], style=row['style'], split=assignments[k],
-                 exact=sorted(exact[k]), completed=sorted(complete[k]), related=sorted(related[k]))
+                 challengeOnly=k in split['challengeOnly'], exact=sorted(exact[k]), completed=sorted(complete[k]), related=sorted(related[k]))
             for row in bank for k in [row['id']]]
     counts = {stage: sum(row['split'] == stage for row in rows) for stage in STAGES}
     return dict(total=len(rows), counts=counts, unreadable=unreadable, rows=rows,

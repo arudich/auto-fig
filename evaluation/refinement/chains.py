@@ -11,7 +11,7 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 ENG=ROOT/'evaluation/engineering'
 sys.path[:0]=[str(ROOT),str(ENG),str(ROOT/'evaluation/blind')]
-from evaluation.learning.coverage import assigned_stage
+from evaluation.learning.coverage import assigned_stage, manifest
 from pilot import MODELS, deadline, run as draw_seed
 from pairs import run as paired_review
 from review import pixels_only
@@ -22,7 +22,8 @@ from trial import measure
 
 BANK={row['id']:row for row in json.loads((ENG/'prompts.json').read_text())}
 ARMS=(('luna','luna'),('luna','terra'),('terra','luna'))
-TOPICS=('lbfgs','red-black-tree')
+ORIGINAL_STUDY_TOPICS=('lbfgs','red-black-tree')
+DEFAULT_TOPICS=tuple(topic for topic in ORIGINAL_STUDY_TOPICS if topic not in manifest()['challengeOnly'])
 ROUNDS=2
 
 def read(path):
@@ -139,7 +140,7 @@ def chain(topic,drawer,critic,retry=False,protocol='baseline'):
     save(folder/'chain.json',result)
     if len(stages)>1 and stages[0]['sha']!=stages[-1]['sha']:
         cases=[dict(id=role,path=s['image'],sha256=s['sha']) for role,s in zip(('draft','last'),(stages[0],stages[-1]))]
-        if ((TOPICS.index(topic) if topic in TOPICS else list(BANK).index(topic))+ARMS.index((drawer,critic)))%2:cases.reverse()
+        if ((ORIGINAL_STUDY_TOPICS.index(topic) if topic in ORIGINAL_STUDY_TOPICS else list(BANK).index(topic))+ARMS.index((drawer,critic)))%2:cases.reverse()
         # One masked comparison per branch, counterbalanced across the six cells.
         path=folder/'comparison.json'
         rubric=(ROOT/'evaluation/grader/standalone.txt').read_text()+'\nAssess both against this original reader question: '+objective
@@ -162,7 +163,7 @@ if __name__=='__main__':
     parser.add_argument('critic',choices=MODELS)
     parser.add_argument('--retry',action='store_true',help='Allow one new attempt for a failed or interrupted stage')
     parser.add_argument('--protocol',choices=['baseline','verified','design'],default='baseline')
-    parser.add_argument('--topics',nargs='+',choices=[k for k,r in BANK.items() if assigned_stage(r)=='development'],default=TOPICS)
+    parser.add_argument('--topics',nargs='+',choices=[k for k,r in BANK.items() if assigned_stage(r)=='development'],default=DEFAULT_TOPICS)
     args=parser.parse_args()
     if (args.drawer,args.critic) not in ARMS:parser.error('Choose a declared study arm.')
     for topic in dict.fromkeys(args.topics):chain(topic,args.drawer,args.critic,args.retry,args.protocol)
