@@ -1,6 +1,6 @@
 # Human Figure Reviews
 
-63 annotated conversation turns, 13 additional Studio follow-ups and 3 marked branch preferences. Each observation links an editorial interpretation to the original words or selection event. An approval applies to the version and scope the reader actually judged.
+64 annotated conversation turns, 13 additional Studio follow-ups and 3 marked branch preferences. Each observation links an editorial interpretation to the original words or selection event. An approval applies to the version and scope the reader actually judged.
 
 [Historical comparisons](comparisons.json) · [Human observations](observations.jsonl) · [Image provenance](evidence.json) · [Blind-review results](summary.json) · [Original conversation](transcripts/) · [Studio histories](studio/) · [Recording the next review](MAINTENANCE.md)
 
@@ -1049,5 +1049,22 @@ Once again, you have returned control to me without giving me any action items o
 <details><summary>Original words</summary>
 
 Okay, I've exported the review. I think of this LBFGS one as an extremely hard prompt. It seems almost unfair, because I'm only going to be satisfied when these multiple, complicated, multi-dimensional matrix equations actually have their meaning illustrated through the figure, and I don't know that that is even tractable unless tasked to an agent who is highly capable and spends a long time on it. I don't really know. So let's treat this problem accordingly and not make it too central to our training data, unless you think you personally could make that extremely clear figure that illuminates all of the matrix math in a visual manner. If you can make that, then you should, and we will use it as a golden example.
+
+</details>
+
+**T121** [lbfgs-inverse-map-first reviewed PNG snapshot](images/ba3736352a10dfcaac52d57b8c2895000d1ed35573cabe83a568e479fd619865.png)
+
+- Change · orientation — The two measured differences were misread as the function value and the parameter itself.
+- Change · orientation — Identify H explicitly as an inverse-Hessian estimate at its introduction.
+- Change · mechanism — The residual has a formula but its role in the inference was unclear.
+- Change · mechanism — The graphic did not connect removing measured gradient changes to adding the matching steps.
+- Change · mechanism — The reason for correcting the old response was unclear.
+- Change · reading order — The older estimate appeared before the reader could identify where it came from.
+- Change · sequence — The path through the two loops failed to explain what each pass accomplishes.
+- Keep · geometry — The endpoint picture communicated a benefit. The reader did not indicate acceptance of the full figure.
+
+<details><summary>Original words</summary>
+
+Okay, I'm reading it. One, measure how a move changes the gradient. The Hessian maps a small move to a change in gradient. LBFGS learns the reverse map from past moves. Okay, move in parameter space. A rightward move changes both slopes. Okay, right away I'm missing what y1 and y2 are and what s and— oh, so y is the function value and s is the parameter of the function. I didn't get that. Okay, then learn the inverse map. H new y equals s. Map the newest observed slope change back to its measured move. So wait, it says learn the inverse map and then is showing a normal matrix multiplication. So we are learning the Hessian inverse then? And, or H new is the Hessian inverse. Okay, that could be more clear. Use the newest pair on an unfamiliar gradient. Apply the learned map to the current downhill gradient, b is negative gradient of f, to get a trial step, p. Okay? Split the gradient. Peel off enough y to leave q perpendicular to the measured step. S. All right, this is a first mention of Q. I don't know what it means to peel off Y from Q. So just drawing a vector subtraction barely helps. Correct the old estimate, map Q with the old H, trim the result along S to make the green arrow perpendicular to Y. Map Q with the old H. Yeah, I'm missing what Q is, except for where there's an equation that Q equals B minus alpha Y. So I'm confused for correct the old estimate. Yeah, I think it would help overall to, like, make the roles of our main variables more clear up front. Like, there's clearly some important intermediate terms that have an understandable meaning. It's just not written out clearly here, and that would help a lot. Okay, return the learned move. Add the same number of copies of S that you took out in copies of Y. I don't know what that means, or when we took out copies. The inverse Hessian update. Maybe this would make sense if you include prior instructions. I'm not really sure. Okay, why trim the old step? The inverse Hessian is symmetric. If it sends Y to S, then any input perpendicular to S Must land perpendicular to y. Then any... The green arrow is the old estimate, corrected to meet that condition. Okay, so this sounds important, the trimming, the old step thing. I just don't know why it's important. I'm only, like, 80% familiar with what LBFGS is supposed to do. Okay, nest the same operation to get two loops. The old map may contain another pair. I don't know what the old map is. Strip each pair in turn, scale what remains, then rebuild in reverse? I don't know what that means either. Okay, downhill gradient. We have a B, we have a P. Yeah, I'm not following. I don't know what the loops are. See the step change as each pair is added. Okay. Yeah, and then the final figure shows BFGS is good at stuff. That's fine.
 
 </details>
