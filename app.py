@@ -18,6 +18,7 @@ import auth
 import figures
 from cohort_view import share_headline
 from partition_view import sampling_headline
+from threshold_view import threshold_headline
 from presentation import edited_panels, quick_recolor
 from providers import Codex, MODEL, ROOT, stream_http
 
@@ -88,7 +89,9 @@ def events(chunks, report_progress=False, scene=(), *, vector_data=None, payload
                         event['command']=resolved
                     builder=None
                     if command['op']=='panel':
-                        if resolved.get('kind')=='partition':
+                        if resolved.get('kind')=='threshold':
+                            builder,inputs=threshold_headline,('classes','cutoffs')
+                        elif resolved.get('kind')=='partition':
                             builder,inputs=sampling_headline,('bins','draw')
                         elif (resolved.get('kind')=='cohort' and resolved.get('destinations')
                               and resolved.get('focus')):

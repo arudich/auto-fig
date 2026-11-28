@@ -417,13 +417,14 @@ from elimination import elimination
 
 from vector_panel import vector
 from linear_map import linear_map
+from threshold_view import threshold
 from partition_view import partition
 from cohort_view import cohort
 from linearization_view import linearization
 from sampled_views import accumulation, sampled
 from relationship_views import links
 
-DRAW={'partition':partition,'linearization':linearization,'cohort':cohort,'links':links,'sampled':sampled,'accumulation':accumulation,'schedule':schedule,'linear-map':linear_map,'vector':vector,'elimination':elimination,'codebook':codebook,'cycle':cycle,'strips':strips,'spatial':spatial_views,'pointmap':pointmap,'trace':trace,'layers3d':layers3d,'geometry':geometry,'matrix':matrix,'array':array,'plot':plot,'tree':tree}
+DRAW={'threshold':threshold,'partition':partition,'linearization':linearization,'cohort':cohort,'links':links,'sampled':sampled,'accumulation':accumulation,'schedule':schedule,'linear-map':linear_map,'vector':vector,'elimination':elimination,'codebook':codebook,'cycle':cycle,'strips':strips,'spatial':spatial_views,'pointmap':pointmap,'trace':trace,'layers3d':layers3d,'geometry':geometry,'matrix':matrix,'array':array,'plot':plot,'tree':tree}
 
 
 @lru_cache(maxsize=96)
@@ -450,6 +451,8 @@ def _render(encoded):
             width,height=10,3.5
         if kind=='cohort':
             width,height=10,3.4+1.15*((len(items(p['groups'],4,2))+1)//2)
+        if kind=='threshold':
+            width,height=9,4.2
         if kind=='partition':
             width,height=9,1.6+.55*len(items(p['bins'],8,2))
         if kind=='links':

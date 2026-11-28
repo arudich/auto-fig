@@ -218,3 +218,14 @@ class EngineeringFigures(unittest.TestCase):
             self.assertIn(result,labels)
             self.assertIn('0.49',labels)
             self.assertIn('0.46' if draw==.48 else '0.51',labels)
+
+    def test_computed_thresholds_require_a_crossed_observation_for_a_changed_prediction(self):
+        from threshold_view import threshold_data,threshold_headline
+        panel=dict(classes=[dict(label='Low',values=[1,2,3,4]),dict(label='High',values=[9,10])])
+        labels,samples,cuts,errors=threshold_data(dict(panel,cutoffs=[6.5,5]))
+        self.assertEqual(errors,[[],[]])
+        self.assertIn('Same Predictions',threshold_headline(dict(panel,cutoffs=[6.5,5])))
+        _,_,_,errors=threshold_data(panel)
+        self.assertEqual([len(e) for e in errors],[0,1])
+        _,_,_,errors=threshold_data(dict(panel,cutoffs=[4,9]))
+        self.assertEqual(errors,[[(4,0)],[]])

@@ -1,0 +1,119 @@
+{
+  "id": "decision-stump",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "threshold",
+      "kind": "vector",
+      "height": 600,
+      "headline": "A Threshold Splits Six Sensor Readings Into Two Groups",
+      "title": "Compare the chosen cutoff with a nearby one",
+      "key": "The gap between 4 and 9 cleanly separates the low and high readings; moving the cutoff to 5 misclassifies 9.",
+      "program": "const x0=110, x1=880; const lo=0, hi=12; const X=v=>x0+(v-lo)/(hi-lo)*(x1-x0); const readings=[{v:1,n:'S1'},{v:2,n:'S2'},{v:3,n:'S3'},{v:4,n:'S4'},{v:9,n:'S5'},{v:10,n:'S6'}]; draw('text',{x:120,y:70,'font-size':23,'font-weight':'bold',fill:'#146c5a'},'Useful threshold: 6.5 — a clean gap separates the readings'); draw('line',{x1:x0,y1:180,x2:x1,y2:180,stroke:'#555','stroke-width':3}); for(let v=0;v<=12;v+=2){draw('line',{x1:X(v),y1:174,x2:X(v),y2:187,stroke:'#555','stroke-width':2});draw('text',{x:X(v),y:211,'font-size':17,'text-anchor':'middle',fill:'#333'},String(v));} for(const r of readings){let y=r.v<=4?145:215; draw('circle',{cx:X(r.v),cy:180,r:13,fill:r.v<=4?'#c4e8dd':'#d9e8fa',stroke:r.v<=4?'#146c5a':'#355f97','stroke-width':2});draw('text',{x:X(r.v),y:y,'font-size':16,'font-weight':'bold','text-anchor':'middle',fill:'#222'},r.n+'='+r.v);} draw('line',{x1:X(6.5),y1:105,x2:X(6.5),y2:247,stroke:'#146c5a','stroke-width':3});draw('text',{x:X(6.5),y:95,'font-size':17,'text-anchor':'middle',fill:'#146c5a'},'6.5');draw('text',{x:300,y:276,'font-size':16,'text-anchor':'middle',fill:'#146c5a'},'LOW: S1–S4');draw('text',{x:690,y:276,'font-size':16,'text-anchor':'middle',fill:'#355f97'},'HIGH: S5–S6'); draw('line',{x1:80,y1:330,x2:920,y2:330,stroke:'#bbb','stroke-width':1});draw('text',{x:120,y:374,'font-size':21,'font-weight':'bold',fill:'#a12e36'},'Nearby cutoff: 5'); draw('line',{x1:x0,y1:469,x2:x1,y2:469,stroke:'#555','stroke-width':3});for(let v=0;v<=12;v+=2){draw('line',{x1:X(v),y1:463,x2:X(v),y2:476,stroke:'#555','stroke-width':2});draw('text',{x:X(v),y:502,'font-size':17,'text-anchor':'middle',fill:'#333'},String(v));}for(const r of readings){let wrong=r.v===9;draw('circle',{cx:X(r.v),cy:469,r:13,fill:wrong?'#f9d9d8':r.v<=4?'#c4e8dd':'#d9e8fa',stroke:wrong?'#a12e36':r.v<=4?'#146c5a':'#355f97','stroke-width':wrong?4:2});draw('text',{x:X(r.v),y:wrong?424:wrong?424:(r.v<=4?434:535),'font-size':16,'font-weight':'bold','text-anchor':'middle',fill:wrong?'#a12e36':'#222'},r.n+'='+r.v);}draw('line',{x1:X(5),y1:394,x2:X(5),y2:536,stroke:'#a12e36','stroke-width':3});draw('text',{x:X(5),y:384,'font-size':17,'text-anchor':'middle',fill:'#a12e36'},'5');draw('text',{x:300,y:570,'font-size':16,'text-anchor':'middle',fill:'#146c5a'},'LOW: S1–S4');draw('text',{x:690,y:570,'font-size':16,'text-anchor':'middle',fill:'#a12e36'},'HIGH includes S5=9 — error');"
+    },
+    {
+      "op": "panel",
+      "id": "threshold",
+      "kind": "vector",
+      "height": 600,
+      "headline": "A Threshold Splits Six Sensor Readings Into Two Groups",
+      "title": "Compare the clean gap with a nearby cutoff",
+      "key": "Illustrative readings. At 6.5, the cutoff falls in the gap between 4 and 9; at 5, reading S5=9 is incorrectly grouped as high.",
+      "program": "const x0=110,x1=890; const X=v=>x0+v/12*(x1-x0); const readings=[{v:1,n:'S1'},{v:2,n:'S2'},{v:3,n:'S3'},{v:4,n:'S4'},{v:9,n:'S5'},{v:10,n:'S6'}];\nfunction axis(y){draw('line',{x1:x0,y1:y,x2:x1,y2:y,stroke:'#555','stroke-width':3});for(let v=0;v<=12;v+=2){draw('line',{x1:X(v),y1:y-6,x2:X(v),y2:y+7,stroke:'#555','stroke-width':2});draw('text',{x:X(v),y:y+29,'font-size':16,'text-anchor':'middle',fill:'#333'},String(v));}}\ndraw('text',{x:110,y:56,'font-size':21,'font-weight':'bold',fill:'#146c5a'},'Chosen cutoff: 6.5 — it falls in the empty gap');axis(155);for(const r of readings){draw('circle',{cx:X(r.v),cy:155,r:12,fill:r.v<=4?'#c4e8dd':'#d9e8fa',stroke:r.v<=4?'#146c5a':'#355f97','stroke-width':2});draw('text',{x:X(r.v),y:r.v<=4?126:193,'font-size':15,'font-weight':'bold','text-anchor':'middle',fill:'#222'},r.n+'='+r.v);}draw('line',{x1:X(6.5),y1:86,x2:X(6.5),y2:222,stroke:'#146c5a','stroke-width':3});draw('text',{x:X(6.5),y:78,'font-size':16,'font-weight':'bold','text-anchor':'middle',fill:'#146c5a'},'6.5');draw('text',{x:295,y:250,'font-size':16,'text-anchor':'middle',fill:'#146c5a'},'LOW · S1–S4');draw('text',{x:690,y:250,'font-size':16,'text-anchor':'middle',fill:'#355f97'},'HIGH · S5–S6');\ndraw('line',{x1:80,y1:290,x2:920,y2:290,stroke:'#bbb','stroke-width':1});draw('text',{x:110,y:333,'font-size':21,'font-weight':'bold',fill:'#a12e36'},'Nearby cutoff: 5 — S5=9 switches to the wrong side');axis(427);for(const r of readings){const err=r.v===9;draw('circle',{cx:X(r.v),cy:427,r:12,fill:err?'#f9d9d8':r.v<=4?'#c4e8dd':'#d9e8fa',stroke:err?'#a12e36':r.v<=4?'#146c5a':'#355f97','stroke-width':err?4:2});draw('text',{x:X(r.v),y:err?393:(r.v<=4?398:462),'font-size':15,'font-weight':'bold','text-anchor':'middle',fill:err?'#a12e36':'#222'},r.n+'='+r.v);}draw('line',{x1:X(5),y1:357,x2:X(5),y2:493,stroke:'#a12e36','stroke-width':3});draw('text',{x:X(5),y:350,'font-size':16,'font-weight':'bold','text-anchor':'middle',fill:'#a12e36'},'5');draw('text',{x:295,y:530,'font-size':16,'text-anchor':'middle',fill:'#146c5a'},'LOW · S1–S4');draw('text',{x:690,y:530,'font-size':16,'text-anchor':'middle',fill:'#a12e36'},'HIGH · S5 wrongly included');"
+    }
+  ],
+  "prompt": "Take six labeled sensor readings on a number line. Find a useful threshold and let me see why a nearby threshold is worse.",
+  "instructionsSha256": "8fe5ebc93afa9a191ea319352959354327f344dab583361eb987640b91f99076",
+  "reasoningEffort": "low",
+  "firstTextMs": 975,
+  "firstRenderedPanelMs": 20199,
+  "panels": [
+    {
+      "id": "threshold",
+      "kind": "vector",
+      "readyMs": 20199,
+      "renderMs": 135.58
+    },
+    {
+      "id": "threshold",
+      "kind": "vector",
+      "readyMs": 37920,
+      "renderMs": 136.32
+    }
+  ],
+  "usage": {
+    "input_tokens": 4438,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 2051,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6489,
+    "attribution": {
+      "items": {
+        "msg_08d4df3f13909ccb016b0af736d3b487d28a0e07be6b01bae0": {
+          "input_tokens": 42,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 42,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_08d4df3f13909ccb016b0af737516887d2ac8cd4c30fced097": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1066,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1066
+            }
+          ]
+        },
+        "msg_08d4df3f13909ccb016b0af74a860087d28f73eef74238ff95": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 985,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 985
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 4394,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 37921,
+  "charsPerSecond": 141,
+  "elapsedMs": 37921
+}
