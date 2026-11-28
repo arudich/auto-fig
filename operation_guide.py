@@ -8,6 +8,8 @@ ROOT=Path(__file__).resolve().parent
 def shortlist(text):
     def has(pattern):
         return re.search(pattern,text,re.I) is not None
+    if has(r'\bl[ -]?bfgs\b|limited.memory bfgs') and has(r'gradient|secant|curvature|inverse.hessian'):
+        return ('curvature','vector')
     if has(r'sampl|timing error|jitter|observations?') and has(r'signal|sine|sinusoid|wave|amplitude|ramp|periodic'):
         return ('sampled','plot','vector')
     if has(r'pointer|parent|refere?nce|physical frame|shared object|memory page') and has(r'chang|writ|before|after|chain|replac|privat|compress|rewir|redirect'):

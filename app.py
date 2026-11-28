@@ -81,6 +81,8 @@ def events(chunks, report_progress=False, scene=(), *, vector_data=None, payload
             for resolved in commands:
                 if resolved['op']!='noop' and not re.fullmatch(r'[A-Za-z0-9_-]{1,80}',str(resolved.get('id',''))):
                     raise ValueError('The model returned an invalid object ID.')
+                if resolved['op']=='panel':
+                    resolved=figures.unpack_computed_data(resolved)
                 event={'type':'command','command':resolved}
                 if resolved['op']=='panel':
                     prior=displayed.get(resolved['id'],{})

@@ -1,0 +1,46 @@
+import json
+import unittest
+
+import numpy as np
+
+from app import events
+from butterfly import fft_pair
+from curvature_view import curvature_trace
+
+
+class AdvancedMechanisms(unittest.TestCase):
+    def test_two_frequency_bins_match_full_dft(self):
+        rng = np.random.default_rng(19)
+        for n in (4, 8, 16):
+            samples = rng.normal(size=n).tolist()
+            spectrum = np.fft.fft(samples)
+            for k in range(n//2):
+                np.testing.assert_allclose(fft_pair(samples, k)[-2:], spectrum[[k, k+n//2]])
+        self.assertEqual(fft_pair([1, 0, 0, 0], 0)[-2:], (1, 1))
+
+    def test_two_passes_match_dense_inverse_bfgs_updates(self):
+        spec = dict(matrix=[[5,1],[1,1]], path=[[2,1],[1.2,.8],[.7,.5]])
+        _, _, steps, changes, gradient, _, gamma, forward = curvature_trace(spec)
+        inverse = gamma*np.eye(2)
+        for s, y in zip(steps, changes):
+            rho = 1/(s@y)
+            factor = np.eye(2) - rho*np.outer(s,y)
+            inverse = factor@inverse@factor.T + rho*np.outer(s,s)
+        np.testing.assert_allclose(forward[-1], inverse@gradient)
+        self.assertLess(gradient @ -forward[-1], 0)
+
+    def test_wrapped_values_reach_both_scene_and_drawing(self):
+        from figures import render
+        data = dict(matrix=[[1,0],[0,16]], path=[[-2,1],[-1,1.5],[0,1.2]])
+        panel = dict(op='panel', id='m', kind='curvature', title='Compare directions', data=data)
+        first = next(events([json.dumps(panel)]))
+        self.assertEqual(first['command']['path'], data['path'])
+        self.assertIn('(0, 19.2)', render(panel))
+        with self.assertRaisesRegex(ValueError, 'Conflicting'):
+            render(dict(panel, matrix=[[1,0],[0,9]]))
+
+    def test_invalid_examples_are_rejected(self):
+        with self.assertRaises(ValueError):
+            fft_pair([1,2,3,4], 2)
+        with self.assertRaises(ValueError):
+            curvature_trace(dict(matrix=[[1,2],[2,1]],path=[[1,1],[0,1],[2,2]]))

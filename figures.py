@@ -416,6 +416,8 @@ from messages import codebook, cycle
 from elimination import elimination
 
 from vector_panel import vector
+from curvature_view import curvature
+from butterfly import butterfly
 from linear_map import linear_map
 from threshold_view import threshold
 from partition_view import partition
@@ -424,7 +426,7 @@ from linearization_view import linearization
 from sampled_views import accumulation, sampled
 from relationship_views import links
 
-DRAW={'threshold':threshold,'partition':partition,'linearization':linearization,'cohort':cohort,'links':links,'sampled':sampled,'accumulation':accumulation,'schedule':schedule,'linear-map':linear_map,'vector':vector,'elimination':elimination,'codebook':codebook,'cycle':cycle,'strips':strips,'spatial':spatial_views,'pointmap':pointmap,'trace':trace,'layers3d':layers3d,'geometry':geometry,'matrix':matrix,'array':array,'plot':plot,'tree':tree}
+DRAW={'curvature':curvature,'butterfly':butterfly,'threshold':threshold,'partition':partition,'linearization':linearization,'cohort':cohort,'links':links,'sampled':sampled,'accumulation':accumulation,'schedule':schedule,'linear-map':linear_map,'vector':vector,'elimination':elimination,'codebook':codebook,'cycle':cycle,'strips':strips,'spatial':spatial_views,'pointmap':pointmap,'trace':trace,'layers3d':layers3d,'geometry':geometry,'matrix':matrix,'array':array,'plot':plot,'tree':tree}
 
 
 @lru_cache(maxsize=96)
@@ -451,6 +453,10 @@ def _render(encoded):
             width,height=10,3.5
         if kind=='cohort':
             width,height=10,3.4+1.15*((len(items(p['groups'],4,2))+1)//2)
+        if kind=='curvature':
+            width,height=11,5
+        if kind=='butterfly':
+            width,height=10,5.6
         if kind=='threshold':
             width,height=9,4.2
         if kind=='partition':
@@ -490,7 +496,24 @@ def _render(encoded):
         return out.getvalue()
 
 
+def unpack_computed_data(panel):
+    """Accept the same inputs in a data envelope for the two computed mechanisms."""
+    fields = {'butterfly': ('samples', 'k'), 'curvature': ('matrix', 'path')}
+    if panel.get('kind') not in fields or 'data' not in panel:
+        return panel
+    nested = panel['data']
+    if not isinstance(nested, dict) or set(nested) - set((*fields[panel['kind']], 'key')):
+        raise ValueError('Unexpected fields in computed panel data.')
+    flattened = {k:v for k,v in panel.items() if k != 'data'}
+    for k,v in nested.items():
+        if k in flattened and flattened[k] != v:
+            raise ValueError(f'Conflicting values for {k}.')
+        flattened[k] = v
+    return flattened
+
+
 def render(panel):
+    panel=unpack_computed_data(panel)
     # Matplotlib has process-global font and rc caches. Cache inside the lock to deduplicate concurrent renders.
     panel={k:v for k,v in panel.items() if k!='appearance'}
     encoded=json.dumps(panel,sort_keys=panel.get('kind')!='spatial',separators=(',',':'),allow_nan=False)
