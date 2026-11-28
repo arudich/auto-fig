@@ -2,7 +2,7 @@
 
 [![Progress and the slide-quality decision](progress.png)](progress.png)
 
-[Luna’s cache slide at full size](../engineering/destination-edit/cache-misses--luna--current.png) · [Report source](authors/cache-review-1.json)
+[Revised cache slide at full size](../engineering/outcome-color/cache-misses--luna--current.png) · [Report source](authors/outcome-color-2.json)
 
 <details><summary>Experiment plots and complete run atlas</summary>
 
@@ -91,9 +91,9 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R125](../engineering/calibrated/newton--luna--before-calibration.json) | newton | luna · before-calibration | [PNG](../engineering/calibrated/newton--luna--before-calibration.png) | The first intercept is correct. For x squared at 0.2 the tangent intercept is 0.1, while the drawing labels zero and supplies no large-jump example. Inset obscures the main graph. |
 | [R126](../engineering/calibrated/newton--luna--current.json) | newton | luna · current | [PNG](../engineering/calibrated/newton--luna--current.png) | The large intercept is numerically correct at about 52.14, outside the displayed domain. Different functions and different heights contradict the same-height key. The tangent crosses the neighboring chart; malformed tail. |
 
-### Offline replays · page 1 of 2
+### Offline replays · page 1 of 3
 
-[![Offline replays · page 1 of 2](atlas/offline-replays-R038.png)](atlas/offline-replays-R038.png)
+[![Offline replays · page 1 of 3](atlas/offline-replays-R038.png)](atlas/offline-replays-R038.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
@@ -101,19 +101,21 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R127](../engineering/cohort-replays/bayes--luna--current.json) | bayes | luna · current | [PNG](../engineering/cohort-replays/bayes--luna--current.png) | Same saved command. Source and selected shares are now paired within each category, with selection rates computed from that category. |
 | [R039](../engineering/round2-replays/bezier--luna--fieldguide.json) | bezier | luna · fieldguide | [PNG](../engineering/round2-replays/bezier--luna--fieldguide.png) | All three recursive interpolation levels use the same points and reach (3,4). Some small labels touch their marks. |
 | [R136](../engineering/destination-replay/bottle-inspection--luna--current.json) | bottle-inspection | luna · current | [PNG](../engineering/destination-replay/bottle-inspection--luna--current.png) | Offline replay of unchanged raw text. Both destinations, rates and focal shares are correct. The subtitle vaguely implies a common scanner rule. |
+| [R140](../engineering/outcome-color/bottle-inspection--luna--current.json) | bottle-inspection | luna · current | [PNG](../engineering/outcome-color/bottle-inspection--luna--current.png) | Unmodified saved command. The neutral inspection branch forwards 18 of the 30 inspected bottles from the plastic group. |
 | [R128](../engineering/cohort-replays/cache-misses--luna--current.json) | cache-misses | luna · current | [PNG](../engineering/cohort-replays/cache-misses--luna--current.png) · Reader declined | Same saved command. Writes are 20/200 overall and 6/15 among misses. The figure also gives the 30% write miss rate versus 5% for reads. Editorially ready for reader calibration. |
+| [R141](../engineering/outcome-color/cache-misses--luna--current.json) | cache-misses | luna · current | [PNG](../engineering/outcome-color/cache-misses--luna--current.png) | Verified 185 hits and 15 misses. Offline color edit. Red denotes the miss, and blue and orange still identify reads and writes. |
 | [R016](../engineering/replays/cdf--luna--compact.json) | cdf | luna · compact | [PNG](../engineering/replays/cdf--luna--compact.png) | — |
 | [R040](../engineering/round2-replays/condition-number--luna--fieldguide.json) | condition-number | luna · fieldguide | [PNG](../engineering/round2-replays/condition-number--luna--fieldguide.png) | The numeric 20-fold amplification is correct but the arrows use different scales and small labels collide. |
 | [R041](../engineering/round2-replays/condition-number--luna--native.json) | condition-number | luna · native | [PNG](../engineering/round2-replays/condition-number--luna--native.png) | The thin ellipse is visible. The noise arrow follows its long direction despite being labeled as amplified along the weak direction. Cropped heading. |
-| [R042](../engineering/round2-replays/critical-path--luna--fieldguide.json) | critical-path | luna · fieldguide | — | Replay still rejected: Use labels of at most 20 characters. |
-| [R112](../engineering/lifetime-replay/immutable-snapshot--luna--payload.json) | immutable-snapshot | luna · payload | [PNG](../engineering/lifetime-replay/immutable-snapshot--luna--payload.png) | Offline editorial correction marks Y absent before allocation. The same original node layout now shows when Y is created and all three readings stay checkable. |
 
-### Offline replays · page 2 of 2
+### Offline replays · page 2 of 3
 
-[![Offline replays · page 2 of 2](atlas/offline-replays-R017.png)](atlas/offline-replays-R017.png)
+[![Offline replays · page 2 of 3](atlas/offline-replays-R042.png)](atlas/offline-replays-R042.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R042](../engineering/round2-replays/critical-path--luna--fieldguide.json) | critical-path | luna · fieldguide | — | Replay still rejected: Use labels of at most 20 characters. |
+| [R112](../engineering/lifetime-replay/immutable-snapshot--luna--payload.json) | immutable-snapshot | luna · payload | [PNG](../engineering/lifetime-replay/immutable-snapshot--luna--payload.png) | Offline editorial correction marks Y absent before allocation. The same original node layout now shows when Y is created and all three readings stay checkable. |
 | [R017](../engineering/replays/lbfgs--luna--computed.json) | lbfgs | luna · computed | [PNG](../engineering/replays/lbfgs--luna--computed.png) | — |
 | [R120](../engineering/window-replay/sampling-jitter--luna--payload.json) | sampling-jitter | luna · payload | [PNG](../engineering/window-replay/sampling-jitter--luna--payload.png) · Reader accepted | Same original Luna commands. Equal-scale detail windows expose both measured errors and their 15.9-fold ratio. |
 | [R109](../engineering/transfer-replays/shaft-encoder--luna--payload.json) | shaft-encoder | luna · payload | [PNG](../engineering/transfer-replays/shaft-encoder--luna--payload.png) | The original two cosine expressions agree at all six 10 Hz encoder ticks. The measured residual is at floating-point roundoff. Recovered offline. |
@@ -122,6 +124,13 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R043](../engineering/round2-replays/trie--luna--native.json) | trie | luna · native | — | Replay still rejected: Invalid figure panel field: 'nodes' |
 | [R044](../engineering/round2-replays/trust-region--luna--native.json) | trust-region | luna · native | — | Replay still rejected: Vector calculation failed: TypeError: not a function |
 | [R110](../engineering/transfer-replays/union-find--luna--shortlist.json) | union-find | luna · shortlist | [PNG](../engineering/transfer-replays/union-find--luna--shortlist.png) | The longer heading now renders. Two after-state arrows point past the root into empty space even though the caption states the correct parents. |
+
+### Offline replays · page 3 of 3
+
+[![Offline replays · page 3 of 3](atlas/offline-replays-R045.png)](atlas/offline-replays-R045.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
 | [R045](../engineering/round2-replays/work-stealing--luna--fieldguide.json) | work-stealing | luna · fieldguide | [PNG](../engineering/round2-replays/work-stealing--luna--fieldguide.png) | The same five tasks make a four-slot versus three-slot schedule, visibly moving D to the idle worker. |
 
 ### Cohort-transfer · page 1 of 1
@@ -132,6 +141,14 @@ Each keyed row links to its saved record and, when available, its exported figur
 |---|---|---|---|---|
 | [R129](../engineering/cohort-transfer/bayes--luna--current.json) | bayes | luna · current | [PNG](../engineering/cohort-transfer/bayes--luna--current.png) | The source highlights 100 of 1,000, then expands those 100 to 10 faulty and 90 good. The proportions agree and the stream finished. |
 | [R130](../engineering/cohort-transfer/cache-misses--luna--current.json) | cache-misses | luna · current | [PNG](../engineering/cohort-transfer/cache-misses--luna--current.png) | Correct six writes among fifteen misses, but the incoming bar omits the total write share of 20/200. The requested comparison cannot be read. |
+
+### Color-transfer · page 1 of 1
+
+[![Color-transfer · page 1 of 1](atlas/color-transfer-R139.png)](atlas/color-transfer-R139.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R139](../engineering/color-transfer/exposure-sampling--luna--current.json) | exposure-sampling | luna · current | [PNG](../engineering/color-transfer/exposure-sampling--luna--current.png) | Neutral destinations, correct complete counts. The prompt allows either wavelength. Luna highlighted the complementary infrared share (60% to 37.5%); it missed the predeclared visible-light comparison (40% to 62.5%). The same panel was emitted twice. |
 
 ### Confirmation · page 1 of 1
 
@@ -150,7 +167,7 @@ Each keyed row links to its saved record and, when available, its exported figur
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
-| [R133](../engineering/destination-edit/cache-misses--luna--current.json) | cache-misses | luna · current | [PNG](../engineering/destination-edit/cache-misses--luna--current.png) | Luna wording edit with all counts locked. The subject and physical destinations are explicit. Counts reconcile. The question prefix is dispensable. Reader acceptance is unknown. |
+| [R133](../engineering/destination-edit/cache-misses--luna--current.json) | cache-misses | luna · current | [PNG](../engineering/destination-edit/cache-misses--reviewed.png) · Pretty solid, with a color correction | Luna wording edit with all counts locked. The subject and physical destinations are explicit. Counts reconcile. The question prefix is dispensable. Reader acceptance is unknown. |
 
 ### Destination-example · page 1 of 1
 
@@ -335,9 +352,9 @@ Each keyed row links to its saved record and, when available, its exported figur
 |---|---|---|---|---|
 | [R119](../engineering/value-check/immutable-snapshot--luna--payload.json) | immutable-snapshot | luna · payload | [PNG](../engineering/value-check/immutable-snapshot--luna--payload.png) | All bindings and contents after allocation are correct. The first state prematurely shows Y containing BAT. Fails fidelity. |
 
-### Sol report generation · page 1 of 1
+### Sol report generation · page 1 of 2
 
-[![Sol report generation · page 1 of 1](atlas/Sol-report-generation-R087.png)](atlas/Sol-report-generation-R087.png)
+[![Sol report generation · page 1 of 2](atlas/Sol-report-generation-R087.png)](atlas/Sol-report-generation-R087.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
@@ -349,6 +366,15 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R122](authors/handoff-2.json) | handoff | 6.2-sol · attempt 2 | [PNG](authors/handoff-2.png) | — |
 | [R089](authors/history-1.json) | history | 6.2-sol · attempt 1 | [PNG](authors/history-1.png) | — |
 | [R111](authors/latency-1.json) | latency | 6.2-sol · attempt 1 | [PNG](authors/latency-1.png) | — |
+| [R142](authors/outcome-color-1.json) | outcome-color | 6.2-sol · attempt 1 | [PNG](authors/outcome-color-1.png) | — |
+| [R143](authors/outcome-color-2.json) | outcome-color | 6.2-sol · attempt 2 | [PNG](authors/outcome-color-2.png) | — |
+
+### Sol report generation · page 2 of 2
+
+[![Sol report generation · page 2 of 2](atlas/Sol-report-generation-R090.png)](atlas/Sol-report-generation-R090.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
 | [R090](authors/selection-1.json) | selection | 6.2-sol · attempt 1 | [PNG](authors/selection-1.png) | — |
 
 </details>

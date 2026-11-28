@@ -18,6 +18,8 @@ def records():
     cache=json.loads((ENG/'cache-calibration.json').read_text())
     if cache['reader_answer'] == 'No, as a standalone slide':
         accepted[cache['candidate']]=False
+    route=cache['route_review']
+    accepted[route['candidate']]=route['readerSlideReady']
     reviews={}
     for file in sorted(ENG.rglob('reviews.csv')):
         with file.open() as stream:
@@ -65,12 +67,15 @@ def records():
             elif not engineering and topic=='prompt' and rel.parts[0]=='examples':
                 topic=rel.parts[1]
             review=reviews.get(path)
+            image=ENG/review['png'] if review and review['png'] else path.with_suffix('.png')
+            image_path=str(image.relative_to(ROOT)) if image.is_file() else None
+            reader_note={'readerQualification':route['reader_answer']} if image_path==route['candidate'] else {}
             rows.append(dict(path=str(rel),group='offline replays' if replay else 'Sol report generation' if path.parent==OUT/'authors' else batch if engineering else 'earlier trials',
                              topic=topic,model=model,arm=condition,status=state,first=None if first is None else first/1000,
                              end=None if complete is None else complete/1000,scores=[int(review[k]) for k in SCORES] if review else None,
-                             image=str(path.with_suffix('.png').relative_to(ROOT)) if path.with_suffix('.png').is_file() else None,
+                             image=image_path,
                              note=review['review'] if review else None,
-                             readerSlideReady=accepted.get(str(rel.with_suffix('.png')))))
+                             readerSlideReady=accepted.get(image_path),**reader_note))
     return rows
 
 
