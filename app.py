@@ -17,6 +17,7 @@ import mic_bridge
 import auth
 import figures
 from cohort_view import share_headline
+from partition_view import sampling_headline
 from presentation import edited_panels, quick_recolor
 from providers import Codex, MODEL, ROOT, stream_http
 
@@ -85,18 +86,23 @@ def events(chunks, report_progress=False, scene=(), *, vector_data=None, payload
                     if vector_data is not None and resolved.get('kind')=='vector':
                         resolved=dict(resolved,data=vector_data)
                         event['command']=resolved
-                    routed=(command['op']=='panel' and resolved.get('kind')=='cohort'
-                            and resolved.get('destinations') and resolved.get('focus'))
-                    inputs=('population','selection','destinations','groups','focus')
-                    preserve=(prior.get('headline') and resolved.get('headline')==prior['headline']
-                              and all(resolved.get(k)==prior.get(k) for k in inputs))
-                    compute_headline=routed and not preserve
+                    builder=None
+                    if command['op']=='panel':
+                        if resolved.get('kind')=='partition':
+                            builder,inputs=sampling_headline,('bins','draw')
+                        elif (resolved.get('kind')=='cohort' and resolved.get('destinations')
+                              and resolved.get('focus')):
+                            builder,inputs=share_headline,('population','selection','destinations','groups','focus')
+                    if (builder and prior.get('headline') and resolved.get('headline')==prior['headline']
+                            and prior.get('kind')==resolved.get('kind')
+                            and all(resolved.get(k)==prior.get(k) for k in inputs)):
+                        builder=None
                     started=time.perf_counter()
                     # Validate the panel data first. A discarded draft headline is never displayed.
-                    event['svg']=figures.render(dict(resolved,headline='') if compute_headline else resolved)
+                    event['svg']=figures.render(dict(resolved,headline='') if builder else resolved)
                     event['renderMs']=(time.perf_counter()-started)*1000
-                    if compute_headline:
-                        resolved=dict(resolved,headline=share_headline(resolved))
+                    if builder:
+                        resolved=dict(resolved,headline=builder(resolved))
                         event['command']=resolved
                     displayed[resolved['id']]=resolved
                 elif resolved['op']=='delete':

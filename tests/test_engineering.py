@@ -202,7 +202,19 @@ class EngineeringFigures(unittest.TestCase):
                 ax=Figure().subplots()
                 partition(ax,dict(bins=[dict(label='A',weight=.3),dict(label='B',weight=0),
                                         dict(label='C',weight=.7)],draw=draw,layout=layout))
-                self.assertIn(f'Draw {draw:g}  →  {expected}',[t.get_text() for t in ax.texts])
+                result=ax.texts[-1].get_text()
+                self.assertTrue(result.endswith('→  '+expected) or result.startswith(expected+' when '),result)
         for invalid in (-.01,1):
             with self.assertRaises(ValueError):
                 partition(Figure().subplots(),dict(bins=[dict(label='A',weight=1),dict(label='B',weight=2)],draw=invalid))
+
+    def test_steps_label_both_decisive_cuts_when_axis_is_crowded(self):
+        from partition_view import partition
+        bins=[dict(label=k,weight=w) for k,w in zip('ABCD',[46,3,2,49])]
+        for draw,result in [(.48,'B when 0.46 ≤ draw < 0.49'),(.49,'C when 0.49 ≤ draw < 0.51')]:
+            ax=Figure().subplots()
+            partition(ax,dict(bins=bins,draw=draw))
+            labels=[t.get_text() for t in ax.texts]
+            self.assertIn(result,labels)
+            self.assertIn('0.49',labels)
+            self.assertIn('0.46' if draw==.48 else '0.51',labels)

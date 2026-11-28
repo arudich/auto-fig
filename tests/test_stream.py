@@ -87,3 +87,12 @@ class PresentationEdits(unittest.TestCase):
         self.assertEqual(next(events([json.dumps(custom)],scene=[custom]))['command']['headline'],edit['text'])
         none=dict(panel,groups=[dict(g,selected=0) for g in panel['groups']])
         self.assertIn('empty selection',next(events([json.dumps(none)]))['command']['headline'])
+
+    def test_sampling_headline_uses_the_outcome_shown_in_the_first_panel(self):
+        panel=dict(op='panel',id='sample',kind='partition',headline='Draw selects Retry',title='Follow the draw',
+                   bins=[dict(label=k,weight=w) for k,w in zip(['Batch','Interactive','Retry','Maintenance'],
+                                                                   [46,3,2,49])],draw=.48)
+        first=next(events([json.dumps(panel)]))['command']
+        self.assertEqual(first['headline'],'Inverse Transform Sampling · 0.48 → Interactive')
+        at_cut=next(events([json.dumps(dict(first,draw=.49))],scene=[first]))['command']
+        self.assertEqual(at_cut['headline'],'Inverse Transform Sampling · 0.49 → Retry')

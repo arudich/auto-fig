@@ -1,0 +1,3 @@
+# Transfer of the stepped scale
+
+Two fresh Luna draws use identical four-class weights and the production instructions. Inspect the rendered PNG, first-panel time and stream completion separately. The prompt gives no drawing or layout instruction. A passing figure must connect the draw to its position on a number line and make the decisive interval limits readable. At 0.48 it should identify Interactive inside [0.46, 0.49). At exactly 0.49 it should identify Retry inside [0.49, 0.51) and distinguish boundary ownership. If the layout omits a decisive cutoff, replay the same response after correcting the renderer. Score the original and replay independently.
