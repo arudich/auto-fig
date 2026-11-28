@@ -1,0 +1,86 @@
+{
+  "phase": "critic",
+  "model": "gpt-6.2-sol",
+  "image": "evaluation/engineering/direction-audit/directions.png",
+  "imageSha256": "91b4ad5b0ba1c05a90a23c98d1803e163bcdfe90d39fe223ad80fe84adaec88e",
+  "status": "complete",
+  "prompt": "{\"originalQuestion\": \"L-BFGS keeps a few recent changes in parameters and gradients. Those pairs encode directional curvature. Its two-loop recursion applies an approximate inverse Hessian to the gradient without forming a dense matrix.\", \"readerRequest\": \"\"}",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.",
+  "usage": {
+    "input_tokens": 7942,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 548,
+    "output_tokens_details": {
+      "reasoning_tokens": 228
+    },
+    "total_tokens": 8490,
+    "attribution": {
+      "items": {
+        "msg_0609fdec1ca6de19016b0b5dc1b46087d29870e3bb7440aa80": {
+          "input_tokens": 7435,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 53,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 7382,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0609fdec1ca6de19016b0b5dc74b0487d2a3c47c4fe9e950ed": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 320,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 320
+            }
+          ]
+        },
+        "rs_0609fdec1ca6de19016b0b5dc7220c87d2ad4dbc0587aca13f": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 228
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 505,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\n  \"decision\": \"revise\",\n  \"trace\": \"The figure asks, “How do two recent parameter and gradient changes turn the current gradient into a descent direction?” That’s a worked example of the original’s general claim: the blue and purple pair cards feed the backward pass, scaling, and forward pass, and the contour plot compares the resulting orange direction with the blue negative gradient.\",\n  \"observation\": \"The first gap is in the pair cards: they list Δx, Δg, and their dot product, but leave the reader to infer why these encode curvature. The values are correct—for the plotted loss, a unit change in the second coordinate changes its gradient component by nine units—and the headline’s emphasis on “two” describes this example rather than the general method.\",\n  \"instruction\": \"Retitle the figure “L-BFGS uses recent curvature pairs to apply an inverse Hessian approximation,” and replace the raw vector lists inside the two cards with aligned, same-scale component bars for Δx and Δg, keeping the signed values on the bars. Check that a reader can see before entering the loops that equal-sized moves in the older pair produce unequal gradient changes, while the newer pair probes only the first coordinate.\",\n  \"preserve\": \"Keep the pair values and dot products, the color links into the two-loop recursion, the memory comparison, and the equal-length arrows from the same point. Keep the distinction between the recursion output r = (3, 2.16) and the orange descent direction −r.\"\n}",
+  "review": {
+    "decision": "revise",
+    "trace": "The figure asks, “How do two recent parameter and gradient changes turn the current gradient into a descent direction?” That’s a worked example of the original’s general claim: the blue and purple pair cards feed the backward pass, scaling, and forward pass, and the contour plot compares the resulting orange direction with the blue negative gradient.",
+    "observation": "The first gap is in the pair cards: they list Δx, Δg, and their dot product, but leave the reader to infer why these encode curvature. The values are correct—for the plotted loss, a unit change in the second coordinate changes its gradient component by nine units—and the headline’s emphasis on “two” describes this example rather than the general method.",
+    "instruction": "Retitle the figure “L-BFGS uses recent curvature pairs to apply an inverse Hessian approximation,” and replace the raw vector lists inside the two cards with aligned, same-scale component bars for Δx and Δg, keeping the signed values on the bars. Check that a reader can see before entering the loops that equal-sized moves in the older pair produce unequal gradient changes, while the newer pair probes only the first coordinate.",
+    "preserve": "Keep the pair values and dot products, the color links into the two-loop recursion, the memory comparison, and the equal-length arrows from the same point. Keep the distinction between the recursion output r = (3, 2.16) and the orange descent direction −r."
+  },
+  "elapsedMs": 12640
+}

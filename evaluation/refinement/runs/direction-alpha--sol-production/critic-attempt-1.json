@@ -1,0 +1,86 @@
+{
+  "phase": "critic",
+  "model": "gpt-6.2-sol",
+  "image": "evaluation/engineering/structural-revision/lbfgs--luna--inspection.png",
+  "imageSha256": "bb8e86fbbc931b6d371b40f4497f28972e4491b21c833baba0b6f27e01cc2940",
+  "status": "complete",
+  "prompt": "{\"originalQuestion\": \"L-BFGS keeps a few recent changes in parameters and gradients. Those pairs encode directional curvature. Its two-loop recursion applies an approximate inverse Hessian to the gradient without forming a dense matrix.\", \"readerRequest\": \"\"}",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.",
+  "usage": {
+    "input_tokens": 7042,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 525,
+    "output_tokens_details": {
+      "reasoning_tokens": 175
+    },
+    "total_tokens": 7567,
+    "attribution": {
+      "items": {
+        "msg_0d0e83d5624207c0016b0b5dce0e6887d29779db9770149717": {
+          "input_tokens": 6535,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 53,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 6482,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0d0e83d5624207c0016b0b5dd2e08c87d2b7345e843299dcfa": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 350,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 350
+            }
+          ]
+        },
+        "rs_0d0e83d5624207c0016b0b5dd2b7a087d2ac09d438d860f8f8": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 175
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 505,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\n  \"decision\": \"revise\",\n  \"trace\": \"The figure asks how L-BFGS turns two stored changes in parameters and gradients into a descent direction without forming a dense matrix, a worked example of the original’s general explanation; the headline’s “Two” is specific to this example. The blue and purple pair cards reappear in the backward and forward passes, which take g = (3, 18) through the initial scaling to Ĥg = (3, 2.16) and then negate it for the orange arrow.\",\n  \"observation\": \"The pair cards give Δx and Δg but leave the reader to infer why a gradient change along a step is evidence of curvature. The final sketch then puts the current point at the center of concentric ellipses and draws the arrow outward, visually implying ascent from a minimum even though the arithmetic is correct: gᵀp = −47.88.\",\n  \"instruction\": \"Replace the bottom-right sketch with contours of the consistent example f(x) = (x₁² + 9x₂²)/2, and carry the blue and purple pair colors onto the steps (5, 3) → (4, 2) → (3, 2), showing the gradient at each point so readers can see what changed along each step. Check that those gradient differences match the cards and that the orange arrow starts at (3, 2) and points toward lower contours.\",\n  \"preserve\": \"Keep both numerical pairs, the backward–scale–forward order, the distinction between Ĥg and −Ĥg, and the 2mn versus n² storage comparison.\"\n}",
+  "review": {
+    "decision": "revise",
+    "trace": "The figure asks how L-BFGS turns two stored changes in parameters and gradients into a descent direction without forming a dense matrix, a worked example of the original’s general explanation; the headline’s “Two” is specific to this example. The blue and purple pair cards reappear in the backward and forward passes, which take g = (3, 18) through the initial scaling to Ĥg = (3, 2.16) and then negate it for the orange arrow.",
+    "observation": "The pair cards give Δx and Δg but leave the reader to infer why a gradient change along a step is evidence of curvature. The final sketch then puts the current point at the center of concentric ellipses and draws the arrow outward, visually implying ascent from a minimum even though the arithmetic is correct: gᵀp = −47.88.",
+    "instruction": "Replace the bottom-right sketch with contours of the consistent example f(x) = (x₁² + 9x₂²)/2, and carry the blue and purple pair colors onto the steps (5, 3) → (4, 2) → (3, 2), showing the gradient at each point so readers can see what changed along each step. Check that those gradient differences match the cards and that the orange arrow starts at (3, 2) and points toward lower contours.",
+    "preserve": "Keep both numerical pairs, the backward–scale–forward order, the distinction between Ĥg and −Ĥg, and the 2mn versus n² storage comparison."
+  },
+  "elapsedMs": 12070
+}

@@ -1,0 +1,80 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "image": "evaluation/engineering/direction-audit/directions.png",
+  "imageSha256": "91b4ad5b0ba1c05a90a23c98d1803e163bcdfe90d39fe223ad80fe84adaec88e",
+  "status": "complete",
+  "prompt": "{\"originalQuestion\": \"L-BFGS keeps a few recent changes in parameters and gradients. Those pairs encode directional curvature. Its two-loop recursion applies an approximate inverse Hessian to the gradient without forming a dense matrix.\", \"readerRequest\": \"\"}",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.\nIndependently derive one visible consequence of the central mathematical claim. Compare that prediction to the specific marks in the picture. Distinguish a contradiction from missing evidence. Say what agrees when the relationship checks out.",
+  "usage": {
+    "input_tokens": 7984,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 350,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 8334,
+    "attribution": {
+      "items": {
+        "msg_027f47e433ca6b2b016b0b5df16f5c87d2a30845325672b3db": {
+          "input_tokens": 7435,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 53,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 7382,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_027f47e433ca6b2b016b0b5df23ecc87d2beb8196b893aa532": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 350,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 350
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 547,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The reader can follow two stored pairs into backward, initial-scale, and forward steps, ending at r=(3, 2.16), then compare the orange arrow with the blue gradient arrow on the contour plot. The headline says stored curvature turns into a descent direction, while the original asks how recent parameter/gradient changes encode curvature and let the recursion apply an approximate inverse Hessian without a dense matrix.\",\"observation\":\"The arithmetic shown checks: the recursion gives r=(3, 2.16), so the search direction −r=(−3, −2.16); for the stated quadratic, its directional derivative at gradient (3,18) is −47.88, consistent with descent, and the plotted orange arrow points toward the minimum. But the key relationship is asserted rather than made visible: the pair boxes give values, not a view of how sᵀy encodes directional curvature or how the recursion applies inverse curvature; the headline overgeneralizes from this example’s orange direction.\",\"instruction\":\"Replace the lower contour comparison with a compact, labeled side-by-side mapping: each stored (sᵢ,yᵢ) pair → directional curvature sᵢᵀyᵢ → its role in the two-loop update of g to Ĥg, ending at −Ĥg. Keep the numerical walkthrough as an example beside it, and verify that a reader can point from each pair through its curvature term to the output without relying on the arrow alone.\",\"preserve\":\"Keep the supplied pair values, recursion stages and checked arithmetic, the contour function and minimum, and the memory comparison; these support the example and limited-memory claim.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The reader can follow two stored pairs into backward, initial-scale, and forward steps, ending at r=(3, 2.16), then compare the orange arrow with the blue gradient arrow on the contour plot. The headline says stored curvature turns into a descent direction, while the original asks how recent parameter/gradient changes encode curvature and let the recursion apply an approximate inverse Hessian without a dense matrix.",
+    "observation": "The arithmetic shown checks: the recursion gives r=(3, 2.16), so the search direction −r=(−3, −2.16); for the stated quadratic, its directional derivative at gradient (3,18) is −47.88, consistent with descent, and the plotted orange arrow points toward the minimum. But the key relationship is asserted rather than made visible: the pair boxes give values, not a view of how sᵀy encodes directional curvature or how the recursion applies inverse curvature; the headline overgeneralizes from this example’s orange direction.",
+    "instruction": "Replace the lower contour comparison with a compact, labeled side-by-side mapping: each stored (sᵢ,yᵢ) pair → directional curvature sᵢᵀyᵢ → its role in the two-loop update of g to Ĥg, ending at −Ĥg. Keep the numerical walkthrough as an example beside it, and verify that a reader can point from each pair through its curvature term to the output without relying on the arrow alone.",
+    "preserve": "Keep the supplied pair values, recursion stages and checked arithmetic, the contour function and minimum, and the memory comparison; these support the example and limited-memory claim."
+  },
+  "elapsedMs": 7456
+}

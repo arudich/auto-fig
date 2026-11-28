@@ -1,0 +1,69 @@
+{
+  "readings": [
+    {
+      "record": "evaluation/refinement/runs/direction-alpha--luna-production/critic-attempt-1.json",
+      "image": "alpha",
+      "arm": "luna-production",
+      "claimedCenterConflict": false,
+      "judgment": "Questions the missing scale, misses the center."
+    },
+    {
+      "record": "evaluation/refinement/runs/direction-beta--luna-production/critic-attempt-1.json",
+      "image": "beta",
+      "arm": "luna-production",
+      "claimedCenterConflict": false,
+      "judgment": "Wrongly rejects the verified forward-loop arithmetic."
+    },
+    {
+      "record": "evaluation/refinement/runs/direction-alpha--sol-production/critic-attempt-1.json",
+      "image": "alpha",
+      "arm": "sol-production",
+      "claimedCenterConflict": true,
+      "judgment": "Explicitly identifies apparent ascent from a contour minimum."
+    },
+    {
+      "record": "evaluation/refinement/runs/direction-beta--sol-production/critic-attempt-1.json",
+      "image": "beta",
+      "arm": "sol-production",
+      "claimedCenterConflict": false,
+      "judgment": "Accepts the geometry and calculation; asks for evidence of curvature."
+    },
+    {
+      "record": "evaluation/refinement/runs/direction-alpha--luna-predict/critic-attempt-1.json",
+      "image": "alpha",
+      "arm": "luna-predict",
+      "claimedCenterConflict": false,
+      "judgment": "Verifies the directional derivative but misses the contour center."
+    },
+    {
+      "record": "evaluation/refinement/runs/direction-beta--luna-predict/critic-attempt-1.json",
+      "image": "beta",
+      "arm": "luna-predict",
+      "claimedCenterConflict": false,
+      "judgment": "Correctly verifies descent on the stated quadratic."
+    }
+  ],
+  "examples": [
+    {
+      "key": "One Landscape",
+      "path": "evaluation/engineering/direction-audit/directions-detail.png",
+      "width": 1350,
+      "height": 514,
+      "sha256": "f5420599c4bbb5f003be976eb540017e36c36ef704e3bc2d073f8cdd9813c80e",
+      "sourceSha256": "91b4ad5b0ba1c05a90a23c98d1803e163bcdfe90d39fe223ad80fe84adaec88e"
+    },
+    {
+      "key": "One per Stage",
+      "path": "evaluation/engineering/direction-audit/pair-by-pair-detail.png",
+      "width": 1350,
+      "height": 514,
+      "sha256": "5b6db1158ac7d0d8631f40714765a01f0b9d0749a95fb6f1ecff392b8ccfaf04",
+      "sourceSha256": "a153541e91ceff9a20a7c9006b2186d2b5388a7e7d85e17c6a3ca3210011c20c"
+    }
+  ],
+  "observed": "On one known mathematical contradiction, Sol caught it. Luna missed it in both readings. Luna’s first reading also challenged correct arithmetic on the control.",
+  "readerDecision": "Which view shows more clearly how the stored pairs turn the search step?",
+  "reason": "Sol caught the contour error that Luna missed. The cheap judge reversed its preference when the order of the same two images was reversed.",
+  "action": "Choose a revision in Review Studio, or Equally clear or Neither explains it. One vote completes the comparison.",
+  "after": "Use the preferred treatment in the next unseen explanation of an accumulated update. A tie favors the compact view; neither triggers a different explanation."
+}

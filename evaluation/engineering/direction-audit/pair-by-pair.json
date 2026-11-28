@@ -1,0 +1,46 @@
+{
+  "mode": "offline",
+  "source": "lbfgs--luna--inspection.json",
+  "sourceBatch": "structural-revision",
+  "id": "lbfgs",
+  "condition": "pair-by-pair",
+  "originalObjective": "L-BFGS keeps a few recent changes in parameters and gradients. Those pairs encode directional curvature. Its two-loop recursion applies an approximate inverse Hessian to the gradient without forming a dense matrix.",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "lbfgs",
+      "kind": "vector",
+      "headline": "L-BFGS Turns Two Stored Curvature Pairs Into a Descent Direction",
+      "title": "Follow the Two-Loop Recursion From Gradient to Orange Direction",
+      "height": 930,
+      "program": "const ink='#183447', muted='#526c75', blue='#355f97', purple='#76539a', orange='#c4511b', teal='#146c5a', pale='#f4f8fb'; draw('rect',{x:0,y:0,width:1000,height:780,fill:'#ffffff'}); function txt(x,y,s,size=18,color=ink,anchor='start',weight=500){draw('text',{x,y,'font-size':size,fill:color,'text-anchor':anchor,'font-weight':weight},s)} function box(x,y,w,h,stroke,fill='#ffffff'){draw('rect',{x,y,width:w,height:h,rx:12,fill,stroke,'stroke-width':2})} function arrow(x1,y1,x2,y2,color=muted){draw('line',{x1,y1,x2,y2,stroke:color,'stroke-width':2.5,'marker-end':'url(#a)'})} \ntxt(38,40,'THE LIMITED MEMORY',15,teal,'start',700); txt(38,76,'Store recent changes, not a dense Hessian',25,ink,'start',700);\nbox(38,100,446,112,blue,'#f3f7fc'); txt(58,131,'OLDER PAIR',14,blue,'start',700); txt(58,164,'s₁ = Δx = (−1, −1)',20,blue,'start',700); txt(58,192,'y₁ = Δg = (−1, −9)     s₁ᵀy₁ = 10',18,blue);\nbox(516,100,446,112,purple,'#f8f4fb'); txt(536,131,'NEWER PAIR',14,purple,'start',700); txt(536,164,'s₂ = Δx = (−1, 0)',20,purple,'start',700); txt(536,192,'y₂ = Δg = (−1, 0)     s₂ᵀy₂ = 1',18,purple);\ntxt(38,251,'Two-loop recursion applies Ĥg using these pairs',22,ink,'start',700); txt(38,279,'ρᵢ = 1/(yᵢᵀsᵢ); start q = g = (3, 18).',17,muted);\nconst xs=[38,344,650]; const w=280; const ys=306; const h=184;\nbox(xs[0],ys,w,h,'#9aabb2',pale); txt(xs[0]+18,ys+30,'1 · BACKWARD',14,muted,'start',700); txt(xs[0]+18,ys+63,'Newest → oldest',17,ink,'start',700); txt(xs[0]+18,ys+99,'α₂ = ρ₂s₂ᵀq = −3',16,purple); txt(xs[0]+18,ys+130,'q ← q − α₂y₂ = (0, 18)',15,purple); txt(xs[0]+18,ys+160,'α₁ = −1.8; q = (−1.8, 1.8)',15,blue);\nbox(xs[1],ys,w,h,teal,'#f0f8f5'); txt(xs[1]+18,ys+30,'2 · INITIAL SCALE',14,teal,'start',700); txt(xs[1]+18,ys+69,'H₀ = γI',20,teal,'start',700); txt(xs[1]+18,ys+105,'γ = (s₂ᵀy₂)/(y₂ᵀy₂) = 1',16,teal); txt(xs[1]+18,ys+143,'r ← H₀q = (−1.8, 1.8)',16,teal);\nbox(xs[2],ys,w,h,orange,'#fff7f1'); txt(xs[2]+18,ys+30,'3 · FORWARD',14,orange,'start',700); txt(xs[2]+18,ys+63,'Oldest → newest',17,ink,'start',700); txt(xs[2]+18,ys+99,'β₁ = ρ₁y₁ᵀr = −1.44',15,blue); txt(xs[2]+18,ys+127,'r ← r + s₁(α₁−β₁)',15,blue); txt(xs[2]+18,ys+157,'then pair 2 → r = (3, 2.16)',15,purple,'start',700);\narrow(318,398,338,398); arrow(624,398,644,398);\n\nconst ds=[[-3.0, -18.0], [-3.72, -1.92], [-3.0, -2.16]];\n\nfunction landscape(cx,cy,unit,levels){\n  for(const radius of levels){\n    const points=[];\n    for(let i=0;i<=144;i++){const t=i*2*Math.PI/144;points.push([cx+unit*radius*Math.cos(t),cy-unit*radius*Math.sin(t)/3]);}\n    fig.path(points,'#afc4ca','none',1.5);\n  }\n  fig.circle(cx,cy,3.6,teal);\n}\nfunction direction(cx,cy,unit,d,color,length){\n  const p=[cx+3*unit,cy-2*unit], n=Math.hypot(...d);\n  fig.arrow(p,[p[0]+length*d[0]/n,p[1]-length*d[1]/n],color);fig.circle(p[0],p[1],4,ink);\n}\ntxt(38,542,'How the Stored Pairs Turn the Search Direction',24,ink,'start',700);\ntxt(38,573,'Same point (3, 2) and gradient (3, 18). Arrows show direction at equal length.',17,muted);\n\nconst labels=['Gradient Alone','Older Pair','Both Pairs'], tones=[blue,purple,orange];\nfor(let j=0;j<3;j++){\n  const cx=166+327*j;landscape(cx,735,17,[2,4,6,8]);direction(cx,735,17,ds[j],tones[j],55);\n  txt(cx,630,labels[j],21,tones[j],'middle',700);\n  txt(cx,819,['(−3, −18)','(−3.72, −1.92)','(−3, −2.16)'][j],18,tones[j],'middle',700);\n}\n\ntxt(38,864,'Loss contours: ½(x₁² + 9x₂²). The green dot marks the minimum.',17,muted);\ntxt(38,902,'For n parameters, m stored pairs need 2mn numbers. A dense matrix needs n².',16,muted);\n"
+    }
+  ],
+  "directions": [
+    [
+      -3.0,
+      -18.0
+    ],
+    [
+      -3.72,
+      -1.92
+    ],
+    [
+      -3.0,
+      -2.16
+    ]
+  ],
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 117,
+  "panels": [
+    {
+      "id": "lbfgs",
+      "kind": "vector",
+      "readyMs": 117,
+      "renderMs": 117.21
+    }
+  ],
+  "totalMs": 117,
+  "charsPerSecond": 35958,
+  "prompt": "L-BFGS keeps a few recent changes in parameters and gradients. Those pairs encode directional curvature. Its two-loop recursion applies an approximate inverse Hessian to the gradient without forming a dense matrix."
+}

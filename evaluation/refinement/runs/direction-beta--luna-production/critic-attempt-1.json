@@ -1,0 +1,80 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "image": "evaluation/engineering/direction-audit/directions.png",
+  "imageSha256": "91b4ad5b0ba1c05a90a23c98d1803e163bcdfe90d39fe223ad80fe84adaec88e",
+  "status": "complete",
+  "prompt": "{\"originalQuestion\": \"L-BFGS keeps a few recent changes in parameters and gradients. Those pairs encode directional curvature. Its two-loop recursion applies an approximate inverse Hessian to the gradient without forming a dense matrix.\", \"readerRequest\": \"\"}",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.",
+  "usage": {
+    "input_tokens": 7942,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 295,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 8237,
+    "attribution": {
+      "items": {
+        "msg_0defe343a80a5c9f016b0b5dc8fc2487d28effcd1ad6110838": {
+          "input_tokens": 7435,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 53,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 7382,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0defe343a80a5c9f016b0b5dca127087d2b9b0756d315823ed": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 295,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 295
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 505,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The figure shows two stored \\u0394x,\\u0394g pairs, then three boxes labeled backward, initial scale, and forward, with arrows between them; it ends by contrasting blue gradient and orange direction arrows on elongated contours. The original asks how recent changes encode curvature and let the two-loop recursion apply an approximate inverse Hessian without forming a dense matrix.\",\"observation\":\"The headline promises a general mechanism, but the worked numbers are only an example; the diagram does not directly show how the two pairs alter the direction. More importantly, the arithmetic contradicts the displayed recursion: after the backward loop q=(−1.8,1.8), and the shown initial scale gives r=(−1.8,1.8); the forward update with pair 1 yields r=(−1.8,−4.68), not the stated (3,2.16). Thus the orange result and its claimed turn toward the minimum are unsupported by these steps.\",\"instruction\":\"Recompute and replace the forward-loop values and orange vector, then connect each stored pair’s contribution visibly to the resulting direction; check that the final vector equals the recursion’s output and points downhill on the shown contours.\",\"preserve\":\"Keep the stored-pair inputs, the backward/scale/forward structure, and the contour comparison to the gradient; these address the question, but their numerical and visual evidence must agree.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The figure shows two stored Δx,Δg pairs, then three boxes labeled backward, initial scale, and forward, with arrows between them; it ends by contrasting blue gradient and orange direction arrows on elongated contours. The original asks how recent changes encode curvature and let the two-loop recursion apply an approximate inverse Hessian without forming a dense matrix.",
+    "observation": "The headline promises a general mechanism, but the worked numbers are only an example; the diagram does not directly show how the two pairs alter the direction. More importantly, the arithmetic contradicts the displayed recursion: after the backward loop q=(−1.8,1.8), and the shown initial scale gives r=(−1.8,1.8); the forward update with pair 1 yields r=(−1.8,−4.68), not the stated (3,2.16). Thus the orange result and its claimed turn toward the minimum are unsupported by these steps.",
+    "instruction": "Recompute and replace the forward-loop values and orange vector, then connect each stored pair’s contribution visibly to the resulting direction; check that the final vector equals the recursion’s output and points downhill on the shown contours.",
+    "preserve": "Keep the stored-pair inputs, the backward/scale/forward structure, and the contour comparison to the gradient; these address the question, but their numerical and visual evidence must agree."
+  },
+  "elapsedMs": 6892
+}
