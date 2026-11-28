@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 
 from figures import render
@@ -105,13 +106,24 @@ plate.download('figure','png');
                 '--disable-extensions','--disable-sync','--user-data-dir='+str(tmp/'profile'),
                 '--virtual-time-budget=10000','--dump-dom',page.as_uri()]
         for attempt in range(2):
-            try:
-                with dom.open('wb') as stdout:
-                    subprocess.run(browser_args,stdout=stdout,stderr=subprocess.DEVNULL,check=True,timeout=45)
-            except (subprocess.TimeoutExpired,subprocess.CalledProcessError):
-                # Some builds finish writing the DOM before Chrome stalls at shutdown.
-                if attempt and not dom.stat().st_size:
-                    raise
+            # Chrome can finish the PNG and then spend the full timeout shutting down.
+            # Check only the tail while it writes; decode the complete payload once.
+            with dom.open('wb') as stdout, dom.open('rb') as monitor:
+                proc=subprocess.Popen(browser_args,stdout=stdout,stderr=subprocess.DEVNULL)
+                try:
+                    until=time.monotonic()+45
+                    while proc.poll() is None and time.monotonic()<until:
+                        size=monitor.seek(0,2)
+                        monitor.seek(max(0,size-128))
+                        if b'</body></html>' in monitor.read():break
+                        time.sleep(.1)
+                finally:
+                    if proc.poll() is None:
+                        proc.terminate()
+                        try:proc.wait(timeout=2)
+                        except subprocess.TimeoutExpired:
+                            proc.kill()
+                            proc.wait()
             match=re.search(rb'<body>data:image/png;base64,([^<]+)</body>',dom.read_bytes())
             if match:
                 break
