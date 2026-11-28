@@ -8,6 +8,19 @@ const fig = (() => {
   function line(a, b, color = ink, width = 2) {
     draw('line', {x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: color, 'stroke-width': width});
   }
+  function arrow(a, b, color = ink) {
+    const dx=b[0]-a[0], dy=b[1]-a[1], length=Math.hypot(dx,dy);
+    if (!length) return;
+    const size=Math.min(10,length*.36), u=dx/length, v=dy/length;
+    line(a,b,color,3);
+    const base=[b[0]-size*u,b[1]-size*v];
+    const points=[b,[base[0]-size*.48*v,base[1]+size*.48*u],
+                     [base[0]+size*.48*v,base[1]-size*.48*u]];
+    draw('polygon',{points:points.map(p=>p.join(',')).join(' '),fill:color});
+  }
+  function circle(x,y,r,color=ink){
+    draw('circle',{cx:x,cy:y,r,fill:color});
+  }
   function frame([left, top, width, height], [xmin, xmax], [ymin, ymax]) {
     if (!(width > 0 && height > 0 && xmax > xmin && ymax > ymin))
       throw Error('frame needs positive dimensions and increasing limits');
@@ -25,18 +38,9 @@ const fig = (() => {
       }
       path(points, color);
     }
-    function arrow(from, to, color = ink) {
-      const a=at(...from), b=at(...to);
-      const dx=b[0]-a[0], dy=b[1]-a[1], length=Math.hypot(dx,dy);
-      if (!length) return;
-      const size=Math.min(10,length*.36), u=dx/length, v=dy/length;
-      line(a,b,color,3);
-      const base=[b[0]-size*u,b[1]-size*v];
-      const points=[b,[base[0]-size*.48*v,base[1]+size*.48*u],
-                       [base[0]+size*.48*v,base[1]-size*.48*u]];
-      draw('polygon',{points:points.map(p=>p.join(',')).join(' '),fill:color});
-    }
-    return {at,path,curve,arrow};
+    return {at,path,curve,
+      line: (from,to,color,width) => line(at(...from),at(...to),color,width),
+      arrow: (from,to,color) => arrow(at(...from),at(...to),color)};
   }
   function grid([left, top, width, height], rows, columns) {
     if (!(width > 0 && height > 0 && Number.isInteger(rows) && rows > 0 &&
@@ -50,5 +54,5 @@ const fig = (() => {
       if (label !== '' && label != null) text(x+w/2,y+h/2,label,Math.min(19,h*.65));
     }};
   }
-  return {frame,grid,text,line};
+  return {frame,grid,text,line,arrow,circle};
 })();

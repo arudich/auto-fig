@@ -36,7 +36,7 @@ def session(key, model=MODEL):
         return sessions[key]
 
 
-def events(chunks, report_progress=False, scene=()):
+def events(chunks, report_progress=False, scene=(), *, vector_data=None, payload_kind=None):
     displayed={p["id"]:p for p in scene}
     decoder = json.JSONDecoder()
     buffer = ""
@@ -59,8 +59,15 @@ def events(chunks, report_progress=False, scene=()):
                 if len(buffer) > 65536:
                     raise ValueError("Drawing command exceeded the stream limit.")
                 break
+            if payload_kind is not None and isinstance(command,dict):
+                if 'op' not in command:
+                    command={'op':'panel','kind':payload_kind,'id':'main',**command}
+                elif command['op']==payload_kind and isinstance(command.get('kind'),str) and command['kind'] not in figures.DRAW:
+                    # In a typed payload an explicit matching operation selects its schema.
+                    # A descriptive subtype is metadata, not a competing drawing operation.
+                    command=dict(command,op='panel',kind=payload_kind)
             # An unambiguous panel-kind shorthand is normalized before the usual validation.
-            if isinstance(command,dict) and isinstance(command.get('op'),str) and command['op'] in figures.DRAW and 'kind' not in command:
+            if isinstance(command,dict) and isinstance(command.get('op'),str) and command['op'] in figures.DRAW and command.get('kind',command['op'])==command['op']:
                 command=dict(command,kind=command['op'],op='panel')
             if not isinstance(command,dict) or command.get('op') not in ('panel','delete','noop','restyle','caption'):
                 raise ValueError('The model returned an unsupported drawing command.')
@@ -73,6 +80,9 @@ def events(chunks, report_progress=False, scene=()):
                     prior=displayed.get(resolved['id'],{})
                     if 'appearance' in prior and 'appearance' not in resolved:
                         resolved=dict(resolved,appearance=prior['appearance'])
+                        event['command']=resolved
+                    if vector_data is not None and resolved.get('kind')=='vector':
+                        resolved=dict(resolved,data=vector_data)
                         event['command']=resolved
                     started=time.perf_counter()
                     event['svg']=figures.render(resolved)

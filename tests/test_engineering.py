@@ -61,3 +61,52 @@ class EngineeringFigures(unittest.TestCase):
         self.assertIn('<svg',first['svg'])
         with self.assertRaises(ValueError):
             next(events([json.dumps(dict(cmd,op='unknown'))]))
+
+    def test_sampled_alias_at_every_clock_tick_and_shift_error(self):
+        from sampled_views import sampled
+        ax=Figure().subplots()
+        sampled(ax,dict(domain=[.13,.63],period=.1,waveHz=2))
+        main,lower=ax.child_axes
+        first,second=[c.get_offsets() for c in main.collections]
+        np.testing.assert_allclose(first,second,atol=1e-12)
+        self.assertEqual(len(first),6)
+        self.assertIn('10 Hz',lower.get_xlabel())
+        np.testing.assert_allclose(lower.collections[-1].get_offsets()[:,1],0,atol=1e-12)
+
+        ax=Figure().subplots()
+        sampled(ax,dict(domain=[0,1],times=[0,.25],offset=.02,
+                        series=[dict(expr='sin(2*pi*x)',label='Signal')]))
+        residual=ax.child_axes[1].collections[-1].get_offsets()[:,1]
+        np.testing.assert_allclose(residual,[np.sin(.04*np.pi),np.cos(.04*np.pi)-1])
+        with self.assertRaises(ValueError):
+            sampled(ax,dict(domain=[0,1],times=[.25,.2],series=[dict(expr='x',label='Rate')]))
+
+    def test_links_keep_nodes_fixed_and_mark_only_changed_edges(self):
+        from relationship_views import links
+        data=dict(nodes=['A','B','X','Y'],states=[
+            dict(label='Before',edges=[['A','X'],['B','X']]),
+            dict(label='After',edges=[['A','Y'],['B','X']])])
+        ax=Figure().subplots()
+        links(ax,data)
+        before,after=ax.child_axes
+        positions=lambda band:{t.get_text():t.get_position() for t in band.texts if t.get_text() in data['nodes']}
+        self.assertEqual(positions(before),positions(after))
+        self.assertEqual(len(before.patches),2)
+        self.assertEqual(sum(p.get_linestyle()=='--' for p in before.patches),1)
+        self.assertTrue(all(p.get_linestyle()=='-' for p in after.patches))
+        with self.assertRaises(ValueError):
+            links(ax,dict(data,states=[dict(label='Invalid',edges=[['A','Z']])]))
+
+    def test_pilot_payload_and_vector_fallback_use_normal_parser(self):
+        payload=dict(title='Mappings',nodes=['A','B'],states=[dict(label='Before',edges=[['A','B']])])
+        result=next(events([json.dumps(payload)],payload_kind='links'))
+        self.assertEqual(result['command']['kind'],'links')
+        self.assertEqual(result['command']['id'],'main')
+        with self.assertRaises(ValueError):
+            next(events([json.dumps(payload)]))
+        descriptive=dict(payload,op='links',kind='graph',id='m')
+        self.assertEqual(next(events([json.dumps(descriptive)],payload_kind='links'))['command']['kind'],'links')
+        with self.assertRaises(ValueError):
+            next(events([json.dumps(dict(descriptive,kind='tree'))],payload_kind='links'))
+        custom=dict(kind='vector',title='Geometry',program='fig.circle(2,2,1);')
+        self.assertEqual(next(events([json.dumps(custom)],payload_kind='sampled'))['command']['kind'],'vector')

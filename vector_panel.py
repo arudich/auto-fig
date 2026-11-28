@@ -10,7 +10,13 @@ TAGS = set('path polygon polyline rect circle ellipse line text'.split())
 ATTRS = set('d points x y x1 y1 x2 y2 cx cy r rx ry width height transform fill stroke stroke-width stroke-dasharray stroke-linecap stroke-linejoin opacity fill-opacity stroke-opacity fill-rule marker-end font-family font-size font-weight text-anchor dominant-baseline'.split())
 PRELUDE = """
 const marks=[];
-function draw(tag,attrs,text=''){marks.push([tag,attrs,String(text)]);}
+function draw(tag,attrs,text=''){
+  if(tag==='arrow'){
+    tag='line';
+    attrs={...attrs,'marker-end':'url(#arrow)'};
+  }
+  marks.push([tag,attrs,String(text)]);
+}
 """
 
 
@@ -21,6 +27,9 @@ def vector(panel):
         raise ValueError('Vector height must be 180–1800.')
     if not isinstance(source,str) or not 1<=len(source)<=40000:
         raise ValueError('Supply a vector program of at most 40000 characters.')
+    if 'data' in panel:
+        encoded=json.dumps(panel['data'],ensure_ascii=True,allow_nan=False,separators=(',',':'))
+        source='const data=JSON.parse('+json.dumps(encoded)+');\n'+source
     try:
         proc=subprocess.run([sys.executable,'-I',str(Path(__file__).resolve())],input=source,
                             capture_output=True,text=True,timeout=4)

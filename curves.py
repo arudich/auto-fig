@@ -44,20 +44,24 @@ def evaluate(node, x):
     raise ValueError('Unsupported curve expression. Use the plot API reference.')
 
 
-def sample(expression, domain):
+def values_at(expression, x):
     if not isinstance(expression,str) or len(expression)>180:
         raise ValueError('Use a curve expression of at most 180 characters.')
-    if domain[0]>=domain[1]:
-        raise ValueError('A curve domain needs increasing endpoints.')
     try:
         tree=ast.parse(expression.strip().replace('^','**'),mode='eval')
     except SyntaxError as exc:
         raise ValueError('Invalid curve expression.') from exc
     if sum(1 for _ in ast.walk(tree))>90:
         raise ValueError('Curve expression is too complex.')
-    x=np.linspace(*domain,SAMPLES)
     with np.errstate(all='ignore'):
         y=np.broadcast_to(evaluate(tree.body,x),x.shape)
     if not np.isfinite(y).all():
         raise ValueError('Curve values must be finite across the requested domain.')
-    return x,y
+    return y
+
+
+def sample(expression, domain):
+    if domain[0]>=domain[1]:
+        raise ValueError('A curve domain needs increasing endpoints.')
+    x=np.linspace(*domain,SAMPLES)
+    return x,values_at(expression,x)
