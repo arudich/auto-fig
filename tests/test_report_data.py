@@ -56,6 +56,8 @@ class ReportDataTests(unittest.TestCase):
         frame=root.find('{http://www.w3.org/2000/svg}image')
         self.assertEqual(frame.get('width'),'430')
         self.assertEqual(frame.get('{http://www.w3.org/1999/xlink}href'),'data:image/png;base64,'+asset)
+        keyed=dict(panel,evidenceSlots={'Original':{k:v for k,v in slot.items() if k!='key'}})
+        self.assertEqual(report_art(keyed,{'Original':asset}),report_art(panel,{'Original':asset}))
         with self.assertRaises(ValueError):
             report_art(dict(panel,evidenceSlots=[dict(slot,x=800)]),{'Original':asset})
         with self.assertRaises(ValueError):

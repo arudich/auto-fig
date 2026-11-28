@@ -18,6 +18,7 @@ from trial import measure
 
 MODEL='gpt-6.2-sol'
 REQUESTS={
+ 'review-studio': """Make a compact standalone report on whether an automated judge can pick the diagram our reader prefers. Lead with the discrepancy between improvement on development topics and failure on other topics. Use a small aligned count display identifying the four pairs in each sample, and clearly distinguish match, opposite preference, and undetermined. Give the follow-up experiment's concrete win and losses. Then present the actual two new graph diffusion candidates at natural aspect ratio in evidenceSlots keyed exactly Original and Alternative. Keep them equally prominent and anonymous. Invite the reader to compare the diagrams in the linked room using the one concrete question in the data. Never suggest which one to prefer. Give the decision and next experiment clearly. Use large text and short lines, generous space, and a compact title.""",
  'human-history': """Make a visual handoff about recovering the reader's detailed editorial history. Lead with what was recovered, with the sources labeled clearly. Put the two actual binary-search previews side by side in two evidenceSlots keyed exactly Before and After; maintain aspect ratio and use the exact observed words to show how the reader distinguished clarity from balance, then accepted the revision. The previews are deliberately miniatures of overall composition. Below, compactly report the eight new historical specimens: four preferred revisions, three independent blind reviewers, each compared by total rubric score. Use a count display that makes matches, ties and reversals understandable. Give the decision and next experiment briefly. Keep text large with generous space and spell out what any count measures. Use data and do not overstate generalization. No approval question, no duplicate headers, and no title longer than one line.""",
  'blind-readers': """Author a standalone visual answer to the person whose historical slide decisions were tested. Give a clear takeaway in the headline. First show how often Luna, Terra and Sol recognized three accepted figures and rejected three declined ones. Use aligned, directly labeled counts on the same 0–3 scales. Identify the three paired subjects and what the reviewers actually saw. Distinguish recognizing the subject from agreeing with the reader. Below, show each of the four actual outcomes when Sol compared two versions twice, reversing their order. Use plain language such as 'picked yours twice', 'split', 'picked the other twice'; name the version for FFT and sampling. Keep the conclusion and next trial short. Audience has no knowledge of internal metrics. Use full words, strong type, generous gaps, clear boundaries and few labels. Maximum width 1000; leave room for every label. No evidence slot. No decorative dashboard or generic review request.""",
  'fft-finish': """Make the revised FFT slide itself the visual handoff. Show it at nearly full width, uncropped and undistorted in exactly one evidenceSlots window keyed FFT figure. Use a concise headline and very little outside text. Identify the reader's decision about the eight-sample explanation, the measured change in title lines, and what the phase arrows communicate. Put the next experiment in a single short footer. Leave the evidence window clear and give labels room. The revised export is a local replay of the drawing the reader praised. No question for the reader.""",
@@ -94,12 +95,13 @@ def replay_report(name,source_attempt,attempt):
     source=OUT/'authors'/f'{name}-{source_attempt}.json'
     dest=OUT/'authors'/f'{name}-{attempt}.json'
     original=json.loads(source.read_text())
-    if dest.exists() or not original.get('rawOutput'):
+    raw=original.get('rawOutput') or '\n'.join(json.dumps(c) for c in original['commands'])
+    if dest.exists() or not raw:
         raise ValueError('Use a new attempt number and an original with saved output.')
     report={k:original[k] for k in ('model','purpose','prompt','instructionsSha256','figureImages') if k in original}
     report.update(mode='offline',source=source.name,commands=[])
     try:
-        measure([original['rawOutput']],report,vector_data=original['prompt']['data'])
+        measure([raw],report,vector_data=original['prompt']['data'])
         export(report,dest.with_suffix('.png'))
     except Exception as exc:
         report['error']=str(exc)
@@ -109,6 +111,30 @@ def replay_report(name,source_attempt,attempt):
 
 
 def data_for(name):
+    if name=='review-studio':
+        from collections import Counter
+        from PIL import Image
+        grader=ROOT/'evaluation/grader'
+        study=json.loads((grader/'outcome.json').read_text())
+        rounds=json.loads((grader/'rounds/001/selection.json').read_text())
+        queued=json.loads((grader/'graph-wave/queue.json').read_text())[0]
+        samples=[]
+        for phase,topics in [('development','FFT, cache misses, timing jitter, sampling'),
+                             ('transfer','BVH and octree, binary search, two four-card codes')]:
+            for version,rows in study[phase].items():
+                counts=Counter(row['result'] for row in rows.values())
+                samples.append(dict(phase=phase,topics=topics,grader=version,pairs=len(rows),
+                                    matched=counts['match'],opposite=counts['reverse'],undetermined=counts['abstain']))
+        examples=[]
+        for label,entry in zip(('Original','Alternative'),queued['images']):
+            with Image.open(ROOT/entry['path']) as img:
+                examples.append(dict(key=label,path=entry['path'],width=img.width,height=img.height,sha256=entry['sha256']))
+        return dict(samples=samples,examples=examples,
+                    procedure='Judge sees only the two pictures, twice in opposite orders. Both choices must agree.',
+                    refinement=dict(fixed=rounds['fixed'],lost=rounds['missed'],selected=rounds['selected']),
+                    decision='Keep automated preferences for triage. Neither proposed change earned promotion.',
+                    nextExperiment='Compare a prediction recorded in advance with a new preference on graph diffusion.',
+                    question='Which drawing makes it easier to tell where heat flows next and why?')
     if name=='human-history':
         human=ROOT/'evaluation/human'
         history=json.loads((human/'summary.json').read_text())

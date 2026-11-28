@@ -125,17 +125,38 @@ def records():
                          first=None,end=run['elapsedMs']/1000 if 'elapsedMs' in run else None,scores=None,image=case['path'],note=note,
                          reviewDurationMs=run.get('elapsedMs'),blindRatings=review.get('ratings'),
                          readerSlideReady=case['humanSlideReady']))
-    for path in sorted((blind/'pairs').glob('*.json')):
+    grader=ROOT/'evaluation/grader'
+    pair_paths=[*((blind/'pairs').glob('*.json')),*grader.glob('runs/*/*.json'),
+                *grader.glob('rounds/*/judgments/*.json'),*grader.glob('*/wave-results/*.json')]
+    for path in sorted(pair_paths):
         run=json.loads(path.read_text())
-        a,b=(cases[i] for i in run['order'])
+        group='paired blind readers'
+        specimens=cases
+        if path.parent.name=='wave-results':
+            group='prospective readers'
+            room=path.stem.rsplit('--',1)[0]
+            queue=json.loads((path.parent.parent/'queue.json').read_text())
+            entry=next(item for item in queue if item['room']==room)
+            specimens={item['id']:dict(item,name=room) for item in entry['images']}
+        elif path.parent.name=='judgments':
+            group='grader refinement '+path.parent.parent.name
+        elif grader in path.parents:
+            group='grader '+path.parent.name
+        a,b=(specimens[i] for i in run['order'])
         if run['imageSha256']!=[a['sha256'],b['sha256']]:
             raise ValueError('Paired review specimens changed')
         review=run.get('review',{})
-        rows.append(dict(path=str(path.relative_to(ROOT)),group='paired blind readers',topic=a['name'],
+        rows.append(dict(path=str(path.relative_to(ROOT)),group=group,topic=a['name'],
                          model=run['model'].split('-')[-1],arm='/'.join(run['order']),status=run['status'],
                          first=None,end=run['elapsedMs']/1000 if 'elapsedMs' in run else None,scores=None,
                          image=None,note=review.get('reason') or run.get('error'),readerSlideReady=None,
                          comparedImages=[a['path'],b['path']],blindChoice=review.get('choice')))
+    for path in sorted(grader.glob('rounds/*/proposal.json')):
+        proposal=json.loads(path.read_text())
+        rows.append(dict(path=str(path.relative_to(ROOT)),group='grader proposals',topic='review rubric',
+                         model=proposal['model'].split('-')[-1],arm='round '+path.parent.name,
+                         status=proposal['status'],first=None,end=None,scores=None,image=None,
+                         note=proposal.get('proposal',{}).get('change') or proposal.get('error'),readerSlideReady=None))
     return rows
 
 

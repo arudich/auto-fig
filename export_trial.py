@@ -25,7 +25,10 @@ def report_art(panel, images):
     root=ET.fromstring(art)
     ns='{http://www.w3.org/2000/svg}'
     used=set()
-    for slot in panel.get('evidenceSlots',[]):
+    slots=panel.get('evidenceSlots',[])
+    if isinstance(slots,dict):
+        slots=[dict(bounds,key=key) for key,bounds in slots.items()]
+    for slot in slots:
         key=slot['key']
         if key not in images or key in used:
             raise ValueError('Each evidence window must name one distinct supplied PNG.')

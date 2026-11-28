@@ -150,17 +150,16 @@ class Handler(SimpleHTTPRequestHandler):
         if not self.allowed():
             return
         url = urlsplit(self.path)
+        if url.path == "/reports/latest.png":
+            report=ROOT/'evaluation/report/progress.png'
+            if not report.is_file():return self.send_error(404)
+            return self.png(report.read_bytes())
         if url.path == "/api/reviews":
             query=parse_qs(url.query)
             try:
                 result=review_studio.get(query.get('room',[None])[0],query.get('image',[None])[0],query.get('export')==['1'])
                 if isinstance(result,bytes):
-                    self.send_response(200)
-                    self.send_header('Content-Type','image/png')
-                    self.send_header('Content-Length',str(len(result)))
-                    self.end_headers()
-                    self.wfile.write(result)
-                    return
+                    return self.png(result)
                 return self.reply(result)
             except (ValueError,OSError,sqlite3.Error) as exc:
                 return self.reply({'error':str(exc)},400)
@@ -186,6 +185,14 @@ class Handler(SimpleHTTPRequestHandler):
         if self.path == "/api/status":
             return self.reply({"connected":auth.status(),"name":os.getenv("AUTOFIG_NAME","Auto Fig")})
         super().do_GET()
+
+    def png(self,image):
+        self.send_response(200)
+        self.send_header('Content-Type','image/png')
+        self.send_header('Cache-Control','no-cache')
+        self.send_header('Content-Length',str(len(image)))
+        self.end_headers()
+        self.wfile.write(image)
 
     def do_POST(self):
         if not self.allowed():
