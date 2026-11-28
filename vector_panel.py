@@ -1,5 +1,6 @@
 """Compute static SVG marks in an isolated, resource-limited QuickJS process."""
 import json
+import math
 from pathlib import Path
 import re
 import subprocess
@@ -46,7 +47,20 @@ def vector(panel):
                         'width':'1000','height':str(height),'font-family':'Arial, sans-serif'})
     arrow_ids={}
     definitions=None
+    parent = root
     for tag,attrs,value in marks:
+        if tag == 'viewport':
+            if (parent is not root or not isinstance(attrs, dict) or set(attrs) != {'x', 'y', 'width', 'height'}
+                    or not all(type(v) in (int, float) and math.isfinite(v) for v in attrs.values())
+                    or min(attrs['width'], attrs['height']) <= 0):
+                raise ValueError('Invalid snapshot bounds.')
+            parent = SubElement(root, 'svg', {**{k:str(v) for k,v in attrs.items()}, 'overflow':'hidden'})
+            continue
+        if tag == 'endViewport':
+            if parent is root:
+                raise ValueError('Unmatched snapshot boundary.')
+            parent = root
+            continue
         if tag not in TAGS or not isinstance(attrs,dict) or attrs.keys()-(TEXT_ATTRS if tag=='text' else ATTRS):
             raise ValueError(f'Unsupported vector element or attribute on {tag}.')
         if tag=='line':
@@ -82,11 +96,11 @@ def vector(panel):
         if not isinstance(value,str):
             raise ValueError('Vector text must be a string.')
         if tag != 'text':
-            SubElement(root, tag, clean)
+            SubElement(parent, tag, clean)
             continue
-        label, math = prepare_label(value)
-        if not math:
-            SubElement(root, tag, clean).text = label
+        label, needs_math = prepare_label(value)
+        if not needs_math:
+            SubElement(parent, tag, clean).text = label
             continue
         size = float(clean.pop('font-size', 16))
         weight = clean.pop('font-weight', 'normal')
@@ -103,8 +117,10 @@ def vector(panel):
             y += height - depth
         elif baseline == 'text-after-edge':
             y -= depth
-        outer = SubElement(root, 'g', clean)
+        outer = SubElement(parent, 'g', clean)
         SubElement(outer, 'path', {'d': outline, 'transform': f'translate({x} {y}) scale(1 -1)'})
+    if parent is not root:
+        raise ValueError('Unclosed snapshot boundary.')
     return tostring(root,encoding='unicode')
 
 

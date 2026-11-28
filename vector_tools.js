@@ -88,5 +88,22 @@ const fig = (() => {
       }
     }
   }
-  return {frame,grid,text,line,arrow,circle,couplings};
+  // Each state uses the same local coordinate system inside its own SVG viewport.
+  function snapshots([x, y, width, height], states, paint) {
+    if (!Array.isArray(states) || states.length < 2 || states.length > 4 ||
+        ![x,y,width,height].every(Number.isFinite) || width <= 0 ||
+        height / states.length < 72 || typeof paint !== 'function')
+      throw Error('Use two to four snapshots with room for each state.');
+    const pitch = height / states.length, body = pitch - 36;
+    states.forEach((state, index) => {
+      if (!state || typeof state.label !== 'string' || !state.label.trim())
+        throw Error('Give every snapshot an action or state label.');
+      const top = y + index * pitch;
+      text(x + 4, top + 15, state.label, 21, ink, 'start');
+      marks.push(['viewport', {x, y: top + 31, width, height: body}, '']);
+      paint(state, width, body);
+      marks.push(['endViewport', {}, '']);
+    });
+  }
+  return {frame,grid,text,line,arrow,circle,couplings,snapshots};
 })();

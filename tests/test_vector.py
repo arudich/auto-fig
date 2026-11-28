@@ -50,3 +50,15 @@ class VectorTests(unittest.TestCase):
         self.assertEqual(root[0].attrib['letter-spacing'],'1.2')
         with self.assertRaises(ValueError):
             figures.render(dict(panel,program="draw('text',{'letter-spacing':'inherit'},'Outcome')"))
+
+    def test_snapshots_share_coordinates_inside_separate_clipped_viewports(self):
+        panel = dict(kind='vector', title='Observe a change',
+                     program="fig.snapshots([20,30,600,300],[{label:'Start',v:2},{label:'Stop',v:7}],"
+                             "s=>fig.text(50,60,s.v))")
+        root = ElementTree.fromstring(figures.render(panel))
+        views = root.findall('{*}svg')
+        self.assertEqual(len(views), 2)
+        self.assertLess(float(views[0].get('y')) + float(views[0].get('height')), float(views[1].get('y')))
+        self.assertEqual([v.get('overflow') for v in views], ['hidden', 'hidden'])
+        self.assertEqual([(v[0].get('x'), v[0].get('y'), v[0].text) for v in views],
+                         [('50','60','2'), ('50','60','7')])
