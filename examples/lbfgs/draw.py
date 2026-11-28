@@ -67,7 +67,7 @@ def worked_example():
     assert np.allclose(trial_losses, [4.5, .146484375, .03662109375])
     assert np.allclose(downhill, coefficients[0] * changes[-1] + residuals[0])
     assert np.isclose((inverse @ changes[-1]) @ residuals[0], changes[-1] @ trimmed)
-    return dict(positions=positions.tolist(), gradients=(positions @ hessian.T).tolist(),
+    return dict(hessian=hessian.tolist(), positions=positions.tolist(), gradients=(positions @ hessian.T).tolist(),
                 alpha=coefficients, residuals=np.array(residuals).tolist(),
                 baseStep=base_step.tolist(), returns=np.array(returns).tolist(), steps=steps.tolist(), slopes=changes.tolist(), b=downhill.tolist(),
                 q=residuals[0].tolist(), r=incoming.tolist(), t=trimmed.tolist(), p=result.tolist(),
@@ -80,9 +80,10 @@ def build():
     shared = (HERE / 'geometry.js').read_text()
     data = worked_example()
     panels = [
-        dict(id='measure-and-split', height=975, title='From a Measured Move to the Next Step',
-             headline='How L-BFGS Learns a Search Direction', titleRole='subtitle', script='figure.js'),
-        dict(id='correct-and-reuse', height=1505, title='Turn the Remaining Gradient Into a Step', script='memory.js'),
+        dict(id='loss-landscape', height=267, title='From a Measured Move to the Next Step',
+             headline='How L-BFGS Learns a Search Direction', titleRole='subtitle', script='landscape.js'),
+        dict(id='measure-and-split', height=975, title='A Key to the Two Vector Spaces', script='figure.js'),
+        dict(id='correct-and-reuse', height=1647, title='Turn the Remaining Gradient Into a Step', script='memory.js'),
     ]
     commands = []
     for panel in panels:

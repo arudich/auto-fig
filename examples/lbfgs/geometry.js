@@ -38,13 +38,3 @@ function centered(x,y,s,size=19,c=ink){txt(x,y,s,size,c,650,'middle');}
 
 function add(a,b){return [a[0]+b[0],a[1]+b[1]];}
 function scale(a,k){return [a[0]*k,a[1]*k];}
-function contours(F) {
-  for(const radius of [.52,1.05,1.75,Math.sqrt(7)]){
-    const pts=[];
-    for(let i=0;i<=180;i++){
-      const angle=2*Math.PI*i/180,y=radius*Math.sin(angle)/Math.sqrt(3);
-      pts.push(F([radius*Math.cos(angle)-y,y]));
-    }
-    fig.path(pts,'#bfd0d4','none',1.6);
-  }
-}
