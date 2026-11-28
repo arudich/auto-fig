@@ -34,6 +34,9 @@ def records():
     fft=json.loads((ENG/'fft-calibration.json').read_text())
     accepted[fft['candidate']]=fft['readerSlideReady']
     qualifications[fft['candidate']]=fft['reason']
+    if 'sumReview' in fft:
+        review=fft['sumReview']
+        qualifications[review['candidate']]=review['reader_answer']
     reviews={}
     for file in sorted(ENG.rglob('reviews.csv')):
         with file.open() as stream:
@@ -62,7 +65,14 @@ def records():
                 model=original['model']
                 condition='offline replay'
             elif replay:
-                original=json.loads((ENG/d.get('sourceBatch','runs')/d['source']).read_text())
+                original=d
+                ancestry={path}
+                while original.get('mode')=='offline':
+                    source=ENG/original.get('sourceBatch','runs')/original['source']
+                    if source in ancestry:
+                        raise ValueError('Replay points back to itself: '+str(path))
+                    ancestry.add(source)
+                    original=json.loads(source.read_text())
                 model=original['model']
                 condition=original['condition']
             else:
