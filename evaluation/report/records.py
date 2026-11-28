@@ -117,6 +117,12 @@ def records():
                 if event and event['value'] in ('slide-ready','revise'):
                     reader_accepted=event['value']=='slide-ready'
             reader_note={'readerQualification':qualifications[image_path]} if image_path in qualifications else {}
+            if d.get('phase')=='drawer' and ROOT/'evaluation/refinement/runs' in path.parents:
+                rows.append(dict(path=str(rel),group='chain drawing edits',topic=topic,model=d['model'].split('-')[-1],
+                                 arm=path.parent.name.split('--',1)[1]+' '+path.stem,status=d['status'],
+                                 first=first/1000 if first is not None else None,end=d.get('totalMs',d.get('elapsedMs',0))/1000,
+                                 scores=None,image=image_path,note=d.get('error') or d['prompt'],readerSlideReady=reader_accepted))
+                continue
             rows.append(dict(path=str(rel),group='offline replays' if replay else 'Sol report generation' if path.parent==OUT/'authors' else batch if engineering else 'earlier trials',
                              topic=topic,model=model,arm=condition,status=state,first=None if first is None else first/1000,
                              end=None if complete is None else complete/1000,scores=[int(review[k]) for k in SCORES] if review else None,
@@ -195,6 +201,32 @@ def records():
                          arm='reader request',model=(turn['model'] or 'unknown').split('-')[-1],
                          status='saved revision' if digest else 'no saved revision',first=None,end=None,
                          scores=None,image=image,note=turn['text'],readerSlideReady={'slide-ready':True,'revise':False}.get(verdict)))
+    for path in sorted((ROOT/'evaluation/refinement/export-checks').glob('*.json')):
+        d=json.loads(path.read_text())
+        rows.append(dict(path=str(path.relative_to(ROOT)),group='local PNG export',topic='L-BFGS formula layout',
+                         model='local',arm='output detection '+path.stem,status=d['status'],first=None,
+                         end=d['elapsedMs']/1000 if 'elapsedMs' in d else None,scores=None,image=d['image'],
+                         note=d.get('error') or 'All RGBA pixels match the prior local compositor output.',readerSlideReady=None))
+    for path in sorted((ROOT/'evaluation/refinement/runs').glob('*/*.json')):
+        d=json.loads(path.read_text())
+        if d.get('phase')=='renderer-replay':
+            rows.append(dict(path=str(path.relative_to(ROOT)),group='local PNG export',topic='L-BFGS formula layout',
+                             model=d['model'].split('-')[-1],arm='local compositor',status=d['status'],first=None,
+                             end=d.get('elapsedMs',0)/1000,scores=None,image=d.get('image'),note=d.get('error') or
+                             'Offline replay of edit 1 from identical commands. Elapsed includes browser PNG export.',readerSlideReady=None))
+            continue
+        if d.get('phase')!='critic' and not path.stem.startswith('comparison'):continue
+        topic,arm=path.parent.name.split('--',1)
+        r=d.get('review',{})
+        pair={}
+        if path.stem.startswith('comparison'):
+            chain=json.loads((path.parent/'chain.json').read_text())
+            images={s['sha']:s['image'] for s in chain['stages']}
+            pair=dict(comparedImages=[images[sha] for sha in d['imageSha256']],blindChoice=r.get('choice'))
+        rows.append(dict(path=str(path.relative_to(ROOT)),group='chain critiques' if d.get('phase')=='critic' else 'chain endpoint comparisons',
+                         topic=topic,model=d['model'].split('-')[-1],arm=arm+' '+path.stem,status=d['status'],
+                         first=None,end=d['elapsedMs']/1000 if 'elapsedMs' in d else None,scores=None,image=d.get('image'),
+                         note=d.get('error') or r.get('observation') or r.get('reason'),readerSlideReady=None,**pair))
     return rows
 
 

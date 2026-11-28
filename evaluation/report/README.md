@@ -2,7 +2,7 @@
 
 [![Progress and the slide-quality decision](progress.png)](progress.png)
 
- · [Report source](authors/revision-scope-1.json)
+[Draft at full size](../engineering/chain-seeds/lbfgs--luna--current.png) · [Edit 1 at full size](../refinement/runs/lbfgs--luna--luna--verified/draw-1-attempt-1.png) · [Edit 2 at full size](../refinement/runs/lbfgs--luna--luna--verified/draw-2-attempt-1.png) · [Report source](authors/critic-chains-1.json)
 
 <details><summary>Experiment plots and complete run atlas</summary>
 
@@ -90,6 +90,17 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R124](../engineering/calibrated/bayes--luna--current.json) | bayes | luna · current | [PNG](../engineering/calibrated/bayes--luna--current.png) | The correct ten red tiles stand together in a 100-flag array. The population denominator is absent, so the reader cannot locate those flags inside the 1,000. The bank criterion on the posterior passes. Malformed tail. |
 | [R125](../engineering/calibrated/newton--luna--before-calibration.json) | newton | luna · before-calibration | [PNG](../engineering/calibrated/newton--luna--before-calibration.png) | The first intercept is correct. For x squared at 0.2 the tangent intercept is 0.1, while the drawing labels zero and supplies no large-jump example. Inset obscures the main graph. |
 | [R126](../engineering/calibrated/newton--luna--current.json) | newton | luna · current | [PNG](../engineering/calibrated/newton--luna--current.png) | The large intercept is numerically correct at about 52.14, outside the displayed domain. Different functions and different heights contradict the same-height key. The tangent crosses the neighboring chart; malformed tail. |
+
+### Chain-seeds · page 1 of 1
+
+[![Chain-seeds · page 1 of 1](atlas/chain-seeds-R402.png)](atlas/chain-seeds-R402.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R402](../engineering/chain-seeds/lbfgs--luna--current.json) | lbfgs | luna · current | [PNG](../engineering/chain-seeds/lbfgs--luna--current.png) | — |
+| [R403](../engineering/chain-seeds/lbfgs--terra--current.json) | lbfgs | terra · current | [PNG](../engineering/chain-seeds/lbfgs--terra--current.png) | — |
+| [R404](../engineering/chain-seeds/red-black-tree--luna--current.json) | red-black-tree | luna · current | [PNG](../engineering/chain-seeds/red-black-tree--luna--current.png) | — |
+| [R405](../engineering/chain-seeds/red-black-tree--terra--current.json) | red-black-tree | terra · current | [PNG](../engineering/chain-seeds/red-black-tree--terra--current.png) | — |
 
 ### Offline replays · page 1 of 7
 
@@ -742,6 +753,33 @@ Each keyed row links to its saved record and, when available, its exported figur
 |---|---|---|---|---|
 | [R119](../engineering/value-check/immutable-snapshot--luna--payload.json) | immutable-snapshot | luna · payload | [PNG](../engineering/value-check/immutable-snapshot--luna--payload.png) | All bindings and contents after allocation are correct. The first state prematurely shows Y containing BAT. Fails fidelity. |
 
+### Chain drawing edits · page 1 of 2
+
+[![Chain drawing edits · page 1 of 2](atlas/chain-drawing-edits-R406.png)](atlas/chain-drawing-edits-R406.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R406](../refinement/runs/lbfgs--luna--luna/draw-1-attempt-1.json) | lbfgs | luna · luna--luna draw-1-attempt-1 | [PNG](../refinement/runs/lbfgs--luna--luna/draw-1-attempt-1.png) | The arithmetic in “Apply the Stored Curvature” does not follow the listed pairs; the unexplained value (−1.8, 1.8) appears after subtracting the newer Δg. Replace the worked-vector values and arrows with a consistent calculation using the listed pairs, or explicitly show the curvature coefficients that produce the current values. Preserve: Keep the contour-path illustration and the clearly distinguished older/newer stored pairs. |
+| [R407](../refinement/runs/lbfgs--luna--luna--verified/draw-1-attempt-1.json) | lbfgs | luna · luna--luna--verified draw-1-attempt-1 | [PNG](../refinement/runs/lbfgs--luna--luna--verified/draw-1-attempt-1.png) | The worked calculation omits the coefficients for the pair updates: for example, it shows “Subtract Along Δg” but not the factor multiplying Δx. Without those factors, a reader cannot verify how the stored pairs turn (3, 18) into the displayed vectors or connect the arithmetic to the two-loop recursion. Add the computed scalar coefficient beside each “Subtract Along Δg” and “Add Along Δx” operation, so each shown vector update can be checked; keep the existing pair values and update order. Preserve: Keep the contour-and-arrow comparison, the distinct older/newer pair colors, and the final sign reversal; together they show how stored curvature changes the search direction. |
+| [R408](../refinement/runs/lbfgs--luna--luna--verified/draw-2-attempt-1.json) | lbfgs | luna · luna--luna--verified draw-2-attempt-1 | [PNG](../refinement/runs/lbfgs--luna--luna--verified/draw-2-attempt-1.png) | The two recursion formulas at the bottom are rendered as raw LaTeX text and overlap, so the reader cannot check how α and β are calculated. This blocks verification of the worked example even though the visible vector updates are consistent with the stated operations. Replace only the garbled formula line with legible typeset formulas for αᵢ=(sᵢ·q)/(sᵢ·yᵢ) and βᵢ=(yᵢ·r)/(sᵢ·yᵢ), with the existing loop directions; keep the worked vector steps and their values unchanged. Preserve: Keep the color-coded older/newer pairs, equal-length direction arrows, and the numerical sequence (3,18) → (0,18) → (−1.8,1.8) → (−1.44,2.16) → (3,2.16) → (−3,−2.16), which visibly supports the example. |
+| [R409](../refinement/runs/lbfgs--luna--terra/draw-1-attempt-1.json) | lbfgs | luna · luna--terra draw-1-attempt-1 | [PNG](../refinement/runs/lbfgs--luna--terra/draw-1-attempt-1.png) | In “Apply the Stored Curvature,” the subtraction and addition weights are not shown, so the reader cannot reproduce the two-loop recursion from the stored pairs. Add the compact update rules beside the two passes: αᵢ=(Δxᵢ·q)/(Δgᵢ·Δxᵢ), q←q−αᵢΔgᵢ; βᵢ=(Δgᵢ·r)/(Δgᵢ·Δxᵢ), r←r+(αᵢ−βᵢ)Δxᵢ. Preserve: Keep the correct numerical walkthrough, pair order, scaling by 1, and comparison of the two descent directions. |
+| [R410](../refinement/runs/lbfgs--terra--luna/draw-1-attempt-1.json) | lbfgs | terra · terra--luna draw-1-attempt-1 | [PNG](../refinement/runs/lbfgs--terra--luna/draw-1-attempt-1.png) | That first arithmetic step conflicts with the visible newer gradient change Δg = (−1, 0): subtracting any scalar multiple of it leaves the second component at 18 and cannot change the first component from 3 to 0. Correct the “Subtract Along Δg” operation and its displayed result to match the stated L-BFGS recursion; for example, if the intended result is (0, 18), show the actual vector being subtracted. Recompute subsequent values and the final descent direction from that correction. Preserve: Keep the paired color coding, the contour-path illustration, and the explicit stored-pair values; they make the memory idea and its link to the search direction easy to follow. |
+| [R411](../refinement/runs/lbfgs--terra--luna/draw-2-attempt-1.json) | lbfgs | terra · terra--luna draw-2-attempt-1 | [PNG](../refinement/runs/lbfgs--terra--luna/draw-2-attempt-1.png) | The example’s stated loss is ½(x₁²+9x₂²), whose gradient is (x₁,9x₂), but the stored gradient change for the older pair s=(−1,−1) is shown as y=(−1,−9). For this quadratic that step gives y=(−1,−9), so the pair is consistent; however, the plotted arrows are explicitly equal length, obscuring that the actual L-BFGS direction has a different scale from steepest descent. Remove the “Arrows Have Equal Length” note and scale the orange and dashed arrows proportionally to their vectors, or clearly mark the arrows as direction-only schematics. Preserve: Keep the contour plot, the two color-coded stored pairs, and the worked two-loop arithmetic; together they make the curvature-memory example concrete. |
+| [R412](../refinement/runs/red-black-tree--luna--luna/draw-1-attempt-1.json) | red-black-tree | luna · luna--luna draw-1-attempt-1 | — | The model returned an unsupported drawing command. |
+| [R413](../refinement/runs/red-black-tree--luna--luna/draw-1-attempt-2.json) | red-black-tree | luna · luna--luna draw-1-attempt-2 | — | Inference exceeded 125 seconds. |
+| [R414](../refinement/runs/red-black-tree--luna--luna--verified/draw-1-attempt-1.json) | red-black-tree | luna · luna--luna--verified draw-1-attempt-1 | [PNG](../refinement/runs/red-black-tree--luna--luna--verified/draw-1-attempt-1.png) | The diagram’s routes all have the same depth, so it does not illustrate the claimed worst case: a shortest route with only black nodes versus a longest route alternating black and red. That contrast is the concrete reason the red–red rule limits path length. Locally redraw one subtree so one root-to-NIL route ends sooner with black nodes only, while another alternates red and black and is at most twice as long; mark the shared black-node count on both routes. Keep the existing rule captions and NIL leaves. Preserve: Keep the visible red/black node distinction, the no-red–red rule, and the explanation that all root-to-NIL paths share a black-node count. |
+| [R415](../refinement/runs/red-black-tree--luna--luna--verified/draw-2-attempt-1.json) | red-black-tree | luna · luna--luna--verified draw-2-attempt-1 | [PNG](../refinement/runs/red-black-tree--luna--luna--verified/draw-2-attempt-1.png) | The route labels say “SHORT · 3 BLACK” and “LONG · 3 BLACK,” but the example paths below give 3 nodes versus 4 nodes. That mismatch obscures the key distinction between equal black height and total path length, which is central to explaining why the tree stays balanced. Change the long-route label to “LONG · 4 NODES” (or “LONG · 3 BLACK, 1 RED”) so it agrees with the path count; keep both routes and their equal black-node counts visible for comparison. Preserve: Keep the NIL leaves and the note that NIL counts as black: they make the black-height calculation checkable. Preserve the red-node marking and non-adjacency rule, which support the at-most-twice argument. |
+
+### Chain drawing edits · page 2 of 2
+
+[![Chain drawing edits · page 2 of 2](atlas/chain-drawing-edits-R416.png)](atlas/chain-drawing-edits-R416.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R416](../refinement/runs/red-black-tree--luna--terra/draw-1-attempt-1.json) | red-black-tree | luna · luna--terra draw-1-attempt-1 | [PNG](../refinement/runs/red-black-tree--luna--terra/draw-1-attempt-1.png) | The figure explains why the color rules limit path lengths, but not how those rules are maintained when nodes are inserted or deleted. Add one sentence below the path-length explanation: “After insertion or deletion, recoloring and rotations restore the red-black rules.” Preserve: Keep the colored tree, equal black-count statement, and explanation that red nodes cannot be adjacent. |
+| [R417](../refinement/runs/red-black-tree--terra--luna/draw-1-attempt-1.json) | red-black-tree | terra · terra--luna draw-1-attempt-1 | [PNG](../refinement/runs/red-black-tree--terra--luna/draw-1-attempt-1.png) | The diagram’s NIL leaves are visibly misaligned/overlapping under D and E, making several paths hard to trace. More importantly, the claim that every path has 3 black nodes is correct only when counting A, C, G and the NIL leaf on the longest path (or A, D/E and NIL on the left), while other branches have fewer black internal nodes; the caption’s wording blurs this distinction. Replace the caption with “Every root-to-NIL path has 3 black nodes, counting NIL” and spread the overlapping NIL boxes under D and E so each child link ends at its own leaf. Preserve: Keep the two contrasting valid paths, the red/black coloring, and the three-step explanation leading to the height bound. |
+| [R418](../refinement/runs/red-black-tree--terra--luna/draw-2-attempt-1.json) | red-black-tree | terra · terra--luna draw-2-attempt-1 | [PNG](../refinement/runs/red-black-tree--terra--luna/draw-2-attempt-1.png) | The example does not actually show equal black counts: A→C→NIL contains only two black nodes (A and C), while A→B→D→NIL contains three (A, D, and NIL); the short path’s NIL is drawn gray, despite the caption saying every NIL is black. Make all NIL leaves visually black, and change the short-path example to one with three black nodes as stated, or correct the stated count and path so the two paths genuinely match. Preserve: Keep the labeled tree and the numbered explanation connecting equal black counts and separated red nodes to the height bound; these make the balancing argument easy to follow. |
+
 ### Sol report generation · page 1 of 4
 
 [![Sol report generation · page 1 of 4](atlas/Sol-report-generation-R185.png)](atlas/Sol-report-generation-R185.png)
@@ -754,17 +792,18 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R138](authors/cache-review-1.json) | cache-review | 6.2-sol · attempt 1 | [PNG](authors/cache-review-1.png) | — |
 | [R132](authors/calibrated-1.json) | calibrated | 6.2-sol · attempt 1 | [PNG](authors/calibrated-1.png) | — |
 | [R088](authors/comparison-1.json) | comparison | 6.2-sol · attempt 1 | [PNG](authors/comparison-1.png) | — |
+| [R419](authors/critic-chains-1.json) | critic-chains | 6.2-sol · attempt 1 | [PNG](authors/critic-chains-1.png) | — |
 | [R321](authors/drawer-memory-1.json) | drawer-memory | 6.2-sol · attempt 1 | [PNG](authors/drawer-memory-1.png) | — |
 | [R396](authors/equal-rates-1.json) | equal-rates | 6.2-sol · attempt 1 | — | — |
 | [R397](authors/equal-rates-2.json) | equal-rates | 6.2-sol · attempt 2 | [PNG](authors/equal-rates-2.png) | — |
-| [R398](authors/equal-rates-3.json) | equal-rates | 6.2-sol · attempt 3 | [PNG](authors/equal-rates-3.png) | — |
 
 ### Sol report generation · page 2 of 4
 
-[![Sol report generation · page 2 of 4](atlas/Sol-report-generation-R209.png)](atlas/Sol-report-generation-R209.png)
+[![Sol report generation · page 2 of 4](atlas/Sol-report-generation-R398.png)](atlas/Sol-report-generation-R398.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R398](authors/equal-rates-3.json) | equal-rates | 6.2-sol · attempt 3 | [PNG](authors/equal-rates-3.png) | — |
 | [R209](authors/fft-finish-1.json) | fft-finish | 6.2-sol · attempt 1 | [PNG](authors/fft-finish-1.png) | — |
 | [R195](authors/fft-groups-1.json) | fft-groups | 6.2-sol · attempt 1 | [PNG](authors/fft-groups-1.png) | — |
 | [R202](authors/fft-pairs-1.json) | fft-pairs | 6.2-sol · attempt 1 | [PNG](authors/fft-pairs-1.png) | — |
@@ -774,14 +813,14 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R122](authors/handoff-2.json) | handoff | 6.2-sol · attempt 2 | [PNG](authors/handoff-2.png) | — |
 | [R089](authors/history-1.json) | history | 6.2-sol · attempt 1 | [PNG](authors/history-1.png) | — |
 | [R244](authors/human-history-1.json) | human-history | 6.2-sol · attempt 1 | [PNG](authors/human-history-1.png) | — |
-| [R111](authors/latency-1.json) | latency | 6.2-sol · attempt 1 | [PNG](authors/latency-1.png) | — |
 
 ### Sol report generation · page 3 of 4
 
-[![Sol report generation · page 3 of 4](atlas/Sol-report-generation-R371.png)](atlas/Sol-report-generation-R371.png)
+[![Sol report generation · page 3 of 4](atlas/Sol-report-generation-R111.png)](atlas/Sol-report-generation-R111.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R111](authors/latency-1.json) | latency | 6.2-sol · attempt 1 | [PNG](authors/latency-1.png) | — |
 | [R371](authors/network-refinement-1.json) | network-refinement | 6.2-sol · attempt 1 | [PNG](authors/network-refinement-1.png) | — |
 | [R142](authors/outcome-color-1.json) | outcome-color | 6.2-sol · attempt 1 | [PNG](authors/outcome-color-1.png) | — |
 | [R143](authors/outcome-color-2.json) | outcome-color | 6.2-sol · attempt 2 | [PNG](authors/outcome-color-2.png) | — |
@@ -791,14 +830,14 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R401](authors/revision-scope-1.json) | revision-scope | 6.2-sol · attempt 1 | [PNG](authors/revision-scope-1.png) | — |
 | [R157](authors/sampling-choice-1.json) | sampling-choice | 6.2-sol · attempt 1 | [PNG](authors/sampling-choice-1.png) | — |
 | [R167](authors/scale-transfer-1.json) | scale-transfer | 6.2-sol · attempt 1 | — | — |
-| [R090](authors/selection-1.json) | selection | 6.2-sol · attempt 1 | [PNG](authors/selection-1.png) | — |
 
 ### Sol report generation · page 4 of 4
 
-[![Sol report generation · page 4 of 4](atlas/Sol-report-generation-R173.png)](atlas/Sol-report-generation-R173.png)
+[![Sol report generation · page 4 of 4](atlas/Sol-report-generation-R090.png)](atlas/Sol-report-generation-R090.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R090](authors/selection-1.json) | selection | 6.2-sol · attempt 1 | [PNG](authors/selection-1.png) | — |
 | [R173](authors/threshold-legend-1.json) | threshold-legend | 6.2-sol · attempt 1 | [PNG](authors/threshold-legend-1.png) | — |
 | [R372](authors/whole-network-1.json) | whole-network | 6.2-sol · attempt 1 | [PNG](authors/whole-network-1.png) | — |
 
@@ -1040,5 +1079,59 @@ Each keyed row links to its saved record and, when available, its exported figur
 |---|---|---|---|---|
 | [R332](../human/reader-rooms/turns/graph-diffusion/90ec8025-3b18-4021-ab6b-81c7b583de5b.json) | Heat Diffusion on a Graph | sol · reader request | [PNG](../human/reader-rooms/images/6d8c5390d09ed0867f2b2044056bc3bb730c9349406246298318461be77cb8c3.png) · Reader accepted | You don't need the word Graph in the title of a graph.  The subtitle should help us get more specific on the topic, not start to explain the actual mechanics of the example. Why are the updates not evenly spaced in time?  Is that an intentional choice?  Is the .2 multiplier for the update related to a dt of .2? |
 | [R333](../human/reader-rooms/turns/graph-diffusion/af3d44a1-d757-4b6c-9864-cc28a322a496.json) | Heat Diffusion on a Graph | sol · reader request | [PNG](../human/reader-rooms/images/49945dea4ef6d67c10b555a6f4f6bab82b5462c674a2eb469e43c01bb30fafff.png) · Reader declined | Since this is about graph diffusion and movement, simply giving a static rule is insufficient.  What progression over time are we looking at? |
+
+### Local png export · page 1 of 1
+
+[![Local png export · page 1 of 1](atlas/local-PNG-export-R420.png)](atlas/local-PNG-export-R420.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R420](../refinement/export-checks/run-1.json) | L-BFGS formula layout | local · output detection run-1 | [PNG](../refinement/runs/lbfgs--luna--luna--verified/layout-replay.png) | All RGBA pixels match the prior local compositor output. |
+| [R421](../refinement/export-checks/run-2.json) | L-BFGS formula layout | local · output detection run-2 | [PNG](../refinement/runs/lbfgs--luna--luna--verified/layout-replay.png) | All RGBA pixels match the prior local compositor output. |
+| [R422](../refinement/export-checks/run-3.json) | L-BFGS formula layout | local · output detection run-3 | [PNG](../refinement/runs/lbfgs--luna--luna--verified/layout-replay.png) | All RGBA pixels match the prior local compositor output. |
+| [R429](../refinement/runs/lbfgs--luna--luna--verified/layout-replay.json) | L-BFGS formula layout | luna · local compositor | [PNG](../refinement/runs/lbfgs--luna--luna--verified/layout-replay.png) | Offline replay of edit 1 from identical commands. Elapsed includes browser PNG export. |
+
+### Chain critiques · page 1 of 2
+
+[![Chain critiques · page 1 of 2](atlas/chain-critiques-R423.png)](atlas/chain-critiques-R423.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R423](../refinement/runs/lbfgs--luna--luna/critic-1-attempt-1.json) | lbfgs | luna · luna--luna critic-1-attempt-1 | [PNG](../engineering/chain-seeds/lbfgs--luna--current.png) | The arithmetic in “Apply the Stored Curvature” does not follow the listed pairs; the unexplained value (−1.8, 1.8) appears after subtracting the newer Δg. |
+| [R427](../refinement/runs/lbfgs--luna--luna--verified/critic-1-attempt-1.json) | lbfgs | luna · luna--luna--verified critic-1-attempt-1 | [PNG](../engineering/chain-seeds/lbfgs--luna--current.png) | The worked calculation omits the coefficients for the pair updates: for example, it shows “Subtract Along Δg” but not the factor multiplying Δx. Without those factors, a reader cannot verify how the stored pairs turn (3, 18) into the displayed vectors or connect the arithmetic to the two-loop recursion. |
+| [R428](../refinement/runs/lbfgs--luna--luna--verified/critic-2-attempt-1.json) | lbfgs | luna · luna--luna--verified critic-2-attempt-1 | [PNG](../refinement/runs/lbfgs--luna--luna--verified/draw-1-attempt-1.png) | The two recursion formulas at the bottom are rendered as raw LaTeX text and overlap, so the reader cannot check how α and β are calculated. This blocks verification of the worked example even though the visible vector updates are consistent with the stated operations. |
+| [R434](../refinement/runs/lbfgs--terra--luna/critic-1-attempt-1.json) | lbfgs | luna · terra--luna critic-1-attempt-1 | [PNG](../engineering/chain-seeds/lbfgs--terra--current.png) | That first arithmetic step conflicts with the visible newer gradient change Δg = (−1, 0): subtracting any scalar multiple of it leaves the second component at 18 and cannot change the first component from 3 to 0. |
+| [R435](../refinement/runs/lbfgs--terra--luna/critic-2-attempt-1.json) | lbfgs | luna · terra--luna critic-2-attempt-1 | [PNG](../refinement/runs/lbfgs--terra--luna/draw-1-attempt-1.png) | The example’s stated loss is ½(x₁²+9x₂²), whose gradient is (x₁,9x₂), but the stored gradient change for the older pair s=(−1,−1) is shown as y=(−1,−9). For this quadratic that step gives y=(−1,−9), so the pair is consistent; however, the plotted arrows are explicitly equal length, obscuring that the actual L-BFGS direction has a different scale from steepest descent. |
+| [R431](../refinement/runs/lbfgs--luna--terra/critic-1-attempt-1.json) | lbfgs | terra · luna--terra critic-1-attempt-1 | [PNG](../engineering/chain-seeds/lbfgs--luna--current.png) | In “Apply the Stored Curvature,” the subtraction and addition weights are not shown, so the reader cannot reproduce the two-loop recursion from the stored pairs. |
+| [R432](../refinement/runs/lbfgs--luna--terra/critic-2-attempt-1.json) | lbfgs | terra · luna--terra critic-2-attempt-1 | [PNG](../refinement/runs/lbfgs--luna--terra/draw-1-attempt-1.png) | The displayed α and β values and vector updates are consistent with the stored pairs and unit scaling. |
+| [R436](../refinement/runs/red-black-tree--luna--luna/critic-1-attempt-1.json) | red-black-tree | luna · luna--luna critic-1-attempt-1 | [PNG](../engineering/chain-seeds/red-black-tree--luna--current.png) | The displayed example has every internal root-to-NIL path at the same depth, so it does not demonstrate the claimed path-length difference. This makes the key balancing consequence harder to see. |
+| [R438](../refinement/runs/red-black-tree--luna--luna--verified/critic-1-attempt-1.json) | red-black-tree | luna · luna--luna--verified critic-1-attempt-1 | [PNG](../engineering/chain-seeds/red-black-tree--luna--current.png) | The diagram’s routes all have the same depth, so it does not illustrate the claimed worst case: a shortest route with only black nodes versus a longest route alternating black and red. That contrast is the concrete reason the red–red rule limits path length. |
+| [R439](../refinement/runs/red-black-tree--luna--luna--verified/critic-2-attempt-1.json) | red-black-tree | luna · luna--luna--verified critic-2-attempt-1 | [PNG](../refinement/runs/red-black-tree--luna--luna--verified/draw-1-attempt-1.png) | The route labels say “SHORT · 3 BLACK” and “LONG · 3 BLACK,” but the example paths below give 3 nodes versus 4 nodes. That mismatch obscures the key distinction between equal black height and total path length, which is central to explaining why the tree stays balanced. |
+
+### Chain critiques · page 2 of 2
+
+[![Chain critiques · page 2 of 2](atlas/chain-critiques-R444.png)](atlas/chain-critiques-R444.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R444](../refinement/runs/red-black-tree--terra--luna/critic-1-attempt-1.json) | red-black-tree | luna · terra--luna critic-1-attempt-1 | [PNG](../engineering/chain-seeds/red-black-tree--terra--current.png) | The diagram’s NIL leaves are visibly misaligned/overlapping under D and E, making several paths hard to trace. More importantly, the claim that every path has 3 black nodes is correct only when counting A, C, G and the NIL leaf on the longest path (or A, D/E and NIL on the left), while other branches have fewer black internal nodes; the caption’s wording blurs this distinction. |
+| [R445](../refinement/runs/red-black-tree--terra--luna/critic-2-attempt-1.json) | red-black-tree | luna · terra--luna critic-2-attempt-1 | [PNG](../refinement/runs/red-black-tree--terra--luna/draw-1-attempt-1.png) | The example does not actually show equal black counts: A→C→NIL contains only two black nodes (A and C), while A→B→D→NIL contains three (A, D, and NIL); the short path’s NIL is drawn gray, despite the caption saying every NIL is black. |
+| [R441](../refinement/runs/red-black-tree--luna--terra/critic-1-attempt-1.json) | red-black-tree | terra · luna--terra critic-1-attempt-1 | [PNG](../engineering/chain-seeds/red-black-tree--luna--current.png) | The figure explains why the color rules limit path lengths, but not how those rules are maintained when nodes are inserted or deleted. |
+| [R442](../refinement/runs/red-black-tree--luna--terra/critic-2-attempt-1.json) | red-black-tree | terra · luna--terra critic-2-attempt-1 | [PNG](../refinement/runs/red-black-tree--luna--terra/draw-1-attempt-1.png) | The figure states both balancing constraints and explains that recoloring and rotations restore them after updates. |
+
+### Chain endpoint comparisons · page 1 of 1
+
+[![Chain endpoint comparisons · page 1 of 1](atlas/chain-endpoint-comparisons-R426.png)](atlas/chain-endpoint-comparisons-R426.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R426](../refinement/runs/lbfgs--luna--luna--verified/comparison.json) | lbfgs | sol · luna--luna--verified comparison | [A](../engineering/chain-seeds/lbfgs--luna--current.png) · [B](../refinement/runs/lbfgs--luna--luna--verified/draw-2-attempt-1.png) | B is more auditable on its own: its worked backward pass shows how the stored pairs determine the coefficients, rather than just listing intermediate vectors. A is cleaner, but a reader unfamiliar with the recursion cannot reproduce its transitions from the figure alone. The numerical traces agree; B’s overlapping formulas are a legibility defect, not a numerical error. |
+| [R430](../refinement/runs/lbfgs--luna--terra/comparison.json) | lbfgs | sol · luna--terra comparison | [A](../refinement/runs/lbfgs--luna--terra/draw-1-attempt-1.png) · [B](../engineering/chain-seeds/lbfgs--luna--current.png) | A is the stronger standalone answer: it makes both passes reproducible and identifies the final r as the approximate inverse-Hessian action before negation. B better shows how curvature changes the search direction, and its numbers are consistent, but it presents the recursion as a sequence of results rather than explaining how to obtain them. |
+| [R433](../refinement/runs/lbfgs--terra--luna/comparison.json) | lbfgs | sol · terra--luna comparison | [A](../engineering/chain-seeds/lbfgs--terra--current.png) · [B](../refinement/runs/lbfgs--terra--luna/draw-2-attempt-1.png) | B is the more reproducible standalone explanation: it gives the loss, the coefficient formulas, the arithmetic, and the reason no dense matrix is needed. A is easier to scan, but its intermediate vectors are unlabeled running states and its coefficients must be reverse-engineered. I found no arithmetic contradiction in either figure. |
+| [R424](../refinement/runs/lbfgs--luna--luna--verified/comparison-step-edit-1.json) | lbfgs | terra · luna--luna--verified comparison-step-edit-1 | [A](../refinement/runs/lbfgs--luna--luna--verified/draw-1-attempt-1.png) · [B](../refinement/runs/lbfgs--luna--luna--verified/draw-2-attempt-1.png) | B is preferable because its additional worked backward pass exposes how the stored pairs produce the intermediate vectors rather than only reporting coefficients. Both require revision: B's extra explanation does not repair the broken shared formulas, and its forward calculation still requires the reader to infer missing steps. |
+| [R425](../refinement/runs/lbfgs--luna--luna--verified/comparison-step-edit-2.json) | lbfgs | terra · luna--luna--verified comparison-step-edit-2 | [A](../refinement/runs/lbfgs--luna--luna--verified/draw-2-attempt-1.png) · [B](../refinement/runs/lbfgs--luna--luna--verified/draw-1-attempt-1.png) | A is preferable because its additional worked backward pass makes much of the numerical transformation independently checkable. It still needs revision: its shared formulas are broken, and the added forward pass omits the explicit initialization and update calculation. |
+| [R437](../refinement/runs/red-black-tree--luna--luna--verified/comparison.json) | red-black-tree | sol · luna--luna--verified comparison | [A](../refinement/runs/red-black-tree--luna--luna--verified/draw-2-attempt-1.png) · [B](../engineering/chain-seeds/red-black-tree--luna--current.png) | B is the better standalone explanation: its visible routes agree with its claims, and an omitted second NIL at each bottom node would not change any count. A makes the short-versus-long contrast more directly, but its red-node label is wrong and treating R’s missing branch as NIL breaks the invariant it is meant to teach. |
+| [R440](../refinement/runs/red-black-tree--luna--terra/comparison.json) | red-black-tree | sol · luna--terra comparison | [A](../engineering/chain-seeds/red-black-tree--luna--current.png) · [B](../refinement/runs/red-black-tree--luna--terra/draw-1-attempt-1.png) | B better answers how the tree stays balanced over time: it names what restores the rules after an update. Both figures explain the path-length bound in text, but neither makes the difference between a shorter and a longer valid path visible. |
+| [R443](../refinement/runs/red-black-tree--terra--luna/comparison.json) | red-black-tree | sol · terra--luna comparison | [A](../refinement/runs/red-black-tree--terra--luna/draw-2-attempt-1.png) · [B](../engineering/chain-seeds/red-black-tree--terra--current.png) | A’s diagram and title correctly show that equal black counts and separated red nodes keep path lengths comparable. B’s diagram contradicts its caption, and its title incorrectly suggests that consecutive black nodes are restricted. |
 
 </details>
