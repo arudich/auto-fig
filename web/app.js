@@ -1,3 +1,4 @@
+import {saveExport,saveFigure} from './project-exports.js';
 import {apply,Renderer} from './scene.js';
 import {Plate} from './plates.js';
 import {icons,icon} from './icons.js';
@@ -14,7 +15,7 @@ function plateMode(on,size=scene.size){
   $('paper').classList.toggle('plate-mode',on);$('sheet-frame').hidden=!on;$('exports').hidden=!on;$('grid').hidden=on;
   $('unit').textContent=on?(size===1?'panel':'panels'):'objects';
 }
-for(const [id,format] of [['download','svg'],['png','png']])$(id).onclick=()=>plate.download(run.title,format).catch(err=>status(err.message));
+for(const [id,format] of [['download','svg'],['png','png']])$(id).onclick=()=>saveFigure(plate,run.title,format).then(status).catch(err=>status(err.message));
 const status=msg=>$('activity').textContent=msg;
 function el(tag,cls,value){
   const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;
@@ -181,9 +182,10 @@ $('library').onclick=()=>{modal('Session library');
     row.append(info,button('Open',()=>{if(!readyToSwitch())return;openRun(r);dialog.close();}),
       button('Run transcript',()=>runTranscript(r)));body.append(row);}
   const files=el('div','row');
-  files.append(button('Export current run',()=>{
-    const url=URL.createObjectURL(new Blob([JSON.stringify({version:1,run},null,2)],{type:'application/json'}));
-    const a=document.createElement('a');a.href=url;a.download=run.title.replace(/[^a-z0-9-]+/gi,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  files.append(button('Export current run',async()=>{
+    const feedback=el('p','hint','Saving…');body.append(feedback);
+    try{feedback.textContent=await saveExport({kind:'run',title:run.title,payload:{version:1,run}});}
+    catch(err){feedback.textContent=err.message;}
   }),button('Import transcript',()=>file.click()));
   const file=el('input');file.type='file';file.accept='.json,application/json';file.hidden=true;
   file.onchange=async()=>{try{

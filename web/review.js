@@ -1,3 +1,4 @@
+import {saveExport} from './project-exports.js';
 import {Plate} from './plates.js';
 import {apply} from './scene.js';
 import {dictationControls} from './dictation.js';
@@ -157,7 +158,11 @@ async function open(){
   const [list,detail,settings]=await Promise.all(['reviews',endpoint,'status'].map(async p=>(await api(p)).json()));
   data=detail;$('brand').textContent=settings.name;
   if(list.length>1)for(const item of list){const a=make('a',item.title);a.href='review.html?room='+encodeURIComponent(item.id);$('rooms').append(a);}
-  $('export').href='/api/'+endpoint+'&export=1';$('export').download=room+'-review.json';
+  $('export').onclick=async()=>{
+    const button=$('export');button.disabled=true;
+    try{const message=await saveExport({kind:'review',room});button.title=message;status(message);}
+    catch(err){status(err.message);}finally{button.disabled=false;}
+  };
   addMicrophone($('words'),$('micActions'),'Review feedback');
   select(params.get('v'));if(names[selected.model])model=selected.model;render();
   if(selected.parent&&params.get('compare')==='1')$('compare').click();

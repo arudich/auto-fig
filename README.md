@@ -131,3 +131,9 @@ Run selected live cells with the connected subscription from the project directo
 [Open the current project handoff (PNG)](evaluation/report/progress.png) or [inspect the complete report and run atlas](evaluation/report/README.md). Sol designs the plots using Auto Fig’s production drawing harness. The local publisher binds the measured records into Sol’s saved drawing program and exports the pages with the studio PNG compositor.
 
 After a run or review batch, use `.venv/bin/python evaluation/report/publish.py` to refresh the atlas without model requests. New benchmark batches belong under `evaluation/engineering/`; use the existing review CSV layout. Missing reviews remain blank. For a new report design, run `.venv/bin/python evaluation/report/draw.py --help`, inspect Sol’s PNG against its data, and select the accepted attempt in `evaluation/report/approved.json`. Keep every authoring attempt and freeze summary plots with their original data.
+
+## Shared project exports
+
+**Export review**, **Export tuning data**, **Export current run**, **Save PNG** and **Save SVG** save to the project’s [exports folder](exports/). Each button reports the saved path. The [intake index](exports/index.json) records each distinct export. An identical export returns the same receipt; an edit creates a new snapshot. Review exports also rebuild the [human review ledger](evaluation/human/README.md) and compare the latest explicit preference with any prediction sealed for those exact images.
+
+The server processes an export on arrival and retries pending imports at startup. The project’s agent checks the inbox at the start of work and before handoff. Use `.venv/bin/python project_exports.py pending` to see unhandled items. The **handled** receipt records what the project did with each one. A finished review is available to the next engineering session without uploading a file to chat.

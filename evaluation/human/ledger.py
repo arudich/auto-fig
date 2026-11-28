@@ -87,6 +87,25 @@ def publish():
             ranks['matches' if row['result']=='agrees' else row['result']]+=1
         combined[model]={key:ranks[key] for key in ('matches','tie','reversed')}
     snapshot['bothRetrospectiveSamples']=combined
+    rooms={p.stem:read(p) for p in sorted((HERE/'reader-rooms').glob('*.json'))}
+    snapshot['exportedReviewRooms']={}
+    for room,data in rooms.items():
+        revisions={}
+        for revision in data['revisions']:
+            digest=revision['sha']
+            image=HERE/'reader-rooms/images'/(digest+'.png')
+            if sha256(image.read_bytes()).hexdigest()!=digest:raise ValueError('Reviewed PNG changed')
+            events=[e for e in data['feedback'] if e['revision']==revision['id']]
+            latest={e['kind']:dict(value=e['value'],event=e['id']) for e in events if e['kind'] not in ('request','comment')}
+            revisions[revision['id']]=dict(image=link(image),judgments=latest,
+                comments=[dict(event=e['id'],kind=e['kind'],words=e['value']) for e in events if e['kind'] in ('request','comment')])
+        snapshot['exportedReviewRooms'][room]=dict(events=len(data['feedback']),revisions=revisions)
+    from sys import path as module_path
+    if str(ROOT) not in module_path:module_path.insert(0,str(ROOT))
+    from evaluation.grader.prospective import compare
+    snapshot['prospectiveReviews']=[]
+    for queue in sorted((HERE.parent/'grader').glob('*/queue.json')):
+        snapshot['prospectiveReviews'].extend(compare([q for q in read(queue) if q['room'] in rooms],rooms))
     (HERE/'summary.json').write_text(json.dumps(snapshot,indent=2,ensure_ascii=False)+'\n')
     text=['# Human Figure Reviews','',
           f"{judged_turns} annotated conversation turns, {snapshot['studioFollowups']} additional Studio follow-ups and {snapshot['preferredBranchSelections']} marked branch preferences. Each observation links an editorial interpretation to the original words or selection event. An approval applies to the version and scope the reader actually judged.",'',
@@ -102,6 +121,16 @@ def publish():
            ' · '.join(f"{model.title()} matched {counts['matches']}/8, tied {counts['tie']}, reversed {counts['reversed']}"
                       for model,counts in combined.items())+'. The comparison uses preference direction, including the inverse-sampling preference.','',
            '## Review timeline','', 'Open a review to read the complete original turn. Signal names and summaries are editorial annotations. A preference for a revision is a different judgment from accepting a slide as-is.','']
+    for room,data in rooms.items():
+        text+=['### '+data['title'],'',f"[Original transcript and every selection](reader-rooms/{room}.json)",'',
+               '| Reviewed figure | Latest slide decision | Latest preference vs. parent |','|---|---|---|']
+        for number,(ident,r) in enumerate(snapshot['exportedReviewRooms'][room]['revisions'].items(),1):
+            decision=r['judgments'].get('decision',{}).get('value','—')
+            pref=r['judgments'].get('preference',{}).get('value','—')
+            text.append(f"| [Revision {number}]({r['image']}) | {decision} | {pref} |")
+        text.append('')
+        for result in snapshot['prospectiveReviews']:
+            if result['room']==room:text.extend(['Sealed grader prediction versus the latest explicit choice on the original pair: **'+result['result']+'**.',''])
     for topic,items in by_topic.items():
         text+=['### '+topic,'']
         for source,notes in items.items():

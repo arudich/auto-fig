@@ -1,3 +1,4 @@
+import {saveExport} from './project-exports.js';
 import {Plate} from './plates.js';
 import {apply} from './scene.js';
 import {repository} from './store.js';
@@ -313,8 +314,9 @@ $('download').onclick=async()=>{
         await plate.restore(new Map(scene.map(p=>[p.id,p])),w.title);b[key]=await plate.exportSvg().text();
       }
     }
-    const url=URL.createObjectURL(new Blob([JSON.stringify({schema:'autofig.comparison.v1',exportedAt:new Date().toISOString(),conversation:data},null,2)],{type:'application/json'}));
-    const a=make('a');a.href=url;a.download=(w.title.replace(/[^\w-]+/g,'-')||'comparison')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    status(await saveExport({kind:'comparison',title:w.title,payload:{
+      schema:'autofig.comparison.v1',exportedAt:new Date().toISOString(),conversation:data
+    }}));
   }catch(err){status(err.message);}
 };
 for(const w of workspaces){

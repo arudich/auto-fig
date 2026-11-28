@@ -127,6 +127,14 @@ def import_reader_room(data):
         png=folder/'images'/(digest+'.png')
         if not png.exists():png.write_bytes(image)
     save(dest,archive)
+    revisions={r['id']:r for r in archive['revisions']}
+    for event in archive['feedback']:
+        if event['kind']!='request':continue
+        if not re.fullmatch(r'[A-Za-z0-9_-]{1,100}',event['id']):raise ValueError('Invalid revision request ID')
+        version=revisions.get(event['id'])
+        save(folder/'turns'/data['id']/(event['id']+'.json'),dict(room=data['id'],title=data['title'],
+            parent=event['revision'],event=event['id'],text=event['value'],created=event['created'],
+            model=version['model'] if version else None,imageSha256=version['sha'] if version else None))
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

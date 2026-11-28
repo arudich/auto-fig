@@ -15,6 +15,7 @@ from urllib.parse import parse_qs, urlsplit
 import harness
 import mic_bridge
 import review_studio
+import project_exports
 import sqlite3
 import auth
 import figures
@@ -200,11 +201,13 @@ class Handler(SimpleHTTPRequestHandler):
         if self.headers.get("Origin") != "http://" + self.headers["Host"] or self.headers.get_content_type() != "application/json":
             return self.send_error(403)
         length = int(self.headers.get("Content-Length",0))
-        limit=10000000 if self.path.startswith('/api/reviews/') else 2000000
+        limit=64000000 if self.path=='/api/exports' else 10000000 if self.path.startswith('/api/reviews/') else 2000000
         if not 0 < length <= limit:
             return self.send_error(413)
         try:
             data = json.loads(self.rfile.read(length))
+            if self.path=="/api/exports":
+                return self.reply(project_exports.from_web(data))
             if self.path.startswith("/api/reviews/"):
                 return self.reply(review_studio.post(self.path.rsplit('/',1)[1],data))
             if self.path.startswith("/api/microphone/"):
@@ -290,6 +293,7 @@ def close():
 
 atexit.register(close)
 if __name__ == "__main__":
+    project_exports.pending()
     # Import fonts and prepare the sample gallery once, outside the first input path.
     for sample in json.loads((ROOT / "web/examples.json").read_text()):
         for entry in sample["entries"]:

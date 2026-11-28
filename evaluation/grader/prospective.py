@@ -9,10 +9,10 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
 import review_studio
 
-def compare(queue):
+def compare(queue, rooms=None):
     result=[]
     for item in queue:
-        room=review_studio.get(item['room'])
+        room=review_studio.get(item['room']) if rooms is None else rooms[item['room']]
         by_id={r['id']:r for r in room['revisions']}
         a,b=(image['sha256'] for image in item['images'])
         current=None
