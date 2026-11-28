@@ -32,6 +32,11 @@ function show(rows,topic){
       sequence.append(fig);
     }
     box.append(sequence,make('small',c.stop));
+    if(c.failedAttempts?.length){
+      const d=make('details');d.append(make('summary','Unfinished attempts ('+c.failedAttempts.length+')'));
+      for(const a of c.failedAttempts)d.append(make('p',a.stage+' · '+a.reason+' · '+a.completedCommands+' complete commands before stopping.'));
+      box.append(d);
+    }
     if(c.layoutReplay)box.append(link('View corrected formula layout · offline replay of edit 1',review(c,{id:'layout-replay'})));
     if(c.agentAssessment?.winner){
       const d=make('details'),v=c.agentAssessment;

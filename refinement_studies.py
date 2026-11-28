@@ -20,6 +20,12 @@ def summary(path):
             item['criticError']=critic.get('error')
         stages.append(item)
     result=dict(record,stages=stages)
+    result['failedAttempts']=[]
+    for attempt in sorted(path.parent.glob('*-attempt-*.json')):
+        raw=read(attempt)
+        if raw['status']!='complete':
+            result['failedAttempts'].append(dict(stage=attempt.stem,model=raw['model'],status=raw['status'],
+                reason=raw.get('error'),elapsedMs=raw.get('elapsedMs'),completedCommands=len(raw.get('commands',[]))))
     repair=path.parent/'layout-replay.json'
     if repair.exists() and read(repair)['status']=='complete':
         result['layoutReplay']=read(repair)
