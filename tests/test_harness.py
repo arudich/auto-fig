@@ -30,3 +30,15 @@ class HarnessTests(unittest.TestCase):
         self.assertNotIn('\ngeometry:',for_turn(prompt))
         self.assertNotIn('spatial-first',input_context([], [], 'Plot the experimental points against temperature.'))
         self.assertNotIn('spatial-first',input_context([], [{'id':'p'}], 'Change the points in the selection window.'))
+
+    def test_every_production_route_keeps_the_shared_editorial_brief_and_custom_drawing(self):
+        import json
+        from harness import ROOT, ROUTE_KINDS, for_turn
+        brief = (ROOT / 'drawing.md').read_text()
+        for route in [None, *ROUTE_KINDS]:
+            with self.subTest(route=route):
+                contract = for_turn(json.dumps({'drawing_contract': route}))
+                self.assertIn(brief, contract)
+                self.assertIn('\nvector:', contract)
+                for kind in ROUTE_KINDS.get(route, ()):
+                    self.assertIn('\n' + kind + ':', contract)

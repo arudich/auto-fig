@@ -44,60 +44,27 @@ def input_context(recent,scene,text,objective=None):
     return json.dumps(data,ensure_ascii=False)
 
 
+# Retrieval narrows the API reference. Every route receives the same editorial brief.
+ROUTE_KINDS = {
+    'successor': ('successor',), 'diffusion': ('diffusion',), 'parent-walk': ('parent-walk',),
+    'interval': ('elimination', 'strips'), 'permutation': ('strips', 'codebook', 'cycle'),
+    'spatial-first': ('spatial', 'layers3d', 'tree'),
+}
+
+
 def for_turn(prompt):
     try:
-        context=json.loads(prompt)
+        context = json.loads(prompt)
     except ValueError:
         return instructions()
-    if isinstance(context, dict) and context.get('drawing_contract') in ('successor','diffusion','parent-walk'):
-        api = (ROOT/'drawing-api.md').read_text().splitlines()
-        kind = context['drawing_contract']
-        signature = next(line for line in api if line.startswith(kind+':'))
-        example = ('When explaining connectivity, encode its control directly: rate is ONE shared scalar and edges are '
-                   'pairs of endpoints. Change where heat can travel. Use individual edge rates only to '
-                   'represent requested variation. For free starts use a localized pulse.' if kind=='diffusion'
-                   else 'Keep any stated initial conditions exactly.')
-        structural = kind=='diffusion' and re.search(
-            r'\b(topology|shape|connectivity)\b|\b(equal|identical|uniform) (link |edge )?(weights?|rates?)\b',
-            context.get('text',''),re.I)
-        if structural and not re.search(r'heterogeneous|different rates|variable rates',context['text'],re.I):
-            example = ('Use a single rate for every link when isolating structure. An endpoint pair has exactly '
-                       'two node names. A bridge with fewer available routes can still have ordinary conductance. '
-                       'Retain any explicitly requested distinct coefficients when comparing cases.')
-        fields = ('size, nodes, join OR leave, keys' if kind=='successor' else
-                  'parents, find, mode' if kind=='parent-walk' else
-                  'edges, shared rate (unless rates vary), dt, unit, quantity, initial OR pulse, optional focus, optional groups')
-        return (f'Your job is to supply the DATA for a {kind} figure. Output one JSON object. '
-                f'Start with "op":"panel","kind":"{kind}","id":"main", then the actual data fields: '
-                +fields+'. End with a short subject in headline and a title of at most 8 words. '
-                'Use Title Case for both headings, preserving symbols. The renderer draws and explains the result from your inputs. Put any separate insight in key '
-                '(at most one short sentence). Do not work out the result in the title. '
-                'Preserve every stated input. '+example+'\n'+signature+
-                '\nFor other mechanisms use kind vector, height, and a JavaScript program drawing static '
-                'SVG via draw(tag,attrs,text). Canvas width 1000.')
-    if isinstance(context, dict) and context.get('drawing_contract')=='interval':
-        api='\n'.join(line for line in (ROOT/'drawing-api.md').read_text().splitlines() if line.startswith(('elimination:', 'strips:', 'vector:')))
-        return ((ROOT/'drawing.md').read_text()+'\nThe elimination panel computes the surviving interval and comparison cost from supplied probes. Use it when those quantities explain the decision. Strips can align other discrete states. '+api)
-    if isinstance(context, dict) and context.get('drawing_contract')=='permutation':
-        api=(ROOT/'drawing-api.md').read_text().splitlines()
-        subset='\n'.join(line for line in api if line.startswith(('strips:', 'codebook:', 'cycle:', 'vector:')))
-        return ((ROOT/'drawing.md').read_text()+"\nA codebook computes a worked mechanism from both participants’ perspectives. Compose the evidence around the choice that makes the message decodable. Codebook fields: "
-                ' "op":"panel","id":"message","kind":"codebook","headline","title","tokens","choices","send","setup". '
-                "There is no preselected secret unless the input explicitly specifies one. Work the selection rule forward "
-                "from the actual input. Tokens are only the symbols that can be rearranged, in the agreed priority order. "
-                "Use prefix for a fixed first slot OR leads for a restricted choice of first symbol. "
-                "Show the starting set, general branches and the selected example in setup rows. The renderer then "
-                "shows both participants using one computed permutation. No setup row should state a permutation, receiver answer or candidate number; those are computed. If a proof is requested give the actual "
-                "general bound in proof rows, distinct from the example. Each value is one brief token, "
-                "not a sentence. For cyclic encoding supply ring with the whole cycle and skip visible symbols. Omit choices when ring is present. For a requested wrap, count past the final element into the beginning. Short Title Case headings. Omit key unless a symbol needs a legend.\n"+subset)
-    if not isinstance(context,dict) or context.get('drawing_contract')!='spatial-first':
+    route = context.get('drawing_contract') if isinstance(context, dict) else None
+    if not isinstance(route, str) or route not in ROUTE_KINDS:
         return instructions()
-    api=(ROOT/'drawing-api.md').read_text().splitlines()
-    capabilities='\n'.join(line for line in api if line.startswith(('spatial:', 'layers3d:', 'tree:', 'vector:')))
-    return ((ROOT/'drawing.md').read_text()+'\nFor a matched range search you can use vector for a custom representation or the envelope {\"op\":\"panel\",\"kind\":\"spatial\",...}. For a spatial panel the ' 
-            'windows map contains only independent search inputs. Group and cell bounds come from the view declarations. Include just the stated searches. Preserve nested cell addresses with the cells field when only membership is given. Choose gap windows fully between child bounds. You can follow it with '
-            'one layers3d or tree panel if it explains materially different state. '
-            'Return only these supported panel commands or noop.\n'+capabilities)
+    prefixes = tuple(kind + ':' for kind in (*ROUTE_KINDS[route], 'vector'))
+    catalog = (ROOT / 'drawing-api.md').read_text().splitlines()
+    signatures = [line for line in catalog if line.startswith(prefixes)]
+    return ((ROOT / 'drawing.md').read_text() + '\nAvailable operations for this turn\n'
+            + '\n'.join(signatures))
 
 
 def revision():

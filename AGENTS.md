@@ -1,5 +1,13 @@
 # Working in Auto Fig
 
+## What We Are Building
+
+The products are a drawer that can explain an unfamiliar mathematical or engineering idea and a reviewer that can tell, from the rendered picture, whether that explanation works. The user’s reviewed figures are evidence about the reader. Keep the reader’s words and case-specific repairs in the review record. A request to improve the harness calls for a change in how future figures are drawn, rendered, or judged.
+
+For each proposed harness improvement, state the difficulty in terms of something a reader needs to perceive or infer. Identify the responsible layer and an observable check. Illustrate the same check on two unrelated kinds of problem that need different pictures. If the proposal only makes sense with the original subject, symbols, layout or example, treat it as a figure edit. A specialized calculation can live in the plotting library. Its availability must leave the drawer free to choose the explanation. Put mechanically detectable defects at the rendering boundary and regression-test all affected output paths.
+
+Separate a reader preference, an engineering guarantee and a hypothesis about figure quality. Before calling a change a quality improvement, freeze the change and comparison criteria, compare with the prior harness on independent prompt families excluded from tuning, and retain failures, regressions and costs. For reviewer changes, check agreement with held-out human judgments separately from drawer quality. Development examples and passing software tests support narrower claims. In handoffs, lead with the reusable mechanism, its evidence and what remains unknown.
+
 Commit completed work at natural, verified checkpoints. Keep each commit focused on one change and stage the files that belong to it. The user's personal notes live in `Todos.md` and stay outside version control.
 
 Use Sol through Auto Fig’s drawing harness for visual experiment reports. Publish every recorded attempt, including failures and offline replays, in the run atlas.

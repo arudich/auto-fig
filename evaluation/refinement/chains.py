@@ -106,7 +106,7 @@ def chain(topic,drawer,critic,retry=False,protocol='baseline'):
             stop='Critic requested no further edit';break
         instruction='\n'.join([feedback['observation'],feedback['instruction'],'Preserve: '+feedback['preserve']])
         context=input_context(history,scene,instruction,objective)
-        contract=for_turn(context)+'\nInspect the supplied PNG. Verify the critic’s claim against the actual drawing and original question. Apply a focused repair; remove superseded panels. Emit only supported drawing commands.'
+        contract=for_turn(context)+'\nInspect the supplied PNG. Verify the critic’s claim against the actual drawing and original question. Match the scope of the repair to the obstacle and remove superseded panels. Emit only supported drawing commands.'
         if protocol=='verified':contract+='\n'+(HERE/'verified-drawer.txt').read_text()
         def edit(rec,path):
             raw=[]

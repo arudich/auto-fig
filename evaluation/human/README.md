@@ -1,6 +1,6 @@
 # Human Figure Reviews
 
-57 annotated conversation turns, 13 additional Studio follow-ups and 3 marked branch preferences. Each observation links an editorial interpretation to the original words or selection event. An approval applies to the version and scope the reader actually judged.
+58 annotated conversation turns, 13 additional Studio follow-ups and 3 marked branch preferences. Each observation links an editorial interpretation to the original words or selection event. An approval applies to the version and scope the reader actually judged.
 
 [Historical comparisons](comparisons.json) · [Human observations](observations.jsonl) · [Image provenance](evidence.json) · [Blind-review results](summary.json) · [Original conversation](transcripts/) · [Studio histories](studio/) · [Recording the next review](MAINTENANCE.md)
 
@@ -940,5 +940,19 @@ I would. The only reservation I have really is that you say the point of the fig
 <details><summary>Original words</summary>
 
 Well, okay, I'm a little confused about how to grade this. The figure is more clear now, but by prompting it, like, oh, compare one bridge with three, and making it all about the heat exchange with bridges, you, like, lose a lot of what the figure was originally conveying by just having some weights. It was saying, like, one cluster. Originally this whole thread was about one, how a cluster diffuses heat faster than clusters diffuse heat to each other, and we've lost the thread of that by the fourth revision. However, it was by your prompt that it got off track, and that's why I don't know how to grade this figure as just good or just bad. I almost want to just cut this experiment because of that tension, and I want you to just learn the lesson about this review process. When we are doing multiple prompts, we shouldn't be derailing what the point of the figure was, or it makes it extremely hard to compare one revision to another. The point of revisions is that we get multiple attempts at conveying the same information effectively.
+
+</details>
+
+### Generalizing the drawing and reviewing harnesses
+
+**T109** [harness-handoff-reviewed reviewed PNG snapshot](images/3d5b76a0d8cd7f99022e298674e042d8b947fbb7f3927d65c0a9601d99c737fb.png)
+
+- Change · engineering scope — Carry the generalization requirement across sessions and apply it to drawer and reviewer work.
+- Change · project handoff — Explain a reusable mechanism and its verification when reporting a harness change.
+- Change · rendering correctness — Enforce displayable notation in the output path so the reader need not flag it repeatedly.
+
+<details><summary>Original words</summary>
+
+So, so far I'm getting the sense that you are ridiculously overfitting these harness updates. Like, okay, start with the reader's question. You wrote what we propose: ask a fresh reader to point to what the stored steps change about the next search direction, use the first missing link to choose the edit. That's, um, that's completely overfit to this scenario. Like, start with the reader's question was good, and, you know, like you write down, oh, the visual story was still weak. Those were my words. And then what you propose would only change this exact plot this exact way. It's not updating the harness to try to make the visual story better for all plots. Show what a stored pair teaches. Okay, again, you're giving— you're, like, way too specific. And then you say what we propose: mark a past step on the loss surface and show the gradient. Still, that's just an extremely— I'm not looking for you to propose ways to make a figure here that makes me happy. I'm looking for you to propose ways to update the harness. We are building a harness. We are building two harnesses. That is the product here. That is the project: keep one problem in view. You had to carry numbers from a list. Okay. Keep the same valley and current point in view. Yeah, kind of the same issue. Make every symbol findable. Label a contour as equal loss. Put each symbol beside zero. Yeah, so you just focused entirely on changes to the plot and not the harness. And I think this has been your understanding repeatedly. And take this next sentence very seriously. This is where you should think the hardest. How can we make you persistently follow the instruction that we are updating the harness to handle any mathematical or engineering plotting instruction? We are not updating the harness to be better for one particular algorithm. So anyway, apart from that, there's things here where, like, there's obvious things, such as the harness should basically not allow LaTeX text that doesn't render. Like, that's always bad and wrong and should be easily intercepted and fixed. And, like, there are obvious ways you can improve the harness to make that happen, the harness and the plotting library. But that's just not what you're talking about. So I think you just don't understand what I want from this project yet. And your next job. is to make sure that these most important notes that I keep having to say over and over again to you are being respected over time.
 
 </details>
