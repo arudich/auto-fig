@@ -18,6 +18,7 @@ from trial import measure
 
 MODEL='gpt-6.2-sol'
 REQUESTS={
+ 'revision-scope': """Make a compact project handoff about the heat review. Visually distinguish the two comparisons: within-group and between-group gaps over time on one network; versus the between-group gap on one-bridge and three-bridge networks. Use a minimal schematic with matched labels so the changed question is visible. No invented curves or measurements. Show the reader's accepted slide and scope exclusion as separate text labels. Show the named audit sample counts and the next independent check. No request to grade a slide. Read numbers from data.""",
  'equal-rates': """Draw a standalone scientific slide answering whether a single connection can slow heat exchange when every link conducts equally. Draw the two triangles with one versus three cross-links; make the changed routes visible. Preserve node names and topology. Use the SAME starting heat, time step, and link rate. Give the measured time to halve the gap between group means in each diagram and show both corresponding trajectories on ONE legible set of axes for seconds 0 through 8. Direct labels or clear legend, discrete samples and a half-gap guide. Use data for marks and numbers. Label the earlier weak bridge as a small contextual benchmark showing how much the old coefficient amplified the delay. Define the gap. Title Case headings and concise, large labels. Use as much height as needed, avoid overlaps. No evidenceSlots.""",
  'whole-network': """Make a visual engineering checkpoint with the actual revised heat slide as the dominant evidence. The reader has already chosen curves. Show what changed at the top: the entire graph at 0 and 1 seconds. In a compact secondary comparison show measured seconds to a first panel on the heat and dye prompts before and after the data-driven drawing library. Explain that the paired graphs shown here are an offline replay of the same Luna output; the times are from separate fresh Luna runs. Show the actual first-turn test on a different algorithm: how many parent links remain after halving versus how many halving iterations. End with the actual reader question about whether the new heat slide can stand alone, and identify the next experiment. Use concise Title Case headings and visibly separate the report from the specimen. Supply exactly one evidenceSlots entry keyed 'Updated heat slide' and preserve its aspect ratio, ideally at least 850 of the 1000 units wide. Avoid any duplicate heading/subtitle. Don't manufacture a human approval. Keep text generous and uncrowded.""",
  'network-refinement': """Draw a compact visual experiment report for a reader deciding how Auto Fig should explain change over time. They want strong slides from a first prompt. Lead with the goal and four matched Luna first-panel times, in seconds, baseline to release. Distinguish a missing image from a partial stream. Show the two untouched first-turn times separately. State what improved in the actual content and one failure the blind reviews caught. Finish with the reader decision about comparing the initial few seconds with the whole interval versus reading three node snapshots. Mention the next prospective experiment. Give evidence in short legible labels, ample margins, all within 1000 units. Design a single report panel; the candidate images have separate direct links. No evidence slots. Do not imply four pairs prove dataset-wide success or assign slide acceptance. Use data.matched and data.confirmation directly for the numbers.""",
@@ -119,6 +120,26 @@ def replay_report(name,source_attempt,attempt):
 
 
 def data_for(name):
+    if name=='revision-scope':
+        from evaluation.grader.prospective import comparison_objective,UnmatchedObjectives
+        room=json.loads((ROOT/'evaluation/human/reader-rooms/heat-slide.json').read_text())
+        assert any(e['revision']=='whole-network' and e['value']=='slide-ready' for e in room['feedback'])
+        assert any(e['revision']=='equal-rates' and e['value']=='different-question' for e in room['feedback'])
+        pairs=[pair for manifest in sorted((ROOT/'evaluation/grader').glob('*/pairs.json'))
+               for pair in json.loads(manifest.read_text())]
+        matched=sum(bool(comparison_objective(ROOT/pair['before'],ROOT/pair['after'])) for pair in pairs)
+        original=ENG/'diffusion-marked-ticks/bottleneck--luna--current.json'
+        different=OUT/'authors/equal-rates-3.json'
+        try:
+            comparison_objective(original,different)
+        except UnmatchedObjectives:
+            pass
+        else:
+            raise ValueError('The bridge control should have a separate question')
+        return dict(originalQuestion=room['originalObjective'],accepted='Revision 3: reader would use the slide',
+                    closed='Revision 4: different question; no quality grade',matchedPairs=matched,
+                    archivedPairs=len(pairs),excludedControls=1,
+                    next='Check whether the pictures still answer the shared question even when the prompts match.')
     if name=='equal-rates':
         import runpy
         return runpy.run_path(str(ENG/'topology-study/control.py'))['measure']()

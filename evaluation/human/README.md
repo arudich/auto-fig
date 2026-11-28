@@ -1,6 +1,6 @@
 # Human Figure Reviews
 
-56 annotated conversation turns, 13 additional Studio follow-ups and 3 marked branch preferences. Each observation links an editorial interpretation to the original words or selection event. An approval applies to the version and scope the reader actually judged.
+57 annotated conversation turns, 13 additional Studio follow-ups and 3 marked branch preferences. Each observation links an editorial interpretation to the original words or selection event. An approval applies to the version and scope the reader actually judged.
 
 [Historical comparisons](comparisons.json) · [Human observations](observations.jsonl) · [Image provenance](evidence.json) · [Blind-review results](summary.json) · [Original conversation](transcripts/) · [Studio histories](studio/) · [Recording the next review](MAINTENANCE.md)
 
@@ -41,6 +41,7 @@ Sealed grader prediction versus the latest explicit choice on the original pair:
 | [Revision 1](reader-rooms/images/8cad4986dca1bf40272c49918e61ccdd0fa7752c39c130c05e79e47d551e6829.png) | — | — |
 | [Revision 2](reader-rooms/images/8ec21e6c1be200809dfcd5fff7b485fdf86f6b1a170c4389904e06b8b02de0c7.png) | — | parent |
 | [Revision 3](reader-rooms/images/a685d8a6f9839a6f7cf99b77b2db757a8d2c0d23bfd833d9d12cf3081c77f775.png) | slide-ready | — |
+| [Revision 4](reader-rooms/images/2fba9d38eb4c6f8aeb80c7422885feff40a6ce17a83b493c242bc6270d8a2650.png) | — | Excluded · different question |
 
 Sealed grader prediction versus the latest explicit choice on the original pair: **match**.
 
@@ -913,5 +914,17 @@ Okay, looking at the first one, I think the title and subtitle make it very clea
 <details><summary>Original words</summary>
 
 I would. The only reservation I have really is that you say the point of the figure is that heat spreads quickly within clusters and slowly between them. But then the figure just assigns a very tiny weight between clusters and a very huge weight within them. And that seems like it's driving the diffusion rate, not the title of the slide. Like if everything had even weights, then we would see that effect play out more realistically.
+
+</details>
+
+**T106** [heat-equal-rates reviewed PNG snapshot](images/2fba9d38eb4c6f8aeb80c7422885feff40a6ce17a83b493c242bc6270d8a2650.png)
+
+- Understood · clarity — The bridge-count illustration was clearer to this reader.
+- Withhold · comparison scope — The editor changed the teaching task. The reader withheld an overall quality judgment.
+- Change · revision process — Keep the original question fixed across attempts and compare how well each conveys it.
+
+<details><summary>Original words</summary>
+
+Well, okay, I'm a little confused about how to grade this. The figure is more clear now, but by prompting it, like, oh, compare one bridge with three, and making it all about the heat exchange with bridges, you, like, lose a lot of what the figure was originally conveying by just having some weights. It was saying, like, one cluster. Originally this whole thread was about one, how a cluster diffuses heat faster than clusters diffuse heat to each other, and we've lost the thread of that by the fourth revision. However, it was by your prompt that it got off track, and that's why I don't know how to grade this figure as just good or just bad. I almost want to just cut this experiment because of that tension, and I want you to just learn the lesson about this review process. When we are doing multiple prompts, we shouldn't be derailing what the point of the figure was, or it makes it extremely hard to compare one revision to another. The point of revisions is that we get multiple attempts at conveying the same information effectively.
 
 </details>
