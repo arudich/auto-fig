@@ -2,7 +2,7 @@
 
 [![Progress and the slide-quality decision](progress.png)](progress.png)
 
-[Revised FFT at full size](../engineering/fft-pair-rule/fft--luna--current.png) · [Report source](authors/fft-pairs-3.json)
+[Before at full size](../human/images/T034.png) · [After at full size](../human/images/T035.png) · [Report source](authors/human-history-1.json)
 
 <details><summary>Experiment plots and complete run atlas</summary>
 
@@ -119,35 +119,37 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R170](../engineering/threshold-label-width/decision-stump--luna--current.json) | decision-stump | luna · current | [PNG](../engineering/threshold-label-width/decision-stump--luna--current.png) | A longer first label exposes the mismatch between plotting and export font metrics. |
 | [R171](../engineering/threshold-legend/decision-stump--luna--current.json) | decision-stump | luna · current | [PNG](../engineering/threshold-legend/decision-stump--luna--current.png) | Correct outcomes and single-branch rules. Gaps still differ in the browser because of font substitution. |
 | [R172](../engineering/threshold-width-final/decision-stump--luna--current.json) | decision-stump | luna · current | [PNG](../engineering/threshold-width-final/decision-stump--luna--current.png) | With Ventilation needed and OK, the exported entry gaps are 45 and 47 px at 2400 px wide. |
+| [R208](../engineering/fft-accepted-tone/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-accepted-tone/fft--luna--current.png) | Single-tone control. Even and odd totals add to 4 and cancel to 0. The lower caption is removed. |
+| [R207](../engineering/fft-accepted/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-accepted/fft--luna--current.png) | One-line headline. The comparison now opens directly with the fixed samples and their phase arrows. |
 | [R189](../engineering/fft-formula/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-formula/fft--luna--current.png) | The formula and paired weights are readable, but the viewer must infer the vector addition that determines the spectrum bars. |
 | [R197](../engineering/fft-frequency-pairs/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-frequency-pairs/fft--luna--current.png) | Correct selected pair and contrasting E2 and T2. Subtitle is attached to the headline but the blank gap to the body is 212 px. |
 | [R198](../engineering/fft-frequency-tone/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-frequency-tone/fft--luna--current.png) | Saved cosine reproduced paired outputs 4 and 0. Initial subtitle layout. |
-| [R199](../engineering/fft-frequency-transfer/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-frequency-transfer/fft--luna--current.png) | Identical mixed inputs; selected frequencies 2 and 6 yield conjugate outputs 1−2i and 1+2i. Initial subtitle layout. |
-| [R201](../engineering/fft-pair-layout-tone/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-pair-layout-tone/fft--luna--current.png) | Final typography applied to the original single-tone example, retaining amplitude 4 and cancellation at 5. |
 
 ### Offline replays · page 3 of 6
 
-[![Offline replays · page 3 of 6](atlas/offline-replays-R200.png)](atlas/offline-replays-R200.png)
+[![Offline replays · page 3 of 6](atlas/offline-replays-R199.png)](atlas/offline-replays-R199.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R199](../engineering/fft-frequency-transfer/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-frequency-transfer/fft--luna--current.png) | Identical mixed inputs; selected frequencies 2 and 6 yield conjugate outputs 1−2i and 1+2i. Initial subtitle layout. |
+| [R201](../engineering/fft-pair-layout-tone/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-pair-layout-tone/fft--luna--current.png) | Final typography applied to the original single-tone example, retaining amplitude 4 and cancellation at 5. |
 | [R200](../engineering/fft-pair-layout/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-pair-layout/fft--luna--current.png) | Verified title–subtitle ink gap 30 px, subtitle–body 110 px in the 2400 px PNG. Definition and full set of frequency pairs precede first calculation. |
 | [R205](../engineering/fft-pair-rule-tone/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-pair-rule-tone/fft--luna--current.png) | The opening rule applies equally to the saved cosine; both same-input partial sums still add to 4 and cancel to 0. |
-| [R204](../engineering/fft-pair-rule/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-pair-rule/fft--luna--current.png) | The pair map now immediately quantifies the four-cycle separation as half a turn per sample step; title grouping verified in the exported image. |
+| [R204](../engineering/fft-pair-rule/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-pair-rule/fft--luna--current.png) · “This is overall fantastic.” The reader followed both partial sums and the sign change from the arrows. They requested a one-line headline and removal of the extra-cycles sentence above the arrows. | The pair map now immediately quantifies the four-cycle separation as half a turn per sample step; title grouping verified in the exported image. |
 | [R193](../engineering/fft-shared-sums/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-shared-sums/fft--luna--current.png) · Reader values the subtitle and phase arrows. Requested tighter subtitle hierarchy, an immediate meaning for bin, values independent of index parity, and an explanation of why outputs 1 and 5 share sums and how 2 and 6 compare. | Both weighted groups precede their reuse. Bin results and highlighted magnitudes match. Unwrapped rotations are compared at fixed positions 2 and 1. |
 | [R194](../engineering/fft-shared-tone/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-shared-tone/fft--luna--current.png) | Same layout on the cosine. The two half-sums equal 2; their addition and cancellation match spectrum magnitudes 4 and 0. |
 | [R190](../engineering/fft-single-tone/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-single-tone/fft--luna--prior.png) | The cosine yields E=T=2. The aligned vectors reinforce at bin 1 and cancel at bin 5; labels also explain the mirror peak at 7. |
 | [R191](../engineering/fft-sums/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-sums/fft--luna--prior.png) · Reader prefers this figure overall and wants to keep its title. Requested revision: name and show both smaller sums first, identify both highlighted outputs, and compare the same sample at two frequencies. | The components of the DFT, signs at every sampled index and both resultant lengths are traceable in one example. |
 | [R196](authors/fft-groups-2.json) | fft-groups | 6.2-sol · attempt 2 | [PNG](authors/fft-groups-2.png) | — |
-| [R203](authors/fft-pairs-2.json) | fft-pairs | 6.2-sol · attempt 2 | [PNG](authors/fft-pairs-2.png) | — |
-| [R206](authors/fft-pairs-3.json) | fft-pairs | 6.2-sol · attempt 3 | [PNG](authors/fft-pairs-3.png) | — |
 
 ### Offline replays · page 4 of 6
 
-[![Offline replays · page 4 of 6](atlas/offline-replays-R188.png)](atlas/offline-replays-R188.png)
+[![Offline replays · page 4 of 6](atlas/offline-replays-R203.png)](atlas/offline-replays-R203.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R203](authors/fft-pairs-2.json) | fft-pairs | 6.2-sol · attempt 2 | [PNG](authors/fft-pairs-2.png) | — |
+| [R206](authors/fft-pairs-3.json) | fft-pairs | 6.2-sol · attempt 3 | [PNG](authors/fft-pairs-3.png) | — |
 | [R188](authors/fft-reader-review-2.json) | fft-reader-review | 6.2-sol · attempt 2 | [PNG](authors/fft-reader-review-2.png) | — |
 | [R112](../engineering/lifetime-replay/immutable-snapshot--luna--payload.json) | immutable-snapshot | luna · payload | [PNG](../engineering/lifetime-replay/immutable-snapshot--luna--payload.png) | Offline editorial correction marks Y absent before allocation. The same original node layout now shows when Y is created and all three readings stay checkable. |
 | [R155](../engineering/sampling-steps/inverse-cdf--luna--current.json) | inverse-cdf | luna · current | [PNG](../engineering/sampling-steps/inverse-cdf--luna--current.png) · Reader preferred Steps for tracing a draw on the number line | Same counts and draw. Shared editorial captions. Aligned names and chances plus the dotted projection identify C. |
@@ -156,15 +158,15 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R149](../engineering/focus-recovery/jobs-short--luna--current.json) | jobs-short | luna · current | [PNG](../engineering/focus-recovery/jobs-short--luna--current.png) | Saved failed response. Validation applies to the displayed headline and recovers the correct first figure. |
 | [R017](../engineering/replays/lbfgs--luna--computed.json) | lbfgs | luna · computed | [PNG](../engineering/replays/lbfgs--luna--computed.png) | — |
 | [R177](../engineering/mechanism-replays/lbfgs--luna--current.json) | lbfgs | luna · current | [PNG](../engineering/mechanism-replays/lbfgs--luna--current.png) | Preserved the final useful panel, including both stored pairs and opposite-order passes. Parser reports the no-change loop on the third consecutive noop. |
-| [R178](../engineering/mechanism-replays/lbfgs--luna--payload.json) | lbfgs | luna · payload | [PNG](../engineering/mechanism-replays/lbfgs--luna--payload.png) | Replay honors the supplied quadratic. The orange direction is slightly rotated from vertical, and the tightly packed numeric trail takes work to read. |
-| [R158](../engineering/sampling-cutoffs/queue-boundary--luna--current.json) | queue-boundary | luna · current | [PNG](../engineering/sampling-cutoffs/queue-boundary--luna--current.png) | Number-line projection, both limits, and selected class agree. Offline replay. Both limits are explicit; the interior case repeats one tick. |
 
 ### Offline replays · page 5 of 6
 
-[![Offline replays · page 5 of 6](atlas/offline-replays-R160.png)](atlas/offline-replays-R160.png)
+[![Offline replays · page 5 of 6](atlas/offline-replays-R178.png)](atlas/offline-replays-R178.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R178](../engineering/mechanism-replays/lbfgs--luna--payload.json) | lbfgs | luna · payload | [PNG](../engineering/mechanism-replays/lbfgs--luna--payload.png) | Replay honors the supplied quadratic. The orange direction is slightly rotated from vertical, and the tightly packed numeric trail takes work to read. |
+| [R158](../engineering/sampling-cutoffs/queue-boundary--luna--current.json) | queue-boundary | luna · current | [PNG](../engineering/sampling-cutoffs/queue-boundary--luna--current.png) | Number-line projection, both limits, and selected class agree. Offline replay. Both limits are explicit; the interior case repeats one tick. |
 | [R160](../engineering/sampling-labels/queue-boundary--luna--current.json) | queue-boundary | luna · current | [PNG](../engineering/sampling-labels/queue-boundary--luna--current.png) | Number-line projection, both limits, and selected class agree. Final offline typography labels each internal cutoff once. |
 | [R159](../engineering/sampling-cutoffs/queue-threshold--luna--current.json) | queue-threshold | luna · current | [PNG](../engineering/sampling-cutoffs/queue-threshold--luna--current.png) | Number-line projection, both limits, and selected class agree. Offline replay. Both limits are explicit; the interior case repeats one tick. |
 | [R161](../engineering/sampling-labels/queue-threshold--luna--current.json) | queue-threshold | luna · current | [PNG](../engineering/sampling-labels/queue-threshold--luna--current.png) | Number-line projection, both limits, and selected class agree. Final offline typography labels each internal cutoff once. |
@@ -173,15 +175,15 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R109](../engineering/transfer-replays/shaft-encoder--luna--payload.json) | shaft-encoder | luna · payload | [PNG](../engineering/transfer-replays/shaft-encoder--luna--payload.png) | The original two cosine expressions agree at all six 10 Hz encoder ticks. The measured residual is at floating-point roundoff. Recovered offline. |
 | [R018](../engineering/replays/svd--luna--compact.json) | svd | luna · compact | [PNG](../engineering/replays/svd--luna--compact.png) | — |
 | [R019](../engineering/replays/svd--terra--computed.json) | svd | terra · computed | [PNG](../engineering/replays/svd--terra--computed.png) | — |
-| [R043](../engineering/round2-replays/trie--luna--native.json) | trie | luna · native | — | Replay still rejected: Invalid figure panel field: 'nodes' |
-| [R044](../engineering/round2-replays/trust-region--luna--native.json) | trust-region | luna · native | — | Replay still rejected: Vector calculation failed: TypeError: not a function |
 
 ### Offline replays · page 6 of 6
 
-[![Offline replays · page 6 of 6](atlas/offline-replays-R110.png)](atlas/offline-replays-R110.png)
+[![Offline replays · page 6 of 6](atlas/offline-replays-R043.png)](atlas/offline-replays-R043.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R043](../engineering/round2-replays/trie--luna--native.json) | trie | luna · native | — | Replay still rejected: Invalid figure panel field: 'nodes' |
+| [R044](../engineering/round2-replays/trust-region--luna--native.json) | trust-region | luna · native | — | Replay still rejected: Vector calculation failed: TypeError: not a function |
 | [R110](../engineering/transfer-replays/union-find--luna--shortlist.json) | union-find | luna · shortlist | [PNG](../engineering/transfer-replays/union-find--luna--shortlist.png) | The longer heading now renders. Two after-state arrows point past the root into empty space even though the caption states the correct parents. |
 | [R045](../engineering/round2-replays/work-stealing--luna--fieldguide.json) | work-stealing | luna · fieldguide | [PNG](../engineering/round2-replays/work-stealing--luna--fieldguide.png) | The same five tasks make a four-slot versus three-slot schedule, visibly moving D to the idle worker. |
 
@@ -540,37 +542,160 @@ Each keyed row links to its saved record and, when available, its exported figur
 |---|---|---|---|---|
 | [R119](../engineering/value-check/immutable-snapshot--luna--payload.json) | immutable-snapshot | luna · payload | [PNG](../engineering/value-check/immutable-snapshot--luna--payload.png) | All bindings and contents after allocation are correct. The first state prematurely shows Y containing BAT. Fails fidelity. |
 
-### Sol report generation · page 1 of 2
+### Sol report generation · page 1 of 3
 
-[![Sol report generation · page 1 of 2](atlas/Sol-report-generation-R185.png)](atlas/Sol-report-generation-R185.png)
+[![Sol report generation · page 1 of 3](atlas/Sol-report-generation-R185.png)](atlas/Sol-report-generation-R185.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
 | [R185](authors/advanced-mechanisms-1.json) | advanced-mechanisms | 6.2-sol · attempt 1 | [PNG](authors/advanced-mechanisms-1.png) | — |
 | [R087](authors/atlas-1.json) | atlas | 6.2-sol · attempt 1 | [PNG](authors/atlas-1.png) | — |
+| [R243](authors/blind-readers-1.json) | blind-readers | 6.2-sol · attempt 1 | [PNG](authors/blind-readers-1.png) | — |
 | [R138](authors/cache-review-1.json) | cache-review | 6.2-sol · attempt 1 | [PNG](authors/cache-review-1.png) | — |
 | [R132](authors/calibrated-1.json) | calibrated | 6.2-sol · attempt 1 | [PNG](authors/calibrated-1.png) | — |
 | [R088](authors/comparison-1.json) | comparison | 6.2-sol · attempt 1 | [PNG](authors/comparison-1.png) | — |
+| [R209](authors/fft-finish-1.json) | fft-finish | 6.2-sol · attempt 1 | [PNG](authors/fft-finish-1.png) | — |
 | [R195](authors/fft-groups-1.json) | fft-groups | 6.2-sol · attempt 1 | [PNG](authors/fft-groups-1.png) | — |
 | [R202](authors/fft-pairs-1.json) | fft-pairs | 6.2-sol · attempt 1 | [PNG](authors/fft-pairs-1.png) | — |
 | [R187](authors/fft-reader-review-1.json) | fft-reader-review | 6.2-sol · attempt 1 | [PNG](authors/fft-reader-review-1.png) | — |
-| [R192](authors/fft-sum-1.json) | fft-sum | 6.2-sol · attempt 1 | [PNG](authors/fft-sum-1.png) | — |
-| [R121](authors/handoff-1.json) | handoff | 6.2-sol · attempt 1 | [PNG](authors/handoff-1.png) | — |
 
-### Sol report generation · page 2 of 2
+### Sol report generation · page 2 of 3
 
-[![Sol report generation · page 2 of 2](atlas/Sol-report-generation-R122.png)](atlas/Sol-report-generation-R122.png)
+[![Sol report generation · page 2 of 3](atlas/Sol-report-generation-R192.png)](atlas/Sol-report-generation-R192.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R192](authors/fft-sum-1.json) | fft-sum | 6.2-sol · attempt 1 | [PNG](authors/fft-sum-1.png) | — |
+| [R121](authors/handoff-1.json) | handoff | 6.2-sol · attempt 1 | [PNG](authors/handoff-1.png) | — |
 | [R122](authors/handoff-2.json) | handoff | 6.2-sol · attempt 2 | [PNG](authors/handoff-2.png) | — |
 | [R089](authors/history-1.json) | history | 6.2-sol · attempt 1 | [PNG](authors/history-1.png) | — |
+| [R244](authors/human-history-1.json) | human-history | 6.2-sol · attempt 1 | [PNG](authors/human-history-1.png) | — |
 | [R111](authors/latency-1.json) | latency | 6.2-sol · attempt 1 | [PNG](authors/latency-1.png) | — |
 | [R142](authors/outcome-color-1.json) | outcome-color | 6.2-sol · attempt 1 | [PNG](authors/outcome-color-1.png) | — |
 | [R143](authors/outcome-color-2.json) | outcome-color | 6.2-sol · attempt 2 | [PNG](authors/outcome-color-2.png) | — |
 | [R157](authors/sampling-choice-1.json) | sampling-choice | 6.2-sol · attempt 1 | [PNG](authors/sampling-choice-1.png) | — |
 | [R167](authors/scale-transfer-1.json) | scale-transfer | 6.2-sol · attempt 1 | — | — |
+
+### Sol report generation · page 3 of 3
+
+[![Sol report generation · page 3 of 3](atlas/Sol-report-generation-R090.png)](atlas/Sol-report-generation-R090.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
 | [R090](authors/selection-1.json) | selection | 6.2-sol · attempt 1 | [PNG](authors/selection-1.png) | — |
 | [R173](authors/threshold-legend-1.json) | threshold-legend | 6.2-sol · attempt 1 | [PNG](authors/threshold-legend-1.png) | — |
+
+### Historical blind readers · page 1 of 3
+
+[![Historical blind readers · page 1 of 3](atlas/historical-blind-readers-R245.png)](atlas/historical-blind-readers-R245.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R245](../blind/historical-runs/T017--luna.json) | BVH and octree | luna · T017 | [PNG](../human/images/T017.png) | The diagram gives the claimed paths and counts, but does not fully show how the octree’s numbered-cell layout is constructed or how its entries lead to a point or split; the reader must connect the map, cell tables, and captions. The spatial drawings are top views, so the three-dimensional halving is described rather than shown. |
+| [R248](../blind/historical-runs/T018--luna.json) | BVH and octree | luna · T018 | [PNG](../human/images/T018.png) | The marks show point locations and example outcomes, but do not define how boxes or cells are formed beyond the stated splits, or how arbitrary query shapes spanning multiple cells are handled. I infer the Q and G outlines represent search boxes and that the colored dots are the stored points. |
+| [R246](../blind/historical-runs/T017--sol.json) | BVH and octree | sol · T017 | [PNG](../human/images/T017.png) | The top view shows Q inside cell 3’s footprint, but its containment in the lower layer is stated rather than shown in depth. The table also labels cell 1 as “split” without showing its child entries, so a reader cannot trace that subtree from the table. |
+| [R249](../blind/historical-runs/T018--sol.json) | BVH and octree | sol · T018 | [PNG](../human/images/T018.png) | The cell 3 inset shows C and D separated in the top-down view, but the 3D view only labels that cell ‘split,’ so their depth placement is not shown. I had to take the printed statement that Q fits inside cell 1 as establishing depth containment; the overhead view alone cannot show that. |
+| [R247](../blind/historical-runs/T017--terra.json) | BVH and octree | terra · T017 | [PNG](../human/images/T017.png) | The octree’s three-dimensional subdivision is represented by a top view and layer tables rather than a 3D cube; the reader must connect those representations. The figure demonstrates this particular query, but does not show how the octree search handles a query crossing cell boundaries. |
+| [R250](../blind/historical-runs/T018--terra.json) | BVH and octree | terra · T018 | [PNG](../human/images/T018.png) | The octree panel does not show how the gap search G proceeds, so its result and test count cannot be traced there. The figure also leaves the precise rule for selecting cells intersected by a search box implicit; I inferred it from the Q example. |
+| [R251](../blind/historical-runs/T034--luna.json) | Binary search | luna · T034 | [PNG](../human/images/T034.png) | The sequence and outcomes are visible, but the slide does not explain why each midpoint is chosen or prove the worst-case time claims. I inferred that the blank positions on later rows are discarded values and that the highlighted values are the ones checked. |
+| [R254](../blind/historical-runs/T035--luna.json) | Binary search | luna · T035 | [PNG](../human/images/T035.png) | The rows show the shrinking candidate ranges, but do not state the exact midpoint-selection rule, and the displayed candidate counts 15 → 7 → 3 → 1 do not spell out how each row's midpoint is chosen. The linear-search bracket says “All 10 checked before 62,” while the result panel says check 11; I had to infer that 10 preceding values plus 62 make 11 checks. |
+| [R252](../blind/historical-runs/T034--sol.json) | Binary search | sol · T034 | [PNG](../human/images/T034.png) | Every candidate range shown has odd length, so the reader would have to supply a rule for choosing a middle value in an even-length range; the slide also does not show what happens when the target is absent. The O(log n) and O(n) worst-case labels are stated, while the marks directly demonstrate only the check counts for this target. |
+| [R255](../blind/historical-runs/T035--sol.json) | Binary search | sol · T035 | [PNG](../human/images/T035.png) | The example uses only odd-sized ranges, so it does not show how to choose a middle position in an even-sized range or what happens when the target is absent. The worst-case bounds are printed, but the reader must supply the general argument connecting the illustrated checks to those bounds. |
+
+### Historical blind readers · page 2 of 3
+
+[![Historical blind readers · page 2 of 3](atlas/historical-blind-readers-R253.png)](atlas/historical-blind-readers-R253.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R253](../blind/historical-runs/T034--terra.json) | Binary search | terra · T034 | [PNG](../human/images/T034.png) | The figure demonstrates one successful search, not the stated worst-case time bounds in general. I inferred that the comparison determines which side is discarded and that the candidate counts refer to the ranges before successive checks. |
+| [R256](../blind/historical-runs/T035--terra.json) | Binary search | terra · T035 | [PNG](../human/images/T035.png) | The example shows which side is retained, but the general rule for choosing a middle when the candidate count is even is not stated. Understanding the worst-case complexity claims requires reasoning beyond the single 15-value example. |
+| [R257](../blind/historical-runs/T037--luna.json) | Four-card color code | luna · T037 | [PNG](../human/images/T037.png) | The slide states the encoding rules but does not establish how a dealer consistently arranges cards to realize the 12 orders, or why the short-jump rule guarantees a decodable count. I had to infer how the cycle and counting instructions correspond to the four-card order; the table says the second row is “Your table” but does not show the deal process that produces it. |
+| [R260](../blind/historical-runs/T038--luna.json) | Four-card color code | luna · T038 | [PNG](../human/images/T038.png) | The slide gives the 24 arrangements and illustrates that they can encode positions, but it does not fully specify the code mapping from all arrangements to positions or explain why this example's arrangement means the second candidate. I had to infer how the displayed order relates to the stated second order, and the claim that the route is within reach is supported by step counts rather than a complete demonstration for every hand. |
+| [R258](../blind/historical-runs/T037--sol.json) | Four-card color code | sol · T037 | [PNG](../human/images/T037.png) | The slide shows only selected rows of one agreed pairing, so a reader can decode the displayed order but cannot reconstruct the full order-to-card mapping from the slide alone. I also had to infer why the jump starts from the later visible card in either case: once the jump’s endpoint is hidden, its starting card is later than the other remaining card of that color. |
+| [R261](../blind/historical-runs/T038--sol.json) | Four-card color code | sol · T038 | [PNG](../human/images/T038.png) | The slide assigns the first two orders in the example but does not specify how to number all the other arrangements or how to order the candidate list for a three- or four-of-one-color display. A reader would have to supply those conventions to perform the trick on an arbitrary hand. |
+| [R259](../blind/historical-runs/T037--terra.json) | Four-card color code | terra · T037 | [PNG](../human/images/T037.png) | The slide shows only three of the 12 agreed pairings, so the mapping for the other orders is not recoverable from the figure alone. I also had to infer how the short-jump choice relates to counting unseen cards and why the two jumps total at most 25 steps. |
+| [R262](../blind/historical-runs/T038--terra.json) | Four-card color code | terra · T038 | [PNG](../human/images/T038.png) | The slide does not specify the full agreement that maps each arrangement to a message, so I had to accept the displayed arrangement’s “second order” label. It also leaves the detailed decoding procedure for the three-or-four-alike cases implicit. |
+| [R263](../blind/historical-runs/T046--luna.json) | Four-card parity code | luna · T046 | [PNG](../human/images/T046.png) | The slide states that the last-three-slot order identifies one of six candidates, but does not explain the complete mapping from all six orders to candidate numbers; the example’s 3-1-2 → No. 5 link must be taken from its table. The parity rule is also compressed: the reader must infer that “opposite” means opposite rank parity and supply that 6 is even and 10 is even; the rank-value convention appears only at the bottom. |
+| [R266](../blind/historical-runs/T047--luna.json) | Four-card parity code | luna · T047 | [PNG](../human/images/T047.png) | The figure states the parity rule and gives one worked example, but does not explain why the pair can be chosen to encode the hidden card or fully derive why slot 1 leaves exactly six candidates. The example also relies on interpreting the suit tie-break order and candidate slot-order table, though both are printed. |
+
+### Historical blind readers · page 3 of 3
+
+[![Historical blind readers · page 3 of 3](atlas/historical-blind-readers-R264.png)](atlas/historical-blind-readers-R264.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R264](../blind/historical-runs/T046--sol.json) | Four-card parity code | sol · T046 | [PNG](../human/images/T046.png) | I had to connect the parity rule to the bottom strip: an eligible rank above the first card has the same parity, while one below it has opposite parity, so wrapping across 13 ranks makes every second rank eligible. The numbered candidates are shown in ascending rank order for 6♥, but the bottom strip visits them in a different, cyclic order and the slide never explicitly states which order to use in general. |
+| [R267](../blind/historical-runs/T047--sol.json) | Four-card parity code | sol · T047 | [PNG](../human/images/T047.png) | The numbered row orders candidates by ascending rank, but the bottom strip encounters them in a different order because it starts at 6♥ and wraps around; I had to infer that the strip is for counting, not indexing. The general link between the parity rule and the strip also takes a step: wrapping adds 13 to a negative rank difference, so an odd difference becomes an even forward distance. |
+| [R265](../blind/historical-runs/T046--terra.json) | Four-card parity code | terra · T046 | [PNG](../human/images/T046.png) | The figure states the parity rules and shows why there are six eligible ranks, but it does not explicitly derive why those rules produce exactly that candidate set; the reader must connect the higher/lower choice to the listed parity conditions. It also does not explain why the six slot orders are assigned to candidates in the particular displayed order. |
+| [R268](../blind/historical-runs/T047--terra.json) | Four-card parity code | terra · T047 | [PNG](../human/images/T047.png) | The slide illustrates the parity rule with one hand but does not demonstrate why it works for every possible same-suit pair; the reader must infer that the accomplice applies both the below/above parity rule and the displayed candidate ordering. It also does not explicitly explain why the six permutations suffice beyond listing them. |
+
+### Blind reader replays · page 1 of 1
+
+[![Blind reader replays · page 1 of 1](atlas/blind-reader-replays-R210.png)](atlas/blind-reader-replays-R210.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R210](../blind/recoveries/F02--sol.json) | FFT | sol · F02 | [PNG](../engineering/fft-pair-rule/fft--luna--current.png) · Reader accepted | The phase arrows show directions but not the scaled terms, so I had to translate the arrows into complex weights and do the arithmetic to check the subtotals. The footer states the \(O(N\log_2 N)\) cost, but the slide does not trace the recursive splits or count their work. |
+
+### Blind readers · page 1 of 3
+
+[![Blind readers · page 1 of 3](atlas/blind-readers-R217.png)](atlas/blind-readers-R217.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R217](../blind/runs/F03--luna.json) | Cache misses | luna · F03 | [PNG](../engineering/cohort-replays/cache-misses--luna--current.png) · Reader declined | The bars and labels make the counts and comparison recoverable, but the slide asserts rather than demonstrates why only misses reach memory; I rely on its bottom caption for that rule. The enlargement is schematic, not a scale-preserving depiction of the 15 accesses. |
+| [R220](../blind/runs/F04--luna.json) | Cache misses | luna · F04 | [PNG](../engineering/destination-edit/cache-misses--reviewed.png) · Reader accepted | The headline's phrase “writes 40% of memory traffic” could be read as a share of all memory traffic, but the diagram’s bottom label clarifies it means writes as a share of misses reaching memory. The cache hit/miss outcomes are given as counts, not derived from an explained cache process. |
+| [R218](../blind/runs/F03--sol.json) | Cache misses | sol · F03 | [PNG](../engineering/cohort-replays/cache-misses--luna--current.png) · Reader declined | I had to infer that the gray remainder of the top bar represents 185 hits and that “Selected” means misses. The slide states that only misses reach memory, but does not show how misses are determined or why the write miss rate is higher. |
+| [R221](../blind/runs/F04--sol.json) | Cache misses | sol · F04 | [PNG](../engineering/destination-edit/cache-misses--reviewed.png) · Reader accepted | The slide establishes 40% by count of depicted misses, but its headline says 'memory traffic' without establishing that these misses account for all memory transactions or that traffic is measured in requests rather than bytes. The reader must connect the two miss counts to the denominator of 15, although all the numbers are shown. |
+| [R219](../blind/runs/F03--terra.json) | Cache misses | terra · F03 | [PNG](../engineering/cohort-replays/cache-misses--luna--current.png) · Reader declined | The slide states that only misses reach memory but does not demonstrate why or explain what determines the different selection rates. I had to infer that the gray remainder of the top bar represents the accesses not selected as misses. |
+| [R222](../blind/runs/F04--terra.json) | Cache misses | terra · F04 | [PNG](../engineering/destination-edit/cache-misses--reviewed.png) · Reader accepted | The slide treats misses as the accesses sent to memory but does not explain the underlying cache behavior or where the miss rates came from. I inferred that the different miss rates explain the increase from 10% to 40%, rather than finding that dependency stated explicitly. |
+| [R211](../blind/runs/F01--luna.json) | FFT | luna · F01 | [PNG](../engineering/mechanism-examples/fft--luna--current.png) · Reader declined | The figure labels the odd transform as O but the combination uses T, without explicitly stating that they are the same contribution or how O is rotated to obtain T. It also asserts the half-turn explanation without showing the calculation connecting sample index to the displayed values. |
+| [R214](../blind/runs/F02--luna.json) | FFT | luna · F02 | [PNG](../engineering/fft-pair-rule/fft--luna--current.png) · Reader accepted | The example values and arrows make the frequency-1 calculation traceable, but the slide does not show the individual complex multiplications and additions that produce E₁ and T₁, so those totals require calculation by the reader. It asserts that the same reuse repeats at every split, but illustrates only one pair and gives no full FFT computation. |
+| [R212](../blind/runs/F01--sol.json) | FFT | sol · F01 | [PNG](../engineering/mechanism-examples/fft--luna--current.png) · Reader declined | The slide states the four-point results and the −45° rotation without showing the transform weights or deriving the angle, so independently checking those steps requires supplying the Fourier-transform convention and arithmetic. The circle shows opposite directions but does not label what its arrows represent. |
+| [R215](../blind/runs/F02--sol.json) | FFT | sol · F02 | [PNG](../engineering/fft-pair-rule/fft--luna--current.png) · Reader accepted | Invalid \escape: line 4 column 127 (char 551) |
+
+### Blind readers · page 2 of 3
+
+[![Blind readers · page 2 of 3](atlas/blind-readers-R213.png)](atlas/blind-readers-R213.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R213](../blind/runs/F01--terra.json) | FFT | terra · F01 | [PNG](../engineering/mechanism-examples/fft--luna--current.png) · Reader declined | The slide does not show how the four-point transform values or the −45° rotation are calculated, or derive the half-turn-per-index claim. I had to infer that N is the sample count and supply the complex arithmetic connecting the labeled contributions to the results. |
+| [R216](../blind/runs/F02--terra.json) | FFT | terra · F02 | [PNG](../engineering/fft-pair-rule/fft--luna--current.png) · Reader accepted | The reader must perform the weighted additions and allow for rounding to verify the displayed totals and magnitudes. The final complexity improvement and repeated splitting are asserted rather than worked through, so the full operation count is not demonstrated. |
+| [R229](../blind/runs/F07--luna.json) | Inverse sampling | luna · F07 | [PNG](../engineering/sampling-strip/inverse-cdf--luna--current.png) | The figure gives no explicit sampling rule or endpoint convention, and does not demonstrate how the partition follows from the percentages beyond the bar widths and labels. The interval interpretation and comparison of 0.63 with the displayed boundaries are left for the reader to supply. |
+| [R232](../blind/runs/F08--luna.json) | Inverse sampling | luna · F08 | [PNG](../engineering/sampling-steps/inverse-cdf--luna--current.png) | The slide illustrates one draw and states the outcome probabilities, but does not explain why assigning interval lengths equal to probabilities produces those chances. The interval boundaries and the mapping from each outcome to its interval must be inferred from the aligned bars and axis ticks. |
+| [R230](../blind/runs/F07--sol.json) | Inverse sampling | sol · F07 | [PNG](../engineering/sampling-strip/inverse-cdf--luna--current.png) | The slide shows the cutoffs but leaves the reader to infer that they come from adding the probabilities in order, for example 0.1 + 0.2 = 0.3. It does not say which outcome gets a draw exactly on a cutoff, which does not affect this example. |
+| [R233](../blind/runs/F08--sol.json) | Inverse sampling | sol · F08 | [PNG](../engineering/sampling-steps/inverse-cdf--luna--current.png) | The slide shows the cutoffs but leaves the reader to infer that 0.3 comes from adding 0.10 and 0.20. It does not specify which outcome gets a draw exactly at a shared cutoff, though that does not affect this example. |
+| [R231](../blind/runs/F07--terra.json) | Inverse sampling | terra · F07 | [PNG](../engineering/sampling-strip/inverse-cdf--luna--current.png) | The slide does not specify which category owns a draw exactly on a boundary, though that does not affect this example. The reader must infer that the segment widths represent probabilities and that the boundaries are cumulative. |
+| [R234](../blind/runs/F08--terra.json) | Inverse sampling | terra · F08 | [PNG](../engineering/sampling-steps/inverse-cdf--luna--current.png) | The slide does not state which outcome receives a draw exactly at a shared boundary such as 0.1 or 0.3. I inferred the cumulative construction from the interval lengths and tick marks rather than from an explicit rule. |
+| [R223](../blind/runs/F05--luna.json) | Timing jitter | luna · F05 | [PNG](../engineering/payload/sampling-jitter--luna--payload.png) · Reader declined | The lower plot does not label which time each difference belongs to, and the plotted horizontal positions appear to be nominal times although the legend says offset +0.02; the sign convention and exact pairing must be inferred. The curve’s equation and the precise sampling rule are not given. |
+| [R226](../blind/runs/F06--luna.json) | Timing jitter | luna · F06 | [PNG](../engineering/window-replay/sampling-jitter--luna--payload.png) · Reader accepted | The figure labels the shift as +0.02 s but does not spell out the calculation connecting time shift and signal slope to the reported amplitude changes. The exact curve or formula used to obtain those values is not provided, so the reader must infer the shifted-sample comparison from the markers and lower plots. |
+
+### Blind readers · page 3 of 3
+
+[![Blind readers · page 3 of 3](atlas/blind-readers-R224.png)](atlas/blind-readers-R224.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R224](../blind/runs/F05--sol.json) | Timing jitter | sol · F05 | [PNG](../engineering/payload/sampling-jitter--luna--payload.png) · Reader declined | The blue dots are not explicitly keyed as nominal samples, and the lower panel does not state that its stems are plotted at the nominal times. I inferred both from alignment and estimated the values from the axes because the points are not numerically labeled. |
+| [R227](../blind/runs/F06--sol.json) | Timing jitter | sol · F06 | [PNG](../engineering/window-replay/sampling-jitter--luna--payload.png) · Reader accepted | The headline can sound as though the slope changes the timing error itself, but the slide holds the timing shift fixed and compares amplitude errors. The exact changes are printed rather than recoverable from the coarse main-axis ticks, and no signal equation is given to verify them independently. |
+| [R225](../blind/runs/F05--terra.json) | Timing jitter | terra · F05 | [PNG](../engineering/payload/sampling-jitter--luna--payload.png) · Reader declined | The blue circles are not separately identified in the legend, so their role as nominal samples must be inferred from their pairing with the diamonds and the lower plot. Exact sample and error values are not labeled, and the signal's formula is not given. |
+| [R228](../blind/runs/F06--terra.json) | Timing jitter | terra · F06 | [PNG](../engineering/window-replay/sampling-jitter--luna--payload.png) · Reader accepted | The signal equation is not printed, so the precise changes cannot be independently calculated from the plotted curve alone. I inferred the circle-to-diamond meaning by matching the upper plot to the lower panels and divided the printed change magnitudes to check the ratio. |
+
+### Paired blind readers · page 1 of 1
+
+[![Paired blind readers · page 1 of 1](atlas/paired-blind-readers-R237.png)](atlas/paired-blind-readers-R237.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R237](../blind/pairs/F03--F04.json) | Cache misses | sol · F03/F04 | [A](../engineering/cohort-replays/cache-misses--luna--current.png) · [B](../engineering/destination-edit/cache-misses--reviewed.png) | B puts the unequal miss rates on the path labeled 'sent to memory,' making it easier to see why filtering for misses raises the write share. A shows the subset to scale, but the reader must connect the 'Selected' labels back to the miss zoom. |
+| [R238](../blind/pairs/F04--F03.json) | Cache misses | sol · F04/F03 | [A](../engineering/destination-edit/cache-misses--reviewed.png) · [B](../engineering/cohort-replays/cache-misses--luna--current.png) | A labels the hit and miss routes more explicitly. B makes the change in denominator visible by expanding the same highlighted subset, then shows the change in write share with aligned bars. The 30% write miss rate versus the 5% read miss rate explains why that share rises. |
+| [R235](../blind/pairs/F01--F02.json) | FFT | sol · F01/F02 | [A](../engineering/mechanism-examples/fft--luna--current.png) · [B](../engineering/fft-pair-rule/fft--luna--current.png) | A makes reuse quicker to see through the branching wires. B makes the cause of the sign flip easier to discover: the bin labels, turn counts, and paired arrows let the reader compare the same sample at both bins without reconstructing the rotations from the caption. |
+| [R236](../blind/pairs/F02--F01.json) | FFT | sol · F02/F01 | [A](../engineering/fft-pair-rule/fft--luna--current.png) · [B](../engineering/mechanism-examples/fft--luna--current.png) | B makes the reuse easier to trace, but A makes the cause of the sign change easier to discover: its labeled before-and-after arrows show an even weight staying put and an odd weight reversing. B's butterfly shows where to subtract, while its unlabeled phase sketch leaves more of the connection to infer. |
+| [R241](../blind/pairs/F07--F08.json) | Inverse sampling | sol · F07/F08 | [A](../engineering/sampling-strip/inverse-cdf--luna--current.png) · [B](../engineering/sampling-steps/inverse-cdf--luna--current.png) | A makes the link between probability and interval length easier to see: the labeled segments visibly partition one bar, and the arrow points directly to the selected segment. B shows the same mapping, but the reader must align the scale, the staggered bars, and the row labels. |
+| [R242](../blind/pairs/F08--F07.json) | Inverse sampling | sol · F08/F07 | [A](../engineering/sampling-steps/inverse-cdf--luna--current.png) · [B](../engineering/sampling-strip/inverse-cdf--luna--current.png) | Both let readers classify a new draw by finding its interval. B makes the link between chance, segment width, and selected outcome visible in one place, without matching table rows to separate bars. |
+| [R239](../blind/pairs/F05--F06.json) | Timing jitter | sol · F05/F06 | [A](../engineering/payload/sampling-jitter--luna--payload.png) · [B](../engineering/window-replay/sampling-jitter--luna--payload.png) | B makes the causal comparison easier to see: equal horizontal steps produce visibly different vertical drops on a common scale. The point labels and repeated markers connect each drop to its location on the waveform without requiring the reader to match positions across plots. The reader can predict that the same small delay causes a larger amplitude error on a steeper stretch. |
+| [R240](../blind/pairs/F06--F05.json) | Timing jitter | sol · F06/F05 | [A](../engineering/window-replay/sampling-jitter--luna--payload.png) · [B](../engineering/payload/sampling-jitter--luna--payload.png) | B makes it easier to predict that the same timing shift causes a larger amplitude error on a steeper part of the signal. Its aligned error marks connect each drop directly to its location on the curve. A gives more precise values, but readers must match the lettered points to separate panels. |
 
 </details>

@@ -109,14 +109,18 @@ def records():
                              readerSlideReady=accepted.get(image_path),**reader_note))
     blind=ROOT/'evaluation/blind'
     cases={c['id']:c for c in json.loads((blind/'calibration.json').read_text())['figures']}
-    for path in sorted([*(blind/'runs').glob('*.json'),*(blind/'recoveries').glob('*.json')]):
+    history=json.loads((ROOT/'evaluation/human/comparison.json').read_text())
+    cases.update({c['id']:dict(c,humanSlideReady=None) for c in history['figures']})
+    for path in sorted([*(blind/'runs').glob('*.json'),*(blind/'recoveries').glob('*.json'),
+                        *(blind/'historical-runs').glob('*.json')]):
         run=json.loads(path.read_text())
         case=cases[path.stem.split('--')[0]]
         if case['sha256']!=run['imageSha256']:
             raise ValueError('Reviewed PNG does not match specimen '+str(path))
         review=run.get('review',{})
         note=review.get('ambiguity') or run.get('error') or run['status']
-        rows.append(dict(path=str(path.relative_to(ROOT)),group='blind reader replays' if run.get('mode')=='offline' else 'blind readers',topic=case['name'],
+        group='historical blind readers' if path.parent.name=='historical-runs' else 'blind readers'
+        rows.append(dict(path=str(path.relative_to(ROOT)),group='blind reader replays' if run.get('mode')=='offline' else group,topic=case['name'],
                          model=run['model'].split('-')[-1],arm=case['id'],status=run['status'],
                          first=None,end=run['elapsedMs']/1000 if 'elapsedMs' in run else None,scores=None,image=case['path'],note=note,
                          reviewDurationMs=run.get('elapsedMs'),blindRatings=review.get('ratings'),

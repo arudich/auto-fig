@@ -18,6 +18,7 @@ from trial import measure
 
 MODEL='gpt-6.2-sol'
 REQUESTS={
+ 'human-history': """Make a visual handoff about recovering the reader's detailed editorial history. Lead with what was recovered, with the sources labeled clearly. Put the two actual binary-search previews side by side in two evidenceSlots keyed exactly Before and After; maintain aspect ratio and use the exact observed words to show how the reader distinguished clarity from balance, then accepted the revision. The previews are deliberately miniatures of overall composition. Below, compactly report the eight new historical specimens: four preferred revisions, three independent blind reviewers, each compared by total rubric score. Use a count display that makes matches, ties and reversals understandable. Give the decision and next experiment briefly. Keep text large with generous space and spell out what any count measures. Use data and do not overstate generalization. No approval question, no duplicate headers, and no title longer than one line.""",
  'blind-readers': """Author a standalone visual answer to the person whose historical slide decisions were tested. Give a clear takeaway in the headline. First show how often Luna, Terra and Sol recognized three accepted figures and rejected three declined ones. Use aligned, directly labeled counts on the same 0–3 scales. Identify the three paired subjects and what the reviewers actually saw. Distinguish recognizing the subject from agreeing with the reader. Below, show each of the four actual outcomes when Sol compared two versions twice, reversing their order. Use plain language such as 'picked yours twice', 'split', 'picked the other twice'; name the version for FFT and sampling. Keep the conclusion and next trial short. Audience has no knowledge of internal metrics. Use full words, strong type, generous gaps, clear boundaries and few labels. Maximum width 1000; leave room for every label. No evidence slot. No decorative dashboard or generic review request.""",
  'fft-finish': """Make the revised FFT slide itself the visual handoff. Show it at nearly full width, uncropped and undistorted in exactly one evidenceSlots window keyed FFT figure. Use a concise headline and very little outside text. Identify the reader's decision about the eight-sample explanation, the measured change in title lines, and what the phase arrows communicate. Put the next experiment in a single short footer. Leave the evidence window clear and give labels room. The revised export is a local replay of the drawing the reader praised. No question for the reader.""",
  'fft-pairs': """Make a short visual handoff for a reader who correctly suspected the FFT also pairs 2 with 6. Keep the existing title and subtitle on the embedded standalone figure. Give that supplied PNG almost the entire available width, preserving its aspect ratio. Use exactly one evidenceSlots rectangle keyed Revised FFT. Outside it, a concise measured check compares the half-sums for 1/5 with those for 2/6 on the identical input. If color is used, E is blue and T is orange. Explain in one short line that a half-record frequency separation adds half a turn per sample step. Use the supplied next experiment briefly. Keep the outer text subordinate and in bounds; avoid repeating the headline in the program.""",
@@ -108,6 +109,23 @@ def replay_report(name,source_attempt,attempt):
 
 
 def data_for(name):
+    if name=='human-history':
+        human=ROOT/'evaluation/human'
+        history=json.loads((human/'summary.json').read_text())
+        evidence=json.loads((human/'evidence.json').read_text())
+        cases=history['historicalModelComparisons']
+        counts={key:sum(row['result']==key for family in cases.values() for row in family.values())
+                for key in ('matches','tie','reversed')}
+        examples=[dict(key=key,**{k:evidence[case][k] for k in ('path','width','height','sha256')})
+                  for key,case in [('Before','T034'),('After','T035')]]
+        return dict(examples=examples,conversationReviewTurns=history['annotatedConversationTurns'],
+                    studioFollowups=history['studioFollowups'],branchPreferences=history['preferredBranchSelections'],
+                    observations=history['observations'],recoveredPreviews=history['historicPreviews'],
+                    beforeWords=['For readability and understandability, this is exactly what I want.',
+                                 'it is kind of ugly.'],afterWords='Perfect.',
+                    models=['Luna','Terra','Sol'],families=['BVH and octree','Binary search','Four-card color code','Four-card parity code'],
+                    counts=counts,decision='Keep the individual reader observations. Total scores often missed a preferred revision.',
+                    nextExperiment='Test a separate question about visual balance on another topic.')
     if name=='blind-readers':
         import csv
         blind=ROOT/'evaluation/blind'
