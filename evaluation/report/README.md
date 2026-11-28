@@ -2,7 +2,7 @@
 
 [![Progress and the slide-quality decision](progress.png)](progress.png)
 
- · [Report source](authors/harness-transfer-3.json)
+ · [Report source](authors/reader-friction-1.json)
 
 <details><summary>Experiment plots and complete run atlas</summary>
 
@@ -535,6 +535,17 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R115](../engineering/postfix/shared-snapshot--luna--current.json) | shared-snapshot | luna · current | [PNG](../engineering/postfix/shared-snapshot--luna--current.png) | The program chooses an in-place edit before copying, an assumption the prompt leaves open. The last state runs off the drawing area. |
 | [R116](../engineering/postfix/shared-snapshot--luna--payload.json) | shared-snapshot | luna · payload | [PNG](../engineering/postfix/shared-snapshot--luna--payload.png) | All three mappings are right. S keeps pointing to X. Unchanged contents cannot be established from those arrows alone; the prompt left mutation ambiguous. |
 
+### Reading-order · page 1 of 1
+
+[![Reading-order · page 1 of 1](atlas/reading-order-R461.png)](atlas/reading-order-R461.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R461](../engineering/reading-order/copy-on-write--luna--candidate.json) | copy-on-write | luna · candidate | [PNG](../engineering/reading-order/copy-on-write--luna--candidate.png) | — |
+| [R462](../engineering/reading-order/copy-on-write--luna--parent.json) | copy-on-write | luna · parent | [PNG](../engineering/reading-order/copy-on-write--luna--parent.png) | — |
+| [R463](../engineering/reading-order/voronoi-vertices--luna--candidate.json) | voronoi-vertices | luna · candidate | — | — |
+| [R464](../engineering/reading-order/voronoi-vertices--luna--parent.json) | voronoi-vertices | luna · parent | [PNG](../engineering/reading-order/voronoi-vertices--luna--parent.png) | — |
+
 ### Repeats · page 1 of 1
 
 [![Repeats · page 1 of 1](atlas/repeats-R012.png)](atlas/repeats-R012.png)
@@ -705,6 +716,19 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R085](../engineering/selection/union-find--luna--current.json) | union-find | luna · current | [PNG](../engineering/selection/union-find--luna--current.png) | The chain and new root are named. Several after-state edges join a common line below the root and crowd the heading. |
 | [R086](../engineering/selection/union-find--luna--shortlist.json) | union-find | luna · shortlist | — | An 84-character panel title exceeded the renderer limit before the first panel. |
 
+### Snapshot-brief · page 1 of 1
+
+[![Snapshot-brief · page 1 of 1](atlas/snapshot-brief-R465.png)](atlas/snapshot-brief-R465.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R465](../engineering/snapshot-brief/buffer-swap--luna--candidate.json) | buffer-swap | luna · candidate | [PNG](../engineering/snapshot-brief/buffer-swap--luna--candidate.png) | — |
+| [R466](../engineering/snapshot-brief/buffer-swap--luna--example.json) | buffer-swap | luna · example | [PNG](../engineering/snapshot-brief/buffer-swap--luna--example.png) | — |
+| [R467](../engineering/snapshot-brief/buffer-swap--luna--parent.json) | buffer-swap | luna · parent | [PNG](../engineering/snapshot-brief/buffer-swap--luna--parent.png) | — |
+| [R468](../engineering/snapshot-brief/pressure-wave--luna--candidate.json) | pressure-wave | luna · candidate | [PNG](../engineering/snapshot-brief/pressure-wave--luna--candidate.png) | — |
+| [R469](../engineering/snapshot-brief/pressure-wave--luna--example.json) | pressure-wave | luna · example | [PNG](../engineering/snapshot-brief/pressure-wave--luna--example.png) | — |
+| [R470](../engineering/snapshot-brief/pressure-wave--luna--parent.json) | pressure-wave | luna · parent | [PNG](../engineering/snapshot-brief/pressure-wave--luna--parent.png) | — |
+
 ### Snapshot-check · page 1 of 1
 
 [![Snapshot-check · page 1 of 1](atlas/snapshot-check-R117.png)](atlas/snapshot-check-R117.png)
@@ -839,16 +863,18 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R371](authors/network-refinement-1.json) | network-refinement | 6.2-sol · attempt 1 | [PNG](authors/network-refinement-1.png) | — |
 | [R142](authors/outcome-color-1.json) | outcome-color | 6.2-sol · attempt 1 | [PNG](authors/outcome-color-1.png) | — |
 | [R143](authors/outcome-color-2.json) | outcome-color | 6.2-sol · attempt 2 | [PNG](authors/outcome-color-2.png) | — |
+| [R471](authors/project-charter-1.json) | project-charter | 6.2-sol · attempt 1 | — | — |
 | [R322](authors/project-exports-1.json) | project-exports | 6.2-sol · attempt 1 | [PNG](authors/project-exports-1.png) | — |
 | [R323](authors/project-exports-2.json) | project-exports | 6.2-sol · attempt 2 | [PNG](authors/project-exports-2.png) | — |
-| [R270](authors/review-studio-1.json) | review-studio | 6.2-sol · attempt 1 | — | — |
 
 ### Sol report generation · page 4 of 4
 
-[![Sol report generation · page 4 of 4](atlas/Sol-report-generation-R401.png)](atlas/Sol-report-generation-R401.png)
+[![Sol report generation · page 4 of 4](atlas/Sol-report-generation-R472.png)](atlas/Sol-report-generation-R472.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R472](authors/reader-friction-1.json) | reader-friction | 6.2-sol · attempt 1 | [PNG](authors/reader-friction-1.png) | — |
+| [R270](authors/review-studio-1.json) | review-studio | 6.2-sol · attempt 1 | — | — |
 | [R401](authors/revision-scope-1.json) | revision-scope | 6.2-sol · attempt 1 | [PNG](authors/revision-scope-1.png) | — |
 | [R157](authors/sampling-choice-1.json) | sampling-choice | 6.2-sol · attempt 1 | [PNG](authors/sampling-choice-1.png) | — |
 | [R167](authors/scale-transfer-1.json) | scale-transfer | 6.2-sol · attempt 1 | — | — |
@@ -1109,14 +1135,29 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R422](../refinement/export-checks/run-3.json) | L-BFGS formula layout | local · output detection run-3 | [PNG](../refinement/runs/lbfgs--luna--luna--verified/layout-replay.png) | All RGBA pixels match the prior local compositor output. |
 | [R429](../refinement/runs/lbfgs--luna--luna--verified/layout-replay.json) | L-BFGS formula layout | luna · local compositor | [PNG](../refinement/runs/lbfgs--luna--luna--verified/layout-replay.png) | Offline replay of edit 1 from identical commands. Elapsed includes browser PNG export. |
 
-### Chain critiques · page 1 of 2
+### Chain critiques · page 1 of 3
 
-[![Chain critiques · page 1 of 2](atlas/chain-critiques-R423.png)](atlas/chain-critiques-R423.png)
+[![Chain critiques · page 1 of 3](atlas/chain-critiques-R473.png)](atlas/chain-critiques-R473.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R473](../refinement/runs/T017--reading-order-candidate/critic-attempt-1.json) | T017 | luna · reading-order-candidate critic-attempt-1 | [PNG](../human/images/T017.png) | The first unsupported inference is on the octree side: the text says a cell splits again if it contains two points, and the lower-cell table marks cell 1 as “split” for C and D, but the drawing gives no visible link from cell 1 to its child cells 0 and 1. The reader must reconstruct that hierarchy to understand how the shown cells and point entries relate, weakening the comparison of how each tree locates candidates. |
+| [R474](../refinement/runs/T017--reading-order-parent/critic-attempt-1.json) | T017 | luna · reading-order-parent critic-attempt-1 | [PNG](../human/images/T017.png) | In the BVH top view, Q visibly overlaps the A–B box, but the diagram does not show that box’s boundary clearly: its teal outline is partly obscured by Q and the dashed “All points” boundary competes with it. More importantly, the octree’s top-view cells do not visibly support the cell numbering and hierarchy shown at right: the split into cell 3 and its children is not drawn or linked, so the reader cannot verify why Q selects 3 or why only B is tested. |
+| [R475](../refinement/runs/T031--masked-question-parent/critic-attempt-1.json) | T031 | luna · masked-question-parent critic-attempt-1 | [PNG](../human/images/T031.png) | The first step is visually unsupported: after 35 < 62, the next row keeps 43–97, but the initial array does not mark which values were discarded or show how that retained range is positioned. Faint dashes suggest gaps but do not identify the eliminated values, so the halving process is harder to verify than the comparison text implies. |
+| [R476](../refinement/runs/T031--masked-question-readback/critic-attempt-1.json) | T031 | luna · masked-question-readback critic-attempt-1 | [PNG](../human/images/T031.png) | Incomplete critique |
+| [R477](../refinement/runs/T037--reading-order-candidate/critic-attempt-1.json) | T037 | luna · reading-order-candidate critic-attempt-1 | [PNG](../human/images/T037.png) | The first break is the claim that the cycle A♥ … K♥ → A♦ … K♦ ↷ A♥ has 25 steps: from K♦ to A♥ it wraps only one step, while the displayed 18-step and 2-step jumps are not explained by the shown four-card order. The table then says skip the 8♥ and count unseen reds after K♦, but labels A♥ as 1st even though A♥ is the next red; its 2nd card, 2♥, is therefore unsupported. The reader must reconstruct which order and counting rule actually produce the pocket card. |
+| [R478](../refinement/runs/T037--reading-order-parent/critic-attempt-1.json) | T037 | luna · reading-order-parent critic-attempt-1 | [PNG](../human/images/T037.png) | Inference stopped early. Check the selected model and allowance. |
+| [R479](../refinement/runs/T090--masked-question-parent/critic-attempt-1.json) | T090 | luna · masked-question-parent critic-attempt-1 | [PNG](../engineering/fft-sums/fft--luna--prior.png) | The picture gives the example’s values but never makes the general reuse rule explicit: for each k, the same even- and odd-index 4-point transforms produce bins k and k+4, with the odd sum multiplied by the twiddle factor W₈ᵏ and then added or subtracted. Without that rule, a first-time reader may mistake the example’s E and T values for a special case rather than the FFT’s reusable computation. |
+| [R480](../refinement/runs/T090--masked-question-readback/critic-attempt-1.json) | T090 | luna · masked-question-readback critic-attempt-1 | [PNG](../engineering/fft-sums/fft--luna--prior.png) | Incomplete critique |
 | [R423](../refinement/runs/lbfgs--luna--luna/critic-1-attempt-1.json) | lbfgs | luna · luna--luna critic-1-attempt-1 | [PNG](../engineering/chain-seeds/lbfgs--luna--current.png) | The arithmetic in “Apply the Stored Curvature” does not follow the listed pairs; the unexplained value (−1.8, 1.8) appears after subtracting the newer Δg. |
 | [R427](../refinement/runs/lbfgs--luna--luna--verified/critic-1-attempt-1.json) | lbfgs | luna · luna--luna--verified critic-1-attempt-1 | [PNG](../engineering/chain-seeds/lbfgs--luna--current.png) | The worked calculation omits the coefficients for the pair updates: for example, it shows “Subtract Along Δg” but not the factor multiplying Δx. Without those factors, a reader cannot verify how the stored pairs turn (3, 18) into the displayed vectors or connect the arithmetic to the two-loop recursion. |
+
+### Chain critiques · page 2 of 3
+
+[![Chain critiques · page 2 of 3](atlas/chain-critiques-R428.png)](atlas/chain-critiques-R428.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
 | [R428](../refinement/runs/lbfgs--luna--luna--verified/critic-2-attempt-1.json) | lbfgs | luna · luna--luna--verified critic-2-attempt-1 | [PNG](../refinement/runs/lbfgs--luna--luna--verified/draw-1-attempt-1.png) | The two recursion formulas at the bottom are rendered as raw LaTeX text and overlap, so the reader cannot check how α and β are calculated. This blocks verification of the worked example even though the visible vector updates are consistent with the stated operations. |
 | [R434](../refinement/runs/lbfgs--terra--luna/critic-1-attempt-1.json) | lbfgs | luna · terra--luna critic-1-attempt-1 | [PNG](../engineering/chain-seeds/lbfgs--terra--current.png) | That first arithmetic step conflicts with the visible newer gradient change Δg = (−1, 0): subtracting any scalar multiple of it leaves the second component at 18 and cannot change the first component from 3 to 0. |
 | [R435](../refinement/runs/lbfgs--terra--luna/critic-2-attempt-1.json) | lbfgs | luna · terra--luna critic-2-attempt-1 | [PNG](../refinement/runs/lbfgs--terra--luna/draw-1-attempt-1.png) | The example’s stated loss is ½(x₁²+9x₂²), whose gradient is (x₁,9x₂), but the stored gradient change for the older pair s=(−1,−1) is shown as y=(−1,−9). For this quadratic that step gives y=(−1,−9), so the pair is consistent; however, the plotted arrows are explicitly equal length, obscuring that the actual L-BFGS direction has a different scale from steepest descent. |
@@ -1125,15 +1166,15 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R457](../refinement/runs/pooled-yields--fixed-image-prior/critic-attempt-1.json) | pooled-yields | luna · fixed-image-prior critic-attempt-1 | [PNG](../engineering/generalization-check/pooled-yields--luna--prior.png) | The bottom comparison is mathematically wrong and appears to use a different dataset: it labels Easy · A as 10/220 → 9/121, while the counts shown imply A 39/110 = 35.5% and B 82/110 = 74.5%. |
 | [R458](../refinement/runs/pooled-yields--fixed-image-shared/critic-attempt-1.json) | pooled-yields | luna · fixed-image-shared critic-attempt-1 | [PNG](../engineering/generalization-check/pooled-yields--luna--prior.png) | The prominent headline instead says “Parts processed · Easy · A: 4.55% → 7.44%,” and the bottom labels those figures “Parts processed” and “Parts passed.” But 10/220 = 4.55% and 9/121 = 7.44% are Easy A’s share of all processed and all passed parts—not Easy A’s yield, which is 9/10 = 90%. That misleading headline can make the reader mistake changing category shares for yield. |
 | [R436](../refinement/runs/red-black-tree--luna--luna/critic-1-attempt-1.json) | red-black-tree | luna · luna--luna critic-1-attempt-1 | [PNG](../engineering/chain-seeds/red-black-tree--luna--current.png) | The displayed example has every internal root-to-NIL path at the same depth, so it does not demonstrate the claimed path-length difference. This makes the key balancing consequence harder to see. |
+| [R438](../refinement/runs/red-black-tree--luna--luna--verified/critic-1-attempt-1.json) | red-black-tree | luna · luna--luna--verified critic-1-attempt-1 | [PNG](../engineering/chain-seeds/red-black-tree--luna--current.png) | The diagram’s routes all have the same depth, so it does not illustrate the claimed worst case: a shortest route with only black nodes versus a longest route alternating black and red. That contrast is the concrete reason the red–red rule limits path length. |
+| [R439](../refinement/runs/red-black-tree--luna--luna--verified/critic-2-attempt-1.json) | red-black-tree | luna · luna--luna--verified critic-2-attempt-1 | [PNG](../refinement/runs/red-black-tree--luna--luna--verified/draw-1-attempt-1.png) | The route labels say “SHORT · 3 BLACK” and “LONG · 3 BLACK,” but the example paths below give 3 nodes versus 4 nodes. That mismatch obscures the key distinction between equal black height and total path length, which is central to explaining why the tree stays balanced. |
 
-### Chain critiques · page 2 of 2
+### Chain critiques · page 3 of 3
 
-[![Chain critiques · page 2 of 2](atlas/chain-critiques-R438.png)](atlas/chain-critiques-R438.png)
+[![Chain critiques · page 3 of 3](atlas/chain-critiques-R444.png)](atlas/chain-critiques-R444.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
-| [R438](../refinement/runs/red-black-tree--luna--luna--verified/critic-1-attempt-1.json) | red-black-tree | luna · luna--luna--verified critic-1-attempt-1 | [PNG](../engineering/chain-seeds/red-black-tree--luna--current.png) | The diagram’s routes all have the same depth, so it does not illustrate the claimed worst case: a shortest route with only black nodes versus a longest route alternating black and red. That contrast is the concrete reason the red–red rule limits path length. |
-| [R439](../refinement/runs/red-black-tree--luna--luna--verified/critic-2-attempt-1.json) | red-black-tree | luna · luna--luna--verified critic-2-attempt-1 | [PNG](../refinement/runs/red-black-tree--luna--luna--verified/draw-1-attempt-1.png) | The route labels say “SHORT · 3 BLACK” and “LONG · 3 BLACK,” but the example paths below give 3 nodes versus 4 nodes. That mismatch obscures the key distinction between equal black height and total path length, which is central to explaining why the tree stays balanced. |
 | [R444](../refinement/runs/red-black-tree--terra--luna/critic-1-attempt-1.json) | red-black-tree | luna · terra--luna critic-1-attempt-1 | [PNG](../engineering/chain-seeds/red-black-tree--terra--current.png) | The diagram’s NIL leaves are visibly misaligned/overlapping under D and E, making several paths hard to trace. More importantly, the claim that every path has 3 black nodes is correct only when counting A, C, G and the NIL leaf on the longest path (or A, D/E and NIL on the left), while other branches have fewer black internal nodes; the caption’s wording blurs this distinction. |
 | [R445](../refinement/runs/red-black-tree--terra--luna/critic-2-attempt-1.json) | red-black-tree | luna · terra--luna critic-2-attempt-1 | [PNG](../refinement/runs/red-black-tree--terra--luna/draw-1-attempt-1.png) | The example does not actually show equal black counts: A→C→NIL contains only two black nodes (A and C), while A→B→D→NIL contains three (A, D, and NIL); the short path’s NIL is drawn gray, despite the caption saying every NIL is black. |
 | [R441](../refinement/runs/red-black-tree--luna--terra/critic-1-attempt-1.json) | red-black-tree | terra · luna--terra critic-1-attempt-1 | [PNG](../engineering/chain-seeds/red-black-tree--luna--current.png) | The figure explains why the color rules limit path lengths, but not how those rules are maintained when nodes are inserted or deleted. |

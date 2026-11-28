@@ -15,6 +15,7 @@ from urllib.parse import parse_qs, urlsplit
 import harness
 import mic_bridge
 import review_studio
+from evaluation.feedback.report import collect as reader_feedback
 import project_exports
 import sqlite3
 import auth
@@ -151,6 +152,31 @@ class Handler(SimpleHTTPRequestHandler):
         if not self.allowed():
             return
         url = urlsplit(self.path)
+        if url.path == "/api/feedback":
+            return self.reply(reader_feedback())
+        if url.path == "/api/feedback/evidence":
+            path=parse_qs(url.query).get('path',[''])[0]
+            allowed=set()
+            for change in reader_feedback()['interventions']:
+                allowed.update(change['sources'])
+                for trial in change.get('trials', []):
+                    allowed.update(p for p in (trial['image'],trial['record']) if p)
+            file=(ROOT/path).resolve()
+            if path not in allowed or ROOT/'evaluation' not in file.parents or not file.is_file():
+                return self.send_error(404)
+            if file.suffix=='.png':return self.png(file.read_bytes())
+            raw=file.read_bytes()
+            self.send_response(200)
+            self.send_header('Content-Type','text/plain; charset=utf-8')
+            self.send_header('Content-Length',str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+            return
+        if url.path == "/reports/feedback-audit.png":
+            folder=ROOT/'evaluation/report'
+            entry=json.loads((folder/'approved.json').read_text()).get('feedback')
+            if not entry:return self.send_error(404)
+            return self.png((folder/'authors'/entry).with_suffix('.png').read_bytes())
         if url.path == "/reports/latest.png":
             report=ROOT/'evaluation/report/progress.png'
             if not report.is_file():return self.send_error(404)

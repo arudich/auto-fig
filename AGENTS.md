@@ -8,6 +8,14 @@ For each proposed harness improvement, state the difficulty in terms of somethin
 
 Separate a reader preference, an engineering guarantee and a hypothesis about figure quality. Before calling a change a quality improvement, freeze the change and comparison criteria, compare with the prior harness on independent prompt families excluded from tuning, and retain failures, regressions and costs. For reviewer changes, check agreement with held-out human judgments separately from drawer quality. Development examples and passing software tests support narrower claims. In handoffs, lead with the reusable mechanism, its evidence and what remains unknown.
 
+## Learn From Repeated Reader Difficulties
+
+Own the evidence loop. Gather and parse new reviews, classify specific complaints with their exact source, and keep the live reader-feedback report and modification history current. Count distinct mentions within a review and recurrence across reviews separately. Give a repeated difficulty extra experimental priority, particularly when the reader explicitly says it persists. Look for a common perceptual or reasoning difficulty across the examples. Keep human approval, requests, model diagnoses and frequency of mentions separate. A decline in mentions without comparable opportunities to observe the problem is insufficient evidence of improvement.
+
+Visual story, reading order and continuity through time are standing priorities from this reader. Check whether a reader can find an entry point, learn each prerequisite before using it and follow one consequential relationship to its outcome. For a changing system, track the same entity across the decisive change. For a static idea, test whether the spatial relationship carries the inference. Choose the representation that fits the subject.
+
+For a proposed modification, log the affected complaint, responsible layer, predicted visible difference, baseline, comparison criteria, cost and decision. Run a bounded comparison, inspect the pixels and record successes, regressions, missing figures and uncertain outcomes. Test reviewer changes against specific human observations withheld from the reviewer. Group examples by topic when testing transfer. Report which modification types have helped, on what evidence, and where the effect is still unknown. Keep an unsuccessful candidate in the experiment record; promotion requires evidence appropriate to the claim. On intake and before handoff inspect the live complaint log for unclassified material and update the links between interventions and outcomes.
+
 Commit completed work at natural, verified checkpoints. Keep each commit focused on one change and stage the files that belong to it. The user's personal notes live in `Todos.md` and stay outside version control.
 
 Use Sol through Auto Fig’s drawing harness for visual experiment reports. Publish every recorded attempt, including failures and offline replays, in the run atlas.

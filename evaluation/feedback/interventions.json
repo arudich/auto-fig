@@ -1,0 +1,224 @@
+[
+  {
+    "id": "trace-brief",
+    "themes": [
+      "story"
+    ],
+    "layer": "Drawer",
+    "change": "Add an entry-point and prerequisite check to the established brief.",
+    "signal": "Can the reader follow the named entity or static relationship from the first mark to the conclusion?",
+    "sample": "Four Luna draws on two fresh prompts, alternating old/new order.",
+    "result": "Old brief completed 1/2 streams. Candidate completed 0/2. Its surviving memory picture put the post-write mapping over the pre-write one. Its geometry figure never displayed.",
+    "decision": "Do not promote the wording edit. No human judgments of these figures.",
+    "sources": [
+      "evaluation/engineering/reading-order/plan.json",
+      "evaluation/engineering/reading-order/assessment.json"
+    ],
+    "assessment": "evaluation/engineering/reading-order/assessment.json"
+  },
+  {
+    "id": "trace-critic",
+    "themes": [
+      "story"
+    ],
+    "layer": "Reviewer",
+    "change": "Ask the reviewer to trace the first mark, next evidence and conclusion.",
+    "signal": "Does it independently name the reading-order problem the reader actually reported?",
+    "sample": "Two historical pictures, same pixels and objective for each pair of Luna critics; human comments withheld.",
+    "result": "The revised critic named the targeted obstacle on 0/2. The parent missed on one and failed to return on the other. Other observations could be useful.",
+    "decision": "Keep experimental. Specific-sounding criticism is not evidence of matching the reader. Retrospective calibration only.",
+    "sources": [
+      "evaluation/engineering/reading-order/plan.json",
+      "evaluation/engineering/reading-order/critic-assessment.json"
+    ]
+  },
+  {
+    "id": "state-layout",
+    "themes": [
+      "story"
+    ],
+    "layer": "Drawing library",
+    "change": "Offer a callback that draws each state in its own clipped viewport using shared local coordinates.",
+    "signal": "Does the drawer use the operation, and can a reader follow the same object across states?",
+    "sample": "Four Luna draws, one per arm on display buffering and rope reflection.",
+    "result": "Both offered-arm pictures were drawn without the helper. Buffering gained a readable swap; the rope tracked the fixed endpoint instead of the adjacent material point. One of the two candidate streams completed.",
+    "decision": "No attributable quality gain for the helper. Its geometric isolation is tested separately from model adoption.",
+    "sources": [
+      "evaluation/engineering/snapshot-brief/plan.json",
+      "evaluation/engineering/snapshot-brief/assessment.json"
+    ],
+    "assessment": "evaluation/engineering/snapshot-brief/assessment.json"
+  },
+  {
+    "id": "snapshot-example",
+    "themes": [
+      "story",
+      "legibility"
+    ],
+    "layer": "API guidance",
+    "change": "Place a runnable, unrelated state-layout example beside the vector API signature.",
+    "signal": "Does an accepted drawing actually call the helper and keep the tracked object intelligible?",
+    "sample": "Two additional Luna draws on the same two development prompts.",
+    "result": "Usage was 0/2 with the description and 0/2 with the inline example. Both example runs produced partial images. One clipped its swap result; one separated the marked rope element from the rope.",
+    "decision": "Keep the helper experimental. Its clipping behavior is verifiable, but none of the four offered runs used it. Counting available APIs as quality improvements would be misleading.",
+    "sources": [
+      "evaluation/engineering/snapshot-brief/followup-plan.json",
+      "evaluation/engineering/snapshot-brief/followup-assessment.json"
+    ],
+    "assessment": "evaluation/engineering/snapshot-brief/followup-assessment.json"
+  },
+  {
+    "id": "masked-readback",
+    "themes": [
+      "story",
+      "process"
+    ],
+    "layer": "Reviewer",
+    "change": "Reconstruct the question from pixels alone before naming the first unsupported inference.",
+    "signal": "Does the criticism independently recover the particular ordering obstacle in a withheld human comment?",
+    "sample": "Four Luna calls on two other historical families: binary search and FFT. Both critics saw identical images. The readback critic received neither prompt nor human target.",
+    "result": "Both raw readbacks said finish where the reader had reported an order problem. Both also returned a structured trace instead of the required text. The parent noticed adjacent issues but missed both specified targets.",
+    "decision": "Reject as an automatic stopping rule. Correct reconstruction of the subject can coexist with poor teaching order. Separate response validation from semantic agreement.",
+    "sources": [
+      "evaluation/feedback/readback/plan.json",
+      "evaluation/feedback/readback/assessment.json",
+      "evaluation/refinement/runs/T031--masked-question-parent/critic-attempt-1.json",
+      "evaluation/refinement/runs/T031--masked-question-readback/critic-attempt-1.json",
+      "evaluation/refinement/runs/T090--masked-question-parent/critic-attempt-1.json",
+      "evaluation/refinement/runs/T090--masked-question-readback/critic-attempt-1.json"
+    ]
+  },
+  {
+    "id": "shared-computation",
+    "themes": [
+      "story",
+      "mechanism",
+      "orientation"
+    ],
+    "layer": "Drawing library",
+    "change": "Introduce the two reusable quantities before the reader encounters their reuse.",
+    "signal": "Can the reader identify both quantities and follow the sign change?",
+    "sample": "One FFT revision family, several concurrent edits.",
+    "result": "The reader initially found the two promised sums only at the bottom. On the final figure they followed both sums and the sign flip.",
+    "decision": "Human-supported on this example. Order, labels and arrows changed together; their individual effects are unknown.",
+    "sources": [
+      "evaluation/engineering/fft-calibration.json",
+      "evaluation/human/observations.jsonl"
+    ]
+  },
+  {
+    "id": "fixed-scale",
+    "themes": [
+      "encoding",
+      "mechanism"
+    ],
+    "layer": "Drawing library",
+    "change": "Align the probabilities to intervals on the scale where the draw lands.",
+    "signal": "Which representation lets the reader trace a draw to its outcome?",
+    "sample": "Two inverse-sampling figures; one explicit reader preference.",
+    "result": "The reader chose Steps. Our sealed prediction was Strip.",
+    "decision": "Keep the selected treatment for this operation; confirm on independent tasks before generalizing.",
+    "sources": [
+      "evaluation/engineering/sampling-calibration.json"
+    ]
+  },
+  {
+    "id": "label-spacing",
+    "themes": [
+      "legibility",
+      "editing",
+      "orientation"
+    ],
+    "layer": "Renderer and drawer",
+    "change": "Group each legend symbol with its text, simplify the rule and introduce the subject plainly.",
+    "signal": "Can a reader distinguish the observed classes and use the threshold slide alone?",
+    "sample": "Original and revised threshold figures.",
+    "result": "The reader requested revision of the original and accepted the revised slide. Several edits landed together.",
+    "decision": "Useful regression example; independent effect on overlap frequency remains unmeasured.",
+    "sources": [
+      "evaluation/engineering/threshold-calibration.json"
+    ]
+  },
+  {
+    "id": "destination",
+    "themes": [
+      "mechanism",
+      "encoding",
+      "orientation"
+    ],
+    "layer": "Drawing library",
+    "change": "Show the actual destinations and attach counts to their paths.",
+    "signal": "Can the reader identify where accesses go and the denominator of the traffic share?",
+    "sample": "Cache traffic, before and after reader review.",
+    "result": "Original standalone slide declined. The reader followed six writes among 15 misses on the routing picture; they requested a change to the meaning of green.",
+    "decision": "Human-supported for this example. Color and route effects require separate comparisons.",
+    "sources": [
+      "evaluation/engineering/cache-calibration.json"
+    ]
+  },
+  {
+    "id": "short-brief",
+    "themes": [
+      "story",
+      "process"
+    ],
+    "layer": "Drawer",
+    "change": "Compress the established editorial guidance into a shorter brief.",
+    "signal": "Does the reader get the requested relationship on fresh prompts?",
+    "sample": "Two unfamiliar prompts, one Luna draw per arm per prompt.",
+    "result": "Both briefs completed one of two streams. The short brief produced no mechanics figure and repeated the yield comparison across panels.",
+    "decision": "Rejected the broad rewrite. Completion alone was a poor proxy for explanatory success.",
+    "sources": [
+      "evaluation/engineering/generalization-check/assessment.json",
+      "evaluation/engineering/generalization-check/plan.json"
+    ]
+  },
+  {
+    "id": "critic-evidence",
+    "themes": [
+      "mechanism",
+      "process"
+    ],
+    "layer": "Reviewer",
+    "change": "Ask which relationship the visible marks actually support.",
+    "signal": "Does the reviewer identify a wrong comparison without labeling correct arithmetic wrong?",
+    "sample": "Two fixed images, each read under both reviewer briefs.",
+    "result": "On the yield image the revised critic distinguished valid subgroup share from the requested yield. On mechanics it located the missing pivot-to-torque link.",
+    "decision": "Promising diagnostic evidence. Agreement with the reader was not tested in that comparison.",
+    "sources": [
+      "evaluation/engineering/generalization-check/assessment.json"
+    ]
+  },
+  {
+    "id": "memory",
+    "themes": [
+      "process",
+      "story"
+    ],
+    "layer": "Drawer optimizer",
+    "change": "Give the proposer and selector different amounts of edit history.",
+    "signal": "Does an accepted instruction edit improve unseen figures?",
+    "sample": "Four selectors; eight reserved draws.",
+    "result": "All four kept their parent. Six reserved draws produced a picture; one passed the technical rule. Three arms evaluated the same final contract.",
+    "decision": "No identifiable benefit from memory in that round. Preserve rejected edits and identical contracts when interpreting outcomes.",
+    "sources": [
+      "evaluation/drawer/findings.md"
+    ]
+  },
+  {
+    "id": "historical-grades",
+    "themes": [
+      "process",
+      "story"
+    ],
+    "layer": "Reviewer",
+    "change": "Use summed blind single-image rubric grades to recover reader preferences.",
+    "signal": "Does the higher grade select the reader-preferred revision?",
+    "sample": "Eight historical pairs per model.",
+    "result": "Sol matched 3 of 8 and tied 5. Luna matched 2, tied 4 and reversed 2; Terra matched 2, tied 5 and reversed 1.",
+    "decision": "Use automated grades for diagnosis. These results do not support automatic approval.",
+    "sources": [
+      "evaluation/human/summary.json"
+    ]
+  }
+]
