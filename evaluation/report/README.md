@@ -1,0 +1,256 @@
+# Auto Fig Experiment Report
+
+Sol authored the plots through the Auto Fig drawing harness. Open a summary figure for the comparison, or use the atlas to inspect an individual attempt. Times are seconds from request start to a server-rendered panel. Each reviewed figure receives 0–2 points apiece for fidelity, visible evidence and legibility.
+
+[Engineering findings and experiment decisions](../engineering/results.md) · [Machine-readable observations](observations.json)
+
+## Three Ways to Draw
+
+[![Three Ways to Draw](authors/selection-1.png)](authors/selection-1.png)
+
+[Open PNG](authors/selection-1.png) · [Sol’s instructions, inputs and commands](authors/selection-1.json)
+
+## Luna Development Prompt Timing
+
+[![Luna Development Prompt Timing](authors/latency-1.png)](authors/latency-1.png)
+
+[Open PNG](authors/latency-1.png) · [Sol’s instructions, inputs and commands](authors/latency-1.json)
+
+## Luna Contract Comparison
+
+[![Luna Contract Comparison](authors/comparison-1.png)](authors/comparison-1.png)
+
+[Open PNG](authors/comparison-1.png) · [Sol’s instructions, inputs and commands](authors/comparison-1.json)
+
+## First Marks Came Faster, but Finishes Varied
+
+[![First Marks Came Faster, but Finishes Varied](authors/history-1.png)](authors/history-1.png)
+
+[Open PNG](authors/history-1.png) · [Sol’s instructions, inputs and commands](authors/history-1.json)
+
+## Run Atlas
+
+Each keyed row links to its saved record and, when available, its exported figure. Blank timing and review fields mean unmeasured. Zero is a recorded score. Live trials, report-generation overhead and offline replays have separate groups. Earlier hand-drawn reference scenes and preference annotations have no independent model-run record.
+
+### Earlier trials · page 1 of 3
+
+[![Earlier trials · page 1 of 3](atlas/earlier-trials-R097.png)](atlas/earlier-trials-R097.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R097](../review/a-star-sol.json) | a-star | 6.2-sol · text | [PNG](../review/a-star-sol.png) | — |
+| [R099](../review/binary-search-gpt-6-luna-text.json) | binary-search | 6-luna · revision | [PNG](../review/binary-search-gpt-6-luna-text.png) | — |
+| [R091](../results/binary-search-gpt-6-luna-style.json) | binary-search | 6-luna · style | — | — |
+| [R098](../review/binary-search-gpt-6-luna-style.json) | binary-search | 6-luna · style | [PNG](../review/binary-search-gpt-6-luna-style.png) | — |
+| [R092](../results/binary-search-gpt-6-luna-text.json) | binary-search | 6-luna · text | — | — |
+| [R093](../results/binary-search-gpt-6-sol-text.json) | binary-search | 6-sol · text | — | — |
+| [R100](../review/binary-search-gpt-6-sol-text.json) | binary-search | 6-sol · text | [PNG](../review/binary-search-gpt-6-sol-text.png) | — |
+| [R101](../review/four-card-code-gpt-6-luna-text.json) | four-card-code | 6-luna · revision | [PNG](../review/four-card-code-gpt-6-luna-text.png) | — |
+| [R094](../results/four-card-code-gpt-6-luna-text.json) | four-card-code | 6-luna · text | — | — |
+| [R102](../review/four-card-code-gpt-6-sol-text.json) | four-card-code | 6-sol · revision | [PNG](../review/four-card-code-gpt-6-sol-text.png) | — |
+
+### Earlier trials · page 2 of 3
+
+[![Earlier trials · page 2 of 3](atlas/earlier-trials-R103.png)](atlas/earlier-trials-R103.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R103](../review/four-card-parity-gpt-6-luna-text.json) | four-card-parity | 6-luna · revision | [PNG](../review/four-card-parity-gpt-6-luna-text.png) | — |
+| [R095](../results/four-card-parity-gpt-6-luna-text.json) | four-card-parity | 6-luna · text | — | — |
+| [R104](../review/octrees-gpt-6-luna-text.json) | octrees | 6-luna · revision | [PNG](../review/octrees-gpt-6-luna-text.png) | — |
+| [R096](../results/octrees-gpt-6-luna-text.json) | octrees | 6-luna · text | — | — |
+| [R001](../../examples/octrees/luna-refinement-trial.json) | octrees | 6-luna · text | — | — |
+| [R105](../review/robot-control-luna-first.json) | robot-control | 6-luna · text | — | — |
+| [R108](../review/robot-control-terra-first.json) | robot-control | 6.1-terra · text | [PNG](../review/robot-control-terra-first.png) | — |
+| [R106](../review/robot-control-sol-first.json) | robot-control | 6.2-sol · text | — | — |
+| [R107](../review/robot-control-sol-visual-review.json) | robot-control | 6.2-sol · visual review | — | — |
+| [R003](../../examples/sequence-alignment/prompt-gpt-6-sol-text.json) | sequence-alignment | 6-sol · revision | [PNG](../../examples/sequence-alignment/prompt-gpt-6-sol-text.png) | — |
+
+### Earlier trials · page 3 of 3
+
+[![Earlier trials · page 3 of 3](atlas/earlier-trials-R002.png)](atlas/earlier-trials-R002.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R002](../../examples/sequence-alignment/appearance-review.json) | sequence-alignment | 6-sol · text | — | — |
+
+### Confirmation · page 1 of 1
+
+[![Confirmation · page 1 of 1](atlas/confirmation-R004.png)](atlas/confirmation-R004.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R004](../engineering/confirmation/image-handles--luna--current.json) | image-handles | luna · current | [PNG](../engineering/confirmation/image-handles--luna--current.png) | A alone moves from X to Y, while B and C retain their buffers. A fixed node ordering and styled arrows make each change checkable. |
+| [R005](../engineering/confirmation/image-handles--luna--payload.json) | image-handles | luna · payload | [PNG](../engineering/confirmation/image-handles--luna--payload.png) | Both states show all three actual pointers. The right-side key explains the two edge treatments. The sole pointer change is clear. |
+| [R006](../engineering/confirmation/shaft-encoder--luna--current.json) | shaft-encoder | luna · current | [PNG](../engineering/confirmation/shaft-encoder--luna--current.png) | Shows both specified frequencies over half a second with six coinciding readings and an explicit 10 Hz clock. The second panel is redundant and a malformed tail leaves the stream partial. |
+| [R007](../engineering/confirmation/shaft-encoder--luna--payload.json) | shaft-encoder | luna · payload | — | The wave inputs are correct but the response declares a sampled operation and a conflicting signal kind. No panel renders. |
+
+### Payload · page 1 of 1
+
+[![Payload · page 1 of 1](atlas/payload-R008.png)](atlas/payload-R008.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R008](../engineering/payload/aliasing--luna--payload.json) | aliasing | luna · payload | [PNG](../engineering/payload/aliasing--luna--payload.png) | The two cosines and zero residual are consistent. The example asks for the sampling rate and the only way to obtain it is to infer it from the spacing. |
+| [R009](../engineering/payload/copy-on-write--luna--payload.json) | copy-on-write | luna · payload | [PNG](../engineering/payload/copy-on-write--luna--payload.png) | One process redirects its mapping to a private frame. Both states preserve the other process's link to the original frame. |
+| [R010](../engineering/payload/sampling-jitter--luna--payload.json) | sampling-jitter | luna · payload | [PNG](../engineering/payload/sampling-jitter--luna--payload.png) | Equal time offsets are applied at a zero crossing and peak. The signed error plot recomputes each observation and shows the size and sign difference. |
+| [R011](../engineering/payload/union-find--luna--payload.json) | union-find | luna · payload | [PNG](../engineering/payload/union-find--luna--payload.png) | The same nodes keep their positions. Removed and added arrows identify exactly which parent pointers change. |
+
+### Repeats · page 1 of 1
+
+[![Repeats · page 1 of 1](atlas/repeats-R012.png)](atlas/repeats-R012.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R012](../engineering/repeats/cdf--luna--baseline.json) | cdf | luna · baseline | [PNG](../engineering/repeats/cdf--luna--baseline.png) | The area and CDF agree in two panels. The quarter-area annotation is small and the cutoff and formula crowd the first axis. |
+| [R013](../engineering/repeats/cdf--luna--native.json) | cdf | luna · native | [PNG](../engineering/repeats/cdf--luna--native.png) | Aligned scales and the half-time mark make the area-to-height correspondence readable in one panel. |
+| [R014](../engineering/repeats/svd--luna--baseline.json) | svd | luna · baseline | [PNG](../engineering/repeats/svd--luna--baseline.png) | The displayed matrix is symmetric despite the explicit request. The ellipse and displayed singular values also fail to describe that matrix. |
+| [R015](../engineering/repeats/svd--luna--discovery.json) | svd | luna · discovery | [PNG](../engineering/repeats/svd--luna--discovery.png) | The first computed panel is correct. Later diagrams repeat the transformation with new colors and a generic stretch that does not carry the original basis through. The stream ended in an error. |
+
+### Offline replays · page 1 of 2
+
+[![Offline replays · page 1 of 2](atlas/offline-replays-R038.png)](atlas/offline-replays-R038.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R038](../engineering/round2-replays/aliasing--luna--fieldguide.json) | aliasing | luna · fieldguide | [PNG](../engineering/round2-replays/aliasing--luna--fieldguide.png) | Curves render but generally disagree at the stated sample times. Dots at the origin alone conceal this. |
+| [R039](../engineering/round2-replays/bezier--luna--fieldguide.json) | bezier | luna · fieldguide | [PNG](../engineering/round2-replays/bezier--luna--fieldguide.png) | All three recursive interpolation levels use the same points and reach (3,4). Some small labels touch their marks. |
+| [R016](../engineering/replays/cdf--luna--compact.json) | cdf | luna · compact | [PNG](../engineering/replays/cdf--luna--compact.png) | — |
+| [R040](../engineering/round2-replays/condition-number--luna--fieldguide.json) | condition-number | luna · fieldguide | [PNG](../engineering/round2-replays/condition-number--luna--fieldguide.png) | The numeric 20-fold amplification is correct but the arrows use different scales and small labels collide. |
+| [R041](../engineering/round2-replays/condition-number--luna--native.json) | condition-number | luna · native | [PNG](../engineering/round2-replays/condition-number--luna--native.png) | The thin ellipse is visible. The noise arrow follows its long direction despite being labeled as amplified along the weak direction. Cropped heading. |
+| [R042](../engineering/round2-replays/critical-path--luna--fieldguide.json) | critical-path | luna · fieldguide | — | Replay still rejected: Use labels of at most 20 characters. |
+| [R017](../engineering/replays/lbfgs--luna--computed.json) | lbfgs | luna · computed | [PNG](../engineering/replays/lbfgs--luna--computed.png) | — |
+| [R109](../engineering/transfer-replays/shaft-encoder--luna--payload.json) | shaft-encoder | luna · payload | [PNG](../engineering/transfer-replays/shaft-encoder--luna--payload.png) | The original two cosine expressions agree at all six 10 Hz encoder ticks. The measured residual is at floating-point roundoff. Recovered offline. |
+| [R018](../engineering/replays/svd--luna--compact.json) | svd | luna · compact | [PNG](../engineering/replays/svd--luna--compact.png) | — |
+| [R019](../engineering/replays/svd--terra--computed.json) | svd | terra · computed | [PNG](../engineering/replays/svd--terra--computed.png) | — |
+
+### Offline replays · page 2 of 2
+
+[![Offline replays · page 2 of 2](atlas/offline-replays-R043.png)](atlas/offline-replays-R043.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R043](../engineering/round2-replays/trie--luna--native.json) | trie | luna · native | — | Replay still rejected: Invalid figure panel field: 'nodes' |
+| [R044](../engineering/round2-replays/trust-region--luna--native.json) | trust-region | luna · native | — | Replay still rejected: Vector calculation failed: TypeError: not a function |
+| [R110](../engineering/transfer-replays/union-find--luna--shortlist.json) | union-find | luna · shortlist | [PNG](../engineering/transfer-replays/union-find--luna--shortlist.png) | The longer heading now renders. Two after-state arrows point past the root into empty space even though the caption states the correct parents. |
+| [R045](../engineering/round2-replays/work-stealing--luna--fieldguide.json) | work-stealing | luna · fieldguide | [PNG](../engineering/round2-replays/work-stealing--luna--fieldguide.png) | The same five tasks make a four-slot versus three-slot schedule, visibly moving D to the idle worker. |
+
+### Round2 · page 1 of 2
+
+[![Round2 · page 1 of 2](atlas/round2-R020.png)](atlas/round2-R020.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R020](../engineering/round2/aliasing--luna--fieldguide.json) | aliasing | luna · fieldguide | — | Recognizable plot payload rejected because both op and kind said plot. Its two positive-frequency zero-phase sines would not match the stated samples. |
+| [R021](../engineering/round2/aliasing--luna--native.json) | aliasing | luna · native | [PNG](../engineering/round2/aliasing--luna--native.png) | The 3 Hz and 5 Hz sines have opposite signs at 1/8 s. The drawn sample sequence also disagrees with those functions. |
+| [R022](../engineering/round2/bezier--luna--fieldguide.json) | bezier | luna · fieldguide | — | Program asks the frame to draw a line and the canvas to draw a circle. Both convenience methods were missing. |
+| [R023](../engineering/round2/bezier--luna--native.json) | bezier | luna · native | [PNG](../engineering/round2/bezier--luna--native.png) | Shared coordinates correctly interpolate through three levels to B at one third. The tiny notation and crowded central point reduce readability. Stream tail failed. |
+| [R024](../engineering/round2/condition-number--luna--fieldguide.json) | condition-number | luna · fieldguide | — | A repeated vector operation name prevented the example from rendering. |
+| [R025](../engineering/round2/condition-number--luna--native.json) | condition-number | luna · native | — | Raw vector arrow tag rejected before any diagram appeared. |
+| [R026](../engineering/round2/critical-path--luna--fieldguide.json) | critical-path | luna · fieldguide | — | A schedule track label exceeded the renderer limit. |
+| [R027](../engineering/round2/critical-path--luna--native.json) | critical-path | luna · native | [PNG](../engineering/round2/critical-path--luna--native.png) | Both copies have the same DAG. Finish times 9 and 8 agree with path durations; the far-right terminal node is clipped. |
+| [R028](../engineering/round2/pipeline--luna--fieldguide.json) | pipeline | luna · fieldguide | [PNG](../engineering/round2/pipeline--luna--fieldguide.png) | Independent stages and consecutive completions are readable. The final scene omits the dependency and bubble. |
+| [R029](../engineering/round2/pipeline--luna--native.json) | pipeline | luna · native | [PNG](../engineering/round2/pipeline--luna--native.png) | A custom grid clips the later completions. The second schedule contains a spurious row of clock numbers and the consumer stage sequence is incomplete. |
+
+### Round2 · page 2 of 2
+
+[![Round2 · page 2 of 2](atlas/round2-R030.png)](atlas/round2-R030.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R030](../engineering/round2/trie--luna--fieldguide.json) | trie | luna · fieldguide | [PNG](../engineering/round2/trie--luna--fieldguide.png) | One CA prefix branches to T and R with distinct terminal word labels. A malformed tail left the otherwise useful figure partial. |
+| [R031](../engineering/round2/trie--luna--native.json) | trie | luna · native | — | Header supplied but tree node list missing. |
+| [R032](../engineering/round2/trust-region--luna--fieldguide.json) | trust-region | luna · fieldguide | [PNG](../engineering/round2/trust-region--luna--fieldguide.png) | The cubic objective and quadratic agree locally and diverge on the plot. Accurate trial reductions and shrink decision are buried in the caption without markers. |
+| [R033](../engineering/round2/trust-region--luna--native.json) | trust-region | luna · native | — | Vector program called a missing drawing method. |
+| [R034](../engineering/round2/union-find--luna--fieldguide.json) | union-find | luna · fieldguide | [PNG](../engineering/round2/union-find--luna--fieldguide.png) | A single tree gives the original parent chain. The redirect is only described in the key. |
+| [R035](../engineering/round2/union-find--luna--native.json) | union-find | luna · native | [PNG](../engineering/round2/union-find--luna--native.png) | Two states retain A through R and show rewired parent pointers. Several arcs collide with the after heading. The stream tail is invalid. |
+| [R036](../engineering/round2/work-stealing--luna--fieldguide.json) | work-stealing | luna · fieldguide | — | Recognizable schedule payload rejected by duplicated component name. |
+| [R037](../engineering/round2/work-stealing--luna--native.json) | work-stealing | luna · native | [PNG](../engineering/round2/work-stealing--luna--native.png) | A concrete queued task moves between workers, but worker B contains task 4 while being called idle. The state distinction is ambiguous. Stream tail failed. |
+
+### Runs · page 1 of 4
+
+[![Runs · page 1 of 4](atlas/runs-R046.png)](atlas/runs-R046.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R046](../engineering/runs/cdf--luna--baseline.json) | cdf | luna · baseline | [PNG](../engineering/runs/cdf--luna--baseline.png) | Quadratic CDF and quarter are correct. Density area is only described. The curve crosses a caption. |
+| [R047](../engineering/runs/cdf--luna--compact.json) | cdf | luna · compact | — | Caret exponent rejected before anything rendered. |
+| [R048](../engineering/runs/cdf--luna--computed.json) | cdf | luna · computed | [PNG](../engineering/runs/cdf--luna--computed.png) | Correct numbers in the text. Density exceeds the viewport and the fill covers the wrong interval. |
+| [R049](../engineering/runs/cdf--luna--discovery.json) | cdf | luna · discovery | [PNG](../engineering/runs/cdf--luna--discovery.png) | Cutoff and CDF point are clear. The shaded area is under the CDF instead of the density. |
+| [R050](../engineering/runs/cdf--luna--library.json) | cdf | luna · library | [PNG](../engineering/runs/cdf--luna--library.png) | The triangle reaches density one and its area is a quarter. Deadline and axis captions collide. |
+| [R051](../engineering/runs/cdf--luna--native.json) | cdf | luna · native | [PNG](../engineering/runs/cdf--luna--native.png) | The same cutoff terminates the shaded triangle and marks a quarter on the adjacent curve. The total reaches one. |
+| [R052](../engineering/runs/cdf--luna--witness.json) | cdf | luna · witness | [PNG](../engineering/runs/cdf--luna--witness.png) | The caption promises shading but the chart has none. The cutoff line also stops at half the correct density height. |
+| [R053](../engineering/runs/cdf--terra--baseline.json) | cdf | terra · baseline | [PNG](../engineering/runs/cdf--terra--baseline.png) | Visible triangle and matched integral give the quarter. The full CDF is supplied as a formula. |
+| [R054](../engineering/runs/conservation-flux--luna--computed.json) | conservation-flux | luna · computed | [PNG](../engineering/runs/conservation-flux--luna--computed.png) | The shared-face terms cancel algebraically. Both arrows point into the face and touch the mass labels, obscuring the transfer from A to B. |
+| [R055](../engineering/runs/kd-tree--luna--baseline.json) | kd-tree | luna · baseline | [PNG](../engineering/runs/kd-tree--luna--baseline.png) | Map and highlighted branch show pruning and a hit. Leaf labels repeat the axis instead of identifying the points and the query caption calls a rectangle a point query. |
+
+### Runs · page 2 of 4
+
+[![Runs · page 2 of 4](atlas/runs-R056.png)](atlas/runs-R056.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R056](../engineering/runs/kd-tree--luna--compact.json) | kd-tree | luna · compact | [PNG](../engineering/runs/kd-tree--luna--compact.png) | Supposed horizontal and vertical split lines run diagonally from the corner. The search radius and partition cannot teach the stated rule. |
+| [R057](../engineering/runs/kd-tree--luna--library.json) | kd-tree | luna · library | [PNG](../engineering/runs/kd-tree--luna--library.png) | Two highlighted points match the selected leaf. Screen Y versus “above” and the left leaf labels make the other branches misleading. |
+| [R058](../engineering/runs/kd-tree--luna--witness.json) | kd-tree | luna · witness | [PNG](../engineering/runs/kd-tree--luna--witness.png) | The query crosses the root split but the tree says to prune the right. It lists C as a hit outside the search rectangle. |
+| [R059](../engineering/runs/lbfgs--luna--computed.json) | lbfgs | luna · computed | — | Unresolved arrow-marker attribute. Offline recovery reveals a gradient arrow pointing in the descent direction and no computed two-loop result. |
+| [R060](../engineering/runs/particle-trajectory--luna--computed.json) | particle-trajectory | luna · computed | [PNG](../engineering/runs/particle-trajectory--luna--computed.png) | Starts, goals, waypoints and bests are present. The comparison repeats identical collision drawings and the score caption has ambiguous signs. |
+| [R061](../engineering/runs/pipeline--luna--baseline.json) | pipeline | luna · baseline | [PNG](../engineering/runs/pipeline--luna--baseline.png) | Stages extend beyond the canvas. The dependent timing and completion sequence are unreadable. |
+| [R062](../engineering/runs/pipeline--luna--compact.json) | pipeline | luna · compact | — | Stopped while waiting on the inference stream. No PNG persisted. |
+| [R063](../engineering/runs/pipeline--luna--discovery.json) | pipeline | luna · discovery | [PNG](../engineering/runs/pipeline--luna--discovery.png) | Traversal starts staggered but later completions run off the right. The dependency case is missing. |
+| [R064](../engineering/runs/pipeline--luna--library.json) | pipeline | luna · library | [PNG](../engineering/runs/pipeline--luna--library.png) | Two timelines distinguish independent and dependent cases. Columns double as stage and cycle labels, with most completions absent. |
+| [R065](../engineering/runs/pipeline--luna--native.json) | pipeline | luna · native | [PNG](../engineering/runs/pipeline--luna--native.png) | First schedule clips final stages. Second puts a wait and execute in the same cell and prints both. |
+
+### Runs · page 3 of 4
+
+[![Runs · page 3 of 4](atlas/runs-R066.png)](atlas/runs-R066.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R066](../engineering/runs/pipeline--luna--witness.json) | pipeline | luna · witness | [PNG](../engineering/runs/pipeline--luna--witness.png) | A stage-by-cycle diagonal is visible. Overlaying dependent and independent streams overwrites occupied slots and the dependency caption crosses an annotation. |
+| [R067](../engineering/runs/pipeline--terra--native.json) | pipeline | terra · native | [PNG](../engineering/runs/pipeline--terra--native.png) | The final cells give consecutive completion cycles. The same stage colors reveal an empty execute slot in cycle four and a delayed consumer. |
+| [R068](../engineering/runs/quantization--luna--computed.json) | quantization | luna · computed | [PNG](../engineering/runs/quantization--luna--computed.png) | The ramp, four nearest levels and the marked signed error agree. The output caption floats far from the staircase. |
+| [R069](../engineering/runs/sparse-fill--luna--computed.json) | sparse-fill | luna · computed | — | Invalid JavaScript. The chosen pivot also lacks a second neighbor, so its proposed example would produce zero fill. |
+| [R070](../engineering/runs/svd--luna--baseline.json) | svd | luna · baseline | [PNG](../engineering/runs/svd--luna--baseline.png) | The output ellipse has the right outline. The chosen input angle is not a principal direction and the two output rays are oblique. |
+| [R071](../engineering/runs/svd--luna--compact.json) | svd | luna · compact | — | A font-family attribute prevented rendering. Its proposed matrix was also symmetric. |
+| [R072](../engineering/runs/svd--luna--computed.json) | svd | luna · computed | — | Stopped while waiting on the inference stream. No PNG persisted. |
+| [R073](../engineering/runs/svd--luna--discovery.json) | svd | luna · discovery | [PNG](../engineering/runs/svd--luna--discovery.png) | Four stages preserve direction identity and scale. For the shear/stretch example the displayed lengths agree with the matrix. |
+| [R074](../engineering/runs/svd--luna--library.json) | svd | luna · library | [PNG](../engineering/runs/svd--luna--library.png) | Paired marks convey the mechanism. The displayed decimal singular values disagree with both the matrix and their exact radicals. |
+| [R075](../engineering/runs/svd--luna--witness.json) | svd | luna · witness | [PNG](../engineering/runs/svd--luna--witness.png) | Input and output marks are linked. The decimal lengths are wrong and the right-hand vector label is clipped. |
+
+### Runs · page 4 of 4
+
+[![Runs · page 4 of 4](atlas/runs-R076.png)](atlas/runs-R076.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R076](../engineering/runs/svd--sol--baseline.json) | svd | sol · baseline | [PNG](../engineering/runs/svd--sol--baseline.png) | A concrete nonsymmetric matrix, right-angle marks and repeated colors carry the two directions through all four stages. |
+| [R077](../engineering/runs/svd--terra--baseline.json) | svd | terra · baseline | [PNG](../engineering/runs/svd--terra--baseline.png) | The displayed vectors and singular values describe a different map. Ellipses run into neighboring stages. |
+| [R078](../engineering/runs/svd--terra--computed.json) | svd | terra · computed | — | Correct matrix specification in the wrong command envelope. Offline replay later recovered it. |
+
+### Selection · page 1 of 1
+
+[![Selection · page 1 of 1](atlas/selection-R079.png)](atlas/selection-R079.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R079](../engineering/selection/aliasing--luna--current.json) | aliasing | luna · current | [PNG](../engineering/selection/aliasing--luna--current.png) | The key says all samples are zero. Its own lower plot shows nonzero differences. This example contradicts the central claim. |
+| [R080](../engineering/selection/aliasing--luna--shortlist.json) | aliasing | luna · shortlist | [PNG](../engineering/selection/aliasing--luna--shortlist.png) | The 1 and 4 Hz cosines agree at 5 samples/s. Coincident markers and the zero residual corroborate the claim. |
+| [R081](../engineering/selection/copy-on-write--luna--current.json) | copy-on-write | luna · current | [PNG](../engineering/selection/copy-on-write--luna--current.png) | Shows both shared mappings and the writer's new private frame. Lower labels collide and the stream tail failed. |
+| [R082](../engineering/selection/copy-on-write--luna--shortlist.json) | copy-on-write | luna · shortlist | [PNG](../engineering/selection/copy-on-write--luna--shortlist.png) | Both mappings are correct. The first shared-frame mark obscures the after heading. |
+| [R083](../engineering/selection/sampling-jitter--luna--current.json) | sampling-jitter | luna · current | [PNG](../engineering/selection/sampling-jitter--luna--current.png) | Equal time shifts produce visibly different amplitude errors near a crossing and peak. Several key annotations are small. |
+| [R084](../engineering/selection/sampling-jitter--luna--shortlist.json) | sampling-jitter | luna · shortlist | [PNG](../engineering/selection/sampling-jitter--luna--shortlist.png) | The errors 0.1253 and −0.0079 agree with the evaluations at the two shifted times. Nominal and late annotations crowd the marks. |
+| [R085](../engineering/selection/union-find--luna--current.json) | union-find | luna · current | [PNG](../engineering/selection/union-find--luna--current.png) | The chain and new root are named. Several after-state edges join a common line below the root and crowd the heading. |
+| [R086](../engineering/selection/union-find--luna--shortlist.json) | union-find | luna · shortlist | — | An 84-character panel title exceeded the renderer limit before the first panel. |
+
+### Sol report generation · page 1 of 1
+
+[![Sol report generation · page 1 of 1](atlas/Sol-report-generation-R087.png)](atlas/Sol-report-generation-R087.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R087](authors/atlas-1.json) | atlas | 6.2-sol · attempt 1 | [PNG](authors/atlas-1.png) | — |
+| [R088](authors/comparison-1.json) | comparison | 6.2-sol · attempt 1 | [PNG](authors/comparison-1.png) | — |
+| [R089](authors/history-1.json) | history | 6.2-sol · attempt 1 | [PNG](authors/history-1.png) | — |
+| [R111](authors/latency-1.json) | latency | 6.2-sol · attempt 1 | [PNG](authors/latency-1.png) | — |
+| [R090](authors/selection-1.json) | selection | 6.2-sol · attempt 1 | [PNG](authors/selection-1.png) | — |

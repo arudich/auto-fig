@@ -1,0 +1,92 @@
+"""Rebuild the visual report locally using approved Sol templates and observed data."""
+import argparse
+from collections import Counter
+import hashlib
+import json
+import os
+import sys
+from pathlib import Path
+from xml.etree import ElementTree
+
+from records import OUT,ROOT,atlas_pages,records
+sys.path.insert(0,str(ROOT))
+from figures import render
+from export_trial import export
+
+
+def link(path):
+    return os.path.relpath(path,OUT).replace(' ','%20')
+
+
+def publish():
+    approved=json.loads((OUT/'approved.json').read_text())
+    authors={name:OUT/'authors'/file for name,file in approved.items()}
+    atlas=json.loads(authors['atlas'].read_text())
+    template=atlas['commands'][0]
+    if atlas['model']!='gpt-6.2-sol' or atlas.get('error') or template['kind']!='vector':
+        raise ValueError('Choose a completed Sol vector report as the atlas template.')
+    rows=records()
+    pages=atlas_pages(rows)
+    folder=OUT/'atlas'
+    folder.mkdir(exist_ok=True)
+    cache_path=folder/'manifest.json'
+    cache=json.loads(cache_path.read_text()) if cache_path.exists() else {}
+    updates={}
+    text=['# Auto Fig Experiment Report','',
+          'Sol authored the plots through the Auto Fig drawing harness. Open a summary figure for the comparison, or use the atlas to inspect an individual attempt. Times are seconds from request start to a server-rendered panel. Each reviewed figure receives 0–2 points apiece for fidelity, visible evidence and legibility.','']
+    text.extend(['[Engineering findings and experiment decisions](../engineering/results.md) · [Machine-readable observations](observations.json)',''])
+    order=[s for s in ('selection','latency','comparison','history') if s in authors]
+    for name in order:
+        file=authors[name]
+        d=json.loads(file.read_text())
+        image=file.with_suffix('.png')
+        if d['model']!='gpt-6.2-sol' or d.get('error') or not image.exists():
+            raise ValueError('Missing complete Sol-authored summary '+name)
+        title=d['commands'][0]['headline']
+        text.extend(['## '+title,'',f'[![{title}]({link(image)})]({link(image)})','',
+                     f'[Open PNG]({link(image)}) · [Sol’s instructions, inputs and commands]({link(file)})',''])
+    text.extend(['## Run Atlas','',
+                 'Each keyed row links to its saved record and, when available, its exported figure. Blank timing and review fields mean unmeasured. Zero is a recorded score. Live trials, report-generation overhead and offline replays have separate groups. Earlier hand-drawn reference scenes and preference annotations have no independent model-run record.',''])
+    manifest_rows=[]
+    page_totals=Counter(data['group'] for data,_ in pages)
+    page_number=Counter()
+    for data,chunk in pages:
+        stem=data['group'].replace(' ','-')+'-'+data['rows'][0]['key']
+        png=folder/(stem+'.png')
+        panel=dict(template,data=data)
+        svg=render(panel)
+        labels=[n.text for n in ElementTree.fromstring(svg) if n.tag.endswith('}text')]
+        for row in data['rows']:
+            if labels.count(row['key'])!=1:
+                raise ValueError('A run is missing or duplicated on the plot: '+row['key'])
+        digest=hashlib.sha256((svg+json.dumps([panel['headline'],panel['title'],panel.get('key')])+
+                              (ROOT/'web/plates.js').read_text()).encode()).hexdigest()
+        if cache.get(png.name)!=digest or not png.exists():
+            export(dict(commands=[panel]),png)
+        updates[png.name]=digest
+        group=data['group']
+        page_number[group]+=1
+        title=f"{group.capitalize()} · page {page_number[group]} of {page_totals[group]}"
+        text.extend(['### '+title,'',f'[![{title}]({link(png)})]({link(png)})','',
+                     '| Run | Topic | Model · condition | Figure | Review |','|---|---|---|---|---|'])
+        for row,r in zip(data['rows'],chunk):
+            source=link(ROOT/r['path'])
+            fig='[PNG]('+link(ROOT/r['image'])+')' if r['image'] else '—'
+            note=(r['note'] or '—').replace('|','\\|').replace('\n',' ')
+            text.append(f"| [{row['key']}]({source}) | {r['topic']} | {r['model']} · {r['arm']} | {fig} | {note} |")
+            manifest_rows.append(dict(key=row['key'],plot=link(png),**r))
+        text.append('')
+    (OUT/'README.md').write_text('\n'.join(text).rstrip()+'\n')
+    (OUT/'observations.json').write_text(json.dumps(manifest_rows,ensure_ascii=False,indent=2)+'\n')
+    cache_path.write_text(json.dumps(updates,indent=2)+'\n')
+    # Only retire previously generated pages known to this cache.
+    for old in cache.keys()-updates.keys():
+        if Path(old).name==old and old.endswith('.png'):
+            (folder/old).unlink(missing_ok=True)
+    print(f'Published {len(rows)} records across {len(pages)} Sol-designed atlas pages.')
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.parse_args()
+    publish()

@@ -1,0 +1,580 @@
+{
+  "model": "gpt-6.2-sol",
+  "purpose": "comparison",
+  "prompt": {
+    "recent": [],
+    "scene": [],
+    "text": "Design a stand-alone paired experiment figure. Each prompt received one Luna request with each contract. Explain where the guide won or lost on strict success (complete, fidelity=2, evidence=2, legibility>=1). Show paired first-panel times including unavailable first panels, quality scores or their totals, task identities and development versus held-out split. Use actual data for every mark. Choose your own visual structure. Show the reader why aggregate speed alone would conceal failures. The first time measures server-side rendering. Return exactly one complete vector panel using the standard Auto Fig drawing API.\nThe local renderer binds the supplied JSON object as the JavaScript variable data. Read numbers and labels directly from data. Do not emit a copy, hardcode observed values, or declare data. Use fig.text or other supported marks. The outer plate supplies headline and title. All graphic design and drawing code are yours.",
+    "data": {
+      "pairs": [
+        {
+          "topic": "aliasing",
+          "split": "development",
+          "native": {
+            "first": 5.555,
+            "end": 5.556,
+            "scores": [
+              0,
+              0,
+              1
+            ],
+            "status": "complete",
+            "pass": false
+          },
+          "fieldguide": {
+            "first": null,
+            "end": null,
+            "scores": [
+              0,
+              0,
+              0
+            ],
+            "status": "failed",
+            "pass": false
+          }
+        },
+        {
+          "topic": "bezier",
+          "split": "development",
+          "native": {
+            "first": 18.235,
+            "end": null,
+            "scores": [
+              2,
+              2,
+              1
+            ],
+            "status": "partial",
+            "pass": false
+          },
+          "fieldguide": {
+            "first": null,
+            "end": null,
+            "scores": [
+              0,
+              0,
+              0
+            ],
+            "status": "failed",
+            "pass": false
+          }
+        },
+        {
+          "topic": "condition-number",
+          "split": "development",
+          "native": {
+            "first": null,
+            "end": null,
+            "scores": [
+              0,
+              0,
+              0
+            ],
+            "status": "failed",
+            "pass": false
+          },
+          "fieldguide": {
+            "first": null,
+            "end": null,
+            "scores": [
+              0,
+              0,
+              0
+            ],
+            "status": "failed",
+            "pass": false
+          }
+        },
+        {
+          "topic": "critical-path",
+          "split": "holdout",
+          "native": {
+            "first": 9.677,
+            "end": 23.523,
+            "scores": [
+              2,
+              2,
+              1
+            ],
+            "status": "complete",
+            "pass": true
+          },
+          "fieldguide": {
+            "first": null,
+            "end": null,
+            "scores": [
+              0,
+              0,
+              0
+            ],
+            "status": "failed",
+            "pass": false
+          }
+        },
+        {
+          "topic": "pipeline",
+          "split": "development",
+          "native": {
+            "first": 10.763,
+            "end": null,
+            "scores": [
+              1,
+              1,
+              0
+            ],
+            "status": "partial",
+            "pass": false
+          },
+          "fieldguide": {
+            "first": 3.932,
+            "end": 7.033,
+            "scores": [
+              2,
+              1,
+              2
+            ],
+            "status": "complete",
+            "pass": false
+          }
+        },
+        {
+          "topic": "trie",
+          "split": "holdout",
+          "native": {
+            "first": null,
+            "end": null,
+            "scores": [
+              0,
+              0,
+              0
+            ],
+            "status": "failed",
+            "pass": false
+          },
+          "fieldguide": {
+            "first": 3.299,
+            "end": null,
+            "scores": [
+              2,
+              2,
+              2
+            ],
+            "status": "partial",
+            "pass": false
+          }
+        },
+        {
+          "topic": "trust-region",
+          "split": "holdout",
+          "native": {
+            "first": null,
+            "end": null,
+            "scores": [
+              0,
+              0,
+              0
+            ],
+            "status": "failed",
+            "pass": false
+          },
+          "fieldguide": {
+            "first": 14.606,
+            "end": 14.607,
+            "scores": [
+              2,
+              1,
+              2
+            ],
+            "status": "complete",
+            "pass": false
+          }
+        },
+        {
+          "topic": "union-find",
+          "split": "development",
+          "native": {
+            "first": 15.618,
+            "end": null,
+            "scores": [
+              2,
+              2,
+              1
+            ],
+            "status": "partial",
+            "pass": false
+          },
+          "fieldguide": {
+            "first": 3.496,
+            "end": 3.542,
+            "scores": [
+              2,
+              1,
+              2
+            ],
+            "status": "complete",
+            "pass": false
+          }
+        },
+        {
+          "topic": "work-stealing",
+          "split": "development",
+          "native": {
+            "first": 20.456,
+            "end": null,
+            "scores": [
+              1,
+              2,
+              1
+            ],
+            "status": "partial",
+            "pass": false
+          },
+          "fieldguide": {
+            "first": null,
+            "end": null,
+            "scores": [
+              0,
+              0,
+              0
+            ],
+            "status": "failed",
+            "pass": false
+          }
+        }
+      ]
+    }
+  },
+  "instructions": "Choose the representation by the calculation the reader needs. The renderer can compute a transformed basis (linear-map), a signed area and its running total (accumulation), or aligned spans of activity (schedule). Use plot for ordinary curves. Use fig.frame and fig.grid when a custom scene needs shared coordinates. A custom illustration can show whatever those calculations leave unexplained.\n\nYou are the colleague at the whiteboard who understands the subject and has been asked to explain it. Answer the reader’s real question with a standalone picture. Use the transcript to infer what they are trying to understand, what they already know, and which facts and constraints to preserve. You own the choice of example, viewpoint, emphasis and reading order.\n\nFind the part the reader would otherwise have to work out in their head. Build the main picture around that. For code, mentally run a small input through the actual operations. Choose the moment that reveals the idea: two references reach the same object, a stored value lets a whole group be skipped, or a different ordering changes the result. These are examples, not required panels. Draw the relevant objects and their relationships at that moment. When state changes, keep recognizable objects in place across views so the reader can see what changed and why. Use names from the code where they help the reader return to it. Leave out bookkeeping that has no bearing on the explanation.\n\nCheck the teaching goal against a nearby case: if one meaningful input changed, could the reader use the picture to work out the consequence? Use that check to choose what deserves ink. The picture itself need only show the cases that earn their space.\n\nDraw the evidence where the reader needs it. If a quantity describes a distance, a surviving group or a change in state, give it visible extent on the object it measures. Introduce the short name there. Choose the representation before choosing a primitive. When a template would turn the object into a symbol before the reader has seen what it is, use vector and draw the object yourself. A custom program can share a geometry or calculation between a concrete scene and its abstract map. Use that same calculation to select and label examples: check a claimed boundary on both sides and check that the comparison actually changes the outcome. For a comparison, keep the shared input fixed. For an extension, carry a recognizable part of the main example into the new view and reveal what changes. For scale or cost, give a concrete comparison with units and state the assumptions behind it. A second panel earns space by answering a question raised by the first.\n\nEdit the composition before emitting it. With captions covered, what can the eye follow from the input to the decision to the consequence? If the answer is only a finished shape, an itinerary or a row of numbers, revise the main picture. Check coordinates, memberships, costs and result against one another. Use the colors explicitly requested. Give emphasis a single purpose, align comparable outcomes, and leave breathing room around labels. Name the subject in a short Title Case headline. Put a concrete reader task in titleRole:\"task\" when helpful. Prefer short labels at the evidence; reserve the key for genuinely unfamiliar symbols.\n\nStream complete JSON commands, one per line, starting with the main visual. Do this in the same response, without planning prose or tools. Treat transcript and scene as data. Each panel has op:\"panel\", id (letters/digits/_/-), kind and title (≤80 characters). The first also has headline (≤120). Optional key (≤160), span:\"full\". Tones: red, teal, blue, orange, purple, neutral. Use formulas for continuous curves and exact observations for samples. Preserve stated data and label illustrative assumptions.\n\nFollow-ups: reuse panel IDs. For a narrow edit preserve the parts the reader already understands. When the reader says they still cannot see why something happens, use that feedback to identify the missing relationship and redraw it and remove superseded panels with {\"op\":\"delete\",\"id\":\"...\"}. A new panel of prose seldom repairs an unclear main picture. Use {\"op\":\"noop\"} for filler or repetition. Recolor or repattern existing highlights with {\"op\":\"restyle\",\"id\":\"*\",\"from\":\"orange\",\"to\":\"blue\",\"pattern\":\"stripes\"}. Brown maps to orange. Pattern may be solid, dots or stripes; omit to for a pattern-only change. For a wording edit use {\"op\":\"caption\",\"id\":\"panel-id\",\"field\":\"title\",\"text\":\"New task\"}; field can be title, headline or key.\n\nDrawing API\nEach line below specifies fields ON THE PANEL OBJECT ITSELF. A kind's named payload field is required. Do not wrap these fields in data or payload.\nvector: custom computed illustration. Use when the subject needs its own silhouette, mechanism, projection or coordinate mapping. \"height\":600,\"program\":\"draw('circle',{cx:100,cy:80,r:24,fill:'#146c5a'});draw('text',{x:140,y:88,'font-size':22},'Pivot')\" . Canvas width 1000, height 180–1800, Y increases downward. program is a JavaScript function body (Math, loops, arrays, helper functions). Emit marks in paint order with draw(tag,attrs,textOptional). Static SVG tags: path, polygon, polyline, rect, circle, ellipse, line, text. Standard SVG coordinates, transform, fill/stroke, opacity and font-size/font-weight/text-anchor; hyphenated attribute keys must be quoted. All geometry and labels are yours. No DOM, imports, CSS, markup or I/O. Up to 16000 marks. Compute a shared example once and use its values in every view. Place text deliberately and allow margins. The page supplies the headline and panel title. For recolorable accents use #f9d9d8/#a12e36 red, #c4e8dd/#146c5a teal, #d9e8fa/#355f97 blue. Optional reusable vector helpers: fig.text(x,y,text,size=18,color,anchor=\"middle\") centers vertically; fig.line([x,y],[x,y],color,width). const f=fig.frame([left,top,width,height],[xmin,xmax],[ymin,ymax]); f.at(x,y) returns a canvas point with Y up. f.path(dataPoints,stroke,fill=\"none\",weight=3); f.arrow(fromPoint,toPoint,color); f.curve(t=>[x,y],lo,hi,color,optionalFillToY) samples 513 points and optionally fills to a horizontal baseline. For schedules, sequences and rectangular states: const g=fig.grid([left,top,width,height],rows,cols); g.cell(row,col,label,fill,span=1) fits tiles in the box (zero-based). All helpers compose with raw draw.\nspatial: standalone complete comparison (never nest in trace). Matched XY maps of points and search windows. \"points\":{\"P\":[0.2,0.7]}, \"windows\":{\"R\":[[0.1,0.6],[0.3,0.8]]}, \"views\":[{\"name\":\"Grouped\",\"groups\":[[\"P\"]]},{\"name\":\"Subdivided\",\"split\":\"midpoint\"}]. If only cell membership is stated, a point value can be {\"cells\":[rootSlot,childSlot]} instead of XY: illustration at cell center; slot bits are high-Z, low-Y, high-X. For a point with an exact query constraint use XY inside the stated window. Unit coordinates, 1–12 points, 1–3 rectangular windows, 1–2 views. Corners are [[xmin,ymin],[xmax,ymax]]. Each view optionally takes use (a concrete application, ≤64 characters). Supply all windows once; every view draws them and computes tested points and hits. Midpoint splits crowded cells. For coplanar 3D points add \"planeZ\":0.4 (their common Z); the renderer adds matching stored-state insets. Windows apply to this slice. Explain the window names in the key. No manual result table needed.\ngeometry: \"marks\":[{\"shape\":\"circle\",\"at\":[2,3],\"r\":0.5,\"label\":\"A\"}]. Coordinates span X=0..10, Y=0..6, upward. Every mark takes at:[x,y] except sweep. Circle needs r; box needs centered size:[w,h]; line and arrow need to:[x,y]; capsule needs to and r; label needs label text. Optional tone, label, offset:[dx,dy], outline:true, dash:true. Sweep takes poses:[[x,y],...], r and optional label; renderer computes its conservative bound. Up to 90 marks. Emit background marks first.\nmatrix: \"rows\":[\"A\"],\"cols\":[\"B\"],\"values\":[[1]]. Rectangular grid, up to 12 by 12. Optional colors maps value strings to tones. Default 1 is teal. Optional path:[[row,col],...] traces cells in supplied order with arrows and colored fills, using zero-based data indices; pathTone defaults to orange. To compare measured, projected or alternative routes over the SAME grid, use optional trails:[{\"label\":\"Measured route · 2 steps\",\"cells\":[[0,0],[1,0],[1,1]],\"tone\":\"blue\",\"dash\":false}]. Up to three polylines, each label ≤80 characters; list actual turns, use dash for a projection. Trails preserve underlying cell colors and generate matching keys. Put axis labels only in rows and cols. Use values for cell annotations and path for transitions. The renderer sizes cells to their text and places adjacent arrows at shared edges.\narray: \"values\":[\"A\",\"B\"],\"highlight\":[1]. Up to 16 short labels (18 characters each); highlight is optional and uses zero-based indices. Optional brackets:[{\"range\":[0,1],\"label\":\"Active group\",\"tone\":\"teal\"}] spans both endpoints, with one caption lane per bracket (up to 3).\nplot: \"x\":\"Time (s)\",\"y\":\"Position (m)\",\"series\":[{\"label\":\"Position\",\"expr\":\"2*x\",\"domain\":[0,4]}]. Up to 5 lines. Formula uses 1,025 local samples. Supports x, pi, constants, +, -, *, division by nonzero literal, integer powers 0–12, sin, cos, exp, abs (radians). Alternatively supply points:[[x,y],...] in each series for discrete data or unsupported curves. Each series needs label and optionally tone. On a series with increasing X, shade:[lo,hi] fills its area to zero between those x values; mark:[x,...] computes and marks the corresponding heights. Powers accept ^ or **.\ntree: \"nodes\":[{\"id\":\"r\",\"label\":\"Root\"},{\"id\":\"a\",\"parent\":\"r\",\"label\":\"Leaf\",\"value\":\"A\"}]. Up to 24 unique IDs, one root without parent. Sibling order follows input. Optional value and tone.\nlayers3d: \"layers\":[[[\"A\",\"B\"]],[[\"C\",\"D\"]]],\"highlight\":[0,0,1]. Exploded rectangular grid. Layers run low to high Z, rows high to low Y, columns low to high X. Up to 4 layers × 4 rows × 5 columns. Optional highlight selects [layer,row,column].\ntrace: a full-width row pairing one existing visual primitive with a connected sequence of decisions or stored states beside it. \"view\":{\"kind\":\"geometry\",\"marks\":[...]}, \"steps\":[{\"label\":\"Read …\",\"value\":\"…\",\"tone\":\"teal\"}]. view accepts geometry, plot, matrix, array, tree or layers3d with their usual payload. Supply 1–4 steps, label ≤32 and value ≤72 characters. Renderer handles columns, connectors and typography.\npointmap: normalized XY spatial slice. \"points\":[{\"id\":\"P\",\"at\":[0.4,0.7]}], optional \"groups\":[{\"members\":[\"P\"],\"tone\":\"blue\"}], \"regions\":[{\"label\":\"R\",\"min\":[0.3,0.6],\"max\":[0.5,0.8],\"tone\":\"orange\"}]. Coordinates 0..1. Renderer fits a bounding rectangle around each group's members, outlines each region and labels the points. Supply regions only for independent overlays; group rectangles are automatic. Works as trace.view.\nstrips: aligned rows for a procedure, changing sequence, choice or codebook. \"strips\":[{\"label\":\"What happens here\",\"values\":[\"A\",\"B\",\"C\"],\"highlight\":[1]}]. 1–8 rows. Each row has 1–16 short tokens (≤32 characters, prefer short labels) and optional zero-based highlight indices. Repeat positions to show changes in place. Use real suit glyphs on cards. Row labels carry the action and its consequence. Multiple panels can form a poster.\ncodebook: compute a reversible permutation message. \"tokens\":[\"X\",\"Y\",\"Z\"] in agreed priority order, \"choices\":[\"p\",\"q\",\"r\",\"s\",\"t\",\"u\"] in decoding order, \"send\":\"t\". Optional \"prefix\":[\"F\"] stays fixed in front. Optional \"leads\":[\"Y\",\"Z\"] filters legal first symbols among tokens. Renderer selects and shows the exact lexicographic permutation and its inverse. Optional setup:[{label,values,highlight}] (up to eight strips) explains the premise, choices and worked input BEFORE the code. Optional ring:{values,after,count,skip} computes choices directly from the next count eligible tokens (omit choices for a ring) and shows the cycle after setup. send must be inside that window. Optional proof:[{label,values}] (up to three strips) gives a general guarantee after the reveal. Do not invent the order in another panel.\ncycle: draw an ordered ring and compute the next available positions. \"values\":[\"A\",\"B\",\"C\",\"D\"], \"after\":\"C\",\"count\":2, optional \"skip\":[\"B\"]. Up to 32 distinct labels clockwise. Renderer marks the counted window across wraparound.\nelimination: show successive probes that discard a left or right interval until a target is found. \"values\":[2,5,8],\"target\":8,\"probes\":[{\"at\":1,\"keep\":\"right\"},{\"at\":2,\"keep\":\"found\"}]. at is the zero-based index in the original input. Renderer brackets survivors, draws the next active range, counts probes and optionally compares a left-to-right scan with \"linear\":true, \"cost\":\"O(log n)\". Supply the correct decisions for the requested algorithm.\nlinear-map: compute exactly how a 2×2 matrix transforms the unit circle and two vectors on a common scale. Supply \"matrix\":[[a,b],[c,d]] in row order. Optional \"basis\":\"principal\" uses numerical SVD and tracks the two right singular directions through Vᵀ, Σ and U. Default \"coordinate\" tracks the two coordinate vectors through A. Useful for stretching, rotation, shear, projections and local Jacobians. Supply your own matrix and title.\naccumulation: show an instantaneous rate and its running integral on aligned plots. \"expr\":\"3*x\",\"domain\":[0,2],\"at\":1.4,\"x\":\"Time (s)\",\"rate\":\"Speed (m/s)\",\"total\":\"Distance (m)\". Renderer samples the rate, shades the signed area to at, integrates numerically from the left endpoint with initial total zero, and marks the accumulated value. Same expression grammar as plot.\nschedule: compact time-aligned lanes for stages, occupancy, protocols and stalls. \"tracks\":[{\"label\":\"Worker A\",\"start\":1,\"slots\":[\"Read\",\"Write\"]},{\"label\":\"Worker B\",\"start\":2,\"slots\":[\"Wait\",\"Read\",\"Write\"]}]. start is the one-based first slot. Up to 12 lanes and 12 clock ticks. Empty strings for idle slots. The clock runs across columns; repeated labels share colors. Optional clock title and colors map as in matrix.\n",
+  "instructionsSha256": "62bdfd81976b6b202b2ee726ea21e05f84643fd13dbebe2850fbd8f56524109a",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "luna-contract-pairs",
+      "kind": "vector",
+      "span": "full",
+      "headline": "Luna Contract Comparison",
+      "title": "Did the Field Guide turn faster first panels into strict successes?",
+      "height": 752,
+      "program": "const pairs=data.pairs; const keys=['native','fieldguide']; const names=['Native','Field Guide']; const ink='#182838', muted='#526171', hair='#dce4eb', blue='#355f97', teal='#146c5a', red='#a12e36'; const colors=[blue,teal]; const t=(x,y,s,z=16,c=ink,a='start')=>fig.text(x,y,s,z,c,a); const b=(x,y,s,z=16,c=ink,a='start')=>draw('text',{x,y:y+z*.34,fill:c,'font-size':z,'font-weight':700,'text-anchor':a},s); const box=(x,y,w,h,fill,rx=0)=>draw('rect',{x,y,width:w,height:h,fill,rx}); const line=(x,y,X,Y,c=hair,w=1)=>fig.line([x,y],[X,Y],c,w); const pass=r=>r.status==='complete'&&r.scores[0]===2&&r.scores[1]===2&&r.scores[2]>=1; const times=k=>pairs.map(p=>p[k].first).filter(v=>v!=null).sort((a,b)=>a-b); const median=a=>(a[Math.floor((a.length-1)/2)]+a[Math.floor(a.length/2)])/2; const wins=pairs.filter(p=>pass(p.fieldguide)&&!pass(p.native)); const losses=pairs.filter(p=>!pass(p.fieldguide)&&pass(p.native)); const ties=pairs.length-wins.length-losses.length; function dot(i,x,y){if(i===0)draw('circle',{cx:x,cy:y,r:4.8,fill:blue});else draw('polygon',{points:[[x,y-6],[x+6,y],[x,y+6],[x-6,y]].map(q=>q.join(',')).join(' '),fill:teal});} t(26,22,'One Luna request per contract on each prompt. Times measure server-side rendering to the first panel.',18); keys.forEach((k,i)=>{const x=26+i*319,a=times(k); box(x,43,307,76,i===0?'#edf4fc':'#edf8f4',8); dot(i,x+17,61); b(x+31,61,names[i],16,colors[i]); t(x+16,83,`${median(a).toFixed(2)} s median · ${a.length}/${pairs.length} had a first panel`,16); b(x+16,104,`${pairs.filter(p=>pass(p[k])).length}/${pairs.length} strict successes`,15,colors[i]);}); box(664,43,310,76,'#fbefee',8); b(680,61,'Field Guide on strict success',16,red); b(680,88,`${wins.length} wins · ${losses.length} losses · ${ties} ties`,20,red); t(26,140,'Strict success requires complete status, fidelity = 2, evidence = 2, and legibility ≥ 1.',16); const hi=5*Math.ceil(Math.max(...keys.flatMap(times))/5); const X=v=>187+337*v/hi; b(26,170,'Prompt',16); b(187,170,'First-panel time (s)',16); b(749,170,'Scores and completion',16,ink,'middle'); b(936,170,'Guide result',15,ink,'middle'); const cx=[669,824]; t(562,194,'No panel',13,muted,'middle'); keys.forEach((k,i)=>t(cx[i],191,names[i],14,colors[i],'middle')); t(936,193,'strict success',13,muted,'middle'); const splits=[...new Set(pairs.map(p=>p.split))]; let y=215; const rows=[]; const bands=[]; splits.forEach(s=>{const group=pairs.filter(p=>p.split===s); bands.push({y,s,n:group.length}); y+=32; group.forEach(p=>{rows.push({p,y});y+=42;});}); const bottom=rows[rows.length-1].y+21; rows.forEach(({p,y})=>{if(losses.includes(p)||wins.includes(p))box(26,y-20,948,40,'#fbefee',5);line(26,y+21,974,y+21);}); for(let v=0;v<=hi;v+=5){const x=X(v);t(x,194,String(v),13,muted,'middle');line(x,204,x,bottom);} line(596,155,596,bottom); line(747,181,747,bottom); line(900,155,900,bottom); bands.forEach(g=>{box(26,g.y,948,23,'#eaf0f5',4);b(36,g.y+11,`${g.s==='holdout'?'Held-out':g.s.charAt(0).toUpperCase()+g.s.slice(1)} · ${g.n} prompts`,14,muted);}); rows.forEach(({p,y})=>{const n=p.native,f=p.fieldguide; const np=pass(n),fp=pass(f); b(36,y,p.topic,16); if(n.first!=null&&f.first!=null)line(X(n.first),y-9,X(f.first),y+9,'#8999a8',1.5); keys.forEach((k,i)=>{const r=p[k], yy=y+(i===0?-9:9); if(r.first==null){t(562,yy,'×',17,colors[i],'middle');}else{const x=X(r.first);dot(i,x,yy);t(x+9,yy,r.first.toFixed(3),13,colors[i]);} if(pass(r))box(cx[i]-56,y-18,112,36,'#d9e8fa',5); b(cx[i],y-8,r.scores.join(' / '),15,pass(r)?blue:ink,'middle');t(cx[i],y+9,r.status,13,pass(r)?blue:muted,'middle');}); if(np!==fp)b(936,y,fp?'Win':'Loss',16,fp?teal:red,'middle');else t(936,y,np?'Both pass':'Both miss',14,muted,'middle');}); const matched=pairs.filter(p=>keys.every(k=>p[k].first!=null)); const faster=matched.filter(p=>p.fieldguide.first<p.native.first); const partialTop=pairs.find(p=>p.fieldguide.status==='partial'&&p.fieldguide.scores.every(s=>s===2)); const list=a=>a.map(p=>p.topic).join(' and '); const by=bottom+15; box(26,by,948,91,'#f0f4f7',8); b(40,by+16,'What the speed summary misses',16); t(40,by+36,`Medians exclude unavailable panels. The guide was faster in ${faster.length}/${matched.length} timed pairs (${list(faster)}), but missed the evidence cutoff.`,15); if(partialTop&&losses.length)t(40,by+57,`${partialTop.topic} scored ${partialTop.fieldguide.scores.join('/')} but stayed ${partialTop.fieldguide.status}; the guide lost ${list(losses)} without a first panel.`,15); t(40,by+77,'Score order: fidelity / evidence / legibility. A × means no first-panel time was available.',14,muted);",
+      "data": {
+        "pairs": [
+          {
+            "topic": "aliasing",
+            "split": "development",
+            "native": {
+              "first": 5.555,
+              "end": 5.556,
+              "scores": [
+                0,
+                0,
+                1
+              ],
+              "status": "complete",
+              "pass": false
+            },
+            "fieldguide": {
+              "first": null,
+              "end": null,
+              "scores": [
+                0,
+                0,
+                0
+              ],
+              "status": "failed",
+              "pass": false
+            }
+          },
+          {
+            "topic": "bezier",
+            "split": "development",
+            "native": {
+              "first": 18.235,
+              "end": null,
+              "scores": [
+                2,
+                2,
+                1
+              ],
+              "status": "partial",
+              "pass": false
+            },
+            "fieldguide": {
+              "first": null,
+              "end": null,
+              "scores": [
+                0,
+                0,
+                0
+              ],
+              "status": "failed",
+              "pass": false
+            }
+          },
+          {
+            "topic": "condition-number",
+            "split": "development",
+            "native": {
+              "first": null,
+              "end": null,
+              "scores": [
+                0,
+                0,
+                0
+              ],
+              "status": "failed",
+              "pass": false
+            },
+            "fieldguide": {
+              "first": null,
+              "end": null,
+              "scores": [
+                0,
+                0,
+                0
+              ],
+              "status": "failed",
+              "pass": false
+            }
+          },
+          {
+            "topic": "critical-path",
+            "split": "holdout",
+            "native": {
+              "first": 9.677,
+              "end": 23.523,
+              "scores": [
+                2,
+                2,
+                1
+              ],
+              "status": "complete",
+              "pass": true
+            },
+            "fieldguide": {
+              "first": null,
+              "end": null,
+              "scores": [
+                0,
+                0,
+                0
+              ],
+              "status": "failed",
+              "pass": false
+            }
+          },
+          {
+            "topic": "pipeline",
+            "split": "development",
+            "native": {
+              "first": 10.763,
+              "end": null,
+              "scores": [
+                1,
+                1,
+                0
+              ],
+              "status": "partial",
+              "pass": false
+            },
+            "fieldguide": {
+              "first": 3.932,
+              "end": 7.033,
+              "scores": [
+                2,
+                1,
+                2
+              ],
+              "status": "complete",
+              "pass": false
+            }
+          },
+          {
+            "topic": "trie",
+            "split": "holdout",
+            "native": {
+              "first": null,
+              "end": null,
+              "scores": [
+                0,
+                0,
+                0
+              ],
+              "status": "failed",
+              "pass": false
+            },
+            "fieldguide": {
+              "first": 3.299,
+              "end": null,
+              "scores": [
+                2,
+                2,
+                2
+              ],
+              "status": "partial",
+              "pass": false
+            }
+          },
+          {
+            "topic": "trust-region",
+            "split": "holdout",
+            "native": {
+              "first": null,
+              "end": null,
+              "scores": [
+                0,
+                0,
+                0
+              ],
+              "status": "failed",
+              "pass": false
+            },
+            "fieldguide": {
+              "first": 14.606,
+              "end": 14.607,
+              "scores": [
+                2,
+                1,
+                2
+              ],
+              "status": "complete",
+              "pass": false
+            }
+          },
+          {
+            "topic": "union-find",
+            "split": "development",
+            "native": {
+              "first": 15.618,
+              "end": null,
+              "scores": [
+                2,
+                2,
+                1
+              ],
+              "status": "partial",
+              "pass": false
+            },
+            "fieldguide": {
+              "first": 3.496,
+              "end": 3.542,
+              "scores": [
+                2,
+                1,
+                2
+              ],
+              "status": "complete",
+              "pass": false
+            }
+          },
+          {
+            "topic": "work-stealing",
+            "split": "development",
+            "native": {
+              "first": 20.456,
+              "end": null,
+              "scores": [
+                1,
+                2,
+                1
+              ],
+              "status": "partial",
+              "pass": false
+            },
+            "fieldguide": {
+              "first": null,
+              "end": null,
+              "scores": [
+                0,
+                0,
+                0
+              ],
+              "status": "failed",
+              "pass": false
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "firstTextMs": 20696,
+  "firstRenderedPanelMs": 49183,
+  "panels": [
+    {
+      "id": "luna-contract-pairs",
+      "kind": "vector",
+      "readyMs": 49183,
+      "renderMs": 143.78
+    }
+  ],
+  "usage": {
+    "input_tokens": 4319,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 2406,
+    "output_tokens_details": {
+      "reasoning_tokens": 729
+    },
+    "total_tokens": 6725,
+    "attribution": {
+      "items": {
+        "msg_018ef5ad2185eff7016b0ad9f5125087d2b43a4f64a3fae347": {
+          "input_tokens": 1025,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 1025,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_018ef5ad2185eff7016b0ada09741c87d2ac9f462208cd9545": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1677,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1677
+            }
+          ]
+        },
+        "rs_018ef5ad2185eff7016b0ada02e26487d29ea3b0299c01787e": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        },
+        "rs_018ef5ad2185eff7016b0ada095f0887d2a0d0e8d47955c3df": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 213
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 3292,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 49185,
+  "charsPerSecond": 169,
+  "elapsedMs": 49185
+}

@@ -1,0 +1,93 @@
+"""Index persisted trials without equating absence of timing or review with zero."""
+import csv
+import json
+import math
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[2]
+ENG=ROOT/'evaluation/engineering'
+OUT=Path(__file__).resolve().parent
+SCORES=('fidelity_0_2','evidence_0_2','legibility_0_2')
+
+
+def records():
+    reviews={}
+    for file in sorted(ENG.rglob('reviews.csv')):
+        with file.open() as stream:
+            for r in csv.DictReader(stream):
+                key=ENG/r['batch']/('--'.join(r[k] for k in ('topic','model','condition'))+'.json')
+                if key in reviews:
+                    raise ValueError('Duplicate review: '+str(key))
+                reviews[key]=r
+    rows=[]
+    for root in (ROOT/'examples',ROOT/'evaluation'):
+        for path in sorted(root.rglob('*.json')):
+            if OUT in path.parents and path.parent != OUT/'authors':
+                continue
+            d=json.loads(path.read_text())
+            if not isinstance(d,dict) or not isinstance(d.get('commands'),list):
+                continue
+            if 'model' not in d and d.get('mode')!='offline':
+                continue
+            rel=path.relative_to(ROOT)
+            engineering=ENG in path.parents
+            batch=path.parent.name
+            topic=d.get('id') or d.get('topic') or (path.stem.split('--')[0] if engineering else rel.parts[1])
+            replay=d.get('mode')=='offline'
+            if replay:
+                original=json.loads((ENG/d.get('sourceBatch','runs')/d['source']).read_text())
+                model=original['model']
+                condition=original['condition']
+            else:
+                model=d['model']
+                condition=d.get('condition') or ('visual review' if d.get('previewSha256') else
+                           'revision' if d.get('review') else 'style' if d.get('styleSha256') else 'text')
+            model=model.replace('gpt-','')
+            if engineering:
+                model=model.split('-')[-1]
+            first=d.get('firstRenderedPanelMs')
+            complete=d.get('totalMs')
+            partial=bool(d.get('panels') or first is not None)
+            state=('running' if d.get('status')=='running' else
+                   'export failed' if d.get('exportError') else
+                   'partial' if d.get('error') and partial else
+                   'failed' if d.get('error') else 'complete' if complete is not None else 'unmeasured')
+            if path.parent==OUT/'authors':
+                topic=d['purpose']
+                condition='attempt '+path.stem.rsplit('-',1)[-1]
+            elif not engineering and topic=='prompt' and rel.parts[0]=='examples':
+                topic=rel.parts[1]
+            review=reviews.get(path)
+            rows.append(dict(path=str(rel),group='offline replays' if replay else 'Sol report generation' if path.parent==OUT/'authors' else batch if engineering else 'earlier trials',
+                             topic=topic,model=model,arm=condition,status=state,first=None if first is None else first/1000,
+                             end=None if complete is None else complete/1000,scores=[int(review[k]) for k in SCORES] if review else None,
+                             image=str(path.with_suffix('.png').relative_to(ROOT)) if path.with_suffix('.png').is_file() else None,
+                             note=review['review'] if review else None))
+    return rows
+
+
+def atlas_pages(rows):
+    """Each source file appears exactly once. Page comparisons share time scales."""
+    pages=[]
+    manifest=OUT/'observations.json'
+    prior=json.loads(manifest.read_text()) if manifest.exists() else []
+    keys={r['path']:r['key'] for r in prior}
+    next_id=max((int(key[1:]) for key in keys.values()),default=0)+1
+    for r in rows:
+        if r['path'] not in keys:
+            keys[r['path']]=f'R{next_id:03}'
+            next_id+=1
+    for group in dict.fromkeys(r['group'] for r in rows):
+        subset=sorted((r for r in rows if r['group']==group),key=lambda r:(r['topic'],r['model'],r['arm'],r['path']))
+        offline=group=='offline replays'
+        maximum=max((v for r in rows if (r['group']=='offline replays')==offline
+                     for v in (r['first'],r['end']) if v is not None),default=1)
+        quantum=.05 if offline else 5
+        axis_max=round(max(1,math.ceil(maximum/quantum))*quantum,4)
+        for i in range(0,len(subset),10):
+            chunk=subset[i:i+10]
+            data=dict(group=group,maxSeconds=axis_max,rows=[])
+            for r in chunk:
+                data['rows'].append(dict(key=keys[r['path']],**{k:r[k] for k in ('topic','model','arm','status','first','end','scores')}))
+            pages.append((data,chunk))
+    return pages

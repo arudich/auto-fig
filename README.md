@@ -121,3 +121,9 @@ Run selected live cells with the connected subscription from the project directo
 .venv/bin/python evaluation/engineering/pilot.py --model luna --condition current kd-tree --out /tmp/autofig-round2
 .venv/bin/python evaluation/engineering/replay.py evaluation/engineering/runs/svd--terra--computed.json --out /tmp/autofig-replay
 ```
+
+### Visual experiment reports
+
+[Open the visual report and run atlas](evaluation/report/README.md). Sol designs the plots using Auto Fig’s production drawing harness. The local publisher binds the measured records into Sol’s saved drawing program and exports the pages with the studio PNG compositor.
+
+After a run or review batch, use `.venv/bin/python evaluation/report/publish.py` to refresh the atlas without model requests. New benchmark batches belong under `evaluation/engineering/`; use the existing review CSV layout. Missing reviews remain blank. For a new report design, run `.venv/bin/python evaluation/report/draw.py --help`, inspect Sol’s PNG against its data, and select the accepted attempt in `evaluation/report/approved.json`. Keep every authoring attempt and freeze summary plots with their original data.
