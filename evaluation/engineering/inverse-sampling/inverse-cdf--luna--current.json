@@ -1,0 +1,88 @@
+{
+  "id": "inverse-cdf",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "inverse-cdf",
+      "kind": "vector",
+      "headline": "Inverse-CDF Sampling: Uniform Draws Follow the Distribution’s Unequal Weights",
+      "title": "A uniform draw of 0.63 selects the heavier outcome",
+      "height": 520,
+      "program": "const x0=130,x1=900,y=270,w=x1-x0; const probs=[0.1,0.2,0.7], labels=['A · 10%','B · 20%','C · 70%']; let x=x0; const fills=['#d9e8fa','#c4e8dd','#f9d9d8']; for(let i=0;i<3;i++){let ww=w*probs[i];draw('rect',{x,y:y-48,width:ww,height:96,fill:fills[i],stroke:'#44515e','stroke-width':2});draw('text',{x:x+ww/2,y:y+7,'font-size':22,'font-weight':700,'text-anchor':'middle',fill:'#202a33'},labels[i]);x+=ww;} draw('text',{x:x0,y:195,'font-size':19,'text-anchor':'start',fill:'#34414d'},'Uniform input u ∈ [0,1)'); draw('text',{x:x0,y:365,'font-size':18,'text-anchor':'start',fill:'#34414d'},'Cumulative cut points'); const cuts=[0.1,0.3,1]; for(let i=0;i<3;i++){const xx=x0+w*cuts[i]; draw('line',{x1:xx,y1:330,x2:xx,y2:350,stroke:'#44515e','stroke-width':2});draw('text',{x:xx,y:378,'font-size':17,'text-anchor':i===2?'end':'middle',fill:'#34414d'},String(cuts[i]));} const px=x0+w*0.63; draw('line',{x1:px,y1:205,x2:px,y2:325,stroke:'#146c5a','stroke-width':4});draw('polygon',{points:`${px-9},205 ${px+9},205 ${px},220`,fill:'#146c5a'});draw('text',{x:px,y:175,'font-size':24,'font-weight':700,'text-anchor':'middle',fill:'#146c5a'},'u = 0.63');draw('text',{x:px,y:425,'font-size':22,'font-weight':700,'text-anchor':'middle',fill:'#146c5a'},'lands in C → sample C');draw('text',{x:x0,y:475,'font-size':17,'text-anchor':'start',fill:'#34414d'},'Outcome intervals have widths equal to their probabilities: A [0, 0.1), B [0.1, 0.3), C [0.3, 1).');"
+    }
+  ],
+  "prompt": "Use a lopsided discrete distribution to show how a uniform random number becomes a biased sample. Mark where 0.63 ends up.",
+  "instructionsSha256": "572b78f527cfda5482154bcd70cd0bc7228fedecac0ed1376f2e0b0828f5d32d",
+  "reasoningEffort": "low",
+  "firstTextMs": 885,
+  "firstRenderedPanelMs": 12235,
+  "panels": [
+    {
+      "id": "inverse-cdf",
+      "kind": "vector",
+      "readyMs": 12235,
+      "renderMs": 135.23
+    }
+  ],
+  "usage": {
+    "input_tokens": 4262,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 629,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 4891,
+    "attribution": {
+      "items": {
+        "msg_02263b052578a38e016b0af393137087d29b4f4efcbf44d34e": {
+          "input_tokens": 45,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 45,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_02263b052578a38e016b0af3938ca087d28d540791dcdb955e": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 629,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 629
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 4215,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 12237,
+  "charsPerSecond": 147,
+  "elapsedMs": 12237
+}

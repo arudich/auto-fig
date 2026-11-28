@@ -194,3 +194,15 @@ class EngineeringFigures(unittest.TestCase):
         self.assertTrue(any('no crossing' in a.get_text() for a in ax.child_axes[-1].texts))
         with self.assertRaises(ValueError):
             linearization(ax,dict(domain=[-1,1],expr='abs(x)',at=[0]))
+
+    def test_weighted_intervals_skip_zero_mass_and_resolve_exact_boundaries(self):
+        from partition_view import partition
+        for layout in ('strip','steps'):
+            for draw,expected in [(0,'A'),(.2999,'A'),(.3,'C'),(.999,'C')]:
+                ax=Figure().subplots()
+                partition(ax,dict(bins=[dict(label='A',weight=.3),dict(label='B',weight=0),
+                                        dict(label='C',weight=.7)],draw=draw,layout=layout))
+                self.assertIn(f'Draw {draw:g}  →  {expected}',[t.get_text() for t in ax.texts])
+        for invalid in (-.01,1):
+            with self.assertRaises(ValueError):
+                partition(Figure().subplots(),dict(bins=[dict(label='A',weight=1),dict(label='B',weight=2)],draw=invalid))
