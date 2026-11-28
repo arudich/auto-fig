@@ -2,7 +2,7 @@
 
 [![Progress and the slide-quality decision](progress.png)](progress.png)
 
-[Original at full size](../engineering/payload/sampling-jitter--luna--payload.png) · [Close-ups at full size](../engineering/window-replay/sampling-jitter--luna--payload.png) · [Report source](authors/handoff-2.json)
+[Cache misses at full size](../engineering/cohort-replays/cache-misses--luna--current.png) · [Report source](authors/calibrated-1.json)
 
 <details><summary>Experiment plots and complete run atlas</summary>
 
@@ -80,6 +80,58 @@ Each keyed row links to its saved record and, when available, its exported figur
 |---|---|---|---|---|
 | [R002](../../examples/sequence-alignment/appearance-review.json) | sequence-alignment | 6-sol · text | — | — |
 
+### Calibrated · page 1 of 1
+
+[![Calibrated · page 1 of 1](atlas/calibrated-R123.png)](atlas/calibrated-R123.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R123](../engineering/calibrated/bayes--luna--before-calibration.json) | bayes | luna · before-calibration | [PNG](../engineering/calibrated/bayes--luna--before-calibration.png) | Correct counts and posterior. A 40 by 25 grid at 29 drawing units per cell extends past the canvas; the legend and result cover cells. Malformed tail. |
+| [R124](../engineering/calibrated/bayes--luna--current.json) | bayes | luna · current | [PNG](../engineering/calibrated/bayes--luna--current.png) | The correct ten red tiles stand together in a 100-flag array. The population denominator is absent, so the reader cannot locate those flags inside the 1,000. The bank criterion on the posterior passes. Malformed tail. |
+| [R125](../engineering/calibrated/newton--luna--before-calibration.json) | newton | luna · before-calibration | [PNG](../engineering/calibrated/newton--luna--before-calibration.png) | The first intercept is correct. For x squared at 0.2 the tangent intercept is 0.1, while the drawing labels zero and supplies no large-jump example. Inset obscures the main graph. |
+| [R126](../engineering/calibrated/newton--luna--current.json) | newton | luna · current | [PNG](../engineering/calibrated/newton--luna--current.png) | The large intercept is numerically correct at about 52.14, outside the displayed domain. Different functions and different heights contradict the same-height key. The tangent crosses the neighboring chart; malformed tail. |
+
+### Offline replays · page 1 of 2
+
+[![Offline replays · page 1 of 2](atlas/offline-replays-R038.png)](atlas/offline-replays-R038.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R038](../engineering/round2-replays/aliasing--luna--fieldguide.json) | aliasing | luna · fieldguide | [PNG](../engineering/round2-replays/aliasing--luna--fieldguide.png) | Curves render but generally disagree at the stated sample times. Dots at the origin alone conceal this. |
+| [R127](../engineering/cohort-replays/bayes--luna--current.json) | bayes | luna · current | [PNG](../engineering/cohort-replays/bayes--luna--current.png) | Same saved command. Source and selected shares are now paired within each category, with selection rates computed from that category. |
+| [R039](../engineering/round2-replays/bezier--luna--fieldguide.json) | bezier | luna · fieldguide | [PNG](../engineering/round2-replays/bezier--luna--fieldguide.png) | All three recursive interpolation levels use the same points and reach (3,4). Some small labels touch their marks. |
+| [R128](../engineering/cohort-replays/cache-misses--luna--current.json) | cache-misses | luna · current | [PNG](../engineering/cohort-replays/cache-misses--luna--current.png) | Same saved command. Writes are 20/200 overall and 6/15 among misses. The figure also gives the 30% write miss rate versus 5% for reads. Editorially ready for reader calibration. |
+| [R016](../engineering/replays/cdf--luna--compact.json) | cdf | luna · compact | [PNG](../engineering/replays/cdf--luna--compact.png) | — |
+| [R040](../engineering/round2-replays/condition-number--luna--fieldguide.json) | condition-number | luna · fieldguide | [PNG](../engineering/round2-replays/condition-number--luna--fieldguide.png) | The numeric 20-fold amplification is correct but the arrows use different scales and small labels collide. |
+| [R041](../engineering/round2-replays/condition-number--luna--native.json) | condition-number | luna · native | [PNG](../engineering/round2-replays/condition-number--luna--native.png) | The thin ellipse is visible. The noise arrow follows its long direction despite being labeled as amplified along the weak direction. Cropped heading. |
+| [R042](../engineering/round2-replays/critical-path--luna--fieldguide.json) | critical-path | luna · fieldguide | — | Replay still rejected: Use labels of at most 20 characters. |
+| [R112](../engineering/lifetime-replay/immutable-snapshot--luna--payload.json) | immutable-snapshot | luna · payload | [PNG](../engineering/lifetime-replay/immutable-snapshot--luna--payload.png) | Offline editorial correction marks Y absent before allocation. The same original node layout now shows when Y is created and all three readings stay checkable. |
+| [R017](../engineering/replays/lbfgs--luna--computed.json) | lbfgs | luna · computed | [PNG](../engineering/replays/lbfgs--luna--computed.png) | — |
+
+### Offline replays · page 2 of 2
+
+[![Offline replays · page 2 of 2](atlas/offline-replays-R120.png)](atlas/offline-replays-R120.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R120](../engineering/window-replay/sampling-jitter--luna--payload.json) | sampling-jitter | luna · payload | [PNG](../engineering/window-replay/sampling-jitter--luna--payload.png) · Reader accepted | Same original Luna commands. Equal-scale detail windows expose both measured errors and their 15.9-fold ratio. |
+| [R109](../engineering/transfer-replays/shaft-encoder--luna--payload.json) | shaft-encoder | luna · payload | [PNG](../engineering/transfer-replays/shaft-encoder--luna--payload.png) | The original two cosine expressions agree at all six 10 Hz encoder ticks. The measured residual is at floating-point roundoff. Recovered offline. |
+| [R018](../engineering/replays/svd--luna--compact.json) | svd | luna · compact | [PNG](../engineering/replays/svd--luna--compact.png) | — |
+| [R019](../engineering/replays/svd--terra--computed.json) | svd | terra · computed | [PNG](../engineering/replays/svd--terra--computed.png) | — |
+| [R043](../engineering/round2-replays/trie--luna--native.json) | trie | luna · native | — | Replay still rejected: Invalid figure panel field: 'nodes' |
+| [R044](../engineering/round2-replays/trust-region--luna--native.json) | trust-region | luna · native | — | Replay still rejected: Vector calculation failed: TypeError: not a function |
+| [R110](../engineering/transfer-replays/union-find--luna--shortlist.json) | union-find | luna · shortlist | [PNG](../engineering/transfer-replays/union-find--luna--shortlist.png) | The longer heading now renders. Two after-state arrows point past the root into empty space even though the caption states the correct parents. |
+| [R045](../engineering/round2-replays/work-stealing--luna--fieldguide.json) | work-stealing | luna · fieldguide | [PNG](../engineering/round2-replays/work-stealing--luna--fieldguide.png) | The same five tasks make a four-slot versus three-slot schedule, visibly moving D to the idle worker. |
+
+### Cohort-transfer · page 1 of 1
+
+[![Cohort-transfer · page 1 of 1](atlas/cohort-transfer-R129.png)](atlas/cohort-transfer-R129.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R129](../engineering/cohort-transfer/bayes--luna--current.json) | bayes | luna · current | [PNG](../engineering/cohort-transfer/bayes--luna--current.png) | The source highlights 100 of 1,000, then expands those 100 to 10 faulty and 90 good. The proportions agree and the stream finished. |
+| [R130](../engineering/cohort-transfer/cache-misses--luna--current.json) | cache-misses | luna · current | [PNG](../engineering/cohort-transfer/cache-misses--luna--current.png) | Correct six writes among fifteen misses, but the incoming bar omits the total write share of 20/200. The requested comparison cannot be read. |
+
 ### Confirmation · page 1 of 1
 
 [![Confirmation · page 1 of 1](atlas/confirmation-R004.png)](atlas/confirmation-R004.png)
@@ -91,36 +143,6 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R006](../engineering/confirmation/shaft-encoder--luna--current.json) | shaft-encoder | luna · current | [PNG](../engineering/confirmation/shaft-encoder--luna--current.png) | Shows both specified frequencies over half a second with six coinciding readings and an explicit 10 Hz clock. The second panel is redundant and a malformed tail leaves the stream partial. |
 | [R007](../engineering/confirmation/shaft-encoder--luna--payload.json) | shaft-encoder | luna · payload | — | The wave inputs are correct but the response declares a sampled operation and a conflicting signal kind. No panel renders. |
 
-### Offline replays · page 1 of 2
-
-[![Offline replays · page 1 of 2](atlas/offline-replays-R038.png)](atlas/offline-replays-R038.png)
-
-| Run | Topic | Model · condition | Figure | Review |
-|---|---|---|---|---|
-| [R038](../engineering/round2-replays/aliasing--luna--fieldguide.json) | aliasing | luna · fieldguide | [PNG](../engineering/round2-replays/aliasing--luna--fieldguide.png) | Curves render but generally disagree at the stated sample times. Dots at the origin alone conceal this. |
-| [R039](../engineering/round2-replays/bezier--luna--fieldguide.json) | bezier | luna · fieldguide | [PNG](../engineering/round2-replays/bezier--luna--fieldguide.png) | All three recursive interpolation levels use the same points and reach (3,4). Some small labels touch their marks. |
-| [R016](../engineering/replays/cdf--luna--compact.json) | cdf | luna · compact | [PNG](../engineering/replays/cdf--luna--compact.png) | — |
-| [R040](../engineering/round2-replays/condition-number--luna--fieldguide.json) | condition-number | luna · fieldguide | [PNG](../engineering/round2-replays/condition-number--luna--fieldguide.png) | The numeric 20-fold amplification is correct but the arrows use different scales and small labels collide. |
-| [R041](../engineering/round2-replays/condition-number--luna--native.json) | condition-number | luna · native | [PNG](../engineering/round2-replays/condition-number--luna--native.png) | The thin ellipse is visible. The noise arrow follows its long direction despite being labeled as amplified along the weak direction. Cropped heading. |
-| [R042](../engineering/round2-replays/critical-path--luna--fieldguide.json) | critical-path | luna · fieldguide | — | Replay still rejected: Use labels of at most 20 characters. |
-| [R112](../engineering/lifetime-replay/immutable-snapshot--luna--payload.json) | immutable-snapshot | luna · payload | [PNG](../engineering/lifetime-replay/immutable-snapshot--luna--payload.png) | Offline editorial correction marks Y absent before allocation. The same original node layout now shows when Y is created and all three readings stay checkable. |
-| [R017](../engineering/replays/lbfgs--luna--computed.json) | lbfgs | luna · computed | [PNG](../engineering/replays/lbfgs--luna--computed.png) | — |
-| [R120](../engineering/window-replay/sampling-jitter--luna--payload.json) | sampling-jitter | luna · payload | [PNG](../engineering/window-replay/sampling-jitter--luna--payload.png) | Same original Luna commands. Equal-scale detail windows expose both measured errors and their 15.9-fold ratio. Standalone-slide acceptance awaits reader calibration. |
-| [R109](../engineering/transfer-replays/shaft-encoder--luna--payload.json) | shaft-encoder | luna · payload | [PNG](../engineering/transfer-replays/shaft-encoder--luna--payload.png) | The original two cosine expressions agree at all six 10 Hz encoder ticks. The measured residual is at floating-point roundoff. Recovered offline. |
-
-### Offline replays · page 2 of 2
-
-[![Offline replays · page 2 of 2](atlas/offline-replays-R018.png)](atlas/offline-replays-R018.png)
-
-| Run | Topic | Model · condition | Figure | Review |
-|---|---|---|---|---|
-| [R018](../engineering/replays/svd--luna--compact.json) | svd | luna · compact | [PNG](../engineering/replays/svd--luna--compact.png) | — |
-| [R019](../engineering/replays/svd--terra--computed.json) | svd | terra · computed | [PNG](../engineering/replays/svd--terra--computed.png) | — |
-| [R043](../engineering/round2-replays/trie--luna--native.json) | trie | luna · native | — | Replay still rejected: Invalid figure panel field: 'nodes' |
-| [R044](../engineering/round2-replays/trust-region--luna--native.json) | trust-region | luna · native | — | Replay still rejected: Vector calculation failed: TypeError: not a function |
-| [R110](../engineering/transfer-replays/union-find--luna--shortlist.json) | union-find | luna · shortlist | [PNG](../engineering/transfer-replays/union-find--luna--shortlist.png) | The longer heading now renders. Two after-state arrows point past the root into empty space even though the caption states the correct parents. |
-| [R045](../engineering/round2-replays/work-stealing--luna--fieldguide.json) | work-stealing | luna · fieldguide | [PNG](../engineering/round2-replays/work-stealing--luna--fieldguide.png) | The same five tasks make a four-slot versus three-slot schedule, visibly moving D to the idle worker. |
-
 ### Payload · page 1 of 1
 
 [![Payload · page 1 of 1](atlas/payload-R008.png)](atlas/payload-R008.png)
@@ -129,7 +151,7 @@ Each keyed row links to its saved record and, when available, its exported figur
 |---|---|---|---|---|
 | [R008](../engineering/payload/aliasing--luna--payload.json) | aliasing | luna · payload | [PNG](../engineering/payload/aliasing--luna--payload.png) | The two cosines and zero residual are consistent. The example asks for the sampling rate and the only way to obtain it is to infer it from the spacing. |
 | [R009](../engineering/payload/copy-on-write--luna--payload.json) | copy-on-write | luna · payload | [PNG](../engineering/payload/copy-on-write--luna--payload.png) | One process redirects its mapping to a private frame. Both states preserve the other process's link to the original frame. |
-| [R010](../engineering/payload/sampling-jitter--luna--payload.json) | sampling-jitter | luna · payload | [PNG](../engineering/payload/sampling-jitter--luna--payload.png) | Equal time offsets are applied at a zero crossing and peak. The signed error plot recomputes each observation and shows the size and sign difference. |
+| [R010](../engineering/payload/sampling-jitter--luna--payload.json) | sampling-jitter | luna · payload | [PNG](../engineering/payload/sampling-jitter--luna--payload.png) · Reader declined | Equal time offsets are applied at a zero crossing and peak. The signed error plot recomputes each observation and shows the size and sign difference. |
 | [R011](../engineering/payload/union-find--luna--payload.json) | union-find | luna · payload | [PNG](../engineering/payload/union-find--luna--payload.png) | The same nodes keep their positions. Removed and added arrows identify exactly which parent pointers change. |
 
 ### Postfix · page 1 of 1
@@ -271,6 +293,14 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R117](../engineering/snapshot-check/immutable-snapshot--luna--current.json) | immutable-snapshot | luna · current | [PNG](../engineering/snapshot-check/immutable-snapshot--luna--current.png) | All three states give correct bindings and read values. Several edges run through other handle labels. |
 | [R118](../engineering/snapshot-check/immutable-snapshot--luna--payload.json) | immutable-snapshot | luna · payload | [PNG](../engineering/snapshot-check/immutable-snapshot--luna--payload.png) | All three states and the final CAT/BAT readings can be verified. Several diagonal edges intersect node labels. |
 
+### Tangent-transfer · page 1 of 1
+
+[![Tangent-transfer · page 1 of 1](atlas/tangent-transfer-R131.png)](atlas/tangent-transfer-R131.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R131](../engineering/tangent-transfer/newton--luna--current.json) | newton | luna · current | [PNG](../engineering/tangent-transfer/newton--luna--current.png) | On x squared minus one, slopes 3.2 and 0.1 give the shown intercepts 1.1125 and 10.025. The full jumps fit a common axis and match the two sites. A malformed trailing response prevents a strict completion. |
+
 ### Value-check · page 1 of 1
 
 [![Value-check · page 1 of 1](atlas/value-check-R119.png)](atlas/value-check-R119.png)
@@ -286,6 +316,7 @@ Each keyed row links to its saved record and, when available, its exported figur
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
 | [R087](authors/atlas-1.json) | atlas | 6.2-sol · attempt 1 | [PNG](authors/atlas-1.png) | — |
+| [R132](authors/calibrated-1.json) | calibrated | 6.2-sol · attempt 1 | [PNG](authors/calibrated-1.png) | — |
 | [R088](authors/comparison-1.json) | comparison | 6.2-sol · attempt 1 | [PNG](authors/comparison-1.png) | — |
 | [R121](authors/handoff-1.json) | handoff | 6.2-sol · attempt 1 | [PNG](authors/handoff-1.png) | — |
 | [R122](authors/handoff-2.json) | handoff | 6.2-sol · attempt 2 | [PNG](authors/handoff-2.png) | — |

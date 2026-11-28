@@ -18,8 +18,7 @@ from trial import measure
 
 MODEL='gpt-6.2-sol'
 REQUESTS={
- 'handoff': """Make a slide for the project owner. Headline in plain language about producing slide-ready figures faster. The purpose of this checkpoint is one reader decision. In the upper third visually compare time to first drawing with a shared-scale pair of BARS for the four development prompts. Name the two approaches in ordinary language: model selects a drawing tool / model supplies data to a fixed tool. Label bars with median seconds and figures passing review as fractions. Show the bank coverage from the supplied counts. One short line about the first transfer: each passed one of two; broad rollout stays experimental. A compact line about the latest result: storing values beside nodes made a new buffer appear too early, corrected on replay. No tables, jargon ('payload', 'strict', 'postfix'), slogans, repeated instructions, or long subtitle. Total report copy excluding original pictures at most ~95 words.
-Give the biggest area to the two actual figures from one identical Luna command. Original and Close-ups both earned full technical marks. Ask just once which is ready to present without narration. Give choices Original / Close-ups / Both / Neither. One concise line for next actions: accepted examples anchor testing on new subjects; if neither passes, revise the explanation before scaling. Technical grading belongs to the team. Add evidenceSlots to the panel command (sibling of program) with two entries {key,x,y,width,height} in 1000-wide panel coordinates. Keys match data.examples[].key. We embed the archived PNGs after the marks. Leave both windows empty and place labels outside; each should be at least 460 wide. No semicolon in the headline. You own the visual design.""",
+ 'calibrated': """Draw the next project checkpoint on a single warm, readable slide. The reader already accepted Close-ups; show that choice as settled. We tried its principle on two different bank subjects. Use a small paired chart for time to a first panel on probability and Newton: calibrated instructions versus those instructions plus a computed drawing operation. Both old streams ended partial; the new Newton image also had a bad tail. One draw per cell. Spell out the important limitation in a short line. In the largest space, display the actual independent cache example: a 10% share of all accesses becomes a 40% share of misses. The image is an offline layout replay of the original Luna command; the first live image lost the incoming percentage. The reader should see exactly where this comes from. End with one brief question about whether this count-based comparison clears the slide-ready bar. If accepted we can reuse it as an independent reference for population comparisons. Avoid another explanation of the waveform decision. Minimal prose, no technical jargon, no semicolon. Add evidenceSlots:[{key:"Cache misses",x,y,width,height}] to the single vector panel alongside program. Leave this empty rectangle for insertion of the original figure; prefer at least 800 units wide. Use data.examples for the aspect ratio. Read the measured numbers from data.""",
  'latency': """Explain where time went on the four matched Luna development prompts with the full catalog versus the data payload. Draw a per-task paired timeline with true segment lengths on a common axis in seconds. Distinguish waiting until first model text, receiving the rest of the first command, and local rendering. The render segment may be subpixel; use a readable numeric label in ms or a small separate aligned column. These are observed server-side intervals; provider-internal thinking time is unknown. Highlight one comparison that helps the reader understand which delay changed, including any counterexample in the data. Make it self-contained and succinct. Clean completion describes the whole stream; time is to the first panel only. Do not use output tokens as a proxy for first-panel token count.""",
  'selection': """Make a standalone experiment figure comparing three ways to draw: full catalog, retrieved shortlist and data-only payload. Show strict successes as counts out of all requests, and median seconds to the first rendered panel alongside how many panels are timed. Compare the four matched development prompts separately from the two new transfer prompts. The selection teams all use Luna. The payload combines a new contract and a constructive sampler; do not attribute the effect to either alone. The transfer gate requires both new payload drawings to pass. Make clear why the transfer results matter. Distinguish no image, partial and complete. If space permits, use at most one short sentence on parser recovery (a separate offline experiment). Do not imply the available-time median for a single survivor describes all attempts. The drawing width is 1000 units; keep all labels inside it and prefer generous margins.""",
 'atlas': """Design one reusable, publication-quality visual ledger for up to ten evaluations per page. Show first rendered panel and successful stream completion on a common time axis in seconds, outcome including failures, and the three review dimensions (fidelity, evidence, readability, each 0–2). Preserve every input row and draw its short key as a distinct text mark. Make missing measurements and unreviewed rows visibly different from zero. Display task, model and condition. data.group distinguishes offline replay from live measurements. data.maxSeconds is a fixed axis maximum across the matching pages. Use sufficiently large text and avoid overlap including long labels like 'particle-trajectory' or 'conservation-flux'. The supplied sample is just one page. Your template must work with 1–10 rows and varying labels and values. Choose a neutral reusable headline and title.""",
@@ -42,7 +41,7 @@ The local renderer binds the supplied JSON object as the JavaScript variable dat
     contract=for_turn(prompt)
     report=dict(model=MODEL,purpose=name,prompt=context,instructions=contract,
                 instructionsSha256=hashlib.sha256(contract.encode()).hexdigest(),commands=[])
-    if name=='handoff':
+    if 'examples' in data:
         # Images are bound after inference; no target image bytes go to the model.
         report['figureImages']={item['key']:base64.b64encode((ROOT/item['path']).read_bytes()).decode('ascii')
                                 for item in data['examples']}
@@ -80,6 +79,23 @@ The local renderer binds the supplied JSON object as the JavaScript variable dat
 
 def data_for(name):
     rows=records()
+    if name=='calibrated':
+        from PIL import Image
+        example=ENG/'cohort-replays/cache-misses--luna--current.png'
+        with Image.open(example) as im:
+            examples=[dict(key='Cache misses',path=str(example.relative_to(ROOT)),width=im.width,height=im.height,
+                           sha256=hashlib.sha256(example.read_bytes()).hexdigest())]
+        comparisons=[]
+        for topic,batch in [('bayes','cohort-transfer'),('newton','tangent-transfer')]:
+            pair=dict(topic=topic)
+            for name_,source in [('instructions','calibrated'),('computed',batch)]:
+                r=next(r for r in rows if (r['group'],r['topic'],r['arm'])==(source,topic,'current'))
+                pair[name_]={k:r[k] for k in ('first','status','scores')}
+            comparisons.append(pair)
+        calibration=json.loads((ENG/'slide-calibration.json').read_text())
+        return dict(accepted=calibration['reader_answer'],comparisons=comparisons,examples=examples,
+                    note='Each comparison is a single live draw per condition. The cache specimen is an offline replay.',
+                    next='Use independently accepted examples to grade future subjects.')
     if name=='atlas':
         return next(data for data,_ in atlas_pages(rows) if data['group']=='runs')
     if name=='history':
@@ -98,34 +114,6 @@ def data_for(name):
             arms.append(dict(arm=arm,n=len(group),clean=sum(r['status']=='complete' for r in group),
                              scores=[sum(r['scores'][j] for r in group) for j in range(3)]))
         return dict(paired=paired,arms=arms)
-    if name=='handoff':
-        from PIL import Image
-        bank={r['id'] for r in json.loads((ENG/'prompts.json').read_text())}
-        def arm_summary(batch,arm):
-            selected=[r for r in rows if (r['group'],r['arm'])==(batch,arm)]
-            return dict(attempts=len(selected),images=sum(bool(r['image']) for r in selected),
-                        strict=sum(r['status']=='complete' and r['scores'][:2]==[2,2] and r['scores'][2]>=1
-                                   for r in selected),
-                        firstSeconds=round(median(r['first'] for r in selected if r['first'] is not None),2))
-        paired=[dict(phase=phase,full=arm_summary(control,'current'),compact=arm_summary(payload,'payload'))
-                for phase,control,payload in [('Development','selection','payload'),
-                                              ('First transfer','confirmation','confirmation')]]
-        examples=[]
-        for key,batch in [('Original','payload'),('Close-ups','window-replay')]:
-            path=ENG/batch/'sampling-jitter--luna--payload.png'
-            with Image.open(path) as im:
-                examples.append(dict(key=key,path=str(path.relative_to(ROOT)),width=im.width,height=im.height,
-                                     sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
-        return dict(bankSize=len(bank),bankTopicsTested=len({r['topic'] for r in rows if r['topic'] in bank
-                    and r['group'] not in ('earlier trials','offline replays')}),paired=paired,
-                    postfixCompact=arm_summary('postfix','payload'),postfixFull=arm_summary('postfix','current'),
-                    bufferBefore=arm_summary('snapshot-check','payload'),bufferAfter=arm_summary('value-check','payload'),
-                    bufferFinding='Faster value labels exposed a future buffer too early. Fixed on offline replay; automatic lifetime selection is unverified.',
-                    examples=examples,technicalGrade='Both earned full fidelity, evidence and legibility on the same grading scale.',
-                    nextEngineering='Test object creation and removal on fresh problems.',
-                    nextIfAccepted='Use the accepted level as a reference when grading new subjects.',
-                    nextIfRejected='Revise how the picture explains the mechanism before scaling up.',
-                    priorStop='The previous batch ended and broad routing missed its promotion target. No reader decision was pending then.')
     if name=='latency':
         pairs=[]
         for r in rows:
@@ -179,8 +167,12 @@ def data_for(name):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('name',choices=REQUESTS)
+    parser.add_argument('name',choices=[*REQUESTS,'handoff'])
     parser.add_argument('--attempt',type=int,default=1)
     parser.add_argument('--feedback',default='')
     args=parser.parse_args()
-    draw(args.name,data_for(args.name),args.attempt,args.feedback)
+    name=args.name
+    if name=='handoff':
+        approved=json.loads((OUT/'approved.json').read_text())
+        name=json.loads((OUT/'authors'/approved['handoff']).read_text())['purpose']
+    draw(name,data_for(name),args.attempt,args.feedback)

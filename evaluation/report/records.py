@@ -11,6 +11,10 @@ SCORES=('fidelity_0_2','evidence_0_2','legibility_0_2')
 
 
 def records():
+    calibration=json.loads((ENG/'slide-calibration.json').read_text())
+    answer=calibration['reader_answer']
+    accepted={path:answer in ('Both',name) for name,path in calibration['candidates'].items()
+              if answer in (*calibration['candidates'],'Both','Neither')}
     reviews={}
     for file in sorted(ENG.rglob('reviews.csv')):
         with file.open() as stream:
@@ -62,7 +66,8 @@ def records():
                              topic=topic,model=model,arm=condition,status=state,first=None if first is None else first/1000,
                              end=None if complete is None else complete/1000,scores=[int(review[k]) for k in SCORES] if review else None,
                              image=str(path.with_suffix('.png').relative_to(ROOT)) if path.with_suffix('.png').is_file() else None,
-                             note=review['review'] if review else None))
+                             note=review['review'] if review else None,
+                             readerSlideReady=accepted.get(str(rel.with_suffix('.png')))))
     return rows
 
 

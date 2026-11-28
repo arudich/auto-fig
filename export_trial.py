@@ -69,7 +69,22 @@ def export(report, output, first=False):
         specs=json.dumps([[p,report_art(p,report.get('figureImages'))] for p in scene.values()]).replace('<','\\u003c')
         code=(ROOT/'web/plates.js').read_text().replace('export class Plate','class Plate')
         code+='\nconst entries='+specs+""";
-for(const [spec, art] of entries) cache(spec,art);
+for(const [spec,art] of entries){
+ if(!spec.evidenceSlots){cache(spec,art);continue;}
+ // Measure report labels using the same browser fonts as the final PNG.
+ const root=new DOMParser().parseFromString(art,'image/svg+xml').documentElement;
+ document.body.append(root);
+ const width=root.viewBox.baseVal.width;
+ for(const label of root.children){
+  if(label.localName!=='text'||label.hasAttribute('transform'))continue;
+  const bounds=label.getBBox(),x=Number(label.getAttribute('x'));
+  if(bounds.x+bounds.width>width && bounds.width<width-20)
+   label.setAttribute('x',x+width-10-bounds.x-bounds.width);
+  else if(bounds.x<0 && bounds.width<width-20)label.setAttribute('x',x+10-bounds.x);
+ }
+ root.remove();
+ cache(spec,new XMLSerializer().serializeToString(root));
+}
 const plate=new Plate(document.querySelector('svg'));
 plate.compose(entries.map(pair=>pair[0]),'Figure');
 HTMLAnchorElement.prototype.click=async function(){
