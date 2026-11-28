@@ -1,0 +1,194 @@
+{
+  "id": "queue-spike",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "average",
+      "kind": "plot",
+      "headline": "A 3-Minute Average Spreads A Spike, But Sustained Backlog Stays High",
+      "title": "Waiting Tickets Per Minute",
+      "key": "The average at each minute uses that minute and the previous two; the first average is at minute 3.",
+      "x": "Minute",
+      "y": "Waiting tickets",
+      "series": [
+        {
+          "label": "Tickets",
+          "tone": "blue",
+          "points": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              11
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              9,
+              7
+            ],
+            [
+              10,
+              2
+            ]
+          ]
+        },
+        {
+          "label": "Trailing 3-minute average",
+          "tone": "orange",
+          "points": [
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              3.67
+            ],
+            [
+              7,
+              5.67
+            ],
+            [
+              8,
+              7.67
+            ],
+            [
+              9,
+              7.67
+            ],
+            [
+              10,
+              5.67
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "A help desk counts waiting tickets once a minute: 2, 2, 11, 2, 2, 7, 8, 8, 7, 2. Can a three-minute moving average distinguish the isolated spike from the sustained backlog?",
+  "instructionsSha256": "398ae347e06c38993587b35e5b3a60d85ba887066f8d107a8084e4decb2889c2",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "A help desk counts waiting tickets once a minute: 2, 2, 11, 2, 2, 7, 8, 8, 7, 2. Can a three-minute moving average distinguish the isolated spike from the sustained backlog?"
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "low",
+  "firstTextMs": 6177,
+  "firstRenderedPanelMs": 9604,
+  "panels": [
+    {
+      "id": "average",
+      "kind": "plot",
+      "readyMs": 9604,
+      "renderMs": 42.12
+    }
+  ],
+  "usage": {
+    "input_tokens": 6017,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 483,
+    "output_tokens_details": {
+      "reasoning_tokens": 288
+    },
+    "total_tokens": 6500,
+    "attribution": {
+      "items": {
+        "msg_0041978c2b959c7f016b0b4eb6a16c87d28f4aefb670b573da": {
+          "input_tokens": 72,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 72,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0041978c2b959c7f016b0b4ebc697487d295f5d73498b2748b": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 195,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 195
+            }
+          ]
+        },
+        "rs_0041978c2b959c7f016b0b4ebc4de487d2a9d2ed4af77b0843": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 288
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 5943,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 9678,
+  "charsPerSecond": 158,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"average\",\"kind\":\"plot\",\"headline\":\"A 3-Minute Average Spreads A Spike, But Sustained Backlog Stays High\",\"title\":\"Waiting Tickets Per Minute\",\"key\":\"The average at each minute uses that minute and the previous two; the first average is at minute 3.\",\"x\":\"Minute\",\"y\":\"Waiting tickets\",\"series\":[{\"label\":\"Tickets\",\"tone\":\"blue\",\"points\":[[1,2],[2,2],[3,11],[4,2],[5,2],[6,7],[7,8],[8,8],[9,7],[10,2]]},{\"label\":\"Trailing 3-minute average\",\"tone\":\"orange\",\"points\":[[3,5],[4,5],[5,5],[6,3.67],[7,5.67],[8,7.67],[9,7.67],[10,5.67]]}]}",
+  "status": "complete",
+  "elapsedMs": 9678,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": []
+  }
+}

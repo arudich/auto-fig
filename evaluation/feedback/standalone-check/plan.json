@@ -1,0 +1,31 @@
+{
+  "question": "Can a cheap critic recognize whether an explanatory figure is usable on its own before seeing an alternative?",
+  "design": "Two instructions, identical full PNGs, fresh isolated Luna calls. Alternate order. The model sees no task, filenames, grades or other version. Four previously reviewed images, two from one new review and two accepted controls from different topics. Eight calls total, no retries. This is a retrospective diagnostic, including two controls used in earlier calibration, not held-out accuracy.",
+  "cases": [
+    {
+      "id": "pulse-v1",
+      "image": "evaluation/engineering/native-sheet/matched-filter--luna--parent.png",
+      "label": "revise",
+      "sha256": "d90859b22fbba06d81a71ba4ed7e2c074a6be67a8697182d17fdc52244529a04"
+    },
+    {
+      "id": "T035",
+      "image": "evaluation/human/images/T035.png",
+      "label": "ready",
+      "sha256": "cae3ba1aad105c257c5ddd1a533c94cf458fdd89571e5f6b4d88b1eff7d09bf0"
+    },
+    {
+      "id": "pulse-v2",
+      "image": "evaluation/engineering/native-sheet/matched-filter--luna--sheet.png",
+      "label": "revise",
+      "sha256": "2b883eaa3006b57d6bdd460d4a648e0232c83d9493e34dd27af4b04d582631a9"
+    },
+    {
+      "id": "T087",
+      "image": "evaluation/engineering/threshold-final/decision-stump--luna--current.png",
+      "label": "ready",
+      "sha256": "d2e7369a0202c729d651d9298fb90783ab073b052bb23112b39c4812e044613e"
+    }
+  ],
+  "decision": "Count recovered revise decisions and accepted controls separately. Nominate for further independent testing only if the candidate recovers more revise decisions without flagging additional accepted controls. Do not deploy a default from these four."
+}

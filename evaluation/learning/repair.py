@@ -34,14 +34,21 @@ def repair(source, measurement, out):
     flags = [row for row in scan['layout']['panels'] if row['clipped'] or row['overlapCount']]
     if not flags:
         raise ValueError('No measured text defect.')
-    scene = scene_after([],original['commands'])
     instruction = GUIDE + '\n' + json.dumps(flags,ensure_ascii=False)
-    objective = original['prompt']
+    edit(source, out, instruction, 'measured edit', dict(measurement=str(measurement.relative_to(ROOT))))
+
+
+def edit(source, out, instruction, condition, evidence):
+    original = read(source)
+    image = source.with_suffix('.png').read_bytes()
+    digest = hashlib.sha256(image).hexdigest()
+    scene = scene_after([],original.get('sceneAfter', original['commands']))
+    objective = original.get('originalObjective') or original['prompt']
     context = input_context([],scene,instruction,objective)
     contract = for_turn(context)
-    result = dict(id=original['id'],phase='drawer',condition='measured edit',model=MODELS['luna'],
+    result = dict(id=original['id'],phase='drawer',condition=condition,model=MODELS['luna'],
                   prompt=instruction,originalObjective=objective,context=json.loads(context),instructions=contract,
-                  sourceRecord=str(source.relative_to(ROOT)),parentSha256=digest,measurement=str(measurement.relative_to(ROOT)),
+                  sourceRecord=str(source.relative_to(ROOT)),parentSha256=digest,**evidence,
                   commands=[],status='running')
     with out.open('x') as f:
         json.dump(result,f)

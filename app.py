@@ -73,9 +73,13 @@ def events(chunks, report_progress=False, scene=(), *, vector_data=None, payload
                     # In a typed payload an explicit matching operation selects its schema.
                     # A descriptive subtype is metadata, not a competing drawing operation.
                     command=dict(command,op='panel',kind=payload_kind)
-            # An unambiguous panel-kind shorthand is normalized before the usual validation.
-            if isinstance(command,dict) and isinstance(command.get('op'),str) and command['op'] in figures.DRAW and command.get('kind',command['op'])==command['op']:
-                command=dict(command,kind=command['op'],op='panel')
+            # A registered op can identify the renderer even if the model also names a
+            # descriptive subtype. Two different registered kinds are ambiguous.
+            if isinstance(command,dict) and isinstance(command.get('op'),str) and command['op'] in figures.DRAW:
+                op = command['op']
+                subtype = command.get('kind',op)
+                if isinstance(subtype,str) and (subtype==op or subtype not in figures.DRAW):
+                    command=dict(command,kind=op,op='panel')
             if not isinstance(command,dict) or command.get('op') not in ('panel','delete','noop','restyle','caption'):
                 raise ValueError('The model returned an unsupported drawing command.')
             consecutive_noops = consecutive_noops + 1 if command['op'] == 'noop' else 0

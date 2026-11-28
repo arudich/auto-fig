@@ -8,6 +8,8 @@ ROOT=Path(__file__).resolve().parent
 def shortlist(text):
     def has(pattern):
         return re.search(pattern,text,re.I) is not None
+    if has(r'\b(?:moving|rolling) (?:average|mean)\b|\bmatched filter(?:ing)?\b|\bsliding (?:inner|dot) product\b'):
+        return ('window-product','plot','vector')
     if has(r'\bl[ -]?bfgs\b|limited.memory bfgs') and has(r'gradient|secant|curvature|inverse.hessian'):
         return ('curvature','vector')
     if has(r'sampl|timing error|jitter|observations?') and has(r'signal|sine|sinusoid|wave|amplitude|ramp|periodic'):

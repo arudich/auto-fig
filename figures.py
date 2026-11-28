@@ -428,11 +428,12 @@ from cohort_view import cohort
 from linearization_view import linearization
 from sampled_views import accumulation, sampled
 from relationship_views import links
+from window_product import window_product
 from successor_view import successor
 from diffusion_view import diffusion
 from parent_walk import parent_walk
 
-DRAW={'parent-walk':parent_walk,'diffusion':diffusion,'successor':successor,'curvature':curvature,'butterfly':butterfly,'threshold':threshold,'partition':partition,'linearization':linearization,'cohort':cohort,'links':links,'sampled':sampled,'accumulation':accumulation,'schedule':schedule,'linear-map':linear_map,'vector':vector,'elimination':elimination,'codebook':codebook,'cycle':cycle,'strips':strips,'spatial':spatial_views,'pointmap':pointmap,'trace':trace,'layers3d':layers3d,'geometry':geometry,'matrix':matrix,'array':array,'plot':plot,'tree':tree}
+DRAW={'window-product':window_product,'parent-walk':parent_walk,'diffusion':diffusion,'successor':successor,'curvature':curvature,'butterfly':butterfly,'threshold':threshold,'partition':partition,'linearization':linearization,'cohort':cohort,'links':links,'sampled':sampled,'accumulation':accumulation,'schedule':schedule,'linear-map':linear_map,'vector':vector,'elimination':elimination,'codebook':codebook,'cycle':cycle,'strips':strips,'spatial':spatial_views,'pointmap':pointmap,'trace':trace,'layers3d':layers3d,'geometry':geometry,'matrix':matrix,'array':array,'plot':plot,'tree':tree}
 
 
 @lru_cache(maxsize=96)
@@ -474,6 +475,8 @@ def _render(encoded):
             width,height=9,1.6+.55*len(items(p['bins'],8,2))
         if kind=='links':
             width,height=9,1.65*len(items(p['states'],3))+.15
+        if kind=='window-product':
+            width,height=10,7.4
         if kind=='linearization':
             width,height=10,4.7
         if kind=='sampled':
