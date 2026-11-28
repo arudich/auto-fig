@@ -1,0 +1,301 @@
+{
+  "schema": "autofig.reader-room.v1",
+  "id": "graph-diffusion",
+  "title": "Heat Diffusion on a Graph",
+  "prompt": "Assign a temperature to each vertex. The graph Laplacian compares each temperature with its neighbors; a constant field gives zero. Diffusion moves against these local differences.",
+  "feedback": [
+    {
+      "revision": "sol-draft",
+      "id": "b017acdd-4979-4dd0-8876-429f90078c4b",
+      "kind": "preference",
+      "value": "current",
+      "created": "2026-11-28T18:43:09.818422+00:00"
+    },
+    {
+      "revision": "sol-draft",
+      "id": "20c90212-e256-4836-ab20-aebbe0dc537e",
+      "kind": "legibility",
+      "value": "3",
+      "created": "2026-11-28T18:43:28.550933+00:00"
+    },
+    {
+      "revision": "sol-draft",
+      "id": "8e2c0b23-fb04-482f-b0e4-6e90379b4e45",
+      "kind": "evidence",
+      "value": "3",
+      "created": "2026-11-28T18:43:46.063593+00:00"
+    },
+    {
+      "revision": "sol-draft",
+      "id": "2dac0535-7c40-4997-b18f-4f88fe635f06",
+      "kind": "mechanism",
+      "value": "3",
+      "created": "2026-11-28T18:43:50.885476+00:00"
+    },
+    {
+      "revision": "sol-draft",
+      "id": "1bce4303-f330-4497-874b-5f7f6f1cb54f",
+      "kind": "mechanism",
+      "value": "2",
+      "created": "2026-11-28T18:43:59.367073+00:00"
+    },
+    {
+      "revision": "sol-draft",
+      "id": "af3d44a1-d757-4b6c-9864-cc28a322a496",
+      "kind": "request",
+      "value": "Since this is about graph diffusion and movement, simply giving a static rule is insufficient.  What progression over time are we looking at?",
+      "created": "2026-11-28T18:45:00.254163+00:00"
+    },
+    {
+      "revision": "af3d44a1-d757-4b6c-9864-cc28a322a496",
+      "id": "90ec8025-3b18-4021-ab6b-81c7b583de5b",
+      "kind": "request",
+      "value": "You don't need the word Graph in the title of a graph.  The subtitle should help us get more specific on the topic, not start to explain the actual mechanics of the example.\nWhy are the updates not evenly spaced in time?  Is that an intentional choice?  Is the .2 multiplier for the update related to a dt of .2?",
+      "created": "2026-11-28T18:48:29.594394+00:00"
+    },
+    {
+      "revision": "90ec8025-3b18-4021-ab6b-81c7b583de5b",
+      "id": "2d1a9188-d34e-4816-84d1-72a135f60a16",
+      "kind": "evidence",
+      "value": "3",
+      "created": "2026-11-28T18:50:34.880343+00:00"
+    },
+    {
+      "revision": "90ec8025-3b18-4021-ab6b-81c7b583de5b",
+      "id": "6fea8ccb-973d-403d-bf6d-56869ac7e16f",
+      "kind": "mechanism",
+      "value": "3",
+      "created": "2026-11-28T18:50:36.797820+00:00"
+    },
+    {
+      "revision": "90ec8025-3b18-4021-ab6b-81c7b583de5b",
+      "id": "58009baa-7af9-4607-83e6-3414511f1bcd",
+      "kind": "orientation",
+      "value": "3",
+      "created": "2026-11-28T18:50:37.259553+00:00"
+    },
+    {
+      "revision": "90ec8025-3b18-4021-ab6b-81c7b583de5b",
+      "id": "d591f0f9-ea02-43cb-80ee-c22a7d047a70",
+      "kind": "legibility",
+      "value": "3",
+      "created": "2026-11-28T18:50:40.643609+00:00"
+    },
+    {
+      "revision": "90ec8025-3b18-4021-ab6b-81c7b583de5b",
+      "id": "34149f07-dc94-49c8-91cf-060e20ccf55b",
+      "kind": "preference",
+      "value": "current",
+      "created": "2026-11-28T18:50:56.339313+00:00"
+    },
+    {
+      "revision": "af3d44a1-d757-4b6c-9864-cc28a322a496",
+      "id": "5a4ac0a2-1322-4c2d-b52d-bd2886e65200",
+      "kind": "mechanism",
+      "value": "3",
+      "created": "2026-11-28T18:51:31.982638+00:00"
+    },
+    {
+      "revision": "af3d44a1-d757-4b6c-9864-cc28a322a496",
+      "id": "38e6a288-030e-4e23-beae-a1fd9cb8d8e2",
+      "kind": "evidence",
+      "value": "2",
+      "created": "2026-11-28T18:51:34.670756+00:00"
+    },
+    {
+      "revision": "af3d44a1-d757-4b6c-9864-cc28a322a496",
+      "id": "c134be0d-586d-407d-8a4c-16a30d7c44dc",
+      "kind": "legibility",
+      "value": "2",
+      "created": "2026-11-28T18:51:35.695448+00:00"
+    },
+    {
+      "revision": "af3d44a1-d757-4b6c-9864-cc28a322a496",
+      "id": "a9ba2544-0f4f-4924-bcbd-cb43ebef226b",
+      "kind": "orientation",
+      "value": "2",
+      "created": "2026-11-28T18:51:43.191639+00:00"
+    },
+    {
+      "revision": "af3d44a1-d757-4b6c-9864-cc28a322a496",
+      "id": "117dcfbe-822a-4b57-a75e-735b0b8369dd",
+      "kind": "decision",
+      "value": "revise",
+      "created": "2026-11-28T18:51:45.240040+00:00"
+    },
+    {
+      "revision": "af3d44a1-d757-4b6c-9864-cc28a322a496",
+      "id": "46e8e737-eadb-4fec-8745-e90f9f0fd568",
+      "kind": "preference",
+      "value": "parent",
+      "created": "2026-11-28T18:51:49.515291+00:00"
+    },
+    {
+      "revision": "af3d44a1-d757-4b6c-9864-cc28a322a496",
+      "id": "6ca540cb-bb6b-47fd-800e-470224485de8",
+      "kind": "preference",
+      "value": "current",
+      "created": "2026-11-28T18:51:51.252161+00:00"
+    },
+    {
+      "revision": "90ec8025-3b18-4021-ab6b-81c7b583de5b",
+      "id": "6d2a2cc9-c8c0-4afc-af84-9570769e9d9d",
+      "kind": "decision",
+      "value": "slide-ready",
+      "created": "2026-11-28T18:51:56.309911+00:00"
+    },
+    {
+      "revision": "sol-draft",
+      "id": "c5d7d173-d531-4928-8959-8c0e112421c3",
+      "kind": "evidence",
+      "value": "2",
+      "created": "2026-11-28T18:52:11.681273+00:00"
+    },
+    {
+      "revision": "sol-draft",
+      "id": "8b786f92-86a8-43b1-b294-e562e88f51ef",
+      "kind": "orientation",
+      "value": "1",
+      "created": "2026-11-28T18:52:23.677506+00:00"
+    },
+    {
+      "revision": "sol-draft",
+      "id": "cf0e4693-b7e3-4bb9-81d5-4b747dc9fde1",
+      "kind": "decision",
+      "value": "revise",
+      "created": "2026-11-28T18:52:27.606775+00:00"
+    },
+    {
+      "revision": "sol-draft",
+      "id": "380c0bc4-352d-4a7e-84e9-d1d00d8ac339",
+      "kind": "preference",
+      "value": "parent",
+      "created": "2026-11-28T18:52:28.193091+00:00"
+    },
+    {
+      "revision": "initial",
+      "id": "8da92766-1e7b-4c00-a7e2-caaa75659f11",
+      "kind": "orientation",
+      "value": "0",
+      "created": "2026-11-28T18:52:36.128997+00:00"
+    },
+    {
+      "revision": "initial",
+      "id": "1b22a00c-2051-4efd-a462-c22f4f2b2549",
+      "kind": "orientation",
+      "value": "1",
+      "created": "2026-11-28T18:52:37.459058+00:00"
+    },
+    {
+      "revision": "initial",
+      "id": "342728ec-2628-4de3-84be-1e6abe190b13",
+      "kind": "mechanism",
+      "value": "1",
+      "created": "2026-11-28T18:52:38.945339+00:00"
+    },
+    {
+      "revision": "initial",
+      "id": "ab8ac366-f62e-4ced-a20d-74033bf09e70",
+      "kind": "evidence",
+      "value": "1",
+      "created": "2026-11-28T18:52:42.329434+00:00"
+    },
+    {
+      "revision": "initial",
+      "id": "7b4c28e3-99cc-4b72-a764-1e5d1a97053a",
+      "kind": "legibility",
+      "value": "1",
+      "created": "2026-11-28T18:52:43.415654+00:00"
+    },
+    {
+      "revision": "initial",
+      "id": "e57e7431-47e0-47cf-8469-cfdd40758dc9",
+      "kind": "decision",
+      "value": "revise",
+      "created": "2026-11-28T18:52:44.401823+00:00"
+    }
+  ],
+  "revisions": [
+    {
+      "id": "initial",
+      "parent": null,
+      "text": "Assign a temperature to each vertex. The graph Laplacian compares each temperature with its neighbors; a constant field gives zero. Diffusion moves against these local differences.",
+      "model": "gpt-6-luna",
+      "scene": [
+        {
+          "op": "panel",
+          "id": "diffusion",
+          "kind": "vector",
+          "title": "Graph Laplacian and Diffusion",
+          "headline": "The Laplacian measures local temperature differences; diffusion moves against them.",
+          "height": 700,
+          "program": "const V=[['A',170,230],['B',350,230],['C',530,230]]; const A=[[0,1,0],[1,0,1],[0,1,0]]; fig.couplings(V,A,[650,170,220]); draw('text',{x:350,y:72,'font-size':23,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'One temperature field on a three-vertex path'); draw('text',{x:350,y:112,'font-size':17,'text-anchor':'middle',fill:'#444'},'Edge weights = 1 · temperatures: A = 0, B = 2, C = 5'); draw('text',{x:350,y:315,'font-size':18,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'Local Laplacian value  (LT)i = Σj~i (Ti − Tj)'); draw('text',{x:350,y:358,'font-size':18,'text-anchor':'middle',fill:'#355f97'},'A: 0 − 2 = −2     ·     B: (2 − 0) + (2 − 5) = −1     ·     C: 5 − 2 = +3'); draw('line',{x1:120,y1:430,x2:580,y2:430,stroke:'#999','stroke-width':2}); draw('text',{x:350,y:472,'font-size':20,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'Diffusion rule:  dT/dt = −LT'); draw('text',{x:350,y:514,'font-size':18,'text-anchor':'middle',fill:'#146c5a'},'A warms (+2)     ·     B warms (+1)     ·     C cools (−3)'); draw('text',{x:350,y:575,'font-size':16,'text-anchor':'middle',fill:'#444'},'A constant field has Ti − Tj = 0 on every edge, so LT = 0.'); draw('text',{x:760,y:430,'font-size':16,'text-anchor':'middle',fill:'#444'},'Adjacency matrix'); draw('text',{x:760,y:465,'font-size':15,'text-anchor':'middle',fill:'#444'},'A–B and B–C are the same edges shown at left.');"
+        }
+      ],
+      "sha": "25842b305cab9148d454c56475a8d66fe6b8d417ba469eecf45b502053c076fa",
+      "created": "2026-11-28 18:27:32"
+    },
+    {
+      "id": "sol-draft",
+      "parent": "initial",
+      "text": "Fresh Sol drawing from the same original prompt.",
+      "model": "gpt-6.2-sol",
+      "scene": [
+        {
+          "op": "panel",
+          "id": "graph-diffusion",
+          "kind": "vector",
+          "headline": "Graph Laplacian: Local Differences Drive Diffusion",
+          "title": "Heat flows along each edge from warmer to cooler vertices",
+          "height": 536,
+          "span": "full",
+          "program": "const x=[180,500,820], names=['A','B','C'], T=[20,50,30], edges=[[0,1],[1,2]], h=0.2, ink='#203044', gray='#526477', teal='#146c5a', blue='#355f97'; const L=[0,0,0]; const flux=edges.map(([i,j])=>{const d=T[i]-T[j];L[i]+=d;L[j]-=d;return {hot:d>0?i:j,cold:d>0?j:i,amount:Math.abs(d)};}); const after=T.map((t,i)=>t-h*L[i]); const flat=T.map(()=>30); const flatL=flat.map((t,i)=>edges.reduce((s,[a,b])=>s+(a===i?t-flat[b]:b===i?t-flat[a]:0),0)); const text=(x,y,s,size=20,color=ink)=>fig.text(x,y,s,size,color); const sign=n=>n>0?'+'+n:n<0?'−'+Math.abs(n):'0'; function node(i,y,v,fill){draw('circle',{cx:x[i],cy:y,r:39,fill,stroke:blue,'stroke-width':2});text(x[i],y-12,names[i],16,blue);text(x[i],y+11,v+'°',24);} function arrow(a,b,y,w){const dir=Math.sign(b-a);fig.line([a,y],[b-dir*12,y],teal,w);draw('polygon',{points:`${b},${y} ${b-dir*16},${y-8} ${b-dir*16},${y+8}`,fill:teal});} text(500,23,'Illustrative example · each edge has weight 1',19,gray); flux.forEach(({hot,cold,amount})=>{const dir=Math.sign(cold-hot), mid=(x[hot]+x[cold])/2;arrow(x[hot]+dir*46,x[cold]-dir*46,103,amount/5);text(mid,74,`${T[hot]} − ${T[cold]} = ${amount}`,20,teal);}); T.forEach((t,i)=>node(i,103,t,'#d9e8fa')); text(500,166,'Graph Laplacian (LT): add “own temperature − neighbor temperature” over each edge',18,gray); const terms=T.map((t,i)=>edges.flatMap(([a,b])=>a===i?[`(${t} − ${T[b]})`]:b===i?[`(${t} − ${T[a]})`]:[]).join(' + ')); terms.forEach((s,i)=>text(x[i],199,s+' = '+sign(L[i]),20)); fig.line([65,224],[935,224],'#ccd7e0',1); text(500,250,'Diffusion rate = −LT     ·     One step: add 0.2 × rate',20); after.forEach((t,i)=>{text(x[i],287,`${sign(-L[i])}°/time`,22,teal);fig.arrow([x[i],304],[x[i],329],teal);node(i,376,t,'#c4e8dd');}); fig.line([65,431],[935,431],'#ccd7e0',1); text(500,455,'Constant field: every edge difference is zero, so nothing changes',20); edges.forEach(([i,j])=>fig.line([x[i]+51,500],[x[j]-51,500],'#aab7c5',2)); flat.forEach((t,i)=>{draw('rect',{x:x[i]-51,y:482,width:102,height:36,rx:10,fill:'#fff',stroke:'#aab7c5'});text(x[i],500,`${names[i]}: ${t}°`,18);}); edges.forEach(([i,j])=>{const m=(x[i]+x[j])/2;draw('rect',{x:m-18,y:485,width:36,height:30,fill:'#fff'});text(m,500,flatL[i].toString(),18,gray);});"
+        }
+      ],
+      "sha": "806b699c0af8d3fb9f756654ca6bcbdc0a17f1c1fa3b37954de9ab8d4afe0de0",
+      "created": "2026-11-28 18:27:32"
+    },
+    {
+      "id": "af3d44a1-d757-4b6c-9864-cc28a322a496",
+      "parent": "sol-draft",
+      "text": "Since this is about graph diffusion and movement, simply giving a static rule is insufficient.  What progression over time are we looking at?",
+      "model": "gpt-6.2-sol",
+      "scene": [
+        {
+          "op": "panel",
+          "id": "graph-diffusion",
+          "kind": "vector",
+          "headline": "Graph Diffusion Over Time",
+          "title": "B cools first; all three vertices approach the same temperature",
+          "titleRole": "subtitle",
+          "span": "full",
+          "height": 656,
+          "program": "const names=['A','B','C'], colors=['#355f97','#6b458c','#146c5a'], fills=['#d9e8fa','#eee2f6','#c4e8dd'], ink='#203044', gray='#526477', pale='#dce4ec', h=0.2, edges=[[0,1],[1,2]], states=[[20,50,30]]; function rates(T){const r=[0,0,0]; edges.forEach(([i,j])=>{const d=T[i]-T[j];r[i]-=d;r[j]+=d;});return r;} for(let k=0;k<12;k++){const T=states[k],r=rates(T);states.push(T.map((v,i)=>v+h*r[i]));} const mean=states[0].reduce((a,b)=>a+b,0)/3; const tx=(x,y,s,z=19,c=ink,a='middle')=>fig.text(x,y,s,z,c,a); const line=(a,b,c,w=1)=>fig.line(a,b,c,w); const dot=(x,y,r,fill,stroke='none')=>draw('circle',{cx:x,cy:y,r,fill,stroke,'stroke-width':1.5}); const fmt=v=>String(+v.toFixed(2)); tx(500,24,'Each point is one update, 0.2 time units after the previous one.',19,gray); const f=fig.frame([112,78,700,248],[0,12],[18,52]); tx(112,58,'Temperature (°)',17,gray,'start'); [20,30,40,50].forEach(v=>{const p=f.at(0,v);line(p,f.at(12,v),pale);tx(96,p[1],''+v,16,gray,'end');}); line(f.at(0,18),f.at(12,18),gray); const m=f.at(0,mean), n=f.at(12,mean); draw('line',{x1:m[0],y1:m[1],x2:n[0]+15,y2:n[1],stroke:gray,'stroke-width':1.5,'stroke-dasharray':'6 5'}); tx(838,n[1]-13,'Shared limit',17,ink,'start');tx(838,n[1]+12,'100° ÷ 3 ≈ 33.33°',17,gray,'start'); names.forEach((name,i)=>{const pts=states.map((T,k)=>[k,T[i]]); f.path(pts,colors[i],'none',3); pts.forEach(([k,v])=>{const [x,y]=f.at(k,v);dot(x,y,([0,1,3].includes(k)?4.7:2.7),[0,1,3].includes(k)?'#fff':colors[i],colors[i]);});const p=f.at(0,states[0][i]);tx(p[0]+13,p[1]+(i===0?12:-15),name,17,colors[i],'start');}); [0,1,2,3,4,6,8,10,12].forEach(k=>{const [x,y]=f.at(k,18);line([x,y],[x,y+5],gray);tx(x,y+18,''+k,15,gray);}); tx(838,344,'Update number',16,gray,'start'); line([55,374],[945,374],pale);tx(500,398,'Heat Flow at Three Moments',22);tx(500,423,'Arrows point from warmer to cooler; labels give the edge temperature gaps.',17,gray); function arrow(a,b,y,d){const s=Math.sign(b-a),w=1.5+d/8,head=9+d/10;line([a,y],[b-s*6,y],'#146c5a',w);draw('polygon',{points:`${b},${y} ${b-s*head},${y-4-w/3} ${b-s*head},${y+4+w/3}`,fill:'#146c5a'});} const captions=['B sends heat both ways','Both gaps shrink','C is now warmer than B']; [0,1,3].forEach((k,j)=>{const x=[82,350,618].map(a=>a+j*0);const left=78+j*312, xs=[left,left+110,left+220],T=states[k],y=510;tx(xs[1],453,'Update '+k+'  ·  t = '+fmt(k*h),18);edges.forEach(([i,l])=>{const d=T[i]-T[l];const a=d>0?i:l,b=d>0?l:i,s=Math.sign(xs[b]-xs[a]);arrow(xs[a]+s*32,xs[b]-s*32,y,Math.abs(d));tx((xs[a]+xs[b])/2,y-21,fmt(Math.abs(d))+'°',15,'#146c5a');});T.forEach((v,i)=>{dot(xs[i],y,28,fills[i],colors[i]);tx(xs[i],y-9,names[i],14,colors[i]);tx(xs[i],y+8,fmt(v)+'°',i===0&&k===3?13:15);});tx(xs[1],558,captions[j],18);}); line([55,585],[945,585],pale);tx(500,609,'Each update: add 0.2 × (sum of neighbor temperatures minus your own on each edge).',17,ink);tx(500,635,'Both edges have weight 1. Each transfer adds what it removes, so the total stays at 100°.',17,gray);"
+        }
+      ],
+      "sha": "49945dea4ef6d67c10b555a6f4f6bab82b5462c674a2eb469e43c01bb30fafff",
+      "created": "2026-11-28 18:45:33"
+    },
+    {
+      "id": "90ec8025-3b18-4021-ab6b-81c7b583de5b",
+      "parent": "af3d44a1-d757-4b6c-9864-cc28a322a496",
+      "text": "You don't need the word Graph in the title of a graph.  The subtitle should help us get more specific on the topic, not start to explain the actual mechanics of the example.\nWhy are the updates not evenly spaced in time?  Is that an intentional choice?  Is the .2 multiplier for the update related to a dt of .2?",
+      "model": "gpt-6.2-sol",
+      "scene": [
+        {
+          "op": "panel",
+          "id": "graph-diffusion",
+          "kind": "vector",
+          "headline": "Diffusion Over Time",
+          "title": "Heat Diffusion Along a Three-Vertex Path",
+          "titleRole": "subtitle",
+          "span": "full",
+          "height": 660,
+          "program": "const names=['A','B','C'], colors=['#355f97','#6b458c','#146c5a'], fills=['#d9e8fa','#eee2f6','#c4e8dd'], ink='#203044', gray='#526477', pale='#dce4ec', dt=0.2, edges=[[0,1],[1,2]], states=[[20,50,30]], snapshots=[0,1,3]; for(let k=0;k<12;k++){const T=states[k],r=[0,0,0]; edges.forEach(([i,j])=>{const d=T[i]-T[j];r[i]-=d;r[j]+=d;});states.push(T.map((v,i)=>v+dt*r[i]));} const mean=100/3; const tx=(x,y,s,z=19,c=ink,a='middle')=>fig.text(x,y,s,z,c,a); const line=(a,b,c,w=1)=>fig.line(a,b,c,w); const dot=(x,y,r,fill,stroke='none')=>draw('circle',{cx:x,cy:y,r,fill,stroke,'stroke-width':1.5}); const fmt=v=>String(+v.toFixed(2)); tx(500,23,'Each dot is one update. Every update advances time by Δt = 0.2.',19,ink); const f=fig.frame([105,78,700,228],[0,2.4],[18,52]); tx(105,55,'Temperature (°)',17,gray,'start'); [20,30,40,50].forEach(v=>{const p=f.at(0,v);line(p,f.at(2.4,v),pale);tx(91,p[1],''+v,16,gray,'end');}); line(f.at(0,18),f.at(2.4,18),gray); const m=f.at(0,mean),n=f.at(2.4,mean); draw('line',{x1:m[0],y1:m[1],x2:n[0]+15,y2:n[1],stroke:gray,'stroke-width':1.5,'stroke-dasharray':'6 5'}); tx(831,n[1]-13,'Shared limit',17,ink,'start');tx(831,n[1]+12,'100° ÷ 3 ≈ 33.33°',17,gray,'start'); names.forEach((name,i)=>{const pts=states.map((T,k)=>[k*dt,T[i]]);f.path(pts,colors[i],'none',3);pts.forEach(([t,v],k)=>{const [x,y]=f.at(t,v),sel=snapshots.includes(k);dot(x,y,sel?4.8:2.8,sel?'#fff':colors[i],colors[i]);});const p=f.at(0,states[0][i]);tx(p[0]+12,p[1]+(i===0?11:-15),name,17,colors[i],'start');}); states.forEach((_,k)=>{const t=k*dt,[x,y]=f.at(t,18);line([x,y],[x,y+5],gray);tx(x,y+18,fmt(t),15,gray);});tx(831,324,'Time (units)',16,gray,'start');const x0=f.at(0,18)[0],x1=f.at(dt,18)[0];line([x0,344],[x0,352],ink);line([x1,344],[x1,352],ink);line([x0,352],[x1,352],ink);tx(x1+10,352,'Δt = 0.2',16,ink,'start');line([55,374],[945,374],pale);tx(500,398,'Three Snapshots of Heat Flow',22);tx(500,423,'Open circles mark the snapshots below. Update 2 is plotted but not drawn below.',17,gray);function arrow(a,b,y,d){const s=Math.sign(b-a),w=1.5+d/8,head=9+d/10;line([a,y],[b-s*6,y],'#146c5a',w);draw('polygon',{points:`${b},${y} ${b-s*head},${y-4-w/3} ${b-s*head},${y+4+w/3}`,fill:'#146c5a'});}const captions=['B is warmer than both neighbors','Both temperature gaps shrink','Heat now flows from C to B'];snapshots.forEach((k,j)=>{const left=78+j*312,xs=[left,left+110,left+220],T=states[k],y=510;tx(xs[1],453,'Update '+k+'  ·  t = '+fmt(k*dt),18);edges.forEach(([i,l])=>{const d=T[i]-T[l];const a=d>0?i:l,b=d>0?l:i,s=Math.sign(xs[b]-xs[a]);arrow(xs[a]+s*32,xs[b]-s*32,y,Math.abs(d));tx((xs[a]+xs[b])/2,y-21,fmt(Math.abs(d))+'°',15,'#146c5a');});T.forEach((v,i)=>{dot(xs[i],y,28,fills[i],colors[i]);tx(xs[i],y-9,names[i],14,colors[i]);tx(xs[i],y+8,fmt(v)+'°',i===0&&k===3?13:15);});tx(xs[1],557,captions[j],17);});line([55,582],[945,582],pale);tx(500,605,'Temperature change = time step Δt × current rate of change (both edges have weight 1).',17,ink);tx(500,633,'B’s first update: 50° + 0.2 × [(20 − 50) + (30 − 50)]° = 40°',19,colors[1]);"
+        }
+      ],
+      "sha": "6d8c5390d09ed0867f2b2044056bc3bb730c9349406246298318461be77cb8c3",
+      "created": "2026-11-28 18:49:00"
+    }
+  ]
+}

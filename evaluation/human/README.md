@@ -19,6 +19,19 @@ Across the initial and additional samples, each model reviewed 16 images from ei
 
 Open a review to read the complete original turn. Signal names and summaries are editorial annotations. A preference for a revision is a different judgment from accepting a slide as-is.
 
+### Heat Diffusion on a Graph
+
+[Original transcript and every selection](reader-rooms/graph-diffusion.json)
+
+| Reviewed figure | Latest slide decision | Latest preference vs. parent |
+|---|---|---|
+| [Revision 1](reader-rooms/images/25842b305cab9148d454c56475a8d66fe6b8d417ba469eecf45b502053c076fa.png) | revise | — |
+| [Revision 2](reader-rooms/images/806b699c0af8d3fb9f756654ca6bcbdc0a17f1c1fa3b37954de9ab8d4afe0de0.png) | revise | parent |
+| [Revision 3](reader-rooms/images/49945dea4ef6d67c10b555a6f4f6bab82b5462c674a2eb469e43c01bb30fafff.png) | revise | current |
+| [Revision 4](reader-rooms/images/6d8c5390d09ed0867f2b2044056bc3bb730c9349406246298318461be77cb8c3.png) | slide-ready | current |
+
+Sealed grader prediction versus the latest explicit choice on the original pair: **reverse**.
+
 ### References
 
 **T003**
