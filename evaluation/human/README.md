@@ -59,6 +59,17 @@ Sealed grader prediction versus the latest explicit choice on the original pair:
 
 Sealed grader prediction versus the latest explicit choice on the original pair: **match**.
 
+### How Does a Matched Filter Find a Pulse in Noise?
+
+[Original transcript and every selection](reader-rooms/pulse-alignment.json)
+
+| Reviewed figure | Latest slide decision | Latest preference vs. parent |
+|---|---|---|
+| [Revision 1](reader-rooms/images/d90859b22fbba06d81a71ba4ed7e2c074a6be67a8697182d17fdc52244529a04.png) | revise | — |
+| [Revision 2](reader-rooms/images/2b883eaa3006b57d6bdd460d4a648e0232c83d9493e34dd27af4b04d582631a9.png) | revise | current |
+
+Sealed grader prediction versus the latest explicit choice on the original pair: **abstain**.
+
 ### References
 
 **T003**

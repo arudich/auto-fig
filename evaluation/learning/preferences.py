@@ -13,10 +13,15 @@ def preference_report():
             except ValueError as error:
                 if str(error) != 'Unknown review room':
                     raise
-                result = dict(result='room unavailable', room=item['room'], event=None)
+                archive = ROOT/'evaluation/human/reader-rooms'/(item['room']+'.json')
+                if archive.is_file():
+                    result, = compare([item], {item['room']:read(archive)})
+                else:
+                    result = dict(result='room unavailable', room=item['room'], event=None)
             # Keep sealed choices hidden until a reader votes.
             outcomes.append(dict(wave=path.parent.name, room=item['room'], event=result.get('event'),
-                                 result=result['result'], url=item['url'],
+                                 result=result['result'], readerChoice=result.get('readerChoice'),
+                                 judgments=result.get('judgments',{}), url=item['url'],
                                  images=[image['sha256'] for image in item['images']]))
     return dict(comparisons=outcomes, counts=dict(Counter(row['result'] for row in outcomes)),
                 uniqueImagePairs=len({tuple(sorted(row['images'])) for row in outcomes}))

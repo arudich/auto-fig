@@ -18,6 +18,16 @@ def comparison_objective(before,after):
         raise UnmatchedObjectives('Different original briefs. Record the shared originalObjective on revisions or run separate experiments.')
     return objective
 
+def figure_judgments(room, revision):
+    """Keep latest explicit grades with their event IDs; a preference is a separate outcome."""
+    ratings = {}
+    for event in room['feedback']:
+        field = event['kind']
+        if event['revision'] == revision and field in (*review_studio.RUBRIC_DIMENSIONS, 'decision'):
+            ratings[field] = dict(value=event['value'], event=event['id'])
+    return ratings
+
+
 def compare(queue, rooms=None):
     result=[]
     for item in queue:
@@ -46,8 +56,15 @@ def compare(queue, rooms=None):
             if (parent['sha'],child['sha'])==(a,b):
                 current=event
         choice=({'current':'after','parent':'before','tie':'tie','neither':'neither','clear':None}[current['value']] if current else None)
+        candidates = [r for r in room['revisions'] if r.get('parent') and r['sha']==b
+                      and by_id[r['parent']]['sha']==a]
+        after = by_id[current['revision']] if current else candidates[0] if len(candidates)==1 else None
+        judgments = {}
+        if after:
+            judgments = {'before':figure_judgments(room,after['parent']), 'after':figure_judgments(room,after['id'])}
         result.append(dict(room=item['room'],hashes=[a,b],sealedPrediction=prediction,readerChoice=choice,
                            event=current['id'] if current else None,
+                           judgments=judgments,
                            result='awaiting reader' if choice is None else 'reader neither' if choice=='neither' else
                            'reader tie' if choice=='tie' else 'abstain' if prediction is None else 'match' if prediction==choice else 'reverse'))
     return result

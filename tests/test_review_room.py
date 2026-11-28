@@ -36,7 +36,10 @@ class ReviewRoomChecks(unittest.TestCase):
             newer=(datetime.now(timezone.utc)+timedelta(minutes=1)).isoformat()
             pair=dict(room='graph-diffusion',images=[{'sha256':initial['sha']}] * 2,
                       sealedAt=seal,shadowPreference='after')
-            self.assertEqual(compare([pair])[0]['result'],'match')
+            comparison=compare([pair])[0]
+            self.assertEqual(comparison['result'],'match')
+            self.assertEqual(comparison['judgments']['before']['mechanism'], {'value':'2','event':'note'})
+            self.assertEqual(comparison['judgments']['after'], {})
             self.assertEqual(compare([dict(pair,sealedAt=newer)])[0]['result'],'awaiting reader')
             self.assertEqual(compare([dict(pair,images=[{'sha256':'other'}] * 2)])[0]['result'],'awaiting reader')
             rooms.post('feedback',dict(feedback,revision='new',id='exclude',kind='scope',value='different-question'))
@@ -44,7 +47,10 @@ class ReviewRoomChecks(unittest.TestCase):
             self.assertEqual(result['result'],'excluded: different question')
             self.assertIsNone(result['readerChoice'])
             rooms.post('feedback',dict(feedback,revision='new',id='undo',kind='scope',value='clear'))
-            self.assertEqual(compare([pair])[0]['result'],'match')
+            comparison=compare([pair])[0]
+            self.assertEqual(comparison['result'],'match')
+            self.assertEqual(comparison['judgments']['before']['mechanism'], {'value':'2','event':'note'})
+            self.assertEqual(comparison['judgments']['after'], {})
 
     def test_replay_keeps_the_original_question_and_control_starts_a_new_experiment(self):
         eng=rooms.ROOT/'evaluation/engineering'
