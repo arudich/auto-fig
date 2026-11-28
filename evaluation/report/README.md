@@ -2,7 +2,7 @@
 
 [![Progress and the slide-quality decision](progress.png)](progress.png)
 
-[Cache misses at full size](../engineering/cohort-replays/cache-misses--luna--current.png) · [Report source](authors/calibrated-1.json)
+[Luna’s cache slide at full size](../engineering/destination-edit/cache-misses--luna--current.png) · [Report source](authors/cache-review-1.json)
 
 <details><summary>Experiment plots and complete run atlas</summary>
 
@@ -100,20 +100,21 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R038](../engineering/round2-replays/aliasing--luna--fieldguide.json) | aliasing | luna · fieldguide | [PNG](../engineering/round2-replays/aliasing--luna--fieldguide.png) | Curves render but generally disagree at the stated sample times. Dots at the origin alone conceal this. |
 | [R127](../engineering/cohort-replays/bayes--luna--current.json) | bayes | luna · current | [PNG](../engineering/cohort-replays/bayes--luna--current.png) | Same saved command. Source and selected shares are now paired within each category, with selection rates computed from that category. |
 | [R039](../engineering/round2-replays/bezier--luna--fieldguide.json) | bezier | luna · fieldguide | [PNG](../engineering/round2-replays/bezier--luna--fieldguide.png) | All three recursive interpolation levels use the same points and reach (3,4). Some small labels touch their marks. |
-| [R128](../engineering/cohort-replays/cache-misses--luna--current.json) | cache-misses | luna · current | [PNG](../engineering/cohort-replays/cache-misses--luna--current.png) | Same saved command. Writes are 20/200 overall and 6/15 among misses. The figure also gives the 30% write miss rate versus 5% for reads. Editorially ready for reader calibration. |
+| [R136](../engineering/destination-replay/bottle-inspection--luna--current.json) | bottle-inspection | luna · current | [PNG](../engineering/destination-replay/bottle-inspection--luna--current.png) | Offline replay of unchanged raw text. Both destinations, rates and focal shares are correct. The subtitle vaguely implies a common scanner rule. |
+| [R128](../engineering/cohort-replays/cache-misses--luna--current.json) | cache-misses | luna · current | [PNG](../engineering/cohort-replays/cache-misses--luna--current.png) · Reader declined | Same saved command. Writes are 20/200 overall and 6/15 among misses. The figure also gives the 30% write miss rate versus 5% for reads. Editorially ready for reader calibration. |
 | [R016](../engineering/replays/cdf--luna--compact.json) | cdf | luna · compact | [PNG](../engineering/replays/cdf--luna--compact.png) | — |
 | [R040](../engineering/round2-replays/condition-number--luna--fieldguide.json) | condition-number | luna · fieldguide | [PNG](../engineering/round2-replays/condition-number--luna--fieldguide.png) | The numeric 20-fold amplification is correct but the arrows use different scales and small labels collide. |
 | [R041](../engineering/round2-replays/condition-number--luna--native.json) | condition-number | luna · native | [PNG](../engineering/round2-replays/condition-number--luna--native.png) | The thin ellipse is visible. The noise arrow follows its long direction despite being labeled as amplified along the weak direction. Cropped heading. |
 | [R042](../engineering/round2-replays/critical-path--luna--fieldguide.json) | critical-path | luna · fieldguide | — | Replay still rejected: Use labels of at most 20 characters. |
 | [R112](../engineering/lifetime-replay/immutable-snapshot--luna--payload.json) | immutable-snapshot | luna · payload | [PNG](../engineering/lifetime-replay/immutable-snapshot--luna--payload.png) | Offline editorial correction marks Y absent before allocation. The same original node layout now shows when Y is created and all three readings stay checkable. |
-| [R017](../engineering/replays/lbfgs--luna--computed.json) | lbfgs | luna · computed | [PNG](../engineering/replays/lbfgs--luna--computed.png) | — |
 
 ### Offline replays · page 2 of 2
 
-[![Offline replays · page 2 of 2](atlas/offline-replays-R120.png)](atlas/offline-replays-R120.png)
+[![Offline replays · page 2 of 2](atlas/offline-replays-R017.png)](atlas/offline-replays-R017.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R017](../engineering/replays/lbfgs--luna--computed.json) | lbfgs | luna · computed | [PNG](../engineering/replays/lbfgs--luna--computed.png) | — |
 | [R120](../engineering/window-replay/sampling-jitter--luna--payload.json) | sampling-jitter | luna · payload | [PNG](../engineering/window-replay/sampling-jitter--luna--payload.png) · Reader accepted | Same original Luna commands. Equal-scale detail windows expose both measured errors and their 15.9-fold ratio. |
 | [R109](../engineering/transfer-replays/shaft-encoder--luna--payload.json) | shaft-encoder | luna · payload | [PNG](../engineering/transfer-replays/shaft-encoder--luna--payload.png) | The original two cosine expressions agree at all six 10 Hz encoder ticks. The measured residual is at floating-point roundoff. Recovered offline. |
 | [R018](../engineering/replays/svd--luna--compact.json) | svd | luna · compact | [PNG](../engineering/replays/svd--luna--compact.png) | — |
@@ -142,6 +143,31 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R005](../engineering/confirmation/image-handles--luna--payload.json) | image-handles | luna · payload | [PNG](../engineering/confirmation/image-handles--luna--payload.png) | Both states show all three actual pointers. The right-side key explains the two edge treatments. The sole pointer change is clear. |
 | [R006](../engineering/confirmation/shaft-encoder--luna--current.json) | shaft-encoder | luna · current | [PNG](../engineering/confirmation/shaft-encoder--luna--current.png) | Shows both specified frequencies over half a second with six coinciding readings and an explicit 10 Hz clock. The second panel is redundant and a malformed tail leaves the stream partial. |
 | [R007](../engineering/confirmation/shaft-encoder--luna--payload.json) | shaft-encoder | luna · payload | — | The wave inputs are correct but the response declares a sampled operation and a conflicting signal kind. No panel renders. |
+
+### Destination-edit · page 1 of 1
+
+[![Destination-edit · page 1 of 1](atlas/destination-edit-R133.png)](atlas/destination-edit-R133.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R133](../engineering/destination-edit/cache-misses--luna--current.json) | cache-misses | luna · current | [PNG](../engineering/destination-edit/cache-misses--luna--current.png) | Luna wording edit with all counts locked. The subject and physical destinations are explicit. Counts reconcile. The question prefix is dispensable. Reader acceptance is unknown. |
+
+### Destination-example · page 1 of 1
+
+[![Destination-example · page 1 of 1](atlas/destination-example-R134.png)](atlas/destination-example-R134.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R134](../engineering/destination-example/bottle-inspection--luna--current.json) | bottle-inspection | luna · current | — | Correct commands in raw output. A 39-character selection label exceeded the old limit. No live figure. |
+| [R135](../engineering/destination-example/cache-misses--luna--current.json) | cache-misses | luna · current | [PNG](../engineering/destination-example/cache-misses--luna--current.png) | Correct routes, both miss rates and both shares. The title, subtitle and footer repeat the result. A valid panel preceded a malformed tail. |
+
+### Destinations · page 1 of 1
+
+[![Destinations · page 1 of 1](atlas/destinations-R137.png)](atlas/destinations-R137.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R137](../engineering/destinations/cache-misses--luna--current.json) | cache-misses | luna · current | — | No drawing. The header omitted the group counts. |
 
 ### Payload · page 1 of 1
 
@@ -316,6 +342,7 @@ Each keyed row links to its saved record and, when available, its exported figur
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
 | [R087](authors/atlas-1.json) | atlas | 6.2-sol · attempt 1 | [PNG](authors/atlas-1.png) | — |
+| [R138](authors/cache-review-1.json) | cache-review | 6.2-sol · attempt 1 | [PNG](authors/cache-review-1.png) | — |
 | [R132](authors/calibrated-1.json) | calibrated | 6.2-sol · attempt 1 | [PNG](authors/calibrated-1.png) | — |
 | [R088](authors/comparison-1.json) | comparison | 6.2-sol · attempt 1 | [PNG](authors/comparison-1.png) | — |
 | [R121](authors/handoff-1.json) | handoff | 6.2-sol · attempt 1 | [PNG](authors/handoff-1.png) | — |

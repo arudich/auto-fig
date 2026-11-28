@@ -15,6 +15,9 @@ def records():
     answer=calibration['reader_answer']
     accepted={path:answer in ('Both',name) for name,path in calibration['candidates'].items()
               if answer in (*calibration['candidates'],'Both','Neither')}
+    cache=json.loads((ENG/'cache-calibration.json').read_text())
+    if cache['reader_answer'] == 'No, as a standalone slide':
+        accepted[cache['candidate']]=False
     reviews={}
     for file in sorted(ENG.rglob('reviews.csv')):
         with file.open() as stream:

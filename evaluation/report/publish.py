@@ -41,7 +41,8 @@ def publish():
             raise ValueError('Select a completed Sol handoff.')
         shutil.copyfile(entry.with_suffix('.png'),OUT/'progress.png')
         text.extend(['[![Progress and the slide-quality decision](progress.png)](progress.png)',''])
-        specimens=brief['prompt']['data']['examples']
+        data=brief['prompt']['data']
+        specimens=data.get('candidates',data.get('examples',[]))
         text.extend([' · '.join(f"[{e['key']} at full size]({link(ROOT/e['path'])})" for e in specimens)
                      +f' · [Report source]({link(entry)})','',
                      '<details><summary>Experiment plots and complete run atlas</summary>',''])
