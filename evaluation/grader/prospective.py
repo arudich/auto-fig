@@ -45,11 +45,11 @@ def compare(queue, rooms=None):
             parent=by_id[child['parent']]
             if (parent['sha'],child['sha'])==(a,b):
                 current=event
-        choice=({'current':'after','parent':'before','tie':'tie','clear':None}[current['value']] if current else None)
+        choice=({'current':'after','parent':'before','tie':'tie','neither':'neither','clear':None}[current['value']] if current else None)
         result.append(dict(room=item['room'],hashes=[a,b],sealedPrediction=prediction,readerChoice=choice,
                            event=current['id'] if current else None,
-                           result='awaiting reader' if choice is None else 'abstain' if prediction is None else
-                           'reader tie' if choice=='tie' else 'match' if prediction==choice else 'reverse'))
+                           result='awaiting reader' if choice is None else 'reader neither' if choice=='neither' else
+                           'reader tie' if choice=='tie' else 'abstain' if prediction is None else 'match' if prediction==choice else 'reverse'))
     return result
 
 if __name__=='__main__':

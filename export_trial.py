@@ -11,7 +11,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from figures import render
+from figures import canonical_panel_captions, render
 
 ROOT=Path(__file__).resolve().parent
 
@@ -51,11 +51,11 @@ def report_art(panel, images):
     return ET.tostring(root,encoding='unicode')
 
 
-def export(report, output, first=False):
+def export(report, output, first=False, *, layout=None):
     scene={}
     for command in report['commands']:
         if command['op']=='panel':
-            scene[command['id']]=command
+            scene[command['id']]=canonical_panel_captions(command)
             if first:
                 break
         elif command['op']=='delete':
@@ -98,6 +98,16 @@ HTMLAnchorElement.prototype.click=async function(){
 };
 plate.download('figure','png');
 """
+        if layout is not None:
+            # Keep the diagnostic outside the plate, so it cannot change exported pixels.
+            probe = (ROOT/'web/label-check.js').read_text() + """
+const audit = document.createElement('meta');
+audit.name = 'autofig-layout';
+audit.content = btoa(Array.from(new TextEncoder().encode(JSON.stringify(measureLabels(entries))),
+                               byte=>String.fromCharCode(byte)).join(''));
+document.head.append(audit);
+"""
+            code = code.replace("plate.download('figure','png');", probe + "\nplate.download('figure','png');")
         page=tmp/'figure.html'
         page.write_text('<meta charset="utf-8"><body><svg></svg><script>'+code+'</script>')
         dom=tmp/'rendered.html'
@@ -129,6 +139,11 @@ plate.download('figure','png');
                 break
         if not match:
             raise ValueError('Browser did not finish the PNG export.')
+        if layout is not None:
+            audit = re.search(rb'<meta name="autofig-layout" content="([A-Za-z0-9+/=]+)">',dom.read_bytes())
+            if not audit:
+                raise ValueError('Browser did not return label measurements.')
+            layout.update(method='vector label bounds v1', panels=json.loads(base64.b64decode(audit[1])))
         output.write_bytes(base64.b64decode(match[1],validate=True))
 
 

@@ -531,6 +531,27 @@ def figure_title_case(value):
     return re.sub(r"(?<![\w])(?:[A-Za-z]+(?:['’][a-z]+)?)(?![\w])",capitalize,value)
 
 
+def canonical_panel_captions(panel):
+    """Convert isolated typeset letter names into portable plate text before storage."""
+    changes = {}
+    for field in ('headline', 'title', 'key'):
+        value = panel.get(field)
+        if not isinstance(value, str) or '$' not in value:
+            continue
+        text, has_math = prepare_label(value)
+        if not has_math:
+            continue
+        # prepare_label shields currency. Keep every multi-symbol expression subject
+        # to the existing caption guard; only standalone letter tokens are portable.
+        def letter(match):
+            body = match[1]
+            return body if len(body) == 1 and body.isalpha() else match[0]
+        portable = re.sub(r'(?<!\\)\$([^$]*)\$', letter, text)
+        if portable != text:
+            changes[field] = portable.replace(r'\$', '$')
+    return {**panel, **changes} if changes else panel
+
+
 def unpack_computed_data(panel):
     """Accept the same inputs in a data envelope for the two computed mechanisms."""
     fields = {'butterfly': ('samples', 'k'), 'curvature': ('matrix', 'path')}

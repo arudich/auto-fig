@@ -11,6 +11,7 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 ENG=ROOT/'evaluation/engineering'
 sys.path[:0]=[str(ROOT),str(ENG),str(ROOT/'evaluation/blind')]
+from evaluation.learning.coverage import assigned_stage
 from pilot import MODELS, deadline, run as draw_seed
 from pairs import run as paired_review
 from review import pixels_only
@@ -158,7 +159,7 @@ if __name__=='__main__':
     parser.add_argument('critic',choices=MODELS)
     parser.add_argument('--retry',action='store_true',help='Allow one new attempt for a failed or interrupted stage')
     parser.add_argument('--protocol',choices=['baseline','verified'],default='baseline')
-    parser.add_argument('--topics',nargs='+',choices=[k for k,r in BANK.items() if r['split']=='development'],default=TOPICS)
+    parser.add_argument('--topics',nargs='+',choices=[k for k,r in BANK.items() if assigned_stage(r)=='development'],default=TOPICS)
     args=parser.parse_args()
     if (args.drawer,args.critic) not in ARMS:parser.error('Choose a declared study arm.')
     for topic in dict.fromkeys(args.topics):chain(topic,args.drawer,args.critic,args.retry,args.protocol)

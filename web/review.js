@@ -52,9 +52,9 @@ function render(){
   const excluded=data.feedback.filter(f=>f.revision===selected.id&&f.kind==='scope').at(-1)?.value==='different-question';
   if(!pairVote.hidden){
     pairVote.append(make('strong',data.originalObjective||data.prompt));
-    pairVote.append(make('span',excluded?'Comparison excluded. The question changed.':'Which drawing explains this better?'));
+    pairVote.append(make('span',excluded?'Comparison excluded. The question changed.':(data.comparisonQuestions?.[selected.id] || 'Which drawing explains this better?')));
     const vote=data.feedback.filter(f=>f.revision===selected.id&&f.kind==='preference').at(-1)?.value;
-    if(!excluded)for(const [value,caption] of [['parent','Revision '+number(selected.parent)],['current','Revision '+number(selected.id)],['tie','Equally clear']]){
+    if(!excluded)for(const [value,caption] of [['parent','Revision '+number(selected.parent)],['current','Revision '+number(selected.id)],['tie','Equally clear'],['neither','Neither explains it']]){
       pick(pairVote,caption,vote===value,()=>recordGrade('preference',vote===value?'clear':value));
     }
     pick(pairVote,excluded?'Reopen comparison':'Different question',excluded,()=>recordGrade('scope',excluded?'clear':'different-question'));
@@ -98,7 +98,7 @@ function render(){
     const description={orientation:'Can you immediately identify the question and quantities?',mechanism:'Can you explain what causes the result?',evidence:'Can you trace the example through the marks?',legibility:'Can you read and connect the labels and marks?'};
     const heading=make('strong',label);heading.title=description[kind]||label;row.append(heading);
     const current=data.feedback.filter(f=>f.revision===selected.id&&f.kind===kind).at(-1)?.value;
-    const options=kind==='preference'?[['current','Prefer this'],['parent','Prefer parent'],['tie','Tie']]:kind==='decision'?[['slide-ready','Slide-ready'],['revise','Needs revision']]:[0,1,2,3].map(n=>[String(n),String(n)]);
+    const options=kind==='preference'?[['current','Prefer this'],['parent','Prefer parent'],['tie','Tie'],['neither','Neither explains it']]:kind==='decision'?[['slide-ready','Slide-ready'],['revise','Needs revision']]:[0,1,2,3].map(n=>[String(n),String(n)]);
     for(const [value,caption] of options)pick(row,caption,value===current,()=>recordGrade(kind,value===current?'clear':value));
     $(['decision','preference'].includes(kind)?'verdict':'rubric').append(row);
   }

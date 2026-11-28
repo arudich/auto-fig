@@ -92,3 +92,29 @@ async function refresh() {
   }
 }
 refresh();
+
+at('coverage').addEventListener('toggle', async () => {
+  if (!at('coverage').open) return;
+  try {
+    const response = await fetch('/api/feedback/coverage', {cache:'no-store'});
+    if (!response.ok) throw Error('Coverage unavailable.');
+    const bank = await response.json();
+    at('coverage-counts').textContent = Object.entries(bank.counts).map(([stage, total]) =>
+      stage + ' · ' + (bank.exactCovered[stage] || 0) + '/' + total + ' attempted · ' +
+      (bank.completedCovered[stage] || 0) + ' with a completed PNG'
+    ).join('   |   ') + '. Exact prompt matches in saved live runs. Slide acceptance is graded separately.' +
+      (bank.unreadable.length ? ' Some records could not be read.' : '');
+  } catch (error) { at('coverage-counts').textContent = error.message; }
+});
+
+at('preferences').addEventListener('toggle', async () => {
+  if (!at('preferences').open) return;
+  try {
+    const response = await fetch('/api/feedback/preferences', {cache:'no-store'});
+    if (!response.ok) throw Error('Preference evidence unavailable.');
+    const evidence = await response.json();
+    at('preference-counts').textContent = evidence.uniqueImagePairs + ' distinct image pairs. ' +
+      Object.entries(evidence.counts).map(([result, count]) => count + ' ' + result).join(' · ') +
+      '. Only votes cast after the predictions were sealed can count as agreement.';
+  } catch (error) { at('preference-counts').textContent = error.message; }
+});

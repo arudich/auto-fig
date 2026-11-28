@@ -137,6 +137,27 @@ def get(room=None,ident=None,export=False):
             if export:r['png']=base64.b64encode(r['png']).decode()
             result['revisions'].append(r)
         result['feedback']=[dict(r) for r in db.execute('SELECT revision,id,kind,value,created FROM feedback WHERE room=? ORDER BY rowid',(room,))]
+        if not export:
+            # Bind the question to the archived pair, so a later edit never inherits it.
+            revisions={r['id']: r for r in result['revisions']}
+            questions={}
+            for manifest in (ROOT/'evaluation/grader').glob('*/manifest.json'):
+                queue=manifest.with_name('queue.json')
+                if not queue.is_file():
+                    continue
+                entries={e['room']: e for e in json.loads(queue.read_bytes())}
+                if room not in entries:
+                    continue
+                for item in json.loads(manifest.read_bytes()):
+                    if item.get('room') != room or not item.get('readerQuestion'):
+                        continue
+                    child=revisions.get(item['revision'])
+                    parent=revisions.get(child['parent']) if child else None
+                    hashes=[im['sha256'] for im in entries[room]['images']]
+                    if parent and hashes==[parent['sha'], child['sha']]:
+                        questions[child['id']]=item['readerQuestion']
+            if questions:
+                result['comparisonQuestions']=questions
         result['schema']='autofig.reader-room.v1'
         return result
 
@@ -162,7 +183,7 @@ def post(action,data):
                 if v not in ('slide-ready','revise','clear'):raise ValueError('Unknown slide decision')
             elif kind in ('scope','preference'):
                 row=db.execute('SELECT parent FROM revisions WHERE room=? AND id=?',(room,data['revision'])).fetchone()
-                allowed=('different-question','clear') if kind=='scope' else ('current','parent','tie','clear')
+                allowed=('different-question','clear') if kind=='scope' else ('current','parent','tie','neither','clear')
                 if v not in allowed or not row or row['parent'] is None:
                     raise ValueError('Invalid comparison or missing parent revision')
             elif kind not in ('comment','request'):raise ValueError('Unknown feedback type')

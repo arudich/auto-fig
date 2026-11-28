@@ -86,7 +86,7 @@ def events(chunks, report_progress=False, scene=(), *, vector_data=None, payload
                 if resolved['op']!='noop' and not re.fullmatch(r'[A-Za-z0-9_-]{1,80}',str(resolved.get('id',''))):
                     raise ValueError('The model returned an invalid object ID.')
                 if resolved['op']=='panel':
-                    resolved=figures.unpack_computed_data(resolved)
+                    resolved=figures.canonical_panel_captions(figures.unpack_computed_data(resolved))
                 event={'type':'command','command':resolved}
                 if resolved['op']=='panel':
                     prior=displayed.get(resolved['id'],{})
@@ -152,6 +152,12 @@ class Handler(SimpleHTTPRequestHandler):
         if not self.allowed():
             return
         url = urlsplit(self.path)
+        if url.path == "/api/feedback/preferences":
+            from evaluation.learning.preferences import preference_report
+            return self.reply(preference_report())
+        if url.path == "/api/feedback/coverage":
+            from evaluation.learning.coverage import coverage
+            return self.reply(coverage())
         if url.path == "/api/feedback":
             return self.reply(reader_feedback())
         if url.path == "/api/feedback/evidence":
@@ -237,7 +243,12 @@ class Handler(SimpleHTTPRequestHandler):
             if self.path=="/api/exports":
                 return self.reply(project_exports.from_web(data))
             if self.path.startswith("/api/reviews/"):
-                return self.reply(review_studio.post(self.path.rsplit('/',1)[1],data))
+                action = self.path.rsplit('/',1)[1]
+                result = review_studio.post(action,data)
+                if action=='feedback' and data.get('kind') in ('scope','preference'):
+                    # Save the two exact images and event IDs with each comparative judgment.
+                    result['export'] = project_exports.from_web({'kind':'review','room':data['room']})
+                return self.reply(result)
             if self.path.startswith("/api/microphone/"):
                 return self.reply(mic_bridge.exchange(self.path.rsplit("/",1)[1],data,self.headers["Origin"]))
             if self.path == "/api/prepare":

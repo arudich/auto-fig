@@ -21,24 +21,27 @@ const fig = (() => {
   function circle(x,y,r,color=ink){
     draw('circle',{cx:x,cy:y,r,fill:color});
   }
+  function path(points, color = ink, fill = 'none', weight = 3) {
+    draw(fill === 'none' ? 'polyline' : 'polygon', {
+      points: points.map(p => p.map(n => n.toFixed(2)).join(',')).join(' '),
+      fill, stroke: color, 'stroke-width': weight, 'stroke-linejoin': 'round'});
+  }
   function frame([left, top, width, height], [xmin, xmax], [ymin, ymax]) {
     if (!(width > 0 && height > 0 && xmax > xmin && ymax > ymin))
       throw Error('frame needs positive dimensions and increasing limits');
     const at = (x, y) => [left + width * (x-xmin)/(xmax-xmin), top + height * (ymax-y)/(ymax-ymin)];
-    function path(points, color = ink, fill = 'none', weight = 3) {
-      draw(fill === 'none' ? 'polyline' : 'polygon', {
-        points: points.map(p => at(...p).map(n => n.toFixed(2)).join(',')).join(' '),
-        fill, stroke: color, 'stroke-width': weight, 'stroke-linejoin': 'round'});
+    function dataPath(points, color, fill, weight) {
+      path(points.map(p => at(...p)), color, fill, weight);
     }
     function curve(fn, lo, hi, color = ink, fillTo) {
       const points = Array.from({length: 513}, (_, i) => fn(lo+(hi-lo)*i/512));
       if (fillTo !== undefined) {
         const area = [[points[0][0], fillTo], ...points, [points[512][0], fillTo]];
-        path(area, 'none', color, 0);
+        dataPath(area, 'none', color, 0);
       }
-      path(points, color);
+      dataPath(points, color);
     }
-    return {at,path,curve,
+    return {at,path:dataPath,curve,
       line: (from,to,color,width) => line(at(...from),at(...to),color,width),
       arrow: (from,to,color) => arrow(at(...from),at(...to),color)};
   }
@@ -105,5 +108,5 @@ const fig = (() => {
       marks.push(['endViewport', {}, '']);
     });
   }
-  return {frame,grid,text,line,arrow,circle,couplings,snapshots};
+  return {frame,grid,text,line,path,arrow,circle,couplings,snapshots};
 })();

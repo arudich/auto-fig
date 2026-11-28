@@ -12,6 +12,7 @@ import time
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
+from evaluation.learning.coverage import STAGES, assigned_stage
 from export_trial import export
 from harness import for_turn, input_context
 from operation_guide import focused, payload_contract, shortlist
@@ -57,6 +58,7 @@ def run(row, model, condition, folder, timeout, contract_override=None):
         (contract_dir/(digest+'.txt')).write_text(contract)
     report = dict(id=row['id'],model=MODELS[model],condition=condition,commands=[],
                   prompt=row['prompt'],instructionsSha256=digest,
+                  bankStage=assigned_stage(row),context=json.loads(context),timeoutSeconds=timeout,
                   reasoningEffort=os.getenv('AUTOFIG_RESPONSES_EFFORT','low') if model=='luna' else 'provider default')
     if kind:
         report['payloadKind']=kind
@@ -84,10 +86,12 @@ def run(row, model, condition, folder, timeout, contract_override=None):
         report.update(error=str(exc) or type(exc).__name__,rawOutput=''.join(raw))
         if isinstance(exc,KeyboardInterrupt):
             report['status']='interrupted'
+    report['rawOutput'] = ''.join(raw)
+    report['status'] = report.get('status') or ('failed' if 'error' in report else 'complete')
     report['elapsedMs'] = round((time.perf_counter()-started)*1000)
     if any(c['op']=='panel' for c in report['commands']):
         try:
-            export(report, folder/(name+'.png'))
+            export(report, folder/(name+'.png'), layout=report.setdefault('layout',{}))
         except Exception as exc:
             report['exportError']=str(exc)
     temporary = report_path.with_suffix('.tmp')
@@ -104,6 +108,7 @@ if __name__ == '__main__':
     parser.add_argument('--model',choices=MODELS,required=True)
     parser.add_argument('--condition',choices=CONDITIONS,required=True)
     parser.add_argument('ids',nargs='+')
+    parser.add_argument('--split', choices=STAGES, help='Select the assigned evaluation stage. Defaults to development.')
     parser.add_argument('--include-holdout',action='store_true',help='Explicitly score reserved prompts.')
     parser.add_argument('--timeout',type=int,default=90,help='Inference deadline in seconds per request.')
     parser.add_argument('--prompts',type=Path,default=HERE/'prompts.json')
@@ -115,8 +120,9 @@ if __name__ == '__main__':
     for key in args.ids:
         if key not in rows:
             parser.error('Unknown prompt ID: '+key)
-        if rows[key]['split']=='holdout' and not args.include_holdout:
-            parser.error('Pass --include-holdout to consume reserved prompts.')
+        stage = assigned_stage(rows[key])
+        if stage != (args.split or 'development') and not (not args.split and args.include_holdout and stage=='test'):
+            parser.error(f'{key} belongs to {stage}. Select that stage explicitly.')
     args.out.mkdir(parents=True,exist_ok=True)
     for key in dict.fromkeys(args.ids):
         run(rows[key],args.model,args.condition,args.out,args.timeout)

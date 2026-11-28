@@ -1,0 +1,76 @@
+import json
+import unittest
+from collections import Counter
+from xml.etree import ElementTree as ET
+
+from app import events
+from figures import canonical_panel_captions, render
+from evaluation.learning.coverage import BANK, assigned_stage, manifest, read
+from evaluation.learning.sheet import commands
+
+
+class LearningEvidenceTests(unittest.TestCase):
+    def test_frozen_validation_was_not_in_previously_recorded_bank_attempts(self):
+        split = manifest()
+        rows = read(BANK)
+        self.assertEqual(set(split['assignments']), {r['id'] for r in rows})
+        self.assertEqual(Counter(split['assignments'].values()), {'development':60,'validation':20,'test':20})
+        reserved = [row for row in rows if assigned_stage(row)=='validation']
+        self.assertEqual(set(Counter(row['domain'] for row in reserved).values()), {2})
+        exposed = set(split['previouslyExact']) | set(split['previouslyRelated'])
+        self.assertFalse(exposed.intersection(row['id'] for row in reserved))
+        self.assertEqual({r['id'] for r in rows if r['split']=='holdout'},
+                         {r['id'] for r in rows if assigned_stage(r)=='test'})
+
+    def test_native_sheet_yields_at_closing_fence_and_rejects_extra_data(self):
+        lines = 'One Figure\n400\n```js\nfig.circle(3,4,2);\n```\n'
+        stream = commands(iter(lines + 'extra'))
+        self.assertEqual(json.loads(next(stream))['program'], 'fig.circle(3,4,2);')
+        with self.assertRaises(ValueError):
+            next(stream)
+        self.assertEqual(list(commands([lines.rstrip()])), list(commands(iter(lines))))
+        for invalid in (lines.replace('400','-1'), lines.replace('js','python'), lines[:-5]):
+            with self.assertRaises(ValueError):
+                list(commands([invalid]))
+
+    def test_plate_letter_normalization_keeps_the_scene_and_export_portable(self):
+        for field in ('title','headline','key'):
+            base = dict(op='panel',kind='array',id='p',title='Example',values=[1,2])
+            base[field]='Range $r$ costs $5 to $10'
+            canonical = canonical_panel_captions(base)
+            self.assertEqual(canonical[field], 'Range r costs $5 to $10')
+            self.assertEqual(next(e for e in events([json.dumps(base)]) if e['type']=='command')['command'], canonical)
+            self.assertIn('$r$', base[field])
+            base[field] = '$r$ and $x+y$'
+            with self.assertRaisesRegex(ValueError, 'Unicode'):
+                list(events([json.dumps(base)]))
+
+    def test_frame_and_pixel_paths_use_their_own_coordinate_systems(self):
+        prog = """fig.path([[3,4],[8,12]],'#123456');
+        fig.frame([10,20,100,80],[0,10],[0,10]).path([[0,0],[10,10]],'#123456');"""
+        svg = ET.fromstring(render(dict(op='panel',id='p',kind='vector',title='Paths',program=prog)))
+        points = [node.get('points') for node in svg.findall('.//{*}polyline')]
+        self.assertEqual(points,['3.00,4.00 8.00,12.00','10.00,100.00 110.00,20.00'])
+
+    def test_browser_measures_clipped_and_overlapping_labels_without_changing_png(self):
+        from pathlib import Path
+        import tempfile
+        import shutil
+        from export_trial import export
+        if not any(shutil.which(exe) for exe in ('chromium','google-chrome','chromium-browser',
+                     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')):
+            self.skipTest('PNG export requires Chromium')
+        program="""fig.text(0,40,'Clipped μ',22); fig.text(150,90,'First',20);
+                   fig.text(152,90,'Second',20); fig.text(800,150,'Clear',20);"""
+        record=dict(commands=[dict(op='panel',id='main',title='Probe',kind='vector',program=program)])
+        with tempfile.TemporaryDirectory() as folder:
+            plain=Path(folder)/'plain.png'
+            measured=Path(folder)/'measured.png'
+            layout={}
+            export(record,plain)
+            export(record,measured,layout=layout)
+            self.assertEqual(plain.read_bytes(),measured.read_bytes())
+            row,=layout['panels']
+            self.assertEqual(row['clipped'],['Clipped μ'])
+            self.assertEqual(set(row['overlaps'][0]),{'First','Second'})
+            self.assertEqual(row['overlapCount'],1)
