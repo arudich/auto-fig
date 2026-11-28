@@ -1,0 +1,8 @@
+{
+  "arm": "cold",
+  "selected": "parent",
+  "reason": "Drawing arrowheads with supported primitives cleared the original rendering blocker, but it did not produce a readable or correct before-and-after comparison. Keep the parent contract for now. A retry should preserve the candidate’s supported primitives, separate the two states, and highlight only leaf and n1 as changed. The single partial-render timing does not establish a latency improvement.",
+  "outcome": "The parent rendered nothing because it used an unsupported SVG defs element. The candidate rendered a partial panel after 20,395 ms, but the stream did not finish a valid drawing command. The image identifies root as the representative and spells out the original walk, but both pointer diagrams occupy the same row, leaving overlapping arrows and labels above an empty “After” section. It also marks n2 → root as changed even though that pointer was already direct.",
+  "prediction": "The same prompt renders and exports without an unsupported-element error. The reader can follow the original parent chain, then see which pointers change, which were already direct, and that the representative stays the same.",
+  "sha256": "e3d2f722e5436d566205d38dc46b849929e1ba31088c989469b74530296a8d1a"
+}

@@ -1,0 +1,102 @@
+{
+  "id": "union-find",
+  "model": "gpt-6-luna",
+  "condition": "full",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "compress",
+      "kind": "vector",
+      "title": "Path Compression Changes Links, Not the Representative",
+      "headline": "Find on a Parent Chain: Shorten the Path, Keep the Same Root",
+      "height": 600,
+      "program": "const W=1000,H=600; const nodes=[['A',130,160],['B',330,160],['C',530,160],['R',730,160]]; const old=[['A','B'],['B','C'],['C','R']]; const fresh=[['A','R'],['B','R'],['C','R']]; function node(n,x,y,fill){draw('circle',{cx:x,cy:y,r:34,fill,stroke:'#355f97','stroke-width':3});draw('text',{x,y:y+7,'font-size':24,'font-weight':'bold','text-anchor':'middle',fill:'#17212b'},n)} function arrow(x1,y1,x2,y2,color,dash){let dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L; let sx=x1+ux*37,sy=y1+uy*37, ex=x2-ux*40,ey=y2-uy*40;draw('line',{x1:sx,y1:sy,x2:ex,y2:ey,stroke:color,'stroke-width':4,'stroke-dasharray':dash?'8 7':undefined});draw('polygon',{points:`${ex},${ey} ${ex-ux*14-uy*7},${ey-uy*14+ux*7} ${ex-ux*14+uy*7},${ey-uy*14-ux*7}`,fill:color})} draw('text',{x:500,y:48,'font-size':22,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'Before find(A): follow parent pointers to the root'); nodes.forEach(n=>node(n[0],n[1],n[2],'#d9e8fa')); old.forEach(e=>{let a=nodes.find(n=>n[0]===e[0]),b=nodes.find(n=>n[0]===e[1]);arrow(a[1],a[2],b[1],b[2],'#355f97',false)}); draw('text',{x:500,y:235,'font-size':21,'text-anchor':'middle',fill:'#222'},'find(A) visits A → B → C → R; representative returned: R'); draw('line',{x1:70,y1:285,x2:930,y2:285,stroke:'#aaa','stroke-width':2}); draw('text',{x:500,y:330,'font-size':22,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'After path compression: every visited node points directly to R'); const y=455; const bottom=[['A',130,y],['B',330,y],['C',530,y],['R',730,y]]; fresh.forEach(e=>{let a=bottom.find(n=>n[0]===e[0]),b=bottom.find(n=>n[0]===e[1]);arrow(a[1],a[2],b[1],b[2],e[0]==='C'?'#355f97':'#146c5a',false)}); bottom.forEach(n=>node(n[0],n[1],n[2],n[0]==='R'?'#c4e8dd':'#d9e8fa')); draw('text',{x:500,y:535,'font-size':20,'text-anchor':'middle',fill:'#222'},'Changed links: A→B, B→C become A→R, B→R. C→R stays.'); draw('text',{x:730,y:580,'font-size':21,'font-weight':'bold','text-anchor':'middle',fill:'#146c5a'},'Same representative: R')"
+    }
+  ],
+  "prompt": "Follow one find operation on a multi-level parent chain. Show which parent pointers change under path compression and which representative stays the same.",
+  "instructionsSha256": "321cb341a0732ea2aef7bcdd54ac3645f9dbcbfe1af420cd3f06c181f8d228c9",
+  "reasoningEffort": "low",
+  "firstTextMs": 1179,
+  "firstRenderedPanelMs": 16846,
+  "panels": [
+    {
+      "id": "compress",
+      "kind": "vector",
+      "readyMs": 16846,
+      "renderMs": 141.49
+    }
+  ],
+  "usage": {
+    "input_tokens": 5222,
+    "input_tokens_details": {
+      "cached_tokens": 4992,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 873,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6095,
+    "attribution": {
+      "items": {
+        "msg_04345779ceb034ee016b0b215c98c487d2a5d64791fea637fe": {
+          "input_tokens": 43,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 43,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_04345779ceb034ee016b0b215d24a087d2bb145452870b6467": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 867,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 867
+            }
+          ]
+        },
+        "msg_04345779ceb034ee016b0b216cc47887d28e3e45ee252bbb39": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 6,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 6
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 5177,
+          "cached_tokens": 4992,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 16848,
+  "charsPerSecond": 142,
+  "elapsedMs": 16848
+}

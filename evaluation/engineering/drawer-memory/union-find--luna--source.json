@@ -1,0 +1,166 @@
+{
+  "id": "union-find",
+  "model": "gpt-6-luna",
+  "condition": "source",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "compression",
+      "kind": "links",
+      "headline": "Path Compression Shortens the Parent Chain, Not Its Root",
+      "title": "Trace find(E) before and after compression",
+      "nodes": [
+        "R",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "states": [
+        {
+          "label": "Before find(E)",
+          "edges": [
+            [
+              "A",
+              "R"
+            ],
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "B"
+            ],
+            [
+              "D",
+              "C"
+            ],
+            [
+              "E",
+              "D"
+            ]
+          ],
+          "values": {
+            "R": "root"
+          }
+        },
+        {
+          "label": "After find(E)",
+          "edges": [
+            [
+              "A",
+              "R"
+            ],
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "R"
+            ],
+            [
+              "D",
+              "R"
+            ],
+            [
+              "E",
+              "R"
+            ]
+          ],
+          "values": {
+            "R": "root"
+          }
+        }
+      ]
+    }
+  ],
+  "prompt": "Follow one find operation on a multi-level parent chain. Show which parent pointers change under path compression and which representative stays the same.",
+  "instructionsSha256": "0094b9c26e8d98664cc85284d9818cfbe4a8542ef15313415c0069b776203c66",
+  "reasoningEffort": "low",
+  "firstTextMs": 1218,
+  "firstRenderedPanelMs": 3786,
+  "panels": [
+    {
+      "id": "compression",
+      "kind": "links",
+      "readyMs": 3786,
+      "renderMs": 61.52
+    }
+  ],
+  "usage": {
+    "input_tokens": 5167,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 293,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5460,
+    "attribution": {
+      "items": {
+        "msg_0012f8a1bf758fd4016b0b2122774887d2beb22464b97812e9": {
+          "input_tokens": 43,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 43,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0012f8a1bf758fd4016b0b212323f887d2b5b2d2b30c266306": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 147,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 147
+            }
+          ]
+        },
+        "msg_0012f8a1bf758fd4016b0b2125d72887d2a2a931b5d71fb118": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 146,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 146
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 5122,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"compression\",\"kind\":\"links\",\"headline\":\"Path Compression Shortens the Parent Chain, Not Its Root\",\"title\":\"Trace find(E) before and after compression\",\"nodes\":[\"R\",\"A\",\"B\",\"C\",\"D\",\"E\"],\"states\":[{\"label\":\"Before find(E)\",\"edges\":[[\"A\",\"R\"],[\"B\",\"A\"],[\"C\",\"B\"],[\"D\",\"C\"],[\"E\",\"D\"]],\"values\":{\"R\":\"root\"}},{\"label\":\"After find(E)\",\"edges\":[[\"A\",\"R\"],[\"B\",\"A\"],[\"C\",\"R\"],[\"D\",\"R\"],[\"E\",\"R\"]],\"values\":{\"R\":\"root\"}}]} \n.{\"op\":\"panel\",\"id\":\"compression\",\"kind\":\"links\",\"headline\":\"Path Compression Shortens the Parent Chain, Not Its Root\",\"title\":\"Trace find(E) before and after compression\",\"nodes\":[\"R\",\"A\",\"B\",\"C\",\"D\",\"E\"],\"states\":[{\"label\":\"Before find(E)\",\"edges\":[[\"A\",\"R\"],[\"B\",\"A\"],[\"C\",\"B\"],[\"D\",\"C\"],[\"E\",\"D\"]],\"values\":{\"R\":\"root\"}},{\"label\":\"After find(E)\",\"edges\":[[\"A\",\"R\"],[\"B\",\"A\"],[\"C\",\"R\"],[\"D\",\"R\"],[\"E\",\"R\"]],\"values\":{\"R\":\"root\"}}]}",
+  "elapsedMs": 6405
+}

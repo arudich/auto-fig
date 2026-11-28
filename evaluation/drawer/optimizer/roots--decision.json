@@ -1,0 +1,8 @@
+{
+  "arm": "roots",
+  "selected": "parent",
+  "reason": "Deriving the after state from the full traversal is a sound, transferable check, but this run does not show that it improved the diagram. The candidate neither verifies B, C, D, and E on the original input nor draws a readable after state for its replacement example. Keep the parent contract: its fixed-position comparison makes the pointer error visible, while the candidate's completion gain does not offset the loss of that comparison.",
+  "outcome": "The candidate completed without a reported error, but it did not deliver the predicted visual fix. Figure A preserves the find(E) chain and shows distinct before and after states, but incorrectly leaves B → A intact. Figure B switches to a shorter find(A) example and lists correct results for that example in text, yet draws both sets of arrows and node boxes in the upper view, leaving the lower view without a diagram. The observed first render was 14,000 ms for the candidate versus 3,786 ms for the parent, whose stream reported a completion error.",
+  "prediction": "A fix is a complete, renderable command whose after view shows B, C, D, and E pointing directly to R, A → R unchanged, and R still labeled as the representative.",
+  "sha256": "0094b9c26e8d98664cc85284d9818cfbe4a8542ef15313415c0069b776203c66"
+}
