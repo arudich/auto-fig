@@ -54,5 +54,39 @@ const fig = (() => {
       if (label !== '' && label != null) text(x+w/2,y+h/2,label,Math.min(19,h*.65));
     }};
   }
-  return {frame,grid,text,line,arrow,circle};
+  // Both views use the same vertex order and the same off-diagonal weights.
+  function couplings(vertices, matrix, [left,top,side], focus) {
+    const n=vertices.length;
+    if (n<1 || n>8 || matrix.length!==n || ![left,top,side].every(Number.isFinite) || side/n<=2 ||
+        !vertices.every(v=>v.length===3 && Number.isFinite(v[1]) && Number.isFinite(v[2])) ||
+        new Set(vertices.map(v=>v[0])).size!==n ||
+        !matrix.every(row=>row.length===n && row.every(Number.isFinite)))
+      throw Error('Supply labeled positions and one square matrix in matching order.');
+    if (focus && !(focus.length===2 && focus.every(i=>Number.isInteger(i) && i>=0 && i<n)))
+      throw Error('Choose an existing matrix entry to highlight.');
+    const selected=(i,j)=>focus && ((focus[0]===i && focus[1]===j) || (focus[0]===j && focus[1]===i));
+    const accent='#9a541e', normal='#556a75', cell=side/n;
+    for(let i=0;i<n;i++) {
+      for(let j=i+1;j<n;j++) {
+        if(matrix[i][j]!==matrix[j][i]) throw Error('Couplings need a symmetric matrix.');
+        if(matrix[i][j]!==0)
+          line(vertices[i].slice(1),vertices[j].slice(1),selected(i,j)?accent:normal,selected(i,j)?4:2);
+      }
+    }
+    for(let i=0;i<n;i++) {
+      const [name,x,y]=vertices[i];
+      draw('circle',{cx:x,cy:y,r:16,fill:'#fff',stroke:normal,'stroke-width':2});
+      text(x,y,name,15);
+      text(left+(i+.5)*cell,top-13,name,15);
+      text(left-12,top+(i+.5)*cell,name,15,ink,'end');
+      for(let j=0;j<n;j++) {
+        const value=matrix[i][j], active=selected(i,j);
+        draw('rect',{x:left+j*cell+1,y:top+i*cell+1,width:cell-2,height:cell-2,
+          fill:active?'#f7dcbd':value===0?'#f4f6f7':'#e1eaf1'});
+        text(left+(j+.5)*cell,top+(i+.5)*cell,String(+value.toPrecision(3)),
+             Math.min(17,cell*.39),active?accent:value===0?'#627078':ink);
+      }
+    }
+  }
+  return {frame,grid,text,line,arrow,circle,couplings};
 })();

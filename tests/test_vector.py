@@ -15,6 +15,18 @@ class VectorTests(unittest.TestCase):
         self.assertEqual([round(float(c.attrib['cx'])) for c in list(root)[:4]],[140,100,60,100])
         self.assertEqual(root[-1].text,'A < B')
 
+    def test_couplings_uses_the_same_matrix_for_edges_cells_and_labels(self):
+        def snapshot(vertices, matrix):
+            program=f'fig.couplings({vertices!r},{matrix!r},[400,35,150],[0,1])'
+            return list(ElementTree.fromstring(figures.render(dict(kind='vector',title='State',program=program))))
+        before=snapshot([['A',50,80],['B',130,35],['C',210,80]],[[2,-1,0],[-1,2,-1],[0,-1,2]])
+        after=snapshot([['A',50,80],['C',210,80]],[[1.5,-.5],[-.5,1.5]])
+        self.assertEqual(sum(mark.tag.endswith('}line') for mark in before),2)
+        edges=[mark for mark in after if mark.tag.endswith('}line')]
+        self.assertEqual([(e.get('x1'),e.get('x2')) for e in edges],[('50','210')])
+        self.assertEqual(sum(mark.text=='-0.5' for mark in after),2)
+        self.assertNotIn('B',[mark.text for mark in after])
+
     def test_local_arrow_marker_inherits_stroke(self):
         root=ElementTree.fromstring(figures.render(dict(kind='vector',title='Direction',program=
             "draw('line',{x1:0,y1:0,x2:8,y2:8,stroke:'teal','marker-end':'url(#arrow)'})")))
