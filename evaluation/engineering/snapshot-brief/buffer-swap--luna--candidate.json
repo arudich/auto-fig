@@ -1,0 +1,130 @@
+{
+  "id": "buffer-swap",
+  "model": "gpt-6-luna",
+  "condition": "candidate",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "double",
+      "kind": "vector",
+      "headline": "Double Buffering Keeps In-Progress Pixels Offscreen",
+      "title": "Paint One Buffer; Show the Other",
+      "height": 620,
+      "program": "const xA=250,xB=750,y=270,w=280,h=190; function frame(x,label,fill,stroke){draw('rect',{x:x-w/2,y:y-h/2,width:w,height:h,rx:10,fill,stroke,'stroke-width':4});draw('text',{x,y:y-h/2-28,'font-size':24,'font-weight':'bold','text-anchor':'middle',fill:'#222'},label);} function rows(x,painted){for(let i=0;i<5;i++){let yy=y-h/2+18+i*32;draw('line',{x1:x-w/2+18,y1:yy,x2:x+w/2-18,y2:yy,stroke:i<painted?'#355f97':'#bbb','stroke-width':12,'stroke-linecap':'round'});} } frame(xA,'Buffer A · displayed','#eaf2fc','#355f97'); rows(xA,5); frame(xB,'Buffer B · being painted','#fff','#146c5a'); rows(xB,3); draw('text',{x:250,y:430,'font-size':20,'text-anchor':'middle',fill:'#355f97'},'Display reads A');draw('text',{x:750,y:430,'font-size':20,'text-anchor':'middle',fill:'#146c5a'},'GPU paints B');draw('line',{x1:390,y1:270,x2:610,y2:270,stroke:'#555','stroke-width':3});draw('text',{x:500,y:246,'font-size':19,'text-anchor':'middle',fill:'#222'},'vertical blank');draw('path',{d:'M590 260 L610 270 L590 280',fill:'none',stroke:'#555','stroke-width':3});draw('text',{x:500,y:318,'font-size':17,'text-anchor':'middle',fill:'#222'},'swap roles');draw('rect',{x:90,y:505,width:820,height:70,rx:8,fill:'#f3f3f3',stroke:'#777','stroke-width':1});draw('text',{x:500,y:535,'font-size':20,'text-anchor':'middle',fill:'#222'},'Single buffer: paint directly into the image being scanned out.');draw('text',{x:500,y:562,'font-size':18,'text-anchor':'middle',fill:'#a12e36'},'A scanline can pass some old rows and then newly painted rows → tearing.');"
+    },
+    {
+      "op": "panel",
+      "id": "swap",
+      "kind": "vector",
+      "title": "At Vertical Blank, Swap Which Buffer Is Visible",
+      "height": 400,
+      "program": "function frame(x,label,color){draw('rect',{x:x-165,y:110,width:330,height:170,rx:10,fill:'#fff',stroke:color,'stroke-width':4});draw('text',{x,y:92,'font-size':23,'font-weight':'bold','text-anchor':'middle',fill:'#222'},label);for(let i=0;i<4;i++)draw('line',{x1:x-130,y1:145+i*32,x2:x+130,y2:145+i*32,stroke:color,'stroke-width':11,'stroke-linecap':'round'});}frame(250,'Before blank · A shown','#355f97');frame(750,'After blank · B shown','#146c5a');draw('text',{x:250,y:310,'font-size':18,'text-anchor':'middle',fill:'#355f97'},'A = complete frame');draw('text',{x:750,y:310,'font-size':18,'text-anchor':'middle',fill:'#146c5a'},'B = finished frame');draw('line',{x1:430,y1:195,x2:570,y2:195,stroke:'#555','stroke-width':3});draw('path',{d:'M552 185 L572 195 L552 205',fill:'none',stroke:'#555','stroke-width':3});draw('text',{x:500,y:170,'font-size':18,'text-anchor':'middle',fill:'#222'},'swap at blank');draw('text',{x:500,y:370,'font-size':18,'text-anchor':'middle',fill:'#222'},'The scanout switches complete images, never midway through painting.');"
+    },
+    {
+      "op": "panel",
+      "id": "tear",
+      "kind": "vector",
+      "title": "Single Buffer: One Scanout Can Contain Two Moments",
+      "height": 400,
+      "program": "draw('text',{x:500,y:55,'font-size':22,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'Display scans top → bottom while the same buffer is edited');draw('rect',{x:220,y:90,width:560,height:240,fill:'#fff',stroke:'#555','stroke-width':3});for(let i=0;i<6;i++){let yy=110+i*34;draw('line',{x1:250,y1:yy,x2:750,y2:yy,stroke:i<3?'#355f97':'#146c5a','stroke-width':18,'stroke-linecap':'round'});}draw('line',{x1:220,y1:199,x2:780,y2:199,stroke:'#a12e36','stroke-width':4,'stroke-dasharray':'8 6'});draw('text',{x:500,y:365,'font-size':19,'text-anchor':'middle',fill:'#222'},'Tear line: above is the old frame; below is the new frame.');draw('text',{x:500,y:220,'font-size':16,'text-anchor':'middle',fill:'#a12e36'},'update meets scan');"
+    }
+  ],
+  "prompt": "Explain how two buffers prevent a display from showing a partly updated frame. The screen is reading frame A while frame B is being painted, then the display swaps at vertical blank. What would tearing look like with a single buffer?",
+  "instructionsSha256": "8157fdcc9664e51b9c23e1557e6e52abe4e77649c35dfa8387689bc94078a6d7",
+  "reasoningEffort": "low",
+  "firstTextMs": 1063,
+  "firstRenderedPanelMs": 11607,
+  "panels": [
+    {
+      "id": "double",
+      "kind": "vector",
+      "readyMs": 11607,
+      "renderMs": 130.21
+    },
+    {
+      "id": "swap",
+      "kind": "vector",
+      "readyMs": 18629,
+      "renderMs": 135.28
+    },
+    {
+      "id": "tear",
+      "kind": "vector",
+      "readyMs": 23817,
+      "renderMs": 120.38
+    }
+  ],
+  "usage": {
+    "input_tokens": 5970,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1271,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7241,
+    "attribution": {
+      "items": {
+        "msg_0c94bf152700220b016b0b448cf7f887d28233bfff8ae855f9": {
+          "input_tokens": 62,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 62,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0c94bf152700220b016b0b448d87cc87d28eae47dc0ca92469": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1265,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1265
+            }
+          ]
+        },
+        "msg_0c94bf152700220b016b0b44a44cb887d2beec8c7f8d6f2a7e": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 6,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 6
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 5906,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"double\",\"kind\":\"vector\",\"headline\":\"Double Buffering Keeps In-Progress Pixels Offscreen\",\"title\":\"Paint One Buffer; Show the Other\",\"height\":620,\"program\":\"const xA=250,xB=750,y=270,w=280,h=190; function frame(x,label,fill,stroke){draw('rect',{x:x-w/2,y:y-h/2,width:w,height:h,rx:10,fill,stroke,'stroke-width':4});draw('text',{x,y:y-h/2-28,'font-size':24,'font-weight':'bold','text-anchor':'middle',fill:'#222'},label);} function rows(x,painted){for(let i=0;i<5;i++){let yy=y-h/2+18+i*32;draw('line',{x1:x-w/2+18,y1:yy,x2:x+w/2-18,y2:yy,stroke:i<painted?'#355f97':'#bbb','stroke-width':12,'stroke-linecap':'round'});} } frame(xA,'Buffer A · displayed','#eaf2fc','#355f97'); rows(xA,5); frame(xB,'Buffer B · being painted','#fff','#146c5a'); rows(xB,3); draw('text',{x:250,y:430,'font-size':20,'text-anchor':'middle',fill:'#355f97'},'Display reads A');draw('text',{x:750,y:430,'font-size':20,'text-anchor':'middle',fill:'#146c5a'},'GPU paints B');draw('line',{x1:390,y1:270,x2:610,y2:270,stroke:'#555','stroke-width':3});draw('text',{x:500,y:246,'font-size':19,'text-anchor':'middle',fill:'#222'},'vertical blank');draw('path',{d:'M590 260 L610 270 L590 280',fill:'none',stroke:'#555','stroke-width':3});draw('text',{x:500,y:318,'font-size':17,'text-anchor':'middle',fill:'#222'},'swap roles');draw('rect',{x:90,y:505,width:820,height:70,rx:8,fill:'#f3f3f3',stroke:'#777','stroke-width':1});draw('text',{x:500,y:535,'font-size':20,'text-anchor':'middle',fill:'#222'},'Single buffer: paint directly into the image being scanned out.');draw('text',{x:500,y:562,'font-size':18,'text-anchor':'middle',fill:'#a12e36'},'A scanline can pass some old rows and then newly painted rows → tearing.');\"} \n{\"op\":\"panel\",\"id\":\"swap\",\"kind\":\"vector\",\"title\":\"At Vertical Blank, Swap Which Buffer Is Visible\",\"height\":400,\"program\":\"function frame(x,label,color){draw('rect',{x:x-165,y:110,width:330,height:170,rx:10,fill:'#fff',stroke:color,'stroke-width':4});draw('text',{x,y:92,'font-size':23,'font-weight':'bold','text-anchor':'middle',fill:'#222'},label);for(let i=0;i<4;i++)draw('line',{x1:x-130,y1:145+i*32,x2:x+130,y2:145+i*32,stroke:color,'stroke-width':11,'stroke-linecap':'round'});}frame(250,'Before blank · A shown','#355f97');frame(750,'After blank · B shown','#146c5a');draw('text',{x:250,y:310,'font-size':18,'text-anchor':'middle',fill:'#355f97'},'A = complete frame');draw('text',{x:750,y:310,'font-size':18,'text-anchor':'middle',fill:'#146c5a'},'B = finished frame');draw('line',{x1:430,y1:195,x2:570,y2:195,stroke:'#555','stroke-width':3});draw('path',{d:'M552 185 L572 195 L552 205',fill:'none',stroke:'#555','stroke-width':3});draw('text',{x:500,y:170,'font-size':18,'text-anchor':'middle',fill:'#222'},'swap at blank');draw('text',{x:500,y:370,'font-size':18,'text-anchor':'middle',fill:'#222'},'The scanout switches complete images, never midway through painting.');\"} \n{\"op\":\"panel\",\"id\":\"tear\",\"kind\":\"vector\",\"title\":\"Single Buffer: One Scanout Can Contain Two Moments\",\"height\":400,\"program\":\"draw('text',{x:500,y:55,'font-size':22,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'Display scans top → bottom while the same buffer is edited');draw('rect',{x:220,y:90,width:560,height:240,fill:'#fff',stroke:'#555','stroke-width':3});for(let i=0;i<6;i++){let yy=110+i*34;draw('line',{x1:250,y1:yy,x2:750,y2:yy,stroke:i<3?'#355f97':'#146c5a','stroke-width':18,'stroke-linecap':'round'});}draw('line',{x1:220,y1:199,x2:780,y2:199,stroke:'#a12e36','stroke-width':4,'stroke-dasharray':'8 6'});draw('text',{x:500,y:365,'font-size':19,'text-anchor':'middle',fill:'#222'},'Tear line: above is the old frame; below is the new frame.');draw('text',{x:500,y:220,'font-size':16,'text-anchor':'middle',fill:'#a12e36'},'update meets scan');\"} \nend",
+  "elapsedMs": 23872
+}

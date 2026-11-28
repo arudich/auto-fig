@@ -1,0 +1,102 @@
+{
+  "id": "buffer-swap",
+  "model": "gpt-6-luna",
+  "condition": "parent",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "buffers",
+      "kind": "vector",
+      "headline": "Two Buffers Keep Each Displayed Frame Complete",
+      "title": "The screen reads A while the GPU paints B; swap only at vertical blank",
+      "height": 650,
+      "program": "// Two-buffer diagram: same frame boundary, contrasting single-buffer failure.\nconst navy='#24364b', blue='#d9e8fa', teal='#c4e8dd', red='#f9d9d8', ink='#22313f', muted='#65758b', orange='#b85c00';\nfunction text(x,y,s,size=18,color=ink,anchor='middle',weight=400){draw('text',{x,y,'font-size':size,fill:color,'text-anchor':anchor,'font-weight':weight},s)}\nfunction line(x1,y1,x2,y2,color=ink,w=2,dash=''){draw('line',{x1,y1,x2,y2,stroke:color,'stroke-width':w,...(dash?{'stroke-dasharray':dash}:{})})}\nfunction rect(x,y,w,h,fill,stroke=navy,sw=2){draw('rect',{x,y,width:w,height:h,fill,stroke,'stroke-width':sw,rx:8})}\nfunction arrow(x1,y1,x2,y2,color=ink,w=3){line(x1,y1,x2,y2,color,w);const a=Math.atan2(y2-y1,x2-x1),l=10;draw('polygon',{points:`${x2},${y2} ${x2-l*Math.cos(a-.45)},${y2-l*Math.sin(a-.45)} ${x2-l*Math.cos(a+.45)},${y2-l*Math.sin(a+.45)}`,fill:color})}\ntext(45,48,'DOUBLE BUFFER',23,navy,'start',700);text(545,48,'During scanout',16,muted);text(45,355,'SINGLE BUFFER',23,navy,'start',700);text(545,355,'Write overlaps scanout',16,muted);\n// clean two-buffer state\nrect(55,85,190,82,blue);text(150,115,'Buffer A',22,navy);text(150,145,'complete frame  n',17,ink);\nrect(55,205,190,82,teal);text(150,235,'Buffer B',22,'#146c5a');text(150,265,'paint frame  n+1',17,ink);\n// display scan\nrect(690,100,245,165,'#fff',navy,3);text(812,130,'DISPLAY SCAN',16,muted, 'middle',700);rect(715,145,195,96,'#dce8f4','#8ca2ba',1);draw('path',{d:'M715 193 Q760 155 812 192 T910 190 L910 241 L715 241 Z',fill:'#7ba8d6',stroke:'none'});line(715,193,910,193,'#fff',2);text(812,258,'one complete frame',15,navy);\narrow(250,125,675,165,'#355f97',4);text(455,119,'screen reads A',17,'#355f97');arrow(250,246,440,246,'#146c5a',3);text(345,276,'GPU paints B',16,'#146c5a');\n// vertical blank gate then exchange roles\nrect(475,80,150,62,'#fff4dc','#b85c00',2);text(550,105,'VERTICAL BLANK',15,orange,'middle',700);text(550,127,'safe swap point',14,ink);arrow(625,111,676,146,orange,3);\ntext(500,316,'At the boundary: A ⇄ B',20,navy,'middle',700);text(500,338,'new complete buffer becomes the scan source',15,muted);\n// single buffer frame: read and write same storage, scan crosses update boundary\nrect(55,400,220,182,blue);text(165,430,'ONE BUFFER',20,navy,'middle',700);draw('path',{d:'M75 465 Q125 438 165 465 T255 462 L255 552 L75 552 Z',fill:'#7ba8d6',stroke:'none'});draw('path',{d:'M75 465 Q125 438 165 465 T255 462',fill:'none',stroke:'#fff','stroke-width':2});line(75,505,255,505,red,5);text(165,500,'update happens here',14,'#a12e36','middle',700);text(165,571,'same memory being read + painted',15,navy);\n// scanline reads top old image, lower new image\narrow(275,445,420,445,'#355f97',3);arrow(275,548,420,548,'#146c5a',3);text(345,430,'scan reads',14,'#355f97');text(345,577,'writer has replaced lower part',14,'#146c5a');\nrect(690,400,245,182,'#fff',navy,3);text(812,430,'TEARING',18,'#a12e36','middle',700);rect(715,445,195,110,'#dce8f4','#8ca2ba',1);draw('path',{d:'M715 445 L910 445 L910 495 L715 495 Z',fill:'#7ba8d6',stroke:'none'});draw('path',{d:'M715 495 L910 495 L910 555 L715 555 Z',fill:'#e7a65a',stroke:'none'});line(715,495,910,495,'#a12e36',4);text(812,576,'old upper / new lower; seam jumps',15,'#a12e36','middle',700);arrow(420,496,675,496,'#a12e36',3);\ntext(500,625,'Swap at vertical blank changes which buffer is scanned—not the pixels mid-frame.',17,ink,'middle',700);"
+    }
+  ],
+  "prompt": "Explain how two buffers prevent a display from showing a partly updated frame. The screen is reading frame A while frame B is being painted, then the display swaps at vertical blank. What would tearing look like with a single buffer?",
+  "instructionsSha256": "c5fe7ec0eb9cad191611a2e0818f2f0714f236d66a416fba51e801a911b33ac3",
+  "reasoningEffort": "low",
+  "firstTextMs": 1049,
+  "firstRenderedPanelMs": 25914,
+  "panels": [
+    {
+      "id": "buffers",
+      "kind": "vector",
+      "readyMs": 25914,
+      "renderMs": 142.03
+    }
+  ],
+  "usage": {
+    "input_tokens": 5872,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 2718,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 8590,
+    "attribution": {
+      "items": {
+        "msg_0eb64cce1ba93c7f016b0b445a2dac87d2a26ed0937a3b9b56": {
+          "input_tokens": 62,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 62,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0eb64cce1ba93c7f016b0b445acd9887d2bb5e3e85772de170": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1384,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1384
+            }
+          ]
+        },
+        "msg_0eb64cce1ba93c7f016b0b4473bb9087d2b37788a8da87682f": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1334,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1334
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 5808,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"buffers\",\"kind\":\"vector\",\"headline\":\"Two Buffers Keep Each Displayed Frame Complete\",\"title\":\"The screen reads A while the GPU paints B; swap only at vertical blank\",\"height\":650,\"program\":\"// Two-buffer diagram: same frame boundary, contrasting single-buffer failure.\\nconst navy='#24364b', blue='#d9e8fa', teal='#c4e8dd', red='#f9d9d8', ink='#22313f', muted='#65758b', orange='#b85c00';\\nfunction text(x,y,s,size=18,color=ink,anchor='middle',weight=400){draw('text',{x,y,'font-size':size,fill:color,'text-anchor':anchor,'font-weight':weight},s)}\\nfunction line(x1,y1,x2,y2,color=ink,w=2,dash=''){draw('line',{x1,y1,x2,y2,stroke:color,'stroke-width':w,...(dash?{'stroke-dasharray':dash}:{})})}\\nfunction rect(x,y,w,h,fill,stroke=navy,sw=2){draw('rect',{x,y,width:w,height:h,fill,stroke,'stroke-width':sw,rx:8})}\\nfunction arrow(x1,y1,x2,y2,color=ink,w=3){line(x1,y1,x2,y2,color,w);const a=Math.atan2(y2-y1,x2-x1),l=10;draw('polygon',{points:`${x2},${y2} ${x2-l*Math.cos(a-.45)},${y2-l*Math.sin(a-.45)} ${x2-l*Math.cos(a+.45)},${y2-l*Math.sin(a+.45)}`,fill:color})}\\ntext(45,48,'DOUBLE BUFFER',23,navy,'start',700);text(545,48,'During scanout',16,muted);text(45,355,'SINGLE BUFFER',23,navy,'start',700);text(545,355,'Write overlaps scanout',16,muted);\\n// clean two-buffer state\\nrect(55,85,190,82,blue);text(150,115,'Buffer A',22,navy);text(150,145,'complete frame  n',17,ink);\\nrect(55,205,190,82,teal);text(150,235,'Buffer B',22,'#146c5a');text(150,265,'paint frame  n+1',17,ink);\\n// display scan\\nrect(690,100,245,165,'#fff',navy,3);text(812,130,'DISPLAY SCAN',16,muted, 'middle',700);rect(715,145,195,96,'#dce8f4','#8ca2ba',1);draw('path',{d:'M715 193 Q760 155 812 192 T910 190 L910 241 L715 241 Z',fill:'#7ba8d6',stroke:'none'});line(715,193,910,193,'#fff',2);text(812,258,'one complete frame',15,navy);\\narrow(250,125,675,165,'#355f97',4);text(455,119,'screen reads A',17,'#355f97');arrow(250,246,440,246,'#146c5a',3);text(345,276,'GPU paints B',16,'#146c5a');\\n// vertical blank gate then exchange roles\\nrect(475,80,150,62,'#fff4dc','#b85c00',2);text(550,105,'VERTICAL BLANK',15,orange,'middle',700);text(550,127,'safe swap point',14,ink);arrow(625,111,676,146,orange,3);\\ntext(500,316,'At the boundary: A ⇄ B',20,navy,'middle',700);text(500,338,'new complete buffer becomes the scan source',15,muted);\\n// single buffer frame: read and write same storage, scan crosses update boundary\\nrect(55,400,220,182,blue);text(165,430,'ONE BUFFER',20,navy,'middle',700);draw('path',{d:'M75 465 Q125 438 165 465 T255 462 L255 552 L75 552 Z',fill:'#7ba8d6',stroke:'none'});draw('path',{d:'M75 465 Q125 438 165 465 T255 462',fill:'none',stroke:'#fff','stroke-width':2});line(75,505,255,505,red,5);text(165,500,'update happens here',14,'#a12e36','middle',700);text(165,571,'same memory being read + painted',15,navy);\\n// scanline reads top old image, lower new image\\narrow(275,445,420,445,'#355f97',3);arrow(275,548,420,548,'#146c5a',3);text(345,430,'scan reads',14,'#355f97');text(345,577,'writer has replaced lower part',14,'#146c5a');\\nrect(690,400,245,182,'#fff',navy,3);text(812,430,'TEARING',18,'#a12e36','middle',700);rect(715,445,195,110,'#dce8f4','#8ca2ba',1);draw('path',{d:'M715 445 L910 445 L910 495 L715 495 Z',fill:'#7ba8d6',stroke:'none'});draw('path',{d:'M715 495 L910 495 L910 555 L715 555 Z',fill:'#e7a65a',stroke:'none'});line(715,495,910,495,'#a12e36',4);text(812,576,'old upper / new lower; seam jumps',15,'#a12e36','middle',700);arrow(420,496,675,496,'#a12e36',3);\\ntext(500,625,'Swap at vertical blank changes which buffer is scanned—not the pixels mid-frame.',17,ink,'middle',700);\"} \n nii' \n{\"op\":\"panel\",\"id\":\"buffers\",\"kind\":\"vector\",\"headline\":\"Two Buffers Keep Each Displayed Frame Complete\",\"title\":\"The screen reads A while the GPU paints B; swap only at vertical blank\",\"height\":650,\"program\":\"// Two-buffer diagram: same frame boundary, contrasting single-buffer failure.\\nconst navy='#24364b', blue='#d9e8fa', teal='#c4e8dd', red='#f9d9d8', ink='#22313f', muted='#65758b', orange='#b85c00';\\nfunction text(x,y,s,size=18,color=ink,anchor='middle',weight=400){draw('text',{x,y,'font-size':size,fill:color,'text-anchor':anchor,'font-weight':weight},s)}\\nfunction line(x1,y1,x2,y2,color=ink,w=2,dash=''){draw('line',{x1,y1,x2,y2,stroke:color,'stroke-width':w,...(dash?{'stroke-dasharray':dash}:{})})}\\nfunction rect(x,y,w,h,fill,stroke=navy,sw=2){draw('rect',{x,y,width:w,height:h,fill,stroke,'stroke-width':sw,rx:8})}\\nfunction arrow(x1,y1,x2,y2,color=ink,w=3){line(x1,y1,x2,y2,color,w);const a=Math.atan2(y2-y1,x2-x1),l=10;draw('polygon',{points:`${x2},${y2} ${x2-l*Math.cos(a-.45)},${y2-l*Math.sin(a-.45)} ${x2-l*Math.cos(a+.45)},${y2-l*Math.sin(a+.45)}`,fill:color})}\\ntext(45,48,'DOUBLE BUFFER',23,navy,'start',700);text(545,48,'During scanout',16,muted);text(45,355,'SINGLE BUFFER',23,navy,'start',700);text(545,355,'Write overlaps scanout',16,muted);\\nrect(55,85,190,82,blue);text(150,115,'Buffer A',22,navy);text(150,145,'complete frame  n',17,ink);\\nrect(55,205,190,82,teal);text(150,235,'Buffer B',22,'#146c5a');text(150,265,'paint frame  n+1',17,ink);\\nrect(690,100,245,165,'#fff',navy,3);text(812,130,'DISPLAY SCAN',16,muted,'middle',700);rect(715,145,195,96,'#dce8f4','#8ca2ba',1);draw('path',{d:'M715 193 Q760 155 812 192 T910 190 L910 241 L715 241 Z',fill:'#7ba8d6',stroke:'none'});line(715,193,910,193,'#fff',2);text(812,258,'one complete frame',15,navy);\\narrow(250,125,675,165,'#355f97',4);text(455,119,'screen reads A',17,'#355f97');arrow(250,246,440,246,'#146c5a',3);text(345,276,'GPU paints B',16,'#146c5a');\\nrect(475,80,150,62,'#fff4dc','#b85c00',2);text(550,105,'VERTICAL BLANK',15,orange,'middle',700);text(550,127,'safe swap point',14,ink);arrow(625,111,676,146,orange,3);\\ntext(500,316,'At the boundary: A ⇄ B',20,navy,'middle',700);text(500,338,'new complete buffer becomes the scan source',15,muted);\\nrect(55,400,220,182,blue);text(165,430,'ONE BUFFER',20,navy,'middle',700);draw('path',{d:'M75 465 Q125 438 165 465 T255 462 L255 552 L75 552 Z',fill:'#7ba8d6',stroke:'none'});draw('path',{d:'M75 465 Q125 438 165 465 T255 462',fill:'none',stroke:'#fff','stroke-width':2});line(75,505,255,505,red,5);text(165,500,'update happens here',14,'#a12e36','middle',700);text(165,571,'same memory being read + painted',15,navy);\\narrow(275,445,420,445,'#355f97',3);arrow(275,548,420,548,'#146c5a',3);text(345,430,'scan reads',14,'#355f97');text(345,577,'writer has replaced lower part',14,'#146c5a');\\nrect(690,400,245,182,'#fff',navy,3);text(812,430,'TEARING',18,'#a12e36','middle',700);rect(715,445,195,110,'#dce8f4','#8ca2ba',1);draw('path',{d:'M715 445 L910 445 L910 495 L715 495 Z',fill:'#7ba8d6',stroke:'none'});draw('path',{d:'M715 495 L910 495 L910 555 L715 555 Z',fill:'#e7a65a',stroke:'none'});line(715,495,910,495,'#a12e36',4);text(812,576,'old upper / new lower; seam jumps',15,'#a12e36','middle',700);arrow(420,496,675,496,'#a12e36',3);\\ntext(500,625,'Swap at vertical blank changes which buffer is scanned—not the pixels mid-frame.',17,ink,'middle',700);\"}",
+  "elapsedMs": 49878
+}

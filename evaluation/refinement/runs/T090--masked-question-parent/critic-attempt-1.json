@@ -1,0 +1,86 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "prompt": "Explain how the fast Fourier transform reuses two smaller sums.",
+  "image": "evaluation/engineering/fft-sums/fft--luna--prior.png",
+  "imageSha256": "3b1b3cbeacfaadbfae4b7bb45cb4e8e2ba9b6636e2c1a20c93dacc7caef89659",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n",
+  "status": "complete",
+  "usage": {
+    "input_tokens": 7728,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 799,
+    "output_tokens_details": {
+      "reasoning_tokens": 511
+    },
+    "total_tokens": 8527,
+    "attribution": {
+      "items": {
+        "msg_0ecad850700a89bf016b0b45e1fe5087d2b836aa104a7753fc": {
+          "input_tokens": 7487,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 15,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 7472,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0ecad850700a89bf016b0b45ec57d087d29945ff79355ef995": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 288,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 288
+            }
+          ]
+        },
+        "rs_0ecad850700a89bf016b0b45ec127487d29cbea774f29aa92b": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 511
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 239,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The eight sample columns show that even-index weights match between bins 1 and 5, while odd-index weights reverse; the bottom then labels the resulting sums as E + T and E − T. The arrows illustrate those combinations for this particular pair of bins.\",\"observation\":\"The picture gives the example’s values but never makes the general reuse rule explicit: for each k, the same even- and odd-index 4-point transforms produce bins k and k+4, with the odd sum multiplied by the twiddle factor W₈ᵏ and then added or subtracted. Without that rule, a first-time reader may mistake the example’s E and T values for a special case rather than the FFT’s reusable computation.\",\"instruction\":\"Add the general split equations beside the example: E[k]=Σⱼx[2j]W₄ᵏʲ, O[k]=Σⱼx[2j+1]W₄ᵏʲ, and X[k], X[k+4]=E[k]±W₈ᵏO[k] for k=0,…,3; identify the displayed k=1 pair as an illustration.\",\"preserve\":\"Keep the eight-sample inputs, the contrasting even/odd weight arrows, and the bin 1/bin 5 worked example with its vector evidence.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The eight sample columns show that even-index weights match between bins 1 and 5, while odd-index weights reverse; the bottom then labels the resulting sums as E + T and E − T. The arrows illustrate those combinations for this particular pair of bins.",
+    "observation": "The picture gives the example’s values but never makes the general reuse rule explicit: for each k, the same even- and odd-index 4-point transforms produce bins k and k+4, with the odd sum multiplied by the twiddle factor W₈ᵏ and then added or subtracted. Without that rule, a first-time reader may mistake the example’s E and T values for a special case rather than the FFT’s reusable computation.",
+    "instruction": "Add the general split equations beside the example: E[k]=Σⱼx[2j]W₄ᵏʲ, O[k]=Σⱼx[2j+1]W₄ᵏʲ, and X[k], X[k+4]=E[k]±W₈ᵏO[k] for k=0,…,3; identify the displayed k=1 pair as an illustration.",
+    "preserve": "Keep the eight-sample inputs, the contrasting even/odd weight arrows, and the bin 1/bin 5 worked example with its vector evidence."
+  },
+  "elapsedMs": 15980
+}

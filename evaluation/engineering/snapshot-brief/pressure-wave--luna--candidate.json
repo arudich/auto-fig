@@ -1,0 +1,103 @@
+{
+  "id": "pressure-wave",
+  "model": "gpt-6-luna",
+  "condition": "candidate",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "rope",
+      "kind": "vector",
+      "headline": "A Fixed End Reverses The Pulse, Not The Rope",
+      "title": "Track the pulse shape and the end point during reflection",
+      "key": "Illustrative snapshots: pulse travels right → reflects inverted → travels left; the fixed support keeps the endpoint at zero.",
+      "height": 600,
+      "program": "const xs=[120,240,360,480,600,720,840]; const ys=[350,350,350,350,350,350,350];\n// Rope support and baseline\n draw('line',{x1:100,y1:350,x2:900,y2:350,stroke:'#777','stroke-width':2});\n draw('rect',{x:900,y:210,width:28,height:280,fill:'#ddd',stroke:'#555','stroke-width':2});\n draw('text',{x:914,y:195,'font-size':18,'text-anchor':'middle',fill:'#333'},'fixed support');\n draw('text',{x:115,y:380,'font-size':17,fill:'#333'},'rope at rest');\n // Three snapshots, each has same horizontal rope baseline and pulse location/state\n const panels=[{y:90,label:'1  Approaching',cx:720,sgn:-1,dir:1},{y:275,label:'2  At the fixed end',cx:875,sgn:0,dir:1},{y:460,label:'3  Departing',cx:720,sgn:1,dir:-1}];\n for(const p of panels){\n   draw('text',{x:105,y:p.y-45,'font-size':21,'font-weight':'bold',fill:'#222'},p.label);\n   draw('line',{x1:250,y1:p.y,x2:900,y2:p.y,stroke:'#aaa','stroke-width':2});\n   if(p.sgn!==0){\n     const cx=p.cx, A=48, w=95;\n     const pts=[]; for(let i=0;i<=40;i++){const x=cx-w+2*w*i/40; const u=(x-cx)/w; const y=p.y+p.sgn*A*Math.exp(-5*u*u); pts.push([x,y]);}\n     draw('polyline',{points:pts.map(q=>q.join(',')).join(' '),fill:'none',stroke:'#146c5a','stroke-width':5,'stroke-linecap':'round'});\n   } else {\n     // incident and reflected contributions meet and cancel at endpoint; show a small inverted remnant\n     draw('path',{d:`M 760 ${p.y} C 800 ${p.y-25}, 835 ${p.y-25}, 875 ${p.y} C 885 ${p.y+7}, 893 ${p.y+5}, 900 ${p.y}`,fill:'none',stroke:'#146c5a','stroke-width':5});\n     draw('text',{x:690,y:p.y-28,'font-size':16,fill:'#355f97'},'incident + inverted reflection');\n   }\n   draw('line',{x1:900,y1:p.y-36,x2:900,y2:p.y+36,stroke:'#a12e36','stroke-width':4});\n   draw('circle',{cx:900,cy:p.y,r:6,fill:'#a12e36'});\n   draw('text',{x:885,y:p.y+58,'font-size':15,'text-anchor':'end',fill:'#a12e36'},'endpoint stays at zero');\n   if(p.dir===1) draw('text',{x:350,y:p.y-12,'font-size':20,fill:'#355f97'},'→');\n   if(p.dir===-1) draw('text',{x:350,y:p.y-12,'font-size':20,fill:'#355f97'},'←');\n }\n draw('text',{x:110,y:570,'font-size':18,fill:'#333'},'The rope’s material points move transversely; the pulse shape is the disturbance traveling along the rope.');"
+    }
+  ],
+  "prompt": "A short transverse pulse on a rope reflects from a fixed end. Explain what happens to the pulse and to the piece of rope just next to the support as the pulse arrives and departs.",
+  "instructionsSha256": "8157fdcc9664e51b9c23e1557e6e52abe4e77649c35dfa8387689bc94078a6d7",
+  "reasoningEffort": "low",
+  "firstTextMs": 750,
+  "firstRenderedPanelMs": 16934,
+  "panels": [
+    {
+      "id": "rope",
+      "kind": "vector",
+      "readyMs": 16934,
+      "renderMs": 127.6
+    }
+  ],
+  "usage": {
+    "input_tokens": 5963,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 902,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6865,
+    "attribution": {
+      "items": {
+        "msg_0647912250d44ce2016b0b44a57af487d2bafb0877f5236c26": {
+          "input_tokens": 55,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 55,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0647912250d44ce2016b0b44a5e89087d2bb1668368d8cdeed": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 896,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 896
+            }
+          ]
+        },
+        "msg_0647912250d44ce2016b0b44b60dec87d290002fc80c0fac47": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 6,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 6
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 5906,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 17030,
+  "charsPerSecond": 156,
+  "elapsedMs": 17030
+}

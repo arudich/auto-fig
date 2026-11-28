@@ -1,0 +1,29 @@
+{
+  "hypothesis": "A first-mark-to-conclusion check makes the needed dependencies visible without forcing a timeline on a static claim.",
+  "baseline": "c07894d",
+  "decision": "Keep the drawer edit experimental unless it improves a visible dependency on at least one task, preserves correctness, and produces a complete, readable figure on both. This small engineering screen cannot establish a general quality gain.",
+  "design": "Four Luna draws, one per task and brief, alternate order. Same renderer, low effort, no retries. Inspect pixels using the stated checks. A missing figure fails all checks. Compare first-panel and total times separately.",
+  "cases": [
+    {
+      "id": "copy-on-write",
+      "prompt": "How does copy-on-write preserve what a parent process sees when its child writes? At fork, two virtual pages contain 3 and 7. The child writes 9 into the first page and leaves the second alone.",
+      "checks": [
+        "The initial mapping shows both processes sharing the same physical storage.",
+        "The reader can track the first page through the child's write, including which mapping changes.",
+        "The final values for both processes and continued sharing of the second page are visible."
+      ],
+      "title": "Copy-on-write memory"
+    },
+    {
+      "id": "voronoi-vertices",
+      "prompt": "Why do three nearest-site regions meet at the center of the circle through three noncollinear sites, if there are no other sites?",
+      "checks": [
+        "The three sites and their regions have identifiable counterparts.",
+        "Distances or perpendicular bisectors visibly establish equal distance from the proposed meeting point.",
+        "The relationship between equal nearest distances and the three-region junction is legible in a static view."
+      ],
+      "title": "Voronoi regions"
+    }
+  ],
+  "criticDesign": "Two fixed historical images, T017 (two spatial indexes) and T037 (card protocol), two fresh Luna critiques per image. Both critics see the identical PNG and reader objective; no human comments, IDs, or filenames in model input. Compare whether each independently identifies the specific source of reading-order difficulty in T017.06 and T037.01. Count a hit only when the diagnosis identifies the relevant relationship, not just a vague complaint about clarity. Retrospective calibration; these families informed project development. No human acceptance inferred."
+}

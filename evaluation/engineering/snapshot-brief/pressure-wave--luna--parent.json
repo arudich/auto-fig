@@ -1,0 +1,108 @@
+{
+  "id": "pressure-wave",
+  "model": "gpt-6-luna",
+  "condition": "parent",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "rope",
+      "kind": "vector",
+      "title": "A Fixed-End Reflection Reverses the Pulse, Not the Rope",
+      "headline": "A Fixed End Flips the Pulse; Each Rope Segment Moves Transversely and Returns",
+      "height": 760,
+      "program": "const X=x=>100+800*x, Y=y=>390-190*y; const line=(x1,y1,x2,y2,c,w=3)=>draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w}); const txt=(x,y,s,size=19,c='#243447',anchor='middle')=>draw('text',{x,y,'font-size':size,fill:c,'text-anchor':anchor,'font-family':'sans-serif'},s); const rope=(points,c='#355f97',w=5)=>{let d=points.map((p,i)=>(i?'L':'M')+' '+X(p[0])+' '+Y(p[1])).join(' ');draw('path',{d,fill:'none',stroke:c,'stroke-width':w,'stroke-linejoin':'round','stroke-linecap':'round'});}; // panel frames\n[95,340,585].forEach(y=>draw('rect',{x:65,y,width:870,height:190,rx:10,fill:'#f7f9fb',stroke:'#d7dee7','stroke-width':1.5}));\nconst base=0, support=.9; [160,405,650].forEach(y=>{line(100,y,820,y,'#9aa6b2',2); draw('rect',{x:820,y:y-54,width:24,height:108,fill:'#65727f'}); for(let k=0;k<5;k++)line(844,y-42+k*21,865,y-55+k*21,'#65727f',2);});\n// incoming positive pulse: toward fixed support\nrope([[0,0],[.56,0],[.63,.08],[.70,.34],[.77,.08],[.84,0],[.9,0]]); txt(180,123,'Before contact',23,'#243447'); txt(485,123,'incoming crest',18,'#146c5a'); draw('arrow',{x1:600,y1:177,x2:730,y2:177,stroke:'#146c5a','stroke-width':3,'marker-end':'url(#arrow)'}); txt(455,263,'Rope is at rest here; disturbance travels right',17);\n// contact instant: fixed endpoint stays zero, rope segment adjacent moving down\nrope([[0,0],[.66,0],[.72,.04],[.78,.11],[.84,.19],[.9,0]],'#146c5a'); txt(180,368,'As pulse reaches support',23); txt(470,422,'Support holds endpoint fixed: y = 0',18,'#a12e36'); draw('arrow',{x1:790,y1:440,x2:790,y2:400,stroke:'#a12e36','stroke-width':3}); txt(610,510,'Adjacent segment is displaced transversely',17);\n// reflected inverted pulse traveling left; shape negative behind endpoint\nrope([[0,0],[.55,0],[.62,-.07],[.69,-.30],[.76,-.07],[.83,0],[.9,0]],'#355f97'); txt(180,613,'After reflection',23); txt(495,667,'inverted pulse travels left',18,'#355f97'); draw('arrow',{x1:735,y1:705,x2:585,y2:705,stroke:'#355f97','stroke-width':3}); txt(485,748,'Each piece of rope moves briefly, then returns to equilibrium',17);\n// consistent support / captions\n"
+    }
+  ],
+  "prompt": "A short transverse pulse on a rope reflects from a fixed end. Explain what happens to the pulse and to the piece of rope just next to the support as the pulse arrives and departs.",
+  "instructionsSha256": "c5fe7ec0eb9cad191611a2e0818f2f0714f236d66a416fba51e801a911b33ac3",
+  "reasoningEffort": "low",
+  "firstTextMs": 1095,
+  "firstRenderedPanelMs": 15929,
+  "panels": [
+    {
+      "id": "rope",
+      "kind": "vector",
+      "readyMs": 15929,
+      "renderMs": 113.37
+    }
+  ],
+  "usage": {
+    "input_tokens": 5865,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1765,
+    "output_tokens_details": {
+      "reasoning_tokens": 218
+    },
+    "total_tokens": 7630,
+    "attribution": {
+      "items": {
+        "msg_024fdca5646dff40016b0b44b72b6c87d2b65dd152c9d8a02e": {
+          "input_tokens": 55,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 55,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_024fdca5646dff40016b0b44b7db7c87d2ac9389b5dafc725f": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 834,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 834
+            }
+          ]
+        },
+        "msg_024fdca5646dff40016b0b44cacfd087d2a9d22916f268c5e7": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 713,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 713
+            }
+          ]
+        },
+        "rs_024fdca5646dff40016b0b44cab43487d2a752c3c73c64ed73": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 218
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 5808,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"rope\",\"kind\":\"vector\",\"title\":\"A Fixed-End Reflection Reverses the Pulse, Not the Rope\",\"headline\":\"A Fixed End Flips the Pulse; Each Rope Segment Moves Transversely and Returns\",\"height\":760,\"program\":\"const X=x=>100+800*x, Y=y=>390-190*y; const line=(x1,y1,x2,y2,c,w=3)=>draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w}); const txt=(x,y,s,size=19,c='#243447',anchor='middle')=>draw('text',{x,y,'font-size':size,fill:c,'text-anchor':anchor,'font-family':'sans-serif'},s); const rope=(points,c='#355f97',w=5)=>{let d=points.map((p,i)=>(i?'L':'M')+' '+X(p[0])+' '+Y(p[1])).join(' ');draw('path',{d,fill:'none',stroke:c,'stroke-width':w,'stroke-linejoin':'round','stroke-linecap':'round'});}; // panel frames\\n[95,340,585].forEach(y=>draw('rect',{x:65,y,width:870,height:190,rx:10,fill:'#f7f9fb',stroke:'#d7dee7','stroke-width':1.5}));\\nconst base=0, support=.9; [160,405,650].forEach(y=>{line(100,y,820,y,'#9aa6b2',2); draw('rect',{x:820,y:y-54,width:24,height:108,fill:'#65727f'}); for(let k=0;k<5;k++)line(844,y-42+k*21,865,y-55+k*21,'#65727f',2);});\\n// incoming positive pulse: toward fixed support\\nrope([[0,0],[.56,0],[.63,.08],[.70,.34],[.77,.08],[.84,0],[.9,0]]); txt(180,123,'Before contact',23,'#243447'); txt(485,123,'incoming crest',18,'#146c5a'); draw('arrow',{x1:600,y1:177,x2:730,y2:177,stroke:'#146c5a','stroke-width':3,'marker-end':'url(#arrow)'}); txt(455,263,'Rope is at rest here; disturbance travels right',17);\\n// contact instant: fixed endpoint stays zero, rope segment adjacent moving down\\nrope([[0,0],[.66,0],[.72,.04],[.78,.11],[.84,.19],[.9,0]],'#146c5a'); txt(180,368,'As pulse reaches support',23); txt(470,422,'Support holds endpoint fixed: y = 0',18,'#a12e36'); draw('arrow',{x1:790,y1:440,x2:790,y2:400,stroke:'#a12e36','stroke-width':3}); txt(610,510,'Adjacent segment is displaced transversely',17);\\n// reflected inverted pulse traveling left; shape negative behind endpoint\\nrope([[0,0],[.55,0],[.62,-.07],[.69,-.30],[.76,-.07],[.83,0],[.9,0]],'#355f97'); txt(180,613,'After reflection',23); txt(495,667,'inverted pulse travels left',18,'#355f97'); draw('arrow',{x1:735,y1:705,x2:585,y2:705,stroke:'#355f97','stroke-width':3}); txt(485,748,'Each piece of rope moves briefly, then returns to equilibrium',17);\\n// consistent support / captions\\n\"} (analysis) (commentary){\"op\":\"panel\",\"id\":\"rope\",\"kind\":\"vector\",\"title\":\"A Fixed-End Reflection Reverses the Pulse, Not the Rope\",\"headline\":\"A Fixed End Flips the Pulse; Each Rope Segment Moves Transversely and Returns\",\"height\":760,\"program\":\"const X=x=>100+800*x, Y=(cy,y)=>cy-150*y; const line=(x1,y1,x2,y2,c,w=3)=>draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w}); const txt=(x,y,s,size=18,c='#243447',anchor='middle')=>draw('text',{x,y,'font-size':size,fill:c,'text-anchor':anchor,'font-family':'sans-serif'},s); const rope=(cy,pts,c='#355f97')=>draw('path',{d:pts.map((p,i)=>(i?'L':'M')+' '+X(p[0])+' '+Y(cy,p[1])).join(' '),fill:'none',stroke:c,'stroke-width':5,'stroke-linejoin':'round','stroke-linecap':'round'}); const rows=[145,380,615]; rows.forEach(cy=>{draw('rect',{x:65,y:cy-85,width:870,height:185,rx:10,fill:'#f7f9fb',stroke:'#d7dee7','stroke-width':1.5});line(100,cy,820,cy,'#9aa6b2',2);draw('rect',{x:820,y:cy-48,width:24,height:96,fill:'#65727f'});for(let k=0;k<5;k++)line(844,cy-40+k*20,865,cy-53+k*20,'#65727f',2);});\\ntxt(160,78,'Before contact',22); rope(rows[0],[[0,0],[.55,0],[.62,.08],[.69,.32],[.76,.08],[.83,0],[.9,0]],'#146c5a'); txt(492,115,'incoming crest',17,'#146c5a'); line(600,125,740,125,'#146c5a',3); txt(465,265,'The disturbance travels toward the support',16);\\ntxt(190,315,'As the pulse reaches the support',22); rope(rows[1],[[0,0],[.66,0],[.72,.04],[.78,.11],[.84,.19],[.9,0]],'#146c5a'); txt(610,412,'Adjacent rope segment is displaced',17,'#146c5a'); txt(755,448,'Support fixes endpoint: y = 0',16,'#a12e36');\\ntxt(170,550,'After reflection',22); rope(rows[2],[[0,0],[.55,0],[.62,-.07],[.69,-.30],[.76,-.07],[.83,0],[.9,0]],'#355f97'); txt(486,665,'Inverted pulse travels back to the left',17,'#355f97'); line(735,690,590,690,'#355f97',3); txt(490,735,'The segment moves briefly, then returns to equilibrium',16);\"}",
+  "elapsedMs": 32756
+}

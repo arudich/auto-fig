@@ -1,0 +1,80 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "prompt": "Explain binary search on a sorted array, with a small comparison to linear search.",
+  "image": "evaluation/human/images/T031.png",
+  "imageSha256": "45442de13b876dfcc192fc164d72d7bd5c963f283d81a95eed5cd19c86db4ff7",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n",
+  "status": "complete",
+  "usage": {
+    "input_tokens": 953,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 230,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1183,
+    "attribution": {
+      "items": {
+        "msg_0682f12a6506a5e6016b0b45cf374487d281c298583baea26b": {
+          "input_tokens": 712,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 19,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 693,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0682f12a6506a5e6016b0b45cfef3087d2b28aeac3c175805c": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 230,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 230
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 239,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The figure asks how binary search finds 62 and compares it with linear search. In the array, the highlighted midpoints 35, 68, 48, then 62 are paired with comparisons that direct the reader right, left, right, then to the match; the lower row shows linear search reaching 62 on check 11.\",\"observation\":\"The first step is visually unsupported: after 35 < 62, the next row keeps 43–97, but the initial array does not mark which values were discarded or show how that retained range is positioned. Faint dashes suggest gaps but do not identify the eliminated values, so the halving process is harder to verify than the comparison text implies.\",\"instruction\":\"Make each step's active interval explicit by outlining or shading the retained range and fading the discarded values, while aligning the next interval to the original array indices. Keep the midpoint comparisons and linear-search comparison.\",\"preserve\":\"Preserve the sorted input, target 62, midpoint sequence and directional decisions, and the check-count comparison; these support the central explanation.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The figure asks how binary search finds 62 and compares it with linear search. In the array, the highlighted midpoints 35, 68, 48, then 62 are paired with comparisons that direct the reader right, left, right, then to the match; the lower row shows linear search reaching 62 on check 11.",
+    "observation": "The first step is visually unsupported: after 35 < 62, the next row keeps 43–97, but the initial array does not mark which values were discarded or show how that retained range is positioned. Faint dashes suggest gaps but do not identify the eliminated values, so the halving process is harder to verify than the comparison text implies.",
+    "instruction": "Make each step's active interval explicit by outlining or shading the retained range and fading the discarded values, while aligning the next interval to the original array indices. Keep the midpoint comparisons and linear-search comparison.",
+    "preserve": "Preserve the sorted input, target 62, midpoint sequence and directional decisions, and the check-count comparison; these support the central explanation."
+  },
+  "elapsedMs": 5565
+}

@@ -1,0 +1,94 @@
+[
+  {
+    "case": "copy-on-write",
+    "arm": "parent",
+    "record": "evaluation/engineering/reading-order/copy-on-write--luna--parent.json",
+    "recordSha256": "c5d1795dfae36258bbe9df113e1cf1382e409a93afebaea664c3235fd957be21",
+    "image": "evaluation/engineering/reading-order/copy-on-write--luna--parent.png",
+    "imageSha256": "a64c46427e9e10ac31d88c210f31bc85080ab36aadd5309aa9a11b00577ca2b5",
+    "checks": [
+      [
+        "The initial mapping shows both processes sharing the same physical storage.",
+        "partial"
+      ],
+      [
+        "The reader can track the first page through the child's write, including which mapping changes.",
+        "missing"
+      ],
+      [
+        "The final values for both processes and continued sharing of the second page are visible.",
+        "partial"
+      ]
+    ],
+    "finding": "The right-side second mapping is missing in the fork view. In the final state, page 2 covers page 1. A footer supplies the values."
+  },
+  {
+    "case": "copy-on-write",
+    "arm": "candidate",
+    "record": "evaluation/engineering/reading-order/copy-on-write--luna--candidate.json",
+    "recordSha256": "f1e8bf6c1d2a02125af4fc5a7d2113efb00caecc3673b550c0df809a304344f6",
+    "image": "evaluation/engineering/reading-order/copy-on-write--luna--candidate.png",
+    "imageSha256": "f87759a0c3de5a133f62fad21142b5dd39d1a6e9e274be599d6757a8251c4a8f",
+    "checks": [
+      [
+        "The initial mapping shows both processes sharing the same physical storage.",
+        "partial"
+      ],
+      [
+        "The reader can track the first page through the child's write, including which mapping changes.",
+        "partial"
+      ],
+      [
+        "The final values for both processes and continued sharing of the second page are visible.",
+        "visible"
+      ]
+    ],
+    "finding": "The new red mapping is drawn over the earlier green one above the write divider. The bottom names both final mappings and the shared frame."
+  },
+  {
+    "case": "voronoi-vertices",
+    "arm": "parent",
+    "record": "evaluation/engineering/reading-order/voronoi-vertices--luna--parent.json",
+    "recordSha256": "419c3c084c4fa21ed4fa4391219d9de97beb47fa1fe77675487e12cf77920b84",
+    "image": "evaluation/engineering/reading-order/voronoi-vertices--luna--parent.png",
+    "imageSha256": "9f4c2c6485a6370dd017e277a84a2e64de446f78069907797878639a6470d381",
+    "checks": [
+      [
+        "The three sites and their regions have identifiable counterparts.",
+        "partial"
+      ],
+      [
+        "Distances or perpendicular bisectors visibly establish equal distance from the proposed meeting point.",
+        "visible"
+      ],
+      [
+        "The relationship between equal nearest distances and the three-region junction is legible in a static view.",
+        "partial"
+      ]
+    ],
+    "finding": "Equal radii and their common center are visible. Region labels collide at the sites, and the lines extend beyond the actual Voronoi boundary rays."
+  },
+  {
+    "case": "voronoi-vertices",
+    "arm": "candidate",
+    "record": "evaluation/engineering/reading-order/voronoi-vertices--luna--candidate.json",
+    "recordSha256": "c71cf0f59fb3f57fd071c6e4f25fc7417783c6dc3d5a6b610c96ac0284142103",
+    "image": null,
+    "imageSha256": null,
+    "checks": [
+      [
+        "The three sites and their regions have identifiable counterparts.",
+        "no image"
+      ],
+      [
+        "Distances or perpendicular bisectors visibly establish equal distance from the proposed meeting point.",
+        "no image"
+      ],
+      [
+        "The relationship between equal nearest distances and the three-region junction is legible in a static view.",
+        "no image"
+      ]
+    ],
+    "finding": "The Unicode-only outer caption guard rejected $r$ and $O$. There was no displayed figure to assess."
+  }
+]

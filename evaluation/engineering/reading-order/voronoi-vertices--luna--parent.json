@@ -1,0 +1,88 @@
+{
+  "id": "voronoi-vertices",
+  "model": "gpt-6-luna",
+  "condition": "parent",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "voronoi",
+      "kind": "vector",
+      "headline": "Three Nearest-Site Regions Meet At The Circumcenter",
+      "title": "With only three noncollinear sites, each site owns the points closest to it",
+      "height": 600,
+      "program": "const cx=500, cy=300, R=170; const angles=[-90,30,150]; const pts=angles.map(a=>{const t=a*Math.PI/180;return [cx+R*Math.cos(t),cy+R*Math.sin(t)]}); const [A,B,C]=pts; const O=[cx,cy];\n// Three equal-radius site-to-center lines show that O is equally distant from all sites.\nfor(let i=0;i<3;i++){const p=pts[i]; draw('line',{x1:O[0],y1:O[1],x2:p[0],y2:p[1],stroke:'#777','stroke-width':2,'stroke-dasharray':'6 6'});}\n// Perpendicular bisectors of each site pair pass through O and divide the plane into nearest-site regions.\nconst bisectors=[[A,B],[B,C],[C,A]]; for(const [p,q] of bisectors){const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2; const dx=q[0]-p[0],dy=q[1]-p[1]; const L=300; const ux=-dy/Math.hypot(dx,dy),uy=dx/Math.hypot(dx,dy); draw('line',{x1:mx-L*ux,y1:my-L*uy,x2:mx+L*ux,y2:my+L*uy,stroke:'#555','stroke-width':2});}\n// Circle through the three sites.\ndraw('circle',{cx,cy,r:R,fill:'none',stroke:'#355f97','stroke-width':2});\n// Equal-distance ticks make the defining relationship explicit.\nfor(const p of pts){const dx=p[0]-cx,dy=p[1]-cy,L=Math.hypot(dx,dy);const ux=dx/L,uy=dy/L,px=-uy,py=ux; const x=cx+.55*L*ux,y=cy+.55*L*uy;draw('line',{x1:x-5*px,y1:y-5*py,x2:x+5*px,y2:y+5*py,stroke:'#777','stroke-width':2});}\n// Sites and center.\nconst labels=['A','B','C']; for(let i=0;i<3;i++){const [x,y]=pts[i];draw('circle',{cx:x,cy:y,r:9,fill:['#a12e36','#146c5a','#355f97'][i],stroke:'#fff','stroke-width':2});draw('text',{x:x+(i===0?0:i===1?20:-20),y:y+(i===0?-16:8),'font-size':20,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'Site '+labels[i]);}\ndraw('circle',{cx,cy,r:7,fill:'#f28e2b',stroke:'#fff','stroke-width':2});draw('text',{x:cx+13,y:cy-12,'font-size':19,'font-weight':'bold',fill:'#222'},'O: equal distance to A, B, C');\n// Region labels placed inside the three nearest-site sectors.\ndraw('text',{x:500,y:105,'font-size':17,'font-weight':'bold','text-anchor':'middle',fill:'#a12e36'},'Nearest to A');draw('text',{x:670,y:390,'font-size':17,'font-weight':'bold','text-anchor':'middle',fill:'#146c5a'},'Nearest to B');draw('text',{x:330,y:390,'font-size':17,'font-weight':'bold','text-anchor':'middle',fill:'#355f97'},'Nearest to C');\ndraw('text',{x:500,y:550,'font-size':17,'text-anchor':'middle',fill:'#333'},'Each boundary is a perpendicular bisector: points on it are equally far from that pair.');"
+    }
+  ],
+  "prompt": "Why do three nearest-site regions meet at the center of the circle through three noncollinear sites, if there are no other sites?",
+  "instructionsSha256": "c5fe7ec0eb9cad191611a2e0818f2f0714f236d66a416fba51e801a911b33ac3",
+  "reasoningEffort": "low",
+  "firstTextMs": 881,
+  "firstRenderedPanelMs": 17401,
+  "panels": [
+    {
+      "id": "voronoi",
+      "kind": "vector",
+      "readyMs": 17401,
+      "renderMs": 133.5
+    }
+  ],
+  "usage": {
+    "input_tokens": 5854,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 917,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6771,
+    "attribution": {
+      "items": {
+        "msg_0eddca61692f6de9016b0b43cabb5087d2a91bc5b67d03c5a0": {
+          "input_tokens": 44,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 44,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0eddca61692f6de9016b0b43cb333887d2b5d81b4499c224d2": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 917,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 917
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 5808,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 17402,
+  "charsPerSecond": 155,
+  "elapsedMs": 17402
+}

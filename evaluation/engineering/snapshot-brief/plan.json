@@ -1,0 +1,26 @@
+{
+  "hypothesis": "Providing a reusable local drawing frame for each state lets a drawer preserve object identity without superimposing successive states. A reference to the new operation is the only prompt difference.",
+  "decision": "Require both candidate streams to complete and a visible continuity gain over the parent in at least one family with no regression in the other before recommending this operation to all drawers. Distinguish tool availability from actual use. One call per cell, no retries.",
+  "cases": [
+    {
+      "id": "buffer-swap",
+      "prompt": "Explain how two buffers prevent a display from showing a partly updated frame. The screen is reading frame A while frame B is being painted, then the display swaps at vertical blank. What would tearing look like with a single buffer?",
+      "checks": [
+        "The reader can identify what the display reads before and after the swap.",
+        "The same buffers remain identifiable across the change.",
+        "The failure with a single buffer has visible evidence."
+      ],
+      "title": "Double buffering"
+    },
+    {
+      "id": "pressure-wave",
+      "prompt": "A short transverse pulse on a rope reflects from a fixed end. Explain what happens to the pulse and to the piece of rope just next to the support as the pulse arrives and departs.",
+      "checks": [
+        "The incident and inverted reflected pulse have discernible directions.",
+        "A particular piece of rope remains identifiable at a fixed horizontal coordinate.",
+        "The pictures distinguish pulse propagation from the motion of the rope material."
+      ],
+      "title": "Reflected rope pulse"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "prompt": "Explain how to communicate which fifth playing card is hidden by ordering the four visible cards using the majority-color strategy.",
+  "image": "evaluation/human/images/T037.png",
+  "imageSha256": "432d0e0d58bc680ecdde80542175ff22918329eadaa92cca37f7ec565729c63c",
+  "instructions": "Read in the order the layout invites. In trace, name the first meaningful mark, the next evidence it leads to, and what that evidence establishes. If an explanation depends on a prerequisite introduced too late, or if the same entity changes state without a visible connection, identify the first such break and what the reader must reconstruct. For a static claim, trace the spatial relationship. A clear single view can pass. Avoid penalizing a figure for lacking a sequence its subject does not need.\n\nRead the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n",
+  "status": "complete",
+  "usage": {
+    "input_tokens": 1358,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 303,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1661,
+    "attribution": {
+      "items": {
+        "msg_00f43dd37aad5a14016b0b43e9afe487d2a6b6691366494c9d": {
+          "input_tokens": 1020,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 25,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 995,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_00f43dd37aad5a14016b0b43eacc7887d2bfb3b82db6b91afb": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 303,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 303
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 336,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The title and four face-up cards introduce the question, then the color key and “Two of Each Color” panel explain that a red lead signals a red pocket card. The lower section tries to connect an ordering of the visible cards to a pocket card, but its examples do not establish a clear, consistent method.\",\"observation\":\"The first break is the claim that the cycle A♥ … K♥ → A♦ … K♦ ↷ A♥ has 25 steps: from K♦ to A♥ it wraps only one step, while the displayed 18-step and 2-step jumps are not explained by the shown four-card order. The table then says skip the 8♥ and count unseen reds after K♦, but labels A♥ as 1st even though A♥ is the next red; its 2nd card, 2♥, is therefore unsupported. The reader must reconstruct which order and counting rule actually produce the pocket card.\",\"instruction\":\"Replace the cycle/jump and table-counting sections with one worked example that explicitly defines the cyclic order, shows the four visible cards placed in that order, and demonstrates the exact count that selects the pocket card; verify the count against the example. Keep the majority-color rule and the two-color case if they remain correct.\",\"preserve\":\"Keep the opening deal, card question, color key, and majority-color explanation: these make the setup and intended red/black signal easy to understand.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The title and four face-up cards introduce the question, then the color key and “Two of Each Color” panel explain that a red lead signals a red pocket card. The lower section tries to connect an ordering of the visible cards to a pocket card, but its examples do not establish a clear, consistent method.",
+    "observation": "The first break is the claim that the cycle A♥ … K♥ → A♦ … K♦ ↷ A♥ has 25 steps: from K♦ to A♥ it wraps only one step, while the displayed 18-step and 2-step jumps are not explained by the shown four-card order. The table then says skip the 8♥ and count unseen reds after K♦, but labels A♥ as 1st even though A♥ is the next red; its 2nd card, 2♥, is therefore unsupported. The reader must reconstruct which order and counting rule actually produce the pocket card.",
+    "instruction": "Replace the cycle/jump and table-counting sections with one worked example that explicitly defines the cyclic order, shows the four visible cards placed in that order, and demonstrates the exact count that selects the pocket card; verify the count against the example. Keep the majority-color rule and the two-color case if they remain correct.",
+    "preserve": "Keep the opening deal, card question, color key, and majority-color explanation: these make the setup and intended red/black signal easy to understand."
+  },
+  "elapsedMs": 7087
+}

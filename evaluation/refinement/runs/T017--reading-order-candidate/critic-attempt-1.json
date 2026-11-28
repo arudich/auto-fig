@@ -1,0 +1,80 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "prompt": "Explain how a bounding volume hierarchy and an octree organize the same point search.",
+  "image": "evaluation/human/images/T017.png",
+  "imageSha256": "8f668ef0fe76ea759615a8c2174b005b16d95e3199aec297cce1d33bf3bb0114",
+  "instructions": "Read in the order the layout invites. In trace, name the first meaningful mark, the next evidence it leads to, and what that evidence establishes. If an explanation depends on a prerequisite introduced too late, or if the same entity changes state without a visible connection, identify the first such break and what the reader must reconstruct. For a static claim, trace the spatial relationship. A clear single view can pass. Avoid penalizing a figure for lacking a sequence its subject does not need.\n\nRead the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n",
+  "status": "complete",
+  "usage": {
+    "input_tokens": 1199,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 260,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1459,
+    "attribution": {
+      "items": {
+        "msg_0e7adeb8a2bc53c6016b0b43e3d9d887d2a488dc8510185da9": {
+          "input_tokens": 861,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 19,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 842,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0e7adeb8a2bc53c6016b0b43e47ef887d28971d226775c5d18": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 260,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 260
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 336,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The title and paired diagrams frame the question as how BVH and octree answer the same search for points inside Q. On the BVH side, Q overlaps the A–B box but misses the C–D box, so the reader follows the point list and tests A and B, returning B; on the octree side, Q appears inside cell 3, whose entry points to B, returning B after one test.\",\"observation\":\"The first unsupported inference is on the octree side: the text says a cell splits again if it contains two points, and the lower-cell table marks cell 1 as “split” for C and D, but the drawing gives no visible link from cell 1 to its child cells 0 and 1. The reader must reconstruct that hierarchy to understand how the shown cells and point entries relate, weakening the comparison of how each tree locates candidates.\",\"instruction\":\"Add explicit parent-to-child connectors or a small nested-cell inset showing cell 1 splitting into cells 0 and 1 around C and D; keep the search path to cell 3 highlighted.\",\"preserve\":\"Keep the shared query Q, the same four points, the two contrasting organization rules, and the candidate-test outcomes.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The title and paired diagrams frame the question as how BVH and octree answer the same search for points inside Q. On the BVH side, Q overlaps the A–B box but misses the C–D box, so the reader follows the point list and tests A and B, returning B; on the octree side, Q appears inside cell 3, whose entry points to B, returning B after one test.",
+    "observation": "The first unsupported inference is on the octree side: the text says a cell splits again if it contains two points, and the lower-cell table marks cell 1 as “split” for C and D, but the drawing gives no visible link from cell 1 to its child cells 0 and 1. The reader must reconstruct that hierarchy to understand how the shown cells and point entries relate, weakening the comparison of how each tree locates candidates.",
+    "instruction": "Add explicit parent-to-child connectors or a small nested-cell inset showing cell 1 splitting into cells 0 and 1 around C and D; keep the search path to cell 3 highlighted.",
+    "preserve": "Keep the shared query Q, the same four points, the two contrasting organization rules, and the candidate-test outcomes."
+  },
+  "elapsedMs": 5760
+}
