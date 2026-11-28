@@ -2,7 +2,7 @@
 
 [![Progress and the slide-quality decision](progress.png)](progress.png)
 
-[Updated heat slide at full size](../engineering/diffusion-marked-ticks/bottleneck--luna--current.png) · [Report source](authors/whole-network-1.json)
+ · [Report source](authors/equal-rates-3.json)
 
 <details><summary>Experiment plots and complete run atlas</summary>
 
@@ -102,7 +102,7 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R039](../engineering/round2-replays/bezier--luna--fieldguide.json) | bezier | luna · fieldguide | [PNG](../engineering/round2-replays/bezier--luna--fieldguide.png) | All three recursive interpolation levels use the same points and reach (3,4). Some small labels touch their marks. |
 | [R136](../engineering/destination-replay/bottle-inspection--luna--current.json) | bottle-inspection | luna · current | [PNG](../engineering/destination-replay/bottle-inspection--luna--current.png) | Offline replay of unchanged raw text. Both destinations, rates and focal shares are correct. The subtitle vaguely implies a common scanner rule. |
 | [R140](../engineering/outcome-color/bottle-inspection--luna--current.json) | bottle-inspection | luna · current | [PNG](../engineering/outcome-color/bottle-inspection--luna--current.png) | Unmodified saved command. The neutral inspection branch forwards 18 of the 30 inspected bottles from the plastic group. |
-| [R340](../engineering/diffusion-marked-ticks/bottleneck--luna--current.json) | bottleneck | luna · current | [PNG](../engineering/diffusion-marked-ticks/bottleneck--luna--current.png) | Shows the full update, labels the link rates and marks the measured early ticks. |
+| [R340](../engineering/diffusion-marked-ticks/bottleneck--luna--current.json) | bottleneck | luna · current | [PNG](../engineering/diffusion-marked-ticks/bottleneck--luna--current.png) · Reader accepted | Shows the full update, labels the link rates and marks the measured early ticks. |
 | [R341](../engineering/diffusion-paired-state/bottleneck--luna--current.json) | bottleneck | luna · current | [PNG](../engineering/diffusion-paired-state/bottleneck--luna--current.png) | All six initial and updated values appear in fixed locations. The preferred curves remain. |
 | [R345](../engineering/diffusion-recovery/bottleneck--luna--current.json) | bottleneck | luna · current | [PNG](../engineering/diffusion-recovery/bottleneck--luna--current.png) | Exact failed output now displays both contrasts with the missing-title fallback. |
 | [R347](../engineering/diffusion-snapshots/bottleneck--luna--current.json) | bottleneck | luna · current | [PNG](../engineering/diffusion-snapshots/bottleneck--luna--current.png) | Individual values can be traced but comparing trends requires reconstructing both group differences. |
@@ -381,7 +381,7 @@ Each keyed row links to its saved record and, when available, its exported figur
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
-| [R186](../engineering/mechanism-networks/graph-laplacian--luna--current.json) | graph-laplacian | luna · current | [PNG](../engineering/mechanism-networks/graph-laplacian--luna--current.png) | Model used fig.couplings. Graph and adjacency agree; warming rates +2,+1,−3 conserve total temperature. The temperatures and direction of heat flow live in separate lines of prose. |
+| [R186](../engineering/mechanism-networks/graph-laplacian--luna--current.json) | graph-laplacian | luna · current | [PNG](../engineering/mechanism-networks/graph-laplacian--luna--current.png) · Reader declined | Model used fig.couplings. Graph and adjacency agree; warming rates +2,+1,−3 conserve total temperature. The temperatures and direction of heat flow live in separate lines of prose. |
 
 ### Mechanism-payload · page 1 of 1
 
@@ -529,7 +529,7 @@ Each keyed row links to its saved record and, when available, its exported figur
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
-| [R269](../engineering/review-room-pilot/graph-laplacian--sol--current.json) | graph-laplacian | sol · current | [PNG](../engineering/review-room-pilot/graph-laplacian--sol--current.png) | — |
+| [R269](../engineering/review-room-pilot/graph-laplacian--sol--current.json) | graph-laplacian | sol · current | [PNG](../engineering/review-room-pilot/graph-laplacian--sol--current.png) · Reader declined | — |
 
 ### Ring-baseline · page 1 of 1
 
@@ -707,6 +707,33 @@ Each keyed row links to its saved record and, when available, its exported figur
 |---|---|---|---|---|
 | [R166](../engineering/threshold-verification/decision-stump--luna--current.json) | decision-stump | luna · current | [PNG](../engineering/threshold-verification/decision-stump--reviewed.png) · Revision requested | Six readings stay fixed. At cutoff 5 all are correct; at cutoff 3 only the low reading 4 becomes high. Colors and shapes identify truth, the red ring locates the mistake. |
 
+### Topology-control · page 1 of 1
+
+[![Topology-control · page 1 of 1](atlas/topology-control-R390.png)](atlas/topology-control-R390.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R390](../engineering/topology-control/cluster-transfer--luna--current.json) | cluster-transfer | luna · current | — | The drawer supplied a shared rate and a conflicting rate override for the bridge. Rendering rejected the command. |
+| [R391](../engineering/topology-control/equal-links--luna--current.json) | equal-links | luna · current | [PNG](../engineering/topology-control/equal-links--luna--current.png) | One scalar sets every link rate. Shows the correct gap trajectories. The ten-percent spread threshold is annotated later than its first occurrence because of roundoff. |
+
+### Topology-first · page 1 of 1
+
+[![Topology-first · page 1 of 1](atlas/topology-first-R392.png)](atlas/topology-first-R392.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R392](../engineering/topology-first/cluster-transfer--luna--current.json) | cluster-transfer | luna · current | [PNG](../engineering/topology-first/cluster-transfer--luna--current.png) | The bridge rate is 0.05 while all other rates are 1. This cannot isolate network shape. |
+| [R393](../engineering/topology-first/equal-links--luna--current.json) | equal-links | luna · current | [PNG](../engineering/topology-first/equal-links--luna--current.png) | Correct rates and input. Selected node D delayed the local update and the renderer defaulted to snapshots, obscuring the rate comparison. |
+
+### Topology-verified · page 1 of 1
+
+[![Topology-verified · page 1 of 1](atlas/topology-verified-R394.png)](atlas/topology-verified-R394.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R394](../engineering/topology-verified/cluster-transfer--luna--current.json) | cluster-transfer | luna · current | [PNG](../engineering/topology-verified/cluster-transfer--luna--current.png) | All seven links have rate 1. Two equal-rate cycles joined by a single ordinary link show the shape effect. |
+| [R395](../engineering/topology-verified/equal-links--luna--current.json) | equal-links | luna · current | [PNG](../engineering/topology-verified/equal-links--luna--current.png) | Preserves all rates and starting values. The fixed-position graphs and gap curves show the effect with an ordinary bridge. |
+
 ### Value-check · page 1 of 1
 
 [![Value-check · page 1 of 1](atlas/value-check-R119.png)](atlas/value-check-R119.png)
@@ -715,9 +742,9 @@ Each keyed row links to its saved record and, when available, its exported figur
 |---|---|---|---|---|
 | [R119](../engineering/value-check/immutable-snapshot--luna--payload.json) | immutable-snapshot | luna · payload | [PNG](../engineering/value-check/immutable-snapshot--luna--payload.png) | All bindings and contents after allocation are correct. The first state prematurely shows Y containing BAT. Fails fidelity. |
 
-### Sol report generation · page 1 of 3
+### Sol report generation · page 1 of 4
 
-[![Sol report generation · page 1 of 3](atlas/Sol-report-generation-R185.png)](atlas/Sol-report-generation-R185.png)
+[![Sol report generation · page 1 of 4](atlas/Sol-report-generation-R185.png)](atlas/Sol-report-generation-R185.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
@@ -728,16 +755,19 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R132](authors/calibrated-1.json) | calibrated | 6.2-sol · attempt 1 | [PNG](authors/calibrated-1.png) | — |
 | [R088](authors/comparison-1.json) | comparison | 6.2-sol · attempt 1 | [PNG](authors/comparison-1.png) | — |
 | [R321](authors/drawer-memory-1.json) | drawer-memory | 6.2-sol · attempt 1 | [PNG](authors/drawer-memory-1.png) | — |
-| [R209](authors/fft-finish-1.json) | fft-finish | 6.2-sol · attempt 1 | [PNG](authors/fft-finish-1.png) | — |
-| [R195](authors/fft-groups-1.json) | fft-groups | 6.2-sol · attempt 1 | [PNG](authors/fft-groups-1.png) | — |
-| [R202](authors/fft-pairs-1.json) | fft-pairs | 6.2-sol · attempt 1 | [PNG](authors/fft-pairs-1.png) | — |
+| [R396](authors/equal-rates-1.json) | equal-rates | 6.2-sol · attempt 1 | — | — |
+| [R397](authors/equal-rates-2.json) | equal-rates | 6.2-sol · attempt 2 | [PNG](authors/equal-rates-2.png) | — |
+| [R398](authors/equal-rates-3.json) | equal-rates | 6.2-sol · attempt 3 | [PNG](authors/equal-rates-3.png) | — |
 
-### Sol report generation · page 2 of 3
+### Sol report generation · page 2 of 4
 
-[![Sol report generation · page 2 of 3](atlas/Sol-report-generation-R187.png)](atlas/Sol-report-generation-R187.png)
+[![Sol report generation · page 2 of 4](atlas/Sol-report-generation-R209.png)](atlas/Sol-report-generation-R209.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R209](authors/fft-finish-1.json) | fft-finish | 6.2-sol · attempt 1 | [PNG](authors/fft-finish-1.png) | — |
+| [R195](authors/fft-groups-1.json) | fft-groups | 6.2-sol · attempt 1 | [PNG](authors/fft-groups-1.png) | — |
+| [R202](authors/fft-pairs-1.json) | fft-pairs | 6.2-sol · attempt 1 | [PNG](authors/fft-pairs-1.png) | — |
 | [R187](authors/fft-reader-review-1.json) | fft-reader-review | 6.2-sol · attempt 1 | [PNG](authors/fft-reader-review-1.png) | — |
 | [R192](authors/fft-sum-1.json) | fft-sum | 6.2-sol · attempt 1 | [PNG](authors/fft-sum-1.png) | — |
 | [R121](authors/handoff-1.json) | handoff | 6.2-sol · attempt 1 | [PNG](authors/handoff-1.png) | — |
@@ -745,16 +775,16 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R089](authors/history-1.json) | history | 6.2-sol · attempt 1 | [PNG](authors/history-1.png) | — |
 | [R244](authors/human-history-1.json) | human-history | 6.2-sol · attempt 1 | [PNG](authors/human-history-1.png) | — |
 | [R111](authors/latency-1.json) | latency | 6.2-sol · attempt 1 | [PNG](authors/latency-1.png) | — |
-| [R371](authors/network-refinement-1.json) | network-refinement | 6.2-sol · attempt 1 | [PNG](authors/network-refinement-1.png) | — |
-| [R142](authors/outcome-color-1.json) | outcome-color | 6.2-sol · attempt 1 | [PNG](authors/outcome-color-1.png) | — |
-| [R143](authors/outcome-color-2.json) | outcome-color | 6.2-sol · attempt 2 | [PNG](authors/outcome-color-2.png) | — |
 
-### Sol report generation · page 3 of 3
+### Sol report generation · page 3 of 4
 
-[![Sol report generation · page 3 of 3](atlas/Sol-report-generation-R322.png)](atlas/Sol-report-generation-R322.png)
+[![Sol report generation · page 3 of 4](atlas/Sol-report-generation-R371.png)](atlas/Sol-report-generation-R371.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R371](authors/network-refinement-1.json) | network-refinement | 6.2-sol · attempt 1 | [PNG](authors/network-refinement-1.png) | — |
+| [R142](authors/outcome-color-1.json) | outcome-color | 6.2-sol · attempt 1 | [PNG](authors/outcome-color-1.png) | — |
+| [R143](authors/outcome-color-2.json) | outcome-color | 6.2-sol · attempt 2 | [PNG](authors/outcome-color-2.png) | — |
 | [R322](authors/project-exports-1.json) | project-exports | 6.2-sol · attempt 1 | [PNG](authors/project-exports-1.png) | — |
 | [R323](authors/project-exports-2.json) | project-exports | 6.2-sol · attempt 2 | [PNG](authors/project-exports-2.png) | — |
 | [R270](authors/review-studio-1.json) | review-studio | 6.2-sol · attempt 1 | — | — |
@@ -762,6 +792,13 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R167](authors/scale-transfer-1.json) | scale-transfer | 6.2-sol · attempt 1 | — | — |
 | [R090](authors/selection-1.json) | selection | 6.2-sol · attempt 1 | [PNG](authors/selection-1.png) | — |
 | [R173](authors/threshold-legend-1.json) | threshold-legend | 6.2-sol · attempt 1 | [PNG](authors/threshold-legend-1.png) | — |
+
+### Sol report generation · page 4 of 4
+
+[![Sol report generation · page 4 of 4](atlas/Sol-report-generation-R372.png)](atlas/Sol-report-generation-R372.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
 | [R372](authors/whole-network-1.json) | whole-network | 6.2-sol · attempt 1 | [PNG](authors/whole-network-1.png) | — |
 
 ### Historical blind readers · page 1 of 3
@@ -879,10 +916,12 @@ Each keyed row links to its saved record and, when available, its exported figur
 
 ### Prospective readers · page 1 of 2
 
-[![Prospective readers · page 1 of 2](atlas/prospective-readers-R272.png)](atlas/prospective-readers-R272.png)
+[![Prospective readers · page 1 of 2](atlas/prospective-readers-R399.png)](atlas/prospective-readers-R399.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R399](../grader/topology-control/wave-results/diffusion-topology--after-first.json) | diffusion-topology | sol · after/before | [A](../engineering/topology-verified/cluster-transfer--luna--current.png) · [B](../engineering/topology-first/cluster-transfer--luna--current.png) | A shows that the single connection between the cycles is enough to separate the time scales even when every link follows the same rule. B shows a larger separation, but with both a single connection and reduced bridge conductance. B also makes the reader infer that the bridge label 0.05 is a conductance, not the per-step multiplier 0.005. The different checkpoint times and plot spans are not errors, but they rule out direct comparisons of displayed slopes. |
+| [R400](../grader/topology-control/wave-results/diffusion-topology--before-first.json) | diffusion-topology | sol · before/after | [A](../engineering/topology-first/cluster-transfer--luna--current.png) · [B](../engineering/topology-verified/cluster-transfer--luna--current.png) | Both figures show two rates of equalization, and their visible first-step arithmetic is consistent. B makes the cleaner case for network shape: all links have the same conductance, yet the single connection between the cycles limits exchange. A shows a larger separation, but its bridge is also deliberately weaker. |
 | [R272](../grader/graph-wave/wave-results/graph-diffusion--after-first.json) | graph-diffusion | sol · after/before | [A](../engineering/review-room-pilot/graph-laplacian--sol--current.png) · [B](../engineering/mechanism-networks/graph-laplacian--luna--current.png) | A puts temperatures on the vertices and labels the flow on each edge, then aligns each sum, rate, and update with its vertex. B shows a useful case where gains and losses compete, but the reader must match a separate temperature list to the path and infer the flow directions. The adjacency matrix repeats connectivity without helping that inference. |
 | [R273](../grader/graph-wave/wave-results/graph-diffusion--before-first.json) | graph-diffusion | sol · before/after | [A](../engineering/mechanism-networks/graph-laplacian--luna--current.png) · [B](../engineering/review-room-pilot/graph-laplacian--sol--current.png) | B puts temperatures on the vertices and differences on the flow arrows, then aligns each vertex with its sum, rate, and updated temperature. A makes the same sign rule computable, but readers must match temperatures from a separate line to the graph and infer flow direction. Its adjacency matrix confirms the neighbors without showing the flow. |
 | [R373](../grader/diffusion-final/wave-results/heat-baseline-check--after-first.json) | heat-baseline-check | sol · after/before | [A](../engineering/diffusion-pulse/bottleneck--luna--current.png) · [B](../engineering/diffusion-baseline/bottleneck--luna--current.png) | A links the starting node labels to a worked update and puts both gaps on one time axis, making the two rates easy to compare. B gives the full update rule and useful snapshots, but the main diagram shows step 5 without labeling it, and the slow-scale callouts appear normalized without saying so. |
@@ -891,15 +930,15 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R376](../grader/diffusion-final/wave-results/heat-slide--before-first.json) | heat-slide | sol · before/after | [A](../engineering/diffusion-trends/bottleneck--luna--current.png) · [B](../engineering/diffusion-snapshots/bottleneck--luna--current.png) | B makes the first transfer easier to verify node by node. A better explains the two rates: it plots the same labeled gaps on both time scales, so readers can see that the within-group gap collapses before the between-group gap changes much, without reconstructing that comparison from snapshots. |
 | [R385](../grader/shared-obstacles/wave-results/heat-update-check--after-first.json) | heat-update-check | sol · after/before | [A](../engineering/diffusion-paired-state/bottleneck--luna--current.png) · [B](../engineering/diffusion-trends/bottleneck--luna--current.png) | A is preferable because it shows the complete before-and-after state and lets the reader check both plotted measures directly. B explains the arithmetic at A more explicitly, but its “From” heading can read as a flow direction even though heat leaves A. No numerical contradiction is visible in either figure; capitalization is an editorial difference. |
 | [R386](../grader/shared-obstacles/wave-results/heat-update-check--before-first.json) | heat-update-check | sol · before/after | [A](../engineering/diffusion-trends/bottleneck--luna--current.png) · [B](../engineering/diffusion-paired-state/bottleneck--luna--current.png) | B makes the full first-step state visible, so readers can check conservation and connect both plotted gaps to the network without reconstructing missing values. A more explicitly shows both terms in A’s update. That is a useful feature, but it does not replace the missing output state. |
-| [R381](../grader/parent-repair/wave-results/parent-compression-release--after-first.json) | parent-compression-release | sol · after/before | [A](../engineering/parent-state/union-find--luna--current.png) · [B](../engineering/drawer-memory/union-find--luna--source.png) | A shows a complete full-compression result and explicitly gives the before-and-after link counts. Its issue is wording. B preserves the root and shortens the lookup as claimed, but leaves one extra hop from a visited node without identifying the operation as partial compression. |
-| [R382](../grader/parent-repair/wave-results/parent-compression-release--before-first.json) | parent-compression-release | sol · before/after | [A](../engineering/drawer-memory/union-find--luna--source.png) · [B](../engineering/parent-state/union-find--luna--current.png) | B shows a correct full-compression result and makes the 3-to-1 savings explicit. Its wording needs a small clarification. A preserves the root and shortens the lookup as advertised, but its unqualified path-compression example leaves B two links from the root. |
 
 ### Prospective readers · page 2 of 2
 
-[![Prospective readers · page 2 of 2](atlas/prospective-readers-R387.png)](atlas/prospective-readers-R387.png)
+[![Prospective readers · page 2 of 2](atlas/prospective-readers-R381.png)](atlas/prospective-readers-R381.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R381](../grader/parent-repair/wave-results/parent-compression-release--after-first.json) | parent-compression-release | sol · after/before | [A](../engineering/parent-state/union-find--luna--current.png) · [B](../engineering/drawer-memory/union-find--luna--source.png) | A shows a complete full-compression result and explicitly gives the before-and-after link counts. Its issue is wording. B preserves the root and shortens the lookup as claimed, but leaves one extra hop from a visited node without identifying the operation as partial compression. |
+| [R382](../grader/parent-repair/wave-results/parent-compression-release--before-first.json) | parent-compression-release | sol · before/after | [A](../engineering/drawer-memory/union-find--luna--source.png) · [B](../engineering/parent-state/union-find--luna--current.png) | B shows a correct full-compression result and makes the 3-to-1 savings explicit. Its wording needs a small clarification. A preserves the root and shortens the lookup as advertised, but its unqualified path-compression example leaves B two links from the root. |
 | [R387](../grader/shared-obstacles/wave-results/parent-pointer-check--after-first.json) | parent-pointer-check | sol · after/before | [A](../engineering/drawer-memory/union-find--luna--full.png) · [B](../engineering/drawer-memory/union-find--luna--source.png) | A is preferable because its caption gives the correct full-compression result, even though its drawing obscures it. B makes the changed links easier to follow, but leaves B→A unchanged without saying it is illustrating partial compression. |
 | [R388](../grader/shared-obstacles/wave-results/parent-pointer-check--before-first.json) | parent-pointer-check | sol · before/after | [A](../engineering/drawer-memory/union-find--luna--source.png) · [B](../engineering/drawer-memory/union-find--luna--full.png) | A makes the shortened path directly traceable from the drawing, even though it leaves one visited node uncompressed without saying so. B states the intended full update correctly in its caption, but its lower drawing does not let the reader verify that update. |
 | [R383](../grader/ring-first/wave-results/ring-join--after-first.json) | ring-join | sol · after/before | [A](../engineering/ring-computed/join--luna--current.png) · [B](../engineering/ring-baseline/join--luna--current.png) | A connects the placement rule, the changed arc, and a before-and-after lookup. B states the arc-splitting claim in its headline, but its marks explain a different traversal, leaving the reader to infer which server joined and which keys move. |

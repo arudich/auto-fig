@@ -18,6 +18,7 @@ from trial import measure
 
 MODEL='gpt-6.2-sol'
 REQUESTS={
+ 'equal-rates': """Draw a standalone scientific slide answering whether a single connection can slow heat exchange when every link conducts equally. Draw the two triangles with one versus three cross-links; make the changed routes visible. Preserve node names and topology. Use the SAME starting heat, time step, and link rate. Give the measured time to halve the gap between group means in each diagram and show both corresponding trajectories on ONE legible set of axes for seconds 0 through 8. Direct labels or clear legend, discrete samples and a half-gap guide. Use data for marks and numbers. Label the earlier weak bridge as a small contextual benchmark showing how much the old coefficient amplified the delay. Define the gap. Title Case headings and concise, large labels. Use as much height as needed, avoid overlaps. No evidenceSlots.""",
  'whole-network': """Make a visual engineering checkpoint with the actual revised heat slide as the dominant evidence. The reader has already chosen curves. Show what changed at the top: the entire graph at 0 and 1 seconds. In a compact secondary comparison show measured seconds to a first panel on the heat and dye prompts before and after the data-driven drawing library. Explain that the paired graphs shown here are an offline replay of the same Luna output; the times are from separate fresh Luna runs. Show the actual first-turn test on a different algorithm: how many parent links remain after halving versus how many halving iterations. End with the actual reader question about whether the new heat slide can stand alone, and identify the next experiment. Use concise Title Case headings and visibly separate the report from the specimen. Supply exactly one evidenceSlots entry keyed 'Updated heat slide' and preserve its aspect ratio, ideally at least 850 of the 1000 units wide. Avoid any duplicate heading/subtitle. Don't manufacture a human approval. Keep text generous and uncrowded.""",
  'network-refinement': """Draw a compact visual experiment report for a reader deciding how Auto Fig should explain change over time. They want strong slides from a first prompt. Lead with the goal and four matched Luna first-panel times, in seconds, baseline to release. Distinguish a missing image from a partial stream. Show the two untouched first-turn times separately. State what improved in the actual content and one failure the blind reviews caught. Finish with the reader decision about comparing the initial few seconds with the whole interval versus reading three node snapshots. Mention the next prospective experiment. Give evidence in short legible labels, ample margins, all within 1000 units. Design a single report panel; the candidate images have separate direct links. No evidence slots. Do not imply four pairs prove dataset-wide success or assign slide acceptance. Use data.matched and data.confirmation directly for the numbers.""",
  'project-exports': """Draw a short visual report to the reader who just exported a graph-diffusion review. Show what one Export click accomplishes in the local project and how a later engineering session knows which exports still need work. Use the actual accepted picture as the main evidence, with one evidenceSlots array entry keyed Approved revision preserving its aspect ratio. Show the number of revisions and feedback events, the decision on the final revision, and how the sealed grader compared with the reader's last preference on the ORIGINAL pair. Keep these two judgments visibly distinct. Use short direct labels and generous margins. The reader wants this to work without sending a file. State the next engineering use. No request to grade again.""",
@@ -52,6 +53,9 @@ def draw(name,data,attempt,feedback=''):
     task=REQUESTS[name]+''' Return exactly one complete vector panel using the standard Auto Fig drawing API.
 The local renderer binds the supplied JSON object as the JavaScript variable data. Read numbers and labels directly from data. Do not emit a copy, hardcode observed values, or declare data. Use fig.text or other supported marks. The outer plate supplies headline and title. All graphic design and drawing code are yours.'''
     context=json.loads(input_context([],[],task))
+    # The report author explicitly requests a vector template even when its subject
+    # also matches a specialized first-turn calculation.
+    context.pop('drawing_contract',None)
     context['data']=data
     if feedback:
         context['review']=feedback
@@ -115,6 +119,9 @@ def replay_report(name,source_attempt,attempt):
 
 
 def data_for(name):
+    if name=='equal-rates':
+        import runpy
+        return runpy.run_path(str(ENG/'topology-study/control.py'))['measure']()
     if name=='whole-network':
         from PIL import Image
         p=ENG/'diffusion-marked-ticks/bottleneck--luna--current.png'
