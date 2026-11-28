@@ -37,11 +37,11 @@ def deadline(seconds):
         signal.signal(signal.SIGALRM, previous)
 
 
-def run(row, model, condition, folder, timeout):
+def run(row, model, condition, folder, timeout, contract_override=None):
     name = f"{row['id']}--{model}--{condition}"
     report_path = folder / (name+'.json')
     context = input_context([], [], row['prompt'])
-    contract = (for_turn(context) if condition in ('current','shortlist','payload')
+    contract = contract_override or (for_turn(context) if condition in ('current','shortlist','payload')
                 else (HERE/'contracts'/(condition+'.txt')).read_text())
     if condition=='shortlist':
         contract=focused(row['prompt']) or for_turn(context)
@@ -51,7 +51,7 @@ def run(row, model, condition, folder, timeout):
         names=shortlist(row['prompt'])
         kind=names[0] if names else None
     digest = hashlib.sha256(contract.encode()).hexdigest()
-    if condition in ('current','shortlist','payload'):
+    if contract_override or condition in ('current','shortlist','payload'):
         contract_dir = folder/'contracts'
         contract_dir.mkdir(exist_ok=True)
         (contract_dir/(digest+'.txt')).write_text(contract)
