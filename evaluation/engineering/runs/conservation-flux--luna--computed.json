@@ -1,0 +1,87 @@
+{
+  "id": "conservation-flux",
+  "model": "gpt-6-luna",
+  "condition": "computed",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "mass",
+      "kind": "vector",
+      "title": "Shared-face fluxes cancel; only boundary flux changes total mass",
+      "headline": "Finite-Volume Mass Balance",
+      "height": 620,
+      "program": "const cellW=150,cellH=120; const x0=160,y0=170; const cells=[{x:x0,y:y0,label:'Cell A',m:'stored mass  mA'},{x:x0+cellW,y:y0,label:'Cell B',m:'stored mass  mB'}];\n// cells\nfor(const c of cells){draw('rect',{x:c.x,y:c.y,width:cellW,height:cellH,rx:10,fill:'#eef3f8',stroke:'#355f97','stroke-width':3});draw('text',{x:c.x+cellW/2,y:c.y+45,'font-size':22,'font-weight':'bold','text-anchor':'middle',fill:'#24354a'},c.label);draw('text',{x:c.x+cellW/2,y:c.y+78,'font-size':18,'text-anchor':'middle',fill:'#24354a'},c.m);}\n// shared face\nconst fx=x0+cellW; draw('line',{x1:fx,y1:y0,x2:fx,y2:y0+cellH,stroke:'#146c5a','stroke-width':8});\ndraw('line',{x1:fx-48,y1:y0+60,x2:fx-9,y2:y0+60,stroke:'#146c5a','stroke-width':4});draw('polygon',{points:`${fx-8},${y0+60} ${fx-20},${y0+53} ${fx-20},${y0+67}`,fill:'#146c5a'});\ndraw('line',{x1:fx+48,y1:y0+78,x2:fx+9,y2:y0+78,stroke:'#146c5a','stroke-width':4});draw('polygon',{points:`${fx+8},${y0+78} ${fx+20},${y0+71} ${fx+20},${y0+85}`,fill:'#146c5a'});\ndraw('text',{x:fx,y:y0-25,'font-size':20,'font-weight':'bold','text-anchor':'middle',fill:'#146c5a'},'shared face');draw('text',{x:fx,y:y0+155,'font-size':18,'text-anchor':'middle',fill:'#146c5a'},'one flux F, opposite signs');\n// conservation equation\n draw('rect',{x:125,y:385,width:750,height:90,rx:12,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':2});draw('text',{x:500,y:420,'font-size':22,'font-weight':'bold','text-anchor':'middle',fill:'#146c5a'},'A loses F  +  B gains F');draw('text',{x:500,y:451,'font-size':20,'text-anchor':'middle',fill:'#24354a'},'shared-face contribution to grid total = −F + F = 0');\n// outer boundary clue\n draw('text',{x:500,y:525,'font-size':22,'font-weight':'bold','text-anchor':'middle',fill:'#a12e36'},'Sum all cell updates: interior faces cancel in pairs');draw('text',{x:500,y:563,'font-size':20,'text-anchor':'middle',fill:'#24354a'},'only flux through the grid boundary changes total stored mass');"
+    }
+  ],
+  "instructionsSha256": "707317d8469c39519f2477004ed4b798e9ed2d043e0b689d8726b33a15df8cd0",
+  "prompt": "A finite-volume solver updates stored mass from fluxes through faces. The flux leaving an interior cell through a shared face enters its neighbor with opposite sign. Over the whole grid only boundary fluxes remain.",
+  "firstTextMs": 903,
+  "firstRenderedPanelMs": 14962,
+  "panels": [
+    {
+      "id": "mass",
+      "kind": "vector",
+      "readyMs": 14962,
+      "renderMs": 138.46
+    }
+  ],
+  "usage": {
+    "input_tokens": 3085,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 778,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3863,
+    "attribution": {
+      "items": {
+        "msg_0acfad1ead1e61f8016b0ad41ab69087d2b91eb2babef7d1d8": {
+          "input_tokens": 57,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 57,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0acfad1ead1e61f8016b0ad41b408887d2af5252d111ffd950": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 778,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 778
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 3026,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 14964,
+  "charsPerSecond": 151,
+  "elapsedMs": 14964
+}

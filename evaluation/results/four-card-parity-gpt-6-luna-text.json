@@ -1,0 +1,361 @@
+{
+  "topic": "four-card-parity",
+  "model": "gpt-6-luna",
+  "revision": "2f543c4434f8",
+  "passage": "Four cards lie face up in order. A fifth is in the player's pocket. Explain how an accomplice can identify it using a same-suit pair and parity.\n\nUse the hand 6♥, 10♥, K♦, 4♣, K♠. Count ace as 1, jack as 11, queen as 12, king as 13. Add the ranks of two same-suit cards. For an even sum pocket the higher card; for an odd sum pocket the lower. Put its partner in slot 1. Explain why five cards always furnish a same-suit pair.\n\nGive both destinations for each sum: which card goes in the pocket and which goes in slot 1. Start the deduction with all twelve other hearts visible. For each possible pocket card below the shown six, ask whether adding six gives an odd sum; above the six, require an even sum. Mark and number the survivors in place. Both players list the six possible secret ranks in increasing order. Among the other three face-up cards, label the highest 1, the middle 2, the lowest 3. Break equal ranks by spades > hearts > diamonds > clubs. The slot orders 123, 132, 213, 231, 312, 321 name candidates 1 through 6 respectively.\n\nShow the player sending the message, then the accomplice decoding those exact four slots. Make the suit tie and the difference between rank labels and candidate numbers visible. End when the accomplice identifies the pocket card.",
+  "styleSha256": null,
+  "commands": [
+    {
+      "op": "panel",
+      "id": "pair",
+      "kind": "geometry",
+      "title": "Same-Suit Pair: Sum Chooses Pocket, Order Chooses Slot 1",
+      "headline": "A suit pair hides one card; parity and the first slot reveal it.",
+      "key": "Pair cards’ ranks. Even sum: pocket higher; odd sum: pocket lower. Partner goes in slot 1.",
+      "marks": [
+        {
+          "shape": "box",
+          "at": [
+            5,
+            3
+          ],
+          "size": [
+            9.2,
+            5.3
+          ],
+          "outline": true
+        },
+        {
+          "shape": "label",
+          "at": [
+            5,
+            5.25
+          ],
+          "label": "FACE UP, IN ORDER",
+          "tone": "neutral"
+        },
+        {
+          "shape": "label",
+          "at": [
+            1.45,
+            4.5
+          ],
+          "label": "1",
+          "tone": "teal"
+        },
+        {
+          "shape": "label",
+          "at": [
+            3.5,
+            4.5
+          ],
+          "label": "2",
+          "tone": "teal"
+        },
+        {
+          "shape": "label",
+          "at": [
+            5.5,
+            4.5
+          ],
+          "label": "3",
+          "tone": "teal"
+        },
+        {
+          "shape": "label",
+          "at": [
+            7.5,
+            4.5
+          ],
+          "label": "4",
+          "tone": "teal"
+        },
+        {
+          "shape": "label",
+          "at": [
+            1.45,
+            3.55
+          ],
+          "label": "6♥",
+          "tone": "teal"
+        },
+        {
+          "shape": "label",
+          "at": [
+            3.5,
+            3.55
+          ],
+          "label": "10♥",
+          "tone": "teal"
+        },
+        {
+          "shape": "label",
+          "at": [
+            5.5,
+            3.55
+          ],
+          "label": "K♦",
+          "tone": "neutral"
+        },
+        {
+          "shape": "label",
+          "at": [
+            7.5,
+            3.55
+          ],
+          "label": "4♣",
+          "tone": "neutral"
+        },
+        {
+          "shape": "box",
+          "at": [
+            9.1,
+            1.5
+          ],
+          "size": [
+            1.35,
+            1.05
+          ],
+          "outline": true,
+          "tone": "orange"
+        },
+        {
+          "shape": "label",
+          "at": [
+            9.1,
+            1.5
+          ],
+          "label": "POCKET",
+          "tone": "orange"
+        },
+        {
+          "shape": "label",
+          "at": [
+            9.1,
+            0.75
+          ],
+          "label": "K♠",
+          "tone": "orange"
+        },
+        {
+          "shape": "arrow",
+          "at": [
+            3.5,
+            2.8
+          ],
+          "to": [
+            9.1,
+            2.2
+          ],
+          "tone": "orange"
+        },
+        {
+          "shape": "label",
+          "at": [
+            5.6,
+            2.65
+          ],
+          "label": "10 + 13 = 23 (odd): pocket lower 10♥; 6♥ → slot 1",
+          "tone": "orange"
+        },
+        {
+          "shape": "label",
+          "at": [
+            4.8,
+            1.05
+          ],
+          "label": "Five cards, four suits: a suit must repeat (pigeonhole principle).",
+          "tone": "blue"
+        },
+        {
+          "shape": "label",
+          "at": [
+            4.8,
+            0.35
+          ],
+          "label": "Illustrative layout; given hand and outcomes are exact.",
+          "tone": "neutral"
+        }
+      ]
+    },
+    {
+      "op": "panel",
+      "id": "survivors",
+      "kind": "geometry",
+      "title": "With 6♥ in Slot 1, Parity Leaves Six Secret-Rank Candidates",
+      "key": "Start with all twelve other hearts. Odd sum below 6; even sum above 6. Rank candidates differ from slot candidate numbers.",
+      "marks": [
+        {
+          "shape": "label",
+          "at": [
+            5,
+            5.7
+          ],
+          "label": "START: all other hearts visible",
+          "tone": "neutral"
+        },
+        {
+          "shape": "label",
+          "at": [
+            0.8,
+            5
+          ],
+          "label": "2♥",
+          "tone": "neutral"
+        },
+        {
+          "shape": "label",
+          "at": [
+            1.8,
+            5
+          ],
+          "label": "3♥",
+          "tone": "teal"
+        },
+        {
+          "shape": "label",
+          "at": [
+            2.8,
+            5
+          ],
+          "label": "4♥",
+          "tone": "neutral"
+        },
+        {
+          "shape": "label",
+          "at": [
+            3.8,
+            5
+          ],
+          "label": "5♥",
+          "tone": "teal"
+        },
+        {
+          "shape": "label",
+          "at": [
+            4.8,
+            5
+          ],
+          "label": "7♥",
+          "tone": "teal"
+        },
+        {
+          "shape": "label",
+          "at": [
+            5.8,
+            5
+          ],
+          "label": "8♥",
+          "tone": "neutral"
+        },
+        {
+          "shape": "label",
+          "at": [
+            6.8,
+            5
+          ],
+          "label": "9♥",
+          "tone": "teal"
+        },
+        {
+          "shape": "label",
+          "at": [
+            7.8,
+            5
+          ],
+          "label": "10♥",
+          "tone": "neutral"
+        },
+        {
+          "shape": "label",
+          "at": [
+            8.8,
+            5
+          ],
+          "label": "J♥",
+          "tone": "teal"
+        },
+        {
+          "shape": "label",
+          "at": [
+            9.8,
+            5
+          ],
+          "label": "Q♥",
+          "tone": "neutral"
+        },
+        {
+          "shape": "label",
+          "at": [
+            2.8,
+            3.3
+          ],
+          "label": "BELOW 6: ask 6 + rank odd",
+          "tone": "blue"
+        },
+        {
+          "shape": "label",
+          "at": [
+            2.8,
+            2.65
+          ],
+          "label": "Survive: 3♥, 5♥",
+          "tone": "teal"
+        },
+        {
+          "shape": "label",
+          "at": [
+            7.7,
+            3.3
+          ],
+          "label": "ABOVE 6: require 6 + rank even",
+          "tone": "blue"
+        },
+        {
+          "shape": "label",
+          "at": [
+            7.7,
+            2.65
+          ],
+          "label": "Survive: 8♥, 10♥, Q♥",
+          "tone": "teal"
+        },
+        {
+          "shape": "label",
+          "at": [
+            5.2,
+            1.65
+          ],
+          "label": "Exact survivors in place: 3♥, 5♥, 7♥, 9♥, J♥, K♥",
+          "tone": "teal"
+        },
+        {
+          "shape": "label",
+          "at": [
+            5.2,
+            0.75
+          ],
+          "label": "Six increasing secret ranks → candidate numbers 1–6",
+          "tone": "orange"
+        }
+      ]
+    }
+  ],
+  "firstTextMs": 1007,
+  "firstRenderedPanelMs": 10653,
+  "panels": [
+    {
+      "id": "pair",
+      "kind": "geometry",
+      "readyMs": 10653,
+      "renderMs": 47.1
+    },
+    {
+      "id": "survivors",
+      "kind": "geometry",
+      "readyMs": 19981,
+      "renderMs": 33.48
+    }
+  ],
+  "error": "Use labels of at most 18 characters."
+}

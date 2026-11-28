@@ -1,0 +1,88 @@
+{
+  "id": "svd",
+  "model": "gpt-6-luna",
+  "condition": "witness",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "svd",
+      "kind": "vector",
+      "headline": "SVD: Track Two Perpendicular Directions",
+      "title": "A unit circle becomes an ellipse; the marks reveal the SVD",
+      "key": "Illustrative matrix A = [[2,1],[0,1]]; right singular directions v₁,v₂ stay perpendicular, and A maps them to perpendicular directions of lengths σ₁,σ₂.",
+      "height": 760,
+      "program": "const cx=240, cy=385, s=135; const A=(x,y)=>[2*x+y,y]; const scale=135/Math.sqrt(2); const theta=0.5*Math.atan2(4,4); const v1=[Math.cos(theta),Math.sin(theta)], v2=[-Math.sin(theta),Math.cos(theta)]; const sig1=Math.sqrt(3+Math.sqrt(5)), sig2=Math.sqrt(3-Math.sqrt(5)); const panels=[{cx:240,label:'Unit circle',sub:'input directions'},{cx:750,label:'After A',sub:'ellipse; perpendicular output marks'}]; for(const p of panels){draw('text',{x:p.cx,y:55,'font-size':25,'font-weight':'700','text-anchor':'middle',fill:'#202a35'},p.label);draw('text',{x:p.cx,y:84,'font-size':17,'text-anchor':'middle',fill:'#556270'},p.sub)} draw('line',{x1:70,y1:cy,x2:410,y2:cy,stroke:'#d6dce3','stroke-width':2});draw('line',{x1:cx,y1:210,x2:cx,y2:560,stroke:'#d6dce3','stroke-width':2});draw('circle',{cx,cy,r:s,fill:'#f5f8fb',stroke:'#355f97','stroke-width':4}); const arrow=(x,y,v,len,color,label,dx,dy)=>{draw('line',{x1:x,y1:y,x2:x+v[0]*len,y2:y-v[1]*len,stroke:color,'stroke-width':5,'stroke-linecap':'round'});draw('circle',{cx:x+v[0]*len,cy:y-v[1]*len,r:7,fill:color});draw('text',{x:x+v[0]*len+dx,y:y-v[1]*len+dy,'font-size':20,'font-weight':'700',fill:color},label)}; arrow(cx,cy,v1,s,'#a12e36','v₁',10,-10);arrow(cx,cy,v2,s,'#146c5a','v₂',-34,-12);draw('text',{x:cx,y:cy+38,'font-size':18,'text-anchor':'middle',fill:'#556270'},'A unit circle'); const ox=750, oy=385; draw('line',{x1:550,y1:oy,x2:950,y2:oy,stroke:'#d6dce3','stroke-width':2});draw('line',{x1:ox,y1:220,x2:ox,y2:550,stroke:'#d6dce3','stroke-width':2}); const pts=[]; for(let i=0;i<=240;i++){const t=2*Math.PI*i/240, x=Math.cos(t),y=Math.sin(t), q=A(x,y);pts.push([ox+scale*q[0],oy-scale*q[1]])} let d='M '+pts.map(p=>p[0]+','+p[1]).join(' L ')+' Z';draw('path',{d,fill:'#d9e8fa',stroke:'#355f97','stroke-width':4}); const w1=A(...v1),w2=A(...v2); const out1=[w1[0]/sig1,w1[1]/sig1],out2=[w2[0]/sig2,w2[1]/sig2]; arrow(ox,oy,out1,scale*sig1,'#a12e36','Av₁ = σ₁u₁',12,-12);arrow(ox,oy,out2,scale*sig2,'#146c5a','Av₂ = σ₂u₂',-145,-12);draw('text',{x:500,y:645,'font-size':18,'text-anchor':'middle',fill:'#202a35'},'A sends the marked perpendicular input axes to perpendicular ellipse axes.');draw('text',{x:500,y:678,'font-size':17,'text-anchor':'middle',fill:'#556270'},'σ₁ = √(3+√5) ≈ 2.06     σ₂ = √(3−√5) ≈ 0.97');draw('text',{x:500,y:718,'font-size':17,'text-anchor':'middle',fill:'#202a35'},'A = UΣVᵀ: Vᵀ aligns the marks, Σ stretches, U sets their output directions.')"
+    }
+  ],
+  "instructionsSha256": "aaf4178cd46aac114d02ab4a0e424b690c0022fa163f342e8d9f35e41b37f157",
+  "prompt": "Send a unit circle with two marked perpendicular directions through a nonsymmetric 2×2 matrix. Explain the singular value decomposition by tracking those marks.",
+  "firstTextMs": 1221,
+  "firstRenderedPanelMs": 20335,
+  "panels": [
+    {
+      "id": "svd",
+      "kind": "vector",
+      "readyMs": 20335,
+      "renderMs": 140.67
+    }
+  ],
+  "usage": {
+    "input_tokens": 2967,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1061,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 4028,
+    "attribution": {
+      "items": {
+        "msg_088841c9368537bf016b0ad37b0d8887d2a2b19c042da93ed0": {
+          "input_tokens": 46,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 46,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_088841c9368537bf016b0ad37be6bc87d2902d237ab0b7b0eb": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1061,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1061
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2919,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 20337,
+  "charsPerSecond": 146,
+  "elapsedMs": 20337
+}

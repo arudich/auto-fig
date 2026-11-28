@@ -1,0 +1,102 @@
+{
+  "id": "kd-tree",
+  "model": "gpt-6-luna",
+  "condition": "compact",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "kd-tree",
+      "kind": "vector",
+      "title": "A k-d tree splits space, then searches only relevant regions",
+      "headline": "k-d Trees — Alternating Spatial Splits",
+      "key": "Query: nearest neighbor to Q. A subtree is skipped when its region cannot contain a closer point.",
+      "height": 700,
+      "program": "// Points and split tree for a tiny 2-D nearest-neighbor example.\nconst pts={A:[0.16,0.78],B:[0.31,0.24],C:[0.47,0.63],D:[0.69,0.82],E:[0.82,0.36],F:[0.62,0.18]};\n// Map unit coordinates to plotting area, y-up.\nconst X=x=>100+x*560, Y=y=>555-y*430;\n// Root split x=.50; left child split y=.50; right child split y=.55.\n// Faint recursive cell boundaries show the spatial partition.\ndraw('rect',{x:100,y:125,width:560,height:430,fill:'#fbfcfe',stroke:'#596579','stroke-width':2});\ndraw('line',{x:X(.5),y:125,x2:X(.5),y2:555,stroke:'#355f97','stroke-width':3});\ndraw('line',{x:100,y:Y(.5),x2:X(.5),y2:Y(.5),stroke:'#146c5a','stroke-width':3});\ndraw('line',{x:X(.5),y:Y(.55),x2:660,y2:Y(.55),stroke:'#146c5a','stroke-width':3});\n// Split labels\ndraw('text',{x:X(.5)+8,y:145,'font-size':16,fill:'#355f97'},'x = 0.50');\ndraw('text',{x:108,y:Y(.5)-8,'font-size':16,fill:'#146c5a'},'y = 0.50');\ndraw('text',{x:X(.5)+8,y:Y(.55)-8,'font-size':16,fill:'#146c5a'},'y = 0.55');\n// Query and current best radius: B is nearest; circle illustrates distance bound.\nconst q=[.56,.42], b=pts.C; const d=Math.hypot(q[0]-b[0],q[1]-b[1]);\ndraw('circle',{cx:X(q[0]),cy:Y(q[1]),r:7,fill:'#a12e36'});\ndraw('text',{x:X(q[0])+12,y:Y(q[1])+5,'font-size':20,'font-weight':'bold',fill:'#a12e36'},'Q');\ndraw('circle',{cx:X(b[0]),cy:Y(b[1]),r:7,fill:'#146c5a'});\ndraw('text',{x:X(b[0])-18,y:Y(b[1])-12,'font-size':18,'font-weight':'bold',fill:'#146c5a'},'C');\n// Other stored points\ndraw('circle',{cx:X(.16),cy:Y(.78),r:6,fill:'#355f97'});draw('text',{x:X(.16)-18,y:Y(.78)-12,'font-size':17},'A');\ndraw('circle',{cx:X(.31),cy:Y(.24),r:6,fill:'#355f97'});draw('text',{x:X(.31)-18,y:Y(.24)+23,'font-size':17},'B');\ndraw('circle',{cx:X(.69),cy:Y(.82),r:6,fill:'#355f97'});draw('text',{x:X(.69)-18,y:Y(.82)-12,'font-size':17},'D');\ndraw('circle',{cx:X(.82),cy:Y(.36),r:6,fill:'#355f97'});draw('text',{x:X(.82)+10,y:Y(.36)+5,'font-size':17},'E');\ndraw('circle',{cx:X(.62),cy:Y(.18),r:6,fill:'#355f97'});draw('text',{x:X(.62)+10,y:Y(.18)+5,'font-size':17},'F');\n// Current best-distance circle, drawn dashed.\ndraw('circle',{cx:X(b[0]),cy:Y(b[1]),r:d*560,fill:'none',stroke:'#146c5a','stroke-width':2,'stroke-dasharray':'7 6'});\n// Right-side decision path and rule.\ndraw('text',{x:710,y:170,'font-size':22,'font-weight':'bold',fill:'#1f2937'},'How the tree is built');\ndraw('text',{x:710,y:205,'font-size':17,fill:'#1f2937'},'Each node stores a point.');\ndraw('text',{x:710,y:232,'font-size':17,fill:'#1f2937'},'Split one axis at a time:');\ndraw('text',{x:710,y:259,'font-size':17,fill:'#355f97'},'x, then y, then x …');\ndraw('text',{x:710,y:310,'font-size':22,'font-weight':'bold',fill:'#1f2937'},'Nearest-neighbor search');\ndraw('text',{x:710,y:345,'font-size':17,fill:'#1f2937'},'Visit the side containing Q first.');\ndraw('text',{x:710,y:378,'font-size':17,fill:'#1f2937'},'Keep the closest point so far: C.');\ndraw('text',{x:710,y:425,'font-size':17,fill:'#1f2937'},'A region farther than this radius');\ndraw('text',{x:710,y:452,'font-size':17,fill:'#1f2937'},'cannot beat C, so skip it.');\ndraw('text',{x:710,y:505,'font-size':17,'font-weight':'bold',fill:'#146c5a'},'Here: Q is left of x = 0.50,');\ndraw('text',{x:710,y:532,'font-size':17,'font-weight':'bold',fill:'#146c5a'},'so the left region is searched first.');\ndraw('text',{x:100,y:600,'font-size':16,fill:'#4b5563'},'Illustrative 2-D example: k-d tree partitions are axis-aligned; circle shows the current best-distance bound.');"
+    }
+  ],
+  "instructionsSha256": "31e5d889513f164108e868f20e054acf4a87384b79353423073f3ec001283c51",
+  "prompt": "Explain a k-d tree.",
+  "firstTextMs": 1297,
+  "firstRenderedPanelMs": 27617,
+  "panels": [
+    {
+      "id": "kd-tree",
+      "kind": "vector",
+      "readyMs": 27617,
+      "renderMs": 135.0
+    }
+  ],
+  "usage": {
+    "input_tokens": 2940,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 2986,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5926,
+    "attribution": {
+      "items": {
+        "msg_05a0ed55066e7769016b0ad39232f887d284a2f1572d02e01b": {
+          "input_tokens": 23,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 23,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_05a0ed55066e7769016b0ad39307a887d297b25c80d8279c90": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1460,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1460
+            }
+          ]
+        },
+        "msg_05a0ed55066e7769016b0ad3ad53f487d29389c522e06df0b7": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1526,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1526
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2915,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"kd-tree\",\"kind\":\"vector\",\"title\":\"A k-d tree splits space, then searches only relevant regions\",\"headline\":\"k-d Trees — Alternating Spatial Splits\",\"key\":\"Query: nearest neighbor to Q. A subtree is skipped when its region cannot contain a closer point.\",\"height\":700,\"program\":\"// Points and split tree for a tiny 2-D nearest-neighbor example.\\nconst pts={A:[0.16,0.78],B:[0.31,0.24],C:[0.47,0.63],D:[0.69,0.82],E:[0.82,0.36],F:[0.62,0.18]};\\n// Map unit coordinates to plotting area, y-up.\\nconst X=x=>100+x*560, Y=y=>555-y*430;\\n// Root split x=.50; left child split y=.50; right child split y=.55.\\n// Faint recursive cell boundaries show the spatial partition.\\ndraw('rect',{x:100,y:125,width:560,height:430,fill:'#fbfcfe',stroke:'#596579','stroke-width':2});\\ndraw('line',{x:X(.5),y:125,x2:X(.5),y2:555,stroke:'#355f97','stroke-width':3});\\ndraw('line',{x:100,y:Y(.5),x2:X(.5),y2:Y(.5),stroke:'#146c5a','stroke-width':3});\\ndraw('line',{x:X(.5),y:Y(.55),x2:660,y2:Y(.55),stroke:'#146c5a','stroke-width':3});\\n// Split labels\\ndraw('text',{x:X(.5)+8,y:145,'font-size':16,fill:'#355f97'},'x = 0.50');\\ndraw('text',{x:108,y:Y(.5)-8,'font-size':16,fill:'#146c5a'},'y = 0.50');\\ndraw('text',{x:X(.5)+8,y:Y(.55)-8,'font-size':16,fill:'#146c5a'},'y = 0.55');\\n// Query and current best radius: B is nearest; circle illustrates distance bound.\\nconst q=[.56,.42], b=pts.C; const d=Math.hypot(q[0]-b[0],q[1]-b[1]);\\ndraw('circle',{cx:X(q[0]),cy:Y(q[1]),r:7,fill:'#a12e36'});\\ndraw('text',{x:X(q[0])+12,y:Y(q[1])+5,'font-size':20,'font-weight':'bold',fill:'#a12e36'},'Q');\\ndraw('circle',{cx:X(b[0]),cy:Y(b[1]),r:7,fill:'#146c5a'});\\ndraw('text',{x:X(b[0])-18,y:Y(b[1])-12,'font-size':18,'font-weight':'bold',fill:'#146c5a'},'C');\\n// Other stored points\\ndraw('circle',{cx:X(.16),cy:Y(.78),r:6,fill:'#355f97'});draw('text',{x:X(.16)-18,y:Y(.78)-12,'font-size':17},'A');\\ndraw('circle',{cx:X(.31),cy:Y(.24),r:6,fill:'#355f97'});draw('text',{x:X(.31)-18,y:Y(.24)+23,'font-size':17},'B');\\ndraw('circle',{cx:X(.69),cy:Y(.82),r:6,fill:'#355f97'});draw('text',{x:X(.69)-18,y:Y(.82)-12,'font-size':17},'D');\\ndraw('circle',{cx:X(.82),cy:Y(.36),r:6,fill:'#355f97'});draw('text',{x:X(.82)+10,y:Y(.36)+5,'font-size':17},'E');\\ndraw('circle',{cx:X(.62),cy:Y(.18),r:6,fill:'#355f97'});draw('text',{x:X(.62)+10,y:Y(.18)+5,'font-size':17},'F');\\n// Current best-distance circle, drawn dashed.\\ndraw('circle',{cx:X(b[0]),cy:Y(b[1]),r:d*560,fill:'none',stroke:'#146c5a','stroke-width':2,'stroke-dasharray':'7 6'});\\n// Right-side decision path and rule.\\ndraw('text',{x:710,y:170,'font-size':22,'font-weight':'bold',fill:'#1f2937'},'How the tree is built');\\ndraw('text',{x:710,y:205,'font-size':17,fill:'#1f2937'},'Each node stores a point.');\\ndraw('text',{x:710,y:232,'font-size':17,fill:'#1f2937'},'Split one axis at a time:');\\ndraw('text',{x:710,y:259,'font-size':17,fill:'#355f97'},'x, then y, then x …');\\ndraw('text',{x:710,y:310,'font-size':22,'font-weight':'bold',fill:'#1f2937'},'Nearest-neighbor search');\\ndraw('text',{x:710,y:345,'font-size':17,fill:'#1f2937'},'Visit the side containing Q first.');\\ndraw('text',{x:710,y:378,'font-size':17,fill:'#1f2937'},'Keep the closest point so far: C.');\\ndraw('text',{x:710,y:425,'font-size':17,fill:'#1f2937'},'A region farther than this radius');\\ndraw('text',{x:710,y:452,'font-size':17,fill:'#1f2937'},'cannot beat C, so skip it.');\\ndraw('text',{x:710,y:505,'font-size':17,'font-weight':'bold',fill:'#146c5a'},'Here: Q is left of x = 0.50,');\\ndraw('text',{x:710,y:532,'font-size':17,'font-weight':'bold',fill:'#146c5a'},'so the left region is searched first.');\\ndraw('text',{x:100,y:600,'font-size':16,fill:'#4b5563'},'Illustrative 2-D example: k-d tree partitions are axis-aligned; circle shows the current best-distance bound.');\"}}\n 腾讯天天中彩票\n{\"op\":\"panel\",\"id\":\"kd-tree\",\"kind\":\"vector\",\"title\":\"A k-d tree splits space, then searches only relevant regions\",\"headline\":\"k-d Trees — Alternating Spatial Splits\",\"key\":\"Nearest-neighbor example: find the stored point closest to Q. Skip a region if its nearest possible point is farther than the best distance found so far.\",\"height\":700,\"program\":\"// A small 2-D example. The same split lines define both the spatial regions and tree decisions.\\nconst pts={A:[.16,.78],B:[.31,.24],C:[.47,.63],D:[.69,.82],E:[.82,.36],F:[.62,.18]};\\nconst X=x=>100+x*560, Y=y=>555-y*430;\\n// Recursive partition: root splits x; each child splits y.\\ndraw('rect',{x:100,y:125,width:560,height:430,fill:'#fbfcfe',stroke:'#596579','stroke-width':2});\\ndraw('line',{x:X(.5),y:125,x2:X(.5),y2:555,stroke:'#355f97','stroke-width':3});\\ndraw('line',{x:100,y:Y(.5),x2:X(.5),y2:Y(.5),stroke:'#146c5a','stroke-width':3});\\ndraw('line',{x:X(.5),y:Y(.55),x2:660,y2:Y(.55),stroke:'#146c5a','stroke-width':3});\\ndraw('text',{x:X(.5)+8,y:145,'font-size':16,fill:'#355f97'},'root: x = 0.50');\\ndraw('text',{x:108,y:Y(.5)-8,'font-size':16,fill:'#146c5a'},'then y = 0.50');\\ndraw('text',{x:X(.5)+8,y:Y(.55)-8,'font-size':16,fill:'#146c5a'},'then y = 0.55');\\n// Query Q and current best stored point C.\\nconst q=[.56,.42], c=pts.C, d=Math.hypot(q[0]-c[0],q[1]-c[1]);\\n// Search path: Q is right of root split, then below the right-child y split.\\ndraw('polyline',{points:`${X(.5)},${Y(.42)} ${X(.56)},${Y(.42)} ${X(.56)},${Y(.55)}`,fill:'none',stroke:'#a12e36','stroke-width':3,'stroke-dasharray':'7 5'});\\n// Stored points\\ndraw('circle',{cx:X(.16),cy:Y(.78),r:6,fill:'#355f97'});draw('text',{x:X(.16)-18,y:Y(.78)-12,'font-size':17},'A');\\ndraw('circle',{cx:X(.31),cy:Y(.24),r:6,fill:'#355f97'});draw('text',{x:X(.31)-18,y:Y(.24)+23,'font-size':17},'B');\\ndraw('circle',{cx:X(.47),cy:Y(.63),r:7,fill:'#146c5a'});draw('text',{x:X(.47)-18,y:Y(.63)-12,'font-size':18,'font-weight':'bold',fill:'#146c5a'},'C');\\ndraw('circle',{cx:X(.69),cy:Y(.82),r:6,fill:'#355f97'});draw('text',{x:X(.69)-18,y:Y(.82)-12,'font-size':17},'D');\\ndraw('circle',{cx:X(.82),cy:Y(.36),r:6,fill:'#355f97'});draw('text',{x:X(.82)+10,y:Y(.36)+5,'font-size':17},'E');\\ndraw('circle',{cx:X(.62),cy:Y(.18),r:6,fill:'#355f97'});draw('text',{x:X(.62)+10,y:Y(.18)+5,'font-size':17},'F');\\ndraw('circle',{cx:X(q[0]),cy:Y(q[1]),r:7,fill:'#a12e36'});draw('text',{x:X(q[0])+12,y:Y(q[1])+5,'font-size':20,'font-weight':'bold',fill:'#a12e36'},'Q');\\n// Best-distance bound centered on Q; shows which regions might still contain a closer point.\\ndraw('circle',{cx:X(q[0]),cy:Y(q[1]),r:d*560,fill:'none',stroke:'#a12e36','stroke-width':2,'stroke-dasharray':'7 6'});\\ndraw('text',{x:710,y:165,'font-size':22,'font-weight':'bold',fill:'#1f2937'},'Build');\\ndraw('text',{x:710,y:200,'font-size':17},'Each node stores a point and');\\ndraw('text',{x:710,y:226,'font-size':17},'splits its region with a line.');\\ndraw('text',{x:710,y:252,'font-size':17,fill:'#355f97'},'Alternate x, y, x, y …');\\ndraw('text',{x:710,y:310,'font-size':22,'font-weight':'bold',fill:'#1f2937'},'Search for nearest point');\\ndraw('text',{x:710,y:345,'font-size':17},'1. Follow Q’s side of each split.');\\ndraw('text',{x:710,y:374,'font-size':17},'2. Track the closest point found.');\\ndraw('text',{x:710,y:420,'font-size':17},'3. Check the other side only if');\\ndraw('text',{x:710,y:446,'font-size':17},'its region could beat that distance.');\\ndraw('text',{x:710,y:495,'font-size':17,'font-weight':'bold',fill:'#a12e36'},'Here Q goes right at x = 0.50,');\\ndraw('text',{x:710,y:521,'font-size':17,'font-weight':'bold',fill:'#a12e36'},'then below y = 0.55.');\\ndraw('text',{x:710,y:560,'font-size':17,'font-weight':'bold',fill:'#146c5a'},'C is closer than any other point,');\\ndraw('text',{x:710,y:586,'font-size':17,'font-weight':'bold',fill:'#146c5a'},'so C is the answer.');\\ndraw('text',{x:100,y:620,'font-size':16,fill:'#4b5563'},'Illustrative 2-D example. The dashed circle is the current best-distance bound around Q.');\"}",
+  "elapsedMs": 55032
+}

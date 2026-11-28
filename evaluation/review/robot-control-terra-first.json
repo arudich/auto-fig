@@ -1,0 +1,95 @@
+{
+  "topic": "robot-control",
+  "model": "gpt-6.1-terra",
+  "revision": "f26411905cc0",
+  "passage": "Explain to someone new to robotics how a planar robot is controlled through configuration space. Show a recognizable two-link arm with rectangular links and revolute joints moving over time into contact with a cube obstacle. Show how the cube takes a different shape in configuration space. Demonstrate what it means that one dot represents one pose. Keep the example physically consistent: include a third independently movable coordinate if you show a 3D configuration space. Use a custom computed vector illustration for this trial. Derive the forbidden region and example poses from the same geometry.",
+  "styleSha256": null,
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "A Planar Arm in Configuration Space",
+      "title": "Follow one commanded motion from free space to obstacle contact",
+      "key": "Illustrative arm: two independently rotating joints; angles are relative. The base and cube stay fixed.",
+      "height": 720,
+      "program": "const L=[150,110], w=18, box={x:160,y:-140,s:42}, pi=Math.PI; function poly(a,b){let p=[0,0],q=[L[0]*Math.cos(a),L[0]*Math.sin(a)],r=[q[0]+L[1]*Math.cos(a+b),q[1]+L[1]*Math.sin(a+b)];function rect(u,v){let dx=v[0]-u[0],dy=v[1]-u[1],n=Math.hypot(dx,dy),nx=-dy/n*w/2,ny=dx/n*w/2;return [[u[0]+nx,u[1]+ny],[v[0]+nx,v[1]+ny],[v[0]-nx,v[1]-ny],[u[0]-nx,u[1]-ny]]}return {p,q,r,links:[rect(p,q),rect(q,r)]}} const B=[[box.x,box.y],[box.x+box.s,box.y],[box.x+box.s,box.y+box.s],[box.x,box.y+box.s]]; function overlap(P,Q){for(let S of [P,Q])for(let i=0;i<S.length;i++){let u=S[i],v=S[(i+1)%S.length],ax=-(v[1]-u[1]),ay=v[0]-u[0],p=P.map(z=>z[0]*ax+z[1]*ay),q=Q.map(z=>z[0]*ax+z[1]*ay);if(Math.max(...p)<Math.min(...q)||Math.max(...q)<Math.min(...p))return false}return true} function hit(a,b){return poly(a,b).links.some(p=>overlap(p,B))} let lo=-0.7,hi=0;for(let i=0;i<45;i++){let m=(lo+hi)/2;if(hit(m,0))lo=m;else hi=m} let contact=lo, poses=[0,contact*0.65,contact]; const X=75,Y=145,S=410; function mx(a){return X+(a+pi)/(2*pi)*S}function my(b){return Y+S-(b+pi)/(2*pi)*S} draw('text',{x:75,y:76,'font-size':22,'font-weight':'bold',fill:'#222'},'Configuration space');draw('text',{x:75,y:104,'font-size':16,fill:'#444'},'Each point is a complete pair of joint angles (θ₁, θ₂).');draw('rect',{x:X,y:Y,width:S,height:S,fill:'#f7faf9',stroke:'#777'});let N=100,cell=S/N;for(let i=0;i<N;i++)for(let j=0;j<N;j++){let a=-pi+(i+.5)*2*pi/N,b=pi-(j+.5)*2*pi/N;if(hit(a,b))draw('rect',{x:X+i*cell,y:Y+j*cell,width:cell+.3,height:cell+.3,fill:'#f9d9d8'})}draw('line',{x1:X,y1:my(0),x2:X+S,y2:my(0),stroke:'#c4c9c7','stroke-width':1});draw('line',{x1:mx(0),y1:Y,x2:mx(0),y2:Y+S,stroke:'#c4c9c7','stroke-width':1});draw('line',{x1:mx(poses[0]),y1:my(0),x2:mx(poses[2]),y2:my(0),stroke:'#146c5a','stroke-width':4});poses.forEach((a,i)=>{let x=mx(a),y=my(0);draw('circle',{cx:x,cy:y,r:7,fill:i===2?'#a12e36':'#146c5a',stroke:'white','stroke-width':2});draw('text',{x:x+(i===0?12:i===1?-6:-20),y:y+(i===1?-13:24),'font-size':16,'font-weight':'bold',fill:i===2?'#a12e36':'#146c5a'},String(i+1))});draw('text',{x:X+S/2,y:Y+S+42,'font-size':17,'text-anchor':'middle'},'θ₁  (base angle)');draw('text',{x:24,y:Y+S/2,'font-size':17,transform:'rotate(-90 24 '+(Y+S/2)+')','text-anchor':'middle'},'θ₂  (elbow angle)');draw('text',{x:X,y:Y+S+20,'font-size':14},'−π');draw('text',{x:X+S,y:Y+S+20,'font-size':14,'text-anchor':'end'},'π');draw('text',{x:X-10,y:Y+5,'font-size':14,'text-anchor':'end'},'π');draw('text',{x:X-10,y:Y+S,'font-size':14,'text-anchor':'end'},'−π');draw('rect',{x:75,y:620,width:18,height:18,fill:'#f9d9d8',stroke:'#a12e36'});draw('text',{x:102,y:634,'font-size':16,fill:'#333'},'Forbidden: either link intersects the cube');draw('text',{x:75,y:661,'font-size':15,fill:'#555'},'Angles wrap at ±π; the red region is sampled from link–cube overlap.');draw('text',{x:550,y:76,'font-size':22,'font-weight':'bold',fill:'#222'},'Physical space · same arm and cube');draw('text',{x:550,y:104,'font-size':16,fill:'#444'},'Rotate the base while holding the elbow straight.');function scene(a,i,top){let z=poly(a,0),sc=.72,ox=600,oy=top+116;function tx(p){return [ox+p[0]*sc,oy+p[1]*sc]}draw('rect',{x:550,y:top,width:390,height:155,rx:8,fill:'#fafafa',stroke:'#e1e4e2'});draw('text',{x:562,y:top+25,'font-size':17,'font-weight':'bold',fill:i===2?'#a12e36':'#146c5a'},(i+1)+'  '+(['Start · free','Moving · free','First contact'][i]));draw('rect',{x:ox+box.x*sc,y:oy+box.y*sc,width:box.s*sc,height:box.s*sc,fill:'#f9d9d8',stroke:'#a12e36','stroke-width':2});draw('text',{x:ox+box.x*sc+box.s*sc+8,y:oy+box.y*sc+18,'font-size':14,fill:'#a12e36'},'cube');for(let P of z.links){draw('polygon',{points:P.map(p=>tx(p).join(',')).join(' '),fill:'#c4e8dd',stroke:'#146c5a','stroke-width':2})}for(let p of [z.p,z.q]){let t=tx(p);draw('circle',{cx:t[0],cy:t[1],r:6,fill:'white',stroke:'#146c5a','stroke-width':2})}let tip=tx(z.r);draw('circle',{cx:tip[0],cy:tip[1],r:3,fill:'#146c5a'});draw('text',{x:562,y:top+146,'font-size':14,fill:'#555'},'θ₁ ≈ '+(a*180/pi).toFixed(1)+'°   ·   θ₂ = 0°')}scene(poses[0],0,135);scene(poses[1],1,310);scene(poses[2],2,485);draw('text',{x:550,y:682,'font-size':15,fill:'#444'},'Control: choose a path outside red, then command its angles over time.');"
+    }
+  ],
+  "contractSha256": "e3d2f722e5436d566205d38dc46b849929e1ba31088c989469b74530296a8d1a",
+  "reasoningEffort": "default",
+  "firstTextMs": 9119,
+  "firstRenderedPanelMs": 42200,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 42200,
+      "renderMs": 323.2
+    }
+  ],
+  "usage": {
+    "input_tokens": 2839,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 2266,
+    "output_tokens_details": {
+      "reasoning_tokens": 422
+    },
+    "total_tokens": 5105,
+    "attribution": {
+      "items": {
+        "msg_09ce4c8ca858ed6b016b0a6ef8d55c87d28765581efe81405b": {
+          "input_tokens": 125,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 125,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_09ce4c8ca858ed6b016b0a6f018f4887d2bba49df74e56c0e8": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1844,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1844
+            }
+          ]
+        },
+        "rs_09ce4c8ca858ed6b016b0a6f01838c87d2ba4d0b1fa4aa5d25": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 422
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2712,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 42202,
+  "charsPerSecond": 138
+}

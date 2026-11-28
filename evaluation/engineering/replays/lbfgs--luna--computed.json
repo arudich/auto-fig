@@ -1,0 +1,28 @@
+{
+  "source": "lbfgs--luna--computed.json",
+  "mode": "offline",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "lbfgs",
+      "kind": "vector",
+      "headline": "L-BFGS: Apply Curvature Without Building a Matrix",
+      "title": "A Few Stored Changes Steer the Gradient",
+      "key": "Illustrative 2D quadratic; arrows show gradient and search direction. Each stored pair links a parameter change s to its gradient change y.",
+      "height": 620,
+      "program": "// A small quadratic whose curvature differs by direction. H = diag(4,1), at x=(1,1): g=Hx=(4,1).\nconst ox=485, oy=315, sc=72;\nconst p=(x,y)=>[ox+x*sc,oy-y*sc];\n// axes and contours of x^T H x / 2\nfor (const [rx,ry] of [[1.45,2.9],[2.1,4.2],[2.75,5.5]]) {\n  const pts=[]; for(let i=0;i<=180;i++){const a=2*Math.PI*i/180; const q=p(rx*Math.cos(a),ry*Math.sin(a));pts.push(q[0]+','+q[1]);}\n  draw('polyline',{points:pts.join(' '),fill:'none',stroke:'#d7dce2','stroke-width':2});\n}\ndraw('line',{x1:90,y1:oy,x2:890,y2:oy,stroke:'#9aa3ad','stroke-width':2});\ndraw('line',{x1:ox,y1:560,x2:ox,y2:70,stroke:'#9aa3ad','stroke-width':2});\ndraw('text',{x:880,y:oy-12,'font-size':17,fill:'#59636e','text-anchor':'end'},'x₁');\ndraw('text',{x:ox+12,y:83,'font-size':17,fill:'#59636e'},'x₂');\n// Current point and gradient\nconst cur=p(1,1), gradEnd=p(-0.05,0.72);\ndraw('circle',{cx:cur[0],cy:cur[1],r:8,fill:'#355f97'});\ndraw('text',{x:cur[0]+14,y:cur[1]-12,'font-size':19,'font-weight':700,fill:'#355f97'},'current x');\ndraw('line',{x1:cur[0],y1:cur[1],x2:gradEnd[0],y2:gradEnd[1],stroke:'#355f97','stroke-width':4,'marker-end':'url(#arrow-blue)'});\ndraw('text',{x:gradEnd[0]-8,y:gradEnd[1]-15,'font-size':18,fill:'#355f97'},'gradient g');\n// A history pair: parameter displacement s and gradient displacement y=Hs, visibly different lengths.\nconst a=p(-0.15,0.15), b=p(0.35,0.15);\ndraw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#146c5a','stroke-width':6,'marker-end':'url(#arrow-teal)'});\ndraw('text',{x:(a[0]+b[0])/2,y:a[1]+30,'font-size':20,'font-weight':700,fill:'#146c5a','text-anchor':'middle'},'stored s: parameter change');\nconst c=p(0.35,0.15), d=p(2.35,0.15);\ndraw('line',{x1:c[0],y1:c[1],x2:d[0],y2:d[1],stroke:'#a12e36','stroke-width':6,'marker-end':'url(#arrow-red)'});\ndraw('text',{x:(c[0]+d[0])/2,y:c[1]-18,'font-size':20,'font-weight':700,fill:'#a12e36','text-anchor':'middle'},'stored y: gradient change');\n// Direction of approximate inverse-Hessian times gradient, toward minimizer\nconst dest=p(0.12,0.72);\ndraw('line',{x1:cur[0],y1:cur[1],x2:dest[0],y2:dest[1],stroke:'#c46b16','stroke-width':5,'stroke-dasharray':'10 7','marker-end':'url(#arrow-orange)'});\ndraw('text',{x:dest[0]-12,y:dest[1]-15,'font-size':19,'font-weight':700,fill:'#a85b0e'},'−H̃⁻¹g: proposed step');\n// compact explanatory footer\nfor(const [x,col,txt] of [[130,'#146c5a','s = xₖ₊₁ − xₖ'],[420,'#a12e36','y = gₖ₊₁ − gₖ'],[710,'#c46b16','history approximates inverse curvature']]){\n draw('circle',{cx:x,cy:580,r:7,fill:col}); draw('text',{x:x+15,y:586,'font-size':16,fill:'#303943'},txt);\n}\n// Arrow markers\n"
+    }
+  ],
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 106,
+  "panels": [
+    {
+      "id": "lbfgs",
+      "kind": "vector",
+      "readyMs": 106,
+      "renderMs": 105.5
+    }
+  ],
+  "totalMs": 106,
+  "charsPerSecond": 27993
+}

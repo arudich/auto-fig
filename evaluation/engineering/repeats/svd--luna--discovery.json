@@ -1,0 +1,73 @@
+{
+  "id": "svd",
+  "model": "gpt-6-luna",
+  "condition": "discovery",
+  "commands": [
+    {
+      "op": "panel",
+      "kind": "linear-map",
+      "id": "svd",
+      "title": "SVD Tracks Principal Directions Through A",
+      "headline": "A unit circle becomes an ellipse, with orthogonal directions tracked step by step",
+      "matrix": [
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "basis": "principal"
+    },
+    {
+      "op": "panel",
+      "kind": "vector",
+      "id": "read",
+      "title": "What the SVD Does",
+      "height": 420,
+      "program": "draw('text',{x:500,y:55,'font-size':24,'font-weight':'bold','text-anchor':'middle'},'A = U Σ Vᵀ'); draw('text',{x:500,y:105,'font-size':19,'text-anchor':'middle'},'Start with a unit circle and two perpendicular principal directions'); draw('circle',{cx:180,cy:260,r:78,fill:'#d9e8fa',stroke:'#355f97','stroke-width':3}); draw('line',{x1:180,y1:260,x2:258,y2:260,stroke:'#a12e36','stroke-width':4}); draw('line',{x1:180,y1:260,x2:180,y2:182,stroke:'#146c5a','stroke-width':4}); draw('text',{x:180,y:365,'font-size':19,'text-anchor':'middle'},'unit circle'); draw('text',{x:500,y:270,'font-size':30,'text-anchor':'middle'},'Vᵀ  →  Σ  →  U'); draw('text',{x:500,y:315,'font-size':18,'text-anchor':'middle'},'rotate into principal axes · stretch · rotate output'); draw('ellipse',{cx:820,cy:260,rx:132,ry:55,transform:'rotate(-22 820 260)',fill:'#c4e8dd',stroke:'#146c5a','stroke-width':3}); draw('line',{x1:700,y1:308,x2:940,y2:212,stroke:'#a12e36','stroke-width':4}); draw('line',{x1:800,y1:204,x2:840,y2:316,stroke:'#146c5a','stroke-width':4}); draw('text',{x:820,y:365,'font-size':19,'text-anchor':'middle'},'A(unit circle) = ellipse'); draw('text',{x:820,y:405,'font-size':16,'text-anchor':'middle'},'red/teal marks remain perpendicular')"
+    },
+    {
+      "op": "panel",
+      "kind": "vector",
+      "id": "stages",
+      "title": "The Same Two Marks at Each Stage",
+      "height": 520,
+      "program": "const cx=[150,500,850], cy=280; const vals=[['unit circle','Vᵀ: align'],['Σ: stretch','σ₁ ≈ 2.288','σ₂ ≈ 0.874'],['U: rotate','A v₁ and A v₂']]; for(let i=0;i<3;i++){draw('circle',{cx:cx[i],cy:cy,r:75,fill:'#d9e8fa',stroke:'#355f97','stroke-width':2}); draw('text',{x:cx[i],y:95,'font-size':20,'font-weight':'bold','text-anchor':'middle'},vals[i][0]); if(i===0){draw('line',{x1:cx[i],y1:cy,x2:cx[i]+75,y2:cy,stroke:'#a12e36','stroke-width':4});draw('line',{x1:cx[i],y1:cy,x2:cx[i],y2:cy-75,stroke:'#146c5a','stroke-width':4});} else if(i===1){draw('ellipse',{cx:cx[i],cy:cy,rx:112,ry:58,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':2});draw('line',{x1:cx[i],y1:cy,x2:cx[i]+106,y2:cy,stroke:'#a12e36','stroke-width':4});draw('line',{x1:cx[i],y1:cy,x2:cx[i],y2:cy-51,stroke:'#146c5a','stroke-width':4});} else {draw('ellipse',{cx:cx[i],cy:cy,rx:112,ry:58,transform:'rotate(-22 '+cx[i]+' '+cy+')',fill:'#c4e8dd',stroke:'#146c5a','stroke-width':2});draw('line',{x1:cx[i],y1:cy,x2:cx[i]+104,y2:cy-42,stroke:'#a12e36','stroke-width':4});draw('line',{x1:cx[i],y1:cy,x2:cx[i]+22,y2:cy+54,stroke:'#146c5a','stroke-width':4});} } draw('text',{x:500,y:400,'font-size':19,'text-anchor':'middle'},'For A = [[2,1],[0,1]], principal input directions are eigenvectors of AᵀA'); draw('text',{x:500,y:440,'font-size':18,'text-anchor':'middle'},'Vᵀ chooses them; Σ scales along them; U turns the output ellipse'); draw('text',{x:500,y:480,'font-size':17,'text-anchor':'middle'},'Each marked direction maps to σᵢ uᵢ; the two output marks stay perpendicular')",
+      "key": "Example matrix is illustrative: A=[[2,1],[0,1]]. Colors track the same two perpendicular directions."
+    },
+    {
+      "op": "noop"
+    }
+  ],
+  "prompt": "Send a unit circle with two marked perpendicular directions through a nonsymmetric 2×2 matrix. Explain the singular value decomposition by tracking those marks.",
+  "instructionsSha256": "55274feec47568f9221feae404a2b9f3619d7ad316a9779c006200cf54b75e2c",
+  "reasoningEffort": "low",
+  "firstTextMs": 1082,
+  "firstRenderedPanelMs": 2307,
+  "panels": [
+    {
+      "id": "svd",
+      "kind": "linear-map",
+      "readyMs": 2307,
+      "renderMs": 136.57
+    },
+    {
+      "id": "read",
+      "kind": "vector",
+      "readyMs": 10675,
+      "renderMs": 138.22
+    },
+    {
+      "id": "stages",
+      "kind": "vector",
+      "readyMs": 22947,
+      "renderMs": 134.8
+    }
+  ],
+  "error": "The model returned an unsupported drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"kind\":\"linear-map\",\"id\":\"svd\",\"title\":\"SVD Tracks Principal Directions Through A\",\"headline\":\"A unit circle becomes an ellipse, with orthogonal directions tracked step by step\",\"matrix\":[[2,1],[0,1]],\"basis\":\"principal\"} \n{ \"op\":\"panel\",\"kind\":\"vector\",\"id\":\"read\",\"title\":\"What the SVD Does\",\"height\":420,\"program\":\"draw('text',{x:500,y:55,'font-size':24,'font-weight':'bold','text-anchor':'middle'},'A = U Σ Vᵀ'); draw('text',{x:500,y:105,'font-size':19,'text-anchor':'middle'},'Start with a unit circle and two perpendicular principal directions'); draw('circle',{cx:180,cy:260,r:78,fill:'#d9e8fa',stroke:'#355f97','stroke-width':3}); draw('line',{x1:180,y1:260,x2:258,y2:260,stroke:'#a12e36','stroke-width':4}); draw('line',{x1:180,y1:260,x2:180,y2:182,stroke:'#146c5a','stroke-width':4}); draw('text',{x:180,y:365,'font-size':19,'text-anchor':'middle'},'unit circle'); draw('text',{x:500,y:270,'font-size':30,'text-anchor':'middle'},'Vᵀ  →  Σ  →  U'); draw('text',{x:500,y:315,'font-size':18,'text-anchor':'middle'},'rotate into principal axes · stretch · rotate output'); draw('ellipse',{cx:820,cy:260,rx:132,ry:55,transform:'rotate(-22 820 260)',fill:'#c4e8dd',stroke:'#146c5a','stroke-width':3}); draw('line',{x1:700,y1:308,x2:940,y2:212,stroke:'#a12e36','stroke-width':4}); draw('line',{x1:800,y1:204,x2:840,y2:316,stroke:'#146c5a','stroke-width':4}); draw('text',{x:820,y:365,'font-size':19,'text-anchor':'middle'},'A(unit circle) = ellipse'); draw('text',{x:820,y:405,'font-size':16,'text-anchor':'middle'},'red/teal marks remain perpendicular')\"} \n{ \"op\":\"panel\",\"kind\":\"vector\",\"id\":\"stages\",\"title\":\"The Same Two Marks at Each Stage\",\"height\":520,\"program\":\"const cx=[150,500,850], cy=280; const vals=[['unit circle','Vᵀ: align'],['Σ: stretch','σ₁ ≈ 2.288','σ₂ ≈ 0.874'],['U: rotate','A v₁ and A v₂']]; for(let i=0;i<3;i++){draw('circle',{cx:cx[i],cy:cy,r:75,fill:'#d9e8fa',stroke:'#355f97','stroke-width':2}); draw('text',{x:cx[i],y:95,'font-size':20,'font-weight':'bold','text-anchor':'middle'},vals[i][0]); if(i===0){draw('line',{x1:cx[i],y1:cy,x2:cx[i]+75,y2:cy,stroke:'#a12e36','stroke-width':4});draw('line',{x1:cx[i],y1:cy,x2:cx[i],y2:cy-75,stroke:'#146c5a','stroke-width':4});} else if(i===1){draw('ellipse',{cx:cx[i],cy:cy,rx:112,ry:58,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':2});draw('line',{x1:cx[i],y1:cy,x2:cx[i]+106,y2:cy,stroke:'#a12e36','stroke-width':4});draw('line',{x1:cx[i],y1:cy,x2:cx[i],y2:cy-51,stroke:'#146c5a','stroke-width':4});} else {draw('ellipse',{cx:cx[i],cy:cy,rx:112,ry:58,transform:'rotate(-22 '+cx[i]+' '+cy+')',fill:'#c4e8dd',stroke:'#146c5a','stroke-width':2});draw('line',{x1:cx[i],y1:cy,x2:cx[i]+104,y2:cy-42,stroke:'#a12e36','stroke-width':4});draw('line',{x1:cx[i],y1:cy,x2:cx[i]+22,y2:cy+54,stroke:'#146c5a','stroke-width':4});} } draw('text',{x:500,y:400,'font-size':19,'text-anchor':'middle'},'For A = [[2,1],[0,1]], principal input directions are eigenvectors of AᵀA'); draw('text',{x:500,y:440,'font-size':18,'text-anchor':'middle'},'Vᵀ chooses them; Σ scales along them; U turns the output ellipse'); draw('text',{x:500,y:480,'font-size':17,'text-anchor':'middle'},'Each marked direction maps to σᵢ uᵢ; the two output marks stay perpendicular')\",\"key\":\"Example matrix is illustrative: A=[[2,1],[0,1]]. Colors track the same two perpendicular directions.\"} \n{ \"op\":\"noop\"} \n\"The source matrix is nonsymmetric; the key point is that the principal input directions come from AᵀA, not from A itself. Vᵀ aligns them, Σ stretches by singular values, and U rotates the orthogonal output marks into the ellipse.\"",
+  "elapsedMs": 23886
+}

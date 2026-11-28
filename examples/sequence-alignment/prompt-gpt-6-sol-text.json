@@ -1,0 +1,337 @@
+{
+  "topic": "prompt",
+  "model": "gpt-6-sol",
+  "revision": "60e6f409746a",
+  "passage": "Explain how dynamic programming aligns GATTACA with GCATGCU at minimum edit cost. Find an optimal alignment and let a reader recover it visually. A match costs zero; a substitution, insertion, or deletion costs one. Show the boundary conditions, how one interior cell chooses among predecessors, and how walking backward from the final cost yields the two aligned strings. Distinguish the chosen path from other equally good possibilities. Use one coherent worked example with real cell values and a compact visual key. A wide or scrolling figure is fine.",
+  "styleSha256": null,
+  "commands": [
+    {
+      "op": "panel",
+      "id": "cost_grid",
+      "kind": "trace",
+      "tone": "blue",
+      "headline": "Minimum-Cost Alignment",
+      "title": "Align GATTACA with GCATGCU",
+      "titleRole": "task",
+      "key": "∅ = empty prefix; ↑ deletes, ← inserts, ↖ matches or substitutes. Match = 0; every edit = 1. Orange path = chosen traceback.",
+      "view": {
+        "kind": "matrix",
+        "rows": [
+          "∅",
+          "G",
+          "A",
+          "T",
+          "T",
+          "A",
+          "C",
+          "A"
+        ],
+        "cols": [
+          "∅",
+          "G",
+          "C",
+          "A",
+          "T",
+          "G",
+          "C",
+          "U"
+        ],
+        "values": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            1,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          [
+            2,
+            1,
+            1,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          [
+            3,
+            2,
+            2,
+            2,
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            4,
+            3,
+            3,
+            3,
+            2,
+            2,
+            3,
+            4
+          ],
+          [
+            5,
+            4,
+            4,
+            3,
+            3,
+            3,
+            3,
+            4
+          ],
+          [
+            6,
+            5,
+            4,
+            4,
+            4,
+            4,
+            3,
+            4
+          ],
+          [
+            7,
+            6,
+            5,
+            4,
+            5,
+            5,
+            4,
+            4
+          ]
+        ],
+        "path": [
+          [
+            7,
+            7
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "pathTone": "orange"
+      },
+      "steps": [
+        {
+          "label": "Initialize edges",
+          "value": "D(i,0)=i; D(0,j)=j",
+          "tone": "blue"
+        },
+        {
+          "label": "Compare at A/G",
+          "value": "↑ 2+1=3; ↖ 2+1=3; ← 3+1=4",
+          "tone": "purple"
+        },
+        {
+          "label": "Choose ↑ at the tie",
+          "value": "Cost 3; ↖ is equally good",
+          "tone": "orange"
+        },
+        {
+          "label": "Walk back from 4",
+          "value": "Follow orange cells to 0; reverse the emitted pairs",
+          "tone": "orange"
+        }
+      ]
+    },
+    {
+      "op": "panel",
+      "id": "alignment",
+      "kind": "strips",
+      "tone": "teal",
+      "title": "Read the chosen alignment from left to right",
+      "key": "– = gap. Each highlighted column costs 1; the unhighlighted columns are matches.",
+      "strips": [
+        {
+          "label": "GATTACA",
+          "values": [
+            "G",
+            "–",
+            "A",
+            "T",
+            "T",
+            "A",
+            "C",
+            "A"
+          ]
+        },
+        {
+          "label": "GCATGCU",
+          "values": [
+            "G",
+            "C",
+            "A",
+            "T",
+            "G",
+            "–",
+            "C",
+            "U"
+          ]
+        },
+        {
+          "label": "Edits → 4",
+          "values": [
+            "0",
+            "1",
+            "0",
+            "0",
+            "1",
+            "1",
+            "0",
+            "1"
+          ],
+          "highlight": [
+            1,
+            4,
+            5,
+            7
+          ]
+        },
+        {
+          "label": "Another optimum → 4",
+          "values": [
+            "G/G",
+            "A/C",
+            "T/A",
+            "T/T",
+            "A/G",
+            "C/C",
+            "A/U"
+          ]
+        }
+      ]
+    }
+  ],
+  "review": "Put the backward traceback directly on the 8-by-8 numeric grid using matrix.path in backward order. Pair that grid in a trace with the boundary rule and a concise comparison of all three predecessors at the visited tie at (5,5). Give the reader a short imperative task. Follow with the chosen two aligned rows plus per-column edits, showing ties are possible. Keep labels readable and avoid duplicate headers or coordinate lists.",
+  "previousRevision": "b6b0d9639059",
+  "previousModel": "gpt-6-sol",
+  "contractSha256": "6f849e2a8a8ef7ad258976e4a3a430fb2e15039b113d4799b6b432e1ddfd0d9e",
+  "reasoningEffort": "default",
+  "firstTextMs": 10318,
+  "firstRenderedPanelMs": 18133,
+  "panels": [
+    {
+      "id": "cost_grid",
+      "kind": "trace",
+      "readyMs": 18133,
+      "renderMs": 90.22
+    },
+    {
+      "id": "alignment",
+      "kind": "strips",
+      "readyMs": 21074,
+      "renderMs": 53.9
+    }
+  ],
+  "usage": {
+    "input_tokens": 3610,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1119,
+    "output_tokens_details": {
+      "reasoning_tokens": 516
+    },
+    "total_tokens": 4729,
+    "attribution": {
+      "items": {
+        "msg_0da8edb3bfec1887016b0a59f9e0d087d293fce995eec47452": {
+          "input_tokens": 1233,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 1233,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0da8edb3bfec1887016b0a5a03d2e887d2ae917e826ba10776": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 603,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 603
+            }
+          ]
+        },
+        "rs_0da8edb3bfec1887016b0a5a03adec87d2aa9364bddd40aaca": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2375,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 21345,
+  "charsPerSecond": 136
+}

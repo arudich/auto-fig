@@ -1,0 +1,144 @@
+{
+  "topic": "binary-search",
+  "model": "gpt-6-luna",
+  "revision": "16b33a9544e0",
+  "passage": "Explain how binary search finds 62 in this sorted array.\n\n4, 9, 13, 18, 22, 27, 31, 35, 43, 48, 62, 68, 74, 85, 97\n\nMake it clear how the search decides which values it can skip, and why the worst-case number of checks grows logarithmically. Give a small comparison with a left-to-right linear search for the same value. Count one check each time a method inspects an array element.",
+  "styleSha256": "8b94cca25ddb55a9ed6d1a3858850e8247a777756ce6ff1373987576fccc40ff",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "search",
+      "kind": "elimination",
+      "title": "Binary Search Finds 62 in the Sorted Array",
+      "headline": "Each comparison skips the half that cannot contain 62",
+      "key": "Sorted order makes each skip safe: values on one side of the probe cannot match. Halving the remaining range each check gives O(log n) worst-case growth.",
+      "tone": "teal",
+      "values": [
+        4,
+        9,
+        13,
+        18,
+        22,
+        27,
+        31,
+        35,
+        43,
+        48,
+        62,
+        68,
+        74,
+        85,
+        97
+      ],
+      "target": 62,
+      "probes": [
+        {
+          "at": 7,
+          "keep": "right"
+        },
+        {
+          "at": 11,
+          "keep": "left"
+        },
+        {
+          "at": 9,
+          "keep": "right"
+        },
+        {
+          "at": 10,
+          "keep": "found"
+        }
+      ],
+      "linear": true,
+      "cost": "O(log n)"
+    }
+  ],
+  "contractSha256": "d909e43a082f85e113b026656a07594f1075df6790e63cb270d0c286dc02cc30",
+  "reasoningEffort": "low",
+  "firstTextMs": 5015,
+  "firstRenderedPanelMs": 8011,
+  "panels": [
+    {
+      "id": "search",
+      "kind": "elimination",
+      "readyMs": 8011,
+      "renderMs": 65.81
+    }
+  ],
+  "usage": {
+    "input_tokens": 5766,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 282,
+    "output_tokens_details": {
+      "reasoning_tokens": 113
+    },
+    "total_tokens": 6048,
+    "attribution": {
+      "items": {
+        "msg_02ae41e311d922bf016b0a537389a887d2887f3ef79c50a546": {
+          "input_tokens": 4923,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 136,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 15,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 4772,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_02ae41e311d922bf016b0a5377d1e887d2a9e15bfb75f392d1": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 169,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 169
+            }
+          ]
+        },
+        "rs_02ae41e311d922bf016b0a5377b65087d2ac29281c8e200d85": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 113
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 841,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 8012,
+  "charsPerSecond": 184
+}

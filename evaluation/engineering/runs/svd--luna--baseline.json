@@ -1,0 +1,102 @@
+{
+  "id": "svd",
+  "model": "gpt-6-luna",
+  "condition": "baseline",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "svd",
+      "kind": "vector",
+      "headline": "Track two perpendicular directions through a matrix",
+      "title": "SVD: rotate, stretch, rotate",
+      "key": "Illustrative matrix A=[[2,1],[0,1]]; orange marks track unit-circle directions. Singular values are the ellipse’s semiaxis lengths.",
+      "height": 760,
+      "program": "const cx=235,cy=390,R=145; const A=[[2,1],[0,1]]; const pts=[]; for(let i=0;i<360;i+=2){let t=i*Math.PI/180;pts.push([Math.cos(t),Math.sin(t)])} function pathFrom(arr,fn){let s='';for(let i=0;i<arr.length;i++){let p=fn(arr[i]);s+=(i?'L':'M')+p[0]+' '+p[1]+' '}return s+'Z'} function poly(points,stroke,width,fill='none'){draw('path',{d:pathFrom(points,p=>[cx+R*p[0],cy-R*p[1]]),fill,stroke,'stroke-width':width})} draw('text',{x:235,y:95,'text-anchor':'middle','font-size':22,'font-weight':'bold'},'Unit circle'); draw('circle',{cx,cy,r:R,fill:'#f7f9fb',stroke:'#8a969f','stroke-width':2}); draw('line',{x1:cx-R-18,y1:cy,x2:cx+R+18,y2:cy,stroke:'#ccd3d8'});draw('line',{x1:cx,y1:cy-R-18,x2:cx,y2:cy+R+18,stroke:'#ccd3d8'}); let theta=0.5*Math.atan2(2,3);let dirs=[[Math.cos(theta),Math.sin(theta)],[-Math.sin(theta),Math.cos(theta)]]; for(let i=0;i<2;i++){let d=dirs[i];draw('line',{x1:cx,y1:cy,x2:cx+R*d[0],y2:cy-R*d[1],stroke:'#a12e36','stroke-width':5});draw('circle',{cx:cx+R*d[0],cy:cy-R*d[1],r:7,fill:'#a12e36'});draw('text',{x:cx+R*d[0]+10,y:cy-R*d[1]-8,'font-size':18,fill:'#a12e36'},'v'+(i+1))} draw('text',{x:235,y:600,'text-anchor':'middle','font-size':18},'Choose right-singular directions'); draw('text',{x:500,y:130,'text-anchor':'middle','font-size':24,'font-weight':'bold'},'A = [[2, 1], [0, 1]]'); draw('text',{x:500,y:175,'text-anchor':'middle','font-size':18},'A maps (x,y) to (2x+y, y)'); let ex=760,ey=390,sx=105; draw('path',{d:(()=>{let s='';for(let i=0;i<=360;i+=2){let t=i*Math.PI/180;let x=2*Math.cos(t)+Math.sin(t),y=Math.sin(t);s+=(i?'L':'M')+(ex+sx*x)+' '+(ey-sx*y)+' '}return s+'Z'})(),fill:'#eaf2fb',stroke:'#355f97','stroke-width':3}); let vals=[(5+Math.sqrt(13))/2,(5-Math.sqrt(13))/2]; let sig=[Math.sqrt(vals[0]),Math.sqrt(vals[1])]; let phi=0.5*Math.atan2(2,3); let wdirs=[[Math.cos(phi),Math.sin(phi)],[-Math.sin(phi),Math.cos(phi)]]; for(let i=0;i<2;i++){let d=dirs[i],w=wdirs[i],p=[2*d[0]+d[1],d[1]];draw('line',{x1:ex,y1:ey,x2:ex+sx*p[0],y2:ey-sx*p[1],stroke:'#a12e36','stroke-width':5});draw('circle',{cx:ex+sx*p[0],cy:ey-sx*p[1],r:7,fill:'#a12e36'});draw('text',{x:ex+sx*p[0]+9,y:ey-sx*p[1]-9,'font-size':18,fill:'#a12e36'},'Av'+(i+1));}draw('line',{x1:ex-160,y1:ey,x2:ex+160,y2:ey,stroke:'#ccd3d8'});draw('line',{x1:ex,y1:ey-120,x2:ex,y2:ey+120,stroke:'#ccd3d8'});draw('text',{x:760,y:600,'text-anchor':'middle','font-size':18},'Ellipse axes: σ₁ ≈ 2.29, σ₂ ≈ 0.87');draw('text',{x:500,y:680,'text-anchor':'middle','font-size':18},'The marked directions stay perpendicular after A; their lengths become σ₁ and σ₂.');draw('text',{x:500,y:720,'text-anchor':'middle','font-size':18},'SVD: A = U Σ Vᵀ — Vᵀ selects v-directions, Σ stretches, U sets output axes.')"
+    }
+  ],
+  "instructionsSha256": "e3d2f722e5436d566205d38dc46b849929e1ba31088c989469b74530296a8d1a",
+  "prompt": "Send a unit circle with two marked perpendicular directions through a nonsymmetric 2×2 matrix. Explain the singular value decomposition by tracking those marks.",
+  "firstTextMs": 1120,
+  "firstRenderedPanelMs": 22782,
+  "panels": [
+    {
+      "id": "svd",
+      "kind": "vector",
+      "readyMs": 22782,
+      "renderMs": 126.03
+    }
+  ],
+  "usage": {
+    "input_tokens": 2760,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 2165,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 4925,
+    "attribution": {
+      "items": {
+        "msg_0a112f055f9d3706016b0ad2de9a8c87d2bcab80b5b0479086": {
+          "input_tokens": 46,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 46,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0a112f055f9d3706016b0ad2df5b2487d2b4629d8edfb5301b": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1214,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1214
+            }
+          ]
+        },
+        "msg_0a112f055f9d3706016b0ad2f5353087d298d8eb0567b9637a": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 951,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 951
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2712,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"svd\",\"kind\":\"vector\",\"headline\":\"Track two perpendicular directions through a matrix\",\"title\":\"SVD: rotate, stretch, rotate\",\"key\":\"Illustrative matrix A=[[2,1],[0,1]]; orange marks track unit-circle directions. Singular values are the ellipse’s semiaxis lengths.\",\"height\":760,\"program\":\"const cx=235,cy=390,R=145; const A=[[2,1],[0,1]]; const pts=[]; for(let i=0;i<360;i+=2){let t=i*Math.PI/180;pts.push([Math.cos(t),Math.sin(t)])} function pathFrom(arr,fn){let s='';for(let i=0;i<arr.length;i++){let p=fn(arr[i]);s+=(i?'L':'M')+p[0]+' '+p[1]+' '}return s+'Z'} function poly(points,stroke,width,fill='none'){draw('path',{d:pathFrom(points,p=>[cx+R*p[0],cy-R*p[1]]),fill,stroke,'stroke-width':width})} draw('text',{x:235,y:95,'text-anchor':'middle','font-size':22,'font-weight':'bold'},'Unit circle'); draw('circle',{cx,cy,r:R,fill:'#f7f9fb',stroke:'#8a969f','stroke-width':2}); draw('line',{x1:cx-R-18,y1:cy,x2:cx+R+18,y2:cy,stroke:'#ccd3d8'});draw('line',{x1:cx,y1:cy-R-18,x2:cx,y2:cy+R+18,stroke:'#ccd3d8'}); let theta=0.5*Math.atan2(2,3);let dirs=[[Math.cos(theta),Math.sin(theta)],[-Math.sin(theta),Math.cos(theta)]]; for(let i=0;i<2;i++){let d=dirs[i];draw('line',{x1:cx,y1:cy,x2:cx+R*d[0],y2:cy-R*d[1],stroke:'#a12e36','stroke-width':5});draw('circle',{cx:cx+R*d[0],cy:cy-R*d[1],r:7,fill:'#a12e36'});draw('text',{x:cx+R*d[0]+10,y:cy-R*d[1]-8,'font-size':18,fill:'#a12e36'},'v'+(i+1))} draw('text',{x:235,y:600,'text-anchor':'middle','font-size':18},'Choose right-singular directions'); draw('text',{x:500,y:130,'text-anchor':'middle','font-size':24,'font-weight':'bold'},'A = [[2, 1], [0, 1]]'); draw('text',{x:500,y:175,'text-anchor':'middle','font-size':18},'A maps (x,y) to (2x+y, y)'); let ex=760,ey=390,sx=105; draw('path',{d:(()=>{let s='';for(let i=0;i<=360;i+=2){let t=i*Math.PI/180;let x=2*Math.cos(t)+Math.sin(t),y=Math.sin(t);s+=(i?'L':'M')+(ex+sx*x)+' '+(ey-sx*y)+' '}return s+'Z'})(),fill:'#eaf2fb',stroke:'#355f97','stroke-width':3}); let vals=[(5+Math.sqrt(13))/2,(5-Math.sqrt(13))/2]; let sig=[Math.sqrt(vals[0]),Math.sqrt(vals[1])]; let phi=0.5*Math.atan2(2,3); let wdirs=[[Math.cos(phi),Math.sin(phi)],[-Math.sin(phi),Math.cos(phi)]]; for(let i=0;i<2;i++){let d=dirs[i],w=wdirs[i],p=[2*d[0]+d[1],d[1]];draw('line',{x1:ex,y1:ey,x2:ex+sx*p[0],y2:ey-sx*p[1],stroke:'#a12e36','stroke-width':5});draw('circle',{cx:ex+sx*p[0],cy:ey-sx*p[1],r:7,fill:'#a12e36'});draw('text',{x:ex+sx*p[0]+9,y:ey-sx*p[1]-9,'font-size':18,fill:'#a12e36'},'Av'+(i+1));}draw('line',{x1:ex-160,y1:ey,x2:ex+160,y2:ey,stroke:'#ccd3d8'});draw('line',{x1:ex,y1:ey-120,x2:ex,y2:ey+120,stroke:'#ccd3d8'});draw('text',{x:760,y:600,'text-anchor':'middle','font-size':18},'Ellipse axes: σ₁ ≈ 2.29, σ₂ ≈ 0.87');draw('text',{x:500,y:680,'text-anchor':'middle','font-size':18},'The marked directions stay perpendicular after A; their lengths become σ₁ and σ₂.');draw('text',{x:500,y:720,'text-anchor':'middle','font-size':18},'SVD: A = U Σ Vᵀ — Vᵀ selects v-directions, Σ stretches, U sets output axes.')\"} \n \"}<|im_end|> \n#+#+#+#+assistant to=... \n{\"op\":\"panel\",\"id\":\"svd\",\"kind\":\"vector\",\"headline\":\"Track two perpendicular directions through a matrix\",\"title\":\"SVD: rotate, stretch, rotate\",\"key\":\"Illustrative matrix A=[[2,1],[0,1]]. Red marks track perpendicular unit directions; ellipse semiaxes are the singular values.\",\"height\":760,\"program\":\"const cx=235,cy=390,R=145; draw('text',{x:235,y:95,'text-anchor':'middle','font-size':22,'font-weight':'bold'},'Unit circle');draw('circle',{cx,cy,r:R,fill:'#f7f9fb',stroke:'#8a969f','stroke-width':2});draw('line',{x1:cx-R-18,y1:cy,x2:cx+R+18,y2:cy,stroke:'#ccd3d8'});draw('line',{x1:cx,y1:cy-R-18,x2:cx,y2:cy+R+18,stroke:'#ccd3d8'});let theta=0.5*Math.atan2(2,3);let dirs=[[Math.cos(theta),Math.sin(theta)],[-Math.sin(theta),Math.cos(theta)]];for(let i=0;i<2;i++){let d=dirs[i];draw('line',{x1:cx,y1:cy,x2:cx+R*d[0],y2:cy-R*d[1],stroke:'#a12e36','stroke-width':5});draw('circle',{cx:cx+R*d[0],cy:cy-R*d[1],r:7,fill:'#a12e36'});draw('text',{x:cx+R*d[0]+10,y:cy-R*d[1]-8,'font-size':18,fill:'#a12e36'},'v'+(i+1))}draw('text',{x:235,y:600,'text-anchor':'middle','font-size':18},'Perpendicular input directions');draw('text',{x:500,y:130,'text-anchor':'middle','font-size':24,'font-weight':'bold'},'A = [[2, 1], [0, 1]]');draw('text',{x:500,y:175,'text-anchor':'middle','font-size':18},'A(x,y) = (2x+y, y)');let ex=760,ey=390,sx=105;let path='';for(let i=0;i<=360;i+=2){let t=i*Math.PI/180,x=2*Math.cos(t)+Math.sin(t),y=Math.sin(t);path+=(i?'L':'M')+(ex+sx*x)+' '+(ey-sx*y)+' '}draw('path',{d:path+'Z',fill:'#eaf2fb',stroke:'#355f97','stroke-width':3});for(let i=0;i<2;i++){let d=dirs[i],p=[2*d[0]+d[1],d[1]];draw('line',{x1:ex,y1:ey,x2:ex+sx*p[0],y2:ey-sx*p[1],stroke:'#a12e36','stroke-width':5});draw('circle',{cx:ex+sx*p[0],cy:ey-sx*p[1],r:7,fill:'#a12e36'});draw('text',{x:ex+sx*p[0]+9,y:ey-sx*p[1]-9,'font-size':18,fill:'#a12e36'},'Av'+(i+1))}draw('line',{x1:ex-160,y1:ey,x2:ex+160,y2:ey,stroke:'#ccd3d8'});draw('line',{x1:ex,y1:ey-120,x2:ex,y2:ey+120,stroke:'#ccd3d8'});draw('text',{x:760,y:600,'text-anchor':'middle','font-size':18},'Ellipse semiaxes: σ₁ ≈ 2.29, σ₂ ≈ 0.87');draw('text',{x:500,y:680,'text-anchor':'middle','font-size':18},'The chosen perpendicular directions map to perpendicular ellipse axes.');draw('text',{x:500,y:720,'text-anchor':'middle','font-size':18},'A = UΣVᵀ: Vᵀ chooses these input directions; Σ stretches; U orients the output.')\"}",
+  "elapsedMs": 40042
+}

@@ -1,0 +1,118 @@
+{
+  "id": "kd-tree",
+  "model": "gpt-6-luna",
+  "condition": "witness",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "kd",
+      "kind": "vector",
+      "headline": "A k-d tree speeds up spatial search by pruning whole regions",
+      "title": "Alternate split directions to organize points and queries",
+      "key": "Blue lines are split planes; the shaded query asks which points lie inside R.",
+      "height": 650,
+      "program": "// Points in a small 2D example; each split creates a bounded region.\nconst pts=[{n:'A',x:120,y:130},{n:'B',x:240,y:210},{n:'C',x:390,y:110},{n:'D',x:480,y:250},{n:'E',x:160,y:390},{n:'F',x:320,y:440},{n:'G',x:440,y:390}];\n// Coordinate axes and frame\n draw('line',{x1:70,y1:510,x2:540,y2:510,stroke:'#555','stroke-width':2});\n draw('line',{x1:70,y1:510,x2:70,y2:70,stroke:'#555','stroke-width':2});\n draw('text',{x:300,y:545,'font-size':18,'text-anchor':'middle',fill:'#333'},'x');\n draw('text',{x:43,y:80,'font-size':18,fill:'#333'},'y');\n// Query rectangle R: x 200..410, y 160..330\n draw('rect',{x:200,y:160,width:210,height:170,fill:'#f9d9d8',opacity:0.55,stroke:'#a12e36','stroke-width':2});\n draw('text',{x:405,y:182,'font-size':18,'font-weight':'bold',fill:'#a12e36'},'R');\n// Root x split at x=300, then left/right y splits at y=270\n draw('line',{x1:300,y1:75,x2:300,y2:510,stroke:'#355f97','stroke-width':3});\n draw('text',{x:310,y:95,'font-size':16,fill:'#355f97'},'x = 300');\n draw('line',{x1:70,y1:270,x2:300,y2:270,stroke:'#146c5a','stroke-width':3});\n draw('line',{x1:300,y1:270,x2:540,y2:270,stroke:'#146c5a','stroke-width':3});\n draw('text',{x:94,y:290,'font-size':15,fill:'#146c5a'},'y = 270');\n draw('text',{x:425,y:290,'font-size':15,fill:'#146c5a'},'y = 270');\n// Points\n for (const p of pts){draw('circle',{cx:p.x,cy:p.y,r:7,fill:'#222'});draw('text',{x:p.x+10,y:p.y-8,'font-size':16,fill:'#222'},p.n)}\n// Tree-like search annotations\n draw('rect',{x:600,y:82,width:330,height:450,rx:12,fill:'#f6f7f8',stroke:'#aaa','stroke-width':2});\n draw('text',{x:765,y:112,'font-size':20,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'Search R');\n draw('rect',{x:700,y:135,width:130,height:48,rx:8,fill:'#d9e8fa',stroke:'#355f97','stroke-width':2});\n draw('text',{x:765,y:165,'font-size':18,'text-anchor':'middle',fill:'#222'},'x < 300 ?');\n draw('line',{x1:730,y1:183,x2:675,y2:220,stroke:'#555','stroke-width':2}); draw('line',{x1:800,y1:183,x2:855,y2:220,stroke:'#555','stroke-width':2});\n draw('text',{x:685,y:205,'font-size':14,fill:'#555'},'left'); draw('text',{x:844,y:205,'font-size':14,fill:'#555'},'right');\n draw('rect',{x:610,y:220,width:140,height:55,rx:8,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':2});\n draw('text',{x:680,y:243,'font-size':15,'text-anchor':'middle',fill:'#222'},'y split'); draw('text',{x:680,y:263,'font-size':14,'text-anchor':'middle',fill:'#222'},'visit candidates');\n draw('rect',{x:780,y:220,width:140,height:55,rx:8,fill:'#fff',stroke:'#999','stroke-width':2});\n draw('text',{x:850,y:243,'font-size':15,'text-anchor':'middle',fill:'#222'},'right region'); draw('text',{x:850,y:263,'font-size':14,'text-anchor':'middle',fill:'#222'},'can prune');\n draw('text',{x:765,y:325,'font-size':17,'font-weight':'bold','text-anchor':'middle',fill:'#a12e36'},'Report only points inside R');\n draw('text',{x:765,y:360,'font-size':16,'text-anchor':'middle',fill:'#222'},'A point’s split path defines a cell.');\n draw('text',{x:765,y:387,'font-size':16,'text-anchor':'middle',fill:'#222'},'If a cell misses R, skip its subtree.');\n draw('text',{x:765,y:442,'font-size':16,'text-anchor':'middle',fill:'#222'},'Example hits: B, D');\n draw('text',{x:765,y:478,'font-size':14,'text-anchor':'middle',fill:'#555'},'The tree balances well when splits');\n draw('text',{x:765,y:500,'font-size':14,'text-anchor':'middle',fill:'#555'},'keep regions reasonably populated.');"
+    },
+    {
+      "op": "panel",
+      "id": "kd",
+      "kind": "vector",
+      "headline": "A k-d tree speeds up spatial search by pruning whole regions",
+      "title": "Alternate split directions to organize points and queries",
+      "key": "Blue and teal lines split the point set into regions. The shaded rectangle is the query R; only points inside it should be reported.",
+      "height": 650,
+      "program": "const pts=[{n:'A',x:120,y:130},{n:'B',x:240,y:210},{n:'C',x:390,y:110},{n:'D',x:480,y:250},{n:'E',x:160,y:390},{n:'F',x:320,y:440},{n:'G',x:440,y:390}];\n// Coordinate frame\n draw('line',{x1:70,y1:510,x2:540,y2:510,stroke:'#555','stroke-width':2});\n draw('line',{x1:70,y1:510,x2:70,y2:70,stroke:'#555','stroke-width':2});\n draw('text',{x:300,y:545,'font-size':18,'text-anchor':'middle',fill:'#333'},'x');\n draw('text',{x:43,y:80,'font-size':18,fill:'#333'},'y');\n// Query R: x=200..410, y=160..330\n draw('rect',{x:200,y:160,width:210,height:170,fill:'#f9d9d8',opacity:0.55,stroke:'#a12e36','stroke-width':2});\n draw('text',{x:390,y:183,'font-size':18,'font-weight':'bold',fill:'#a12e36'},'R');\n// Root split x=300; each child split y=270\n draw('line',{x1:300,y1:75,x2:300,y2:510,stroke:'#355f97','stroke-width':3});\n draw('text',{x:310,y:95,'font-size':16,fill:'#355f97'},'x = 300');\n draw('line',{x1:70,y1:270,x2:300,y2:270,stroke:'#146c5a','stroke-width':3});\n draw('line',{x1:300,y1:270,x2:540,y2:270,stroke:'#146c5a','stroke-width':3});\n draw('text',{x:95,y:290,'font-size':15,fill:'#146c5a'},'y = 270');\n draw('text',{x:430,y:290,'font-size':15,fill:'#146c5a'},'y = 270');\n// Points and query membership: B and C lie in R; D is outside R.\n for (const p of pts){draw('circle',{cx:p.x,cy:p.y,r:7,fill:(p.n==='B'||p.n==='C')?'#a12e36':'#222'});draw('text',{x:p.x+10,y:p.y-8,'font-size':16,fill:'#222'},p.n)}\n// Search logic\n draw('rect',{x:600,y:82,width:330,height:450,rx:12,fill:'#f6f7f8',stroke:'#aaa','stroke-width':2});\n draw('text',{x:765,y:112,'font-size':20,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'Search R');\n draw('rect',{x:700,y:135,width:130,height:48,rx:8,fill:'#d9e8fa',stroke:'#355f97','stroke-width':2});\n draw('text',{x:765,y:165,'font-size':18,'text-anchor':'middle',fill:'#222'},'x < 300 ?');\n draw('line',{x1:730,y1:183,x2:675,y2:220,stroke:'#555','stroke-width':2}); draw('line',{x1:800,y1:183,x2:855,y2:220,stroke:'#555','stroke-width':2});\n draw('text',{x:685,y:205,'font-size':14,fill:'#555'},'left'); draw('text',{x:844,y:205,'font-size':14,fill:'#555'},'right');\n draw('rect',{x:610,y:220,width:140,height:55,rx:8,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':2});\n draw('text',{x:680,y:243,'font-size':15,'text-anchor':'middle',fill:'#222'},'left region'); draw('text',{x:680,y:263,'font-size':14,'text-anchor':'middle',fill:'#222'},'overlaps R');\n draw('rect',{x:780,y:220,width:140,height:55,rx:8,fill:'#fff',stroke:'#999','stroke-width':2});\n draw('text',{x:850,y:243,'font-size':15,'text-anchor':'middle',fill:'#222'},'right region'); draw('text',{x:850,y:263,'font-size':14,'text-anchor':'middle',fill:'#222'},'check / prune');\n draw('text',{x:765,y:325,'font-size':17,'font-weight':'bold','text-anchor':'middle',fill:'#a12e36'},'Keep only points inside R');\n draw('text',{x:765,y:360,'font-size':16,'text-anchor':'middle',fill:'#222'},'Each split routes points into subtrees.');\n draw('text',{x:765,y:387,'font-size':16,'text-anchor':'middle',fill:'#222'},'A subtree can be skipped when its');\n draw('text',{x:765,y:410,'font-size':16,'text-anchor':'middle',fill:'#222'},'whole region does not overlap R.');\n draw('text',{x:765,y:455,'font-size':17,'font-weight':'bold','text-anchor':'middle',fill:'#a12e36'},'Hits in this example: B, C');\n draw('text',{x:765,y:490,'font-size':14,'text-anchor':'middle',fill:'#555'},'Splits alternate axes (x, then y).');"
+    }
+  ],
+  "instructionsSha256": "aaf4178cd46aac114d02ab4a0e424b690c0022fa163f342e8d9f35e41b37f157",
+  "prompt": "Explain a k-d tree.",
+  "firstTextMs": 947,
+  "firstRenderedPanelMs": 25399,
+  "panels": [
+    {
+      "id": "kd",
+      "kind": "vector",
+      "readyMs": 25399,
+      "renderMs": 138.68
+    },
+    {
+      "id": "kd",
+      "kind": "vector",
+      "readyMs": 50345,
+      "renderMs": 137.11
+    }
+  ],
+  "usage": {
+    "input_tokens": 2944,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 2742,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5686,
+    "attribution": {
+      "items": {
+        "msg_01804c2755d226b4016b0ad390128887d29311473c9d832fa5": {
+          "input_tokens": 23,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 23,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_01804c2755d226b4016b0ad390acc087d2a9b836fc6d04e067": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1355,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1355
+            }
+          ]
+        },
+        "msg_01804c2755d226b4016b0ad3a91e9087d291cd8491b4adc5ae": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1387,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1387
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2919,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 50346,
+  "charsPerSecond": 152,
+  "elapsedMs": 50346
+}

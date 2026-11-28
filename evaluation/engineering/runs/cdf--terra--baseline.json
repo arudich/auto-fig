@@ -1,0 +1,87 @@
+{
+  "id": "cdf",
+  "model": "gpt-6.1-terra",
+  "condition": "baseline",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "cdf",
+      "kind": "vector",
+      "headline": "Accumulating Probability Under a Density",
+      "title": "At deadline t = 0.5, the shaded area is 0.25",
+      "height": 570,
+      "program": "const x0=110,y0=410,w=380,h=300; const X=t=>x0+w*t, Y=f=>y0-h*f/2; draw('line',{x1:x0,y1:y0,x2:x0+w+25,y2:y0,stroke:'#333','stroke-width':2}); draw('line',{x1:x0,y1:y0,x2:x0,y2:y0-h-20,stroke:'#333','stroke-width':2}); draw('polygon',{points:`${X(0)},${Y(0)} ${X(.5)},${Y(1)} ${X(.5)},${Y(0)}`,fill:'#c4e8dd'}); draw('line',{x1:X(0),y1:Y(0),x2:X(1),y2:Y(2),stroke:'#146c5a','stroke-width':4}); draw('line',{x1:X(.5),y1:y0,x2:X(.5),y2:Y(1),stroke:'#146c5a','stroke-width':2,'stroke-dasharray':'6 5'}); [0,.5,1].forEach(t=>{draw('line',{x1:X(t),y1:y0,x2:X(t),y2:y0+7,stroke:'#333'});draw('text',{x:X(t),y:y0+30,'font-size':19,'text-anchor':'middle'},String(t));}); [1,2].forEach(v=>{draw('text',{x:x0-16,y:Y(v)+6,'font-size':19,'text-anchor':'end'},String(v));}); draw('text',{x:300,y:490,'font-size':20,'text-anchor':'middle'},'Deadline t'); draw('text',{x:112,y:75,'font-size':20},'Density f(t) = 2t'); draw('text',{x:185,y:354,'font-size':19,fill:'#146c5a'},'area = ¼'); draw('text',{x:555,y:135,'font-size':23,'font-weight':'bold'},'Probability by deadline'); draw('text',{x:555,y:185,'font-size':23},'F(t) = ∫₀ᵗ 2s ds = t²'); draw('text',{x:555,y:220,'font-size':18},'for 0 ≤ t ≤ 1'); draw('text',{x:555,y:280,'font-size':21,fill:'#146c5a'},'F(0.5) = 0.5² = 0.25'); draw('text',{x:555,y:338,'font-size':19},'Before 0: F(t) = 0'); draw('text',{x:555,y:370,'font-size':19},'At or after 1: F(t) = 1'); draw('text',{x:555,y:430,'font-size':18},'Area, not curve height, is probability.');"
+    }
+  ],
+  "instructionsSha256": "e3d2f722e5436d566205d38dc46b849929e1ba31088c989469b74530296a8d1a",
+  "prompt": "A wait time has density 2t between zero and one and zero elsewhere. As the deadline moves, the probability of finishing before it accumulates. At half the time the accumulated probability is only a quarter.",
+  "firstTextMs": 1503,
+  "firstRenderedPanelMs": 13897,
+  "panels": [
+    {
+      "id": "cdf",
+      "kind": "vector",
+      "readyMs": 13897,
+      "renderMs": 141.19
+    }
+  ],
+  "usage": {
+    "input_tokens": 2773,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 692,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3465,
+    "attribution": {
+      "items": {
+        "msg_00700350e2b6df1f016b0ad2deb5ac87d29105e4d533777f69": {
+          "input_tokens": 59,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 59,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_00700350e2b6df1f016b0ad2df961887d284c0413095b66adf": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 692,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 692
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2712,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 13898,
+  "charsPerSecond": 134,
+  "elapsedMs": 13898
+}

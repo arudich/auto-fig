@@ -1,0 +1,121 @@
+{
+  "id": "particle-trajectory",
+  "model": "gpt-6-luna",
+  "condition": "computed",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "path",
+      "kind": "vector",
+      "title": "From Waypoints to a Safe Path",
+      "headline": "How particle swarm search can find a collision-free trajectory",
+      "height": 760,
+      "key": "Illustrative 2D example: obstacles are circles; segment clearance is checked along every straight leg, not just at waypoints.",
+      "program": "// Workspace\nconst x0=70,y0=110,w=610,h=500;\ndraw('rect',{x:x0,y:y0,width:w,height:h,rx:14,fill:'#f7f9fb',stroke:'#7b8794','stroke-width':2});\ndraw('text',{x:75,y:75,'font-size':22,'font-weight':'bold',fill:'#243447'},'Fixed start → movable interior waypoints → fixed goal');\n// Obstacles\nconst obs=[[310,305,70],[485,240,58],[430,445,47]];\nfor(const [x,y,r] of obs){draw('circle',{cx:x,cy:y,r,fill:'#f9d9d8',stroke:'#a12e36','stroke-width':3});}\ndraw('text',{x:310,y:310,'font-size':16,'font-weight':'bold',fill:'#a12e36','text-anchor':'middle'},'obstacle');\n// candidate trajectory through points\nconst pts=[[115,470],[220,380],[340,390],[450,350],[600,470]];\nfor(let i=0;i<pts.length-1;i++) draw('line',{x1:pts[i][0],y1:pts[i][1],x2:pts[i+1][0],y2:pts[i+1][1],stroke:'#355f97','stroke-width':5,'stroke-linecap':'round'});\nfor(let i=1;i<4;i++) draw('circle',{cx:pts[i][0],cy:pts[i][1],r:10,fill:'#355f97',stroke:'#fff','stroke-width':3});\ndraw('circle',{cx:pts[0][0],cy:pts[0][1],r:12,fill:'#146c5a'});draw('circle',{cx:pts[4][0],cy:pts[4][1],r:12,fill:'#146c5a'});\ndraw('text',{x:115,y:505,'font-size':18,fill:'#146c5a','text-anchor':'middle'},'start fixed');draw('text',{x:600,y:505,'font-size':18,fill:'#146c5a','text-anchor':'middle'},'goal fixed');\n// collision on segment example, dashed red near obstacle\n// callout to segment clearance\n draw('line',{x1:341,y1:395,x2:424,y2:356,stroke:'#a12e36','stroke-width':2,'stroke-dasharray':'6 5'});\ndraw('text',{x:365,y:330,'font-size':17,fill:'#a12e36','text-anchor':'middle'},'score every segment');\n// right explanatory iteration\nconst bx=720;\ndraw('text',{x:bx,y:125,'font-size':22,'font-weight':'bold',fill:'#243447'},'One swarm update');\ndraw('rect',{x:715,y:150,width:250,height:120,rx:12,fill:'#d9e8fa',stroke:'#355f97','stroke-width':2});\ndraw('text',{x:840,y:185,'font-size':18,'font-weight':'bold',fill:'#355f97','text-anchor':'middle'},'candidate = waypoint set');\ndraw('text',{x:840,y:217,'font-size':16,fill:'#243447','text-anchor':'middle'},'same fixed endpoints');\ndraw('text',{x:840,y:243,'font-size':15,fill:'#243447','text-anchor':'middle'},'score length + smoothness − collisions');\ndraw('line',{x1:840,y1:275,x2:840,y2:320,stroke:'#355f97','stroke-width':3});draw('polygon',{points:'832,316 848,316 840,329',fill:'#355f97'});\ndraw('rect',{x:715,y:335,width:250,height:105,rx:12,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':2});\ndraw('text',{x:840,y:370,'font-size':18,'font-weight':'bold',fill:'#146c5a','text-anchor':'middle'},'remember bests');\ndraw('text',{x:840,y:401,'font-size':16,fill:'#243447','text-anchor':'middle'},'personal best + swarm best');\ndraw('line',{x1:840,y1:445,x2:840,y2:490,stroke:'#146c5a','stroke-width':3});draw('polygon',{points:'832,486 848,486 840,499',fill:'#146c5a'});\ndraw('rect',{x:715,y:505,width:250,height:115,rx:12,fill:'#f3f4f6',stroke:'#667085','stroke-width':2});\ndraw('text',{x:840,y:540,'font-size':18,'font-weight':'bold',fill:'#243447','text-anchor':'middle'},'propose shifted waypoints');\ndraw('text',{x:840,y:570,'font-size':15,fill:'#243447','text-anchor':'middle'},'momentum + attraction to both');\ndraw('text',{x:840,y:595,'font-size':15,fill:'#243447','text-anchor':'middle'},'repeat until feasible / budget ends');\ndraw('text',{x:70,y:680,'font-size':19,'font-weight':'bold',fill:'#243447'},'A feasible answer appears when every leg clears obstacles; among feasible paths, lower cost wins.');"
+    },
+    {
+      "op": "panel",
+      "id": "constraint",
+      "kind": "vector",
+      "title": "Why Segment Checks Matter",
+      "height": 420,
+      "key": "Penalty must be strong enough to make any colliding path score worse than feasible alternatives; stochastic search is not a proof of finding one.",
+      "program": "draw('text',{x:70,y:55,'font-size':21,'font-weight':'bold',fill:'#243447'},'Waypoint-only checks can miss a collision between samples');\n// mini two cases\nfunction caseDraw(x,label,hit){draw('rect',{x,y:95,width:390,height:250,rx:12,fill:'#f7f9fb',stroke:'#9aa5b1','stroke-width':2});draw('text',{x:x+195,y:125,'font-size':19,'font-weight':'bold',fill:'#243447','text-anchor':'middle'},label);draw('circle',{cx:x+195,cy:235,r:52,fill:'#f9d9d8',stroke:'#a12e36','stroke-width':3});draw('line',{x1:x+70,y1:235,x2:x+320,y2:235,stroke:hit?'#a12e36':'#146c5a','stroke-width':5});draw('circle',{cx:x+70,cy:235,r:9,fill:'#355f97'});draw('circle',{cx:x+320,cy:235,r:9,fill:'#355f97'});draw('text',{x:x+195,y:320,'font-size':16,fill:hit?'#a12e36':'#146c5a','text-anchor':'middle'},hit?'leg intersects obstacle → penalty':'leg clears obstacle → feasible');}\ncaseDraw(70,'Check only waypoint locations',true);caseDraw(540,'Check full line segment',true);\ndraw('text',{x:500,y:380,'font-size':16,fill:'#243447','text-anchor':'middle'},'Both endpoints are clear; the straight leg still crosses the obstacle.');"
+    },
+    {
+      "op": "noop"
+    }
+  ],
+  "prompt": "Each particle encodes the interior waypoints of a whole trajectory with fixed endpoints. Its score rewards short smooth travel and penalizes collision along segments. Personal and swarm bests steer the next proposals. How could this find a collision-free path?",
+  "instructionsSha256": "707317d8469c39519f2477004ed4b798e9ed2d043e0b689d8726b33a15df8cd0",
+  "reasoningEffort": "low",
+  "firstTextMs": 852,
+  "firstRenderedPanelMs": 24341,
+  "panels": [
+    {
+      "id": "path",
+      "kind": "vector",
+      "readyMs": 24341,
+      "renderMs": 135.82
+    },
+    {
+      "id": "constraint",
+      "kind": "vector",
+      "readyMs": 32083,
+      "renderMs": 137.37
+    }
+  ],
+  "usage": {
+    "input_tokens": 3093,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 2335,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5428,
+    "attribution": {
+      "items": {
+        "msg_033490978dc126cd016b0ad543629887d2a000d840d49d172c": {
+          "input_tokens": 65,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 65,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_033490978dc126cd016b0ad543e7ec87d2b72830211f20d74f": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1901,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1901
+            }
+          ]
+        },
+        "msg_033490978dc126cd016b0ad5661fec87d2b7f61d567f8807f2": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 434,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 434
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 3026,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"path\",\"kind\":\"vector\",\"title\":\"From Waypoints to a Safe Path\",\"headline\":\"How particle swarm search can find a collision-free trajectory\",\"height\":760,\"key\":\"Illustrative 2D example: obstacles are circles; segment clearance is checked along every straight leg, not just at waypoints.\",\"program\":\"// Workspace\\nconst x0=70,y0=110,w=610,h=500;\\ndraw('rect',{x:x0,y:y0,width:w,height:h,rx:14,fill:'#f7f9fb',stroke:'#7b8794','stroke-width':2});\\ndraw('text',{x:75,y:75,'font-size':22,'font-weight':'bold',fill:'#243447'},'Fixed start → movable interior waypoints → fixed goal');\\n// Obstacles\\nconst obs=[[310,305,70],[485,240,58],[430,445,47]];\\nfor(const [x,y,r] of obs){draw('circle',{cx:x,cy:y,r,fill:'#f9d9d8',stroke:'#a12e36','stroke-width':3});}\\ndraw('text',{x:310,y:310,'font-size':16,'font-weight':'bold',fill:'#a12e36','text-anchor':'middle'},'obstacle');\\n// candidate trajectory through points\\nconst pts=[[115,470],[220,380],[340,390],[450,350],[600,470]];\\nfor(let i=0;i<pts.length-1;i++) draw('line',{x1:pts[i][0],y1:pts[i][1],x2:pts[i+1][0],y2:pts[i+1][1],stroke:'#355f97','stroke-width':5,'stroke-linecap':'round'});\\nfor(let i=1;i<4;i++) draw('circle',{cx:pts[i][0],cy:pts[i][1],r:10,fill:'#355f97',stroke:'#fff','stroke-width':3});\\ndraw('circle',{cx:pts[0][0],cy:pts[0][1],r:12,fill:'#146c5a'});draw('circle',{cx:pts[4][0],cy:pts[4][1],r:12,fill:'#146c5a'});\\ndraw('text',{x:115,y:505,'font-size':18,fill:'#146c5a','text-anchor':'middle'},'start fixed');draw('text',{x:600,y:505,'font-size':18,fill:'#146c5a','text-anchor':'middle'},'goal fixed');\\n// collision on segment example, dashed red near obstacle\\n// callout to segment clearance\\n draw('line',{x1:341,y1:395,x2:424,y2:356,stroke:'#a12e36','stroke-width':2,'stroke-dasharray':'6 5'});\\ndraw('text',{x:365,y:330,'font-size':17,fill:'#a12e36','text-anchor':'middle'},'score every segment');\\n// right explanatory iteration\\nconst bx=720;\\ndraw('text',{x:bx,y:125,'font-size':22,'font-weight':'bold',fill:'#243447'},'One swarm update');\\ndraw('rect',{x:715,y:150,width:250,height:120,rx:12,fill:'#d9e8fa',stroke:'#355f97','stroke-width':2});\\ndraw('text',{x:840,y:185,'font-size':18,'font-weight':'bold',fill:'#355f97','text-anchor':'middle'},'candidate = waypoint set');\\ndraw('text',{x:840,y:217,'font-size':16,fill:'#243447','text-anchor':'middle'},'same fixed endpoints');\\ndraw('text',{x:840,y:243,'font-size':15,fill:'#243447','text-anchor':'middle'},'score length + smoothness − collisions');\\ndraw('line',{x1:840,y1:275,x2:840,y2:320,stroke:'#355f97','stroke-width':3});draw('polygon',{points:'832,316 848,316 840,329',fill:'#355f97'});\\ndraw('rect',{x:715,y:335,width:250,height:105,rx:12,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':2});\\ndraw('text',{x:840,y:370,'font-size':18,'font-weight':'bold',fill:'#146c5a','text-anchor':'middle'},'remember bests');\\ndraw('text',{x:840,y:401,'font-size':16,fill:'#243447','text-anchor':'middle'},'personal best + swarm best');\\ndraw('line',{x1:840,y1:445,x2:840,y2:490,stroke:'#146c5a','stroke-width':3});draw('polygon',{points:'832,486 848,486 840,499',fill:'#146c5a'});\\ndraw('rect',{x:715,y:505,width:250,height:115,rx:12,fill:'#f3f4f6',stroke:'#667085','stroke-width':2});\\ndraw('text',{x:840,y:540,'font-size':18,'font-weight':'bold',fill:'#243447','text-anchor':'middle'},'propose shifted waypoints');\\ndraw('text',{x:840,y:570,'font-size':15,fill:'#243447','text-anchor':'middle'},'momentum + attraction to both');\\ndraw('text',{x:840,y:595,'font-size':15,fill:'#243447','text-anchor':'middle'},'repeat until feasible / budget ends');\\ndraw('text',{x:70,y:680,'font-size':19,'font-weight':'bold',fill:'#243447'},'A feasible answer appears when every leg clears obstacles; among feasible paths, lower cost wins.');\"}\n{\"op\":\"panel\",\"id\":\"constraint\",\"kind\":\"vector\",\"title\":\"Why Segment Checks Matter\",\"height\":420,\"key\":\"Penalty must be strong enough to make any colliding path score worse than feasible alternatives; stochastic search is not a proof of finding one.\",\"program\":\"draw('text',{x:70,y:55,'font-size':21,'font-weight':'bold',fill:'#243447'},'Waypoint-only checks can miss a collision between samples');\\n// mini two cases\\nfunction caseDraw(x,label,hit){draw('rect',{x,y:95,width:390,height:250,rx:12,fill:'#f7f9fb',stroke:'#9aa5b1','stroke-width':2});draw('text',{x:x+195,y:125,'font-size':19,'font-weight':'bold',fill:'#243447','text-anchor':'middle'},label);draw('circle',{cx:x+195,cy:235,r:52,fill:'#f9d9d8',stroke:'#a12e36','stroke-width':3});draw('line',{x1:x+70,y1:235,x2:x+320,y2:235,stroke:hit?'#a12e36':'#146c5a','stroke-width':5});draw('circle',{cx:x+70,cy:235,r:9,fill:'#355f97'});draw('circle',{cx:x+320,cy:235,r:9,fill:'#355f97'});draw('text',{x:x+195,y:320,'font-size':16,fill:hit?'#a12e36':'#146c5a','text-anchor':'middle'},hit?'leg intersects obstacle → penalty':'leg clears obstacle → feasible');}\\ncaseDraw(70,'Check only waypoint locations',true);caseDraw(540,'Check full line segment',true);\\ndraw('text',{x:500,y:380,'font-size':16,fill:'#243447','text-anchor':'middle'},'Both endpoints are clear; the straight leg still crosses the obstacle.');\"}\n{\"op\":\"noop\"} \n</commentary> \n\n (Wait should output JSON commands only. Good.)\nBut factual discrepancy score rewards short smooth travel and penalizes collision; better explain collision avoidance possible, penalize edges. First panel path appears line maybe intersects obstacles? path segments: from (220,380) to (340,390) passes circle centered310,305 r70: distance ~83? okay; segment (340,390)-(450,350) near center 430,445 dist ~? 87; okay. But visual obstacle text on circle. Fine. second panel both visuals hit true incorrectly titled check full line segment, demonstrating crossing. Label says leg intersects, that's okay intended contrast waypoint-only vs full segment check but second ought show after route changed to clear. Need edit impossible, output new panel? Existing bad. panel narrow update vector.{\"op\":\"panel\",\"id\":\"constraint\",\"kind\":\"vector\",\"title\":\"Why Segment Checks Matter\",\"height\":420,\"key\":\"Illustrative circles are obstacles. Penalize a path if any segment intersects one; waypoint-only checks can miss this.\",\"program\":\"draw('text',{x:500,y:55,'font-size':21,'font-weight':'bold',fill:'#243447','text-anchor':'middle'},'Clear waypoints do not guarantee a clear path');\\nfunction scene(x,label,clear){draw('rect',{x,y:95,width:390,height:250,rx:12,fill:'#f7f9fb',stroke:'#9aa5b1','stroke-width':2});draw('text',{x:x+195,y:125,'font-size':19,'font-weight':'bold',fill:'#243447','text-anchor':'middle'},label);draw('circle',{cx:x+195,cy:235,r:52,fill:'#f9d9d8',stroke:'#a12e36','stroke-width':3});let y=clear?155:235;draw('line',{x1:x+70,y1:y,x2:x+320,y2:y,stroke:clear?'#146c5a':'#a12e36','stroke-width':5});draw('circle',{cx:x+70,cy:y,r:9,fill:'#355f97'});draw('circle',{cx:x+320,cy:y,r:9,fill:'#355f97'});draw('text',{x:x+195,y:320,'font-size':16,fill:clear?'#146c5a':'#a12e36','text-anchor':'middle'},clear?'segment clears obstacle → feasible':'clear endpoints, but segment collides');}\\nscene(70,'Waypoint-only test',false);scene(540,'Segment-aware test',true);\\ndraw('text',{x:500,y:385,'font-size':16,fill:'#243447','text-anchor':'middle'},'The collision penalty must evaluate the whole leg, not just its endpoints.');\"}",
+  "elapsedMs": 42813
+}

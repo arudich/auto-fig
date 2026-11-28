@@ -1,0 +1,184 @@
+{
+  "id": "pipeline",
+  "model": "gpt-6.1-terra",
+  "condition": "native",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "pipeline",
+      "kind": "schedule",
+      "headline": "Pipeline Throughput And A Dependency Bubble",
+      "title": "Independent instructions: five stages, then one completion each cycle",
+      "clock": "Cycle",
+      "tracks": [
+        {
+          "label": "I1",
+          "start": 1,
+          "slots": [
+            "IF",
+            "ID",
+            "EX",
+            "MEM",
+            "WB"
+          ]
+        },
+        {
+          "label": "I2",
+          "start": 2,
+          "slots": [
+            "IF",
+            "ID",
+            "EX",
+            "MEM",
+            "WB"
+          ]
+        },
+        {
+          "label": "I3",
+          "start": 3,
+          "slots": [
+            "IF",
+            "ID",
+            "EX",
+            "MEM",
+            "WB"
+          ]
+        },
+        {
+          "label": "I4",
+          "start": 4,
+          "slots": [
+            "IF",
+            "ID",
+            "EX",
+            "MEM",
+            "WB"
+          ]
+        }
+      ],
+      "key": "IF fetch · ID decode · EX execute · MEM memory · WB write-back. Each instruction occupies five cycles; completions occur in cycles 5–8."
+    },
+    {
+      "op": "panel",
+      "id": "dependency",
+      "kind": "schedule",
+      "title": "Dependent I2 waits one cycle; a bubble passes through the same stages",
+      "clock": "Cycle",
+      "tracks": [
+        {
+          "label": "I1: produces value",
+          "start": 1,
+          "slots": [
+            "IF",
+            "ID",
+            "EX",
+            "MEM",
+            "WB"
+          ]
+        },
+        {
+          "label": "I2: uses value",
+          "start": 2,
+          "slots": [
+            "IF",
+            "ID",
+            "Wait",
+            "EX",
+            "MEM",
+            "WB"
+          ]
+        },
+        {
+          "label": "I3: held behind I2",
+          "start": 3,
+          "slots": [
+            "IF",
+            "Wait",
+            "ID",
+            "EX",
+            "MEM",
+            "WB"
+          ]
+        }
+      ],
+      "key": "Illustrative one-cycle dependency stall: I2 can use I1’s result in EX after the wait. The empty EX slot in cycle 4 is the bubble; completion is delayed."
+    }
+  ],
+  "instructionsSha256": "62bdfd81976b6b202b2ee726ea21e05f84643fd13dbebe2850fbd8f56524109a",
+  "prompt": "A pipeline can finish one instruction per cycle after filling, even though each takes several cycles to traverse. A dependency can force a bubble without changing the stages.",
+  "firstTextMs": 994,
+  "firstRenderedPanelMs": 4047,
+  "panels": [
+    {
+      "id": "pipeline",
+      "kind": "schedule",
+      "readyMs": 4047,
+      "renderMs": 77.02
+    },
+    {
+      "id": "dependency",
+      "kind": "schedule",
+      "readyMs": 6876,
+      "renderMs": 56.29
+    }
+  ],
+  "usage": {
+    "input_tokens": 3342,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 332,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3674,
+    "attribution": {
+      "items": {
+        "msg_0db749ddf91eca71016b0ad4a4620887d2a8cd048a0760a648": {
+          "input_tokens": 48,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 48,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0db749ddf91eca71016b0ad4a5011887d2974b003e6c158d7b": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 332,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 332
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 3292,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 6877,
+  "charsPerSecond": 197,
+  "elapsedMs": 6877
+}

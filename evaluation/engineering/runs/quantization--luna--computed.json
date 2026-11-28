@@ -1,0 +1,88 @@
+{
+  "id": "quantization",
+  "model": "gpt-6-luna",
+  "condition": "computed",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "quantizer",
+      "kind": "vector",
+      "title": "Four-Level Quantizer: Ramp, Staircase, and Error",
+      "headline": "Quantize a ramp with four levels",
+      "key": "Round to nearest; ties go upward. Error = quantized output − input.",
+      "height": 620,
+      "program": "const x0=110,x1=885,y0=500,y1=120; const X=x=>x0+(x/1)*(x1-x0), Y=y=>y0-(y/1)*(y0-y1); const levels=[0,1/3,2/3,1]; const q=x=>Math.min(1,Math.floor(3*x+0.5)/3); draw('line',{x1:x0,y1:y0,x2:x1,y2:y0,stroke:'#333','stroke-width':2}); draw('line',{x1:x0,y1:y0,x2:x0,y2:y1,stroke:'#333','stroke-width':2}); draw('text',{x:500,y:555,'font-size':20,'text-anchor':'middle'},'Input x'); draw('text',{x:48,y:310,'font-size':20,transform:'rotate(-90 48 310)','text-anchor':'middle'},'Output'); for(let i=0;i<4;i++){let yy=Y(levels[i]);draw('line',{x1:x0-7,y1:yy,x2:x0,y2:yy,stroke:'#333','stroke-width':2});draw('text',{x:x0-18,y:yy+6,'font-size':16,'text-anchor':'end'},['0','1/3','2/3','1'][i]);} for(let i=0;i<4;i++){let lo=i===0?0:(i-0.5)/3, hi=i===3?1:(i+0.5)/3;draw('line',{x1:X(lo),y1:Y(levels[i]),x2:X(hi),y2:Y(levels[i]),stroke:'#146c5a','stroke-width':8});if(i<3)draw('line',{x1:X(hi),y1:Y(levels[i]),x2:X(hi),y2:Y(levels[i+1]),stroke:'#146c5a','stroke-width':3});} draw('line',{x1:X(0),y1:Y(0),x2:X(1),y2:Y(1),stroke:'#355f97','stroke-width':4}); draw('text',{x:780,y:175,'font-size':18,fill:'#355f97'},'input ramp x'); draw('text',{x:770,y:430,'font-size':18,fill:'#146c5a'},'quantized output Q(x)'); const a=0.58,b=q(a); draw('line',{x1:X(a),y1:Y(a),x2:X(a),y2:Y(b),stroke:'#a12e36','stroke-width':4}); draw('circle',{cx:X(a),cy:Y(b),r:7,fill:'#a12e36'}); draw('text',{x:X(a)+18,y:(Y(a)+Y(b))/2,'font-size':18,fill:'#a12e36'},'error = Q(x) − x'); draw('text',{x:X(a),y:530,'font-size':16,'text-anchor':'middle'},'x = 0.58');"
+    }
+  ],
+  "instructionsSha256": "707317d8469c39519f2477004ed4b798e9ed2d043e0b689d8726b33a15df8cd0",
+  "prompt": "Use a four-level quantizer. Align its staircase, one input ramp, and the error under a stated rounding rule.",
+  "firstTextMs": 867,
+  "firstRenderedPanelMs": 14069,
+  "panels": [
+    {
+      "id": "quantizer",
+      "kind": "vector",
+      "readyMs": 14069,
+      "renderMs": 138.86
+    }
+  ],
+  "usage": {
+    "input_tokens": 3069,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 732,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3801,
+    "attribution": {
+      "items": {
+        "msg_0d73f1516070adc4016b0ad3fa0b1887d2b336bac067f37bdf": {
+          "input_tokens": 41,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 41,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0d73f1516070adc4016b0ad3fa964c87d2a0f65bccf4404ed9": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 732,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 732
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 3026,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 14070,
+  "charsPerSecond": 135,
+  "elapsedMs": 14070
+}

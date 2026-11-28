@@ -1,0 +1,182 @@
+{
+  "topic": "four-card-parity",
+  "model": "gpt-6-luna",
+  "revision": "fc61e446e954",
+  "passage": "Four cards lie face up in order. A fifth is in the player's pocket. Explain how an accomplice can identify it using a same-suit pair and parity.\n\nUse the hand 6♥, 10♥, K♦, 4♣, K♠. Count ace as 1, jack as 11, queen as 12, king as 13. Add the ranks of two same-suit cards. For an even sum pocket the higher card; for an odd sum pocket the lower. Put its partner in slot 1. Explain why five cards always furnish a same-suit pair.\n\nGive both destinations for each sum: which card goes in the pocket and which goes in slot 1. Start the deduction with all twelve other hearts visible. For each possible pocket card below the shown six, ask whether adding six gives an odd sum; above the six, require an even sum. Mark and number the survivors in place. Both players list the six possible secret ranks in increasing order. Among the other three face-up cards, label the highest 1, the middle 2, the lowest 3. Break equal ranks by spades > hearts > diamonds > clubs. The slot orders 123, 132, 213, 231, 312, 321 name candidates 1 through 6 respectively.\n\nShow the player sending the message, then the accomplice decoding those exact four slots. Make the suit tie and the difference between rank labels and candidate numbers visible. End when the accomplice identifies the pocket card.",
+  "styleSha256": null,
+  "commands": [
+    {
+      "op": "panel",
+      "id": "message",
+      "kind": "codebook",
+      "headline": "A Same-Suit Pair Uses Parity To Choose The Pocket Card",
+      "title": "Pair, Filter, Send",
+      "tokens": [
+        "K♠",
+        "K♦",
+        "4♣"
+      ],
+      "choices": [
+        "A♥",
+        "3♥",
+        "5♥",
+        "8♥",
+        "10♥",
+        "Q♥"
+      ],
+      "send": "10♥",
+      "prefix": [
+        "6♥"
+      ],
+      "setup": [
+        {
+          "label": "Five Cards, Four Suits: Two Must Match",
+          "values": [
+            "6♥",
+            "10♥",
+            "K♦",
+            "4♣",
+            "K♠"
+          ]
+        },
+        {
+          "label": "Even Sum: Higher In Pocket, Lower In Slot 1",
+          "values": [
+            "6♥ + 10♥ = 16",
+            "Pocket 10♥",
+            "Slot 1: 6♥"
+          ]
+        },
+        {
+          "label": "Odd Sum: Lower In Pocket, Higher In Slot 1",
+          "values": [
+            "Odd sum",
+            "Pocket lower",
+            "Slot 1 higher"
+          ]
+        },
+        {
+          "label": "Filter The Twelve Other Hearts With 6♥",
+          "values": [
+            "Lower: odd sum",
+            "Higher: even sum"
+          ]
+        },
+        {
+          "label": "Other Hearts: Keep Lower Odd, Higher Even",
+          "values": [
+            "A♥",
+            "2♥",
+            "3♥",
+            "4♥",
+            "5♥",
+            "7♥",
+            "8♥",
+            "9♥",
+            "10♥",
+            "J♥",
+            "Q♥",
+            "K♥"
+          ],
+          "highlight": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10
+          ]
+        },
+        {
+          "label": "Six Surviving Pocket Ranks",
+          "values": [
+            "1: A♥",
+            "2: 3♥",
+            "3: 5♥",
+            "4: 8♥",
+            "5: 10♥",
+            "6: Q♥"
+          ],
+          "highlight": [
+            4
+          ]
+        },
+        {
+          "label": "Equal Kings: Spades Beat Diamonds",
+          "values": [
+            "K♠ > K♦"
+          ]
+        }
+      ]
+    }
+  ],
+  "review": "Make the task immediate. Keep all five cards, five cards / four suits, the even and odd pocket and slot destinations, and the full row of twelve other hearts with all six survivors selected. Explain the filter before the mapping: lower hearts with an odd sum, higher hearts with an even sum. No extra rank or code table in setup: the computed section already shows it. Explicitly explain the suit tie between kings in a short setup row.",
+  "previousRevision": "7fdf64370bb3",
+  "previousModel": "gpt-6-luna",
+  "contractSha256": "244e536ff924e981b44aa5323e55d3e2e57de7dfee234bcf53aca1ea34380208",
+  "reasoningEffort": "low",
+  "firstTextMs": 1079,
+  "usage": {
+    "input_tokens": 2127,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 299,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 2426,
+    "attribution": {
+      "items": {
+        "msg_0e6ce254b7948aab016b0a56072a1487d283348c095cecdad9": {
+          "input_tokens": 924,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 924,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0e6ce254b7948aab016b0a5607cd6487d2826a55bf7c2fa285": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 299,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 299
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1201,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 6478,
+  "firstRenderedPanelMs": 6478,
+  "editedFields": [
+    "headline",
+    "title",
+    "setup"
+  ]
+}

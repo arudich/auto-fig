@@ -1,0 +1,902 @@
+[
+  {
+    "id": "cluster-membership",
+    "domain": "Statistical learning",
+    "style": "brief",
+    "split": "development",
+    "prompt": "Compare k-means with expectation–maximization for a Gaussian mixture.",
+    "criterion": "Same observation has a hard assignment versus responsibilities summing to one.",
+    "title": "K-means and Gaussian mixtures"
+  },
+  {
+    "id": "kd-tree",
+    "domain": "Statistical learning",
+    "style": "brief",
+    "split": "development",
+    "prompt": "Explain a k-d tree.",
+    "criterion": "A split partitions its own region; a query can prune a subtree.",
+    "title": "K-d trees"
+  },
+  {
+    "id": "dbscan",
+    "domain": "Statistical learning",
+    "style": "directed",
+    "split": "development",
+    "prompt": "Use a crescent of points and one isolated speck to explain density-based clustering. I want to see what the neighborhood radius does.",
+    "criterion": "Core connectivity and noise depend on both radius and minimum count.",
+    "title": "DBSCAN"
+  },
+  {
+    "id": "pca",
+    "domain": "Statistical learning",
+    "style": "mechanism",
+    "split": "development",
+    "prompt": "A cloud of sensor readings has one direction with much more variation than the others. PCA centers the readings, then chooses orthogonal directions of decreasing projected variance. What information survives a one-dimensional encoding?",
+    "criterion": "Projection onto first direction retains variation; orthogonal residual is lost.",
+    "title": "Principal component analysis"
+  },
+  {
+    "id": "svm-margin",
+    "domain": "Statistical learning",
+    "style": "directed",
+    "split": "development",
+    "prompt": "Show me why only a few training points pin down a hard-margin linear classifier. Move a distant point and a point on the margin in separate examples.",
+    "criterion": "Support versus nonsupport effects with separable data; moving a support point can change the boundary.",
+    "title": "Support vector margins"
+  },
+  {
+    "id": "bootstrap",
+    "domain": "Statistical learning",
+    "style": "mechanism",
+    "split": "development",
+    "prompt": "I have one observed sample and want uncertainty on its median. Bootstrap resamples have the original sample size, but sampling with replacement lets some observations repeat and others disappear.",
+    "criterion": "Resampling observations produces a distribution of medians.",
+    "title": "The bootstrap"
+  },
+  {
+    "id": "kalman",
+    "domain": "Statistical learning",
+    "style": "brief",
+    "split": "holdout",
+    "prompt": "How does a Kalman filter decide how much to trust a measurement?",
+    "criterion": "Prediction and measurement uncertainty determine the update.",
+    "title": "Kalman gain"
+  },
+  {
+    "id": "regularization",
+    "domain": "Statistical learning",
+    "style": "mechanism",
+    "split": "development",
+    "prompt": "Two coefficients fit my measurements almost equally well along a long valley. Ridge regression adds a cost for large coefficient norm, making one location preferable.",
+    "criterion": "Combined objective selects smaller norm while trading off fit.",
+    "title": "Regularization"
+  },
+  {
+    "id": "decision-stump",
+    "domain": "Statistical learning",
+    "style": "directed",
+    "split": "development",
+    "prompt": "Take six labeled sensor readings on a number line. Find a useful threshold and let me see why a nearby threshold is worse.",
+    "criterion": "Threshold changes class counts and impurity or error.",
+    "title": "Decision stumps"
+  },
+  {
+    "id": "cross-validation",
+    "domain": "Statistical learning",
+    "style": "brief",
+    "split": "holdout",
+    "prompt": "How can preprocessing leak information across cross-validation folds?",
+    "criterion": "Fit preprocessing on train only and apply the fitted transform to validation.",
+    "title": "Cross-validation leakage"
+  },
+  {
+    "id": "cdf",
+    "domain": "Probability and inference",
+    "style": "mechanism",
+    "split": "development",
+    "prompt": "A wait time has density 2t between zero and one and zero elsewhere. As the deadline moves, the probability of finishing before it accumulates. At half the time the accumulated probability is only a quarter.",
+    "criterion": "Density area and CDF height agree at one half; total is one.",
+    "title": "Cumulative distribution functions"
+  },
+  {
+    "id": "bayes",
+    "domain": "Probability and inference",
+    "style": "directed",
+    "split": "development",
+    "prompt": "Out of 1,000 components, 10 are faulty. A test flags all 10 and also flags 90 good ones. Make it immediately obvious what a flag tells the inspector.",
+    "criterion": "Ten true among 100 flagged gives 10 percent posterior.",
+    "title": "Bayes’ rule"
+  },
+  {
+    "id": "poisson",
+    "domain": "Probability and inference",
+    "style": "brief",
+    "split": "development",
+    "prompt": "How are the Poisson process and exponential waiting times related?",
+    "criterion": "Independent constant-rate events; counts versus gaps.",
+    "title": "Poisson arrivals"
+  },
+  {
+    "id": "markov",
+    "domain": "Probability and inference",
+    "style": "mechanism",
+    "split": "development",
+    "prompt": "Water cycles between two tanks. Each minute a fixed fraction in each tank moves to the other. The total stays constant; the amounts can settle even though water continues to move.",
+    "criterion": "Stationarity balances opposing flows; distinguish net from gross flow.",
+    "title": "Markov chains"
+  },
+  {
+    "id": "inverse-cdf",
+    "domain": "Probability and inference",
+    "style": "directed",
+    "split": "development",
+    "prompt": "Use a lopsided discrete distribution to show how a uniform random number becomes a biased sample. Mark where 0.63 ends up.",
+    "criterion": "Intervals of unit length partitioned in proportion to mass.",
+    "title": "Inverse transform sampling"
+  },
+  {
+    "id": "importance-sampling",
+    "domain": "Probability and inference",
+    "style": "mechanism",
+    "split": "development",
+    "prompt": "Rare large losses barely appear under ordinary sampling. We can draw from a distribution that visits them often, then weight each draw by the original density divided by the sampling density.",
+    "criterion": "Changed frequency and compensating weights; proposal covers target support.",
+    "title": "Importance sampling"
+  },
+  {
+    "id": "entropy",
+    "domain": "Probability and inference",
+    "style": "brief",
+    "split": "holdout",
+    "prompt": "Why can predictable symbols take fewer bits on average?",
+    "criterion": "Probability and variable code length linked by an actual decodable example.",
+    "title": "Entropy and code length"
+  },
+  {
+    "id": "correlation",
+    "domain": "Probability and inference",
+    "style": "directed",
+    "split": "development",
+    "prompt": "Give me two scatterplots with near-zero correlation: one independent example and one with an obvious nonlinear relationship.",
+    "criterion": "Same linear statistic can mask a dependency.",
+    "title": "Correlation"
+  },
+  {
+    "id": "clt",
+    "domain": "Probability and inference",
+    "style": "mechanism",
+    "split": "development",
+    "prompt": "Repeated sensor errors are skewed but independent with finite variance. Across many batches, standardized batch means approach a normal distribution as batch size grows, even though individual errors stay skewed.",
+    "criterion": "Distribution of means versus raw samples; show changing n.",
+    "title": "Central limit theorem"
+  },
+  {
+    "id": "survival",
+    "domain": "Probability and inference",
+    "style": "brief",
+    "split": "holdout",
+    "prompt": "What does right censoring mean for a survival curve?",
+    "criterion": "Censor ends observation without an event; risk set changes.",
+    "title": "Survival and censoring"
+  },
+  {
+    "id": "svd",
+    "domain": "Linear algebra",
+    "style": "directed",
+    "split": "development",
+    "prompt": "Send a unit circle with two marked perpendicular directions through a nonsymmetric 2×2 matrix. Explain the singular value decomposition by tracking those marks.",
+    "criterion": "Right singular vectors map to scaled left singular vectors; ellipse semiaxes.",
+    "title": "Singular value decomposition"
+  },
+  {
+    "id": "qr",
+    "domain": "Linear algebra",
+    "style": "brief",
+    "split": "development",
+    "prompt": "Explain QR factorization geometrically.",
+    "criterion": "Orthonormal basis and triangular reconstruction of original columns.",
+    "title": "QR factorization"
+  },
+  {
+    "id": "null-space",
+    "domain": "Linear algebra",
+    "style": "mechanism",
+    "split": "development",
+    "prompt": "Two motors contribute to the same output torque. Increasing one command while decreasing the other can leave that torque unchanged. A whole family of commands gives the same measured output.",
+    "criterion": "Null vectors move within an affine solution set.",
+    "title": "Null spaces"
+  },
+  {
+    "id": "least-squares",
+    "domain": "Linear algebra",
+    "style": "directed",
+    "split": "development",
+    "prompt": "Show where the residual points after projecting a measurement onto the span of the model columns.",
+    "criterion": "Residual orthogonal to column space; vector sum reconstructs observation.",
+    "title": "Least squares"
+  },
+  {
+    "id": "condition-number",
+    "domain": "Linear algebra",
+    "style": "brief",
+    "split": "development",
+    "prompt": "Why is solving a nearly singular linear system sensitive to noise?",
+    "criterion": "Small change in data can cause large solution displacement along weak direction.",
+    "title": "Condition numbers"
+  },
+  {
+    "id": "eigenmodes",
+    "domain": "Linear algebra",
+    "style": "mechanism",
+    "split": "development",
+    "prompt": "A pair of equal coupled oscillators has an in-phase motion and an out-of-phase motion. A general initial displacement can be decomposed into those modes, which evolve at their own frequencies.",
+    "criterion": "Mode shapes and superposition reconnect to physical displacements.",
+    "title": "Eigenmodes"
+  },
+  {
+    "id": "convolution-matrix",
+    "domain": "Linear algebra",
+    "style": "directed",
+    "split": "holdout",
+    "prompt": "Build the tiny matrix for a three-tap filter on five samples. Show exactly which products make one output under zero padding.",
+    "criterion": "Shifted weights, padding, one verified inner product.",
+    "title": "Convolution as a matrix"
+  },
+  {
+    "id": "rank-one",
+    "domain": "Linear algebra",
+    "style": "brief",
+    "split": "development",
+    "prompt": "What can one outer product represent in an image?",
+    "criterion": "Separable row and column factors; rank-one patterns and limitation.",
+    "title": "Rank-one updates"
+  },
+  {
+    "id": "graph-laplacian",
+    "domain": "Linear algebra",
+    "style": "mechanism",
+    "split": "development",
+    "prompt": "Assign a temperature to each vertex. The graph Laplacian compares each temperature with its neighbors; a constant field gives zero. Diffusion moves against these local differences.",
+    "criterion": "Correct sign convention and conservation on an undirected graph.",
+    "title": "Graph Laplacians"
+  },
+  {
+    "id": "sparse-fill",
+    "domain": "Linear algebra",
+    "style": "directed",
+    "split": "holdout",
+    "prompt": "Start with a sparse symmetric positive definite matrix. Highlight one entry that becomes nonzero during elimination and show which neighbors caused it.",
+    "criterion": "Eliminating a node can connect two surviving neighbors.",
+    "title": "Sparse elimination fill"
+  },
+  {
+    "id": "euler-identity",
+    "domain": "Geometry and analysis",
+    "style": "mechanism",
+    "split": "development",
+    "prompt": "Start with z(0)=1 and z′=iz. Multiplying by i rotates a velocity vector a quarter-turn relative to position. The motion has unit speed on the unit circle. Explain why half a turn yields Euler’s identity.",
+    "criterion": "Tangent velocity, maintained radius, angle equals time, endpoint −1 at π.",
+    "title": "Euler’s identity"
+  },
+  {
+    "id": "voronoi",
+    "domain": "Geometry and analysis",
+    "style": "brief",
+    "split": "development",
+    "prompt": "Where does the boundary between two nearest charging stations lie?",
+    "criterion": "Perpendicular bisector and clipping by other stations.",
+    "title": "Voronoi cells"
+  },
+  {
+    "id": "bezier",
+    "domain": "Geometry and analysis",
+    "style": "directed",
+    "split": "development",
+    "prompt": "Evaluate a cubic Bézier curve at t=1/3 using only straight lines between points. Keep the intermediate points visible.",
+    "criterion": "Three interpolation levels converge to one curve point.",
+    "title": "Bézier curves"
+  },
+  {
+    "id": "green-theorem",
+    "domain": "Geometry and analysis",
+    "style": "mechanism",
+    "split": "development",
+    "prompt": "Circulation around adjacent little tiles has opposite contributions on each shared edge. Adding them leaves only the outer boundary, suggesting the relation between local curl and boundary circulation.",
+    "criterion": "Oriented interior cancellations and surviving exterior loop.",
+    "title": "Green’s theorem"
+  },
+  {
+    "id": "curvature",
+    "domain": "Geometry and analysis",
+    "style": "brief",
+    "split": "development",
+    "prompt": "How is curvature different from slope?",
+    "criterion": "Tangent direction change per arc length; straight steep line can have zero curvature.",
+    "title": "Curvature"
+  },
+  {
+    "id": "jacobian",
+    "domain": "Geometry and analysis",
+    "style": "directed",
+    "split": "development",
+    "prompt": "Map a small square near a point through a nonlinear transformation. Compare the true boundary and the parallelogram predicted by the Jacobian.",
+    "criterion": "Local approximation anchored at same point; columns and area factor.",
+    "title": "Local Jacobians"
+  },
+  {
+    "id": "barycentric",
+    "domain": "Geometry and analysis",
+    "style": "mechanism",
+    "split": "holdout",
+    "prompt": "Three nonnegative weights summing to one locate a point in a triangle. On an edge the weight of the opposite vertex vanishes. Those same weights interpolate values stored at the vertices.",
+    "criterion": "Geometric position and scalar interpolation use same weights.",
+    "title": "Barycentric coordinates"
+  },
+  {
+    "id": "minkowski",
+    "domain": "Geometry and analysis",
+    "style": "brief",
+    "split": "development",
+    "prompt": "Explain the Minkowski sum of a line segment and a disk.",
+    "criterion": "Translating the disk over segment sweeps a capsule.",
+    "title": "Minkowski sums"
+  },
+  {
+    "id": "fourier-series",
+    "domain": "Geometry and analysis",
+    "style": "directed",
+    "split": "development",
+    "prompt": "Build a square wave from one, three, and nine nonzero Fourier harmonics. Zoom near a jump so I can compare what gets narrower and what persists.",
+    "criterion": "Odd harmonics with correct amplitudes; Gibbs overshoot persists.",
+    "title": "Fourier series"
+  },
+  {
+    "id": "geodesic",
+    "domain": "Geometry and analysis",
+    "style": "mechanism",
+    "split": "holdout",
+    "prompt": "A shortest route on a sphere follows a great circle. Two nearly polar cities at the same latitude can have a much shorter path than following their parallel.",
+    "criterion": "Compare on the same sphere and distinguish map projection distortion.",
+    "title": "Great-circle geodesics"
+  },
+  {
+    "id": "red-black-tree",
+    "domain": "Algorithms and data structures",
+    "style": "brief",
+    "split": "development",
+    "prompt": "Explain how a red-black tree stays balanced.",
+    "criterion": "Equal black height and no consecutive red nodes constrain height.",
+    "title": "Red-black trees"
+  },
+  {
+    "id": "union-find",
+    "domain": "Algorithms and data structures",
+    "style": "directed",
+    "split": "development",
+    "prompt": "Follow one find operation on a multi-level parent chain. Show which parent pointers change under path compression and which representative stays the same.",
+    "criterion": "One representative before and after; shorter subsequent traversal.",
+    "title": "Union–find"
+  },
+  {
+    "id": "heap",
+    "domain": "Algorithms and data structures",
+    "style": "mechanism",
+    "split": "development",
+    "prompt": "When the minimum leaves a binary heap, the last item fills its slot. Swapping it with the smaller child repairs the heap order locally until both children are large enough.",
+    "criterion": "Array/tree correspondence and correct smaller-child choice.",
+    "title": "Binary heaps"
+  },
+  {
+    "id": "dijkstra",
+    "domain": "Algorithms and data structures",
+    "style": "brief",
+    "split": "development",
+    "prompt": "Why is it safe for Dijkstra’s algorithm to finalize a distance?",
+    "criterion": "Frontier minimum and nonnegative edges preclude a cheaper detour.",
+    "title": "Dijkstra’s algorithm"
+  },
+  {
+    "id": "toposort",
+    "domain": "Algorithms and data structures",
+    "style": "directed",
+    "split": "development",
+    "prompt": "Use a build graph with a shared dependency. Contrast a valid build order with the moment a dependency cycle leaves no ready task.",
+    "criterion": "Indegree-zero readiness and cycle blockage.",
+    "title": "Topological sorting"
+  },
+  {
+    "id": "dynamic-programming",
+    "domain": "Algorithms and data structures",
+    "style": "mechanism",
+    "split": "development",
+    "prompt": "A machine may accept nonoverlapping jobs with different payouts. Sorted by finish time, taking a job leaves the best compatible prefix; skipping it leaves the previous prefix.",
+    "criterion": "Show recurrence and a case where greedy highest payout fails.",
+    "title": "Dynamic programming"
+  },
+  {
+    "id": "trie",
+    "domain": "Algorithms and data structures",
+    "style": "brief",
+    "split": "holdout",
+    "prompt": "How does a trie share work between words?",
+    "criterion": "Shared prefix path, branch, explicit word termination.",
+    "title": "Tries"
+  },
+  {
+    "id": "bloom",
+    "domain": "Algorithms and data structures",
+    "style": "directed",
+    "split": "development",
+    "prompt": "Insert two keys into a small Bloom filter. Show one absent key that passes the membership test anyway.",
+    "criterion": "Common set bits imply possible presence; no false negatives without deletion.",
+    "title": "Bloom filters"
+  },
+  {
+    "id": "fft",
+    "domain": "Algorithms and data structures",
+    "style": "mechanism",
+    "split": "development",
+    "prompt": "Splitting samples by even and odd index makes two half-size transforms. The same pair of partial results produces frequency bins k and k+N/2 using a twiddle factor and opposite signs.",
+    "criterion": "One verified butterfly with shared twiddle and outputs.",
+    "title": "Fast Fourier transform"
+  },
+  {
+    "id": "consistent-hash",
+    "domain": "Algorithms and data structures",
+    "style": "brief",
+    "split": "holdout",
+    "prompt": "Why does consistent hashing move relatively few keys when a server joins?",
+    "criterion": "Only an affected interval changes owner under the stated convention.",
+    "title": "Consistent hashing"
+  },
+  {
+    "id": "lbfgs",
+    "domain": "Numerical optimization",
+    "style": "mechanism",
+    "split": "development",
+    "prompt": "L-BFGS keeps a few recent changes in parameters and gradients. Those pairs encode directional curvature. Its two-loop recursion applies an approximate inverse Hessian to the gradient without forming a dense matrix.",
+    "criterion": "Distinguish inverse action from a stored dense Hessian; show a changed search direction.",
+    "title": "L-BFGS"
+  },
+  {
+    "id": "newton",
+    "domain": "Numerical optimization",
+    "style": "directed",
+    "split": "development",
+    "prompt": "Show one Newton root-finding step working well and another taking a huge jump near a horizontal tangent.",
+    "criterion": "Tangent intercept gives next iterate; small derivative magnifies step.",
+    "title": "Newton’s method"
+  },
+  {
+    "id": "line-search",
+    "domain": "Numerical optimization",
+    "style": "brief",
+    "split": "development",
+    "prompt": "What does backtracking line search actually test?",
+    "criterion": "Sufficient decrease condition along a search direction, step shrinks.",
+    "title": "Line search"
+  },
+  {
+    "id": "momentum",
+    "domain": "Numerical optimization",
+    "style": "mechanism",
+    "split": "development",
+    "prompt": "A narrow valley causes the steepest-descent direction to alternate across the valley. Momentum carries some previous velocity, so alternating components can cancel while persistent components accumulate.",
+    "criterion": "Across-valley cancellation and along-valley accumulation.",
+    "title": "Momentum"
+  },
+  {
+    "id": "proximal",
+    "domain": "Numerical optimization",
+    "style": "directed",
+    "split": "development",
+    "prompt": "Show soft thresholding for the absolute-value penalty, including what happens to a small negative input and a large positive one.",
+    "criterion": "Dead zone, sign preservation, subtraction of threshold outside.",
+    "title": "Proximal steps"
+  },
+  {
+    "id": "pareto",
+    "domain": "Numerical optimization",
+    "style": "brief",
+    "split": "development",
+    "prompt": "What is a Pareto frontier in an engineering trade-off?",
+    "criterion": "Dominance with objective directions; incomparable alternatives on frontier.",
+    "title": "Pareto frontiers"
+  },
+  {
+    "id": "trust-region",
+    "domain": "Numerical optimization",
+    "style": "mechanism",
+    "split": "holdout",
+    "prompt": "A local quadratic model predicts improvement only near the current design. Compare actual and predicted reduction after a trial step; poor agreement can cause rejection and a smaller radius.",
+    "criterion": "Model versus true objective; agreement affects acceptance and radius.",
+    "title": "Trust regions"
+  },
+  {
+    "id": "particle-trajectory",
+    "domain": "Numerical optimization",
+    "style": "mechanism",
+    "split": "development",
+    "prompt": "Each particle encodes the interior waypoints of a whole trajectory with fixed endpoints. Its score rewards short smooth travel and penalizes collision along segments. Personal and swarm bests steer the next proposals. How could this find a collision-free path?",
+    "criterion": "Particles represent candidate paths; verify segment clearance and distinguish search from a guarantee.",
+    "title": "Particle-based trajectory optimization"
+  },
+  {
+    "id": "lagrange",
+    "domain": "Numerical optimization",
+    "style": "directed",
+    "split": "development",
+    "prompt": "Place contour lines beside a feasible curve. Show the geometric condition at a regular constrained optimum.",
+    "criterion": "Objective and constraint gradients parallel at tangency.",
+    "title": "Lagrange multipliers"
+  },
+  {
+    "id": "annealing",
+    "domain": "Numerical optimization",
+    "style": "brief",
+    "split": "holdout",
+    "prompt": "Why would simulated annealing ever accept a worse design?",
+    "criterion": "Temperature and uphill cost affect acceptance and escape.",
+    "title": "Simulated annealing"
+  },
+  {
+    "id": "aliasing",
+    "domain": "Signals and measurement",
+    "style": "directed",
+    "split": "development",
+    "prompt": "Plot two different sinusoids passing through the same uniformly timed sample dots. State the actual frequencies and sample rate.",
+    "criterion": "Numerically consistent folded frequencies and coincident samples.",
+    "title": "Aliasing"
+  },
+  {
+    "id": "matched-filter",
+    "domain": "Signals and measurement",
+    "style": "brief",
+    "split": "development",
+    "prompt": "How does a matched filter locate a pulse in noise?",
+    "criterion": "Correlation peaks at alignment; time reversal if shown as convolution.",
+    "title": "Matched filtering"
+  },
+  {
+    "id": "windowing",
+    "domain": "Signals and measurement",
+    "style": "mechanism",
+    "split": "development",
+    "prompt": "Taking a finite segment of a sinusoid multiplies it by a window. A tapered window reduces distant spectral sidelobes but broadens the main lobe.",
+    "criterion": "Same signal and frequency scale reveal leakage-resolution trade-off.",
+    "title": "Spectral windows"
+  },
+  {
+    "id": "sampling-jitter",
+    "domain": "Signals and measurement",
+    "style": "directed",
+    "split": "development",
+    "prompt": "Place equal timing errors at a zero crossing and a peak of the same sinusoid. Show the resulting amplitude errors.",
+    "criterion": "Local slope controls first-order error.",
+    "title": "Sampling jitter"
+  },
+  {
+    "id": "phase-delay",
+    "domain": "Signals and measurement",
+    "style": "brief",
+    "split": "development",
+    "prompt": "What is group delay for a narrowband wave packet?",
+    "criterion": "Envelope delay linked to negative local phase slope.",
+    "title": "Group delay"
+  },
+  {
+    "id": "wavelets",
+    "domain": "Signals and measurement",
+    "style": "mechanism",
+    "split": "development",
+    "prompt": "A short high-frequency burst interrupts a slow oscillation. A wavelet transform uses short supports at fine scales and longer ones at coarse scales, retaining when an event occurred.",
+    "criterion": "Matched time positions and scale-dependent resolution.",
+    "title": "Wavelets"
+  },
+  {
+    "id": "quantization",
+    "domain": "Signals and measurement",
+    "style": "directed",
+    "split": "holdout",
+    "prompt": "Use a four-level quantizer. Align its staircase, one input ramp, and the error under a stated rounding rule.",
+    "criterion": "Thresholds, reconstruction levels and error agree.",
+    "title": "Quantization error"
+  },
+  {
+    "id": "lock-in",
+    "domain": "Signals and measurement",
+    "style": "brief",
+    "split": "development",
+    "prompt": "How does a lock-in amplifier recover a weak periodic signal?",
+    "criterion": "Reference multiplication and low-pass isolation of phase-aligned component.",
+    "title": "Lock-in detection"
+  },
+  {
+    "id": "stereo",
+    "domain": "Signals and measurement",
+    "style": "mechanism",
+    "split": "development",
+    "prompt": "Two rectified cameras see a point in the same image row. A nearer point shifts farther between images. Depth varies inversely with disparity for fixed focal length and baseline.",
+    "criterion": "Consistent rays, baseline and disparity ordering.",
+    "title": "Stereo triangulation"
+  },
+  {
+    "id": "deconvolution",
+    "domain": "Signals and measurement",
+    "style": "brief",
+    "split": "holdout",
+    "prompt": "Why does undoing blur amplify noise?",
+    "criterion": "Small transfer gains lead to large inverse gains and regularization trade-off.",
+    "title": "Deconvolution"
+  },
+  {
+    "id": "phase-portrait",
+    "domain": "Dynamics and control",
+    "style": "directed",
+    "split": "development",
+    "prompt": "Draw the phase portrait of an undamped spring next to one motion cycle. Match the two turning points and maximum speed.",
+    "criterion": "Position-velocity ellipse with correct direction and matched times.",
+    "title": "Phase portraits"
+  },
+  {
+    "id": "integrator-windup",
+    "domain": "Dynamics and control",
+    "style": "mechanism",
+    "split": "development",
+    "prompt": "A heater is at full power yet measured temperature is still below its target. Integral error keeps growing even though the actuator cannot respond further. Later the stored integral delays recovery.",
+    "criterion": "Actuator saturation, integral accumulation and overshoot in order.",
+    "title": "Integrator windup"
+  },
+  {
+    "id": "observability",
+    "domain": "Dynamics and control",
+    "style": "brief",
+    "split": "development",
+    "prompt": "Can two different internal states produce exactly the same measurements?",
+    "criterion": "Indistinguishable output history for an unobservable mode.",
+    "title": "Observability"
+  },
+  {
+    "id": "quat-double-cover",
+    "domain": "Dynamics and control",
+    "style": "brief",
+    "split": "development",
+    "prompt": "Why can q and −q describe the same rotation?",
+    "criterion": "Unit quaternion antipodes act identically on a spatial vector.",
+    "title": "Quaternion double cover"
+  },
+  {
+    "id": "mpc",
+    "domain": "Dynamics and control",
+    "style": "directed",
+    "split": "development",
+    "prompt": "Use two consecutive planning instants. Show which control from the first predicted sequence is actually applied and what changes after a new measurement.",
+    "criterion": "Receding horizon, first control only, reoptimization.",
+    "title": "Model predictive control"
+  },
+  {
+    "id": "bode",
+    "domain": "Dynamics and control",
+    "style": "mechanism",
+    "split": "development",
+    "prompt": "A first-order low-pass filter barely attenuates slow inputs. Far above its corner its gain decreases by about 20 dB per decade and phase approaches minus 90 degrees.",
+    "criterion": "Time constant connects corner to magnitude and phase.",
+    "title": "Bode plots"
+  },
+  {
+    "id": "rrt",
+    "domain": "Dynamics and control",
+    "style": "directed",
+    "split": "holdout",
+    "prompt": "Give an RRT one sample behind a wall and one that extends a valid branch. Show nearest node, steering and segment collision check.",
+    "criterion": "Reject invalid segment even when endpoint is free.",
+    "title": "Rapidly exploring random trees"
+  },
+  {
+    "id": "inverse-kinematics",
+    "domain": "Dynamics and control",
+    "style": "brief",
+    "split": "development",
+    "prompt": "Why can the same gripper position have two different elbow configurations?",
+    "criterion": "Consistent endpoint and link lengths with elbow-up/down solutions.",
+    "title": "Inverse kinematics"
+  },
+  {
+    "id": "particle-filter",
+    "domain": "Dynamics and control",
+    "style": "mechanism",
+    "split": "development",
+    "prompt": "Particles spread under a motion model and are weighted by how well they predict a sensor reading. Resampling turns unequal weights into unequal copy counts. It can also lose plausible modes.",
+    "criterion": "Distinguish movement, weighting and resampling on same hypotheses.",
+    "title": "Particle filtering"
+  },
+  {
+    "id": "time-optimal",
+    "domain": "Dynamics and control",
+    "style": "brief",
+    "split": "holdout",
+    "prompt": "Why does a bounded-acceleration cart often accelerate and then brake?",
+    "criterion": "Switching time respects terminal speed and distance.",
+    "title": "Time-optimal control"
+  },
+  {
+    "id": "cache-stride",
+    "domain": "Systems and computation",
+    "style": "directed",
+    "split": "development",
+    "prompt": "Trace eight reads through a tiny direct-mapped cache. Choose addresses that keep evicting each other despite unused lines.",
+    "criterion": "Index and tag explain actual hit/miss sequence.",
+    "title": "Cache strides"
+  },
+  {
+    "id": "pipeline",
+    "domain": "Systems and computation",
+    "style": "mechanism",
+    "split": "development",
+    "prompt": "A pipeline can finish one instruction per cycle after filling, even though each takes several cycles to traverse. A dependency can force a bubble without changing the stages.",
+    "criterion": "Latency versus throughput and a real dependency stall.",
+    "title": "Instruction pipelines"
+  },
+  {
+    "id": "work-stealing",
+    "domain": "Systems and computation",
+    "style": "brief",
+    "split": "development",
+    "prompt": "How does work stealing help an uneven parallel computation?",
+    "criterion": "Idle worker takes pending tasks; actual dependencies preserved.",
+    "title": "Work stealing"
+  },
+  {
+    "id": "prefix-scan",
+    "domain": "Systems and computation",
+    "style": "directed",
+    "split": "development",
+    "prompt": "Compute an exclusive prefix sum on eight values. Make one leaf’s value traceable through the up-sweep and down-sweep.",
+    "criterion": "Root identity and correct exclusive output.",
+    "title": "Parallel prefix scan"
+  },
+  {
+    "id": "coalescing",
+    "domain": "Systems and computation",
+    "style": "mechanism",
+    "split": "development",
+    "prompt": "Neighboring GPU lanes can request words that lie in a few aligned memory segments. A strided layout may touch many segments for the same number of useful words.",
+    "criterion": "Distinguish useful bytes from covered transactions under explicit segment size.",
+    "title": "Memory coalescing"
+  },
+  {
+    "id": "backpressure",
+    "domain": "Systems and computation",
+    "style": "brief",
+    "split": "development",
+    "prompt": "What happens when a bounded queue between two services fills?",
+    "criterion": "Upstream blocking or explicit loss; bounded memory.",
+    "title": "Backpressure"
+  },
+  {
+    "id": "floating-point",
+    "domain": "Systems and computation",
+    "style": "directed",
+    "split": "holdout",
+    "prompt": "Show the next few representable values on both sides of a power of two in a toy binary format. Mark one real input that rounds to a neighbor.",
+    "criterion": "Spacing doubles across binade boundary with consistent precision.",
+    "title": "Floating-point spacing"
+  },
+  {
+    "id": "copy-on-write",
+    "domain": "Systems and computation",
+    "style": "mechanism",
+    "split": "development",
+    "prompt": "Two processes initially map a page to the same physical frame. After one writes, the system gives the writer a private copy; the other still sees the original contents.",
+    "criterion": "Virtual mappings, physical identity and changed data.",
+    "title": "Copy-on-write"
+  },
+  {
+    "id": "roofline",
+    "domain": "Systems and computation",
+    "style": "brief",
+    "split": "development",
+    "prompt": "What does the bend in a roofline performance model mean?",
+    "criterion": "Memory bandwidth times intensity meets compute ceiling with units.",
+    "title": "Roofline model"
+  },
+  {
+    "id": "critical-path",
+    "domain": "Systems and computation",
+    "style": "directed",
+    "split": "holdout",
+    "prompt": "Use one small task DAG twice: speed up a noncritical task and a critical task by the same amount. Compare finish times.",
+    "criterion": "Longest dependency path determines makespan with sufficient processors.",
+    "title": "Critical paths"
+  },
+  {
+    "id": "finite-elements",
+    "domain": "Physical and computational engineering",
+    "style": "mechanism",
+    "split": "development",
+    "prompt": "A piecewise-linear temperature field on a mesh is specified by its nodal values. Each local element contributes to shared entries of the assembled stiffness matrix. Neighboring elements therefore couple at shared nodes.",
+    "criterion": "Local basis support and assembly into common degrees of freedom.",
+    "title": "Finite elements"
+  },
+  {
+    "id": "cfl",
+    "domain": "Physical and computational engineering",
+    "style": "brief",
+    "split": "development",
+    "prompt": "Why can an explicit advection solver need a smaller time step on a finer grid?",
+    "criterion": "Physical propagation versus numerical domain of dependence.",
+    "title": "CFL condition"
+  },
+  {
+    "id": "diffusion",
+    "domain": "Physical and computational engineering",
+    "style": "directed",
+    "split": "development",
+    "prompt": "Start with a hot spot on an insulated rod. Show three profiles at different times, keeping the integral comparable.",
+    "criterion": "Heat spreads and peak falls; insulated total conserved.",
+    "title": "Diffusion"
+  },
+  {
+    "id": "poisson-surface",
+    "domain": "Physical and computational engineering",
+    "style": "mechanism",
+    "split": "development",
+    "prompt": "Pressure projection removes the divergent component of a provisional incompressible velocity field. A pressure solve couples distant cells, while the final correction uses local pressure differences.",
+    "criterion": "Before/after divergence and gradient subtraction with boundary assumptions.",
+    "title": "Pressure projection"
+  },
+  {
+    "id": "buckling",
+    "domain": "Physical and computational engineering",
+    "style": "brief",
+    "split": "development",
+    "prompt": "Why can a slender column lose stability below the material yield stress?",
+    "criterion": "Lateral instability, effective length and distinction from crushing.",
+    "title": "Buckling"
+  },
+  {
+    "id": "stress-transform",
+    "domain": "Physical and computational engineering",
+    "style": "directed",
+    "split": "development",
+    "prompt": "Rotate a tiny planar material element through 45 degrees in uniaxial tension. Link the changing normal and shear tractions to Mohr’s circle.",
+    "criterion": "Double-angle relation and consistent stress/sign convention.",
+    "title": "Stress transformations"
+  },
+  {
+    "id": "ray-refraction",
+    "domain": "Physical and computational engineering",
+    "style": "mechanism",
+    "split": "holdout",
+    "prompt": "Light travels at different speeds in two media. The least-time crossing point at a flat interface usually differs from the shortest geometric path. Snell’s law describes the stationary-time path.",
+    "criterion": "Path bends toward normal in slower medium; compare travel times.",
+    "title": "Refraction"
+  },
+  {
+    "id": "mesh-refinement",
+    "domain": "Physical and computational engineering",
+    "style": "brief",
+    "split": "development",
+    "prompt": "Where does adaptive mesh refinement buy accuracy?",
+    "criterion": "Concentrate resolution where local error matters; acknowledge work or interface cost.",
+    "title": "Mesh refinement"
+  },
+  {
+    "id": "dimensional-analysis",
+    "domain": "Physical and computational engineering",
+    "style": "directed",
+    "split": "development",
+    "prompt": "Two pipes carry different fluids. Pick concrete diameters and velocities that give the same Reynolds number and show what similarity that supports.",
+    "criterion": "Compute dimensionless ratio consistently and state similarity conditions.",
+    "title": "Dimensional analysis"
+  },
+  {
+    "id": "conservation-flux",
+    "domain": "Physical and computational engineering",
+    "style": "mechanism",
+    "split": "holdout",
+    "prompt": "A finite-volume solver updates stored mass from fluxes through faces. The flux leaving an interior cell through a shared face enters its neighbor with opposite sign. Over the whole grid only boundary fluxes remain.",
+    "criterion": "Equal-and-opposite interior fluxes and a checkable mass balance.",
+    "title": "Finite-volume flux"
+  }
+]

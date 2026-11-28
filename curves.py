@@ -1,0 +1,63 @@
+"""Sample compact mathematical expressions locally for Matplotlib plot series."""
+import ast
+import math
+import operator
+
+import numpy as np
+
+SAMPLES = 1025
+FUNCTIONS = {'sin':np.sin, 'cos':np.cos, 'exp':np.exp, 'abs':np.abs}
+BINARY = {ast.Add:operator.add, ast.Sub:operator.sub, ast.Mult:operator.mul}
+
+
+def scalar(node, limit):
+    sign = 1
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
+        sign, node = -1, node.operand
+    if isinstance(node, ast.Constant) and type(node.value) in (int,float) and abs(node.value)<=limit:
+        return sign*node.value
+    raise ValueError('Expected a bounded numeric literal in the curve expression.')
+
+
+def evaluate(node, x):
+    if isinstance(node, ast.Constant):
+        return scalar(node, 1e8)
+    if isinstance(node, ast.Name) and node.id in ('x','pi'):
+        return x if node.id=='x' else math.pi
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op,(ast.USub,ast.UAdd)):
+        y=evaluate(node.operand,x)
+        return -y if isinstance(node.op,ast.USub) else y
+    if isinstance(node, ast.BinOp):
+        if type(node.op) in BINARY:
+            return BINARY[type(node.op)](evaluate(node.left,x),evaluate(node.right,x))
+        if isinstance(node.op,ast.Div):
+            denominator=scalar(node.right,1e8)
+            if denominator:
+                return evaluate(node.left,x)/denominator
+        if isinstance(node.op,ast.Pow):
+            exponent=scalar(node.right,12)
+            if int(exponent)==exponent and exponent>=0:
+                return np.power(evaluate(node.left,x),int(exponent))
+    if (isinstance(node,ast.Call) and isinstance(node.func,ast.Name)
+            and node.func.id in FUNCTIONS and len(node.args)==1 and not node.keywords):
+        return FUNCTIONS[node.func.id](evaluate(node.args[0],x))
+    raise ValueError('Unsupported curve expression. Use the plot API reference.')
+
+
+def sample(expression, domain):
+    if not isinstance(expression,str) or len(expression)>180:
+        raise ValueError('Use a curve expression of at most 180 characters.')
+    if domain[0]>=domain[1]:
+        raise ValueError('A curve domain needs increasing endpoints.')
+    try:
+        tree=ast.parse(expression.strip().replace('^','**'),mode='eval')
+    except SyntaxError as exc:
+        raise ValueError('Invalid curve expression.') from exc
+    if sum(1 for _ in ast.walk(tree))>90:
+        raise ValueError('Curve expression is too complex.')
+    x=np.linspace(*domain,SAMPLES)
+    with np.errstate(all='ignore'):
+        y=np.broadcast_to(evaluate(tree.body,x),x.shape)
+    if not np.isfinite(y).all():
+        raise ValueError('Curve values must be finite across the requested domain.')
+    return x,y

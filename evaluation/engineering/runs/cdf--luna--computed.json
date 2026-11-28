@@ -1,0 +1,102 @@
+{
+  "id": "cdf",
+  "model": "gpt-6-luna",
+  "condition": "computed",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "wait-cdf",
+      "kind": "vector",
+      "title": "Deadline vs. Completion Probability",
+      "headline": "For density 2t, early deadlines accumulate probability slowly",
+      "height": 620,
+      "key": "Blue curve: density 2t (height per unit time). Teal area: probability finished by deadline t.",
+      "program": "const L=95,R=930,T=95,B=510; const X=t=>L+(R-L)*t, Y=y=>B-(B-T)*y; draw('line',{x1:L,y1:B,x2:R,y2:B,stroke:'#334155','stroke-width':2}); draw('line',{x1:L,y1:B,x2:L,y2:T,stroke:'#334155','stroke-width':2}); draw('text',{x:510,y:563,'font-size':22,'text-anchor':'middle',fill:'#222'},'Deadline t (0 to 1)'); draw('text',{x:27,y:293,'font-size':19,'text-anchor':'middle',fill:'#222',transform:'rotate(-90 27 293)'},'Density 2t'); [0,0.5,1].forEach(t=>{draw('line',{x1:X(t),y1:B,x2:X(t),y2:B+7,stroke:'#334155','stroke-width':2});draw('text',{x:X(t),y:B+29,'font-size':17,'text-anchor':'middle',fill:'#222'},String(t));}); [0,1,2].forEach(v=>{draw('line',{x1:L-6,y1:Y(v),x2:L,y2:Y(v),stroke:'#334155','stroke-width':2});draw('text',{x:L-17,y:Y(v)+6,'font-size':16,'text-anchor':'end',fill:'#222'},String(v));}); let d='M '+X(0)+' '+Y(0)+' L '+X(1)+' '+Y(0)+' L '+X(1)+' '+Y(2)+' '; for(let i=100;i>=0;i--){let t=i/100;d+='L '+X(t)+' '+Y(2*t)+' ';} d+='Z'; draw('path',{d,fill:'#d9e8fa',stroke:'none'}); let curve='';for(let i=0;i<=200;i++){let t=i/200;curve+=(i?'L':'M')+' '+X(t)+' '+Y(2*t)+' ';} draw('path',{d:curve,fill:'none',stroke:'#355f97','stroke-width':4}); draw('text',{x:780,y:155,'font-size':20,fill:'#355f97'},'density f(t)=2t'); const t=.5; draw('line',{x1:X(t),y1:B,x2:X(t),y2:Y(1),'stroke':'#146c5a','stroke-width':2,'stroke-dasharray':'6 5'}); draw('path',{d:`M ${X(0)} ${Y(0)} L ${X(t)} ${Y(0)} L ${X(t)} ${Y(1)} `,fill:'none',stroke:'#146c5a','stroke-width':3}); draw('text',{x:X(t)+14,y:Y(1)-12,'font-size':20,fill:'#146c5a'},'f(0.5)=1'); draw('text',{x:X(t)+15,y:B-18,'font-size':19,fill:'#146c5a'},'deadline 0.5'); // CDF matched below\nconst y0=590; draw('text',{x:95,y:y0,'font-size':17,fill:'#222'},'Accumulated probability: F(t)=∫₀ᵗ 2u du = t²'); draw('text',{x:X(.5)+14,y:y0+27,'font-size':18,'font-weight':'bold',fill:'#146c5a'},'F(0.5)=0.25');"
+    }
+  ],
+  "instructionsSha256": "707317d8469c39519f2477004ed4b798e9ed2d043e0b689d8726b33a15df8cd0",
+  "prompt": "A wait time has density 2t between zero and one and zero elsewhere. As the deadline moves, the probability of finishing before it accumulates. At half the time the accumulated probability is only a quarter.",
+  "firstTextMs": 815,
+  "firstRenderedPanelMs": 16266,
+  "panels": [
+    {
+      "id": "wait-cdf",
+      "kind": "vector",
+      "readyMs": 16266,
+      "renderMs": 139.93
+    }
+  ],
+  "usage": {
+    "input_tokens": 3087,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 2101,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5188,
+    "attribution": {
+      "items": {
+        "msg_06039ac2fc123a75016b0ad3f8f37c87d2b433d40c080c84d0": {
+          "input_tokens": 59,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 59,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_06039ac2fc123a75016b0ad3f97ad487d2975ba927f75f64a9": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1061,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1061
+            }
+          ]
+        },
+        "msg_06039ac2fc123a75016b0ad40c989487d2aa760f8440392ea9": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1040,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1040
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 3026,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"wait-cdf\",\"kind\":\"vector\",\"title\":\"Deadline vs. Completion Probability\",\"headline\":\"For density 2t, early deadlines accumulate probability slowly\",\"height\":620,\"key\":\"Blue curve: density 2t (height per unit time). Teal area: probability finished by deadline t.\",\"program\":\"const L=95,R=930,T=95,B=510; const X=t=>L+(R-L)*t, Y=y=>B-(B-T)*y; draw('line',{x1:L,y1:B,x2:R,y2:B,stroke:'#334155','stroke-width':2}); draw('line',{x1:L,y1:B,x2:L,y2:T,stroke:'#334155','stroke-width':2}); draw('text',{x:510,y:563,'font-size':22,'text-anchor':'middle',fill:'#222'},'Deadline t (0 to 1)'); draw('text',{x:27,y:293,'font-size':19,'text-anchor':'middle',fill:'#222',transform:'rotate(-90 27 293)'},'Density 2t'); [0,0.5,1].forEach(t=>{draw('line',{x1:X(t),y1:B,x2:X(t),y2:B+7,stroke:'#334155','stroke-width':2});draw('text',{x:X(t),y:B+29,'font-size':17,'text-anchor':'middle',fill:'#222'},String(t));}); [0,1,2].forEach(v=>{draw('line',{x1:L-6,y1:Y(v),x2:L,y2:Y(v),stroke:'#334155','stroke-width':2});draw('text',{x:L-17,y:Y(v)+6,'font-size':16,'text-anchor':'end',fill:'#222'},String(v));}); let d='M '+X(0)+' '+Y(0)+' L '+X(1)+' '+Y(0)+' L '+X(1)+' '+Y(2)+' '; for(let i=100;i>=0;i--){let t=i/100;d+='L '+X(t)+' '+Y(2*t)+' ';} d+='Z'; draw('path',{d,fill:'#d9e8fa',stroke:'none'}); let curve='';for(let i=0;i<=200;i++){let t=i/200;curve+=(i?'L':'M')+' '+X(t)+' '+Y(2*t)+' ';} draw('path',{d:curve,fill:'none',stroke:'#355f97','stroke-width':4}); draw('text',{x:780,y:155,'font-size':20,fill:'#355f97'},'density f(t)=2t'); const t=.5; draw('line',{x1:X(t),y1:B,x2:X(t),y2:Y(1),'stroke':'#146c5a','stroke-width':2,'stroke-dasharray':'6 5'}); draw('path',{d:`M ${X(0)} ${Y(0)} L ${X(t)} ${Y(0)} L ${X(t)} ${Y(1)} `,fill:'none',stroke:'#146c5a','stroke-width':3}); draw('text',{x:X(t)+14,y:Y(1)-12,'font-size':20,fill:'#146c5a'},'f(0.5)=1'); draw('text',{x:X(t)+15,y:B-18,'font-size':19,fill:'#146c5a'},'deadline 0.5'); // CDF matched below\\nconst y0=590; draw('text',{x:95,y:y0,'font-size':17,fill:'#222'},'Accumulated probability: F(t)=∫₀ᵗ 2u du = t²'); draw('text',{x:X(.5)+14,y:y0+27,'font-size':18,'font-weight':'bold',fill:'#146c5a'},'F(0.5)=0.25');\"}m\n,,\"analysis\",\"final\"]}\nThe user says: A wait time has density 2t between zero and one and zero elsewhere. As the deadline moves, the probability of finishing before it accumulates. At half the time the accumulated probability is only a quarter.\" We need visualize density and CDF. Need careful graph: current vector depicts density with teal area incorrectly as outline? They show path M x0 y0 L x.5 y0 L x.5 y1, no fill and imply area? At density graph, probability accumulated area under density from 0 to .5 should shaded region under curve, not triangle of axes? Also they give CDF equation bottom and marker. Better custom vector two aligned graphs: upper density curve with shaded under t=.5 and full overall maybe; lower CDF parabola with t=.5 .25. Make clear at deadline half, area under density is .25, density height is 1 not probability. Could use two graphs custom. Must only emit JSON line.{\"op\":\"panel\",\"id\":\"wait-cdf\",\"kind\":\"vector\",\"title\":\"Deadline vs. Completion Probability\",\"headline\":\"For density 2t, the probability by deadline t is t²\",\"key\":\"Top: density f(t)=2t; teal area up to the deadline is probability. Bottom: accumulated probability F(t)=t².\",\"height\":690,\"program\":\"const L=125,R=900; const X=t=>L+(R-L)*t; const yTop=v=>365-105*v; const yBot=v=>615-190*v; const axis='#334155', blue='#355f97', teal='#146c5a';\\n// Density panel\\n draw('text',{x:90,y:105,'font-size':19,'font-weight':'bold','text-anchor':'end',fill:'#222'},'Density'); draw('line',{x1:L,y1:365,x2:R,y2:365,stroke:axis,'stroke-width':2}); draw('line',{x1:L,y1:365,x2:L,y2:130,stroke:axis,'stroke-width':2});\\n [0,.5,1].forEach(t=>{draw('line',{x1:X(t),y1:365,x2:X(t),y2:371,stroke:axis,'stroke-width':2});draw('text',{x:X(t),y:390,'font-size':15,'text-anchor':'middle',fill:'#222'},String(t));}); [0,1,2].forEach(v=>{draw('text',{x:L-13,y:yTop(v)+5,'font-size':15,'text-anchor':'end',fill:'#222'},String(v));});\\n let area='M '+X(0)+' '+yTop(0)+' ';for(let i=0;i<=100;i++){let t=i/200;area+='L '+X(t)+' '+yTop(2*t)+' ';} area+='L '+X(.5)+' '+yTop(0)+' Z';draw('path',{d:area,fill:'#c4e8dd',stroke:'none'});\\n let curve='';for(let i=0;i<=200;i++){let t=i/200;curve+=(i?'L':'M')+' '+X(t)+' '+yTop(2*t)+' ';}draw('path',{d:curve,fill:'none',stroke:blue,'stroke-width':4});draw('text',{x:735,y:150,'font-size':18,fill:blue},'f(t)=2t');\\n draw('line',{x1:X(.5),y1:365,x2:X(.5),y2:yTop(1),stroke:teal,'stroke-width':2,'stroke-dasharray':'6 5'});draw('text',{x:X(.5)+12,y:yTop(1)-10,'font-size':17,fill:teal},'f(0.5)=1');draw('text',{x:285,y:326,'font-size':16,fill:teal},'area = 0.25');\\n // CDF panel, shared horizontal scale\\n draw('text',{x:90,y:440,'font-size':19,'font-weight':'bold','text-anchor':'end',fill:'#222'},'Probability');draw('line',{x1:L,y1:615,x2:R,y2:615,stroke:axis,'stroke-width':2});draw('line',{x1:L,y1:615,x2:L,y2:430,stroke:axis,'stroke-width':2});\\n [0,.25,1].forEach(v=>{draw('text',{x:L-13,y:yBot(v)+5,'font-size':15,'text-anchor':'end',fill:'#222'},String(v));});\\n let c='';for(let i=0;i<=200;i++){let t=i/200;c+=(i?'L':'M')+' '+X(t)+' '+yBot(t*t)+' ';}draw('path',{d:c,fill:'none',stroke:teal,'stroke-width':4});draw('text',{x:735,y:485,'font-size':18,fill:teal},'F(t)=t²');draw('line',{x1:X(.5),y1:615,x2:X(.5),y2:yBot(.25),stroke:teal,'stroke-width':2,'stroke-dasharray':'6 5'});draw('circle',{cx:X(.5),cy:yBot(.25),r:6,fill:teal});draw('text',{x:X(.5)+13,y:yBot(.25)-12,'font-size':17,'font-weight':'bold',fill:teal},'F(0.5)=0.25');\\n draw('text',{x:512,y:670,'font-size':18,'text-anchor':'middle',fill:'#222'},'Deadline t (0 to 1)');\"}",
+  "elapsedMs": 38611
+}

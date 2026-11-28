@@ -1,0 +1,90 @@
+"""Compute static SVG marks in an isolated, resource-limited QuickJS process."""
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+from xml.etree.ElementTree import Element, SubElement, tostring
+
+TAGS = set('path polygon polyline rect circle ellipse line text'.split())
+ATTRS = set('d points x y x1 y1 x2 y2 cx cy r rx ry width height transform fill stroke stroke-width stroke-dasharray stroke-linecap stroke-linejoin opacity fill-opacity stroke-opacity fill-rule marker-end font-family font-size font-weight text-anchor dominant-baseline'.split())
+PRELUDE = """
+const marks=[];
+function draw(tag,attrs,text=''){marks.push([tag,attrs,String(text)]);}
+"""
+
+
+def vector(panel):
+    height=panel.get('height',600)
+    source=panel.get('program')
+    if type(height) is not int or not 180<=height<=1800:
+        raise ValueError('Vector height must be 180–1800.')
+    if not isinstance(source,str) or not 1<=len(source)<=40000:
+        raise ValueError('Supply a vector program of at most 40000 characters.')
+    try:
+        proc=subprocess.run([sys.executable,'-I',str(Path(__file__).resolve())],input=source,
+                            capture_output=True,text=True,timeout=4)
+    except subprocess.TimeoutExpired as exc:
+        raise ValueError('Vector calculation timed out.') from exc
+    if proc.returncode:
+        raise ValueError('Vector calculation failed: '+proc.stderr.strip()[:400])
+    marks=json.loads(proc.stdout)
+    if not isinstance(marks,list) or not 1<=len(marks)<=16000:
+        raise ValueError('Draw 1–16000 static vector marks.')
+    root=Element('svg',{'xmlns':'http://www.w3.org/2000/svg','viewBox':f'0 0 1000 {height}',
+                        'width':'1000','height':str(height),'font-family':'Arial, sans-serif'})
+    arrow_ids={}
+    definitions=None
+    for tag,attrs,value in marks:
+        if tag not in TAGS or not isinstance(attrs,dict) or attrs.keys()-ATTRS:
+            raise ValueError(f'Unsupported vector element or attribute on {tag}.')
+        if tag=='line':
+            attrs=dict(attrs)
+            for start,coord in [('x','x1'),('y','y1')]:
+                if start in attrs:
+                    attrs.setdefault(coord,attrs.pop(start))
+        clean={}
+        for k,v in attrs.items():
+            if type(v) not in (str,int,float):
+                raise ValueError('SVG attributes must be strings or numbers.')
+            v=str(v)
+            if k in ('fill','stroke') and not re.fullmatch(r'#[a-fA-F0-9]{3,8}|[a-zA-Z]+|rgba?\([0-9.,% ]+\)',v):
+                raise ValueError('Use a literal SVG color.')
+            if k=='font-family' and not re.fullmatch(r'[a-zA-Z0-9 ,_-]{1,100}',v):
+                raise ValueError('Use literal font family names.')
+            clean[k]=v
+        if 'marker-end' in clean:
+            if tag not in ('line','path','polyline') or not re.fullmatch(r'url\(#[A-Za-z][\w-]{0,64}\)',clean['marker-end']):
+                raise ValueError('Use a local arrow marker on a line or path.')
+            color=clean.get('stroke','black')
+            if color not in arrow_ids:
+                if definitions is None:
+                    definitions=SubElement(root,'defs')
+                ident='autofig-arrow-'+str(len(arrow_ids))
+                arrow_ids[color]=ident
+                marker=SubElement(definitions,'marker',dict(id=ident,viewBox='0 0 10 10',refX='10',refY='5',
+                                                            markerWidth='3',markerHeight='3',orient='auto'))
+                SubElement(marker,'path',dict(d='M0 0 L10 5 L0 10 Z',fill=color))
+            clean['marker-end']='url(#'+arrow_ids[color]+')'
+        if not isinstance(value,str):
+            raise ValueError('Vector text must be a string.')
+        SubElement(root,tag,clean).text=value if tag=='text' else None
+    return tostring(root,encoding='unicode')
+
+
+if __name__=='__main__':
+    import quickjs
+    ctx=quickjs.Context()
+    ctx.set_time_limit(1.5)
+    ctx.set_memory_limit(32*1024*1024)
+    ctx.set_max_stack_size(256*1024)
+    try:
+        ctx.eval(PRELUDE)
+        ctx.eval(Path(__file__).with_name('vector_tools.js').read_text())
+        ctx.eval('(()=>{'+sys.stdin.read()+'\n})()')
+        output=ctx.eval('JSON.stringify(marks)')
+        if not isinstance(output,str) or len(output)>1500000:
+            raise ValueError('Vector output too large.')
+        print(output)
+    except Exception as exc:
+        sys.exit(str(exc))

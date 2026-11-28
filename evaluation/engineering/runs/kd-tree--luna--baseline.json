@@ -1,0 +1,88 @@
+{
+  "id": "kd-tree",
+  "model": "gpt-6-luna",
+  "condition": "baseline",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "kd",
+      "kind": "vector",
+      "headline": "A k-d tree splits space to narrow a search",
+      "title": "Follow a point query through the tree",
+      "key": "Illustrative 2D example: each split alternates x and y; shaded cells are the space represented by each node.",
+      "height": 760,
+      "program": "const ink='#263746', blue='#355f97', pale='#d9e8fa', teal='#146c5a', mint='#c4e8dd', red='#a12e36', blush='#f9d9d8', gray='#687782';\n// Layout: left is the point set and query; right is the corresponding search tree.\nconst x0=55,y0=110,S=410; const X=x=>x0+x*S, Y=y=>y0+(1-y)*S;\ndraw('text',{x:55,y:58,'font-size':22,'font-weight':'700',fill:ink},'Space: split x, then y, then x');\ndraw('rect',{x:x0,y:y0,width:S,height:S,fill:'#fbfcfd',stroke:ink,'stroke-width':2});\n// The root x=0.50 split and its child y=0.55 splits are drawn as partition boundaries.\ndraw('line',{x1:X(.50),y1:Y(1),x2:X(.50),y2:Y(0),stroke:blue,'stroke-width':4});\ndraw('line',{x1:X(0),y1:Y(.55),x2:X(.50),y2:Y(.55),stroke:teal,'stroke-width':4});\ndraw('line',{x1:X(.50),y1:Y(.55),x2:X(1),y2:Y(.55),stroke:teal,'stroke-width':4});\ndraw('text',{x:X(.50)+7,y:Y(.96),'font-size':17,fill:blue},'x = 0.50');\ndraw('text',{x:X(.06),y:Y(.55)-8,'font-size':16,fill:teal},'y = 0.55');\ndraw('text',{x:X(.55),y:Y(.55)-8,'font-size':16,fill:teal},'y = 0.55');\n// Points, coordinates normalized to the square.\nconst pts=[['A',.18,.82],['B',.37,.68],['C',.22,.31],['D',.43,.18],['E',.68,.78],['F',.86,.64],['G',.72,.26],['H',.91,.12]];\nfor(const [n,x,y] of pts){draw('circle',{cx:X(x),cy:Y(y),r:7,fill:ink});draw('text',{x:X(x)+10,y:Y(y)-8,'font-size':17,'font-weight':'700',fill:ink},n)}\n// Query rectangle around point E; relevant branch is highlighted, and the near-side group is rejected.\ndraw('rect',{x:X(.62),y:Y(.88),width:S*(.30),height:S*(.23),fill:blush,opacity:.58,stroke:red,'stroke-width':3});\ndraw('circle',{cx:X(.68),cy:Y(.78),r:12,fill:'none',stroke:red,'stroke-width':3});\ndraw('text',{x:X(.64),y:Y(.91)-12,'font-size':16,'font-weight':'700',fill:red},'query');\ndraw('text',{x:55,y:565,'font-size':18,'font-weight':'700',fill:ink},'Find points inside the red box');\ndraw('text',{x:55,y:592,'font-size':16,fill:gray},'At each node, compare one coordinate;');\ndraw('text',{x:55,y:615,'font-size':16,fill:gray},'visit only the side(s) that can contain a hit.');\n// Tree diagram on right.\nconst tx=595, ty=110;\ndraw('text',{x:tx,y:58,'font-size':22,'font-weight':'700',fill:ink},'Same splits, organized as a tree');\nfunction node(x,y,label,sub,tone=ink){draw('circle',{cx:x,cy:y,r:27,fill:'#fff',stroke:tone,'stroke-width':3});draw('text',{x,y:y+6,'font-size':17,'font-weight':'700','text-anchor':'middle',fill:tone},label);draw('text',{x,y:y+45,'font-size':15,'text-anchor':'middle',fill:gray},sub)}\nfunction edge(x1,y1,x2,y2,tone=gray,dash=false){draw('line',{x1,y1,x2,y2,stroke:tone,'stroke-width':2,...(dash?{'stroke-dasharray':'6 5'}:{})})}\nconst r=[790,145], l=[680,290], rr=[900,290], ll=[625,440], lr=[735,440], rl=[845,440], rrr=[955,440];\nedge(...r,...l);edge(...r,...rr);edge(...l,...ll);edge(...l,...lr);edge(...rr,...rl);edge(...rr,...rrr);\nnode(...r,'x','root');node(...l,'y','left');node(...rr,'y','right',blue);node(...ll,'x','left');node(...lr,'x','left');node(...rl,'x','right',red);node(...rrr,'x','right');\n// show query routing: root takes right; right y split takes upper side; x node stores E in its region.\ndraw('line',{x1:r[0]+16,y1:r[1]+20,x2:rr[0]-18,y2:rr[1]-20,stroke:red,'stroke-width':5});\ndraw('line',{x1:rr[0]-8,y1:rr[1]+25,x2:rl[0]+5,y2:rl[1]-26,stroke:red,'stroke-width':5});\ndraw('text',{x:775,y:520,'font-size':17,'font-weight':'700',fill:red},'x ≥ 0.50 → right');\ndraw('text',{x:775,y:548,'font-size':17,'font-weight':'700',fill:red},'y ≥ 0.55 → upper side');\ndraw('text',{x:595,y:622,'font-size':16,fill:gray},'Leaves hold points (or small point groups);');\ndraw('text',{x:595,y:645,'font-size':16,fill:gray},'the split planes let a search prune regions.');"
+    }
+  ],
+  "instructionsSha256": "e3d2f722e5436d566205d38dc46b849929e1ba31088c989469b74530296a8d1a",
+  "prompt": "Explain a k-d tree.",
+  "firstTextMs": 827,
+  "firstRenderedPanelMs": 27706,
+  "panels": [
+    {
+      "id": "kd",
+      "kind": "vector",
+      "readyMs": 27706,
+      "renderMs": 132.0
+    }
+  ],
+  "usage": {
+    "input_tokens": 2737,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1492,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 4229,
+    "attribution": {
+      "items": {
+        "msg_060a6fb8e2908980016b0ad2ebee8c87d29e2c58c7042ce5f2": {
+          "input_tokens": 23,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 23,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_060a6fb8e2908980016b0ad2ec6bd887d28e75b1ebdab0055b": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1492,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1492
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2712,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 27707,
+  "charsPerSecond": 148,
+  "elapsedMs": 27707
+}

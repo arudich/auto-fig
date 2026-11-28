@@ -1,0 +1,87 @@
+{
+  "id": "pipeline",
+  "model": "gpt-6-luna",
+  "condition": "discovery",
+  "commands": [
+    {
+      "op": "panel",
+      "kind": "vector",
+      "id": "pipeline",
+      "title": "Latency Is Not Throughput",
+      "headline": "A pipeline finishes one instruction per cycle",
+      "height": 600,
+      "program": "const rows=[['I₁',0],['I₂',1],['I₃',2],['I₄',3]]; const stages=['Fetch','Decode','Execute','Memory','Write back']; const x0=220, y0=155, cw=125, rh=82; for(let c=0;c<stages.length;c++){draw('text',{x:x0+c*cw+cw/2,y:112,'font-size':19,'font-weight':'bold','text-anchor':'middle',fill:'#263746'},stages[c]);} for(let r=0;r<rows.length;r++){draw('text',{x:182,y:y0+r*rh+35,'font-size':20,'font-weight':'bold','text-anchor':'end',fill:'#263746'},rows[r][0]); for(let c=0;c<stages.length;c++){let x=x0+c*cw+(rows[r][1]+c)*0; let tick=rows[r][1]+c; draw('rect',{x:x0+tick*cw,y:y0+r*rh,width:cw-7,height:55,rx:9,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':2}); draw('text',{x:x0+tick*cw+(cw-7)/2,y:y0+r*rh+35,'font-size':18,'text-anchor':'middle',fill:'#146c5a'},stages[c]);}} for(let t=0;t<8;t++){draw('line',{x1:x0+t*cw,y1:135,x2:x0+t*cw,y2:505,stroke:'#d7dde2','stroke-width':1});draw('text',{x:x0+t*cw+cw/2,y:520,'font-size':17,'text-anchor':'middle',fill:'#52616c'},'Cycle '+(t+1));} draw('line',{x1:220,y1:565,x2:845,y2:565,stroke:'#355f97','stroke-width':3}); draw('text',{x:532,y:592,'font-size':18,'text-anchor':'middle',fill:'#355f97'},'5-cycle traversal; after fill, one completion each cycle');"
+    }
+  ],
+  "instructionsSha256": "55274feec47568f9221feae404a2b9f3619d7ad316a9779c006200cf54b75e2c",
+  "prompt": "A pipeline can finish one instruction per cycle after filling, even though each takes several cycles to traverse. A dependency can force a bubble without changing the stages.",
+  "firstTextMs": 1361,
+  "firstRenderedPanelMs": 10673,
+  "panels": [
+    {
+      "id": "pipeline",
+      "kind": "vector",
+      "readyMs": 10673,
+      "renderMs": 139.43
+    }
+  ],
+  "usage": {
+    "input_tokens": 3163,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 514,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3677,
+    "attribution": {
+      "items": {
+        "msg_0a1ddbb4daa9d9a3016b0ad4543dd887d2902916f58a7339c0": {
+          "input_tokens": 48,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 48,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0a1ddbb4daa9d9a3016b0ad455441c87d281f5f4e98e1c77a2": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 514,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 514
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 3113,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 10674,
+  "charsPerSecond": 147,
+  "elapsedMs": 10674
+}

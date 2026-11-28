@@ -1,0 +1,111 @@
+"""Run explicitly selected live benchmark cells with the connected subscription."""
+import argparse
+from contextlib import contextmanager
+import hashlib
+import json
+import os
+from pathlib import Path
+import signal
+import sys
+import time
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT))
+from export_trial import export
+from harness import for_turn, input_context
+from providers import stream_http
+from trial import measure
+
+MODELS = {'luna':'gpt-6-luna', 'terra':'gpt-6.1-terra', 'sol':'gpt-6.2-sol'}
+CONDITIONS = sorted(p.stem for p in (HERE/'contracts').glob('*.txt')) + ['current']
+
+
+@contextmanager
+def deadline(seconds):
+    # Local benchmark CLI runs on macOS/Linux. The socket timeout alone permits
+    # an indefinitely long stream when the provider keeps the connection alive.
+    def expired(*_):
+        raise TimeoutError(f'Inference exceeded {seconds} seconds.')
+    previous = signal.signal(signal.SIGALRM, expired)
+    signal.setitimer(signal.ITIMER_REAL, seconds)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous)
+
+
+def run(row, model, condition, folder, timeout):
+    name = f"{row['id']}--{model}--{condition}"
+    report_path = folder / (name+'.json')
+    context = input_context([], [], row['prompt'])
+    contract = (for_turn(context) if condition == 'current'
+                else (HERE/'contracts'/(condition+'.txt')).read_text())
+    digest = hashlib.sha256(contract.encode()).hexdigest()
+    if condition == 'current':
+        contract_dir = folder/'contracts'
+        contract_dir.mkdir(exist_ok=True)
+        (contract_dir/(digest+'.txt')).write_text(contract)
+    report = dict(id=row['id'],model=MODELS[model],condition=condition,commands=[],
+                  prompt=row['prompt'],instructionsSha256=digest,
+                  reasoningEffort=os.getenv('AUTOFIG_RESPONSES_EFFORT','low') if model=='luna' else 'provider default')
+    try:
+        with report_path.open('x') as claim:
+            json.dump(dict(report,status='running'),claim)
+    except FileExistsError:
+        print('Existing', name, flush=True)
+        return
+    started = time.perf_counter()
+    raw = []
+    try:
+        with deadline(timeout):
+            stream = stream_http('direct', context, lambda u: report.update(usage=u),
+                                 model=MODELS[model], instructions_override=contract)
+            def capture():
+                for chunk in stream:
+                    raw.append(chunk)
+                    yield chunk
+            try:
+                measure(capture(),report)
+            finally:
+                stream.close()
+    except (Exception, KeyboardInterrupt) as exc:
+        report.update(error=str(exc) or type(exc).__name__,rawOutput=''.join(raw))
+        if isinstance(exc,KeyboardInterrupt):
+            report['status']='interrupted'
+    report['elapsedMs'] = round((time.perf_counter()-started)*1000)
+    if any(c['op']=='panel' for c in report['commands']):
+        try:
+            export(report, folder/(name+'.png'))
+        except Exception as exc:
+            report['exportError']=str(exc)
+    temporary = report_path.with_suffix('.tmp')
+    temporary.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
+    temporary.replace(report_path)
+    print(name, report.get('firstRenderedPanelMs'), report.get('totalMs'),
+          report.get('error') or report.get('exportError') or 'ok', flush=True)
+    if report.get('status')=='interrupted':
+        raise SystemExit(130)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--model',choices=MODELS,required=True)
+    parser.add_argument('--condition',choices=CONDITIONS,required=True)
+    parser.add_argument('ids',nargs='+')
+    parser.add_argument('--include-holdout',action='store_true',help='Explicitly score reserved prompts.')
+    parser.add_argument('--timeout',type=int,default=90,help='Inference deadline in seconds per request.')
+    parser.add_argument('--out',type=Path,default=HERE/'runs')
+    args = parser.parse_args()
+    if args.timeout<=0:
+        parser.error('Choose a positive timeout.')
+    rows = {r['id']:r for r in json.loads((HERE/'prompts.json').read_text())}
+    for key in args.ids:
+        if key not in rows:
+            parser.error('Unknown prompt ID: '+key)
+        if rows[key]['split']=='holdout' and not args.include_holdout:
+            parser.error('Pass --include-holdout to consume reserved prompts.')
+    args.out.mkdir(parents=True,exist_ok=True)
+    for key in dict.fromkeys(args.ids):
+        run(rows[key],args.model,args.condition,args.out,args.timeout)

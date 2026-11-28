@@ -1,0 +1,102 @@
+{
+  "id": "svd",
+  "model": "gpt-6-luna",
+  "condition": "library",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "svd",
+      "kind": "vector",
+      "headline": "SVD: Track Perpendicular Directions Through a Matrix",
+      "title": "Unit circle → ellipse, with the same two marks",
+      "key": "Illustrative matrix A=[[2,1],[0,1]]; v₁,v₂ are perpendicular unit inputs; Avᵢ=σᵢuᵢ. Singular values are axis stretches.",
+      "height": 740,
+      "program": "// A concrete nonsymmetric matrix maps a circle to an ellipse. Draw original and image with paired directions.\nconst A=[[2,1],[0,1]], S=[[3+Math.sqrt(5),0],[0,3-Math.sqrt(5)]].map(r=>r.map(x=>Math.sqrt(x))); // eigenvalues of A^T A are 3±sqrt(5)\nconst s1=Math.sqrt(3+Math.sqrt(5)), s2=Math.sqrt(3-Math.sqrt(5));\n// right singular directions: principal eigenvector of A^T A=[[4,2],[2,2]]\nconst th=0.5*Math.atan2(4,2), v1=[Math.cos(th),Math.sin(th)], v2=[-v1[1],v1[0]];\nfunction mul(v){return [2*v[0]+v[1],v[1]]} const w1=mul(v1),w2=mul(v2), u1=w1.map(x=>x/s1),u2=w2.map(x=>x/s2);\nconst C1=[260,370], C2=[730,370], scale=100;\nfunction pt(C,p){return [C[0]+scale*p[0],C[1]-scale*p[1]]}\n// axes and circles/ellipse\nfor(const C of [C1,C2]){draw('line',{x1:C[0]-190,y1:C[1],x2:C[0]+190,y2:C[1],stroke:'#bbc4cc','stroke-width':2});draw('line',{x1:C[0],y1:C[1]-190,x2:C[0],y2:C[1]+190,stroke:'#bbc4cc','stroke-width':2});}\ndraw('circle',{cx:C1[0],cy:C1[1],r:scale,fill:'none',stroke:'#355f97','stroke-width':4});\n// image ellipse parameterized A(cos t,sin t)\nlet d='';for(let i=0;i<=240;i++){let t=2*Math.PI*i/240,x=2*Math.cos(t)+Math.sin(t),y=Math.sin(t),p=pt(C2,[x,y]);d+=(i?'L':'M')+p[0]+','+p[1]}\ndraw('path',{d,fill:'none',stroke:'#146c5a','stroke-width':4});\nfunction vec(C,v,color,label,len=1){const p=pt(C,[v[0]*len,v[1]*len]);draw('line',{x1:C[0],y1:C[1],x2:p[0],y2:p[1],stroke:color,'stroke-width':5});draw('circle',{cx:p[0],cy:p[1],r:7,fill:color});draw('text',{x:p[0]+(p[0]>C[0]?12:-12),y:p[1]-10,'font-size':22,'font-weight':'bold','text-anchor':p[0]>C[0]?'start':'end',fill:color},label)}\nvec(C1,v1,'#a12e36','v₁');vec(C1,v2,'#355f97','v₂');\nvec(C2,u1,'#a12e36','u₁',s1);vec(C2,u2,'#355f97','u₂',s2);\ndraw('text',{x:C1[0],y:570,'font-size':23,'text-anchor':'middle','font-weight':'bold'},'Input: unit circle');draw('text',{x:C2[0],y:570,'font-size':23,'text-anchor':'middle','font-weight':'bold'},'A applied: ellipse');\ndraw('text',{x:C1[0],y:610,'font-size':20,'text-anchor':'middle'},'v₁ ⟂ v₂');draw('text',{x:C2[0],y:610,'font-size':20,'text-anchor':'middle'},'u₁ ⟂ u₂');\ndraw('text',{x:500,y:255,'font-size':22,'text-anchor':'middle','font-weight':'bold'},'A = [[2, 1], [0, 1]]');\ndraw('text',{x:500,y:292,'font-size':20,'text-anchor':'middle'},'Av₁ = σ₁u₁   ·   Av₂ = σ₂u₂');\ndraw('text',{x:C2[0],y:660,'font-size':19,'text-anchor':'middle','fill':'#a12e36'},'σ₁ = √(3+√5) ≈ 2.06');draw('text',{x:C2[0],y:690,'font-size':19,'text-anchor':'middle','fill':'#355f97'},'σ₂ = √(3−√5) ≈ 0.97');"
+    }
+  ],
+  "instructionsSha256": "0eff7bcbf23afcab664692887857a905d03faf5f47643c8d6bf1460751fd8010",
+  "prompt": "Send a unit circle with two marked perpendicular directions through a nonsymmetric 2×2 matrix. Explain the singular value decomposition by tracking those marks.",
+  "firstTextMs": 1443,
+  "firstRenderedPanelMs": 22781,
+  "panels": [
+    {
+      "id": "svd",
+      "kind": "vector",
+      "readyMs": 22781,
+      "renderMs": 133.66
+    }
+  ],
+  "usage": {
+    "input_tokens": 2934,
+    "input_tokens_details": {
+      "cached_tokens": 2688,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 2444,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5378,
+    "attribution": {
+      "items": {
+        "msg_0d0ce6f249b56bfd016b0ad3b55a3487d28fed6c979806bf6a": {
+          "input_tokens": 46,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 46,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0d0ce6f249b56bfd016b0ad3b6636887d2bbbee7d5926c6344": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1270,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1270
+            }
+          ]
+        },
+        "msg_0d0ce6f249b56bfd016b0ad3cd445087d29f8da3f039bf2fbf": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1174,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1174
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2886,
+          "cached_tokens": 2688,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"svd\",\"kind\":\"vector\",\"headline\":\"SVD: Track Perpendicular Directions Through a Matrix\",\"title\":\"Unit circle → ellipse, with the same two marks\",\"key\":\"Illustrative matrix A=[[2,1],[0,1]]; v₁,v₂ are perpendicular unit inputs; Avᵢ=σᵢuᵢ. Singular values are axis stretches.\",\"height\":740,\"program\":\"// A concrete nonsymmetric matrix maps a circle to an ellipse. Draw original and image with paired directions.\\nconst A=[[2,1],[0,1]], S=[[3+Math.sqrt(5),0],[0,3-Math.sqrt(5)]].map(r=>r.map(x=>Math.sqrt(x))); // eigenvalues of A^T A are 3±sqrt(5)\\nconst s1=Math.sqrt(3+Math.sqrt(5)), s2=Math.sqrt(3-Math.sqrt(5));\\n// right singular directions: principal eigenvector of A^T A=[[4,2],[2,2]]\\nconst th=0.5*Math.atan2(4,2), v1=[Math.cos(th),Math.sin(th)], v2=[-v1[1],v1[0]];\\nfunction mul(v){return [2*v[0]+v[1],v[1]]} const w1=mul(v1),w2=mul(v2), u1=w1.map(x=>x/s1),u2=w2.map(x=>x/s2);\\nconst C1=[260,370], C2=[730,370], scale=100;\\nfunction pt(C,p){return [C[0]+scale*p[0],C[1]-scale*p[1]]}\\n// axes and circles/ellipse\\nfor(const C of [C1,C2]){draw('line',{x1:C[0]-190,y1:C[1],x2:C[0]+190,y2:C[1],stroke:'#bbc4cc','stroke-width':2});draw('line',{x1:C[0],y1:C[1]-190,x2:C[0],y2:C[1]+190,stroke:'#bbc4cc','stroke-width':2});}\\ndraw('circle',{cx:C1[0],cy:C1[1],r:scale,fill:'none',stroke:'#355f97','stroke-width':4});\\n// image ellipse parameterized A(cos t,sin t)\\nlet d='';for(let i=0;i<=240;i++){let t=2*Math.PI*i/240,x=2*Math.cos(t)+Math.sin(t),y=Math.sin(t),p=pt(C2,[x,y]);d+=(i?'L':'M')+p[0]+','+p[1]}\\ndraw('path',{d,fill:'none',stroke:'#146c5a','stroke-width':4});\\nfunction vec(C,v,color,label,len=1){const p=pt(C,[v[0]*len,v[1]*len]);draw('line',{x1:C[0],y1:C[1],x2:p[0],y2:p[1],stroke:color,'stroke-width':5});draw('circle',{cx:p[0],cy:p[1],r:7,fill:color});draw('text',{x:p[0]+(p[0]>C[0]?12:-12),y:p[1]-10,'font-size':22,'font-weight':'bold','text-anchor':p[0]>C[0]?'start':'end',fill:color},label)}\\nvec(C1,v1,'#a12e36','v₁');vec(C1,v2,'#355f97','v₂');\\nvec(C2,u1,'#a12e36','u₁',s1);vec(C2,u2,'#355f97','u₂',s2);\\ndraw('text',{x:C1[0],y:570,'font-size':23,'text-anchor':'middle','font-weight':'bold'},'Input: unit circle');draw('text',{x:C2[0],y:570,'font-size':23,'text-anchor':'middle','font-weight':'bold'},'A applied: ellipse');\\ndraw('text',{x:C1[0],y:610,'font-size':20,'text-anchor':'middle'},'v₁ ⟂ v₂');draw('text',{x:C2[0],y:610,'font-size':20,'text-anchor':'middle'},'u₁ ⟂ u₂');\\ndraw('text',{x:500,y:255,'font-size':22,'text-anchor':'middle','font-weight':'bold'},'A = [[2, 1], [0, 1]]');\\ndraw('text',{x:500,y:292,'font-size':20,'text-anchor':'middle'},'Av₁ = σ₁u₁   ·   Av₂ = σ₂u₂');\\ndraw('text',{x:C2[0],y:660,'font-size':19,'text-anchor':'middle','fill':'#a12e36'},'σ₁ = √(3+√5) ≈ 2.06');draw('text',{x:C2[0],y:690,'font-size':19,'text-anchor':'middle','fill':'#355f97'},'σ₂ = √(3−√5) ≈ 0.97');\"} \n⁢N⟂? Need JSON line valid vector JavaScript comments okay. But SVG fill attr colors. vector labels readable. y circle intersects etc. Good. Matrix transformation directions are correct eigenvector angle: atan2(4,2)/2 =31.7°, eigenvector yes. Image ellipse axes u1 direction angle? A v1 = [2.54,.526], yes. u2 mapped [-.526,.851], perpendicular. Title task maybe.{\"op\":\"panel\",\"id\":\"svd\",\"kind\":\"vector\",\"headline\":\"SVD: Track Perpendicular Directions Through a Matrix\",\"title\":\"Unit circle → ellipse, with the same two marks\",\"key\":\"Illustrative matrix A=[[2,1],[0,1]]; v₁,v₂ are perpendicular unit inputs; Avᵢ=σᵢuᵢ. Singular values are axis stretches.\",\"height\":740,\"program\":\"// A concrete nonsymmetric matrix maps a circle to an ellipse. Draw original and image with paired directions.\\nconst A=[[2,1],[0,1]], S=[[3+Math.sqrt(5),0],[0,3-Math.sqrt(5)]].map(r=>r.map(x=>Math.sqrt(x))); // eigenvalues of A^T A are 3±sqrt(5)\\nconst s1=Math.sqrt(3+Math.sqrt(5)), s2=Math.sqrt(3-Math.sqrt(5));\\n// right singular directions: principal eigenvector of A^T A=[[4,2],[2,2]]\\nconst th=0.5*Math.atan2(4,2), v1=[Math.cos(th),Math.sin(th)], v2=[-v1[1],v1[0]];\\nfunction mul(v){return [2*v[0]+v[1],v[1]]} const w1=mul(v1),w2=mul(v2), u1=w1.map(x=>x/s1),u2=w2.map(x=>x/s2);\\nconst C1=[260,370], C2=[730,370], scale=100;\\nfunction pt(C,p){return [C[0]+scale*p[0],C[1]-scale*p[1]]}\\n// axes and circles/ellipse\\nfor(const C of [C1,C2]){draw('line',{x1:C[0]-190,y1:C[1],x2:C[0]+190,y2:C[1],stroke:'#bbc4cc','stroke-width':2});draw('line',{x1:C[0],y1:C[1]-190,x2:C[0],y2:C[1]+190,stroke:'#bbc4cc','stroke-width':2});}\\ndraw('circle',{cx:C1[0],cy:C1[1],r:scale,fill:'none',stroke:'#355f97','stroke-width':4});\\n// image ellipse parameterized A(cos t,sin t)\\nlet d='';for(let i=0;i<=240;i++){let t=2*Math.PI*i/240,x=2*Math.cos(t)+Math.sin(t),y=Math.sin(t),p=pt(C2,[x,y]);d+=(i?'L':'M')+p[0]+','+p[1]}\\ndraw('path',{d,fill:'none',stroke:'#146c5a','stroke-width':4});\\nfunction vec(C,v,color,label,len=1){const p=pt(C,[v[0]*len,v[1]*len]);draw('line',{x1:C[0],y1:C[1],x2:p[0],y2:p[1],stroke:color,'stroke-width':5});draw('circle',{cx:p[0],cy:p[1],r:7,fill:color});draw('text',{x:p[0]+(p[0]>C[0]?12:-12),y:p[1]-10,'font-size':22,'font-weight':'bold','text-anchor':p[0]>C[0]?'start':'end',fill:color},label)}\\nvec(C1,v1,'#a12e36','v₁');vec(C1,v2,'#355f97','v₂');\\nvec(C2,u1,'#a12e36','u₁',s1);vec(C2,u2,'#355f97','u₂',s2);\\ndraw('text',{x:C1[0],y:570,'font-size':23,'text-anchor':'middle','font-weight':'bold'},'Input: unit circle');draw('text',{x:C2[0],y:570,'font-size':23,'text-anchor':'middle','font-weight':'bold'},'A applied: ellipse');\\ndraw('text',{x:C1[0],y:610,'font-size':20,'text-anchor':'middle'},'v₁ ⟂ v₂');draw('text',{x:C2[0],y:610,'font-size':20,'text-anchor':'middle'},'u₁ ⟂ u₂');\\ndraw('text',{x:500,y:255,'font-size':22,'text-anchor':'middle','font-weight':'bold'},'A = [[2, 1], [0, 1]]');\\ndraw('text',{x:500,y:292,'font-size':20,'text-anchor':'middle'},'Av₁ = σ₁u₁   ·   Av₂ = σ₂u₂');\\ndraw('text',{x:C2[0],y:660,'font-size':19,'text-anchor':'middle','fill':'#a12e36'},'σ₁ = √(3+√5) ≈ 2.06');draw('text',{x:C2[0],y:690,'font-size':19,'text-anchor':'middle','fill':'#355f97'},'σ₂ = √(3−√5) ≈ 0.97');\"}",
+  "elapsedMs": 45420
+}

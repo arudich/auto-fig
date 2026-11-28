@@ -1,0 +1,107 @@
+{
+  "topic": "robot-control",
+  "model": "gpt-6.2-sol",
+  "revision": "e69f7345b371",
+  "passage": "Explain to someone new to robotics how a planar robot is controlled through configuration space. Show a recognizable two-link arm with rectangular links and revolute joints moving over time into contact with a cube obstacle. Show how the cube takes a different shape in configuration space. Demonstrate what it means that one dot represents one pose. Keep the example physically consistent: include a third independently movable coordinate if you show a 3D configuration space. Use a custom computed vector illustration for this trial. Derive the forbidden region and example poses from the same geometry.",
+  "styleSha256": null,
+  "commands": [
+    {
+      "op": "panel",
+      "id": "arm_cspace",
+      "kind": "vector",
+      "headline": "A Two-Link Arm in Configuration Space",
+      "title": "Follow the same three poses from the moving arm to the angle map",
+      "span": "full",
+      "height": 758,
+      "program": "const ink='#20303b',mut='#566773',grid='#e3e9ed',teal='#146c5a',blue='#355f97',red='#a12e36',pink='#f9d9d8',amber='#a65d17',white='#ffffff'; const rad=Math.PI/180,L=[1.65,1.55],h=.105,box=[2.4,3.05,.35,1]; const H=(box[1]-box[0])/2,O=[(box[0]+box[1])/2,(box[2]+box[3])/2]; const dx=box[0]-L[0],dy=box[2],touch=(Math.atan2(dy,dx)-Math.asin(h/Math.hypot(dx,dy)))/rad; const poses=[[0,-30],[0,(-30+touch)/2],[0,touch]]; const letters=['A','B','C']; function txt(x,y,s,n=16,c=ink,b=false,a='start'){draw('text',{x,y,fill:c,'font-size':n,'font-weight':b?700:400,'text-anchor':a},s);} function line(x1,y1,x2,y2,c=grid,w=1,d){const a={x1,y1,x2,y2,stroke:c,'stroke-width':w};if(d)a['stroke-dasharray']=d;draw('line',a);} function rect(x,y,w,h,f,s='none',r=0){draw('rect',{x,y,width:w,height:h,fill:f,stroke:s,rx:r});} function dot(x,y,r,f,s=white,w=2){draw('circle',{cx:x,cy:y,r,fill:f,stroke:s,'stroke-width':w});} function path(d,f,s='none',w=1){draw('path',{d,fill:f,stroke:s,'stroke-width':w,'stroke-linejoin':'round'});} function links(q){let x=0,y=0,a=0;return L.map((l,i)=>{a+=q[i]*rad;const u=Math.cos(a),v=Math.sin(a),r={x,y,u,v,l};x+=l*u;y+=l*v;return r;});} function gap(q){let g=Infinity;for(const r of links(q)){const {x,y,u,v,l}=r;const dx=O[0]-x-l*u/2,dy=O[1]-y-l*v/2;const c=Math.abs(u),s=Math.abs(v);g=Math.min(g,Math.max(Math.abs(dx)-H-l*c/2-h*s,Math.abs(dy)-H-l*s/2-h*c,Math.abs(dx*u+dy*v)-l/2-H*(c+s),Math.abs(-dx*v+dy*u)-h-H*(c+s)));}return g;} function deg(a){return (Math.abs(a)<.05?'0':a.toFixed(1).replace(/\\.0$/,'').replace('-','−'))+'°';} txt(32,28,'WORKSPACE  /  TOP VIEW',16,blue,true);txt(968,28,'Same fixed base and cube in every frame',15,mut,false,'end'); const S=79,Y=172; poses.forEach((q,i)=>{const X=34+i*325,P=(x,y)=>[X+S*x,Y-S*y];const C=i===2?amber:teal; if(i)line(X-16,51,X-16,244); dot(X+9,56,10,C,'none');txt(X+9,61,letters[i],13,white,true,'middle');txt(X+26,62,['0 s · Start','1 s · Approach','2 s · First touch'][i],17,ink,true); line(X-4,Y,X+265,Y,grid,1,'4 4'); const [bx,by]=P(box[0],box[3]);rect(bx,by,S*(box[1]-box[0]),S*(box[3]-box[2]),pink,red);txt(bx+S*(box[1]-box[0])/2,by+29,'Cube',14,red,true,'middle'); const arm=links(q); for(let j=0;j<2;j++){const {x,y,l,u,v}=arm[j];const pts=[[0,h],[l,h],[l,-h],[0,-h]].map(([a,b])=>P(x+a*u-b*v,y+a*v+b*u));draw('polygon',{points:pts.map(p=>p.join(',')).join(' '),fill:j?'#c4e8dd':'#d9e8fa',stroke:j?teal:blue,'stroke-width':1.7});} const [ex,ey]=P(arm[1].x,arm[1].y);dot(X,Y,8,white,blue,2.4);dot(X,Y,2.5,blue,'none');dot(ex,ey,7,white,teal,2.4);dot(ex,ey,2.5,teal,'none'); if(i===0){txt(X,146,'Shoulder q₁',14,blue,true);txt(ex,146,'Elbow q₂',14,teal,true,'middle');} if(i===2){const [tx,ty]=P(box[0],box[2]);line(tx,ty,tx+17,ty+40,amber,1.3);dot(tx,ty,4.5,amber);txt(tx+20,ty+46,'Contact',14,amber,true);} txt(X,243,'(q₁, q₂) = ('+deg(q[0])+', '+deg(q[1])+')',16,C,true);}); line(32,261,968,261);txt(32,288,'CONFIGURATION SPACE  /  JOINT-ANGLE MAP',16,blue,true); const x0=89,x1=627,y0=318,y1=679,a0=-45,a1=65,b0=-115,b1=115;const X=a=>x0+(a-a0)/(a1-a0)*(x1-x0),Yp=b=>y1-(b-b0)/(b1-b0)*(y1-y0); rect(x0,y0,x1-x0,y1-y0,'#fbfdfd'); for(const a of [-40,-20,0,20,40,60]){line(X(a),y0,X(a),y1,a===0?'#c0cbd3':grid);txt(X(a),y1+22,''+a,14,mut,false,'middle');} for(const b of [-100,-50,0,50,100]){line(x0,Yp(b),x1,Yp(b),b===0?'#c0cbd3':grid);txt(x0-10,Yp(b)+5,''+b,14,mut,false,'end');} const nx=147,ny=153;const G=Array.from({length:ny+1},(_,j)=>Array.from({length:nx+1},(_,i)=>gap([a0+(a1-a0)*i/nx,b0+(b1-b0)*j/ny])));const px=i=>x0+(x1-x0)*i/nx,py=j=>y1-(y1-y0)*j/ny;const fmt=p=>p[0].toFixed(2)+','+p[1].toFixed(2);let fill='',edge='';for(let j=0;j<ny;j++){let run=-1;for(let i=0;i<=nx;i++){const v=i===nx?[]:[[px(i),py(j),G[j][i]],[px(i+1),py(j),G[j][i+1]],[px(i+1),py(j+1),G[j+1][i+1]],[px(i),py(j+1),G[j+1][i]]];if(v.length&&v.every(p=>p[2]<=0)){if(run<0)run=i;continue;}if(run>=0){fill+='M'+fmt([px(run),py(j+1)])+'H'+px(i).toFixed(2)+'V'+py(j).toFixed(2)+'H'+px(run).toFixed(2)+'Z';run=-1;}if(!v.length||v.every(p=>p[2]>0))continue; for(const tri of [[v[0],v[1],v[2]],[v[0],v[2],v[3]]]){const poly=[],cuts=[];for(let k=0;k<3;k++){const p=tri[k],q=tri[(k+1)%3];if(p[2]<=0)poly.push(p);if((p[2]<=0)!==(q[2]<=0)){const t=p[2]/(p[2]-q[2]),r=[p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])];poly.push(r);cuts.push(r);}}if(poly.length)fill+='M'+poly.map(fmt).join('L')+'Z';if(cuts.length===2)edge+='M'+fmt(cuts[0])+'L'+fmt(cuts[1]);}}} path(fill,pink);path(edge,'none',red,1.5);rect(x0,y0,x1-x0,y1-y0,'none','#aebbc4');txt(X(24),Yp(-22),'Blocked',16,red,true,'middle');txt(X(-33),Yp(73),'Free',16,teal,true,'middle');const ax=X(0),cy=Yp(touch);line(ax,cy,ax,Yp(35),red,2,'5 4');line(ax,Yp(poses[0][1]),ax,cy,teal,3);const ay=Yp(6);path('M'+(ax-5)+','+(ay+6)+'L'+ax+','+(ay-1)+'L'+(ax+5)+','+(ay+6),'none',teal,2);poses.forEach((q,i)=>{const y=Yp(q[1]),c=i===2?amber:teal;dot(ax,y,i===2?6.8:5.5,c);rect(ax-117,y-12,104,23,white,'none',4);txt(ax-19,y+5,letters[i]+': (0°, '+deg(q[1])+')',14,c,true,'end');});txt((x0+x1)/2,733,'q₁  ·  Shoulder angle (°)',16,blue,true,'middle');draw('text',{x:27,y:499,transform:'rotate(-90 27 499)',fill:blue,'font-size':16,'font-weight':700,'text-anchor':'middle'},'q₂  ·  Elbow angle relative to link 1 (°)');const sx=656;line(644,318,644,715);txt(sx,335,'ONE DOT = ONE WHOLE POSE',15,teal,true);txt(sx,360,'Read dot B: set both joint angles',16);txt(sx,381,'to get the entire middle arm above.',16);txt(sx,402,'Link 2 points at q₁ + q₂.',16);txt(sx,437,'WHY THE CUBE BECOMES A BLOB',15,red,true);txt(sx,462,'At each angle pair, place both rectangles.',15);txt(sx,483,'Project each link and the cube onto the',15);txt(sx,504,'four edge normals. If either link overlaps',15);txt(sx,525,'the cube on all four axes, mark it blocked.',15);txt(sx,547,'The outline is sampled; C is exact contact.',14,mut);txt(sx,572,'At C, the cube corner lies on link 2’s edge.',15,amber,true);txt(sx,598,'Link lengths: 1.65 m and 1.55 m',14,mut);txt(sx,618,'Link width: 0.21 m · Cube side: 0.65 m',14,mut);txt(sx,654,'HOW TO COMMAND THE ARM',15,teal,true);txt(sx,679,'Plan a path in the free area, then have',15);txt(sx,700,'the controller track its angles over time.',15);line(sx,723,sx+25,723,red,2,'5 4');txt(sx+34,728,'Continuing past C causes overlap.',15,red);"
+    }
+  ],
+  "contractSha256": "900435d8013c0e80d24aa4975fc2908a52c86d535099552339e2cb0a9405b1fa",
+  "reasoningEffort": "default",
+  "firstTextMs": 32515,
+  "firstRenderedPanelMs": 85660,
+  "panels": [
+    {
+      "id": "arm_cspace",
+      "kind": "vector",
+      "readyMs": 85660,
+      "renderMs": 290.59
+    }
+  ],
+  "usage": {
+    "input_tokens": 2812,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 4217,
+    "output_tokens_details": {
+      "reasoning_tokens": 1437
+    },
+    "total_tokens": 7029,
+    "attribution": {
+      "items": {
+        "msg_04d6977236616916016b0a6d4ba9f087d29c6ae32feb074ebe": {
+          "input_tokens": 125,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 125,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_04d6977236616916016b0a6d6bd4c087d2af59ca8bb7bd8afb": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 2780,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 2780
+            }
+          ]
+        },
+        "rs_04d6977236616916016b0a6d57c78c87d2a987ef28790afe79": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        },
+        "rs_04d6977236616916016b0a6d62a7fc87d280d8932fce22471f": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 518
+        },
+        "rs_04d6977236616916016b0a6d6bd4c087d28299bbe6c92fc8db": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 403
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2685,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 85662,
+  "charsPerSecond": 122
+}

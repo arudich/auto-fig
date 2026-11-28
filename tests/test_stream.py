@@ -1,0 +1,76 @@
+"""Protocol regressions that would silently break incremental figure updates."""
+import io
+import json
+import unittest
+from unittest.mock import patch
+
+from app import events
+from providers import stream_http
+
+
+class StreamingTests(unittest.TestCase):
+    def test_complete_command_is_available_before_next_chunk(self):
+        def model():
+            yield '{"op":"pan'
+            yield 'el","id":"a","kind":"array","title":"a } brace","values":["B"]}'
+            self.fail("A complete command should already have been delivered")
+
+        event=next(events(model()))
+        self.assertEqual(event["command"]["title"], "a } brace")
+        self.assertIn("<svg", event["svg"])
+
+    def test_failed_tail_preserves_earlier_commands(self):
+        stream = events(['{"op":"noop"}\n{"op":"'])
+        self.assertEqual(next(stream)["command"], {"op": "noop"})
+        with self.assertRaises(ValueError):
+            next(stream)
+
+    def test_noop_and_adjacent_commands(self):
+        output = list(events(['{"op":"noop"}{"op":"delete","id":"line"}']))
+        self.assertEqual([e["type"] for e in output], ["command", "command", "done"])
+
+    def test_responses_transports_use_the_selected_credentials(self):
+        first = {"type":"response.output_text.delta","delta":'{"op":"noop"}'}
+        last = {"type":"response.completed"}
+        payload = "".join("data: " + json.dumps(e) + "\n\n" for e in (first,last)).encode()
+        for provider,key in (("direct","subscription"),("user-key","user"),("managed","app")):
+            with self.subTest(provider=provider), patch("providers.auth.token",return_value="subscription"), \
+                 patch.dict("os.environ",AUTOFIG_USER_API_KEY="user",AUTOFIG_MANAGED_API_KEY="app"), \
+                 patch("providers.post",return_value=io.BytesIO(payload)) as post:
+                self.assertEqual(list(stream_http(provider,"a passage")), ['{"op":"noop"}'])
+                url,body,credential = post.call_args.args
+                self.assertEqual(credential,key)
+                self.assertEqual(url,"https://api.openai.com/v1/responses")
+                self.assertTrue(body["stream"])
+                self.assertFalse(body["store"])
+
+    def test_ollama_stream_and_partial_response(self):
+        with patch("providers.post",return_value=io.BytesIO(b'{"message":{"content":"test"},"done":true}\n')):
+            self.assertEqual(list(stream_http("ollama","a passage")),["test"])
+        with patch("providers.post",return_value=io.BytesIO(b'{}\n')):
+            with self.assertRaisesRegex(ValueError,"disconnected"):
+                list(stream_http("ollama","a passage"))
+
+class PresentationEdits(unittest.TestCase):
+    def test_chained_figure_wide_edits_use_current_colors(self):
+        panels=[dict(op='panel',id=i,kind='array',title='Find X',values=['A','X'],highlight=[1]) for i in ['a','b']]
+        edits=[dict(op='restyle',id='*',**{'from':'brown','to':'blue'}),
+               dict(op='restyle',id='*',**{'from':'blue','pattern':'dots'}),
+               dict(op='caption',id='a',field='title',text='Find A')]
+        out=[e['command'] for e in events(map(json.dumps,edits),scene=panels) if e['type']=='command']
+        for p in out[2:4]:
+            self.assertEqual(p['appearance']['orange'],{'tone':'blue','pattern':'dots'})
+            self.assertEqual(p['appearance']['blue'],p['appearance']['orange'])
+            self.assertEqual(p['values'],['A','X'])
+        self.assertEqual(out[-1]['title'],'Find A')
+        self.assertEqual(out[-1]['id'],'a')
+        self.assertEqual(out[-1]['appearance'],out[2]['appearance'])
+        self.assertNotIn('appearance',panels[0])
+
+    def test_simple_recolor_requires_a_figure_and_entire_request(self):
+        from presentation import quick_recolor
+        scene=[{'op':'panel'}]
+        phrase='Change all brown highlighting to blue highlighting.'
+        self.assertEqual(quick_recolor(phrase,scene)['to'],'blue')
+        self.assertIsNone(quick_recolor(phrase,[]))
+        self.assertIsNone(quick_recolor(phrase+' Also change the title.',scene))

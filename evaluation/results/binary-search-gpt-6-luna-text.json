@@ -1,0 +1,301 @@
+{
+  "topic": "binary-search",
+  "model": "gpt-6-luna",
+  "revision": "2f543c4434f8",
+  "passage": "Explain how binary search finds 62 in this sorted array.\n\n4, 9, 13, 18, 22, 27, 31, 35, 43, 48, 62, 68, 74, 85, 97\n\nMake it clear how the search decides which values it can skip, and why the worst-case number of checks grows logarithmically. Give a small comparison with a left-to-right linear search for the same value. Count one check each time a method inspects an array element.",
+  "styleSha256": null,
+  "commands": [
+    {
+      "op": "panel",
+      "id": "search",
+      "kind": "array",
+      "title": "62: Binary Search Halves the Remaining Range",
+      "headline": "Each comparison discards half the candidates; 62 is found in 4 checks.",
+      "key": "Binary: compare the middle of the active range; keep only the side that could contain 62. Linear: inspect left to right. One inspected element = one check.",
+      "values": [
+        "4",
+        "9",
+        "13",
+        "18",
+        "22",
+        "27",
+        "31",
+        "35",
+        "43",
+        "48",
+        "62",
+        "68",
+        "74",
+        "85",
+        "97"
+      ],
+      "highlight": [
+        7
+      ],
+      "brackets": [
+        {
+          "range": [
+            0,
+            14
+          ],
+          "label": "Start: 15 candidates",
+          "tone": "blue"
+        }
+      ]
+    },
+    {
+      "op": "panel",
+      "id": "steps",
+      "kind": "trace",
+      "title": "Binary Search: Keep the Only Possible Half",
+      "view": {
+        "kind": "array",
+        "values": [
+          "4",
+          "9",
+          "13",
+          "18",
+          "22",
+          "27",
+          "31",
+          "35",
+          "43",
+          "48",
+          "62",
+          "68",
+          "74",
+          "85",
+          "97"
+        ],
+        "highlight": [
+          10
+        ]
+      },
+      "steps": [
+        {
+          "label": "Check 35",
+          "value": "62 > 35: skip indices 0–7; keep 8–14 (7 candidates).",
+          "tone": "blue"
+        },
+        {
+          "label": "Check 62",
+          "value": "Match at index 10. Total: 2 checks.",
+          "tone": "teal"
+        }
+      ]
+    },
+    {
+      "op": "panel",
+      "id": "log",
+      "kind": "geometry",
+      "title": "Why the Worst Case Grows Logarithmically",
+      "key": "Each halving adds at most one check. Illustrative candidate counts; exact starting array has 15 elements.",
+      "marks": [
+        {
+          "shape": "box",
+          "at": [
+            2,
+            4.5
+          ],
+          "size": [
+            2.6,
+            0.75
+          ],
+          "tone": "blue",
+          "label": "15"
+        },
+        {
+          "shape": "arrow",
+          "at": [
+            3.5,
+            4.5
+          ],
+          "to": [
+            4.2,
+            4.5
+          ],
+          "tone": "neutral"
+        },
+        {
+          "shape": "box",
+          "at": [
+            5.4,
+            4.5
+          ],
+          "size": [
+            2.1,
+            0.75
+          ],
+          "tone": "blue",
+          "label": "7"
+        },
+        {
+          "shape": "arrow",
+          "at": [
+            6.6,
+            4.5
+          ],
+          "to": [
+            7.2,
+            4.5
+          ],
+          "tone": "neutral"
+        },
+        {
+          "shape": "box",
+          "at": [
+            8.2,
+            4.5
+          ],
+          "size": [
+            1.6,
+            0.75
+          ],
+          "tone": "blue",
+          "label": "3"
+        },
+        {
+          "shape": "arrow",
+          "at": [
+            9.1,
+            4.5
+          ],
+          "to": [
+            9.6,
+            4.5
+          ],
+          "tone": "neutral"
+        },
+        {
+          "shape": "box",
+          "at": [
+            10,
+            4.5
+          ],
+          "size": [
+            1.2,
+            0.75
+          ],
+          "tone": "blue",
+          "label": "1"
+        },
+        {
+          "shape": "label",
+          "at": [
+            2,
+            3.6
+          ],
+          "label": "15 → 7 → 3 → 1: at most 4 checks",
+          "tone": "teal"
+        },
+        {
+          "shape": "label",
+          "at": [
+            2,
+            2.5
+          ],
+          "label": "General worst case: about log₂(n) checks",
+          "tone": "teal"
+        },
+        {
+          "shape": "label",
+          "at": [
+            2,
+            1.5
+          ],
+          "label": "Linear search: inspect 4, 9, …, 62 = 11 checks",
+          "tone": "orange"
+        },
+        {
+          "shape": "label",
+          "at": [
+            2,
+            0.7
+          ],
+          "label": "Binary finds 62 in 2 checks here; linear takes 11.",
+          "tone": "neutral"
+        }
+      ]
+    }
+  ],
+  "firstTextMs": 1910,
+  "firstRenderedPanelMs": 4453,
+  "panels": [
+    {
+      "id": "search",
+      "kind": "array",
+      "readyMs": 4453,
+      "renderMs": 48.3
+    },
+    {
+      "id": "steps",
+      "kind": "trace",
+      "readyMs": 6835,
+      "renderMs": 54.37
+    },
+    {
+      "id": "log",
+      "kind": "geometry",
+      "readyMs": 13898,
+      "renderMs": 35.74
+    }
+  ],
+  "usage": {
+    "input_tokens": 1583,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 673,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 2256,
+    "attribution": {
+      "items": {
+        "msg_093495b326341e5e016b0a526e074087d29ce6e76288b2b60d": {
+          "input_tokens": 131,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 131,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_093495b326341e5e016b0a526ea66087d29c7a0a50bd2821ee": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 673,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 673
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1450,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 13899,
+  "charsPerSecond": 170
+}

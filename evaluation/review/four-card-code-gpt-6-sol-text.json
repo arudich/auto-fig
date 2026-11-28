@@ -1,0 +1,232 @@
+{
+  "topic": "four-card-code",
+  "model": "gpt-6-sol",
+  "revision": "f48784a9c3ed",
+  "passage": "Explain this solution to the four-card code puzzle. Five distinct cards are drawn from a standard deck. One player pockets one and orders the other four face up. How can an accomplice identify the hidden card?\n\nEstablish first how rearranging the same four face-up cards sends different messages. Then use the majority-color strategy. With three or four visible cards of one color, all 24 orders can name unseen cards of that color. With two red and two black, the first slot signals the hidden color. Use the 12 remaining orders to name the next 12 unseen cards after the later visible card of the pocket color. Show ordinary card faces in cyclic order. Choose a deal where the candidate window wraps. Show how the player chooses the pocket card and how the accomplice decodes the same table. Keep the player and accomplice views together, using that one deal throughout. After the reveal, use the same three cards to show why a legal pocket choice always exists. Choose and explain a consistent ordering convention. The figure can scroll.",
+  "styleSha256": null,
+  "commands": [
+    {
+      "op": "panel",
+      "id": "message",
+      "kind": "codebook",
+      "headline": "The Lead Names A Color; The Remaining Order Names A Card",
+      "title": "One Deal, One Shared Codebook",
+      "tokens": [
+        "4♠",
+        "J♣",
+        "10♥",
+        "K♦"
+      ],
+      "leads": [
+        "10♥",
+        "K♦"
+      ],
+      "send": "2♥",
+      "setup": [
+        {
+          "label": "Deal: player pockets one card",
+          "values": [
+            "4♠",
+            "J♣",
+            "10♥",
+            "K♦",
+            "2♥"
+          ],
+          "highlight": [
+            4
+          ]
+        },
+        {
+          "label": "Shared order: suits, then ranks",
+          "values": [
+            "♠",
+            "♣",
+            "♥",
+            "♦",
+            "A→K"
+          ]
+        },
+        {
+          "label": "Same four faces, different messages",
+          "values": [
+            "4 face up",
+            "24 orders",
+            "24 messages"
+          ]
+        },
+        {
+          "label": "Majority-color branch",
+          "values": [
+            "3 visible: 23 unseen",
+            "4 visible: 22 unseen",
+            "24 orders suffice"
+          ]
+        },
+        {
+          "label": "Two red, two black branch",
+          "values": [
+            "Lead names color",
+            "2 leads × 6 orders",
+            "12 unseen per color"
+          ]
+        },
+        {
+          "label": "Player compares jumps; pockets 2♥",
+          "values": [
+            "10♥→K♦: 16",
+            "K♦→2♥: 2",
+            "Choose short wrap"
+          ],
+          "highlight": [
+            1
+          ]
+        }
+      ],
+      "ring": {
+        "values": [
+          "A♥",
+          "2♥",
+          "3♥",
+          "4♥",
+          "5♥",
+          "6♥",
+          "7♥",
+          "8♥",
+          "9♥",
+          "10♥",
+          "J♥",
+          "Q♥",
+          "K♥",
+          "A♦",
+          "2♦",
+          "3♦",
+          "4♦",
+          "5♦",
+          "6♦",
+          "7♦",
+          "8♦",
+          "9♦",
+          "10♦",
+          "J♦",
+          "Q♦",
+          "K♦"
+        ],
+        "after": "K♦",
+        "count": 12,
+        "skip": [
+          "10♥",
+          "K♦"
+        ]
+      },
+      "proof": [
+        {
+          "label": "Same three red cards: clockwise gaps",
+          "values": [
+            "10♥→K♦: 16",
+            "K♦→2♥: 2",
+            "2♥→10♥: 8"
+          ]
+        },
+        {
+          "label": "Any three red cards split the 26-card cycle",
+          "values": [
+            "3 gaps total 26",
+            "One gap ≤ 8",
+            "Thus ≤ 12"
+          ]
+        }
+      ]
+    }
+  ],
+  "review": "Rebuild the worked deal and proof. Last try chose A♦ as anchor and 2♥ as pocket, outside the window. Put the anchor at the very last position of the red cycle, use a low heart as pocket, and use the other visible heart far enough from the pocket that the example demonstrates the eligible short wrap jump. Explicitly compare the two legal jumps middle→high and high→low. Six setup rows maximum; let the renderer alone compute the slot order and receiver reveal. Provide distinct roles and show the count 23 or 22 remaining vs 24 orders.",
+  "previousRevision": "f48784a9c3ed",
+  "previousModel": "gpt-6-luna",
+  "contractSha256": "c563c21e3c67ea0fb17d76c26b930b3198a1443e1eea0c875d6bf8f77206c4d7",
+  "reasoningEffort": "default",
+  "firstTextMs": 28973,
+  "firstRenderedPanelMs": 36842,
+  "panels": [
+    {
+      "id": "message",
+      "kind": "codebook",
+      "readyMs": 36842,
+      "renderMs": 135.12
+    }
+  ],
+  "usage": {
+    "input_tokens": 2070,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1990,
+    "output_tokens_details": {
+      "reasoning_tokens": 1552
+    },
+    "total_tokens": 4060,
+    "attribution": {
+      "items": {
+        "msg_02f27119b2f3fe2f016b0a5462fe9087d298fca5d47c8437ab": {
+          "input_tokens": 903,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 903,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_02f27119b2f3fe2f016b0a547f8f5c87d2be26aaac861b5a26": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 438,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 438
+            }
+          ]
+        },
+        "rs_02f27119b2f3fe2f016b0a546cc48087d2b21b9605ee8014f2": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        },
+        "rs_02f27119b2f3fe2f016b0a5476179087d2bc13e874aa53e98d": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 518
+        },
+        "rs_02f27119b2f3fe2f016b0a547f6a8c87d2b618cffc7ece42ec": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 518
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1165,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 36843,
+  "charsPerSecond": 159
+}

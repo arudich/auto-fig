@@ -1,0 +1,123 @@
+# Auto Fig
+
+A local figure studio that turns speech and typed passages into labeled static Matplotlib figures. The included swept collision and self-collision examples connect geometry, a candidate mask and the resulting work list. Live drawing uses the selected inference provider.
+
+## Run locally
+
+Use Python 3.9+ and a browser. The Codex backend also needs the Codex CLI on PATH. This checkout has a project virtual environment. For a fresh installation run the first two commands once.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python app.py
+```
+
+Open http://127.0.0.1:8765. Use the same browser and address to keep access to the same session library. Set PORT to change the port. Set AUTOFIG_NAME to change the visible project name and the name used to register a new ChatGPT connection.
+
+Open **Inference settings → Continue with ChatGPT** and authorize this installation to use your eligible plan. Both subscription transports use this grant. The Codex transport is selected initially. The direct Responses transport is available in the same selector. Microphone mode uses the browser’s SpeechRecognition implementation and may send audio to the browser vendor. Use a supported browser such as Chrome and grant microphone permission.
+
+## Develop the drawing skill
+
+Record feedback and hand-reviewed experiments in the [drawing journal](DRAWING-JOURNAL.md). The drawer receives [drawing guidance](drawing.md) and a [compact API reference](drawing-api.md) through every inference backend. Use **Library → Curve sampling comparison → Open** for a local side-by-side review.
+
+1. Open the included example or create a session. Send each thought as a passage. The model can emit a no-op for words that add nothing to the figure.
+2. Inspect the command log using the code button beside **Live transcript**. The model describes a geometry panel, matrix, indexed array or labeled plot in one command. Stable IDs let the model revise a panel. Save SVG exports vector artwork with embedded panel geometry. Save PNG exports a 2,400-pixel-wide slide image. Each includes the figure title and reference keys. The tree panel can pair parent–child links and stored values with a geometry view.
+3. Extend **figures.py** to add a reusable Matplotlib primitive, such as a swept bound derived from a set of sample positions. Edit **drawing.md** to tune the illustrator. Each new Codex thread reads the file once. HTTP transports read it for each turn.
+4. Click **Run transcript** below the transcript title, or select **Run transcript** beside an older session in **Library**. Choose **Show saved** to display a passage’s saved figure locally. Choose **Run item** to regenerate that passage in place. A saved panel can preview immediately while the selected provider draws a fresh figure from that passage alone. Each item keeps its latest successful result alongside the transcript. Full-transcript replays get numbered sessions. Running it again reuses the full saved input, even after an interrupted replay. The app creates a fresh run and sends the original passages in order, one per turn, as fast as inference allows. Opening the original restores its recorded drawing without inference. Regeneration uses the selected provider’s allowance.
+5. Compare results and per-passage measurements. **Export current run** saves JSON with the transcript, commands, provider and measured timings. **Import transcript** uses the exported text and passage times as fresh experimental input. Archive important runs outside the browser before clearing site data.
+
+## Inference transports
+
+| Setting | Credential source | Runtime |
+| --- | --- | --- |
+| Codex App Server | Local Sign in with ChatGPT grant | One stdio process and thread per active run. Turns carry recent passages, the newest passage and current scene. |
+| ChatGPT · Direct Responses | Same grant | Streams the public Responses API directly. Client carries the scene and recent transcript context. |
+| User API key | AUTOFIG_USER_API_KEY environment variable | Streams Responses using the user’s API billing account. |
+| Application API key | AUTOFIG_MANAGED_API_KEY environment variable | Streams Responses using the application billing account. |
+| Ollama | User’s local Ollama service | Streams /api/chat at 127.0.0.1:11434. Install and load the selected model separately. |
+
+AUTOFIG_CODEX_EFFORT selects the Codex reasoning effort and defaults to low. Normal turns carry the most recent 48,000 characters of prior transcript plus the scene. Isolated item runs use the selected passage alone.
+
+AUTOFIG_MODEL selects the OpenAI model for both subscription and API transports. The default is gpt-6-luna. Choose a model available to your account. AUTOFIG_OLLAMA_MODEL defaults to qwen2.5:7b. The server never switches billing providers automatically.
+
+## Latency measurements
+
+Each completed JSON object is decoded as soon as its closing brace arrives. The server draws each complete panel immediately in a warm Matplotlib process, caches its SVG and includes it in the stream. The browser composes the figure while inference continues. A fresh Codex session can prepare its thread before the first passage. A no-op completes a turn without a redraw. Finalized microphone passages enter the transcript immediately, including while another turn is running. Interim recognition stays visible without starting speculative inference.
+
+| Measurement | Start and end |
+| --- | --- |
+| Transcription | Speech onset to final recognition result, including spoken duration. Uses audio start or first interim when speech onset is unavailable. Exports also include endpointLatency when the browser reports a speech-end event before final recognition. |
+| First model text | Turn dispatch to receipt of the first provider text delta notification. Includes setup, network and model wait. |
+| First command | Turn dispatch to the first parsed drawing command at the browser. Excludes no-op. |
+| First visible change | Turn dispatch to the first paint opportunity after a scene mutation, estimated with successive animation frames. |
+| Panel render | Server time to render or retrieve the most recent panel of the turn. |
+| Generation | Output characters per second between first provider text delta and stream completion. |
+| End-to-end | Speech onset, or typed submission, through the first visible change. Includes queueing. When the browser omits speech onset, timing uses the earliest available capture or interim event, falling back to final recognition. |
+
+The example has no measured inference latencies. Successful no-op turns have no first-change measurement. Browser paint timing is an estimate. Replay measures inference and rendering using saved text.
+
+## Distribution boundaries
+
+The static frontend in web/ uses a small HTTP/NDJSON contract. The Python service binds to loopback and checks request host and origin. A desktop wrapper can launch the same service and display the same UI. An eventual hosted service can retain the frontend, command schema and provider interface while supplying authenticated, user-scoped storage, request authorization and managed credentials. Keep subscription token handling in each user’s own runtime. The source includes the local host and browser UI. Native installers and a multi-user hosted deployment are future work.
+
+| Component | Source |
+| --- | --- |
+| Local OAuth registration, credential renewal and disconnect | auth.py |
+| HTTP and persistent Codex transports | providers.py |
+| Turn routing and incremental command decoding | app.py |
+| Speech capture, scene state/rendering and local persistence | web/transcription.js, web/scene.js, web/store.js |
+| Workspace orchestration and measurements | web/app.js |
+| Drawing instructions and comparison fixture | drawing.md, figures.py, web/plates.js, web/examples.json |
+
+See [the authentication investigation](AUTHENTICATION.md) for supported subscription endpoints, current developer terms and deployment constraints.
+
+## Drawing harness
+
+[Open Luna’s reservoir plot from the 3.04-second trial](examples/luna-reservoir.png)
+
+The drawer receives the active rules in `drawing.md` and the compact command signatures in `drawing-api.md`. Query the local reviewer API with `GET /api/harness?q=latency`, or run `.venv/bin/python harness.py subtitle`. Omit the query for all capabilities and review records. The revision identifies the exact instruction text. The reviewer’s memory follows the paper’s distinction between the drawing policy and the history used to improve it. [Self-Improvement Memory, §3](https://arxiv.org/html/2611.18856v1)
+
+For one development passage, run the following from the project directory. The live command spends the connected account’s allowance once. Replay renders the saved commands locally.
+
+```sh
+.venv/bin/python trial.py --live 'Your development passage' > trial.json
+.venv/bin/python trial.py --replay trial.json
+```
+
+Compare first text, first rendered panel, complete time and provider token counts. The app measures browser-visible changes separately. Record each diagnosis, edit, prediction, model, context and observed outcome in `harness-memory.json`; leave untested outcomes null. Inspect whether the figure answers the question, shows the mechanism, and can be read on its own. Tune on development passages. Reserve separate prompts for evaluation and report their results before using their feedback to revise the harness. Compare model or instruction changes on the same passages and distinguish single observations from repeated measurements. Luna uses low reasoning effort by default; set `AUTOFIG_RESPONSES_EFFORT` for direct trials.
+
+### Fast previews and offline refinement
+
+A fresh point/window search can retrieve the short spatial drawing contract. It supplies the same points and windows to each view. The local renderer fits group bounds, splits occupied cells at their midpoints, and computes candidate and exact-hit labels. These maps use normalized XY coordinates and describe a planar slice when points share depth. Existing scenes retain the complete editing vocabulary.
+
+Use `export_trial.py report.json first.png --first` and `export_trial.py report.json complete.png` with the project Python and local Chrome/Chromium to inspect the actual first and final figures independently. Both exports replay the original commands. For a comparison, pin the passage and record the contract, reasoning effort, first text, first rendered panel, local render time and whether the response finished.
+
+Before spending allowance, replay saved commands, run the tests, and inspect the exported first frame with the caption covered. Can you locate the input, see each decision, and read the output directly? Check coordinates and membership against source facts independently of the renderer. The randomized geometry test compares both indexing strategies to exhaustive point selection on 250 synthetic scenes. This tests the arithmetic; visual quality still requires inspection. Use single live trials for a specific unresolved hypothesis. Keep evaluation prompts separate and score their first outputs before editing the harness.
+
+### Reviewed reference figures
+
+Run a new text prompt through Sol with `.venv/bin/python evaluate_drawer.py --draft prompt.md --out evaluation/review`. A registered development topic such as `binary-search` defaults to Luna. Both use the direct subscription transport, the drawing contract and the studio renderer. Each invocation makes one request. Output files use stable model and condition names and are overwritten on revision.
+
+For a handoff, pass the same topic or draft, `--model gpt-6-luna --revise PATH_TO_SOL_REPORT --feedback "your critique"`. For a single-panel draft, `--fields headline setup` locks all other fields during the merge. Keep independent first attempts and reviewed handoffs distinct when comparing results. Inspect the exported PNG and check the actual decisions, membership, and outcome before accepting a figure.
+
+Use `--style` on a registered topic to attach the fixed swept-collision figure from the separate example pool. The four reviewed topics are binary search, spatial trees, majority-color encoding, and same-suit encoding. No target PNG goes to the model. Keep swept collision and its variants out of the scored pool. Use identical prompt, model, reasoning effort, contract and renderer for paired trials. First-render latency is measured server-side.
+
+### Comparing models in the browser
+
+Open **Compare models** in the studio. Choose Luna, Sol, Astra, or another model ID supported by the selected backend. Start with a saved test prompt, a studio transcript, or a new conversation. The shared composer sends to every selected model concurrently. Each model also has a private composer, figure, and conversation history. Switching conversations or temporarily deselecting a model preserves its work in this browser.
+
+**Review rendered figure** sends a PNG of that model’s current figure together with your private instruction. It uses one additional turn on the selected model. Leave the instruction empty for a visual critique and revision. Image input requires a vision-capable model. The drawer can use a custom vector panel for illustrations that need their own geometry. Its JavaScript runs locally in QuickJS and emits static SVG marks.
+
+
+Mark a preferred turn for each model and add review notes before choosing **Export tuning data**. The versioned JSON includes the source passages, shared request groups, per-model inputs, effective harness instructions and context, streamed model output, resolved drawing commands, before/after scenes, errors, timings, available usage counts, notes, and self-contained final and preferred SVGs. Locally resolved edits are identified in the turn context.
+
+### Engineering prompt bank
+
+The comparison page includes 100 prompts grouped by engineering domain. Choose a starting point to load its passage. Each benchmark record also has an evaluator-only criterion and a development or holdout designation. The comparison page sends only the passage to the drawer. [Prompt bank](evaluation/engineering/prompts.json) · [Study design](evaluation/engineering/design.md) · [Results and figures](evaluation/engineering/results.md)
+
+Run selected live cells with the connected subscription from the project directory. Existing cells in the output folder are reused. Choose a fresh output folder for an independent repetition. Reserved prompts require an explicit flag.
+
+```sh
+.venv/bin/python evaluation/engineering/pilot.py --model luna --condition current kd-tree --out /tmp/autofig-round2
+.venv/bin/python evaluation/engineering/replay.py evaluation/engineering/runs/svd--terra--computed.json --out /tmp/autofig-replay
+```

@@ -1,0 +1,201 @@
+{
+  "topic": "four-card-code",
+  "model": "gpt-6-luna",
+  "revision": "5d592450660e",
+  "passage": "Explain this solution to the four-card code puzzle. Five distinct cards are drawn from a standard deck. One player pockets one and orders the other four face up. How can an accomplice identify the hidden card?\n\nEstablish first how rearranging the same four face-up cards sends different messages. Then use the majority-color strategy. With three or four visible cards of one color, all 24 orders can name unseen cards of that color. With two red and two black, the first slot signals the hidden color. Use the 12 remaining orders to name the next 12 unseen cards after the later visible card of the pocket color. Show ordinary card faces in cyclic order. Choose a deal where the candidate window wraps. Show how the player chooses the pocket card and how the accomplice decodes the same table. Keep the player and accomplice views together, using that one deal throughout. After the reveal, use the same three cards to show why a legal pocket choice always exists. Choose and explain a consistent ordering convention. The figure can scroll.",
+  "styleSha256": null,
+  "commands": [
+    {
+      "op": "panel",
+      "id": "message",
+      "kind": "codebook",
+      "headline": "Order Names The Hidden Card; The First Card Also Signals Its Color",
+      "title": "One Deal, Shared Codebook",
+      "tokens": [
+        "4♠",
+        "J♣",
+        "10♥",
+        "K♦"
+      ],
+      "leads": [
+        "10♥",
+        "K♦"
+      ],
+      "send": "2♥",
+      "setup": [
+        {
+          "label": "Same four faces, different messages",
+          "values": [
+            "4♠ J♣ 10♥ K♦",
+            "4♠ J♣ K♦ 10♥"
+          ]
+        },
+        {
+          "label": "One order per unseen card",
+          "values": [
+            "3 or 4 one-color faces",
+            "23 or 22 unseen",
+            "24 orders"
+          ]
+        },
+        {
+          "label": "Mixed colors: lead plus remaining order",
+          "values": [
+            "2 leads per color",
+            "3! = 6 orders each",
+            "12 names per color"
+          ]
+        },
+        {
+          "label": "One deal: pocket 2♥",
+          "values": [
+            "4♠",
+            "J♣",
+            "10♥",
+            "K♦",
+            "2♥"
+          ]
+        },
+        {
+          "label": "Eligible red jumps; choose shorter",
+          "values": [
+            "10♥→K♦: 16",
+            "K♦→2♥: 2",
+            "Choose K♦→2♥"
+          ]
+        }
+      ],
+      "ring": {
+        "values": [
+          "A♥",
+          "2♥",
+          "3♥",
+          "4♥",
+          "5♥",
+          "6♥",
+          "7♥",
+          "8♥",
+          "9♥",
+          "10♥",
+          "J♥",
+          "Q♥",
+          "K♥",
+          "A♦",
+          "2♦",
+          "3♦",
+          "4♦",
+          "5♦",
+          "6♦",
+          "7♦",
+          "8♦",
+          "9♦",
+          "10♦",
+          "J♦",
+          "Q♦",
+          "K♦"
+        ],
+        "after": "K♦",
+        "count": 12,
+        "skip": [
+          "10♥",
+          "K♦"
+        ]
+      },
+      "proof": [
+        {
+          "label": "After decoding: eligible gaps only",
+          "values": [
+            "Middle→high",
+            "High→low",
+            "Together ≤ 25 steps"
+          ]
+        },
+        {
+          "label": "Why a short jump must exist",
+          "values": [
+            "Three red gaps total 26",
+            "Low→middle ≥ 1",
+            "Other two total ≤ 25"
+          ]
+        },
+        {
+          "label": "Guarantee",
+          "values": [
+            "One eligible gap ≤ 12",
+            "Pocket its endpoint"
+          ]
+        }
+      ]
+    }
+  ],
+  "review": "Write only the four unlocked fields. Keep setup to five brief rows: show how order sends a message, 23 or 22 candidates vs 24 orders, two leads times six orders, the five-card hand and the two eligible jumps. The first lead choice also encodes information. Explain the 25-step bound for the two eligible gaps only after decoding.",
+  "previousRevision": "78ed69cf731d",
+  "previousModel": "gpt-6-luna",
+  "contractSha256": "244e536ff924e981b44aa5323e55d3e2e57de7dfee234bcf53aca1ea34380208",
+  "reasoningEffort": "low",
+  "firstTextMs": 906,
+  "usage": {
+    "input_tokens": 2177,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 278,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 2455,
+    "attribution": {
+      "items": {
+        "msg_08d968547d6add1d016b0a55ccf7a887d2ba24bf59d175dcd4": {
+          "input_tokens": 974,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 974,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_08d968547d6add1d016b0a55cd708887d28c86148ff8ccd156": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 278,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 278
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1201,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 5955,
+  "firstRenderedPanelMs": 5955,
+  "editedFields": [
+    "headline",
+    "title",
+    "setup",
+    "proof"
+  ]
+}

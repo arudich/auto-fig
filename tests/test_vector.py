@@ -1,0 +1,33 @@
+import unittest
+from xml.etree import ElementTree
+
+import figures
+
+
+class VectorTests(unittest.TestCase):
+    def test_computed_marks_keep_geometry_and_literal_text(self):
+        panel=dict(kind='vector',title='Turn',height=400,program="""
+          for(let i=0;i<4;i++)draw('circle',{cx:100+40*Math.cos(i*Math.PI/2),cy:50,r:5});
+          draw('text',{x:10,y:12},'A < B');
+        """)
+        root=ElementTree.fromstring(figures.render(panel))
+        self.assertEqual(root.attrib['viewBox'],'0 0 1000 400')
+        self.assertEqual([round(float(c.attrib['cx'])) for c in list(root)[:4]],[140,100,60,100])
+        self.assertEqual(root[-1].text,'A < B')
+
+    def test_local_arrow_marker_inherits_stroke(self):
+        root=ElementTree.fromstring(figures.render(dict(kind='vector',title='Direction',program=
+            "draw('line',{x1:0,y1:0,x2:8,y2:8,stroke:'teal','marker-end':'url(#arrow)'})")))
+        self.assertEqual(root[0][0][0].get('fill'),'teal')
+        self.assertEqual(root[1].get('marker-end'),'url(#'+root[0][0].get('id')+')')
+
+    def test_active_markup_and_external_paints_are_rejected(self):
+        for program in ["draw('line',{'marker-end':'url(https://example.org)'})","draw('script',{},'x')","draw('rect',{onclick:'x'})","draw('rect',{fill:'url(elsewhere)'})"]:
+            with self.subTest(program=program),self.assertRaises(ValueError):
+                figures.render(dict(kind='vector',title='Probe',program=program))
+
+    def test_runaway_program_stops_and_the_next_panel_renders(self):
+        with self.assertRaisesRegex(ValueError,'interrupted|timed out'):
+            figures.render(dict(kind='vector',title='Loop',program='while(true){}'))
+        svg=figures.render(dict(kind='vector',title='Next',program="draw('text',{x:10,y:20},'Ready')"))
+        self.assertIn('Ready',svg)

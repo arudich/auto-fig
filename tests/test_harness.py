@@ -1,0 +1,25 @@
+import unittest
+
+from figures import DRAW
+from harness import instructions, lookup
+
+
+class HarnessTests(unittest.TestCase):
+    def test_catalog_covers_renderer(self):
+        self.assertEqual(set(lookup()['capabilities']), set(DRAW))
+
+    def test_review_history_stays_out_of_drawer_context(self):
+        records = lookup('subtitle')['memory']
+        self.assertTrue(records)
+        for record in records:
+            for attempt in record['attempts']:
+                self.assertNotIn(attempt['context'], instructions())
+        self.assertEqual(lookup('unmatched-term-482')['memory'], [])
+
+    def test_operation_lookup_uses_no_example_ids(self):
+        from harness import input_context, for_turn
+        prompt=input_context([], [], 'Find the points in the selection window on this microscopy slide.')
+        self.assertIn('spatial-first',prompt)
+        self.assertNotIn('\ngeometry:',for_turn(prompt))
+        self.assertNotIn('spatial-first',input_context([], [], 'Plot the experimental points against temperature.'))
+        self.assertNotIn('spatial-first',input_context([], [{'id':'p'}], 'Change the points in the selection window.'))

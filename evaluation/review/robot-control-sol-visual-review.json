@@ -1,0 +1,124 @@
+{
+  "topic": "robot-control",
+  "model": "gpt-6.2-sol",
+  "revision": "e69f7345b371",
+  "passage": "Explain to someone new to robotics how a planar robot is controlled through configuration space. Show a recognizable two-link arm with rectangular links and revolute joints moving over time into contact with a cube obstacle. Show how the cube takes a different shape in configuration space. Demonstrate what it means that one dot represents one pose. Keep the example physically consistent: include a third independently movable coordinate if you show a 3D configuration space. Use a custom computed vector illustration for this trial. Derive the forbidden region and example poses from the same geometry.",
+  "styleSha256": null,
+  "commands": [
+    {
+      "op": "panel",
+      "id": "arm_cspace",
+      "kind": "vector",
+      "headline": "A Two-Link Arm in Configuration Space",
+      "title": "Follow three arm poses onto the angle map, then slide the base",
+      "titleRole": "task",
+      "span": "full",
+      "height": 1041,
+      "program": "const ink='#20303b',mut='#566773',grid='#e3e9ed',blue='#355f97',sky='#d9e8fa',teal='#146c5a',mint='#c4e8dd',red='#a12e36',pink='#f9d9d8',amber='#a65d17',white='#ffffff',paper='#f8fbfc'; const R=Math.PI/180,L=[1.65,1.55],h=.105,box=[2.4,3.05,.35,1],half=.325,ox=2.725,oy=.675,slide=.50; const dx=box[0]-L[0],dy=box[2]; const touch=(Math.atan2(dy,dx)-Math.asin(h/Math.hypot(dx,dy)))/R; const qs=[[-8,-22,0],[0,touch,0],[0,30,0]],alt=[qs[2][0],qs[2][1],slide],names=['A','B','C'],colors=[teal,amber,red]; function text(x,y,s,n=16,c=ink,b=false,a='start'){draw('text',{x,y,fill:c,'font-size':n,'font-weight':b?700:400,'text-anchor':a},s);} function line(x1,y1,x2,y2,c=grid,w=1,d){const a={x1,y1,x2,y2,stroke:c,'stroke-width':w};if(d)a['stroke-dasharray']=d;draw('line',a);} function rect(x,y,w,h,f,s='none',r=0){draw('rect',{x,y,width:w,height:h,fill:f,stroke:s,rx:r});} function dot(x,y,r,f,s=white,w=2){draw('circle',{cx:x,cy:y,r,fill:f,stroke:s,'stroke-width':w});} function poly(p,f,s='none',w=1){draw('polygon',{points:p.map(v=>v.join(',')).join(' '),fill:f,stroke:s,'stroke-width':w,'stroke-linejoin':'round'});} function path(d,f,s='none',w=1){draw('path',{d,fill:f,stroke:s,'stroke-width':w,'stroke-linejoin':'round','stroke-linecap':'round'});} function arrow(x1,y1,x2,y2,c,w=2,k=7){line(x1,y1,x2,y2,c,w);const a=Math.atan2(y2-y1,x2-x1);poly([[x2,y2],[x2-k*Math.cos(a)+.55*k*Math.sin(a),y2-k*Math.sin(a)-.55*k*Math.cos(a)],[x2-k*Math.cos(a)-.55*k*Math.sin(a),y2-k*Math.sin(a)+.55*k*Math.cos(a)]],c);} function links(q){let x=q[2],y=0,a=0;return L.map(l=>{a+=q[a===0&&x===q[2]&&y===0?0:1]*R;const u=Math.cos(a),v=Math.sin(a),r={x,y,u,v,l};x+=l*u;y+=l*v;return r;});} function corners(r){return [[0,h],[r.l,h],[r.l,-h],[0,-h]].map(([a,b])=>[r.x+a*r.u-b*r.v,r.y+a*r.v+b*r.u]);} function score(q){let best=Infinity;for(const {x,y,u,v,l} of links(q)){const a=ox-x-l*u/2,b=oy-y-l*v/2,c=Math.abs(u),s=Math.abs(v);best=Math.min(best,Math.max(Math.abs(a)-half-l*c/2-h*s,Math.abs(b)-half-l*s/2-h*c,Math.abs(a*u+b*v)-l/2-half*(c+s),Math.abs(-a*v+b*u)-h-half*(c+s)));}return best;} function clip(p){for(const [axis,b,sgn] of [[0,box[0],1],[0,box[1],-1],[1,box[2],1],[1,box[3],-1]]){const out=[];for(let i=0;i<p.length;i++){const a=p[i],z=p[(i+1)%p.length],fa=sgn*(a[axis]-b),fz=sgn*(z[axis]-b);if(fa>=0)out.push(a);if((fa>=0)!==(fz>=0)){const t=fa/(fa-fz);out.push([a[0]+t*(z[0]-a[0]),a[1]+t*(z[1]-a[1])]);}}p=out;}return p;} function fmt(a){return String(Math.round(a*10)/10).replace('-','−')+'°';} function arm(q,X,Y,S,showCube=true){const P=(x,y)=>[X+S*x,Y-S*y],rs=links(q),ps=rs.map(corners);const [bx,by]=P(box[0],box[3]);const bw=S*(box[1]-box[0]),bh=S*(box[3]-box[2]);line(X-11,Y,X+S*3.36,Y,grid,1,'4 4');line(X,Y+17,X+S*slide,Y+17,'#9daebc',3);for(const s of [0,slide])line(X+s*S,Y+12,X+s*S,Y+22,'#9daebc',1.4);line(X+q[2]*S,Y,X+q[2]*S,Y+17,blue,2);rect(bx,by,bw,bh,pink,red);ps.forEach((p,i)=>poly(p.map(z=>P(...z)),i?mint:sky,i?teal:blue,1.8));ps.forEach(p=>{const hit=clip(p);if(hit.length>=3)poly(hit.map(z=>P(...z)),'#c75c65',red,1.2);});if(showCube)text(bx+bw/2,by+18,'Cube',13,red,true,'middle');[blue,teal].forEach((c,i)=>{const p=P(rs[i].x,rs[i].y);dot(...p,7.2,white,c,2);dot(...p,2.4,c,'none');});return P;} text(32,29,'WORKSPACE  /  TOP VIEW',16,blue,true);text(968,29,'Same cube and rail in every frame · base held at s = 0 m',15,mut,false,'end'); qs.forEach((q,i)=>{const x=32+i*320,X=x+27,Y=175,S=75,c=colors[i];if(i)line(x-12,49,x-12,290);dot(x+11,61,11,c,'none');text(x+11,66,names[i],13,white,true,'middle');text(x+30,67,['0 s · Clear','1 s · First touch','2 s · Overlap'][i],18,ink,true);const P=arm(q,X,Y,S);if(i===0){text(X-5,144,'Shoulder q₁',14,blue,true);text(X+118,151,'Elbow q₂',14,teal,true,'middle');text(X-8,218,'Base rail',13,mut);line(X+20,204,X+20,195,mut,1);}if(i===1){const [a,b]=P(box[0],box[2]);line(a,b,a-29,b+42,amber,1.3);dot(a,b,4.7,amber);text(a-30,b+60,'Corner meets edge',14,amber,true,'middle');}if(i===2){const [a,b]=P(2.57,.47);line(a,b,a+2,b+62,red,1.3);dot(a,b,3.6,red);text(a+2,b+80,'Shared area',14,red,true,'middle');}text(x+5,279,'(q₁, q₂) = ('+fmt(q[0])+', '+fmt(q[1])+')',17,c,true);}); line(32,303,968,303);text(32,331,'CONFIGURATION SPACE  /  ONE DOT = ONE WHOLE ROBOT POSE',17,blue,true);text(32,356,'For each dot, set the base and both angles. Shade it if either link touches or overlaps the cube.',16); const lo=-45,hi=65,bot=-105,top=105,ya=429,yb=751; function map(xa,xb,s,main){const X=a=>xa+(a-lo)/(hi-lo)*(xb-xa),Y=b=>yb-(b-bot)/(top-bot)*(yb-ya);const mid=(xa+xb)/2; text(mid,405,main?'s = 0 m · A, B and C above':'s = +0.50 m · base closer to the cube',17,ink,true,'middle');rect(xa,ya,xb-xa,yb-ya,paper);for(const a of [-40,-20,0,20,40,60]){line(X(a),ya,X(a),yb,a===0?'#b9c7d1':grid);text(X(a),yb+22,''+a,13,mut,false,'middle');}for(const b of [-100,-50,0,50,100]){line(xa,Y(b),xb,Y(b),b===0?'#b9c7d1':grid);text(xa-9,Y(b)+5,''+b,13,mut,false,'end');}const nx=126,ny=132,px=i=>xa+i*(xb-xa)/nx,py=j=>yb-j*(yb-ya)/ny;const G=Array.from({length:ny+1},(_,j)=>Array.from({length:nx+1},(_,i)=>score([lo+i*(hi-lo)/nx,bot+j*(top-bot)/ny,s])));const v=(i,j)=>[px(i),py(j),G[j][i]],fp=p=>p[0].toFixed(2)+','+p[1].toFixed(2);let f='',e='';for(let j=0;j<ny;j++){let i=0;while(i<nx){const p=[v(i,j),v(i+1,j),v(i+1,j+1),v(i,j+1)];if(p.every(t=>t[2]<=0)){const start=i;do{i++;}while(i<nx&&G[j][i+1]<=0&&G[j+1][i+1]<=0);f+='M'+fp([px(start),py(j)])+'L'+fp([px(i),py(j)])+'L'+fp([px(i),py(j+1)])+'L'+fp([px(start),py(j+1)])+'Z';continue;}if(p.some(t=>t[2]<=0)){for(const tri of [[p[0],p[1],p[2]],[p[0],p[2],p[3]]]){const ps=[],cut=[];for(let k=0;k<3;k++){const a=tri[k],b=tri[(k+1)%3];if(a[2]<=0)ps.push(a);if((a[2]<=0)!==(b[2]<=0)){const t=a[2]/(a[2]-b[2]),z=[a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])];ps.push(z);cut.push(z);}}if(ps.length>=3)f+='M'+ps.map(fp).join('L')+'Z';if(cut.length===2)e+='M'+cut.map(fp).join('L');}}i++;}}path(f,pink);path(e,'none',red,1.6);rect(xa,ya,xb-xa,yb-ya,'none','#aebbc4');text(X(46),Y(68),'Free',15,teal,true,'middle');text(X(main?23:25),Y(-21),'Blocked',15,red,true,'middle');text(mid,800,'q₁ · Shoulder angle (°)',15,blue,true,'middle');const vx=xa-54,vy=(ya+yb)/2;draw('text',{x:vx,y:vy,transform:'rotate(-90 '+vx+' '+vy+')',fill:blue,'font-size':15,'font-weight':700,'text-anchor':'middle'},'q₂ · Elbow angle relative to link 1 (°)');if(main){const p=qs.map(q=>[X(q[0]),Y(q[1])]);line(...p[0],...p[1],teal,2.6);arrow((p[0][0]+p[1][0])/2-3,(p[0][1]+p[1][1])/2+9,(p[0][0]+p[1][0])/2+2,(p[0][1]+p[1][1])/2-8,teal,2.2);line(...p[1],...p[2],red,2.6,'4 3');p.forEach(([x,y],i)=>{dot(x,y,6.2,colors[i]);rect(x-29,y-9,17,18,white,'none',3);text(x-20.5,y+5,names[i],14,colors[i],true,'middle');});}else{const x=X(alt[0]),y=Y(alt[1]);dot(x,y,7,white,teal,2.5);dot(x,y,2.4,teal,'none');text(x-12,y+5,'C′',15,teal,true,'end');}} map(85,468,0,true);map(575,958,slide,false);line(510,385,510,800);line(32,818,968,818);rect(32,833,460,188,paper,'#dbe5eb',7);rect(508,833,460,188,paper,'#dbe5eb',7);text(48,859,'C′  /  SAME ANGLES, DIFFERENT BASE POSITION',15,teal,true);const P=arm(alt,101,960,80,true);const p=P(0,0),p2=P(slide,0);dot(p[0],p[1],6,white,'#9daebc',1.7);arrow(p[0],984,p2[0],984,blue,1.8,7);text(p2[0]+10,989,'s = +0.50 m',14,blue,true);text(48,1009,'The slide moves the elbow closer, so link 2 passes below the cube.',14);text(526,859,'THREE CONTROLS MAKE A 3D SPACE',15,blue,true);text(526,885,'A pose is (q₁, q₂, s): two angles and one slide position.',15);text(526,908,'Each map fixes s. Stack all slices to get a blocked volume.',15);text(526,942,'HOW TO MOVE WITHOUT HITTING THE CUBE',15,teal,true);text(526,967,'Plan a path through free space with room to spare.',15);text(526,990,'Then the controller tracks all three settings over time.',15);text(526,1012,'Outlines are sampled; B is computed at exact contact.',13,mut);"
+    }
+  ],
+  "review": "Inspect your actual picture. Keep its strongest idea: one dot is the entire robot. Show the same arm clear, exactly touching, then visibly overlapping the cube; use the same A/B/C on the computed map. Let a first-time reader see why these joint settings are blocked without knowing projection terminology. Preserve the two rotating rectangular links. The user asked for 3D configuration space: include a real third control such as a short sliding base and make its effect visible in matched angle-map slices, with the main map tied to the illustrated base position. Make the story easy to read and check label clearance.",
+  "previousRevision": "e69f7345b371",
+  "previousModel": "gpt-6.2-sol",
+  "contractSha256": "900435d8013c0e80d24aa4975fc2908a52c86d535099552339e2cb0a9405b1fa",
+  "reasoningEffort": "default",
+  "previewSha256": "f9bd486845b21f5a73169c27e188f6e2040cc45de769377bd539a2979b481ed8",
+  "firstTextMs": 39948,
+  "firstRenderedPanelMs": 104881,
+  "panels": [
+    {
+      "id": "arm_cspace",
+      "kind": "vector",
+      "readyMs": 104881,
+      "renderMs": 366.59
+    }
+  ],
+  "usage": {
+    "input_tokens": 11772,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 5143,
+    "output_tokens_details": {
+      "reasoning_tokens": 1679
+    },
+    "total_tokens": 16915,
+    "attribution": {
+      "items": {
+        "msg_06ae0a6f41eea269016b0a6dbd9f9887d291b662951ddb09a1": {
+          "input_tokens": 9085,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 3053,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 6032,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_06ae0a6f41eea269016b0a6de4fb5887d2ae037206d3e6f2e6": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 3464,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 3464
+            }
+          ]
+        },
+        "rs_06ae0a6f41eea269016b0a6dcace8087d28debcb678ca18c3a": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        },
+        "rs_06ae0a6f41eea269016b0a6dd74ae887d28a77895807b6cac0": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 518
+        },
+        "rs_06ae0a6f41eea269016b0a6de1e3c087d284dfd6cee1d1bfdd": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 518
+        },
+        "rs_06ae0a6f41eea269016b0a6de4fb5c87d28f67a69f77a6787d": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 127
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2685,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 104883,
+  "charsPerSecond": 124
+}

@@ -1,0 +1,83 @@
+{
+  "topic": "robot-control",
+  "model": "gpt-6-luna",
+  "revision": "f26411905cc0",
+  "passage": "Explain to someone new to robotics how a planar robot is controlled through configuration space. Show a recognizable two-link arm with rectangular links and revolute joints moving over time into contact with a cube obstacle. Show how the cube takes a different shape in configuration space. Demonstrate what it means that one dot represents one pose. Keep the example physically consistent: include a third independently movable coordinate if you show a 3D configuration space. Use a custom computed vector illustration for this trial. Derive the forbidden region and example poses from the same geometry.",
+  "styleSha256": null,
+  "commands": [],
+  "contractSha256": "e3d2f722e5436d566205d38dc46b849929e1ba31088c989469b74530296a8d1a",
+  "reasoningEffort": "low",
+  "firstTextMs": 1733,
+  "usage": {
+    "input_tokens": 2839,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 3754,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6593,
+    "attribution": {
+      "items": {
+        "msg_039fd99d8c072ca6016b0a6ef8a8ec87d2b95a7bbc125de7f2": {
+          "input_tokens": 125,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 125,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_039fd99d8c072ca6016b0a6ef944b087d29ccbbf3639cbfa7d": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 2223,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 2223
+            }
+          ]
+        },
+        "msg_039fd99d8c072ca6016b0a6f213f1087d2b56effcd85e2cc9f": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1531,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1531
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2712,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "Unsupported vector element or attribute on text.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"arm\",\"kind\":\"vector\",\"title\":\"A planar arm: each pose is its two joint angles\",\"headline\":\"Configuration Space: One Dot, One Arm Pose\",\"height\":900,\"program\":\"const rad=d=>d*Math.PI/180; const L1=150,L2=115,w=34; const obs={x:234,y:385,s:62}; const origin={x:160,y:430};\\n// Workspace panel\\nfunction txt(x,y,s,size=17,fill='#263238',anchor='start'){draw('text',{x,y,'font-size':size,fill,'text-anchor':anchor,'font-family':'sans-serif'},s)}\\nfunction line(x1,y1,x2,y2,stroke='#46545b',sw=2){draw('line',{x1,y1,x2,y2,stroke,'stroke-width':sw})}\\nfunction arm(theta1,theta2,ox,oy,scale=1, color='#146c5a', contact=false){let a=rad(theta1),b=a+rad(theta2), l1=L1*scale,l2=L2*scale, ww=w*scale; let ex=ox+l1*Math.cos(a),ey=oy-l1*Math.sin(a), fx=ex+l2*Math.cos(b),fy=ey-l2*Math.sin(b); function link(x,y,X,Y,wd,fill){let dx=X-x,dy=Y-y,n=Math.hypot(dx,dy),px=-dy/n*wd/2,py=dx/n*wd/2; draw('polygon',{points:`${x+px},${y+py} ${X+px},${Y+py} ${X-px},${Y-py} ${x-px},${y-py}`,fill,stroke:'#20383b','stroke-width':2});} link(ox,oy,ex,ey,ww,color);link(ex,ey,fx,fy,ww,'#83c6b1'); draw('circle',{cx:ox,cy:oy,r:10,fill:'#355f97'});draw('circle',{cx:ex,cy:ey,r:9,fill:'#fff',stroke:'#355f97','stroke-width':4});draw('circle',{cx:fx,cy:fy,r:7,fill:contact?'#a12e36':'#355f97'}); return {ex,ey,fx,fy}; }\\n// divide layout\\n draw('rect',{x:30,y:82,width:450,height:540,rx:14,fill:'#f7f9f8',stroke:'#ccd5d2'}); txt(48,112,'WORKSPACE · the arm moves here',18,'#263238');\\n// obstacle cube depiction\\n draw('rect',{x:obs.x,y:obs.y,width:obs.s,height:obs.s,fill:'#f9d9d8',stroke:'#a12e36','stroke-width':3});txt(obs.x+obs.s/2,obs.y+obs.s/2+6,'cube',17,'#8d2830','middle');\\n// pose A and B, calculate intended geometry and connect time cues\\nlet A=arm(0,90,80,520,0.78,'#146c5a',false); txt(60,574,'t₀ · clear',16,'#146c5a');\\nlet B=arm(-12,35,80,520,0.78,'#355f97',true); // overlay at final pose\\n// final link intersects obstacle? calculate: endpoint chain x ~ 80+115+88=283,y=520+19-? second y ~? obstacle y385-447; link runs from (193,544) to (281,497): not intersects. use pose aiming into cube using angles 0,0: horizontal y=520, obstacle at y385 no. Change obstacle position near link.\\n// Replace obstacle location visually aligned with final arm: cube centered around x=200,y=520? cover would obscure arm. Put cube at 235,485, final segment from ~193,544 to 281,497 intersects.\\n// overlay cube in correct location after arm\\n draw('rect',{x:228,y:485,width:62,height:62,fill:'#f9d9d8',stroke:'#a12e36','stroke-width':3,opacity:0.9});txt(259,522,'cube',16,'#8d2830','middle');\\n// mark contact at link intersection\\n draw('circle',{cx:231,cy:523,r:8,fill:'#a12e36',stroke:'#fff','stroke-width':2});txt(300,570,'t₁ · link touches cube',16,'#a12e36');\\n// time arrow\\n line(70,600,425,600,'#68777c',2);draw('polygon',{points:'425,600 414,594 414,606',fill:'#68777c'});txt(245,594,'joint angles change over time',15,'#46545b','middle');\\n// joint labels\\n txt(80,455,'θ₁',16,'#355f97');txt(162,520,'θ₂',16,'#355f97');\\n// C-space panel\\n draw('rect',{x:520,y:82,width:450,height:540,rx:14,fill:'#f7f9f8',stroke:'#ccd5d2'});txt(540,112,'CONFIGURATION SPACE · one point = one pose',18,'#263238');\\n const x0=590,y0=180,ww=320,hh=320;draw('rect',{x:x0,y:y0,width:ww,height:hh,fill:'#fff',stroke:'#47565b','stroke-width':2});\\n // forbidden region as computed occupancy sampling from exact arm rectangles vs cube AABB, map theta1 [-180,180], theta2[-180,180].\\n function segmentRectHit(x1,y1,x2,y2,rect,half){ // sample segment and distance to axis rect, link width approximate\\n  for(let k=0;k<=100;k++){let t=k/100,x=x1+(x2-x1)*t,y=y1+(y2-y1)*t;if(x>=rect.x-half&&x<=rect.x+rect.s+half&&y>=rect.y-half&&y<=rect.y+rect.s+half)return true;} return false;\\n }\\n function hit(t1,t2){let o=origin,a=rad(t1),b=a+rad(t2),e={x:o.x+L1*Math.cos(a),y:o.y-L1*Math.sin(a)},f={x:e.x+L2*Math.cos(b),y:e.y-L2*Math.sin(b)},r={x:228,y:485,s:62};return segmentRectHit(o.x,o.y,e.x,e.y,r,w/2)||segmentRectHit(e.x,e.y,f.x,f.y,r,w/2);}\\n // sampled forbidden cells visibly approximated, same geometry\\n const nx=72,ny=72;for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){let t1=-180+(i+.5)*360/nx,t2=-180+(j+.5)*360/ny;if(hit(t1,t2))draw('rect',{x:x0+i*ww/nx,y:y0+(ny-1-j)*hh/ny,width:ww/nx+0.3,height:hh/ny+0.3,fill:'#f9d9d8',stroke:'none'});}\\n draw('rect',{x:x0,y:y0,width:ww,height:hh,fill:'none',stroke:'#47565b','stroke-width':2});\\n txt(x0+ww/2,y0+hh+33,'θ₁ · shoulder angle',16,'#263238','middle');txt(x0-38,y0+hh/2,'θ₂',16,'#263238','middle');\\n txt(x0,y0+hh+14,'−180°',13,'#46545b');txt(x0+ww,y0+hh+14,'180°',13,'#46545b','end');txt(x0-8,y0+hh,'−180°',13,'#46545b','end');txt(x0-8,y0+8,'180°',13,'#46545b','end');\\n // pose dots based on angles A=(0,90) and B=(-12,35); mapping\\n function dot(t1,t2,label,color){let x=x0+(t1+180)/360*ww,y=y0+(180-t2)/360*hh;draw('circle',{cx:x,cy:y,r:8,fill:color,stroke:'#fff','stroke-width':2});txt(x+12,y+5,label,16,color);return{x,y}}\\n let da=dot(0,90,'t₀ clear','#146c5a'), db=dot(-12,35,'t₁ contact','#a12e36');\\n line(da.x,da.y,db.x,db.y,'#355f97',3);draw('polygon',{points:`${db.x},${db.y} ${db.x-10},${db.y-3} ${db.x-4},${db.y-11}`,fill:'#355f97'});\\n txt(540,570,'Pink = a link overlaps the cube at that angle pair.',15,'#8d2830');txt(540,594,'Each dot fixes both joints—and therefore the whole arm.',15,'#263238');\\n\"} 金尊\n{\"op\":\"final\"}Winvalid\nNeed valid JSON closing. Also geometrical mismatched final overlay arm and obstacle; pose contact likely B calculations: origin80,520 scaled L1 117 at -12 => endpoint 194,544; second theta total23 => endpoint 275,499. obstacle x228 y485, intersects indeed near terminal. Forbidden uses actual origin workspace 160,430, obstacle 228,485 different! Must shared geometry workspace arm actually origin 80,520 illustration but forbidden origin160,430 inconsistent. Fix use origin actual workspace match origin80,520 and obstacle coordinates228 485; initial A as 0,90 endpoint etc. sampling. Current origin const160,430. update via patch conceptual impossible use vector revised.{\"op\":\"panel\",\"id\":\"arm\",\"kind\":\"vector\",\"title\":\"A planar arm: each pose is its two joint angles\",\"headline\":\"Configuration Space: One Dot, One Arm Pose\",\"height\":900,\"program\":\"const rad=d=>d*Math.PI/180,L1=150,L2=115,w=34,ox=80,oy=520,cube={x:228,y:485,s:62};function text(x,y,s,size=16,fill='#263238',anchor='start'){draw('text',{x,y,'font-size':size,fill,'text-anchor':anchor,'font-family':'sans-serif'},s)}function line(x1,y1,x2,y2,stroke='#46545b',sw=2){draw('line',{x1,y1,x2,y2,stroke,'stroke-width':sw})}\\nfunction arm(t1,t2,scale=1,fill='#146c5a'){let a=rad(t1),b=a+rad(t2),ex=ox+L1*scale*Math.cos(a),ey=oy-L1*scale*Math.sin(a),fx=ex+L2*scale*Math.cos(b),fy=ey-L2*scale*Math.sin(b);function link(x,y,X,Y,wd,col){let dx=X-x,dy=Y-y,n=Math.hypot(dx,dy),px=-dy/n*wd/2,py=dx/n*wd/2;draw('polygon',{points:`${x+px},${y+py} ${X+px},${Y+py} ${X-px},${Y-py} ${x-px},${y-py}`,fill:col,stroke:'#20383b','stroke-width':2});}link(ox,oy,ex,ey,w*scale,fill);link(ex,ey,fx,fy,w*scale,'#83c6b1');draw('circle',{cx:ox,cy:oy,r:10,fill:'#355f97'});draw('circle',{cx:ex,cy:ey,r:9,fill:'#fff',stroke:'#355f97','stroke-width':4});draw('circle',{cx:fx,cy:fy,r:7,fill:'#355f97'});return{ex,ey,fx,fy};}\\ndraw('rect',{x:30,y:82,width:450,height:540,rx:14,fill:'#f7f9f8',stroke:'#ccd5d2'});text(48,112,'WORKSPACE · the arm moves here',18);let A=arm(0,90,.78);text(60,574,'t₀ · clear',16,'#146c5a');let B=arm(-12,35,.78,'#355f97');draw('rect',{x:cube.x,y:cube.y,width:cube.s,height:cube.s,fill:'#f9d9d8',stroke:'#a12e36','stroke-width':3,opacity:.9});text(cube.x+31,cube.y+37,'cube',16,'#8d2830','middle');draw('circle',{cx:231,cy:523,r:8,fill:'#a12e36',stroke:'#fff','stroke-width':2});text(300,570,'t₁ · link touches cube',16,'#a12e36');line(70,600,425,600);draw('polygon',{points:'425,600 414,594 414,606',fill:'#68777c'});text(245,594,'joint angles change over time',15,'#46545b','middle');text(80,455,'θ₁',16,'#355f97');text(162,520,'θ₂',16,'#355f97');\\ndraw('rect',{x:520,y:82,width:450,height:540,rx:14,fill:'#f7f9f8',stroke:'#ccd5d2'});text(540,112,'CONFIGURATION SPACE · one point = one pose',18);const x0=590,y0=180,gw=320,gh=320,n=72;draw('rect',{x:x0,y:y0,width:gw,height:gh,fill:'#fff',stroke:'#47565b','stroke-width':2});function hit(t1,t2){let a=rad(t1),b=a+rad(t2),ex=ox+L1*Math.cos(a),ey=oy-L1*Math.sin(a),fx=ex+L2*Math.cos(b),fy=ey-L2*Math.sin(b);function seg(x1,y1,x2,y2){for(let k=0;k<=100;k++){let q=k/100,x=x1+(x2-x1)*q,y=y1+(y2-y1)*q;if(x>=cube.x-w/2&&x<=cube.x+cube.s+w/2&&y>=cube.y-w/2&&y<=cube.y+cube.s+w/2)return true;}return false;}return seg(ox,oy,ex,ey)||seg(ex,ey,fx,fy);}for(let j=0;j<n;j++)for(let i=0;i<n;i++){let t1=-180+(i+.5)*360/n,t2=-180+(j+.5)*360/n;if(hit(t1,t2))draw('rect',{x:x0+i*gw/n,y:y0+(n-1-j)*gh/n,width:gw/n+.3,height:gh/n+.3,fill:'#f9d9d8',stroke:'none'});}draw('rect',{x:x0,y:y0,width:gw,height:gh,fill:'none',stroke:'#47565b','stroke-width':2});text(x0+gw/2,y0+gh+33,'θ₁ · shoulder angle',16,'#263238','middle');text(x0-38,y0+gh/2,'θ₂',16,'#263238','middle');text(x0,y0+gh+14,'−180°',13,'#46545b');text(x0+gw,y0+gh+14,'180°',13,'#46545b','end');text(x0-8,y0+gh,'−180°',13,'#46545b','end');text(x0-8,y0+8,'180°',13,'#46545b','end');function dot(t1,t2,label,color){let x=x0+(t1+180)/360*gw,y=y0+(180-t2)/360*gh;draw('circle',{cx:x,cy:y,r:8,fill:color,stroke:'#fff','stroke-width':2});text(x+12,y+5,label,16,color);return{x,y};}let da=dot(0,90,'t₀ clear','#146c5a'),db=dot(-12,35,'t₁ contact','#a12e36');line(da.x,da.y,db.x,db.y,'#355f97',3);text(540,570,'Pink = a link overlaps the cube at that angle pair.',15,'#8d2830');text(540,594,'Each dot fixes both joints—and therefore the whole arm.',15);\"}"
+}

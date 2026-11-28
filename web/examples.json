@@ -1,0 +1,678 @@
+[
+  {
+    "fixture": true,
+    "sample": "sweep-v1",
+    "title": "Swept collision pruning",
+    "entries": [
+      {
+        "at": 0,
+        "text": "Enclose the five sampled positions of link L2 in one swept bound. Only obstacle O3 overlaps that bound.",
+        "commands": [
+          {
+            "op": "panel",
+            "id": "sweep",
+            "kind": "geometry",
+            "title": "Only O3 overlaps the swept bound of L2",
+            "key": "L = link · O = obstacle · five circles = sampled link positions · dashed circle = their shared bound",
+            "headline": "A swept bound narrows the collision search",
+            "marks": [
+              {
+                "shape": "sweep",
+                "poses": [
+                  [
+                    3.15,
+                    2.5
+                  ],
+                  [
+                    4,
+                    2.85
+                  ],
+                  [
+                    4.8,
+                    3
+                  ],
+                  [
+                    5.6,
+                    2.85
+                  ],
+                  [
+                    6.45,
+                    2.5
+                  ]
+                ],
+                "r": 0.7,
+                "tone": "blue",
+                "label": "L2"
+              },
+              {
+                "shape": "box",
+                "at": [
+                  6.75,
+                  4.2
+                ],
+                "size": [
+                  1.1,
+                  0.86
+                ],
+                "label": "O3",
+                "tone": "orange"
+              },
+              {
+                "shape": "box",
+                "at": [
+                  1.15,
+                  4.4
+                ],
+                "size": [
+                  1.1,
+                  0.86
+                ],
+                "label": "O0"
+              },
+              {
+                "shape": "box",
+                "at": [
+                  8.5,
+                  2.5
+                ],
+                "size": [
+                  1.1,
+                  0.86
+                ],
+                "label": "O5"
+              },
+              {
+                "shape": "box",
+                "at": [
+                  7.5,
+                  0.62
+                ],
+                "size": [
+                  1.1,
+                  0.86
+                ],
+                "label": "O7"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "at": 5000,
+        "text": "Record the surviving link–obstacle pairs. L0 has no candidates, L2 keeps O3, L5 keeps O3 and O7, and L6 keeps O7.",
+        "commands": [
+          {
+            "op": "panel",
+            "id": "mask",
+            "kind": "matrix",
+            "title": "Four candidate pairs survive",
+            "key": "1 = test this pair   ·   0 = safely skip this pair",
+            "rows": [
+              "L0",
+              "L2",
+              "L5",
+              "L6"
+            ],
+            "cols": [
+              "O0",
+              "O3",
+              "O5",
+              "O7"
+            ],
+            "values": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "at": 9500,
+        "text": "Compact the nonempty rows into the active-link list in link order.",
+        "commands": [
+          {
+            "op": "panel",
+            "id": "active",
+            "kind": "array",
+            "title": "Only links with a nonempty row advance",
+            "key": "Cell = surviving link   ·   number below = work-list index",
+            "values": [
+              "L2",
+              "L5",
+              "L6"
+            ],
+            "highlight": [
+              0,
+              1,
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "fixture": true,
+    "sample": "capsules-v1",
+    "title": "Self-collision candidates",
+    "entries": [
+      {
+        "at": 0,
+        "text": "For self-collision, compare a pair of link capsules at one sample. Their bounding regions can overlap even before we know the closest sphere pair.",
+        "commands": [
+          {
+            "op": "panel",
+            "id": "pair",
+            "kind": "geometry",
+            "title": "P7 passes the coarse overlap test",
+            "key": "L = link · P7 = pair of L3 and L5 · dashed outlines = activation margins",
+            "headline": "Capsule overlap selects which samples need an exact test",
+            "marks": [
+              {
+                "shape": "capsule",
+                "at": [
+                  1.7,
+                  4.6
+                ],
+                "to": [
+                  6.3,
+                  3.05
+                ],
+                "r": 0.82,
+                "tone": "blue",
+                "outline": true,
+                "dash": true
+              },
+              {
+                "shape": "capsule",
+                "at": [
+                  2.7,
+                  1
+                ],
+                "to": [
+                  6.7,
+                  2.5
+                ],
+                "r": 0.82,
+                "tone": "orange",
+                "outline": true,
+                "dash": true
+              },
+              {
+                "shape": "capsule",
+                "at": [
+                  1.7,
+                  4.6
+                ],
+                "to": [
+                  6.3,
+                  3.05
+                ],
+                "r": 0.54,
+                "tone": "blue"
+              },
+              {
+                "shape": "capsule",
+                "at": [
+                  2.7,
+                  1
+                ],
+                "to": [
+                  6.7,
+                  2.5
+                ],
+                "r": 0.54,
+                "tone": "orange"
+              },
+              {
+                "shape": "label",
+                "at": [
+                  3.9,
+                  3.87
+                ],
+                "label": "L3",
+                "tone": "blue"
+              },
+              {
+                "shape": "label",
+                "at": [
+                  4.7,
+                  1.75
+                ],
+                "label": "L5",
+                "tone": "orange"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "at": 5000,
+        "text": "The mask is per pair and sample. Pair 3 survives at k+2. Pair 7 survives at k−1, k, and k+1.",
+        "commands": [
+          {
+            "op": "panel",
+            "id": "pair-mask",
+            "kind": "matrix",
+            "title": "Four pair–sample entries need exact tests",
+            "key": "P = link pair   ·   k = center sample   ·   1 = test",
+            "rows": [
+              "P3",
+              "P7"
+            ],
+            "cols": [
+              "k−2",
+              "k−1",
+              "k",
+              "k+1",
+              "k+2"
+            ],
+            "values": [
+              [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                1,
+                1,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "at": 9000,
+        "text": "Process the set bits in pair order, then sample order.",
+        "commands": [
+          {
+            "op": "panel",
+            "id": "pairs",
+            "kind": "array",
+            "title": "Each set bit becomes one work item",
+            "key": "Each cell identifies a pair and sample   ·   indices show processing order",
+            "values": [
+              "P3, k+2",
+              "P7, k−1",
+              "P7, k",
+              "P7, k+1"
+            ],
+            "highlight": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "fixture": true,
+    "sample": "dense-sine-v1",
+    "title": "Curve sampling comparison",
+    "entries": [
+      {
+        "at": 0,
+        "text": "Compare one cycle of sin(2πt) over one second sampled at nine positions and as a densely sampled continuous curve. Use identical axes.",
+        "commands": [
+          {
+            "op": "panel",
+            "kind": "plot",
+            "x": "Time (s)",
+            "y": "Displacement (m)",
+            "headline": "Sampling a sine wave between its peaks",
+            "id": "coarse",
+            "title": "9 samples over one second",
+            "series": [
+              {
+                "label": "Displacement",
+                "points": [
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.125,
+                    0.70710678
+                  ],
+                  [
+                    0.25,
+                    1.0
+                  ],
+                  [
+                    0.375,
+                    0.70710678
+                  ],
+                  [
+                    0.5,
+                    0.0
+                  ],
+                  [
+                    0.625,
+                    -0.70710678
+                  ],
+                  [
+                    0.75,
+                    -1.0
+                  ],
+                  [
+                    0.875,
+                    -0.70710678
+                  ],
+                  [
+                    1.0,
+                    -0.0
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "op": "panel",
+            "kind": "plot",
+            "x": "Time (s)",
+            "y": "Displacement (m)",
+            "headline": "Sampling a sine wave between its peaks",
+            "id": "dense",
+            "title": "1,025 samples over the same interval",
+            "series": [
+              {
+                "label": "Displacement",
+                "expr": "sin(2*pi*x)",
+                "domain": [
+                  0,
+                  1
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "fixture": true,
+    "sample": "sequence-alignment-sol",
+    "title": "Minimum-Cost Sequence Alignment",
+    "entries": [
+      {
+        "at": 0,
+        "text": "Explain how dynamic programming aligns GATTACA with GCATGCU at minimum edit cost. Find an optimal alignment and let a reader recover it visually. A match costs zero; a substitution, insertion, or deletion costs one. Show the boundary conditions, how one interior cell chooses among predecessors, and how walking backward from the final cost yields the two aligned strings. Distinguish the chosen path from other equally good possibilities. Use one coherent worked example with real cell values and a compact visual key. A wide or scrolling figure is fine.",
+        "commands": [
+          {
+            "op": "panel",
+            "id": "cost_grid",
+            "kind": "trace",
+            "tone": "blue",
+            "headline": "Minimum-Cost Alignment",
+            "title": "Align GATTACA with GCATGCU",
+            "titleRole": "task",
+            "key": "∅ = empty prefix; ↑ deletes, ← inserts, ↖ matches or substitutes. Match = 0; every edit = 1. Orange path = chosen traceback.",
+            "view": {
+              "kind": "matrix",
+              "rows": [
+                "∅",
+                "G",
+                "A",
+                "T",
+                "T",
+                "A",
+                "C",
+                "A"
+              ],
+              "cols": [
+                "∅",
+                "G",
+                "C",
+                "A",
+                "T",
+                "G",
+                "C",
+                "U"
+              ],
+              "values": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  1,
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  2,
+                  1,
+                  1,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                [
+                  3,
+                  2,
+                  2,
+                  2,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  3,
+                  3,
+                  3,
+                  2,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  5,
+                  4,
+                  4,
+                  3,
+                  3,
+                  3,
+                  3,
+                  4
+                ],
+                [
+                  6,
+                  5,
+                  4,
+                  4,
+                  4,
+                  4,
+                  3,
+                  4
+                ],
+                [
+                  7,
+                  6,
+                  5,
+                  4,
+                  5,
+                  5,
+                  4,
+                  4
+                ]
+              ],
+              "path": [
+                [
+                  7,
+                  7
+                ],
+                [
+                  6,
+                  6
+                ],
+                [
+                  5,
+                  5
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "pathTone": "orange"
+            },
+            "steps": [
+              {
+                "label": "Initialize edges",
+                "value": "D(i,0)=i; D(0,j)=j",
+                "tone": "blue"
+              },
+              {
+                "label": "Compare at A/G",
+                "value": "↑ 2+1=3; ↖ 2+1=3; ← 3+1=4",
+                "tone": "purple"
+              },
+              {
+                "label": "Choose ↑ at the tie",
+                "value": "Cost 3; ↖ is equally good",
+                "tone": "orange"
+              },
+              {
+                "label": "Walk back from 4",
+                "value": "Follow orange cells to 0; reverse the emitted pairs",
+                "tone": "orange"
+              }
+            ]
+          },
+          {
+            "op": "panel",
+            "id": "alignment",
+            "kind": "strips",
+            "tone": "teal",
+            "title": "Read the chosen alignment from left to right",
+            "key": "– = gap. Each highlighted column costs 1; the unhighlighted columns are matches.",
+            "strips": [
+              {
+                "label": "GATTACA",
+                "values": [
+                  "G",
+                  "–",
+                  "A",
+                  "T",
+                  "T",
+                  "A",
+                  "C",
+                  "A"
+                ]
+              },
+              {
+                "label": "GCATGCU",
+                "values": [
+                  "G",
+                  "C",
+                  "A",
+                  "T",
+                  "G",
+                  "–",
+                  "C",
+                  "U"
+                ]
+              },
+              {
+                "label": "Edits → 4",
+                "values": [
+                  "0",
+                  "1",
+                  "0",
+                  "0",
+                  "1",
+                  "1",
+                  "0",
+                  "1"
+                ],
+                "highlight": [
+                  1,
+                  4,
+                  5,
+                  7
+                ]
+              },
+              {
+                "label": "Another optimum → 4",
+                "values": [
+                  "G/G",
+                  "A/C",
+                  "T/A",
+                  "T/T",
+                  "A/G",
+                  "C/C",
+                  "A/U"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

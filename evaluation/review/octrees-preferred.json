@@ -1,0 +1,248 @@
+{
+  "source": "BVH-and-octree.json",
+  "conversation": "61251fc9-4c44-4f18-a961-5a1c8e96f76d",
+  "preferences": [
+    {
+      "model": "gpt-6-luna",
+      "provider": "direct",
+      "turn": "a8fc3a03-6c74-4eae-885a-9f80a6554efd",
+      "input": "prefer showing 3d over planar slices",
+      "scene": [
+        {
+          "op": "panel",
+          "id": "search",
+          "kind": "spatial",
+          "title": "Compare BVH and Octree Range Search",
+          "titleRole": "task",
+          "headline": "Find Points Inside a 3D Query Box: BVH vs. Octree",
+          "key": "Q asks which stored points lie inside its full 3D box; the matched maps show the x–y slice at z = 0.20. G tests the gap. Coordinates illustrative.",
+          "points": {
+            "A": [
+              0.2,
+              0.2
+            ],
+            "B": [
+              0.65,
+              0.8
+            ],
+            "C": [
+              0.82,
+              0.2
+            ],
+            "D": [
+              0.9,
+              0.3
+            ]
+          },
+          "windows": {
+            "Q": [
+              [
+                0.58,
+                0.73
+              ],
+              [
+                0.71,
+                0.88
+              ]
+            ],
+            "G": [
+              [
+                0.74,
+                0.4
+              ],
+              [
+                0.78,
+                0.5
+              ]
+            ]
+          },
+          "planeZ": 0.2,
+          "views": [
+            {
+              "name": "BVH · grouped bounds",
+              "groups": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "C",
+                  "D"
+                ]
+              ],
+              "use": "Q tests A and B; only B is inside. G misses both child bounds."
+            },
+            {
+              "name": "Octree · spatial cells",
+              "split": "midpoint",
+              "use": "Q visits B’s cell; only B is inside. G lies in an empty cell."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "provider": "direct",
+      "turn": "8d429dc6-8b33-416f-a9ba-8904bfd17bd1",
+      "input": "Clarify what is meant by finding the points.",
+      "scene": [
+        {
+          "op": "panel",
+          "id": "range-search",
+          "kind": "spatial",
+          "headline": "Object BVH vs. Point Octree",
+          "title": "Return only the stored points inside each search box",
+          "titleRole": "task",
+          "key": "Q = search around B (z: 0.14–0.27); G = illustrative search between BVH child bounds. Point positions are illustrative.",
+          "points": {
+            "A": {
+              "cells": [
+                0
+              ]
+            },
+            "B": [
+              0.645,
+              0.805
+            ],
+            "C": {
+              "cells": [
+                3,
+                2
+              ]
+            },
+            "D": {
+              "cells": [
+                3,
+                1
+              ]
+            }
+          },
+          "planeZ": 0.2,
+          "windows": {
+            "Q": [
+              [
+                0.58,
+                0.73
+              ],
+              [
+                0.71,
+                0.88
+              ]
+            ],
+            "G": [
+              [
+                0.51,
+                0.52
+              ],
+              [
+                0.6,
+                0.61
+              ]
+            ]
+          },
+          "views": [
+            {
+              "name": "Object BVH",
+              "groups": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "C",
+                  "D"
+                ]
+              ],
+              "use": "Ray tracing: skip triangle groups the ray misses"
+            },
+            {
+              "name": "Point Octree",
+              "split": "midpoint",
+              "use": "Robot mapping: mark cells free, occupied, or unknown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "provider": "direct",
+      "turn": "78109bbc-6e1f-475d-b77e-a4ce619bd410",
+      "input": "Make it clear that this is a comparison of the two methods.",
+      "scene": [
+        {
+          "op": "panel",
+          "id": "search",
+          "kind": "spatial",
+          "headline": "Comparing BVH and Octree Range Search",
+          "title": "Compare how each method finds points inside the search boxes",
+          "titleRole": "task",
+          "key": "Q: given query box; G: illustrative gap query. Slice z = 0.20; point positions illustrative.",
+          "planeZ": 0.2,
+          "points": {
+            "A": [
+              0.3,
+              0.8
+            ],
+            "B": [
+              0.64,
+              0.8
+            ],
+            "C": [
+              0.6,
+              0.1
+            ],
+            "D": [
+              0.85,
+              0.4
+            ]
+          },
+          "windows": {
+            "Q": [
+              [
+                0.58,
+                0.73
+              ],
+              [
+                0.71,
+                0.88
+              ]
+            ],
+            "G": [
+              [
+                0.62,
+                0.55
+              ],
+              [
+                0.68,
+                0.65
+              ]
+            ]
+          },
+          "views": [
+            {
+              "name": "BVH",
+              "groups": [
+                [
+                  "A",
+                  "B"
+                ],
+                [
+                  "C",
+                  "D"
+                ]
+              ],
+              "use": "Ray tracing: reject missed object bounds"
+            },
+            {
+              "name": "Octree",
+              "split": "midpoint",
+              "use": "Robot mapping: record regions at multiple resolutions"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

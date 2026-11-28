@@ -1,0 +1,88 @@
+{
+  "id": "pipeline",
+  "model": "gpt-6-luna",
+  "condition": "witness",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "pipeline",
+      "kind": "vector",
+      "headline": "Why a Pipeline Can Finish One Instruction per Cycle",
+      "title": "Stages overlap; a dependency inserts a bubble",
+      "key": "Each column is one cycle; each letter is a stage. I1–I4 are independent instructions. D depends on I1’s result, so it waits in decode until that result is ready.",
+      "height": 600,
+      "program": "const left=185, top=115, cw=105, ch=62; const cols=7, rows=['Fetch','Decode','Execute','Memory','Write back'];\n// Header\nfor(let c=0;c<cols;c++){draw('text',{x:left+c*cw+cw/2,y:78,'font-size':17,'font-weight':'bold','text-anchor':'middle',fill:'#333'},'Cycle '+(c+1));}\nfor(let r=0;r<rows.length;r++){draw('text',{x:165,y:top+r*ch+37,'font-size':17,'text-anchor':'end',fill:'#333'},rows[r]); draw('line',{x:left,y:top+r*ch+ch,x2:left+cols*cw,y2:top+r*ch+ch,stroke:'#ddd','stroke-width':1});}\n// Grid\nfor(let c=0;c<=cols;c++)draw('line',{x1:left+c*cw,y1:top,x2:left+c*cw,y2:top+rows.length*ch,stroke:'#e4e4e4','stroke-width':1});\nfunction tile(c,r,label,fill,stroke){draw('rect',{x:left+c*cw+5,y:top+r*ch+6,width:cw-10,height:ch-12,rx:8,fill,stroke,'stroke-width':2});draw('text',{x:left+c*cw+cw/2,y:top+r*ch+37,'font-size':18,'font-weight':'bold','text-anchor':'middle',fill:stroke},label);}\n// Independent instructions: diagonal pipeline flow\nconst ins=['I1','I2','I3','I4']; for(let i=0;i<ins.length;i++){for(let r=0;r<5;r++){let c=i+r;if(c<cols)tile(c,r,ins[i],i===0?'#c4e8dd':'#edf7f3','#146c5a');}}\n// dependency instruction D: fetch after I1, then stalls in decode until I1 writeback at cycle 5\n tile(1,0,'D','#f9d9d8','#a12e36'); tile(2,1,'D','#f9d9d8','#a12e36');\n draw('rect',{x:left+3*cw+8,y:top+ch+12,width:cw-16,height:ch-24,rx:6,fill:'#fff4f3',stroke:'#a12e36','stroke-width':2,'stroke-dasharray':'5 4'});\n draw('text',{x:left+3*cw+cw/2,y:top+ch+37,'font-size':14,'font-weight':'bold','text-anchor':'middle',fill:'#a12e36'},'BUBBLE');\n tile(4,1,'D','#f9d9d8','#a12e36'); tile(5,2,'D','#f9d9d8','#a12e36'); tile(6,3,'D','#f9d9d8','#a12e36');\n // result availability and output cadence\n draw('path',{d:`M ${left+4*cw+cw/2} ${top+5*ch+12} C ${left+4*cw+cw/2} ${top+5*ch+50}, ${left+2*cw} ${top+5*ch+50}, ${left+2*cw} ${top+5*ch+12}`,fill:'none',stroke:'#a12e36','stroke-width':2});\n draw('text',{x:left+3*cw,y:top+5*ch+38,'font-size':16,'text-anchor':'middle',fill:'#a12e36'},'I1 writes result in cycle 5; D can advance next cycle');\n draw('text',{x:left+cw*3.3,y:top+rows.length*ch+82,'font-size':19,'font-weight':'bold','text-anchor':'middle',fill:'#146c5a'},'Independent stream: one completion each cycle after fill');\n draw('text',{x:left+cw*3.3,y:top+rows.length*ch+112,'font-size':16,'text-anchor':'middle',fill:'#a12e36'},'Dependency: same stages, but D pauses in Decode');"
+    }
+  ],
+  "instructionsSha256": "aaf4178cd46aac114d02ab4a0e424b690c0022fa163f342e8d9f35e41b37f157",
+  "prompt": "A pipeline can finish one instruction per cycle after filling, even though each takes several cycles to traverse. A dependency can force a bubble without changing the stages.",
+  "firstTextMs": 902,
+  "firstRenderedPanelMs": 19461,
+  "panels": [
+    {
+      "id": "pipeline",
+      "kind": "vector",
+      "readyMs": 19461,
+      "renderMs": 138.12
+    }
+  ],
+  "usage": {
+    "input_tokens": 2969,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1025,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3994,
+    "attribution": {
+      "items": {
+        "msg_011aa0e9ba02c4c8016b0ad3c33f9887d2bb8832d65efda1f3": {
+          "input_tokens": 48,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 48,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_011aa0e9ba02c4c8016b0ad3c3b78887d2aefa9fdafd2b953e": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1025,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1025
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2919,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 19477,
+  "charsPerSecond": 149,
+  "elapsedMs": 19477
+}

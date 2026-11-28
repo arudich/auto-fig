@@ -1,0 +1,128 @@
+{
+  "id": "cdf",
+  "model": "gpt-6-luna",
+  "condition": "baseline",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "cdf",
+      "kind": "vector",
+      "title": "The CDF is the area accumulated up to the deadline",
+      "headline": "A deadline sweeps across the density; area becomes probability",
+      "height": 600,
+      "program": "// Axes and density f(t)=2t on [0,1]\ndraw('line',{x1:100,y1:500,x2:900,y2:500,stroke:'#333','stroke-width':2}); draw('line',{x1:100,y1:500,x2:100,y2:90,stroke:'#333','stroke-width':2});\ndraw('text',{x:895,y:530,'font-size':20,'text-anchor':'end'},'wait time t'); draw('text',{x:58,y:95,'font-size':20},'density');\n// density curve y=500-360t; x=100+700t\nlet pts=[]; for(let i=0;i<=100;i++){let t=i/100;pts.push((100+700*t)+','+(500-360*t));} draw('polyline',{points:pts.join(' '),fill:'none',stroke:'#355f97','stroke-width':4});\ndraw('text',{x:700,y:145,'font-size':22,fill:'#355f97'},'f(t)=2t');\n// deadline a=1/2 and shaded accumulated area under curve from 0 to 1/2\nlet shade='M 100 500 '; for(let i=0;i<=50;i++){let t=i/100;shade+=(100+700*t)+' '+(500-360*t)+' ';} shade+='L 450 500 Z'; draw('path',{d:shade,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':2});\ndraw('line',{x1:450,y1:320,x2:450,y2:500,stroke:'#a12e36','stroke-width':3,'stroke-dasharray':'7 6'}); draw('circle',{cx:450,cy:320,r:7,fill:'#a12e36'});\ndraw('text',{x:450,y:550,'font-size':21,'text-anchor':'middle',fill:'#a12e36'},'deadline a=1/2');\ndraw('text',{x:245,y:405,'font-size':23,'font-weight':'bold',fill:'#146c5a'},'area = P(T≤a)');\n// lower formula connection\n draw('text',{x:500,y:585,'font-size':23,'text-anchor':'middle'},'F(a)=∫₀ᵃ 2t dt = a²  →  F(1/2)=1/4');\ndraw('text',{x:100,y:525,'font-size':18,'text-anchor':'middle'},'0'); draw('text',{x:800,y:525,'font-size':18,'text-anchor':'middle'},'1');"
+    },
+    {
+      "op": "panel",
+      "id": "cdf-shape",
+      "kind": "plot",
+      "title": "Move the deadline: accumulated probability follows a²",
+      "key": "The curve is F(a)=P(T≤a); horizontal axis is deadline a, vertical is probability.",
+      "x": "Deadline a",
+      "y": "Probability finished by a",
+      "series": [
+        {
+          "label": "F(a)=a²",
+          "expr": "x^2",
+          "domain": [
+            0,
+            1
+          ],
+          "tone": "teal"
+        }
+      ]
+    }
+  ],
+  "prompt": "A wait time has density 2t between zero and one and zero elsewhere. As the deadline moves, the probability of finishing before it accumulates. At half the time the accumulated probability is only a quarter.",
+  "instructionsSha256": "e3d2f722e5436d566205d38dc46b849929e1ba31088c989469b74530296a8d1a",
+  "reasoningEffort": "low",
+  "firstTextMs": 887,
+  "firstRenderedPanelMs": 12587,
+  "panels": [
+    {
+      "id": "cdf",
+      "kind": "vector",
+      "readyMs": 12587,
+      "renderMs": 135.26
+    },
+    {
+      "id": "cdf-shape",
+      "kind": "plot",
+      "readyMs": 14116,
+      "renderMs": 54.02
+    }
+  ],
+  "usage": {
+    "input_tokens": 2773,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 743,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3516,
+    "attribution": {
+      "items": {
+        "msg_0298586943573b67016b0ad573876087d29654b446fe69776d": {
+          "input_tokens": 59,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 59,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0298586943573b67016b0ad5740b7887d2b6903d0a4bd05a92": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 737,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 737
+            }
+          ]
+        },
+        "msg_0298586943573b67016b0ad581544487d29ffa07299b6f9569": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 6,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 6
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2712,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 14224,
+  "charsPerSecond": 152,
+  "elapsedMs": 14224
+}

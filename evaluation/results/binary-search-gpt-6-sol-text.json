@@ -1,0 +1,389 @@
+{
+  "topic": "binary-search",
+  "model": "gpt-6-sol",
+  "revision": "2f543c4434f8",
+  "passage": "Explain how binary search finds 62 in this sorted array.\n\n4, 9, 13, 18, 22, 27, 31, 35, 43, 48, 62, 68, 74, 85, 97\n\nMake it clear how the search decides which values it can skip, and why the worst-case number of checks grows logarithmically. Give a small comparison with a left-to-right linear search for the same value. Count one check each time a method inspects an array element.",
+  "styleSha256": null,
+  "commands": [
+    {
+      "op": "panel",
+      "id": "binary_1",
+      "kind": "array",
+      "headline": "How Does Binary Search Find 62?",
+      "title": "1 · Check 35: 62 Is Larger, So Skip 4–35",
+      "values": [
+        "4",
+        "9",
+        "13",
+        "18",
+        "22",
+        "27",
+        "31",
+        "35",
+        "43",
+        "48",
+        "62",
+        "68",
+        "74",
+        "85",
+        "97"
+      ],
+      "highlight": [
+        7
+      ],
+      "brackets": [
+        {
+          "range": [
+            0,
+            14
+          ],
+          "label": "Candidates before check",
+          "tone": "blue"
+        }
+      ],
+      "key": "Blue bracket = candidates; highlighted value = one element checked. The array is sorted."
+    },
+    {
+      "op": "panel",
+      "id": "binary_2",
+      "kind": "array",
+      "title": "2 · Check 68: 62 Is Smaller, So Skip 68–97",
+      "values": [
+        "4",
+        "9",
+        "13",
+        "18",
+        "22",
+        "27",
+        "31",
+        "35",
+        "43",
+        "48",
+        "62",
+        "68",
+        "74",
+        "85",
+        "97"
+      ],
+      "highlight": [
+        11
+      ],
+      "brackets": [
+        {
+          "range": [
+            8,
+            14
+          ],
+          "label": "Candidates after check 1",
+          "tone": "blue"
+        }
+      ]
+    },
+    {
+      "op": "panel",
+      "id": "binary_3",
+      "kind": "array",
+      "title": "3 · Check 48: 62 Is Larger, So Skip 43–48",
+      "values": [
+        "4",
+        "9",
+        "13",
+        "18",
+        "22",
+        "27",
+        "31",
+        "35",
+        "43",
+        "48",
+        "62",
+        "68",
+        "74",
+        "85",
+        "97"
+      ],
+      "highlight": [
+        9
+      ],
+      "brackets": [
+        {
+          "range": [
+            8,
+            10
+          ],
+          "label": "Candidates after check 2",
+          "tone": "blue"
+        }
+      ]
+    },
+    {
+      "op": "panel",
+      "id": "binary_4",
+      "kind": "array",
+      "title": "4 · Check 62: Found In 4 Checks",
+      "values": [
+        "4",
+        "9",
+        "13",
+        "18",
+        "22",
+        "27",
+        "31",
+        "35",
+        "43",
+        "48",
+        "62",
+        "68",
+        "74",
+        "85",
+        "97"
+      ],
+      "highlight": [
+        10
+      ],
+      "brackets": [
+        {
+          "range": [
+            10,
+            10
+          ],
+          "label": "Only candidate left",
+          "tone": "blue"
+        }
+      ]
+    },
+    {
+      "op": "panel",
+      "id": "linear",
+      "kind": "array",
+      "title": "Left-To-Right Search Reaches 62 After 11 Checks",
+      "values": [
+        "4",
+        "9",
+        "13",
+        "18",
+        "22",
+        "27",
+        "31",
+        "35",
+        "43",
+        "48",
+        "62",
+        "68",
+        "74",
+        "85",
+        "97"
+      ],
+      "highlight": [
+        10
+      ],
+      "brackets": [
+        {
+          "range": [
+            0,
+            10
+          ],
+          "label": "All 11 values inspected in order",
+          "tone": "orange"
+        }
+      ],
+      "key": "One check = inspecting one array element, for either method."
+    },
+    {
+      "op": "panel",
+      "id": "worst_case",
+      "kind": "tree",
+      "title": "Worst Case: Halving 15 → 7 → 3 → 1 Takes At Most 4 Checks",
+      "nodes": [
+        {
+          "id": "n35",
+          "label": "35",
+          "tone": "teal"
+        },
+        {
+          "id": "n18",
+          "parent": "n35",
+          "label": "18"
+        },
+        {
+          "id": "n68",
+          "parent": "n35",
+          "label": "68",
+          "tone": "teal"
+        },
+        {
+          "id": "n9",
+          "parent": "n18",
+          "label": "9"
+        },
+        {
+          "id": "n27",
+          "parent": "n18",
+          "label": "27"
+        },
+        {
+          "id": "n48",
+          "parent": "n68",
+          "label": "48",
+          "tone": "teal"
+        },
+        {
+          "id": "n85",
+          "parent": "n68",
+          "label": "85"
+        },
+        {
+          "id": "n4",
+          "parent": "n9",
+          "label": "4"
+        },
+        {
+          "id": "n13",
+          "parent": "n9",
+          "label": "13"
+        },
+        {
+          "id": "n22",
+          "parent": "n27",
+          "label": "22"
+        },
+        {
+          "id": "n31",
+          "parent": "n27",
+          "label": "31"
+        },
+        {
+          "id": "n43",
+          "parent": "n48",
+          "label": "43"
+        },
+        {
+          "id": "n62",
+          "parent": "n48",
+          "label": "62",
+          "tone": "teal"
+        },
+        {
+          "id": "n74",
+          "parent": "n85",
+          "label": "74"
+        },
+        {
+          "id": "n97",
+          "parent": "n85",
+          "label": "97"
+        }
+      ],
+      "key": "Each level is one check; teal follows 62. Halving the candidates gives logarithmic growth: about one extra check when the array doubles."
+    }
+  ],
+  "firstTextMs": 14680,
+  "firstRenderedPanelMs": 17085,
+  "panels": [
+    {
+      "id": "binary_1",
+      "kind": "array",
+      "readyMs": 17085,
+      "renderMs": 52.27
+    },
+    {
+      "id": "binary_2",
+      "kind": "array",
+      "readyMs": 18724,
+      "renderMs": 34.85
+    },
+    {
+      "id": "binary_3",
+      "kind": "array",
+      "readyMs": 20455,
+      "renderMs": 33.35
+    },
+    {
+      "id": "binary_4",
+      "kind": "array",
+      "readyMs": 22047,
+      "renderMs": 36.79
+    },
+    {
+      "id": "linear",
+      "kind": "array",
+      "readyMs": 23963,
+      "renderMs": 20.61
+    },
+    {
+      "id": "worst_case",
+      "kind": "tree",
+      "readyMs": 29243,
+      "renderMs": 31.36
+    }
+  ],
+  "usage": {
+    "input_tokens": 1583,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1563,
+    "output_tokens_details": {
+      "reasoning_tokens": 749
+    },
+    "total_tokens": 3146,
+    "attribution": {
+      "items": {
+        "msg_04602465431b6fc2016b0a528a217487d2b2e840a914e4e5e1": {
+          "input_tokens": 131,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 131,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_04602465431b6fc2016b0a529870ec87d2bcf07e2665aba98f": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 814,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 814
+            }
+          ]
+        },
+        "rs_04602465431b6fc2016b0a529423b487d288e2f230c700bc72": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        },
+        "rs_04602465431b6fc2016b0a529870f087d2a82b2ecbc5456979": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 233
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1450,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 29308,
+  "charsPerSecond": 172
+}

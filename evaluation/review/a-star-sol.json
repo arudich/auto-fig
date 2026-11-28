@@ -1,0 +1,396 @@
+{
+  "topic": "a-star",
+  "model": "gpt-6.2-sol",
+  "revision": "20f30ee93061",
+  "passage": "Make a detailed figure describing A star search.  Use red for explored areas and a grid for a search space.  Include a 3d component to show how it extends into more dimensions.  Discuss the bottleneck at high dimensions",
+  "styleSha256": null,
+  "commands": [
+    {
+      "op": "panel",
+      "id": "astar-grid",
+      "kind": "trace",
+      "headline": "A* Search: From Grids to High Dimensions",
+      "title": "Why does A* take a detour away from the goal?",
+      "titleRole": "task",
+      "key": "Red = expanded before the top-row detour. Blue dashes = eventual route. ■ = wall; · = not yet discovered. Cell numbers are f scores.",
+      "view": {
+        "kind": "matrix",
+        "rows": [
+          "y=3",
+          "y=2",
+          "y=1",
+          "y=0"
+        ],
+        "cols": [
+          "x=0",
+          "x=1",
+          "x=2",
+          "x=3",
+          "x=4"
+        ],
+        "values": [
+          [
+            "8",
+            "8",
+            "·",
+            "·",
+            "·"
+          ],
+          [
+            "6",
+            "6",
+            "■",
+            "·",
+            "·"
+          ],
+          [
+            "S · 4",
+            "4",
+            "■",
+            "·",
+            "G"
+          ],
+          [
+            "6",
+            "6",
+            "■",
+            "·",
+            "·"
+          ]
+        ],
+        "colors": {
+          "S · 4": "red",
+          "4": "red",
+          "6": "red",
+          "8": "orange",
+          "■": "neutral",
+          "G": "teal"
+        },
+        "trails": [
+          {
+            "label": "Optimal route · 8 moves",
+            "cells": [
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ]
+            ],
+            "tone": "blue",
+            "dash": true
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "Rank the frontier by f = g + h",
+          "value": "g = moves from S; h = Manhattan distance to G. No diagonals.",
+          "tone": "teal"
+        },
+        {
+          "label": "Try straight first",
+          "value": "East has f = 1 + 3 = 4; north or south has f = 1 + 5 = 6.",
+          "tone": "red"
+        },
+        {
+          "label": "The wall forces a detour",
+          "value": "After the red cells, both orange cells have f = 8. Smaller h picks x=1.",
+          "tone": "orange"
+        },
+        {
+          "label": "Stop when G is selected",
+          "value": "The route goes over the wall’s top end. At G, g = 8 and h = 0.",
+          "tone": "blue"
+        }
+      ]
+    },
+    {
+      "op": "panel",
+      "id": "astar-3d",
+      "kind": "trace",
+      "title": "Add a Z move: the same wall now has an overpass",
+      "key": "The bottom layer is the same XY grid. Route labels 0–6 count moves; · is open and ■ is blocked. Highlight: directly above the wall.",
+      "view": {
+        "kind": "layers3d",
+        "layers": [
+          [
+            [
+              "·",
+              "·",
+              "·",
+              "·",
+              "·"
+            ],
+            [
+              "·",
+              "·",
+              "■",
+              "·",
+              "·"
+            ],
+            [
+              "S₀",
+              "1",
+              "■",
+              "·",
+              "G₆"
+            ],
+            [
+              "·",
+              "·",
+              "■",
+              "·",
+              "·"
+            ]
+          ],
+          [
+            [
+              "·",
+              "·",
+              "·",
+              "·",
+              "·"
+            ],
+            [
+              "·",
+              "·",
+              "·",
+              "·",
+              "·"
+            ],
+            [
+              "·",
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            [
+              "·",
+              "·",
+              "·",
+              "·",
+              "·"
+            ]
+          ]
+        ],
+        "highlight": [
+          1,
+          2,
+          2
+        ]
+      },
+      "steps": [
+        {
+          "label": "Keep the same start and goal",
+          "value": "Both stay at z=0. An up or down move costs 1, just like an XY move.",
+          "tone": "teal"
+        },
+        {
+          "label": "Follow the numbered overpass",
+          "value": "1→2 goes up, 2→5 crosses above the wall, and 5→6 comes down.",
+          "tone": "blue"
+        },
+        {
+          "label": "Compare the shortest routes",
+          "value": "Staying below takes 8 moves. Crossing above takes 4 east + 2 vertical.",
+          "tone": "blue"
+        },
+        {
+          "label": "Extend the same rule",
+          "value": "In d dimensions, h sums the coordinate gaps; f is still g + h.",
+          "tone": "teal"
+        }
+      ]
+    },
+    {
+      "op": "panel",
+      "id": "astar-scale",
+      "kind": "strips",
+      "title": "High dimensions: the state grid grows faster than the move list",
+      "key": "Illustrative: 5 positions per axis; 32 B per stored state, excluding queue overhead. A* may store far fewer than all states.",
+      "span": "full",
+      "strips": [
+        {
+          "label": "Dimensions d",
+          "values": [
+            "2D",
+            "3D",
+            "6D",
+            "10D",
+            "12D"
+          ]
+        },
+        {
+          "label": "Moves per interior cell (2d)",
+          "values": [
+            "4",
+            "6",
+            "12",
+            "20",
+            "24"
+          ]
+        },
+        {
+          "label": "Possible cells (5^d)",
+          "values": [
+            "25",
+            "125",
+            "15,625",
+            "9,765,625",
+            "244,140,625"
+          ],
+          "highlight": [
+            4
+          ]
+        },
+        {
+          "label": "Memory if every cell is stored",
+          "values": [
+            "800 B",
+            "4 kB",
+            "0.5 MB",
+            "312.5 MB",
+            "7.81 GB"
+          ],
+          "highlight": [
+            4
+          ]
+        },
+        {
+          "label": "When the heuristic is weak",
+          "values": [
+            "Many low-f candidates",
+            "More states expanded",
+            "Larger frontier + visited set"
+          ]
+        }
+      ]
+    }
+  ],
+  "contractSha256": "7f4ed781be1b545b6179f2466b5323f08f90e239c4fbf384d3a5d0101cc3cb26",
+  "reasoningEffort": "default",
+  "firstTextMs": 21806,
+  "firstRenderedPanelMs": 30599,
+  "panels": [
+    {
+      "id": "astar-grid",
+      "kind": "trace",
+      "readyMs": 30599,
+      "renderMs": 91.68
+    },
+    {
+      "id": "astar-3d",
+      "kind": "trace",
+      "readyMs": 37096,
+      "renderMs": 78.69
+    },
+    {
+      "id": "astar-scale",
+      "kind": "strips",
+      "readyMs": 41278,
+      "renderMs": 48.71
+    }
+  ],
+  "usage": {
+    "input_tokens": 2292,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 2014,
+    "output_tokens_details": {
+      "reasoning_tokens": 1034
+    },
+    "total_tokens": 4306,
+    "attribution": {
+      "items": {
+        "msg_04c86109e91ee044016b0a68b418e887d2b4f588aa4ce4a0bd": {
+          "input_tokens": 64,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 64,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_04c86109e91ee044016b0a68c97e8c87d2af2e964361295e2a": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 980,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 980
+            }
+          ]
+        },
+        "rs_04c86109e91ee044016b0a68bef96887d290d2d6f22a99db57": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        },
+        "rs_04c86109e91ee044016b0a68c9556887d2b1613f706ea328b7": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 518
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2226,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 41279,
+  "charsPerSecond": 155
+}

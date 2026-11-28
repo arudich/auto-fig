@@ -1,0 +1,242 @@
+"""Run with python3 app.py. Localhost is the trust boundary for this desktop host."""
+import atexit
+import base64
+import json
+import os
+import re
+import threading
+import time
+import urllib.error
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+
+from urllib.parse import parse_qs, urlsplit
+
+import harness
+import mic_bridge
+import auth
+import figures
+from presentation import edited_panels, quick_recolor
+from providers import Codex, MODEL, ROOT, stream_http
+
+sessions = {}
+session_lock = threading.Lock()
+providers = {"codex", "direct", "ollama", "user-key", "managed"}
+
+
+def session(key, model=MODEL):
+    key=(key,model)
+    with session_lock:
+        for old, client in list(sessions.items()):
+            if not client.lock.locked() and time.monotonic() - client.used > 3600:
+                client.stop()
+                del sessions[old]
+        if key not in sessions:
+            sessions[key] = Codex(model)
+        return sessions[key]
+
+
+def events(chunks, report_progress=False, scene=()):
+    displayed={p["id"]:p for p in scene}
+    decoder = json.JSONDecoder()
+    buffer = ""
+    count = chars = 0
+    first = None
+    for chunk in chunks:
+        if not chunk:
+            continue
+        if first is None:
+            first = time.perf_counter()
+            if report_progress:
+                yield {'type':'modelText'}
+        chars += len(chunk)
+        buffer += chunk
+        while buffer.strip():
+            buffer = buffer.lstrip()
+            try:
+                command, end = decoder.raw_decode(buffer)
+            except json.JSONDecodeError:
+                if len(buffer) > 65536:
+                    raise ValueError("Drawing command exceeded the stream limit.")
+                break
+            # An unambiguous panel-kind shorthand is normalized before the usual validation.
+            if isinstance(command,dict) and isinstance(command.get('op'),str) and command['op'] in figures.DRAW and 'kind' not in command:
+                command=dict(command,kind=command['op'],op='panel')
+            if not isinstance(command,dict) or command.get('op') not in ('panel','delete','noop','restyle','caption'):
+                raise ValueError('The model returned an unsupported drawing command.')
+            commands=edited_panels(command,displayed) if command['op'] in ('restyle','caption') else [command]
+            for resolved in commands:
+                if resolved['op']!='noop' and not re.fullmatch(r'[A-Za-z0-9_-]{1,80}',str(resolved.get('id',''))):
+                    raise ValueError('The model returned an invalid object ID.')
+                event={'type':'command','command':resolved}
+                if resolved['op']=='panel':
+                    prior=displayed.get(resolved['id'],{})
+                    if 'appearance' in prior and 'appearance' not in resolved:
+                        resolved=dict(resolved,appearance=prior['appearance'])
+                        event['command']=resolved
+                    started=time.perf_counter()
+                    event['svg']=figures.render(resolved)
+                    event['renderMs']=(time.perf_counter()-started)*1000
+                    displayed[resolved['id']]=resolved
+                elif resolved['op']=='delete':
+                    displayed.pop(resolved['id'],None)
+                count+=1
+                yield event
+            buffer = buffer[end:]
+    if buffer.strip() or not count:
+        raise ValueError("The model did not finish a valid drawing command.")
+    elapsed = time.perf_counter() - first
+    yield {"type":"done","charsPerSecond":round(chars / elapsed) if elapsed > .001 else None}
+
+
+class Handler(SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=str(ROOT / "web"), **kwargs)
+
+    def allowed(self):
+        host = self.headers.get("Host","")
+        if host not in {f"127.0.0.1:{self.server.server_port}",f"localhost:{self.server.server_port}"}:
+            self.send_error(403)
+            return False
+        return True
+
+    def reply(self, value, status=200):
+        raw = json.dumps(value).encode()
+        self.send_response(status)
+        self.send_header("Content-Type","application/json")
+        self.send_header("Cache-Control","no-store")
+        self.send_header("Content-Length",str(len(raw)))
+        self.end_headers()
+        self.wfile.write(raw)
+
+    def do_GET(self):
+        if not self.allowed():
+            return
+        url = urlsplit(self.path)
+        if url.path == "/api/comparison":
+            titles={'binary-search':'Binary and linear search','octrees':'BVH and octree',
+                    'four-card-code':'Four-card majority-color code','four-card-parity':'Four-card parity code'}
+            prompts=[]
+            for topic,title in titles.items():
+                folder=ROOT/'examples'/topic
+                passage=(json.loads((folder/'luna-refinement-trial.json').read_text())['passage']
+                         if topic=='octrees' else (folder/'prompt.md').read_text().strip())
+                prompts.append(dict(id=topic,title=title,passages=[passage]))
+            for item in json.loads((ROOT/'web/examples.json').read_text()):
+                prompts.append(dict(id=item['sample'],title=item['title'],passages=[e['text'] for e in item['entries']]))
+            bank=json.loads((ROOT/'evaluation/engineering/prompts.json').read_text())
+            prompts.extend(dict(id='engineering-'+r['id'],title=r['title'],group=r['domain'],
+                                passages=[r['prompt']]) for r in bank)
+            model_options=json.loads((ROOT/'web/model-options.json').read_text())
+            return self.reply(dict(models=list(dict.fromkeys([*model_options,MODEL])),
+                                   localModel=os.getenv('AUTOFIG_OLLAMA_MODEL','qwen2.5:7b'),prompts=prompts))
+        if url.path == "/api/harness":
+            return self.reply(harness.lookup(parse_qs(url.query).get("q", [""])[0]))
+        if self.path == "/api/status":
+            return self.reply({"connected":auth.status(),"name":os.getenv("AUTOFIG_NAME","Auto Fig")})
+        super().do_GET()
+
+    def do_POST(self):
+        if not self.allowed():
+            return
+        if self.headers.get("Origin") != "http://" + self.headers["Host"] or self.headers.get_content_type() != "application/json":
+            return self.send_error(403)
+        length = int(self.headers.get("Content-Length",0))
+        if not 0 < length <= 2000000:
+            return self.send_error(413)
+        try:
+            data = json.loads(self.rfile.read(length))
+            if self.path.startswith("/api/microphone/"):
+                return self.reply(mic_bridge.exchange(self.path.rsplit("/",1)[1],data,self.headers["Origin"]))
+            if self.path == "/api/prepare":
+                if not re.fullmatch(r"[a-zA-Z0-9-]{1,80}",data["session"]):
+                    raise ValueError("Unknown session.")
+                session(data["session"]).prepare()
+                return self.reply({"ready":True})
+            if self.path == "/api/render":
+                panels = figures.items(data["panels"],32,0)
+                return self.reply({"images":[figures.render(p) for p in panels]})
+            if self.path == "/api/disconnect":
+                revoked = auth.disconnect()
+                with session_lock:
+                    close()
+                    sessions.clear()
+                return self.reply({"revoked":revoked})
+            if self.path == "/api/login":
+                return self.reply({"url":auth.login_url()})
+            if self.path != "/api/turn":
+                return self.send_error(404)
+            provider = data["provider"]
+            if provider not in providers or not re.fullmatch(r"[a-zA-Z0-9-]{1,80}",data["session"]):
+                raise ValueError("Unknown provider or session.")
+            if not isinstance(data["text"],str) or not data["text"].strip():
+                raise ValueError("Enter a passage first.")
+            model=data.get('model',os.getenv('AUTOFIG_OLLAMA_MODEL','qwen2.5:7b') if provider=='ollama' else MODEL)
+            if not isinstance(model,str) or not re.fullmatch(r'[A-Za-z0-9_./:-]{1,120}',model):
+                raise ValueError('Invalid model ID.')
+            preview={}
+            if "preview" in data:
+                image=base64.b64decode(data["preview"],validate=True)
+                if not image.startswith(b"\x89PNG\r\n\x1a\n"):
+                    raise ValueError("Visual review requires a rendered PNG.")
+                preview["preview_png"]=image
+            prompt = harness.input_context(data["recent"],data["scene"],data["text"])
+        except (KeyError, TypeError, ValueError, OSError) as e:
+            return self.reply({"error":str(e)},400)
+        self.send_response(200)
+        self.send_header("Content-Type","application/x-ndjson")
+        self.send_header("Cache-Control","no-store")
+        self.end_headers()
+        def emit(event):
+            self.wfile.write(json.dumps(event).encode() + b"\n")
+            self.wfile.flush()
+        try:
+            local_edit=not preview and quick_recolor(data["text"],data["scene"])
+            capture=data.get('capture') is True
+            usage={}
+            if capture:
+                emit(dict(type='context',provider=provider,model=model,revision=harness.revision(),
+                          prompt=prompt,instructions=harness.instructions() if provider=='codex' else harness.for_turn(prompt),
+                          local=bool(local_edit)))
+            if local_edit:
+                chunks=[json.dumps(local_edit)]
+            else:
+                chunks = session(data["session"],model).stream(prompt, isolated=data.get("isolated") is True,**preview) if provider == "codex" else stream_http(provider,prompt,usage.update,model=model,**preview)
+            output=[]
+            def recorded(stream):
+                for delta in stream:
+                    output.append(delta)
+                    yield delta
+            try:
+                for event in events(recorded(chunks) if capture else chunks, report_progress=not local_edit, scene=data["scene"]):
+                    emit(event)
+            finally:
+                if capture:
+                    emit(dict(type='record',output=''.join(output),usage=usage))
+        except (BrokenPipeError,ConnectionResetError):
+            pass
+        except urllib.error.HTTPError as e:
+            emit({"type":"error","message":f"Provider returned HTTP {e.code}. Check access, model selection and usage limits."})
+        except Exception as e:
+            emit({"type":"error","message":str(e)})
+
+
+def close():
+    for client in sessions.values():
+        client.stop()
+
+atexit.register(close)
+if __name__ == "__main__":
+    # Import fonts and prepare the sample gallery once, outside the first input path.
+    for sample in json.loads((ROOT / "web/examples.json").read_text()):
+        for entry in sample["entries"]:
+            for panel in entry["commands"]:
+                figures.render(panel)
+    server = ThreadingHTTPServer(("127.0.0.1", int(os.getenv("PORT","8765"))),Handler)
+    print(f"Local workspace at http://127.0.0.1:{server.server_port}", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()

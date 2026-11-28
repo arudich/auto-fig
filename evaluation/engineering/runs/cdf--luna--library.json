@@ -1,0 +1,87 @@
+{
+  "id": "cdf",
+  "model": "gpt-6-luna",
+  "condition": "library",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "deadline",
+      "kind": "vector",
+      "title": "How much probability has accumulated by the deadline?",
+      "headline": "Wait Time: Density 2t on [0, 1]",
+      "height": 600,
+      "program": "// Axes and labels\nconst x0=115, y0=485, x1=875, yTop=90;\ndraw('line',{x1:x0,y1:y0,x2:x1,y2:y0,stroke:'#333','stroke-width':2});\ndraw('line',{x1:x0,y1:y0,x2:x0,y2:yTop,stroke:'#333','stroke-width':2});\ndraw('text',{x:495,y:545,'font-size':19,'text-anchor':'middle',fill:'#222'},'Wait time t');\ndraw('text',{x:38,y:285,'font-size':19,'text-anchor':'middle',fill:'#222',transform:'rotate(-90 38 285)'},'Density f(t)');\nconst X=t=>x0+(x1-x0)*t, Y=v=>y0-(y0-yTop)*v/2;\n// density curve f(t)=2t\nlet d='M '+X(0)+' '+Y(0);\nfor(let i=1;i<=100;i++){let t=i/100;d+=' L '+X(t)+' '+Y(2*t)}\ndraw('path',{d,fill:'none',stroke:'#355f97','stroke-width':4});\n// shaded accumulated probability through deadline t=1/2\nconst deadline=.5;\nlet area='M '+X(0)+' '+y0+' L '+X(0)+' '+Y(0);\nfor(let i=1;i<=100;i++){let t=deadline*i/100;area+=' L '+X(t)+' '+Y(2*t)}\narea+=' L '+X(deadline)+' '+y0+' Z';\ndraw('path',{d:area,fill:'#c4e8dd',stroke:'none',opacity:.95});\ndraw('line',{x1:X(deadline),y1:y0,x2:X(deadline),y2:Y(1),stroke:'#146c5a','stroke-width':2,'stroke-dasharray':'7 6'});\ndraw('circle',{cx:X(deadline),cy:Y(1),r:6,fill:'#146c5a'});\n// ticks\nfor(const t of [0,.5,1]){draw('line',{x1:X(t),y1:y0,x2:X(t),y2:y0+7,stroke:'#333','stroke-width':2});draw('text',{x:X(t),y:y0+27,'font-size':17,'text-anchor':'middle',fill:'#222'},String(t));}\nfor(const v of [0,1,2]){draw('line',{x1:x0-6,y1:Y(v),x2:x0,y2:Y(v),stroke:'#333','stroke-width':2});draw('text',{x:x0-16,y:Y(v)+6,'font-size':16,'text-anchor':'end',fill:'#222'},String(v));}\ndraw('text',{x:X(.5)+14,y:Y(1)-14,'font-size':19,'font-weight':'bold',fill:'#146c5a'},'f(½)=1');\ndraw('text',{x:235,y:445,'font-size':20,'font-weight':'bold',fill:'#146c5a'},'Accumulated area = ¼');\ndraw('text',{x:590,y:145,'font-size':18,fill:'#355f97'},'f(t)=2t');\ndraw('text',{x:X(.5),y:y0+54,'font-size':16,'text-anchor':'middle',fill:'#146c5a'},'deadline ½');\ndraw('text',{x:555,y:390,'font-size':17,fill:'#333'},'Total area from 0 to 1 = 1');"
+    }
+  ],
+  "instructionsSha256": "0eff7bcbf23afcab664692887857a905d03faf5f47643c8d6bf1460751fd8010",
+  "prompt": "A wait time has density 2t between zero and one and zero elsewhere. As the deadline moves, the probability of finishing before it accumulates. At half the time the accumulated probability is only a quarter.",
+  "firstTextMs": 883,
+  "firstRenderedPanelMs": 16539,
+  "panels": [
+    {
+      "id": "deadline",
+      "kind": "vector",
+      "readyMs": 16539,
+      "renderMs": 139.5
+    }
+  ],
+  "usage": {
+    "input_tokens": 2947,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 868,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3815,
+    "attribution": {
+      "items": {
+        "msg_09d6eedc44cd6825016b0ad377b25087d288f51d8afd4d148c": {
+          "input_tokens": 59,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 59,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_09d6eedc44cd6825016b0ad3783a4087d2b9e882d9b4783b47": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 868,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 868
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2886,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 16540,
+  "charsPerSecond": 138,
+  "elapsedMs": 16540
+}

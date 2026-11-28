@@ -1,0 +1,101 @@
+{
+  "id": "kd-tree",
+  "model": "gpt-6-luna",
+  "condition": "library",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "kd",
+      "kind": "vector",
+      "title": "A k-d tree partitions space by alternating axes",
+      "headline": "k-d Trees: Search by Alternating Cuts",
+      "height": 620,
+      "program": "// Points and axis-aligned query; demonstrate alternating partition and pruning.\nconst pts=[[150,120,'A'],[310,85,'B'],[250,220,'C'],[420,160,'D'],[165,360,'E'],[330,330,'F'],[455,400,'G']];\n// left map\nconst ox=55, oy=95, s=0.95;\nfunction X(x){return ox+x*s} function Y(y){return oy+y*s}\ndraw('text',{x:235,y:48,'font-size':22,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'Space: split x, then y');\ndraw('rect',{x:X(0),y:Y(0),width:500*s,height:500*s,fill:'#fff',stroke:'#555','stroke-width':2});\n// root vertical cut x=280, then y cuts in each side\nconst vx=X(280);draw('line',{x1:vx,y1:Y(0),x2:vx,y2:Y(500),stroke:'#355f97','stroke-width':3});\ndraw('text',{x:vx+5,y:Y(490),'font-size':15,fill:'#355f97'},'x=280');\n// child horizontal cuts (split y)\ndraw('line',{x1:X(0),y1:Y(270),x2:vx,y2:Y(270),stroke:'#146c5a','stroke-width':3});\ndraw('line',{x1:vx,y1:Y(230),x2:X(500),y2:Y(230),stroke:'#146c5a','stroke-width':3});\ndraw('text',{x:X(8),y:Y(260),'font-size':14,fill:'#146c5a'},'y=270');\ndraw('text',{x:X(290),y:Y(220),'font-size':14,fill:'#146c5a'},'y=230');\n// query rectangle and point highlights\nconst q={x1:300,y1:280,x2:470,y2:450};draw('rect',{x:X(q.x1),y:Y(q.y1),width:(q.x2-q.x1)*s,height:(q.y2-q.y1)*s,fill:'#f9d9d8',opacity:.65,stroke:'#a12e36','stroke-width':3});\ndraw('text',{x:X(385),y:Y(275),'font-size':16,'text-anchor':'middle',fill:'#a12e36'},'query window');\nfor(const [x,y,n] of pts){const hit=x>=q.x1&&x<=q.x2&&y>=q.y1&&y<=q.y2;draw('circle',{cx:X(x),cy:Y(y),r:8,fill:hit?'#a12e36':'#355f97',stroke:'#fff','stroke-width':2});draw('text',{x:X(x)+10,y:Y(y)-9,'font-size':16,fill:'#222'},n)}\n// tree at right\nconst tx=680;\ndraw('text',{x:805,y:48,'font-size':22,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'Same cuts = search tree');\nconst nodes=[['R',805,105,'x=280'],['L',700,220,'y=270'],['H',910,220,'y=230'],['LL',650,350,'E'],['LH',750,350,'A,C'],['HL',860,350,'B,D'],['HH',965,350,'F,G']];\nfor(const [id,x,y,label] of nodes){draw('circle',{cx:x,cy:y,r:25,fill:id==='R'?'#d9e8fa':'#c4e8dd',stroke:id==='R'?'#355f97':'#146c5a','stroke-width':2});draw('text',{x,y:y+5,'font-size':15,'font-weight':'bold','text-anchor':'middle',fill:'#222'},id);draw('text',{x,y:y+42,'font-size':14,'text-anchor':'middle',fill:'#222'},label)}\nfor(const [x1,y1,x2,y2] of [[805,130,700,195],[805,130,910,195],[700,245,650,325],[700,245,750,325],[910,245,860,325],[910,245,965,325]])draw('line',{x1,y1,x2,y2,stroke:'#888','stroke-width':2});\n// trace query routing and pruning\nfor(const [x1,y1,x2,y2] of [[805,130,910,195],[910,245,965,325]])draw('line',{x1,y1,x2,y2,stroke:'#a12e36','stroke-width':5});\ndraw('text',{x:800,y:435,'font-size':17,'text-anchor':'middle',fill:'#a12e36'},'Query lies right of x=280 and above y=230?');\ndraw('text',{x:800,y:463,'font-size':16,'text-anchor':'middle',fill:'#333'},'Visit only overlapping regions; skip disjoint subtrees.');\ndraw('text',{x:800,y:505,'font-size':16,'text-anchor':'middle',fill:'#333'},'Leaves store points; branches encode half-planes.');"
+    }
+  ],
+  "instructionsSha256": "0eff7bcbf23afcab664692887857a905d03faf5f47643c8d6bf1460751fd8010",
+  "prompt": "Explain a k-d tree.",
+  "firstTextMs": 886,
+  "firstRenderedPanelMs": 23152,
+  "panels": [
+    {
+      "id": "kd",
+      "kind": "vector",
+      "readyMs": 23152,
+      "renderMs": 126.54
+    }
+  ],
+  "usage": {
+    "input_tokens": 2911,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 2406,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5317,
+    "attribution": {
+      "items": {
+        "msg_0b335abb63980767016b0ad3e3553087d2aed794cc20cd9ebd": {
+          "input_tokens": 23,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 23,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0b335abb63980767016b0ad3e3d61087d28e1a2c6576053cbd": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1239,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1239
+            }
+          ]
+        },
+        "msg_0b335abb63980767016b0ad3fa236087d287c65e9a9e2f04f9": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1167,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1167
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2886,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"kd\",\"kind\":\"vector\",\"title\":\"A k-d tree partitions space by alternating axes\",\"headline\":\"k-d Trees: Search by Alternating Cuts\",\"height\":620,\"program\":\"// Points and axis-aligned query; demonstrate alternating partition and pruning.\\nconst pts=[[150,120,'A'],[310,85,'B'],[250,220,'C'],[420,160,'D'],[165,360,'E'],[330,330,'F'],[455,400,'G']];\\n// left map\\nconst ox=55, oy=95, s=0.95;\\nfunction X(x){return ox+x*s} function Y(y){return oy+y*s}\\ndraw('text',{x:235,y:48,'font-size':22,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'Space: split x, then y');\\ndraw('rect',{x:X(0),y:Y(0),width:500*s,height:500*s,fill:'#fff',stroke:'#555','stroke-width':2});\\n// root vertical cut x=280, then y cuts in each side\\nconst vx=X(280);draw('line',{x1:vx,y1:Y(0),x2:vx,y2:Y(500),stroke:'#355f97','stroke-width':3});\\ndraw('text',{x:vx+5,y:Y(490),'font-size':15,fill:'#355f97'},'x=280');\\n// child horizontal cuts (split y)\\ndraw('line',{x1:X(0),y1:Y(270),x2:vx,y2:Y(270),stroke:'#146c5a','stroke-width':3});\\ndraw('line',{x1:vx,y1:Y(230),x2:X(500),y2:Y(230),stroke:'#146c5a','stroke-width':3});\\ndraw('text',{x:X(8),y:Y(260),'font-size':14,fill:'#146c5a'},'y=270');\\ndraw('text',{x:X(290),y:Y(220),'font-size':14,fill:'#146c5a'},'y=230');\\n// query rectangle and point highlights\\nconst q={x1:300,y1:280,x2:470,y2:450};draw('rect',{x:X(q.x1),y:Y(q.y1),width:(q.x2-q.x1)*s,height:(q.y2-q.y1)*s,fill:'#f9d9d8',opacity:.65,stroke:'#a12e36','stroke-width':3});\\ndraw('text',{x:X(385),y:Y(275),'font-size':16,'text-anchor':'middle',fill:'#a12e36'},'query window');\\nfor(const [x,y,n] of pts){const hit=x>=q.x1&&x<=q.x2&&y>=q.y1&&y<=q.y2;draw('circle',{cx:X(x),cy:Y(y),r:8,fill:hit?'#a12e36':'#355f97',stroke:'#fff','stroke-width':2});draw('text',{x:X(x)+10,y:Y(y)-9,'font-size':16,fill:'#222'},n)}\\n// tree at right\\nconst tx=680;\\ndraw('text',{x:805,y:48,'font-size':22,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'Same cuts = search tree');\\nconst nodes=[['R',805,105,'x=280'],['L',700,220,'y=270'],['H',910,220,'y=230'],['LL',650,350,'E'],['LH',750,350,'A,C'],['HL',860,350,'B,D'],['HH',965,350,'F,G']];\\nfor(const [id,x,y,label] of nodes){draw('circle',{cx:x,cy:y,r:25,fill:id==='R'?'#d9e8fa':'#c4e8dd',stroke:id==='R'?'#355f97':'#146c5a','stroke-width':2});draw('text',{x,y:y+5,'font-size':15,'font-weight':'bold','text-anchor':'middle',fill:'#222'},id);draw('text',{x,y:y+42,'font-size':14,'text-anchor':'middle',fill:'#222'},label)}\\nfor(const [x1,y1,x2,y2] of [[805,130,700,195],[805,130,910,195],[700,245,650,325],[700,245,750,325],[910,245,860,325],[910,245,965,325]])draw('line',{x1,y1,x2,y2,stroke:'#888','stroke-width':2});\\n// trace query routing and pruning\\nfor(const [x1,y1,x2,y2] of [[805,130,910,195],[910,245,965,325]])draw('line',{x1,y1,x2,y2,stroke:'#a12e36','stroke-width':5});\\ndraw('text',{x:800,y:435,'font-size':17,'text-anchor':'middle',fill:'#a12e36'},'Query lies right of x=280 and above y=230?');\\ndraw('text',{x:800,y:463,'font-size':16,'text-anchor':'middle',fill:'#333'},'Visit only overlapping regions; skip disjoint subtrees.');\\ndraw('text',{x:800,y:505,'font-size':16,'text-anchor':'middle',fill:'#333'},'Leaves store points; branches encode half-planes.');\"} vel{\"op\":\"panel\",\"id\":\"kd\",\"kind\":\"vector\",\"title\":\"A k-d tree partitions space by alternating axes\",\"headline\":\"k-d Trees: Search by Alternating Cuts\",\"height\":620,\"program\":\"// Points and axis-aligned query; demonstrate alternating partition and pruning.\\nconst pts=[[150,120,'A'],[310,85,'B'],[250,220,'C'],[420,160,'D'],[165,360,'E'],[330,330,'F'],[455,400,'G']];\\nconst ox=55,oy=95,s=0.95;function X(x){return ox+x*s}function Y(y){return oy+y*s}\\ndraw('text',{x:235,y:48,'font-size':22,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'Space: split x, then y');\\ndraw('rect',{x:X(0),y:Y(0),width:500*s,height:500*s,fill:'#fff',stroke:'#555','stroke-width':2});\\nconst vx=X(280);draw('line',{x1:vx,y1:Y(0),x2:vx,y2:Y(500),stroke:'#355f97','stroke-width':3});draw('text',{x:vx+5,y:Y(490),'font-size':15,fill:'#355f97'},'x=280');\\ndraw('line',{x1:X(0),y1:Y(270),x2:vx,y2:Y(270),stroke:'#146c5a','stroke-width':3});draw('line',{x1:vx,y1:Y(230),x2:X(500),y2:Y(230),stroke:'#146c5a','stroke-width':3});draw('text',{x:X(8),y:Y(260),'font-size':14,fill:'#146c5a'},'y=270');draw('text',{x:X(290),y:Y(220),'font-size':14,fill:'#146c5a'},'y=230');\\nconst q={x1:300,y1:280,x2:470,y2:450};draw('rect',{x:X(q.x1),y:Y(q.y1),width:(q.x2-q.x1)*s,height:(q.y2-q.y1)*s,fill:'#f9d9d8',opacity:.65,stroke:'#a12e36','stroke-width':3});draw('text',{x:X(385),y:Y(275),'font-size':16,'text-anchor':'middle',fill:'#a12e36'},'query window');\\nfor(const [x,y,n] of pts){const hit=x>=q.x1&&x<=q.x2&&y>=q.y1&&y<=q.y2;draw('circle',{cx:X(x),cy:Y(y),r:8,fill:hit?'#a12e36':'#355f97',stroke:'#fff','stroke-width':2});draw('text',{x:X(x)+10,y:Y(y)-9,'font-size':16,fill:'#222'},n)}\\ndraw('text',{x:805,y:48,'font-size':22,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'Same cuts = search tree');\\nconst nodes=[['R',805,105,'x=280'],['L',700,220,'y=270'],['H',910,220,'y=230'],['LL',650,350,'E'],['LH',750,350,'A,C'],['HL',860,350,'B,D'],['HH',965,350,'F,G']];for(const [id,x,y,label] of nodes){draw('circle',{cx:x,cy:y,r:25,fill:id==='R'?'#d9e8fa':'#c4e8dd',stroke:id==='R'?'#355f97':'#146c5a','stroke-width':2});draw('text',{x,y:y+5,'font-size':15,'font-weight':'bold','text-anchor':'middle',fill:'#222'},id);draw('text',{x,y:y+42,'font-size':14,'text-anchor':'middle',fill:'#222'},label)}\\nfor(const [x1,y1,x2,y2] of [[805,130,700,195],[805,130,910,195],[700,245,650,325],[700,245,750,325],[910,245,860,325],[910,245,965,325]])draw('line',{x1,y1,x2,y2,stroke:'#888','stroke-width':2});\\nfor(const [x1,y1,x2,y2] of [[805,130,910,195],[910,245,965,325]])draw('line',{x1,y1,x2,y2,stroke:'#a12e36','stroke-width':5});\\ndraw('text',{x:800,y:435,'font-size':17,'text-anchor':'middle',fill:'#a12e36'},'Query is right of x=280 and below y=230');draw('text',{x:800,y:463,'font-size':16,'text-anchor':'middle',fill:'#333'},'Search the overlapping region; prune disjoint subtrees.');draw('text',{x:800,y:505,'font-size':16,'text-anchor':'middle',fill:'#333'},'Each branch tests one coordinate; leaves hold points.');\"}",
+  "elapsedMs": 44362
+}

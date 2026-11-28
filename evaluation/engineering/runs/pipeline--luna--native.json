@@ -1,0 +1,47 @@
+{
+  "id": "pipeline",
+  "model": "gpt-6-luna",
+  "condition": "native",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "pipeline",
+      "kind": "vector",
+      "title": "Latency Is Not Throughput",
+      "headline": "A five-stage pipeline can finish one instruction per cycle",
+      "key": "Each instruction still traverses all five stages; a dependency inserts one idle execute slot.",
+      "height": 700,
+      "program": "const x0=210, y0=170, cw=140, ch=72; const stages=['IF','ID','EX','MEM','WB']; const rows=[['I1',0],['I2',1],['I3',2],['I4',3],['I5',4]]; draw('text',{x:500,y:70,'font-size':27,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'Independent instructions'); draw('text',{x:140,y:132,'font-size':18,'text-anchor':'middle',fill:'#333'},'Cycle'); for(let c=0;c<9;c++){draw('text',{x:x0+c*cw+cw/2,y:132,'font-size':17,'text-anchor':'middle',fill:'#333'},String(c+1));} for(let r=0;r<5;r++){draw('text',{x:135,y:y0+r*ch+ch/2+6,'font-size':18,'font-weight':'bold','text-anchor':'middle',fill:'#222'},rows[r][0]); for(let c=0;c<9;c++){draw('rect',{x:x0+c*cw,y:y0+r*ch,width:cw-5,height:ch-5,fill:'#f5f6f7',stroke:'#d5d8dc','stroke-width':1}); let s=c-r; if(s>=0&&s<5) draw('rect',{x:x0+c*cw+3,y:y0+r*ch+3,width:cw-11,height:ch-11,rx:8,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':1}); if(s>=0&&s<5) draw('text',{x:x0+c*cw+cw/2-2,y:y0+r*ch+ch/2+6,'font-size':18,'font-weight':'bold','text-anchor':'middle',fill:'#145546'},stages[s]); }} draw('text',{x:500,y:605,'font-size':21,'font-weight':'bold','text-anchor':'middle',fill:'#146c5a'},'After fill: one completion each cycle'); draw('text',{x:500,y:640,'font-size':17,'text-anchor':'middle',fill:'#444'},'I1 finishes in cycle 5; I2, I3, I4, I5 follow in cycles 6–9.'); draw('line',{x1:210,y1:683,x2:910,y2:683,stroke:'#146c5a','stroke-width':4});"
+    },
+    {
+      "op": "panel",
+      "id": "stall",
+      "kind": "vector",
+      "title": "A Dependency Adds a Bubble",
+      "height": 560,
+      "key": "Illustrative five-stage pipeline; I2 waits one cycle for I1’s result. The stage sequence stays IF → ID → EX → MEM → WB.",
+      "program": "const x0=205,y0=185,cw=108,ch=72; const stages=['IF','ID','EX','MEM','WB']; const rows=[['I1',[0,1,2,3,4]],['I2',[1,2,2,3,4]],['I3',[2,3,4,5,6]]]; draw('text',{x:500,y:58,'font-size':26,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'Dependent instructions'); draw('text',{x:130,y:145,'font-size':17,'text-anchor':'middle',fill:'#333'},'Instr.'); for(let c=0;c<8;c++) draw('text',{x:x0+c*cw+cw/2,y:145,'font-size':17,'text-anchor':'middle',fill:'#333'},String(c+1)); for(let r=0;r<3;r++){draw('text',{x:130,y:y0+r*ch+ch/2+6,'font-size':18,'font-weight':'bold','text-anchor':'middle',fill:'#222'},rows[r][0]); for(let c=0;c<8;c++) draw('rect',{x:x0+c*cw,y:y0+r*ch,width:cw-4,height:ch-4,fill:'#f5f6f7',stroke:'#d5d8dc'}); for(let k=0;k<5;k++){let c=rows[r][1][k];let stall=(r===1&&k===1); draw('rect',{x:x0+c*cw+3,y:y0+r*ch+3,width:cw-10,height:ch-10,rx:7,fill:stall?'#f9d9d8':'#c4e8dd',stroke:stall?'#a12e36':'#146c5a','stroke-width':1}); draw('text',{x:x0+c*cw+cw/2-2,y:y0+r*ch+ch/2+6,'font-size':stall?14:18,'font-weight':'bold','text-anchor':'middle',fill:stall?'#8a242b':'#145546'},stall?'WAIT':stages[k]); }} draw('line',{x1:x0+3*cw+cw/2,y1:y0+ch+5,x2:x0+3*cw+cw/2,y2:y0+2*ch-3,stroke:'#a12e36','stroke-width':3}); draw('text',{x:500,y:440,'font-size':20,'font-weight':'bold','text-anchor':'middle',fill:'#a12e36'},'I2 pauses in ID for one cycle'); draw('text',{x:500,y:475,'font-size':17,'text-anchor':'middle',fill:'#444'},'The pipeline still has the same stages; I2 completes one cycle later.'); draw('text',{x:500,y:510,'font-size':17,'text-anchor':'middle',fill:'#444'},'Here I1 completes in cycle 5; I2 in cycle 7; I3 in cycle 8.');"
+    }
+  ],
+  "instructionsSha256": "62bdfd81976b6b202b2ee726ea21e05f84643fd13dbebe2850fbd8f56524109a",
+  "prompt": "A pipeline can finish one instruction per cycle after filling, even though each takes several cycles to traverse. A dependency can force a bubble without changing the stages.",
+  "firstTextMs": 733,
+  "firstRenderedPanelMs": 11832,
+  "panels": [
+    {
+      "id": "pipeline",
+      "kind": "vector",
+      "readyMs": 11832,
+      "renderMs": 132.56
+    },
+    {
+      "id": "stall",
+      "kind": "vector",
+      "readyMs": 30814,
+      "renderMs": 139.28
+    }
+  ],
+  "error": "The model returned an unsupported drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"pipeline\",\"kind\":\"vector\",\"title\":\"Latency Is Not Throughput\",\"headline\":\"A five-stage pipeline can finish one instruction per cycle\",\"key\":\"Each instruction still traverses all five stages; a dependency inserts one idle execute slot.\",\"height\":700,\"program\":\"const x0=210, y0=170, cw=140, ch=72; const stages=['IF','ID','EX','MEM','WB']; const rows=[['I1',0],['I2',1],['I3',2],['I4',3],['I5',4]]; draw('text',{x:500,y:70,'font-size':27,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'Independent instructions'); draw('text',{x:140,y:132,'font-size':18,'text-anchor':'middle',fill:'#333'},'Cycle'); for(let c=0;c<9;c++){draw('text',{x:x0+c*cw+cw/2,y:132,'font-size':17,'text-anchor':'middle',fill:'#333'},String(c+1));} for(let r=0;r<5;r++){draw('text',{x:135,y:y0+r*ch+ch/2+6,'font-size':18,'font-weight':'bold','text-anchor':'middle',fill:'#222'},rows[r][0]); for(let c=0;c<9;c++){draw('rect',{x:x0+c*cw,y:y0+r*ch,width:cw-5,height:ch-5,fill:'#f5f6f7',stroke:'#d5d8dc','stroke-width':1}); let s=c-r; if(s>=0&&s<5) draw('rect',{x:x0+c*cw+3,y:y0+r*ch+3,width:cw-11,height:ch-11,rx:8,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':1}); if(s>=0&&s<5) draw('text',{x:x0+c*cw+cw/2-2,y:y0+r*ch+ch/2+6,'font-size':18,'font-weight':'bold','text-anchor':'middle',fill:'#145546'},stages[s]); }} draw('text',{x:500,y:605,'font-size':21,'font-weight':'bold','text-anchor':'middle',fill:'#146c5a'},'After fill: one completion each cycle'); draw('text',{x:500,y:640,'font-size':17,'text-anchor':'middle',fill:'#444'},'I1 finishes in cycle 5; I2, I3, I4, I5 follow in cycles 6–9.'); draw('line',{x1:210,y1:683,x2:910,y2:683,stroke:'#146c5a','stroke-width':4});\"}{\"op\":\"panel\",\"id\":\"stall\",\"kind\":\"vector\",\"title\":\"A Dependency Adds a Bubble\",\"height\":560,\"key\":\"Illustrative five-stage pipeline; I2 waits one cycle for I1’s result. The stage sequence stays IF → ID → EX → MEM → WB.\",\"program\":\"const x0=205,y0=185,cw=108,ch=72; const stages=['IF','ID','EX','MEM','WB']; const rows=[['I1',[0,1,2,3,4]],['I2',[1,2,2,3,4]],['I3',[2,3,4,5,6]]]; draw('text',{x:500,y:58,'font-size':26,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'Dependent instructions'); draw('text',{x:130,y:145,'font-size':17,'text-anchor':'middle',fill:'#333'},'Instr.'); for(let c=0;c<8;c++) draw('text',{x:x0+c*cw+cw/2,y:145,'font-size':17,'text-anchor':'middle',fill:'#333'},String(c+1)); for(let r=0;r<3;r++){draw('text',{x:130,y:y0+r*ch+ch/2+6,'font-size':18,'font-weight':'bold','text-anchor':'middle',fill:'#222'},rows[r][0]); for(let c=0;c<8;c++) draw('rect',{x:x0+c*cw,y:y0+r*ch,width:cw-4,height:ch-4,fill:'#f5f6f7',stroke:'#d5d8dc'}); for(let k=0;k<5;k++){let c=rows[r][1][k];let stall=(r===1&&k===1); draw('rect',{x:x0+c*cw+3,y:y0+r*ch+3,width:cw-10,height:ch-10,rx:7,fill:stall?'#f9d9d8':'#c4e8dd',stroke:stall?'#a12e36':'#146c5a','stroke-width':1}); draw('text',{x:x0+c*cw+cw/2-2,y:y0+r*ch+ch/2+6,'font-size':stall?14:18,'font-weight':'bold','text-anchor':'middle',fill:stall?'#8a242b':'#145546'},stall?'WAIT':stages[k]); }} draw('line',{x1:x0+3*cw+cw/2,y1:y0+ch+5,x2:x0+3*cw+cw/2,y2:y0+2*ch-3,stroke:'#a12e36','stroke-width':3}); draw('text',{x:500,y:440,'font-size':20,'font-weight':'bold','text-anchor':'middle',fill:'#a12e36'},'I2 pauses in ID for one cycle'); draw('text',{x:500,y:475,'font-size':17,'text-anchor':'middle',fill:'#444'},'The pipeline still has the same stages; I2 completes one cycle later.'); draw('text',{x:500,y:510,'font-size':17,'text-anchor':'middle',fill:'#444'},'Here I1 completes in cycle 5; I2 in cycle 7; I3 in cycle 8.');\"}\"}\"}",
+  "elapsedMs": 30815
+}
