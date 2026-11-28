@@ -138,8 +138,6 @@ def diffusion(ax, panel):
         ax.text(x,y,s,transform=ax.transAxes,va='center',ha=ha,fontsize=size,color=color,weight=weight)
     def fmt(v):
         return f'{v:.4g}' if abs(v)>1e-9 else '0'
-    label(.02,.965,'The Exchange Network',17)
-    label(.54,.965,'One Synchronous Update',17)
     partition = panel.get('groups', weak_bridge_groups(weights, names))
     if partition is not None:
         inside, across, early = contrasts(partition, names, history)
@@ -158,8 +156,7 @@ def diffusion(ax, panel):
                 break
     previous = history[step] if step else initial
     current = history[step+1] if step else first
-    graph = ax.inset_axes([.015,.57,.48,.33])
-    graph.set(xlim=(-.045,1.045),ylim=(0,1)); graph.axis('off')
+    crossing = []
     xy = _layout(weights)
     if grouped:
         group_ids = [[names.index(n) for n in group] for group in partition]
@@ -171,32 +168,53 @@ def diffusion(ax, panel):
             for i, a in zip(ordered,angle):
                 xy[i]=[.24+side*.52+.16*np.cos(a), .53+.31*np.sin(a)]
         crossing = [(i,j) for i in group_ids[0] for j in group_ids[1] if weights[i,j]]
-        if len(crossing)==1:
+    edges = [(i,j) for i in range(len(names)) for j in range(i) if weights[i,j]]
+    transfers = []
+    for i,j in edges:
+        source,dest = (i,j) if previous[i]>previous[j] else (j,i)
+        amount = (previous[source]-previous[dest])*dt*weights[i,j]
+        if amount>1e-9:
+            transfers.append((amount,source,dest))
+    transfers.sort(reverse=True)
+    label(.02,.965,'Where Exchange Begins' if not step else 'Before the Update',17)
+    label(.54,.965,'After One Update',17)
+    for left, tick, values, after in [(.015,step,previous,False),(.535,step+1,current,True)]:
+        graph=ax.inset_axes([left,.59,.45,.275])
+        graph.set(xlim=(-.045,1.045),ylim=(-.08,1.08))
+        graph.axis('off')
+        label(left+.005,.895,f'{fmt(tick*dt)} {unit}',13,MUTED)
+        for i,j in edges:
+            graph.plot(*xy[[i,j]].T,color='#95a6ad',lw=.8+3.2*weights[i,j]/weights.max(),zorder=1)
+        if len(crossing)==1 and not after:
             i,j=crossing[0]
-            graph.text(*((xy[i]+xy[j])*.5+[0,.145]),fmt(weights[i,j]),ha='center',va='center',
+            graph.text(*((xy[i]+xy[j])*.5+[0,.16]),fmt(weights[i,j]),ha='center',va='center',
                        weight='bold',color=MUTED,fontsize=11)
-    for i in range(len(names)):
-        for j in range(i):
-            w = weights[i,j]
-            if w:
-                graph.plot(*xy[[i,j]].T,color='#94a7af',lw=1+3*w/weights.max(),zorder=1)
-    for i,(x,y) in enumerate(xy):
-        graph.text(x,y,names[i]+'\n'+fmt(previous[i]),color=colors[i],ha='center',va='center',
-                   fontsize=11,weight='bold',linespacing=1.0,
-                   bbox=dict(boxstyle='round,pad=.32',ec=colors[i],fc='white',lw=1.6))
-    label(.02,.56,f'At {fmt(step*dt)} {unit}  ·  thicker links exchange faster',11,MUTED)
-    name = names[focus]
-    neighbors = list(np.flatnonzero(weights[focus]))
-    label(.54,.892,f'{name}   {fmt(previous[focus])}  →  {fmt(current[focus])}',17,colors[focus])
-    for x, title in [(.54,'From'),(.65,'Difference × rate × Δt'),(.965,'Change at '+name)]:
-        label(x,.83,title,10,MUTED,ha='right' if x==.965 else 'left')
-    for i,j in enumerate(neighbors):
-        y=.778-i*.040
-        diff=previous[j]-previous[focus]
-        label(.55,y,names[j],11,colors[j])
-        label(.65,y,f'{fmt(diff)}  ×  {fmt(weights[focus,j])}  ×  {fmt(dt)}',11)
-        value = diff*weights[focus,j]*dt
-        label(.965,y,f'{value:+.4g}',11,colors[focus],ha='right')
+        if after:
+            for amount,source,dest in transfers[:4]:
+                delta=xy[dest]-xy[source]
+                graph.annotate('',xy=xy[source]+.64*delta,xytext=xy[source]+.34*delta,
+                               arrowprops=dict(arrowstyle='-|>',color=INK,lw=1.5,mutation_scale=14))
+        for i,(x,y) in enumerate(xy):
+            changed = after and abs(current[i]-previous[i])>1e-9
+            graph.text(x,y,names[i]+'\n'+fmt(values[i]),color=colors[i],ha='center',va='center',
+                       fontsize=11,weight='bold',linespacing=1.0,
+                       bbox=dict(boxstyle='round,pad=.36',ec=colors[i],fc='#eaf2f5' if changed else 'white',lw=1.6))
+    fractions = sorted({dt*weights[i,j] for i,j in edges})
+    if len(fractions)==2:
+        rate_key=f'Per step   ·   thick {fmt(fractions[1])} × gap   ·   thin {fmt(fractions[0])} × gap'
+    elif len(fractions)==1:
+        rate_key=f'Each link transfers {fmt(fractions[0])} × gap per step'
+    else:
+        rate_key='Thicker links exchange faster'
+    label(.02,.56,rate_key,10,MUTED)
+    relevant = [t for t in transfers if focus in t[1:]] if focused else transfers
+    if relevant:
+        amount,source,dest = relevant[0]
+        # A concrete edge calculation connects the values on both drawings to the tick.
+        label(.54,.56,f'{names[source]} → {names[dest]}    {fmt(previous[source]-previous[dest])} × '
+              f'{fmt(weights[source,dest])} × {fmt(dt)} = {fmt(amount)}',12,INK)
+    else:
+        label(.54,.56,'Equal neighbors exchange zero',11,MUTED)
     if grouped:
         membership = '   |   '.join(' · '.join(g) for g in partition)
         label(.02,.49,'Two Rates of Equalization',17)
@@ -244,7 +262,12 @@ def diffusion(ax, panel):
             for frame in [plot,zoom]:
                 frame.plot(dt*ticks, values, color=color, lw=2.3, label=title)
                 frame.plot(dt*ticks[early],values[early],'o',color=color,ms=5)
-        zoom.set_xlim(0,dt*min(ticks[-1],max(3,2*ticks[early])))
+        last_early = min(ticks[-1],max(3,2*ticks[early]))
+        if last_early<=12:
+            for values,color in [(inside,colors[1]),(across,colors[0])]:
+                zoom.plot(dt*ticks[:last_early+1],values[:last_early+1],'o',ms=4,color=color)
+            zoom.set_xticks(dt*np.arange(0,last_early+1,max(1,(last_early+4)//5)))
+        zoom.set_xlim(0,dt*last_early)
         zoom.set_xlabel('First steps ('+unit+')')
         zoom.set_ylabel('Difference')
         plot.tick_params(labelleft=False)

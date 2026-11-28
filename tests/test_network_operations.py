@@ -61,7 +61,7 @@ class NetworkOperationsTests(unittest.TestCase):
                     edges=[['L','M',.4],['M','R',.4]],dt=.5,unit='s')
         root=ElementTree.fromstring(render(spec))
         labels=[e.text for e in root.iter() if e.tag.endswith('}text')]
-        for value in ['R   0  →  2.4','0 s','0.5 s','1 s','2.4']:
+        for value in ['After One Update','M → R    12 × 0.4 × 0.5 = 2.4','0 s','0.5 s','1 s','2.4']:
             self.assertIn(value,labels)
 
     def test_specialized_routes_preserve_other_rules_and_followups(self):
@@ -79,3 +79,22 @@ class NetworkOperationsTests(unittest.TestCase):
         a,b,c,d=_layout(edges)
         self.assertGreater(a[1],c[1])
         self.assertGreater(b[0],d[0])
+
+    def test_full_compression_and_halving_preserve_the_root_and_side_branch(self):
+        from parent_walk import compress
+        parents=dict(E='D',D='C',C='B',B='A',A='R',R='R',X='C')
+        chain, after, following = compress(dict(parents=parents,find='E'))
+        self.assertEqual(chain,list('EDCBAR'))
+        self.assertEqual(following,['E','R'])
+        self.assertTrue(all(after[n]=='R' for n in chain))
+        self.assertEqual(after['X'],'C')
+        _, half, following=compress(dict(parents=parents,find='E',mode='halve'))
+        self.assertEqual(following,list('ECAR'))
+        self.assertEqual({n for n in parents if half[n]!=parents[n]},set('EC'))
+        with self.assertRaises(ValueError):
+            compress(dict(parents={'X':'Y','Y':'X'},find='X'))
+
+    def test_title_treatment_preserves_variables_and_units(self):
+        from figures import figure_title_case
+        self.assertEqual(figure_title_case('heat transfer in 10 ms for x and Δt'),
+                         'Heat Transfer in 10 ms for x and Δt')

@@ -29,6 +29,8 @@ def input_context(recent,scene,text):
     substance = re.search(r'heat|thermal|dye|temperature|concentration', text, re.I)
     if not scene and exchange and network and substance and not re.search(r'one.way|directed|unequal|source term|nonlinear|advection',text,re.I):
         data['drawing_contract'] = 'diffusion'
+    if not scene and re.search(r'path (?:compress|halv|splitt)|compress(?:ing|ed)? (?:the )?parent',text,re.I):
+        data['drawing_contract'] = 'parent-walk'
     if not scene and has_order_code and message_task:
         data['drawing_contract']='permutation'
     if not scene and re.search(r"binary search|bisect(?:ion)? search",text,re.I):
@@ -43,7 +45,7 @@ def for_turn(prompt):
         context=json.loads(prompt)
     except ValueError:
         return instructions()
-    if isinstance(context, dict) and context.get('drawing_contract') in ('successor','diffusion'):
+    if isinstance(context, dict) and context.get('drawing_contract') in ('successor','diffusion','parent-walk'):
         api = (ROOT/'drawing-api.md').read_text().splitlines()
         kind = context['drawing_contract']
         signature = next(line for line in api if line.startswith(kind+':'))
@@ -51,11 +53,12 @@ def for_turn(prompt):
                    'connected groups.' if kind=='diffusion' and re.search(r'cluster|group',context.get('text',''),re.I)
                    else 'Keep any stated initial conditions exactly.')
         fields = ('size, nodes, join OR leave, keys' if kind=='successor' else
+                  'parents, find, mode' if kind=='parent-walk' else
                   'edges, dt, unit, quantity, initial OR pulse, optional focus, optional groups')
         return (f'Your job is to supply the DATA for a {kind} figure. Output one JSON object. '
                 f'Start with "op":"panel","kind":"{kind}","id":"main", then the actual data fields: '
                 +fields+'. End with a short subject in headline and a title of at most 8 words. '
-                'The renderer draws and explains the result from your inputs. Put any separate insight in key '
+                'Use Title Case for both headings, preserving symbols. The renderer draws and explains the result from your inputs. Put any separate insight in key '
                 '(at most one short sentence). Do not work out the result in the title. '
                 'Preserve every stated input. '+example+'\n'+signature+
                 '\nFor other mechanisms use kind vector, height, and a JavaScript program drawing static '

@@ -2,6 +2,7 @@
 import io
 import json
 import math
+import re
 import threading
 from functools import lru_cache
 
@@ -427,8 +428,9 @@ from sampled_views import accumulation, sampled
 from relationship_views import links
 from successor_view import successor
 from diffusion_view import diffusion
+from parent_walk import parent_walk
 
-DRAW={'diffusion':diffusion,'successor':successor,'curvature':curvature,'butterfly':butterfly,'threshold':threshold,'partition':partition,'linearization':linearization,'cohort':cohort,'links':links,'sampled':sampled,'accumulation':accumulation,'schedule':schedule,'linear-map':linear_map,'vector':vector,'elimination':elimination,'codebook':codebook,'cycle':cycle,'strips':strips,'spatial':spatial_views,'pointmap':pointmap,'trace':trace,'layers3d':layers3d,'geometry':geometry,'matrix':matrix,'array':array,'plot':plot,'tree':tree}
+DRAW={'parent-walk':parent_walk,'diffusion':diffusion,'successor':successor,'curvature':curvature,'butterfly':butterfly,'threshold':threshold,'partition':partition,'linearization':linearization,'cohort':cohort,'links':links,'sampled':sampled,'accumulation':accumulation,'schedule':schedule,'linear-map':linear_map,'vector':vector,'elimination':elimination,'codebook':codebook,'cycle':cycle,'strips':strips,'spatial':spatial_views,'pointmap':pointmap,'trace':trace,'layers3d':layers3d,'geometry':geometry,'matrix':matrix,'array':array,'plot':plot,'tree':tree}
 
 
 @lru_cache(maxsize=96)
@@ -455,6 +457,8 @@ def _render(encoded):
             width,height=10,3.5
         if kind=='cohort':
             width,height=10,3.4+1.15*((len(items(p['groups'],4,2))+1)//2)
+        if kind=='parent-walk':
+            width,height=10,4.6
         if kind=='diffusion':
             width,height=10,7.4
         if kind=='successor':
@@ -505,13 +509,32 @@ def _render(encoded):
         return out.getvalue()
 
 
+_MINOR_TITLE_WORDS = set('a an and as at but by for from in into nor of on or the to with'.split())
+
+
+def figure_title_case(value):
+    """Capitalize ordinary words while preserving model names, variables and units."""
+    if not isinstance(value,str):
+        return value
+    def capitalize(match):
+        word=match[0]
+        if word in ('dt','ms','mm','cm','km','kg','mol','rad','deg','sin','cos','log','exp') or (len(word)==1 and word not in ('a','i')):
+            return word
+        if word.islower() and (match.start()==0 or word not in _MINOR_TITLE_WORDS):
+            return word[:1].upper()+word[1:]
+        return word
+    return re.sub(r"(?<![\w])(?:[A-Za-z]+(?:['’][a-z]+)?)(?![\w])",capitalize,value)
+
+
 def unpack_computed_data(panel):
     """Accept the same inputs in a data envelope for the two computed mechanisms."""
     fields = {'butterfly': ('samples', 'k'), 'curvature': ('matrix', 'path')}
-    fallback = {'successor':'Clockwise Ownership on a Hash Ring','diffusion':'Diffusion on a Weighted Network'}
+    fallback = {'parent-walk':'Finding a Representative', 'successor':'Clockwise Ownership on a Hash Ring','diffusion':'Diffusion on a Weighted Network'}
     kind = panel.get('kind')
     if isinstance(kind,str) and kind in fallback and 'title' not in panel:
         panel = dict(panel,title=panel.get('headline') or fallback[kind])
+    if isinstance(kind,str) and kind in fallback:
+        panel = {k:figure_title_case(v) if k in ('headline','title') else v for k,v in panel.items()}
     if panel.get('kind') not in fields or 'data' not in panel:
         return panel
     nested = panel['data']
