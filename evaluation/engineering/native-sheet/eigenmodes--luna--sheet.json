@@ -1,0 +1,102 @@
+{
+  "id": "eigenmodes",
+  "condition": "sheet",
+  "model": "gpt-6-luna",
+  "prompt": "A pair of equal coupled oscillators has an in-phase motion and an out-of-phase motion. A general initial displacement can be decomposed into those modes, which evolve at their own frequencies.",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "A pair of equal coupled oscillators has an in-phase motion and an out-of-phase motion. A general initial displacement can be decomposed into those modes, which evolve at their own frequencies."
+  },
+  "instructionsSha256": "db70eaf7c4ebbee39b881e42fbb727cc8658fc45510b6e0a170722986dddb0ff",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Equal Coupled Oscillators: Normal Modes",
+      "title": "Equal Coupled Oscillators: Normal Modes",
+      "height": 680,
+      "program": "// Two identical masses joined by identical springs; the middle spring couples them.\nfig.text(500,34,'Two normal modes, then a general motion',24,'#263445');\n\nconst ink='#263445', blue='#2878b5', orange='#dc7b25', pale='#dce8f1';\nfunction spring(x1,x2,y,color=ink){\n  const n=9, amp=9, dx=(x2-x1)/(n+1);\n  let pts=`${x1},${y}`;\n  for(let i=1;i<=n;i++) pts+=` ${x1+i*dx},${y+(i%2?amp:-amp)}`;\n  pts+=` ${x2},${y}`;\n  draw('polyline',{points:pts,fill:'none',stroke:color,'stroke-width':2});\n}\nfunction mass(x,y,label,fill){\n  draw('rect',{x:x-28,y:y-22,width:56,height:44,fill,stroke:ink});\n  fig.text(x,y+6,label,17,ink);\n}\nfunction modePanel(cx, title, subtitle, arrows, colors){\n  const y=151, left=cx-185, right=cx+185, a=cx-65, b=cx+65;\n  fig.text(cx,82,title,21,ink);\n  fig.text(cx,107,subtitle,15,'#526273');\n  fig.line([left,y-40],[left,y+40],ink,3);\n  fig.line([right,y-40],[right,y+40],ink,3);\n  spring(left,a,y); spring(a,b,y); spring(b,right,y);\n  mass(a,y,'m',pale); mass(b,y,'m',pale);\n  fig.arrow([a,y-42],[a+arrows[0]*48,y-42],colors[0]);\n  fig.arrow([b,y-42],[b+arrows[1]*48,y-42],colors[1]);\n  fig.text(cx,y+55,arrows[0]===arrows[1]?'x₁ = x₂':'x₁ = −x₂',16,ink);\n}\nmodePanel(270,'In phase','Both masses move together',[1,1],[blue,blue]);\nmodePanel(730,'Out of phase','The masses move oppositely',[1,-1],[orange,orange]);\n\nfig.line([70,239],[930,239],'#b8c3ce',1);\nfig.text(500,270,'Example initial condition: x₁(0)=1, x₂(0)=0',19,ink);\nfig.text(500,299,'It is the equal sum of the two mode shapes: (1,0) = ½(1,1) + ½(1,−1)',16,'#526273');\n\n// Representative frequencies: ωout = 2ωin. Plot the resulting displacements.\nconst x0=130, x1=865, y0=520, scaleY=82;\nfig.text(500,337,'Choose ωin = 1 and ωout = 2 (time in units of 1/ωin)',16,'#526273');\nfig.text(500,365,'x₁(t) = ½[cos(t) + cos(2t)]     x₂(t) = ½[cos(t) − cos(2t)]',18,ink);\n\nconst tMax=2*Math.PI;\nconst px=t=>x0+(t/tMax)*(x1-x0);\nconst py=v=>y0-v*scaleY;\nfig.line([x0,y0],[x1,y0],'#697887',1);\nfig.line([x0,y0-scaleY],[x0,y0+scaleY],'#697887',1);\nfig.line([x0,py(1)],[x1,py(1)],'#e1e6eb',1);\nfig.line([x0,py(-1)],[x1,py(-1)],'#e1e6eb',1);\nfig.text(x0-22,py(1)+5,'+1',13,'#526273');\nfig.text(x0-22,py(-1)+5,'−1',13,'#526273');\nfig.text(x0,y0+26,'0',13,'#526273');\nfig.text(x1,y0+26,'2π',13,'#526273');\nfig.text(x1+26,y0+5,'t',15,'#526273');\nfig.text(78,429,'x',15,'#526273');\n\nfunction trace(fn,color){\n  let pts='';\n  for(let i=0;i<=240;i++){\n    const t=tMax*i/240;\n    pts+=`${i?' ':''}${px(t)},${py(fn(t))}`;\n  }\n  draw('polyline',{points:pts,fill:'none',stroke:color,'stroke-width':3});\n}\ntrace(t=>0.5*(Math.cos(t)+Math.cos(2*t)),blue);\ntrace(t=>0.5*(Math.cos(t)-Math.cos(2*t)),orange);\n\n// Direct labels keep the two oscillator trajectories identifiable.\nfig.line([690,405],[726,405],blue,3);\nfig.text(740,411,'mass 1: x₁(t)',15,blue,'start');\nfig.line([690,431],[726,431],orange,3);\nfig.text(740,437,'mass 2: x₂(t)',15,orange,'start');\nfig.text(500,643,'Each mode keeps its own frequency; adding their motions gives the individual mass trajectories.',15,'#526273');"
+    }
+  ],
+  "status": "complete",
+  "timeoutSeconds": 75,
+  "firstDeltaMs": 6518,
+  "usage": {
+    "input_tokens": 396,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1511,
+    "output_tokens_details": {
+      "reasoning_tokens": 304
+    },
+    "total_tokens": 1907,
+    "attribution": {
+      "items": {
+        "msg_0f26303a282947f2016b0b497cbfb087d2a935e7f2fe10b4b6": {
+          "input_tokens": 55,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 55,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0f26303a282947f2016b0b4982d92887d29d3269be99b69d2a": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1207,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1207
+            }
+          ]
+        },
+        "rs_0f26303a282947f2016b0b4982bd8487d293cd5ebef2a53472": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 304
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 339,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "firstTextMs": 6518,
+  "firstRenderedPanelMs": 28316,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 28316,
+      "renderMs": 139.91
+    }
+  ],
+  "totalMs": 28316,
+  "charsPerSecond": 142.62776401504726,
+  "rawOutput": "Equal Coupled Oscillators: Normal Modes\n680\n```javascript\n// Two identical masses joined by identical springs; the middle spring couples them.\nfig.text(500,34,'Two normal modes, then a general motion',24,'#263445');\n\nconst ink='#263445', blue='#2878b5', orange='#dc7b25', pale='#dce8f1';\nfunction spring(x1,x2,y,color=ink){\n  const n=9, amp=9, dx=(x2-x1)/(n+1);\n  let pts=`${x1},${y}`;\n  for(let i=1;i<=n;i++) pts+=` ${x1+i*dx},${y+(i%2?amp:-amp)}`;\n  pts+=` ${x2},${y}`;\n  draw('polyline',{points:pts,fill:'none',stroke:color,'stroke-width':2});\n}\nfunction mass(x,y,label,fill){\n  draw('rect',{x:x-28,y:y-22,width:56,height:44,fill,stroke:ink});\n  fig.text(x,y+6,label,17,ink);\n}\nfunction modePanel(cx, title, subtitle, arrows, colors){\n  const y=151, left=cx-185, right=cx+185, a=cx-65, b=cx+65;\n  fig.text(cx,82,title,21,ink);\n  fig.text(cx,107,subtitle,15,'#526273');\n  fig.line([left,y-40],[left,y+40],ink,3);\n  fig.line([right,y-40],[right,y+40],ink,3);\n  spring(left,a,y); spring(a,b,y); spring(b,right,y);\n  mass(a,y,'m',pale); mass(b,y,'m',pale);\n  fig.arrow([a,y-42],[a+arrows[0]*48,y-42],colors[0]);\n  fig.arrow([b,y-42],[b+arrows[1]*48,y-42],colors[1]);\n  fig.text(cx,y+55,arrows[0]===arrows[1]?'x₁ = x₂':'x₁ = −x₂',16,ink);\n}\nmodePanel(270,'In phase','Both masses move together',[1,1],[blue,blue]);\nmodePanel(730,'Out of phase','The masses move oppositely',[1,-1],[orange,orange]);\n\nfig.line([70,239],[930,239],'#b8c3ce',1);\nfig.text(500,270,'Example initial condition: x₁(0)=1, x₂(0)=0',19,ink);\nfig.text(500,299,'It is the equal sum of the two mode shapes: (1,0) = ½(1,1) + ½(1,−1)',16,'#526273');\n\n// Representative frequencies: ωout = 2ωin. Plot the resulting displacements.\nconst x0=130, x1=865, y0=520, scaleY=82;\nfig.text(500,337,'Choose ωin = 1 and ωout = 2 (time in units of 1/ωin)',16,'#526273');\nfig.text(500,365,'x₁(t) = ½[cos(t) + cos(2t)]     x₂(t) = ½[cos(t) − cos(2t)]',18,ink);\n\nconst tMax=2*Math.PI;\nconst px=t=>x0+(t/tMax)*(x1-x0);\nconst py=v=>y0-v*scaleY;\nfig.line([x0,y0],[x1,y0],'#697887',1);\nfig.line([x0,y0-scaleY],[x0,y0+scaleY],'#697887',1);\nfig.line([x0,py(1)],[x1,py(1)],'#e1e6eb',1);\nfig.line([x0,py(-1)],[x1,py(-1)],'#e1e6eb',1);\nfig.text(x0-22,py(1)+5,'+1',13,'#526273');\nfig.text(x0-22,py(-1)+5,'−1',13,'#526273');\nfig.text(x0,y0+26,'0',13,'#526273');\nfig.text(x1,y0+26,'2π',13,'#526273');\nfig.text(x1+26,y0+5,'t',15,'#526273');\nfig.text(78,429,'x',15,'#526273');\n\nfunction trace(fn,color){\n  let pts='';\n  for(let i=0;i<=240;i++){\n    const t=tMax*i/240;\n    pts+=`${i?' ':''}${px(t)},${py(fn(t))}`;\n  }\n  draw('polyline',{points:pts,fill:'none',stroke:color,'stroke-width':3});\n}\ntrace(t=>0.5*(Math.cos(t)+Math.cos(2*t)),blue);\ntrace(t=>0.5*(Math.cos(t)-Math.cos(2*t)),orange);\n\n// Direct labels keep the two oscillator trajectories identifiable.\nfig.line([690,405],[726,405],blue,3);\nfig.text(740,411,'mass 1: x₁(t)',15,blue,'start');\nfig.line([690,431],[726,431],orange,3);\nfig.text(740,437,'mass 2: x₂(t)',15,orange,'start');\nfig.text(500,643,'Each mode keeps its own frequency; adding their motions gives the individual mass trajectories.',15,'#526273');\n```",
+  "elapsedMs": 28317
+}

@@ -1,0 +1,102 @@
+{
+  "id": "bootstrap",
+  "condition": "sheet",
+  "model": "gpt-6-luna",
+  "prompt": "I have one observed sample and want uncertainty on its median. Bootstrap resamples have the original sample size, but sampling with replacement lets some observations repeat and others disappear.",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "I have one observed sample and want uncertainty on its median. Bootstrap resamples have the original sample size, but sampling with replacement lets some observations repeat and others disappear."
+  },
+  "instructionsSha256": "db70eaf7c4ebbee39b881e42fbb727cc8658fc45510b6e0a170722986dddb0ff",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Bootstrap Resampling Estimates Uncertainty In A Sample Median",
+      "title": "Bootstrap Resampling Estimates Uncertainty In A Sample Median",
+      "height": 700,
+      "program": "const ink = '#263445', muted = '#718096', blue = '#3478b8';\nconst pale = '#eaf2f8', orange = '#d87536', grid = '#d9e1e8';\n\ndraw('rect', {x: 35, y: 24, width: 930, height: 644, fill: '#ffffff', stroke: '#e3e8ed'});\n\n// Core idea\nfig.text(58, 53, 'One observed sample', 20, ink);\nfig.text(58, 79, 'Resample its values, with replacement, keeping n = 5', 15, muted);\n\nconst values = [2,  4,  7,  9, 12];\nconst rows = [\n  {label: 'Observed sample', vals: [2, 4, 7, 9, 12], med: 7, color: blue},\n  {label: 'Resample 1', vals: [2, 2, 7, 9, 12], med: 7, color: blue},\n  {label: 'Resample 2', vals: [4, 4, 4, 9, 12], med: 4, color: blue},\n  {label: 'Resample 3', vals: [2, 7, 7, 7, 12], med: 7, color: blue},\n  {label: 'Resample 4', vals: [2, 2, 9, 9, 12], med: 9, color: blue},\n  {label: 'Resample 5', vals: [4, 7, 9, 12, 12], med: 9, color: blue},\n  {label: 'Resample 6', vals: [2, 4, 4, 7, 12], med: 4, color: blue}\n];\n\nconst x0 = 265, x1 = 785, scale = (x1 - x0) / 14;\nconst xp = v => x0 + v * scale;\nconst ys = [142, 198, 254, 310, 366, 422, 478];\n\nfig.text(58, 123, 'Sample / resample', 14, muted, 'start');\nfig.text(836, 123, 'Median', 14, muted, 'middle');\n\nrows.forEach((row, i) => {\n  const y = ys[i];\n  fig.text(58, y + 5, row.label, 16, i === 0 ? ink : muted, 'start');\n\n  // Shared number line makes repeats and omissions directly comparable.\n  const counts = {};\n  row.vals.forEach(v => counts[v] = (counts[v] || 0) + 1);\n  Object.keys(counts).forEach(key => {\n    const v = Number(key), count = counts[key];\n    for (let k = 0; k < count; k++) {\n      fig.circle(xp(v), y - (count - 1) * 7 + k * 14, 5.5, i === 0 ? orange : blue);\n    }\n  });\n\n  fig.text(836, y + 5, String(row.med), 17, i === 0 ? orange : blue);\n});\n\nfig.line([x0, 510], [x1, 510], grid, 1);\n[0, 2, 4, 6, 8, 10, 12, 14].forEach(t => {\n  const x = xp(t);\n  fig.line([x, 506], [x, 514], muted, 1);\n  fig.text(x, 533, String(t), 13, muted);\n});\nfig.text((x0 + x1) / 2, 557, 'Observed value', 15, ink);\n\n// Compact interpretation of the six resampled medians.\nfig.line([58, 579], [942, 579], grid, 1);\nfig.text(58, 610, 'Bootstrap medians', 19, ink, 'start');\nfig.text(58, 637, 'Each resample contributes one median; their spread reflects sampling uncertainty.', 15, muted, 'start');\n\nconst bx0 = 430, bx1 = 785, bscale = (bx1 - bx0) / 14;\nconst bp = v => bx0 + v * bscale;\nconst baseY = 642;\n[0, 2, 4, 6, 8, 10, 12, 14].forEach(t => {\n  const x = bp(t);\n  fig.line([x, 624], [x, 650], '#edf0f3', 1);\n  fig.text(x, 666, String(t), 12, muted);\n});\n\n// Six illustrative resamples yield medians 4, 4, 7, 7, 9, 9.\nconst medCounts = {4: 2, 7: 2, 9: 2};\nObject.keys(medCounts).forEach(key => {\n  const v = Number(key);\n  for (let k = 0; k < medCounts[key]; k++) {\n    fig.circle(bp(v), baseY - 10 - k * 15, 5.5, orange);\n  }\n});\n\n// Highlight this tiny example's observed range, not a general-purpose CI.\nconst left = bp(4), right = bp(9);\nfig.line([left, 615], [right, 615], orange, 2);\nfig.line([left, 610], [left, 620], orange, 2);\nfig.line([right, 610], [right, 620], orange, 2);\nfig.text((left + right) / 2, 603, '4–9: range here', 13, orange);\n\n// Small explanatory note prevents over-interpreting the illustrative range.\nfig.text(942, 610, 'Illustrative: only 6 resamples', 13, muted, 'end');"
+    }
+  ],
+  "status": "complete",
+  "timeoutSeconds": 75,
+  "firstDeltaMs": 9514,
+  "usage": {
+    "input_tokens": 391,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1801,
+    "output_tokens_details": {
+      "reasoning_tokens": 484
+    },
+    "total_tokens": 2192,
+    "attribution": {
+      "items": {
+        "msg_0b31507c3bf25d9e016b0b48a55fec87d29d29db24b31499d0": {
+          "input_tokens": 50,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 50,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0b31507c3bf25d9e016b0b48ae874c87d28f80aa5c5553f532": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1317,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1317
+            }
+          ]
+        },
+        "rs_0b31507c3bf25d9e016b0b48ae6bcc87d2aca39f2e0ddbacae": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 484
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 339,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "firstTextMs": 9514,
+  "firstRenderedPanelMs": 33286,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 33286,
+      "renderMs": 137.19
+    }
+  ],
+  "totalMs": 33286,
+  "charsPerSecond": 140.79589432946324,
+  "rawOutput": "Bootstrap Resampling Estimates Uncertainty In A Sample Median\n700\n```javascript\nconst ink = '#263445', muted = '#718096', blue = '#3478b8';\nconst pale = '#eaf2f8', orange = '#d87536', grid = '#d9e1e8';\n\ndraw('rect', {x: 35, y: 24, width: 930, height: 644, fill: '#ffffff', stroke: '#e3e8ed'});\n\n// Core idea\nfig.text(58, 53, 'One observed sample', 20, ink);\nfig.text(58, 79, 'Resample its values, with replacement, keeping n = 5', 15, muted);\n\nconst values = [2,  4,  7,  9, 12];\nconst rows = [\n  {label: 'Observed sample', vals: [2, 4, 7, 9, 12], med: 7, color: blue},\n  {label: 'Resample 1', vals: [2, 2, 7, 9, 12], med: 7, color: blue},\n  {label: 'Resample 2', vals: [4, 4, 4, 9, 12], med: 4, color: blue},\n  {label: 'Resample 3', vals: [2, 7, 7, 7, 12], med: 7, color: blue},\n  {label: 'Resample 4', vals: [2, 2, 9, 9, 12], med: 9, color: blue},\n  {label: 'Resample 5', vals: [4, 7, 9, 12, 12], med: 9, color: blue},\n  {label: 'Resample 6', vals: [2, 4, 4, 7, 12], med: 4, color: blue}\n];\n\nconst x0 = 265, x1 = 785, scale = (x1 - x0) / 14;\nconst xp = v => x0 + v * scale;\nconst ys = [142, 198, 254, 310, 366, 422, 478];\n\nfig.text(58, 123, 'Sample / resample', 14, muted, 'start');\nfig.text(836, 123, 'Median', 14, muted, 'middle');\n\nrows.forEach((row, i) => {\n  const y = ys[i];\n  fig.text(58, y + 5, row.label, 16, i === 0 ? ink : muted, 'start');\n\n  // Shared number line makes repeats and omissions directly comparable.\n  const counts = {};\n  row.vals.forEach(v => counts[v] = (counts[v] || 0) + 1);\n  Object.keys(counts).forEach(key => {\n    const v = Number(key), count = counts[key];\n    for (let k = 0; k < count; k++) {\n      fig.circle(xp(v), y - (count - 1) * 7 + k * 14, 5.5, i === 0 ? orange : blue);\n    }\n  });\n\n  fig.text(836, y + 5, String(row.med), 17, i === 0 ? orange : blue);\n});\n\nfig.line([x0, 510], [x1, 510], grid, 1);\n[0, 2, 4, 6, 8, 10, 12, 14].forEach(t => {\n  const x = xp(t);\n  fig.line([x, 506], [x, 514], muted, 1);\n  fig.text(x, 533, String(t), 13, muted);\n});\nfig.text((x0 + x1) / 2, 557, 'Observed value', 15, ink);\n\n// Compact interpretation of the six resampled medians.\nfig.line([58, 579], [942, 579], grid, 1);\nfig.text(58, 610, 'Bootstrap medians', 19, ink, 'start');\nfig.text(58, 637, 'Each resample contributes one median; their spread reflects sampling uncertainty.', 15, muted, 'start');\n\nconst bx0 = 430, bx1 = 785, bscale = (bx1 - bx0) / 14;\nconst bp = v => bx0 + v * bscale;\nconst baseY = 642;\n[0, 2, 4, 6, 8, 10, 12, 14].forEach(t => {\n  const x = bp(t);\n  fig.line([x, 624], [x, 650], '#edf0f3', 1);\n  fig.text(x, 666, String(t), 12, muted);\n});\n\n// Six illustrative resamples yield medians 4, 4, 7, 7, 9, 9.\nconst medCounts = {4: 2, 7: 2, 9: 2};\nObject.keys(medCounts).forEach(key => {\n  const v = Number(key);\n  for (let k = 0; k < medCounts[key]; k++) {\n    fig.circle(bp(v), baseY - 10 - k * 15, 5.5, orange);\n  }\n});\n\n// Highlight this tiny example's observed range, not a general-purpose CI.\nconst left = bp(4), right = bp(9);\nfig.line([left, 615], [right, 615], orange, 2);\nfig.line([left, 610], [left, 620], orange, 2);\nfig.line([right, 610], [right, 620], orange, 2);\nfig.text((left + right) / 2, 603, '4–9: range here', 13, orange);\n\n// Small explanatory note prevents over-interpreting the illustrative range.\nfig.text(942, 610, 'Illustrative: only 6 resamples', 13, muted, 'end');\n```",
+  "elapsedMs": 33286
+}

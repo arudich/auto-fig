@@ -1,0 +1,103 @@
+{
+  "id": "bootstrap",
+  "condition": "parent",
+  "model": "gpt-6-luna",
+  "prompt": "I have one observed sample and want uncertainty on its median. Bootstrap resamples have the original sample size, but sampling with replacement lets some observations repeat and others disappear.",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "I have one observed sample and want uncertainty on its median. Bootstrap resamples have the original sample size, but sampling with replacement lets some observations repeat and others disappear."
+  },
+  "instructionsSha256": "c5fe7ec0eb9cad191611a2e0818f2f0714f236d66a416fba51e801a911b33ac3",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "bootstrap",
+      "kind": "vector",
+      "headline": "Bootstrap Resamples Show How the Median Can Vary",
+      "title": "Each resample keeps n = 5 draws, with replacement",
+      "key": "Illustrative sample: [1, 2, 4, 7, 9]. Repeated values are allowed; some original observations may be absent.",
+      "height": 600,
+      "program": "const x0=300, dx=125; const vals=[1,2,4,7,9];\nfunction text(x,y,s,size=19,color='#25313a',anchor='start',weight='normal'){draw('text',{x,y,fill:color,'font-size':size,'font-family':'sans-serif','text-anchor':anchor,'font-weight':weight},s)}\nfunction row(y,label,a,medIndex,omitted=[]){text(40,y+6,label,19,'#25313a','start','bold'); for(let i=0;i<5;i++){let x=x0+i*dx; let v=a[i]; draw('circle',{cx:x,cy:y,r:27,fill:i===medIndex?'#c4e8dd':'#f1f3f5',stroke:i===medIndex?'#146c5a':'#74808a','stroke-width':i===medIndex?3:1.5}); text(x,y+7,String(v),19,'#25313a','middle',i===medIndex?'bold':'normal');} text(950,y+6,'median = '+a[medIndex],19,'#146c5a','end','bold');}\ntext(40,60,'Observed sample',20,'#25313a','start','bold'); row(100,'',vals,2); text(300,150,'Original observations',16,'#59656f','middle');\ntext(40,205,'Bootstrap resamples',20,'#25313a','start','bold');\nrow(255,'A',[1,1,4,9,9],2); text(300,298,'2 and 7 absent',15,'#59656f','middle');\nrow(355,'B',[2,4,4,7,9],2); text(425,398,'4 repeated',15,'#59656f','middle');\nrow(455,'C',[1,2,2,2,7],2); text(550,498,'2 repeated; 4 and 9 absent',15,'#59656f','middle');\ntext(40,550,'The resampled medians form an approximate uncertainty distribution, conditional on this observed sample.',18,'#25313a');"
+    }
+  ],
+  "status": "complete",
+  "timeoutSeconds": 75,
+  "firstDeltaMs": 5074,
+  "firstTextMs": 5074,
+  "firstRenderedPanelMs": 15413,
+  "panels": [
+    {
+      "id": "bootstrap",
+      "kind": "vector",
+      "readyMs": 15413,
+      "renderMs": 139.01
+    }
+  ],
+  "usage": {
+    "input_tokens": 5860,
+    "input_tokens_details": {
+      "cached_tokens": 5632,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 794,
+    "output_tokens_details": {
+      "reasoning_tokens": 221
+    },
+    "total_tokens": 6654,
+    "attribution": {
+      "items": {
+        "msg_0d62c681894fd05c016b0b48c79a6087d2abf0cb5a01e5179d": {
+          "input_tokens": 50,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 50,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0d62c681894fd05c016b0b48cc241c87d2a350399d58a51ea0": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 573,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 573
+            }
+          ]
+        },
+        "rs_0d62c681894fd05c016b0b48cc087487d2879177c2c2bebf80": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 221
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 5808,
+          "cached_tokens": 5632,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 15415,
+  "charsPerSecond": 153,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"bootstrap\",\"kind\":\"vector\",\"headline\":\"Bootstrap Resamples Show How the Median Can Vary\",\"title\":\"Each resample keeps n = 5 draws, with replacement\",\"key\":\"Illustrative sample: [1, 2, 4, 7, 9]. Repeated values are allowed; some original observations may be absent.\",\"height\":600,\"program\":\"const x0=300, dx=125; const vals=[1,2,4,7,9];\\nfunction text(x,y,s,size=19,color='#25313a',anchor='start',weight='normal'){draw('text',{x,y,fill:color,'font-size':size,'font-family':'sans-serif','text-anchor':anchor,'font-weight':weight},s)}\\nfunction row(y,label,a,medIndex,omitted=[]){text(40,y+6,label,19,'#25313a','start','bold'); for(let i=0;i<5;i++){let x=x0+i*dx; let v=a[i]; draw('circle',{cx:x,cy:y,r:27,fill:i===medIndex?'#c4e8dd':'#f1f3f5',stroke:i===medIndex?'#146c5a':'#74808a','stroke-width':i===medIndex?3:1.5}); text(x,y+7,String(v),19,'#25313a','middle',i===medIndex?'bold':'normal');} text(950,y+6,'median = '+a[medIndex],19,'#146c5a','end','bold');}\\ntext(40,60,'Observed sample',20,'#25313a','start','bold'); row(100,'',vals,2); text(300,150,'Original observations',16,'#59656f','middle');\\ntext(40,205,'Bootstrap resamples',20,'#25313a','start','bold');\\nrow(255,'A',[1,1,4,9,9],2); text(300,298,'2 and 7 absent',15,'#59656f','middle');\\nrow(355,'B',[2,4,4,7,9],2); text(425,398,'4 repeated',15,'#59656f','middle');\\nrow(455,'C',[1,2,2,2,7],2); text(550,498,'2 repeated; 4 and 9 absent',15,'#59656f','middle');\\ntext(40,550,'The resampled medians form an approximate uncertainty distribution, conditional on this observed sample.',18,'#25313a');\"}",
+  "elapsedMs": 15415
+}

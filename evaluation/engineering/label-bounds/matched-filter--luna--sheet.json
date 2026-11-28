@@ -1,0 +1,40 @@
+{
+  "mode": "offline",
+  "source": "matched-filter--luna--sheet.json",
+  "sourceBatch": "native-sheet",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Matched Filtering Locates a Pulse in Noise",
+      "title": "Matched Filtering Locates a Pulse in Noise",
+      "height": 620,
+      "program": "const ink = '#263445', muted = '#64748b', grid = '#dbe3eb';\nconst blue = '#2878b5', orange = '#e87936', green = '#25845c';\nconst N = 100, L = 15, trueStart = 54;\nconst x0 = 90, x1 = 930, w = x1 - x0;\nconst px = i => x0 + i / (N - 1) * w;\n\n// A known pulse shape and a noisy observation containing one copy.\nconst h = Array.from({length:L}, (_,k) => Math.exp(-0.5 * Math.pow((k - 7) / 2.5, 2)));\nconst energy = h.reduce((s,v) => s + v*v, 0);\nconst noise = Array.from({length:N}, (_,i) =>\n  0.24 * Math.sin(i * 2.17) + 0.15 * Math.cos(i * 0.83) + 0.08 * Math.sin(i * 4.31)\n);\nconst signal = noise.map((v,i) => v + (i >= trueStart && i < trueStart + L ? 1.45 * h[i - trueStart] : 0));\nconst scores = Array.from({length:N-L+1}, (_,s) =>\n  signal.slice(s,s+L).reduce((sum,v,k) => sum + v*h[k], 0) / energy\n);\nconst peak = scores.indexOf(Math.max(...scores));\n\nfunction poly(points, color, width=2) {\n  draw('polyline', {points: points.map(p => `${p[0]},${p[1]}`).join(' '), fill:'none', stroke:color, 'stroke-width':width});\n}\nfunction label(x,y,t,size=15,color=ink,anchor='start') { fig.text(x,y,t,size,color,anchor); }\n\n// Panel 1: noisy measurement and the pulse shape being sought.\nfig.text(48, 43, '1', 17, blue);\nfig.text(75, 43, 'Noisy measurement', 19, ink, 'start');\nfig.text(930, 43, 'signal x[n]', 15, muted, 'end');\n\nconst topY = 76, topH = 205, mid = topY + topH/2;\nfor (let j=0;j<=4;j++) {\n  const y = topY + j*topH/4;\n  fig.line([x0,y],[x1,y],grid,1);\n}\nfig.line([x0,mid],[x1,mid],muted,1);\nlabel(78, topY+8, '+1', 12, muted, 'end');\nlabel(78, mid+4, '0', 12, muted, 'end');\nlabel(78, topY+topH-2, '−1', 12, muted, 'end');\n\nconst amp = 62;\npoly(signal.map((v,i)=>[px(i), mid-v*amp]), blue, 2.2);\n\n// Mark the embedded event with a translucent-looking outline and callout.\nconst eventX = px(trueStart), eventW = (L-1)/(N-1)*w;\ndraw('rect',{x:eventX,y:topY+5,width:eventW,height:topH-10,fill:'none',stroke:orange});\nfig.line([eventX+eventW/2,topY+7],[eventX+eventW/2,topY-7],orange,1.5);\nlabel(eventX+eventW/2, topY-12, 'pulse buried in noise', 14, orange, 'middle');\n\nfor (let t=0;t<=100;t+=20) {\n  const x=px(t);\n  fig.line([x,topY+topH],[x,topY+topH+5],muted,1);\n  label(x,topY+topH+21,String(t),12,muted,'middle');\n}\nlabel(x1,topY+topH+21,'sample n',13,muted,'end');\n\n// Compact known-template key, drawn on its own scale.\nfig.text(95, 337, 'Known pulse template h[k]', 15, ink, 'start');\nconst tx0=300, tyBase=337, ts=68;\nfig.line([tx0,tyBase],[tx0+L*ts,tyBase],grid,1);\npoly(h.map((v,k)=>[tx0+(k/(L-1))*L*ts, tyBase-v*47]), orange, 2.5);\nlabel(tx0+L*ts+10,tyBase-37,'h[k]',13,orange,'start');\nfig.text(570, 337, 'Slide it across x[n]; score each overlap', 15, muted, 'start');\n\n// Panel 2: correlation score versus candidate pulse start.\nfig.text(48, 390, '2', 17, green);\nfig.text(75, 390, 'Matched-filter output', 19, ink, 'start');\nfig.text(930, 390, 'score(s) = Σ x[s+k] h[k] / Σ h[k]²', 15, muted, 'end');\n\nconst cx0=x0, cx1=x1, cy0=425, cy1=552;\nconst maxScore=Math.max(...scores), minScore=Math.min(...scores);\nconst lo=minScore-0.12, hi=maxScore+0.16;\nconst scoreY=v=>cy1-(v-lo)/(hi-lo)*(cy1-cy0);\nfor(let j=0;j<=3;j++){\n  const y=cy0+j*(cy1-cy0)/3;\n  fig.line([cx0,y],[cx1,y],grid,1);\n}\nconst sx=s=>cx0+s/(scores.length-1)*(cx1-cx0);\npoly(scores.map((v,s)=>[sx(s),scoreY(v)]), green, 2.4);\n\nconst peakX=sx(peak), peakY=scoreY(scores[peak]);\nfig.line([peakX,cy0],[peakX,cy1],orange,1.5);\nfig.circle(peakX,peakY,5,orange);\nfig.arrow([peakX+35,peakY-26],[peakX+5,peakY-4],orange);\nlabel(peakX+40,peakY-31,`best match: start s = ${peak}`,14,orange,'start');\n\nfor(let s=0;s<=80;s+=20){\n  const x=sx(s);\n  fig.line([x,cy1],[x,cy1+5],muted,1);\n  label(x,cy1+21,String(s),12,muted,'middle');\n}\nlabel(cx1,cy1+21,'candidate start s (samples)',13,muted,'end');\nfig.text(90, 601, 'The correct alignment makes the template overlap add coherently, producing a sharp score peak.', 14, ink, 'start');"
+    }
+  ],
+  "replayKind": "Inspect vector text bounds",
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 28,
+        "clipped": [
+          "h[k]"
+        ],
+        "overlaps": [
+          [
+            "candidate start s (samples)",
+            "80"
+          ]
+        ],
+        "overlapCount": 1
+      }
+    ]
+  },
+  "sourcePngSha256": "2b883eaa3006b57d6bdd460d4a648e0232c83d9493e34dd27af4b04d582631a9",
+  "replayedPngSha256": "2b883eaa3006b57d6bdd460d4a648e0232c83d9493e34dd27af4b04d582631a9",
+  "status": "complete",
+  "totalMs": 759
+}

@@ -1,0 +1,20 @@
+{
+  "id": "integrator-windup",
+  "condition": "parent",
+  "model": "gpt-6-luna",
+  "prompt": "A heater is at full power yet measured temperature is still below its target. Integral error keeps growing even though the actuator cannot respond further. Later the stored integral delays recovery.",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "A heater is at full power yet measured temperature is still below its target. Integral error keeps growing even though the actuator cannot respond further. Later the stored integral delays recovery."
+  },
+  "instructionsSha256": "c5fe7ec0eb9cad191611a2e0818f2f0714f236d66a416fba51e801a911b33ac3",
+  "commands": [],
+  "status": "failed",
+  "timeoutSeconds": 75,
+  "firstDeltaMs": 6386,
+  "firstTextMs": 6387,
+  "error": "Use Unicode for mathematical notation in the headline, title or key. Place typeset equations inside the drawing.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"windup\",\"kind\":\"vector\",\"headline\":\"Why A Saturated Heater Keeps Heating\",\"title\":\"Integral windup: the command is capped, but the stored error keeps growing\",\"key\":\"Illustrative temperature-control example · Power is capped at 100% · $I$ accumulates error\",\"height\":720,\"program\":\"const left=95, right=940, top=85, bottom=490; const x=t=>left+t*(right-left); const yTemp=v=>bottom-(v-18)/8*(bottom-top); const yPower=v=>625-v*1.35; const yI=v=>625-v*1.35; fig.text(500,35,'Illustrative example: target 24°C; heater power capped at 100%',22,'#222');\\n// temperature chart\\nfig.line([left,top],[left,bottom],'#666',2); fig.line([left,bottom],[right,bottom],'#666',2); [18,20,22,24,26].forEach(v=>{const yy=yTemp(v);fig.line([left,yy],[right,yy],'#ddd',1);fig.text(65,yy,String(v),16,'#444','end')}); fig.text(30,285,'Temperature (°C)',16,'#333');\\nconst target=yTemp(24); fig.line([left,target],[right,target],'#355f97',2); fig.text(910,target-12,'Target 24°C',16,'#355f97','end');\\nconst temp=[[0,18],[1,18.4],[2,19.1],[3,20],[4,21],[5,22],[6,23],[7,24],[8,25],[9,25.5],[10,25.4],[11,25],[12,24.5]]; fig.path(temp.map(([a,b])=>[x(a/12),yTemp(b)]),'#146c5a','none',4); fig.text(150,450,'Measured temperature',17,'#146c5a');\\n// stage dividers\\n[4,7,10].forEach(t=>fig.line([x(t/12),top],[x(t/12),bottom],'#aaa',1));\\nfig.text(x(2/12),110,'1  Below target',16,'#333'); fig.text(x(2/12),132,'error > 0',15,'#333'); fig.text(x(5.5/12),110,'2  At target',16,'#333'); fig.text(x(5.5/12),132,'power still capped',15,'#a12e36'); fig.text(x(9/12),110,'3  Overshoot',16,'#333'); fig.text(x(9/12),132,'error < 0; stored $I$ persists',15,'#333');\\n// lower chart\\nfig.line([left,550],[left,680],'#666',2); fig.line([left,680],[right,680],'#666',2); fig.text(45,570,'100%',15,'#444'); fig.text(52,676,'0%',15,'#444'); fig.text(30,615,'Heater',16,'#333');\\nconst power=[[0,100],[1,100],[2,100],[3,100],[4,100],[5,100],[6,100],[7,100],[8,75],[9,55],[10,35],[11,18],[12,8]]; fig.path(power.map(([a,b])=>[x(a/12),yPower(b)]),'#a12e36','none',4); fig.text(175,565,'Actual power: clipped at 100%',16,'#a12e36');\\nfig.line([left,695],[right,695],'#999',1); fig.text(500,713,'As long as power is maxed, positive error cannot make it any higher—but it still adds to $I$.',16,'#333');\\n\"}",
+  "elapsedMs": 21552
+}

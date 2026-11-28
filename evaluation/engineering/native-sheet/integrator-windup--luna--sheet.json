@@ -1,0 +1,102 @@
+{
+  "id": "integrator-windup",
+  "condition": "sheet",
+  "model": "gpt-6-luna",
+  "prompt": "A heater is at full power yet measured temperature is still below its target. Integral error keeps growing even though the actuator cannot respond further. Later the stored integral delays recovery.",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "A heater is at full power yet measured temperature is still below its target. Integral error keeps growing even though the actuator cannot respond further. Later the stored integral delays recovery."
+  },
+  "instructionsSha256": "db70eaf7c4ebbee39b881e42fbb727cc8658fc45510b6e0a170722986dddb0ff",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Heater Integral Windup: Why Recovery Is Delayed",
+      "title": "Heater Integral Windup: Why Recovery Is Delayed",
+      "height": 700,
+      "program": "const ink = '#263445', muted = '#627387', grid = '#dce3ea';\nconst orange = '#d97706', blue = '#2563eb', teal = '#138a72', pale = '#fff3df';\nconst L = 105, R = 925, W = R - L;\nconst x = t => L + W * t / 16;\n\nfig.text(500, 34, 'Illustrative Heater Response', 22, ink);\nfig.text(500, 59, 'The controller asks for more heat than the actuator can deliver', 15, muted);\n\n// Shared time window; highlight the period when the heater is pinned at maximum.\nconst panels = [\n  {top: 95, bottom: 290, title: 'Temperature (°C)', min: 19, max: 26},\n  {top: 340, bottom: 475, title: 'Heater output (%)', min: 0, max: 140},\n  {top: 525, bottom: 630, title: 'Integral state (illustrative units)', min: 0, max: 10}\n];\nconst ymap = (v, p) => p.bottom - (v - p.min) / (p.max - p.min) * (p.bottom - p.top);\nconst windStart = 2, windEnd = 11;\n\nfor (const p of panels) {\n  draw('rect', {x: x(windStart), y: p.top, width: x(windEnd)-x(windStart), height: p.bottom-p.top, fill: pale, stroke: 'none'});\n  fig.text(L, p.top - 12, p.title, 15, ink, 'start');\n  for (let i = 0; i <= 2; i++) {\n    const v = p.min + (p.max - p.min) * i / 2;\n    const yy = ymap(v, p);\n    fig.line([L, yy], [R, yy], grid, 1);\n    fig.text(L - 12, yy + 5, String(Math.round(v)), 12, muted, 'end');\n  }\n  fig.line([L, p.top], [L, p.bottom], muted, 1);\n  fig.line([L, p.bottom], [R, p.bottom], muted, 1);\n}\nfig.text(x(6.5), 86, 'Saturated: temperature is still below target, but heater cannot increase', 13, orange);\n\n// Temperature and setpoint share one axis.\nconst times = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16];\nconst temp  = [20,20.1,20.3,20.7,21.2,21.8,22.5,23.1,23.7,24.1,24.4,24.6,24.5,24.2,23.8,23.4,23.1];\nconst target = times.map(t => t < 9 ? 24 : 22);\nconst pts = (arr, p) => arr.map((v,i) => `${x(times[i])},${ymap(v,p)}`).join(' ');\ndraw('polyline', {points: pts(target, panels[0]), fill: 'none', stroke: muted, 'stroke-width': 2});\ndraw('polyline', {points: pts(temp, panels[0]), fill: 'none', stroke: blue, 'stroke-width': 3});\nfig.text(780, ymap(24, panels[0])-10, 'target', 13, muted, 'start');\nfig.text(760, ymap(24.5, panels[0])-10, 'measured', 13, blue, 'start');\nfig.line([x(9), panels[0].top], [x(9), panels[0].bottom], '#8795a5', 1);\nfig.text(x(9)+7, panels[0].top+16, 'target lowered', 12, muted, 'start');\n\n// Requested (unclipped) output versus the physically applied, capped output.\nconst demand = [45,70,100,118,132,140,140,140,140,140,132,116,100,82,65,52,44];\nconst applied = demand.map(v => Math.min(v,100));\nconst p2 = panels[1];\ndraw('polyline', {points: pts(demand, p2), fill: 'none', stroke: orange, 'stroke-width': 2, 'stroke-dasharray': '6 4'});\ndraw('polyline', {points: pts(applied, p2), fill: 'none', stroke: teal, 'stroke-width': 3});\nfig.line([L, ymap(100,p2)], [R, ymap(100,p2)], '#b5c0cc', 1);\nfig.text(710, ymap(132,p2)-9, 'requested (unclipped)', 13, orange, 'start');\nfig.text(710, ymap(100,p2)+18, 'applied: capped at 100%', 13, teal, 'start');\n\n// Integral accumulation while error remains positive, then slow unwind.\nconst integral = [0.5,1,1.6,2.4,3.3,4.3,5.4,6.5,7.5,8.4,9.1,9.5,9.4,8.9,8.1,7.2,6.3];\nconst p3 = panels[2];\ndraw('polyline', {points: pts(integral, p3), fill: 'none', stroke: '#8b5cf6', 'stroke-width': 3});\nfig.text(x(5.5), ymap(6.5,p3)-10, 'error accumulates → stored integral grows', 13, '#7045c2', 'middle');\nfig.text(x(12.4), ymap(8.9,p3)-10, 'stored integral unwinds slowly', 13, '#7045c2', 'middle');\n\n// Common time axis and explanatory callouts.\nfor (let t = 0; t <= 16; t += 2) {\n  fig.line([x(t), panels[2].bottom], [x(t), panels[2].bottom+5], muted, 1);\n  fig.text(x(t), panels[2].bottom+24, String(t), 12, muted);\n}\nfig.text((L+R)/2, 682, 'Time (illustrative units)', 13, muted);\nfig.text(x(12.4), 318, 'Even after the target drops, stored integral keeps demanding heat;', 13, ink);\nfig.text(x(12.4), 336, 'the heater stays high and temperature takes longer to recover.', 13, ink);"
+    }
+  ],
+  "status": "complete",
+  "timeoutSeconds": 75,
+  "firstDeltaMs": 9149,
+  "usage": {
+    "input_tokens": 392,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1942,
+    "output_tokens_details": {
+      "reasoning_tokens": 440
+    },
+    "total_tokens": 2334,
+    "attribution": {
+      "items": {
+        "msg_016b436a32eb8c13016b0b48806ef887d2a35f762882fd7a08": {
+          "input_tokens": 51,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 51,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_016b436a32eb8c13016b0b4889186487d2a92a537d177339de": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1502,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1502
+            }
+          ]
+        },
+        "rs_016b436a32eb8c13016b0b4888fcd887d2b26cff119705c7d4": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 440
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 339,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "firstTextMs": 9149,
+  "firstRenderedPanelMs": 36304,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 36304,
+      "renderMs": 139.33
+    }
+  ],
+  "totalMs": 36304,
+  "charsPerSecond": 146.7501380961149,
+  "rawOutput": "Heater Integral Windup: Why Recovery Is Delayed\n700\n```javascript\nconst ink = '#263445', muted = '#627387', grid = '#dce3ea';\nconst orange = '#d97706', blue = '#2563eb', teal = '#138a72', pale = '#fff3df';\nconst L = 105, R = 925, W = R - L;\nconst x = t => L + W * t / 16;\n\nfig.text(500, 34, 'Illustrative Heater Response', 22, ink);\nfig.text(500, 59, 'The controller asks for more heat than the actuator can deliver', 15, muted);\n\n// Shared time window; highlight the period when the heater is pinned at maximum.\nconst panels = [\n  {top: 95, bottom: 290, title: 'Temperature (°C)', min: 19, max: 26},\n  {top: 340, bottom: 475, title: 'Heater output (%)', min: 0, max: 140},\n  {top: 525, bottom: 630, title: 'Integral state (illustrative units)', min: 0, max: 10}\n];\nconst ymap = (v, p) => p.bottom - (v - p.min) / (p.max - p.min) * (p.bottom - p.top);\nconst windStart = 2, windEnd = 11;\n\nfor (const p of panels) {\n  draw('rect', {x: x(windStart), y: p.top, width: x(windEnd)-x(windStart), height: p.bottom-p.top, fill: pale, stroke: 'none'});\n  fig.text(L, p.top - 12, p.title, 15, ink, 'start');\n  for (let i = 0; i <= 2; i++) {\n    const v = p.min + (p.max - p.min) * i / 2;\n    const yy = ymap(v, p);\n    fig.line([L, yy], [R, yy], grid, 1);\n    fig.text(L - 12, yy + 5, String(Math.round(v)), 12, muted, 'end');\n  }\n  fig.line([L, p.top], [L, p.bottom], muted, 1);\n  fig.line([L, p.bottom], [R, p.bottom], muted, 1);\n}\nfig.text(x(6.5), 86, 'Saturated: temperature is still below target, but heater cannot increase', 13, orange);\n\n// Temperature and setpoint share one axis.\nconst times = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16];\nconst temp  = [20,20.1,20.3,20.7,21.2,21.8,22.5,23.1,23.7,24.1,24.4,24.6,24.5,24.2,23.8,23.4,23.1];\nconst target = times.map(t => t < 9 ? 24 : 22);\nconst pts = (arr, p) => arr.map((v,i) => `${x(times[i])},${ymap(v,p)}`).join(' ');\ndraw('polyline', {points: pts(target, panels[0]), fill: 'none', stroke: muted, 'stroke-width': 2});\ndraw('polyline', {points: pts(temp, panels[0]), fill: 'none', stroke: blue, 'stroke-width': 3});\nfig.text(780, ymap(24, panels[0])-10, 'target', 13, muted, 'start');\nfig.text(760, ymap(24.5, panels[0])-10, 'measured', 13, blue, 'start');\nfig.line([x(9), panels[0].top], [x(9), panels[0].bottom], '#8795a5', 1);\nfig.text(x(9)+7, panels[0].top+16, 'target lowered', 12, muted, 'start');\n\n// Requested (unclipped) output versus the physically applied, capped output.\nconst demand = [45,70,100,118,132,140,140,140,140,140,132,116,100,82,65,52,44];\nconst applied = demand.map(v => Math.min(v,100));\nconst p2 = panels[1];\ndraw('polyline', {points: pts(demand, p2), fill: 'none', stroke: orange, 'stroke-width': 2, 'stroke-dasharray': '6 4'});\ndraw('polyline', {points: pts(applied, p2), fill: 'none', stroke: teal, 'stroke-width': 3});\nfig.line([L, ymap(100,p2)], [R, ymap(100,p2)], '#b5c0cc', 1);\nfig.text(710, ymap(132,p2)-9, 'requested (unclipped)', 13, orange, 'start');\nfig.text(710, ymap(100,p2)+18, 'applied: capped at 100%', 13, teal, 'start');\n\n// Integral accumulation while error remains positive, then slow unwind.\nconst integral = [0.5,1,1.6,2.4,3.3,4.3,5.4,6.5,7.5,8.4,9.1,9.5,9.4,8.9,8.1,7.2,6.3];\nconst p3 = panels[2];\ndraw('polyline', {points: pts(integral, p3), fill: 'none', stroke: '#8b5cf6', 'stroke-width': 3});\nfig.text(x(5.5), ymap(6.5,p3)-10, 'error accumulates → stored integral grows', 13, '#7045c2', 'middle');\nfig.text(x(12.4), ymap(8.9,p3)-10, 'stored integral unwinds slowly', 13, '#7045c2', 'middle');\n\n// Common time axis and explanatory callouts.\nfor (let t = 0; t <= 16; t += 2) {\n  fig.line([x(t), panels[2].bottom], [x(t), panels[2].bottom+5], muted, 1);\n  fig.text(x(t), panels[2].bottom+24, String(t), 12, muted);\n}\nfig.text((L+R)/2, 682, 'Time (illustrative units)', 13, muted);\nfig.text(x(12.4), 318, 'Even after the target drops, stored integral keeps demanding heat;', 13, ink);\nfig.text(x(12.4), 336, 'the heater stays high and temperature takes longer to recover.', 13, ink);\n```",
+  "elapsedMs": 36304
+}

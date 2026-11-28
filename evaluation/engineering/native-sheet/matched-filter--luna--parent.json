@@ -1,0 +1,103 @@
+{
+  "id": "matched-filter",
+  "condition": "parent",
+  "model": "gpt-6-luna",
+  "prompt": "How does a matched filter locate a pulse in noise?",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "How does a matched filter locate a pulse in noise?"
+  },
+  "instructionsSha256": "c5fe7ec0eb9cad191611a2e0818f2f0714f236d66a416fba51e801a911b33ac3",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "matched-filter",
+      "kind": "vector",
+      "headline": "A Matched Filter Finds a Pulse by Sliding Its Shape Across Noisy Data",
+      "title": "The Best Alignment Produces the Largest Correlation",
+      "key": "Illustrative samples · correlation = sum of sample × template values",
+      "height": 720,
+      "program": "const ink='#263746', blue='#355f97', teal='#146c5a', red='#a12e36', pale='#d9e8fa', light='#c4e8dd', muted='#667784';\nconst xs=[0.2,-0.2,0.1,1.1,2.2,0.9,-0.1,0.1], h=[1,2,1];\nconst scores=[]; for(let s=0;s<=xs.length-h.length;s++){let v=0;for(let j=0;j<h.length;j++)v+=xs[s+j]*h[j];scores.push(v)}\nfunction text(x,y,t,size=16,color=ink,anchor='middle',weight='normal'){draw('text',{x,y,fill:color,'font-size':size,'text-anchor':anchor,'font-weight':weight},t)}\nfunction line(x1,y1,x2,y2,c=muted,w=1,dash=''){draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,...(dash?{'stroke-dasharray':dash}:{})})}\nfunction panelTitle(x,y,t){text(x,y,t,20,ink,'start','bold')}\n// Input sequence and pulse template\npanelTitle(52,44,'1  Noisy signal'); text(52,70,'Each sample contains pulse + noise',14,muted,'start');\nconst left=95, top=95, step=92, base=220, scale=48;\nline(left-25,base,left+7*step+25,base,'#9aa8b1',1);\nconst pts=[];for(let i=0;i<xs.length;i++){let x=left+i*step,y=base-xs[i]*scale;pts.push([x,y]);line(x,base,x,y,muted,1);draw('circle',{cx:x,cy:y,r:5,fill:blue});text(x,base+22,String(i),13,muted)}\nlet d='';for(let i=0;i<pts.length;i++)d+=(i?' L ':'M ')+pts[i][0]+' '+pts[i][1];draw('path',{d,fill:'none',stroke:blue,'stroke-width':3});\n// highlight actual pulse-shaped portion at indices 3-5\nfor(let i=3;i<=5;i++)draw('circle',{cx:pts[i][0],cy:pts[i][1],r:9,fill:'none',stroke:teal,'stroke-width':2});\ntext(52,274,'Sample index',13,muted,'start');\n// Template and overlap at winning shift\npanelTitle(52,326,'2  Slide the known pulse template');text(52,353,'Template h = [1, 2, 1] · compare overlapping samples',14,muted,'start');\nconst win=3, bx=left+win*step, y0=470;\nfor(let j=0;j<3;j++){let x=bx+j*step;draw('rect',{x:x-31,y:y0-54,width:62,height:38,rx:5,fill:light,stroke:teal,'stroke-width':2});text(x,y0-29,String(h[j]),17,teal,'middle','bold');line(x,base+36,x,y0-60,'#9aa8b1',1,'4 4');}\ntext(52,430,'Best fit at start index 3',16,teal,'start','bold');\ntext(bx+step,y0+21,'overlap: 1.1×1 + 2.2×2 + 0.9×1',16,ink,'middle');\ntext(bx+step,y0+47,'= 6.4',18,teal,'middle','bold');\n// Correlation scan results\npanelTitle(52,570,'3  Keep the largest score');text(52,596,'Sliding dot products (correlation) across all valid positions',14,muted,'start');\nconst startX=170, barW=96, gap=45, baseY=682, max=7;\nline(startX-30,baseY,startX+5*(barW+gap)+barW+25,baseY,'#9aa8b1',1);\nfor(let i=0;i<scores.length;i++){let x=startX+i*(barW+gap), hh=scores[i]/max*60;let best=i===3;draw('rect',{x,y:baseY-hh,width:barW,height:hh,rx:4,fill:best?light:pale,stroke:best?teal:blue,'stroke-width':best?3:1});text(x+barW/2,baseY-hh-7,scores[i].toFixed(1),14,best?teal:ink,'middle',best?'bold':'normal');text(x+barW/2,baseY+19,'start '+i,13,muted)}\ntext(52,710,'Peak at start 3 ⇒ pulse begins there; unrelated noise usually contributes less to the matching sum.',15,ink,'start');"
+    }
+  ],
+  "status": "complete",
+  "timeoutSeconds": 75,
+  "firstDeltaMs": 8809,
+  "firstTextMs": 8809,
+  "firstRenderedPanelMs": 30630,
+  "panels": [
+    {
+      "id": "matched-filter",
+      "kind": "vector",
+      "readyMs": 30630,
+      "renderMs": 146.65
+    }
+  ],
+  "usage": {
+    "input_tokens": 5838,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1650,
+    "output_tokens_details": {
+      "reasoning_tokens": 441
+    },
+    "total_tokens": 7488,
+    "attribution": {
+      "items": {
+        "msg_0b77006d94ec7dc2016b0b493738e887d2b662e27a23804d45": {
+          "input_tokens": 28,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 28,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0b77006d94ec7dc2016b0b493f85e487d2bacc7af03a94f4f6": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1209,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1209
+            }
+          ]
+        },
+        "rs_0b77006d94ec7dc2016b0b493f6a3487d2a661024f90be1f8b": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 441
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 5808,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 30632,
+  "charsPerSecond": 146,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"matched-filter\",\"kind\":\"vector\",\"headline\":\"A Matched Filter Finds a Pulse by Sliding Its Shape Across Noisy Data\",\"title\":\"The Best Alignment Produces the Largest Correlation\",\"key\":\"Illustrative samples · correlation = sum of sample × template values\",\"height\":720,\"program\":\"const ink='#263746', blue='#355f97', teal='#146c5a', red='#a12e36', pale='#d9e8fa', light='#c4e8dd', muted='#667784';\\nconst xs=[0.2,-0.2,0.1,1.1,2.2,0.9,-0.1,0.1], h=[1,2,1];\\nconst scores=[]; for(let s=0;s<=xs.length-h.length;s++){let v=0;for(let j=0;j<h.length;j++)v+=xs[s+j]*h[j];scores.push(v)}\\nfunction text(x,y,t,size=16,color=ink,anchor='middle',weight='normal'){draw('text',{x,y,fill:color,'font-size':size,'text-anchor':anchor,'font-weight':weight},t)}\\nfunction line(x1,y1,x2,y2,c=muted,w=1,dash=''){draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,...(dash?{'stroke-dasharray':dash}:{})})}\\nfunction panelTitle(x,y,t){text(x,y,t,20,ink,'start','bold')}\\n// Input sequence and pulse template\\npanelTitle(52,44,'1  Noisy signal'); text(52,70,'Each sample contains pulse + noise',14,muted,'start');\\nconst left=95, top=95, step=92, base=220, scale=48;\\nline(left-25,base,left+7*step+25,base,'#9aa8b1',1);\\nconst pts=[];for(let i=0;i<xs.length;i++){let x=left+i*step,y=base-xs[i]*scale;pts.push([x,y]);line(x,base,x,y,muted,1);draw('circle',{cx:x,cy:y,r:5,fill:blue});text(x,base+22,String(i),13,muted)}\\nlet d='';for(let i=0;i<pts.length;i++)d+=(i?' L ':'M ')+pts[i][0]+' '+pts[i][1];draw('path',{d,fill:'none',stroke:blue,'stroke-width':3});\\n// highlight actual pulse-shaped portion at indices 3-5\\nfor(let i=3;i<=5;i++)draw('circle',{cx:pts[i][0],cy:pts[i][1],r:9,fill:'none',stroke:teal,'stroke-width':2});\\ntext(52,274,'Sample index',13,muted,'start');\\n// Template and overlap at winning shift\\npanelTitle(52,326,'2  Slide the known pulse template');text(52,353,'Template h = [1, 2, 1] · compare overlapping samples',14,muted,'start');\\nconst win=3, bx=left+win*step, y0=470;\\nfor(let j=0;j<3;j++){let x=bx+j*step;draw('rect',{x:x-31,y:y0-54,width:62,height:38,rx:5,fill:light,stroke:teal,'stroke-width':2});text(x,y0-29,String(h[j]),17,teal,'middle','bold');line(x,base+36,x,y0-60,'#9aa8b1',1,'4 4');}\\ntext(52,430,'Best fit at start index 3',16,teal,'start','bold');\\ntext(bx+step,y0+21,'overlap: 1.1×1 + 2.2×2 + 0.9×1',16,ink,'middle');\\ntext(bx+step,y0+47,'= 6.4',18,teal,'middle','bold');\\n// Correlation scan results\\npanelTitle(52,570,'3  Keep the largest score');text(52,596,'Sliding dot products (correlation) across all valid positions',14,muted,'start');\\nconst startX=170, barW=96, gap=45, baseY=682, max=7;\\nline(startX-30,baseY,startX+5*(barW+gap)+barW+25,baseY,'#9aa8b1',1);\\nfor(let i=0;i<scores.length;i++){let x=startX+i*(barW+gap), hh=scores[i]/max*60;let best=i===3;draw('rect',{x,y:baseY-hh,width:barW,height:hh,rx:4,fill:best?light:pale,stroke:best?teal:blue,'stroke-width':best?3:1});text(x+barW/2,baseY-hh-7,scores[i].toFixed(1),14,best?teal:ink,'middle',best?'bold':'normal');text(x+barW/2,baseY+19,'start '+i,13,muted)}\\ntext(52,710,'Peak at start 3 ⇒ pulse begins there; unrelated noise usually contributes less to the matching sum.',15,ink,'start');\"}",
+  "elapsedMs": 30632
+}

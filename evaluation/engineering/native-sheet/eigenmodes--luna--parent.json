@@ -1,0 +1,20 @@
+{
+  "id": "eigenmodes",
+  "condition": "parent",
+  "model": "gpt-6-luna",
+  "prompt": "A pair of equal coupled oscillators has an in-phase motion and an out-of-phase motion. A general initial displacement can be decomposed into those modes, which evolve at their own frequencies.",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "A pair of equal coupled oscillators has an in-phase motion and an out-of-phase motion. A general initial displacement can be decomposed into those modes, which evolve at their own frequencies."
+  },
+  "instructionsSha256": "c5fe7ec0eb9cad191611a2e0818f2f0714f236d66a416fba51e801a911b33ac3",
+  "commands": [],
+  "status": "failed",
+  "timeoutSeconds": 75,
+  "firstDeltaMs": 1094,
+  "firstTextMs": 1094,
+  "error": "Unsupported vector element or attribute on line.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"modes\",\"kind\":\"vector\",\"title\":\"One Initial Shape Is Two Normal Modes\",\"headline\":\"Equal Coupled Oscillators Move As Two Independent Modes\",\"key\":\"Red: in-phase mode · Blue: out-of-phase mode · Their sum reconstructs the initial displacement\",\"height\":620,\"program\":\"// two masses coupled to fixed walls and to each other\\nconst y0=185, xL=210, xR=790, springY=185;\\nfunction spring(x1,x2,y,amp=14,n=12,color='#68717d'){\\n draw('line',{x1,y1:y,x2:x1+18,y2:y,stroke:color,'stroke-width':3});\\n const a=x1+18,b=x2-18,dx=(b-a)/n;\\n let d=`M ${a} ${y}`; for(let i=1;i<n;i++){let x=a+i*dx; d+=` L ${x} ${y+(i%2?amp:-amp)}`;} d+=` L ${b} ${y}`;\\n draw('path',{d,fill:'none',stroke:color,'stroke-width':3}); draw('line',{x1:b,y1:y,x2,y2:y,stroke:color,'stroke-width':3});\\n}\\nfunction mass(x,y,label,fill){draw('rect',{x:x-35,y:y-28,width:70,height:56,rx:9,fill,stroke:'#263442','stroke-width':2});draw('text',{x,y:y+7,'font-size':21,'font-weight':700,'text-anchor':'middle',fill:'#17212b'},label);}\\ndraw('line',{x1:105,y1:155,x2:105,y2:515,stroke:'#263442','stroke-width':5});\\ndraw('line',{x1:895,y1:155,x2:895,y2:515,stroke:'#263442','stroke-width':5});\\n// overview coupled pair at equilibrium\\nspring(105,390,185); spring(390,610,185); spring(610,895,185);\\nmass(390,185,'m₁','#f1f3f5'); mass(610,185,'m₂','#f1f3f5');\\ndraw('text',{x:500,y:115,'font-size':22,'font-weight':700,'text-anchor':'middle',fill:'#263442'},'Coupled system');\\ndraw('text',{x:500,y:245,'font-size':19,'text-anchor':'middle',fill:'#52606d'},'A displacement can be split into these two shapes');\\n// mode rows\\nfunction modeRow(y, title, tone, xs, ys, formula){\\n draw('line',{x1:105,y1:y+54,x2:895,y2:y+54,stroke:'#cbd2d9','stroke-width':2});\\n draw('text',{x:105,y:y-18,'font-size':21,'font-weight':700,fill:tone},title);\\n // equilibrium guides and displaced masses\\n draw('line',{x1:390,y1:y+12,x2:390,y2:y+48,stroke:'#9aa4af','stroke-width':2,dasharray:'4 4'});\\n draw('line',{x1:610,y1:y+12,x2:610,y2:y+48,stroke:'#9aa4af','stroke-width':2,dasharray:'4 4'});\\n draw('line',{x1:390,y1:y+30,x2:xs[0],y2:y+30,stroke:tone,'stroke-width':4});\\n draw('line',{x1:610,y1:y+30,x2:xs[1],y2:y+30,stroke:tone,'stroke-width':4});\\n mass(xs[0],y+30,'m₁',tone==='#a12e36'?'#f9d9d8':'#d9e8fa');\\n mass(xs[1],y+30,'m₂',tone==='#a12e36'?'#f9d9d8':'#d9e8fa');\\n draw('text',{x:500,y:y+82,'font-size':19,'text-anchor':'middle',fill:'#263442'},formula);\\n}\\nmodeRow(315,'1 · In Phase','#a12e36',[350,650],[0,0],'u₁ = u₂  ·  frequency ω₊');\\nmodeRow(475,'2 · Out Of Phase','#355f97',[350,650],[0,0],'u₁ = −u₂  ·  frequency ω₋');\\n// phase arrows show direction of displacement, opposite in second row\\nfor (const [y,sgn] of [[345,1],[505,-1]]) {\\n const c=sgn===1?'#a12e36':'#355f97';\\n draw('arrow',{x1:390,y1:y,x2:sgn===1?330:450,y2:y,stroke:c,'stroke-width':3,'marker-end':'url(#arrow)'});\\n draw('arrow',{x1:610,y1:y,x2:sgn===1?670:550,y2:y,stroke:c,'stroke-width':3,'marker-end':'url(#arrow)'});\\n}\\n\"}",
+  "elapsedMs": 22171
+}
