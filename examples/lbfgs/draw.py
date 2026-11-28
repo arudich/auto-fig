@@ -41,6 +41,8 @@ def worked_example():
     inverse = scale * np.eye(2)
     directions = [inverse @ downhill]
     result = scale * q
+    base_step = result.copy()
+    returns = []
     for (s, y), alpha in zip(pairs, reversed(coefficients)):
         rho = 1 / (s @ y)
         peel = np.eye(2) - rho * np.outer(y, s)
@@ -53,6 +55,7 @@ def worked_example():
         trimmed = incoming - beta * s
         assert np.isclose(y @ trimmed, 0)
         result = trimmed + alpha * s
+        returns.append(result)
 
     def loss(point):
         return float(0.5 * point @ hessian @ point)
@@ -62,7 +65,11 @@ def worked_example():
     assert np.allclose(residuals[0], [0, 3]) and np.allclose(incoming, [-.375, .84375])
     assert np.allclose(result, inverse @ downhill)
     assert np.allclose(trial_losses, [4.5, .146484375, .03662109375])
-    return dict(steps=steps.tolist(), slopes=changes.tolist(), b=downhill.tolist(),
+    assert np.allclose(downhill, coefficients[0] * changes[-1] + residuals[0])
+    assert np.isclose((inverse @ changes[-1]) @ residuals[0], changes[-1] @ trimmed)
+    return dict(positions=positions.tolist(), gradients=(positions @ hessian.T).tolist(),
+                alpha=coefficients, residuals=np.array(residuals).tolist(),
+                baseStep=base_step.tolist(), returns=np.array(returns).tolist(), steps=steps.tolist(), slopes=changes.tolist(), b=downhill.tolist(),
                 q=residuals[0].tolist(), r=incoming.tolist(), t=trimmed.tolist(), p=result.tolist(),
                 directions=np.array(directions).tolist(), start=current.tolist(),
                 loss=loss(current), endLoss=trial_losses)
@@ -70,11 +77,18 @@ def worked_example():
 
 def build():
     prompt = (HERE / 'prompt.md').read_text().strip()
-    panel = dict(op='panel', id='curvature-map', kind='vector', span='full', height=1800,
-                 headline='How L-BFGS Learns a Search Direction',
-                 title='Two Remembered Steps on a Tilted Loss Surface', titleRole='subtitle',
-                 program=(HERE / 'figure.js').read_text(), data=worked_example())
-    scene = dict(authorship='Hand-authored Auto Fig reference candidate', originalObjective=prompt, commands=[panel])
+    shared = (HERE / 'geometry.js').read_text()
+    data = worked_example()
+    panels = [
+        dict(id='measure-and-split', height=975, title='From a Measured Move to the Next Step',
+             headline='How L-BFGS Learns a Search Direction', titleRole='subtitle', script='figure.js'),
+        dict(id='correct-and-reuse', height=1505, title='Turn the Remaining Gradient Into a Step', script='memory.js'),
+    ]
+    commands = []
+    for panel in panels:
+        script = (HERE / panel.pop('script')).read_text()
+        commands.append(dict(op='panel', kind='vector', span='full', program=shared + script, data=data, **panel))
+    scene = dict(authorship='Hand-authored Auto Fig reference candidate', originalObjective=prompt, commands=commands)
     export(scene, HERE / 'lbfgs.png')
     (HERE / 'figure.json').write_text(json.dumps(scene, indent=2, ensure_ascii=False) + '\n')
 
