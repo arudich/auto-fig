@@ -38,7 +38,7 @@ def butterfly(ax, panel):
     other = k + n // 2
     blue, amber = (tone(t)[1] for t in ('blue', 'orange'))
     purple = '#715096'
-    top, bottom = -130, 966
+    top, bottom = -130, 942
     ax.set(xlim=(0, 1000), ylim=(bottom, top), aspect='equal')
     ax.axis('off')
 
@@ -183,12 +183,11 @@ def butterfly(ax, panel):
     ax.plot([12,981],[592,592],lw=1,color='#cdd9dd')
 
     label(12, 622, f'Why Frequencies {k} and {other} Share These Sums', 18)
-    label(12, 654, f'{other} − {k} = {n//2} extra cycles over {n} samples, or ½ extra turn per step. Read arrows clockwise from the right.', 11.8)
-    label(26, 688, 'Fixed Sample', 11.5, MUTED)
+    label(26, 664, 'Fixed Sample', 11.5, MUTED)
     for x,freq in ((285,k),(554,other)):
-        label(x, 688, f'Weight at frequency {freq}', 11.5, INK)
-    label(786, 688, 'Extra Rotation', 11.5, MUTED)
-    for j,y,color in ((2,731,blue),(1,805,amber)):
+        label(x, 664, f'Weight at frequency {freq}', 11.5, INK)
+    label(786, 664, 'Extra Rotation', 11.5, MUTED)
+    for j,y,color in ((2,707,blue),(1,781,amber)):
         band(10,y-27,972,55,'#eff5fb' if j%2==0 else '#fcf3e9')
         label(26,y,f'n = {j}   ·   '+('even' if j==2 else 'odd'),13,color)
         for x,freq in ((285,k),(554,other)):
@@ -196,15 +195,15 @@ def butterfly(ax, panel):
             phase_arrow(x,y,freq,j,20,color)
             label(x+35,y,f'{turns}/{n} turn',12,color)
         label(786,y,'1 turn  ·  same' if j==2 else '½ turn  ·  reversed',12.5,color)
-    label(12, 851, 'Half a turn more per step preserves every even-position weight and reverses every odd-position weight.', 11.2)
+    label(12, 827, 'Half a turn more per step preserves every even-position weight and reverses every odd-position weight.', 11.2)
 
     alt=(k+1)%(n//2)
     alt_other=alt+n//2
     alt_even,_,alt_odd,_,_=fft_pair(samples,alt)
-    band(10,875,973,43,'#f2edf7')
-    label(24,896,f'Pair {alt} and {alt_other}',13,purple)
-    label(195,896,f'Use weights for frequency {alt}:',11.5)
-    label(480,896,f'E{subscript(alt)} = '+display(alt_even),12,blue)
-    label(730,896,f'T{subscript(alt)} = '+display(alt_odd),12,amber)
-    label(24, 951, 'Repeat at Every Split', 13)
-    label(270, 951, r'All $N$ frequencies: direct sums  $O(N^2)$     →     radix-2 FFT  $O(N\,\log_2 N)$', 13, math=True)
+    band(10,851,973,43,'#f2edf7')
+    label(24,872,f'Pair {alt} and {alt_other}',13,purple)
+    label(195,872,f'Use weights for frequency {alt}:',11.5)
+    label(480,872,f'E{subscript(alt)} = '+display(alt_even),12,blue)
+    label(730,872,f'T{subscript(alt)} = '+display(alt_odd),12,amber)
+    label(24, 927, 'Repeat at Every Split', 13)
+    label(270, 927, r'All $N$ frequencies: direct sums  $O(N^2)$     →     radix-2 FFT  $O(N\,\log_2 N)$', 13, math=True)

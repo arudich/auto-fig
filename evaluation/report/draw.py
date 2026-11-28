@@ -18,6 +18,7 @@ from trial import measure
 
 MODEL='gpt-6.2-sol'
 REQUESTS={
+ 'fft-finish': """Make the revised FFT slide itself the visual handoff. Show it at nearly full width, uncropped and undistorted in exactly one evidenceSlots window keyed FFT figure. Use a concise headline and very little outside text. Identify the reader's decision about the eight-sample explanation, the measured change in title lines, and what the phase arrows communicate. Put the next experiment in a single short footer. Leave the evidence window clear and give labels room. The revised export is a local replay of the drawing the reader praised. No question for the reader.""",
  'fft-pairs': """Make a short visual handoff for a reader who correctly suspected the FFT also pairs 2 with 6. Keep the existing title and subtitle on the embedded standalone figure. Give that supplied PNG almost the entire available width, preserving its aspect ratio. Use exactly one evidenceSlots rectangle keyed Revised FFT. Outside it, a concise measured check compares the half-sums for 1/5 with those for 2/6 on the identical input. If color is used, E is blue and T is orange. Explain in one short line that a half-record frequency separation adds half a turn per sample step. Use the supplied next experiment briefly. Keep the outer text subordinate and in bounds; avoid repeating the headline in the program.""",
  'fft-groups': """Make a compact visual handoff. Embed the supplied full standalone PNG nearly full width in one evidenceSlots rectangle keyed Two smaller sums. Preserve its aspect ratio. The reader liked the original title and needs to see its two named quantities first. Outside the actual figure, use very little text. Match its blue even positions and orange odd positions in every mark using the supplied palettes. Use the data to show that both subsets have four input positions and both bins reuse them. Report the independent cosine check compactly and the next experiment. No request to grade a sign flip; no chapter of prose. Draw the outer report through the normal vector API and avoid a duplicate heading inside the program.""",
  'fft-sum': """Give the reader one visual handoff about the revised Fourier figure. They wanted to know what a frequency bin measures and why the sign matters. Let the supplied standalone figure dominate using one evidenceSlots rectangle keyed Fourier sum preserving its aspect ratio. Use a short headline identifying the two ideas of measuring a frequency and computing it efficiently. In very little outside copy say that the same saved eight samples were replayed locally, and both lengths were checked against a direct Fourier sum. Put the two lengths beside their bin labels as concise evidence. Include the next experiment from data in a small line. No rubric, latency claims or generic review request. Keep all text within the drawing area.""",
@@ -106,6 +107,16 @@ def replay_report(name,source_attempt,attempt):
 
 
 def data_for(name):
+    if name=='fft-finish':
+        from PIL import Image
+        path=ENG/'fft-accepted/fft--luna--current.png'
+        with Image.open(path) as im:
+            example=dict(key='FFT figure',path=str(path.relative_to(ROOT)),width=im.width,height=im.height,
+                         sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+        return dict(examples=[example],headlineLines=dict(before=2,after=1),
+                    decision='Keep the eight-sample FFT explanation as a reader-approved reference.',
+                    revision='The phase arrows show which terms reverse. The extra caption was removed.',
+                    nextExperiment='Test the same explanation at sixteen samples.')
     if name=='fft-pairs':
         from PIL import Image
         from butterfly import display,fft_pair

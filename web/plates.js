@@ -25,6 +25,25 @@ function label(group,text,x,y,width,size,weight,color){
     y+=size*1.26;
   }return y;
 }
+function headlineLabel(group,text){
+  const width=924, fullSize=34;
+  // A modest reduction keeps a near-fit on one line, above the 27px subtitle.
+  for(let size=fullSize;size>=30;size--){
+    measure.font='700 '+size+'px Arial';
+    if(measure.measureText(text).width<=width)
+      return label(group,text,38,53,width,size,700,ink);
+  }
+  // Find the narrowest column that preserves the original line count.
+  // This distributes the words across the lines without shrinking long titles.
+  const count=lines(text,width,fullSize,700).length;
+  let low=1,high=width;
+  while(low<high){
+    const mid=Math.floor((low+high)/2);
+    if(lines(text,mid,fullSize,700).length>count)low=mid+1;
+    else high=mid;
+  }
+  return label(group,text,38,53,high,fullSize,700,ink);
+}
 function taskHeading(root,value,y){
   const size=29, inset=16;
   const rows=lines(value,924-inset*2,size,700);
@@ -125,7 +144,7 @@ export class Plate {
     const svg=this.svg,root=node('g',{'font-family':'Arial, sans-serif'});
     const headline=specs.find(p=>p.headline)?.headline||(specs.length===1?specs[0].title:name);
     svg.replaceChildren(node('title',{},headline),root);
-    const afterHeadline=label(root,headline,38,53,924,34,700,ink);
+    const afterHeadline=headlineLabel(root,headline);
     let y=afterHeadline+7;
     const first=specs[0];
     const hasSubtitle=first?.titleRole==='subtitle' ||

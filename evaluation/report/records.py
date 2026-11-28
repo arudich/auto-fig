@@ -34,10 +34,12 @@ def records():
     fft=json.loads((ENG/'fft-calibration.json').read_text())
     accepted[fft['candidate']]=fft['readerSlideReady']
     qualifications[fft['candidate']]=fft['reason']
-    for field in ('sumReview','pairingReview'):
+    for field in ('sumReview','pairingReview','finalReview'):
         review=fft.get(field)
         if review:
             qualifications[review['candidate']]=review['reader_answer']
+            if 'readerSlideReady' in review:
+                accepted[review['candidate']]=review['readerSlideReady']
     reviews={}
     for file in sorted(ENG.rglob('reviews.csv')):
         with file.open() as stream:
