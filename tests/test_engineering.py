@@ -229,3 +229,22 @@ class EngineeringFigures(unittest.TestCase):
         self.assertEqual([len(e) for e in errors],[0,1])
         _,_,_,errors=threshold_data(dict(panel,cutoffs=[4,9]))
         self.assertEqual(errors,[[(4,0)],[]])
+
+    def test_threshold_key_spaces_entries_by_their_width(self):
+        from matplotlib.backends.backend_agg import FigureCanvasAgg
+        from threshold_view import threshold
+        fig=Figure(figsize=(9,4.2))
+        canvas=FigureCanvasAgg(fig)
+        ax=fig.add_axes([.025,.04,.95,.92])
+        threshold(ax,dict(classes=[dict(label='Ventilation needed',values=[1,2,4]),
+                                   dict(label='OK',values=[6,8,9])]))
+        canvas.draw()
+        renderer=canvas.get_renderer()
+        key=ax.artists[0].get_child()
+        bounds=[entry.get_window_extent(renderer) for entry in key.get_children()]
+        gaps=[b.x0-a.x1 for a,b in zip(bounds,bounds[1:])]
+        self.assertAlmostEqual(*gaps,places=1)
+        heading=ax.child_axes[0].texts[0]
+        self.assertGreater(bounds[0].y0,heading.get_window_extent(renderer).y1+8)
+        self.assertEqual([r.texts[0].get_text() for r in ax.child_axes],
+                         ['Predict Ventilation needed below 5','Predict Ventilation needed below 3'])

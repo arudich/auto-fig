@@ -1,4 +1,6 @@
 """Compare two binary decision thresholds against the same labeled measurements."""
+from matplotlib.lines import Line2D
+from matplotlib.offsetbox import AnchoredOffsetbox, DrawingArea, HPacker, TextArea
 from matplotlib.patches import Rectangle
 
 
@@ -30,21 +32,33 @@ def threshold_data(panel):
 def threshold_headline(panel):
     _,samples,(a,b),_=threshold_data(panel)
     changed=sum((x>=a)!=(x>=b) for x,_ in samples)
-    return 'Decision Stump · '+{0:'Both Cutoffs Give the Same Predictions',
-                               1:'One Reading Changes Sides'}.get(changed,f'{changed} Readings Change Sides')
+    if changed==0:
+        return 'Both Cutoffs Give the Same Predictions'
+    if changed==1:
+        return 'Moving the Cutoff Changes One Prediction'
+    return f'Moving the Cutoff Changes {changed} Predictions'
+
+
+def observed_key(ax, labels, styles):
+    from figures import INK
+    font=dict(size=12,weight='bold',family=['Arial','DejaVu Sans','sans-serif'])
+    entries=[TextArea('Observed class',textprops=dict(font,color=INK))]
+    for label,((face,edge),marker) in zip(labels,styles):
+        symbol=DrawingArea(12,14)
+        symbol.add_artist(Line2D([6],[7],marker=marker,ms=9,mfc=face,mec=edge,mew=1.5))
+        name=TextArea(label,textprops=dict(font,color=edge))
+        entries.append(HPacker(children=[symbol,name],align='center',pad=0,sep=4))
+    key=HPacker(children=entries,align='center',pad=0,sep=12)
+    ax.add_artist(AnchoredOffsetbox(loc='upper left',child=key,frameon=False,pad=0,borderpad=0,
+                                    bbox_to_anchor=(.025,1),bbox_transform=ax.transAxes))
 
 
 def threshold(ax,panel):
-    from figures import INK,MUTED,LINE,tone
+    from figures import INK,MUTED,tone
     labels,samples,cuts,mistakes=threshold_data(panel)
     ax.axis('off')
     styles=[(tone('blue'),'o'),(tone('purple'),'^')]
-    ax.text(.02,.95,'Observed class',transform=ax.transAxes,fontsize=11,color=MUTED,weight='bold')
-    for i,label in enumerate(labels):
-        x=.22+.31*i
-        (face,edge),marker=styles[i]
-        ax.plot(x,.96,marker=marker,ms=10,mfc=face,mec=edge,transform=ax.transAxes)
-        ax.text(x+.02,.95,label,transform=ax.transAxes,fontsize=12,color=edge,weight='bold')
+    observed_key(ax,labels,styles)
     start=min(min(cuts),samples[0][0])
     end=max(max(cuts),samples[-1][0])
     pad=(end-start)*.09
@@ -60,11 +74,11 @@ def threshold(ax,panel):
             last[lane]=x
         lanes.append(lane)
     for i,(cut,wrong) in enumerate(zip(cuts,mistakes)):
-        row=ax.inset_axes([.025,.51-.47*i,.95,.38])
-        row.set(xlim=(lo,hi),ylim=(-.6,len(last)+.98))
+        row=ax.inset_axes([.025,.51-.47*i,.95,.32])
+        row.set(xlim=(lo,hi),ylim=(-.6,len(last)+.55))
         row.axis('off')
         top=len(last)-.17
-        row.text(0,1.00,f'Predict {labels[0]} below {cut:g} · {labels[1]} at or above',transform=row.transAxes,
+        row.text(0,1.00,f'Predict {labels[0]} below {cut:g}',transform=row.transAxes,
                  fontsize=12,color=INK,weight='bold',va='bottom')
         row.text(1,1.00,f'{len(wrong)} '+('error' if len(wrong)==1 else 'errors'),transform=row.transAxes,
                  fontsize=13,color=tone('red')[1] if wrong else INK,weight='bold',ha='right',va='bottom')
