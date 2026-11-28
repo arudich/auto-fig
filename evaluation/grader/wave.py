@@ -7,6 +7,7 @@ from pathlib import Path
 from batch import HERE, read
 from pairs import run
 from review import ROOT,digest
+from prospective import comparison_objective
 import review_studio
 
 def wave(manifest, live, *, readiness=False):
@@ -22,6 +23,8 @@ def wave(manifest, live, *, readiness=False):
     entries=[]
     for item in plan:
         room=review_studio.token(item['room'])
+        before,after=(ROOT/item[key] for key in ('before','after'))
+        objective=comparison_objective(before,after)
         cases=[]
         for key in ('before','after'):
             path=(ROOT/item[key]).with_suffix('.png')
@@ -42,6 +45,7 @@ def wave(manifest, live, *, readiness=False):
         if live:
             with review_studio.database() as db:
                 review_studio.register(db,room,item['title'],ROOT/item['before'])
+                review_studio.pin_objective(db,room,objective)
                 review_studio.register(db,room,item['title'],ROOT/item['after'],item['description'],
                                        parent='initial',ident=item['revision'])
         sealed=prior.get(room,{})

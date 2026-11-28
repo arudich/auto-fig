@@ -49,12 +49,15 @@ function render(){
   $('compare').hidden=!selected.parent;$('compare').disabled=busy;
   $('compare').textContent=$('comparison').hidden?'Compare with parent':'Show selected revision';
   const pairVote=$('pairVote');pairVote.hidden=$('comparison').hidden;pairVote.replaceChildren();
+  const excluded=data.feedback.filter(f=>f.revision===selected.id&&f.kind==='scope').at(-1)?.value==='different-question';
   if(!pairVote.hidden){
-    pairVote.append(make('strong','Which drawing explains it better?'));
+    pairVote.append(make('strong',data.originalObjective||data.prompt));
+    pairVote.append(make('span',excluded?'Comparison excluded. The question changed.':'Which drawing explains this better?'));
     const vote=data.feedback.filter(f=>f.revision===selected.id&&f.kind==='preference').at(-1)?.value;
-    for(const [value,caption] of [['parent','Revision '+number(selected.parent)],['current','Revision '+number(selected.id)],['tie','Equally clear']]){
+    if(!excluded)for(const [value,caption] of [['parent','Revision '+number(selected.parent)],['current','Revision '+number(selected.id)],['tie','Equally clear']]){
       pick(pairVote,caption,vote===value,()=>recordGrade('preference',vote===value?'clear':value));
     }
+    pick(pairVote,excluded?'Reopen comparison':'Different question',excluded,()=>recordGrade('scope',excluded?'clear':'different-question'));
   }
   $('versions').replaceChildren();for(const r of data.revisions){
     const b=pick($('versions'),String(number(r.id)),r===selected,()=>select(r.id));
@@ -72,7 +75,7 @@ function render(){
   $('logbook').scrollTop=$('logbook').scrollHeight;
   $('rubric').replaceChildren();$('verdict').replaceChildren();
   for(const [kind,label] of [['orientation','Orientation'],['mechanism','Mechanism'],['evidence','Visual evidence'],['legibility','Legibility'],['decision','Slide decision'],['preference','Compared to parent']]){
-    if(kind==='preference'&&!selected.parent)continue;
+    if(kind==='preference'&&(!selected.parent||excluded))continue;
     const row=make('div','','grade-row');row.setAttribute('role','group');row.setAttribute('aria-label',label);
     const description={orientation:'Can you immediately identify the question and quantities?',mechanism:'Can you explain what causes the result?',evidence:'Can you trace the example through the marks?',legibility:'Can you read and connect the labels and marks?'};
     const heading=make('strong',label);heading.title=description[kind]||label;row.append(heading);
@@ -92,7 +95,10 @@ async function feedback(id,kind,value){
 }
 async function recordGrade(kind,value){
   if(busy)return;busy=true;render();
-  try{await feedback(crypto.randomUUID(),kind,value);status('Grade saved to revision '+number(selected.id)+'.');}
+  try{
+    await feedback(crypto.randomUUID(),kind,value);
+    status(kind==='scope'?(value==='clear'?'Comparison reopened.':'Comparison excluded from preference grading.'):'Grade saved to revision '+number(selected.id)+'.');
+  }
   catch(err){status(err.message);}finally{busy=false;render();}
 }
 async function edit(draw){
@@ -109,6 +115,7 @@ async function edit(draw){
       const recent=lineage().flatMap(r=>[r.text,...data.feedback.filter(f=>f.revision===r.id&&f.kind==='comment').map(f=>f.value)]);
       const scene=new Map(selected.scene.map(p=>[p.id,p]));
       const payload={session:id,provider:'direct',model,text,recent:recent.join('\n').slice(-48000).split('\n'),
+        originalObjective:data.originalObjective||data.prompt,
         scene:selected.scene,preview:await previewPng(imageUrl(parent))};
       const res=await api('turn',payload),reader=res.body.pipeThrough(new TextDecoderStream()).getReader();
       const plate=new Plate($('live'));let tail='',done=false,changed=false;

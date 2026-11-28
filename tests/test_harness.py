@@ -5,6 +5,13 @@ from harness import instructions, lookup
 
 
 class HarnessTests(unittest.TestCase):
+    def test_revision_question_survives_eviction_from_recent_transcript(self):
+        import json
+        from harness import input_context
+        ctx=json.loads(input_context(['Recent feedback only'],[{'id':'main'}],'Use equal weights','Show both time scales'))
+        self.assertEqual(ctx['originalObjective'],'Show both time scales')
+        self.assertEqual(ctx['text'],'Use equal weights')
+
     def test_catalog_covers_renderer(self):
         self.assertEqual(set(lookup()['capabilities']), set(DRAW))
 

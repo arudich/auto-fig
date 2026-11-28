@@ -43,6 +43,7 @@ def database():
         db.execute('PRAGMA foreign_keys=ON')
         db.executescript("""
         CREATE TABLE IF NOT EXISTS rooms(id TEXT PRIMARY KEY,title TEXT NOT NULL,prompt TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS objectives(room TEXT PRIMARY KEY REFERENCES rooms, text TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS revisions(room TEXT REFERENCES rooms,id TEXT,parent TEXT,text TEXT,model TEXT,scene TEXT,
           png BLOB,sha TEXT,created TEXT DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(room,id),
           FOREIGN KEY(room,parent) REFERENCES revisions(room,id));
@@ -66,6 +67,29 @@ def create(db,room,title,prompt,model,scene,image):
     if tuple(db.execute('SELECT * FROM rooms WHERE id=?',(room,)).fetchone())!=values:
         raise ValueError('Review room already exists with a different prompt')
     revision(db,room,'initial',None,prompt,model,scene,image)
+
+def pin_objective(db,room,text):
+    value=words(text,48000)
+    db.execute('INSERT OR IGNORE INTO objectives VALUES (?,?)',(room,value))
+    if db.execute('SELECT text FROM objectives WHERE room=?',(room,)).fetchone()[0]!=value:
+        raise ValueError('A different original question belongs in a new review room.')
+
+def source_objective(path):
+    """Recover the original brief even when an offline replay saved only a source pointer."""
+    seen=set()
+    while path not in seen:
+        seen.add(path)
+        record=json.loads(path.read_text())
+        prompt=record.get('originalObjective') or record.get('prompt') or record.get('passage')
+        if isinstance(prompt,str) and prompt.strip():
+            return prompt.strip()
+        if isinstance(prompt,dict) and isinstance(prompt.get('text'),str):
+            return words(prompt.get('originalObjective',prompt['text']),48000)
+        if record.get('mode')!='offline' or not record.get('source'):
+            break
+        path=(ROOT/'evaluation/engineering'/record.get('sourceBatch','runs')/record['source']
+              if 'sourceBatch' in record or path.parent.name!='authors' else path.parent/record['source'])
+    raise ValueError(f'No original reader question for {path}')
 
 def register(db,room,title,path,prompt=None,parent=None,ident=None):
     source=json.loads(path.read_text())
@@ -95,6 +119,8 @@ def get(room=None,ident=None,export=False):
         row=db.execute('SELECT * FROM rooms WHERE id=?',(room,)).fetchone()
         if not row:raise ValueError('Unknown review room')
         result=dict(row)
+        objective=db.execute('SELECT text FROM objectives WHERE room=?',(room,)).fetchone()
+        result['originalObjective']=objective[0] if objective else result['prompt']
         columns='id,parent,text,model,scene,sha,created'+(',png' if export else '')
         result['revisions']=[]
         for item in db.execute('SELECT '+columns+' FROM revisions WHERE room=? ORDER BY rowid',(room,)):
@@ -110,6 +136,7 @@ def post(action,data):
     with database() as db:
         if action=='create':
             create(db,room,data['title'],data['prompt'],data['model'],data['scene'],base64.b64decode(data['png'],validate=True))
+            pin_objective(db,room,data.get('originalObjective',data['prompt']))
         elif action=='revision':
             revision(db,room,data['id'],token(data['parent']),data['text'],data['model'],data['scene'],base64.b64decode(data['png'],validate=True))
         elif action=='feedback':
@@ -118,10 +145,11 @@ def post(action,data):
                 if v not in ('0','1','2','3','clear'):raise ValueError('Expected score 0–3')
             elif kind=='decision':
                 if v not in ('slide-ready','revise','clear'):raise ValueError('Unknown slide decision')
-            elif kind=='preference':
+            elif kind in ('scope','preference'):
                 row=db.execute('SELECT parent FROM revisions WHERE room=? AND id=?',(room,data['revision'])).fetchone()
-                if v not in ('current','parent','tie','clear') or not row or row['parent'] is None:
-                    raise ValueError('Preference needs a parent revision')
+                allowed=('different-question','clear') if kind=='scope' else ('current','parent','tie','clear')
+                if v not in allowed or not row or row['parent'] is None:
+                    raise ValueError('Invalid comparison or missing parent revision')
             elif kind not in ('comment','request'):raise ValueError('Unknown feedback type')
             values=(room,token(data['revision']),token(data['id']),kind,v)
             db.execute('INSERT OR IGNORE INTO feedback(room,revision,id,kind,value,created) VALUES (?,?,?,?,?,?)',

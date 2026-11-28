@@ -244,7 +244,7 @@ class Handler(SimpleHTTPRequestHandler):
                 if not image.startswith(b"\x89PNG\r\n\x1a\n"):
                     raise ValueError("Visual review requires a rendered PNG.")
                 preview["preview_png"]=image
-            prompt = harness.input_context(data["recent"],data["scene"],data["text"])
+            prompt = harness.input_context(data["recent"],data["scene"],data["text"],data.get('originalObjective'))
         except (KeyError, TypeError, ValueError, OSError, sqlite3.Error) as e:
             return self.reply({"error":str(e)},400)
         self.send_response(200)

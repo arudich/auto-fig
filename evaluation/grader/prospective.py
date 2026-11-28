@@ -9,12 +9,32 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
 import review_studio
 
+class UnmatchedObjectives(ValueError):
+    """The records do not establish a common original brief."""
+
+def comparison_objective(before,after):
+    objective=review_studio.source_objective(before)
+    if objective.split()!=review_studio.source_objective(after).split():
+        raise UnmatchedObjectives('Different original briefs. Record the shared originalObjective on revisions or run separate experiments.')
+    return objective
+
 def compare(queue, rooms=None):
     result=[]
     for item in queue:
         room=review_studio.get(item['room']) if rooms is None else rooms[item['room']]
         by_id={r['id']:r for r in room['revisions']}
         a,b=(image['sha256'] for image in item['images'])
+        scope={}
+        for event in room['feedback']:
+            if event['kind']=='scope':
+                scope[event['revision']]=event
+        excluded=next((e for ident,e in scope.items() if e['value']=='different-question'
+                       and by_id[ident]['sha']==b and by_id[by_id[ident]['parent']]['sha']==a),None)
+        prediction=item['shadowPreference']
+        if excluded:
+            result.append(dict(room=item['room'],hashes=[a,b],sealedPrediction=prediction,readerChoice=None,
+                               event=excluded['id'],result='excluded: different question'))
+            continue
         current=None
         for event in room['feedback']:
             if event['kind']!='preference' or not item.get('sealedAt'):continue
@@ -26,7 +46,6 @@ def compare(queue, rooms=None):
             if (parent['sha'],child['sha'])==(a,b):
                 current=event
         choice=({'current':'after','parent':'before','tie':'tie','clear':None}[current['value']] if current else None)
-        prediction=item['shadowPreference']
         result.append(dict(room=item['room'],hashes=[a,b],sealedPrediction=prediction,readerChoice=choice,
                            event=current['id'] if current else None,
                            result='awaiting reader' if choice is None else 'abstain' if prediction is None else

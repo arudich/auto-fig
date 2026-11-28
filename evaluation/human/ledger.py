@@ -127,6 +127,8 @@ def publish():
         for number,(ident,r) in enumerate(snapshot['exportedReviewRooms'][room]['revisions'].items(),1):
             decision=r['judgments'].get('decision',{}).get('value','—')
             pref=r['judgments'].get('preference',{}).get('value','—')
+            if r['judgments'].get('scope',{}).get('value')=='different-question':
+                pref='Excluded · different question'
             text.append(f"| [Revision {number}]({r['image']}) | {decision} | {pref} |")
         text.append('')
         for result in snapshot['prospectiveReviews']:

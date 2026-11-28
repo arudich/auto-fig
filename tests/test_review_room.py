@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 import review_studio as rooms
 from evaluation.grader.batch import better
-from evaluation.grader.prospective import compare
+from evaluation.grader.prospective import compare,comparison_objective,UnmatchedObjectives
 from evaluation.human import capture
 
 class ReviewRoomChecks(unittest.TestCase):
@@ -39,6 +39,20 @@ class ReviewRoomChecks(unittest.TestCase):
             self.assertEqual(compare([pair])[0]['result'],'match')
             self.assertEqual(compare([dict(pair,sealedAt=newer)])[0]['result'],'awaiting reader')
             self.assertEqual(compare([dict(pair,images=[{'sha256':'other'}] * 2)])[0]['result'],'awaiting reader')
+            rooms.post('feedback',dict(feedback,revision='new',id='exclude',kind='scope',value='different-question'))
+            result=compare([pair])[0]
+            self.assertEqual(result['result'],'excluded: different question')
+            self.assertIsNone(result['readerChoice'])
+            rooms.post('feedback',dict(feedback,revision='new',id='undo',kind='scope',value='clear'))
+            self.assertEqual(compare([pair])[0]['result'],'match')
+
+    def test_replay_keeps_the_original_question_and_control_starts_a_new_experiment(self):
+        eng=rooms.ROOT/'evaluation/engineering'
+        initial=eng/'diffusion-baseline/bottleneck--luna--current.json'
+        replay=eng/'diffusion-marked-ticks/bottleneck--luna--current.json'
+        self.assertIn('two time scales',comparison_objective(initial,replay))
+        with self.assertRaises(UnmatchedObjectives):
+            comparison_objective(replay,rooms.ROOT/'evaluation/report/authors/equal-rates-3.json')
 
     def test_regressing_or_incomplete_grader_is_retained_in_history(self):
         old=dict(match=1,reverse=1,incomplete=0)

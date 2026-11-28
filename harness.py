@@ -13,8 +13,12 @@ def instructions():
     return index + '\n\n' + (ROOT / 'drawing.md').read_text() + '\nDrawing API\n' + schema
 
 
-def input_context(recent,scene,text):
+def input_context(recent,scene,text,objective=None):
     data={'recent':recent,'scene':scene,'text':text}
+    if objective is not None:
+        if not isinstance(objective,str) or not objective.strip() or len(objective)>48000:
+            raise ValueError('Expected an original figure question of up to 48000 characters.')
+        data['originalObjective']=objective
     # Retrieve by the requested operation. Ongoing edits retain the full command set.
     has_points=re.search(r"\bpoints?\b",text,re.I)
     window_search=re.search(r"\b(search|query|selection) (box|window|region)|\brange (search|query)",text,re.I)

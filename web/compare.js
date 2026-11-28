@@ -154,7 +154,7 @@ function updated(w,b){
           await plate.restore(new Map(t.sceneAfter.map(p=>[p.id,p])),w.title);
           const id=t.id;
           await api('reviews/create',{room:id,title:w.title,prompt:b.turns.slice(0,i+1).map(turn=>turn.input).join('\n\n').slice(-48000),
-            model:b.model,scene:t.sceneAfter,png:await snapshotPng(plate)});
+            originalObjective:b.turns[0].input,model:b.model,scene:t.sceneAfter,png:await snapshotPng(plate)});
           location.assign('review.html?room='+id);
         }catch(err){status(err.message);room.disabled=false;}
       };
@@ -233,7 +233,7 @@ async function deliver(w,b,passages,audience,batch,visualReview=false){
           t.visualReview=true;
         }
         const res=await api('turn',{session:b.id,provider:b.provider,model:b.model,text,
-          recent,scene:t.sceneBefore,capture:true,preview});
+          originalObjective:b.turns.length>1?b.turns[0].input:undefined,recent,scene:t.sceneBefore,capture:true,preview});
         const reader=res.body.pipeThrough(new TextDecoderStream()).getReader();let tail='',done=false;
         while(true){
           const part=await reader.read();if(part.done)break;

@@ -107,6 +107,8 @@ def import_reader_room(data):
     folder=HERE/'reader-rooms'
     dest=folder/(data['id']+'.json')
     archive={key:data[key] for key in ('schema','id','title','prompt','feedback')}
+    if data.get('originalObjective'):
+        archive['originalObjective']=data['originalObjective']
     archive['revisions']=[]
     pictures={}
     for revision in data['revisions']:
