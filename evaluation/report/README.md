@@ -2,7 +2,7 @@
 
 [![Progress and the slide-quality decision](progress.png)](progress.png)
 
-[Revised cache slide at full size](../engineering/outcome-color/cache-misses--luna--current.png) · [Report source](authors/outcome-color-2.json)
+[Strip at full size](../engineering/sampling-strip/inverse-cdf--luna--current.png) · [Steps at full size](../engineering/sampling-steps/inverse-cdf--luna--current.png) · [Report source](authors/sampling-choice-1.json)
 
 <details><summary>Experiment plots and complete run atlas</summary>
 
@@ -116,21 +116,25 @@ Each keyed row links to its saved record and, when available, its exported figur
 |---|---|---|---|---|
 | [R042](../engineering/round2-replays/critical-path--luna--fieldguide.json) | critical-path | luna · fieldguide | — | Replay still rejected: Use labels of at most 20 characters. |
 | [R112](../engineering/lifetime-replay/immutable-snapshot--luna--payload.json) | immutable-snapshot | luna · payload | [PNG](../engineering/lifetime-replay/immutable-snapshot--luna--payload.png) | Offline editorial correction marks Y absent before allocation. The same original node layout now shows when Y is created and all three readings stay checkable. |
+| [R155](../engineering/sampling-steps/inverse-cdf--luna--current.json) | inverse-cdf | luna · current | [PNG](../engineering/sampling-steps/inverse-cdf--luna--current.png) | Same counts and draw. Shared editorial captions. Aligned names and chances plus the dotted projection identify C. |
+| [R156](../engineering/sampling-strip/inverse-cdf--luna--current.json) | inverse-cdf | luna · current | [PNG](../engineering/sampling-strip/inverse-cdf--luna--current.png) | Same counts and draw. Shared editorial captions. Contiguous lengths and the pointer identify C. |
+| [R148](../engineering/focus-recovery/jobs-long--luna--current.json) | jobs-long | luna · current | [PNG](../engineering/focus-recovery/jobs-long--luna--current.png) | Saved response. Correct numeric headline, original trailing error persists. |
+| [R149](../engineering/focus-recovery/jobs-short--luna--current.json) | jobs-short | luna · current | [PNG](../engineering/focus-recovery/jobs-short--luna--current.png) | Saved failed response. Validation applies to the displayed headline and recovers the correct first figure. |
 | [R017](../engineering/replays/lbfgs--luna--computed.json) | lbfgs | luna · computed | [PNG](../engineering/replays/lbfgs--luna--computed.png) | — |
 | [R120](../engineering/window-replay/sampling-jitter--luna--payload.json) | sampling-jitter | luna · payload | [PNG](../engineering/window-replay/sampling-jitter--luna--payload.png) · Reader accepted | Same original Luna commands. Equal-scale detail windows expose both measured errors and their 15.9-fold ratio. |
 | [R109](../engineering/transfer-replays/shaft-encoder--luna--payload.json) | shaft-encoder | luna · payload | [PNG](../engineering/transfer-replays/shaft-encoder--luna--payload.png) | The original two cosine expressions agree at all six 10 Hz encoder ticks. The measured residual is at floating-point roundoff. Recovered offline. |
 | [R018](../engineering/replays/svd--luna--compact.json) | svd | luna · compact | [PNG](../engineering/replays/svd--luna--compact.png) | — |
+
+### Offline replays · page 3 of 3
+
+[![Offline replays · page 3 of 3](atlas/offline-replays-R019.png)](atlas/offline-replays-R019.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
 | [R019](../engineering/replays/svd--terra--computed.json) | svd | terra · computed | [PNG](../engineering/replays/svd--terra--computed.png) | — |
 | [R043](../engineering/round2-replays/trie--luna--native.json) | trie | luna · native | — | Replay still rejected: Invalid figure panel field: 'nodes' |
 | [R044](../engineering/round2-replays/trust-region--luna--native.json) | trust-region | luna · native | — | Replay still rejected: Vector calculation failed: TypeError: not a function |
 | [R110](../engineering/transfer-replays/union-find--luna--shortlist.json) | union-find | luna · shortlist | [PNG](../engineering/transfer-replays/union-find--luna--shortlist.png) | The longer heading now renders. Two after-state arrows point past the root into empty space even though the caption states the correct parents. |
-
-### Offline replays · page 3 of 3
-
-[![Offline replays · page 3 of 3](atlas/offline-replays-R045.png)](atlas/offline-replays-R045.png)
-
-| Run | Topic | Model · condition | Figure | Review |
-|---|---|---|---|---|
 | [R045](../engineering/round2-replays/work-stealing--luna--fieldguide.json) | work-stealing | luna · fieldguide | [PNG](../engineering/round2-replays/work-stealing--luna--fieldguide.png) | The same five tasks make a four-slot versus three-slot schedule, visibly moving D to the idle worker. |
 
 ### Cohort-transfer · page 1 of 1
@@ -149,6 +153,15 @@ Each keyed row links to its saved record and, when available, its exported figur
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
 | [R139](../engineering/color-transfer/exposure-sampling--luna--current.json) | exposure-sampling | luna · current | [PNG](../engineering/color-transfer/exposure-sampling--luna--current.png) | Neutral destinations, correct complete counts. The prompt allows either wavelength. Luna highlighted the complementary infrared share (60% to 37.5%); it missed the predeclared visible-light comparison (40% to 62.5%). The same panel was emitted twice. |
+
+### Computed-focus · page 1 of 1
+
+[![Computed-focus · page 1 of 1](atlas/computed-focus-R144.png)](atlas/computed-focus-R144.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R144](../engineering/computed-focus/jobs-long--luna--current.json) | jobs-long | luna · current | [PNG](../engineering/computed-focus/jobs-long--luna--current.png) | Correct long-job headline; model wrote it freely. Malformed stream tail. |
+| [R145](../engineering/computed-focus/jobs-short--luna--current.json) | jobs-short | luna · current | [PNG](../engineering/computed-focus/jobs-short--luna--current.png) | The first draft wrongly said rise. The model revised the same panel with the computed title placeholder; the final PNG is correct. Stream complete. |
 
 ### Confirmation · page 1 of 1
 
@@ -185,6 +198,48 @@ Each keyed row links to its saved record and, when available, its exported figur
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
 | [R137](../engineering/destinations/cache-misses--luna--current.json) | cache-misses | luna · current | — | No drawing. The header omitted the group counts. |
+
+### Focus-compiled · page 1 of 1
+
+[![Focus-compiled · page 1 of 1](atlas/focus-compiled-R146.png)](atlas/focus-compiled-R146.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R146](../engineering/focus-compiled/jobs-long--luna--current.json) | jobs-long | luna · current | [PNG](../engineering/focus-compiled/jobs-long--luna--current.png) | Computed first headline is correct; trailing output invalid. |
+| [R147](../engineering/focus-compiled/jobs-short--luna--current.json) | jobs-short | luna · current | — | No image. Length validation rejected the model headline before it could be replaced. |
+
+### Focus-verification · page 1 of 1
+
+[![Focus-verification · page 1 of 1](atlas/focus-verification-R150.png)](atlas/focus-verification-R150.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R150](../engineering/focus-verification/jobs-short--luna--current.json) | jobs-short | luna · current | [PNG](../engineering/focus-verification/jobs-short--luna--current.png) | Fresh request. First numeric headline correct at 3.101 s. Later explicit caption also correct. Five commands and clean completion at 8.136 s. |
+
+### Inverse-sampling · page 1 of 1
+
+[![Inverse-sampling · page 1 of 1](atlas/inverse-sampling-R151.png)](atlas/inverse-sampling-R151.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R151](../engineering/inverse-sampling/inverse-cdf--luna--current.json) | inverse-cdf | luna · current | [PNG](../engineering/inverse-sampling/inverse-cdf--luna--current.png) | Correct interval widths and 0.63 in C. The pointer crosses the C label; the A label crowds its edges and the cut-point caption is close to the ticks. |
+
+### Named-focus · page 1 of 1
+
+[![Named-focus · page 1 of 1](atlas/named-focus-R152.png)](atlas/named-focus-R152.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R152](../engineering/named-focus/jobs-long--luna--current.json) | jobs-long | luna · current | [PNG](../engineering/named-focus/jobs-long--luna--current.png) | Long-job share and fourfold routing rate are correct. |
+| [R153](../engineering/named-focus/jobs-short--luna--current.json) | jobs-short | luna · current | [PNG](../engineering/named-focus/jobs-short--luna--current.png) | Correct short-job arithmetic underneath a headline that reverses the direction. Invalid stream tail. |
+
+### Partition-sampling · page 1 of 1
+
+[![Partition-sampling · page 1 of 1](atlas/partition-sampling-R154.png)](atlas/partition-sampling-R154.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R154](../engineering/partition-sampling/inverse-cdf--luna--current.json) | inverse-cdf | luna · current | [PNG](../engineering/partition-sampling/inverse-cdf--luna--current.png) | Correct cumulative bands and selected sample. Group labels have their own lane. The headline blurs the distinction between a fixed draw and the chance of C over repeated draws. |
 
 ### Payload · page 1 of 1
 
@@ -371,10 +426,11 @@ Each keyed row links to its saved record and, when available, its exported figur
 
 ### Sol report generation · page 2 of 2
 
-[![Sol report generation · page 2 of 2](atlas/Sol-report-generation-R090.png)](atlas/Sol-report-generation-R090.png)
+[![Sol report generation · page 2 of 2](atlas/Sol-report-generation-R157.png)](atlas/Sol-report-generation-R157.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R157](authors/sampling-choice-1.json) | sampling-choice | 6.2-sol · attempt 1 | [PNG](authors/sampling-choice-1.png) | — |
 | [R090](authors/selection-1.json) | selection | 6.2-sol · attempt 1 | [PNG](authors/selection-1.png) | — |
 
 </details>

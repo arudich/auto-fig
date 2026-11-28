@@ -5,3 +5,5 @@ Commit completed work at natural, verified checkpoints. Keep each commit focused
 Use Sol through Auto Fig’s drawing harness for visual experiment reports. Publish every recorded attempt, including failures and offline replays, in the run atlas.
 
 Lead project handoffs with a Sol-authored figure that opens directly from the reply. Show the goal, measured progress on a named sample, the decision it supports, and the next experiment. When asking about slide quality, show the actual candidate figures. Record agent grades and the user's slide-acceptance labels separately. Own correctness checks, routine grading, and engineering decisions. Continue worthwhile, authorized work across batch boundaries. Say exactly why control is returning and what, if anything, requires the user’s judgment.
+
+A reader’s answer closes that review. Record it and resume the next engineering experiment in the same turn. Use progress updates for routine checkpoints. When a new reader decision is needed, identify the exact figure, the question only the reader can answer, and how the answer will change the drawing guidance.

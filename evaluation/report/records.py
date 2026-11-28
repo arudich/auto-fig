@@ -11,10 +11,13 @@ SCORES=('fidelity_0_2','evidence_0_2','legibility_0_2')
 
 
 def records():
-    calibration=json.loads((ENG/'slide-calibration.json').read_text())
-    answer=calibration['reader_answer']
-    accepted={path:answer in ('Both',name) for name,path in calibration['candidates'].items()
-              if answer in (*calibration['candidates'],'Both','Neither')}
+    accepted={}
+    for file in ('slide-calibration.json','sampling-calibration.json'):
+        calibration=json.loads((ENG/file).read_text())
+        answer=calibration['reader_answer']
+        candidates=calibration['candidates']
+        if answer in (*candidates,'Both','Neither'):
+            accepted.update({path:answer in ('Both',name) for name,path in candidates.items()})
     cache=json.loads((ENG/'cache-calibration.json').read_text())
     if cache['reader_answer'] == 'No, as a standalone slide':
         accepted[cache['candidate']]=False
