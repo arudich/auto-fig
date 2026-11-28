@@ -2,7 +2,7 @@
 
 [![Progress and the slide-quality decision](progress.png)](progress.png)
 
-[Original at full size](../engineering/mechanism-networks/graph-laplacian--luna--current.png) · [Alternative at full size](../engineering/review-room-pilot/graph-laplacian--sol--current.png) · [Report source](authors/review-studio-2.json)
+[Approved revision at full size](../human/reader-rooms/images/6d8c5390d09ed0867f2b2044056bc3bb730c9349406246298318461be77cb8c3.png) · [Report source](authors/project-exports-2.json)
 
 <details><summary>Experiment plots and complete run atlas</summary>
 
@@ -249,6 +249,34 @@ Each keyed row links to its saved record and, when available, its exported figur
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
 | [R137](../engineering/destinations/cache-misses--luna--current.json) | cache-misses | luna · current | — | No drawing. The header omitted the group counts. |
+
+### Drawer-memory · page 1 of 2
+
+[![Drawer-memory · page 1 of 2](atlas/drawer-memory-R307.png)](atlas/drawer-memory-R307.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R307](../engineering/drawer-memory/consistent-hash--luna--cold.json) | consistent-hash | luna · cold | [PNG](../engineering/drawer-memory/consistent-hash--luna--cold.png) | The A-to-D slice is highlighted, but k3 lies beyond D. With clockwise successor ownership the slice used to belong to B, whereas the callout claims k1 through k3 move from A. The D label overlaps the heading. |
+| [R308](../engineering/drawer-memory/consistent-hash--luna--full.json) | consistent-hash | luna · full | [PNG](../engineering/drawer-memory/consistent-hash--luna--full.png) | Highlighting one slice and its three keys communicates locality. The server labels are piled in the center, so the old and new owners cannot be identified at the boundaries. Two keys also overlap the ownership rule. |
+| [R309](../engineering/drawer-memory/consistent-hash--luna--harness.json) | consistent-hash | luna · harness | [PNG](../engineering/drawer-memory/consistent-hash--luna--harness.png) | The marked arc from A to E contains k1 and k2, yet the example says they stay on A and moves k3 from outside that arc. Under the printed clockwise successor rule the old owner would be B. |
+| [R310](../engineering/drawer-memory/consistent-hash--luna--roots.json) | consistent-hash | luna · roots | [PNG](../engineering/drawer-memory/consistent-hash--luna--roots.png) | With clockwise ownership k3 lies between B and E and changes from C to E. k4 remains with C. The other keys keep their owners, making the localized change traceable. Key locations sit inside the circumference and the join label crowds its marker. |
+| [R311](../engineering/drawer-memory/cross-validation--luna--cold.json) | cross-validation | luna · cold | [PNG](../engineering/drawer-memory/cross-validation--luna--cold.png) | The held-out 100 changes the all-row maximum from 2 to 100. The second path fits A and B and explicitly applies that scale to C and D. Feature and fold headings collide and the top arrows cross. |
+| [R312](../engineering/drawer-memory/cross-validation--luna--full.json) | cross-validation | luna · full | — | No exported picture to inspect. |
+| [R313](../engineering/drawer-memory/cross-validation--luna--harness.json) | cross-validation | luna · harness | — | No exported picture to inspect. |
+| [R314](../engineering/drawer-memory/cross-validation--luna--roots.json) | cross-validation | luna · roots | [PNG](../engineering/drawer-memory/cross-validation--luna--roots.png) | Fold 1 shows the changed fitted range, but fold 2 swaps the colors while leaving fit rows and held out beneath the original positions. The arrows cross that contradictory row, and the bottom labels cross their boxes. |
+| [R315](../engineering/drawer-memory/union-find--luna--cold.json) | union-find | luna · cold | [PNG](../engineering/drawer-memory/union-find--luna--cold.png) | — |
+| [R316](../engineering/drawer-memory/union-find--luna--full.json) | union-find | luna · full | [PNG](../engineering/drawer-memory/union-find--luna--full.png) | — |
+
+### Drawer-memory · page 2 of 2
+
+[![Drawer-memory · page 2 of 2](atlas/drawer-memory-R317.png)](atlas/drawer-memory-R317.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R317](../engineering/drawer-memory/union-find--luna--harness.json) | union-find | luna · harness | — | — |
+| [R318](../engineering/drawer-memory/union-find--luna--roots.json) | union-find | luna · roots | [PNG](../engineering/drawer-memory/union-find--luna--roots.png) | — |
+| [R319](../engineering/drawer-memory/union-find--luna--seed.json) | union-find | luna · seed | — | — |
+| [R320](../engineering/drawer-memory/union-find--luna--source.json) | union-find | luna · source | [PNG](../engineering/drawer-memory/union-find--luna--source.png) | — |
 
 ### Focus-compiled · page 1 of 1
 
@@ -563,17 +591,18 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R138](authors/cache-review-1.json) | cache-review | 6.2-sol · attempt 1 | [PNG](authors/cache-review-1.png) | — |
 | [R132](authors/calibrated-1.json) | calibrated | 6.2-sol · attempt 1 | [PNG](authors/calibrated-1.png) | — |
 | [R088](authors/comparison-1.json) | comparison | 6.2-sol · attempt 1 | [PNG](authors/comparison-1.png) | — |
+| [R321](authors/drawer-memory-1.json) | drawer-memory | 6.2-sol · attempt 1 | [PNG](authors/drawer-memory-1.png) | — |
 | [R209](authors/fft-finish-1.json) | fft-finish | 6.2-sol · attempt 1 | [PNG](authors/fft-finish-1.png) | — |
 | [R195](authors/fft-groups-1.json) | fft-groups | 6.2-sol · attempt 1 | [PNG](authors/fft-groups-1.png) | — |
 | [R202](authors/fft-pairs-1.json) | fft-pairs | 6.2-sol · attempt 1 | [PNG](authors/fft-pairs-1.png) | — |
-| [R187](authors/fft-reader-review-1.json) | fft-reader-review | 6.2-sol · attempt 1 | [PNG](authors/fft-reader-review-1.png) | — |
 
 ### Sol report generation · page 2 of 3
 
-[![Sol report generation · page 2 of 3](atlas/Sol-report-generation-R192.png)](atlas/Sol-report-generation-R192.png)
+[![Sol report generation · page 2 of 3](atlas/Sol-report-generation-R187.png)](atlas/Sol-report-generation-R187.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R187](authors/fft-reader-review-1.json) | fft-reader-review | 6.2-sol · attempt 1 | [PNG](authors/fft-reader-review-1.png) | — |
 | [R192](authors/fft-sum-1.json) | fft-sum | 6.2-sol · attempt 1 | [PNG](authors/fft-sum-1.png) | — |
 | [R121](authors/handoff-1.json) | handoff | 6.2-sol · attempt 1 | [PNG](authors/handoff-1.png) | — |
 | [R122](authors/handoff-2.json) | handoff | 6.2-sol · attempt 2 | [PNG](authors/handoff-2.png) | — |
@@ -582,15 +611,17 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R111](authors/latency-1.json) | latency | 6.2-sol · attempt 1 | [PNG](authors/latency-1.png) | — |
 | [R142](authors/outcome-color-1.json) | outcome-color | 6.2-sol · attempt 1 | [PNG](authors/outcome-color-1.png) | — |
 | [R143](authors/outcome-color-2.json) | outcome-color | 6.2-sol · attempt 2 | [PNG](authors/outcome-color-2.png) | — |
-| [R270](authors/review-studio-1.json) | review-studio | 6.2-sol · attempt 1 | — | — |
-| [R157](authors/sampling-choice-1.json) | sampling-choice | 6.2-sol · attempt 1 | [PNG](authors/sampling-choice-1.png) | — |
+| [R322](authors/project-exports-1.json) | project-exports | 6.2-sol · attempt 1 | [PNG](authors/project-exports-1.png) | — |
 
 ### Sol report generation · page 3 of 3
 
-[![Sol report generation · page 3 of 3](atlas/Sol-report-generation-R167.png)](atlas/Sol-report-generation-R167.png)
+[![Sol report generation · page 3 of 3](atlas/Sol-report-generation-R323.png)](atlas/Sol-report-generation-R323.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R323](authors/project-exports-2.json) | project-exports | 6.2-sol · attempt 2 | [PNG](authors/project-exports-2.png) | — |
+| [R270](authors/review-studio-1.json) | review-studio | 6.2-sol · attempt 1 | — | — |
+| [R157](authors/sampling-choice-1.json) | sampling-choice | 6.2-sol · attempt 1 | [PNG](authors/sampling-choice-1.png) | — |
 | [R167](authors/scale-transfer-1.json) | scale-transfer | 6.2-sol · attempt 1 | — | — |
 | [R090](authors/selection-1.json) | selection | 6.2-sol · attempt 1 | [PNG](authors/selection-1.png) | — |
 | [R173](authors/threshold-legend-1.json) | threshold-legend | 6.2-sol · attempt 1 | [PNG](authors/threshold-legend-1.png) | — |
@@ -784,5 +815,29 @@ Each keyed row links to its saved record and, when available, its exported figur
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
 | [R306](../grader/rounds/001/proposal.json) | review rubric | sol · round 001 | — | Separate evidence that a decision was made from ease of reading its result. With prose covered, have the reviewer point to the mark that establishes which region, branch, or state the input enters. Between equally correct figures, prefer an unambiguous selector-to-destination link over a shorter outcome-label lookup when the competing figure leaves that link to projection or inference. |
+
+### Drawer optimizer · page 1 of 1
+
+[![Drawer optimizer · page 1 of 1](atlas/drawer-optimizer-R324.png)](atlas/drawer-optimizer-R324.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R324](../drawer/optimizer/cold--proposal.json) | proposal | sol · cold | — | The same prompt renders and exports without an unsupported-element error. The reader can follow the original parent chain, then see which pointers change, which were already direct, and that the representative stays the same. |
+| [R326](../drawer/optimizer/full--proposal.json) | proposal | sol · full | [A](../engineering/drawer-memory/union-find--luna--source.png) | A successful rerun completes a valid drawing in which the reader can follow E to R, see B, C, D, and E all redirected to R, and verify that A's pointer and the returned representative R stay unchanged. |
+| [R328](../drawer/optimizer/harness--proposal.json) | proposal | sol · harness | [A](../engineering/drawer-memory/union-find--luna--source.png) | The fix is visible when the before view traces E → D → C → B → A → R, the after view shows B, C, D, and E pointing directly to R, and A → R remains unchanged. R is identified as the representative in both views. |
+| [R330](../drawer/optimizer/roots--proposal.json) | proposal | sol · roots | [A](../engineering/drawer-memory/union-find--luna--source.png) | A fix is a complete, renderable command whose after view shows B, C, D, and E pointing directly to R, A → R unchanged, and R still labeled as the representative. |
+| [R325](../drawer/optimizer/cold--selector.json) | selector | sol · cold | [A](../engineering/drawer-memory/union-find--luna--cold.png) | Drawing arrowheads with supported primitives cleared the original rendering blocker, but it did not produce a readable or correct before-and-after comparison. Keep the parent contract for now. A retry should preserve the candidate’s supported primitives, separate the two states, and highlight only leaf and n1 as changed. The single partial-render timing does not establish a latency improvement. |
+| [R327](../drawer/optimizer/full--selector.json) | selector | sol · full | [A](../engineering/drawer-memory/union-find--luna--source.png) · [B](../engineering/drawer-memory/union-find--luna--full.png) | The proposed state check is sound, but this run did not demonstrate the intended repair on the original chain: B, C, D, and E should all point to R, while A already points to R. The candidate improved completion and caption accuracy, but made the central visual evidence harder to read and took longer to render in this single comparison. Keep the parent contract for now; test the check on the same input using the links renderer, which already distinguishes changed from unchanged edges. |
+| [R329](../drawer/optimizer/harness--selector.json) | selector | sol · harness | [A](../engineering/drawer-memory/union-find--luna--source.png) | The proposed check is sound: B, C, D, and E should point directly to R, A → R should remain unchanged, and R should remain the representative. Verifying every visited node without drawing intermediate steps would fix the error without adding clutter. But the candidate showed no visible benefit in this run. The parent's first panel rendered in 3.786 seconds; neither run provides a completed latency comparison. |
+| [R331](../drawer/optimizer/roots--selector.json) | selector | sol · roots | [A](../engineering/drawer-memory/union-find--luna--source.png) · [B](../engineering/drawer-memory/union-find--luna--roots.png) | Deriving the after state from the full traversal is a sound, transferable check, but this run does not show that it improved the diagram. The candidate neither verifies B, C, D, and E on the original input nor draws a readable after state for its replacement example. Keep the parent contract: its fixed-position comparison makes the pointer error visible, while the candidate's completion gain does not offset the loss of that comparison. |
+
+### Review studio revisions · page 1 of 1
+
+[![Review studio revisions · page 1 of 1](atlas/review-studio-revisions-R332.png)](atlas/review-studio-revisions-R332.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R332](../human/reader-rooms/turns/graph-diffusion/90ec8025-3b18-4021-ab6b-81c7b583de5b.json) | Heat Diffusion on a Graph | sol · reader request | [PNG](../human/reader-rooms/images/6d8c5390d09ed0867f2b2044056bc3bb730c9349406246298318461be77cb8c3.png) · Reader accepted | You don't need the word Graph in the title of a graph.  The subtitle should help us get more specific on the topic, not start to explain the actual mechanics of the example. Why are the updates not evenly spaced in time?  Is that an intentional choice?  Is the .2 multiplier for the update related to a dt of .2? |
+| [R333](../human/reader-rooms/turns/graph-diffusion/af3d44a1-d757-4b6c-9864-cc28a322a496.json) | Heat Diffusion on a Graph | sol · reader request | [PNG](../human/reader-rooms/images/49945dea4ef6d67c10b555a6f4f6bab82b5462c674a2eb469e43c01bb30fafff.png) · Reader declined | Since this is about graph diffusion and movement, simply giving a static rule is insufficient.  What progression over time are we looking at? |
 
 </details>

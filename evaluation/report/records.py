@@ -157,6 +157,26 @@ def records():
                          model=proposal['model'].split('-')[-1],arm='round '+path.parent.name,
                          status=proposal['status'],first=None,end=None,scores=None,image=None,
                          note=proposal.get('proposal',{}).get('change') or proposal.get('error'),readerSlideReady=None))
+    for path in sorted((ROOT/'evaluation/drawer/optimizer').glob('*--*.json')):
+        run=json.loads(path.read_text())
+        if run.get('phase') not in ('proposal','selector'):continue
+        answer=run.get('answer',{})
+        rows.append(dict(path=str(path.relative_to(ROOT)),group='drawer optimizer',topic=run['phase'],
+                         model=run['model'].split('-')[-1],arm=run['arm'],status=run['status'],first=None,
+                         end=run['elapsedMs']/1000 if 'elapsedMs' in run else None,scores=None,image=None,
+                         comparedImages=[p['path'] for p in run['images']],readerSlideReady=None,
+                         note=answer.get('reason') or answer.get('prediction') or run.get('error')))
+    rooms=ROOT/'evaluation/human/reader-rooms'
+    for path in sorted((rooms/'turns').glob('*/*.json')):
+        turn=json.loads(path.read_text())
+        history=json.loads((rooms/(turn['room']+'.json')).read_text())
+        verdict=next((e['value'] for e in reversed(history['feedback']) if e['revision']==turn['event'] and e['kind']=='decision'),None)
+        digest=turn['imageSha256']
+        image=str((rooms/'images'/(digest+'.png')).relative_to(ROOT)) if digest else None
+        rows.append(dict(path=str(path.relative_to(ROOT)),group='review studio revisions',topic=turn['title'],
+                         arm='reader request',model=(turn['model'] or 'unknown').split('-')[-1],
+                         status='saved revision' if digest else 'no saved revision',first=None,end=None,
+                         scores=None,image=image,note=turn['text'],readerSlideReady={'slide-ready':True,'revise':False}.get(verdict)))
     return rows
 
 

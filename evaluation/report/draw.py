@@ -18,6 +18,8 @@ from trial import measure
 
 MODEL='gpt-6.2-sol'
 REQUESTS={
+ 'project-exports': """Draw a short visual report to the reader who just exported a graph-diffusion review. Show what one Export click accomplishes in the local project and how a later engineering session knows which exports still need work. Use the actual accepted picture as the main evidence, with one evidenceSlots array entry keyed Approved revision preserving its aspect ratio. Show the number of revisions and feedback events, the decision on the final revision, and how the sealed grader compared with the reader's last preference on the ORIGINAL pair. Keep these two judgments visibly distinct. Use short direct labels and generous margins. The reader wants this to work without sending a file. State the next engineering use. No request to grade again.""",
+ 'drawer-memory': """Make a one-page scientific brief about testing improvement memory for the DRAWER. Show precisely where the memory is used: Sol proposes an instruction change, Luna draws, Sol inspects the drawings and selects an instruction, Luna tackles unseen prompts. Show the four branches in aligned rows with plain names. Use a compact comparison placing the two held-out tasks in separate columns, with 'pass', 'partial', or 'miss' at each cell (partial only when the stream is partial). Distinguish correct, visibly explained, readable finished images from mere stream completion. If multiple rows carried exactly the same selected instructions, label that and explain why variation between them cannot be an effect of memory in the drawer. Use the rejected edit to give one concrete reason the selectable change failed. Summarize the decision and next experiment. No claim of a winner; a single round per arm is very small. Short legible text, title and labels in clear hierarchies. Keep all text inside 1000 units; use data to generate the table. No image slots.""",
  'review-studio': """Make a compact standalone report on whether an automated judge can pick the diagram our reader prefers. Lead with the discrepancy between improvement on development topics and failure on other topics. Use a small aligned count display identifying the four pairs in each sample, and clearly distinguish match, opposite preference, and undetermined. Give the follow-up experiment's concrete win and losses. Then present the actual two new graph diffusion candidates at natural aspect ratio in evidenceSlots keyed exactly Original and Alternative. Keep them equally prominent and anonymous. Invite the reader to compare the diagrams in the linked room using the one concrete question in the data. Never suggest which one to prefer. Give the decision and next experiment clearly. Use large text and short lines, generous space, and a compact title.""",
  'human-history': """Make a visual handoff about recovering the reader's detailed editorial history. Lead with what was recovered, with the sources labeled clearly. Put the two actual binary-search previews side by side in two evidenceSlots keyed exactly Before and After; maintain aspect ratio and use the exact observed words to show how the reader distinguished clarity from balance, then accepted the revision. The previews are deliberately miniatures of overall composition. Below, compactly report the eight new historical specimens: four preferred revisions, three independent blind reviewers, each compared by total rubric score. Use a count display that makes matches, ties and reversals understandable. Give the decision and next experiment briefly. Keep text large with generous space and spell out what any count measures. Use data and do not overstate generalization. No approval question, no duplicate headers, and no title longer than one line.""",
  'blind-readers': """Author a standalone visual answer to the person whose historical slide decisions were tested. Give a clear takeaway in the headline. First show how often Luna, Terra and Sol recognized three accepted figures and rejected three declined ones. Use aligned, directly labeled counts on the same 0–3 scales. Identify the three paired subjects and what the reviewers actually saw. Distinguish recognizing the subject from agreeing with the reader. Below, show each of the four actual outcomes when Sol compared two versions twice, reversing their order. Use plain language such as 'picked yours twice', 'split', 'picked the other twice'; name the version for FFT and sampling. Keep the conclusion and next trial short. Audience has no knowledge of internal metrics. Use full words, strong type, generous gaps, clear boundaries and few labels. Maximum width 1000; leave room for every label. No evidence slot. No decorative dashboard or generic review request.""",
@@ -111,6 +113,44 @@ def replay_report(name,source_attempt,attempt):
 
 
 def data_for(name):
+    if name=='project-exports':
+        from PIL import Image
+        ledger=json.loads((ROOT/'evaluation/human/summary.json').read_text())
+        room=ledger['exportedReviewRooms']['graph-diffusion']
+        r=next(r for r in reversed(list(room['revisions'].values())) if r['judgments'].get('decision',{}).get('value')=='slide-ready')
+        path=ROOT/'evaluation/human'/r['image']
+        with Image.open(path) as im:
+            example=dict(key='Approved revision',path=str(path.relative_to(ROOT)),width=im.width,height=im.height,sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+        result=next(q for q in ledger['prospectiveReviews'] if q['room']=='graph-diffusion')
+        return dict(examples=[example],revisions=len(room['revisions']),feedbackEvents=room['events'],
+                    workflow=['Export into the project folder','Index the exact pictures and grades','Track new work until its use is recorded'],
+                    grades={k:r['judgments'][k]['value'] for k in ('orientation','mechanism','evidence','legibility')},
+                    originalPair=dict(reader=result['readerChoice'],grader=result['sealedPrediction'],agreement=result['result']),
+                    nextExperiment='Test whether a drawing of a changing system makes the time steps and their spacing visible.')
+    if name=='drawer-memory':
+        import csv
+        drawer=ROOT/'evaluation/drawer'
+        memory=json.loads((drawer/'source-memory.json').read_text())
+        with (ENG/'drawer-memory/reviews.csv').open() as f:
+            grades=list(csv.DictReader(f))
+        rows=[]
+        for arm,label in [('cold','Archived seed'),('harness','Evolved instructions'),('roots','Plus problem names'),('full','Plus full history')]:
+            decision=json.loads((drawer/'optimizer'/(arm+'--decision.json')).read_text())
+            cells=[]
+            for topic in ('consistent-hash','cross-validation'):
+                grade=next(r for r in grades if r['condition']==arm and r['topic']==topic)
+                ok=grade['stream_status']=='complete' and [grade[k] for k in ('fidelity_0_2','evidence_0_2')]==['2','2'] and grade['legibility_0_2']!='0'
+                cells.append(dict(topic=topic,result='pass' if ok else 'partial' if grade['stream_status']=='partial' else 'miss',
+                                  stream=grade['stream_status']))
+            rows.append(dict(arm=label,selected=decision['selected'],contract=decision['sha256'][:8],cells=cells))
+        times=[float(g['first_panel_ms'])/1000 for g in grades if g['first_panel_ms']]
+        return dict(rows=rows,sourceProblems=len(memory),sourceAttempts=sum(len(p['attempts']) for p in memory),
+                    timing=dict(rendered=len(times),attempts=len(grades),minSeconds=round(min(times),1),maxSeconds=round(max(times),1)),
+                    development='Union–find path compression',evaluation=['Consistent hashing','Cross-validation leakage'],
+                    rejectedEdit='The full-history suggestion fixed the written update, but overlapping arrows hid which pointers changed. Sol kept the parent.',
+                    rule='Pass: complete figure, correct mechanism, visible evidence and readable labels.',
+                    decision='Keep full memory in the comparison. This pilot cannot justify removing it.',
+                    nextExperiment='Repeat matched continuations on independent topic families. Track source regressions, quality, latency and cost.')
     if name=='review-studio':
         from collections import Counter
         from PIL import Image
