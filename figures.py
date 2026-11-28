@@ -8,6 +8,8 @@ from functools import lru_cache
 
 from brackets import range_bracket
 from curves import sample
+from math_labels import check_caption, prepare_label
+from matplotlib.text import Text
 from label_layout import place_labels
 
 import matplotlib as mpl
@@ -438,9 +440,8 @@ def _render(encoded):
     p=json.loads(encoded)
     kind=p['kind']
     if kind not in DRAW:raise ValueError('Unknown panel kind.')
-    words(p.get('headline',''),120)
-    words(p['title'],160)
-    words(p.get('key',''),640)
+    for value, limit in ((p.get('headline',''),120), (p['title'],160), (p.get('key',''),640)):
+        check_caption(words(value,limit))
     if kind=='vector':return vector(p)
     strip=kind=='array'
     with mpl.rc_context({'svg.fonttype':'none','svg.hashsalt':'autofig','font.family':'sans-serif','font.sans-serif':['DejaVu Sans','Arial','sans-serif'],
@@ -502,6 +503,10 @@ def _render(encoded):
         if kind in ('linear-map','schedule','accumulation','cohort'):
             ax.set_position([.025,.04,.95,.85])
         DRAW[kind](ax,p)
+        for artist in fig.findobj(Text):
+            label, math = prepare_label(artist.get_text())
+            artist.set_text(label)
+            artist.set_parse_math(math)
         if kind in ('geometry','pointmap'):
             place_labels(ax)
         out=io.StringIO()

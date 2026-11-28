@@ -22,6 +22,7 @@ function draw(tag,attrs,text=''){
 
 
 def vector(panel):
+    from math_labels import prepare_label, svg_math
     height=panel.get('height',600)
     source=panel.get('program')
     if type(height) is not int or not 180<=height<=1800:
@@ -80,7 +81,30 @@ def vector(panel):
             clean['marker-end']='url(#'+arrow_ids[color]+')'
         if not isinstance(value,str):
             raise ValueError('Vector text must be a string.')
-        SubElement(root,tag,clean).text=value if tag=='text' else None
+        if tag != 'text':
+            SubElement(root, tag, clean)
+            continue
+        label, math = prepare_label(value)
+        if not math:
+            SubElement(root, tag, clean).text = label
+            continue
+        size = float(clean.pop('font-size', 16))
+        weight = clean.pop('font-weight', 'normal')
+        if weight.isdigit():
+            weight = int(weight)
+        outline, width, height, depth = svg_math(label, size, weight)
+        anchor = clean.pop('text-anchor', 'start')
+        x = float(clean.pop('x', 0)) - {'middle': .5, 'end': 1}.get(anchor, 0) * width
+        y = float(clean.pop('y', 0))
+        baseline = clean.pop('dominant-baseline', 'alphabetic')
+        if baseline in ('middle', 'central'):
+            y += height / 2 - depth
+        elif baseline in ('hanging', 'text-before-edge'):
+            y += height - depth
+        elif baseline == 'text-after-edge':
+            y -= depth
+        outer = SubElement(root, 'g', clean)
+        SubElement(outer, 'path', {'d': outline, 'transform': f'translate({x} {y}) scale(1 -1)'})
     return tostring(root,encoding='unicode')
 
 
