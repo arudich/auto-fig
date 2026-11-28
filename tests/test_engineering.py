@@ -167,6 +167,19 @@ class EngineeringFigures(unittest.TestCase):
         with self.assertRaises(ValueError):
             labels()
 
+    def test_destination_highlight_is_neutral_unless_explicitly_colored(self):
+        from cohort_view import cohort
+        from figures import tone
+        from matplotlib.colors import to_hex
+        spec = dict(population='Messages', selection='Forwarded', destinations=['Local', 'Forwarded'],
+                    groups=[dict(label='A', total=3, selected=1), dict(label='B', total=2, selected=1)])
+        for overrides, expected in [({}, 'neutral'), ({'selectedTone': 'red'}, 'red')]:
+            ax = Figure().subplots()
+            cohort(ax, dict(spec, **overrides))
+            destination = ax.patches[-1]
+            self.assertEqual((to_hex(destination.get_facecolor()), to_hex(destination.get_edgecolor())),
+                             tone(expected))
+
     def test_linear_prediction_ruler_includes_both_tangent_intercepts(self):
         from linearization_view import linearization
         ax=Figure().subplots()

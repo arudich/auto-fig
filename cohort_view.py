@@ -26,7 +26,8 @@ def cohort(ax, panel):
         focus = panel.get('focus')
         if focus is not None and sum(label == focus for label, *_ in counts) != 1:
             raise ValueError('Choose a unique group label for focus.')
-        draw_destinations(ax, population, selection, destinations, counts, n, k, focus)
+        selected_style = tone(panel.get('selectedTone', 'neutral'))
+        draw_destinations(ax, population, selection, destinations, counts, n, k, focus, selected_style)
         return
 
     height=3.4+1.15*((len(counts)+1)//2)
@@ -72,7 +73,7 @@ def cohort(ax, panel):
                 value='0 items'
             ax.text(begin+.126,row,value,va='center',fontsize=10,weight='bold',color=INK)
 
-def draw_destinations(ax, population, selection, destinations, counts, total, selected, focus):
+def draw_destinations(ax, population, selection, destinations, counts, total, selected, focus, selected_style):
     """Trace two exhaustive outcomes. Each arrow means movement, and each count names its denominator."""
     from figures import INK, LINE, MUTED
 
@@ -102,7 +103,8 @@ def draw_destinations(ax, population, selection, destinations, counts, total, se
     for idx, (y, count, dest) in enumerate(zip((top, bottom), (total-selected, selected), destinations)):
         ax.annotate('', xy=(40, y), xytext=(33.8, y),
                     arrowprops=dict(arrowstyle='-|>', color=MUTED, lw=1.7))
-        box(40, y-16, 59, 32, 'white' if idx==0 else '#edf6f2', LINE if idx==0 else '#60a48e')
+        face, edge = selected_style if idx else ('white', LINE)
+        box(40, y-16, 59, 32, face, edge)
         label(42, y+7, fill(dest, 33), 13)
         label(97, y+7, f'{count:,}', 16, ha='right')
         for i, (name, n, take, color) in enumerate(counts):
