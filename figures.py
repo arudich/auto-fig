@@ -425,8 +425,10 @@ from cohort_view import cohort
 from linearization_view import linearization
 from sampled_views import accumulation, sampled
 from relationship_views import links
+from successor_view import successor
+from diffusion_view import diffusion
 
-DRAW={'curvature':curvature,'butterfly':butterfly,'threshold':threshold,'partition':partition,'linearization':linearization,'cohort':cohort,'links':links,'sampled':sampled,'accumulation':accumulation,'schedule':schedule,'linear-map':linear_map,'vector':vector,'elimination':elimination,'codebook':codebook,'cycle':cycle,'strips':strips,'spatial':spatial_views,'pointmap':pointmap,'trace':trace,'layers3d':layers3d,'geometry':geometry,'matrix':matrix,'array':array,'plot':plot,'tree':tree}
+DRAW={'diffusion':diffusion,'successor':successor,'curvature':curvature,'butterfly':butterfly,'threshold':threshold,'partition':partition,'linearization':linearization,'cohort':cohort,'links':links,'sampled':sampled,'accumulation':accumulation,'schedule':schedule,'linear-map':linear_map,'vector':vector,'elimination':elimination,'codebook':codebook,'cycle':cycle,'strips':strips,'spatial':spatial_views,'pointmap':pointmap,'trace':trace,'layers3d':layers3d,'geometry':geometry,'matrix':matrix,'array':array,'plot':plot,'tree':tree}
 
 
 @lru_cache(maxsize=96)
@@ -453,6 +455,10 @@ def _render(encoded):
             width,height=10,3.5
         if kind=='cohort':
             width,height=10,3.4+1.15*((len(items(p['groups'],4,2))+1)//2)
+        if kind=='diffusion':
+            width,height=10,7.4
+        if kind=='successor':
+            width,height=12,6.1
         if kind=='curvature':
             width,height=11,5
         if kind=='butterfly':
@@ -502,6 +508,10 @@ def _render(encoded):
 def unpack_computed_data(panel):
     """Accept the same inputs in a data envelope for the two computed mechanisms."""
     fields = {'butterfly': ('samples', 'k'), 'curvature': ('matrix', 'path')}
+    fallback = {'successor':'Clockwise Ownership on a Hash Ring','diffusion':'Diffusion on a Weighted Network'}
+    kind = panel.get('kind')
+    if isinstance(kind,str) and kind in fallback and 'title' not in panel:
+        panel = dict(panel,title=panel.get('headline') or fallback[kind])
     if panel.get('kind') not in fields or 'data' not in panel:
         return panel
     nested = panel['data']

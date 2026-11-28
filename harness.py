@@ -20,6 +20,15 @@ def input_context(recent,scene,text):
     window_search=re.search(r"\b(search|query|selection) (box|window|region)|\brange (search|query)",text,re.I)
     has_order_code=re.search(r'permutations?|orders? to name|order(?:s|ing)? the (?:other|remaining)|slot orders',text,re.I)
     message_task=re.search(r'\b(message|encode|decode|code|secret|hidden|pocket)\w*\b',text,re.I)
+    ring = re.search(r'consistent hash|(?:shard|hash|token|server|storage) ring|ring of (?:nodes|servers)', text, re.I)
+    event = re.search(r'join|leav|remov|disappear|fail|add|insert|depart', text, re.I)
+    if not scene and ring and event and not re.search(r'counter.?clockwise|anti.?clockwise|predecessor|virtual nodes?|replica',text,re.I):
+        data['drawing_contract'] = 'successor'
+    exchange = re.search(r'diffus|exchang|spread|conduct|laplacian', text, re.I)
+    network = re.search(r'graph|network|neighbou?r|chambers?|reservoirs?', text, re.I)
+    substance = re.search(r'heat|thermal|dye|temperature|concentration', text, re.I)
+    if not scene and exchange and network and substance and not re.search(r'one.way|directed|unequal|source term|nonlinear|advection',text,re.I):
+        data['drawing_contract'] = 'diffusion'
     if not scene and has_order_code and message_task:
         data['drawing_contract']='permutation'
     if not scene and re.search(r"binary search|bisect(?:ion)? search",text,re.I):
@@ -34,6 +43,23 @@ def for_turn(prompt):
         context=json.loads(prompt)
     except ValueError:
         return instructions()
+    if isinstance(context, dict) and context.get('drawing_contract') in ('successor','diffusion'):
+        api = (ROOT/'drawing-api.md').read_text().splitlines()
+        kind = context['drawing_contract']
+        signature = next(line for line in api if line.startswith(kind+':'))
+        example = ('For a free diffusion example use pulse and make the weak link join two internally '
+                   'connected groups.' if kind=='diffusion' and re.search(r'cluster|group',context.get('text',''),re.I)
+                   else 'Keep any stated initial conditions exactly.')
+        fields = ('size, nodes, join OR leave, keys' if kind=='successor' else
+                  'edges, dt, unit, quantity, initial OR pulse, optional focus, optional groups')
+        return (f'Your job is to supply the DATA for a {kind} figure. Output one JSON object. '
+                f'Start with "op":"panel","kind":"{kind}","id":"main", then the actual data fields: '
+                +fields+'. End with a short subject in headline and a title of at most 8 words. '
+                'The renderer draws and explains the result from your inputs. Put any separate insight in key '
+                '(at most one short sentence). Do not work out the result in the title. '
+                'Preserve every stated input. '+example+'\n'+signature+
+                '\nFor other mechanisms use kind vector, height, and a JavaScript program drawing static '
+                'SVG via draw(tag,attrs,text). Canvas width 1000.')
     if isinstance(context, dict) and context.get('drawing_contract')=='interval':
         api='\n'.join(line for line in (ROOT/'drawing-api.md').read_text().splitlines() if line.startswith(('elimination:', 'strips:', 'vector:')))
         return ((ROOT/'drawing.md').read_text()+'\nThe elimination panel computes the surviving interval and comparison cost from supplied probes. Use it when those quantities explain the decision. Strips can align other discrete states. '+api)
