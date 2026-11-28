@@ -1,0 +1,102 @@
+{
+  "model": "gpt-6.2-sol",
+  "imageSha256": "432d0e0d58bc680ecdde80542175ff22918329eadaa92cca37f7ec565729c63c",
+  "sentPngSha256": "74420de139cd9d1b20a217cfb1aa1e13c8ad6f11e4aa04374b96f964be73bf54",
+  "rubricSha256": "6ceb62e934077a69f0b53f61ba3651db3036242b10414dcecb77685d89fa3578",
+  "question": "Read this figure and return your independent review.",
+  "status": "complete",
+  "usage": {
+    "input_tokens": 1398,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 682,
+    "output_tokens_details": {
+      "reasoning_tokens": 203
+    },
+    "total_tokens": 2080,
+    "attribution": {
+      "items": {
+        "msg_08a6ede8fd72dec6016b0b182ad14887d2aa94ad5feec6e468": {
+          "input_tokens": 1007,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 12,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 995,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_08a6ede8fd72dec6016b0b1830fe3087d287c99d95f133b70b": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 479,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 479
+            }
+          ]
+        },
+        "rs_08a6ede8fd72dec6016b0b1830ecc087d2b03aea3151846cbb": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 203
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 389,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "review": {
+    "likelyPrompt": "Explain how someone who draws five cards can hide one and arrange the other four so a partner can identify the hidden card, then decode the arrangement shown.",
+    "mechanism": "Hide a card of the majority color: if three or four visible cards share a color, that color identifies the hidden card’s color and the 24 possible orders provide enough codes. With two of each color, the lead card signals the hidden color and leaves 12 orders; choosing a short jump in that color’s cycle puts the hidden card among the next 12 unseen cards after the later visible card of that color.",
+    "visibleTrace": "The top row has two reds and two blacks, and the red 8♥ leads, so the pocket card is red. Starting after the later visible red, K♦, the count wraps to A♥ first and 2♥ second; the highlighted second row matches the exact displayed order and names 2♥.",
+    "ambiguity": "The slide shows only selected rows of one agreed pairing, so a reader can decode the displayed order but cannot reconstruct the full order-to-card mapping from the slide alone. I also had to infer why the jump starts from the later visible card in either case: once the jump’s endpoint is hidden, its starting card is later than the other remaining card of that color.",
+    "ratings": {
+      "orientation": {
+        "score": 3,
+        "reason": "The title, four numbered slots, pocket icon, and deal instructions identify the puzzle and what the reader must recover."
+      },
+      "mechanism": {
+        "score": 2,
+        "reason": "The color split and short-jump diagram explain how the possibilities are narrowed, but the partial pairing table does not specify how to number the orders in general."
+      },
+      "evidence": {
+        "score": 3,
+        "reason": "The two-step wraparound from K♦, the numbered candidate strip, and the highlighted matching order all visibly lead to 2♥."
+      },
+      "legibility": {
+        "score": 3,
+        "reason": "The section headings establish a clear reading order, and the boxed 2♥ and shaded table row make the result easy to match to the top display."
+      }
+    }
+  },
+  "elapsedMs": 15666,
+  "raw": "{\n  \"likelyPrompt\": \"Explain how someone who draws five cards can hide one and arrange the other four so a partner can identify the hidden card, then decode the arrangement shown.\",\n  \"mechanism\": \"Hide a card of the majority color: if three or four visible cards share a color, that color identifies the hidden card’s color and the 24 possible orders provide enough codes. With two of each color, the lead card signals the hidden color and leaves 12 orders; choosing a short jump in that color’s cycle puts the hidden card among the next 12 unseen cards after the later visible card of that color.\",\n  \"visibleTrace\": \"The top row has two reds and two blacks, and the red 8♥ leads, so the pocket card is red. Starting after the later visible red, K♦, the count wraps to A♥ first and 2♥ second; the highlighted second row matches the exact displayed order and names 2♥.\",\n  \"ambiguity\": \"The slide shows only selected rows of one agreed pairing, so a reader can decode the displayed order but cannot reconstruct the full order-to-card mapping from the slide alone. I also had to infer why the jump starts from the later visible card in either case: once the jump’s endpoint is hidden, its starting card is later than the other remaining card of that color.\",\n  \"ratings\": {\n    \"orientation\": {\n      \"score\": 3,\n      \"reason\": \"The title, four numbered slots, pocket icon, and deal instructions identify the puzzle and what the reader must recover.\"\n    },\n    \"mechanism\": {\n      \"score\": 2,\n      \"reason\": \"The color split and short-jump diagram explain how the possibilities are narrowed, but the partial pairing table does not specify how to number the orders in general.\"\n    },\n    \"evidence\": {\n      \"score\": 3,\n      \"reason\": \"The two-step wraparound from K♦, the numbered candidate strip, and the highlighted matching order all visibly lead to 2♥.\"\n    },\n    \"legibility\": {\n      \"score\": 3,\n      \"reason\": \"The section headings establish a clear reading order, and the boxed 2♥ and shaded table row make the result easy to match to the top display.\"\n    }\n  }\n}"
+}
