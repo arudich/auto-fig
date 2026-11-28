@@ -49,76 +49,60 @@ def butterfly(ax, panel):
         ax.add_patch(FancyBboxPatch((x,y), width,height, boxstyle='round,pad=0,rounding_size=8',
                                    linewidth=0, facecolor=color, zorder=-1))
 
-    # Each formula term sits above its own definition. All frequencies share the same samples.
-    label(12, 23, 'Measure How Strongly Each Frequency Appears', 18)
-    label(12, 58, f'N = {n} evenly spaced samples. Each frequency bin k tests k cycles across the record.', 12)
-    band(10, 82, 558, 136, '#f1f5f7')
-    label(76, 137, r'$X[k]$', 26, INK, 'center', True)
-    label(146, 137, '=', 23, MUTED, 'center')
-    label(212, 131, r'$\sum_{n=0}^{N-1}$', 23, INK, 'center', True)
-    label(309, 137, r'$x[n]$', 26, INK, 'center', True)
-    label(367, 137, '·', 23, MUTED, 'center')
-    label(463, 137, r'$e^{-2\pi i k n/N}$', 25, purple, 'center', True)
-    for x, token, desc in ((76,'Bin result','complex value'), (212,'Sum','all samples'),
-                           (309,'Sample','at index n'), (463,'Phase weight','a unit arrow')):
-        label(x, 184, token, 11.5, purple if x == 463 else INK, 'center')
-        label(x, 204, desc, 10.2, MUTED, 'center')
+    def phase_arrow(x, y, freq, index, radius, color):
+        angle=-2*math.pi*freq*index/n
+        ax.add_patch(Circle((x,y),radius,ec='#b5c2c7',fc='white',lw=.85))
+        ax.plot([x,x+radius],[y,y],color='#a7b3b6',lw=1)
+        tip=(x+radius*math.cos(angle),y-radius*math.sin(angle))
+        ax.add_patch(FancyArrowPatch((x,y),tip,arrowstyle='-|>',color=color,lw=1.8,
+                                     mutation_scale=min(radius*.8,11),shrinkA=0,shrinkB=0))
 
-    label(604, 94, 'Strength in Each Bin', 13)
-    spectrum = np.abs(np.fft.fft(samples))
-    chart = ax.inset_axes([.612, 1-204/912, .35, 90/912])
-    indices = np.arange(n)
-    chart.bar(indices, spectrum, color=[purple if j in (k, other) else '#bdcbd0' for j in indices], width=.6)
-    chart.set_xlim(-.7, n-.3)
-    chart.set_ylim(0, max(float(max(spectrum))*1.25, 1e-8))
-    for j in (k, other):
-        chart.annotate(display(spectrum[j]), (j,spectrum[j]), xytext=(0,3), textcoords='offset points',
-                       ha='center', color=purple, fontsize=9, weight='bold')
-    chart.set_xticks(indices)
-    chart.tick_params(axis='x', length=0, pad=3, labelsize=8.5)
-    chart.set_yticks([])
-    for edge in ('top','left','right'):
-        chart.spines[edge].set_visible(False)
-    chart.spines['bottom'].set_color('#a6b5ba')
-    label(604, 239, 'Bar height = |X[k]|', 11, MUTED)
-    label(966, 239, 'bin k', 10.5, MUTED, 'right')
-    label(12, 244, 'Weight each sample by its arrow, then add the arrows tip to tail.', 11.6)
+    input_color = '#146561'
+    # Start with the promised pieces. Positions in both boxes refer to the same input.
+    label(12, 15, f'Split the Fourier Sum for Bin {k} Into Even and Odd Positions', 18)
+    label(12, 41, f'N = {n} samples. Bin k tests k cycles per record. Scale each phase arrow by its input value, then add.', 11.6)
+    label(69, 92, r'$X[k]$', 24, purple, 'center', True)
+    label(139, 92, '=', 20, MUTED, 'center')
+    label(197, 90, r'$\sum_{n=0}^{N-1}$', 19, INK, 'center', True)
+    label(291, 92, r'$x[n]$', 24, input_color, 'center', True)
+    label(348, 92, '·', 20, MUTED, 'center')
+    label(438, 92, r'$e^{-2\pi i kn/N}$', 23, INK, 'center', True)
+    label(560, 92, '=', 20, MUTED, 'center')
+    label(651, 92, 'E', 23, blue, 'center')
+    label(741, 92, '+', 20, MUTED, 'center')
+    label(832, 92, 'T', 23, amber, 'center')
+    for x, desc, color in ((69,'Complex result',purple),(197,'Sum',INK),(291,'Input value',input_color),
+                           (438,'Phase weight',INK),(651,'Even sum',blue),(832,'Odd sum',amber)):
+        label(x, 136, desc, 11.5, color, 'center')
 
-    ax.plot([12, 981], [268, 268], lw=1, color='#cdd9dd')
-    label(12, 296, 'Which Terms Can Two Bins Share?', 18)
-    label(12, 330, f'Moving from bin {k} to bin {other} adds n half-turns to the weight at index n.', 12)
-    label(978, 330, r'$e^{-\pi i n}=(-1)^n$', 16, purple, 'right', True)
-    left, right = 172, 983
-    pitch = (right-left)/n
-    radius = min(18, pitch*.31)
-    for j, sample in enumerate(samples):
-        x = left+(j+.5)*pitch
-        color = blue if j%2 == 0 else amber
-        band(x-pitch*.46, 354, pitch*.92, 162, '#eff5fb' if j%2 == 0 else '#fcf3e9')
-        label(x, 369, str(j), 11.4, color, 'center')
-        label(x, 397, display(sample), 11 if n < 16 else 8.5, INK, 'center')
-        for freq, y in ((k,443), (other,492)):
-            angle = -2*math.pi*freq*j/n
-            # The data axes point down; complex positive imaginary points up.
-            tip = (x+radius*math.cos(angle), y-radius*math.sin(angle))
-            ax.add_patch(Circle((x,y), radius, ec='#bcc6c9', fc='white', lw=.75))
-            ax.plot([x-radius,x+radius],[y,y], color='#d6dedf', lw=.55)
-            ax.add_patch(FancyArrowPatch((x,y), tip, arrowstyle='-|>', color=color,
-                                         lw=1.7, mutation_scale=9, shrinkA=0, shrinkB=0))
-    for y, text in ((369,'Index n'),(397,'Sample x[n]'),(443,f'Weight at bin {k}'),(492,f'Weight at bin {other}')):
-        label(12, y, text, 11.5, MUTED)
-    label(178, 539, 'Even n  ·  whole turns  →  same arrow', 12, blue)
-    label(600, 539, 'Odd n  ·  extra half-turn  →  reversed arrow', 12, amber)
+    for parity, left, symbol, name, color, fill, total in (
+        (0,10,'E','Even',blue,'#eff5fb',even), (1,508,'T','Odd',amber,'#fcf3e9',odd_term)
+    ):
+        band(left, 155, 479, 183, fill)
+        label(left+15, 176, f'Sum the {name} Positions', 14.5, color)
+        label(left+15, 205, 'Index n', 10.5, MUTED)
+        label(left+15, 231, 'Sample x[n]', 10.5, input_color)
+        label(left+15, 260, 'Phase weight', 10.5, color)
+        group=range(parity,n,2)
+        for col,j in enumerate(group):
+            x=left+112+(col+.5)*355/len(group)
+            label(x, 205, str(j), 11.5, color, 'center')
+            label(x, 231, display(samples[j]), 10 if n==16 else 12, input_color, 'center')
+            phase_arrow(x,260,k,j,12,color)
+        desc='even' if parity==0 else 'odd'
+        label(left+18, 296, symbol+' =', 14, color)
+        label(left+87, 291, rf'$\sum_{{n\;\mathrm{{{desc}}}}}$', 15, color, 'center', True)
+        label(left+152, 296, r'$x[n]$', 15, input_color, 'center', True)
+        weight = r'$1$' if k==0 else rf'$e^{{-2\pi i\,{"n" if k==1 else str(k)+"n"}/{n}}}$'
+        label(left+216, 296, weight, 14, INK, 'center', True)
+        label(left+457, 295, '=  '+display(total), 12.5, color, 'right')
 
-    ax.plot([12,981],[565,565],lw=1,color='#cdd9dd')
-    label(12, 593, 'Reuse Two Half-Size Transforms', 18)
-    label(12, 632, 'E   Even-index sum', 13, blue)
-    label(32, 659, f'{n//2}-point transform of the even samples', 10.8, MUTED)
-    label(32, 684, '=  '+display(even), 14, blue)
-    label(12, 734, 'T   Odd-index sum', 13, amber)
-    label(32, 761, f'{n//2}-point transform of the odd samples', 10.8, MUTED)
-    label(32, 786, r'rotated by $e^{-2\pi i k/N}$', 11, MUTED, math=True)
-    label(32, 812, '=  '+display(odd_term), 14, amber)
+        detail = f'{n//2}-point transform of the even samples' if parity==0 else (
+            f'{n//2}-point transform of the odd samples, rotated by {display(-360*k/n)}°')
+        label(left+15, 325, detail, 9.8, MUTED)
+
+    label(12, 362, 'Use Both Sums Twice', 18)
+    label(12, 390, f'Compute E and T once. Add them for bin {k}. Subtract T from E for bin {other}.', 12)
 
     # Same scale and origin across both sums; the purple chord is what the spectrum measures.
     pts = np.array([0, even, first, second])
@@ -126,9 +110,13 @@ def butterfly(ax, panel):
     ymin, ymax = min(pts.imag), max(pts.imag)
     cx, cy = (xmin+xmax)/2, (ymin+ymax)/2
     scale = max(xmax-xmin, ymax-ymin) or 1
-    for x, freq, sign, value in ((550,k,'+',first),(844,other,'−',second)):
-        label(x, 633, f'Bin {freq}     E {sign} T', 14, INK, 'center')
-        box = ax.inset_axes([(x-112)/1000,1-800/912,.224,152/912])
+    for x, freq, sign, value in ((153,k,'+',first),(445,other,'−',second)):
+        label(x-55, 425, f'X[{freq}]', 16, purple, 'center')
+        label(x-16, 425, '=', 14, MUTED, 'center')
+        label(x+14, 425, 'E', 16, blue, 'center')
+        label(x+44, 425, sign, 14, MUTED, 'center')
+        label(x+75, 425, 'T', 16, amber, 'center')
+        box = ax.inset_axes([(x-112)/1000,1-522/912,.224,84/912])
         box.set(xlim=(cx-.83*scale,cx+.83*scale), ylim=(cy-.58*scale,cy+.58*scale), aspect='equal')
         box.axis('off')
         # Collinear contributions can retrace the same pixels. Offset the parallel
@@ -147,8 +135,41 @@ def butterfly(ax, panel):
                               color=color,linestyle=style,lw=1.9,mutation_scale=12,
                               connectionstyle='arc3,rad=0',shrinkA=0,shrinkB=0))
         box.scatter([0],[0], s=18, color=INK, zorder=5)
-        label(x, 822, f'X[{freq}] = '+display(value), 12, INK, 'center')
-        label(x, 847, f'Arrow length  {display(abs(value))}', 11.5, purple, 'center')
+        label(x, 542, f'X[{freq}] = '+display(value), 12, purple, 'center')
+        label(x, 564, f'Arrow length  {display(abs(value))}', 11.5, purple, 'center')
+
+    label(645, 423, 'Strength Across All Frequencies', 14)
+    spectrum = np.abs(np.fft.fft(samples))
+    chart = ax.inset_axes([.655,1-510/912,.306,70/912])
+    indices = np.arange(n)
+    chart.bar(indices, spectrum, color=[purple if j in (k,other) else '#bdcbd0' for j in indices], width=.62)
+    chart.set(xlim=(-.7,n-.3), ylim=(0,max(float(max(spectrum)),1e-12)*1.35), xticks=indices, yticks=[])
+    chart.tick_params(axis='x', length=0, pad=3, labelsize=8.5)
+    for edge in ('top','left','right'):
+        chart.spines[edge].set_visible(False)
+    chart.spines['bottom'].set_color('#a6b5ba')
+    for j in (k,other):
+        chart.annotate(display(spectrum[j]),(j,spectrum[j]),xytext=(0,3),textcoords='offset points',
+                       ha='center',color=purple,fontsize=9,weight='bold')
+    label(645, 547, f'Purple bars = our two results, bins {k} and {other}', 10.7, purple)
+    label(645, 569, 'Each bar height is the magnitude |X[k]|.', 10.7, MUTED)
+    ax.plot([12,981],[592,592],lw=1,color='#cdd9dd')
+
+    label(12, 622, 'Why the Odd Sum Reverses', 18)
+    label(12, 654, 'Compare the same input in both bins. Each arrow shows its phase weight, measured clockwise from the right.', 11.8)
+    label(26, 688, 'Fixed Sample', 11.5, MUTED)
+    for x,freq in ((285,k),(554,other)):
+        label(x, 688, f'Weight at bin {freq}', 11.5, INK)
+    label(786, 688, 'Extra Rotation', 11.5, MUTED)
+    for j,y,color in ((2,731,blue),(1,805,amber)):
+        band(10,y-27,972,55,'#eff5fb' if j%2==0 else '#fcf3e9')
+        label(26,y,f'n = {j}   ·   '+('even' if j==2 else 'odd'),13,color)
+        for x,freq in ((285,k),(554,other)):
+            turns=freq*j
+            phase_arrow(x,y,freq,j,20,color)
+            label(x+35,y,f'{turns}/{n} turn',12,color)
+        label(786,y,'1 turn  ·  same' if j==2 else '½ turn  ·  reversed',12.5,color)
+    label(12, 851, 'For every index n, the extra rotation is n/2 turns. Even positions keep their weight. Odd positions reverse.', 11.2)
 
     band(10, 871, 973, 41, '#eaf1f3')
     label(24, 892, 'Repeat at Every Split', 13)
