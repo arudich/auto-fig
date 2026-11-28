@@ -14,6 +14,8 @@ from urllib.parse import parse_qs, urlsplit
 
 import harness
 import mic_bridge
+import review_studio
+import sqlite3
 import auth
 import figures
 from cohort_view import share_headline
@@ -148,6 +150,20 @@ class Handler(SimpleHTTPRequestHandler):
         if not self.allowed():
             return
         url = urlsplit(self.path)
+        if url.path == "/api/reviews":
+            query=parse_qs(url.query)
+            try:
+                result=review_studio.get(query.get('room',[None])[0],query.get('image',[None])[0],query.get('export')==['1'])
+                if isinstance(result,bytes):
+                    self.send_response(200)
+                    self.send_header('Content-Type','image/png')
+                    self.send_header('Content-Length',str(len(result)))
+                    self.end_headers()
+                    self.wfile.write(result)
+                    return
+                return self.reply(result)
+            except (ValueError,OSError,sqlite3.Error) as exc:
+                return self.reply({'error':str(exc)},400)
         if url.path == "/api/comparison":
             titles={'binary-search':'Binary and linear search','octrees':'BVH and octree',
                     'four-card-code':'Four-card majority-color code','four-card-parity':'Four-card parity code'}
@@ -177,10 +193,13 @@ class Handler(SimpleHTTPRequestHandler):
         if self.headers.get("Origin") != "http://" + self.headers["Host"] or self.headers.get_content_type() != "application/json":
             return self.send_error(403)
         length = int(self.headers.get("Content-Length",0))
-        if not 0 < length <= 2000000:
+        limit=10000000 if self.path.startswith('/api/reviews/') else 2000000
+        if not 0 < length <= limit:
             return self.send_error(413)
         try:
             data = json.loads(self.rfile.read(length))
+            if self.path.startswith("/api/reviews/"):
+                return self.reply(review_studio.post(self.path.rsplit('/',1)[1],data))
             if self.path.startswith("/api/microphone/"):
                 return self.reply(mic_bridge.exchange(self.path.rsplit("/",1)[1],data,self.headers["Origin"]))
             if self.path == "/api/prepare":
@@ -216,7 +235,7 @@ class Handler(SimpleHTTPRequestHandler):
                     raise ValueError("Visual review requires a rendered PNG.")
                 preview["preview_png"]=image
             prompt = harness.input_context(data["recent"],data["scene"],data["text"])
-        except (KeyError, TypeError, ValueError, OSError) as e:
+        except (KeyError, TypeError, ValueError, OSError, sqlite3.Error) as e:
             return self.reply({"error":str(e)},400)
         self.send_response(200)
         self.send_header("Content-Type","application/x-ndjson")

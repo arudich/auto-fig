@@ -1,0 +1,95 @@
+{
+  "id": "graph-laplacian",
+  "model": "gpt-6.2-sol",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "graph-diffusion",
+      "kind": "vector",
+      "headline": "Graph Laplacian: Local Differences Drive Diffusion",
+      "title": "Heat flows along each edge from warmer to cooler vertices",
+      "height": 536,
+      "span": "full",
+      "program": "const x=[180,500,820], names=['A','B','C'], T=[20,50,30], edges=[[0,1],[1,2]], h=0.2, ink='#203044', gray='#526477', teal='#146c5a', blue='#355f97'; const L=[0,0,0]; const flux=edges.map(([i,j])=>{const d=T[i]-T[j];L[i]+=d;L[j]-=d;return {hot:d>0?i:j,cold:d>0?j:i,amount:Math.abs(d)};}); const after=T.map((t,i)=>t-h*L[i]); const flat=T.map(()=>30); const flatL=flat.map((t,i)=>edges.reduce((s,[a,b])=>s+(a===i?t-flat[b]:b===i?t-flat[a]:0),0)); const text=(x,y,s,size=20,color=ink)=>fig.text(x,y,s,size,color); const sign=n=>n>0?'+'+n:n<0?'−'+Math.abs(n):'0'; function node(i,y,v,fill){draw('circle',{cx:x[i],cy:y,r:39,fill,stroke:blue,'stroke-width':2});text(x[i],y-12,names[i],16,blue);text(x[i],y+11,v+'°',24);} function arrow(a,b,y,w){const dir=Math.sign(b-a);fig.line([a,y],[b-dir*12,y],teal,w);draw('polygon',{points:`${b},${y} ${b-dir*16},${y-8} ${b-dir*16},${y+8}`,fill:teal});} text(500,23,'Illustrative example · each edge has weight 1',19,gray); flux.forEach(({hot,cold,amount})=>{const dir=Math.sign(cold-hot), mid=(x[hot]+x[cold])/2;arrow(x[hot]+dir*46,x[cold]-dir*46,103,amount/5);text(mid,74,`${T[hot]} − ${T[cold]} = ${amount}`,20,teal);}); T.forEach((t,i)=>node(i,103,t,'#d9e8fa')); text(500,166,'Graph Laplacian (LT): add “own temperature − neighbor temperature” over each edge',18,gray); const terms=T.map((t,i)=>edges.flatMap(([a,b])=>a===i?[`(${t} − ${T[b]})`]:b===i?[`(${t} − ${T[a]})`]:[]).join(' + ')); terms.forEach((s,i)=>text(x[i],199,s+' = '+sign(L[i]),20)); fig.line([65,224],[935,224],'#ccd7e0',1); text(500,250,'Diffusion rate = −LT     ·     One step: add 0.2 × rate',20); after.forEach((t,i)=>{text(x[i],287,`${sign(-L[i])}°/time`,22,teal);fig.arrow([x[i],304],[x[i],329],teal);node(i,376,t,'#c4e8dd');}); fig.line([65,431],[935,431],'#ccd7e0',1); text(500,455,'Constant field: every edge difference is zero, so nothing changes',20); edges.forEach(([i,j])=>fig.line([x[i]+51,500],[x[j]-51,500],'#aab7c5',2)); flat.forEach((t,i)=>{draw('rect',{x:x[i]-51,y:482,width:102,height:36,rx:10,fill:'#fff',stroke:'#aab7c5'});text(x[i],500,`${names[i]}: ${t}°`,18);}); edges.forEach(([i,j])=>{const m=(x[i]+x[j])/2;draw('rect',{x:m-18,y:485,width:36,height:30,fill:'#fff'});text(m,500,flatL[i].toString(),18,gray);});"
+    }
+  ],
+  "prompt": "Assign a temperature to each vertex. The graph Laplacian compares each temperature with its neighbors; a constant field gives zero. Diffusion moves against these local differences.",
+  "instructionsSha256": "0094b9c26e8d98664cc85284d9818cfbe4a8542ef15313415c0069b776203c66",
+  "reasoningEffort": "provider default",
+  "firstTextMs": 6700,
+  "firstRenderedPanelMs": 25558,
+  "panels": [
+    {
+      "id": "graph-diffusion",
+      "kind": "vector",
+      "readyMs": 25558,
+      "renderMs": 149.58
+    }
+  ],
+  "usage": {
+    "input_tokens": 5174,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1210,
+    "output_tokens_details": {
+      "reasoning_tokens": 255
+    },
+    "total_tokens": 6384,
+    "attribution": {
+      "items": {
+        "msg_0991053386037d88016b0b1cbfc33c87d2aa14f4681a8b762d": {
+          "input_tokens": 50,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 50,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0991053386037d88016b0b1cc5f24087d2b4f214e0fa724810": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 955,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 955
+            }
+          ]
+        },
+        "rs_0991053386037d88016b0b1cc5e20887d2928d253982268132": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 255
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 5122,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 25560,
+  "charsPerSecond": 131,
+  "elapsedMs": 25560
+}

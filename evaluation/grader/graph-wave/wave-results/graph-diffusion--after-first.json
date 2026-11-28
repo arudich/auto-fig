@@ -1,0 +1,95 @@
+{
+  "model": "gpt-6.2-sol",
+  "order": [
+    "after",
+    "before"
+  ],
+  "rubricSha256": "66c79b45100d10a190db7e4cf4c8fbb968502302c8837c7b5e43422f18ccb019",
+  "imageSha256": [
+    "806b699c0af8d3fb9f756654ca6bcbdc0a17f1c1fa3b37954de9ab8d4afe0de0",
+    "25842b305cab9148d454c56475a8d66fe6b8d417ba469eecf45b502053c076fa"
+  ],
+  "status": "complete",
+  "usage": {
+    "input_tokens": 10796,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 221,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 11017,
+    "attribution": {
+      "items": {
+        "msg_0cb5be1d367fa685016b0b1d0f3e0887d286de2cde45fbcd03": {
+          "input_tokens": 10630,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 5,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 4681,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 5942,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0cb5be1d367fa685016b0b1d1041f487d28aef852df54a01c0": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 221,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 221
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 164,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "review": {
+    "traceA": "To predict whether B warms or cools, read the two arrows leaving B: it loses 30 toward A and 20 toward C. The Laplacian sum directly below B is +50, so its diffusion rate is -50 and one 0.2 step takes it from 50 to 40.",
+    "traceB": "To make the same prediction for B, look up the temperatures and use the path to identify its neighbors. The calculation (2 - 0) + (2 - 5) = -1 gives a diffusion rate of +1: B gains more from C than it loses to A, so it warms.",
+    "reason": "A puts temperatures on the vertices and labels the flow on each edge, then aligns each sum, rate, and update with its vertex. B shows a useful case where gains and losses compete, but the reader must match a separate temperature list to the path and infer the flow directions. The adjacency matrix repeats connectivity without helping that inference.",
+    "choice": "A"
+  },
+  "elapsedMs": 5908,
+  "raw": "{\n  \"traceA\": \"To predict whether B warms or cools, read the two arrows leaving B: it loses 30 toward A and 20 toward C. The Laplacian sum directly below B is +50, so its diffusion rate is -50 and one 0.2 step takes it from 50 to 40.\",\n  \"traceB\": \"To make the same prediction for B, look up the temperatures and use the path to identify its neighbors. The calculation (2 - 0) + (2 - 5) = -1 gives a diffusion rate of +1: B gains more from C than it loses to A, so it warms.\",\n  \"reason\": \"A puts temperatures on the vertices and labels the flow on each edge, then aligns each sum, rate, and update with its vertex. B shows a useful case where gains and losses compete, but the reader must match a separate temperature list to the path and infer the flow directions. The adjacency matrix repeats connectivity without helping that inference.\",\n  \"choice\": \"A\"\n}"
+}

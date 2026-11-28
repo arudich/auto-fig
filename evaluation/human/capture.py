@@ -1,8 +1,10 @@
 """Import the human side of Auto Fig conversations and explicitly selected historical image evidence."""
 import argparse
+import base64
 import hashlib
 import json
 from pathlib import Path
+import re
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
@@ -75,6 +77,9 @@ def capture(path):
 
 def import_export(path):
     data=json.loads(path.read_text())
+    if data.get('schema')=='autofig.reader-room.v1':
+        import_reader_room(data)
+        return
     conversation=data['conversation']
     messages={}
     branches=[]
@@ -93,6 +98,35 @@ def import_export(path):
                              **{k:branch[k] for k in ('finalSvg','preferredSvg') if k in branch}))
     save(HERE/'studio'/(conversation['id']+'.json'),dict(title=conversation['title'],exportedAt=data.get('exportedAt'),sourceFile=path.name,
          sourceSha256=hashlib.sha256(path.read_bytes()).hexdigest(),messages=list(messages.values()),branches=branches))
+
+def import_reader_room(data):
+    from io import BytesIO
+    from PIL import Image
+    if not re.fullmatch(r'[A-Za-z0-9_-]{1,100}',data['id']):
+        raise ValueError('Invalid review room ID')
+    folder=HERE/'reader-rooms'
+    dest=folder/(data['id']+'.json')
+    archive={key:data[key] for key in ('schema','id','title','prompt','feedback')}
+    archive['revisions']=[]
+    pictures={}
+    for revision in data['revisions']:
+        image=base64.b64decode(revision['png'],validate=True)
+        digest=hashlib.sha256(image).hexdigest()
+        if digest!=revision['sha']:raise ValueError('Changed review image')
+        with Image.open(BytesIO(image)) as im:
+            if im.format!='PNG':raise ValueError('Expected review PNG')
+            im.verify()
+        pictures[digest]=image
+        archive['revisions'].append({k:v for k,v in revision.items() if k!='png'})
+    if dest.exists():
+        prior=json.loads(dest.read_text())
+        for key in ('revisions','feedback'):
+            if prior[key]!=archive[key][:len(prior[key])]:raise ValueError('Historical review data diverged')
+    (folder/'images').mkdir(parents=True,exist_ok=True)
+    for digest,image in pictures.items():
+        png=folder/'images'/(digest+'.png')
+        if not png.exists():png.write_bytes(image)
+    save(dest,archive)
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

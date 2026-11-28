@@ -1,14 +1,17 @@
 import {Plate} from './plates.js';
 import {apply} from './scene.js';
 import {repository} from './store.js';
-import {microphone} from './transcription.js';
-import {icon} from './icons.js';
+import {dictationControls} from './dictation.js';
+import {snapshotPng} from './review-image.js';
 
 const $=id=>document.getElementById(id);
 const make=(tag,text='',cls='')=>{
   const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n;
 };
-const option=(value,label)=>new Option(label,value);
+function choice(value,text,action,selected=false){
+  const b=make('button',text,'secondary');b.type='button';b.value=value;b.onclick=action;
+  b.setAttribute('aria-pressed',String(selected));return b;
+}
 const modelNames=await (await fetch('./model-options.json')).json();
 const label=model=>Object.hasOwn(modelNames,model)?modelNames[model]:model;
 const status=text=>{$('status').textContent=text;};
@@ -47,94 +50,15 @@ const sources=[...catalog.prompts,...repository.read().runs.filter(r=>!r.fixture
   id:r.id,title:r.title,passages:r.entries.map(e=>e.text)
 }))];
 const sourcePicker=$('sources');
-sourcePicker.append(option('','Select a starting point…'));
-const sourceGroups=new Map();
-for(const source of sources){
-  if(source.group&&!sourceGroups.has(source.group)){
-    const group=document.createElement('optgroup');
-    group.label=source.group;
-    sourcePicker.append(group);
-    sourceGroups.set(source.group,group);
-  }
-  (sourceGroups.get(source.group)||sourcePicker).append(option(source.id,source.title));
+function showSources(){
+  const query=$('sourceFilter').value.trim().toLowerCase();
+  const matches=sources.filter(s=>(s.title+' '+(s.group||'')).toLowerCase().includes(query));
+  sourcePicker.replaceChildren(...matches.map(s=>choice(s.id,s.title,()=>create(s))));
+  if(!matches.length)sourcePicker.textContent='No matching prompts.';
 }
+$('sourceFilter').oninput=showSources;showSources();
 let current;
-let dictation;
-function finishDictation(input){
-  const d=dictation;
-  if(!d||(input&&d.input!==input))return;
-  d.append(d.preview.textContent.trim());
-  dictation=null;
-  if(d.mic.active)d.mic.stop();
-  d.reset();
-}
-function addMicrophone(input,actions,target){
-  const button=make('button','','secondary dictate'),preview=make('div','','speech-preview');
-  const feedback=make('div','','hint'),message=make('span'),external=make('button','Use browser microphone','secondary');
-  external.type='button';external.hidden=true;
-  feedback.setAttribute('role','status');feedback.append(message,external);actions.before(feedback);
-  function explain(text,offer=false){message.textContent=text?text+' ':'';external.hidden=!offer;feedback.hidden=!text;}
-  explain(localStorage.getItem('autofig.mic-consent')?'':'Dictation uses your browser’s speech service, which may process audio online.');
-  button.type='button';
-  preview.setAttribute('aria-live','polite');
-  actions.before(preview);actions.prepend(button);
-  function show(listening){
-    const verb=listening?'Stop dictation':'Dictate';
-    button.innerHTML=icon(listening?'stop':'mic');
-    button.append(document.createTextNode(verb));
-    button.setAttribute('aria-label',verb+' · '+target);
-    button.setAttribute('aria-pressed',String(listening));
-  }
-  show(false);
-  async function start(useBrowser){
-    if(dictation?.input===input&&dictation.mic.active){dictation.mic.stop();return;}
-    finishDictation();
-    localStorage.setItem('autofig.mic-consent','1');
-    explain('');
-    const d={input,preview,reset(){show(false);preview.textContent='';},append(text){
-      if(!text)return;
-      const draft=input.value+(input.value&&!/\s$/.test(input.value)?' ':'')+text;
-      input.value=draft.slice(0,input.maxLength);
-      input.dispatchEvent(new Event('input',{bubbles:true}));
-      if(draft.length>input.maxLength)status('The instruction reached its character limit.');
-    }};
-    d.mic=microphone({
-      onFinal:text=>{if(dictation===d){preview.textContent='';d.append(text);}},
-      onInterim:text=>{if(dictation===d)preview.textContent=text;},
-      onState:on=>{if(dictation===d)show(on);},
-      onError:message=>{if(dictation===d)explain(message,true);},
-      onEnd:()=>{if(dictation===d){dictation=null;d.reset();}}
-    });
-    dictation=d;
-    if(!useBrowser){
-      try{d.mic.start();}catch(err){dictation=null;d.reset();explain(err.message,true);}
-      return;
-    }
-    let key='',received=0;
-    const close=()=>{if(key)api('microphone/close',{key}).catch(()=>{});};
-    d.mic={active:true,stop(){this.active=false;close();if(dictation===d)dictation=null;d.reset();explain('');}};
-    show(true);explain('Opening the browser microphone…');
-    try{
-      const session=await (await api('microphone/open',{})).json();key=session.key;
-      if(dictation!==d){close();return;}
-      explain('Click Start dictation in your browser. If needed, copy this link into Chrome.');
-      const link=make('a','Microphone link');link.href=session.url;link.target='_blank';link.rel='noopener noreferrer';message.append(link);
-      while(dictation===d){
-        const result=await (await api('microphone/read',{key})).json();
-        if(dictation!==d)return;
-        const added=result.text.slice(received).trim();if(added)d.append(added);
-        received=result.text.length;preview.textContent=result.interim;
-        if(result.state==='listening')explain('Listening through your browser.');
-        if(result.state==='ended'){finishDictation(input);if(result.error)explain(result.error,true);return;}
-        await new Promise(resolve=>setTimeout(resolve,300));
-      }
-    }catch(err){
-      if(dictation===d){d.mic.stop();explain('Browser microphone unavailable. '+err.message,true);}
-    }
-  }
-  button.onclick=()=>start(false);
-  external.onclick=()=>start(true);
-}
+const {addMicrophone,finishDictation}=dictationControls(make,api,status);
 addMicrophone($('common'),$('shared').querySelector('.actions'),'Shared instruction');
 window.addEventListener('pagehide',()=>finishDictation());
 const active=w=>w.branches.filter(b=>b.selected);
@@ -149,16 +73,17 @@ function create(source=null){
 }
 function history(){
   $('history').replaceChildren(...workspaces.slice().sort((a,b)=>b.created.localeCompare(a.created)).map(w=>
-    option(w.id,w.title+' · '+new Date(w.created).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}))));
-  $('history').value=current.id;
+    choice(w.id,w.title+' · '+new Date(w.created).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),()=>open(w),w.id===current.id)));
 }
 function open(w){
   finishDictation();
   current=w;localStorage.setItem('autofig.currentComparison',w.id);
-  history();sourcePicker.value='';$('common').value=w.sharedDraft;
+  history();$('common').value=w.sharedDraft;
   const passage=$('passage');
   passage.hidden=!(w.source?.passages.length>1);
-  passage.replaceChildren(option('','Load a passage…'),...(w.source?.passages||[]).map((text,i)=>option(String(i),(i+1)+'. '+text.slice(0,44))));
+  passage.replaceChildren(...(w.source?.passages||[]).map((text,i)=>choice(String(i),(i+1)+'. '+text.slice(0,44),()=>{
+    w.sharedDraft=text;$('common').value=text;save(w);
+  })));
   $('sourceRun').hidden=!(w.source?.passages.length>1);
   $('sourceRun').textContent='Run all '+(w.source?.passages.length||0)+' passages';
   views.clear();$('lanes').replaceChildren();active(w).forEach(b=>showLane(w,b));controls();status('');
@@ -220,11 +145,24 @@ function updated(w,b){
           if(viewerArt.contains(svg))viewerArt.textContent=err.message;
         });
       };
+      const room=make('button','Review this revision','secondary');
+      room.onclick=async()=>{
+        room.disabled=true;
+        try{
+          const plate=new Plate(document.createElementNS('http://www.w3.org/2000/svg','svg'));
+          await plate.restore(new Map(t.sceneAfter.map(p=>[p.id,p])),w.title);
+          const id=t.id;
+          await api('reviews/create',{room:id,title:w.title,prompt:b.turns.slice(0,i+1).map(turn=>turn.input).join('\n\n').slice(-48000),
+            model:b.model,scene:t.sceneAfter,png:await snapshotPng(plate)});
+          location.assign('review.html?room='+id);
+        }catch(err){status(err.message);room.disabled=false;}
+      };
+
       const chosen=b.preferredTurn===t.id;
       const pick=make('button',chosen?'✓ Preferred for this model':'Prefer for this model','secondary');
       pick.setAttribute('aria-pressed',String(chosen));
       pick.type='button';pick.onclick=()=>{b.preferredTurn=b.preferredTurn===t.id?null:t.id;save(w);updated(w,b);};
-      row.append(document.createTextNode(' '),inspect,document.createTextNode(' '),pick);
+      row.append(document.createTextNode(' '),inspect,document.createTextNode(' '),pick,document.createTextNode(' '),room);
     }
     v.turns.append(row);
   }
@@ -338,18 +276,13 @@ function startShared(passages){
 $('shared').onsubmit=e=>{e.preventDefault();if(active(current).some(b=>pending.has(b.id)))return;finishDictation($('common'));const text=$('common').value.trim();if(!text)return;
   current.sharedDraft='';$('common').value='';save(current);startShared([text]);};
 $('common').oninput=()=>{current.sharedDraft=$('common').value;save(current);};
-$('passage').onchange=()=>{
-  if($('passage').value==='')return;
-  current.sharedDraft=current.source.passages[Number($('passage').value)];$('common').value=current.sharedDraft;
-  $('passage').value='';save(current);
-};
 $('sourceRun').onclick=()=>startShared(current.source.passages);
-$('history').onchange=()=>open(workspaces.find(w=>w.id===$('history').value));
-sourcePicker.onchange=()=>{const source=sources.find(s=>s.id===sourcePicker.value);if(source)create(source);};
 $('new').onclick=()=>{create();$('common').focus();};
 
+let provider='direct';
 function modelChoices(){
-  const provider=$('provider').value;
+  const backends={direct:'ChatGPT · Direct Responses',codex:'Codex App Server',ollama:'Ollama','user-key':'User API key',managed:'Application-managed API'};
+  $('provider').replaceChildren(...Object.entries(backends).map(([id,name])=>choice(id,name,()=>{provider=id;modelChoices();},id===provider)));
   const selected=current.branches.filter(b=>b.provider===provider);
   const candidates=new Set([...(provider==='ollama'?[catalog.localModel]:[...Object.keys(modelNames),...catalog.models]),...selected.map(b=>b.model)]);
   $('choices').replaceChildren();for(const model of candidates){
@@ -357,9 +290,9 @@ function modelChoices(){
     box.checked=selected.some(b=>b.model===model&&b.selected);row.append(box,document.createTextNode(' '+label(model)));$('choices').append(row);
   }
 }
-$('models').onclick=()=>{$('provider').value=active(current)[0].provider;$('custom').value='';modelChoices();$('picker').showModal();};
-$('provider').onchange=modelChoices;$('cancel').onclick=()=>$('picker').close();
-$('selection').onsubmit=e=>{e.preventDefault();const provider=$('provider').value;
+$('models').onclick=()=>{provider=active(current)[0].provider;$('custom').value='';modelChoices();$('picker').showModal();};
+$('cancel').onclick=()=>$('picker').close();
+$('selection').onsubmit=e=>{e.preventDefault();
   const models=new Set([...$('choices').querySelectorAll(':checked')].map(box=>box.value));
   const custom=$('custom').value.trim();if(custom)models.add(custom);
   if(!models.size||[...models].some(m=>!/^[-\w./:]{1,120}$/.test(m))){$('custom').setCustomValidity('Select at least one valid model ID.');$('custom').reportValidity();$('custom').setCustomValidity('');return;}

@@ -18,6 +18,10 @@ Open **Inference settings → Continue with ChatGPT** and authorize this install
 
 ## Develop the drawing skill
 
+Open the [figure review studio](http://127.0.0.1:8765/review.html) to dictate or type feedback on a saved drawing. **Save comment** records an observation. **Draw revision** sends your instruction, the selected picture and its conversation to the chosen model. Click a revision to revisit or branch from it. Each version has optional rubric buttons and a slide decision. **Compare with parent** places the two actual pictures together. **Export review** includes their PNGs, drawing commands and dated feedback. A model comparison also has a **Review this revision** button for each completed figure.
+
+The [grader experiments](evaluation/grader/README.md) test automated recommendations against recorded reader preferences. The [experiment atlas](evaluation/report/README.md) includes attempts, failures and offline replays.
+
 Record feedback and hand-reviewed experiments in the [drawing journal](DRAWING-JOURNAL.md). The drawer receives [drawing guidance](drawing.md) and a [compact API reference](drawing-api.md) through every inference backend. Use **Library → Curve sampling comparison → Open** for a local side-by-side review.
 
 1. Open the included example or create a session. Send each thought as a passage. The model can emit a no-op for words that add nothing to the figure.
