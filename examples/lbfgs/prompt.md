@@ -1,0 +1,1 @@
+Explain how L-BFGS uses recent changes in position and gradient to choose a search direction. Show what the inverse-BFGS matrix update does to a vector and how the two-loop recursion produces the same action using a few stored pairs. Make the geometry understandable independently of the worked numbers.

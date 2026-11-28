@@ -1,0 +1,83 @@
+{
+  "authorship": "Hand-authored Auto Fig reference candidate",
+  "originalObjective": "Explain how L-BFGS uses recent changes in position and gradient to choose a search direction. Show what the inverse-BFGS matrix update does to a vector and how the two-loop recursion produces the same action using a few stored pairs. Make the geometry understandable independently of the worked numbers.",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "curvature-map",
+      "kind": "vector",
+      "span": "full",
+      "height": 1800,
+      "headline": "How L-BFGS Learns a Search Direction",
+      "title": "Two Remembered Steps on a Tilted Loss Surface",
+      "titleRole": "subtitle",
+      "program": "// All vectors in a diagram share one Cartesian scale. Screen y increases downward.\nconst ink='#183346', muted='#456274', line='#c7d6dc', faint='#e5ecee';\nconst older='#8a4925', newer='#11637a', violet='#705294', green='#086b53';\nconst white='#ffffff', zero=[0,0];\nfunction txt(x,y,value,size=19,color=ink,weight=570,anchor='start'){\n  draw('text',{x,y,'font-size':size,'font-weight':weight,fill:color,'text-anchor':anchor},value);\n}\nfunction rule(x,y,x2,y2,color=line,width=1.4,dash=''){\n  const a={x1:x,y1:y,x2,y2,stroke:color,'stroke-width':width};\n  if(dash)a['stroke-dasharray']=dash;\n  draw('line',a);\n}\nfunction box(x,y,w,h,fill){draw('rect',{x,y,width:w,height:h,rx:7,fill});}\nfunction point(x,y,r,col){fig.circle(x,y,r,col);}\nfunction arrow(a,b,col,width=3.2){\n  const dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy);\n  if(n===0)return;\n  const h=Math.min(11,n*.35),u=dx/n,v=dy/n;\n  const base=[b[0]-h*u,b[1]-h*v];\n  rule(...a,...base,col,width);\n  const tip=[b,[base[0]-h*.46*v,base[1]+h*.46*u],[base[0]+h*.46*v,base[1]-h*.46*u]];\n  draw('polygon',{points:tip.map(p=>p.join(',')).join(' '),fill:col});\n}\nfunction coords(x,y,k){return ([a,b])=>[x+k*a,y-k*b];}\nfunction axis(x,y,w,h){\n  rule(x-15,y,x+w,y,line);rule(x,y+13,x,y-h,line);\n}\nfunction vector(f,a,b,col,width){arrow(f(a),f(b),col,width);}\nfunction band(y,n,title){\n  rule(16,y+1,984,y+1,line);\n  box(16,y+15,35,32,'#e2eef1');txt(33.5,y+39,n,19,newer,720,'middle');\n  txt(67,y+41,title,28,ink,730);\n}\nfunction sub(x,y,s){txt(x,y,s,21,ink,700);}\nfunction note(x,y,s,c=muted){txt(x,y,s,17.5,c,550);}\nfunction centered(x,y,s,size=19,c=ink){txt(x,y,s,size,c,650,'middle');}\n\n// The same two observed moves run through all four sections.\nband(0,'1','Measure How a Move Changes the Gradient');\nnote(18,78,'The Hessian maps a small move to a change in gradient. L-BFGS learns the reverse map from past moves.');\nsub(34,120,'Move in Parameter Space');\nsub(356,120,'Change in the Gradient');\nsub(689,120,'Learn the Inverse Map');\nconst a=coords(91,258,80),g=coords(402,258,29);\naxis(91,258,135,99);axis(402,258,125,123);\nvector(a,zero,data.steps[0],older);vector(a,zero,data.steps[1],newer);\ntxt(109,178,'older  s₁',19,older,700);\ntxt(145,286,'newer  s₂',19,newer,700);\nvector(g,zero,data.slopes[0],older);vector(g,zero,data.slopes[1],newer);\ntxt(445,158,'y₁  strong slope change',18,older,650);\ntxt(448,231,'y₂',19,newer,700);\nnote(356,286,'A rightward move changes both slopes.');\narrow([272,212],[318,212],line);\ntxt(689,173,'s = change in position',19,muted);\ntxt(689,202,'y = change in gradient',19,muted);\ntxt(689,249,'$H_{\\\\rm new}\\\\,y=s$',28,green,720);\nnote(689,280,'Map the newest observed slope');\nnote(689,302,'change back to its measured move.');\n\n// One inverse-BFGS update, rendered as actions on an arbitrary input vector.\nband(329,'2','Use the Newest Pair on an Unfamiliar Gradient');\ntxt(18,410,'Apply the learned map to the current downhill gradient b = −∇f to get a trial step p.',21,ink,600);\nsub(25,457,'Split the Gradient');\nsub(364,457,'Correct the Old Estimate');\nsub(696,457,'Return the Learned Move');\nnote(25,486,'Peel off enough y to leave q');\nnote(25,509,'perpendicular to the measured step s.');\nnote(364,486,'Map q with the old H. Trim the result');\nnote(364,509,'along s to make the green arrow');\nnote(364,532,'perpendicular to y.');\nnote(696,486,'Add the same number of copies');\nnote(696,509,'of s that you took out in copies of y.');\nconst f=coords(83,706,32),f2=coords(535,707,120),f3=coords(816,706,83);\n\naxis(83,706,124,170);\nvector(f,zero,data.b,ink);vector(f,zero,data.q,violet);\nvector(f,data.b,data.q,newer);\nrule(...f([0,.23]),...f([.23,.23]),muted,1);\nrule(...f([.23,.23]),...f([.23,0]),muted,1);\ntxt(153,551,'b',21,ink,720);txt(55,622,'q',21,violet,720);\ntxt(65,577,'−αy',20,newer,720);\ntxt(121,733,'parallel to s',16,muted);\nconst r=data.r,t=data.t,p=data.p;\nrule(...f2([-1.17,1.17]),...f2([.16,-.16]),line,2,'5 4');\nvector(f2,zero,r,violet);vector(f2,zero,t,green);vector(f2,r,t,green);\nvector(f2,zero,[.48,.48],newer,2.2);\nconst corner=.075;\nrule(...f2([-corner,corner]),...f2([0,2*corner]),muted,1.6);\nrule(...f2([0,2*corner]),...f2([corner,corner]),muted,1.6);\ntxt(604,661,'y',18,newer,700);\npoint(...f2(zero),3,ink);txt(500,609,'$r=H_{\\\\rm old} q$',19,violet,650);\ntxt(419,585,'−βs',19,green,700);\ntxt(413,666,'t',21,green,720);\n\nvector(f3,zero,t,green);vector(f3,t,p,newer);vector(f3,zero,p,ink);\npoint(...f3(zero),3,ink);txt(741,656,'t',21,green,720);\ncentered(829,618,'αs',20,newer);txt(918,650,'p',21,ink,720);\ntxt(25,779,'$q=b-\\\\alpha y$',23,violet,650);\ntxt(365,779,'$t=r-\\\\beta s$',23,green,650);\ntxt(696,779,'$p=t+\\\\alpha s$',23,ink,650);\nnote(25,815,'$\\\\alpha=(s^Tb)/(s^Ty)$');note(365,815,'$\\\\beta=(y^Tr)/(y^Ts)$');\nnote(696,815,'If b = y, then q = 0 and p = s.');\nbox(16,845,968,107,'#f1f6f7');\ntxt(35,876,'The Inverse-BFGS Update',19,ink,700);\nnote(660,875,'ρ = 1/(sᵀy), with sᵀy > 0');\ntxt(37,915,'$H_{new}=$',27);\ntxt(150,915,'$(I-\\\\rho s y^T)$',27,green);\ntxt(365,915,'$H_{old}$',27,violet);\ntxt(497,915,'$(I-\\\\rho y s^T)$',27,newer);\ntxt(729,915,'$+\\\\;\\\\rho ss^T$',27,ink);\nnote(150,939,'trim along s');note(365,939,'old map');note(497,939,'peel off y');note(757,939,'restore αs');\n\ntxt(32,987,'Why Trim the Old Step?',21,green,710);\nnote(32,1016,'The inverse Hessian is symmetric. If it sends y to s, then any input perpendicular to s');\nnote(32,1042,'must land perpendicular to y. The green arrow is the old estimate corrected to meet that condition.');\n\n// Each pair stores a coefficient on the way in and consumes its own coefficient on the way out.\nband(1076,'3','Nest the Same Operation to Get Two Loops');\nnote(18,1152,'The old map may contain another pair. Strip each pair in turn, scale what remains, then rebuild in reverse.');\nsub(30,1204,'Downhill Gradient');\ncentered(379,1204,'Newest Pair',21,newer);centered(633,1204,'Older Pair',21,older);\ntxt(831,1204,'Base Map',21,ink,700);\nrule(380,1251,380,1324,newer,1.6,'4 4');rule(634,1251,634,1324,older,1.6,'4 4');\ntxt(43,1252,'b',25,ink,720);arrow([83,1243],[233,1243],muted,2.2);\ncentered(377,1250,'Peel off  α₂ y₂',20,newer);arrow([467,1242],[527,1242],muted,2.2);\ncentered(631,1250,'Peel off  α₁ y₁',20,older);arrow([723,1242],[796,1242],muted,2.2);\nbox(314,1270,133,31,'#e3eff2');centered(380,1292,'save α₂ = 2',16,newer);\nbox(568,1270,133,31,'#f6ece4');centered(634,1292,'save α₁ = ¾',16,older);\ntxt(150,1230,'new → old',15,muted,600,'middle');\nbox(805,1221,150,111,'#eef2f4');centered(880,1262,'H₀ q = γq',21);\ncentered(880,1300,'here γ = ½',17,muted);\nrule(805,1310,785,1310,muted,2);rule(785,1310,785,1344,muted,2);arrow([785,1344],[727,1344],muted,2.2);\ncentered(632,1350,'Trim, return  α₁ s₁',18,older);arrow([533,1344],[479,1344],muted,2.2);\ncentered(377,1350,'Trim, return  α₂ s₂',18,newer);arrow([270,1344],[87,1344],muted,2.2);\ntxt(43,1351,'p',25,ink,720);txt(150,1330,'old → new',15,muted,600,'middle');\nnote(20,1391,'Recompute β on each return. With m stored pairs and n parameters, each direction costs O(mn) work and memory.');\n\n// Curves and arrows are computed from the same quadratic, initial scale and iterate.\n// f = .5 ((u+v)^2 + 3v^2). Each ellipse is sampled in whitened coordinates.\nband(1420,'4','See the Step Change as Each Pair Is Added');\nnote(18,1498,'Same point, same gradient. The base step overshoots. Two measured pairs turn the step toward the minimum.');\nconst stages=['Base Scale Alone','After the Older Pair','After Both Pairs'],colors=[violet,older,newer];\nfor(let j=0;j<3;j++){\n const cx=161+335*j,F=coords(cx,1635,39),s=data.start,v=data.directions[j];\n centered(cx,1541,stages[j],21,colors[j]);\n for(const radius of [.58,1.15,1.9,Math.sqrt(7)]){\n   const pts=[];\n   for(let k=0;k<=220;k++){\n     const theta=2*Math.PI*k/220,y=radius*Math.sin(theta)/Math.sqrt(3);\n     pts.push(F([radius*Math.cos(theta)-y,y]));\n   }\n   fig.path(pts,'#b1c4c9','none',1.6);\n }\n const end=[s[0]+v[0],s[1]+v[1]];\n vector(F,s,end,colors[j],3.5);point(...F(s),4.4,ink);point(...F(zero),3.8,green);\n centered(cx,1738,'Trial loss   '+data.endLoss[j].toFixed(2),20,colors[j]);\n}\ntxt(23,1780,'●',18,ink);note(44,1780,'current point · loss 3.50');\ntxt(278,1780,'●',18,green);note(300,1780,'minimum');\nnote(458,1780,'Equal-loss curves of  f(u, v) = ½(u² + 2uv + 4v²).');\n",
+      "data": {
+        "steps": [
+          [
+            0.0,
+            1.0
+          ],
+          [
+            1.0,
+            0.0
+          ]
+        ],
+        "slopes": [
+          [
+            1.0,
+            4.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "b": [
+          2.0,
+          5.0
+        ],
+        "q": [
+          0.0,
+          3.0
+        ],
+        "r": [
+          -0.375,
+          0.84375
+        ],
+        "t": [
+          -0.84375,
+          0.84375
+        ],
+        "p": [
+          1.15625,
+          0.84375
+        ],
+        "directions": [
+          [
+            1.0,
+            2.5
+          ],
+          [
+            0.375,
+            1.15625
+          ],
+          [
+            1.15625,
+            0.84375
+          ]
+        ],
+        "start": [
+          -1.0,
+          -1.0
+        ],
+        "loss": 3.5,
+        "endLoss": [
+          4.5,
+          0.146484375,
+          0.03662109375
+        ]
+      }
+    }
+  ]
+}
