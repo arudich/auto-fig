@@ -2,7 +2,7 @@
 import math
 
 import numpy as np
-from matplotlib.patches import FancyBboxPatch
+from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch
 
 
 def fft_pair(samples, k):
@@ -28,71 +28,128 @@ def display(z):
 
 
 def butterfly(ax, panel):
+    """Link the defining sum, its weights, and the two outputs they produce."""
     from figures import INK, MUTED, tone
-    # A unit shift between two sparse impulses exposes the complex phase.
+
     samples = panel.get('samples', [2, 1, 0, 0, 0, 0, 0, 0])
     k = panel.get('k', 1)
-    even, odd, rotated, upper, lower = fft_pair(samples, k)
+    even, _, odd_term, first, second = fft_pair(samples, k)
     n = len(samples)
-    blue, orange, neutral = (tone(t) for t in ('blue', 'orange', 'neutral'))
-    ax.set(xlim=(0, 1), ylim=(-.32, 1))
+    other = k + n // 2
+    blue, amber = (tone(t)[1] for t in ('blue', 'orange'))
+    purple = '#715096'
+    ax.set(xlim=(0, 1000), ylim=(912, 0), aspect='equal')
     ax.axis('off')
 
-    def label(x, y, value, size=11, color=INK, align='left', **kw):
-        ax.text(x, y, value, ha=align, va='center', fontsize=size,
-                color=color, weight='semibold', **kw)
+    def label(x, y, value, size=12, color=INK, align='left', math=False):
+        ax.text(x, y, value, ha=align, va='center', fontsize=size, color=color,
+                weight='semibold', parse_math=math, math_fontfamily='dejavusans')
 
-    def wire(xs, ys, color):
-        # The white underlay visibly separates wires at a crossing.
-        ax.plot(xs, ys, color='white', lw=6, solid_capstyle='round')
-        ax.plot(xs, ys, color=color, lw=2.2, solid_capstyle='round')
+    def band(x, y, width, height, color):
+        ax.add_patch(FancyBboxPatch((x,y), width,height, boxstyle='round,pad=0,rounding_size=8',
+                                   linewidth=0, facecolor=color, zorder=-1))
 
-    label(.025, .95, 'Split the FFT Input by Index', 15)
-    label(.975, .95, f'{n} samples   /   paired bins {k} and {k+n//2}', 11, MUTED, 'right')
-    for parity, (y, paint, name) in enumerate(((.79, blue, 'Even'), (.62, orange, 'Odd'))):
-        label(.025, y, name, 13, paint[1])
-        for j in range(n//2):
-            index = 2*j + parity
-            x = .165 + j * (.56 / (n//2))
-            label(x, y+.038, f'x[{index}]', 9, MUTED, 'center')
-            label(x, y-.028, display(samples[index]), 12, paint[1], 'center')
-        label(.725, y+.035, f'{n//2}-point transform · bin {k}', 9.5, MUTED)
-        label(.725, y-.033, f'{"E" if parity == 0 else "O"} = {display(odd if parity else even)}', 13, paint[1])
+    # Each formula term sits above its own definition. All frequencies share the same samples.
+    label(12, 23, 'Measure How Strongly Each Frequency Appears', 18)
+    label(12, 58, f'N = {n} evenly spaced samples. Each frequency bin k tests k cycles across the record.', 12)
+    band(10, 82, 558, 136, '#f1f5f7')
+    label(76, 137, r'$X[k]$', 26, INK, 'center', True)
+    label(146, 137, '=', 23, MUTED, 'center')
+    label(212, 131, r'$\sum_{n=0}^{N-1}$', 23, INK, 'center', True)
+    label(309, 137, r'$x[n]$', 26, INK, 'center', True)
+    label(367, 137, '·', 23, MUTED, 'center')
+    label(463, 137, r'$e^{-2\pi i k n/N}$', 25, purple, 'center', True)
+    for x, token, desc in ((76,'Bin result','complex value'), (212,'Sum','all samples'),
+                           (309,'Sample','at index n'), (463,'Phase weight','a unit arrow')):
+        label(x, 184, token, 11.5, purple if x == 463 else INK, 'center')
+        label(x, 204, desc, 10.2, MUTED, 'center')
 
-    ax.axhline(.51, xmin=.025, xmax=.975, color='#ced8db', lw=1)
-    label(.025, .445, 'Combine the Same Two Contributions Twice', 15)
-    top, bottom = .30, .115
-    label(.025, top, f'E = {display(even)}', 13, blue[1])
-    label(.025, bottom+.035, f'Rotate O by {display(-360*k/n)}°', 10, MUTED)
-    label(.025, bottom-.029, f'T = {display(rotated)}', 13, orange[1])
-    for y, other, paint in ((top, bottom, blue), (bottom, top, orange)):
-        wire([.29, .65], [y, y], paint[1])
-        port = other + (.038 if other == bottom else -.038)
-        wire([.37, .57, .65], [y, port, port], paint[1])
-        # Route to distinct input ports on each combine node.
-        ax.scatter([.37], [y], s=28, color=paint[1], zorder=5)
-    for y, sign, index, value in ((top, '+', k, upper), (bottom, '−', k+n//2, lower)):
-        ax.add_patch(FancyBboxPatch((.65, y-.053), .074, .106,
-                     boxstyle='round,pad=0.004,rounding_size=.012', fc=neutral[0], ec='none', zorder=5))
-        label(.687, y, sign, 18, INK, 'center', zorder=6)
-        label(.755, y+.035, f'Bin {index}    E {sign} T', 10.5, MUTED)
-        label(.755, y-.033, display(value), 15)
+    label(604, 94, 'Strength in Each Bin', 13)
+    spectrum = np.abs(np.fft.fft(samples))
+    chart = ax.inset_axes([.612, 1-204/912, .35, 90/912])
+    indices = np.arange(n)
+    chart.bar(indices, spectrum, color=[purple if j in (k, other) else '#bdcbd0' for j in indices], width=.6)
+    chart.set_xlim(-.7, n-.3)
+    chart.set_ylim(0, max(float(max(spectrum))*1.25, 1e-8))
+    for j in (k, other):
+        chart.annotate(display(spectrum[j]), (j,spectrum[j]), xytext=(0,3), textcoords='offset points',
+                       ha='center', color=purple, fontsize=9, weight='bold')
+    chart.set_xticks(indices)
+    chart.tick_params(axis='x', length=0, pad=3, labelsize=8.5)
+    chart.set_yticks([])
+    for edge in ('top','left','right'):
+        chart.spines[edge].set_visible(False)
+    chart.spines['bottom'].set_color('#a6b5ba')
+    label(604, 239, 'Bar height = |X[k]|', 11, MUTED)
+    label(966, 239, 'bin k', 10.5, MUTED, 'right')
+    label(12, 244, 'Weight each sample by its arrow, then add the arrows tip to tail.', 11.6)
 
-    ax.axhline(.015, xmin=.025, xmax=.975, color='#ced8db', lw=1)
-    label(.025, -.065, 'Why the Sign Flips', 15)
-    label(.025, -.16, f'Moving from bin {k} to bin {k+n//2} adds half a turn per sample index.', 10.5)
-    label(.025, -.245, 'Even index  →  whole turns', 10.5, blue[1])
-    label(.405, -.245, 'Odd index  →  extra half turn', 10.5, orange[1])
-    # The opposite phasors are the two weights applied to the same odd partial.
-    wheel = ax.inset_axes([.79, .014, .18, .205])
-    wheel.set(xlim=(-1.35, 1.35), ylim=(-1.35, 1.35), aspect='equal')
-    wheel.set_axis_off()
-    angles = np.linspace(0, 2*math.pi, 241)
-    wheel.plot(np.cos(angles), np.sin(angles), color='#c7d2d8', lw=1.15)
-    wheel.axhline(0, color='#d8e0e3', lw=.7)
-    wheel.axvline(0, color='#d8e0e3', lw=.7)
-    phase = -2*math.pi*k/n
-    for sign, style in ((1, '-'), (-1, '--')):
-        tip = (sign*math.cos(phase), sign*math.sin(phase))
-        wheel.annotate('', xy=tip, xytext=(0, 0), arrowprops=dict(arrowstyle='-|>',
-                       color=orange[1], lw=2, linestyle=style, shrinkA=0, shrinkB=0))
+    ax.plot([12, 981], [268, 268], lw=1, color='#cdd9dd')
+    label(12, 296, 'Which Terms Can Two Bins Share?', 18)
+    label(12, 330, f'Moving from bin {k} to bin {other} adds n half-turns to the weight at index n.', 12)
+    label(978, 330, r'$e^{-\pi i n}=(-1)^n$', 16, purple, 'right', True)
+    left, right = 172, 983
+    pitch = (right-left)/n
+    radius = min(18, pitch*.31)
+    for j, sample in enumerate(samples):
+        x = left+(j+.5)*pitch
+        color = blue if j%2 == 0 else amber
+        band(x-pitch*.46, 354, pitch*.92, 162, '#eff5fb' if j%2 == 0 else '#fcf3e9')
+        label(x, 369, str(j), 11.4, color, 'center')
+        label(x, 397, display(sample), 11 if n < 16 else 8.5, INK, 'center')
+        for freq, y in ((k,443), (other,492)):
+            angle = -2*math.pi*freq*j/n
+            # The data axes point down; complex positive imaginary points up.
+            tip = (x+radius*math.cos(angle), y-radius*math.sin(angle))
+            ax.add_patch(Circle((x,y), radius, ec='#bcc6c9', fc='white', lw=.75))
+            ax.plot([x-radius,x+radius],[y,y], color='#d6dedf', lw=.55)
+            ax.add_patch(FancyArrowPatch((x,y), tip, arrowstyle='-|>', color=color,
+                                         lw=1.7, mutation_scale=9, shrinkA=0, shrinkB=0))
+    for y, text in ((369,'Index n'),(397,'Sample x[n]'),(443,f'Weight at bin {k}'),(492,f'Weight at bin {other}')):
+        label(12, y, text, 11.5, MUTED)
+    label(178, 539, 'Even n  ·  whole turns  →  same arrow', 12, blue)
+    label(600, 539, 'Odd n  ·  extra half-turn  →  reversed arrow', 12, amber)
+
+    ax.plot([12,981],[565,565],lw=1,color='#cdd9dd')
+    label(12, 593, 'Reuse Two Half-Size Transforms', 18)
+    label(12, 632, 'E   Even-index sum', 13, blue)
+    label(32, 659, f'{n//2}-point transform of the even samples', 10.8, MUTED)
+    label(32, 684, '=  '+display(even), 14, blue)
+    label(12, 734, 'T   Odd-index sum', 13, amber)
+    label(32, 761, f'{n//2}-point transform of the odd samples', 10.8, MUTED)
+    label(32, 786, r'rotated by $e^{-2\pi i k/N}$', 11, MUTED, math=True)
+    label(32, 812, '=  '+display(odd_term), 14, amber)
+
+    # Same scale and origin across both sums; the purple chord is what the spectrum measures.
+    pts = np.array([0, even, first, second])
+    xmin, xmax = min(pts.real), max(pts.real)
+    ymin, ymax = min(pts.imag), max(pts.imag)
+    cx, cy = (xmin+xmax)/2, (ymin+ymax)/2
+    scale = max(xmax-xmin, ymax-ymin) or 1
+    for x, freq, sign, value in ((550,k,'+',first),(844,other,'−',second)):
+        label(x, 633, f'Bin {freq}     E {sign} T', 14, INK, 'center')
+        box = ax.inset_axes([(x-112)/1000,1-800/912,.224,152/912])
+        box.set(xlim=(cx-.83*scale,cx+.83*scale), ylim=(cy-.58*scale,cy+.58*scale), aspect='equal')
+        box.axis('off')
+        # Collinear contributions can retrace the same pixels. Offset the parallel
+        # arrows and join equal endpoints so cancellation and addition stay visible.
+        parallel = abs((even.conjugate()*odd_term).imag) <= 1e-12*scale**2
+        axis = max((even,odd_term), key=abs)
+        separation = .10*scale*1j*axis/abs(axis) if parallel and axis else 0
+        if separation:
+            for base, end in ((0,-separation),(even,even-separation),(value,value+separation)):
+                box.plot([base.real,end.real],[base.imag,end.imag], color='#a9b8bd', lw=.8, ls=':')
+        for a,b,color,style,offset in ((0,even,blue,'-',-separation),(even,value,amber,'-',0),
+                                      (0,value,purple,'--',separation)):
+            if abs(b-a) > scale*1e-12:
+                a, b = a+offset, b+offset
+                box.add_patch(FancyArrowPatch((a.real,a.imag),(b.real,b.imag),arrowstyle='-|>',
+                              color=color,linestyle=style,lw=1.9,mutation_scale=12,
+                              connectionstyle='arc3,rad=0',shrinkA=0,shrinkB=0))
+        box.scatter([0],[0], s=18, color=INK, zorder=5)
+        label(x, 822, f'X[{freq}] = '+display(value), 12, INK, 'center')
+        label(x, 847, f'Arrow length  {display(abs(value))}', 11.5, purple, 'center')
+
+    band(10, 871, 973, 41, '#eaf1f3')
+    label(24, 892, 'Repeat at Every Split', 13)
+    label(270, 892, r'All $N$ bins: direct sums  $O(N^2)$     →     radix-2 FFT  $O(N\,\log_2 N)$', 13, math=True)

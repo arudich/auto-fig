@@ -456,7 +456,7 @@ def _render(encoded):
         if kind=='curvature':
             width,height=11,5
         if kind=='butterfly':
-            width,height=10,5.6
+            width,height=12,11.3
         if kind=='threshold':
             width,height=9,4.2
         if kind=='partition':

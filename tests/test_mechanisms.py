@@ -18,6 +18,15 @@ class AdvancedMechanisms(unittest.TestCase):
                 np.testing.assert_allclose(fft_pair(samples, k)[-2:], spectrum[[k, k+n//2]])
         self.assertEqual(fft_pair([1, 0, 0, 0], 0)[-2:], (1, 1))
 
+    def test_one_tone_reinforces_one_bin_and_cancels_the_paired_bin(self):
+        from figures import render
+        samples = np.cos(2*np.pi*np.arange(8)/8).tolist()
+        even, _, rotated, first, second = fft_pair(samples, 1)
+        np.testing.assert_allclose([even, rotated, first, second], [2, 2, 4, 0], atol=1e-12)
+        svg = render(dict(kind='butterfly', title='One cosine', samples=samples, k=1))
+        for label in ('Sample x[n]', 'Weight at bin 1', 'Weight at bin 5', 'Arrow length  4', 'Arrow length  0'):
+            self.assertIn(label, svg)
+
     def test_two_passes_match_dense_inverse_bfgs_updates(self):
         spec = dict(matrix=[[5,1],[1,1]], path=[[2,1],[1.2,.8],[.7,.5]])
         _, _, steps, changes, gradient, _, gamma, forward = curvature_trace(spec)
