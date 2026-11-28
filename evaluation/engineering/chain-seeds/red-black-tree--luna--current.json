@@ -1,0 +1,103 @@
+{
+  "id": "red-black-tree",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "balance",
+      "kind": "vector",
+      "headline": "Red-Black Trees Stay Balanced By Limiting How Far Paths Can Differ",
+      "title": "Red-Black Rules Bound The Longest Root-To-Leaf Path",
+      "height": 700,
+      "key": "Illustrative tree: black height is the number of black nodes on a root-to-leaf path; NIL leaves are black.",
+      "program": "const nodes={G:[500,105],B:[295,235],R:[705,235],A:[180,365],C:[390,365],H:[610,365],Y:[820,365],N1:[120,490],N2:[240,490],N3:[340,490],N4:[440,490],N5:[560,490],N6:[660,490],N7:[760,490],N8:[880,490]}; const edges=[['G','B'],['G','R'],['B','A'],['B','C'],['R','H'],['R','Y'],['A','N1'],['A','N2'],['C','N3'],['C','N4'],['H','N5'],['H','N6'],['Y','N7'],['Y','N8']]; for(const [a,b] of edges){const p=nodes[a],q=nodes[b];draw('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:'#68717b','stroke-width':3});} const black=['G','A','C','H','Y']; for(const [id,p] of Object.entries(nodes)){const fill=black.includes(id)?'#333b46':'#f9d9d8',stroke=black.includes(id)?'#333b46':'#a12e36';draw('circle',{cx:p[0],cy:p[1],r:25,fill,stroke,'stroke-width':3});draw('text',{x:p[0],y:p[1]+7,'text-anchor':'middle','font-size':19,'font-weight':'bold',fill:black.includes(id)?'#ffffff':'#76252a'},id);} const leaves=[[120,570],[240,570],[340,570],[440,570],[560,570],[660,570],[760,570],[880,570]]; for(let i=0;i<leaves.length;i++){const [x,y]=leaves[i];draw('line',{x1:nodes[['N1','N2','N3','N4','N5','N6','N7','N8'][i]][0],y1:515,x2:x,y2:y,stroke:'#68717b','stroke-width':2});draw('rect',{x:x-14,y:y-14,width:28,height:28,rx:5,fill:'#e7e9ec',stroke:'#7d8792','stroke-width':2});draw('text',{x,y:y+5,'text-anchor':'middle','font-size':12,fill:'#424b55'},'NIL');} draw('text',{x:500,y:42,'text-anchor':'middle','font-size':21,'font-weight':'bold',fill:'#333b46'},'Black nodes separate red nodes: no red–red parent/child'); draw('text',{x:500,y:625,'text-anchor':'middle','font-size':19,fill:'#333b46'},'Every root-to-NIL route has the same black-node count'); draw('text',{x:500,y:668,'text-anchor':'middle','font-size':18,fill:'#333b46'},'Red nodes cannot be adjacent, so a route has at most twice as many nodes as black nodes.');"
+    }
+  ],
+  "prompt": "Explain how a red-black tree stays balanced.",
+  "instructionsSha256": "4484f17e9a0f6a62e62b863091cf1823ff4b87dc587988a818ef31322410c076",
+  "reasoningEffort": "low",
+  "firstTextMs": 948,
+  "firstRenderedPanelMs": 15276,
+  "panels": [
+    {
+      "id": "balance",
+      "kind": "vector",
+      "readyMs": 15276,
+      "renderMs": 144.41
+    }
+  ],
+  "usage": {
+    "input_tokens": 5776,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1704,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7480,
+    "attribution": {
+      "items": {
+        "msg_03ed021d015fc197016b0b323162f887d2bf8efeb569796cb1": {
+          "input_tokens": 26,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 26,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_03ed021d015fc197016b0b3231f17c87d29fe3591331c57abf": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 793,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 793
+            }
+          ]
+        },
+        "msg_03ed021d015fc197016b0b3240458087d28935931c54f77678": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 911,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 911
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 5748,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"balance\",\"kind\":\"vector\",\"headline\":\"Red-Black Trees Stay Balanced By Limiting How Far Paths Can Differ\",\"title\":\"Red-Black Rules Bound The Longest Root-To-Leaf Path\",\"height\":700,\"key\":\"Illustrative tree: black height is the number of black nodes on a root-to-leaf path; NIL leaves are black.\",\"program\":\"const nodes={G:[500,105],B:[295,235],R:[705,235],A:[180,365],C:[390,365],H:[610,365],Y:[820,365],N1:[120,490],N2:[240,490],N3:[340,490],N4:[440,490],N5:[560,490],N6:[660,490],N7:[760,490],N8:[880,490]}; const edges=[['G','B'],['G','R'],['B','A'],['B','C'],['R','H'],['R','Y'],['A','N1'],['A','N2'],['C','N3'],['C','N4'],['H','N5'],['H','N6'],['Y','N7'],['Y','N8']]; for(const [a,b] of edges){const p=nodes[a],q=nodes[b];draw('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:'#68717b','stroke-width':3});} const black=['G','A','C','H','Y']; for(const [id,p] of Object.entries(nodes)){const fill=black.includes(id)?'#333b46':'#f9d9d8',stroke=black.includes(id)?'#333b46':'#a12e36';draw('circle',{cx:p[0],cy:p[1],r:25,fill,stroke,'stroke-width':3});draw('text',{x:p[0],y:p[1]+7,'text-anchor':'middle','font-size':19,'font-weight':'bold',fill:black.includes(id)?'#ffffff':'#76252a'},id);} const leaves=[[120,570],[240,570],[340,570],[440,570],[560,570],[660,570],[760,570],[880,570]]; for(let i=0;i<leaves.length;i++){const [x,y]=leaves[i];draw('line',{x1:nodes[['N1','N2','N3','N4','N5','N6','N7','N8'][i]][0],y1:515,x2:x,y2:y,stroke:'#68717b','stroke-width':2});draw('rect',{x:x-14,y:y-14,width:28,height:28,rx:5,fill:'#e7e9ec',stroke:'#7d8792','stroke-width':2});draw('text',{x,y:y+5,'text-anchor':'middle','font-size':12,fill:'#424b55'},'NIL');} draw('text',{x:500,y:42,'text-anchor':'middle','font-size':21,'font-weight':'bold',fill:'#333b46'},'Black nodes separate red nodes: no red–red parent/child'); draw('text',{x:500,y:625,'text-anchor':'middle','font-size':19,fill:'#333b46'},'Every root-to-NIL route has the same black-node count'); draw('text',{x:500,y:668,'text-anchor':'middle','font-size':18,fill:'#333b46'},'Red nodes cannot be adjacent, so a route has at most twice as many nodes as black nodes.');\"}}  \n 天天中彩票中奖redo{\"op\":\"panel\",\"id\":\"balance\",\"kind\":\"vector\",\"headline\":\"Red-Black Trees Stay Balanced By Limiting Path Length\",\"title\":\"No Root-To-Leaf Path Can Be More Than Twice As Long As Another\",\"height\":720,\"key\":\"Illustrative tree. Black height counts black nodes on a root-to-NIL path; each NIL leaf is black.\",\"program\":\"const P={G:[500,105],B:[300,225],R:[700,225],A:[190,345],C:[410,345],H:[590,345],Y:[810,345],N1:[140,465],N2:[240,465],N3:[360,465],N4:[460,465],N5:[540,465],N6:[640,465],N7:[760,465],N8:[860,465]}; const E=[['G','B'],['G','R'],['B','A'],['B','C'],['R','H'],['R','Y'],['A','N1'],['A','N2'],['C','N3'],['C','N4'],['H','N5'],['H','N6'],['Y','N7'],['Y','N8']]; for(const [a,b] of E){let p=P[a],q=P[b];draw('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:'#66717c','stroke-width':3});} const blacks=new Set(['G','A','C','H','Y']); for(const [id,p] of Object.entries(P)){let k=blacks.has(id);draw('circle',{cx:p[0],cy:p[1],r:23,fill:k?'#343b45':'#f9d9d8',stroke:k?'#343b45':'#a12e36','stroke-width':3});draw('text',{x:p[0],y:p[1]+7,'text-anchor':'middle','font-size':18,'font-weight':'bold',fill:k?'white':'#76252a'},id);} const ids=['N1','N2','N3','N4','N5','N6','N7','N8']; for(let i=0;i<ids.length;i++){let p=P[ids[i]],x=p[0],y=535;draw('line',{x1:p[0],y1:p[1]+23,x2:x,y2:y-15,stroke:'#66717c','stroke-width':2});draw('rect',{x:x-18,y:y-15,width:36,height:30,rx:5,fill:'#e7e9ec',stroke:'#7d8792','stroke-width':2});draw('text',{x,y:y+5,'text-anchor':'middle','font-size':12,fill:'#424b55'},'NIL');} draw('text',{x:500,y:55,'text-anchor':'middle','font-size':21,'font-weight':'bold',fill:'#343b45'},'Rules: no red node has a red child; every path has equal black height'); draw('text',{x:500,y:600,'text-anchor':'middle','font-size':19,'font-weight':'bold',fill:'#343b45'},'Why this bounds height'); draw('text',{x:500,y:632,'text-anchor':'middle','font-size':17,fill:'#343b45'},'Equal black counts keep paths comparable; no red–red links allow at most one red between blacks.'); draw('text',{x:500,y:665,'text-anchor':'middle','font-size':17,fill:'#343b45'},'So the longest path is at most twice the shortest: height stays O(log n).'); draw('circle',{cx:78,cy:700,r:9,fill:'#343b45'});draw('text',{x:94,y:706,'font-size':15,fill:'#343b45'},'black');draw('circle',{cx:178,cy:700,r:9,fill:'#f9d9d8',stroke:'#a12e36','stroke-width':2});draw('text',{x:194,y:706,'font-size':15,fill:'#343b45'},'red');\"}}",
+  "elapsedMs": 31564
+}

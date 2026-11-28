@@ -6,11 +6,11 @@ from pathlib import Path
 from review import HERE, ROOT, MODELS, digest, pixels_only, stream_http
 
 
-def run(cases, rubric, out, *, readiness=False):
+def run(cases, rubric, out, *, readiness=False,model='sol'):
     images = [(ROOT/c['path']).read_bytes() for c in cases]
     if [digest(i) for i in images] != [c['sha256'] for c in cases]:
         raise ValueError('Specimens changed')
-    record = dict(model=MODELS['sol'],order=[c['id'] for c in cases],rubricSha256=digest(rubric.encode()),
+    record = dict(model=MODELS[model],order=[c['id'] for c in cases],rubricSha256=digest(rubric.encode()),
                   imageSha256=[digest(i) for i in images],status='running')
     with out.open('x') as f:
         json.dump(record,f)

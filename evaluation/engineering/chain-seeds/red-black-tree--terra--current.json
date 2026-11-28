@@ -1,0 +1,88 @@
+{
+  "id": "red-black-tree",
+  "model": "gpt-6.1-terra",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "balance",
+      "kind": "vector",
+      "headline": "Red-Black Trees Stay Balanced by Limiting Consecutive Black Levels",
+      "title": "Equal Black Counts and No Red–Red Edges Bound Every Path",
+      "height": 670,
+      "program": "const N='#202b35',R='#a12e36',B='#202b35',L='#e6eaed'; fig.text(250,35,'Two Valid Root-to-Leaf Paths',23,N); fig.text(735,35,'Why Their Lengths Cannot Diverge',23,N); const nodes=[['A',250,90,'B'],['B',150,175,'R'],['C',350,175,'B'],['D',105,260,'B'],['E',195,260,'B'],['F',350,260,'R'],['G',350,345,'B']]; const edges=[[0,1],[0,2],[1,3],[1,4],[2,5],[5,6]]; edges.forEach(([a,b])=>fig.line([nodes[a][1],nodes[a][2]],[nodes[b][1],nodes[b][2]],'#87939d',2)); [[105,260,75,345],[105,260,135,345],[195,260,165,345],[195,260,225,345],[350,345,320,430],[350,345,380,430],[350,175,410,260],[350,260,410,345]].forEach(e=>fig.line([e[0],e[1]],[e[2],e[3]],'#adb5bc',2)); [[75,345],[135,345],[165,345],[225,345],[320,430],[380,430],[410,260],[410,345]].forEach(p=>{draw('rect',{x:p[0]-16,y:p[1]-12,width:32,height:24,fill:L,stroke:N,'stroke-width':1});fig.text(p[0],p[1],'NIL',10,N)}); nodes.forEach(([s,x,y,c])=>{fig.circle(x,y,22,c==='R'?R:B);fig.text(x,y,s,17,'#ffffff')}); fig.text(250,485,'NIL = Empty Black Leaf',16,N); fig.text(250,515,'Every Path Has 3 Black Nodes',18,N); fig.text(250,541,'Including NIL; Excluding No Nodes',15,N); fig.text(525,100,'1',24,'#355f97'); fig.text(755,100,'Every Path Has the Same Black Count',19,N); fig.text(525,165,'2',24,'#355f97'); fig.text(755,165,'Red Nodes Cannot Be Adjacent',19,N); fig.text(755,195,'So Each Black Level Adds at Most One Red',16,N); fig.text(525,270,'3',24,'#355f97'); fig.text(755,270,'Longest Path ≤ 2 × Shortest Path',19,N); fig.text(755,305,'Thus Height ≤ 2 log₂(n + 1)',19,N); fig.text(755,335,'n = Number of Stored Nodes',16,N); fig.line([510,375],[965,375],'#cbd3d9',1); fig.text(735,412,'After an Insert or Delete',21,N); fig.text(735,448,'Recolor Nodes to Restore Black Counts',17,N); fig.text(735,478,'Rotate Local Links to Repair Red–Red Edges',17,N); fig.text(735,510,'Or Move a Black-Count Deficit Upward',17,N); fig.text(735,548,'These Local Repairs Preserve Search Order',16,N);"
+    }
+  ],
+  "prompt": "Explain how a red-black tree stays balanced.",
+  "instructionsSha256": "4484f17e9a0f6a62e62b863091cf1823ff4b87dc587988a818ef31322410c076",
+  "reasoningEffort": "provider default",
+  "firstTextMs": 1257,
+  "firstRenderedPanelMs": 15664,
+  "panels": [
+    {
+      "id": "balance",
+      "kind": "vector",
+      "readyMs": 15664,
+      "renderMs": 138.62
+    }
+  ],
+  "usage": {
+    "input_tokens": 5776,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 803,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6579,
+    "attribution": {
+      "items": {
+        "msg_06464954db6da2e3016b0b32319ed487d28cdc24b82d33e129": {
+          "input_tokens": 26,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 26,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_06464954db6da2e3016b0b323287ec87d2ac7daaea4681c82d": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 803,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 803
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 5748,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 15666,
+  "charsPerSecond": 150,
+  "elapsedMs": 15666
+}

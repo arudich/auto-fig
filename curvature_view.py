@@ -2,7 +2,7 @@
 import numpy as np
 
 
-def curvature_trace(panel):
+def trace_with_coefficients(panel):
     from figures import items, point
     matrix = np.array([point(v) for v in items(panel.get('matrix', [[1,0],[0,9]]), 2, 2)])
     path = np.array([point(v) for v in items(panel.get('path', [[5,3],[4,2],[3,2]]), 3, 3)])
@@ -23,18 +23,36 @@ def curvature_trace(panel):
         backward.append(q)
     gamma = products[-1] / (changes[-1] @ changes[-1])
     r = gamma*q
+    beta = np.empty(len(steps))
     for i in range(len(steps)):
-        beta = changes[i] @ r / products[i]
-        r = r + (alpha[i]-beta)*steps[i]
+        beta[i] = changes[i] @ r / products[i]
+        r = r + (alpha[i]-beta[i])*steps[i]
         forward.append(r)
-    return matrix, path, steps, changes, gradient, backward, gamma, forward
+    return (matrix, path, steps, changes, gradient, backward, gamma, forward), alpha, beta
+
+
+def curvature_trace(panel):
+    return trace_with_coefficients(panel)[0]
 
 
 def curvature(ax, panel):
     from figures import INK, MUTED, tone
-    matrix, path, steps, changes, g, backward, gamma, forward = curvature_trace(panel)
+    trace,alpha,beta = trace_with_coefficients(panel)
+    matrix, path, steps, changes, g, backward, gamma, forward = trace
     colors = [tone(t)[1] for t in ('blue', 'purple')]
     descent = '#ba541f'
+    if panel.get('showCoefficients') is True:
+        ax.set_axis_off()
+        for x,title,equation,update,order,symbol,weights in (
+                (.025,'Backward · Remove Along Δg','α = (Δx · q) / (Δx · Δg)','q ← q − α Δg',[1,0],'α',alpha),
+                (.515,'Forward · Restore Along Δx','β = (Δg · r) / (Δx · Δg)','r ← r + (α − β) Δx',[0,1],'β',beta)):
+            ax.text(x,.20,title,transform=ax.transAxes,fontsize=14,weight='bold',color=INK)
+            ax.text(x,.143,equation,transform=ax.transAxes,fontsize=12,color=INK)
+            ax.text(x,.093,update,transform=ax.transAxes,fontsize=12,color=INK)
+            for j,i in enumerate(order):
+                ax.text(x+j*.22,.05,f"{('Older','Newer')[i]}   {symbol} = {weights[i]:.3g}",
+                        transform=ax.transAxes,fontsize=11,color=colors[i],weight='semibold')
+        ax=ax.inset_axes([0,.24,1,.76])
     ax.set(xlim=(0, 1), ylim=(0, 1))
     ax.axis('off')
 

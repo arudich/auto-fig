@@ -11,9 +11,9 @@ from harness import input_context, revision
 from providers import MODEL, stream_http
 
 
-def measure(chunks, report, *, vector_data=None, payload_kind=None):
+def measure(chunks, report, *, vector_data=None, payload_kind=None, scene=()):
     started = time.perf_counter()
-    for event in events(chunks, report_progress=True, vector_data=vector_data, payload_kind=payload_kind):
+    for event in events(chunks, report_progress=True, scene=scene, vector_data=vector_data, payload_kind=payload_kind):
         elapsed = round((time.perf_counter() - started) * 1000)
         if event['type'] == 'modelText':
             report['firstTextMs'] = elapsed

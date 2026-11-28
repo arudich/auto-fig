@@ -464,7 +464,7 @@ def _render(encoded):
         if kind=='successor':
             width,height=12,6.1
         if kind=='curvature':
-            width,height=11,5
+            width,height=11,6.6 if p.get('showCoefficients') is True else 5
         if kind=='butterfly':
             width,height=12,13.55
         if kind=='threshold':

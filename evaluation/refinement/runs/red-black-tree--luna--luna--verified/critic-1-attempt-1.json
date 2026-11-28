@@ -1,0 +1,80 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "prompt": "Explain how a red-black tree stays balanced.",
+  "instructions": "You are editing a standalone scientific figure for a reader. You have its original question and its current pixels. Read the actual marks, walk a concrete example and check its mathematics. Identify one consequential obstacle a reader faces. Say exactly where it occurs, why it matters to the original question and the smallest visual change that would fix it. Preserve evidence that already works. Avoid requesting extra topics, cosmetic churn or information that is already visible. When the figure already explains the original idea clearly and correctly, finish. Return one JSON object. Use one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nBefore calling a worked value wrong, reconstruct it using the stated operation and weights. If a required factor is invisible, identify that missing evidence and avoid guessing its value. For each requested change, name a visible mark that will differ in the revised picture and a useful relationship or view that should remain. Prefer a small local addition that lets the reader check the calculation.\n",
+  "image": "evaluation/engineering/chain-seeds/red-black-tree--luna--current.png",
+  "imageSha256": "3a5da778fdc91e504dd23effdf80656a4cf4ddd0debc6638810d0cd21891dd07",
+  "status": "complete",
+  "usage": {
+    "input_tokens": 6459,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 202,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6661,
+    "attribution": {
+      "items": {
+        "msg_0a5409dcd0c5ea80016b0b3392159487d2b9f8e68f8aa9c0b7": {
+          "input_tokens": 6224,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 12,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 6212,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0a5409dcd0c5ea80016b0b339334b087d2b7f9809eb8d25504": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 202,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 202
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 233,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The tree shows black nodes separating red nodes, and each root-to-NIL route has the same black-node count. Since red nodes cannot be adjacent, this supports a bound on how much longer one route can be than another.\",\"observation\":\"The diagram’s routes all have the same depth, so it does not illustrate the claimed worst case: a shortest route with only black nodes versus a longest route alternating black and red. That contrast is the concrete reason the red–red rule limits path length.\",\"instruction\":\"Locally redraw one subtree so one root-to-NIL route ends sooner with black nodes only, while another alternates red and black and is at most twice as long; mark the shared black-node count on both routes. Keep the existing rule captions and NIL leaves.\",\"preserve\":\"Keep the visible red/black node distinction, the no-red–red rule, and the explanation that all root-to-NIL paths share a black-node count.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The tree shows black nodes separating red nodes, and each root-to-NIL route has the same black-node count. Since red nodes cannot be adjacent, this supports a bound on how much longer one route can be than another.",
+    "observation": "The diagram’s routes all have the same depth, so it does not illustrate the claimed worst case: a shortest route with only black nodes versus a longest route alternating black and red. That contrast is the concrete reason the red–red rule limits path length.",
+    "instruction": "Locally redraw one subtree so one root-to-NIL route ends sooner with black nodes only, while another alternates red and black and is at most twice as long; mark the shared black-node count on both routes. Keep the existing rule captions and NIL leaves.",
+    "preserve": "Keep the visible red/black node distinction, the no-red–red rule, and the explanation that all root-to-NIL paths share a black-node count."
+  },
+  "elapsedMs": 5473
+}

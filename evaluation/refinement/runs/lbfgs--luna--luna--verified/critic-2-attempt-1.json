@@ -1,0 +1,80 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "prompt": "L-BFGS keeps a few recent changes in parameters and gradients. Those pairs encode directional curvature. Its two-loop recursion applies an approximate inverse Hessian to the gradient without forming a dense matrix.",
+  "instructions": "You are editing a standalone scientific figure for a reader. You have its original question and its current pixels. Read the actual marks, walk a concrete example and check its mathematics. Identify one consequential obstacle a reader faces. Say exactly where it occurs, why it matters to the original question and the smallest visual change that would fix it. Preserve evidence that already works. Avoid requesting extra topics, cosmetic churn or information that is already visible. When the figure already explains the original idea clearly and correctly, finish. Return one JSON object. Use one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nBefore calling a worked value wrong, reconstruct it using the stated operation and weights. If a required factor is invisible, identify that missing evidence and avoid guessing its value. For each requested change, name a visible mark that will differ in the revised picture and a useful relationship or view that should remain. Prefer a small local addition that lets the reader check the calculation.\n",
+  "image": "evaluation/refinement/runs/lbfgs--luna--luna--verified/draw-1-attempt-1.png",
+  "imageSha256": "e0fc94b3b8f8c1315778bf2f29ee814a8953a92ba1a3d422cd1d3652a335780c",
+  "status": "complete",
+  "usage": {
+    "input_tokens": 4689,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 262,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 4951,
+    "attribution": {
+      "items": {
+        "msg_0dbf795602924486016b0b3364b50487d2b347c3d7ab73d4fc": {
+          "input_tokens": 4454,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 42,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 4412,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0dbf795602924486016b0b33657bc887d2b742d8074ce92a72": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 262,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 262
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 233,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The reader can follow the stored pairs through the backward subtraction and forward restoration: starting from (3, 18), the displayed intermediate values lead to the direction (−3, −2.16).\",\"observation\":\"The two recursion formulas at the bottom are rendered as raw LaTeX text and overlap, so the reader cannot check how α and β are calculated. This blocks verification of the worked example even though the visible vector updates are consistent with the stated operations.\",\"instruction\":\"Replace only the garbled formula line with legible typeset formulas for αᵢ=(sᵢ·q)/(sᵢ·yᵢ) and βᵢ=(yᵢ·r)/(sᵢ·yᵢ), with the existing loop directions; keep the worked vector steps and their values unchanged.\",\"preserve\":\"Keep the color-coded older/newer pairs, equal-length direction arrows, and the numerical sequence (3,18) → (0,18) → (−1.8,1.8) → (−1.44,2.16) → (3,2.16) → (−3,−2.16), which visibly supports the example.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The reader can follow the stored pairs through the backward subtraction and forward restoration: starting from (3, 18), the displayed intermediate values lead to the direction (−3, −2.16).",
+    "observation": "The two recursion formulas at the bottom are rendered as raw LaTeX text and overlap, so the reader cannot check how α and β are calculated. This blocks verification of the worked example even though the visible vector updates are consistent with the stated operations.",
+    "instruction": "Replace only the garbled formula line with legible typeset formulas for αᵢ=(sᵢ·q)/(sᵢ·yᵢ) and βᵢ=(yᵢ·r)/(sᵢ·yᵢ), with the existing loop directions; keep the worked vector steps and their values unchanged.",
+    "preserve": "Keep the color-coded older/newer pairs, equal-length direction arrows, and the numerical sequence (3,18) → (0,18) → (−1.8,1.8) → (−1.44,2.16) → (3,2.16) → (−3,−2.16), which visibly supports the example."
+  },
+  "elapsedMs": 6073
+}

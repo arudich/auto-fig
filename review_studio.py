@@ -11,6 +11,8 @@ from pathlib import Path
 import re
 import sqlite3
 
+import refinement_studies
+
 from PIL import Image
 
 ROOT=Path(__file__).resolve().parent
@@ -112,13 +114,20 @@ def get(room=None,ident=None,export=False):
                      'Fresh Sol drawing from the same original prompt.',parent='initial',ident='sol-draft')
         if not room:return [dict(r) for r in db.execute('SELECT id,title FROM rooms ORDER BY rowid DESC')]
         room=token(room)
+        chain=None
         if ident:
             row=db.execute('SELECT png FROM revisions WHERE room=? AND id=?',(room,token(ident))).fetchone()
+            if not row and room.startswith('chain-'):
+                refinement_studies.load_room(db,room)
+                row=db.execute('SELECT png FROM revisions WHERE room=? AND id=?',(room,ident)).fetchone()
             if not row:raise ValueError('Unknown figure revision')
             return row['png']
+        if room.startswith('chain-'):
+            chain=refinement_studies.load_room(db,room)
         row=db.execute('SELECT * FROM rooms WHERE id=?',(room,)).fetchone()
         if not row:raise ValueError('Unknown review room')
         result=dict(row)
+        if chain:result['automatedChain']=chain
         objective=db.execute('SELECT text FROM objectives WHERE room=?',(room,)).fetchone()
         result['originalObjective']=objective[0] if objective else result['prompt']
         columns='id,parent,text,model,scene,sha,created'+(',png' if export else '')
@@ -143,6 +152,12 @@ def post(action,data):
             kind=data['kind'];v=words(data['value'],12000)
             if kind in RUBRIC_DIMENSIONS:
                 if v not in ('0','1','2','3','clear'):raise ValueError('Expected score 0–3')
+            elif kind in ('critic-helpfulness','chain-outcome'):
+                chain=refinement_studies.load_room(db,room) if room.startswith('chain-') else None
+                stages=chain['stages'] if chain else []
+                ids=([s['id'] for s in stages if s.get('critique')] if kind=='critic-helpfulness' else [s['id'] for s in stages[-1:]])
+                allowed=('useful','mixed','misguided','clear') if kind=='critic-helpfulness' else ('better','similar','worse','clear')
+                if data['revision'] not in ids or v not in allowed:raise ValueError('Invalid chain assessment')
             elif kind=='decision':
                 if v not in ('slide-ready','revise','clear'):raise ValueError('Unknown slide decision')
             elif kind in ('scope','preference'):

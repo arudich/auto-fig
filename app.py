@@ -155,6 +155,8 @@ class Handler(SimpleHTTPRequestHandler):
             report=ROOT/'evaluation/report/progress.png'
             if not report.is_file():return self.send_error(404)
             return self.png(report.read_bytes())
+        if url.path == "/api/refinements":
+            return self.reply(review_studio.refinement_studies.catalog())
         if url.path == "/api/reviews":
             query=parse_qs(url.query)
             try:

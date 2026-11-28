@@ -1,0 +1,80 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "prompt": "L-BFGS keeps a few recent changes in parameters and gradients. Those pairs encode directional curvature. Its two-loop recursion applies an approximate inverse Hessian to the gradient without forming a dense matrix.",
+  "instructions": "You are editing a standalone scientific figure for a reader. You have its original question and its current pixels. Read the actual marks, walk a concrete example and check its mathematics. Identify one consequential obstacle a reader faces. Say exactly where it occurs, why it matters to the original question and the smallest visual change that would fix it. Preserve evidence that already works. Avoid requesting extra topics, cosmetic churn or information that is already visible. When the figure already explains the original idea clearly and correctly, finish. Return one JSON object. Use one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nBefore calling a worked value wrong, reconstruct it using the stated operation and weights. If a required factor is invisible, identify that missing evidence and avoid guessing its value. For each requested change, name a visible mark that will differ in the revised picture and a useful relationship or view that should remain. Prefer a small local addition that lets the reader check the calculation.\n",
+  "image": "evaluation/engineering/chain-seeds/lbfgs--luna--current.png",
+  "imageSha256": "8306f52481c8378abe6a17e94245383079e6ed47c4309c6a317d0895593dbfcd",
+  "status": "complete",
+  "usage": {
+    "input_tokens": 4689,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 231,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 4920,
+    "attribution": {
+      "items": {
+        "msg_0122d9a4f08ce867016b0b335b5ce087d2b227edb434318abe": {
+          "input_tokens": 4454,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 42,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 4412,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0122d9a4f08ce867016b0b335c1b1887d2b60222366b4b29f5": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 231,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 231
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 233,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The table’s two stored pairs are applied to the starting gradient (3, 18): subtracting along the newer Δg gives (0, 18), scaling by 1 leaves it unchanged, and adding along the older Δx gives (3, 2.16); reversing the sign yields the shown descent direction (−3, −2.16).\",\"observation\":\"The worked calculation omits the coefficients for the pair updates: for example, it shows “Subtract Along Δg” but not the factor multiplying Δx. Without those factors, a reader cannot verify how the stored pairs turn (3, 18) into the displayed vectors or connect the arithmetic to the two-loop recursion.\",\"instruction\":\"Add the computed scalar coefficient beside each “Subtract Along Δg” and “Add Along Δx” operation, so each shown vector update can be checked; keep the existing pair values and update order.\",\"preserve\":\"Keep the contour-and-arrow comparison, the distinct older/newer pair colors, and the final sign reversal; together they show how stored curvature changes the search direction.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The table’s two stored pairs are applied to the starting gradient (3, 18): subtracting along the newer Δg gives (0, 18), scaling by 1 leaves it unchanged, and adding along the older Δx gives (3, 2.16); reversing the sign yields the shown descent direction (−3, −2.16).",
+    "observation": "The worked calculation omits the coefficients for the pair updates: for example, it shows “Subtract Along Δg” but not the factor multiplying Δx. Without those factors, a reader cannot verify how the stored pairs turn (3, 18) into the displayed vectors or connect the arithmetic to the two-loop recursion.",
+    "instruction": "Add the computed scalar coefficient beside each “Subtract Along Δg” and “Add Along Δx” operation, so each shown vector update can be checked; keep the existing pair values and update order.",
+    "preserve": "Keep the contour-and-arrow comparison, the distinct older/newer pair colors, and the final sign reversal; together they show how stored curvature changes the search direction."
+  },
+  "elapsedMs": 5422
+}

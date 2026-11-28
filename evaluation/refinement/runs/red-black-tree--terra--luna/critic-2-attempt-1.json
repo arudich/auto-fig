@@ -1,0 +1,80 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "prompt": "Explain how a red-black tree stays balanced.",
+  "instructions": "You are editing a standalone scientific figure for a reader. You have its original question and its current pixels. Read the actual marks, walk a concrete example and check its mathematics. Identify one consequential obstacle a reader faces. Say exactly where it occurs, why it matters to the original question and the smallest visual change that would fix it. Preserve evidence that already works. Avoid requesting extra topics, cosmetic churn or information that is already visible. When the figure already explains the original idea clearly and correctly, finish. Return one JSON object. Use one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n",
+  "image": "evaluation/refinement/runs/red-black-tree--terra--luna/draw-1-attempt-1.png",
+  "imageSha256": "54d92a646125b086f77aa34c18145558085897da6a76d5181532b15cdb159a67",
+  "status": "complete",
+  "usage": {
+    "input_tokens": 5937,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 211,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6148,
+    "attribution": {
+      "items": {
+        "msg_059bf00e90e3620f016b0b337f87c087d2811de56633406de5": {
+          "input_tokens": 5774,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 12,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 5762,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_059bf00e90e3620f016b0b3380e4e487d2ad901e532b6cc902": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 211,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 211
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 161,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The example tree lets the reader compare A→C→NIL with A→B→D→NIL: both paths contain three black nodes when the black NIL leaf is counted. The right-hand rules then explain why equal black counts and no adjacent red nodes limit how much longer one path can be.\",\"observation\":\"The example does not actually show equal black counts: A→C→NIL contains only two black nodes (A and C), while A→B→D→NIL contains three (A, D, and NIL); the short path’s NIL is drawn gray, despite the caption saying every NIL is black.\",\"instruction\":\"Make all NIL leaves visually black, and change the short-path example to one with three black nodes as stated, or correct the stated count and path so the two paths genuinely match.\",\"preserve\":\"Keep the labeled tree and the numbered explanation connecting equal black counts and separated red nodes to the height bound; these make the balancing argument easy to follow.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The example tree lets the reader compare A→C→NIL with A→B→D→NIL: both paths contain three black nodes when the black NIL leaf is counted. The right-hand rules then explain why equal black counts and no adjacent red nodes limit how much longer one path can be.",
+    "observation": "The example does not actually show equal black counts: A→C→NIL contains only two black nodes (A and C), while A→B→D→NIL contains three (A, D, and NIL); the short path’s NIL is drawn gray, despite the caption saying every NIL is black.",
+    "instruction": "Make all NIL leaves visually black, and change the short-path example to one with three black nodes as stated, or correct the stated count and path so the two paths genuinely match.",
+    "preserve": "Keep the labeled tree and the numbered explanation connecting equal black counts and separated red nodes to the height bound; these make the balancing argument easy to follow."
+  },
+  "elapsedMs": 5965
+}

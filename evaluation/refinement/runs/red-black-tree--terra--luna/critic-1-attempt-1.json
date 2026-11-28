@@ -1,0 +1,80 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "prompt": "Explain how a red-black tree stays balanced.",
+  "instructions": "You are editing a standalone scientific figure for a reader. You have its original question and its current pixels. Read the actual marks, walk a concrete example and check its mathematics. Identify one consequential obstacle a reader faces. Say exactly where it occurs, why it matters to the original question and the smallest visual change that would fix it. Preserve evidence that already works. Avoid requesting extra topics, cosmetic churn or information that is already visible. When the figure already explains the original idea clearly and correctly, finish. Return one JSON object. Use one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n",
+  "image": "evaluation/engineering/chain-seeds/red-black-tree--terra--current.png",
+  "imageSha256": "559ec32a1726d597187a8a8821472a640609be4d096b89faff20d80faf92a683",
+  "status": "complete",
+  "usage": {
+    "input_tokens": 5937,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 210,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6147,
+    "attribution": {
+      "items": {
+        "msg_0a3d7752d93cc420016b0b333a5c5887d2b2299738d56d1d29": {
+          "input_tokens": 5774,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 12,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 5762,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0a3d7752d93cc420016b0b333b638c87d28febe5bc67e607eb": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 210,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 210
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 161,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The example gives equal black counts on each root-to-NIL path, and the rule against adjacent red nodes limits each black level to at most one red node; together these support the stated height bound.\",\"observation\":\"The diagram’s NIL leaves are visibly misaligned/overlapping under D and E, making several paths hard to trace. More importantly, the claim that every path has 3 black nodes is correct only when counting A, C, G and the NIL leaf on the longest path (or A, D/E and NIL on the left), while other branches have fewer black internal nodes; the caption’s wording blurs this distinction.\",\"instruction\":\"Replace the caption with “Every root-to-NIL path has 3 black nodes, counting NIL” and spread the overlapping NIL boxes under D and E so each child link ends at its own leaf.\",\"preserve\":\"Keep the two contrasting valid paths, the red/black coloring, and the three-step explanation leading to the height bound.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The example gives equal black counts on each root-to-NIL path, and the rule against adjacent red nodes limits each black level to at most one red node; together these support the stated height bound.",
+    "observation": "The diagram’s NIL leaves are visibly misaligned/overlapping under D and E, making several paths hard to trace. More importantly, the claim that every path has 3 black nodes is correct only when counting A, C, G and the NIL leaf on the longest path (or A, D/E and NIL on the left), while other branches have fewer black internal nodes; the caption’s wording blurs this distinction.",
+    "instruction": "Replace the caption with “Every root-to-NIL path has 3 black nodes, counting NIL” and spread the overlapping NIL boxes under D and E so each child link ends at its own leaf.",
+    "preserve": "Keep the two contrasting valid paths, the red/black coloring, and the three-step explanation leading to the height bound."
+  },
+  "elapsedMs": 5779
+}

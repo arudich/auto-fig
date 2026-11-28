@@ -1,0 +1,86 @@
+{
+  "phase": "critic",
+  "model": "gpt-6.1-terra",
+  "prompt": "Explain how a red-black tree stays balanced.",
+  "instructions": "You are editing a standalone scientific figure for a reader. You have its original question and its current pixels. Read the actual marks, walk a concrete example and check its mathematics. Identify one consequential obstacle a reader faces. Say exactly where it occurs, why it matters to the original question and the smallest visual change that would fix it. Preserve evidence that already works. Avoid requesting extra topics, cosmetic churn or information that is already visible. When the figure already explains the original idea clearly and correctly, finish. Return one JSON object. Use one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n",
+  "image": "evaluation/engineering/chain-seeds/red-black-tree--luna--current.png",
+  "imageSha256": "3a5da778fdc91e504dd23effdf80656a4cf4ddd0debc6638810d0cd21891dd07",
+  "status": "complete",
+  "usage": {
+    "input_tokens": 6387,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 206,
+    "output_tokens_details": {
+      "reasoning_tokens": 62
+    },
+    "total_tokens": 6593,
+    "attribution": {
+      "items": {
+        "msg_0c6e3b782d705eb2016b0b32f0151087d2af50202ce9429f0b": {
+          "input_tokens": 6224,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 12,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 6212,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0c6e3b782d705eb2016b0b32f264e887d2b074c46fb54112dc": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 144,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 144
+            }
+          ]
+        },
+        "rs_0c6e3b782d705eb2016b0b32f2497487d2aaff9c5e9ad89ed0": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 62
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 161,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\n  \"decision\": \"revise\",\n  \"trace\": \"Along G → B → A → N1 → NIL, the red nodes are separated and the three black nodes include NIL; every other drawn route has the same black-node count.\",\n  \"observation\": \"The figure explains why the color rules limit path lengths, but not how those rules are maintained when nodes are inserted or deleted.\",\n  \"instruction\": \"Add one sentence below the path-length explanation: “After insertion or deletion, recoloring and rotations restore the red-black rules.”\",\n  \"preserve\": \"Keep the colored tree, equal black-count statement, and explanation that red nodes cannot be adjacent.\"\n}",
+  "review": {
+    "decision": "revise",
+    "trace": "Along G → B → A → N1 → NIL, the red nodes are separated and the three black nodes include NIL; every other drawn route has the same black-node count.",
+    "observation": "The figure explains why the color rules limit path lengths, but not how those rules are maintained when nodes are inserted or deleted.",
+    "instruction": "Add one sentence below the path-length explanation: “After insertion or deletion, recoloring and rotations restore the red-black rules.”",
+    "preserve": "Keep the colored tree, equal black-count statement, and explanation that red nodes cannot be adjacent."
+  },
+  "elapsedMs": 5625
+}

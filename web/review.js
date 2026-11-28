@@ -66,6 +66,8 @@ function render(){
   $('logbook').replaceChildren();
   for(const r of lineage()){
     addEntry(r.parent?'Revision '+number(r.id)+' · from '+number(r.parent):'Original prompt',r.text);
+    const step=data.automatedChain?.stages.find(s=>s.id===r.id);
+    if(step?.critique)addEntry(data.automatedChain.critic.toUpperCase()+' critic · '+number(r.id),step.critique.observation+'\n'+step.critique.instruction);
     for(const f of data.feedback.filter(f=>f.revision===r.id&&['request','comment'].includes(f.kind))){
       // Successful requests are already the next revision's transcript entry.
       if(f.kind==='request'&&lineage().some(x=>x.id===f.id))continue;
@@ -73,6 +75,22 @@ function render(){
     }
   }
   $('logbook').scrollTop=$('logbook').scrollHeight;
+  const chain=data.automatedChain,box=$('chainReview');box.replaceChildren();
+  if(chain){
+    const stage=chain.stages.find(s=>s.id===selected.id);
+    const assess=(title,kind,options)=>{
+      box.append(make('h2',title));
+      const value=data.feedback.filter(f=>f.revision===selected.id&&f.kind===kind).at(-1)?.value;
+      for(const [id,label] of options)pick(box,label,id===value,()=>recordGrade(kind,id===value?'clear':id));
+    };
+    if(stage?.critique){
+      box.append(make('p',stage.critique.instruction));
+      assess('Was the Critic’s Advice Useful?','critic-helpfulness',[['useful','Useful'],['mixed','Partly'],['misguided','Misguided']]);
+    }
+    if(selected.id===chain.stages.at(-1).id){
+      assess('How Did This Chain Compare With Its Draft?','chain-outcome',[['better','Better'],['similar','About the same'],['worse','Worse']]);
+    }
+  }
   $('rubric').replaceChildren();$('verdict').replaceChildren();
   for(const [kind,label] of [['orientation','Orientation'],['mechanism','Mechanism'],['evidence','Visual evidence'],['legibility','Legibility'],['decision','Slide decision'],['preference','Compared to parent']]){
     if(kind==='preference'&&(!selected.parent||excluded))continue;
@@ -112,7 +130,11 @@ async function edit(draw){
     if(draw){
       $('comparison').hidden=true;$('paperView').hidden=false;
       status('Drawing from revision '+number(parent)+'…');
-      const recent=lineage().flatMap(r=>[r.text,...data.feedback.filter(f=>f.revision===r.id&&f.kind==='comment').map(f=>f.value)]);
+      const recent=lineage().flatMap(r=>{
+        const critique=data.automatedChain?.stages.find(s=>s.id===r.id)?.critique;
+        return [r.text,...(critique?['Automated critic: '+critique.observation+' '+critique.instruction]:[]),
+          ...data.feedback.filter(f=>f.revision===r.id&&f.kind==='comment').map(f=>f.value)];
+      });
       const scene=new Map(selected.scene.map(p=>[p.id,p]));
       const payload={session:id,provider:'direct',model,text,recent:recent.join('\n').slice(-48000).split('\n'),
         originalObjective:data.originalObjective||data.prompt,
@@ -164,6 +186,10 @@ window.addEventListener('pagehide',()=>finishDictation());
 async function open(){
   const [list,detail,settings]=await Promise.all(['reviews',endpoint,'status'].map(async p=>(await api(p)).json()));
   data=detail;$('brand').textContent=settings.name;
+  if(data.automatedChain){
+    const grading=document.querySelector('.grading'),optional=make('details');
+    grading.before(optional);optional.append(make('summary','Optional detailed grade'),grading);
+  }
   if(list.length>1)for(const item of list){const a=make('a',item.title);a.href='review.html?room='+encodeURIComponent(item.id);$('rooms').append(a);}
   $('export').onclick=async()=>{
     const button=$('export');button.disabled=true;

@@ -1,0 +1,86 @@
+{
+  "phase": "critic",
+  "model": "gpt-6.1-terra",
+  "prompt": "Explain how a red-black tree stays balanced.",
+  "instructions": "You are editing a standalone scientific figure for a reader. You have its original question and its current pixels. Read the actual marks, walk a concrete example and check its mathematics. Identify one consequential obstacle a reader faces. Say exactly where it occurs, why it matters to the original question and the smallest visual change that would fix it. Preserve evidence that already works. Avoid requesting extra topics, cosmetic churn or information that is already visible. When the figure already explains the original idea clearly and correctly, finish. Return one JSON object. Use one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n",
+  "image": "evaluation/refinement/runs/red-black-tree--luna--terra/draw-1-attempt-1.png",
+  "imageSha256": "18bb7b5e29399d6692e560f2979919fbfec98e559f2a79dda817cb6518c02571",
+  "status": "complete",
+  "usage": {
+    "input_tokens": 6747,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 181,
+    "output_tokens_details": {
+      "reasoning_tokens": 78
+    },
+    "total_tokens": 6928,
+    "attribution": {
+      "items": {
+        "msg_03c0e251a4415549016b0b3308f1bc87d29a82ad58e340fe96": {
+          "input_tokens": 6584,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 12,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 6572,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_03c0e251a4415549016b0b330b91d487d298f34eb14c18b2f8": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 103,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 103
+            }
+          ]
+        },
+        "rs_03c0e251a4415549016b0b330b91d887d2b50271d6c9b7cec6": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 78
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 161,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"finish\",\"trace\":\"A reader can follow G → B → A → N1 → NIL: its three black nodes are separated by two red nodes, and the other shown routes have the same black-node count.\",\"observation\":\"The figure states both balancing constraints and explains that recoloring and rotations restore them after updates.\",\"instruction\":\"Leave as drawn.\",\"preserve\":\"Preserve the color-coded tree, black NIL leaves, path-length explanation, and update-repair statement.\"}",
+  "review": {
+    "decision": "finish",
+    "trace": "A reader can follow G → B → A → N1 → NIL: its three black nodes are separated by two red nodes, and the other shown routes have the same black-node count.",
+    "observation": "The figure states both balancing constraints and explains that recoloring and rotations restore them after updates.",
+    "instruction": "Leave as drawn.",
+    "preserve": "Preserve the color-coded tree, black NIL leaves, path-length explanation, and update-repair statement."
+  },
+  "elapsedMs": 5338
+}

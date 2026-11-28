@@ -1,0 +1,80 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "prompt": "L-BFGS keeps a few recent changes in parameters and gradients. Those pairs encode directional curvature. Its two-loop recursion applies an approximate inverse Hessian to the gradient without forming a dense matrix.",
+  "instructions": "You are editing a standalone scientific figure for a reader. You have its original question and its current pixels. Read the actual marks, walk a concrete example and check its mathematics. Identify one consequential obstacle a reader faces. Say exactly where it occurs, why it matters to the original question and the smallest visual change that would fix it. Preserve evidence that already works. Avoid requesting extra topics, cosmetic churn or information that is already visible. When the figure already explains the original idea clearly and correctly, finish. Return one JSON object. Use one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n",
+  "image": "evaluation/refinement/runs/lbfgs--terra--luna/draw-1-attempt-1.png",
+  "imageSha256": "51b21bf460f14f28876f607d150ad322a1442dd5a6c44d8090fbf733926969d7",
+  "status": "complete",
+  "usage": {
+    "input_tokens": 5697,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 244,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5941,
+    "attribution": {
+      "items": {
+        "msg_038449607afe2de1016b0b32d96a9487d285cc84e54b255867": {
+          "input_tokens": 5534,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 42,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 5492,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_038449607afe2de1016b0b32da81a887d29c0d9f31cc53f555": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 244,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 244
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 161,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The reader can follow the stored pairs through the reverse and forward loops: starting at q=(3,18), the displayed arithmetic yields r=(3,2.16) and descent direction −r=(−3,−2.16), pointing generally toward the minimum.\",\"observation\":\"The example’s stated loss is ½(x₁²+9x₂²), whose gradient is (x₁,9x₂), but the stored gradient change for the older pair s=(−1,−1) is shown as y=(−1,−9). For this quadratic that step gives y=(−1,−9), so the pair is consistent; however, the plotted arrows are explicitly equal length, obscuring that the actual L-BFGS direction has a different scale from steepest descent.\",\"instruction\":\"Remove the “Arrows Have Equal Length” note and scale the orange and dashed arrows proportionally to their vectors, or clearly mark the arrows as direction-only schematics.\",\"preserve\":\"Keep the contour plot, the two color-coded stored pairs, and the worked two-loop arithmetic; together they make the curvature-memory example concrete.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The reader can follow the stored pairs through the reverse and forward loops: starting at q=(3,18), the displayed arithmetic yields r=(3,2.16) and descent direction −r=(−3,−2.16), pointing generally toward the minimum.",
+    "observation": "The example’s stated loss is ½(x₁²+9x₂²), whose gradient is (x₁,9x₂), but the stored gradient change for the older pair s=(−1,−1) is shown as y=(−1,−9). For this quadratic that step gives y=(−1,−9), so the pair is consistent; however, the plotted arrows are explicitly equal length, obscuring that the actual L-BFGS direction has a different scale from steepest descent.",
+    "instruction": "Remove the “Arrows Have Equal Length” note and scale the orange and dashed arrows proportionally to their vectors, or clearly mark the arrows as direction-only schematics.",
+    "preserve": "Keep the contour plot, the two color-coded stored pairs, and the worked two-loop arithmetic; together they make the curvature-memory example concrete."
+  },
+  "elapsedMs": 6163
+}
