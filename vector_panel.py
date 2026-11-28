@@ -8,6 +8,7 @@ from xml.etree.ElementTree import Element, SubElement, tostring
 
 TAGS = set('path polygon polyline rect circle ellipse line text'.split())
 ATTRS = set('d points x y x1 y1 x2 y2 cx cy r rx ry width height transform fill stroke stroke-width stroke-dasharray stroke-linecap stroke-linejoin opacity fill-opacity stroke-opacity fill-rule marker-end font-family font-size font-weight text-anchor dominant-baseline'.split())
+TEXT_ATTRS = ATTRS | {'letter-spacing'}
 PRELUDE = """
 const marks=[];
 function draw(tag,attrs,text=''){
@@ -45,7 +46,7 @@ def vector(panel):
     arrow_ids={}
     definitions=None
     for tag,attrs,value in marks:
-        if tag not in TAGS or not isinstance(attrs,dict) or attrs.keys()-ATTRS:
+        if tag not in TAGS or not isinstance(attrs,dict) or attrs.keys()-(TEXT_ATTRS if tag=='text' else ATTRS):
             raise ValueError(f'Unsupported vector element or attribute on {tag}.')
         if tag=='line':
             attrs=dict(attrs)
@@ -59,6 +60,8 @@ def vector(panel):
             v=str(v)
             if k in ('fill','stroke') and not re.fullmatch(r'#[a-fA-F0-9]{3,8}|[a-zA-Z]+|rgba?\([0-9.,% ]+\)',v):
                 raise ValueError('Use a literal SVG color.')
+            if k=='letter-spacing' and not re.fullmatch(r'-?(?:[0-9]+(?:\.[0-9]+)?|\.[0-9]+)',v):
+                raise ValueError('Use numeric letter spacing in SVG units.')
             if k=='font-family' and not re.fullmatch(r'[a-zA-Z0-9 ,_-]{1,100}',v):
                 raise ValueError('Use literal font family names.')
             clean[k]=v

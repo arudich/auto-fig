@@ -31,3 +31,10 @@ class VectorTests(unittest.TestCase):
             figures.render(dict(kind='vector',title='Loop',program='while(true){}'))
         svg=figures.render(dict(kind='vector',title='Next',program="draw('text',{x:10,y:20},'Ready')"))
         self.assertIn('Ready',svg)
+
+    def test_text_accepts_numeric_letter_spacing(self):
+        panel=dict(kind='vector',title='Key',program="draw('text',{x:5,y:20,'letter-spacing':1.2},'Outcome')")
+        root=ElementTree.fromstring(figures.render(panel))
+        self.assertEqual(root[0].attrib['letter-spacing'],'1.2')
+        with self.assertRaises(ValueError):
+            figures.render(dict(panel,program="draw('text',{'letter-spacing':'inherit'},'Outcome')"))
