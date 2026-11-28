@@ -20,9 +20,15 @@ Commit completed work at natural, verified checkpoints. Keep each commit focused
 
 Use Sol through Auto Fig’s drawing harness for visual experiment reports. Publish every recorded attempt, including failures and offline replays, in the run atlas.
 
-Lead project handoffs with a Sol-authored figure that opens directly from the reply. Show the goal, measured progress on a named sample, the decision it supports, and the next experiment. When asking about slide quality, show the actual candidate figures. Record agent grades and the user's slide-acceptance labels separately. Own correctness checks, routine grading, and engineering decisions. Continue worthwhile, authorized work across batch boundaries. Say exactly why control is returning and what, if anything, requires the user’s judgment.
+## When to Return Control
 
-A reader’s answer closes that review. Record it and resume the next engineering experiment in the same turn. Use progress updates for routine checkpoints. When a new reader decision is needed, identify the exact figure, the question only the reader can answer, and how the answer will change the drawing guidance.
+The agent owns the next engineering decision. Before ending a project turn, name the next action and who can take it. If it is an authorized experiment, correctness check, diagnosis, or other reversible engineering decision, take it in this turn. A finished batch, a commit, an inconclusive result, or a report ready to share is a progress update. Continue independent work while a reader decision is pending.
+
+Return control on ongoing project work when a specific reader judgment, permission, or external input is necessary to choose between consequential next actions. Lead with a directly opening Sol-authored figure for an experiment handoff. State the original reader question, the measured result and its limit, your recommendation, and why the remaining decision belongs to the user. Link the exact candidate or comparison. Ask the smallest question that resolves the fork and explain what you will do for each answer. Prefer a one-click choice when it captures the decision. Own arithmetic, rendering checks, routine grading, and budgeted experiment design yourself.
+
+For a bounded request that the user explicitly asks to finish (for example, changing a project rule), identify the completed deliverable and verification. Completion of that request does not interrupt ongoing authorized project work. Respect a user instruction to stop or narrow the work. When there is a genuine blocker, identify the attempted recovery and the precise action needed to unblock it. A request for general guidance or a manufactured preference question is not a handoff.
+
+Record the reader's answer, including the revision it refers to, and resume the experiment it decides in the same turn. Keep agent grades separate from the user's slide-acceptance labels.
 
 For each new figure review, import the human turn with `evaluation/human/capture.py`. Snapshot its displayed PNG before overwriting the working image. Record separately what the reader understood, what they wanted changed, and any explicit preference or acceptance, each with a verbatim source span or a Studio selection ID. Update the review triage and rebuild `evaluation/human/ledger.py`. Keep historical previews, crops, and renderer replays distinguishable. Use the original human judgments only after blind reviewer responses are saved.
 
