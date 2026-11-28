@@ -1,0 +1,268 @@
+{
+  "model": "gpt-6.2-sol",
+  "instructions": "You engineer a blind visual reviewer. Use the development memory to propose one small transferable change to the current reviewer rubric. Explain the failure and prior attempted fixes, predict which development cases will change, and flag a regression risk. The replacement rubric itself must apply to unrelated future topics: exclude case identities, benchmark topics, answers, ground truth, authors and revision order. Preserve the required JSON fields traceA, traceB, reason, choice (A/B/tie) for the reviewer. Give actionable visual inspection instructions. Return only JSON with nonempty string fields diagnosis, change, predicted, risk, rubric.",
+  "input": {
+    "current": "Read these two anonymous diagrams as someone seeing the topic for the first time. The images are the only evidence. Reconstruct the practical question they share. For each image independently: start at its most prominent mark, follow an example through a decision to its consequence, and identify the first place where you must look elsewhere, guess a label, or supply an unstated link. If the path is immediate, name what makes it so. Include how the arrangement of space directs the eye. Words or calculations you know from the subject do not count as visible evidence.\n\nCompare the reader's work on the same example. Imagine covering the explanatory prose: which image still lets the reader point from the input to the reason and then to the outcome? Weigh mathematical correctness first. For equally accurate figures give the advantage to the easier visual path. More detail is worthwhile only if it resolves a consequential ambiguity. If neither earns a specific advantage, return tie. Cite the decisive difference in the marks. Choose without knowing their authors or chronology. Return JSON only with nonempty string fields traceA, traceB, reason and choice (\"A\",\"B\",\"tie\"). Plain text for formulas.\n",
+    "history": [
+      {
+        "problem": "Reviewers can reconstruct a mechanism using prior knowledge while missing how much work the picture imposes on a reader.",
+        "attempt": "Compare a traced reading path in both orders",
+        "prediction": "Tracing where the reader must supply a missing link will preserve the FFT choice and improve stable agreement on cache or jitter.",
+        "observed": {
+          "fft": {
+            "result": "match",
+            "votes": [
+              "F02",
+              "F02"
+            ]
+          },
+          "cache": {
+            "result": "match",
+            "votes": [
+              "F04",
+              "F04"
+            ]
+          },
+          "jitter": {
+            "result": "match",
+            "votes": [
+              "F06",
+              "F06"
+            ]
+          },
+          "sampling": {
+            "result": "reverse",
+            "votes": [
+              "F07",
+              "F07"
+            ]
+          }
+        }
+      }
+    ],
+    "development": [
+      {
+        "family": "fft",
+        "observed": {
+          "result": "match",
+          "votes": [
+            "F02",
+            "F02"
+          ]
+        },
+        "humanPreference": "F02",
+        "attempts": [
+          {
+            "order": [
+              "F01",
+              "F02"
+            ],
+            "response": {
+              "traceA": "The oversized headline says both partials feed both bins, but it does not yet tell a newcomer what a bin or a partial is. The eye drops to the two sample rows: blue takes indices 0, 2, 4, 6 and brown takes 1, 3, 5, 7. Reading right gives E and O, both labeled -4 + 4i. The first calculation the reader has to supply is how the four listed values in each row become that result: the figure names the 4-point transform but shows no weights. Below the divider, color and branching lines make the next decision immediate: keep E in both outputs, add the rotated odd contribution T at bin 1, and subtract it at bin 5. The bottom circle shows opposite directions but does not label them by sample index or bin.",
+              "traceB": "The large title promises reuse. The upper-left block defines a bin, and the purple 1-over-5 column at upper right picks the example. The reader can see which bins are paired before seeing why the pairing permits reuse; the fixed-sample comparison that establishes that link is farther down. Across the middle, blue and brown panels align each index and sample value with its phase arrow, yielding E1 = 2 + 2i and T1 = 2.83i. Just below, the two vector diagrams keep the blue arrow and point the brown arrow up for X[1] and down for X[5]. The lower rows then let the eye compare bins at a fixed index: the two arrows for n = 2 match, while those for n = 1 point in opposite directions.",
+              "reason": "The shared question is how to get the outputs for bins 1 and 5 from eight samples without doing two separate full sums. The figures use different sample values, but both examples are mathematically consistent. A's branching lines are the quickest way to see that both outputs reuse the same two contributions. With the explanatory prose covered, however, B still links the input indices to the reason for the sign change: its labeled, side-by-side phase arrows show the even weight staying put and the odd weight reversing, and the output vectors show the consequence. A's lone circle shows a reversal without tying it to a particular index or pair of bins. That labeled comparison, not the extra spectrum chart, gives B the advantage.",
+              "choice": "B"
+            },
+            "error": null
+          },
+          {
+            "order": [
+              "F02",
+              "F01"
+            ],
+            "response": {
+              "traceA": "The large title promises to reuse two sums. The purple 1-over-5 pair at the upper right picks the example; below it, the wide equation leads into side-by-side blue even and orange odd panels. Each sample value sits directly above its phase arrow. The first step not drawn is the scaling: the arrows show the weights, but not the scaled vectors being added, so the reader must do that arithmetic or accept the printed totals. Those same blue and orange totals reappear in the two output equations: add for bin 1 to get 2 + 4.83i, subtract for bin 5 to get 2 - 0.828i. Farther down, two aligned rows hold the sample index fixed and compare its arrows at bins 1 and 5: the even arrow stays put and the odd arrow reverses.",
+              "traceB": "The large headline says both bins share the even and odd parts. The example starts in two horizontal sample rows, with the four entries in each row leading right to a printed 4-point result. This is the first gap: no weights or intermediate marks show how the entries produce E or O. The rotation label then takes O to T. From there the path is immediate: blue and orange lines each fork into both the plus and minus boxes, producing -4 + 9.66i for bin 1 and -4 - 1.66i for bin 5. The circle below shows a reversal, but neither arrow is labeled with a sample index or bin, and there is no matching even-index drawing.",
+              "reason": "Both figures are mathematically correct for their own sample values. They share a practical question: how can you compute bins 1 and 5 from eight samples without doing two separate full sums? B makes the reuse clearest with its branching lines. But with the prose covered, A better preserves the path from input through reason to outcome. The decisive marks are A's paired phase arrows for the same labeled index under bins 1 and 5: one pair points the same way and the other points in opposite directions. The matching blue and orange terms then show exactly what stays the same and what changes sign. B's fork shows where the two contributions go, but its isolated reversal does not show which input keeps its weight and which reverses.",
+              "choice": "A"
+            },
+            "error": null
+          }
+        ]
+      },
+      {
+        "family": "cache",
+        "observed": {
+          "result": "match",
+          "votes": [
+            "F04",
+            "F04"
+          ]
+        },
+        "humanPreference": "F04",
+        "attempts": [
+          {
+            "order": [
+              "F03",
+              "F04"
+            ],
+            "response": {
+              "traceA": "The headline frames memory traffic as a subset. Starting at the long bar for 200 cache accesses, the eye follows the widening shaded connector from the small colored segment to the enlarged bar for the 15 misses. The connector makes the selection visible, but the first lookup is below the enlarged bar: the orange segment is not labeled where it first appears, so the reader must match it to the Writes heading. The labels there show that 6 of 20 writes were selected and that those 6 account for 40% of the 15 misses, versus 10% of all 200 accesses.",
+              "traceB": "The headline gives the 40% result. To see why, the eye starts at the left-hand box with 200 incoming accesses, including 20 writes, then follows the branching arrows right to the hit and miss boxes. The orange counts show the decision and its consequence: 14 writes are served by the cache and 6 go to memory. The first move outside that path is down to the bottom comparison: the miss box gives 6 of 20 writes (30%), so the reader looks below to see those same 6 counted against all 15 misses (40%).",
+              "reason": "Both ask what share of the accesses reaching memory are writes, and how that compares with the write share before the cache filters them. Both are mathematically correct: 6/15 = 40% versus 20/200 = 10%. With the explanatory prose covered, A's widening connector still shows which subset is enlarged, but B's branching arrows let the reader point from the incoming writes to the separate hit and miss counts, then to the repeated 6 in 6/15. That visible split explains why only 6 of the 20 writes enter the final ratio.",
+              "choice": "B"
+            },
+            "error": null
+          },
+          {
+            "order": [
+              "F04",
+              "F03"
+            ],
+            "response": {
+              "traceA": "The headline gives the answer, and the question beneath it identifies what to count: of the accesses that reach memory, how many are writes? Start in the left box with 20 writes among 200 incoming accesses. The arrows lead right to the hit-or-miss split: 14 writes are served by the cache, while 6 go to memory. The first link to infer is that the arrows carry writes as well as reads; there is no separate write arrow, but the repeated brown labels make the connection easy. The highlighted lower box puts the 6 writes and 9 reads inside the same total of 15, and the bottom row compares 20/200 with 6/15 directly.",
+              "traceB": "The headline names the missed subset, and the long top bar starts the visual path at all 200 accesses. The first inference comes at the small brown segment: it represents the 6 write misses, not all 20 writes. The top bar does not label that segment directly, so the reader must follow the widening connector or look down to the Writes block. The connector expands the first 15 accesses into a full-width bar, where brown occupies 40%. The lower-right bars then supply the comparison with 10% of all accesses, and the line above them shows that 6 of 20 writes missed.",
+              "reason": "Both figures are mathematically correct under their shared premise that only misses reach memory: writes miss more often than reads (30% versus 5%), so they make up 40% of misses (6/15) despite being only 10% of incoming accesses (20/200). With the explanatory prose covered, A's branching arrows, repeated brown write labels, and highlighted miss box still let the reader point from the 20 incoming writes through the hit-or-miss decision to the 6 writes out of 15. B's widening connector shows the composition of the miss subset well, but its top brown segment starts with the 6 writes already selected; finding the original 20 and why only 6 remain requires looking below the main graphic.",
+              "choice": "A"
+            },
+            "error": null
+          }
+        ]
+      },
+      {
+        "family": "jitter",
+        "observed": {
+          "result": "match",
+          "votes": [
+            "F06",
+            "F06"
+          ]
+        },
+        "humanPreference": "F06",
+        "attempts": [
+          {
+            "order": [
+              "F05",
+              "F06"
+            ],
+            "response": {
+              "traceA": "The shared question is: If I take a reading 0.02 s late, how much does the measured amplitude change at a flat part of the signal versus a steep part? The large blue curve draws the eye first. At the left peak, the blue dot and brown diamond sit almost level; at the descending zero crossing, the same rightward step puts the diamond visibly lower. The first lookup is the legend: the diamond’s meaning is not stated beside the pair. Then the shared time axis guides the eye straight down from each blue dot to its purple error mark. The reader has to infer that the purple mark subtracts the blue dot’s height from the diamond’s; the tiny peak error is also easy to miss against the left axis.",
+              "traceB": "The blue curve draws the eye to two labeled pairs: A at the flat peak and B on the steep descent. At B, moving from the open circle to the diamond gives a visible drop. The first lookup is down to the B panel: the upper pair does not itself say which marker is on time. The repeated B label and marker shapes make that jump easy. Below, both examples run left to right from an on-time circle on the zero line to a delayed diamond. The side-by-side panels use the same change scale, so B’s much larger drop is visible without reading the numbers. The zero line also shows that the lower panels measure change from the on-time reading, not absolute amplitude.",
+              "reason": "Both figures correctly show a small negative change near the peak and a much larger negative change on the steep descent. With the explanatory prose covered, B still lets the reader match each circle–diamond pair on the curve to the same pair below and compare the diamonds’ depths against matching zero lines. A’s shared time axis locates each error, but the switch to a purple stem leaves the reader to connect that new mark to the subtraction above.",
+              "choice": "B"
+            },
+            "error": null
+          },
+          {
+            "order": [
+              "F06",
+              "F05"
+            ],
+            "response": {
+              "traceA": "The shared practical question is: If a sample is taken 0.02 s late, how far off is its amplitude reading near a flat peak versus on a steep descent? Start at the blue curve and the B callout. The open circle sits on the steep descent; the brown diamond lies a short distance to its right and visibly lower. The first lookup is downward: the upper plot does not label the symbols, but the matching B panel puts the same circle over 'On time' and the diamond over '+0.02 s.' Taking the later sample gives a change of −0.1253. The A panel beside it uses the same horizontal spacing and vertical scale, so the much smaller drop at the flat peak is directly comparable.",
+              "traceB": "Start at the blue curve and its circle on the steep descent. The brown diamond sits to the right and below it. The first lookup is upward to the legend, which identifies the diamond as the +0.02 offset but leaves the blue circle to be inferred as the on-time sample. Taking the later sample gives a negative difference, shown by the long purple stem below. The shared time axis places that stem directly under the blue circle, but the reader must infer that it represents the difference between the circle and diamond, not the amplitude of either mark. The small difference at the flat peak is harder to see because its purple mark sits against the left axis.",
+              "reason": "Both figures show the same mathematically consistent result: the same rightward time shift produces a much larger downward amplitude change on the steep descent. With the explanatory prose covered, A still repeats the open-circle and brown-diamond pair in the corresponding lower panels. Those repeated marks connect the shift on the curve to the drop on a common scale. B preserves time alignment, but switches to purple stems for the outcome, and the smaller stem nearly disappears against the axis. A makes the input-to-outcome link easier to verify from the marks alone.",
+              "choice": "A"
+            },
+            "error": null
+          }
+        ]
+      },
+      {
+        "family": "sampling",
+        "observed": {
+          "result": "reverse",
+          "votes": [
+            "F07",
+            "F07"
+          ]
+        },
+        "humanPreference": "F08",
+        "attempts": [
+          {
+            "order": [
+              "F07",
+              "F08"
+            ],
+            "response": {
+              "traceA": "The shared question is: given outcomes A, B, and C with chances of 10%, 20%, and 70%, which outcome does a uniform draw of 0.63 select? The blue 0.63 callout sends the eye straight down to the blue segment of a single horizontal bar. That segment is bounded by the marks at 0.3 and 1 and contains both the C and 70% labels. The arrow stops just above the bar, but its alignment makes the landing immediate. The first unstated link is the general rule that landing in a segment means selecting its label; the example itself makes that link clear.",
+              "traceB": "The blue 0.63 callout draws the eye to a dotted vertical guide on the top scale. The guide passes to the right of the first two intervals and ends in a dot inside the blue interval running from 0.3 to 1. The dot makes the landing explicit, but the interval itself is unlabeled: the reader must look left along the row to identify it as C and read its 70% chance. The layout thus sends the eye down to the interval and then left to the outcome.",
+              "reason": "Both figures correctly put 0.63 in C's interval from 0.3 to 1. With the explanatory prose covered, both still show the landing, but A puts the outcome label inside the very segment the input arrow points to. B's dot marks the landing more precisely, but it does not resolve an ambiguity in this example: the draw is well inside the interval. A avoids the extra row lookup.",
+              "choice": "A"
+            },
+            "error": null
+          },
+          {
+            "order": [
+              "F08",
+              "F07"
+            ],
+            "response": {
+              "traceA": "Start at the blue 0.63 label and follow the dotted line from the top scale to the dot inside the lowest bar. The bar starts under 0.3 and ends under 1, so the draw lands in that span. The first lookup is to the left: the bar itself is unlabeled, so the reader must scan across the row to identify it as C. The staggered bars show how the spans follow one another, but the eye moves down and then left to complete the decision.",
+              "traceB": "Start at the blue 0.63 label and follow the arrow straight down to the blue segment. The segment's edges align with 0.3 and 1 below, and C is printed inside it. The first check away from the arrow is just below the strip, if the reader wants to verify the numeric bounds; no separate lookup is needed to name the outcome.",
+              "reason": "Both figures answer the same practical question: given chances of 10% for A, 20% for B, and 70% for C, which outcome does a uniform draw of 0.63 select? Both correctly put 0.63 in the span from 0.3 to 1. With the explanatory prose covered, B still places the draw marker, the containing span, and its outcome label together. A's dot shows containment just as clearly, but the reader must match the bar to a separate row label. The decisive difference is that B prints C inside the segment the arrow points to.",
+              "choice": "B"
+            },
+            "error": null
+          }
+        ]
+      }
+    ]
+  },
+  "parentSha256": "0b3f33bb1d158d9108c53cfb4b27e437ccc6cfd8c8fd7dec48d909dbfaf87dde",
+  "status": "complete",
+  "usage": {
+    "input_tokens": 4108,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 552,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 4660,
+    "attribution": {
+      "items": {
+        "msg_021125916a3a745b016b0b1d3c149c87d2892662db5ce4b1c1": {
+          "input_tokens": 3982,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 3982,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_021125916a3a745b016b0b1d3d110887d2bae3e44d2a0bf797": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 552,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 552
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 124,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "proposal": {
+    "diagnosis": "The prior fix asked reviewers to trace the example in both presentation orders and identify the first missing link. That produced stable, preferred choices on FFT, cache, and jitter. Sampling was also stable, but both orders favored the nonpreferred figure: the reviewer rewarded the label inside the destination region and treated the explicit landing mark as redundant because the example was far from a boundary. Reversing the order checked stability but did not correct what the reviewer valued.",
+    "change": "Separate evidence that a decision was made from ease of reading its result. With prose covered, have the reviewer point to the mark that establishes which region, branch, or state the input enters. Between equally correct figures, prefer an unambiguous selector-to-destination link over a shorter outcome-label lookup when the competing figure leaves that link to projection or inference.",
+    "predicted": "Sampling should flip from F07 to F08 in both orders: the guide ending in a dot inside the selected region should outweigh the short lookup to its row label. FFT, cache, and jitter should retain F02, F04, and F06 because their advantages already come from marks that connect a decision or comparison to its consequence.",
+    "risk": "The reviewer may start rewarding extra dots or guides even when a cleaner figure already establishes the same connection. Count a mark only if it makes a link explicit that the other figure leaves to inference; do not reward a second mark for an already explicit link.",
+    "rubric": "Use only visible evidence. Reconstruct the practical question the two figures share. For each figure independently, start at its most prominent mark, trace a comparable example from input through decision to consequence, and describe how the layout directs your eye. Name the first point where you must look elsewhere, guess a label, or infer a link. If the path is immediate, identify the marks that make it so. Check mathematical correctness first. Then mentally cover explanatory prose while retaining diagram labels and scales. Point separately to the input, the mark that establishes which destination the input selects, and the mark or label that identifies the outcome. For equally correct figures, prefer an explicit selector-to-destination link over a shorter label lookup if the other figure requires you to project an alignment or infer where the selection lands. If both establish that link equally well, prefer the easier complete path. Do not reward redundant marks or extra detail unless they resolve a consequential ambiguity. Cite the decisive visible difference, or choose tie if neither figure earns a specific advantage. Return JSON only with nonempty string fields traceA, traceB, reason, and choice. The choice must be A, B, or tie. Write formulas in plain text."
+  },
+  "raw": "{\n  \"diagnosis\": \"The prior fix asked reviewers to trace the example in both presentation orders and identify the first missing link. That produced stable, preferred choices on FFT, cache, and jitter. Sampling was also stable, but both orders favored the nonpreferred figure: the reviewer rewarded the label inside the destination region and treated the explicit landing mark as redundant because the example was far from a boundary. Reversing the order checked stability but did not correct what the reviewer valued.\",\n  \"change\": \"Separate evidence that a decision was made from ease of reading its result. With prose covered, have the reviewer point to the mark that establishes which region, branch, or state the input enters. Between equally correct figures, prefer an unambiguous selector-to-destination link over a shorter outcome-label lookup when the competing figure leaves that link to projection or inference.\",\n  \"predicted\": \"Sampling should flip from F07 to F08 in both orders: the guide ending in a dot inside the selected region should outweigh the short lookup to its row label. FFT, cache, and jitter should retain F02, F04, and F06 because their advantages already come from marks that connect a decision or comparison to its consequence.\",\n  \"risk\": \"The reviewer may start rewarding extra dots or guides even when a cleaner figure already establishes the same connection. Count a mark only if it makes a link explicit that the other figure leaves to inference; do not reward a second mark for an already explicit link.\",\n  \"rubric\": \"Use only visible evidence. Reconstruct the practical question the two figures share. For each figure independently, start at its most prominent mark, trace a comparable example from input through decision to consequence, and describe how the layout directs your eye. Name the first point where you must look elsewhere, guess a label, or infer a link. If the path is immediate, identify the marks that make it so. Check mathematical correctness first. Then mentally cover explanatory prose while retaining diagram labels and scales. Point separately to the input, the mark that establishes which destination the input selects, and the mark or label that identifies the outcome. For equally correct figures, prefer an explicit selector-to-destination link over a shorter label lookup if the other figure requires you to project an alignment or infer where the selection lands. If both establish that link equally well, prefer the easier complete path. Do not reward redundant marks or extra detail unless they resolve a consequential ambiguity. Cite the decisive visible difference, or choose tie if neither figure earns a specific advantage. Return JSON only with nonempty string fields traceA, traceB, reason, and choice. The choice must be A, B, or tie. Write formulas in plain text.\"\n}"
+}
