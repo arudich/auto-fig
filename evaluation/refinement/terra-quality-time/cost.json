@@ -1,0 +1,704 @@
+{
+  "rateDate": "2026-11-28",
+  "standardApiRatesPerMillion": {
+    "gpt-6.1-terra": [
+      1,
+      0.05,
+      5
+    ],
+    "gpt-6.2-sol": [
+      2,
+      0.1,
+      10
+    ],
+    "gpt-6-luna": [
+      0.1,
+      0.01,
+      0.5
+    ]
+  },
+  "sources": [
+    "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+    "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "https://learn.chatgpt.com/docs/pricing?codex-pricing-plans=individual"
+  ],
+  "scope": "Four matched development prompts. Polished uses the engineering grades.",
+  "billing": "Standard API prices applied to saved token counts. Runs used a ChatGPT plan.",
+  "unit": "Cost per polished figure divides all spend, including misses, by the polished count.",
+  "decision": "Use Sol for polish-first drawing. Use Terra for quick drafts.",
+  "nextExperiment": "Compare first-pass polish on unseen topics before setting a production default.",
+  "workflows": [
+    {
+      "workflow": "Terra Once",
+      "prompts": 4,
+      "requests": 4,
+      "usable": 3,
+      "polished": 1,
+      "medianTotalSeconds": 14.8,
+      "missingUsage": [],
+      "cases": [
+        {
+          "topic": "prefix-scan",
+          "polished": true,
+          "attempts": [
+            {
+              "stage": "Draft",
+              "path": "evaluation/engineering/terra-quality-time-seeds/prefix-scan--terra--current.json",
+              "model": "gpt-6.1-terra",
+              "input": 6225,
+              "cached": 0,
+              "output": 1449,
+              "reasoning": 296,
+              "apiUsd": 0.01347,
+              "uncachedApiUsd": 0.01347
+            }
+          ]
+        },
+        {
+          "topic": "jacobian",
+          "polished": false,
+          "attempts": [
+            {
+              "stage": "Draft",
+              "path": "evaluation/engineering/terra-quality-time-seeds/jacobian--terra--current.json",
+              "model": "gpt-6.1-terra",
+              "input": 6226,
+              "cached": 0,
+              "output": 827,
+              "reasoning": 70,
+              "apiUsd": 0.010361,
+              "uncachedApiUsd": 0.010361
+            }
+          ]
+        },
+        {
+          "topic": "mpc",
+          "polished": false,
+          "attempts": [
+            {
+              "stage": "Draft",
+              "path": "evaluation/engineering/terra-quality-time-seeds/mpc--terra--current.json",
+              "model": "gpt-6.1-terra",
+              "input": 6225,
+              "cached": 6016,
+              "output": 590,
+              "reasoning": 47,
+              "apiUsd": 0.0034598000000000003,
+              "uncachedApiUsd": 0.009175
+            }
+          ]
+        },
+        {
+          "topic": "rank-one",
+          "polished": false,
+          "attempts": [
+            {
+              "stage": "Draft",
+              "path": "evaluation/engineering/terra-quality-time-seeds/rank-one--terra--current.json",
+              "model": "gpt-6.1-terra",
+              "input": 6209,
+              "cached": 0,
+              "output": 506,
+              "reasoning": 0,
+              "apiUsd": 0.008739,
+              "uncachedApiUsd": 0.008739
+            }
+          ]
+        }
+      ],
+      "tokens": {
+        "input": 24885,
+        "cached": 6016,
+        "output": 3372,
+        "reasoning": 413
+      },
+      "batchApiUsd": 0.0360298,
+      "apiUsdPerPrompt": 0.00900745,
+      "apiUsdPerPolished": 0.0360298,
+      "uncachedApiUsdPerPrompt": 0.01043625,
+      "creditsPerPolished": 0.900745,
+      "meanTokens": 7064
+    },
+    {
+      "workflow": "Terra Self-Review",
+      "prompts": 4,
+      "requests": 12,
+      "usable": 3,
+      "polished": 3,
+      "medianTotalSeconds": 31.2,
+      "missingUsage": [],
+      "cases": [
+        {
+          "topic": "prefix-scan",
+          "polished": true,
+          "attempts": [
+            {
+              "stage": "Draft",
+              "path": "evaluation/engineering/terra-quality-time-seeds/prefix-scan--terra--current.json",
+              "model": "gpt-6.1-terra",
+              "input": 6225,
+              "cached": 0,
+              "output": 1449,
+              "reasoning": 296,
+              "apiUsd": 0.01347,
+              "uncachedApiUsd": 0.01347
+            },
+            {
+              "stage": "Review",
+              "path": "evaluation/refinement/runs/prefix-scan--terra-quality-time-terra-terra/quality-critic-attempt-1.json",
+              "model": "gpt-6.1-terra",
+              "input": 7569,
+              "cached": 0,
+              "output": 206,
+              "reasoning": 0,
+              "apiUsd": 0.008599,
+              "uncachedApiUsd": 0.008599
+            },
+            {
+              "stage": "Redraw",
+              "path": "evaluation/refinement/runs/prefix-scan--terra-quality-time-terra-terra/quality-draw-attempt-1.json",
+              "model": "gpt-6.1-terra",
+              "input": 14836,
+              "cached": 0,
+              "output": 43,
+              "reasoning": 0,
+              "apiUsd": 0.015051,
+              "uncachedApiUsd": 0.015051
+            }
+          ]
+        },
+        {
+          "topic": "jacobian",
+          "polished": false,
+          "attempts": [
+            {
+              "stage": "Draft",
+              "path": "evaluation/engineering/terra-quality-time-seeds/jacobian--terra--current.json",
+              "model": "gpt-6.1-terra",
+              "input": 6226,
+              "cached": 0,
+              "output": 827,
+              "reasoning": 70,
+              "apiUsd": 0.010361,
+              "uncachedApiUsd": 0.010361
+            },
+            {
+              "stage": "Review",
+              "path": "evaluation/refinement/runs/jacobian--terra-quality-time-terra-terra/quality-critic-attempt-1.json",
+              "model": "gpt-6.1-terra",
+              "input": 5230,
+              "cached": 0,
+              "output": 400,
+              "reasoning": 172,
+              "apiUsd": 0.00723,
+              "uncachedApiUsd": 0.00723
+            },
+            {
+              "stage": "Redraw",
+              "path": "evaluation/refinement/runs/jacobian--terra-quality-time-terra-terra/quality-draw-attempt-1.json",
+              "model": "gpt-6.1-terra",
+              "input": 12113,
+              "cached": 6016,
+              "output": 1810,
+              "reasoning": 128,
+              "apiUsd": 0.0154478,
+              "uncachedApiUsd": 0.021163
+            }
+          ]
+        },
+        {
+          "topic": "mpc",
+          "polished": true,
+          "attempts": [
+            {
+              "stage": "Draft",
+              "path": "evaluation/engineering/terra-quality-time-seeds/mpc--terra--current.json",
+              "model": "gpt-6.1-terra",
+              "input": 6225,
+              "cached": 6016,
+              "output": 590,
+              "reasoning": 47,
+              "apiUsd": 0.0034598000000000003,
+              "uncachedApiUsd": 0.009175
+            },
+            {
+              "stage": "Review",
+              "path": "evaluation/refinement/runs/mpc--terra-quality-time-terra-terra/quality-critic-attempt-1.json",
+              "model": "gpt-6.1-terra",
+              "input": 4959,
+              "cached": 0,
+              "output": 203,
+              "reasoning": 0,
+              "apiUsd": 0.005974,
+              "uncachedApiUsd": 0.005974
+            },
+            {
+              "stage": "Redraw",
+              "path": "evaluation/refinement/runs/mpc--terra-quality-time-terra-terra/quality-draw-attempt-1.json",
+              "model": "gpt-6.1-terra",
+              "input": 11605,
+              "cached": 6272,
+              "output": 236,
+              "reasoning": 0,
+              "apiUsd": 0.0068266,
+              "uncachedApiUsd": 0.012785
+            }
+          ]
+        },
+        {
+          "topic": "rank-one",
+          "polished": true,
+          "attempts": [
+            {
+              "stage": "Draft",
+              "path": "evaluation/engineering/terra-quality-time-seeds/rank-one--terra--current.json",
+              "model": "gpt-6.1-terra",
+              "input": 6209,
+              "cached": 0,
+              "output": 506,
+              "reasoning": 0,
+              "apiUsd": 0.008739,
+              "uncachedApiUsd": 0.008739
+            },
+            {
+              "stage": "Review",
+              "path": "evaluation/refinement/runs/rank-one--terra-quality-time-terra-terra/quality-critic-attempt-1.json",
+              "model": "gpt-6.1-terra",
+              "input": 5663,
+              "cached": 0,
+              "output": 218,
+              "reasoning": 0,
+              "apiUsd": 0.006753,
+              "uncachedApiUsd": 0.006753
+            },
+            {
+              "stage": "Redraw",
+              "path": "evaluation/refinement/runs/rank-one--terra-quality-time-terra-terra/quality-draw-attempt-1.json",
+              "model": "gpt-6.1-terra",
+              "input": 12288,
+              "cached": 6016,
+              "output": 202,
+              "reasoning": 0,
+              "apiUsd": 0.0075828,
+              "uncachedApiUsd": 0.013298
+            }
+          ]
+        }
+      ],
+      "tokens": {
+        "input": 99148,
+        "cached": 24320,
+        "output": 6690,
+        "reasoning": 713
+      },
+      "batchApiUsd": 0.109494,
+      "apiUsdPerPrompt": 0.0273735,
+      "apiUsdPerPolished": 0.036498,
+      "uncachedApiUsdPerPrompt": 0.0331495,
+      "creditsPerPolished": 0.91245,
+      "meanTokens": 26460
+    },
+    {
+      "workflow": "Sol Once",
+      "prompts": 4,
+      "requests": 4,
+      "usable": 4,
+      "polished": 3,
+      "medianTotalSeconds": 29.4,
+      "missingUsage": [],
+      "cases": [
+        {
+          "topic": "prefix-scan",
+          "polished": true,
+          "attempts": [
+            {
+              "stage": "Draft",
+              "path": "evaluation/engineering/model-transfer/prefix-scan--sol--current.json",
+              "model": "gpt-6.2-sol",
+              "input": 6202,
+              "cached": 0,
+              "output": 1502,
+              "reasoning": 392,
+              "apiUsd": 0.027424,
+              "uncachedApiUsd": 0.027424
+            }
+          ]
+        },
+        {
+          "topic": "jacobian",
+          "polished": false,
+          "attempts": [
+            {
+              "stage": "Draft",
+              "path": "evaluation/engineering/model-transfer/jacobian--sol--current.json",
+              "model": "gpt-6.2-sol",
+              "input": 6203,
+              "cached": 0,
+              "output": 1533,
+              "reasoning": 352,
+              "apiUsd": 0.027736,
+              "uncachedApiUsd": 0.027736
+            }
+          ]
+        },
+        {
+          "topic": "mpc",
+          "polished": true,
+          "attempts": [
+            {
+              "stage": "Draft",
+              "path": "evaluation/engineering/model-transfer/mpc--sol--current.json",
+              "model": "gpt-6.2-sol",
+              "input": 6202,
+              "cached": 0,
+              "output": 1282,
+              "reasoning": 246,
+              "apiUsd": 0.025224,
+              "uncachedApiUsd": 0.025224
+            }
+          ]
+        },
+        {
+          "topic": "rank-one",
+          "polished": true,
+          "attempts": [
+            {
+              "stage": "Draft",
+              "path": "evaluation/engineering/quality-time-seeds/rank-one--sol--current.json",
+              "model": "gpt-6.2-sol",
+              "input": 6209,
+              "cached": 0,
+              "output": 880,
+              "reasoning": 270,
+              "apiUsd": 0.021218,
+              "uncachedApiUsd": 0.021218
+            }
+          ]
+        }
+      ],
+      "tokens": {
+        "input": 24816,
+        "cached": 0,
+        "output": 5197,
+        "reasoning": 1260
+      },
+      "batchApiUsd": 0.101602,
+      "apiUsdPerPrompt": 0.0254005,
+      "apiUsdPerPolished": 0.03386733,
+      "uncachedApiUsdPerPrompt": 0.0254005,
+      "creditsPerPolished": 0.846683,
+      "meanTokens": 7503
+    },
+    {
+      "workflow": "Sol With Luna Review",
+      "prompts": 4,
+      "requests": 11,
+      "usable": 4,
+      "polished": 4,
+      "medianTotalSeconds": 53.2,
+      "missingUsage": [],
+      "cases": [
+        {
+          "topic": "prefix-scan",
+          "polished": true,
+          "attempts": [
+            {
+              "stage": "Draft",
+              "path": "evaluation/engineering/model-transfer/prefix-scan--sol--current.json",
+              "model": "gpt-6.2-sol",
+              "input": 6202,
+              "cached": 0,
+              "output": 1502,
+              "reasoning": 392,
+              "apiUsd": 0.027424,
+              "uncachedApiUsd": 0.027424
+            },
+            {
+              "stage": "Review",
+              "path": "evaluation/refinement/runs/prefix-scan--quality-time-sol-luna/quality-critic-attempt-1.json",
+              "model": "gpt-6-luna",
+              "input": 6759,
+              "cached": 0,
+              "output": 315,
+              "reasoning": 0,
+              "apiUsd": 0.0008334000000000001,
+              "uncachedApiUsd": 0.0008334000000000001
+            },
+            {
+              "stage": "Redraw",
+              "path": "evaluation/refinement/runs/prefix-scan--quality-time-sol-luna/quality-draw-attempt-1.json",
+              "model": "gpt-6.2-sol",
+              "input": 14062,
+              "cached": 0,
+              "output": 891,
+              "reasoning": 283,
+              "apiUsd": 0.037034,
+              "uncachedApiUsd": 0.037034
+            }
+          ]
+        },
+        {
+          "topic": "jacobian",
+          "polished": true,
+          "attempts": [
+            {
+              "stage": "Draft",
+              "path": "evaluation/engineering/model-transfer/jacobian--sol--current.json",
+              "model": "gpt-6.2-sol",
+              "input": 6203,
+              "cached": 0,
+              "output": 1533,
+              "reasoning": 352,
+              "apiUsd": 0.027736,
+              "uncachedApiUsd": 0.027736
+            },
+            {
+              "stage": "Review",
+              "path": "evaluation/refinement/runs/jacobian--quality-time-sol-luna/quality-critic-attempt-1.json",
+              "model": "gpt-6-luna",
+              "input": 4870,
+              "cached": 0,
+              "output": 351,
+              "reasoning": 0,
+              "apiUsd": 0.0006625,
+              "uncachedApiUsd": 0.0006625
+            },
+            {
+              "stage": "Redraw",
+              "path": "evaluation/refinement/runs/jacobian--quality-time-sol-luna/quality-draw-attempt-1.json",
+              "model": "gpt-6.2-sol",
+              "input": 12309,
+              "cached": 0,
+              "output": 1505,
+              "reasoning": 133,
+              "apiUsd": 0.039668,
+              "uncachedApiUsd": 0.039668
+            }
+          ]
+        },
+        {
+          "topic": "mpc",
+          "polished": true,
+          "attempts": [
+            {
+              "stage": "Draft",
+              "path": "evaluation/engineering/model-transfer/mpc--sol--current.json",
+              "model": "gpt-6.2-sol",
+              "input": 6202,
+              "cached": 0,
+              "output": 1282,
+              "reasoning": 246,
+              "apiUsd": 0.025224,
+              "uncachedApiUsd": 0.025224
+            },
+            {
+              "stage": "Review",
+              "path": "evaluation/refinement/runs/mpc--quality-time-sol-luna/quality-critic-attempt-1.json",
+              "model": "gpt-6-luna",
+              "input": 4959,
+              "cached": 0,
+              "output": 281,
+              "reasoning": 0,
+              "apiUsd": 0.0006364000000000001,
+              "uncachedApiUsd": 0.0006364000000000001
+            },
+            {
+              "stage": "Redraw",
+              "path": "evaluation/refinement/runs/mpc--quality-time-sol-luna/quality-draw-attempt-1.json",
+              "model": "gpt-6.2-sol",
+              "input": 12174,
+              "cached": 0,
+              "output": 556,
+              "reasoning": 116,
+              "apiUsd": 0.029908,
+              "uncachedApiUsd": 0.029908
+            }
+          ]
+        },
+        {
+          "topic": "rank-one",
+          "polished": true,
+          "attempts": [
+            {
+              "stage": "Draft",
+              "path": "evaluation/engineering/quality-time-seeds/rank-one--sol--current.json",
+              "model": "gpt-6.2-sol",
+              "input": 6209,
+              "cached": 0,
+              "output": 880,
+              "reasoning": 270,
+              "apiUsd": 0.021218,
+              "uncachedApiUsd": 0.021218
+            },
+            {
+              "stage": "Review",
+              "path": "evaluation/refinement/runs/rank-one--quality-time-sol-luna/quality-critic-attempt-1.json",
+              "model": "gpt-6-luna",
+              "input": 5483,
+              "cached": 0,
+              "output": 236,
+              "reasoning": 0,
+              "apiUsd": 0.0006663000000000001,
+              "uncachedApiUsd": 0.0006663000000000001
+            }
+          ]
+        }
+      ],
+      "tokens": {
+        "input": 85432,
+        "cached": 0,
+        "output": 9332,
+        "reasoning": 1792
+      },
+      "batchApiUsd": 0.2110106,
+      "apiUsdPerPrompt": 0.05275265,
+      "apiUsdPerPolished": 0.05275265,
+      "uncachedApiUsdPerPrompt": 0.05275265,
+      "creditsPerPolished": 1.318816,
+      "meanTokens": 23691
+    },
+    {
+      "workflow": "Luna Self-Review",
+      "prompts": 4,
+      "requests": 12,
+      "usable": 2,
+      "polished": 0,
+      "medianTotalSeconds": 65.3,
+      "missingUsage": [
+        "evaluation/refinement/runs/prefix-scan--quality-time-luna-luna/quality-draw-attempt-1.json",
+        "evaluation/refinement/runs/jacobian--quality-time-luna-luna/quality-draw-attempt-1.json",
+        "evaluation/engineering/model-transfer/mpc--luna--current.json",
+        "evaluation/refinement/runs/mpc--quality-time-luna-luna/quality-draw-attempt-1.json",
+        "evaluation/refinement/runs/rank-one--quality-time-luna-luna/quality-draw-attempt-1.json"
+      ],
+      "cases": [
+        {
+          "topic": "prefix-scan",
+          "polished": false,
+          "attempts": [
+            {
+              "stage": "Draft",
+              "path": "evaluation/engineering/model-transfer/prefix-scan--luna--current.json",
+              "model": "gpt-6-luna",
+              "input": 6202,
+              "cached": 6016,
+              "output": 1618,
+              "reasoning": 391,
+              "apiUsd": 0.00088776,
+              "uncachedApiUsd": 0.0014292
+            },
+            {
+              "stage": "Review",
+              "path": "evaluation/refinement/runs/prefix-scan--quality-time-luna-luna/quality-critic-attempt-1.json",
+              "model": "gpt-6-luna",
+              "input": 6849,
+              "cached": 0,
+              "output": 307,
+              "reasoning": 0,
+              "apiUsd": 0.0008384000000000001,
+              "uncachedApiUsd": 0.0008384000000000001
+            },
+            {
+              "stage": "Redraw",
+              "path": "evaluation/refinement/runs/prefix-scan--quality-time-luna-luna/quality-draw-attempt-1.json",
+              "model": "gpt-6-luna"
+            }
+          ]
+        },
+        {
+          "topic": "jacobian",
+          "polished": false,
+          "attempts": [
+            {
+              "stage": "Draft",
+              "path": "evaluation/engineering/model-transfer/jacobian--luna--current.json",
+              "model": "gpt-6-luna",
+              "input": 6203,
+              "cached": 0,
+              "output": 2072,
+              "reasoning": 115,
+              "apiUsd": 0.0016563,
+              "uncachedApiUsd": 0.0016563
+            },
+            {
+              "stage": "Review",
+              "path": "evaluation/refinement/runs/jacobian--quality-time-luna-luna/quality-critic-attempt-1.json",
+              "model": "gpt-6-luna",
+              "input": 6040,
+              "cached": 0,
+              "output": 274,
+              "reasoning": 0,
+              "apiUsd": 0.000741,
+              "uncachedApiUsd": 0.000741
+            },
+            {
+              "stage": "Redraw",
+              "path": "evaluation/refinement/runs/jacobian--quality-time-luna-luna/quality-draw-attempt-1.json",
+              "model": "gpt-6-luna"
+            }
+          ]
+        },
+        {
+          "topic": "mpc",
+          "polished": false,
+          "attempts": [
+            {
+              "stage": "Draft",
+              "path": "evaluation/engineering/model-transfer/mpc--luna--current.json",
+              "model": "gpt-6-luna"
+            },
+            {
+              "stage": "Review",
+              "path": "evaluation/refinement/runs/mpc--quality-time-luna-luna/quality-critic-attempt-1.json",
+              "model": "gpt-6-luna",
+              "input": 5679,
+              "cached": 0,
+              "output": 605,
+              "reasoning": 358,
+              "apiUsd": 0.0008704,
+              "uncachedApiUsd": 0.0008704
+            },
+            {
+              "stage": "Redraw",
+              "path": "evaluation/refinement/runs/mpc--quality-time-luna-luna/quality-draw-attempt-1.json",
+              "model": "gpt-6-luna"
+            }
+          ]
+        },
+        {
+          "topic": "rank-one",
+          "polished": false,
+          "attempts": [
+            {
+              "stage": "Draft",
+              "path": "evaluation/engineering/first-figure/rank-one--luna--current.json",
+              "model": "gpt-6-luna",
+              "input": 6186,
+              "cached": 0,
+              "output": 934,
+              "reasoning": 240,
+              "apiUsd": 0.0010856,
+              "uncachedApiUsd": 0.0010856
+            },
+            {
+              "stage": "Review",
+              "path": "evaluation/refinement/runs/rank-one--quality-time-luna-luna/quality-critic-attempt-1.json",
+              "model": "gpt-6-luna",
+              "input": 5933,
+              "cached": 0,
+              "output": 287,
+              "reasoning": 0,
+              "apiUsd": 0.0007368,
+              "uncachedApiUsd": 0.0007368
+            },
+            {
+              "stage": "Redraw",
+              "path": "evaluation/refinement/runs/rank-one--quality-time-luna-luna/quality-draw-attempt-1.json",
+              "model": "gpt-6-luna"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 [![Progress and the slide-quality decision](progress.png)](progress.png)
 
-[Terra MPC Draft at full size](../engineering/terra-quality-time-seeds/mpc--terra--current.png) · [Terra MPC After Review at full size](../refinement/runs/mpc--terra-quality-time-terra-terra/quality-draw-attempt-1.png) · [Terra Rank-One Draft at full size](../engineering/terra-quality-time-seeds/rank-one--terra--current.png) · [Terra Rank-One After Review at full size](../refinement/runs/rank-one--terra-quality-time-terra-terra/quality-draw-attempt-1.png) · [Report source](authors/terra-quality-time-2.json)
+ · [Report source](authors/terra-cost-1.json)
 
 <details><summary>Experiment plots and complete run atlas</summary>
 
@@ -1320,6 +1320,7 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R666](authors/state-batches-1.json) | state-batches | 6.2-sol · attempt 1 | [PNG](authors/state-batches-1.png) | — |
 | [R567](authors/structural-review-1.json) | structural-review | 6.2-sol · attempt 1 | [PNG](authors/structural-review-1.png) | — |
 | [R568](authors/structural-review-2.json) | structural-review | 6.2-sol · attempt 2 | [PNG](authors/structural-review-2.png) | — |
+| [R807](authors/terra-cost-1.json) | terra-cost | 6.2-sol · attempt 1 | [PNG](authors/terra-cost-1.png) | — |
 | [R801](authors/terra-quality-time-1.json) | terra-quality-time | 6.2-sol · attempt 1 | — | — |
 | [R173](authors/threshold-legend-1.json) | threshold-legend | 6.2-sol · attempt 1 | [PNG](authors/threshold-legend-1.png) | — |
 | [R372](authors/whole-network-1.json) | whole-network | 6.2-sol · attempt 1 | [PNG](authors/whole-network-1.png) | — |
