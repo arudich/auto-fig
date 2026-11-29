@@ -62,3 +62,27 @@ class VectorTests(unittest.TestCase):
         self.assertEqual([v.get('overflow') for v in views], ['hidden', 'hidden'])
         self.assertEqual([(v[0].get('x'), v[0].get('y'), v[0].text) for v in views],
                          [('50','60','2'), ('50','60','7')])
+
+    def test_state_rows_show_changes_and_focus_independently(self):
+        program = """fig.stateRows([25,12,500,200], ['Voltage','Mode'],
+          [['Start',[10,'hold']], ['Adjust',[11,'hold'],0], ['Check',[11,'hold'],1]]);"""
+        root = ElementTree.fromstring(figures.render(dict(kind='vector', title='State', program=program)))
+        cells = root.findall('{*}rect')
+        self.assertEqual(len(cells), 6)
+        self.assertEqual([c.get('x') for c in cells], [cells[0].get('x'), cells[1].get('x')] * 3)
+        self.assertEqual([c.get('fill') for c in cells].count('#d9e8fa'), 1)
+        self.assertEqual(cells[2].get('fill'), '#d9e8fa')
+        self.assertEqual(cells[5].get('stroke-width'), '3')
+        values = root.findall('{*}text')
+        self.assertEqual([v.text for v in values], ['Voltage','Mode','Start','10','hold','Adjust','11','hold','Check','11','hold'])
+
+    def test_state_rows_reject_inconsistent_or_unreadable_data(self):
+        for box, rows in [
+            ([0,0,600,220], "[['Start',[1,2]], ['Update',[3]]]"),
+            ([0,0,600,220], "[['Start',[1,2]], ['Update',[3,4],2]]"),
+            ([0,0,100,220], "[['Start',[1,'Value too wide']], ['Update',[3,4]]]"),
+        ]:
+            with self.subTest(rows=rows), self.assertRaisesRegex(ValueError, 'State rows|more space'):
+                panel = dict(kind='vector', title='State',
+                             program=f"fig.stateRows({box},['Left','Right'],{rows})")
+                figures.render(panel)

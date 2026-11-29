@@ -1,0 +1,22 @@
+{
+  "question": "Can a data-only vector helper make successive states easier to trace without lengthening the first draw?",
+  "origin": "The reader selected the Bloom bitmap shown after each insertion and marked it Slide-ready. Repeated visual-story feedback asks to show the same entities at the decisive changes.",
+  "fixed": "Same bank prompts, current Luna, current contract, no image, one draw per condition per topic, alternating order. The only added instructions describe a new optional helper and its signature.",
+  "api": "For consecutive updates to the same named slots, optionally use fig.stateRows([left,top,width,height], columnNames, [[actionLabel,values,optionalFocusColumn], ...]). It aligns labeled values, tints just the cells whose values change from the preceding row and outlines the optional zero-based focus column. Give it 2–10 rows, 1–12 distinct short column names and short strings or numbers. Example: fig.stateRows([35,65,900,220], ['Left','Right'], [['Start',[4,9]],['Move 2',[6,7],0]]). Use the table alongside the subject's appropriate geometry, if needed. Let the selected rows or marks establish what causes the result.",
+  "frozenStage": "development",
+  "cases": [
+    {
+      "id": "cache-stride",
+      "title": "Direct-Mapped Cache",
+      "check": "Verify all eight read addresses against the shown indexing rule and initial line contents. Identify the successive overwrites in one line and other lines that stay unused. The read target, result, changed state and same line across reads must agree."
+    },
+    {
+      "id": "dynamic-programming",
+      "title": "Weighted Job Scheduling",
+      "check": "Verify finishes, payouts, compatible prefixes and chosen payout against the same timeline. Follow one take-versus-skip decision to its optimum. A high individual payout that loses to a compatible combination is the stronger check."
+    }
+  ],
+  "commonChecks": "Test whether changing values remain in the same visual place across steps, previous and next values can be read from marks, and the example's result is true. Count tool uptake, completed streams, time to first rendered panel, provider input and output tokens, and measured clipped or overlapping labels separately.",
+  "budget": "Four Luna calls, no retries, 70 seconds per generation. Offline renderer tests cost no additional calls. One Sol report.",
+  "gate": "Advance only if the helper is used, both offered-arm streams finish with correct visible causal evidence and clean measured labels, and at least one improves the paired evidence check without a new regression. An engineering pass alone cannot advance the default prompt."
+}

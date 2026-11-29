@@ -57,6 +57,41 @@ const fig = (() => {
       if (label !== '' && label != null) text(x+w/2,y+h/2,label,Math.min(19,h*.65));
     }};
   }
+  // Label snapshots once and compare each value at the same column across rows.
+  function stateRows([left, top, width, height], columns, rows) {
+    const count = columns.length;
+    const literal = value => typeof value === 'string' || Number.isFinite(value);
+    if (![left,top,width,height].every(Number.isFinite) || width <= 0 || height <= 0 ||
+        count < 1 || count > 12 || rows.length < 2 || rows.length > 10 ||
+        !columns.every(c => typeof c === 'string' && c.trim()) || new Set(columns).size !== count ||
+        !rows.every(([label, values, focus]) => typeof label === 'string' && label.trim() &&
+          Array.isArray(values) && values.length === count && values.every(literal) &&
+          (focus === undefined || Number.isInteger(focus) && focus >= 0 && focus < count)))
+      throw Error('State rows need unique column names and one value per column. Focus is a zero-based column index.');
+    const labelWidth = Math.min(width * .46, Math.max(120, ...rows.map(([label]) => 24 + label.length * 14)));
+    const rowHeight = height / (rows.length + 1), cellWidth = (width - labelWidth) / count;
+    function fit(content, available) {
+      const size = Math.min(21, rowHeight * .52, available / (String(content).length || 1) / .92);
+      if (size < 14) throw Error('Shorten the state labels or give the rows more space.');
+      return size;
+    }
+    const center = (col) => left + labelWidth + (col + .5) * cellWidth;
+    columns.forEach((label, col) =>
+      text(center(col), top + rowHeight / 2, label, fit(label, cellWidth - 12), '#4c6072'));
+    rows.forEach(([label, values, focus], row) => {
+      const y = top + (row + 1) * rowHeight;
+      text(left + 4, y + rowHeight / 2, label, fit(label, labelWidth - 12), ink, 'start');
+      values.forEach((value, col) => {
+        const changed = row > 0 && value !== rows[row - 1][1][col];
+        const focused = col === focus;
+        draw('rect', {x:center(col) - cellWidth / 2 + 4, y:y + 3, width:cellWidth - 8, height:rowHeight - 6,
+          rx:5, fill:changed ? '#d9e8fa' : '#f1f5f8', stroke:focused ? '#355f97' : '#dce5eb',
+          'stroke-width':focused ? 3 : 1});
+        text(center(col), y + rowHeight / 2, value, fit(value, cellWidth - 12),
+          changed ? '#284e7a' : ink);
+      });
+    });
+  }
   // Both views use the same vertex order and the same off-diagonal weights.
   function couplings(vertices, matrix, [left,top,side], focus) {
     const n=vertices.length;
@@ -117,5 +152,5 @@ const fig = (() => {
     text(x+17,y,marker,16,'#ffffff');
     text(x+40,y,label,19,ink,'start');
   }
-  return {frame,grid,text,line,path,arrow,circle,couplings,snapshots,section};
+  return {frame,grid,text,line,path,arrow,circle,couplings,snapshots,stateRows,section};
 })();
