@@ -108,20 +108,52 @@ def placed_callouts(marks, width, height):
     return [mark for mark in marks if mark[0]!='callout']+additions
 
 
-def expand_callouts(marks, width, height):
-    if not any(mark[0]=='callout' for mark in marks):
-        return marks
-    generated = []
-    scope = []
-    current = (width,height)
+def map_viewports(marks, width, height, transform):
+    generated=[]
+    scope=[]
+    current=(width,height)
     for mark in marks:
         tag,attrs,_=mark
         if tag in ('viewport','endViewport'):
-            generated.extend(placed_callouts(scope,*current))
+            generated.extend(transform(scope,*current))
             generated.append(mark)
             scope=[]
             current = (attrs['width'],attrs['height']) if tag=='viewport' else (width,height)
         else:
             scope.append(mark)
-    generated.extend(placed_callouts(scope,*current))
+    generated.extend(transform(scope,*current))
     return generated
+
+
+def expand_callouts(marks, width, height):
+    return map_viewports(marks,width,height,placed_callouts)
+
+
+def fit_scope_text(marks, width, height):
+    boxes={i:text_box(attrs,text) for i,(tag,attrs,text) in enumerate(marks)
+           if tag=='text' and isinstance(attrs,dict) and text.strip()}
+    bounds=(5,5,width-5,height-5)
+    result=list(marks)
+    for index,box in boxes.items():
+        tag,attrs,text=marks[index]
+        if box is None or 'transform' in attrs:
+            continue
+        x0,y0,x1,y1=box
+        if x1-x0>bounds[2]-bounds[0] or y1-y0>bounds[3]-bounds[1]:
+            continue
+        dx=max(0,bounds[0]-x0)-max(0,x1-bounds[2])
+        dy=max(0,bounds[1]-y0)-max(0,y1-bounds[3])
+        if not (dx or dy) or max(abs(dx),abs(dy))>28:
+            continue
+        moved=(x0+dx,y0+dy,x1+dx,y1+dy)
+        if any(other is not None and i!=index and box_overlaps(moved,other)
+               for i,other in boxes.items()):
+            continue
+        result[index]=[tag,dict(attrs,x=float(attrs.get('x',0))+dx,y=float(attrs.get('y',0))+dy),text]
+        boxes[index]=moved
+    return result
+
+
+def fit_viewport_text(marks, width, height):
+    """Correct small edge overruns while keeping all text in its authored view."""
+    return map_viewports(marks,width,height,fit_scope_text)

@@ -94,6 +94,8 @@ Compare first text, first rendered panel, complete time and provider token count
 
 ### Fast previews and offline refinement
 
+Add **Use the composition API.** to a new prompt to try the compact drawing reference. Sol plans named blocks in reading order, and the renderer fits them with shared colors and data. A composition can combine plots, tables, flow diagrams, step sequences and custom spatial drawings. Follow-up edits can change one block, update a shared input or recolor a named quantity. Inspect a saved composition with `.venv/bin/python harness.py --layout command.json`. [Composition reference](drawing-composition.md) · [Research procedure](evaluation/engineering/composition/research.md)
+
 A fresh point/window search can retrieve the short spatial drawing contract. It supplies the same points and windows to each view. The local renderer fits group bounds, splits occupied cells at their midpoints, and computes candidate and exact-hit labels. These maps use normalized XY coordinates and describe a planar slice when points share depth. Existing scenes retain the complete editing vocabulary.
 
 Use `export_trial.py report.json first.png --first` and `export_trial.py report.json complete.png` with the project Python and local Chrome/Chromium to inspect the actual first and final figures independently. Both exports replay the original commands. For a comparison, pin the passage and record the contract, reasoning effort, first text, first rendered panel, local render time and whether the response finished.

@@ -449,8 +449,9 @@ def _render(encoded):
         check_caption(words(value,limit))
     if kind in ('vector','state-rows','frames','composition'):return DRAW[kind](p)
     strip=kind=='array'
-    with mpl.rc_context({'svg.fonttype':'none','svg.hashsalt':'autofig','font.family':'sans-serif','font.sans-serif':['DejaVu Sans','Arial','sans-serif'],
-                         'text.usetex':False,'text.parse_math':False,'axes.unicode_minus':False}):
+    with TEXT_LOCK, mpl.rc_context({'svg.fonttype':'none','svg.hashsalt':'autofig','font.family':'sans-serif',
+                                    'font.sans-serif':['DejaVu Sans','Arial','sans-serif'],
+                                    'text.usetex':False,'text.parse_math':False,'axes.unicode_minus':False}):
         width,height=5.6,1.45 if strip else 3.2
         if strip:
             width=9
@@ -628,12 +629,10 @@ def unpack_computed_data(panel):
 
 def render(panel):
     panel=canonical_panel_captions(unpack_computed_data(panel))
-    # Matplotlib has process-global font and rc caches. Cache inside the lock to deduplicate concurrent renders.
     panel={k:v for k,v in panel.items() if k!='appearance'}
     encoded=json.dumps(panel,sort_keys=panel.get('kind') not in ('spatial','composition'),separators=(',',':'),allow_nan=False)
     if len(encoded)>60000: raise ValueError('Figure panel is too large.')
-    with TEXT_LOCK:
-        try:
-            return _render(encoded)
-        except (KeyError,TypeError,IndexError) as err:
-            raise ValueError(f'Invalid figure panel field: {err}') from err
+    try:
+        return _render(encoded)
+    except (KeyError,TypeError,IndexError) as err:
+        raise ValueError(f'Invalid figure panel field: {err}') from err

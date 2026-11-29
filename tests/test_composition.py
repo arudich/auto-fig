@@ -70,9 +70,10 @@ class TestComposition(unittest.TestCase):
 
     def test_compact_contract_describes_the_layout_field_and_role_reuse(self):
         contract=for_turn(input_context([],[],'Explain the flow. Use the composition API.'))
-        self.assertIn('composition:',contract)
-        self.assertIn('composition.rows',contract)
-        self.assertIn('Refer to them as "@name"',contract)
+        self.assertIn('"kind":"composition"',contract)
+        self.assertIn('rows lists block IDs',contract)
+        self.assertIn('"@active"',contract)
+        self.assertIn('fig.space3d',contract)
 
     def test_compact_blocks_can_hold_one_result_or_a_short_wide_diagram(self):
         spec=panel([['diagram','rule']],{
@@ -115,12 +116,23 @@ class TestComposition(unittest.TestCase):
         for changes,error in (
             ({'blocks':{'table':None}},'1–8 blocks'),
             ({'blocks':{'table':{'values':{'$ref':'missing'}}}},'Unknown shared data path'),
-            ({'set':{'data':{'values':{'$ref':'values'}}}},'Unknown shared data path')
+            ({'set':{'data':{'values':{'$ref':'values'}}}},'literal JSON')
         ):
             update = dict(op='editComposition',id='main',**changes)
             with self.assertRaisesRegex(ValueError,error):
                 next(events([json.dumps(update)], scene=[before]))
         self.assertEqual(before['blocks'],spec['blocks'])
+
+    def test_vector_block_can_receive_the_entire_shared_data_object(self):
+        block=dict(kind='vector',height=99,data={'$ref':''},program="""
+            draw('polygon',{points:'30,30 90,45 30,60',fill:colors.blue.fill,
+                 stroke:colors.blue.ink,'stroke-width':2,'paint-order':'stroke'});
+            fig.text(125,45,data.label,19,colors.blue.ink,'start');
+        """)
+        spec=panel(['witness'],{'witness':block},data={'label':'Shared Value'})
+        root=ET.fromstring(draw(spec)['svg'])
+        self.assertEqual(root.find('.//{*}polygon').get('paint-order'),'stroke')
+        self.assertIn('Shared Value',' '.join(root.itertext()))
 
     def test_reading_order_can_be_nested_and_is_saved_in_canonical_form(self):
         spec = panel(None, {'a':dict(kind='matrix',values=[[2]])})
@@ -132,6 +144,18 @@ class TestComposition(unittest.TestCase):
         spec['rows'] = [['b']]
         with self.assertRaisesRegex(ValueError,'one reading order'):
             draw(spec)
+
+    def test_matched_custom_views_can_share_roles_inside_one_block(self):
+        art=dict(kind='vector',height=200,views=[{'label':'Before','value':2},{'label':'After','value':5}],
+                 program="fig.text(w/2,74,'Reading '+view.value,20,colors.mark.ink)")
+        spec=panel(['comparison'],{'comparison':art},roles={'mark':'orange'})
+        graph=ET.fromstring(draw(spec)['svg']).find('{*}svg')
+        views=graph.findall('{*}svg')
+        self.assertEqual(len(views),2)
+        self.assertEqual(views[0].get('width'),views[1].get('width'))
+        values=[view.find('{*}text') for view in views]
+        self.assertEqual([node.text for node in values],['Reading 2','Reading 5'])
+        self.assertTrue(all(node.get('fill')==TONES['orange'][1] for node in values))
 
     def test_custom_art_receives_palette_and_dimensions_in_both_entry_points(self):
         art=dict(kind='vector',height=180,program="""
@@ -166,6 +190,16 @@ class TestComposition(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'next stage'):
             draw(panel(['flow'],{'flow':block}))
 
+    def test_neighboring_automatic_flows_share_a_reading_axis(self):
+        short=dict(kind='flow',stages=['a','c'],nodes={'a':'Start','c':'Finish'},links=[['a','c']])
+        long=dict(kind='flow',stages=['a','b','c'],
+                  nodes={'a':'Start','b':'Resolve','c':'Finish'},links=[['a','b'],['b','c']])
+        root=ET.fromstring(draw(panel([['short','long']],{'short':short,'long':long}))['svg'])
+        for body in root.findall('{*}svg'):
+            first=body.find('.//{*}line[@marker-end]')
+            self.assertEqual(first.get('x1'),first.get('x2'))
+            self.assertLess(float(first.get('y1')),float(first.get('y2')))
+
     def test_matrix_brackets_and_links_stay_outside_data_cells(self):
         block=dict(kind='matrix',sparse=True,cols=['A','B','C'],values=[[1,2,None],[None,None,3],[None,None,6]],
                    groups=[[0,0,1,'Sum Inputs','@kept'],[0,1,2,'Candidate Slots','neutral']],
@@ -193,6 +227,15 @@ class TestComposition(unittest.TestCase):
         self.assertAlmostEqual(sizes[1],sizes[2])
         self.assertFalse(summary.findall('.//{*}line[@marker-end]'))
         self.assertEqual({t.get('font-size') for t in summary.findall('{*}text')},{'20','29'})
+
+    def test_results_reserve_large_type_for_short_outcomes(self):
+        statement='The smaller interval needs more evaluations because its two local estimates differ by more.'
+        result=dict(kind='steps',style='results',items=[['Outcome',12,'teal','Measured in milliseconds'],
+                                                        ['Reason',statement,'neutral']])
+        svg=ET.fromstring(draw(panel(['result'],{'result':result}))['svg'])
+        labels=svg.find('{*}svg').findall('{*}text')
+        self.assertEqual([node.text for node in labels if node.get('font-size')=='29'],['12'])
+        self.assertIn('Measured in milliseconds',[node.text for node in labels if node.get('font-size')=='17'])
 
     def test_anchored_callouts_fit_inside_a_short_local_diagram(self):
         art=dict(kind='vector',height=115,program="""
@@ -222,3 +265,21 @@ class TestComposition(unittest.TestCase):
         with ThreadPoolExecutor(6) as pool:
             outputs=list(pool.map(label,range(48)))
         self.assertEqual(len(set(outputs)),48)
+
+    def test_long_math_cell_wraps_clauses_inside_its_column(self):
+        values=[[None]*7+[r'$a_1\to 6,\;a_2\to 6,\;a_3\to 6$']]
+        spec=panel(['trace'],{'trace':dict(kind='matrix',values=values,sparse=True)})
+        block=ET.fromstring(draw(spec)['svg']).find('{*}svg')
+        labels=block.findall('.//{*}g[@role="img"]')
+        self.assertEqual(len(labels),3)
+        self.assertIn(r'a_3\to 6',labels[-1].get('aria-label'))
+        self.assertGreater(int(block.get('height')),80)
+
+    def test_text_width_can_reflow_a_row_after_geometric_minima_fit(self):
+        values=[['ObservationVariance',2,3,4]]
+        spec=panel([['wide','contrast']],{
+            'wide':dict(kind='matrix',values=values),
+            'contrast':dict(kind='matrix',values=[[1,2,3,4]])
+        })
+        summary=draw(spec)['command']['layoutSummary']
+        self.assertEqual([[block['id'] for block in row['blocks']] for row in summary],[['wide'],['contrast']])

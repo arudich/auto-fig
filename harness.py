@@ -9,7 +9,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 FRAMES_REQUEST = re.compile(
     r"(?:^|[.!?]\s+)(?:please\s+)?use (?:the )?(?:auto fig['’]s )?"
-    r"(?:(?:data[ -]first|shared[ -]scale) frames|(?:frames|composition) (?:API|renderer|operation))\b",
+    r"(?:(?:data[ -]first|shared[ -]scale) frames|frames (?:API|renderer|operation))\b",
+    re.I)
+COMPOSITION_REQUEST = re.compile(
+    r"(?:^|[.!?]\s+)(?:please\s+)?use (?:the )?(?:auto fig['’]s )?"
+    r"(?:compact composition|composition (?:API|renderer|operation))\b",
     re.I)
 
 
@@ -48,6 +52,8 @@ def input_context(recent,scene,text,objective=None):
         data['drawing_contract']='spatial-first'
     if not scene and FRAMES_REQUEST.search(text):
         data['drawing_contract']='frames'
+    if not scene and COMPOSITION_REQUEST.search(text):
+        data['drawing_contract']='composition'
     return json.dumps(data,ensure_ascii=False)
 
 
@@ -84,6 +90,8 @@ def for_turn(prompt):
     route = context.get('drawing_contract') if isinstance(context, dict) else None
     if route == 'frames':
         return frames_instructions()
+    if route == 'composition':
+        return composition_instructions()
     if not isinstance(route, str) or route not in ROUTE_KINDS:
         text = context.get('text') if isinstance(context, dict) else None
         guide = '\n\n'+MATCHED_VIEW_GUIDE if isinstance(text,str) and MATCHED_VIEW_REQUEST.search(text) else ''
@@ -111,8 +119,13 @@ def frames_instructions():
     return (ROOT/'drawing-frames.md').read_text().rstrip()+'\n\n'+'\n'.join(capabilities)+'\n'
 
 
+def composition_instructions():
+    return (ROOT/'drawing-composition.md').read_text()
+
+
 def revision():
-    return hashlib.sha256(instructions().encode() + frames_instructions().encode() + Path(__file__).read_bytes()).hexdigest()[:12]
+    return hashlib.sha256(instructions().encode() + frames_instructions().encode()
+                          + composition_instructions().encode() + Path(__file__).read_bytes()).hexdigest()[:12]
 
 
 def lookup(query=''):

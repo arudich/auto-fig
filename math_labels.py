@@ -103,6 +103,33 @@ def check_caption(value):
                          'Place typeset equations inside the drawing.')
 
 
+def math_clauses(text):
+    """Break a long display formula at commas or a top-level implication."""
+    if not (text.startswith('$') and text.endswith('$') and text.count('$')==2):
+        return [text]
+    body=text[1:-1]
+    if any('\\'+command in body for command in ('begin', 'left', 'right')):
+        return [text]
+    depth, start = 0, 0
+    pieces=[]
+    for match in re.finditer(r'\\(?:Rightarrow|Longrightarrow|implies)\b|\\.|[{},]',body):
+        token=match[0]
+        if token=='{':
+            depth+=1
+        elif token=='}':
+            depth-=1
+        elif token==',' and depth==0:
+            pieces.append(body[start:match.end()].strip())
+            start=match.end()
+        elif depth==0 and token in (r'\Rightarrow', r'\Longrightarrow', r'\implies') and match.start()>start:
+            pieces.append(body[start:match.start()].strip())
+            start=match.start()
+    if pieces and body[start:].strip():
+        pieces.append(body[start:].strip())
+        return ['$'+re.sub(r'^(?:\\[;,]\s*|\\quad\s*)+', '', piece)+'$' for piece in pieces]
+    return [text]
+
+
 def math_shape(text,font):
     outline = TextPath((0,0),text,size=font.get_size_in_points(),prop=font,usetex=False)
     advance,height,depth = TextToPath().get_text_width_height_descent(text,font,ismath=True)

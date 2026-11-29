@@ -109,7 +109,8 @@ def coordinate_lists(value, functions, roles):
         raise ValueError('Use an object with at most 36 named points.')
     result = {}
     for name,entry in value.items():
-        if not words(name,24).strip() or not isinstance(entry,list) or len(entry) not in (2,3):
+        words(name,24)
+        if not isinstance(entry,list) or len(entry) not in (2,3):
             raise ValueError('Named points use "name":[x,y,optionalTone] or [function,x,optionalTone].')
         x,y=coordinate(entry[:2],functions)
         color=resolve_tone(entry[2],roles) if len(entry)==3 else 'blue'
@@ -253,6 +254,7 @@ def states(panel,roles):
         unlabeled=items(frame.get('unlabeled',[]),36,0)
         if not all(isinstance(name,str) and name in points for name in [*hidden,*focus,*unlabeled]):
             raise ValueError('Use existing point names in focus, hide and unlabeled.')
+        unlabeled = set(unlabeled) | {name for name in points if not name.strip()}
         marks=[read_mark(mark,points,functions,roles) for mark in [*base,*items(frame.get('marks',[]),64,0)]]
         visible={name:p for name,p in points.items() if name not in hidden}
         tracks=[read_track(t,points,roles) for t in items(frame.get('tracks',[]),4,0)]

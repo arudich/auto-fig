@@ -5,6 +5,25 @@ import figures
 
 
 class VectorTests(unittest.TestCase):
+    def test_orthographic_geometry_keeps_bounds_and_labels_in_their_view(self):
+        program="""
+            const p=fig.space3d([50,40,w-100,220],[[0,0,0],[1,1,2]]);
+            p.box([0,0,0],[1,1,1],colors.blue.ink);
+            p.box([0,0,1],[1,1,2],colors.teal.ink,colors.teal.fill);
+            p.label([1,1,2],'Top Face',colors.teal.ink);
+        """
+        child=dict(kind='vector',height=300,program=program)
+        drawing=ElementTree.fromstring(figures.render(
+            dict(kind='composition',rows=['volume'],blocks={'volume':child})))
+        shape=drawing.find('{*}svg')
+        self.assertEqual(len(shape.findall('{*}polygon')),3)
+        lines=shape.findall('{*}line')
+        self.assertGreaterEqual(len(lines),12)
+        for line in lines[:12]:
+            self.assertTrue(all(50<=float(line.attrib[key])<=902 for key in ('x1','x2')))
+            self.assertTrue(all(40<=float(line.attrib[key])<=260 for key in ('y1','y2')))
+        self.assertIn('Top Face',' '.join(shape.itertext()))
+
     def test_computed_marks_keep_geometry_and_literal_text(self):
         panel=dict(kind='vector',title='Turn',height=400,program="""
           for(let i=0;i<4;i++)draw('circle',{cx:100+40*Math.cos(i*Math.PI/2),cy:50,r:5});

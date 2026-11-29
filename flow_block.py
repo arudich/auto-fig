@@ -79,6 +79,15 @@ def across_minimum(stage_count):
     return stage_count * 122 + (stage_count - 1) * 56 + 20
 
 
+def shared_flow_direction(blocks, widths):
+    """Use the same axis for neighboring flows that leave direction automatic."""
+    if len(blocks)<2 or any(b['kind']!='flow' or b.get('direction','auto')!='auto' for b in blocks):
+        return blocks
+    across=all(width>=across_minimum(len(block['stages'])) for block,width in zip(blocks,widths))
+    direction='across' if across else 'down'
+    return [dict(block,direction=direction) for block in blocks]
+
+
 def flow_layout(stages, specs, links, direction, width):
     across = direction != 'down' and width >= across_minimum(len(stages))
     if not across and direction == 'across':

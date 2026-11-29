@@ -82,3 +82,26 @@ class LearningEvidenceTests(unittest.TestCase):
             self.assertEqual(set(row['overlaps'][0]),{'First','Second'})
             self.assertIn({'$x^2$', 'Term'}, [set(pair) for pair in row['overlaps']])
             self.assertEqual(row['overlapCount'],2)
+
+    def test_browser_reports_labels_outside_nested_viewports(self):
+        from pathlib import Path
+        import tempfile
+        import shutil
+        from export_trial import export
+        if not any(shutil.which(exe) for exe in ('chromium','google-chrome','chromium-browser',
+                     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')):
+            self.skipTest('PNG export requires Chromium')
+        spec=dict(op='panel',id='main',title='Compare',kind='vector',height=430,
+                  views=[{'label':'First'},{'label':'Second'}],viewBounds=[40,45,920,180],
+                  fitLabels=False,
+                  program="""
+                  fig.text(w/2,38,'Inside',20);
+                  fig.text(w/2,h+5,'Outside the View',20);
+                  """)
+        with tempfile.TemporaryDirectory() as folder:
+            layout={}
+            export({'commands':[spec]},Path(folder)/'nested.png',layout=layout)
+            self.assertEqual(layout['panels'][0]['clipped'],['Outside the View']*2)
+            fit={}
+            export({'commands':[dict(spec,fitLabels=True)]},Path(folder)/'fitted.png',layout=fit)
+            self.assertEqual(fit['panels'][0]['clipped'],[])

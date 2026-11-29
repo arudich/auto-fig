@@ -10,7 +10,8 @@ from evidence_frames import (
     GRID, INK, MUTED, Svg, canonical_frame_views, centered_lines,
     frame_tone, frames_height, frames_svg, line_heights, text_width, wrap,
 )
-from flow_block import flow_svg, min_flow_width, prepare_flow
+from flow_block import flow_svg, min_flow_width, prepare_flow, shared_flow_direction
+from math_labels import math_clauses
 from vector_panel import marks_svg, vector
 
 
@@ -19,6 +20,10 @@ BODY_WIDTH = WIDTH - 2 * MARGIN
 KINDS = {'frames', 'matrix', 'steps', 'flow', 'vector'}
 IDENTIFIER = re.compile(r'[A-Za-z][A-Za-z0-9_-]{0,23}')
 DATA_PATH = re.compile(r'[A-Za-z][A-Za-z0-9_-]{0,23}(?:\.(?:[A-Za-z][A-Za-z0-9_-]{0,23}|[0-9]{1,4})){0,7}')
+
+
+class LayoutWidthError(ValueError):
+    """A valid block needs more horizontal space to remain readable."""
 
 
 @dataclass
@@ -52,6 +57,8 @@ def shared_data(panel):
 
 
 def data_at(path, data):
+    if path == '':
+        return data
     if not isinstance(path, str) or not DATA_PATH.fullmatch(path):
         raise ValueError('Use a shared data path such as samples or samples.0.')
     value = data
@@ -75,7 +82,9 @@ def resolve_data(value, data, allowance):
         if '$ref' in value:
             if len(value) != 1:
                 raise ValueError('A shared data reference has only a $ref field.')
-            return resolve_data(data_at(value['$ref'], data), {}, allowance)
+            if data is None:
+                raise ValueError('Shared data values must be literal JSON.')
+            return resolve_data(data_at(value['$ref'], data), None, allowance)
         return {key: resolve_data(item, data, allowance) for key, item in value.items()}
     if isinstance(value, list):
         return [resolve_data(item, data, allowance) for item in value]
@@ -137,6 +146,8 @@ def minimum_width(block):
         return min(BODY_WIDTH,max(260,int(step_word_width(block)+36)))
     if kind == 'flow':
         return min_flow_width(block)
+    if kind == 'vector' and isinstance(block.get('views'),list) and 2<=len(block['views'])<=3:
+        return 190*len(block['views'])+30
     return 260
 
 
@@ -151,6 +162,27 @@ def fitted_rows(rows, content):
             required += (GUTTER if current else 0) + need
             current.append((name, need))
         yield current
+
+
+def sized_rows(rows, content):
+    for row in fitted_rows(rows,content):
+        available = BODY_WIDTH - GUTTER*(len(row)-1)
+        equal, remainder = divmod(available,len(row))
+        if all(need<=equal for _,need in row):
+            widths = [equal+(i<remainder) for i in range(len(row))]
+        else:
+            extra, remainder = divmod(available-sum(need for _,need in row),len(row))
+            widths = [need+extra+(i<remainder) for i,(_,need) in enumerate(row)]
+        names = [name for name,_ in row]
+        contents = shared_flow_direction([content[name] for name in names],widths)
+        try:
+            heights = [block_height(block,width) for block,width in zip(contents,widths)]
+        except LayoutWidthError:
+            if len(names)==1:
+                raise
+            yield from sized_rows([[name] for name in names],content)
+        else:
+            yield list(zip(names,widths,heights,contents))
 
 
 def legend_layout(roles):
@@ -186,24 +218,15 @@ def _figure_layout(encoded):
     y = max(8, legend_height)
     numbered = panel.get('numbered', False)
     blocks = []
-    for row in fitted_rows(requested, content):
-        available = BODY_WIDTH - GUTTER * (len(row) - 1)
-        equal, remainder = divmod(available, len(row))
-        if all(need <= equal for _, need in row):
-            widths = [equal + (i < remainder) for i in range(len(row))]
-        else:
-            extra, remainder = divmod(available - sum(need for _, need in row), len(row))
-            widths = [need + extra + (i < remainder) for i, (_, need) in enumerate(row)]
+    for row in sized_rows(requested, content):
         x = MARGIN
         titles = [wrap(words(content[name].get('title', ''), 100), 23,
-                       width - (54 if numbered else 12), 700) for (name, _), width in zip(row, widths)]
+                       width - (54 if numbered else 12), 700) for name,width,_,_ in row]
         title_height = max(map(len, titles)) * 28
         if title_height or numbered:
             title_height = max(28, title_height) + 16
         group=[]
-        for (name, _), width, title in zip(row, widths, titles):
-            spec=content[name]
-            height = block_height(spec, width)
+        for (name,width,height,spec), title in zip(row,titles):
             group.append(Block(name, x, y, width, title, title_height, height, spec))
             x += width + GUTTER
         blocks.extend(group)
@@ -303,14 +326,28 @@ def bracket_height(lane):
     return 15+max(sum(line_heights(lines,17,700)) for _,_,lines,_ in lane)
 
 
+def fit_cell_label(text, width, default_size):
+    allowance = width-8
+    for size in range(default_size,13,-1):
+        lines=[]
+        for line in wrap(text,size,allowance,700):
+            if text_width(line,size,700) > allowance:
+                lines.extend(math_clauses(line))
+            else:
+                lines.append(line)
+        if all(text_width(line,size,700)<=allowance for line in lines):
+            return lines,size
+    raise LayoutWidthError(f'The matrix label {text!r} is too wide. Use a wider block or a shorter label.')
+
+
 def matrix_layout(block,width):
     from figures import items, words
 
     columns, rows, values = matrix_data(block)
     left = min(width*.31, max(34, max((text_width(label,17,700) for label in rows),default=0)+16)) if rows else 4
     cell = (width-left-4)/len(columns)
-    cols = [wrap(label,16,cell-9,700) for label in columns]
-    top = max((sum(line_heights(lines,16,700)) for lines in cols),default=0)+12
+    cols = [fit_cell_label(label,cell,16) for label in columns]
+    top = max((sum(line_heights(lines,size,700)) for lines,size in cols),default=0)+12
     cells, heights = [], []
     for i,row in enumerate(values):
         current=[]
@@ -321,11 +358,12 @@ def matrix_layout(block,width):
                 content,tone=value,None
             text=words(content,80) if content is not None else ''
             span=matrix_span(value)
-            current.append((wrap(text,18,cell*span-11,700),text,tone,content is None,span))
-        label=wrap(rows[i],17,left-8,700) if rows else []
-        height=max(38,max(sum(line_heights(label,17,700)),
-                          *(sum(line_heights(lines,18,700)) for lines,_,_,_,_ in current))+14)
-        cells.append((label,current))
+            lines,size=fit_cell_label(text,cell*span,18)
+            current.append((lines,size,text,tone,content is None,span))
+        label,label_size=fit_cell_label(rows[i],left,17) if rows else ([],17)
+        height=max(38,max(sum(line_heights(label,label_size,700)),
+                          *(sum(line_heights(lines,size,700)) for lines,size,_,_,_,_ in current))+14)
+        cells.append((label,label_size,current))
         heights.append(height)
     lanes, links = matrix_overlays(block,len(values),len(columns),cell)
     overlay_heights = [sum(bracket_height(lane) for lane in row) + (44 if edges else 0)
@@ -339,22 +377,22 @@ def matrix_svg(block,width,roles):
     if not isinstance(colors,dict):
         raise ValueError('Matrix colors map value text to a tone or color role.')
     svg=Svg()
-    for i,lines in enumerate(cols):
-        centered_lines(svg,lines,left+(i+.5)*cell,y/2,16,MUTED)
-    for (label,row),h,brackets,edges in zip(cells,heights,lanes,links):
-        centered_lines(svg,label,left/2,y+h/2,17)
+    for i,(lines,size) in enumerate(cols):
+        centered_lines(svg,lines,left+(i+.5)*cell,y/2,size,MUTED)
+    for (label,label_size,row),h,brackets,edges in zip(cells,heights,lanes,links):
+        centered_lines(svg,label,left/2,y+h/2,label_size)
         x=left
-        for lines,value,tone,empty,span in row:
-            size=cell*span
+        for lines,size,value,tone,empty,span in row:
+            span_width=cell*span
             if empty and block.get('sparse') is True:
-                x+=size
+                x+=span_width
                 continue
             tone=resolve_tone(tone or colors.get(value,'neutral'),roles)
             bg,fg=frame_tone(tone)
-            svg.draw('rect',x=x+1.5,y=y+1.5,width=size-3,height=h-3,rx=4,
+            svg.draw('rect',x=x+1.5,y=y+1.5,width=span_width-3,height=h-3,rx=4,
                      fill=bg,stroke=fg if tone!='neutral' else GRID,**{'stroke-width':1})
-            centered_lines(svg,lines,x+size/2,y+h/2,18,fg)
-            x+=size
+            centered_lines(svg,lines,x+span_width/2,y+h/2,size,fg)
+            x+=span_width
         y+=h
         if edges:
             for col_a,col_b,tone in edges:
@@ -377,16 +415,23 @@ def step_data(block):
     from figures import items, words
 
     for item in items(block.get('items'),6):
-        label,value,*tone=items(item,3,2)
-        yield words(label,68),words(value,320),tone[0] if tone else 'neutral'
+        label,value,*details=items(item,4,2)
+        tone = details[0] if details else 'neutral'
+        note = details[1] if len(details)>1 else ''
+        yield words(label,68),words(value,320),tone,words(note,240)
+
+
+def result_emphasis(style, value):
+    return style=='results' and len(value)<=58 and len(value.split())<=10
 
 
 def step_word_width(block):
-    value_style = (29,700) if block.get('style')=='results' else (18,600)
-    return max((text_width(word,size,weight)
-                for label,value,_ in step_data(block)
-                for text,size,weight in ((label,20,700),(value,*value_style))
-                for word in wrap(text,size,1,weight)),default=0)
+    widths=[]
+    for label,value,_,note in step_data(block):
+        value_style=(29,700) if result_emphasis(block.get('style'),value) else (18,600)
+        for text,size,weight in ((label,20,700),(value,*value_style),(note,17,600)):
+            widths.extend(text_width(word,size,weight) for word in wrap(text,size,1,weight))
+    return max(widths,default=0)
 
 
 def steps_layout(block,width):
@@ -395,19 +440,18 @@ def steps_layout(block,width):
     style=block.get('style','sequence')
     if style not in ('sequence','compare','results'):
         raise ValueError('Use sequence, compare or results for steps style.')
-    value_size=29 if style=='results' else 18
-    weight=700 if style=='results' else 600
     minimum=max(220,step_word_width(block)+32)
     columns=min(3,len(raw),max(1,int((width+28)/(minimum+28))))
     gutter=28 if columns>1 else 12
     card_width=(width-(columns-1)*gutter)/columns
-    for title,value,tone in raw:
-        labels=wrap(title,20,card_width-30,700)
-        values=wrap(value,value_size,card_width-30,weight)
-        steps.append((labels,values,tone))
+    for title,value,tone,note in raw:
+        standout=result_emphasis(style,value)
+        fonts=[(title,20,700),(value,29,700) if standout else (value,18,600),(note,17,600)]
+        lines=[(wrap(text,size,card_width-30,weight),size,weight) for text,size,weight in fonts]
+        steps.append((lines,tone))
     rows=[steps[i:i+columns] for i in range(0,len(steps),columns)]
-    heights=[max(74,max(sum(line_heights(labels,20,700))+sum(line_heights(values,value_size,weight))+29
-                        for labels,values,_ in row)) for row in rows]
+    heights=[max(74,max(sum(sum(line_heights(text,size,weight)) for text,size,weight in lines)+29
+                        for lines,_ in row)) for row in rows]
     return card_width,gutter,rows,heights,sum(heights)+gutter*(len(heights)-1)+8
 
 
@@ -418,7 +462,7 @@ def steps_svg(block,width,roles):
     results=style=='results'
     y=4
     for steps,h in zip(rows,heights):
-        for i,(labels,values,tone) in enumerate(steps):
+        for i,(lines,tone) in enumerate(steps):
             x=i*(card+gutter)
             bg,fg=frame_tone(resolve_tone(tone,roles))
             if results:
@@ -426,8 +470,8 @@ def steps_svg(block,width,roles):
             else:
                 svg.draw('rect',x=x+1,y=y,width=card-2,height=h,rx=6,fill=bg,stroke=GRID,**{'stroke-width':1})
             cursor=y+12
-            value_style=(values,29,700,fg) if results else (values,18,600,INK)
-            for texts,size,weight,color in ((labels,20,700,INK if results else fg),value_style):
+            label_colors=(INK,fg,MUTED) if results else (fg,INK,MUTED)
+            for (texts,size,weight),color in zip(lines,label_colors):
                 for text,line_height in zip(texts,line_heights(texts,size,weight)):
                     svg.text(x+15,cursor+line_height/2,text,size,color,weight,'start')
                     cursor+=line_height

@@ -8,7 +8,7 @@ import sys
 from xml.etree.ElementTree import Element, SubElement, tostring
 
 TAGS = set('path polygon polyline rect circle ellipse line text'.split())
-ATTRS = set('d points x y x1 y1 x2 y2 cx cy r rx ry width height transform fill stroke stroke-width stroke-dasharray stroke-linecap stroke-linejoin opacity fill-opacity stroke-opacity fill-rule marker-end font-family font-size font-weight text-anchor dominant-baseline'.split())
+ATTRS = set('d points x y x1 y1 x2 y2 cx cy r rx ry width height transform fill stroke stroke-width stroke-dasharray stroke-linecap stroke-linejoin opacity fill-opacity stroke-opacity fill-rule marker-end paint-order font-family font-size font-weight text-anchor dominant-baseline'.split())
 TEXT_ATTRS = ATTRS | {'letter-spacing'}
 JS_LITERAL = re.compile(r""" //[^\n]* | /\*[\s\S]*?\*/ |
                               (?P<string>"(?:[^"\\\r\n]|\\.)*"|'(?:[^'\\\r\n]|\\.)*') """, re.X)
@@ -87,10 +87,9 @@ def vector(panel, *, canvas_width=1000, roles=None):
     if not isinstance(source,str) or not 1<=len(source)<=40000:
         raise ValueError('Supply a vector program of at most 40000 characters.')
     if 'views' in panel:
-        if roles is not None:
-            raise ValueError('Lay out separate vector blocks in the composition rather than nesting views.')
         views = panel['views']
-        bounds = panel.get('viewBounds', [40, 0, 920, height])
+        margin = 40 if roles is None else 12
+        bounds = panel.get('viewBounds', [margin, 0, canvas_width-2*margin, height])
         if (not isinstance(views,list) or not 2<=len(views)<=3 or
                 not all(isinstance(v,dict) and isinstance(v.get('label'),str) and
                         1<=len(v['label'].strip())<=52 for v in views)):
@@ -99,7 +98,7 @@ def vector(panel, *, canvas_width=1000, roles=None):
                 not all(type(v) in (int,float) and math.isfinite(v) for v in bounds)):
             raise ValueError('Supply finite left, top, width and height for viewBounds.')
         x,y,w,h = bounds
-        if x<0 or y<0 or w<=0 or h<=0 or x+w>1000 or y+h>height:
+        if x<0 or y<0 or w<=0 or h<=0 or x+w>canvas_width or y+h>height:
             raise ValueError('Give the matched views enough space inside the panel.')
         encoded = json.dumps(views,ensure_ascii=True,allow_nan=False,separators=(',',':'))
         source = ('fig.compare('+json.dumps(bounds)+',JSON.parse('+json.dumps(encoded)+'),'
@@ -119,13 +118,19 @@ def vector(panel, *, canvas_width=1000, roles=None):
         raise ValueError('Vector calculation timed out.') from exc
     if proc.returncode:
         raise ValueError('Vector calculation failed: '+proc.stderr.strip()[:400])
-    return marks_svg(json.loads(proc.stdout), height, canvas_width=canvas_width)
+    fit_labels = panel.get('fitLabels', roles is not None or 'views' in panel)
+    if type(fit_labels) is not bool:
+        raise ValueError('Use true or false for fitLabels.')
+    return marks_svg(json.loads(proc.stdout), height, canvas_width=canvas_width, fit_labels=fit_labels)
 
 
-def marks_svg(marks, canvas_height, *, canvas_width=1000):
+def marks_svg(marks, canvas_height, *, canvas_width=1000, fit_labels=False):
     from math_labels import prepare_label, svg_math
     if not isinstance(marks,list) or not 1<=len(marks)<=16000:
         raise ValueError('Draw 1–16000 static vector marks.')
+    if fit_labels:
+        from vector_labels import fit_viewport_text
+        marks=fit_viewport_text(marks,canvas_width,canvas_height)
     if any(mark[0]=='callout' for mark in marks):
         from vector_labels import expand_callouts
         marks = expand_callouts(marks,canvas_width,canvas_height)
@@ -135,6 +140,8 @@ def marks_svg(marks, canvas_height, *, canvas_width=1000):
     definitions=None
     parent = root
     for tag,attrs,value in marks:
+        if tag == 'g' and attrs == {} and value == '':
+            continue
         if tag == 'viewport':
             if (parent is not root or not isinstance(attrs, dict) or set(attrs) != {'x', 'y', 'width', 'height'}
                     or not all(type(v) in (int, float) and math.isfinite(v) for v in attrs.values())
@@ -165,6 +172,10 @@ def marks_svg(marks, canvas_height, *, canvas_width=1000):
                 raise ValueError('Use numeric letter spacing in SVG units.')
             if k=='font-family' and not re.fullmatch(r'[a-zA-Z0-9 ,_-]{1,100}',v):
                 raise ValueError('Use literal font family names.')
+            if k=='paint-order' and v!='normal':
+                parts=v.split()
+                if not parts or len(parts)!=len(set(parts)) or set(parts)-{'fill','stroke','markers'}:
+                    raise ValueError('Paint order uses fill, stroke and markers.')
             clean[k]=v
         if 'marker-end' in clean:
             if tag not in ('line','path','polyline') or not re.fullmatch(r'url\(#[A-Za-z][\w-]{0,64}\)',clean['marker-end']):

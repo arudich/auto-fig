@@ -60,6 +60,58 @@ const fig = (() => {
       if (label !== '' && label != null) text(x+w/2,y+h/2,label,Math.min(19,h*.65));
     }};
   }
+  // Orthographic geometry with one equal spatial scale and a declared domain.
+  function space3d([left, top, width, height], [lo, hi], [azimuth, elevation] = [35, 26]) {
+    const position = point => Array.isArray(point) && point.length === 3 && point.every(Number.isFinite);
+    if (![left,top,width,height,azimuth,elevation].every(Number.isFinite) ||
+        width <= 0 || height <= 0 || Math.abs(elevation) >= 90 || !position(lo) || !position(hi) ||
+        lo.some((x,i)=>x>hi[i]) || lo.every((x,i)=>x===hi[i]))
+      throw Error('space3d needs a rectangle and ordered three-dimensional bounds.');
+    const radians = Math.PI / 180;
+    const a = azimuth * radians, e = elevation * radians;
+    const ca = Math.cos(a), sa = Math.sin(a), ce = Math.cos(e), se = Math.sin(e);
+    const right = [-sa,ca,0], up = [-se*ca,-se*sa,ce], towardsViewer = [ce*ca,ce*sa,se];
+    const dot = (p,q) => p[0]*q[0]+p[1]*q[1]+p[2]*q[2];
+    const project = p => [dot(p,right), -dot(p,up)];
+    const vertices = (a,b) => [a[0],b[0]].flatMap(x =>
+      [a[1],b[1]].flatMap(y => [a[2],b[2]].map(z => [x,y,z])));
+    const outline = vertices(lo,hi).map(project);
+    const xs = outline.map(p=>p[0]), ys = outline.map(p=>p[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const size = Math.min(x1>x0 ? width/(x1-x0) : Infinity, y1>y0 ? height/(y1-y0) : Infinity);
+    if (!Number.isFinite(size)) throw Error('Choose a camera angle that shows the geometry.');
+    function at(p) {
+      if (!position(p)) throw Error('Use [X,Y,Z] coordinates.');
+      const [x,y] = project(p);
+      return [left+width/2+size*(x-(x0+x1)/2),top+height/2+size*(y-(y0+y1)/2)];
+    }
+    function faces(items) {
+      const depth = points => points.reduce((sum,p)=>sum+dot(p,towardsViewer),0)/points.length;
+      if (!Array.isArray(items) || !items.length || items.length>200 ||
+          !items.every(face=>Array.isArray(face.points) && face.points.length>=3 && face.points.every(position)))
+        throw Error('Supply 1–200 faces with at least three points each.');
+      [...items].sort((a,b)=>depth(a.points)-depth(b.points)).forEach(({points,fill,stroke})=>
+        path(points.map(at),stroke||ink,fill||'#f1f5f8',1.5));
+    }
+    function box(a,b,color = ink, fill = 'none') {
+      if (!position(a) || !position(b) || a.some((value,i)=>value>=b[i]))
+        throw Error('A 3D box needs distinct lower and upper corners.');
+      const points = vertices(a,b);
+      if (fill === 'none') {
+        for (let i=0;i<8;i++) {
+          for (const bit of [1,2,4]) if (!(i&bit)) line(at(points[i]),at(points[i|bit]),color,1.8);
+        }
+        return;
+      }
+      const sides = [[[0,2,3,1],[4,5,7,6]],[[0,1,5,4],[2,6,7,3]],[[0,4,6,2],[1,3,7,5]]];
+      faces(sides.map((choices,i)=>({points:choices[Number(towardsViewer[i]>=0)].map(j=>points[j]),fill,stroke:color})));
+    }
+    return {at, faces, box,
+      line: (a,b,color,width)=>line(at(a),at(b),color,width),
+      arrow: (a,b,color)=>arrow(at(a),at(b),color),
+      path: (points,color,fill,weight)=>path(points.map(at),color,fill,weight),
+      label: (point,content,color)=>callout(at(point),content,color)};
+  }
   // Label snapshots once and compare each value at the same column across rows.
   function stateRows([left, top, width, height], columns, rows) {
     const count = columns.length;
@@ -201,5 +253,5 @@ const fig = (() => {
     text(x+17,y,marker,16,'#ffffff');
     text(x+40,y,label,19,ink,'start');
   }
-  return {frame,grid,text,line,path,arrow,circle,rect,couplings,snapshots,compare,probe,callout,stateRows,section};
+  return {frame,grid,space3d,text,line,path,arrow,circle,rect,couplings,snapshots,compare,probe,callout,stateRows,section};
 })();
