@@ -1,0 +1,183 @@
+{
+  "id": "reliability-with-censoring",
+  "model": "local",
+  "mode": "local",
+  "condition": "compact-recode",
+  "commands": [
+    {
+      "op": "panel",
+      "kind": "vector",
+      "id": "main",
+      "headline": "Estimated Survival Through 500 Hours",
+      "height": 574,
+      "program": "const {events,estimates:e,initialUnits}=data.dataset;\nconst [end,s,lo,hi]=e[e.length-1], b=colors.blue, t=colors.teal, o=colors.orange;\nconst p=fig.axes([32,10,699,338],{x:[0,end],y:[0,1],title:'Kaplan–Meier Survival',\n xLabel:'Test Time (Hours)',yLabel:'Survival Probability',xLabelGap:32});\np.stepBand(e.map(([x,,lo,hi])=>[x,lo,hi]),b.fill);\np.step(e.map(([x,s])=>[x,s]),b.ink);\nconst [x,y]=p.at(end,s), [first,bottom]=p.at(0,0), rail=412;\nfig.guide([x,y],[x,rail],t.ink);\nfig.circle(x,y,4,b.ink);\nconst pct=v=>`${+(100*v).toFixed(1)}%`;\nfig.rect({x:760,y:85,width:208,height:180,rx:9,fill:b.fill});\nfig.textBox([775,100,178,30],`At ${end} Hours`,{size:17,color:b.ink});\nfig.textBox([775,135,178,56],pct(s),{size:38,weight:700,color:b.ink});\nfig.textBox([775,188,178,71],`Estimated Survival\\n95% Interval\\n${pct(lo)}–${pct(hi)}`,{size:16,color:b.ink});\nfig.textBox([760,276,208,67],'Band shows a 95% interval for survival at each time.',{size:15});\nfig.text(first,373,`Test Timeline · ${initialUnits} Items`,20,undefined,'start');\nfig.line([first,rail],[x,rail],'#8194a0',1.6);\nconst diamond=(x,y,c)=>fig.path([[x,y-6],[x+6,y],[x,y+6],[x-6,y]],c,'#ffffff',2);\nfor(const [hour,n,c] of events){\n  const [i]=p.at(hour,0);\n  if(n)fig.line([i,rail-8],[i,rail+8],o.ink,2);\n  if(c){diamond(i,rail,t.ink);fig.text(i+14,rail,`×${c} at ${hour} h`,16,t.ink,'start');}\n}\nfig.line([first,450],[first,466],o.ink,2);\nfig.textBox([first+14,436,300,52],'Notch · One Failure\\nEstimated survival drops.',{size:16,color:o.ink});\ndiamond(480,458,t.ink);\nfig.textBox([495,436,400,52],'Diamond · Removed While Operating\\nObservation ends and the estimate holds.',{size:16,color:t.ink});\nfig.textBox([first,505,866,42],'Intervals use Greenwood’s standard error on the log survival scale.',{size:15});",
+      "data": {
+        "dataset": {
+          "events": [
+            [
+              54,
+              1,
+              0
+            ],
+            [
+              187,
+              1,
+              0
+            ],
+            [
+              216,
+              1,
+              0
+            ],
+            [
+              240,
+              1,
+              0
+            ],
+            [
+              244,
+              1,
+              0
+            ],
+            [
+              335,
+              1,
+              0
+            ],
+            [
+              361,
+              1,
+              0
+            ],
+            [
+              373,
+              1,
+              0
+            ],
+            [
+              375,
+              1,
+              0
+            ],
+            [
+              386,
+              1,
+              0
+            ],
+            [
+              500,
+              0,
+              10
+            ]
+          ],
+          "estimates": [
+            [
+              0,
+              1.0,
+              1.0,
+              1.0,
+              20
+            ],
+            [
+              54,
+              0.95,
+              0.85912803,
+              1.0,
+              20
+            ],
+            [
+              187,
+              0.9,
+              0.7776742,
+              1.0,
+              19
+            ],
+            [
+              216,
+              0.85,
+              0.70707008,
+              1.0,
+              18
+            ],
+            [
+              240,
+              0.8,
+              0.64257343,
+              0.99599512,
+              17
+            ],
+            [
+              244,
+              0.75,
+              0.58233329,
+              0.96594169,
+              16
+            ],
+            [
+              335,
+              0.7,
+              0.52540584,
+              0.9326124,
+              15
+            ],
+            [
+              361,
+              0.65,
+              0.47124424,
+              0.89656269,
+              14
+            ],
+            [
+              373,
+              0.6,
+              0.41951145,
+              0.85814105,
+              13
+            ],
+            [
+              375,
+              0.55,
+              0.36999742,
+              0.81757326,
+              12
+            ],
+            [
+              386,
+              0.5,
+              0.3225786,
+              0.77500491,
+              11
+            ],
+            [
+              500,
+              0.5,
+              0.3225786,
+              0.77500491,
+              10
+            ]
+          ],
+          "initialUnits": 20
+        }
+      }
+    }
+  ],
+  "sourceImageSha256": "c3cccbb7a8e279de19a53c50b92ae91c23faa00ae173727b1ea79fb6ebb055e0",
+  "datasetSha256": "af59f8a0b20382fb97998a3918e60405dedb866be6100cddddc53bd84ed60525",
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 34,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0,
+        "covered": [],
+        "strokeLabelRisks": [],
+        "croppedGeometryCount": 0,
+        "croppedGeometry": []
+      }
+    ]
+  },
+  "status": "complete"
+}

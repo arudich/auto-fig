@@ -11,7 +11,7 @@ import sys
 from xml.etree.ElementTree import Element, SubElement, tostring
 
 TAGS = set('path polygon polyline rect circle ellipse line text'.split())
-ATTRS = set('d points x y x1 y1 x2 y2 cx cy r rx ry width height transform fill stroke stroke-width stroke-dasharray stroke-linecap stroke-linejoin opacity fill-opacity stroke-opacity fill-rule marker-end paint-order shape-rendering font-family font-size font-weight text-anchor dominant-baseline'.split())
+ATTRS = set('d points x y x1 y1 x2 y2 cx cy r rx ry width height transform fill stroke stroke-width stroke-dasharray stroke-dashoffset stroke-linecap stroke-linejoin opacity fill-opacity stroke-opacity fill-rule marker-end paint-order shape-rendering font-family font-size font-weight text-anchor dominant-baseline'.split())
 TEXT_ATTRS = ATTRS | {'letter-spacing'}
 MIN_EMBEDDED_HEIGHT = 36
 JS_LITERAL = re.compile(r""" //[^\n]* | /\*[\s\S]*?\*/ |
@@ -136,7 +136,7 @@ def _vector_layout(encoded, canvas_width, encoded_palette, embedded):
         raise ValueError('Vector calculation timed out.') from exc
     if proc.returncode:
         raise ValueError('Vector calculation failed: '+proc.stderr.strip()[:400])
-    fit_labels = panel.get('fitLabels', embedded or 'views' in panel)
+    fit_labels = panel.get('fitLabels', True)
     if type(fit_labels) is not bool:
         raise ValueError('Use true or false for fitLabels.')
     marks = json.loads(proc.stdout)
@@ -195,11 +195,15 @@ def marks_svg(marks, canvas_height, *, canvas_width=1000, fit_labels=False):
         from vector_labels import expand_text_boxes
         marks=expand_text_boxes(marks,canvas_width,canvas_height)
     if fit_labels:
-        from vector_labels import fit_viewport_text
+        from vector_labels import fit_viewport_text, prioritize_tick_labels
+        marks=prioritize_tick_labels(marks,canvas_width,canvas_height)
         marks=fit_viewport_text(marks,canvas_width,canvas_height)
     if any(mark[0]=='callout' for mark in marks):
         from vector_labels import expand_callouts
         marks = expand_callouts(marks,canvas_width,canvas_height)
+    if fit_labels:
+        from vector_labels import split_guides_at_labels
+        marks = split_guides_at_labels(marks,canvas_width,canvas_height)
     root=Element('svg',{'xmlns':'http://www.w3.org/2000/svg','viewBox':f'0 0 {canvas_width} {canvas_height}',
                         'width':str(canvas_width),'height':str(canvas_height),'font-family':'Arial, sans-serif'})
     arrow_ids={}

@@ -17,7 +17,7 @@ def text_box(attrs, label):
         x,y = float(attrs.get('x',0)),float(attrs.get('y',0))
         size,weight = float(attrs.get('font-size',16)),attrs.get('font-weight',400)
         weight=int(weight) if str(weight).isdigit() else weight
-        width = text_width(label,size,weight)
+        width = text_width(label,size,weight,family=boxed_font_family(),padding=0)
         height = sum(line_heights([label],size,weight))
     except (TypeError,ValueError):
         return None
@@ -238,7 +238,8 @@ def fit_scope_text(marks, width, height):
            if tag=='text' and isinstance(attrs,dict) and text.strip()}
     bounds=(5,5,width-5,height-5)
     result=list(marks)
-    for index,box in boxes.items():
+    wrapped_marks={}
+    for index,box in list(boxes.items()):
         tag,attrs,text=marks[index]
         if box is None or 'transform' in attrs:
             continue
@@ -247,15 +248,64 @@ def fit_scope_text(marks, width, height):
             continue
         dx=max(0,bounds[0]-x0)-max(0,x1-bounds[2])
         dy=max(0,bounds[1]-y0)-max(0,y1-bounds[3])
-        if not (dx or dy) or max(abs(dx),abs(dy))>28:
+        if not (dx or dy) or abs(dy)>28:
             continue
+        revised = dict(attrs,x=float(attrs.get('x',0))+dx,y=float(attrs.get('y',0))+dy)
         moved=(x0+dx,y0+dy,x1+dx,y1+dy)
+        if abs(dx)>28:
+            # A centered caption near an edge can usually use the same
+            # authored anchor as its start or end, retaining font and row.
+            if attrs.get('text-anchor')!='middle':
+                continue
+            revised.update(x=attrs.get('x',0), **{'text-anchor':'start' if dx>0 else 'end'})
+            moved=text_box(revised,text)
+            if moved[0]<bounds[0] or moved[2]>bounds[2]:
+                continue
         if any(other is not None and i!=index and box_overlaps(moved,other)
                for i,other in boxes.items()):
+            if abs(dx)>28:
+                others=[other for i,other in boxes.items() if i!=index and other is not None]
+                wrapped=wrap_edge_caption(revised,text,others,bounds)
+                if wrapped is not None:
+                    wrapped_marks[index]=wrapped
+                    boxes[index]=None
+                    boxes.update({len(marks)+len(boxes)+j:text_box(a,s) for j,(_,a,s) in enumerate(wrapped)})
             continue
-        result[index]=[tag,dict(attrs,x=float(attrs.get('x',0))+dx,y=float(attrs.get('y',0))+dy),text]
+        result[index]=[tag,revised,text]
         boxes[index]=moved
-    return result
+    return [mark for i,item in enumerate(result) for mark in wrapped_marks.get(i,[item])]
+
+
+def wrap_edge_caption(attrs, text, others, bounds):
+    """Keep an edge caption in its column when the next label limits its width."""
+    try:
+        x,y=float(attrs['x']),float(attrs['y'])
+        size,weight=int(attrs['font-size']),int(attrs.get('font-weight',600))
+    except (KeyError,TypeError,ValueError):
+        return None
+    top=max(bounds[1],y-12)
+    height=min(44,bounds[3]-top)
+    neighbors=[(left,right) for left,above,right,below in others if top<below and above<top+height]
+    if attrs['text-anchor']=='start':
+        left=x
+        right=min([bounds[2],*(a-8 for a,_ in neighbors if a>x)])
+        align='left'
+    else:
+        left=max([bounds[0],*(b+8 for _,b in neighbors if b<x)])
+        right=x
+        align='right'
+    if right-left<135 or height<28:
+        return None
+    try:
+        wrapped=boxed_text(dict(x=left,y=top,width=right-left,height=height,size=size,minSize=size,
+                                weight=weight,color=attrs.get('fill',INK),align=align),
+                           text,bounds[2]+5,bounds[3]+5)
+    except ValueError:
+        return None
+    if any(box_overlaps(box,other) for _,a,s in wrapped
+           if (box:=text_box(a,s)) for other in others):
+        return None
+    return wrapped
 
 
 def fit_viewport_text(marks, width, height):
@@ -348,3 +398,96 @@ def stop_at_label(points, box):
 
 def protect_vector_labels(marks, width, height):
     return map_viewports(marks,width,height,protect_scope)
+
+
+def prioritize_tick_labels(marks, width, height):
+    """An emphasized value takes precedence over an adjacent routine tick."""
+    def choose(scope, _, __):
+        lanes=defaultdict(list)
+        for i,(tag,attrs,label) in enumerate(scope):
+            if (tag!='text' or not isinstance(attrs,dict) or 'transform' in attrs or
+                    attrs.get('dominant-baseline')!='middle' or
+                    not re.fullmatch(r'[−-]?\d+(?:\.\d+)?',label)):
+                continue
+            try:
+                point=(float(attrs['x']),float(attrs['y']))
+                size=float(attrs.get('font-size',16))
+                value=float(label.replace('−','-'))
+            except (KeyError,TypeError,ValueError):
+                continue
+            box=text_box(attrs,label)
+            if box is None or not all(math.isfinite(v) for v in (*point,size,value)):
+                continue
+            for fixed in (0,1):
+                lanes[(fixed,point[fixed],str(attrs.get('text-anchor')))].append(
+                    (i,point[1-fixed],size,value,box,str(attrs.get('fill'))))
+        dropped=set()
+        for candidates in lanes.values():
+            styles=defaultdict(list)
+            for mark in candidates:
+                styles[(mark[2],mark[5])].append(mark)
+            for (size,_),ticks in styles.items():
+                if len(ticks)<4:
+                    continue
+                ticks.sort(key=lambda mark:mark[3])
+                _,start,_,low,*_=ticks[0]
+                _,end,_,high,*_=ticks[-1]
+                if high==low or abs(end-start)<30:
+                    continue
+                scale=(end-start)/(high-low)
+                position=lambda value: start+scale*(value-low)
+                if any(abs(point-position(value))>1 for _,point,_,value,*_ in ticks):
+                    continue
+                for _,point,emphasis,value,box,_ in candidates:
+                    if emphasis>=size+2 and abs(point-position(value))<=1:
+                        dropped.update(i for i,_,_,_,other,_ in ticks if box_overlaps(box,other))
+        return [mark for i,mark in enumerate(scope) if i not in dropped]
+    return map_viewports(marks,width,height,choose)
+
+
+def split_guides_at_labels(marks, width, height):
+    """Leave a small blank in straight dashed guides where they meet text."""
+    def split(scope, _, __):
+        guides=[i for i,(tag,attrs,_) in enumerate(scope)
+                if tag=='line' and isinstance(attrs,dict) and
+                attrs.get('stroke-dasharray') not in (None,'none') and
+                'transform' not in attrs and 'marker-end' not in attrs]
+        if not guides:
+            return scope
+        boxes=[box for tag,attrs,label in scope if tag=='text' and isinstance(attrs,dict)
+               and 'transform' not in attrs and label.strip() and (box:=text_box(attrs,label))]
+        replacements={}
+        for i in guides:
+            tag,attrs,value=scope[i]
+            try:
+                x,y,x2,y2=(float(attrs[k]) for k in ('x1','y1','x2','y2'))
+                weight=float(attrs.get('stroke-width',1))
+                offset=float(attrs.get('stroke-dashoffset',0))
+            except (KeyError,TypeError,ValueError):
+                continue
+            dx,dy=x2-x,y2-y
+            if min(abs(dx),abs(dy))>.01 or not 0<weight<=2.25:
+                continue
+            horizontal=abs(dx)>abs(dy)
+            origin,delta,cross=(x,dx,y) if horizontal else (y,dy,x)
+            if abs(delta)<24 or not all(math.isfinite(v) for v in (delta,origin,cross,offset)):
+                continue
+            cuts=[]
+            for left,top,right,bottom in boxes:
+                low,high,a,b=(left,right,top,bottom) if horizontal else (top,bottom,left,right)
+                if a-weight/2<=cross<=b+weight/2:
+                    u,v=sorted(((low-origin)/delta,(high-origin)/delta))
+                    if v>0 and u<1:
+                        cuts.append((max(0,u),min(1,v)))
+            if not cuts:
+                continue
+            replacements[i]=segments=[]
+            cursor=0.
+            for start,end in [*sorted(cuts),(1,1)]:
+                if start>cursor:
+                    segments.append([tag,dict(attrs,x1=x+dx*cursor,y1=y+dy*cursor,
+                                              x2=x+dx*start,y2=y+dy*start,
+                                              **{'stroke-dashoffset':offset-abs(delta)*cursor}),value])
+                cursor=max(cursor,end)
+        return [mark for i,source in enumerate(scope) for mark in replacements.get(i,[source])]
+    return map_viewports(marks,width,height,split)

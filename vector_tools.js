@@ -15,6 +15,10 @@ const fig = (() => {
   function line(a, b, color = ink, width = 2) {
     draw('line', {x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: color, 'stroke-width': width});
   }
+  function guide(a, b, color = '#788996') {
+    draw('line', {x1:a[0], y1:a[1], x2:b[0], y2:b[1], stroke:color,
+      'stroke-width':1.5, 'stroke-dasharray':'5 4'});
+  }
   function arrow(a, b, color = ink) {
     const dx=b[0]-a[0], dy=b[1]-a[1], length=Math.hypot(dx,dy);
     if (!length) return;
@@ -39,6 +43,21 @@ const fig = (() => {
     draw(fill === 'none' ? lineTag : 'polygon', {
       points: points.map(p => p.map(n => n.toFixed(2)).join(',')).join(' '),
       fill, stroke: color, 'stroke-width': weight, 'stroke-linejoin': 'round'});
+  }
+  function stepVertices(points, where) {
+    if (!Array.isArray(points) || points.length<2 || points.length>4000 ||
+        !points.every((p,i)=>Array.isArray(p) && p.length===2 && p.every(Number.isFinite) &&
+          (!i || p[0]>points[i-1][0])) || !['post','mid'].includes(where))
+      throw Error('Provide two or more increasing [x,y] samples and where:"post" or "mid".');
+    const result=[points[0]];
+    for (let i=1;i<points.length;i++) {
+      const [a,b]=points[i-1], [x,y]=points[i];
+      const boundary=where==='mid' ? (a+x)/2 : x;
+      result.push([boundary,b]);
+      if (b!==y) result.push([boundary,y]);
+    }
+    if (where==='mid') result.push(points[points.length-1]);
+    return result;
   }
   function frame([left, top, width, height], xRange, yRange) {
     if (yRange===undefined && Array.isArray(xRange) && xRange.length===4)
@@ -105,8 +124,19 @@ const fig = (() => {
       callout(anchor, caption, color);
       return value;
     }
-    return {at,path:dataPath,curve,band,gap,
+    function step(points, color=ink, {where='post',width=3}={}) {
+      dataPath(stepVertices(points,where),color,'none',width);
+    }
+    function stepBand(rows, color='#d9e8fa', {where='post'}={}) {
+      if (!Array.isArray(rows) || !rows.every(r=>Array.isArray(r) && r.length===3 && r[1]<=r[2]))
+        throw Error('Give a band increasing [x, lower, upper] samples.');
+      const lower=stepVertices(rows.map(([x,y])=>[x,y]),where);
+      const upper=stepVertices(rows.map(([x,,y])=>[x,y]),where);
+      dataPath([...upper,...lower.reverse()],'none',color,0);
+    }
+    return {at,path:dataPath,curve,band,gap,step,stepBand,
       line: (from,to,color,width) => line(at(...from),at(...to),color,width),
+      guide: (from,to,color) => guide(at(...from),at(...to),color),
       arrow: (from,to,color) => arrow(at(...from),at(...to),color)};
   }
   function axisTicks([lo,hi], count) {
@@ -117,11 +147,13 @@ const fig = (() => {
     return Array.from({length:Math.min(20,last-first+1)},(_,i)=>(i+first)*step);
   }
   // The rectangle includes room for axis labels. All returned plot helpers use data units.
-  function axes([left,top,width,height], {x,y,xLabel='',yLabel='',xTicks,yTicks,title='',gridlines=true}={}) {
+  function axes([left,top,width,height], {x,y,xLabel='',yLabel='',xTicks,yTicks,title='',gridlines=true,xLabelGap=20}={}) {
     if (width<180 || height<145 || ![left,top,width,height].every(Number.isFinite))
       throw Error('Give axes a rectangle at least 180 wide and 145 high.');
+    if (!Number.isFinite(xLabelGap) || xLabelGap<20 || xLabelGap>55)
+      throw Error('Use an xLabelGap between 20 and 55.');
     const inset=title && yLabel ? 26 : 0;
-    const w=width-75,h=height-79-inset;
+    const w=width-75,h=height-79-inset-(xLabel ? xLabelGap-20 : 0);
     const horizontal=[left+56,top+32+inset,w,h];
     const f=frame(horizontal,x,y);
     const ticks = (specified,limits,target) => {
@@ -149,8 +181,60 @@ const fig = (() => {
     f.line([xmin,ymin],[xmin,ymax],muted,1.5);
     if(title)textBox([horizontal[0],top,w,30],title,{size:20,weight:700});
     if(yLabel)text(horizontal[0],top+15+inset,yLabel,17,ink,'start');
-    if(xLabel)text(horizontal[0]+w/2,bottom+35,xLabel,17,ink);
+    if(xLabel)text(horizontal[0]+w/2,bottom+15+xLabelGap,xLabel,17,ink);
     return f;
+  }
+  function mirrorBars([x,y,width,height], {
+    rows, left, right, labels=['Left','Right'], rowLabel='', valueLabel='', focus=[],
+    palette=[{ink:'#285f89',fill:'#6797bb'},{ink:'#197064',fill:'#54a395'}]
+  }) {
+    if (![x,y,width,height].every(Number.isFinite) || width<340 || height<170 ||
+        !Array.isArray(rows) || rows.length<2 || rows.length>240 ||
+        ![left,right].every(series=>Array.isArray(series) && series.length===rows.length &&
+          series.every(v=>Number.isFinite(v) && v>=0)) ||
+        !focus.every(i=>Number.isInteger(i) && i>=0 && i<rows.length))
+      throw Error('Mirror bars need two nonnegative series and a label per row.');
+    const maximum = Math.max(...left,...right) || 1;
+    const scaleMax = maximum*1.06;
+    const center = x+width/2, leftZero=center-34, rightZero=center+34;
+    const span = width/2-47, top=y+36, bottom=y+height-57, pitch=(bottom-top)/rows.length;
+    const rowY = i => bottom-(i+.5)*pitch;
+    const at = (i,value,side='right') =>
+      [side==='left' ? leftZero-span*value/scaleMax : rightZero+span*value/scaleMax,rowY(i)];
+    for (const [side,name,zero,tone,series] of [
+      ['left',labels[0],leftZero,palette[0],left],
+      ['right',labels[1],rightZero,palette[1],right]
+    ]) {
+      const sign=side==='left'?-1:1;
+      text(zero+sign*span/2,y+17,name,20,tone.ink);
+      for (const v of axisTicks([0,scaleMax],Math.max(2,Math.floor(span/57)))) {
+        const [px]=at(0,v,side);
+        line([px,top],[px,bottom],v?'#dce5ec':'#80909e',1);
+        text(px,bottom+16,v,14,'#4f6472');
+      }
+      series.forEach((value,i)=>{
+        const bw=span*value/scaleMax, bh=pitch*Math.min(.94,1-1/Math.max(6,pitch*4));
+        rect({x:side==='left'?zero-bw:zero,y:rowY(i)-bh/2,width:bw,height:bh,
+          fill:focus.includes(i)?tone.ink:tone.fill});
+      });
+    }
+    if(rowLabel)text(center,y+17,rowLabel,16,ink);
+    const stride=stepsForRows(rows.length, pitch);
+    const wanted=[...new Set([...focus,...rows.map((_,i)=>i).filter(i=>i%stride===0)])];
+    const placed=[];
+    for (const i of wanted) {
+      if(placed.some(j=>Math.abs(i-j)*pitch<20) || (!focus.includes(i) &&
+          focus.some(j=>Math.abs(i-j)*pitch<22)))continue;
+      text(center,rowY(i),rows[i],focus.includes(i)?16:14,focus.includes(i)?ink:'#4f6472');
+      placed.push(i);
+    }
+    if(valueLabel)text(center,bottom+39,valueLabel,17,ink);
+    return {at};
+  }
+  function stepsForRows(count, pitch) {
+    if(pitch>=24)return 1;
+    const target=Math.max(Math.ceil(29/pitch),Math.round(count/10));
+    return [2,5,10,20,25,50,100,200,240].find(step=>step>=target) ?? count;
   }
   function cellExtent(centers) {
     if (!Array.isArray(centers) || centers.length<2 || !centers.every(Number.isFinite))
@@ -522,5 +606,5 @@ const fig = (() => {
     text(x+17,y,marker,16,'#ffffff');
     text(x+40,y,label,19,ink,'start');
   }
-  return {frame,axes,heatmap,grid,strip,sampleTrace,space3d,text,textBox,line,path,arrow,circle,rect,couplings,snapshots,compare,probe,callout,stateRows,section};
+  return {frame,axes,heatmap,mirrorBars,grid,strip,sampleTrace,space3d,text,textBox,line,guide,path,arrow,circle,rect,couplings,snapshots,compare,probe,callout,stateRows,section};
 })();

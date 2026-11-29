@@ -5,6 +5,52 @@ import figures
 
 
 class VectorTests(unittest.TestCase):
+    def test_saved_raw_labels_keep_highlighted_ticks_and_fit_edge_captions(self):
+        panel = dict(kind='vector',height=320,program="""
+            for (const v of [0,10,20,30,40]) fig.text(500,30+4*v,v,13,'#445577');
+            fig.text(500,146,29,17,'#a06116');
+            fig.text(90,265,'Each mark shows a component replacement on the timeline.',15);
+            fig.guide([500,15],[500,285]);
+        """)
+        raw = ElementTree.fromstring(figures.render(dict(panel,fitLabels=False)))
+        art = ElementTree.fromstring(figures.render(panel))
+        labels = {node.text:node for node in art.findall('{*}text')}
+        self.assertIn('30',{node.text for node in raw.findall('{*}text')})
+        self.assertNotIn('30',labels)
+        self.assertEqual(labels['29'].get('y'),'146')
+        caption=labels['Each mark shows a component replacement on the timeline.']
+        self.assertEqual(caption.get('text-anchor'),'start')
+        self.assertEqual(caption.get('x'),'90')
+        lines=art.findall('{*}line[@stroke-dasharray]')
+        self.assertGreater(len(lines),1)
+        self.assertTrue(all(not float(line.get('y1'))<146<float(line.get('y2')) for line in lines))
+
+    def test_sampled_step_and_band_share_exact_change_coordinates(self):
+        art=ElementTree.fromstring(figures.render(dict(kind='vector',height=245,program="""
+            const f=fig.frame([20,10,220,200],[0,2],[0,2]);
+            f.step([[0,2],[1,0],[2,1]],colors.blue.ink);
+            f.stepBand([[0,1,2],[1,0,1],[2,.2,1.3]],colors.blue.fill);
+            f.step([[0,2],[1,0],[2,1]],colors.teal.ink,{where:'mid'});
+        """)))
+        post,mid=[p.get('points') for p in art.findall('{*}polyline')]
+        self.assertIn('130.00,10.00 130.00,210.00',post)
+        self.assertIn('75.00,10.00 75.00,210.00',mid)
+        self.assertIn('130.00,10.00 130.00,110.00',art.find('{*}polygon').get('points'))
+
+    def test_mirrored_bars_use_a_shared_scale_and_prioritize_focus(self):
+        art=ElementTree.fromstring(figures.render(dict(kind='vector',height=470,program="""
+            const rows=Array.from({length:60},(_,i)=>i);
+            fig.mirrorBars([150,10,700,440],{
+                rows,left:rows.map(i=>i+1),right:rows.map(i=>i+1),
+                labels:['Control','Variant'],rowLabel:'Size',valueLabel:'Observations',focus:[29]
+            });
+        """)))
+        bars=art.findall('{*}rect')
+        self.assertEqual([b.get('width') for b in bars[:60]],[b.get('width') for b in bars[60:]])
+        labels=[label.text for label in art.findall('{*}text') if label.get('x')=='500']
+        self.assertIn('29',labels)
+        self.assertNotIn('30',labels)
+
     def test_heatmap_uses_one_contiguous_raster_and_ascending_data_coordinates(self):
         import base64
         from io import BytesIO

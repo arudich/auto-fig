@@ -1,0 +1,184 @@
+{
+  "id": "reliability-with-censoring",
+  "model": "local",
+  "mode": "local",
+  "condition": "exact-command",
+  "commands": [
+    {
+      "data": {
+        "dataset": {
+          "estimates": [
+            [
+              0,
+              1.0,
+              1.0,
+              1.0,
+              20
+            ],
+            [
+              54,
+              0.95,
+              0.85912803,
+              1.0,
+              20
+            ],
+            [
+              187,
+              0.9,
+              0.7776742,
+              1.0,
+              19
+            ],
+            [
+              216,
+              0.85,
+              0.70707008,
+              1.0,
+              18
+            ],
+            [
+              240,
+              0.8,
+              0.64257343,
+              0.99599512,
+              17
+            ],
+            [
+              244,
+              0.75,
+              0.58233329,
+              0.96594169,
+              16
+            ],
+            [
+              335,
+              0.7,
+              0.52540584,
+              0.9326124,
+              15
+            ],
+            [
+              361,
+              0.65,
+              0.47124424,
+              0.89656269,
+              14
+            ],
+            [
+              373,
+              0.6,
+              0.41951145,
+              0.85814105,
+              13
+            ],
+            [
+              375,
+              0.55,
+              0.36999742,
+              0.81757326,
+              12
+            ],
+            [
+              386,
+              0.5,
+              0.3225786,
+              0.77500491,
+              11
+            ],
+            [
+              500,
+              0.5,
+              0.3225786,
+              0.77500491,
+              10
+            ]
+          ],
+          "events": [
+            [
+              54,
+              1,
+              0
+            ],
+            [
+              187,
+              1,
+              0
+            ],
+            [
+              216,
+              1,
+              0
+            ],
+            [
+              240,
+              1,
+              0
+            ],
+            [
+              244,
+              1,
+              0
+            ],
+            [
+              335,
+              1,
+              0
+            ],
+            [
+              361,
+              1,
+              0
+            ],
+            [
+              373,
+              1,
+              0
+            ],
+            [
+              375,
+              1,
+              0
+            ],
+            [
+              386,
+              1,
+              0
+            ],
+            [
+              500,
+              0,
+              10
+            ]
+          ],
+          "initialUnits": 20
+        }
+      },
+      "headline": "Estimated Survival Through 500 Hours",
+      "height": 525,
+      "id": "main",
+      "kind": "vector",
+      "op": "panel",
+      "program": "const {events,estimates,initialUnits}=data.dataset; const last=estimates[estimates.length-1]; const [end,s,lo,hi]=last; const failures=events.reduce((n,e)=>n+e[1],0); const censored=events.filter(e=>e[2]>0); const removed=censored.reduce((n,e)=>n+e[2],0); const blue=colors.blue, teal=colors.teal, orange=colors.orange, neutral=colors.neutral, ink=colors.black.ink; const pct=(v,d=1)=>`${(100*v).toFixed(d)}%`; const bold=(rect,text,size,color=ink)=>fig.textBox(rect,text,{size,color,weight:700}); const f=fig.axes([30,15,728,350],{x:[0,end],y:[0,1],title:'Kaplan–Meier Survival',xLabel:'Test time (hours)',yLabel:'Survival probability',xTicks:Array.from({length:6},(_,i)=>i*end/5),yTicks:[0,.25,.5,.75,1]}); const step=k=>{const p=[f.at(estimates[0][0],estimates[0][k])]; for(let i=1;i<estimates.length;i++){const r=estimates[i]; p.push(f.at(r[0],estimates[i-1][k])); if(r[k]!==estimates[i-1][k])p.push(f.at(r[0],r[k]));} return p;}; const upper=step(3), lower=step(2); draw('polygon',{points:upper.concat(lower.slice().reverse()).map(p=>p.join(',')).join(' '),fill:blue.fill},'95% confidence band'); fig.path(upper,blue.ink,'none',0.8); fig.path(lower,blue.ink,'none',0.8); const [xe,ye]=f.at(end,s); const x0=f.at(0,0)[0]; const rail=420; draw('line',{x1:xe,y1:f.at(end,1)[1],x2:xe,y2:rail,stroke:teal.ink,'stroke-width':1.3,'stroke-dasharray':'4 5',opacity:.65}); fig.path(step(1),blue.ink,'none',3.3); fig.line([xe,ye],[775,ye],blue.ink,1.3); fig.circle(xe,ye,4.5,blue.ink); draw('rect',{x:775,y:96,width:205,height:197,rx:12,fill:blue.fill}); bold([792,111,172,26],`At ${end} hours`,17,blue.ink); bold([792,140,172,55],pct(s,0),43,blue.ink); fig.text(793,213,'Estimated survival',16,ink); fig.line([793,228],[961,228],blue.ink,0.8); bold([792,237,172,25],`${pct(lo)}–${pct(hi)}`,19,blue.ink); fig.text(793,280,'95% confidence interval',14,ink); bold([x0,371,510,27],`Test Timeline  ·  ${initialUnits} units at the start`,18); fig.line([x0,rail],[xe,rail],neutral.ink,1.1); events.forEach(([t,n])=>{if(n){const x=f.at(t,0)[0]; fig.line([x,rail-9],[x,rail+9],orange.ink,1.8);}}); censored.forEach(([t])=>{const x=f.at(t,0)[0]; draw('polygon',{points:`${x},${rail-7} ${x+7},${rail} ${x},${rail+7} ${x-7},${rail}`,fill:'white',stroke:teal.ink,'stroke-width':2.2},'Right-censored: removed while operating');}); bold([xe+14,405,200,28],`×${removed} at ${end} hours`,16,teal.ink); fig.line([x0,452],[x0,467],orange.ink,2.3); bold([x0+16,445,280,28],`${failures} failures`,17,orange.ink); fig.text(x0+16,490,'Each tick marks a failure and a drop in the estimate.',15,ink); const k=x0+430; draw('polygon',{points:`${k},452 ${k+7},459 ${k},466 ${k-7},459`,fill:'white',stroke:teal.ink,'stroke-width':2}); bold([k+16,445,420,28],`${removed} removed while still operating`,17,teal.ink); fig.text(k+16,490,'Observation ends; these are not failures.',15,ink); fig.text(k+16,512,'The survival estimate does not drop.',15,ink);",
+      "title": ""
+    }
+  ],
+  "sourceImageSha256": "559b8f605925a488168262d859df47ad1f7026389982b5b0fe0aa160fccd4b7f",
+  "datasetSha256": "af59f8a0b20382fb97998a3918e60405dedb866be6100cddddc53bd84ed60525",
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 27,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0,
+        "covered": [],
+        "strokeLabelRisks": [],
+        "croppedGeometryCount": 0,
+        "croppedGeometry": []
+      }
+    ]
+  },
+  "status": "complete"
+}
