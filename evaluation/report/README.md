@@ -3166,6 +3166,14 @@ Each keyed row links to its saved record and, when available, its exported figur
 |---|---|---|---|---|
 | [R538](../human/reader-rooms/edits/pulse-alignment/lesson-headline.json) | pulse-alignment | local · apply suggestion | [PNG](../human/reader-rooms/images/f5eb750599e69b988f09d33b294a58912f104b7181a77172c74415fa2d5f1c8f.png) | How a Matched Filter Locates a Pulse in Noise |
 
+### Review studio suggestions · page 1 of 1
+
+[![Review studio suggestions · page 1 of 1](atlas/review-studio-suggestions-R1633.png)](atlas/review-studio-suggestions-R1633.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R1633](../human/reader-rooms/suggestions/compact-edit-distance/machine-297d19c35619e2e79f14877cc99847a3068295ba5f3feb744a27283c4db6aa17.json) | compact-edit-distance | sol · visual edit | — | Expand the label area under both graphs and put each complete state label and its source/target prefix pair directly beneath its node, such as D(1,1) · f / f and D(3,3) · for / fro. Check that the reader can follow the swap arc between those two prefix pairs and then follow the free m match to form / from without consulting the summary cards. |
+
 ### Live headline reviews · page 1 of 1
 
 [![Live headline reviews · page 1 of 1](atlas/live-headline-reviews-R569.png)](atlas/live-headline-reviews-R569.png)

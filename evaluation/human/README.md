@@ -33,6 +33,14 @@ Open a review to read the complete original turn. Signal names and summaries are
 | [Revision 6](reader-rooms/images/82bc0765e2f2731c5ad29c92a49faa120415a31d3ed349b462edee916c4451dc.png) | — | parent |
 | [Revision 7](reader-rooms/images/c7c230e4d10bce97f93c1ea526ddb8b5d37a9b24ab97abd45474627b75a713a8.png) | revise | current |
 
+### Edit Distance With an Adjacent Swap
+
+[Original transcript and every selection](reader-rooms/compact-edit-distance.json)
+
+| Reviewed figure | Latest slide decision | Latest preference vs. parent |
+|---|---|---|
+| [Revision 1](reader-rooms/images/b21a039735bc54087fec438255a6cb25f2eaca86ea3e9f357cd147b460eadf5f.png) | — | — |
+
 ### Heat Diffusion on a Graph
 
 [Original transcript and every selection](reader-rooms/graph-diffusion.json)
