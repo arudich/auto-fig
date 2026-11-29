@@ -26,3 +26,12 @@ def resolve_tone(value, roles):
             raise ValueError(f'Unknown color role {value!r}. Define it under roles.')
         return roles[key][0]
     return value
+
+
+def vector_palette(roles):
+    from evidence_frames import frame_tone
+    from figures import TONES
+
+    entries = {tone: tone for tone in (*TONES,'black','gray','grey')}
+    entries.update({name:tone for name,(tone,_) in roles.items()})
+    return {name:dict(zip(('fill','ink'),frame_tone(tone))) for name,tone in entries.items()}

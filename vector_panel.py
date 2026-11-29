@@ -68,7 +68,7 @@ def restore_math_labels(ctx, source, output):
         return output
     marks = json.loads(output)
     for mark in marks:
-        if mark[0] == 'text' and mark[2] in replacements:
+        if mark[0] in ('text','callout') and mark[2] in replacements:
             corrections = replacements[mark[2]]
             if len(corrections) != 1:
                 raise ValueError('Use escaped backslashes or String.raw in ambiguous math labels.')
@@ -77,6 +77,8 @@ def restore_math_labels(ctx, source, output):
 
 
 def vector(panel, *, canvas_width=1000, roles=None):
+    from drawing_roles import read_roles, vector_palette
+
     height=panel.get('height',600)
     source=panel.get('program')
     minimum=72 if roles is not None else 180
@@ -107,9 +109,9 @@ def vector(panel, *, canvas_width=1000, roles=None):
     if 'data' in panel:
         encoded=json.dumps(panel['data'],ensure_ascii=True,allow_nan=False,separators=(',',':'))
         source='const data=JSON.parse('+json.dumps(encoded)+');\n'+source
-    if roles is not None:
-        palette=json.dumps(roles,ensure_ascii=True,separators=(',',':'))
-        source=f'((w,h,colors)=>{{\n{source}\n}})({canvas_width},{height},{palette});'
+    palette = vector_palette(read_roles(panel.get('roles', {})) if roles is None else roles)
+    encoded_palette = json.dumps(palette,ensure_ascii=True,separators=(',',':'))
+    source = f'((w,h,colors)=>{{(()=>{{\n{source}\n}})()}})({canvas_width},{height},{encoded_palette});'
     try:
         proc=subprocess.run([sys.executable,'-I',str(Path(__file__).resolve())],input=source,
                             capture_output=True,text=True,timeout=4)
@@ -124,6 +126,9 @@ def marks_svg(marks, canvas_height, *, canvas_width=1000):
     from math_labels import prepare_label, svg_math
     if not isinstance(marks,list) or not 1<=len(marks)<=16000:
         raise ValueError('Draw 1–16000 static vector marks.')
+    if any(mark[0]=='callout' for mark in marks):
+        from vector_labels import expand_callouts
+        marks = expand_callouts(marks,canvas_width,canvas_height)
     root=Element('svg',{'xmlns':'http://www.w3.org/2000/svg','viewBox':f'0 0 {canvas_width} {canvas_height}',
                         'width':str(canvas_width),'height':str(canvas_height),'font-family':'Arial, sans-serif'})
     arrow_ids={}

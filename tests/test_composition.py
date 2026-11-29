@@ -1,5 +1,6 @@
 import json
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from xml.etree import ElementTree as ET
 
 from app import events
@@ -120,3 +121,104 @@ class TestComposition(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,error):
                 next(events([json.dumps(update)], scene=[before]))
         self.assertEqual(before['blocks'],spec['blocks'])
+
+    def test_reading_order_can_be_nested_and_is_saved_in_canonical_form(self):
+        spec = panel(None, {'a':dict(kind='matrix',values=[[2]])})
+        del spec['rows']
+        spec['composition'] = {'rows':[['a']]}
+        result = draw(spec)['command']
+        self.assertEqual(result['rows'],[['a']])
+        self.assertNotIn('composition',result)
+        spec['rows'] = [['b']]
+        with self.assertRaisesRegex(ValueError,'one reading order'):
+            draw(spec)
+
+    def test_custom_art_receives_palette_and_dimensions_in_both_entry_points(self):
+        art=dict(kind='vector',height=180,program="""
+            const h=17;
+            fig.text(w/2,h+40,'Sampling',21,colors.blue.ink);
+        """)
+        external=draw(dict(art,op='panel',id='top',headline='Sampling a Curve'))
+        internal=draw(panel([['art']],{'art':art}))
+        for output in (external,internal):
+            label=ET.fromstring(output['svg']).find('.//{*}text')
+            self.assertEqual(label.text,'Sampling')
+            self.assertEqual(label.get('fill'),TONES['blue'][1])
+
+    def test_flow_renders_the_same_roles_in_nodes_and_routes(self):
+        spec = panel(['choose'], {'choose':dict(kind='flow',direction='across',
+            stages=['source',['accept','hold'],'merge'],
+            nodes={'source':'Read the Next Record','accept':['Accept','@accepted'],
+                   'hold':'Check the Limit','merge':['Write the Update','@accepted']},
+            links=[['source','accept','Room available'],['source','hold','Limit reached'],
+                   ['accept','merge'],['hold','merge','Try again']])},
+            roles={'accepted':['teal','Accepted']})
+        output = draw(spec)
+        root=ET.fromstring(output['svg'])
+        graph=root.find('{*}svg')
+        self.assertEqual(len(graph.findall('.//{*}line[@marker-end]')),4)
+        self.assertIn(TONES['teal'][0],{node.get('fill') for node in graph.findall('{*}rect')})
+        self.assertIn(TONES['teal'][1],{edge.get('stroke') for edge in graph.findall('.//{*}line[@marker-end]')})
+        self.assertIn('Room available',' '.join(graph.itertext()))
+
+    def test_flow_checks_stage_membership_and_direction(self):
+        block=dict(kind='flow',stages=['a','b','c'],nodes={'a':'First','b':'Next','c':'Last'},links=[['a','c']])
+        with self.assertRaisesRegex(ValueError,'next stage'):
+            draw(panel(['flow'],{'flow':block}))
+
+    def test_matrix_brackets_and_links_stay_outside_data_cells(self):
+        block=dict(kind='matrix',sparse=True,cols=['A','B','C'],values=[[1,2,None],[None,None,3],[None,None,6]],
+                   groups=[[0,0,1,'Sum Inputs','@kept'],[0,1,2,'Candidate Slots','neutral']],
+                   links=[[[1,2],[2,2],'@kept']])
+        output=draw(panel(['trace'],{'trace':block},roles={'kept':'purple'}))
+        matrix=ET.fromstring(output['svg']).find('{*}svg')
+        cells=[node for node in matrix.findall('{*}rect') if node.get('rx')=='4']
+        connection=matrix.find('.//{*}line[@marker-end]')
+        self.assertEqual(len(cells),4)
+        self.assertEqual(connection.get('stroke'),TONES['purple'][1])
+        self.assertGreater(float(connection.get('y1')),float(cells[-2].get('y'))+float(cells[-2].get('height')))
+        self.assertLess(float(connection.get('y2')),float(cells[-1].get('y')))
+        self.assertIn('Sum Inputs',' '.join(matrix.itertext()))
+
+    def test_spans_share_matrix_columns_and_results_have_distinct_emphasis(self):
+        matrix=dict(kind='matrix',cols=['1','2','3'],values=[
+            [[8,'teal',2],4],
+            [1,2,3],
+        ])
+        result=dict(kind='steps',style='results',items=[['Average',4,'blue'],['Maximum',8,'teal']])
+        svg=ET.fromstring(draw(panel([['matrix'],['result']],{'matrix':matrix,'result':result}))['svg'])
+        grid,summary=svg.findall('{*}svg')
+        sizes=[float(cell.get('width'))+3 for cell in grid.findall('{*}rect')]
+        self.assertAlmostEqual(sizes[0],2*sizes[1])
+        self.assertAlmostEqual(sizes[1],sizes[2])
+        self.assertFalse(summary.findall('.//{*}line[@marker-end]'))
+        self.assertEqual({t.get('font-size') for t in summary.findall('{*}text')},{'20','29'})
+
+    def test_anchored_callouts_fit_inside_a_short_local_diagram(self):
+        art=dict(kind='vector',height=115,program="""
+            fig.line([20,60],[w-20,60],colors.neutral.ink,3);
+            fig.text(w-20,52,'Reserved',18,colors.black.ink,'end');
+            fig.callout([w-18,61],'Measured Point',colors.teal.ink);
+            fig.callout([w-30,65],'Reference',colors.blue.ink);
+        """)
+        event=draw(panel([['anchor','nearby']],{
+            'anchor':art,'nearby':dict(kind='matrix',values=[[2]])
+        }))
+        root=ET.fromstring(event['svg']).find('{*}svg')
+        labels={label.text:label for label in root.findall('.//{*}text')}
+        from vector_labels import text_box
+        from evidence_frames import box_overlaps
+
+        bounds=[text_box(label.attrib,label.text) for label in labels.values()]
+        self.assertEqual(set(labels),{'Reserved','Measured Point','Reference'})
+        self.assertTrue(all(0 <= a < c <= float(root.get('width')) and 0 <= b < d < 115 for a,b,c,d in bounds))
+        self.assertFalse(any(box_overlaps(a,b) for i,a in enumerate(bounds) for b in bounds[i+1:]))
+
+    def test_layout_and_render_can_measure_novel_math_in_parallel(self):
+        def label(n):
+            spec=panel(['data'],{'data':dict(kind='matrix',values=[[f'$x_{{{n}}}+y^2$']])})
+            return ET.fromstring(draw(spec)['svg']).find('.//{*}g[@role="img"]').get('aria-label')
+
+        with ThreadPoolExecutor(6) as pool:
+            outputs=list(pool.map(label,range(48)))
+        self.assertEqual(len(set(outputs)),48)

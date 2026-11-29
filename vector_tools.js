@@ -176,6 +176,13 @@ const fig = (() => {
     const anchor = Math.abs(dx) < 16 ? 'middle' : dx > 0 ? 'start' : 'end';
     text(x + dx,y + dy,label,18,color,anchor);
   }
+  // The SVG renderer measures the label and places it in its own view.
+  function callout(at, label, color = ink) {
+    if (!Array.isArray(at) || at.length !== 2 || !at.every(Number.isFinite) ||
+        typeof label !== 'string' || !label.trim())
+      throw Error('A callout needs a point and a readable label.');
+    draw('callout',{x:at[0],y:at[1],fill:color},label);
+  }
   // Each state uses the same local coordinate system inside its own SVG viewport.
   function snapshots([x, y, width, height], states, paint) {
     if (!Array.isArray(states) || states.length < 2 || states.length > 4 ||
@@ -194,5 +201,5 @@ const fig = (() => {
     text(x+17,y,marker,16,'#ffffff');
     text(x+40,y,label,19,ink,'start');
   }
-  return {frame,grid,text,line,path,arrow,circle,rect,couplings,snapshots,compare,probe,stateRows,section};
+  return {frame,grid,text,line,path,arrow,circle,rect,couplings,snapshots,compare,probe,callout,stateRows,section};
 })();

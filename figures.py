@@ -3,14 +3,13 @@ import io
 import json
 import math
 import re
-import threading
 from functools import lru_cache
 
 from brackets import range_bracket
 from curves import sample
-from composition import composition_summary, composition_svg
+from composition import composition_summary, composition_svg, normalize_arrangement
 from evidence_frames import canonical_frame_views, frames_height, frames_svg
-from math_labels import check_caption, prepare_label
+from math_labels import TEXT_LOCK, check_caption, prepare_label
 from matplotlib.text import Text
 from label_layout import place_labels
 
@@ -31,7 +30,6 @@ TONES = {
     'orange': ('#ffe2c4', '#99511b'),
     'purple': ('#e9dff5', '#72548e'),
 }
-_lock = threading.Lock()
 
 
 def words(value, limit=80):
@@ -589,6 +587,7 @@ def unpack_computed_data(panel):
     fallback = {'parent-walk':'Finding a Representative', 'successor':'Clockwise Ownership on a Hash Ring','diffusion':'Diffusion on a Weighted Network'}
     kind = panel.get('kind')
     if kind == 'composition':
+        panel = normalize_arrangement(panel)
         layout=composition_summary(panel)
         return dict(panel,height=layout['height'],span='full',title=panel.get('title',''),layoutSummary=layout['rows'])
     if kind == 'frames':
@@ -633,7 +632,7 @@ def render(panel):
     panel={k:v for k,v in panel.items() if k!='appearance'}
     encoded=json.dumps(panel,sort_keys=panel.get('kind') not in ('spatial','composition'),separators=(',',':'),allow_nan=False)
     if len(encoded)>60000: raise ValueError('Figure panel is too large.')
-    with _lock:
+    with TEXT_LOCK:
         try:
             return _render(encoded)
         except (KeyError,TypeError,IndexError) as err:

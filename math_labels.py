@@ -1,6 +1,7 @@
 """Handle mathematical notation at the boundary where a label becomes visible."""
 import re
 from functools import lru_cache
+import threading
 
 from matplotlib.font_manager import FontProperties
 from matplotlib.mathtext import get_unicode_index
@@ -19,14 +20,18 @@ UNBRACED_FONT = re.compile(r'\\(mathbf|mathrm|mathit|mathsf|mathtt|mathcal|mathb
 BOLD_ALIAS = re.compile(r'\\bm(?![A-Za-z])')
 COMPACT_FRACTION = re.compile(r'\\frac\s*([0-9])\s*([0-9])')
 RELATION_ALIAS = re.compile(r'\\(le|ge|ne)(?![A-Za-z])')
+MODULO_ALIAS = re.compile(r'\\bmod(?![A-Za-z])|\\pmod\{([^{}]+)\}')
 RELATION_NAMES = {'le': 'leq', 'ge': 'geq', 'ne': 'neq'}
 ERROR = 'Use balanced $...$ for a body equation, or write the label in Unicode.'
 MATRIX = re.compile(r'\\begin\{(pmatrix|bmatrix|Bmatrix|vmatrix|Vmatrix|matrix)\}(.*?)\\end\{\1\}',re.S)
 MATRIX_BRACKETS = {'pmatrix':'()', 'bmatrix':'[]', 'Bmatrix':'{}', 'vmatrix':'||', 'Vmatrix':'‖‖'}
+TEXT_LOCK = threading.RLock()
 
 
 def _math(fragment):
     fragment = RELATION_ALIAS.sub(lambda m: '\\' + RELATION_NAMES[m[1]], fragment)
+    fragment = MODULO_ALIAS.sub(lambda m: r'\;(\mathrm{mod}\;' + m[1] + ')' if m[1]
+                               else r'\;\mathrm{mod}\;', fragment)
     fragment = BOLD_ALIAS.sub(lambda _: r'\boldsymbol', fragment)
     fragment = COMPACT_FRACTION.sub(lambda m: r'\frac{' + m[1] + '}{' + m[2] + '}', fragment)
     return UNBRACED_FONT.sub(lambda m: '\\' + m[1] + '{' + m[2] + '}', fragment)
@@ -109,6 +114,8 @@ def matrix_shape(match,font):
     entries=[[cell.strip() for cell in row.split('&')] for row in re.split(r'\\\\',match[2])]
     if not 1<=len(entries)<=8 or not 1<=len(entries[0])<=8 or any(len(row)!=len(entries[0]) for row in entries):
         raise ValueError('Use a rectangular math matrix with up to eight rows and columns.')
+    if not any(cell for row in entries for cell in row):
+        raise ValueError('A math matrix needs at least one visible entry.')
     cells=[[math_shape('$'+cell+'$',font) if cell else None for cell in row] for row in entries]
     widths=[max(max((cell[1] for cell in col if cell),default=0),size*.42) for col in zip(*cells)]
     row_extents=[(max([size*.75,*[cell[2]-cell[3] for cell in row if cell]]),
@@ -184,8 +191,9 @@ def math_with_matrices(text,font):
 @lru_cache(maxsize=256)
 def svg_math(text, size, weight):
     """Produce a self-contained glyph path with an advance width in SVG units."""
-    font = FontProperties(family='DejaVu Sans', size=size, weight=weight)
-    outline, advance, height, depth = math_with_matrices(text,font) if MATRIX.search(text) else math_shape(text,font)
+    with TEXT_LOCK:
+        font = FontProperties(family='DejaVu Sans', size=size, weight=weight)
+        outline, advance, height, depth = math_with_matrices(text,font) if MATRIX.search(text) else math_shape(text,font)
     letters = {Path.MOVETO:'M', Path.LINETO:'L', Path.CURVE3:'Q', Path.CURVE4:'C', Path.CLOSEPOLY:'Z'}
     pieces = []
     for coords, code in outline.iter_segments(curves=True, simplify=False):

@@ -9,7 +9,7 @@ from matplotlib.textpath import TextToPath
 
 from curves import sample, values_at
 from drawing_roles import read_roles, resolve_tone
-from math_labels import prepare_label, svg_math
+from math_labels import TEXT_LOCK, prepare_label, svg_math
 from vector_panel import marks_svg
 
 
@@ -18,7 +18,7 @@ TRACK_LABEL_WIDTH = 185
 INK, MUTED, GRID = '#243347', '#4e6175', '#dce5ec'
 State = namedtuple('State','points origins focus unlabeled marks tracks')
 Mark = namedtuple('Mark','kind points label tone')
-Track = namedtuple('Track','label x values colors')
+Track = namedtuple('Track','label x values colors symbols')
 FRAME_VIEW_FIELDS = {'label','note','points','move','focus','hide','unlabeled','marks','tracks'}
 _text_path = TextToPath()
 
@@ -28,8 +28,9 @@ def text_width(label, size, weight=600):
     label, math_text = prepare_label(label)
     if math_text:
         return float(svg_math(label,size,weight)[1])+4
-    font = FontProperties(family='DejaVu Sans',size=size,weight=weight)
-    return float(_text_path.get_text_width_height_descent(label,font,False)[0])+5
+    with TEXT_LOCK:
+        font = FontProperties(family='DejaVu Sans',size=size,weight=weight)
+        return float(_text_path.get_text_width_height_descent(label,font,False)[0])+5
 
 
 def wrap(label, size, width, weight):
@@ -57,6 +58,20 @@ def wrap(label, size, width, weight):
         else:
             line = following
     return [*lines,line] if line else lines
+
+
+def line_heights(lines, size, weight):
+    for line in lines:
+        label, has_math = prepare_label(line)
+        yield max(size+5, int(svg_math(label,size,weight)[2]+9)) if has_math else size+5
+
+
+def centered_lines(svg, lines, x, y, size, color=INK, *, weight=700):
+    heights = list(line_heights(lines,size,weight))
+    cursor = y-sum(heights)/2
+    for line, height in zip(lines,heights):
+        svg.text(x,cursor+height/2,line,size,color,weight)
+        cursor += height
 
 
 def frame_tone(color):
@@ -175,13 +190,21 @@ def read_track(track,named,roles):
         raise ValueError('Track states need one strictly increasing x coordinate per state.')
     supplied=track.get('colors',{})
     unique=list(dict.fromkeys(values))
-    if not isinstance(supplied,dict) or len(supplied)>16:
+    if not isinstance(supplied,dict) or len(supplied)>32:
         raise ValueError('Track colors map state text to a tone.')
-    if len(unique)>4:
-        raise ValueError('Use at most four distinct states in one track.')
-    default=('neutral','blue','orange','purple')
+    default=('neutral','blue','orange','purple') if len(unique)<=4 else ('neutral',)*len(unique)
     colors={v:frame_tone(resolve_tone(supplied.get(v,default[i]),roles)) for i,v in enumerate(unique)}
-    return Track(words(track.get('label',''),40),x,values,colors)
+    symbols=track_symbols(track,values)
+    return Track(words(track.get('label',''),40),x,values,colors,symbols)
+
+
+def track_symbols(track,values):
+    symbols=track.get('symbols',{})
+    if (not isinstance(symbols,dict) or set(symbols)-set(values) or
+            not all(isinstance(s,str) and 1<=len(s.strip())<=4 for s in symbols.values()) or
+            len(set(symbols.values()))!=len(symbols)):
+        raise ValueError('Track symbols map a known state to a distinct label of up to four characters.')
+    return symbols
 
 
 def canonical_frame_views(value):
@@ -405,7 +428,7 @@ def paint(svg, frame, width, height, domain, axis, equal, *, track_column=False)
             if mark.kind=='area':
                 fill,color=frame_tone(mark.tone)
                 svg.path([xy(p) for p in mark.points],color,1.4,fill,True)
-        track_height=sum(track_layout(t.label,t.values,width,True)[2] for t in frame.tracks)
+        track_height=sum(track_layout(t.label,t.values,width,True,t.symbols)[2] for t in frame.tracks)
         highlight_samples(svg,frame,samples,xy,left,right,top,height+track_height)
     if x_lines:
         for v in samples if cell_ticks else steps(xmin,xmax):
@@ -577,8 +600,9 @@ def paint_reference_labels(svg,marks,labels,xy,right,width,bottom):
         gutter.append(box)
 
 
-def track_layout(label,values,width,track_column=False):
-    key='  ·  '.join(f'{i} {v}' for i,v in enumerate(dict.fromkeys(values),1))
+def track_layout(label,values,width,track_column=False,symbols=None):
+    symbols=symbols or {}
+    key='  ·  '.join(f'{symbols.get(v,i)} {v}' for i,v in enumerate(dict.fromkeys(values),1))
     if track_column:
         title=wrap(label,20,TRACK_LABEL_WIDTH-27,700)
         legend=wrap(key,14,width-30,600)
@@ -589,7 +613,7 @@ def track_layout(label,values,width,track_column=False):
 
 
 def draw_track(svg,track,centers,left,right,top,width,track_column=False):
-    title,legend,_=track_layout(track.label,track.values,width,track_column)
+    title,legend,_=track_layout(track.label,track.values,width,track_column,track.symbols)
     if track_column:
         row_height=max(40,24*len(title)+12)
         center=top+row_height/2
@@ -606,13 +630,16 @@ def draw_track(svg,track,centers,left,right,top,width,track_column=False):
            *((a+b)/2 for a,b in zip(centers,centers[1:])),
            min(right+12,centers[-1]+(centers[-1]-centers[-2])/2)]
     numbers={value:i for i,value in enumerate(track.colors,1)}
-    dense=False
+    dense=bool(track.symbols)
     for a,b,x,value in zip(edges,edges[1:],centers,track.values):
         chip_width=min(82,max(5,2*min(x-a,b-x)-4))
         fill,ink=track.colors[value]
         svg.draw('rect',x=x-chip_width/2,y=y,width=chip_width,height=chip_height,rx=4,fill=fill,stroke=ink,**{'stroke-width':1})
-        if text_width(value,chip_size,700)+2<=chip_width:
-            svg.text(x,y+chip_height/2,value,chip_size,ink,700)
+        short_label=track.symbols.get(value,value)
+        minimum=14 if track_column else 12
+        fit=next((size for size in range(chip_size,minimum-1,-1) if text_width(short_label,size,700)+2<=chip_width),0)
+        if fit:
+            svg.text(x,y+chip_height/2,short_label,fit,ink,700)
         else:
             dense=True
             if chip_width>=12:
@@ -647,9 +674,12 @@ def prepare_frames(panel,canvas_width=WIDTH):
             tracks=items(f.get('tracks',[]),4,0)
             if not all(isinstance(t,dict) for t in tracks):
                 raise ValueError('Each track needs a label, sample positions and states.')
-            heights.append(sum(track_layout(words(t.get('label',''),40),
-                                            [words(v,24) for v in items(t.get('states'),32,2)],width,track_column)[2]
-                               for t in tracks))
+            spans=[]
+            for track in tracks:
+                label=words(track.get('label',''),40)
+                values=[words(v,24) for v in items(track.get('states'),32,2)]
+                spans.append(track_layout(label,values,width,track_column,track_symbols(track,values))[2])
+            heights.append(sum(spans))
         track_heights.append(max(heights))
         rows.append(heading_height+plot_height+track_heights[-1]+(14+21*count if count else 10))
     setup=wrap(words(panel.get('setup',''),480),19,canvas_width-2*PAD,600)

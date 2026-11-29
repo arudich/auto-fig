@@ -1,0 +1,127 @@
+"""Place named vector callouts near their evidence, with measured label bounds."""
+from collections import defaultdict
+import math
+import re
+
+from evidence_frames import (
+    INK, Svg, box_overlaps, centered_lines, line_heights,
+    place_label, stroke_samples, text_width, wrap,
+)
+
+
+def text_box(attrs, label):
+    try:
+        x,y = float(attrs.get('x',0)),float(attrs.get('y',0))
+        size,weight = float(attrs.get('font-size',16)),attrs.get('font-weight',400)
+        weight=int(weight) if str(weight).isdigit() else weight
+        width = text_width(label,size,weight)
+        height = sum(line_heights([label],size,weight))
+    except (TypeError,ValueError):
+        return None
+    left = x - {'middle':.5,'end':1}.get(attrs.get('text-anchor'),0)*width
+    top = y-height/2 if attrs.get('dominant-baseline') in ('middle','central') else y-height
+    return left-3,top-2,left+width+3,top+height+2
+
+
+def shape_box(tag, attrs, area):
+    try:
+        if tag=='rect':
+            x,y,w,h = (float(attrs[k]) for k in ('x','y','width','height'))
+        elif tag in ('circle','ellipse'):
+            x,y = (float(attrs[k]) for k in ('cx','cy'))
+            rx = float(attrs.get('r',attrs.get('rx')))
+            ry = float(attrs.get('r',attrs.get('ry')))
+            x,y,w,h = x-rx,y-ry,2*rx,2*ry
+        else:
+            return None
+        if 0 < w*h < area*.13:
+            return x-2,y-2,x+w+2,y+h+2
+    except (TypeError,ValueError,KeyError):
+        return None
+    return None
+
+
+def shape_stroke(tag, attrs):
+    try:
+        if tag=='line':
+            first = (float(attrs.get('x1',attrs.get('x',0))),float(attrs.get('y1',attrs.get('y',0))))
+            last = (float(attrs.get('x2',0)),float(attrs.get('y2',0)))
+            return stroke_samples([first,last])
+        if tag=='polyline':
+            numbers = [float(x) for x in re.split(r'[,\s]+',attrs.get('points','').strip()) if x]
+            return stroke_samples(list(zip(numbers[::2],numbers[1::2])))
+    except (TypeError,ValueError):
+        return []
+    return []
+
+
+def placed_callouts(marks, width, height):
+    count = sum(tag=='callout' for tag,_,_ in marks)
+    if not count:
+        return marks
+    if count>24:
+        raise ValueError('Use at most 24 callouts in one view.')
+    obstacles=[]
+    strokes=[]
+    area=width*height
+    for tag,attrs,text in marks:
+        if not isinstance(attrs,dict):
+            continue
+        box=text_box(attrs,text) if tag=='text' else shape_box(tag,attrs,area)
+        if box is not None:
+            obstacles.append(box)
+        if len(strokes)<240 and attrs.get('stroke','none')!='none':
+            path = shape_stroke(tag,attrs)
+            if path:
+                strokes.append(path)
+    additions = []
+    for tag,attrs,text in marks:
+        if tag!='callout':
+            continue
+        if not isinstance(attrs,dict) or set(attrs)-{'x','y','fill'}:
+            raise ValueError('A vector callout needs one point, a color, and a label.')
+        try:
+            anchor=tuple(float(attrs[k]) for k in ('x','y'))
+        except (KeyError,ValueError,TypeError):
+            raise ValueError('A vector callout needs one finite anchor point.') from None
+        if (not all(math.isfinite(x) for x in anchor) or not (0<=anchor[0]<=width and 0<=anchor[1]<=height)
+                or not text.strip() or len(text)>140):
+            raise ValueError('Place a callout at a point inside its view and use up to 140 characters.')
+        lines=wrap(text,18,min(235,width-24),700)
+        label_width=max(text_width(line,18,700) for line in lines)+6
+        label_height=sum(line_heights(lines,18,700))+4
+        location, box=place_label(anchor,label_width,label_height,(8,8,width-8,height-8),obstacles,strokes)
+        if (box[0]<8 or box[1]<8 or box[2]>width-8 or box[3]>height-8 or
+                any(box_overlaps(box,other) for other in obstacles)):
+            raise ValueError(f'No clear space remains for callout {text!r}. Give its view more room.')
+        obstacles.append(box)
+        svg=Svg()
+        ink=attrs.get('fill',INK)
+        x1,y1,x2,y2=box
+        end=(min(x2,max(x1,anchor[0])),min(y2,max(y1,anchor[1])))
+        if math.dist(anchor,end)>2:
+            svg.line(anchor,end,'#ffffff',5)
+            svg.line(anchor,end,ink,1.6)
+        svg.draw('rect',x=x1,y=y1,width=x2-x1,height=y2-y1,rx=3,fill='#ffffff')
+        centered_lines(svg,lines,*location,18,ink)
+        additions.extend(svg.marks)
+    return [mark for mark in marks if mark[0]!='callout']+additions
+
+
+def expand_callouts(marks, width, height):
+    if not any(mark[0]=='callout' for mark in marks):
+        return marks
+    generated = []
+    scope = []
+    current = (width,height)
+    for mark in marks:
+        tag,attrs,_=mark
+        if tag in ('viewport','endViewport'):
+            generated.extend(placed_callouts(scope,*current))
+            generated.append(mark)
+            scope=[]
+            current = (attrs['width'],attrs['height']) if tag=='viewport' else (width,height)
+        else:
+            scope.append(mark)
+    generated.extend(placed_callouts(scope,*current))
+    return generated
