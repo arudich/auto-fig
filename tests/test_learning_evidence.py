@@ -41,6 +41,12 @@ class LearningEvidenceTests(unittest.TestCase):
             self.assertEqual(canonical[field], 'Range r costs $5 to $10')
             self.assertEqual(next(e for e in events([json.dumps(base)]) if e['type']=='command')['command'], canonical)
             self.assertIn('$r$', base[field])
+            for caption, expected in [('$A=QR$ and $r_{12}$', 'A=QR and r₁₂'),
+                                      ('Pressure $P_2$ follows $P_1$', 'Pressure P₂ follows P₁')]:
+                base[field] = caption
+                self.assertEqual(canonical_panel_captions(base)[field], expected)
+                self.assertTrue(render(base))
+                self.assertEqual(next(e for e in events([json.dumps(base)]) if e['type']=='command')['command'][field], expected)
             base[field] = '$r$ and $x+y$'
             with self.assertRaisesRegex(ValueError, 'Unicode'):
                 list(events([json.dumps(base)]))

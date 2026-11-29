@@ -422,6 +422,7 @@ from vector_panel import vector
 from curvature_view import curvature
 from butterfly import butterfly
 from linear_map import linear_map
+from projection import projection
 from threshold_view import threshold
 from partition_view import partition
 from cohort_view import cohort
@@ -433,7 +434,7 @@ from successor_view import successor
 from diffusion_view import diffusion
 from parent_walk import parent_walk
 
-DRAW={'window-product':window_product,'parent-walk':parent_walk,'diffusion':diffusion,'successor':successor,'curvature':curvature,'butterfly':butterfly,'threshold':threshold,'partition':partition,'linearization':linearization,'cohort':cohort,'links':links,'sampled':sampled,'accumulation':accumulation,'schedule':schedule,'linear-map':linear_map,'vector':vector,'elimination':elimination,'codebook':codebook,'cycle':cycle,'strips':strips,'spatial':spatial_views,'pointmap':pointmap,'trace':trace,'layers3d':layers3d,'geometry':geometry,'matrix':matrix,'array':array,'plot':plot,'tree':tree}
+DRAW={'projection':projection,'window-product':window_product,'parent-walk':parent_walk,'diffusion':diffusion,'successor':successor,'curvature':curvature,'butterfly':butterfly,'threshold':threshold,'partition':partition,'linearization':linearization,'cohort':cohort,'links':links,'sampled':sampled,'accumulation':accumulation,'schedule':schedule,'linear-map':linear_map,'vector':vector,'elimination':elimination,'codebook':codebook,'cycle':cycle,'strips':strips,'spatial':spatial_views,'pointmap':pointmap,'trace':trace,'layers3d':layers3d,'geometry':geometry,'matrix':matrix,'array':array,'plot':plot,'tree':tree}
 
 
 @lru_cache(maxsize=96)
@@ -457,6 +458,8 @@ def _render(encoded):
             width,height=9,5.7+(3.4 if p.get('ring') else 0)+.85*(len(items(p.get('setup',[]),8,0))+len(items(p.get('proof',[]),3,0)))
         if kind in ('linear-map','schedule','accumulation','cohort'):
             width,height=10,3.5
+        if kind=='projection':
+            width,height=10,4.5
         if kind=='cohort':
             width,height=10,3.4+1.15*((len(items(p['groups'],4,2))+1)//2)
         if kind=='parent-walk':
@@ -534,8 +537,24 @@ def figure_title_case(value):
     return re.sub(r"(?<![\w])(?:[A-Za-z]+(?:['’][a-z]+)?)(?![\w])",capitalize,value)
 
 
+_SUBSCRIPT_DIGITS = str.maketrans('0123456789', '₀₁₂₃₄₅₆₇₈₉')
+
+
+def _plain_caption_atom(match):
+    body = match[1]
+    if len(body) == 1 and body.isalpha():
+        return body
+    # Adjacent letters retain their product notation. Only normalize expressions
+    # whose grouping is preserved by ordinary text and Unicode digit subscripts.
+    atom = r'[A-Za-z](?:_(?:[0-9]|\{[0-9]+\}))?'
+    if re.fullmatch(rf'(?:{atom})+(?:\s*=\s*(?:{atom})+)?', body):
+        return re.sub(r'_([0-9]|\{[0-9]+\})',
+                      lambda m: m[1].strip('{}').translate(_SUBSCRIPT_DIGITS), body)
+    return match[0]
+
+
 def canonical_panel_captions(panel):
-    """Convert isolated typeset letter names into portable plate text before storage."""
+    """Represent losslessly portable caption math in the shared scene."""
     changes = {}
     for field in ('headline', 'title', 'key'):
         value = panel.get(field)
@@ -544,12 +563,7 @@ def canonical_panel_captions(panel):
         text, has_math = prepare_label(value)
         if not has_math:
             continue
-        # prepare_label shields currency. Keep every multi-symbol expression subject
-        # to the existing caption guard; only standalone letter tokens are portable.
-        def letter(match):
-            body = match[1]
-            return body if len(body) == 1 and body.isalpha() else match[0]
-        portable = re.sub(r'(?<!\\)\$([^$]*)\$', letter, text)
+        portable = re.sub(r'(?<!\\)\$([^$]*)\$', _plain_caption_atom, text)
         if portable != text:
             changes[field] = portable.replace(r'\$', '$')
     return {**panel, **changes} if changes else panel
@@ -578,7 +592,7 @@ def unpack_computed_data(panel):
 
 
 def render(panel):
-    panel=unpack_computed_data(panel)
+    panel=canonical_panel_captions(unpack_computed_data(panel))
     # Matplotlib has process-global font and rc caches. Cache inside the lock to deduplicate concurrent renders.
     panel={k:v for k,v in panel.items() if k!='appearance'}
     encoded=json.dumps(panel,sort_keys=panel.get('kind')!='spatial',separators=(',',':'),allow_nan=False)
