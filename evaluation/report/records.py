@@ -127,7 +127,10 @@ def records():
                                  first=first/1000 if first is not None else None,end=d.get('totalMs',d.get('elapsedMs',0))/1000,
                                  scores=None,image=image_path,note=d.get('error') or d['prompt'],readerSlideReady=reader_accepted))
                 continue
-            rows.append(dict(path=str(rel),group='editorial planning' if d.get('phase')=='planning' else 'offline replays' if replay else 'Sol report generation' if path.parent==OUT/'authors' else batch if engineering else 'earlier trials',
+            group='editorial planning' if d.get('phase')=='planning' else 'offline replays' if replay else 'Sol report generation' if path.parent==OUT/'authors' else batch if engineering else 'earlier trials'
+            if rel.parts[:3]==('evaluation','data_reporting','runs'):
+                group='data-reporting replays' if d.get('mode')=='local' else 'data-reporting drafts'
+            rows.append(dict(path=str(rel),group=group,
                              topic=topic,model=model,arm=condition,status=state,first=None if first is None else first/1000,
                              end=None if complete is None else complete/1000,scores=[int(review[k]) for k in SCORES] if review else None,
                              image=image_path,

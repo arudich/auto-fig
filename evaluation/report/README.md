@@ -96,6 +96,27 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R003](../../examples/sequence-alignment/prompt-gpt-6-sol-text.json) | sequence-alignment | 6-sol · revision | [PNG](../../examples/sequence-alignment/prompt-gpt-6-sol-text.png) | — |
 | [R002](../../examples/sequence-alignment/appearance-review.json) | sequence-alignment | 6-sol · text | — | — |
 
+### Data-reporting drafts · page 1 of 1
+
+[![Data-reporting drafts · page 1 of 1](atlas/data-reporting-drafts-R1636.png)](atlas/data-reporting-drafts-R1636.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R1636](../data_reporting/runs/initial/crossing-chirps-gpt-6.2-sol-text.json) | crossing-chirps | 6.2-sol · text | [PNG](../data_reporting/runs/initial/crossing-chirps-gpt-6.2-sol-text.png) | — |
+| [R1637](../data_reporting/runs/initial/kmeans-3d-trajectory-gpt-6.2-sol-text.json) | kmeans-3d-trajectory | 6.2-sol · text | — | Vector calculation failed: Error: Give axes a rectangle at least 180 wide and 145 high.     at axes (<input>:120)     at <anonymous> (<input>:51)     at <anonymous> (<input>:59)     at <anonymous> (<input>:59)     at <eval> (<input>:60) |
+| [R1638](../data_reporting/runs/initial/mauna-loa-co2-gpt-6.2-sol-text.json) | mauna-loa-co2 | 6.2-sol · text | [PNG](../data_reporting/runs/initial/mauna-loa-co2-gpt-6.2-sol-text.png) | — |
+| [R1639](../data_reporting/runs/initial/old-faithful-density-gpt-6.2-sol-text.json) | old-faithful-density | 6.2-sol · text | — | Unsupported vector element or attribute on path. |
+| [R1640](../data_reporting/runs/initial/penguin-bill-trends-gpt-6.2-sol-text.json) | penguin-bill-trends | 6.2-sol · text | [PNG](../data_reporting/runs/initial/penguin-bill-trends-gpt-6.2-sol-text.png) | — |
+
+### Data-reporting replays · page 1 of 1
+
+[![Data-reporting replays · page 1 of 1](atlas/data-reporting-replays-R1641.png)](atlas/data-reporting-replays-R1641.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R1641](../data_reporting/runs/recovery/kmeans-3d-trajectory-gpt-6.2-sol-text.json) | kmeans-3d-trajectory | 6.2-sol · Sol draft with render repair | [PNG](../data_reporting/runs/recovery/kmeans-3d-trajectory-gpt-6.2-sol-text.png) | — |
+| [R1642](../data_reporting/runs/recovery/old-faithful-density-gpt-6.2-sol-text.json) | old-faithful-density | 6.2-sol · Exact Sol renderer replay | [PNG](../data_reporting/runs/recovery/old-faithful-density-gpt-6.2-sol-text.png) | — |
+
 ### Offline replays · page 1 of 39
 
 [![Offline replays · page 1 of 39](atlas/offline-replays-R1390.png)](atlas/offline-replays-R1390.png)
