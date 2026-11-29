@@ -39,7 +39,8 @@ Open a review to read the complete original turn. Signal names and summaries are
 
 | Reviewed figure | Latest slide decision | Latest preference vs. parent |
 |---|---|---|
-| [Revision 1](reader-rooms/images/b21a039735bc54087fec438255a6cb25f2eaca86ea3e9f357cd147b460eadf5f.png) | — | — |
+| [Revision 1](reader-rooms/images/b21a039735bc54087fec438255a6cb25f2eaca86ea3e9f357cd147b460eadf5f.png) | revise | — |
+| [Revision 2](reader-rooms/images/f553e7d880966968f6bc9dc6868d46228eb3c73365ead353a015ac58382745aa.png) | — | — |
 
 ### Heat Diffusion on a Graph
 

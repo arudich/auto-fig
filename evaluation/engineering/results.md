@@ -1,5 +1,9 @@
 # Drawing API Results
 
+## Matched Views Fit Their Own Labels
+
+The Compact edit-distance response supplied a 194-unit comparison block. The matched-view helper reserved 36 units for headings and clipped the lower labels in both 158-unit view bodies. The renderer now measures bottom labels, grows both bodies together, and reflows the result block below them. On the same response bytes the comparison grew from 194 to 228 units. The browser audit went from 14 clipped labels to zero, with zero label overlaps. The original draw and its reader grades stay in the review history. [Exact response replay](composition/matched-view-recovery/edit-distance-adjacent-transposition--sol--native.json) · [Repaired PNG](composition/matched-view-recovery/edit-distance-adjacent-transposition--sol--native.png)
+
 ## Compact Recoding of Reader-Reviewed Figures
 
 Three offline recodes preserve the original reading order and visible evidence, with no inference requests. The same measured strip handles search ranges, card candidates and sampled states. The shared trace aligns its samples with the state rows. It reserves a gutter for threshold labels, and measured text boxes preserve intentional line breaks.
