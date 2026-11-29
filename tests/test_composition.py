@@ -200,6 +200,33 @@ class TestComposition(unittest.TestCase):
             self.assertEqual(first.get('x1'),first.get('x2'))
             self.assertLess(float(first.get('y1')),float(first.get('y2')))
 
+    def test_network_views_preserve_positions_and_connect_exact_named_vertices(self):
+        block=dict(kind='graph',nodes={
+            'before':[0,1,'@input','Source'],'next':[2,1,'neutral','Store'],
+            'remove':[1,0,'orange','Cache']
+        },links=[['before','next','Read','@input'],['next','before','Reply'],
+                 ['before','remove','Old route']],
+            views=[{'label':'Before'},{'label':'After','hide':['remove']}])
+        fig=ET.fromstring(draw(panel(['graph'],{'graph':block},roles={'input':'teal'}))['svg']).find('{*}svg')
+        labels=[node for node in fig.findall('{*}text') if node.text=='Source']
+        self.assertEqual(len(labels),2)
+        self.assertEqual(labels[0].get('y'),labels[1].get('y'))
+        self.assertEqual(labels[0].get('fill'),TONES['teal'][1])
+        self.assertEqual(len(fig.findall('.//{*}line[@marker-end]')),5)
+        self.assertEqual([node.text for node in fig.findall('{*}text')].count('Cache'),1)
+
+    def test_network_grouping_and_recoloring_are_local_to_each_view(self):
+        block=dict(kind='graph',nodes={'A':[0,1,'blue'],'B':[1,1,'blue'],'C':[2,0,'neutral']},
+            links=[['A','B'],['B','C']],
+            views=[{'label':'Extract','groups':[[['A','B'],'Input Group','blue']]},
+                   {'label':'Assign','groups':[[['A','B','C'],'Joined Group','teal']],
+                    'colors':{'A':'teal'}}])
+        root=ET.fromstring(draw(panel(['network'],{'network':block}))['svg'])
+        matched=[t for t in root.findall('.//{*}text') if t.text=='A']
+        self.assertEqual([t.get('fill') for t in matched],[TONES['blue'][1],TONES['teal'][1]])
+        self.assertIn('Joined Group',' '.join(root.itertext()))
+        self.assertEqual(len(root.findall('.//{*}rect[@opacity]')),2)
+
     def test_matrix_brackets_and_links_stay_outside_data_cells(self):
         block=dict(kind='matrix',sparse=True,cols=['A','B','C'],values=[[1,2,None],[None,None,3],[None,None,6]],
                    groups=[[0,0,1,'Sum Inputs','@kept'],[0,1,2,'Candidate Slots','neutral']],
@@ -283,3 +310,19 @@ class TestComposition(unittest.TestCase):
         })
         summary=draw(spec)['command']['layoutSummary']
         self.assertEqual([[block['id'] for block in row['blocks']] for row in summary],[['wide'],['contrast']])
+
+    def test_a_large_witness_can_sit_alongside_a_stack_of_short_blocks(self):
+        spec=panel([['chart',['setup','result']],['next']],{
+            'chart':dict(kind='frames',points={'Witness':[1,3]},frames=[{}]),
+            'setup':dict(kind='matrix',values=[[1,2]]),
+            'result':dict(kind='steps',style='results',items=[['Final',3]]),
+            'next':dict(kind='matrix',values=[['Check',3]])
+        })
+        event=draw(spec)
+        big,dependent=event['command']['layoutSummary']
+        chart,setup,result=big['blocks']
+        self.assertEqual([chart['id'],setup['id'],result['id']],['chart','setup','result'])
+        self.assertEqual(chart['y'],setup['y'])
+        self.assertEqual(setup['x'],result['x'])
+        self.assertGreater(result['y'],setup['y']+setup['height'])
+        self.assertGreater(dependent['top'],max(block['y']+block['height'] for block in big['blocks']))

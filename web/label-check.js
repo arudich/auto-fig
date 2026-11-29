@@ -20,7 +20,48 @@ function viewportBounds(svg, root) {
   };
 }
 
-export function measureLabels(entries) {
+function geometryRisk(root, labels) {
+  const risks=new Map();
+  const cropped=[];
+  const frames=new Map();
+  const shapes=[...root.querySelectorAll('line,polyline,polygon,path')]
+    .filter(node=>!node.closest('defs') && node.hasAttribute('stroke'))
+    .slice(0,160);
+  for(const shape of shapes){
+    const style=getComputedStyle(shape);
+    const rgb=style.stroke.match(/[\d.]+/g)?.map(Number);
+    if(!rgb || rgb.slice(0,3).every(value=>value>168) || parseFloat(style.strokeWidth)<1.2 ||
+       Number(style.opacity)*Number(style.strokeOpacity)<.6)continue;
+    const map=shape.getScreenCTM(), distance=shape.getTotalLength();
+    if(!map || !Number.isFinite(distance) || distance<18)continue;
+    const bounds=shape.getBoundingClientRect();
+    const parent=shape.ownerSVGElement;
+    if(!frames.has(parent))frames.set(parent,viewportBounds(parent,root));
+    const frame=frames.get(parent);
+    if(bounds.left<frame.left-2 || bounds.right>frame.right+2 ||
+       bounds.top<frame.top-2 || bounds.bottom>frame.bottom+2)cropped.push(shape.localName);
+    const close=labels.filter(({box})=>bounds.left<=box.right && bounds.right>=box.left
+                                         && bounds.top<=box.bottom && bounds.bottom>=box.top);
+    if(!close.length)continue;
+    const count=Math.min(160,Math.ceil(distance/5));
+    const points=Array.from({length:count+1},(_,i)=>
+      shape.getPointAtLength(distance*i/count).matrixTransform(map));
+    for(const {text,box} of close){
+      if(risks.has(text))continue;
+      const mx=Math.min(4,box.width*.12), my=Math.max(3,box.height*.25);
+      const crosses=points.filter(p=>p.x>box.left+mx && p.x<box.right-mx &&
+                                     p.y>box.top+my && p.y<box.bottom-my).length>=2;
+      if(crosses)risks.set(text,shape.localName);
+    }
+  }
+  return {
+    strokeLabelRisks:[...risks].map(([text,primitive])=>({text,primitive})),
+    croppedGeometryCount:cropped.length,
+    croppedGeometry:cropped.slice(0,20)
+  };
+}
+
+export function measureLabels(entries, {strokes=false}={}) {
   const panels = [];
   for (const [spec, art] of entries) {
     if (!['vector','state-rows','frames','composition'].includes(spec.kind)) continue;
@@ -59,6 +100,7 @@ export function measureLabels(entries) {
           if (panel.overlaps.length<20) panel.overlaps.push([labels[i].text,labels[j].text]);
         }
       }
+      if(strokes)Object.assign(panel,geometryRisk(root,labels));
     } finally { root.remove(); }
   }
   return panels;

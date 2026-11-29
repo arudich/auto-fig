@@ -51,7 +51,7 @@ def report_art(panel, images):
     return ET.tostring(root,encoding='unicode')
 
 
-def export(report, output, first=False, *, layout=None):
+def export(report, output, first=False, *, layout=None, stroke_audit=False):
     scene={}
     for command in report['commands']:
         if command['op']=='panel':
@@ -103,10 +103,10 @@ plate.download('figure','png');
             probe = (ROOT/'web/label-check.js').read_text().replace('export function ', 'function ') + """
 const audit = document.createElement('meta');
 audit.name = 'autofig-layout';
-audit.content = btoa(Array.from(new TextEncoder().encode(JSON.stringify(measureLabels(entries))),
+audit.content = btoa(Array.from(new TextEncoder().encode(JSON.stringify(measureLabels(entries,AUDIT_OPTIONS))),
                                byte=>String.fromCharCode(byte)).join(''));
 document.head.append(audit);
-"""
+""".replace('AUDIT_OPTIONS',json.dumps({'strokes':stroke_audit}))
             code = code.replace("plate.download('figure','png');", probe + "\nplate.download('figure','png');")
         page=tmp/'figure.html'
         page.write_text('<meta charset="utf-8"><body><svg></svg><script>'+code+'</script>')

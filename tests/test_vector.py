@@ -5,6 +5,31 @@ import figures
 
 
 class VectorTests(unittest.TestCase):
+    def test_axes_and_frames_accept_ordinary_scalar_functions(self):
+        panel=dict(kind='vector',title='',height=300,program="""
+            const f=fig.axes([30,10,460,250],{
+                x:[0,2],y:[0,4],xLabel:'Distance',yLabel:'Square',xTicks:[0,1,2],yTicks:[0,2,4]
+            });
+            f.curve(x=>x*x);
+            const diagram=fig.frame([510,10,460,250],[0,2,0,4]);
+            diagram.curve(x=>[x,x*x],0,2,colors.teal.ink);
+        """)
+        root=ElementTree.fromstring(figures.render(panel))
+        lines=root.findall('{*}polyline')
+        self.assertEqual([len(line.get('points').split()) for line in lines],[513,513])
+        self.assertIn('Square',' '.join(root.itertext()))
+        self.assertIn('Distance',' '.join(root.itertext()))
+
+    def test_band_can_span_a_known_scalar_bound_with_one_expression(self):
+        panel=dict(kind='vector',title='',height=240,program="""
+            const f=fig.frame([150,25,600,180],[-1,1,0,1]);
+            f.band(x=>x*x,0,-1,1,colors.orange.fill);
+        """)
+        svg=ElementTree.fromstring(figures.render(panel))
+        points=svg.find('{*}polygon').get('points').split()
+        self.assertEqual(len(points),1026)
+        self.assertEqual(points[256],points[-257])
+
     def test_orthographic_geometry_keeps_bounds_and_labels_in_their_view(self):
         program="""
             const p=fig.space3d([50,40,w-100,220],[[0,0,0],[1,1,2]]);

@@ -105,3 +105,25 @@ class LearningEvidenceTests(unittest.TestCase):
             fit={}
             export({'commands':[dict(spec,fitLabels=True)]},Path(folder)/'fitted.png',layout=fit)
             self.assertEqual(fit['panels'][0]['clipped'],[])
+
+    def test_stroke_risks_distinguish_dark_intersections_from_grid_lines(self):
+        from pathlib import Path
+        import tempfile
+        import shutil
+        from export_trial import export
+        if not any(shutil.which(exe) for exe in ('chromium','google-chrome','chromium-browser',
+                     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')):
+            self.skipTest('PNG export requires Chromium')
+        spec=dict(op='panel',id='main',kind='vector',title='Stroke Audit',height=220,program="""
+            fig.line([10,50],[900,50],'#253445',2);
+            fig.text(330,50,'Over the Path',21);
+            fig.line([10,130],[900,130],'#dce5ec',2);
+            fig.text(330,130,'Over Light Grid',21);
+            fig.line([85,184],[85,242],'#253445',2);
+        """)
+        with tempfile.TemporaryDirectory() as folder:
+            layout={}
+            export({'commands':[spec]},Path(folder)/'stroke.png',layout=layout,stroke_audit=True)
+            self.assertEqual(layout['panels'][0]['strokeLabelRisks'],
+                             [{'text':'Over the Path','primitive':'line'}])
+            self.assertEqual(layout['panels'][0]['croppedGeometryCount'],1)

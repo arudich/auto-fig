@@ -11,13 +11,14 @@ from evidence_frames import (
     frame_tone, frames_height, frames_svg, line_heights, text_width, wrap,
 )
 from flow_block import flow_svg, min_flow_width, prepare_flow, shared_flow_direction
+from graph_block import graph_height, graph_svg, min_graph_width
 from math_labels import math_clauses
 from vector_panel import marks_svg, vector
 
 
 WIDTH, MARGIN, GUTTER = 1000, 24, 26
 BODY_WIDTH = WIDTH - 2 * MARGIN
-KINDS = {'frames', 'matrix', 'steps', 'flow', 'vector'}
+KINDS = {'frames', 'matrix', 'steps', 'flow', 'graph', 'vector'}
 IDENTIFIER = re.compile(r'[A-Za-z][A-Za-z0-9_-]{0,23}')
 DATA_PATH = re.compile(r'[A-Za-z][A-Za-z0-9_-]{0,23}(?:\.(?:[A-Za-z][A-Za-z0-9_-]{0,23}|[0-9]{1,4})){0,7}')
 
@@ -31,6 +32,7 @@ class Block:
     name: str
     x: int
     y: int
+    row_top: int
     width: int
     title: list
     title_height: int
@@ -40,7 +42,7 @@ class Block:
 
 def block_content(value):
     if not isinstance(value, dict) or value.get('kind') not in KINDS:
-        raise ValueError('Each block needs kind frames, matrix, steps, flow or vector.')
+        raise ValueError('Each block needs kind frames, matrix, steps, flow, graph or vector.')
     if 'roles' in value:
         raise ValueError('Define shared color roles once on the composition.')
     if value['kind'] == 'frames':
@@ -104,8 +106,12 @@ def read_plan(panel):
     if not all(isinstance(key, str) and IDENTIFIER.fullmatch(key) for key in blocks):
         raise ValueError('Use short identifiers for blocks.')
     arrangement = normalize_arrangement(panel).get('rows')
-    rows = [[row] if isinstance(row, str) else items(row, 3) for row in items(arrangement, 8)]
-    ordered = [name for row in rows for name in row]
+    rows = []
+    for row in items(arrangement,8):
+        columns = [row] if isinstance(row,str) else items(row,3)
+        rows.append([[column] if isinstance(column,str) else items(column,4)
+                     for column in columns])
+    ordered = [name for row in rows for column in row for name in column]
     if not all(isinstance(name, str) for name in ordered) or sorted(ordered) != sorted(blocks):
         raise ValueError('List each block exactly once in rows.')
     if type(panel.get('numbered', False)) is not bool:
@@ -146,6 +152,8 @@ def minimum_width(block):
         return min(BODY_WIDTH,max(260,int(step_word_width(block)+36)))
     if kind == 'flow':
         return min_flow_width(block)
+    if kind == 'graph':
+        return min_graph_width(block)
     if kind == 'vector' and isinstance(block.get('views'),list) and 2<=len(block['views'])<=3:
         return 190*len(block['views'])+30
     return 260
@@ -154,13 +162,13 @@ def minimum_width(block):
 def fitted_rows(rows, content):
     for row in rows:
         current, required = [], 0
-        for name in row:
-            need = minimum_width(content[name])
+        for column in row:
+            need = max(minimum_width(content[name]) for name in column)
             if current and required + GUTTER + need > BODY_WIDTH:
                 yield current
                 current, required = [], 0
             required += (GUTTER if current else 0) + need
-            current.append((name, need))
+            current.append((column, need))
         yield current
 
 
@@ -173,16 +181,19 @@ def sized_rows(rows, content):
         else:
             extra, remainder = divmod(available-sum(need for _,need in row),len(row))
             widths = [need+extra+(i<remainder) for i,(_,need) in enumerate(row)]
-        names = [name for name,_ in row]
-        contents = shared_flow_direction([content[name] for name in names],widths)
+        columns = [column for column,_ in row]
+        contents = [[content[name] for name in column] for column in columns]
+        if all(len(column)==1 for column in columns):
+            contents = [[block] for block in shared_flow_direction([s[0] for s in contents],widths)]
         try:
-            heights = [block_height(block,width) for block,width in zip(contents,widths)]
+            bodies = [[(name,width,block_height(block,width),block) for name,block in zip(column,blocks)]
+                      for column,blocks,width in zip(columns,contents,widths)]
         except LayoutWidthError:
-            if len(names)==1:
+            if len(columns)==1:
                 raise
-            yield from sized_rows([[name] for name in names],content)
+            yield from sized_rows([[column] for column in columns],content)
         else:
-            yield list(zip(names,widths,heights,contents))
+            yield bodies
 
 
 def legend_layout(roles):
@@ -220,20 +231,28 @@ def _figure_layout(encoded):
     blocks = []
     for row in sized_rows(requested, content):
         x = MARGIN
-        titles = [wrap(words(content[name].get('title', ''), 100), 23,
-                       width - (54 if numbered else 12), 700) for name,width,_,_ in row]
-        title_height = max(map(len, titles)) * 28
-        if title_height or numbered:
-            title_height = max(28, title_height) + 16
-        group=[]
-        for (name,width,height,spec), title in zip(row,titles):
-            group.append(Block(name, x, y, width, title, title_height, height, spec))
+        headings = [[wrap(words(spec.get('title',''),100),23,
+                           width-(54 if numbered else 12),700) for _,width,_,spec in column]
+                    for column in row]
+        head_size = max(title_space(column[0],numbered) for column in headings)
+        depths = []
+        for column,titles in zip(row,headings):
+            pos = y
+            for n,((name,width,height,spec),title) in enumerate(zip(column,titles)):
+                above = head_size if n==0 else title_space(title,numbered)
+                blocks.append(Block(name,x,pos,y,width,title,above,height,spec))
+                pos += above+height+25
+            depths.append(pos)
             x += width + GUTTER
-        blocks.extend(group)
-        y += title_height + max(block.body_height for block in group) + 25
+        y = max(depths)
     if y > 4800:
         raise ValueError('The composition is too tall. Combine related blocks or shorten the sequence.')
     return blocks, legend, roles, y
+
+
+def title_space(lines,numbered):
+    height=sum(line_heights(lines,23,700))
+    return max(28,height)+16 if height or numbered else 0
 
 
 def block_height(block,width):
@@ -246,6 +265,8 @@ def block_height(block,width):
         return steps_layout(block,width)[-1]
     if kind=='flow':
         return prepare_flow(block,width)[-1]
+    if kind=='graph':
+        return graph_height(block)
     h=block.get('height',250)
     if type(h) is not int or not 72<=h<=900:
         raise ValueError('Use a custom block height of 72–900.')
@@ -256,9 +277,9 @@ def composition_summary(panel):
     blocks, _, _, height = figure_layout(panel)
     rows = []
     for block in blocks:
-        if not rows or rows[-1]['top'] != block.y:
-            rows.append(dict(top=block.y, blocks=[]))
-        rows[-1]['blocks'].append(dict(id=block.name,x=block.x,width=block.width,
+        if not rows or rows[-1]['top'] != block.row_top:
+            rows.append(dict(top=block.row_top, blocks=[]))
+        rows[-1]['blocks'].append(dict(id=block.name,x=block.x,y=block.y,width=block.width,
                                       height=block.title_height+block.body_height))
     return dict(height=height,rows=rows)
 
@@ -504,6 +525,8 @@ def rendered_block(block,roles):
         return steps_svg(value,width,roles)
     if kind=='flow':
         return flow_svg(value,width,roles)
+    if kind=='graph':
+        return graph_svg(value,width,roles)
     return vector(dict(value,height=block.body_height),canvas_width=width,roles=roles)
 
 
@@ -522,8 +545,10 @@ def composition_svg(panel):
             svg.dot((x+14,y),13,INK,width=0)
             svg.text(x+14,y,str(i),15,'#ffffff',700)
             x+=37
-        for n,line in enumerate(block.title):
-            svg.text(x,y+n*28,line,23,INK,700,'start')
+        cursor=block.y
+        for line, line_height in zip(block.title, line_heights(block.title, 23, 700)):
+            svg.text(x, cursor + line_height / 2, line, 23, INK, 700, 'start')
+            cursor += line_height
         if block.title_height:
             edge=block.y+block.title_height-6
             svg.line((block.x,edge),(block.x+block.width,edge),GRID,1.4)

@@ -29,24 +29,86 @@ const fig = (() => {
       points: points.map(p => p.map(n => n.toFixed(2)).join(',')).join(' '),
       fill, stroke: color, 'stroke-width': weight, 'stroke-linejoin': 'round'});
   }
-  function frame([left, top, width, height], [xmin, xmax], [ymin, ymax]) {
-    if (!(width > 0 && height > 0 && xmax > xmin && ymax > ymin))
+  function frame([left, top, width, height], xRange, yRange) {
+    if (yRange===undefined && Array.isArray(xRange) && xRange.length===4)
+      [xRange,yRange]=[xRange.slice(0,2),xRange.slice(2,4)];
+    if (!Array.isArray(xRange) || !Array.isArray(yRange) || xRange.length!==2 || yRange.length!==2)
+      throw Error('frame needs [xmin,xmax] and [ymin,ymax] or one list of all four limits');
+    const [xmin,xmax]=xRange, [ymin,ymax]=yRange;
+    if (![left,top,width,height,xmin,xmax,ymin,ymax,xmax-xmin,ymax-ymin].every(Number.isFinite) ||
+        !(width > 0 && height > 0 && xmax > xmin && ymax > ymin))
       throw Error('frame needs positive dimensions and increasing limits');
     const at = (x, y) => [left + width * (x-xmin)/(xmax-xmin), top + height * (ymax-y)/(ymax-ymin)];
     function dataPath(points, color, fill, weight) {
       path(points.map(p => at(...p)), color, fill, weight);
     }
-    function curve(fn, lo, hi, color = ink, fillTo) {
-      const points = Array.from({length: 513}, (_, i) => fn(lo+(hi-lo)*i/512));
+    function curve(fn, lo = xmin, hi = xmax, color = ink, fillTo) {
+      const points = Array.from({length: 513}, (_, i) => {
+        const t=lo+(hi-lo)*i/512, point=fn(t);
+        return typeof point==='number' ? [t,point] : point;
+      });
+      if (!points.every(p=>Array.isArray(p) && p.length===2 && p.every(Number.isFinite)))
+        throw Error('A curve callback returns a finite y value or a finite [x,y] pair.');
       if (fillTo !== undefined) {
+        if (!Number.isFinite(fillTo)) throw Error('Use a finite fill baseline.');
         const area = [[points[0][0], fillTo], ...points, [points[512][0], fillTo]];
         dataPath(area, 'none', color, 0);
       }
       dataPath(points, color);
     }
-    return {at,path:dataPath,curve,
+    function band(a,b,lo = xmin,hi = xmax,fill = '#d9e8fa') {
+      const read=(value,x)=>typeof value==='function'?value(x):value;
+      const points=Array.from({length:513},(_,i)=>{
+        const x=lo+(hi-lo)*i/512, y=read(a,x), z=read(b,x);
+        if(![x,y,z].every(Number.isFinite))throw Error('Band boundaries must be finite y values.');
+        return [x,Math.max(y,z),Math.min(y,z)];
+      });
+      dataPath([...points.map(([x,y])=>[x,y]),...points.reverse().map(([x,,y])=>[x,y])],'none',fill,0);
+    }
+    return {at,path:dataPath,curve,band,
       line: (from,to,color,width) => line(at(...from),at(...to),color,width),
       arrow: (from,to,color) => arrow(at(...from),at(...to),color)};
+  }
+  function axisTicks([lo,hi], count) {
+    const approx=(hi-lo)/count, scale=10**Math.floor(Math.log10(approx));
+    const step=scale*[1,2,2.5,5,10].reduce((a,b)=>
+      Math.abs(Math.log(b*scale/approx)) < Math.abs(Math.log(a*scale/approx)) ? b : a);
+    const first=Math.ceil((lo-1e-8*step)/step), last=Math.floor((hi+1e-8*step)/step);
+    return Array.from({length:Math.min(20,last-first+1)},(_,i)=>(i+first)*step);
+  }
+  // The rectangle includes room for axis labels. All returned plot helpers use data units.
+  function axes([left,top,width,height], {x,y,xLabel='',yLabel='',xTicks,yTicks}={}) {
+    if (width<180 || height<145 || ![left,top,width,height].every(Number.isFinite))
+      throw Error('Give axes a rectangle at least 180 wide and 145 high.');
+    const w=width-75,h=height-79;
+    const horizontal=[left+56,top+32,w,h];
+    const f=frame(horizontal,x,y);
+    const ticks = (specified,limits,target) => {
+      if (specified===undefined) return axisTicks(limits,target);
+      if (!Array.isArray(specified) || specified.length>16 ||
+          !specified.every(value=>Number.isFinite(value) && value>=limits[0] && value<=limits[1]))
+        throw Error('Axis ticks must be finite values inside the axis limits.');
+      return [...new Set(specified)].sort((a,b)=>a-b);
+    };
+    const [xmin,xmax]=x,[ymin,ymax]=y;
+    const muted='#4f6472', grid='#dce5ec';
+    const number = value => String(+value.toPrecision(4)).replace('-', '−');
+    const bottom=f.at(xmin,ymin)[1];
+    for (const tick of ticks(xTicks,x,Math.max(2,Math.min(8,Math.floor(w/67))))) {
+      const p=f.at(tick,ymin);
+      line(p,f.at(tick,ymax),grid,1);
+      text(p[0],bottom+15,number(tick),15,muted);
+    }
+    for (const tick of ticks(yTicks,y,Math.max(2,Math.min(7,Math.floor(h/44))))) {
+      const p=f.at(xmin,tick);
+      line(p,f.at(xmax,tick),grid,1);
+      text(p[0]-8,p[1],number(tick),15,muted,'end');
+    }
+    f.line([xmin,ymin],[xmax,ymin],muted,1.5);
+    f.line([xmin,ymin],[xmin,ymax],muted,1.5);
+    if(yLabel)text(horizontal[0],top+15,yLabel,17,ink,'start');
+    if(xLabel)text(horizontal[0]+w/2,bottom+35,xLabel,17,ink);
+    return f;
   }
   function grid([left, top, width, height], rows, columns) {
     if (!(width > 0 && height > 0 && Number.isInteger(rows) && rows > 0 &&
@@ -253,5 +315,5 @@ const fig = (() => {
     text(x+17,y,marker,16,'#ffffff');
     text(x+40,y,label,19,ink,'start');
   }
-  return {frame,grid,space3d,text,line,path,arrow,circle,rect,couplings,snapshots,compare,probe,callout,stateRows,section};
+  return {frame,axes,grid,space3d,text,line,path,arrow,circle,rect,couplings,snapshots,compare,probe,callout,stateRows,section};
 })();

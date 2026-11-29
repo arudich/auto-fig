@@ -156,6 +156,15 @@ def read_mark(mark, named, functions, roles):
             expression=functions.get(expression,expression)
         xs,ys=sample(expression,point(domain))
         coordinates=list(zip(xs,ys))
+    elif kind=='band':
+        import numpy as np
+
+        first,second,domain=items(data,3,3)
+        first=functions.get(first,first) if isinstance(first,str) else str(first)
+        second=functions.get(second,second) if isinstance(second,str) else str(second)
+        xs,ys=sample(first,point(domain))
+        other=values_at(second,xs)
+        coordinates=list(zip(xs,np.maximum(ys,other)))+list(zip(xs[::-1],np.minimum(ys,other)[::-1]))
     elif kind=='map':
         import numpy as np
         vertices,expr_x,expr_y=items(data,3,3)
@@ -172,7 +181,7 @@ def read_mark(mark, named, functions, roles):
         t=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/length
         coordinates=[p,(a[0]+t*dx,a[1]+t*dy)]
     else:
-        raise ValueError('Unknown frames mark. Use point, points, label, value, line, guide, arrow, span, path, area, ellipse, curve, map or projection.')
+        raise ValueError('Unknown frames mark. Use point, points, label, value, line, guide, arrow, span, path, area, ellipse, curve, band, map or projection.')
     return Mark(kind,coordinates,label,color)
 
 
@@ -427,7 +436,7 @@ def paint(svg, frame, width, height, domain, axis, equal, *, track_column=False)
         (b-a)*sx>=34 for a,b in zip(samples,samples[1:]))
     if track_column:
         for mark in frame.marks:
-            if mark.kind=='area':
+            if mark.kind in ('area','band'):
                 fill,color=frame_tone(mark.tone)
                 svg.path([xy(p) for p in mark.points],color,1.4,fill,True)
         track_height=sum(track_layout(t.label,t.values,width,True,t.symbols)[2] for t in frame.tracks)
@@ -462,9 +471,10 @@ def paint(svg, frame, width, height, domain, axis, equal, *, track_column=False)
         if mark.kind in ('point','points'):
             for p in mark.points:
                 dot_radii.setdefault(xy(p),6)
-    for mark in sorted(frame.marks,key=lambda m:m.kind!='area'):
+    for mark in sorted(frame.marks,key=lambda m:m.kind not in ('area','band')):
         fill,color=frame_tone(mark.tone)
         points=[xy(p) for p in mark.points]
+        filled=mark.kind in ('area','band')
         if mark.kind in ('point','points'):
             for x,y in points:
                 explicit_dots[(x,y)]=color
@@ -483,13 +493,14 @@ def paint(svg, frame, width, height, domain, axis, equal, *, track_column=False)
                 svg.dot(points[-1],4,'#ffffff',color,2)
         elif mark.kind=='span':
             svg.span(*points,color)
-        elif mark.kind not in ('label','value') and (not track_column or mark.kind!='area'):
-            svg.path(points,color,4 if track_column and mark.kind!='area' else 2.2,
-                     fill if mark.kind=='area' else 'none',mark.kind=='area')
+        elif mark.kind not in ('label','value') and (not track_column or not filled):
+            svg.path(points,color,4 if track_column and not filled else 2.2,
+                     fill if filled else 'none',filled)
         if len(points)>1 and mark.kind!='points':
             strokes.append(stroke_samples(points))
         if mark.label and id(mark) not in references:
-            anchor=(tuple(sum(pair)/2 for pair in zip(*points)) if mark.kind in ('line','arrow','projection','guide','span')
+            witness=(points[len(points)//4],points[-1-len(points)//4]) if mark.kind=='band' else points
+            anchor=(tuple(sum(pair)/2 for pair in zip(*witness)) if mark.kind in ('line','arrow','projection','guide','span','band')
                     else points[len(points)//2])
             if visible(anchor):
                 labels.append((anchor,mark.label,color,mark.kind=='label'))

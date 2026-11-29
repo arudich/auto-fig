@@ -28,7 +28,7 @@ class DisplayMathTests(unittest.TestCase):
             for label in (r'$\frac{a}{b}$', r'\(z^2\)', r'\[u_{i}\]', r'\frac{x}{y}', 't_{3}',
                           r'$C\le 1$', r'$D\ge 0$', r'$x\ne y$', r'$\mathbf\theta$',
                           r'$\bm{\theta}$', r'$\boldsymbol \pi$', r'$\frac12$',
-                          r'$s=b\bmod 4$', r'$b\pmod{4}$'):
+                          r'$s=b\bmod 4$', r'$b\pmod{4}$', r'$\tfrac12$', r'$\dfrac{1}{2}$'):
                 with self.subTest(kind=kind, label=label):
                     svg = ET.fromstring(render(panel(kind, label)))
                     # ElementTree excludes SVG comments containing the source equation.

@@ -12,6 +12,17 @@ def panel(**values):
 
 
 class EvidenceFramesTests(unittest.TestCase):
+    def test_band_uses_the_same_sampled_functions_on_both_sides_of_a_crossing(self):
+        spec=panel(functions={'first':'x','second':'1-x'},limits=[0,1,0,1],equal=False,
+                   base=[['band',['first','second',[0,1]],'Gap','teal']],frames=[{}])
+        svg=ElementTree.fromstring(render(spec))
+        shape=svg.find('.//{*}polygon')
+        points=[tuple(map(float,p.split(','))) for p in shape.get('points').split()]
+        self.assertEqual(len(points),2050)
+        self.assertEqual(points[512],points[-513])
+        self.assertEqual(points[0][0],points[-1][0])
+        self.assertLess(points[0][1],points[-1][1])
+
     def test_common_scale_and_moved_point_rewrite_edges_at_stream_boundary(self):
         command=panel(points={'A':[0,0],'B':[2,2,'teal']},
                       base=[['line',['A','B']]],
