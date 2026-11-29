@@ -1,0 +1,81 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "image": "evaluation/engineering/model-transfer/prefix-scan--luna--current.png",
+  "imageSha256": "c611b5b1960d8d2fef547048329c0ea894b05dbfea2b472ebe6947561910a09b",
+  "sentPngSha256": "8b8a9a342ebf9c30844c2e23e7d9e12089e1b94339882222ee9e62ac3b869436",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.",
+  "status": "complete",
+  "prompt": "{\"originalQuestion\": \"Compute an exclusive prefix sum on eight values. Make one leaf’s value traceable through the up-sweep and down-sweep.\", \"readerRequest\": \"\"}",
+  "usage": {
+    "input_tokens": 6849,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 307,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7156,
+    "attribution": {
+      "items": {
+        "msg_07a27bf9dd60eece016b0b8c74c2c087d2a27c6aff6a866b81": {
+          "input_tokens": 6342,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 40,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 6302,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_07a27bf9dd60eece016b0b8c7580a487d2b6042d921d73f0ea": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 307,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 307
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 505,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The input row gives index 5 value 1, and the up-sweep tree shows it combining with 4 to make 5, then with 4 to make 9; the green down-sweep nodes suggest its exclusive prefix is 11. The stages and connecting lines are hard to follow, however, because the two trees overlap visually and the explanatory sentence is clipped.\",\"observation\":\"The headline says totals become down-sweep offsets, but the figure does not clearly show that relationship: the down-sweep tree’s nodes and branches are tangled with the up-sweep, so a first-time reader cannot reliably trace index 5’s prefix from the marks. The headline describes a general idea and is not merely an example-specific answer, but the central explanatory evidence is not legible.\",\"instruction\":\"Separate and align the up-sweep and down-sweep trees as distinct stages, with the shared eight leaves in the same left-to-right order and the down-sweep root visibly initialized to 0; route each stage’s edges without crossings where possible. Put the index-5 trace beside those stages, fully visible, and check that a reader can follow 1 → 5 → 9 in the up-sweep and then the down-sweep path to output 11.\",\"preserve\":\"Keep the eight input values, their index labels, the exclusive-prefix output row, and the explanation that the root total is not an output; these establish the example and its result.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The input row gives index 5 value 1, and the up-sweep tree shows it combining with 4 to make 5, then with 4 to make 9; the green down-sweep nodes suggest its exclusive prefix is 11. The stages and connecting lines are hard to follow, however, because the two trees overlap visually and the explanatory sentence is clipped.",
+    "observation": "The headline says totals become down-sweep offsets, but the figure does not clearly show that relationship: the down-sweep tree’s nodes and branches are tangled with the up-sweep, so a first-time reader cannot reliably trace index 5’s prefix from the marks. The headline describes a general idea and is not merely an example-specific answer, but the central explanatory evidence is not legible.",
+    "instruction": "Separate and align the up-sweep and down-sweep trees as distinct stages, with the shared eight leaves in the same left-to-right order and the down-sweep root visibly initialized to 0; route each stage’s edges without crossings where possible. Put the index-5 trace beside those stages, fully visible, and check that a reader can follow 1 → 5 → 9 in the up-sweep and then the down-sweep path to output 11.",
+    "preserve": "Keep the eight input values, their index labels, the exclusive-prefix output row, and the explanation that the root total is not an output; these establish the example and its result."
+  },
+  "elapsedMs": 6738
+}

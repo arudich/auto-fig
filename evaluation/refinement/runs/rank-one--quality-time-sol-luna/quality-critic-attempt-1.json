@@ -1,0 +1,81 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "image": "evaluation/engineering/quality-time-seeds/rank-one--sol--current.png",
+  "imageSha256": "bd5f2871bf9fa3c0c9bcb848299e0d3ae14526efa6a79d8ec5e3b4ae1cc945ab",
+  "sentPngSha256": "7abee27991344196ed1de006081e85e2b63738901636184fcb076268219de5ca",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.",
+  "status": "complete",
+  "prompt": "{\"originalQuestion\": \"What can one outer product represent in an image?\", \"readerRequest\": \"\"}",
+  "usage": {
+    "input_tokens": 5483,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 236,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5719,
+    "attribution": {
+      "items": {
+        "msg_0e7ee294e5918e9d016b0b8d00060087d298c4e9b23db56aa5": {
+          "input_tokens": 4976,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 24,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 4952,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0e7ee294e5918e9d016b0b8d0175f087d286b2786af3d03c3b": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 236,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 236
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 505,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"finish\",\"trace\":\"The column profile (0, 1, 2, 3, 2, 1, 0) and row multipliers (0, 1, 3, 2, 1, 0) align with the grid; their products set pixel brightness, as shown by the highlighted 3 × 2 = 6 pixel. The resulting grayscale grid forms a soft spot, illustrating that one outer product can represent an image.\",\"observation\":\"The headline states the general answer to the original question rather than merely naming this example, and the pixel equation verifies the displayed value. The visual evidence supports the claim: each row repeats the same column profile scaled by its row multiplier.\",\"instruction\":\"No change needed; the aligned profiles, grayscale grid, and worked pixel already make the relationship discoverable. Check that a reader can use the highlighted row and column values to verify the marked pixel.\",\"preserve\":\"Keep both profiles, their alignment with the grid, the highlighted 3 × 2 = 6 pixel, and the soft-spot result; together they connect the outer-product rule to an image.\"}",
+  "review": {
+    "decision": "finish",
+    "trace": "The column profile (0, 1, 2, 3, 2, 1, 0) and row multipliers (0, 1, 3, 2, 1, 0) align with the grid; their products set pixel brightness, as shown by the highlighted 3 × 2 = 6 pixel. The resulting grayscale grid forms a soft spot, illustrating that one outer product can represent an image.",
+    "observation": "The headline states the general answer to the original question rather than merely naming this example, and the pixel equation verifies the displayed value. The visual evidence supports the claim: each row repeats the same column profile scaled by its row multiplier.",
+    "instruction": "No change needed; the aligned profiles, grayscale grid, and worked pixel already make the relationship discoverable. Check that a reader can use the highlighted row and column values to verify the marked pixel.",
+    "preserve": "Keep both profiles, their alignment with the grid, the highlighted 3 × 2 = 6 pixel, and the soft-spot result; together they connect the outer-product rule to an image."
+  },
+  "elapsedMs": 6578
+}

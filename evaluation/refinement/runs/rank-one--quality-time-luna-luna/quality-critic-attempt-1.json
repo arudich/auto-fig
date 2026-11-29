@@ -1,0 +1,81 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "image": "evaluation/engineering/first-figure/rank-one--luna--current.png",
+  "imageSha256": "b342a025c893a6932a2231ddd7658984d5a1d68360a370dc0aa93df0c108b7cf",
+  "sentPngSha256": "0d1e6572bf00f5fe605c7c69f4c0a883f2f4e2f48745ff98a0dc457e54c0d5d2",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.",
+  "status": "complete",
+  "prompt": "{\"originalQuestion\": \"What can one outer product represent in an image?\", \"readerRequest\": \"\"}",
+  "usage": {
+    "input_tokens": 5933,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 287,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6220,
+    "attribution": {
+      "items": {
+        "msg_0512a385f8d86584016b0b8cffc92087d29714988f6cd86bc5": {
+          "input_tokens": 5426,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 24,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 5402,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0512a385f8d86584016b0b8d00aa0c87d2b053ff8b8eb20272": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 287,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 287
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 505,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The reader can follow the listed row factors u and column factors v to the pixel grid, whose entries are labeled as products uᵢvⱼ. The grid’s numbers and grayscale intensities show a shared column pattern getting darker in rows with larger u.\",\"observation\":\"The arithmetic checks: for example, 0.60 × 0.55 = 0.330, and every row is a scalar multiple of v. The headline answers the original question with an example-specific claim, though, rather than a general explanation; the figure also makes the key separability harder to see by placing the vectors apart from the grid and not aligning their entries to its rows and columns.\",\"instruction\":\"Keep the values, but place u directly alongside the grid’s rows and v directly above its columns, aligning each factor with its corresponding row or column; this lets the eye compare factor entries to pixel values and see that each cell is their product. Change the headline to a general principle such as “An outer product represents a separable image: each pixel is a row factor times a column factor,” and check that the aligned labels make the relationship legible without relying on the prose.\",\"preserve\":\"Preserve the original question’s scope, both factor vectors, the pixel values and grayscale evidence, and the caveat that this illustrates one separable pattern rather than every image.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The reader can follow the listed row factors u and column factors v to the pixel grid, whose entries are labeled as products uᵢvⱼ. The grid’s numbers and grayscale intensities show a shared column pattern getting darker in rows with larger u.",
+    "observation": "The arithmetic checks: for example, 0.60 × 0.55 = 0.330, and every row is a scalar multiple of v. The headline answers the original question with an example-specific claim, though, rather than a general explanation; the figure also makes the key separability harder to see by placing the vectors apart from the grid and not aligning their entries to its rows and columns.",
+    "instruction": "Keep the values, but place u directly alongside the grid’s rows and v directly above its columns, aligning each factor with its corresponding row or column; this lets the eye compare factor entries to pixel values and see that each cell is their product. Change the headline to a general principle such as “An outer product represents a separable image: each pixel is a row factor times a column factor,” and check that the aligned labels make the relationship legible without relying on the prose.",
+    "preserve": "Preserve the original question’s scope, both factor vectors, the pixel values and grayscale evidence, and the caveat that this illustrates one separable pattern rather than every image."
+  },
+  "elapsedMs": 6660
+}

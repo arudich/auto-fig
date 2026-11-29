@@ -1,0 +1,87 @@
+{
+  "phase": "critic",
+  "model": "gpt-6.2-sol",
+  "image": "evaluation/engineering/model-transfer/jacobian--luna--current.png",
+  "imageSha256": "2a9275acab73d698c7323ca3137d0db570c452873350979a2bd41ee4e73f72b7",
+  "sentPngSha256": "8aea9c4bc2b2ff3847a8fba4e1a0459554f98811c9f41d3a5f90860eadcf2c7e",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.",
+  "status": "complete",
+  "prompt": "{\"originalQuestion\": \"Map a small square near a point through a nonlinear transformation. Compare the true boundary and the parallelogram predicted by the Jacobian.\", \"readerRequest\": \"\"}",
+  "usage": {
+    "input_tokens": 6040,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 464,
+    "output_tokens_details": {
+      "reasoning_tokens": 169
+    },
+    "total_tokens": 6504,
+    "attribution": {
+      "items": {
+        "msg_051550d6e56a9d32016b0b8cb21c2487d2b791d6f946550b7a": {
+          "input_tokens": 5533,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 41,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 5492,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_051550d6e56a9d32016b0b8cb6cb1487d2af606b43d4764224": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 295,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 295
+            }
+          ]
+        },
+        "rs_051550d6e56a9d32016b0b8cb6cb1887d28d5a6e8ad902b01e": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 169
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 505,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\n  \"decision\": \"revise\",\n  \"trace\": \"The figure asks how a small square around p maps under F and how closely the Jacobian predicts its boundary, matching the original question. The left panel shows the square and its center; the right uses a shared reference point, F(p), to overlay the solid red exact boundary and the dashed blue parallelogram.\",\n  \"observation\": \"The headline conveys the intended lesson, but at the plotted scale the strokes nearly cover each other, so a first-time reader has to take the curvature on trust. For this map, the exact displacement differs from the linear prediction by (0.35uv, 0.25u²) for offset (u,v), so the two horizontal input edges bend while the vertical ones stay straight; curvature is not guaranteed for every nonlinear map.\",\n  \"instruction\": \"Use the empty space beneath the right-panel heading to enlarge the existing overlay at equal axis scales, with thinner strokes and the legend directly below. Check that a reader can follow a red curved edge and its blue straight counterpart separately even without the legend.\",\n  \"preserve\": \"Keep F, the square of side 0.36 centered at p = (0.8, 0.5), and both output boundaries aligned at the same F(p) reference point. The overlay should still show how close the Jacobian prediction is, not just where it differs.\"\n}",
+  "review": {
+    "decision": "revise",
+    "trace": "The figure asks how a small square around p maps under F and how closely the Jacobian predicts its boundary, matching the original question. The left panel shows the square and its center; the right uses a shared reference point, F(p), to overlay the solid red exact boundary and the dashed blue parallelogram.",
+    "observation": "The headline conveys the intended lesson, but at the plotted scale the strokes nearly cover each other, so a first-time reader has to take the curvature on trust. For this map, the exact displacement differs from the linear prediction by (0.35uv, 0.25u²) for offset (u,v), so the two horizontal input edges bend while the vertical ones stay straight; curvature is not guaranteed for every nonlinear map.",
+    "instruction": "Use the empty space beneath the right-panel heading to enlarge the existing overlay at equal axis scales, with thinner strokes and the legend directly below. Check that a reader can follow a red curved edge and its blue straight counterpart separately even without the legend.",
+    "preserve": "Keep F, the square of side 0.36 centered at p = (0.8, 0.5), and both output boundaries aligned at the same F(p) reference point. The overlay should still show how close the Jacobian prediction is, not just where it differs."
+  },
+  "elapsedMs": 10841
+}

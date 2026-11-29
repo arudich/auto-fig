@@ -1,0 +1,81 @@
+{
+  "phase": "critic",
+  "model": "gpt-6.2-sol",
+  "image": "evaluation/engineering/model-transfer/mpc--luna--current.png",
+  "imageSha256": "0b44fd9768b0b1de64bfa0e16d9199b58e3c1d268cd1931393954aceb30059a4",
+  "sentPngSha256": "ea648dc76ed913511374c90708f3f145374dc407a35a7f7c85953cd0095d9eba",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.",
+  "status": "complete",
+  "prompt": "{\"originalQuestion\": \"Use two consecutive planning instants. Show which control from the first predicted sequence is actually applied and what changes after a new measurement.\", \"readerRequest\": \"\"}",
+  "usage": {
+    "input_tokens": 5679,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 284,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5963,
+    "attribution": {
+      "items": {
+        "msg_077521cf73fc15a4016b0b8cdb147c87d2aaa53e63368ba9e5": {
+          "input_tokens": 5172,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 40,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 5132,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_077521cf73fc15a4016b0b8cdc3f6c87d28effc1434cfbe711": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 284,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 284
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 505,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\n  \"decision\": \"revise\",\n  \"trace\": \"The figure asks how receding-horizon control moves from one plan to the next, matching the original question; its headline states a rule that holds even if the example data change. The eye can follow the blue first prediction, the orange segment labeled as applied control u₀, and the teal prediction starting at the circled new measurement.\",\n  \"observation\": \"The teal prediction starts at the ‘Measure again’ guide, but ‘Plan 2’ sits over the following guide, suggesting that replanning waits an extra step. The orange segment also traces a change in state, not a control value, so its label is the only evidence that u₀ was selected from the first sequence.\",\n  \"instruction\": \"Add an aligned control strip below the state plot: start Plan 1 at step 0, highlight only its first input as applied over 0→1, and mute its unused tail; start Plan 2 at step 1 on the same vertical guide as the circled measurement. Use integer step ticks and check that the eye can trace the applied input to the measurement and straight down to the new sequence without advancing another step.\",\n  \"preserve\": \"Keep the general headline, the solid actual and dashed predicted state paths, and the visible gap between the first predicted state and the new measurement.\"\n}",
+  "review": {
+    "decision": "revise",
+    "trace": "The figure asks how receding-horizon control moves from one plan to the next, matching the original question; its headline states a rule that holds even if the example data change. The eye can follow the blue first prediction, the orange segment labeled as applied control u₀, and the teal prediction starting at the circled new measurement.",
+    "observation": "The teal prediction starts at the ‘Measure again’ guide, but ‘Plan 2’ sits over the following guide, suggesting that replanning waits an extra step. The orange segment also traces a change in state, not a control value, so its label is the only evidence that u₀ was selected from the first sequence.",
+    "instruction": "Add an aligned control strip below the state plot: start Plan 1 at step 0, highlight only its first input as applied over 0→1, and mute its unused tail; start Plan 2 at step 1 on the same vertical guide as the circled measurement. Use integer step ticks and check that the eye can trace the applied input to the measurement and straight down to the new sequence without advancing another step.",
+    "preserve": "Keep the general headline, the solid actual and dashed predicted state paths, and the visible gap between the first predicted state and the new measurement."
+  },
+  "elapsedMs": 7266
+}

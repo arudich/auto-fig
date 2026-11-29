@@ -1,0 +1,133 @@
+{
+  "id": "rank-one",
+  "model": "gpt-6.2-sol",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "outer-product-image",
+      "kind": "vector",
+      "span": "full",
+      "headline": "One Outer Product Makes a Rank‑1 Image",
+      "title": "Every Row Is a Scaled Copy of the Same Brightness Profile",
+      "height": 580,
+      "program": "const u=[0,1,3,2,1,0],v=[0,1,2,3,2,1,0],x=307,y=136,s=65,ink='#243247',blue='#355f97',teal='#146c5a'; const t=(x,y,text,size=20,color=ink,anchor='middle')=>fig.text(x,y,text,size,color,anchor); const r=2,c=2; t(x+3.5*s,30,'Across Columns: Brightness Profile',23,blue); t(x+3.5*s,62,'$v_j$',22,blue); t(265,73,'Down Rows:',21,teal,'end'); t(265,101,'Brightness Multiplier',21,teal,'end'); t(265,129,'$u_i$',22,teal,'end'); for(let j=0;j<v.length;j++){const cx=x+(j+.5)*s;if(j===c)fig.rect({x:cx-22,y:85,width:44,height:42,rx:8,fill:'#d9e8fa'});t(cx,106,String(v[j]),23,blue);} for(let i=0;i<u.length;i++){const cy=y+(i+.5)*s;if(i===r)fig.rect({x:216,y:cy-20,width:68,height:40,rx:8,fill:'#c4e8dd'});t(250,cy,'× '+u[i],23,teal);for(let j=0;j<v.length;j++){const value=u[i]*v[j],g=Math.round(25+225*value/9);draw('rect',{x:x+j*s,y:y+i*s,width:s,height:s,fill:'rgb('+g+','+g+','+g+')',stroke:'#757575','stroke-width':.7});}} draw('rect',{x:x+c*s+3,y:y+r*s+3,width:s-6,height:s-6,fill:'none',stroke:'#172130','stroke-width':3,rx:3});t(x+(c+.5)*s,y+(r+.5)*s,String(u[r]*v[c]),26,'#172130'); t(785,247,'One Pixel',21,ink,'start');t(785,279,'$I_{ij}=u_i v_j$',22,ink,'start');t(785,313,'$3\\\\times 2=6$',22,ink,'start'); t(x+3.5*s,553,'Here, two 1D profiles make one soft spot.',22);"
+    }
+  ],
+  "prompt": "What can one outer product represent in an image?",
+  "instructionsSha256": "1985221f1117564d00232225a5a7ce8c8f427f5b878f09744844c90f9701dc69",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "What can one outer product represent in an image?"
+  },
+  "timeoutSeconds": 100,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 6927,
+  "firstRenderedPanelMs": 18991,
+  "panels": [
+    {
+      "id": "outer-product-image",
+      "kind": "vector",
+      "readyMs": 18991,
+      "renderMs": 209.54
+    }
+  ],
+  "usage": {
+    "input_tokens": 6209,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 880,
+    "output_tokens_details": {
+      "reasoning_tokens": 270
+    },
+    "total_tokens": 7089,
+    "attribution": {
+      "items": {
+        "msg_0b43846aee8bed99016b0b8c60aee887d2895b443c96ca156f": {
+          "input_tokens": 27,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 27,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0b43846aee8bed99016b0b8c66fe7887d2ae5d36b97710b1e8": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 610,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 610
+            }
+          ]
+        },
+        "rs_0b43846aee8bed99016b0b8c66eebc87d2ad1bc914b45dd25c": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 270
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6180,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 18992,
+  "charsPerSecond": 124,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"outer-product-image\",\"kind\":\"vector\",\"span\":\"full\",\"headline\":\"One Outer Product Makes a Rank‑1 Image\",\"title\":\"Every Row Is a Scaled Copy of the Same Brightness Profile\",\"height\":580,\"program\":\"const u=[0,1,3,2,1,0],v=[0,1,2,3,2,1,0],x=307,y=136,s=65,ink='#243247',blue='#355f97',teal='#146c5a'; const t=(x,y,text,size=20,color=ink,anchor='middle')=>fig.text(x,y,text,size,color,anchor); const r=2,c=2; t(x+3.5*s,30,'Across Columns: Brightness Profile',23,blue); t(x+3.5*s,62,'$v_j$',22,blue); t(265,73,'Down Rows:',21,teal,'end'); t(265,101,'Brightness Multiplier',21,teal,'end'); t(265,129,'$u_i$',22,teal,'end'); for(let j=0;j<v.length;j++){const cx=x+(j+.5)*s;if(j===c)fig.rect({x:cx-22,y:85,width:44,height:42,rx:8,fill:'#d9e8fa'});t(cx,106,String(v[j]),23,blue);} for(let i=0;i<u.length;i++){const cy=y+(i+.5)*s;if(i===r)fig.rect({x:216,y:cy-20,width:68,height:40,rx:8,fill:'#c4e8dd'});t(250,cy,'× '+u[i],23,teal);for(let j=0;j<v.length;j++){const value=u[i]*v[j],g=Math.round(25+225*value/9);draw('rect',{x:x+j*s,y:y+i*s,width:s,height:s,fill:'rgb('+g+','+g+','+g+')',stroke:'#757575','stroke-width':.7});}} draw('rect',{x:x+c*s+3,y:y+r*s+3,width:s-6,height:s-6,fill:'none',stroke:'#172130','stroke-width':3,rx:3});t(x+(c+.5)*s,y+(r+.5)*s,String(u[r]*v[c]),26,'#172130'); t(785,247,'One Pixel',21,ink,'start');t(785,279,'$I_{ij}=u_i v_j$',22,ink,'start');t(785,313,'$3\\\\\\\\times 2=6$',22,ink,'start'); t(x+3.5*s,553,'Here, two 1D profiles make one soft spot.',22);\"}",
+  "status": "complete",
+  "elapsedMs": 18992,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "outer-product-image",
+        "labelCount": 23,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "outer-product-image",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "outer-product-image",
+          "labelCount": 23,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "rank-one--sol--current.png",
+    "sha256": "bd5f2871bf9fa3c0c9bcb848299e0d3ae14526efa6a79d8ec5e3b4ae1cc945ab"
+  }
+}

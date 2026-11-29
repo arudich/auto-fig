@@ -1,6 +1,7 @@
 """One-round matched workflows with exact review inputs and measured phase times."""
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import closing
+from fcntl import flock, LOCK_EX, LOCK_NB
 from hashlib import sha256
 import multiprocessing
 from pathlib import Path
@@ -107,6 +108,9 @@ def work(job):
 
 def main():
     plan=read(HERE/'plan.json')
+    maximum = 1 + len(plan['cases']) * sum(1 + (critic != 'self') for _,critic in plan['paths'])
+    if maximum > plan['maxProviderCalls']:
+        raise ValueError(f'The workflow matrix can use {maximum} calls, above the declared ceiling.')
     extra=ENG/'quality-time-seeds'
     extra.mkdir(exist_ok=True)
     draw_seed(BANK['rank-one'],'sol','current',extra,100,capture_first=True)
@@ -117,6 +121,12 @@ def main():
     if not stamp.exists():
         stamp.write_text(instructions())
     jobs = [(case,drawer,critic,stamp.read_text()) for case in plan['cases'] for drawer,critic in plan['paths']]
+    finished = HERE/'batch.json'
+    if finished.exists() and all(
+        (HERE.parent/'runs'/f"{case['id']}--quality-time-{drawer}-{critic}"/'workflow.json').is_file()
+        for case,drawer,critic,_ in jobs
+    ):
+        return
     start=time.monotonic()
     with ProcessPoolExecutor(4,mp_context=multiprocessing.get_context('spawn')) as pool:
         for offset in range(0,len(jobs),4):
@@ -124,8 +134,10 @@ def main():
             if any('chatgpt plan usage limit' in (r.get('error') or '').lower() or
                    'http error 429' in (r.get('error') or '').lower() for r in results):
                 break
-    save(HERE/'batch.json',dict(wallSeconds=round(time.monotonic()-start,2),planned=len(jobs)))
+    save(finished,dict(wallSeconds=round(time.monotonic()-start,2),planned=len(jobs)))
 
 
 if __name__ == '__main__':
-    main()
+    with (HERE/'plan.json').open() as lock:
+        flock(lock, LOCK_EX | LOCK_NB)
+        main()

@@ -1,0 +1,81 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "image": "evaluation/engineering/model-transfer/prefix-scan--sol--current.png",
+  "imageSha256": "2a4e9130c43762e35242304ec304face16d9931f0b707dd46c485b61dd917cc2",
+  "sentPngSha256": "ddad3ef1c6edcaf24a6e69f88db26b9c299d7efab2a4245eab192cd0ef83fb03",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.",
+  "status": "complete",
+  "prompt": "{\"originalQuestion\": \"Compute an exclusive prefix sum on eight values. Make one leaf’s value traceable through the up-sweep and down-sweep.\", \"readerRequest\": \"\"}",
+  "usage": {
+    "input_tokens": 6759,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 315,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7074,
+    "attribution": {
+      "items": {
+        "msg_0264823cc5c7a7fb016b0b8c74d0a887d2b491a379f0565966": {
+          "input_tokens": 6252,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 40,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 6212,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0264823cc5c7a7fb016b0b8c77234487d2811a57e69b3e62f7": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 315,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 315
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 505,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The upper tree shows a[2]=7 joining a[3]=2 to make 9, then joining the left subtree’s 4 to make 13. In the lower tree, the right child receives 13, then its right child receives 13+4=17 and out[3] receives 11; the final outputs are 0, 3, 4, 11, 13, 17, 23, 28.\",\"observation\":\"The trace supports the stated result: 7 contributes to out[3], not out[2], because outputs sum inputs strictly to their left. But the highlighted route is incomplete as a trace of the leaf’s contribution: the blue down-sweep branch to out[3] is labeled +7, while the earlier down-sweep propagation from 13 to 4 and from 4 to 11 is not highlighted, so the reader cannot follow how that 7 reaches out[3] from the marks alone.\",\"instruction\":\"Highlight the down-sweep path that carries a[2]=7’s contribution through the value 4 to out[3]=11, and label the relevant addition 4+7=11; this makes the leaf-to-output contribution directly traceable instead of requiring the reader to infer it from the separate +7 annotation.\",\"preserve\":\"Keep the eight input values, both sweep trees, and the correct exclusive-prefix outputs. The general headline explains the method and is not dependent on the example’s particular values.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The upper tree shows a[2]=7 joining a[3]=2 to make 9, then joining the left subtree’s 4 to make 13. In the lower tree, the right child receives 13, then its right child receives 13+4=17 and out[3] receives 11; the final outputs are 0, 3, 4, 11, 13, 17, 23, 28.",
+    "observation": "The trace supports the stated result: 7 contributes to out[3], not out[2], because outputs sum inputs strictly to their left. But the highlighted route is incomplete as a trace of the leaf’s contribution: the blue down-sweep branch to out[3] is labeled +7, while the earlier down-sweep propagation from 13 to 4 and from 4 to 11 is not highlighted, so the reader cannot follow how that 7 reaches out[3] from the marks alone.",
+    "instruction": "Highlight the down-sweep path that carries a[2]=7’s contribution through the value 4 to out[3]=11, and label the relevant addition 4+7=11; this makes the leaf-to-output contribution directly traceable instead of requiring the reader to infer it from the separate +7 annotation.",
+    "preserve": "Keep the eight input values, both sweep trees, and the correct exclusive-prefix outputs. The general headline explains the method and is not dependent on the example’s particular values."
+  },
+  "elapsedMs": 8554
+}
