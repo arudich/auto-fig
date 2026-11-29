@@ -23,7 +23,7 @@ def digest(path):
 
 
 def path_for(case,drawer,critic):
-    return HERE.parent/'runs'/f"{case['id']}--quality-time-{drawer}-{critic}"/'workflow.json'
+    return HERE.parent/'runs'/f"{case['id']}--{HERE.name}-{drawer}-{critic}"/'workflow.json'
 
 
 def prepare():
@@ -92,7 +92,7 @@ def measurements():
 
     workflows=[]
     for case in plan['cases']:
-        for drawer in ('luna','sol'):
+        for drawer in case['seed']:
             seed=draw(case['seed'][drawer],seed=True)
             workflows.append(dict(topic=case['id'],drawer=drawer,critic='none',seed=seed,
                     final=seed,result='one draw',reviewMs=0,redrawMs=0,spentMs=seed['elapsedMs'],
@@ -123,9 +123,12 @@ def measurements():
                                   review=m['reviews'][0] if m['reviews'] else None))
     totals=[]
     names={('luna','none'):'Luna Once',('sol','none'):'Sol Once',('luna','luna'):'Luna + Luna Critic',
-           ('luna','sol'):'Luna + Sol Critic',('sol','luna'):'Sol + Luna Critic',('luna','self'):'Luna Self-Revision'}
+           ('luna','sol'):'Luna + Sol Critic',('sol','luna'):'Sol + Luna Critic',('luna','self'):'Luna Self-Revision',
+           ('terra','none'):'Terra Once',('terra','terra'):'Terra + Terra Critic'}
     for arm,name in names.items():
         rows=[r for r in workflows if (r['drawer'],r['critic'])==arm]
+        if not rows:
+            continue
         hits=[r['hitMs'] for r in rows if r['hitMs'] is not None]
         def med(values):
             return round(median(values)/1000,1) if values else None
@@ -148,7 +151,11 @@ def measurements():
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('command',choices=['prepare','measure'])
-    if p.parse_args().command=='prepare':
+    p.add_argument('--study',type=Path,default=HERE)
+    args=p.parse_args()
+    HERE=args.study.resolve()
+    PACKET=ROOT/'.local'/(HERE.name+'-grading')
+    if args.command=='prepare':
         prepare()
     else:
         print(json.dumps(measurements(),ensure_ascii=False,indent=2))

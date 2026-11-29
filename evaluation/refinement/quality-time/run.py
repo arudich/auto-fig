@@ -1,5 +1,6 @@
 """One-round matched workflows with exact review inputs and measured phase times."""
 from concurrent.futures import ProcessPoolExecutor
+import argparse
 from contextlib import closing
 from fcntl import flock, LOCK_EX, LOCK_NB
 from hashlib import sha256
@@ -21,22 +22,27 @@ EDIT_RULE = 'Verify the requested change against the actual image and original q
 
 
 def work(job):
-    case, drawer, critic, rubric = job
+    case, drawer, critic, rubric, study, fresh = job
     topic = case['id']
     source = ROOT/case['seed'][drawer]
-    seed = read(source)
-    image = source.with_suffix('.png')
-    assert seed['prompt'] == BANK[topic]['prompt']
-    assert seed['model'] == MODELS[drawer]
-    folder = HERE.parent/'runs'/f'{topic}--quality-time-{drawer}-{critic}'
+    folder = HERE.parent/'runs'/f'{topic}--{study}-{drawer}-{critic}'
     folder.mkdir(exist_ok=True)
-    manifest = dict(topic=topic,drawer=drawer,critic=critic,seed=str(source.relative_to(ROOT)),
-                    question=seed['prompt'], reviews=[], edits=[])
     closed = folder/'workflow.json'
     if closed.exists():
         return read(closed)
+    if not source.exists() and (topic,drawer) in fresh:
+        source.parent.mkdir(exist_ok=True)
+        draw_seed(BANK[topic],drawer,'current',source.parent,100,capture_first=True)
+    seed = read(source)
+    image = source.with_suffix('.png')
+    assert seed['status'] != 'running'
+    assert seed['prompt'] == BANK[topic]['prompt']
+    assert seed['model'] == MODELS[drawer]
+    manifest = dict(topic=topic,drawer=drawer,critic=critic,seed=str(source.relative_to(ROOT)),
+                    question=seed['prompt'], reviews=[], edits=[])
     if not image.is_file():
         manifest['status'] = 'missing seed'
+        manifest['error'] = seed.get('error') or seed.get('exportError')
         save(closed,manifest)
         return manifest
     pixels = pixels_only(image.read_bytes())
@@ -106,25 +112,24 @@ def work(job):
     return manifest
 
 
-def main():
-    plan=read(HERE/'plan.json')
-    maximum = 1 + len(plan['cases']) * sum(1 + (critic != 'self') for _,critic in plan['paths'])
+def main(study):
+    plan=read(study/'plan.json')
+    fresh = {tuple(pair) for pair in plan.get('freshSeeds',[['rank-one','sol']])}
+    seeds = {(case['id'],drawer) for case in plan['cases'] for drawer,_ in plan['paths']}
+    if not fresh <= seeds:
+        raise ValueError('A fresh seed must belong to a declared workflow.')
+    maximum = len(fresh) + len(plan['cases']) * sum(1 + (critic != 'self') for _,critic in plan['paths'])
     if maximum > plan['maxProviderCalls']:
         raise ValueError(f'The workflow matrix can use {maximum} calls, above the declared ceiling.')
-    extra=ENG/'quality-time-seeds'
-    extra.mkdir(exist_ok=True)
-    draw_seed(BANK['rank-one'],'sol','current',extra,100,capture_first=True)
-    new_seed=read(extra/'rank-one--sol--current.json')
-    if 'chatgpt plan usage limit' in new_seed.get('error','').lower() or 'http error 429' in new_seed.get('error','').lower():
-        return
-    stamp = HERE/'critic-contract.txt'
+    stamp = study/'critic-contract.txt'
     if not stamp.exists():
         stamp.write_text(instructions())
-    jobs = [(case,drawer,critic,stamp.read_text()) for case in plan['cases'] for drawer,critic in plan['paths']]
-    finished = HERE/'batch.json'
+    jobs = [(case,drawer,critic,stamp.read_text(),study.name,fresh)
+            for case in plan['cases'] for drawer,critic in plan['paths']]
+    finished = study/'batch.json'
     if finished.exists() and all(
-        (HERE.parent/'runs'/f"{case['id']}--quality-time-{drawer}-{critic}"/'workflow.json').is_file()
-        for case,drawer,critic,_ in jobs
+        (HERE.parent/'runs'/f"{case['id']}--{study.name}-{drawer}-{critic}"/'workflow.json').is_file()
+        for case,drawer,critic,*_ in jobs
     ):
         return
     start=time.monotonic()
@@ -138,6 +143,11 @@ def main():
 
 
 if __name__ == '__main__':
-    with (HERE/'plan.json').open() as lock:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--study',type=Path,default=HERE)
+    study = parser.parse_args().study.resolve()
+    if study.parent != HERE.parent:
+        parser.error('Choose a study folder inside evaluation/refinement.')
+    with (study/'plan.json').open() as lock:
         flock(lock, LOCK_EX | LOCK_NB)
-        main()
+        main(study)

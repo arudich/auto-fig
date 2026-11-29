@@ -5,7 +5,7 @@ from pathlib import Path
 from providers import stream_http
 
 MODEL = 'gpt-6-luna'
-MODELS = (MODEL,'gpt-6.2-sol')
+MODELS = (MODEL,'gpt-6.2-sol','gpt-6.1-terra')
 RUBRIC = Path(__file__).resolve().parent/'evaluation/refinement/critic.txt'
 
 DESIGN_BRIEF = """If the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image."""
