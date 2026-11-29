@@ -9,6 +9,49 @@ from app import Handler
 
 
 class ComparisonTransport(unittest.TestCase):
+    def test_composition_edits_reach_the_same_figure_through_the_live_endpoint(self):
+        spec = dict(op='panel',kind='composition',id='main',headline='Watch the Sample Change',
+                    rows=[{'columns':['matrix','result'],'widths':[2,1]}],
+                    data={'sample':4},roles={'observed':['blue','Observed']},blocks={
+                        'matrix':dict(kind='matrix',values=[[[{'$ref':'sample'},'@observed']]]),
+                        'result':dict(kind='steps',style='results',
+                                      items=[['Reading',{'$ref':'sample'},'@observed']])})
+        edit = dict(op='editComposition',id='main',set={'data':{'sample':6},'roles':{'observed':'purple'}})
+
+        def stream(provider, prompt, usage, *, model):
+            context = json.loads(prompt)
+            if context['scene']:
+                self.assertEqual(context['scene'][0]['layoutSummary'][0]['blocks'][1]['id'], 'result')
+                yield json.dumps(edit)
+            else:
+                self.assertEqual(context['drawing_contract'], 'composition')
+                raw = json.dumps(spec)
+                yield raw[:47]
+                yield raw[47:]
+
+        with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server, patch('app.stream_http',side_effect=stream):
+            threading.Thread(target=server.serve_forever,daemon=True).start()
+            origin = f'http://127.0.0.1:{server.server_port}'
+            def draw(text, scene):
+                payload = dict(provider='direct',session='compose',text=text,scene=scene,recent=[],
+                               model='gpt-6.2-sol',capture=True)
+                request = Request(origin+'/api/turn',json.dumps(payload).encode(),
+                                  headers={'Origin':origin,'Content-Type':'application/json'})
+                with urlopen(request) as response:
+                    results = [json.loads(line) for line in response]
+                self.assertFalse(any(event['type']=='error' for event in results))
+                return next(event for event in results if event['type']=='command' and event['command']['op']=='panel')
+
+            try:
+                first = draw('Show the sampled value. Use the composition API.', [])
+                second = draw('Increase the measured value to six.', [first['command']])
+                self.assertEqual(first['command']['layoutSummary'], second['command']['layoutSummary'])
+                self.assertEqual(second['command']['data']['sample'], 6)
+                self.assertEqual(second['command']['roles']['observed'], ['purple','Observed'])
+                self.assertEqual(second['svg'].count('>6</'), 2)
+            finally:
+                server.shutdown()
+
     def test_model_and_capture_are_per_request(self):
         def stream(provider,prompt,usage,*,model):
             yield json.dumps({'op':'panel','id':'p','kind':'array','title':model,'values':['A']})

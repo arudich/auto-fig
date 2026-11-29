@@ -25,6 +25,10 @@ const fig = (() => {
     draw('rect',attributes);
   }
   function path(points, color = ink, fill = 'none', weight = 3) {
+    if (typeof fill === 'number') {
+      weight = fill;
+      fill = 'none';
+    }
     draw(fill === 'none' ? 'polyline' : 'polygon', {
       points: points.map(p => p.map(n => n.toFixed(2)).join(',')).join(' '),
       fill, stroke: color, 'stroke-width': weight, 'stroke-linejoin': 'round'});
@@ -87,7 +91,11 @@ const fig = (() => {
         line(a, b, color, 2);
       }
       const anchor = value ? a.map((n, i) => (n + b[i]) / 2) : p;
-      callout(anchor, `${label} ${+value.toPrecision(5)}`.trim(), color);
+      const prefix = String(label ?? '').trim();
+      const measured = String(+value.toPrecision(5));
+      const caption = prefix && !Number.isFinite(Number(prefix.replace('−','-')))
+        ? `${prefix} ${measured}` : measured;
+      callout(anchor, caption, color);
       return value;
     }
     return {at,path:dataPath,curve,band,gap,

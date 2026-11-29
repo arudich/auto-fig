@@ -480,7 +480,7 @@ def step_data(block):
         label,value,*details=items(item,4,2)
         tone = details[0] if details else 'neutral'
         note = details[1] if len(details)>1 else ''
-        yield words(label,68),words(value,320),tone,words(note,240)
+        yield words(label,68),words(value,320),tone,words(note,420)
 
 
 def result_emphasis(style, value):

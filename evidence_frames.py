@@ -153,6 +153,8 @@ def read_mark(mark, named, functions, roles):
             dx, dy = abs(a[0] - b[0]), abs(a[1] - b[1])
             if min(dx, dy) > 1e-8:
                 raise ValueError('A gap measures two positions that share x or y.')
+            if re.fullmatch(r'[+−-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?',label.strip()):
+                label = ''
             label = f'{label} {max(dx, dy):.5g}'.strip()
     elif kind=='ellipse':
         coordinates=list(ellipse(data))

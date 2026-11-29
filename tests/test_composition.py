@@ -116,6 +116,15 @@ class TestComposition(unittest.TestCase):
         self.assertEqual(diag.get('height'),'100')
         self.assertGreater(int(rule.get('height')),110)
 
+    def test_long_supporting_notes_wrap_instead_of_losing_the_figure(self):
+        note = 'The first reading must stay inside the band after it settles. ' * 5
+        spec = panel(['rule'], {'rule':dict(kind='steps',style='results',
+                    items=[['Remaining Time','4 seconds','teal',note]])})
+        root = ET.fromstring(draw(spec)['svg']).find('{*}svg')
+        text = ' '.join(root.itertext())
+        self.assertEqual(text.count('first reading'), 5)
+        self.assertIn('4 seconds', text)
+
     def test_edits_refresh_data_roles_and_order_without_repeating_blocks(self):
         spec = panel([['table','check']],{
             'table':dict(kind='matrix',values=[[[

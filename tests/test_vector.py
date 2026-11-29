@@ -54,6 +54,24 @@ class VectorTests(unittest.TestCase):
         self.assertIn('Remaining: 3',' '.join(root.itertext()))
         self.assertEqual(len(root.findall('{*}line[@stroke-dasharray="4 4"]')),2)
 
+    def test_paths_accept_a_line_width_in_place_of_a_fill(self):
+        panel = dict(kind='vector',height=300,program="""
+            const f=fig.frame([50,10,900,250],[0,2],[0,4]);
+            f.path([[0,0],[1,1],[2,4]],colors.blue.ink,2.5);
+            fig.path([[20,50],[50,50]],colors.teal.ink,4);
+        """)
+        paths = ElementTree.fromstring(figures.render(panel)).findall('{*}polyline')
+        self.assertEqual([path.get('stroke-width') for path in paths], ['2.5','4'])
+        self.assertTrue(all(path.get('fill') == 'none' for path in paths))
+
+    def test_computed_gap_does_not_repeat_a_literal_numeric_caption(self):
+        panel = dict(kind='vector',height=300,program="""
+            const f=fig.frame([50,10,900,250],[0,4],[0,8]);
+            f.gap([2,4],[2,7],String(3),colors.teal.ink);
+        """)
+        root=ElementTree.fromstring(figures.render(panel))
+        self.assertEqual([label.text for label in root.findall('{*}text')], ['3'])
+
     def test_filled_geometry_protects_the_closing_edge_of_a_face(self):
         from vector_labels import shape_stroke
         outline = shape_stroke('polygon', {'points':'0,0 100,0 100,100'})
