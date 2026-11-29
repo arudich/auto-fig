@@ -1,0 +1,15 @@
+Figure API for this turn
+Use a complete op:"panel" of kind:"vector" with an id, headline, title, height (180–1800), and a program string. Canvas width is 1000. Canvas coordinates go down in Y. The program is JavaScript. It can calculate, loop and draw static marks. The outer plate already draws the headline and title.
+
+For repeated views of a common example, compute the data once and reuse a painter. This example lays out two views and labels the same datum in each:
+const views=[{label:'Before',at:[2,3]},{label:'After',at:[4,3]}];
+fig.compare([44,30,912,300],views,(view,w,h)=>{
+  const f=fig.frame([32,24,w-68,h-52],[0,6],[0,5]);
+  f.line([0,0],[6,0],'#697c90',1);
+  fig.probe(f.at(...view.at),'P',[24,-25],'#355f97');
+});
+fig.compare takes 2–3 titled views. Each painter gets the same sized, clipped local canvas starting at (0,0). fig.frame maps from data coordinates with Y up. f.at returns a canvas point. fig.probe places a haloed mark at its exact canvas coordinate and puts a short label at the supplied pixel offset. Repeat the name and color for a corresponding datum. Put the labels in open space.
+
+Use fig.text(x,y,label,size=18,color,anchor="middle"), fig.line([x,y],[x,y],color,width), fig.arrow(from,to,color), fig.circle(x,y,r,color), fig.rect({x,y,width,height,fill,stroke,rx}), and fig.path(points,stroke,fill="none",width=3). fig.path closes a filled polygon. f.path, f.line and f.arrow accept data coordinates. f.curve(t=>[x,y],lo,hi,color) uses 513 samples. fig.snapshots([left,top,width,height],states,paint) stacks 2–4 titled local canvases when the reading sequence runs down the page.
+
+For custom marks use draw(tag,attributes,optionalLabel). Supported tags are path, polygon, polyline, rect, circle, ellipse, line and text. Use standard SVG position and stroke attributes, quoted hyphenated keys and literal colors. No external code or markup. A single view, an overlay or a custom composition may explain the subject better than repeated panels. Use the composition that lets the reader trace the evidence.
