@@ -14,6 +14,20 @@ def panel(kind, label):
 
 
 class DisplayMathTests(unittest.TestCase):
+    def test_annotations_render_above_and_below_a_factored_expression(self):
+        from math_labels import svg_math
+        under = r'$x=x_0-\underbrace{\frac{v^\top b}{1+v^\top u}}_{\text{coefficient}}u$'
+        over = r'$x=x_0-\overbrace{\frac{v^\top b}{1+v^\top u}}^{\text{coefficient}}u$'
+        _, width, under_height, depth = svg_math(under,22,700)
+        _, other_width, over_height, over_depth = svg_math(over,22,700)
+        self.assertAlmostEqual(width,other_width)
+        self.assertGreater(min(under_height,over_height),35)
+        self.assertGreater(depth,over_depth)
+        group=ET.fromstring(render(panel('vector',under))).find('.//{*}g[@role="img"]')
+        self.assertEqual(group.get('aria-label'),under)
+        with self.assertRaisesRegex(ValueError,'braced expression'):
+            render(panel('vector',r'$x=\underbrace x$'))
+
     def test_vector_formula_can_include_a_matrix_and_surrounding_terms(self):
         label=r'$R=\frac15\begin{pmatrix}3&4\\-4&3\end{pmatrix},\quad RA$'
         svg=ET.fromstring(render(panel('vector',label)))

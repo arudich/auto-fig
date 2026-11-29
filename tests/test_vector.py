@@ -98,6 +98,15 @@ class VectorTests(unittest.TestCase):
         self.assertEqual(label.get('font-size'),'18')
         self.assertEqual(label.get('y'),'32.0')
 
+    def test_box_preserves_three_lines_with_typographic_spacing_when_tight(self):
+        panel=dict(kind='vector',height=240,program="""
+            fig.textBox([50,20,327,53],
+                'The extra force changes the period, adds $2a$ to each spring and shifts the expected reading.',
+                {size:17,color:colors.blue.ink});
+        """)
+        root=ElementTree.fromstring(figures.render(panel))
+        self.assertEqual(sum(node.tag.endswith(('}g','}text')) for node in root),3)
+
     def test_filled_geometry_protects_the_closing_edge_of_a_face(self):
         from vector_labels import shape_stroke
         outline = shape_stroke('polygon', {'points':'0,0 100,0 100,100'})

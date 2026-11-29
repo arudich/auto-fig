@@ -173,6 +173,8 @@ def boxed_text(attrs, label, width, height):
         lines = [part for line in wrap(label,chosen,available,weight,measure)
                  for part in ([line] if measure(line,chosen,weight)<=available else math_clauses(line))]
         heights = list(line_heights(lines,chosen,weight))
+        if chosen == minimum and len(heights) > 1 and sum(heights) > h + 4:
+            heights = [row_height-2 for row_height in heights]
         # Line heights include interline spacing. The outer faces of the
         # first and last line can use that space without clipping text.
         if sum(heights)>h+4 or any(measure(line,chosen,weight)>available for line in lines):

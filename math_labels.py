@@ -26,6 +26,7 @@ RELATION_NAMES = {'le': 'leq', 'ge': 'geq', 'ne': 'neq'}
 ERROR = 'Use balanced $...$ for a body equation, or write the label in Unicode.'
 MATRIX = re.compile(r'\\begin\{(pmatrix|bmatrix|Bmatrix|vmatrix|Vmatrix|matrix)\}(.*?)\\end\{\1\}',re.S)
 MATRIX_BRACKETS = {'pmatrix':'()', 'bmatrix':'[]', 'Bmatrix':'{}', 'vmatrix':'||', 'Vmatrix':'‖‖'}
+BRACE = re.compile(r'\\(underbrace|overbrace)(?![A-Za-z])')
 TEXT_LOCK = threading.RLock()
 
 
@@ -186,31 +187,97 @@ def matrix_shape(match,font):
     return path,right,extent.height,max(0,-extent.y0)
 
 
-def math_with_matrices(text,font):
+def math_group(text, start):
+    while start < len(text) and text[start].isspace():
+        start += 1
+    if start >= len(text) or text[start] != '{':
+        raise ValueError('Supply a braced expression after an equation brace.')
+    depth, cursor = 1, start + 1
+    while cursor < len(text):
+        char = text[cursor]
+        if char == '\\':
+            cursor += 2
+            continue
+        depth += int(char=='{') - int(char=='}')
+        if not depth:
+            return text[start+1:cursor], cursor+1
+        cursor += 1
+    raise ValueError('Close the equation brace with a matching } mark.')
+
+
+def annotated_brace(body, label, font, over, depth):
+    size = font.get_size_in_points()
+    annotation = font.copy()
+    annotation.set_size(max(10, size * .69))
+    main, advance, _, _ = display_shape('$'+body+'$',font,depth+1)
+    caption, span, _, _ = display_shape('$'+label+'$',annotation,depth+1) if label else (None,0,0,0)
+    width = max(advance, span)
+    glyph = math_shape(r'$\{$',font)[0].transformed(Affine2D().rotate_deg(-90 if over else 90))
+    bound = glyph.get_extents()
+    main_bounds = main.get_extents()
+    brace_height = .34 * size
+    bottom = main_bounds.y1 + .10*size if over else main_bounds.y0 - .44*size
+    glyph = glyph.transformed(Affine2D().translate(-bound.x0,-bound.y0)
+                  .scale(advance/bound.width,brace_height/bound.height)
+                  .translate((width-advance)/2,bottom))
+    fragments = [main.transformed(Affine2D().translate((width-advance)/2,0)),glyph]
+    if caption is not None:
+        bounds = caption.get_extents()
+        baseline = (bottom+brace_height+.10*size-bounds.y0 if over else bottom-.12*size-bounds.y1)
+        fragments.append(caption.transformed(Affine2D().translate((width-span)/2,baseline)))
+    return Path.make_compound_path(*fragments),width
+
+
+def structured_math(part, font, depth):
+    cursor = 0
+    while cursor < len(part):
+        matrix = MATRIX.search(part,cursor)
+        brace = BRACE.search(part,cursor)
+        if matrix and (not brace or matrix.start() < brace.start()):
+            shape, advance, _, _ = matrix_shape(matrix,font)
+            start, cursor = matrix.span()
+        elif brace:
+            start = brace.start()
+            body, cursor = math_group(part,brace.end())
+            label = ''
+            trailing = part[cursor:].lstrip()
+            over = brace[1]=='overbrace'
+            if trailing.startswith('^' if over else '_'):
+                label, cursor = math_group(part,len(part)-len(trailing)+1)
+            shape, advance = annotated_brace(body,label,font,over,depth)
+        else:
+            break
+        yield start, cursor, shape, advance
+
+
+def display_shape(text,font,depth=0):
+    if depth > 8:
+        raise ValueError('Give nested equation annotations their own display lines.')
+    if not (MATRIX.search(text) or BRACE.search(text)):
+        return math_shape(text,font)
     fragments=[]
     x=0
     in_math=False
     for part in DOLLAR.split(text):
-        matches=list(MATRIX.finditer(part)) if in_math else []
+        matches=list(structured_math(part,font,depth)) if in_math else []
         cursor=0
-        for match in [*matches,None]:
-            end=match.start() if match else len(part)
+        for match in [*matches,(len(part),len(part),None,0)]:
+            end,next_cursor,structure,advance=match
             rest=part[cursor:end]
             if rest.strip():
                 if in_math:
-                    shape,advance,_,_=math_shape('$'+rest+'$',font)
+                    shape,rest_width,_,_=math_shape('$'+rest+'$',font)
                 else:
                     shape=TextPath((0,0),rest,size=font.get_size_in_points(),prop=font)
-                    advance=TextToPath().get_text_width_height_descent(rest,font,ismath=False)[0]
+                    rest_width=TextToPath().get_text_width_height_descent(rest,font,ismath=False)[0]
                 fragments.append(shape.transformed(Affine2D().translate(x,0)))
-                x+=advance
+                x+=rest_width
             elif rest and not in_math:
                 x+=TextToPath().get_text_width_height_descent(rest,font,ismath=False)[0]
-            if match:
-                shape,advance,_,_=matrix_shape(match,font)
-                fragments.append(shape.transformed(Affine2D().translate(x,0)))
+            if structure is not None:
+                fragments.append(structure.transformed(Affine2D().translate(x,0)))
                 x+=advance
-                cursor=match.end()
+            cursor=next_cursor
         in_math=not in_math
     shape=Path.make_compound_path(*fragments)
     bounds=shape.get_extents()
@@ -222,7 +289,7 @@ def svg_math(text, size, weight):
     """Produce a self-contained glyph path with an advance width in SVG units."""
     with TEXT_LOCK:
         font = FontProperties(family='DejaVu Sans', size=size, weight=weight)
-        outline, advance, height, depth = math_with_matrices(text,font) if MATRIX.search(text) else math_shape(text,font)
+        outline, advance, height, depth = display_shape(text,font)
     letters = {Path.MOVETO:'M', Path.LINETO:'L', Path.CURVE3:'Q', Path.CURVE4:'C', Path.CLOSEPOLY:'Z'}
     pieces = []
     for coords, code in outline.iter_segments(curves=True, simplify=False):
