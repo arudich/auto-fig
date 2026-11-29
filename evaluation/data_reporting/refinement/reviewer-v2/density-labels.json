@@ -1,0 +1,126 @@
+{
+  "id": "density-labels",
+  "model": "gpt-6.2-sol",
+  "condition": "reviewer-v2",
+  "commands": [],
+  "previewSha256": "fb3d181f6ac7e992062f48f0e186f0a5ef7e8e527ad71d5123d3e817fb6f36b1",
+  "reviewImage": "evaluation/human/reader-rooms/images/fb3d181f6ac7e992062f48f0e186f0a5ef7e8e527ad71d5123d3e817fb6f36b1.png",
+  "originalObjective": "Plot this two-dimensional density estimate as a heatmap. Help a reader spot the two common combinations of eruption duration and waiting time. Use waiting time on the horizontal axis, eruption duration on the vertical axis, and label the density scale. Keep the low-density gap visible.",
+  "prompt": "{\"originalQuestion\": \"Plot this two-dimensional density estimate as a heatmap. Help a reader spot the two common combinations of eruption duration and waiting time. Use waiting time on the horizontal axis, eruption duration on the vertical axis, and label the density scale. Keep the low-density gap visible.\", \"readerRequest\": \"\"}",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nBefore proposing an edit, inspect the picture for hidden glyphs under later artwork, leaders that touch letters, and unintended background-colored seams between adjacent samples. A blocky raster can still be correct. Check whether a repeated view preserves the same coordinates and shows the changing state of the evidence as well as the moving summary marks. When the data's changing membership or category explains that movement, check whether the individual marks carry the same category encoding as the summary. Check annotation economy: keep labels that identify measurements or explain a relationship, and flag text that only names already-obvious negative space. Name each material defect you can actually point to, then prioritize one coherent repair. A clean panel with visible evidence can be kept.\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.",
+  "responseFormat": {
+    "type": "json_schema",
+    "name": "visual_edit_review",
+    "strict": true,
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "trace",
+        "observation",
+        "instruction",
+        "preserve"
+      ],
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "revise",
+            "finish"
+          ]
+        },
+        "trace": {
+          "type": "string"
+        },
+        "observation": {
+          "type": "string"
+        },
+        "instruction": {
+          "type": "string"
+        },
+        "preserve": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "usage": {
+    "input_tokens": 5299,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 247,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5546,
+    "attribution": {
+      "items": {
+        "msg_0b8f9b9f94923e51016b0c8d0e0d0c87d29699661308e388ff": {
+          "input_tokens": 4570,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 68,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 4502,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0b8f9b9f94923e51016b0c8d0f5e0087d2a3b50a5d3c7f758c": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 247,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 247
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 647,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        },
+        "text.format": {
+          "input_tokens": 80,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\n  \"decision\": \"revise\",\n  \"trace\": \"The heatmap answers the requested question: which waiting times and eruption durations commonly occur together? With waiting time on the horizontal axis and duration on the vertical, the two warm patches and circled peaks show about 53 minutes paired with 1.9 minutes and 80 minutes paired with 4.4 minutes; the labeled density scale explains the colors, and the dark band shows the separation.\",\n  \"observation\": \"The long-eruption leader touches the heading, interrupting the eye’s path from the label to the peak. The “Low-density gap” label adds clutter where the color already shows the gap; the result headline fits this data-specific question.\",\n  \"instruction\": \"Move the long-eruption callout just below its leader, leaving visible clearance above the letters, and remove the gap label. Check that both peak labels are easy to trace to their circles and that the dark separation reads without text.\",\n  \"preserve\": \"Keep the heatmap values and colors, axis orientation and units, labeled density scale, both peak markers and coordinate callouts, and the finding-led headline.\"\n}",
+  "review": {
+    "decision": "revise",
+    "trace": "The heatmap answers the requested question: which waiting times and eruption durations commonly occur together? With waiting time on the horizontal axis and duration on the vertical, the two warm patches and circled peaks show about 53 minutes paired with 1.9 minutes and 80 minutes paired with 4.4 minutes; the labeled density scale explains the colors, and the dark band shows the separation.",
+    "observation": "The long-eruption leader touches the heading, interrupting the eye’s path from the label to the peak. The “Low-density gap” label adds clutter where the color already shows the gap; the result headline fits this data-specific question.",
+    "instruction": "Move the long-eruption callout just below its leader, leaving visible clearance above the letters, and remove the gap label. Check that both peak labels are easy to trace to their circles and that the dark separation reads without text.",
+    "preserve": "Keep the heatmap values and colors, axis orientation and units, labeled density scale, both peak markers and coordinate callouts, and the finding-led headline."
+  },
+  "status": "complete",
+  "elapsedMs": 6868
+}

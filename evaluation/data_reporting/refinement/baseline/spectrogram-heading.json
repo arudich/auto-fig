@@ -1,0 +1,126 @@
+{
+  "id": "spectrogram-heading",
+  "model": "gpt-6.2-sol",
+  "condition": "baseline",
+  "commands": [],
+  "previewSha256": "e6b5d742da0c6c1c4b828fec0c5f5c52e98bcf2548585966213d1d5558597004",
+  "reviewImage": "evaluation/human/reader-rooms/images/e6b5d742da0c6c1c4b828fec0c5f5c52e98bcf2548585966213d1d5558597004.png",
+  "originalObjective": "Report what the waveform and the time-frequency view reveal about this recorded signal. Align both views in time so a reader can find the crossing of the two frequency sweeps and follow each sweep on both sides of it. Use the supplied power grid and a labeled color scale.",
+  "prompt": "{\"originalQuestion\": \"Report what the waveform and the time-frequency view reveal about this recorded signal. Align both views in time so a reader can find the crossing of the two frequency sweeps and follow each sweep on both sides of it. Use the supplied power grid and a labeled color scale.\", \"readerRequest\": \"\"}",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.",
+  "responseFormat": {
+    "type": "json_schema",
+    "name": "visual_edit_review",
+    "strict": true,
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "trace",
+        "observation",
+        "instruction",
+        "preserve"
+      ],
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "revise",
+            "finish"
+          ]
+        },
+        "trace": {
+          "type": "string"
+        },
+        "observation": {
+          "type": "string"
+        },
+        "instruction": {
+          "type": "string"
+        },
+        "preserve": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "usage": {
+    "input_tokens": 5517,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 256,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5773,
+    "attribution": {
+      "items": {
+        "msg_038760dd32499632016b0c8c87d25c87d2990edb6508f66b0c": {
+          "input_tokens": 4930,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 68,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 4862,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_038760dd32499632016b0c8c8917e487d285bd4741b895e0bc": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 256,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 256
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 505,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        },
+        "text.format": {
+          "input_tokens": 80,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\n  \"decision\": \"revise\",\n  \"trace\": \"The figure answers what the two views reveal about this recording: the waveform shows their combined oscillation, while the power grid shows a rising ridge and a falling ridge that swap vertical order near 2.7 s and 35 Hz. Matching callout colors identify each sweep on both sides, and the dashed guide aligns the circled crossing with the waveform above.\",\n  \"observation\": \"The waveform panel visibly clips the bottom of its own heading and almost all of the blue crossing-time label. The crossing is still recoverable from the lower panel and footer, but the annotation that should identify it in the waveform is unreadable.\",\n  \"instruction\": \"Reserve a header strip above the waveform, with “Waveform” at left and “Crossing ≈ 2.7 s” anchored to the dashed guide. Check that both labels are fully visible and that the guide still meets the circled crossing at the same horizontal position.\",\n  \"preserve\": \"Keep the result headline, which fits this recording-specific question, and retain the waveform, shared time alignment, supplied power grid, paired sweep callouts, crossing marker, and labeled power-density scale.\"\n}",
+  "review": {
+    "decision": "revise",
+    "trace": "The figure answers what the two views reveal about this recording: the waveform shows their combined oscillation, while the power grid shows a rising ridge and a falling ridge that swap vertical order near 2.7 s and 35 Hz. Matching callout colors identify each sweep on both sides, and the dashed guide aligns the circled crossing with the waveform above.",
+    "observation": "The waveform panel visibly clips the bottom of its own heading and almost all of the blue crossing-time label. The crossing is still recoverable from the lower panel and footer, but the annotation that should identify it in the waveform is unreadable.",
+    "instruction": "Reserve a header strip above the waveform, with “Waveform” at left and “Crossing ≈ 2.7 s” anchored to the dashed guide. Check that both labels are fully visible and that the guide still meets the circled crossing at the same horizontal position.",
+    "preserve": "Keep the result headline, which fits this recording-specific question, and retain the waveform, shared time alignment, supplied power grid, paired sweep callouts, crossing marker, and labeled power-density scale."
+  },
+  "status": "complete",
+  "elapsedMs": 7485
+}

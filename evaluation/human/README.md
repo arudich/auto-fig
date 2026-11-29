@@ -42,6 +42,50 @@ Open a review to read the complete original turn. Signal names and summaries are
 | [Revision 1](reader-rooms/images/b21a039735bc54087fec438255a6cb25f2eaca86ea3e9f357cd147b460eadf5f.png) | revise | — |
 | [Revision 2](reader-rooms/images/f553e7d880966968f6bc9dc6868d46228eb3c73365ead353a015ac58382745aa.png) | slide-ready | current |
 
+### Crossing Frequency Sweeps
+
+[Original transcript and every selection](reader-rooms/data-crossing-chirps.json)
+
+| Reviewed figure | Latest slide decision | Latest preference vs. parent |
+|---|---|---|
+| [Revision 1](reader-rooms/images/e6b5d742da0c6c1c4b828fec0c5f5c52e98bcf2548585966213d1d5558597004.png) | — | — |
+| [Revision 2](reader-rooms/images/0b4d8abb88433fc55a375b7bd29fa46c9286b5b6559fee1a180b33fa2429585b.png) | slide-ready | current |
+
+### K-Means Center Movement in 3D
+
+[Original transcript and every selection](reader-rooms/data-kmeans-3d-trajectory.json)
+
+| Reviewed figure | Latest slide decision | Latest preference vs. parent |
+|---|---|---|
+| [Revision 1](reader-rooms/images/292912880e3f63e7b967664561dc1437290960f674f3bfb8007859db4ff02f87.png) | — | — |
+| [Revision 2](reader-rooms/images/fa5eaf5008038c3cbdef636ae14d899fe55cd7a9d9a46da44753cc79f5bc88f2.png) | slide-ready | — |
+
+### Mauna Loa Monthly CO₂
+
+[Original transcript and every selection](reader-rooms/data-mauna-loa-co2.json)
+
+| Reviewed figure | Latest slide decision | Latest preference vs. parent |
+|---|---|---|
+| [Revision 1](reader-rooms/images/cb77e024648be4fb439c471dcbf7789230b05be0a9f78e8273c48e5f0b39970f.png) | slide-ready | — |
+
+### Old Faithful Eruption and Waiting-Time Density
+
+[Original transcript and every selection](reader-rooms/data-old-faithful-density.json)
+
+| Reviewed figure | Latest slide decision | Latest preference vs. parent |
+|---|---|---|
+| [Revision 1](reader-rooms/images/fb3d181f6ac7e992062f48f0e186f0a5ef7e8e527ad71d5123d3e817fb6f36b1.png) | revise | — |
+| [Revision 2](reader-rooms/images/1fe9be98552417671799a4e41e30f98b901a657150106cb02393acf2432d4d45.png) | revise | — |
+| [Revision 3](reader-rooms/images/2d544f92f724db5b7993e095052579899d28bf4b87229e9e39d7767cd6da097a.png) | slide-ready | current |
+
+### Penguin Bill Trends by Species
+
+[Original transcript and every selection](reader-rooms/data-penguin-bill-trends.json)
+
+| Reviewed figure | Latest slide decision | Latest preference vs. parent |
+|---|---|---|
+| [Revision 1](reader-rooms/images/d46511956ba5498cb5c9313a73df2d0785ffd8d026020869d05a3fcb506230cd.png) | slide-ready | — |
+
 ### Heat Diffusion on a Graph
 
 [Original transcript and every selection](reader-rooms/graph-diffusion.json)

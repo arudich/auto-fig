@@ -1,0 +1,126 @@
+{
+  "id": "density-labels",
+  "model": "gpt-6.2-sol",
+  "condition": "baseline",
+  "commands": [],
+  "previewSha256": "fb3d181f6ac7e992062f48f0e186f0a5ef7e8e527ad71d5123d3e817fb6f36b1",
+  "reviewImage": "evaluation/human/reader-rooms/images/fb3d181f6ac7e992062f48f0e186f0a5ef7e8e527ad71d5123d3e817fb6f36b1.png",
+  "originalObjective": "Plot this two-dimensional density estimate as a heatmap. Help a reader spot the two common combinations of eruption duration and waiting time. Use waiting time on the horizontal axis, eruption duration on the vertical axis, and label the density scale. Keep the low-density gap visible.",
+  "prompt": "{\"originalQuestion\": \"Plot this two-dimensional density estimate as a heatmap. Help a reader spot the two common combinations of eruption duration and waiting time. Use waiting time on the horizontal axis, eruption duration on the vertical axis, and label the density scale. Keep the low-density gap visible.\", \"readerRequest\": \"\"}",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.",
+  "responseFormat": {
+    "type": "json_schema",
+    "name": "visual_edit_review",
+    "strict": true,
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "trace",
+        "observation",
+        "instruction",
+        "preserve"
+      ],
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "revise",
+            "finish"
+          ]
+        },
+        "trace": {
+          "type": "string"
+        },
+        "observation": {
+          "type": "string"
+        },
+        "instruction": {
+          "type": "string"
+        },
+        "preserve": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "usage": {
+    "input_tokens": 5157,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 238,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5395,
+    "attribution": {
+      "items": {
+        "msg_038abc1eedf1b081016b0c8c87bce087d2aa60615e46391690": {
+          "input_tokens": 4570,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 68,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 4502,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_038abc1eedf1b081016b0c8c88e88487d2a2f7bfcb69aba112": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 238,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 238
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 505,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        },
+        "text.format": {
+          "input_tokens": 80,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\n  \"decision\": \"revise\",\n  \"trace\": \"The heatmap answers the requested question: which waiting times and eruption durations commonly occur together? The labeled density scale and two circled hotspots show peaks near a 53-minute wait and 1.9-minute eruption, and an 80-minute wait and 4.4-minute eruption, with a dark low-density gap between them.\",\n  \"observation\": \"The horizontal segment of the upper-right peak’s leader line crosses the tops of the letters in “Long Eruptions,” making that callout harder to read. The headline fits the request for a finding from this specific estimate.\",\n  \"instruction\": \"Move the two-line “Long Eruptions” callout slightly down into the dark space below its leader line. Check that there is a clear gap between the line and the text and that the line still leads directly to the circled peak.\",\n  \"preserve\": \"Keep waiting time on the horizontal axis, eruption duration on the vertical axis, and the labeled density scale. Preserve both peak markers, their approximate values, and the visible low-density gap.\"\n}",
+  "review": {
+    "decision": "revise",
+    "trace": "The heatmap answers the requested question: which waiting times and eruption durations commonly occur together? The labeled density scale and two circled hotspots show peaks near a 53-minute wait and 1.9-minute eruption, and an 80-minute wait and 4.4-minute eruption, with a dark low-density gap between them.",
+    "observation": "The horizontal segment of the upper-right peak’s leader line crosses the tops of the letters in “Long Eruptions,” making that callout harder to read. The headline fits the request for a finding from this specific estimate.",
+    "instruction": "Move the two-line “Long Eruptions” callout slightly down into the dark space below its leader line. Check that there is a clear gap between the line and the text and that the line still leads directly to the circled peak.",
+    "preserve": "Keep waiting time on the horizontal axis, eruption duration on the vertical axis, and the labeled density scale. Preserve both peak markers, their approximate values, and the visible low-density gap."
+  },
+  "status": "complete",
+  "elapsedMs": 7052
+}

@@ -1,0 +1,132 @@
+{
+  "id": "snapshot-assignments",
+  "model": "gpt-6.2-sol",
+  "condition": "reviewer-v2",
+  "commands": [],
+  "previewSha256": "292912880e3f63e7b967664561dc1437290960f674f3bfb8007859db4ff02f87",
+  "reviewImage": "evaluation/human/reader-rooms/images/292912880e3f63e7b967664561dc1437290960f674f3bfb8007859db4ff02f87.png",
+  "originalObjective": "Show how these three k-means centers move through the same 3D point cloud. Use the fixed original points in every view. Make initialization, a middle iteration, and convergence comparable from a common camera. Connect the movement to the measured decrease in the objective.",
+  "prompt": "{\"originalQuestion\": \"Show how these three k-means centers move through the same 3D point cloud. Use the fixed original points in every view. Make initialization, a middle iteration, and convergence comparable from a common camera. Connect the movement to the measured decrease in the objective.\", \"readerRequest\": \"\"}",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nBefore proposing an edit, inspect the picture for hidden glyphs under later artwork, leaders that touch letters, and unintended background-colored seams between adjacent samples. A blocky raster can still be correct. Check whether a repeated view preserves the same coordinates and shows the changing state of the evidence as well as the moving summary marks. When the data's changing membership or category explains that movement, check whether the individual marks carry the same category encoding as the summary. Check annotation economy: keep labels that identify measurements or explain a relationship, and flag text that only names already-obvious negative space. Name each material defect you can actually point to, then prioritize one coherent repair. A clean panel with visible evidence can be kept.\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.",
+  "responseFormat": {
+    "type": "json_schema",
+    "name": "visual_edit_review",
+    "strict": true,
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "trace",
+        "observation",
+        "instruction",
+        "preserve"
+      ],
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "revise",
+            "finish"
+          ]
+        },
+        "trace": {
+          "type": "string"
+        },
+        "observation": {
+          "type": "string"
+        },
+        "instruction": {
+          "type": "string"
+        },
+        "preserve": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "usage": {
+    "input_tokens": 5478,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 473,
+    "output_tokens_details": {
+      "reasoning_tokens": 190
+    },
+    "total_tokens": 5951,
+    "attribution": {
+      "items": {
+        "msg_099948c452463d39016b0c8d14a6cc87d2b6efa29fc03a8aa7": {
+          "input_tokens": 4749,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 67,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 4682,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_099948c452463d39016b0c8d1a878c87d2b14c5c5462e0c29f": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 283,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 283
+            }
+          ]
+        },
+        "rs_099948c452463d39016b0c8d1a44a087d2ad8b742e21463fc0": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 190
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 647,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        },
+        "text.format": {
+          "input_tokens": 80,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\n  \"decision\": \"revise\",\n  \"trace\": \"The headline fits this specific run: the same point pattern and grid recur at t = 0, 2, and 4, while colored diamonds and arrows show the centers moving. The filled markers at those same iterations link the snapshots to measured inertia values of 1403.65, 463.45, and 72.28.\",\n  \"observation\": \"The first inference the marks don’t support is which points each center is moving to represent: all 66 points are gray, so proximity in the projection is the reader’s only cue to membership. The captions report that the centers can move and lower inertia without changing assignments on the final update, but the point marks do not show those assignments.\",\n  \"instruction\": \"Give each existing point a muted outline in the color of its actual assigned center at that iteration, matching the diamond legend and leaving its position unchanged. Check that a reader can track the same dot across panels and tell whether its assignment changed without inferring membership from screen distance.\",\n  \"preserve\": \"Keep the fixed 66 points, common orthographic camera and scale, center paths, and measured inertia curve with the three snapshot iterations emphasized. Retain the final-update comparison, since t = 3 is not shown as a point-cloud panel.\"\n}",
+  "review": {
+    "decision": "revise",
+    "trace": "The headline fits this specific run: the same point pattern and grid recur at t = 0, 2, and 4, while colored diamonds and arrows show the centers moving. The filled markers at those same iterations link the snapshots to measured inertia values of 1403.65, 463.45, and 72.28.",
+    "observation": "The first inference the marks don’t support is which points each center is moving to represent: all 66 points are gray, so proximity in the projection is the reader’s only cue to membership. The captions report that the centers can move and lower inertia without changing assignments on the final update, but the point marks do not show those assignments.",
+    "instruction": "Give each existing point a muted outline in the color of its actual assigned center at that iteration, matching the diamond legend and leaving its position unchanged. Check that a reader can track the same dot across panels and tell whether its assignment changed without inferring membership from screen distance.",
+    "preserve": "Keep the fixed 66 points, common orthographic camera and scale, center paths, and measured inertia curve with the three snapshot iterations emphasized. Retain the final-update comparison, since t = 3 is not shown as a point-cloud panel."
+  },
+  "status": "complete",
+  "elapsedMs": 11577
+}

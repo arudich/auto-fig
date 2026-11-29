@@ -15,9 +15,11 @@ REVIEW_FORMAT = dict(type='json_schema', name='visual_edit_review', strict=True,
 
 DESIGN_BRIEF = """If the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image."""
 
+VISIBLE_EVIDENCE = """Before proposing an edit, inspect the picture for hidden glyphs under later artwork, leaders that touch letters, and unintended background-colored seams between adjacent samples. A blocky raster can still be correct. Check whether a repeated view preserves the same coordinates and shows the changing state of the evidence as well as the moving summary marks. When the data's changing membership or category explains that movement, check whether the individual marks carry the same category encoding as the summary. Check annotation economy: keep labels that identify measurements or explain a relationship, and flag text that only names already-obvious negative space. Name each material defect you can actually point to, then prioritize one coherent repair. A clean panel with visible evidence can be kept."""
+
 def instructions():
     base=RUBRIC.read_text().replace('For this individual image,','Consider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image,')
-    return base+'\n'+DESIGN_BRIEF
+    return base+'\n'+VISIBLE_EVIDENCE+'\n'+DESIGN_BRIEF
 
 def review(objective, png, focus, record, *, rubric=None, model=MODEL, structured=False):
     if model not in MODELS:raise ValueError('Unknown visual reviewer.')
