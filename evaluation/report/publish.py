@@ -1,6 +1,7 @@
 """Rebuild the visual report locally using approved Sol templates and observed data."""
 import argparse
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
@@ -19,7 +20,7 @@ def link(path):
     return os.path.relpath(path,OUT).replace(' ','%20')
 
 
-def publish():
+def publish(workers=2):
     approved=json.loads((OUT/'approved.json').read_text())
     authors={name:OUT/'authors'/file for name,file in approved.items()}
     atlas=json.loads(authors['atlas'].read_text())
@@ -33,6 +34,7 @@ def publish():
     cache_path=folder/'manifest.json'
     cache=json.loads(cache_path.read_text()) if cache_path.exists() else {}
     updates={}
+    exports=[]
     text=['# Auto Fig Experiment Report','']
     if 'handoff' in authors:
         entry=authors['handoff']
@@ -76,7 +78,7 @@ def publish():
         digest=hashlib.sha256((svg+json.dumps([panel['headline'],panel['title'],panel.get('key')])+
                               (ROOT/'web/plates.js').read_text()).encode()).hexdigest()
         if cache.get(png.name)!=digest or not png.exists():
-            export(dict(commands=[panel]),png)
+            exports.append((dict(commands=[panel]),png))
         updates[png.name]=digest
         group=data['group']
         page_number[group]+=1
@@ -96,6 +98,9 @@ def publish():
         text.append('')
     if 'handoff' in authors:
         text.extend(['</details>',''])
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for future in [pool.submit(export, report, png) for report,png in exports]:
+            future.result()
     (OUT/'README.md').write_text('\n'.join(text).rstrip()+'\n')
     (OUT/'observations.json').write_text(json.dumps(manifest_rows,ensure_ascii=False,indent=2)+'\n')
     cache_path.write_text(json.dumps(updates,indent=2)+'\n')
@@ -108,5 +113,6 @@ def publish():
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.parse_args()
-    publish()
+    parser.add_argument('--workers', type=int, choices=range(1,5), default=2,
+                        help='Concurrent local PNG exports. No model calls are made.')
+    publish(parser.parse_args().workers)
