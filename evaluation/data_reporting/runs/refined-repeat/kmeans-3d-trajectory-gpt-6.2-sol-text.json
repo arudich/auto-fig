@@ -1,0 +1,84 @@
+{
+  "topic": "kmeans-3d-trajectory",
+  "model": "gpt-6.2-sol",
+  "revision": "b244ea2a8a4a",
+  "passage": "Show how these three k-means centers move through the same 3D point cloud. Use the fixed original points in every view. Make initialization, a middle iteration, and convergence comparable from a common camera. Connect the movement to the measured decrease in the objective.",
+  "styleSha256": null,
+  "commands": [],
+  "datasetSha256": "b534b2ced85cbc57f28dcbf3bf1c6dd75e475ebdaff86dfac0573925cd81ddb3",
+  "inputBytes": 3749,
+  "contractSha256": "c31c8a503be4e32b199c22c04ccf0715d924145c637ccc060ad16e6ac94471fb",
+  "reasoningEffort": "default",
+  "firstTextMs": 12748,
+  "usage": {
+    "input_tokens": 4443,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1846,
+    "output_tokens_details": {
+      "reasoning_tokens": 551
+    },
+    "total_tokens": 6289,
+    "attribution": {
+      "items": {
+        "msg_023559e07b89aafb016b0c8e82ee1c87d2a0c0c7d71014a852": {
+          "input_tokens": 2151,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 2151,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_023559e07b89aafb016b0c8e8f33f487d2836efd925c00c5f5": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1295,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1295
+            }
+          ]
+        },
+        "rs_023559e07b89aafb016b0c8e8e731c87d283da44cbdec3a626": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        },
+        "rs_023559e07b89aafb016b0c8e8f33f887d2a3550e5dc80e95ac": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 35
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2290,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "SVG attributes must be strings or numbers.",
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"How K-Means Centers Find Their Clouds\",\n  \"roles\": {\n    \"c1\": [\"blue\", \"C₁\"],\n    \"c2\": [\"teal\", \"C₂\"],\n    \"c3\": [\"orange\", \"C₃\"]\n  },\n  \"rows\": [[\"key\"], [\"cloud\"], [\"objective\"]],\n  \"blocks\": {\n    \"key\": {\n      \"kind\": \"vector\",\n      \"height\": 38,\n      \"program\": \"const tones=[colors.c1.ink,colors.c2.ink,colors.c3.ink]; fig.text(12,24,'66 fixed points · Same orthographic camera',16,colors.black.ink,'start'); for(let j=0;j<3;j++){const x=w*0.48+j*w*0.075; draw('path',{d:`M${x},16 l6,6 -6,6 -6,-6 Z`,fill:tones[j]}); fig.text(x+12,27,['C₁','C₂','C₃'][j],16,tones[j],'start');} fig.line([w*0.73,22],[w*0.77,22],colors.neutral.ink,2); fig.text(w*0.785,27,'Center path so far',16,colors.black.ink,'start');\"\n    },\n    \"cloud\": {\n      \"kind\": \"vector\",\n      \"height\": 280,\n      \"data\": {\"$ref\": \"dataset\"},\n      \"views\": [\n        {\"label\": \"0 · Initialization\", \"iteration\": 0, \"note\": \"C₁ starts in the left cloud.\"},\n        {\"label\": \"2 · Middle Iteration\", \"iteration\": 2, \"note\": \"C₁ still serves both lower clouds.\"},\n        {\"label\": \"4 · Convergence\", \"iteration\": 4, \"note\": \"C₁ settles in the right cloud.\"}\n      ],\n      \"program\": \"const k=view.iteration, s=data.states[k], lo=[-4.5,-3,-3.6],hi=[3.8,5.8,3.8]; const p=fig.space3d([9,4,w-18,h-50],[lo,hi]); const palette=[colors.c1,colors.c2,colors.c3]; const [x,y,z]=lo, [X,Y,Z]=hi; const o=[x,y,z]; p.path([o,[X,y,z],[X,Y,z],[x,Y,z],o],'#dce2e8','none'); p.line(o,[x,y,Z],'#c6ced8',1); for(const [a,t] of [[[X,y,z],'x'],[[x,Y,z],'y'],[[x,y,Z],'z']]) p.label(a,t,colors.neutral.ink); p.scatter(data.points,{groups:s.labels,palette}); for(let j=0;j<3;j++){const ink=palette[j].ink; for(let i=1;i<=k;i++){const a=data.states[i-1].centers[j],b=data.states[i].centers[j]; if(a.some((v,m)=>v!==b[m])) p.line(a,b,ink,j===0?2.8:1.8);} for(let i=0;i<k;i++){const [u,v]=p.at(data.states[i].centers[j]); draw('circle',{cx:u,cy:v,r:2.6,fill:'white',stroke:ink,'stroke-width':1.4});}} for(let j=0;j<3;j++){const [u,v]=p.at(s.centers[j]),r=j===0?8:6.5; draw('path',{d:`M${u},${v-r} L${u+r},${v} L${u},${v+r} L${u-r},${v} Z`,fill:palette[j].ink,stroke:'white','stroke-width':1.8});} fig.textBox([8,h-37,w-16,31],view.note,{size:16,color:colors.c1.ink,weight:700,align:'center'});\"\n    },\n    \"objective\": {\n      \"kind\": \"vector\",\n      \"height\": 238,\n      \"data\": {\"$ref\": \"dataset\"},\n      \"program\": \"const vals=data.states.map(s=>s.inertia), last=vals.length-1; const drop=(100*(1-vals[last]/vals[0])).toFixed(1); const ink=colors.c1.ink; const f=fig.axes([23,4,w-46,181],{x:[-0.25,last+0.25],y:[0,1680],title:'Measured Inertia · Sum of Squared Distances to Assigned Centers',xLabel:'Iteration',yLabel:'Squared units',xTicks:[0,1,2,3,4],yTicks:[0,500,1000,1500]}); for(let i=1;i<vals.length;i++) f.line([i-1,vals[i-1]],[i,vals[i]],ink,2.5); vals.forEach((v,i)=>{const [a,b]=f.at(i,v), selected=i===0||i===2||i===last; draw('circle',{cx:a,cy:b,r:selected?5.5:3.6,fill:selected?ink:'white',stroke:ink,'stroke-width':1.8}); fig.text(a,b-12,v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),selected?16:14,selected?ink:colors.neutral.ink,'middle');}); fig.textBox([25,194,w-50,37],`After C₃ takes the left cloud, C₁ moves right. At convergence, inertia is ${drop}% lower and no points change assignments.`,{size:17,color:colors.black.ink,weight:700,align:'center'});\"\n    }\n  }\n}",
+  "instructionSnapshot": "evaluation/data_reporting/refinement/drawer-contracts/c31c8a503be4e32b.txt"
+}

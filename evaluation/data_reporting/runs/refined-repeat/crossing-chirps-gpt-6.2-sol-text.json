@@ -1,0 +1,78 @@
+{
+  "topic": "crossing-chirps",
+  "model": "gpt-6.2-sol",
+  "revision": "b244ea2a8a4a",
+  "passage": "Report what the waveform and the time-frequency view reveal about this recorded signal. Align both views in time so a reader can find the crossing of the two frequency sweeps and follow each sweep on both sides of it. Use the supplied power grid and a labeled color scale.",
+  "styleSha256": null,
+  "commands": [],
+  "datasetSha256": "a006ea14b92c1772beb71f6d6b76ce08f98344b2372011db0cbaa92641aa63ec",
+  "inputBytes": 20217,
+  "contractSha256": "c31c8a503be4e32b199c22c04ccf0715d924145c637ccc060ad16e6ac94471fb",
+  "reasoningEffort": "default",
+  "firstTextMs": 8004,
+  "usage": {
+    "input_tokens": 13370,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1192,
+    "output_tokens_details": {
+      "reasoning_tokens": 333
+    },
+    "total_tokens": 14562,
+    "attribution": {
+      "items": {
+        "msg_0ba0dcc9013266db016b0c8e822d6c87d2a1962fc91bef4eb1": {
+          "input_tokens": 11078,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 11078,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0ba0dcc9013266db016b0c8e89bf1c87d2bbc83ea35e3d7440": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 859,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 859
+            }
+          ]
+        },
+        "rs_0ba0dcc9013266db016b0c8e89af1c87d281c05e251e468cbc": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 333
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2290,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "Give 'PSD (dB re 1 amplitude unit²/Hz)' a larger textBox or shorten the label.",
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Two Frequency Sweeps Cross\",\n  \"height\": 660,\n  \"program\": \"const d=data.dataset, X=[0,(d.samples.length-1)/d.sampleRateHz], t=2.7, hz=35; const ink='#182439', muted='#4b5a70', blue='#245a91', white='#ffffff'; const p=fig.heatmap([28,249,w-56,339],{columns:d.seconds,rows:d.frequencyHz,values:d.powerDeciDb,divisor:10,range:[-55,-5],legend:'PSD (dB re 1 amplitude unit²/Hz)',title:'Time–Frequency View',xLabel:'Time (s)',yLabel:'Frequency (Hz)',x:X,y:[0,80]}); const x=s=>p.at(s,0)[0], L=x(X[0]), R=x(X[1]), top=77, bot=188, y=a=>top+(2-a)*(bot-top)/4; fig.textBox([L,24,R-L,30],'Waveform',{size:22,color:ink,weight:700}); fig.text(L,65,'Amplitude (sample units)',14,muted,'start'); draw('rect',{x:L,y:top,width:R-L,height:bot-top,fill:'#f4f7fb',stroke:'#d6dfeb'}); for(const a of [-2,0,2]){fig.line([L,y(a)],[R,y(a)],a===0?'#adbace':'#d6dfeb',1);fig.text(L-9,y(a)+4,String(a).replace('-','−'),13,muted,'end');} for(let s=0;s<=X[1];s+=0.5){fig.line([x(s),bot],[x(s),bot+5],'#9ba9bb',1);fig.text(x(s),bot+21,String(s),13,muted,'middle');} fig.path(d.samples.map((a,i)=>[x(i/d.sampleRateHz),y(a)]),blue,'none',1.05); fig.text(L,232,'The amplitude swells and fades; the waveform alone does not locate the crossing.',15,muted,'start'); const c=p.at(t,hz), heatTop=p.at(t,80)[1]; draw('line',{x1:c[0],y1:top,x2:c[0],y2:bot,stroke:'#26374e','stroke-width':1.5,'stroke-dasharray':'4 4'}); draw('line',{x1:c[0],y1:heatTop,x2:c[0],y2:c[1]-8,stroke:white,'stroke-opacity':0.8,'stroke-width':1.5,'stroke-dasharray':'4 4'}); draw('circle',{cx:c[0],cy:c[1],r:8,fill:'none',stroke:white,'stroke-width':2}); fig.text(c[0],65,'≈2.7 s',15,ink,'middle'); function tag(s,f,dx,dy,label){const q=p.at(s,f), a=q[0]+dx,b=q[1]+dy; fig.line([a,b+5],q,white,1.2); fig.text(a,b,label,15,white,'middle');} tag(0.6,17.5,62,46,'Rising ↗'); tag(4.2,47.5,-64,-31,'Rising ↗'); tag(0.6,55,60,-34,'Falling ↘'); tag(4.2,20,-68,43,'Falling ↘'); fig.textBox([L,606,w-L-37,43],'The ridges meet near 2.7 s at 35 Hz, then separate: the rising sweep is now above the falling sweep.',{size:17,color:ink,weight:700});\"\n}",
+  "instructionSnapshot": "evaluation/data_reporting/refinement/drawer-contracts/c31c8a503be4e32b.txt"
+}

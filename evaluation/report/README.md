@@ -12,6 +12,12 @@ Sol authored the plots through the Auto Fig drawing harness. Open a summary figu
 
 [Engineering findings and experiment decisions](../engineering/results.md) · [Machine-readable observations](observations.json)
 
+## Shorter Plot Code, Clearer First Figures
+
+[![Shorter Plot Code, Clearer First Figures](authors/data-figure-refinement-1.png)](authors/data-figure-refinement-1.png)
+
+[Open PNG](authors/data-figure-refinement-1.png) · [Sol’s instructions, inputs and commands](authors/data-figure-refinement-1.json)
+
 ## Compact and Full Sol on the Released Engine
 
 [![Compact and Full Sol on the Released Engine](authors/composition-release-transfer-3.png)](authors/composition-release-transfer-3.png)
@@ -96,6 +102,56 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R003](../../examples/sequence-alignment/prompt-gpt-6-sol-text.json) | sequence-alignment | 6-sol · revision | [PNG](../../examples/sequence-alignment/prompt-gpt-6-sol-text.png) | — |
 | [R002](../../examples/sequence-alignment/appearance-review.json) | sequence-alignment | 6-sol · text | — | — |
 
+### Data-reporting reviewer calibration · page 1 of 2
+
+[![Data-reporting reviewer calibration · page 1 of 2](atlas/data-reporting-reviewer-calibration-R1657.png)](atlas/data-reporting-reviewer-calibration-R1657.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R1657](../data_reporting/refinement/reviewer-v2/density-accepted.json) | density-accepted | 6.2-sol · reviewer-v2 | [PNG](../human/reader-rooms/images/2d544f92f724db5b7993e095052579899d28bf4b87229e9e39d7767cd6da097a.png) · Reader accepted | The result headline fits this dataset-specific question, and both peaks and the intervening gap are visible directly. The leaders clear the text, no glyphs appear obscured, and the raster cells show no visible background-colored seams. |
+| [R1643](../data_reporting/refinement/baseline/density-labels.json) | density-labels | 6.2-sol · baseline | [PNG](../human/reader-rooms/images/fb3d181f6ac7e992062f48f0e186f0a5ef7e8e527ad71d5123d3e817fb6f36b1.png) · Reader declined | The horizontal segment of the upper-right peak’s leader line crosses the tops of the letters in “Long Eruptions,” making that callout harder to read. The headline fits the request for a finding from this specific estimate. |
+| [R1658](../data_reporting/refinement/reviewer-v2/density-labels.json) | density-labels | 6.2-sol · reviewer-v2 | [PNG](../human/reader-rooms/images/fb3d181f6ac7e992062f48f0e186f0a5ef7e8e527ad71d5123d3e817fb6f36b1.png) · Reader declined | The long-eruption leader touches the heading, interrupting the eye’s path from the label to the peak. The “Low-density gap” label adds clutter where the color already shows the gap; the result headline fits this data-specific question. |
+| [R1644](../data_reporting/refinement/baseline/density-seams.json) | density-seams | 6.2-sol · baseline | [PNG](../human/reader-rooms/images/1fe9be98552417671799a4e41e30f98b901a657150106cb02393acf2432d4d45.png) · Reader declined | The result headline fits the specific question, and both peaks are easy to find. Thin black seams interrupt some heatmap cells, especially along the left edge of the short-eruption cluster and above the long-eruption peak, making those areas look as though they contain tiny density breaks. |
+| [R1659](../data_reporting/refinement/reviewer-v2/density-seams.json) | density-seams | 6.2-sol · reviewer-v2 | [PNG](../human/reader-rooms/images/1fe9be98552417671799a4e41e30f98b901a657150106cb02393acf2432d4d45.png) · Reader declined | The result headline fits this specific question, and the callout leaders clear the lettering. Thin, near-black seams interrupt adjacent warm cells in both hotspots; unlike the broad dark band between the peaks, these narrow lines can be mistaken for sharp local drops in density. |
+| [R1660](../data_reporting/refinement/reviewer-v2/snapshot-accepted.json) | snapshot-accepted | 6.2-sol · reviewer-v2 | [PNG](../human/reader-rooms/images/fa5eaf5008038c3cbdef636ae14d899fe55cd7a9d9a46da44753cc79f5bc88f2.png) · Reader accepted | The movement arrows contain hollow waypoints, but the legend does not say which iterations they represent. A first-time reader can see that the centers move and inertia falls, but must infer which arrow segments correspond to each measured drop. |
+| [R1645](../data_reporting/refinement/baseline/snapshot-assignments.json) | snapshot-assignments | 6.2-sol · baseline | [PNG](../human/reader-rooms/images/292912880e3f63e7b967664561dc1437290960f674f3bfb8007859db4ff02f87.png) | The snapshots match the chart, but the individual moves do not: the hollow trail markers have no iteration labels. In the convergence panel, a first-time reader can mistake the full t = 2 to 4 trail for the final update and associate it with the 256.60 to 72.28 drop, which applies only to t = 3 to 4. |
+| [R1661](../data_reporting/refinement/reviewer-v2/snapshot-assignments.json) | snapshot-assignments | 6.2-sol · reviewer-v2 | [PNG](../human/reader-rooms/images/292912880e3f63e7b967664561dc1437290960f674f3bfb8007859db4ff02f87.png) | The first inference the marks don’t support is which points each center is moving to represent: all 66 points are gray, so proximity in the projection is the reader’s only cue to membership. The captions report that the centers can move and lower inertia without changing assignments on the final update, but the point marks do not show those assignments. |
+| [R1662](../data_reporting/refinement/reviewer-v2/spectrogram-accepted.json) | spectrogram-accepted | 6.2-sol · reviewer-v2 | [PNG](../human/reader-rooms/images/0b4d8abb88433fc55a375b7bd29fa46c9286b5b6559fee1a180b33fa2429585b.png) · Reader accepted | No material mismatch is visible. The result headline fits this recording-specific question, and the crossing marker agrees with both axes and the point where the two power ridges meet. |
+| [R1646](../data_reporting/refinement/baseline/spectrogram-heading.json) | spectrogram-heading | 6.2-sol · baseline | [PNG](../human/reader-rooms/images/e6b5d742da0c6c1c4b828fec0c5f5c52e98bcf2548585966213d1d5558597004.png) | The waveform panel visibly clips the bottom of its own heading and almost all of the blue crossing-time label. The crossing is still recoverable from the lower panel and footer, but the annotation that should identify it in the waveform is unreadable. |
+
+### Data-reporting reviewer calibration · page 2 of 2
+
+[![Data-reporting reviewer calibration · page 2 of 2](atlas/data-reporting-reviewer-calibration-R1663.png)](atlas/data-reporting-reviewer-calibration-R1663.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R1663](../data_reporting/refinement/reviewer-v2/spectrogram-heading.json) | spectrogram-heading | 6.2-sol · reviewer-v2 | [PNG](../human/reader-rooms/images/e6b5d742da0c6c1c4b828fec0c5f5c52e98bcf2548585966213d1d5558597004.png) | The waveform panel covers the lower portions of its own heading and the blue crossing-time callout. The crossing is still findable from the guide and footer, but the clipped callout makes the reader look elsewhere for its time. |
+
+### Data-reporting library development · page 1 of 2
+
+[![Data-reporting library development · page 1 of 2](atlas/data-reporting-library-development-R1679.png)](atlas/data-reporting-library-development-R1679.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R1679](../engineering/data-figure-refinement/renderer-batch.json) | Archived Vector Panels | local · local SVG regression batch | — | 311 of 311 distinct first panels rendered. The batch file contains every result. |
+| [R1647](../data_reporting/refinement/compact-recode/crossing-chirps.json) | crossing-chirps | local · compact-recode | [PNG](../data_reporting/refinement/compact-recode/crossing-chirps.png) | — |
+| [R1650](../data_reporting/refinement/exact-replay/crossing-chirps.json) | crossing-chirps | local · exact-replay | [PNG](../data_reporting/refinement/exact-replay/crossing-chirps.png) | — |
+| [R1653](../data_reporting/refinement/library-iteration-1/crossing-chirps.json) | crossing-chirps | local · library iteration 1 | — | Vector calculation failed: TypeError: not a function     at cellExtent (<input>:156)     at heatmap (<input>:165)     at <anonymous> (<input>:27)     at <anonymous> (<input>:43)     at <anonymous> (<input>:43)     at <eval> (<input>:44) |
+| [R1656](../data_reporting/refinement/library-iteration-2/crossing-chirps.json) | crossing-chirps | local · library iteration 2 | [PNG](../data_reporting/refinement/library-iteration-2/crossing-chirps.png) | 1 covered, clipped or overlapping SVG labels. |
+| [R1648](../data_reporting/refinement/compact-recode/kmeans-3d-trajectory.json) | kmeans-3d-trajectory | local · compact-recode | [PNG](../data_reporting/refinement/compact-recode/kmeans-3d-trajectory.png) | — |
+| [R1651](../data_reporting/refinement/exact-replay/kmeans-3d-trajectory.json) | kmeans-3d-trajectory | local · exact-replay | [PNG](../data_reporting/refinement/exact-replay/kmeans-3d-trajectory.png) | — |
+| [R1654](../data_reporting/refinement/library-iteration-1/kmeans-3d-trajectory.json) | kmeans-3d-trajectory | local · library iteration 1 | [PNG](../data_reporting/refinement/library-iteration-1/kmeans-3d-trajectory.png) | 1 covered, clipped or overlapping SVG labels. |
+| [R1649](../data_reporting/refinement/compact-recode/old-faithful-density.json) | old-faithful-density | local · compact-recode | [PNG](../data_reporting/refinement/compact-recode/old-faithful-density.png) | — |
+| [R1652](../data_reporting/refinement/exact-replay/old-faithful-density.json) | old-faithful-density | local · exact-replay | [PNG](../data_reporting/refinement/exact-replay/old-faithful-density.png) | — |
+
+### Data-reporting library development · page 2 of 2
+
+[![Data-reporting library development · page 2 of 2](atlas/data-reporting-library-development-R1655.png)](atlas/data-reporting-library-development-R1655.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R1655](../data_reporting/refinement/library-iteration-1/old-faithful-density.json) | old-faithful-density | local · library iteration 1 | — | Vector calculation failed: TypeError: not a function     at cellExtent (<input>:156)     at heatmap (<input>:163)     at <anonymous> (<input>:7)     at <anonymous> (<input>:18)     at <anonymous> (<input>:18)     at <eval> (<input>:19) |
+
 ### Data-reporting drafts · page 1 of 1
 
 [![Data-reporting drafts · page 1 of 1](atlas/data-reporting-drafts-R1636.png)](atlas/data-reporting-drafts-R1636.png)
@@ -104,9 +160,9 @@ Each keyed row links to its saved record and, when available, its exported figur
 |---|---|---|---|---|
 | [R1636](../data_reporting/runs/initial/crossing-chirps-gpt-6.2-sol-text.json) | crossing-chirps | 6.2-sol · text | [PNG](../data_reporting/runs/initial/crossing-chirps-gpt-6.2-sol-text.png) | — |
 | [R1637](../data_reporting/runs/initial/kmeans-3d-trajectory-gpt-6.2-sol-text.json) | kmeans-3d-trajectory | 6.2-sol · text | — | Vector calculation failed: Error: Give axes a rectangle at least 180 wide and 145 high.     at axes (<input>:120)     at <anonymous> (<input>:51)     at <anonymous> (<input>:59)     at <anonymous> (<input>:59)     at <eval> (<input>:60) |
-| [R1638](../data_reporting/runs/initial/mauna-loa-co2-gpt-6.2-sol-text.json) | mauna-loa-co2 | 6.2-sol · text | [PNG](../data_reporting/runs/initial/mauna-loa-co2-gpt-6.2-sol-text.png) | — |
+| [R1638](../data_reporting/runs/initial/mauna-loa-co2-gpt-6.2-sol-text.json) | mauna-loa-co2 | 6.2-sol · text | [PNG](../data_reporting/runs/initial/mauna-loa-co2-gpt-6.2-sol-text.png) · Reader accepted | — |
 | [R1639](../data_reporting/runs/initial/old-faithful-density-gpt-6.2-sol-text.json) | old-faithful-density | 6.2-sol · text | — | Unsupported vector element or attribute on path. |
-| [R1640](../data_reporting/runs/initial/penguin-bill-trends-gpt-6.2-sol-text.json) | penguin-bill-trends | 6.2-sol · text | [PNG](../data_reporting/runs/initial/penguin-bill-trends-gpt-6.2-sol-text.png) | — |
+| [R1640](../data_reporting/runs/initial/penguin-bill-trends-gpt-6.2-sol-text.json) | penguin-bill-trends | 6.2-sol · text | [PNG](../data_reporting/runs/initial/penguin-bill-trends-gpt-6.2-sol-text.png) · Reader accepted | — |
 
 ### Data-reporting replays · page 1 of 1
 
@@ -115,7 +171,56 @@ Each keyed row links to its saved record and, when available, its exported figur
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
 | [R1641](../data_reporting/runs/recovery/kmeans-3d-trajectory-gpt-6.2-sol-text.json) | kmeans-3d-trajectory | 6.2-sol · Sol draft with render repair | [PNG](../data_reporting/runs/recovery/kmeans-3d-trajectory-gpt-6.2-sol-text.png) | — |
-| [R1642](../data_reporting/runs/recovery/old-faithful-density-gpt-6.2-sol-text.json) | old-faithful-density | 6.2-sol · Exact Sol renderer replay | [PNG](../data_reporting/runs/recovery/old-faithful-density-gpt-6.2-sol-text.png) | — |
+| [R1642](../data_reporting/runs/recovery/old-faithful-density-gpt-6.2-sol-text.json) | old-faithful-density | 6.2-sol · Exact Sol renderer replay | [PNG](../data_reporting/runs/recovery/old-faithful-density-gpt-6.2-sol-text.png) · Reader declined | — |
+
+### Data-reporting exact first · page 1 of 1
+
+[![Data-reporting exact first · page 1 of 1](atlas/data-reporting-exact-first-R1664.png)](atlas/data-reporting-exact-first-R1664.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R1664](../data_reporting/runs/refined-exact-first/crossing-chirps-gpt-6.2-sol-text.json) | crossing-chirps | 6.2-sol · exact model response replay | [PNG](../data_reporting/runs/refined-exact-first/crossing-chirps-gpt-6.2-sol-text.png) | — |
+| [R1665](../data_reporting/runs/refined-exact-first/kmeans-3d-trajectory-gpt-6.2-sol-text.json) | kmeans-3d-trajectory | 6.2-sol · exact model response replay | [PNG](../data_reporting/runs/refined-exact-first/kmeans-3d-trajectory-gpt-6.2-sol-text.png) | — |
+| [R1666](../data_reporting/runs/refined-exact-first/old-faithful-density-gpt-6.2-sol-text.json) | old-faithful-density | 6.2-sol · exact model response replay | [PNG](../data_reporting/runs/refined-exact-first/old-faithful-density-gpt-6.2-sol-text.png) | — |
+
+### Data-reporting exact repeat · page 1 of 1
+
+[![Data-reporting exact repeat · page 1 of 1](atlas/data-reporting-exact-repeat-R1667.png)](atlas/data-reporting-exact-repeat-R1667.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R1667](../data_reporting/runs/refined-exact-repeat/crossing-chirps-gpt-6.2-sol-text.json) | crossing-chirps | 6.2-sol · exact model response replay | [PNG](../data_reporting/runs/refined-exact-repeat/crossing-chirps-gpt-6.2-sol-text.png) | — |
+| [R1668](../data_reporting/runs/refined-exact-repeat/kmeans-3d-trajectory-gpt-6.2-sol-text.json) | kmeans-3d-trajectory | 6.2-sol · exact model response replay | [PNG](../data_reporting/runs/refined-exact-repeat/kmeans-3d-trajectory-gpt-6.2-sol-text.png) | — |
+| [R1669](../data_reporting/runs/refined-exact-repeat/old-faithful-density-gpt-6.2-sol-text.json) | old-faithful-density | 6.2-sol · exact model response replay | [PNG](../data_reporting/runs/refined-exact-repeat/old-faithful-density-gpt-6.2-sol-text.png) | — |
+
+### Data-reporting exact v1 · page 1 of 1
+
+[![Data-reporting exact v1 · page 1 of 1](atlas/data-reporting-exact-v1-R1670.png)](atlas/data-reporting-exact-v1-R1670.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R1670](../data_reporting/runs/refined-exact-v1/crossing-chirps-gpt-6.2-sol-text.json) | crossing-chirps | 6.2-sol · exact failed first draw replay | [PNG](../data_reporting/runs/refined-exact-v1/crossing-chirps-gpt-6.2-sol-text.png) | — |
+| [R1671](../data_reporting/runs/refined-exact-v1/kmeans-3d-trajectory-gpt-6.2-sol-text.json) | kmeans-3d-trajectory | 6.2-sol · exact failed first draw replay | [PNG](../data_reporting/runs/refined-exact-v1/kmeans-3d-trajectory-gpt-6.2-sol-text.png) | — |
+
+### Data-reporting first · page 1 of 1
+
+[![Data-reporting first · page 1 of 1](atlas/data-reporting-first-R1672.png)](atlas/data-reporting-first-R1672.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R1672](../data_reporting/runs/refined-first/crossing-chirps-gpt-6.2-sol-text.json) | crossing-chirps | 6.2-sol · text | — | Use readable textBox sizes of 14–72 and a weight of 400–900. |
+| [R1673](../data_reporting/runs/refined-first/kmeans-3d-trajectory-gpt-6.2-sol-text.json) | kmeans-3d-trajectory | 6.2-sol · text | — | Use a custom block height of 72–900. |
+| [R1674](../data_reporting/runs/refined-first/old-faithful-density-gpt-6.2-sol-text.json) | old-faithful-density | 6.2-sol · text | [PNG](../data_reporting/runs/refined-first/old-faithful-density-gpt-6.2-sol-text.png) | — |
+
+### Data-reporting repeat · page 1 of 1
+
+[![Data-reporting repeat · page 1 of 1](atlas/data-reporting-repeat-R1675.png)](atlas/data-reporting-repeat-R1675.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R1675](../data_reporting/runs/refined-repeat/crossing-chirps-gpt-6.2-sol-text.json) | crossing-chirps | 6.2-sol · text | — | Give 'PSD (dB re 1 amplitude unit²/Hz)' a larger textBox or shorten the label. |
+| [R1676](../data_reporting/runs/refined-repeat/kmeans-3d-trajectory-gpt-6.2-sol-text.json) | kmeans-3d-trajectory | 6.2-sol · text | — | SVG attributes must be strings or numbers. |
+| [R1677](../data_reporting/runs/refined-repeat/old-faithful-density-gpt-6.2-sol-text.json) | old-faithful-density | 6.2-sol · text | [PNG](../data_reporting/runs/refined-repeat/old-faithful-density-gpt-6.2-sol-text.png) | — |
 
 ### Offline replays · page 1 of 39
 
@@ -163,7 +268,7 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R647](../engineering/approved-image/bloom--local--bit-sources.json) | bloom | local · One Bit Array with Sources | [PNG](../engineering/approved-image/bloom--local--bit-sources.png) | — |
 | [R646](../engineering/approved-image/bloom--local--bit-history.json) | bloom | local · The Bit Array After Each Insertion | [PNG](../engineering/approved-image/bloom--local--bit-history.png) · Reader accepted | — |
 | [R510](../engineering/label-bounds/bootstrap--luna--parent.json) | bootstrap | luna · parent | [PNG](../engineering/label-bounds/bootstrap--luna--parent.png) | — |
-| [R511](../engineering/label-bounds/bootstrap--luna--sheet.json) | bootstrap | luna · sheet | [PNG](../engineering/label-bounds/bootstrap--luna--sheet.png) | 2 clipped or overlapping SVG labels. |
+| [R511](../engineering/label-bounds/bootstrap--luna--sheet.json) | bootstrap | luna · sheet | [PNG](../engineering/label-bounds/bootstrap--luna--sheet.png) | 2 covered, clipped or overlapping SVG labels. |
 | [R1218](../engineering/composition/network-replayed/boruvka-components-round--sol--graph.json) | boruvka-components-round | sol · graph | [PNG](../engineering/composition/network-replayed/boruvka-components-round--sol--graph.png) | Shows selected BC once and maintains positions, but a table bears most of the outgoing-edge comparison and the total is implicit. |
 | [R1219](../engineering/composition/network-replayed/boruvka-components-round--sol--without.json) | boruvka-components-round | sol · without | [PNG](../engineering/composition/network-replayed/boruvka-components-round--sol--without.png) | The two groups, crossing candidates and shared choice are visible directly on the same graph. Total weight is explicit. |
 | [R136](../engineering/destination-replay/bottle-inspection--luna--current.json) | bottle-inspection | luna · current | [PNG](../engineering/destination-replay/bottle-inspection--luna--current.png) | Offline replay of unchanged raw text. Both destinations, rates and focal shares are correct. The subtitle vaguely implies a common scanner rule. |
@@ -213,10 +318,10 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R1395](../engineering/composition/spatial-replayed/checkerboard-red-black-relaxation--sol--extended.json) | checkerboard-red-black-relaxation | sol · extended | [PNG](../engineering/composition/spatial-replayed/checkerboard-red-black-relaxation--sol--extended.png) | Matching grid positions show a named red update becoming a fresh neighbor in the black pass. A diagonal points to the same parity. |
 | [R1344](../engineering/composition/replication-audited/chordal-fill-single-elimination--sol--app.json) | chordal-fill-single-elimination | sol · app | [PNG](../engineering/composition/replication-audited/chordal-fill-single-elimination--sol--app.png) | — |
 | [R1360](../engineering/composition/replication-replayed/chordal-fill-single-elimination--sol--app.json) | chordal-fill-single-elimination | sol · app | [PNG](../engineering/composition/replication-replayed/chordal-fill-single-elimination--sol--app.png) | Matched node diagrams and symmetric matrix slots trace the new B–C coupling while showing D explicitly unchanged. |
-| [R1345](../engineering/composition/replication-audited/chordal-fill-single-elimination--sol--native.json) | chordal-fill-single-elimination | sol · native | [PNG](../engineering/composition/replication-audited/chordal-fill-single-elimination--sol--native.png) | 2 clipped or overlapping SVG labels. |
+| [R1345](../engineering/composition/replication-audited/chordal-fill-single-elimination--sol--native.json) | chordal-fill-single-elimination | sol · native | [PNG](../engineering/composition/replication-audited/chordal-fill-single-elimination--sol--native.png) | 2 covered, clipped or overlapping SVG labels. |
 | [R1361](../engineering/composition/replication-replayed/chordal-fill-single-elimination--sol--native.json) | chordal-fill-single-elimination | sol · native | [PNG](../engineering/composition/replication-replayed/chordal-fill-single-elimination--sol--native.png) | The new B–C entry and unchanged D are right. The graph viewport crops parts of C and D in both views. |
 | [R741](../engineering/first-figure/clt--local--boundary.json) | clt | local · Fail-Fast Boundary | — | Unexpected text after a drawing command. |
-| [R742](../engineering/first-figure/cluster-membership--local--rectangle.json) | cluster-membership | local · Rectangle Helper | [PNG](../engineering/first-figure/cluster-membership--local--rectangle.png) | 1 clipped or overlapping SVG labels. |
+| [R742](../engineering/first-figure/cluster-membership--local--rectangle.json) | cluster-membership | local · Rectangle Helper | [PNG](../engineering/first-figure/cluster-membership--local--rectangle.png) | 1 covered, clipped or overlapping SVG labels. |
 | [R1298](../engineering/composition/reference-recheck/coalition-marginal-value--sol--brief.json) | coalition-marginal-value | sol · brief | [PNG](../engineering/composition/reference-recheck/coalition-marginal-value--sol--brief.png) | — |
 
 ### Offline replays · page 7 of 39
@@ -261,14 +366,14 @@ Each keyed row links to its saved record and, when available, its exported figur
 |---|---|---|---|---|
 | [R1221](../engineering/composition/network-replayed/damped-pagerank-one-step--sol--without.json) | damped-pagerank-one-step | sol · without | [PNG](../engineering/composition/network-replayed/damped-pagerank-one-step--sol--without.png) | Link contributions and equal teleport increments align with destination totals. Length and color show the extra C contribution. |
 | [R873](../engineering/semantic-frames/laid-out-integration/damped-step-probes--sol--frames-preview.json) | damped-step-probes | sol · frames-preview | [PNG](../engineering/semantic-frames/laid-out-integration/damped-step-probes--sol--frames-preview.png) | — |
-| [R889](../engineering/semantic-frames/repaired-integration/damped-step-probes--sol--frames-preview.json) | damped-step-probes | sol · frames-preview | [PNG](../engineering/semantic-frames/repaired-integration/damped-step-probes--sol--frames-preview.png) | 2 clipped or overlapping SVG labels. |
+| [R889](../engineering/semantic-frames/repaired-integration/damped-step-probes--sol--frames-preview.json) | damped-step-probes | sol · frames-preview | [PNG](../engineering/semantic-frames/repaired-integration/damped-step-probes--sol--frames-preview.png) | 2 covered, clipped or overlapping SVG labels. |
 | [R169](../engineering/threshold-final/decision-stump--luna--current.json) | decision-stump | luna · current | [PNG](../engineering/threshold-final/decision-stump--luna--current.png) · Reader accepted | Actual PNG has equal inter-entry gaps of 45 px at 2400 px wide. The red ring identifies reading 4. |
 | [R170](../engineering/threshold-label-width/decision-stump--luna--current.json) | decision-stump | luna · current | [PNG](../engineering/threshold-label-width/decision-stump--luna--current.png) | A longer first label exposes the mismatch between plotting and export font metrics. |
 | [R171](../engineering/threshold-legend/decision-stump--luna--current.json) | decision-stump | luna · current | [PNG](../engineering/threshold-legend/decision-stump--luna--current.png) | Correct outcomes and single-branch rules. Gaps still differ in the browser because of font substitution. |
 | [R172](../engineering/threshold-width-final/decision-stump--luna--current.json) | decision-stump | luna · current | [PNG](../engineering/threshold-width-final/decision-stump--luna--current.png) | With Ventilation needed and OK, the exported entry gaps are 45 and 47 px at 2400 px wide. |
 | [R1608](../engineering/composition/release-transfer-replayed/delaunay-flip-moving-corner--sol--app.json) | delaunay-flip-moving-corner | sol · app | [PNG](../engineering/composition/release-transfer-replayed/delaunay-flip-moving-corner--sol--app.png) | Matching positions, triangle names, and the inside/outside calculation explain when and where to flip. |
 | [R1609](../engineering/composition/release-transfer-replayed/delaunay-flip-moving-corner--sol--native.json) | delaunay-flip-moving-corner | sol · native | [PNG](../engineering/composition/release-transfer-replayed/delaunay-flip-moving-corner--sol--native.png) | The same circle and boundary make the outside-to-inside change and the diagonal flip visible in three matching views. |
-| [R1405](../engineering/semantic-frames/shared-tracks-replays/diagonal-cell-coverage--sol--compact.json) | diagonal-cell-coverage | sol · compact | [PNG](../engineering/semantic-frames/shared-tracks-replays/diagonal-cell-coverage--sol--compact.png) | 1 clipped or overlapping SVG labels. |
+| [R1405](../engineering/semantic-frames/shared-tracks-replays/diagonal-cell-coverage--sol--compact.json) | diagonal-cell-coverage | sol · compact | [PNG](../engineering/semantic-frames/shared-tracks-replays/diagonal-cell-coverage--sol--compact.png) | 1 covered, clipped or overlapping SVG labels. |
 
 ### Offline replays · page 10 of 39
 
@@ -348,7 +453,7 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R1301](../engineering/composition/reference-recheck/fixed-association-throughput--sol--catalog.json) | fixed-association-throughput | sol · catalog | [PNG](../engineering/composition/reference-recheck/fixed-association-throughput--sol--catalog.png) | — |
 | [R1317](../engineering/composition/reference-replayed/fixed-association-throughput--sol--catalog.json) | fixed-association-throughput | sol · catalog | [PNG](../engineering/composition/reference-replayed/fixed-association-throughput--sol--catalog.png) | The trace and both cache states show every eviction and hit, but the full outcome labels touch across the right-most columns. |
 | [R351](../engineering/network-clockwise/four-reservoirs--luna--current.json) | four-reservoirs | luna · current | [PNG](../engineering/network-clockwise/four-reservoirs--luna--current.png) | Same command with A, B, C, D clockwise, preserving the orientation given in the prompt. |
-| [R1248](../engineering/composition/production-recheck/friction-cone-grip--sol--app.json) | friction-cone-grip | sol · app | [PNG](../engineering/composition/production-recheck/friction-cone-grip--sol--app.png) | 1 clipped or overlapping SVG labels. |
+| [R1248](../engineering/composition/production-recheck/friction-cone-grip--sol--app.json) | friction-cone-grip | sol · app | [PNG](../engineering/composition/production-recheck/friction-cone-grip--sol--app.png) | 1 covered, clipped or overlapping SVG labels. |
 | [R1264](../engineering/composition/production-replayed/friction-cone-grip--sol--app.json) | friction-cone-grip | sol · app | [PNG](../engineering/composition/production-replayed/friction-cone-grip--sol--app.png) | Both force scenarios match the plotted 5 N limit. The first caption collides with the second heading and one axis intersects the bottom explanation. |
 | [R1249](../engineering/composition/production-recheck/friction-cone-grip--sol--native.json) | friction-cone-grip | sol · native | [PNG](../engineering/composition/production-recheck/friction-cone-grip--sol--native.png) | — |
 | [R1265](../engineering/composition/production-replayed/friction-cone-grip--sol--native.json) | friction-cone-grip | sol · native | [PNG](../engineering/composition/production-replayed/friction-cone-grip--sol--native.png) | The force diagram introduces the contact and load directions. Inside and outside points on the same cone communicate 4 N versus 7 N immediately. |
@@ -367,7 +472,7 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R456](authors/harness-transfer-3.json) | harness-transfer | 6.2-sol · attempt 3 | [PNG](authors/harness-transfer-3.png) | — |
 | [R1346](../engineering/composition/replication-audited/harris-window-shift--sol--app.json) | harris-window-shift | sol · app | [PNG](../engineering/composition/replication-audited/harris-window-shift--sol--app.png) | — |
 | [R1362](../engineering/composition/replication-replayed/harris-window-shift--sol--app.json) | harris-window-shift | sol · app | [PNG](../engineering/composition/replication-replayed/harris-window-shift--sol--app.png) | Patch differences support both eigenvalues. Labels along the final row crowd together and require unnecessary syntax parsing. |
-| [R1347](../engineering/composition/replication-audited/harris-window-shift--sol--native.json) | harris-window-shift | sol · native | [PNG](../engineering/composition/replication-audited/harris-window-shift--sol--native.png) | 1 clipped or overlapping SVG labels. |
+| [R1347](../engineering/composition/replication-audited/harris-window-shift--sol--native.json) | harris-window-shift | sol · native | [PNG](../engineering/composition/replication-audited/harris-window-shift--sol--native.png) | 1 covered, clipped or overlapping SVG labels. |
 | [R1363](../engineering/composition/replication-replayed/harris-window-shift--sol--native.json) | harris-window-shift | sol · native | [PNG](../engineering/composition/replication-replayed/harris-window-shift--sol--native.png) | Changed pixels and the eigenvalue table are directly tied together. The far-right heading is partly clipped. |
 | [R1614](../engineering/composition/release-transfer-replayed/heap-root-removed-sift-down--sol--app.json) | heap-root-removed-sift-down | sol · app | [PNG](../engineering/composition/release-transfer-replayed/heap-root-removed-sift-down--sol--app.png) | Every tree stage agrees with its aligned array. Both choices, the smaller child and the final leaf are visible. |
 | [R1615](../engineering/composition/release-transfer-replayed/heap-root-removed-sift-down--sol--native.json) | heap-root-removed-sift-down | sol · native | [PNG](../engineering/composition/release-transfer-replayed/heap-root-removed-sift-down--sol--native.png) | Column positions and two repeated role colors make both swaps readable across the whole heap and backing array. |
@@ -386,7 +491,7 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R892](../engineering/semantic-frames/repaired-validation/importance-sampling--sol--compact.json) | importance-sampling | sol · compact | [PNG](../engineering/semantic-frames/repaired-validation/importance-sampling--sol--compact.png) | The full equation and both probabilities are readable now. The weight still appears only in prose below the graph. |
 | [R481](../engineering/caption-and-path/integrator-windup--luna--parent.json) | integrator-windup | luna · parent | [PNG](../engineering/caption-and-path/integrator-windup--luna--parent.png) | — |
 | [R482](../engineering/caption-recovery/integrator-windup--luna--parent.json) | integrator-windup | luna · parent | — | Vector calculation failed: TypeError: not a function     at <anonymous> (<input>:5)     at <eval> (<input>:14) |
-| [R513](../engineering/label-bounds/integrator-windup--luna--sheet.json) | integrator-windup | luna · sheet | [PNG](../engineering/label-bounds/integrator-windup--luna--sheet.png) | 1 clipped or overlapping SVG labels. |
+| [R513](../engineering/label-bounds/integrator-windup--luna--sheet.json) | integrator-windup | luna · sheet | [PNG](../engineering/label-bounds/integrator-windup--luna--sheet.png) | 1 covered, clipped or overlapping SVG labels. |
 | [R930](../engineering/semantic-frames/quality-current/interval-invariance--sol--compact.json) | interval-invariance | sol · compact | [PNG](../engineering/semantic-frames/quality-current/interval-invariance--sol--compact.png) | — |
 
 ### Offline replays · page 17 of 39
@@ -455,7 +560,7 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R1223](../engineering/composition/network-replayed/log-transform-power-law--sol--without.json) | log-transform-power-law | sol · without | [PNG](../engineering/composition/network-replayed/log-transform-power-law--sol--without.png) | Matches all four points and explicitly marks unequal versus equal horizontal gaps, with correct slope and intercept. |
 | [R953](../engineering/composition/architecture-replayed/marked-poisson-thinning--sol--compose.json) | marked-poisson-thinning | sol · compose | [PNG](../engineering/composition/architecture-replayed/marked-poisson-thinning--sol--compose.png) | Rate arithmetic is correct. One colored line requires the reader to imagine the branch streams, and the justifying cards are dense with text. |
 | [R954](../engineering/composition/architecture-replayed/marked-poisson-thinning--sol--prior.json) | marked-poisson-thinning | sol · prior | [PNG](../engineering/composition/architecture-replayed/marked-poisson-thinning--sol--prior.png) | Aligned tracks route each source dot to exactly one destination at the same horizontal position. Probability factorization is legible. |
-| [R514](../engineering/label-bounds/matched-filter--luna--parent.json) | matched-filter | luna · parent | [PNG](../engineering/label-bounds/matched-filter--luna--parent.png) · Reader declined | 4 clipped or overlapping SVG labels. |
+| [R514](../engineering/label-bounds/matched-filter--luna--parent.json) | matched-filter | luna · parent | [PNG](../engineering/label-bounds/matched-filter--luna--parent.png) · Reader declined | 4 covered, clipped or overlapping SVG labels. |
 
 ### Offline replays · page 21 of 39
 
@@ -464,7 +569,7 @@ Each keyed row links to its saved record and, when available, its exported figur
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
 | [R535](../engineering/title-retry-recovery/matched-filter--luna--restored.json) | matched-filter | luna · restored review context | [PNG](../engineering/title-retry-recovery/matched-filter--luna--restored.png) | The model did not finish a valid drawing command. |
-| [R515](../engineering/label-bounds/matched-filter--luna--sheet.json) | matched-filter | luna · sheet | [PNG](../engineering/label-bounds/matched-filter--luna--sheet.png) · Reader declined | 2 clipped or overlapping SVG labels. |
+| [R515](../engineering/label-bounds/matched-filter--luna--sheet.json) | matched-filter | luna · sheet | [PNG](../engineering/label-bounds/matched-filter--luna--sheet.png) · Reader declined | 2 covered, clipped or overlapping SVG labels. |
 | [R523](../engineering/window-product/matched-filter--library--initial-size.json) | matched-filter | luna · sheet | [PNG](../engineering/window-product/matched-filter--library--initial-size.png) | — |
 | [R524](../engineering/window-product/matched-filter--library--same-data.json) | matched-filter | luna · sheet | [PNG](../engineering/window-product/matched-filter--library--same-data.png) · Reader declined | — |
 | [R880](../engineering/semantic-frames/repaired-ablation/mesh-refinement--sol--compact.json) | mesh-refinement | sol · compact | [PNG](../engineering/semantic-frames/repaired-ablation/mesh-refinement--sol--compact.png) | The same interpolants and exact errors are clear in the paired views. |
@@ -505,7 +610,7 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R1269](../engineering/composition/production-replayed/orbital-handoff-progression--sol--native.json) | orbital-handoff-progression | sol · native | [PNG](../engineering/composition/production-replayed/orbital-handoff-progression--sol--native.png) | The trajectories and two tangential burns are correct. The headline omits the subject and the orbit key is crowded. |
 | [R1512](../engineering/composition/measurements-vector-clearance/p-norm-unit-balls-diamond-disc-square--sol--gap.json) | p-norm-unit-balls-diamond-disc-square | sol · gap | [PNG](../engineering/composition/measurements-vector-clearance/p-norm-unit-balls-diamond-disc-square--sol--gap.png) | — |
 | [R1524](../engineering/composition/measurements-vector-replayed/p-norm-unit-balls-diamond-disc-square--sol--gap.json) | p-norm-unit-balls-diamond-disc-square | sol · gap | [PNG](../engineering/composition/measurements-vector-replayed/p-norm-unit-balls-diamond-disc-square--sol--gap.png) | Nested boundaries, a shared diagonal and three short calculations justify the correctly labeled membership decisions. |
-| [R1513](../engineering/composition/measurements-vector-clearance/p-norm-unit-balls-diamond-disc-square--sol--without.json) | p-norm-unit-balls-diamond-disc-square | sol · without | [PNG](../engineering/composition/measurements-vector-clearance/p-norm-unit-balls-diamond-disc-square--sol--without.png) | 3 clipped or overlapping SVG labels. |
+| [R1513](../engineering/composition/measurements-vector-clearance/p-norm-unit-balls-diamond-disc-square--sol--without.json) | p-norm-unit-balls-diamond-disc-square | sol · without | [PNG](../engineering/composition/measurements-vector-clearance/p-norm-unit-balls-diamond-disc-square--sol--without.png) | 3 covered, clipped or overlapping SVG labels. |
 | [R1525](../engineering/composition/measurements-vector-replayed/p-norm-unit-balls-diamond-disc-square--sol--without.json) | p-norm-unit-balls-diamond-disc-square | sol · without | [PNG](../engineering/composition/measurements-vector-replayed/p-norm-unit-balls-diamond-disc-square--sol--without.png) | The shapes and memberships are correct. Formulas cross the main chart, and the common-boundary explanation clips left and overlaps another label. |
 
 ### Offline replays · page 24 of 39
@@ -569,11 +674,11 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R618](../engineering/qr-introduction/qr--local--reading-order.json) | qr | luna · projection-probe | [PNG](../engineering/qr-introduction/qr--local--reading-order.png) · Reader declined | — |
 | [R630](../engineering/qr-factor-roles/qr--local--caption-draft.json) | qr | luna · retry from saved reader request | [PNG](../engineering/qr-factor-roles/qr--local--caption-draft.png) | — |
 | [R631](../engineering/qr-factor-roles/qr--local--factor-roles.json) | qr | luna · retry from saved reader request | [PNG](../engineering/qr-factor-roles/qr--local--factor-roles.png) · Reader declined | — |
-| [R632](../engineering/qr-factor-roles/qr--local--spacing-draft.json) | qr | luna · retry from saved reader request | [PNG](../engineering/qr-factor-roles/qr--local--spacing-draft.png) | 1 clipped or overlapping SVG labels. |
+| [R632](../engineering/qr-factor-roles/qr--local--spacing-draft.json) | qr | luna · retry from saved reader request | [PNG](../engineering/qr-factor-roles/qr--local--spacing-draft.png) | 1 covered, clipped or overlapping SVG labels. |
 | [R626](../engineering/qr-review-recovery/qr--local--layout-draft.json) | qr | luna · retry from saved reader request | [PNG](../engineering/qr-review-recovery/qr--local--layout-draft.png) | — |
 | [R627](../engineering/qr-review-recovery/qr--local--shared-plane.json) | qr | luna · retry from saved reader request | [PNG](../engineering/qr-review-recovery/qr--local--shared-plane.png) · Reader declined | — |
 | [R780](authors/quality-time-2.json) | quality-time | 6.2-sol · attempt 2 | [PNG](authors/quality-time-2.png) | — |
-| [R707](../engineering/model-transfer/quat-double-cover--local--caption.json) | quat-double-cover | local · Portable Math Caption | [PNG](../engineering/model-transfer/quat-double-cover--local--caption.png) | 2 clipped or overlapping SVG labels. |
+| [R707](../engineering/model-transfer/quat-double-cover--local--caption.json) | quat-double-cover | local · Portable Math Caption | [PNG](../engineering/model-transfer/quat-double-cover--local--caption.png) | 2 covered, clipped or overlapping SVG labels. |
 | [R158](../engineering/sampling-cutoffs/queue-boundary--luna--current.json) | queue-boundary | luna · current | [PNG](../engineering/sampling-cutoffs/queue-boundary--luna--current.png) | Number-line projection, both limits, and selected class agree. Offline replay. Both limits are explicit; the interior case repeats one tick. |
 
 ### Offline replays · page 28 of 39
@@ -618,9 +723,9 @@ Each keyed row links to its saved record and, when available, its exported figur
 |---|---|---|---|---|
 | [R1307](../engineering/composition/reference-recheck/reciprocal-rate-mixture--sol--catalog.json) | reciprocal-rate-mixture | sol · catalog | [PNG](../engineering/composition/reference-recheck/reciprocal-rate-mixture--sol--catalog.png) | — |
 | [R1323](../engineering/composition/reference-replayed/reciprocal-rate-mixture--sol--catalog.json) | reciprocal-rate-mixture | sol · catalog | [PNG](../engineering/composition/reference-replayed/reciprocal-rate-mixture--sol--catalog.png) | The horizontal widths show the two time weights and map to the same colors in the plot. The two computed results are clearly separated. |
-| [R1356](../engineering/composition/replication-audited/redistribute-bottleneck-flow--sol--app.json) | redistribute-bottleneck-flow | sol · app | [PNG](../engineering/composition/replication-audited/redistribute-bottleneck-flow--sol--app.png) | 1 clipped or overlapping SVG labels. |
+| [R1356](../engineering/composition/replication-audited/redistribute-bottleneck-flow--sol--app.json) | redistribute-bottleneck-flow | sol · app | [PNG](../engineering/composition/replication-audited/redistribute-bottleneck-flow--sol--app.png) | 1 covered, clipped or overlapping SVG labels. |
 | [R1372](../engineering/composition/replication-replayed/redistribute-bottleneck-flow--sol--app.json) | redistribute-bottleneck-flow | sol · app | [PNG](../engineering/composition/replication-replayed/redistribute-bottleneck-flow--sol--app.png) | Stages show a correct residual reroute and two final paths. The reverse-edge label touches a neighboring node and link. |
-| [R1357](../engineering/composition/replication-audited/redistribute-bottleneck-flow--sol--native.json) | redistribute-bottleneck-flow | sol · native | [PNG](../engineering/composition/replication-audited/redistribute-bottleneck-flow--sol--native.png) | 6 clipped or overlapping SVG labels. |
+| [R1357](../engineering/composition/replication-audited/redistribute-bottleneck-flow--sol--native.json) | redistribute-bottleneck-flow | sol · native | [PNG](../engineering/composition/replication-audited/redistribute-bottleneck-flow--sol--native.png) | 6 covered, clipped or overlapping SVG labels. |
 | [R1373](../engineering/composition/replication-replayed/redistribute-bottleneck-flow--sol--native.json) | redistribute-bottleneck-flow | sol · native | [PNG](../engineering/composition/replication-replayed/redistribute-bottleneck-flow--sol--native.png) | Correct paths and canceled edge. Each custom view clips its bottom label, removing part of the result. |
 | [R896](../engineering/semantic-frames/repaired-validation/regularization--sol--compact.json) | regularization | sol · compact | [PNG](../engineering/semantic-frames/repaired-validation/regularization--sol--compact.png) | The blue fit contours and orange norm circle make the penalty trade-off readable in the same coefficient plane. |
 | [R271](authors/review-studio-2.json) | review-studio | 6.2-sol · attempt 2 | [PNG](authors/review-studio-2.png) | — |
@@ -785,7 +890,7 @@ Each keyed row links to its saved record and, when available, its exported figur
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
 | [R648](../engineering/approved-image/bloom--luna--approved-image.json) | bloom | luna · approved-image | [PNG](../engineering/approved-image/bloom--luna--approved-image.png) | The model did not finish a valid drawing command. |
-| [R649](../engineering/approved-image/bloom--luna--baseline.json) | bloom | luna · baseline | [PNG](../engineering/approved-image/bloom--luna--baseline.png) | 17 clipped or overlapping SVG labels. |
+| [R649](../engineering/approved-image/bloom--luna--baseline.json) | bloom | luna · baseline | [PNG](../engineering/approved-image/bloom--luna--baseline.png) | 17 covered, clipped or overlapping SVG labels. |
 | [R650](../engineering/approved-image/observability--luna--approved-image.json) | observability | luna · approved-image | [PNG](../engineering/approved-image/observability--luna--approved-image.png) | — |
 | [R651](../engineering/approved-image/observability--luna--baseline.json) | observability | luna · baseline | [PNG](../engineering/approved-image/observability--luna--baseline.png) | The model did not finish a valid drawing command. |
 
@@ -894,10 +999,10 @@ Each keyed row links to its saved record and, when available, its exported figur
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
-| [R969](../engineering/composition/column-examples-initial/layout-binocular--local--rows.json) | layout-binocular | local · rows | [PNG](../engineering/composition/column-examples-initial/layout-binocular--local--rows.png) | 32 clipped or overlapping SVG labels. |
-| [R970](../engineering/composition/column-examples-initial/layout-binocular--local--stack.json) | layout-binocular | local · stack | [PNG](../engineering/composition/column-examples-initial/layout-binocular--local--stack.png) | 33 clipped or overlapping SVG labels. |
-| [R971](../engineering/composition/column-examples-initial/layout-extrapolation--local--rows.json) | layout-extrapolation | local · rows | [PNG](../engineering/composition/column-examples-initial/layout-extrapolation--local--rows.png) | 24 clipped or overlapping SVG labels. |
-| [R972](../engineering/composition/column-examples-initial/layout-extrapolation--local--stack.json) | layout-extrapolation | local · stack | [PNG](../engineering/composition/column-examples-initial/layout-extrapolation--local--stack.png) | 25 clipped or overlapping SVG labels. |
+| [R969](../engineering/composition/column-examples-initial/layout-binocular--local--rows.json) | layout-binocular | local · rows | [PNG](../engineering/composition/column-examples-initial/layout-binocular--local--rows.png) | 32 covered, clipped or overlapping SVG labels. |
+| [R970](../engineering/composition/column-examples-initial/layout-binocular--local--stack.json) | layout-binocular | local · stack | [PNG](../engineering/composition/column-examples-initial/layout-binocular--local--stack.png) | 33 covered, clipped or overlapping SVG labels. |
+| [R971](../engineering/composition/column-examples-initial/layout-extrapolation--local--rows.json) | layout-extrapolation | local · rows | [PNG](../engineering/composition/column-examples-initial/layout-extrapolation--local--rows.png) | 24 covered, clipped or overlapping SVG labels. |
+| [R972](../engineering/composition/column-examples-initial/layout-extrapolation--local--stack.json) | layout-extrapolation | local · stack | [PNG](../engineering/composition/column-examples-initial/layout-extrapolation--local--stack.png) | 25 covered, clipped or overlapping SVG labels. |
 
 ### Controls · page 1 of 1
 
@@ -1269,16 +1374,16 @@ Each keyed row links to its saved record and, when available, its exported figur
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
-| [R1073](../engineering/composition/layout-controls-release/composition-check-002--local--layout.json) | composition-check-002 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-002--local--layout.png) | 30 clipped or overlapping SVG labels. |
-| [R1074](../engineering/composition/layout-controls-release/composition-check-013--local--layout.json) | composition-check-013 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-013--local--layout.png) | 25 clipped or overlapping SVG labels. |
-| [R1075](../engineering/composition/layout-controls-release/composition-check-024--local--layout.json) | composition-check-024 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-024--local--layout.png) | 18 clipped or overlapping SVG labels. |
-| [R1076](../engineering/composition/layout-controls-release/composition-check-035--local--layout.json) | composition-check-035 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-035--local--layout.png) | 31 clipped or overlapping SVG labels. |
-| [R1077](../engineering/composition/layout-controls-release/composition-check-046--local--layout.json) | composition-check-046 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-046--local--layout.png) | 40 clipped or overlapping SVG labels. |
-| [R1078](../engineering/composition/layout-controls-release/composition-check-057--local--layout.json) | composition-check-057 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-057--local--layout.png) | 32 clipped or overlapping SVG labels. |
-| [R1079](../engineering/composition/layout-controls-release/composition-check-068--local--layout.json) | composition-check-068 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-068--local--layout.png) | 24 clipped or overlapping SVG labels. |
-| [R1080](../engineering/composition/layout-controls-release/composition-check-079--local--layout.json) | composition-check-079 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-079--local--layout.png) | 30 clipped or overlapping SVG labels. |
-| [R1081](../engineering/composition/layout-controls-release/composition-check-090--local--layout.json) | composition-check-090 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-090--local--layout.png) | 27 clipped or overlapping SVG labels. |
-| [R1082](../engineering/composition/layout-controls-release/composition-check-101--local--layout.json) | composition-check-101 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-101--local--layout.png) | 35 clipped or overlapping SVG labels. |
+| [R1073](../engineering/composition/layout-controls-release/composition-check-002--local--layout.json) | composition-check-002 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-002--local--layout.png) | 30 covered, clipped or overlapping SVG labels. |
+| [R1074](../engineering/composition/layout-controls-release/composition-check-013--local--layout.json) | composition-check-013 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-013--local--layout.png) | 25 covered, clipped or overlapping SVG labels. |
+| [R1075](../engineering/composition/layout-controls-release/composition-check-024--local--layout.json) | composition-check-024 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-024--local--layout.png) | 18 covered, clipped or overlapping SVG labels. |
+| [R1076](../engineering/composition/layout-controls-release/composition-check-035--local--layout.json) | composition-check-035 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-035--local--layout.png) | 31 covered, clipped or overlapping SVG labels. |
+| [R1077](../engineering/composition/layout-controls-release/composition-check-046--local--layout.json) | composition-check-046 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-046--local--layout.png) | 40 covered, clipped or overlapping SVG labels. |
+| [R1078](../engineering/composition/layout-controls-release/composition-check-057--local--layout.json) | composition-check-057 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-057--local--layout.png) | 32 covered, clipped or overlapping SVG labels. |
+| [R1079](../engineering/composition/layout-controls-release/composition-check-068--local--layout.json) | composition-check-068 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-068--local--layout.png) | 24 covered, clipped or overlapping SVG labels. |
+| [R1080](../engineering/composition/layout-controls-release/composition-check-079--local--layout.json) | composition-check-079 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-079--local--layout.png) | 30 covered, clipped or overlapping SVG labels. |
+| [R1081](../engineering/composition/layout-controls-release/composition-check-090--local--layout.json) | composition-check-090 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-090--local--layout.png) | 27 covered, clipped or overlapping SVG labels. |
+| [R1082](../engineering/composition/layout-controls-release/composition-check-101--local--layout.json) | composition-check-101 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-101--local--layout.png) | 35 covered, clipped or overlapping SVG labels. |
 
 ### Layout-controls-release · page 2 of 3
 
@@ -1286,16 +1391,16 @@ Each keyed row links to its saved record and, when available, its exported figur
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
-| [R1083](../engineering/composition/layout-controls-release/composition-check-112--local--layout.json) | composition-check-112 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-112--local--layout.png) | 20 clipped or overlapping SVG labels. |
-| [R1084](../engineering/composition/layout-controls-release/composition-check-123--local--layout.json) | composition-check-123 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-123--local--layout.png) | 20 clipped or overlapping SVG labels. |
-| [R1085](../engineering/composition/layout-controls-release/composition-check-134--local--layout.json) | composition-check-134 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-134--local--layout.png) | 29 clipped or overlapping SVG labels. |
-| [R1086](../engineering/composition/layout-controls-release/composition-check-145--local--layout.json) | composition-check-145 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-145--local--layout.png) | 10 clipped or overlapping SVG labels. |
-| [R1087](../engineering/composition/layout-controls-release/composition-check-156--local--layout.json) | composition-check-156 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-156--local--layout.png) | 21 clipped or overlapping SVG labels. |
-| [R1088](../engineering/composition/layout-controls-release/composition-check-167--local--layout.json) | composition-check-167 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-167--local--layout.png) | 24 clipped or overlapping SVG labels. |
-| [R1089](../engineering/composition/layout-controls-release/composition-check-178--local--layout.json) | composition-check-178 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-178--local--layout.png) | 31 clipped or overlapping SVG labels. |
-| [R1090](../engineering/composition/layout-controls-release/composition-check-189--local--layout.json) | composition-check-189 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-189--local--layout.png) | 9 clipped or overlapping SVG labels. |
-| [R1091](../engineering/composition/layout-controls-release/composition-check-200--local--layout.json) | composition-check-200 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-200--local--layout.png) | 19 clipped or overlapping SVG labels. |
-| [R1092](../engineering/composition/layout-controls-release/composition-check-211--local--layout.json) | composition-check-211 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-211--local--layout.png) | 30 clipped or overlapping SVG labels. |
+| [R1083](../engineering/composition/layout-controls-release/composition-check-112--local--layout.json) | composition-check-112 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-112--local--layout.png) | 20 covered, clipped or overlapping SVG labels. |
+| [R1084](../engineering/composition/layout-controls-release/composition-check-123--local--layout.json) | composition-check-123 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-123--local--layout.png) | 20 covered, clipped or overlapping SVG labels. |
+| [R1085](../engineering/composition/layout-controls-release/composition-check-134--local--layout.json) | composition-check-134 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-134--local--layout.png) | 29 covered, clipped or overlapping SVG labels. |
+| [R1086](../engineering/composition/layout-controls-release/composition-check-145--local--layout.json) | composition-check-145 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-145--local--layout.png) | 10 covered, clipped or overlapping SVG labels. |
+| [R1087](../engineering/composition/layout-controls-release/composition-check-156--local--layout.json) | composition-check-156 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-156--local--layout.png) | 21 covered, clipped or overlapping SVG labels. |
+| [R1088](../engineering/composition/layout-controls-release/composition-check-167--local--layout.json) | composition-check-167 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-167--local--layout.png) | 24 covered, clipped or overlapping SVG labels. |
+| [R1089](../engineering/composition/layout-controls-release/composition-check-178--local--layout.json) | composition-check-178 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-178--local--layout.png) | 31 covered, clipped or overlapping SVG labels. |
+| [R1090](../engineering/composition/layout-controls-release/composition-check-189--local--layout.json) | composition-check-189 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-189--local--layout.png) | 9 covered, clipped or overlapping SVG labels. |
+| [R1091](../engineering/composition/layout-controls-release/composition-check-200--local--layout.json) | composition-check-200 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-200--local--layout.png) | 19 covered, clipped or overlapping SVG labels. |
+| [R1092](../engineering/composition/layout-controls-release/composition-check-211--local--layout.json) | composition-check-211 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-211--local--layout.png) | 30 covered, clipped or overlapping SVG labels. |
 
 ### Layout-controls-release · page 3 of 3
 
@@ -1303,13 +1408,13 @@ Each keyed row links to its saved record and, when available, its exported figur
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
-| [R1093](../engineering/composition/layout-controls-release/composition-check-222--local--layout.json) | composition-check-222 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-222--local--layout.png) | 25 clipped or overlapping SVG labels. |
-| [R1094](../engineering/composition/layout-controls-release/composition-check-233--local--layout.json) | composition-check-233 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-233--local--layout.png) | 26 clipped or overlapping SVG labels. |
-| [R1095](../engineering/composition/layout-controls-release/composition-check-244--local--layout.json) | composition-check-244 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-244--local--layout.png) | 28 clipped or overlapping SVG labels. |
-| [R1096](../engineering/composition/layout-controls-release/composition-check-255--local--layout.json) | composition-check-255 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-255--local--layout.png) | 27 clipped or overlapping SVG labels. |
-| [R1097](../engineering/composition/layout-controls-release/composition-check-266--local--layout.json) | composition-check-266 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-266--local--layout.png) | 19 clipped or overlapping SVG labels. |
-| [R1098](../engineering/composition/layout-controls-release/composition-check-277--local--layout.json) | composition-check-277 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-277--local--layout.png) | 15 clipped or overlapping SVG labels. |
-| [R1099](../engineering/composition/layout-controls-release/composition-check-288--local--layout.json) | composition-check-288 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-288--local--layout.png) | 24 clipped or overlapping SVG labels. |
+| [R1093](../engineering/composition/layout-controls-release/composition-check-222--local--layout.json) | composition-check-222 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-222--local--layout.png) | 25 covered, clipped or overlapping SVG labels. |
+| [R1094](../engineering/composition/layout-controls-release/composition-check-233--local--layout.json) | composition-check-233 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-233--local--layout.png) | 26 covered, clipped or overlapping SVG labels. |
+| [R1095](../engineering/composition/layout-controls-release/composition-check-244--local--layout.json) | composition-check-244 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-244--local--layout.png) | 28 covered, clipped or overlapping SVG labels. |
+| [R1096](../engineering/composition/layout-controls-release/composition-check-255--local--layout.json) | composition-check-255 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-255--local--layout.png) | 27 covered, clipped or overlapping SVG labels. |
+| [R1097](../engineering/composition/layout-controls-release/composition-check-266--local--layout.json) | composition-check-266 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-266--local--layout.png) | 19 covered, clipped or overlapping SVG labels. |
+| [R1098](../engineering/composition/layout-controls-release/composition-check-277--local--layout.json) | composition-check-277 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-277--local--layout.png) | 15 covered, clipped or overlapping SVG labels. |
+| [R1099](../engineering/composition/layout-controls-release/composition-check-288--local--layout.json) | composition-check-288 | local · layout | [PNG](../engineering/composition/layout-controls-release/composition-check-288--local--layout.png) | 24 covered, clipped or overlapping SVG labels. |
 
 ### Layout-controls-verified · page 1 of 3
 
@@ -1689,9 +1794,9 @@ Each keyed row links to its saved record and, when available, its exported figur
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
-| [R1536](../engineering/composition/text-controls/p-norm-unit-balls-diamond-disc-square--local--original.json) | p-norm-unit-balls-diamond-disc-square | local · original | [PNG](../engineering/composition/text-controls/p-norm-unit-balls-diamond-disc-square--local--original.png) | 3 clipped or overlapping SVG labels. |
+| [R1536](../engineering/composition/text-controls/p-norm-unit-balls-diamond-disc-square--local--original.json) | p-norm-unit-balls-diamond-disc-square | local · original | [PNG](../engineering/composition/text-controls/p-norm-unit-balls-diamond-disc-square--local--original.png) | 3 covered, clipped or overlapping SVG labels. |
 | [R1537](../engineering/composition/text-controls/p-norm-unit-balls-diamond-disc-square--local--text-boxes.json) | p-norm-unit-balls-diamond-disc-square | local · text-boxes | [PNG](../engineering/composition/text-controls/p-norm-unit-balls-diamond-disc-square--local--text-boxes.png) | — |
-| [R1538](../engineering/composition/text-controls/pump-head-operating-point--local--original.json) | pump-head-operating-point | local · original | [PNG](../engineering/composition/text-controls/pump-head-operating-point--local--original.png) | 1 clipped or overlapping SVG labels. |
+| [R1538](../engineering/composition/text-controls/pump-head-operating-point--local--original.json) | pump-head-operating-point | local · original | [PNG](../engineering/composition/text-controls/pump-head-operating-point--local--original.png) | 1 covered, clipped or overlapping SVG labels. |
 | [R1539](../engineering/composition/text-controls/pump-head-operating-point--local--text-boxes.json) | pump-head-operating-point | local · text-boxes | [PNG](../engineering/composition/text-controls/pump-head-operating-point--local--text-boxes.png) | — |
 
 ### Text-controls-final · page 1 of 1
@@ -1700,9 +1805,9 @@ Each keyed row links to its saved record and, when available, its exported figur
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
-| [R1540](../engineering/composition/text-controls-final/p-norm-unit-balls-diamond-disc-square--local--original.json) | p-norm-unit-balls-diamond-disc-square | local · original | [PNG](../engineering/composition/text-controls-final/p-norm-unit-balls-diamond-disc-square--local--original.png) | 3 clipped or overlapping SVG labels. |
+| [R1540](../engineering/composition/text-controls-final/p-norm-unit-balls-diamond-disc-square--local--original.json) | p-norm-unit-balls-diamond-disc-square | local · original | [PNG](../engineering/composition/text-controls-final/p-norm-unit-balls-diamond-disc-square--local--original.png) | 3 covered, clipped or overlapping SVG labels. |
 | [R1541](../engineering/composition/text-controls-final/p-norm-unit-balls-diamond-disc-square--local--text-boxes.json) | p-norm-unit-balls-diamond-disc-square | local · text-boxes | [PNG](../engineering/composition/text-controls-final/p-norm-unit-balls-diamond-disc-square--local--text-boxes.png) | — |
-| [R1542](../engineering/composition/text-controls-final/pump-head-operating-point--local--original.json) | pump-head-operating-point | local · original | [PNG](../engineering/composition/text-controls-final/pump-head-operating-point--local--original.png) | 1 clipped or overlapping SVG labels. |
+| [R1542](../engineering/composition/text-controls-final/pump-head-operating-point--local--original.json) | pump-head-operating-point | local · original | [PNG](../engineering/composition/text-controls-final/pump-head-operating-point--local--original.png) | 1 covered, clipped or overlapping SVG labels. |
 | [R1543](../engineering/composition/text-controls-final/pump-head-operating-point--local--text-boxes.json) | pump-head-operating-point | local · text-boxes | [PNG](../engineering/composition/text-controls-final/pump-head-operating-point--local--text-boxes.png) | — |
 
 ### Text-controls-initial · page 1 of 1
@@ -1711,9 +1816,9 @@ Each keyed row links to its saved record and, when available, its exported figur
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
-| [R1544](../engineering/composition/text-controls-initial/p-norm-unit-balls-diamond-disc-square--local--original.json) | p-norm-unit-balls-diamond-disc-square | local · original | [PNG](../engineering/composition/text-controls-initial/p-norm-unit-balls-diamond-disc-square--local--original.png) | 3 clipped or overlapping SVG labels. |
+| [R1544](../engineering/composition/text-controls-initial/p-norm-unit-balls-diamond-disc-square--local--original.json) | p-norm-unit-balls-diamond-disc-square | local · original | [PNG](../engineering/composition/text-controls-initial/p-norm-unit-balls-diamond-disc-square--local--original.png) | 3 covered, clipped or overlapping SVG labels. |
 | [R1545](../engineering/composition/text-controls-initial/p-norm-unit-balls-diamond-disc-square--local--text-boxes.json) | p-norm-unit-balls-diamond-disc-square | local · text-boxes | — | Give 'A point is inside when its distance is less than $1$.' a larger textBox or shorten the label. |
-| [R1546](../engineering/composition/text-controls-initial/pump-head-operating-point--local--original.json) | pump-head-operating-point | local · original | [PNG](../engineering/composition/text-controls-initial/pump-head-operating-point--local--original.png) | 1 clipped or overlapping SVG labels. |
+| [R1546](../engineering/composition/text-controls-initial/pump-head-operating-point--local--original.json) | pump-head-operating-point | local · original | [PNG](../engineering/composition/text-controls-initial/pump-head-operating-point--local--original.png) | 1 covered, clipped or overlapping SVG labels. |
 | [R1547](../engineering/composition/text-controls-initial/pump-head-operating-point--local--text-boxes.json) | pump-head-operating-point | local · text-boxes | [PNG](../engineering/composition/text-controls-initial/pump-head-operating-point--local--text-boxes.png) | — |
 
 ### Computed-focus · page 1 of 1
@@ -1930,7 +2035,7 @@ Each keyed row links to its saved record and, when available, its exported figur
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
-| [R516](../engineering/measured-repair/bootstrap--luna--measured.json) | bootstrap | luna · measured edit | [PNG](../engineering/measured-repair/bootstrap--luna--measured.png) | 1 clipped or overlapping SVG labels. |
+| [R516](../engineering/measured-repair/bootstrap--luna--measured.json) | bootstrap | luna · measured edit | [PNG](../engineering/measured-repair/bootstrap--luna--measured.png) | 1 covered, clipped or overlapping SVG labels. |
 
 ### Mechanism-examples · page 1 of 1
 
@@ -2011,12 +2116,12 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R679](../engineering/model-transfer/dimensional-analysis--luna--current.json) | dimensional-analysis | luna · current | [PNG](../engineering/model-transfer/dimensional-analysis--luna--current.png) | — |
 | [R681](../engineering/model-transfer/euler-identity--luna--current.json) | euler-identity | luna · current | — | Use Unicode for mathematical notation in the headline, title or key. Place typeset equations inside the drawing. |
 | [R682](../engineering/model-transfer/fourier-series--luna--current.json) | fourier-series | luna · current | [PNG](../engineering/model-transfer/fourier-series--luna--current.png) | — |
-| [R683](../engineering/model-transfer/inverse-kinematics--luna--current.json) | inverse-kinematics | luna · current | [PNG](../engineering/model-transfer/inverse-kinematics--luna--current.png) | 2 clipped or overlapping SVG labels. |
+| [R683](../engineering/model-transfer/inverse-kinematics--luna--current.json) | inverse-kinematics | luna · current | [PNG](../engineering/model-transfer/inverse-kinematics--luna--current.png) | 2 covered, clipped or overlapping SVG labels. |
 | [R685](../engineering/model-transfer/jacobian--luna--current.json) | jacobian | luna · current | [PNG](../engineering/model-transfer/jacobian--luna--current.png) | Both boundaries share the correct local anchor, but the curves are tiny and almost indistinguishable. |
 | [R686](../engineering/model-transfer/jacobian--luna--earlier.json) | jacobian | luna · earlier | [PNG](../engineering/model-transfer/jacobian--luna--earlier.png) | The shared x-axis shows a horizontal shift inconsistent with x remaining unchanged. No corresponding boundary point is traced. |
 | [R687](../engineering/model-transfer/jacobian--sol--current.json) | jacobian | sol · current | [PNG](../engineering/model-transfer/jacobian--sol--current.png) | One edge midpoint and its true versus linear images expose the correct 0.125 error. Raw math command fragments remain in the input label. |
 | [R688](../engineering/model-transfer/jacobian--sol--earlier.json) | jacobian | sol · earlier | [PNG](../engineering/model-transfer/jacobian--sol--earlier.png) | One identified input corner maps to two output points on common axes; the drawn vertical error agrees with h squared. |
-| [R689](../engineering/model-transfer/momentum--luna--current.json) | momentum | luna · current | [PNG](../engineering/model-transfer/momentum--luna--current.png) | 1 clipped or overlapping SVG labels. |
+| [R689](../engineering/model-transfer/momentum--luna--current.json) | momentum | luna · current | [PNG](../engineering/model-transfer/momentum--luna--current.png) | 1 covered, clipped or overlapping SVG labels. |
 
 ### Model-transfer · page 3 of 5
 
@@ -2028,7 +2133,7 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R691](../engineering/model-transfer/mpc--luna--earlier.json) | mpc | luna · earlier | [PNG](../engineering/model-transfer/mpc--luna--earlier.png) | Readable buttons say both first moves apply, but the second plan is missing from its panel and the initial marks pile up. |
 | [R692](../engineering/model-transfer/mpc--sol--current.json) | mpc | sol · current | [PNG](../engineering/model-transfer/mpc--sol--current.png) | A complete forecast and replan share a time axis and checkable controls. The old prediction at 4 and new measured 3 are explicitly connected. |
 | [R693](../engineering/model-transfer/mpc--sol--earlier.json) | mpc | sol · earlier | [PNG](../engineering/model-transfer/mpc--sol--earlier.png) | The applied +2, unexpected next measurement of 3 and updated +1 are consistent with the named dynamics and aligned time steps. |
-| [R694](../engineering/model-transfer/null-space--luna--current.json) | null-space | luna · current | [PNG](../engineering/model-transfer/null-space--luna--current.png) | 5 clipped or overlapping SVG labels. |
+| [R694](../engineering/model-transfer/null-space--luna--current.json) | null-space | luna · current | [PNG](../engineering/model-transfer/null-space--luna--current.png) | 5 covered, clipped or overlapping SVG labels. |
 | [R695](../engineering/model-transfer/pareto--luna--current.json) | pareto | luna · current | [PNG](../engineering/model-transfer/pareto--luna--current.png) | Inference exceeded 55 seconds. |
 | [R696](../engineering/model-transfer/pca--luna--current.json) | pca | luna · current | [PNG](../engineering/model-transfer/pca--luna--current.png) | A clipped off-topic SVD example precedes a projection whose diagonal and horizontal PC1 marks conflict. |
 | [R697](../engineering/model-transfer/pca--luna--earlier.json) | pca | luna · earlier | [PNG](../engineering/model-transfer/pca--luna--earlier.png) | A centered cloud and perpendicular drop connect the original reading to the retained score. |
@@ -2041,7 +2146,7 @@ Each keyed row links to its saved record and, when available, its exported figur
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
-| [R700](../engineering/model-transfer/phase-delay--luna--current.json) | phase-delay | luna · current | [PNG](../engineering/model-transfer/phase-delay--luna--current.png) | 1 clipped or overlapping SVG labels. |
+| [R700](../engineering/model-transfer/phase-delay--luna--current.json) | phase-delay | luna · current | [PNG](../engineering/model-transfer/phase-delay--luna--current.png) | 1 covered, clipped or overlapping SVG labels. |
 | [R701](../engineering/model-transfer/poisson-surface--luna--current.json) | poisson-surface | luna · current | [PNG](../engineering/model-transfer/poisson-surface--luna--current.png) | The model did not finish a valid drawing command. |
 | [R702](../engineering/model-transfer/prefix-scan--luna--current.json) | prefix-scan | luna · current | [PNG](../engineering/model-transfer/prefix-scan--luna--current.png) | The checked output numbers agree with the input and the root is reset, but crossed and cropped branches break the trace. |
 | [R703](../engineering/model-transfer/prefix-scan--luna--earlier.json) | prefix-scan | luna · earlier | [PNG](../engineering/model-transfer/prefix-scan--luna--earlier.png) | The output row contradicts the drawn and narrated prefix and contains null values. The down-sweep tree is absent. |
@@ -2062,7 +2167,7 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R712](../engineering/model-transfer/wavelets--luna--earlier.json) | wavelets | luna · earlier | [PNG](../engineering/model-transfer/wavelets--luna--earlier.png) | The lower line changes the underlying slow rhythm on an unlabeled time scale. The response and input are underspecified and labels cross curves. |
 | [R713](../engineering/model-transfer/wavelets--sol--current.json) | wavelets | sol · current | [PNG](../engineering/model-transfer/wavelets--sol--current.png) | The burst, two probe supports and hot spot in the wavelet map all align at 3.6 s. |
 | [R714](../engineering/model-transfer/wavelets--sol--earlier.json) | wavelets | sol · earlier | [PNG](../engineering/model-transfer/wavelets--sol--earlier.png) | Fine probes away from and over the burst are comparable; a response peak shares the burst time. |
-| [R715](../engineering/model-transfer/windowing--luna--current.json) | windowing | luna · current | [PNG](../engineering/model-transfer/windowing--luna--current.png) | 6 clipped or overlapping SVG labels. |
+| [R715](../engineering/model-transfer/windowing--luna--current.json) | windowing | luna · current | [PNG](../engineering/model-transfer/windowing--luna--current.png) | 6 covered, clipped or overlapping SVG labels. |
 
 ### Named-focus · page 1 of 1
 
@@ -2227,7 +2332,7 @@ Each keyed row links to its saved record and, when available, its exported figur
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
 | [R521](../engineering/review-guided/matched-filter--luna--consequence.json) | matched-filter | luna · consequence | — | Invalid prompt: your prompt was flagged as potentially violating our usage policy. Please try again with a different prompt: https://platform.openai.com/docs/guides/reasoning#advice-on-prompting |
-| [R522](../engineering/review-guided/matched-filter--luna--ratings.json) | matched-filter | luna · ratings | [PNG](../engineering/review-guided/matched-filter--luna--ratings.png) | 4 clipped or overlapping SVG labels. |
+| [R522](../engineering/review-guided/matched-filter--luna--ratings.json) | matched-filter | luna · ratings | [PNG](../engineering/review-guided/matched-filter--luna--ratings.png) | 4 covered, clipped or overlapping SVG labels. |
 
 ### Review-room-pilot · page 1 of 1
 
@@ -2573,7 +2678,7 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R808](../engineering/sol-linked-views/inverse-kinematics--sol--full-catalog.json) | inverse-kinematics | sol · full-catalog | [PNG](../engineering/sol-linked-views/inverse-kinematics--sol--full-catalog.png) | — |
 | [R809](../engineering/sol-linked-views/inverse-kinematics--sol--helper-card.json) | inverse-kinematics | sol · helper-card | [PNG](../engineering/sol-linked-views/inverse-kinematics--sol--helper-card.png) | — |
 | [R811](../engineering/sol-linked-views/phase-portrait--sol--baseline.json) | phase-portrait | sol · baseline | [PNG](../engineering/sol-linked-views/phase-portrait--sol--baseline.png) | — |
-| [R812](../engineering/sol-linked-views/phase-portrait--sol--linked-views.json) | phase-portrait | sol · linked-views | [PNG](../engineering/sol-linked-views/phase-portrait--sol--linked-views.png) | 1 clipped or overlapping SVG labels. |
+| [R812](../engineering/sol-linked-views/phase-portrait--sol--linked-views.json) | phase-portrait | sol · linked-views | [PNG](../engineering/sol-linked-views/phase-portrait--sol--linked-views.png) | 1 covered, clipped or overlapping SVG labels. |
 | [R814](../engineering/sol-linked-views/toposort--sol--baseline.json) | toposort | sol · baseline | [PNG](../engineering/sol-linked-views/toposort--sol--baseline.png) | — |
 | [R815](../engineering/sol-linked-views/toposort--sol--linked-views.json) | toposort | sol · linked-views | [PNG](../engineering/sol-linked-views/toposort--sol--linked-views.png) | — |
 
@@ -2598,7 +2703,7 @@ Each keyed row links to its saved record and, when available, its exported figur
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
-| [R656](../engineering/state-rows/cache-stride--luna--baseline.json) | cache-stride | luna · baseline | [PNG](../engineering/state-rows/cache-stride--luna--baseline.png) | 15 clipped or overlapping SVG labels. |
+| [R656](../engineering/state-rows/cache-stride--luna--baseline.json) | cache-stride | luna · baseline | [PNG](../engineering/state-rows/cache-stride--luna--baseline.png) | 15 covered, clipped or overlapping SVG labels. |
 | [R657](../engineering/state-rows/cache-stride--luna--rows.json) | cache-stride | luna · rows | — | SVG attributes must be strings or numbers. |
 | [R658](../engineering/state-rows/dynamic-programming--luna--baseline.json) | dynamic-programming | luna · baseline | [PNG](../engineering/state-rows/dynamic-programming--luna--baseline.png) | The model did not finish a valid drawing command. |
 | [R659](../engineering/state-rows/dynamic-programming--luna--rows.json) | dynamic-programming | luna · rows | [PNG](../engineering/state-rows/dynamic-programming--luna--rows.png) | Inference exceeded 70 seconds. |
@@ -2886,6 +2991,14 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R173](authors/threshold-legend-1.json) | threshold-legend | 6.2-sol · attempt 1 | [PNG](authors/threshold-legend-1.png) | — |
 | [R372](authors/whole-network-1.json) | whole-network | 6.2-sol · attempt 1 | [PNG](authors/whole-network-1.png) | — |
 | [R644](authors/worked-use-1.json) | worked-use | 6.2-sol · attempt 1 | [PNG](authors/worked-use-1.png) | — |
+
+### Data-reporting study report · page 1 of 1
+
+[![Data-reporting study report · page 1 of 1](atlas/data-reporting-study-report-R1678.png)](atlas/data-reporting-study-report-R1678.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R1678](authors/data-figure-refinement-1.json) | data-figure-refinement | 6.2-sol · attempt 1 | [PNG](authors/data-figure-refinement-1.png) | — |
 
 ### Composition controls · page 1 of 2
 
@@ -3208,12 +3321,13 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R540](../human/reader-rooms/checks/pulse-alignment/machine-ae9692b19d2c1c7d6fc5d31c5020e53871cdc1e76f6c63817ab48db2ba273515.json) | pulse-alignment | luna · standalone title | — | The headline names the subject and the transferable idea the reader asked to learn, without reporting an example-specific result. |
 | [R571](../human/reader-rooms/checks/pulse-alignment/machine-b4b4e0f7f2aaceb7489a7b3f3d8a30c2ea134217a158398e0b8462193989c0b8.json) | pulse-alignment | luna · standalone title | — | The headline names the matched-filter mechanism and the transferable lesson the reader asked to learn. |
 
-### Review studio revisions · page 1 of 2
+### Review studio revisions · page 1 of 3
 
-[![Review studio revisions · page 1 of 2](atlas/review-studio-revisions-R1635.png)](atlas/review-studio-revisions-R1635.png)
+[![Review studio revisions · page 1 of 3](atlas/review-studio-revisions-R1680.png)](atlas/review-studio-revisions-R1680.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R1680](../human/reader-rooms/turns/data-crossing-chirps/cc5a0fa8-55b9-4b18-b278-62774726a6b3.json) | Crossing Frequency Sweeps | sol · reader request | [PNG](../human/reader-rooms/images/0b4d8abb88433fc55a375b7bd29fa46c9286b5b6559fee1a180b33fa2429585b.png) · Reader accepted | Fix the text and figure overlaps on the figure |
 | [R1635](../human/reader-rooms/turns/compact-edit-distance/fd87ba05-c5f4-47bd-b27a-d2ff72ab0eaa.json) | Edit Distance With an Adjacent Swap | sol · reader request | — | Expand the label area under both graphs and put each complete state label and its source/target prefix pair directly beneath its node, such as D(1,1) · f / f and D(3,3) · for / fro. Check that the reader can follow the swap arc between those two prefix pairs and then follow the free m match to form / from without consulting the summary cards. Preserve: Keep the bracketed word pair, the side-by-side paths, the labeled substitution and swap costs, and the final costs of 2 and 1. · No new figure. Label layout: “o → r” runs outside the panel. Move or shorten the labels and draw again. |
 | [R332](../human/reader-rooms/turns/graph-diffusion/90ec8025-3b18-4021-ab6b-81c7b583de5b.json) | Heat Diffusion on a Graph | sol · reader request | [PNG](../human/reader-rooms/images/6d8c5390d09ed0867f2b2044056bc3bb730c9349406246298318461be77cb8c3.png) · Reader accepted | You don't need the word Graph in the title of a graph.  The subtitle should help us get more specific on the topic, not start to explain the actual mechanics of the example. Why are the updates not evenly spaced in time?  Is that an intentional choice?  Is the .2 multiplier for the update related to a dt of .2? |
 | [R333](../human/reader-rooms/turns/graph-diffusion/af3d44a1-d757-4b6c-9864-cc28a322a496.json) | Heat Diffusion on a Graph | sol · reader request | [PNG](../human/reader-rooms/images/49945dea4ef6d67c10b555a6f4f6bab82b5462c674a2eb469e43c01bb30fafff.png) · Reader declined | Since this is about graph diffusion and movement, simply giving a static rule is insufficient.  What progression over time are we looking at? |
@@ -3223,20 +3337,30 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R572](../human/reader-rooms/turns/pulse-alignment/381a4f72-ac04-4a3a-a27d-1a600ff98559.json) | How Does a Matched Filter Find a Pulse in Noise? | sol · reader request | [PNG](../human/reader-rooms/images/c686fdff5ef61c555fc4aab025616939cdf4df726ba3559902914c2f76713e6b.png) · Reader accepted | This is nearly perfect.  There are a few places text is overlapping.  Fix them |
 | [R574](../human/reader-rooms/turns/pulse-alignment/cd22d1ef-99d6-495c-a889-57e8b254781d.json) | How Does a Matched Filter Find a Pulse in Noise? | sol · reader request | [PNG](../human/reader-rooms/images/bcd1638334386e2380882f4ef72def817c5c56d3e11665fb7a59e5739966d5f9.png) · Reader declined | Now the subtitle is redundant with the title.  It would be better removed than redundant, and the sequence of actions should be added to the plot in a better formatted way |
 | [R541](../human/reader-rooms/turns/pulse-alignment/2d610afb-98ec-4ce9-914a-a3ca7cce7c71.json) | How Does a Matched Filter Find a Pulse in Noise? | unknown · reader request | — | This figure is very clear.  But it breaks an important style rule.  the title should not describe the details of the example.  It should describe what we are learning. Also, I can read this because I know how convolution works, but someone else could miss the pairwise multiplication that is implied but not clear on your figure |
-| [R543](../human/reader-rooms/turns/pulse-alignment/750871da-d2ee-4237-98f7-d79bddc7c239.json) | How Does a Matched Filter Find a Pulse in Noise? | unknown · reader request | — | This figure is very clear.  But it breaks an important style rule.  the title should not describe the details of the example.  It should describe what we are learning. Also, I can read this because I know how convolution works, but someone else could miss the pairwise multiplication that is implied but not clear on your figure |
 
-### Review studio revisions · page 2 of 2
+### Review studio revisions · page 2 of 3
 
-[![Review studio revisions · page 2 of 2](atlas/review-studio-revisions-R447.png)](atlas/review-studio-revisions-R447.png)
+[![Review studio revisions · page 2 of 3](atlas/review-studio-revisions-R543.png)](atlas/review-studio-revisions-R543.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R543](../human/reader-rooms/turns/pulse-alignment/750871da-d2ee-4237-98f7-d79bddc7c239.json) | How Does a Matched Filter Find a Pulse in Noise? | unknown · reader request | — | This figure is very clear.  But it breaks an important style rule.  the title should not describe the details of the example.  It should describe what we are learning. Also, I can read this because I know how convolution works, but someone else could miss the pairwise multiplication that is implied but not clear on your figure |
+| [R1681](../human/reader-rooms/turns/data-kmeans-3d-trajectory/5e725e71-1f83-4967-8cf2-5d506d13c234.json) | K-Means Center Movement in 3D | sol · reader request | [PNG](../human/reader-rooms/images/fa5eaf5008038c3cbdef636ae14d899fe55cd7a9d9a46da44753cc79f5bc88f2.png) · Reader accepted | Color code their clusters by assignment in each plot so we see how they change over time |
 | [R447](../human/reader-rooms/turns/chain-lbfgs--luna--luna--verified/5b385949-d99b-451b-9933-ce15a0a567e8.json) | L-BFGS · Luna drawer / Luna critic · revised guidance | luna · reader request | [PNG](../human/reader-rooms/images/66b549e48c21e1e969d89258b560d73376f123974f863fdc3d6d8e15e721527b.png) | improve the visualization by mixing in the data manipulation steps that you write out in text into the actual visual figure don't require imagination plugging in various states from the right side into the left side show those states evolving over time |
 | [R449](../human/reader-rooms/turns/chain-lbfgs--luna--luna--verified/aaf7f9f9-9a5f-474b-be8a-38d7d40d46b1.json) | L-BFGS · Luna drawer / Luna critic · revised guidance | sol · reader request | [PNG](../human/reader-rooms/images/c7c230e4d10bce97f93c1ea526ddb8b5d37a9b24ab97abd45474627b75a713a8.png) · Reader declined | fix the overlaps between figures and also start over from scratch and make a better figure this is very confusing there is a lot of formulas without much visual aid to understand them the variables are not easily followed the bowl shaped cost function is not clear |
 | [R448](../human/reader-rooms/turns/chain-lbfgs--luna--luna--verified/92b134fb-be66-43d8-b9e0-5ac962faebd6.json) | L-BFGS · Luna drawer / Luna critic · revised guidance | terra · reader request | [PNG](../human/reader-rooms/images/82bc0765e2f2731c5ad29c92a49faa120415a31d3ed349b462edee916c4451dc.png) | Total failure to use feedback.  Try again.  I'm looking for a drastically improved figure. |
+| [R1682](../human/reader-rooms/turns/data-old-faithful-density/71356f32-de6f-4f57-8f83-f299548f19a6.json) | Old Faithful Eruption and Waiting-Time Density | sol · reader request | [PNG](../human/reader-rooms/images/2d544f92f724db5b7993e095052579899d28bf4b87229e9e39d7767cd6da097a.png) · Reader accepted | Your edit introduced discrepancies in the heat map with gaps between the pixels |
+| [R1683](../human/reader-rooms/turns/data-old-faithful-density/78e51c65-611d-4381-94f5-d0ba4d84ca89.json) | Old Faithful Eruption and Waiting-Time Density | sol · reader request | [PNG](../human/reader-rooms/images/1fe9be98552417671799a4e41e30f98b901a657150106cb02393acf2432d4d45.png) · Reader declined | Remove where ist says "Low density gap" and fix where the line overlaps the words "Long Eruptions" |
 | [R634](../human/reader-rooms/turns/projection-qr-71d7e0fe12/5d5a6a88-67da-4a58-9b85-9766b6f46aae.json) | QR From a Short Prompt | luna · reader request | — | express the relationship between the different lowercase and uppercase variables your first plot has a one and a two which i presume are columns of the matrix capital a but that relationship is not expressed · No new figure. Invalid prompt: your prompt was flagged as potentially violating our usage policy. Please try again with a different prompt: https://platform.openai.com/docs/guides/reasoning#advice-on-prompting |
 | [R629](../human/reader-rooms/turns/projection-qr-71d7e0fe12/7944d945-e449-48be-88fc-4505b71613a0.json) | QR From a Short Prompt | luna · reader request | — | since qr factorization is what this is called and not just qr the title should reflect that and not assume that everybody who reads the figure knew the prompt the figure is pretty effective at communicating the change of basis in qr factorization but it would do even better to illustrate the matrices and to draw more things sharing the same space so that we can see the transformed at work · The provider connection stalled. Auto Fig closed it. Your revision request is saved. |
 | [R645](../human/reader-rooms/turns/projection-qr-71d7e0fe12/c69bb524-b318-4f9a-8f06-cc58059268d3.json) | QR From a Short Prompt | luna · reader request | [PNG](../human/reader-rooms/images/b16f50af3e0a5454389b83af4bf9c11965655189bea81f7d1e9c2c0667a2f201.png) · Reader accepted | This is good.  Add to it a reason that Q and R are useful.  Is it that Q is an orthonormal basis? · Partial revision saved. The model returned an unsupported drawing command. |
+
+### Review studio revisions · page 3 of 3
+
+[![Review studio revisions · page 3 of 3](atlas/review-studio-revisions-R635.png)](atlas/review-studio-revisions-R635.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
 | [R635](../human/reader-rooms/turns/projection-qr-71d7e0fe12/e1f4b0c4-1b25-468b-9fb6-33f453bae61a.json) | QR From a Short Prompt | luna · reader request | [PNG](../human/reader-rooms/images/4d2995bfb8f3b4e811ac69584d762eb6d184e008175e47b25c2ffa8ca0b30e0b.png) · Reader declined | express the relationship between lowercase and uppercase letters here a one and a two are the columns of capital a but that relationship is not illustrated also talk about what role q and r individually serve r appears to be some sort of normalized version of the transpose of the columns of a but not even normalized it's unclear from the figure.  the second title says add the first column to the second that action has no clear purpose what is it illustrating are we learning about why q tons are is equal to a are we learning about what q and r are format we should be learning about the purpose of q and r and their individual geometric meaning and why they express it · Partial revision saved. Unknown figure panel. |
 | [R636](../human/reader-rooms/turns/projection-qr-71d7e0fe12/e21df1c2-edc2-4aa8-b7ea-ae47e8488737.json) | QR From a Short Prompt | luna · reader request | — | express the relationship between lowercase and uppercase letters here a one and a two are the columns of capital a but that relationship is not illustrated also talk about what role q and r individually serve r appears to be some sort of normalized version of the transpose of the columns of a but not even normalized it's unclear from the figure.  the second title says add the first column to the second that action has no clear purpose what is it illustrating are we learning about why q tons are is equal to a are we learning about what q and r are format we should be learning about the purpose of q and r and their individual geometric meaning and why they express it · No new figure. Invalid prompt: your prompt was flagged as potentially violating our usage policy. Please try again with a different prompt: https://platform.openai.com/docs/guides/reasoning#advice-on-prompting |
 

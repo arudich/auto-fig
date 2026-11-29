@@ -97,7 +97,7 @@ def records():
             if engineering:
                 model=model.split('-')[-1]
             first=d.get('firstRenderedPanelMs')
-            complete=d.get('totalMs')
+            complete=d.get('totalMs',d.get('elapsedMs') if d.get('reviewImage') else None)
             partial=bool(d.get('panels') or first is not None)
             state=('running' if d.get('status')=='running' else
                    'export failed' if d.get('exportError') else
@@ -111,6 +111,10 @@ def records():
                 topic=rel.parts[1]
             review=reviews.get(path)
             image=ENG/review['png'] if review and review['png'] else path.with_suffix('.png')
+            if 'reviewImage' in d:
+                image=ROOT/d['reviewImage']
+                if hashlib.sha256(image.read_bytes()).hexdigest()!=d['previewSha256']:
+                    raise ValueError('The reviewer received a different PNG: '+str(rel))
             image_path=str(image.relative_to(ROOT)) if image.is_file() else None
             reader_accepted=accepted.get(image_path)
             if image_path:
@@ -118,9 +122,9 @@ def records():
                 if event and event['value'] in ('slide-ready','revise'):
                     reader_accepted=event['value']=='slide-ready'
             reader_note={'readerQualification':qualifications[image_path]} if image_path in qualifications else {}
-            layout_defects=sum(panel.get('overlapCount',0)+len(panel.get('clipped',[]))
+            layout_defects=sum(panel.get('overlapCount',0)+len(panel.get('clipped',[]))+len(panel.get('covered',[]))
                                for panel in d.get('layout',{}).get('panels',[]))
-            layout_note=f'{layout_defects} clipped or overlapping SVG labels.' if layout_defects else None
+            layout_note=f'{layout_defects} covered, clipped or overlapping SVG labels.' if layout_defects else None
             if d.get('phase')=='drawer' and ROOT/'evaluation/refinement/runs' in path.parents:
                 rows.append(dict(path=str(rel),group='chain drawing edits',topic=topic,model=d['model'].split('-')[-1],
                                  arm=path.parent.name.split('--',1)[1]+' '+path.stem,status=d['status'],
@@ -130,17 +134,27 @@ def records():
             group='editorial planning' if d.get('phase')=='planning' else 'offline replays' if replay else 'Sol report generation' if path.parent==OUT/'authors' else batch if engineering else 'earlier trials'
             if rel.parts[:3]==('evaluation','data_reporting','runs'):
                 group='data-reporting replays' if d.get('mode')=='local' else 'data-reporting drafts'
+                if batch.startswith('refined-'):
+                    group='data-reporting '+batch.removeprefix('refined-').replace('-',' ')
+            if rel.parts[:3]==('evaluation','data_reporting','refinement'):
+                group='data-reporting reviewer calibration' if 'reviewImage' in d else 'data-reporting library development'
+                if batch.startswith('library-iteration-'):
+                    condition=batch.replace('-',' ')
+            if path.parent==OUT/'authors' and d.get('purpose')=='data-figure-refinement':
+                group='data-reporting study report'
+            critic_note=(d.get('review') or {}).get('observation') if 'reviewImage' in d else None
             rows.append(dict(path=str(rel),group=group,
                              topic=topic,model=model,arm=condition,status=state,first=None if first is None else first/1000,
                              end=None if complete is None else complete/1000,scores=[int(review[k]) for k in SCORES] if review else None,
                              image=image_path,
-                             note=review['review'] if review else d.get('error') or d.get('exportError') or layout_note,
+                             note=review['review'] if review else d.get('error') or d.get('exportError') or critic_note or layout_note,
                              readerSlideReady=reader_accepted,**reader_note))
     for path in sorted(ENG.glob('*/renderer-batch.json')):
         batch=json.loads(path.read_text())
         count=batch['uniquePanels']
         rendered=batch['rendererOutcomes'].get('rendered',0)
-        rows.append(dict(path=str(path.relative_to(ROOT)),group='offline replays',topic='Archived Vector Panels',
+        group='data-reporting library development' if path.parent.name=='data-figure-refinement' else 'offline replays'
+        rows.append(dict(path=str(path.relative_to(ROOT)),group=group,topic='Archived Vector Panels',
                          model='local',arm='local SVG regression batch',status='complete',first=None,
                          end=batch['wallSeconds'],scores=None,image=None,readerSlideReady=None,
                          note=f'{rendered} of {count} distinct first panels rendered. The batch file contains every result.'))

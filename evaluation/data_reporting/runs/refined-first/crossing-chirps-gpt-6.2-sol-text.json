@@ -1,0 +1,84 @@
+{
+  "topic": "crossing-chirps",
+  "model": "gpt-6.2-sol",
+  "revision": "b244ea2a8a4a",
+  "passage": "Report what the waveform and the time-frequency view reveal about this recorded signal. Align both views in time so a reader can find the crossing of the two frequency sweeps and follow each sweep on both sides of it. Use the supplied power grid and a labeled color scale.",
+  "styleSha256": null,
+  "commands": [],
+  "datasetSha256": "a006ea14b92c1772beb71f6d6b76ce08f98344b2372011db0cbaa92641aa63ec",
+  "inputBytes": 20217,
+  "contractSha256": "c31c8a503be4e32b199c22c04ccf0715d924145c637ccc060ad16e6ac94471fb",
+  "reasoningEffort": "default",
+  "firstTextMs": 21776,
+  "usage": {
+    "input_tokens": 13370,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 2403,
+    "output_tokens_details": {
+      "reasoning_tokens": 1029
+    },
+    "total_tokens": 15773,
+    "attribution": {
+      "items": {
+        "msg_049662406190df36016b0c8d9bca4887d287e14301821db6a8": {
+          "input_tokens": 11078,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 11078,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_049662406190df36016b0c8db12d9c87d2bab2374741216ca2": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1374,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1374
+            }
+          ]
+        },
+        "rs_049662406190df36016b0c8da7081c87d2b20bd90cacdabaad": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        },
+        "rs_049662406190df36016b0c8db1048887d2ba0dcce1c6ff4d38": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 513
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2290,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "Use readable textBox sizes of 14–72 and a weight of 400–900.",
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Two Frequency Sweeps Cross\",\n  \"height\": 646,\n  \"program\": \"const d = data.dataset, s = d.samples, t = d.seconds, f = d.frequencyHz, z = d.powerDeciDb;\\nconst xmax = Math.max((s.length-1)/d.sampleRateHz, t[t.length-1]+0.05);\\nconst ink = '#172536', muted = '#4f6172', light = '#dce4eb', blue = colors.blue.ink;\\n// Estimate the intersection using only times where the two ridges are separated.\\nfunction peak(j, low) {\\n  let k = -1;\\n  for (let i=0; i<f.length; i++) if ((low ? f[i]<35 : f[i]>=35) && (k<0 || z[i][j]>z[k][j])) k=i;\\n  const a=z[k-1][j], b=z[k][j], c=z[k+1][j];\\n  const q=a-2*b+c;\\n  return f[k]+(q<0 ? Math.max(-0.5,Math.min(0.5,0.5*(a-c)/q))*(f[1]-f[0]) : 0);\\n}\\nfunction ridge(rising) {\\n  const pts=[];\\n  t.forEach((x,j)=>{if(x<=2.1 || x>=3.2) pts.push([x,peak(j,rising===(x<=2.1))]);});\\n  const mx=pts.reduce((v,p)=>v+p[0],0)/pts.length, my=pts.reduce((v,p)=>v+p[1],0)/pts.length;\\n  const m=pts.reduce((v,p)=>v+(p[0]-mx)*(p[1]-my),0)/pts.reduce((v,p)=>v+(p[0]-mx)**2,0);\\n  return [m,my-m*mx];\\n}\\nconst up=ridge(true), down=ridge(false), tc=(down[1]-up[1])/(up[0]-down[0]), fc=up[0]*tc+up[1];\\nconst crossTime=tc.toFixed(1), crossHz=Math.round(fc/(f[1]-f[0]))*(f[1]-f[0]);\\nconst p=fig.heatmap([22,220,w-44,344],{columns:t,rows:f,values:z,divisor:10,range:[-60,-5],x:[0,xmax],y:[0,80],palette:'magma',title:'Time–Frequency View',xLabel:'Time (s)',yLabel:'Frequency (Hz)',legend:'PSD (dB)'});\\nconst L=p.at(0,0)[0], R=p.at(xmax,0)[0], W=R-L, top=64, bottom=188;\\nconst a=fig.frame([L,top,W,bottom-top],[0,xmax],[-2,2]);\\nfig.textBox([L,12,W,30],'Waveform',{size:21,color:ink,weight:700});\\nfig.text(L,51,'Amplitude (recorded units)',14,muted,'start');\\ndraw('rect',{x:L,y:top,width:W,height:bottom-top,fill:'#f5f8fb',stroke:light});\\nfor(let k=0;k<=xmax;k+=0.5) a.line([k,-2],[k,2],light,0.7);\\nfor(const y of [-2,0,2]){a.line([0,y],[xmax,y],y===0?'#aebdca':light,1); fig.text(L-9,a.at(0,y)[1]+4,y===-2?'−2':String(y),13,muted,'end');}\\na.path(s.map((v,i)=>[i/d.sampleRateHz,v]),blue,'none',0.85);\\nconst cx=a.at(tc,0)[0];\\ndraw('line',{x1:cx,x2:cx,y1:top,y2:bottom+8,stroke:ink,'stroke-width':1.7,'stroke-dasharray':'5 4'});\\nfig.text(cx+9,55,'≈ '+crossTime+' s',14,ink,'start');\\nfunction branch(label,tx,ty,at,low){\\n  const j=t.indexOf(at), P=p.at(at,peak(j,low)), Q=p.at(tx,ty);\\n  fig.line([Q[0],Q[1]+(P[1]>Q[1]?7:-17)],P,'#fff5e8',1.15);\\n  fig.text(Q[0],Q[1],label,16,'#fff5e8','middle');\\n}\\nbranch('Falling sweep',0.81,69,0.5,false);\\nbranch('Rising sweep',0.81,6,0.5,true);\\nbranch('Rising sweep',4.02,65,4.3,false);\\nbranch('Falling sweep',4.02,6,4.3,true);\\nconst C=p.at(tc,fc), note=p.at(tc,61);\\nfig.line([note[0],note[1]+8],[C[0],C[1]-10],'#ffffff',1.4);\\ndraw('circle',{cx:C[0],cy:C[1],r:8,fill:'none',stroke:'#ffffff','stroke-width':1.8});\\nfig.text(note[0],note[1],'Crossing ≈ '+crossTime+' s, '+crossHz+' Hz',17,'#ffffff','middle');\\nfig.textBox([L,574,w-L-24,29],'The waveform’s amplitude varies throughout; the two sweeps are distinct in frequency on either side of the crossing.',{size:15,color:ink,weight:700});\\nfig.textBox([L,607,w-L-24,27],'Crossing estimated from the separated ridges. PSD is in dB re 1 amplitude unit²/Hz; colors are clipped at the scale limits.',{size:13,color:muted,weight:400});\"\n}",
+  "instructionSnapshot": "evaluation/data_reporting/refinement/drawer-contracts/c31c8a503be4e32b.txt"
+}

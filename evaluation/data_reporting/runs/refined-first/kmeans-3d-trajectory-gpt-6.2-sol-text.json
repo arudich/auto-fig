@@ -1,0 +1,78 @@
+{
+  "topic": "kmeans-3d-trajectory",
+  "model": "gpt-6.2-sol",
+  "revision": "b244ea2a8a4a",
+  "passage": "Show how these three k-means centers move through the same 3D point cloud. Use the fixed original points in every view. Make initialization, a middle iteration, and convergence comparable from a common camera. Connect the movement to the measured decrease in the objective.",
+  "styleSha256": null,
+  "commands": [],
+  "datasetSha256": "b534b2ced85cbc57f28dcbf3bf1c6dd75e475ebdaff86dfac0573925cd81ddb3",
+  "inputBytes": 3749,
+  "contractSha256": "c31c8a503be4e32b199c22c04ccf0715d924145c637ccc060ad16e6ac94471fb",
+  "reasoningEffort": "default",
+  "firstTextMs": 9497,
+  "usage": {
+    "input_tokens": 4443,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1609,
+    "output_tokens_details": {
+      "reasoning_tokens": 398
+    },
+    "total_tokens": 6052,
+    "attribution": {
+      "items": {
+        "msg_040388cc9157a1fe016b0c8d9bcc6887d28b8c16696a1e2b35": {
+          "input_tokens": 2151,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 2151,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_040388cc9157a1fe016b0c8da4edbc87d2bdd66f7e2cf87b92": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1211,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1211
+            }
+          ]
+        },
+        "rs_040388cc9157a1fe016b0c8da4df1887d28c636dca4228ce16": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 398
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2290,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "Use a custom block height of 72–900.",
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"Moving Centers Lower the K-Means Objective\",\n  \"rows\": [[\"key\"], [\"snapshots\"], [\"objective\"]],\n  \"blocks\": {\n    \"key\": {\n      \"kind\": \"vector\",\n      \"height\": 44,\n      \"program\": \"const items=[['C1',colors.blue.ink],['C2',colors.teal.ink],['C3',colors.orange.ink]]; items.forEach(([label,c],i)=>{const x=24+i*66; fig.path([[x,15],[x+6,22],[x,29],[x-6,22],[x,15]],c,c,1); fig.text(x+13,28,label,16,c,'start');}); fig.text(232,28,'Diamonds: centers   ·   Dots: fixed points, colored by assignment   ·   Lines: center trails',16,colors.neutral.ink,'start');\"\n    },\n    \"snapshots\": {\n      \"kind\": \"vector\",\n      \"height\": 300,\n      \"data\": {\"$ref\": \"dataset\"},\n      \"views\": [\n        {\"label\": \"0 · Initialization\", \"iteration\": 0, \"from\": 0},\n        {\"label\": \"3 · Middle Iteration\", \"iteration\": 3, \"from\": 0},\n        {\"label\": \"4 · Convergence\", \"iteration\": 4, \"from\": 3}\n      ],\n      \"program\": \"const {points,states}=data; const t=view.iteration; const palette=[colors.blue.ink,colors.teal.ink,colors.orange.ink]; const lo=[-4.4,-3,-3.6], hi=[3.8,5.7,3.85]; const p=fig.space3d([7,8,w-14,h-77],[lo,hi]); p.box(lo,hi,'#dce2e8','none'); p.scatter(points,{groups:states[t].labels,palette}); palette.forEach((c,j)=>{for(let i=view.from;i<t;i++){const a=states[i].centers[j],b=states[i+1].centers[j]; if(a.some((v,k)=>v!==b[k])) p.line(a,b,c,1.7);} }); palette.forEach((c,j)=>{const [x,y]=p.at(states[t].centers[j]); fig.path([[x,y-7],[x+7,y],[x,y+7],[x-7,y],[x,y-7]],'#ffffff',c,2);}); const o=p.at([0,0,0]); [[1,0,0],[0,1,0],[0,0,1]].forEach((v,j)=>{const q=p.at(v); const dx=q[0]-o[0],dy=q[1]-o[1],len=Math.hypot(dx,dy)||1; const a=[25,h-86],b=[a[0]+12*dx/len,a[1]+12*dy/len]; fig.line(a,b,colors.neutral.ink,1); fig.text(b[0]+6*dx/len,b[1]+6*dy/len+3,['x','y','z'][j],10,colors.neutral.ink,'middle');}); const notes={0:'C3 starts in the left cloud, alongside C1 and C2.',3:'C3 takes the left cloud. C1 is still between clouds.',4:'C3 settles in the left cloud as C1 reaches the right cloud.'}; fig.textBox([12,h-59,w-24,50],notes[t],{size:15,color:colors.black.ink,weight:700,align:'left'});\"\n    },\n    \"objective\": {\n      \"kind\": \"vector\",\n      \"height\": 273,\n      \"data\": {\"$ref\": \"dataset\"},\n      \"program\": \"const s=data.states; const shown=[0,3,4]; const accent=colors.blue.ink; const neutral=colors.neutral.ink; const f=fig.axes([22,5,w-52,h-59],{x:[-0.22,s.length-1+0.31],y:[0,1640],title:'Measured Objective',xLabel:'Iteration',yLabel:'Inertia (squared units)',xTicks:s.map((_,i)=>i),yTicks:[0,500,1000,1500]}); const pts=s.map((v,i)=>[i,v.inertia]); f.path(pts,accent,'none',2.4); pts.forEach(([i,v])=>{const [x,y]=f.at(i,v); const active=shown.includes(i); draw('circle',{cx:x,cy:y,r:active?5:3.5,fill:active?accent:'#ffffff',stroke:accent,'stroke-width':1.6}); fig.text(x+(i===0?10:0),y-12,v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),active?16:13,active?accent:neutral,i===0?'start':'middle');}); const pct=100*(1-s[s.length-1].inertia/s[0].inertia); fig.textBox([22,h-43,w-44,34],`Inertia falls ${pct.toFixed(1)}% overall. In the final step, centers move and inertia falls even though ${s[s.length-1].changed} assignments change.`,{size:17,color:colors.black.ink,weight:700,align:'left'});\"\n    }\n  }\n}",
+  "instructionSnapshot": "evaluation/data_reporting/refinement/drawer-contracts/c31c8a503be4e32b.txt"
+}

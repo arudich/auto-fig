@@ -73,8 +73,11 @@ def main():
         context=json.dumps(data,ensure_ascii=False)
         report.update(review=args.feedback, previousRevision=previous['revision'],
                       previousModel=previous['model'])
-    report.update(contractSha256=hashlib.sha256(for_turn(context).encode()).hexdigest(),
+    contract = for_turn(context)
+    report.update(contractSha256=hashlib.sha256(contract.encode()).hexdigest(),
                   reasoningEffort=os.getenv('AUTOFIG_RESPONSES_EFFORT','low') if args.model=='gpt-6-luna' else 'default')
+    if dataset is not None:
+        report['instructions'] = contract
     preview=args.revise.with_suffix('.png').read_bytes() if args.visual_review else None
     if preview:report['previewSha256']=hashlib.sha256(preview).hexdigest()
     raw = []
@@ -85,7 +88,8 @@ def main():
         else:
             limits = {'time_limit': 180} if dataset is not None else {}
             chunks = stream_http('direct', context, lambda usage: report.update(usage=usage),
-                                 model=args.model, example_png=image, preview_png=preview, **limits)
+                                 model=args.model, example_png=image, preview_png=preview,
+                                 instructions_override=contract, **limits)
             def capture():
                 for delta in chunks:
                     raw.append(delta)

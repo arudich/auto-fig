@@ -81,6 +81,8 @@ COMPACT_REVISION = """Use the shortest drawing code that delivers the requested 
 
 DATA_REPORT_GUIDE = """Use the supplied dataset and field definitions as the source of all marks and numeric claims. In a vector panel read data.dataset. A composition has the dataset in shared data under dataset. To use it in a vector block, set that block's data to {"$ref":"dataset"} and read data directly inside its program. A typed block can refer to an array with {"$ref":"dataset.fieldName"}. The renderer attaches the dataset. Omit the original rows from your response. Compute any filtering and new summaries from the attached values. Retain exact units and distinguish measured data from fitted or derived quantities."""
 
+DATA_PLOT_GUIDE = """Use fig.heatmap for regular grids with a labeled color scale. Give chart panels clear heading lanes with fig.axes title or fig.heatmap title. Place callouts beside the evidence with leaders clear of the letters. When the prompt asks to keep a gap or boundary visible, show it with spacing or contrast. Add a label only if it conveys a fact the marks do not already show. For matched 3D snapshots of changing assignments, use p.scatter(points,{groups:currentAssignments,palette}) and reuse those colors for the corresponding centers or trajectories. Preserve the camera and bounds so the reader can follow the same point across views."""
+
 
 def compact_turn(scene):
     if not scene:
@@ -104,7 +106,7 @@ def for_turn(prompt):
         return instructions()
     if isinstance(context,dict) and context.get('drawing_mode')=='compact':
         guide = compact_turn(context.get('scene'))
-        return guide+'\n\n'+DATA_REPORT_GUIDE if 'dataset' in context else guide
+        return guide+'\n\n'+DATA_REPORT_GUIDE+'\n'+DATA_PLOT_GUIDE if 'dataset' in context else guide
     if isinstance(context,dict) and context.get('scene'):
         if all(isinstance(p,dict) and p.get('kind')=='composition' for p in context['scene']):
             return COMPOSITION_REVISION+'\n\n'+composition_signature()+'\n'

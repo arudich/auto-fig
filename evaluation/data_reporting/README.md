@@ -24,6 +24,8 @@ In Review Studio, choose **Data reporting**. Every case opens with its original 
 
 The first Old Faithful attempt needed support for the SVG pixel-rendering attribute. The room uses an exact renderer replay. The first 3D k-means attempt needed local sizing and label-position changes to render cleanly. Both original failures remain in `runs/initial/`, with the visible drafts in `runs/recovery/`.
 
+The [review-driven refinement study](refinement/results.md) compares approved figures with shorter local recodes, calibrates the Sol reviewer on the archived images, and records fresh Sol draws and exact-command renderer recoveries.
+
 ```sh
 .venv/bin/python -m evaluation.data_reporting.build --verify
 .venv/bin/python evaluate_drawer.py --data-case penguin-bill-trends --out evaluation/data_reporting/runs
