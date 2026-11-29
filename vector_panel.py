@@ -21,6 +21,15 @@ function draw(tag,attrs,text=''){
 }
 """
 
+def state_rows(panel):
+    return vector({
+        'height': panel['height'],
+        'data': {'columns': panel['columns'], 'rows': panel['rows']},
+        'program': """fig.stateRows([40,18,920,(data.rows.length+1)*44],data.columns,data.rows);
+                      fig.text(44, (data.rows.length+1)*44+44,
+                      'Blue fill: changed value · Blue outline: selected column',18,'#355f97','start');""",
+    })
+
 
 def vector(panel):
     from math_labels import prepare_label, svg_math

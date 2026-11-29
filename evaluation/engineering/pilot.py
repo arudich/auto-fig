@@ -55,7 +55,11 @@ def run(row, model, condition, folder, timeout, contract_override=None, *, examp
     if contract_override or condition in ('current','shortlist','payload'):
         contract_dir = folder/'contracts'
         contract_dir.mkdir(exist_ok=True)
-        (contract_dir/(digest+'.txt')).write_text(contract)
+        contract_path = contract_dir/(digest+'.txt')
+        if not contract_path.exists():
+            temporary_contract = contract_dir/f'{digest}-{os.getpid()}.tmp'
+            temporary_contract.write_text(contract)
+            temporary_contract.replace(contract_path)
     report = dict(id=row['id'],model=MODELS[model],condition=condition,commands=[],
                   prompt=row['prompt'],instructionsSha256=digest,
                   bankStage=assigned_stage(row),context=json.loads(context),timeoutSeconds=timeout,

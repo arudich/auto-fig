@@ -2,7 +2,7 @@
 export function measureLabels(entries) {
   const panels = [];
   for (const [spec, art] of entries) {
-    if (spec.kind !== 'vector') continue;
+    if (!['vector','state-rows'].includes(spec.kind)) continue;
     const root = new DOMParser().parseFromString(art, 'image/svg+xml').documentElement;
     root.style.cssText = 'position:fixed;left:0;top:0;visibility:hidden';
     document.body.append(root);
@@ -45,7 +45,7 @@ export function measureLabels(entries) {
 // Stop a new drawing at the first unreadable panel and let the stream caller
 // retain any earlier valid commands. Previously saved figures remain readable.
 export function checkPanelLayout(spec, art) {
-  if (spec.op !== 'panel' || spec.kind !== 'vector' || !art) return;
+  if (spec.op !== 'panel' || !['vector','state-rows'].includes(spec.kind) || !art) return;
   const [panel] = measureLabels([[spec, art]]);
   const quoted = text => '“' + text.trim().slice(0, 90) + '”';
   const problems = [];
