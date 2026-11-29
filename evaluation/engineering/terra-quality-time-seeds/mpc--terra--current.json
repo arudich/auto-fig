@@ -1,0 +1,132 @@
+{
+  "id": "mpc",
+  "model": "gpt-6.1-terra",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "mpc",
+      "kind": "vector",
+      "headline": "Receding-Horizon Control Applies One Action, Then Replans",
+      "title": "Two Consecutive Planning Instants",
+      "height": 500,
+      "program": "const blue='#355f97', teal='#146c5a', pale='#d9e8fa', green='#c4e8dd', ink='#263238'; fig.text(85,75,'Plan At Time k',20,ink,'start'); fig.text(85,275,'Replan At Time k+1',20,ink,'start'); const xs=[310,490,670,850]; for(let i=0;i<4;i++){fig.text(xs[i],35,'k'+(i?'+'+i:''),18,ink); fig.line([xs[i],48],[xs[i],425],'#d9dee2',1);} fig.text(85,125,'Predicted Controls',17,ink,'start'); const a=['u₀|k','u₁|k','u₂|k']; for(let i=0;i<3;i++){fig.rect({x:xs[i]-65,y:98,width:130,height:55,fill:i===0?green:pale,stroke:i===0?teal:blue,rx:5});fig.text(xs[i],126,a[i],21,ink);} fig.text(310,180,'Applied To Plant',17,teal); fig.arrow([310,155],[310,195],teal); fig.text(85,220,'Plant Evolves',17,ink,'start'); fig.arrow([340,218],[455,218],teal); fig.text(490,220,'New Measurement xₖ₊₁',18,teal); fig.arrow([490,235],[490,295],teal); fig.text(85,325,'Updated Controls',17,ink,'start'); const b=['u₀|k+1','u₁|k+1','u₂|k+1'];for(let i=0;i<3;i++){fig.rect({x:xs[i+1]-65,y:298,width:130,height:55,fill:i===0?green:pale,stroke:i===0?teal:blue,rx:5});fig.text(xs[i+1],326,b[i],20,ink);} fig.text(490,380,'Next Action',17,teal); fig.text(85,444,'Only the first action is executed; the remaining predictions are replaced after feedback.',18,ink,'start');"
+    }
+  ],
+  "prompt": "Use two consecutive planning instants. Show which control from the first predicted sequence is actually applied and what changes after a new measurement.",
+  "instructionsSha256": "1985221f1117564d00232225a5a7ce8c8f427f5b878f09744844c90f9701dc69",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Use two consecutive planning instants. Show which control from the first predicted sequence is actually applied and what changes after a new measurement."
+  },
+  "timeoutSeconds": 100,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 3655,
+  "firstRenderedPanelMs": 13370,
+  "panels": [
+    {
+      "id": "mpc",
+      "kind": "vector",
+      "readyMs": 13370,
+      "renderMs": 138.98
+    }
+  ],
+  "usage": {
+    "input_tokens": 6225,
+    "input_tokens_details": {
+      "cached_tokens": 6016,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 590,
+    "output_tokens_details": {
+      "reasoning_tokens": 47
+    },
+    "total_tokens": 6815,
+    "attribution": {
+      "items": {
+        "msg_08aaf18f2c6c4daa016b0b8ecb8ce887d28dacbf94a9afd23e": {
+          "input_tokens": 43,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 43,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_08aaf18f2c6c4daa016b0b8ecea70c87d28e8acb9a6c0432b2": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 543,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 543
+            }
+          ]
+        },
+        "rs_08aaf18f2c6c4daa016b0b8ece824487d2864a28a94a499650": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 47
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6180,
+          "cached_tokens": 6016,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 13371,
+  "charsPerSecond": 146,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"mpc\",\"kind\":\"vector\",\"headline\":\"Receding-Horizon Control Applies One Action, Then Replans\",\"title\":\"Two Consecutive Planning Instants\",\"height\":500,\"program\":\"const blue='#355f97', teal='#146c5a', pale='#d9e8fa', green='#c4e8dd', ink='#263238'; fig.text(85,75,'Plan At Time k',20,ink,'start'); fig.text(85,275,'Replan At Time k+1',20,ink,'start'); const xs=[310,490,670,850]; for(let i=0;i<4;i++){fig.text(xs[i],35,'k'+(i?'+'+i:''),18,ink); fig.line([xs[i],48],[xs[i],425],'#d9dee2',1);} fig.text(85,125,'Predicted Controls',17,ink,'start'); const a=['u₀|k','u₁|k','u₂|k']; for(let i=0;i<3;i++){fig.rect({x:xs[i]-65,y:98,width:130,height:55,fill:i===0?green:pale,stroke:i===0?teal:blue,rx:5});fig.text(xs[i],126,a[i],21,ink);} fig.text(310,180,'Applied To Plant',17,teal); fig.arrow([310,155],[310,195],teal); fig.text(85,220,'Plant Evolves',17,ink,'start'); fig.arrow([340,218],[455,218],teal); fig.text(490,220,'New Measurement xₖ₊₁',18,teal); fig.arrow([490,235],[490,295],teal); fig.text(85,325,'Updated Controls',17,ink,'start'); const b=['u₀|k+1','u₁|k+1','u₂|k+1'];for(let i=0;i<3;i++){fig.rect({x:xs[i+1]-65,y:298,width:130,height:55,fill:i===0?green:pale,stroke:i===0?teal:blue,rx:5});fig.text(xs[i+1],326,b[i],20,ink);} fig.text(490,380,'Next Action',17,teal); fig.text(85,444,'Only the first action is executed; the remaining predictions are replaced after feedback.',18,ink,'start');\"}",
+  "status": "complete",
+  "elapsedMs": 13371,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "mpc",
+        "labelCount": 19,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "mpc",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "mpc",
+          "labelCount": 19,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "mpc--terra--current.png",
+    "sha256": "13ecc6a97804734fd29895819391fc7bc9a5464552c6188737858607d8165055"
+  }
+}

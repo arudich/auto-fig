@@ -1,0 +1,133 @@
+{
+  "id": "jacobian",
+  "model": "gpt-6.1-terra",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "jacobian",
+      "kind": "vector",
+      "headline": "The Jacobian Maps a Small Square to a Local Parallelogram",
+      "title": "Compare the True Nonlinear Image With Its Linear Prediction",
+      "titleRole": "subtitle",
+      "height": 570,
+      "program": "const C='#263445', blue='#355f97', teal='#146c5a', pale='#d9e8fa', gray='#8996a4'; const p=[1,1], h=.45; function F(x,y){return [x+.6*y*y,y+.5*x*x]} const q=F(...p); function L(x,y){let a=x-p[0],b=y-p[1];return [q[0]+a+1.2*b,q[1]+a+b]} const left=fig.frame([65,75,350,350],[0,2],[0,2]), right=fig.frame([565,75,350,350],[.45,2.75],[.35,2.65]); function axes(f,x0,x1,y0,y1){f.line([x0,0],[x1,0],gray,1);f.line([0,y0],[0,y1],gray,1)} axes(left,0,2,0,2); const corners=[[1-h,1-h],[1+h,1-h],[1+h,1+h],[1-h,1+h]]; left.path([...corners,corners[0]],blue,pale,2.5); const pp=left.at(...p); fig.circle(pp[0],pp[1],5,blue); fig.text(pp[0]+15,pp[1]-15,'p = (1, 1)',17,C,'start'); fig.text(240,52,'Input: Square Around p',20,C); fig.text(740,52,'Output: Two Images of the Same Boundary',20,C); const lp=corners.map(v=>L(...v)); right.path([...lp,lp[0]],'#a12e36','none',2.5); for(let j=0;j<4;j++){const a=corners[j],b=corners[(j+1)%4],pts=[];for(let i=0;i<=60;i++){let t=i/60;pts.push(F(a[0]*(1-t)+b[0]*t,a[1]*(1-t)+b[1]*t))}right.path(pts,teal,'none',4)} const qq=right.at(...q);fig.circle(qq[0],qq[1],5,C);fig.text(qq[0]+12,qq[1]-14,'F(p)',17,C,'start');fig.arrow([425,247],[545,247],gray);fig.text(485,220,'F',22,C);fig.text(240,458,'Side Length = 0.9',17,C);fig.line([575,475],[620,475],teal,4);fig.text(630,475,'True Boundary: F(p + Δ)',17,C,'start');fig.line([575,510],[620,510],'#a12e36',2.5);fig.text(630,510,'Linear: F(p) + J(p)Δ',17,C,'start');fig.text(65,515,'F(x, y) = (x + 0.6y², y + 0.5x²)',17,C,'start');fig.text(65,545,'J(p) = [[1, 1.2], [1, 1]]',17,C,'start');"
+    }
+  ],
+  "prompt": "Map a small square near a point through a nonlinear transformation. Compare the true boundary and the parallelogram predicted by the Jacobian.",
+  "instructionsSha256": "1985221f1117564d00232225a5a7ce8c8f427f5b878f09744844c90f9701dc69",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Map a small square near a point through a nonlinear transformation. Compare the true boundary and the parallelogram predicted by the Jacobian."
+  },
+  "timeoutSeconds": 100,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 2624,
+  "firstRenderedPanelMs": 16197,
+  "panels": [
+    {
+      "id": "jacobian",
+      "kind": "vector",
+      "readyMs": 16197,
+      "renderMs": 139.58
+    }
+  ],
+  "usage": {
+    "input_tokens": 6226,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 827,
+    "output_tokens_details": {
+      "reasoning_tokens": 70
+    },
+    "total_tokens": 7053,
+    "attribution": {
+      "items": {
+        "msg_0a4c9cb90607f04b016b0b8ecb71dc87d2aed19cad200a5ef5": {
+          "input_tokens": 44,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 44,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0a4c9cb90607f04b016b0b8ecd9f9c87d286153c8151185139": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 757,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 757
+            }
+          ]
+        },
+        "rs_0a4c9cb90607f04b016b0b8ecd7a9487d2b32936ed6f56764a": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 70
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6180,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 16198,
+  "charsPerSecond": 133,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"jacobian\",\"kind\":\"vector\",\"headline\":\"The Jacobian Maps a Small Square to a Local Parallelogram\",\"title\":\"Compare the True Nonlinear Image With Its Linear Prediction\",\"titleRole\":\"subtitle\",\"height\":570,\"program\":\"const C='#263445', blue='#355f97', teal='#146c5a', pale='#d9e8fa', gray='#8996a4'; const p=[1,1], h=.45; function F(x,y){return [x+.6*y*y,y+.5*x*x]} const q=F(...p); function L(x,y){let a=x-p[0],b=y-p[1];return [q[0]+a+1.2*b,q[1]+a+b]} const left=fig.frame([65,75,350,350],[0,2],[0,2]), right=fig.frame([565,75,350,350],[.45,2.75],[.35,2.65]); function axes(f,x0,x1,y0,y1){f.line([x0,0],[x1,0],gray,1);f.line([0,y0],[0,y1],gray,1)} axes(left,0,2,0,2); const corners=[[1-h,1-h],[1+h,1-h],[1+h,1+h],[1-h,1+h]]; left.path([...corners,corners[0]],blue,pale,2.5); const pp=left.at(...p); fig.circle(pp[0],pp[1],5,blue); fig.text(pp[0]+15,pp[1]-15,'p = (1, 1)',17,C,'start'); fig.text(240,52,'Input: Square Around p',20,C); fig.text(740,52,'Output: Two Images of the Same Boundary',20,C); const lp=corners.map(v=>L(...v)); right.path([...lp,lp[0]],'#a12e36','none',2.5); for(let j=0;j<4;j++){const a=corners[j],b=corners[(j+1)%4],pts=[];for(let i=0;i<=60;i++){let t=i/60;pts.push(F(a[0]*(1-t)+b[0]*t,a[1]*(1-t)+b[1]*t))}right.path(pts,teal,'none',4)} const qq=right.at(...q);fig.circle(qq[0],qq[1],5,C);fig.text(qq[0]+12,qq[1]-14,'F(p)',17,C,'start');fig.arrow([425,247],[545,247],gray);fig.text(485,220,'F',22,C);fig.text(240,458,'Side Length = 0.9',17,C);fig.line([575,475],[620,475],teal,4);fig.text(630,475,'True Boundary: F(p + Δ)',17,C,'start');fig.line([575,510],[620,510],'#a12e36',2.5);fig.text(630,510,'Linear: F(p) + J(p)Δ',17,C,'start');fig.text(65,515,'F(x, y) = (x + 0.6y², y + 0.5x²)',17,C,'start');fig.text(65,545,'J(p) = [[1, 1.2], [1, 1]]',17,C,'start');\"}\n",
+  "status": "complete",
+  "elapsedMs": 16199,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "jacobian",
+        "labelCount": 10,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "jacobian",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "jacobian",
+          "labelCount": 10,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "jacobian--terra--current.png",
+    "sha256": "ec268d1f104408533aea2a02cbef1e7a6b5850a0268e8113142fa8447bce7ac3"
+  }
+}

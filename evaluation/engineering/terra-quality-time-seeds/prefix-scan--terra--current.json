@@ -1,0 +1,133 @@
+{
+  "id": "prefix-scan",
+  "model": "gpt-6.1-terra",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "scan",
+      "kind": "vector",
+      "headline": "Exclusive Prefix Sum: Up-Sweep Totals, Down-Sweep Offsets",
+      "title": "Trace the Value 3 Through Both Sweeps",
+      "titleRole": "subtitle",
+      "height": 950,
+      "program": "const a=[1,2,3,4,5,6,7,8], levels=[a]; for(let d=1;d<=3;d++){let p=levels[d-1],q=[];for(let i=0;i<p.length;i+=2)q.push(p[i]+p[i+1]);levels.push(q)} const pref=[[0]];for(let d=3;d>0;d--){let q=[];for(let i=0;i<pref[3-d].length;i++){q.push(pref[3-d][i]);q.push(pref[3-d][i]+levels[d-1][2*i])}pref.push(q)} const xs=(d,i)=>100+(i+0.5)*(800/(8/Math.pow(2,d))); const upY=d=>365-d*85, downY=d=>490+(3-d)*85; const ink='#263746', blue='#355f97', orange='#b45b18', pale='#fff0dc'; function txt(x,y,s,size=17,c=ink,anchor='middle',weight='normal'){draw('text',{x,y,'font-size':size,fill:c,'text-anchor':anchor,'font-weight':weight},s)} function line(x1,y1,x2,y2,c=blue,w=2){draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w})} function node(x,y,v,hit){draw('circle',{cx:x,cy:y,r:21,fill:hit?pale:'#ffffff',stroke:hit?orange:blue,'stroke-width':hit?3:2});txt(x,y+6,String(v),18,hit?orange:ink,'middle','bold')} txt(100,35,'Input Values',19,ink,'start','bold');txt(900,35,'Highlighted: Contribution From Leaf 3',16,orange,'end'); for(let i=0;i<8;i++){let x=xs(0,i);txt(x,67,'i = '+i,15);txt(x,93,String(a[i]),19,i===2?orange:ink,'middle','bold')} txt(60,155,'Up-Sweep: Add Children',19,ink,'start','bold');txt(60,181,'Each node stores its subtree sum.',15,ink,'start');for(let d=1;d<=3;d++){for(let i=0;i<levels[d].length;i++){let x=xs(d,i),y=upY(d);for(let j=0;j<2;j++){let ci=2*i+j, hit=(Math.floor(2/Math.pow(2,d-1))===ci);line(xs(d-1,ci),upY(d-1)-20,x,y+20,hit?orange:blue,hit?3:2)}}}for(let d=0;d<=3;d++)for(let i=0;i<levels[d].length;i++)node(xs(d,i),upY(d),levels[d][i],Math.floor(2/Math.pow(2,d))===i);txt(60,440,'Down-Sweep: Send Offsets',19,ink,'start','bold');txt(60,464,'Left child gets parent offset; right child gets offset + left subtree sum.',15,ink,'start'); for(let d=3;d>0;d--){for(let i=0;i<levels[d].length;i++){let x=xs(d,i),y=downY(d);for(let j=0;j<2;j++){let ci=2*i+j,cx=xs(d-1,ci),cy=downY(d-1), start=ci*Math.pow(2,d-1),hit=start>2;line(x,y+20,cx,cy-20,hit?orange:blue,hit?3:2);if(j===1){let midx=(x+cx)/2,midy=(y+cy)/2;txt(midx+9,midy-2,'+'+levels[d-1][2*i],14,ink,'start','bold')}}}}for(let d=3;d>=0;d--)for(let i=0;i<levels[d].length;i++){let start=i*Math.pow(2,d);node(xs(d,i),downY(d),pref[3-d][i],start>2)} txt(60,797,'Exclusive Prefix Sums',19,ink,'start','bold');for(let i=0;i<8;i++){let x=xs(0,i);draw('rect',{x:x-36,y:817,width:72,height:45,rx:6,fill:i>2?pale:'#eaf1fa',stroke:i>2?orange:blue});txt(x,846,String(pref[3][i]),20,i>2?orange:ink,'middle','bold')}txt(60,900,'The 3 enters the sum 3 + 4 = 7, then 1 + 2 + 7 = 10.',16,ink,'start');txt(60,925,'In the down-sweep it reaches every later prefix, but not its own.',16,ink,'start');"
+    }
+  ],
+  "prompt": "Compute an exclusive prefix sum on eight values. Make one leaf’s value traceable through the up-sweep and down-sweep.",
+  "instructionsSha256": "1985221f1117564d00232225a5a7ce8c8f427f5b878f09744844c90f9701dc69",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Compute an exclusive prefix sum on eight values. Make one leaf’s value traceable through the up-sweep and down-sweep."
+  },
+  "timeoutSeconds": 100,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 7140,
+  "firstRenderedPanelMs": 27470,
+  "panels": [
+    {
+      "id": "scan",
+      "kind": "vector",
+      "readyMs": 27470,
+      "renderMs": 118.92
+    }
+  ],
+  "usage": {
+    "input_tokens": 6225,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1449,
+    "output_tokens_details": {
+      "reasoning_tokens": 296
+    },
+    "total_tokens": 7674,
+    "attribution": {
+      "items": {
+        "msg_00bf6aeee6572e72016b0b8ecb868887d28b081570f367625c": {
+          "input_tokens": 43,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 43,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_00bf6aeee6572e72016b0b8ed21cfc87d28182524ca675ebe4": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1153,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1153
+            }
+          ]
+        },
+        "rs_00bf6aeee6572e72016b0b8ed2131087d2a413ebfd73cb115c": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 296
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6180,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 27471,
+  "charsPerSecond": 141,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"scan\",\"kind\":\"vector\",\"headline\":\"Exclusive Prefix Sum: Up-Sweep Totals, Down-Sweep Offsets\",\"title\":\"Trace the Value 3 Through Both Sweeps\",\"titleRole\":\"subtitle\",\"height\":950,\"program\":\"const a=[1,2,3,4,5,6,7,8], levels=[a]; for(let d=1;d<=3;d++){let p=levels[d-1],q=[];for(let i=0;i<p.length;i+=2)q.push(p[i]+p[i+1]);levels.push(q)} const pref=[[0]];for(let d=3;d>0;d--){let q=[];for(let i=0;i<pref[3-d].length;i++){q.push(pref[3-d][i]);q.push(pref[3-d][i]+levels[d-1][2*i])}pref.push(q)} const xs=(d,i)=>100+(i+0.5)*(800/(8/Math.pow(2,d))); const upY=d=>365-d*85, downY=d=>490+(3-d)*85; const ink='#263746', blue='#355f97', orange='#b45b18', pale='#fff0dc'; function txt(x,y,s,size=17,c=ink,anchor='middle',weight='normal'){draw('text',{x,y,'font-size':size,fill:c,'text-anchor':anchor,'font-weight':weight},s)} function line(x1,y1,x2,y2,c=blue,w=2){draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w})} function node(x,y,v,hit){draw('circle',{cx:x,cy:y,r:21,fill:hit?pale:'#ffffff',stroke:hit?orange:blue,'stroke-width':hit?3:2});txt(x,y+6,String(v),18,hit?orange:ink,'middle','bold')} txt(100,35,'Input Values',19,ink,'start','bold');txt(900,35,'Highlighted: Contribution From Leaf 3',16,orange,'end'); for(let i=0;i<8;i++){let x=xs(0,i);txt(x,67,'i = '+i,15);txt(x,93,String(a[i]),19,i===2?orange:ink,'middle','bold')} txt(60,155,'Up-Sweep: Add Children',19,ink,'start','bold');txt(60,181,'Each node stores its subtree sum.',15,ink,'start');for(let d=1;d<=3;d++){for(let i=0;i<levels[d].length;i++){let x=xs(d,i),y=upY(d);for(let j=0;j<2;j++){let ci=2*i+j, hit=(Math.floor(2/Math.pow(2,d-1))===ci);line(xs(d-1,ci),upY(d-1)-20,x,y+20,hit?orange:blue,hit?3:2)}}}for(let d=0;d<=3;d++)for(let i=0;i<levels[d].length;i++)node(xs(d,i),upY(d),levels[d][i],Math.floor(2/Math.pow(2,d))===i);txt(60,440,'Down-Sweep: Send Offsets',19,ink,'start','bold');txt(60,464,'Left child gets parent offset; right child gets offset + left subtree sum.',15,ink,'start'); for(let d=3;d>0;d--){for(let i=0;i<levels[d].length;i++){let x=xs(d,i),y=downY(d);for(let j=0;j<2;j++){let ci=2*i+j,cx=xs(d-1,ci),cy=downY(d-1), start=ci*Math.pow(2,d-1),hit=start>2;line(x,y+20,cx,cy-20,hit?orange:blue,hit?3:2);if(j===1){let midx=(x+cx)/2,midy=(y+cy)/2;txt(midx+9,midy-2,'+'+levels[d-1][2*i],14,ink,'start','bold')}}}}for(let d=3;d>=0;d--)for(let i=0;i<levels[d].length;i++){let start=i*Math.pow(2,d);node(xs(d,i),downY(d),pref[3-d][i],start>2)} txt(60,797,'Exclusive Prefix Sums',19,ink,'start','bold');for(let i=0;i<8;i++){let x=xs(0,i);draw('rect',{x:x-36,y:817,width:72,height:45,rx:6,fill:i>2?pale:'#eaf1fa',stroke:i>2?orange:blue});txt(x,846,String(pref[3][i]),20,i>2?orange:ink,'middle','bold')}txt(60,900,'The 3 enters the sum 3 + 4 = 7, then 1 + 2 + 7 = 10.',16,ink,'start');txt(60,925,'In the down-sweep it reaches every later prefix, but not its own.',16,ink,'start');\"}",
+  "status": "complete",
+  "elapsedMs": 27471,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "scan",
+        "labelCount": 70,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "scan",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "scan",
+          "labelCount": 70,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "prefix-scan--terra--current.png",
+    "sha256": "5d00c7acb862af4db9f6112a29e1d76ca068bcd7638c3ad10a6a1d60dcd7e74d"
+  }
+}
