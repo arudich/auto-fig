@@ -16,7 +16,8 @@ def panel(kind, label):
 class DisplayMathTests(unittest.TestCase):
     def test_typeset_bodies_and_reject_invalid_commands_before_display(self):
         for kind in ('array', 'vector'):
-            for label in (r'$\frac{a}{b}$', r'\(z^2\)', r'\[u_{i}\]', r'\frac{x}{y}', 't_{3}'):
+            for label in (r'$\frac{a}{b}$', r'\(z^2\)', r'\[u_{i}\]', r'\frac{x}{y}', 't_{3}',
+                          r'$C\le 1$', r'$D\ge 0$', r'$x\ne y$'):
                 with self.subTest(kind=kind, label=label):
                     svg = ET.fromstring(render(panel(kind, label)))
                     # ElementTree excludes SVG comments containing the source equation.

@@ -108,3 +108,12 @@ class VectorTests(unittest.TestCase):
         panel = dict(title="Compare $q$ and $-q$", key="For $z′=iz$, velocity is tangent.")
         self.assertEqual(canonical_panel_captions(panel),
                          dict(title="Compare q and −q", key="For z′=iz, velocity is tangent."))
+
+    def test_rect_helper_uses_the_same_validation_as_raw_rectangles(self):
+        panel = dict(kind='vector',title='Frame',
+                     program="fig.rect({x:20,y:20,width:100,height:50,rx:8,fill:'#e7eff2'});")
+        mark = ElementTree.fromstring(figures.render(panel))[0]
+        self.assertTrue(mark.tag.endswith('}rect'))
+        self.assertEqual(mark.get('rx'), '8')
+        with self.assertRaisesRegex(ValueError,'Unsupported vector element or attribute'):
+            figures.render(dict(panel,program="fig.rect({x:20,onclick:'x'});"))

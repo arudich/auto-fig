@@ -25,6 +25,16 @@ class StreamingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             next(stream)
 
+    def test_text_outside_a_command_stops_without_reading_more_chunks(self):
+        panel = dict(op='panel', id='main', kind='array', title='Trace', values=[1])
+        def model():
+            yield json.dumps(panel) + '\n stray text'
+            self.fail('Waited for more model output after an impossible command prefix.')
+        stream = events(model())
+        self.assertEqual(next(stream)['command'], panel)
+        with self.assertRaisesRegex(ValueError, 'Unexpected text'):
+            next(stream)
+
     def test_noop_and_adjacent_commands(self):
         output = list(events(['{"op":"noop"}{"op":"delete","id":"line"}']))
         self.assertEqual([e["type"] for e in output], ["command", "command", "done"])

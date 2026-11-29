@@ -97,6 +97,7 @@ function controls(){
 }
 const seconds=ms=>(ms/1000).toFixed(1)+' s';
 function laneState(t){
+  if(t?.state==='partial')return 'Figure kept · Response incomplete';
   if(t?.state!=='generating')return t?.state??'Ready';
   const stage=t.metrics.firstVisibleMs!=null?'Figure visible':t.metrics.firstCommandMs!=null?'Received command':
     t.metrics.firstTextMs!=null?'Receiving drawing instructions':t.context?.local?'Applying local edit':
@@ -138,7 +139,7 @@ function updated(w,b){
       t.metrics.firstCommandMs!=null?seconds(t.metrics.firstCommandMs)+' to first command':'',
       t.metrics.firstVisibleMs!=null?seconds(t.metrics.firstVisibleMs)+' to figure':'',
       t.metrics.totalMs!=null?seconds(t.metrics.totalMs)+' total':''].filter(Boolean).join(' · ')));
-    if(t.state==='complete'&&t.sceneAfter?.length){
+    if((t.state==='complete'||t.state==='partial')&&t.sceneAfter?.length){
       const inspect=make('button','View figure','secondary');
       inspect.onclick=()=>{
         const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -217,6 +218,7 @@ async function deliver(w,b,passages,audience,batch,visualReview=false){
         state:'generating',commands:[],metrics:{},sceneBefore:[...scene.values()]};
       b.turns.push(t);save(w);updated(w,b);
       const start=performance.now(),elapsed=()=>Math.round(performance.now()-start);
+      let reader,changed=false;
       try{
         let preview;
         if(visualReview){
@@ -235,7 +237,7 @@ async function deliver(w,b,passages,audience,batch,visualReview=false){
         }
         const res=await api('turn',{session:b.id,provider:b.provider,model:b.model,text,
           originalObjective:b.turns.length>1?b.turns[0].input:undefined,recent,scene:t.sceneBefore,capture:true,preview});
-        const reader=res.body.pipeThrough(new TextDecoderStream()).getReader();let tail='',done=false;
+        reader=res.body.pipeThrough(new TextDecoderStream()).getReader();let tail='',done=false;
         while(true){
           const part=await reader.read();if(part.done)break;
           const lines=(tail+part.value).split('\n');tail=lines.pop();
@@ -249,25 +251,31 @@ async function deliver(w,b,passages,audience,batch,visualReview=false){
             if(e.type==='done'){done=true;t.metrics.charsPerSecond=e.charsPerSecond;continue;}
             if(e.type!=='command')continue;
             checkPanelLayout(e.command,e.svg);
-            t.metrics.firstCommandMs??=elapsed();t.commands.push({atMs:elapsed(),command:e.command,renderMs:e.renderMs});
-            if(apply(scene,e.command)){
-              b.scene=[...scene.values()];save(w);
+            t.metrics.firstCommandMs??=elapsed();
+            const next=new Map(scene);
+            if(apply(next,e.command)){
               const v=views.get(b.id);
-              if(v){await v.plate.update(scene,w.title,e.command,e.svg);
+              if(v){await v.plate.update(next,w.title,e.command,e.svg);
                 if(!document.hidden&&views.get(b.id)===v&&t.metrics.firstVisibleMs==null){
                   requestAnimationFrame(()=>requestAnimationFrame(()=>{
                     if(!document.hidden&&views.get(b.id)===v){t.metrics.firstVisibleMs??=elapsed();save(w);updated(w,b);}
                   }));
                 }
               }
+              scene.clear();for(const [id,object] of next)scene.set(id,object);
+              changed=true;b.scene=[...scene.values()];save(w);
             }
+            t.commands.push({atMs:elapsed(),command:e.command,renderMs:e.renderMs});
           }
         }
         if(!done)throw Error('Stream ended before completion.');
         t.state='complete';
-      }catch(err){t.state='failed';t.error=err.message;}
-      finally{t.sceneAfter=[...scene.values()];t.metrics.totalMs=elapsed();save(w);updated(w,b);}
-      if(t.state==='failed')break;
+      }catch(err){t.state=changed&&scene.size?'partial':'failed';t.error=err.message;}
+      finally{
+        if(reader)void reader.cancel().catch(()=>{});
+        t.sceneAfter=[...scene.values()];t.metrics.totalMs=elapsed();save(w);updated(w,b);
+      }
+      if(t.state==='failed'||t.state==='partial')break;
     }
   }finally{pending.delete(b.id);updated(w,b);controls();}
 }

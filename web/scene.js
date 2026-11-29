@@ -7,7 +7,8 @@ export function apply(scene,c) {
   if (c.op==='noop') return false;
   if (!/^[\w-]{1,80}$/.test(c.id)) throw Error('Invalid object ID');
   if(c.op==='panel'){
-    if(!['projection','curvature','butterfly','threshold','partition','linearization','cohort','links','sampled','schedule','accumulation','linear-map','vector','elimination','codebook','cycle','strips','geometry','array','matrix','plot','tree','layers3d','pointmap','trace','spatial'].includes(c.kind))throw Error('Unknown figure panel.');
+    // The render service validates the panel kind before streaming art or restoring a scene.
+    if(typeof c.kind!=='string'||!/^[a-z][a-z0-9-]{0,31}$/.test(c.kind))throw Error('Invalid panel kind.');
     if(JSON.stringify(scene.get(c.id))===JSON.stringify(c))return false;
     if(![...scene.values()].some(v=>v.op==='panel'))scene.clear();
     if(!scene.has(c.id)&&scene.size>=32)throw Error('Figure panel limit reached.');

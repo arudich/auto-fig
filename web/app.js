@@ -300,10 +300,10 @@ async function processPassage({e,sub,meta,itemScene,message}){
     }
   }
   const m={transcription:meta.transcription??null,endpointLatency:meta.endpointLatency??null};e.metrics=m;if(!itemScene)run.metrics=m;metrics(m);status('Generating drawing…');
-  const started=performance.now();let painted=null,done=false;
+  const started=performance.now();let painted=null,done=false,reader;
   try{
     const res=await api('turn',{provider,session:run.id,text,recent,scene:[...target.values()],isolated:!!itemScene});
-    const reader=res.body.pipeThrough(new TextDecoderStream()).getReader();
+    reader=res.body.pipeThrough(new TextDecoderStream()).getReader();
     let buffer='';
     while(true){
       const part=await reader.read();if(part.done)break;buffer+=part.value;let end;
@@ -316,12 +316,13 @@ async function processPassage({e,sub,meta,itemScene,message}){
         const c=event.command;
         checkPanelLayout(c,event.svg);
         if(c.op!=='noop'&&m.first==null)m.first=performance.now()-started;
-        const changed=apply(target,c);
+        const next=new Map(target),changed=apply(next,c);
         if(changed){
           if(c.op==='panel'||$('paper').classList.contains('plate-mode')){
-            plateMode(target.size>0,target.size);await plate.update(target,run.title,c,event.svg);
-            if(!target.size)render.restore(target);
-          }else render.draw(target.get(c.id),c);
+            await plate.update(next,run.title,c,event.svg);plateMode(next.size>0,next.size);
+            if(!next.size)render.restore(next);
+          }else render.draw(next.get(c.id),c);
+          target.clear();for(const [id,object] of next)target.set(id,object);
           if(event.renderMs!=null)m.render=event.renderMs;
           $('count').textContent=target.size;if(itemScene)sub.textContent='Receiving figure…';
           if(!painted)painted=new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
@@ -332,9 +333,14 @@ async function processPassage({e,sub,meta,itemScene,message}){
     if(!done)throw Error('The inference stream disconnected.');
     if(painted)await painted;
     e.state='complete';status(painted?'Figure updated':'No drawing change needed');return true;
-  }catch(err){if(painted)await painted;e.state='failed';e.error=err.message;sub.textContent=e.error;status('Update failed');
+  }catch(err){
+    if(painted)await painted;
+    const kept=!!painted&&target.size>0;
+    e.state=kept?'partial':'failed';e.error=err.message;
+    sub.textContent=kept?'Partial figure · '+e.error:e.error;
+    status(kept?'Figure kept · Response incomplete':'Update failed');
     if(isPlan()&&/usage limit|HTTP 429/i.test(e.error)){modal('ChatGPT usage limit reached');body.append(el('p','hint',e.error));const link=el('a','primary','Manage usage');link.href='https://chatgpt.com/settings/usage';link.target='_blank';link.rel='noopener';body.append(link);}
     return false;}
-  finally{save();metrics(m);busy=false;}
+  finally{if(reader)void reader.cancel().catch(()=>{});save();metrics(m);busy=false;}
 }
 sync().catch(e=>status(e.message));

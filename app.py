@@ -61,6 +61,10 @@ def events(chunks, report_progress=False, scene=(), *, vector_data=None, payload
         buffer += chunk
         while buffer.strip():
             buffer = buffer.lstrip()
+            if buffer[0] != '{':
+                # Additional bytes cannot turn this prefix into a drawing object.
+                raise ValueError("Unexpected text after a drawing command." if count
+                                 else "Expected a JSON drawing command.")
             try:
                 command, end = decoder.raw_decode(buffer)
             except json.JSONDecodeError:

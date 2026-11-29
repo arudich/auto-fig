@@ -21,6 +21,9 @@ const fig = (() => {
   function circle(x,y,r,color=ink){
     draw('circle',{cx:x,cy:y,r,fill:color});
   }
+  function rect(attributes) {
+    draw('rect',attributes);
+  }
   function path(points, color = ink, fill = 'none', weight = 3) {
     draw(fill === 'none' ? 'polyline' : 'polygon', {
       points: points.map(p => p.map(n => n.toFixed(2)).join(',')).join(' '),
@@ -165,5 +168,5 @@ const fig = (() => {
     text(x+17,y,marker,16,'#ffffff');
     text(x+40,y,label,19,ink,'start');
   }
-  return {frame,grid,text,line,path,arrow,circle,couplings,snapshots,stateRows,section};
+  return {frame,grid,text,line,path,arrow,circle,rect,couplings,snapshots,stateRows,section};
 })();

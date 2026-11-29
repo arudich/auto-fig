@@ -15,10 +15,13 @@ DELIMITERS = re.compile(r'\\\((.*?)\\\)|\\\[(.*?)\\\]|\$\$(.*?)\$\$', re.S)
 DOLLAR = re.compile(r'(?<!\\)\$')
 MONEY = re.compile(r'\d[\d,]*(?:\.\d+)?(?:\b|$)')
 UNBRACED_FONT = re.compile(r'\\(mathbf|mathrm|mathit|mathsf|mathtt|mathcal|mathbb|mathfrak)\s+([A-Za-z0-9]|\\[A-Za-z]+)')
+RELATION_ALIAS = re.compile(r'\\(le|ge|ne)(?![A-Za-z])')
+RELATION_NAMES = {'le': 'leq', 'ge': 'geq', 'ne': 'neq'}
 ERROR = 'Use balanced $...$ for a body equation, or write the label in Unicode.'
 
 
 def _math(fragment):
+    fragment = RELATION_ALIAS.sub(lambda m: '\\' + RELATION_NAMES[m[1]], fragment)
     return UNBRACED_FONT.sub(lambda m: '\\' + m[1] + '{' + m[2] + '}', fragment)
 
 
