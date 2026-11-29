@@ -1,0 +1,129 @@
+{
+  "id": "observability",
+  "model": "gpt-6-luna",
+  "condition": "approved-image",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "same-measurements",
+      "kind": "vector",
+      "headline": "Different Internal States Can Produce The Same Measurements",
+      "title": "A Measurement Can Hide Changes Along Its Nullspace",
+      "key": "Both states measure 2: the sensor reads only the horizontal coordinate; vertical differences are invisible.",
+      "height": 700,
+      "program": "const ink='#183142', blue='#355f97', teal='#146c5a', paleBlue='#d9e8fa', paleTeal='#c4e8dd', red='#a12e36', gray='#526777';\n// State-space axes\n draw('line',{x1:150,y1:475,x2:650,y2:475,stroke:'#9aabb6','stroke-width':2});\n draw('line',{x1:200,y1:540,x2:200,y2:125,stroke:'#9aabb6','stroke-width':2});\n draw('text',{x:660,y:481,fill:ink,'font-size':20},'state component x₁');\n draw('text',{x:210,y:123,fill:ink,'font-size':20},'state component x₂');\n draw('text',{x:153,y:504,fill:gray,'font-size':16},'0');\n // measurement direction and hidden direction\n draw('line',{x1:200,y1:475,x2:560,y2:475,stroke:blue,'stroke-width':5});\n draw('text',{x:374,y:458,fill:blue,'font-size':18,'font-weight':700},'measured direction');\n draw('line',{x1:440,y1:320,x2:440,y2:420,stroke:teal,'stroke-width':3,'stroke-dasharray':'8,7'});\n draw('text',{x:458,y:371,fill:teal,'font-size':18},'hidden change');\n // two states, same x1, different x2\n draw('line',{x1:440,y1:320,x2:440,y2:420,stroke:'#8798a2','stroke-width':2,'stroke-dasharray':'5,6'});\n draw('circle',{cx:440,cy:320,r:11,fill:blue,stroke:'#ffffff','stroke-width':3});\n draw('circle',{cx:440,cy:420,r:11,fill:teal,stroke:'#ffffff','stroke-width':3});\n draw('text',{x:463,y:315,fill:blue,'font-size':20,'font-weight':700},'State A = (2, 1)');\n draw('text',{x:463,y:426,fill:teal,'font-size':20,'font-weight':700},'State B = (2, −1)');\n draw('text',{x:442,y:500,fill:gray,'font-size':17,'text-anchor':'middle'},'same measured component: x₁ = 2');\n // Mapping arrows to shared measurement\n draw('path',{d:'M 570 320 C 670 320 680 250 770 250',fill:'none',stroke:blue,'stroke-width':3});\n draw('path',{d:'M 570 420 C 670 420 680 250 770 250',fill:'none',stroke:teal,'stroke-width':3});\n draw('rect',{x:770,y:204,width:175,height:92,rx:14,fill:'#f1f5f7',stroke:ink,'stroke-width':2});\n draw('text',{x:857,y:239,fill:ink,'font-size':18,'font-weight':700,'text-anchor':'middle'},'Measurement');\n draw('text',{x:857,y:273,fill:ink,'font-size':27,'font-weight':700,'text-anchor':'middle'},'y = 2');\n // Bottom relationship\n draw('line',{x1:90,y1:580,x2:950,y2:580,stroke:'#e1e7eb','stroke-width':2});\n draw('text',{x:100,y:622,fill:ink,'font-size':22,'font-weight':700},'y = Hx');\n draw('text',{x:265,y:622,fill:gray,'font-size':21},'Here H = [1  0], so y = x₁.');\n draw('text',{x:100,y:665,fill:teal,'font-size':20,'font-weight':700},'Difference: (0, 2)');\n draw('text',{x:340,y:665,fill:gray,'font-size':20},'H(0, 2) = 0  →  this change leaves the measurement unchanged.');"
+    }
+  ],
+  "prompt": "Can two different internal states produce exactly the same measurements?",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Can two different internal states produce exactly the same measurements?"
+  },
+  "timeoutSeconds": 80,
+  "reasoningEffort": "low",
+  "styleSha256": "844c356f85c22b08092b7f7a229485dc59cfc12c315a1b409202627f935ca718",
+  "firstTextMs": 4067,
+  "firstRenderedPanelMs": 22934,
+  "panels": [
+    {
+      "id": "same-measurements",
+      "kind": "vector",
+      "readyMs": 22934,
+      "renderMs": 136.27
+    }
+  ],
+  "usage": {
+    "input_tokens": 14303,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1168,
+    "output_tokens_details": {
+      "reasoning_tokens": 118
+    },
+    "total_tokens": 15471,
+    "attribution": {
+      "items": {
+        "msg_02528133d326d5a2016b0b7d079e9087d2b6517cf0fb9ebd39": {
+          "input_tokens": 8144,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 27,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 15,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 8102,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_02528133d326d5a2016b0b7d0b190087d2984e966bdeb7925f": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1050,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1050
+            }
+          ]
+        },
+        "rs_02528133d326d5a2016b0b7d0af45887d2a5a3b606aaa09f4b": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 118
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6157,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 22936,
+  "charsPerSecond": 152,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"same-measurements\",\"kind\":\"vector\",\"headline\":\"Different Internal States Can Produce The Same Measurements\",\"title\":\"A Measurement Can Hide Changes Along Its Nullspace\",\"key\":\"Both states measure 2: the sensor reads only the horizontal coordinate; vertical differences are invisible.\",\"height\":700,\"program\":\"const ink='#183142', blue='#355f97', teal='#146c5a', paleBlue='#d9e8fa', paleTeal='#c4e8dd', red='#a12e36', gray='#526777';\\n// State-space axes\\n draw('line',{x1:150,y1:475,x2:650,y2:475,stroke:'#9aabb6','stroke-width':2});\\n draw('line',{x1:200,y1:540,x2:200,y2:125,stroke:'#9aabb6','stroke-width':2});\\n draw('text',{x:660,y:481,fill:ink,'font-size':20},'state component x₁');\\n draw('text',{x:210,y:123,fill:ink,'font-size':20},'state component x₂');\\n draw('text',{x:153,y:504,fill:gray,'font-size':16},'0');\\n // measurement direction and hidden direction\\n draw('line',{x1:200,y1:475,x2:560,y2:475,stroke:blue,'stroke-width':5});\\n draw('text',{x:374,y:458,fill:blue,'font-size':18,'font-weight':700},'measured direction');\\n draw('line',{x1:440,y1:320,x2:440,y2:420,stroke:teal,'stroke-width':3,'stroke-dasharray':'8,7'});\\n draw('text',{x:458,y:371,fill:teal,'font-size':18},'hidden change');\\n // two states, same x1, different x2\\n draw('line',{x1:440,y1:320,x2:440,y2:420,stroke:'#8798a2','stroke-width':2,'stroke-dasharray':'5,6'});\\n draw('circle',{cx:440,cy:320,r:11,fill:blue,stroke:'#ffffff','stroke-width':3});\\n draw('circle',{cx:440,cy:420,r:11,fill:teal,stroke:'#ffffff','stroke-width':3});\\n draw('text',{x:463,y:315,fill:blue,'font-size':20,'font-weight':700},'State A = (2, 1)');\\n draw('text',{x:463,y:426,fill:teal,'font-size':20,'font-weight':700},'State B = (2, −1)');\\n draw('text',{x:442,y:500,fill:gray,'font-size':17,'text-anchor':'middle'},'same measured component: x₁ = 2');\\n // Mapping arrows to shared measurement\\n draw('path',{d:'M 570 320 C 670 320 680 250 770 250',fill:'none',stroke:blue,'stroke-width':3});\\n draw('path',{d:'M 570 420 C 670 420 680 250 770 250',fill:'none',stroke:teal,'stroke-width':3});\\n draw('rect',{x:770,y:204,width:175,height:92,rx:14,fill:'#f1f5f7',stroke:ink,'stroke-width':2});\\n draw('text',{x:857,y:239,fill:ink,'font-size':18,'font-weight':700,'text-anchor':'middle'},'Measurement');\\n draw('text',{x:857,y:273,fill:ink,'font-size':27,'font-weight':700,'text-anchor':'middle'},'y = 2');\\n // Bottom relationship\\n draw('line',{x1:90,y1:580,x2:950,y2:580,stroke:'#e1e7eb','stroke-width':2});\\n draw('text',{x:100,y:622,fill:ink,'font-size':22,'font-weight':700},'y = Hx');\\n draw('text',{x:265,y:622,fill:gray,'font-size':21},'Here H = [1  0], so y = x₁.');\\n draw('text',{x:100,y:665,fill:teal,'font-size':20,'font-weight':700},'Difference: (0, 2)');\\n draw('text',{x:340,y:665,fill:gray,'font-size':20},'H(0, 2) = 0  →  this change leaves the measurement unchanged.');\"}",
+  "status": "complete",
+  "elapsedMs": 22936,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "same-measurements",
+        "labelCount": 14,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

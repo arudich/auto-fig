@@ -38,7 +38,7 @@ def deadline(seconds):
         signal.signal(signal.SIGALRM, previous)
 
 
-def run(row, model, condition, folder, timeout, contract_override=None):
+def run(row, model, condition, folder, timeout, contract_override=None, *, example_png=None):
     name = f"{row['id']}--{model}--{condition}"
     report_path = folder / (name+'.json')
     context = input_context([], [], row['prompt'])
@@ -62,6 +62,8 @@ def run(row, model, condition, folder, timeout, contract_override=None):
                   reasoningEffort=os.getenv('AUTOFIG_RESPONSES_EFFORT','low') if model=='luna' else 'provider default')
     if kind:
         report['payloadKind']=kind
+    if example_png is not None:
+        report['styleSha256']=hashlib.sha256(example_png).hexdigest()
     try:
         with report_path.open('x') as claim:
             json.dump(dict(report,status='running'),claim)
@@ -73,7 +75,7 @@ def run(row, model, condition, folder, timeout, contract_override=None):
     try:
         with deadline(timeout):
             stream = stream_http('direct', context, lambda u: report.update(usage=u),
-                                 model=MODELS[model], instructions_override=contract)
+                                 model=MODELS[model], instructions_override=contract, example_png=example_png)
             def capture():
                 for chunk in stream:
                     raw.append(chunk)

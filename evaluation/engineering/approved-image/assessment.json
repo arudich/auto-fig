@@ -1,0 +1,167 @@
+{
+  "plan": "evaluation/engineering/approved-image/plan.json",
+  "reference": {
+    "path": "evaluation/human/reader-rooms/images/844c356f85c22b08092b7f7a229485dc59cfc12c315a1b409202627f935ca718.png",
+    "sha256": "844c356f85c22b08092b7f7a229485dc59cfc12c315a1b409202627f935ca718"
+  },
+  "cases": [
+    {
+      "topic": "State Observability",
+      "defectWithImage": "Negative coordinate drawn above zero",
+      "evidence": [
+        {
+          "condition": "baseline",
+          "record": "evaluation/engineering/approved-image/observability--luna--baseline.json",
+          "bankStage": "development",
+          "prompt": "Can two different internal states produce exactly the same measurements?",
+          "firstPanelMs": 18475,
+          "inputTokens": 6187,
+          "outputTokens": 2829,
+          "imageSha256": "ad56f7d19cb126df90b2bf276c549824efe0532fb8f0f15e9ac6cbeea72e7cd9",
+          "overlaps": 1,
+          "visibleFinding": "Two state labels collide and the displayed same-sum line has the wrong slope. Only one measurement is shown.",
+          "error": "The model did not finish a valid drawing command."
+        },
+        {
+          "condition": "approved-image",
+          "record": "evaluation/engineering/approved-image/observability--luna--approved-image.json",
+          "bankStage": "development",
+          "prompt": "Can two different internal states produce exactly the same measurements?",
+          "firstPanelMs": 22934,
+          "inputTokens": 14303,
+          "outputTokens": 1168,
+          "imageSha256": "4dd51f6f6dfba0bb9843dd3b7d1cd75325d685836e5b948e63bce87e18e2cb9a",
+          "overlaps": 0,
+          "visibleFinding": "The state with a negative second coordinate appears above zero. Its measurement agrees with the other state in text. No evolution is shown.",
+          "error": null
+        }
+      ],
+      "baseline": {
+        "firstPanelSeconds": 18.48,
+        "clippedLabels": 1,
+        "finished": false
+      },
+      "reference": {
+        "firstPanelSeconds": 22.93,
+        "clippedLabels": 0,
+        "finished": true
+      }
+    },
+    {
+      "topic": "Bloom Filter",
+      "defectWithImage": "Queried bits visible. Stream partial.",
+      "evidence": [
+        {
+          "condition": "baseline",
+          "record": "evaluation/engineering/approved-image/bloom--luna--baseline.json",
+          "bankStage": "development",
+          "prompt": "Insert two keys into a small Bloom filter. Show one absent key that passes the membership test anyway.",
+          "firstPanelMs": 11717,
+          "inputTokens": 6196,
+          "outputTokens": 586,
+          "imageSha256": "dd5d9e10e7c2ff70d15827516d36e11a43ee36d79908b3b1847804f69ae48f02",
+          "overlaps": 0,
+          "visibleFinding": "Bits 9–15 extend off the page, including queried bit 14.",
+          "error": null
+        },
+        {
+          "condition": "approved-image",
+          "record": "evaluation/engineering/approved-image/bloom--luna--approved-image.json",
+          "bankStage": "development",
+          "prompt": "Insert two keys into a small Bloom filter. Show one absent key that passes the membership test anyway.",
+          "firstPanelMs": 17341,
+          "inputTokens": 14312,
+          "outputTokens": 1624,
+          "imageSha256": "906962039b799a90bf79f6597858c93328b9b79f787b82a7a665cdc73886735a",
+          "overlaps": 0,
+          "visibleFinding": "Two distinct insertions set the queried bits 0 and 7. A connector crosses its label. The second command is incomplete.",
+          "error": "The model did not finish a valid drawing command."
+        }
+      ],
+      "baseline": {
+        "firstPanelSeconds": 11.72,
+        "clippedLabels": 17,
+        "finished": true
+      },
+      "reference": {
+        "firstPanelSeconds": 17.34,
+        "clippedLabels": 0,
+        "finished": false
+      }
+    }
+  ],
+  "decision": "Keep the reference opt-in. Both image-conditioned attempts cured the measured clipping in this sample but each had a separate blocking flaw. The two examples supply development evidence only.",
+  "layoutLimit": "Measured clipping and overlap apply to text bounding boxes inside a vector panel. Independent inspection identified marks crossing labels and a mathematical sign error.",
+  "followUp": {
+    "room": "image-reference-bloom-6058efb601",
+    "revision": "bit-history-d1adc08a77",
+    "question": "Insert two keys into a small Bloom filter. Show one absent key that passes the membership test anyway.",
+    "choices": [
+      {
+        "key": "One Bit Array with Sources",
+        "path": "evaluation/engineering/approved-image/bloom--local--bit-sources.png",
+        "sha256": "6058efb601cae74ca3e89c926e68cd260f8c7db3e4829933e7e8a7c5d4aa45a9"
+      },
+      {
+        "key": "Bitmap After Each Insertion",
+        "path": "evaluation/engineering/approved-image/bloom--local--bit-history.png",
+        "sha256": "d1adc08a77e4b3bb5a8d7ddfe7b40e5b7525a9f6183a35e37927b20de9005d18"
+      }
+    ]
+  },
+  "report": {
+    "goal": "Can an approved drawing help Luna explain a new idea?",
+    "reference": "Reader-approved Minkowski clearance figure",
+    "sample": "Four first drafts on two unrelated development prompts",
+    "rows": [
+      {
+        "topic": "State Observability",
+        "defectWithImage": "Negative coordinate drawn above zero",
+        "baseline": {
+          "firstPanelSeconds": 18.48,
+          "clippedLabels": 1,
+          "finished": false
+        },
+        "reference": {
+          "firstPanelSeconds": 22.93,
+          "clippedLabels": 0,
+          "finished": true
+        }
+      },
+      {
+        "topic": "Bloom Filter",
+        "defectWithImage": "Queried bits visible. Stream partial.",
+        "baseline": {
+          "firstPanelSeconds": 11.72,
+          "clippedLabels": 17,
+          "finished": true
+        },
+        "reference": {
+          "firstPanelSeconds": 17.34,
+          "clippedLabels": 0,
+          "finished": false
+        }
+      }
+    ],
+    "finished": {
+      "withoutImage": 1,
+      "withImage": 1,
+      "perCondition": 2
+    },
+    "extraInputTokens": 8116,
+    "decision": "Keep the reference experimental",
+    "nextTest": "Test a reusable way to trace which action changed each value.",
+    "readerQuestion": "Which view makes it easier to see why birch passes at bits 0 and 7?",
+    "candidateOrigin": "Two locally rendered layouts of the same example",
+    "candidates": [
+      {
+        "key": "One Bit Array with Sources",
+        "path": "evaluation/engineering/approved-image/bloom--local--bit-sources.png"
+      },
+      {
+        "key": "Bitmap After Each Insertion",
+        "path": "evaluation/engineering/approved-image/bloom--local--bit-history.png"
+      }
+    ]
+  }
+}

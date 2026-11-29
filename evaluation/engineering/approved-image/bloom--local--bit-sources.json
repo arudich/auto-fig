@@ -1,0 +1,82 @@
+{
+  "mode": "offline",
+  "sourceBatch": "approved-image",
+  "source": "bloom--luna--approved-image.json",
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "example",
+        "labelCount": 34,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "commands": [
+    {
+      "op": "panel",
+      "id": "example",
+      "kind": "vector",
+      "height": 618,
+      "span": "full",
+      "title": "Why Bloom Filters Can Match an Absent Key",
+      "headline": "Why Bloom Filters Can Match an Absent Key",
+      "program": "const ink='#203448',muted='#536878',teal='#146c5a',blue='#355f97',red='#a12e36';\nconst pale=['#dceafb','#d6eee6'], strong=[blue,teal], left=288, step=82, boxWidth=64;\nconst text=(x,y,s,size=20,c=ink,w=620,anchor='start')=>\n  draw('text',{x,y,'font-size':size,'font-weight':w,fill:c,'text-anchor':anchor},s);\nconst line=(x,y,x2,y2,c='#cfdbdf',w=1.3)=>fig.line([x,y],[x2,y2],c,w);\nconst rect=(x,y,w,h,fill,stroke='#d7e2e6')=>\n  draw('rect',{x,y,width:w,height:h,rx:6,fill,stroke,'stroke-width':1.6});\nconst center=i=>left+step*i+boxWidth/2;\nconst keyNames=data.inserts.map(o=>o.key);\nconst finalState=data.states[data.states.length-1];\nfunction cells(y,owners){\n  for(let i=0;i<owners.length;i++){\n    const owner=owners[i], on=owner>=0;\n    rect(left+step*i,y,boxWidth,46,on?pale[owner]:'#f4f6f7');\n    text(center(i),y+31,on?'1':'0',23,on?strong[owner]:muted,700,'middle');\n  }\n}\nfunction track(i,from,to,c){\n  line(center(i),from,center(i),to,c,2);\n}\ntext(22,39,'Two Insertions, One Absent Key',25,ink,735);\ntext(22,73,'Each hash selects one bit. An insertion turns both selected bits on.',18,muted,550);\ntext(22,117,'Bit Index',19,muted,680);\nfor(let i=0;i<data.width;i++)text(center(i),117,String(i),18,muted,650,'middle');\n\nif(data.history){\n  text(22,170,'Start Empty',22,ink,700);\n  cells(140,Array(data.width).fill(-1));\n  for(let row=0;row<data.inserts.length;row++){\n    const entry=data.inserts[row],y=224+row*83;\n    text(22,y+22,'Insert '+entry.key,22,strong[row],700);\n    text(22,y+47,'Set '+entry.bits.join(' and '),17,muted,570);\n    cells(y,data.states[row]);\n  }\n}else{\n  text(22,170,'Final Bits',22,ink,700);\n  cells(140,finalState);\n  for(let row=0;row<data.inserts.length;row++){\n    const entry=data.inserts[row],y=224+row*83;\n    text(22,y+30,'Insert '+entry.key,22,strong[row],700);\n    for(const i of entry.bits){\n      track(i,189,y+5,strong[row]);\n      rect(left+i*step,y+4,boxWidth,41,pale[row]);\n      text(center(i),y+31,'Set',17,strong[row],700,'middle');\n    }\n  }\n}\nline(22,379,949,379);\ntext(22,428,'Query '+data.query.key,23,red,720);\ntext(22,455,'This key is absent.',17,muted,600);\nfor(const i of data.query.bits){\n  const owner=finalState[i];\n  rect(left+i*step,399,boxWidth,54,pale[owner],red);\n  text(center(i),433,'Read 1',17,strong[owner],720,'middle');\n  text(center(i),482,keyNames[owner],17,strong[owner],700,'middle');\n}\nrect(22,518,924,69,'#f8edef','#ebcbd0');\ntext(44,548,'Both queried bits are set. The filter says “possibly present.”',21,red,740);\ntext(44,574,'One bit came from '+keyNames[0]+' and the other from '+keyNames[1]+'.',18,ink,560);\n",
+      "data": {
+        "width": 8,
+        "states": [
+          [
+            0,
+            -1,
+            -1,
+            -1,
+            -1,
+            0,
+            -1,
+            -1
+          ],
+          [
+            0,
+            -1,
+            1,
+            -1,
+            -1,
+            0,
+            -1,
+            1
+          ]
+        ],
+        "inserts": [
+          {
+            "key": "maple",
+            "bits": [
+              0,
+              5
+            ]
+          },
+          {
+            "key": "cedar",
+            "bits": [
+              2,
+              7
+            ]
+          }
+        ],
+        "query": {
+          "key": "birch",
+          "bits": [
+            0,
+            7
+          ]
+        },
+        "history": false
+      }
+    }
+  ],
+  "originalQuestion": "Insert two keys into a small Bloom filter. Show one absent key that passes the membership test anyway.",
+  "imageSha256": "6058efb601cae74ca3e89c926e68cd260f8c7db3e4829933e7e8a7c5d4aa45a9",
+  "replayAuthor": "local",
+  "replayLabel": "One Bit Array with Sources"
+}

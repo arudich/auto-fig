@@ -1,0 +1,127 @@
+{
+  "id": "bloom",
+  "model": "gpt-6-luna",
+  "condition": "baseline",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "bloom",
+      "kind": "vector",
+      "headline": "Bloom Filters Can Mistake an Absent Key for a Match",
+      "title": "Two Insertions Set Bits That Let an Absent Key Pass",
+      "height": 600,
+      "program": "const x0=90, bitW=92, gap=8, y=190; const bits=Array(16).fill(0); const keys=[{name:'ALPHA',hashes:[2,7,11]},{name:'BETA',hashes:[4,7,14]},{name:'GAMMA · absent',hashes:[2,7,14]}]; for(const k of keys) for(const i of k.hashes) bits[i]=1; fig.text(500,42,'A Bloom filter stores bits, not keys',26,'#17212b'); fig.text(500,80,'Insertions set bits; a query passes when every checked bit is already 1.',17,'#46515c'); fig.text(500,135,'16-bit array',18,'#17212b'); for(let i=0;i<16;i++){const x=x0+i*(bitW+gap);draw('rect',{x,y,width:bitW,height:76,rx:7,fill:bits[i]?'#c4e8dd':'#f1f3f5',stroke:bits[i]?'#146c5a':'#aab2bb','stroke-width':2});fig.text(x+bitW/2,y+48,String(bits[i]),30,bits[i]?'#146c5a':'#7b8490');fig.text(x+bitW/2,y+101,String(i),14,'#59636e');} const rows=[{name:'Insert ALPHA',idx:[2,7,11],color:'#355f97',yy:350},{name:'Insert BETA',idx:[4,7,14],color:'#146c5a',yy:402},{name:'Query GAMMA (absent)',idx:[2,7,14],color:'#a12e36',yy:482}]; for(const r of rows){fig.text(72,r.yy+4,r.name,17,r.color,'start'); for(const i of r.idx){const x=x0+i*(bitW+gap)+bitW/2;draw('line',{x1: x,y1:r.yy-14,x2:x,y2:y-5,stroke:r.color,'stroke-width':2,opacity:.55});fig.text(x,r.yy+27,String(i),15,r.color);}} fig.text(500,552,'GAMMA checks bits 2, 7, 14 → all 1 → “possibly present” (false positive)',18,'#a12e36');"
+    }
+  ],
+  "prompt": "Insert two keys into a small Bloom filter. Show one absent key that passes the membership test anyway.",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Insert two keys into a small Bloom filter. Show one absent key that passes the membership test anyway."
+  },
+  "timeoutSeconds": 80,
+  "reasoningEffort": "low",
+  "firstTextMs": 1196,
+  "firstRenderedPanelMs": 11717,
+  "panels": [
+    {
+      "id": "bloom",
+      "kind": "vector",
+      "readyMs": 11717,
+      "renderMs": 137.69
+    }
+  ],
+  "usage": {
+    "input_tokens": 6196,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 586,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6782,
+    "attribution": {
+      "items": {
+        "msg_0cde03ad3b4df163016b0b7d3f724c87d299691540f79c0bf3": {
+          "input_tokens": 37,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 37,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0cde03ad3b4df163016b0b7d4028f887d2a99b5c86c044faf6": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 586,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 586
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6157,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 11718,
+  "charsPerSecond": 143,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"bloom\",\"kind\":\"vector\",\"headline\":\"Bloom Filters Can Mistake an Absent Key for a Match\",\"title\":\"Two Insertions Set Bits That Let an Absent Key Pass\",\"height\":600,\"program\":\"const x0=90, bitW=92, gap=8, y=190; const bits=Array(16).fill(0); const keys=[{name:'ALPHA',hashes:[2,7,11]},{name:'BETA',hashes:[4,7,14]},{name:'GAMMA · absent',hashes:[2,7,14]}]; for(const k of keys) for(const i of k.hashes) bits[i]=1; fig.text(500,42,'A Bloom filter stores bits, not keys',26,'#17212b'); fig.text(500,80,'Insertions set bits; a query passes when every checked bit is already 1.',17,'#46515c'); fig.text(500,135,'16-bit array',18,'#17212b'); for(let i=0;i<16;i++){const x=x0+i*(bitW+gap);draw('rect',{x,y,width:bitW,height:76,rx:7,fill:bits[i]?'#c4e8dd':'#f1f3f5',stroke:bits[i]?'#146c5a':'#aab2bb','stroke-width':2});fig.text(x+bitW/2,y+48,String(bits[i]),30,bits[i]?'#146c5a':'#7b8490');fig.text(x+bitW/2,y+101,String(i),14,'#59636e');} const rows=[{name:'Insert ALPHA',idx:[2,7,11],color:'#355f97',yy:350},{name:'Insert BETA',idx:[4,7,14],color:'#146c5a',yy:402},{name:'Query GAMMA (absent)',idx:[2,7,14],color:'#a12e36',yy:482}]; for(const r of rows){fig.text(72,r.yy+4,r.name,17,r.color,'start'); for(const i of r.idx){const x=x0+i*(bitW+gap)+bitW/2;draw('line',{x1: x,y1:r.yy-14,x2:x,y2:y-5,stroke:r.color,'stroke-width':2,opacity:.55});fig.text(x,r.yy+27,String(i),15,r.color);}} fig.text(500,552,'GAMMA checks bits 2, 7, 14 → all 1 → “possibly present” (false positive)',18,'#a12e36');\"}",
+  "status": "complete",
+  "elapsedMs": 11718,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "bloom",
+        "labelCount": 48,
+        "clipped": [
+          "0",
+          "9",
+          "0",
+          "10",
+          "1",
+          "11",
+          "0",
+          "12",
+          "0",
+          "13",
+          "1",
+          "14",
+          "0",
+          "15",
+          "11",
+          "14",
+          "14"
+        ],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

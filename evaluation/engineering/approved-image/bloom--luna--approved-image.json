@@ -1,0 +1,138 @@
+{
+  "id": "bloom",
+  "model": "gpt-6-luna",
+  "condition": "approved-image",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "bloom",
+      "kind": "vector",
+      "headline": "Bloom Filters Can Say “Present” for an Absent Key",
+      "title": "Two Insertions Set Bits That an Absent Key Can Reuse",
+      "height": 680,
+      "program": "const ink='#173042', teal='#146c5a', pale='#dff1ec', blue='#355f97', muted='#526879', red='#a12e36';\ndraw('text',{x:500,y:55,'font-size':24,'font-weight':700,'text-anchor':'middle',fill:ink},'Small Bloom Filter · 8 Bits · 2 Hashes Per Key');\n// bit array\nconst x0=170,y=115,w=82,h=68,gap=7;\nfor(let i=0;i<8;i++){let x=x0+i*(w+gap); let on=[0,2,5,7].includes(i); draw('rect',{x,y,width:w,height:h,rx:8,fill:on?'#c4e8dd':'#f4f7f8',stroke:on?teal:'#9aaab4','stroke-width':3}); draw('text',{x:x+w/2,y:y+43,'font-size':28,'font-weight':700,'text-anchor':'middle',fill:on?teal:muted},on?'1':'0'); draw('text',{x:x+w/2,y:y+105,'font-size':18,'text-anchor':'middle',fill:ink},String(i));}\ndraw('text',{x:75,y:155,'font-size':19,'font-weight':700,fill:ink},'bit index');\n// keys and hash destinations\nconst rows=[{name:'Insert “maple”',bits:[0,5],yy:300,color:blue},{name:'Insert “cedar”',bits:[2,7],yy:390,color:teal},{name:'Query “birch” (absent)',bits:[0,7],yy:500,color:red}];\nrows.forEach(r=>{draw('text',{x:65,y:r.yy+7,'font-size':21,'font-weight':700,fill:r.color},r.name); draw('line',{x1:410,y1:r.yy,x2:455,y2:r.yy,stroke:r.color,'stroke-width':3}); r.bits.forEach((b,j)=>{let cx=x0+b*(w+gap)+w/2; let yy=r.yy+(j===0?-13:13); draw('path',{d:`M455 ${r.yy} C 540 ${r.yy}, ${cx} ${yy}, ${cx} ${y+h}`,fill:'none',stroke:r.color,'stroke-width':3,opacity:.9}); draw('circle',{cx,cy:y+h,r:7,fill:r.color});}); draw('text',{x:790,y:r.yy+7,'font-size':18,fill:r.color},r.bits.map(b=>`h${r.bits.indexOf(b)+1}→${b}`).join('   '));});\n// callout outcome\n draw('rect',{x:610,y:560,width:320,height:62,rx:10,fill:'#f9d9d8',stroke:red,'stroke-width':2}); draw('text',{x:770,y:585,'font-size':19,'font-weight':700,'text-anchor':'middle',fill:red},'Both queried bits are 1'); draw('text',{x:770,y:609,'font-size':17,'text-anchor':'middle',fill:ink},'So the test says “possibly present” — false positive');\ndraw('text',{x:500,y:660,'font-size':18,'text-anchor':'middle',fill:muted},'Inserted keys only turn bits on; collisions can make an absent key pass.');"
+    },
+    {
+      "op": "noop"
+    }
+  ],
+  "prompt": "Insert two keys into a small Bloom filter. Show one absent key that passes the membership test anyway.",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Insert two keys into a small Bloom filter. Show one absent key that passes the membership test anyway."
+  },
+  "timeoutSeconds": 80,
+  "reasoningEffort": "low",
+  "styleSha256": "844c356f85c22b08092b7f7a229485dc59cfc12c315a1b409202627f935ca718",
+  "firstTextMs": 2500,
+  "firstRenderedPanelMs": 17341,
+  "panels": [
+    {
+      "id": "bloom",
+      "kind": "vector",
+      "readyMs": 17341,
+      "renderMs": 126.1
+    }
+  ],
+  "usage": {
+    "input_tokens": 14312,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1624,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 15936,
+    "attribution": {
+      "items": {
+        "msg_03155be4fe716746016b0b7d1f2af887d292754da1441b6339": {
+          "input_tokens": 8153,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 36,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 15,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 8102,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_03155be4fe716746016b0b7d211c5887d295808695f99173ef": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 829,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 829
+            }
+          ]
+        },
+        "msg_03155be4fe716746016b0b7d30084c87d2b7603ef93fbcad69": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 795,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 795
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6157,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"bloom\",\"kind\":\"vector\",\"headline\":\"Bloom Filters Can Say “Present” for an Absent Key\",\"title\":\"Two Insertions Set Bits That an Absent Key Can Reuse\",\"height\":680,\"program\":\"const ink='#173042', teal='#146c5a', pale='#dff1ec', blue='#355f97', muted='#526879', red='#a12e36';\\ndraw('text',{x:500,y:55,'font-size':24,'font-weight':700,'text-anchor':'middle',fill:ink},'Small Bloom Filter · 8 Bits · 2 Hashes Per Key');\\n// bit array\\nconst x0=170,y=115,w=82,h=68,gap=7;\\nfor(let i=0;i<8;i++){let x=x0+i*(w+gap); let on=[0,2,5,7].includes(i); draw('rect',{x,y,width:w,height:h,rx:8,fill:on?'#c4e8dd':'#f4f7f8',stroke:on?teal:'#9aaab4','stroke-width':3}); draw('text',{x:x+w/2,y:y+43,'font-size':28,'font-weight':700,'text-anchor':'middle',fill:on?teal:muted},on?'1':'0'); draw('text',{x:x+w/2,y:y+105,'font-size':18,'text-anchor':'middle',fill:ink},String(i));}\\ndraw('text',{x:75,y:155,'font-size':19,'font-weight':700,fill:ink},'bit index');\\n// keys and hash destinations\\nconst rows=[{name:'Insert “maple”',bits:[0,5],yy:300,color:blue},{name:'Insert “cedar”',bits:[2,7],yy:390,color:teal},{name:'Query “birch” (absent)',bits:[0,7],yy:500,color:red}];\\nrows.forEach(r=>{draw('text',{x:65,y:r.yy+7,'font-size':21,'font-weight':700,fill:r.color},r.name); draw('line',{x1:410,y1:r.yy,x2:455,y2:r.yy,stroke:r.color,'stroke-width':3}); r.bits.forEach((b,j)=>{let cx=x0+b*(w+gap)+w/2; let yy=r.yy+(j===0?-13:13); draw('path',{d:`M455 ${r.yy} C 540 ${r.yy}, ${cx} ${yy}, ${cx} ${y+h}`,fill:'none',stroke:r.color,'stroke-width':3,opacity:.9}); draw('circle',{cx,cy:y+h,r:7,fill:r.color});}); draw('text',{x:790,y:r.yy+7,'font-size':18,fill:r.color},r.bits.map(b=>`h${r.bits.indexOf(b)+1}→${b}`).join('   '));});\\n// callout outcome\\n draw('rect',{x:610,y:560,width:320,height:62,rx:10,fill:'#f9d9d8',stroke:red,'stroke-width':2}); draw('text',{x:770,y:585,'font-size':19,'font-weight':700,'text-anchor':'middle',fill:red},'Both queried bits are 1'); draw('text',{x:770,y:609,'font-size':17,'text-anchor':'middle',fill:ink},'So the test says “possibly present” — false positive');\\ndraw('text',{x:500,y:660,'font-size':18,'text-anchor':'middle',fill:muted},'Inserted keys only turn bits on; collisions can make an absent key pass.');\"} \n{\"op\":\"noop\"}]} \n{\"op\":\"panel\",\"id\":\"bloom\",\"kind\":\"vector\",\"headline\":\"Bloom Filters Can Say “Present” for an Absent Key\",\"title\":\"Two Insertions Set Bits That an Absent Key Can Reuse\",\"height\":680,\"program\":\"const ink='#173042', teal='#146c5a', blue='#355f97', muted='#526879', red='#a12e36';\\ndraw('text',{x:500,y:55,'font-size':24,'font-weight':700,'text-anchor':'middle',fill:ink},'Small Bloom Filter · 8 Bits · 2 Hashes Per Key');\\nconst x0=170,y=115,w=82,gap=7;\\nfor(let i=0;i<8;i++){let x=x0+i*(w+gap),on=[0,2,5,7].includes(i);draw('rect',{x,y,width:w,height:68,rx:8,fill:on?'#c4e8dd':'#f4f7f8',stroke:on?teal:'#9aaab4','stroke-width':3});draw('text',{x:x+w/2,y:y+43,'font-size':28,'font-weight':700,'text-anchor':'middle',fill:on?teal:muted},on?'1':'0');draw('text',{x:x+w/2,y:y+105,'font-size':18,'text-anchor':'middle',fill:ink},String(i));}\\ndraw('text',{x:75,y:155,'font-size':19,'font-weight':700,fill:ink},'bit index');\\nconst rows=[{name:'Insert “maple”',bits:[0,5],yy:300,color:blue},{name:'Insert “cedar”',bits:[2,7],yy:390,color:teal},{name:'Query “birch” (absent)',bits:[0,7],yy:500,color:red}];\\nrows.forEach(r=>{draw('text',{x:65,y:r.yy+7,'font-size':21,'font-weight':700,fill:r.color},r.name);draw('line',{x1:410,y1:r.yy,x2:455,y2:r.yy,stroke:r.color,'stroke-width':3});r.bits.forEach((b,j)=>{let cx=x0+b*(w+gap)+w/2,yy=r.yy+(j===0?-13:13);draw('path',{d:`M455 ${r.yy} C 540 ${r.yy}, ${cx} ${yy}, ${cx} ${y+68}`,fill:'none',stroke:r.color,'stroke-width':3,opacity:.9});draw('circle',{cx,cy:y+68,r:7,fill:r.color});});draw('text',{x:790,y:r.yy+7,'font-size':18,fill:r.color},r.bits.map((b,j)=>`h${j+1}→${b}`).join('   '));});\\ndraw('rect',{x:610,y:560,width:320,height:62,rx:10,fill:'#f9d9d8',stroke:red,'stroke-width':2});draw('text',{x:770,y:585,'font-size':19,'font-weight':700,'text-anchor':'middle',fill:red},'Both queried bits are 1');draw('text',{x:770,y:609,'font-size':17,'text-anchor':'middle',fill:ink},'The test says “possibly present” — false positive');\\ndraw('text',{x:500,y:660,'font-size':18,'text-anchor':'middle',fill:muted},'Inserted keys only turn bits on; collisions can make an absent key pass.');\"}",
+  "status": "failed",
+  "elapsedMs": 31726,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "bloom",
+        "labelCount": 27,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

@@ -87,8 +87,8 @@ def records():
                         raise ValueError('Replay points back to itself: '+str(path))
                     ancestry.add(source)
                     original=json.loads(source.read_text())
-                model=original['model']
-                condition=original['condition']
+                model=d.get('replayAuthor',original['model'])
+                condition=d.get('replayLabel',original['condition'])
             else:
                 model=d['model']
                 condition=d.get('condition') or ('visual review' if d.get('previewSha256') else
