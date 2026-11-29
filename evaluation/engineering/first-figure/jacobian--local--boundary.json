@@ -1,0 +1,32 @@
+{
+  "id": "jacobian",
+  "mode": "offline",
+  "sourceBatch": "model-transfer",
+  "source": "jacobian--luna--current.json",
+  "replayAuthor": "local",
+  "replayLabel": "Fail-Fast Boundary",
+  "sourceOffset": 2602,
+  "commands": [
+    {
+      "op": "panel",
+      "id": "local-map",
+      "kind": "vector",
+      "headline": "A Nonlinear Map Curves a Square; Its Jacobian Predicts a Parallelogram",
+      "title": "True Image Versus Local Linear Prediction",
+      "height": 620,
+      "program": "const left=70, top=95, s=170, cx=210, cy=370, h=2; const ox=560, oy=370, scale=80; const F=(x,y)=>[x+0.35*x*y, y+0.25*x*x]; const p=[0.8,0.5], a=0.18; const J=[[1+0.35*p[1],0.35*p[0]],[0.5*p[0],1]]; const corners=[[-a,-a],[a,-a],[a,a],[-a,a],[-a,-a]]; const point=(u,v)=>[cx+u*scale,cy-v*scale]; const fpoint=(u,v)=>{let q=F(p[0]+u,p[1]+v);return [ox+(q[0]-F(p[0],p[1])[0])*scale,oy-(q[1]-F(p[0],p[1])[1])*scale]}; const lpoint=(u,v)=>[ox+(J[0][0]*u+J[0][1]*v)*scale,oy-(J[1][0]*u+J[1][1]*v)*scale]; draw('text',{x:cx,y:130,'font-size':22,'font-weight':'bold','text-anchor':'middle'},'Input neighborhood'); draw('text',{x:ox,y:130,'font-size':22,'font-weight':'bold','text-anchor':'middle'},'Displacements from F(p)'); draw('line',{x1:cx,y1:cy,x2:cx+scale,y2:cy,stroke:'#aaa','stroke-width':1}); draw('line',{x1:cx,y1:cy,x2:cx,y2:cy-scale,stroke:'#aaa','stroke-width':1}); draw('polygon',{points:corners.slice(0,4).map(q=>point(...q).join(',')).join(' '),fill:'#d9e8fa',stroke:'#355f97','stroke-width':3}); draw('circle',{cx,cy,r:6,fill:'#146c5a'}); draw('text',{x:cx,y:cy+34,'font-size':18,'text-anchor':'middle'},'p = (0.8, 0.5)'); draw('text',{x:cx+30,y:cy+135,'font-size':17,'text-anchor':'middle'},'side 0.36'); const samples=[]; for(let i=0;i<=32;i++)samples.push([-a+2*a*i/32,-a]);for(let i=1;i<=32;i++)samples.push([a,-a+2*a*i/32]);for(let i=1;i<=32;i++)samples.push([a-2*a*i/32,a]);for(let i=1;i<=32;i++)samples.push([-a,a-2*a*i/32]); const truePts=samples.map(q=>fpoint(...q)); draw('polygon',{points:truePts.map(q=>q.join(',')).join(' '),fill:'#f9d9d8',stroke:'#a12e36','stroke-width':4,opacity:0.82}); const pred=corners.slice(0,4).map(q=>lpoint(...q)); draw('polygon',{points:pred.map(q=>q.join(',')).join(' '),fill:'none',stroke:'#355f97','stroke-width':4,'stroke-dasharray':'9 6'}); draw('circle',{cx:ox,cy:oy,r:5,fill:'#146c5a'}); draw('text',{x:ox,y:oy+30,'font-size':16,'text-anchor':'middle'},'F(p)'); draw('line',{x1:ox-135,y1:535,x2:ox-85,y2:535,stroke:'#a12e36','stroke-width':4}); draw('text',{x:ox-75,y:541,'font-size':17},'exact curved boundary'); draw('line',{x1:ox+95,y1:535,x2:ox+145,y2:535,stroke:'#355f97','stroke-width':4,'stroke-dasharray':'8 5'}); draw('text',{x:ox+155,y:541,'font-size':17},'Jacobian prediction'); draw('text',{x:500,y:585,'font-size':19,'text-anchor':'middle'},'F(x,y) = (x + 0.35xy, y + 0.25x²)   ·   J(p) maps each small offset linearly');"
+    }
+  ],
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 105,
+  "panels": [
+    {
+      "id": "local-map",
+      "kind": "vector",
+      "readyMs": 105,
+      "renderMs": 105.22
+    }
+  ],
+  "error": "Unexpected text after a drawing command.",
+  "passed": true
+}

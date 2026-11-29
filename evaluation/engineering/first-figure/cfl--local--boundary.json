@@ -1,0 +1,32 @@
+{
+  "id": "cfl",
+  "mode": "offline",
+  "sourceBatch": "model-transfer",
+  "source": "cfl--luna--current.json",
+  "replayAuthor": "local",
+  "replayLabel": "Fail-Fast Boundary",
+  "sourceOffset": 2201,
+  "commands": [
+    {
+      "op": "panel",
+      "id": "cfl",
+      "kind": "vector",
+      "headline": "Explicit Advection Needs Smaller Time Steps on Finer Grids",
+      "title": "CFL Stability: A Characteristic Must Not Skip a Cell Per Step",
+      "height": 620,
+      "program": "const x0=150,x1=850; const yTop=190,yBot=445; const cell0=70,cell1=35; const speed=1; const dt0=0.8,dt1=0.4; const dx0=100,dx1=50; function txt(x,y,s,size=18,color='#263746',anchor='middle'){draw('text',{x,y,fill:color,'font-size':size,'font-family':'sans-serif','text-anchor':anchor},s)} function line(x1,y1,x2,y2,c,w=2,dash=''){draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,'stroke-dasharray':dash})} function cellrow(y,n,dx,highlight){let left=150;for(let i=0;i<n;i++){let x=left+i*dx;draw('rect',{x,y,width:dx,height:54,fill:i===highlight?'#d9e8fa':'#fff',stroke:'#8293a1','stroke-width':1.5});txt(x+dx/2,y+34,`${i}`,16)} } txt(500,92,'Same physical wave speed:  $a=1$ cell-length per time unit',21,'#263746'); // coarse grid\n txt(96,220,'Coarse grid',18,'#263746','start'); cellrow(235,7,100,2); txt(150,315,'$\\Delta x=1$',19,'#355f97','start'); txt(150,350,'$\\Delta t=0.8$',19,'#355f97','start'); line(350,214,430,214,'#146c5a',5); draw('polygon',{points:'430,214 416,206 416,222',fill:'#146c5a'}); txt(390,198,'wave travels $a\\Delta t=0.8$',17,'#146c5a');\n // fine grid\n txt(96,420,'Fine grid',18,'#263746','start'); cellrow(435,14,50,4); txt(150,523,'$\\Delta x=0.5$',19,'#355f97','start'); txt(150,558,'keep $\\Delta t=0.8$',19,'#a12e36','start'); line(350,414,510,414,'#a12e36',5); draw('polygon',{points:'510,414 496,406 496,422',fill:'#a12e36'}); txt(430,397,'same travel = 1.6 cells',17,'#a12e36');\n // condition and consequence callout\n draw('rect',{x:590,y:475,width:320,height:108,rx:12,fill:'#f9d9d8',stroke:'#a12e36','stroke-width':2}); txt(750,506,'CFL number:  $C=|a|\\Delta t/\\Delta x$',20,'#263746'); txt(750,539,'keep $C\\le 1$:  $\\Delta t\\le\\Delta x/|a|$',20,'#a12e36'); txt(750,566,'halve $\\Delta x$ → halve safe $\\Delta t$',17,'#263746');\n // indicate permissible displacement on fine cells\n line(600,445,650,445,'#146c5a',4); draw('polygon',{points:'650,445 638,438 638,452',fill:'#146c5a'}); txt(625,467,'safe step: ≤ 1 cell',16,'#146c5a');"
+    }
+  ],
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 209,
+  "panels": [
+    {
+      "id": "cfl",
+      "kind": "vector",
+      "readyMs": 209,
+      "renderMs": 208.67
+    }
+  ],
+  "error": "Unexpected text after a drawing command.",
+  "passed": true
+}

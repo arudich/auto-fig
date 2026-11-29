@@ -1,0 +1,45 @@
+{
+  "id": "cfl",
+  "mode": "offline",
+  "sourceBatch": "first-figure",
+  "source": "cfl--luna--single-plate.json",
+  "replayAuthor": "local",
+  "replayLabel": "Rectangle Helper",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "cfl",
+      "kind": "vector",
+      "headline": "Explicit Advection Needs Smaller Time Steps on Finer Grids",
+      "title": "A Disturbance Moves One Cell Per Time Step",
+      "key": "CFL = Courant–Friedrichs–Lewy condition; assumed speed u = 1 m/s. Coarse: Δx = 1 m, Δt = 0.8 s. Fine: Δx = 0.5 m, same Δt.",
+      "height": 700,
+      "program": "const x0=120, x1=880; const y=290; const scale=760; const u=1, dt=0.8; function grid(top,dx,label){ const n=Math.round(4/dx); const left=120, right=880, w=(right-left)/n; fig.text(500,top-35,label,21,'#222'); for(let i=0;i<=n;i++){let x=left+i*w; fig.line([x,top],[x,top+90],'#777',1.5); if(i<n) fig.text(x+w/2,top+115,String(i),16,'#555');} fig.text(80,top+52,'cells',16,'#555'); let start=left+w*1.5, travel=scale*(u*dt/4), end=start+travel; fig.circle(start,top+42,10,'#355f97'); fig.circle(end,top+42,10,'#a12e36'); fig.arrow([start,top+42],[end,top+42],'#a12e36'); fig.text(start,top+20,'old pulse',15,'#355f97'); fig.text(end,top+75,'after Δt',15,'#a12e36'); fig.text(900,top+48,'Δx = '+dx+' m',17,'#222'); fig.text(500,top+150,'Travel = uΔt = 0.8 m = '+(u*dt/dx).toFixed(1)+' cells',18,'#222'); } fig.text(500,55,'Explicit update uses nearby grid values to carry information forward.',19,'#444'); grid(150,1,'Coarse grid'); grid(410,0.5,'Fine grid — same physical travel spans more cells'); fig.rect({x:120,y:615,width:760,height:48,rx:8,fill:'#d9e8fa',stroke:'#355f97','stroke-width':1.5}); fig.text(500,644,'CFL: uΔt/Δx ≤ 1  ⇒  Δt ≤ Δx/u. Halve Δx ⇒ halve the safe Δt.',20,'#183b63');"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "cfl",
+        "labelCount": 26,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 111,
+  "panels": [
+    {
+      "id": "cfl",
+      "kind": "vector",
+      "readyMs": 111,
+      "renderMs": 110.8
+    }
+  ],
+  "totalMs": 111,
+  "charsPerSecond": 13677,
+  "imageSha256": "33051bb5db7c4844028d65fc8998e34686650d68d49084676e971bed352738a9"
+}

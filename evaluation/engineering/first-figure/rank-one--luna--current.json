@@ -1,0 +1,133 @@
+{
+  "id": "rank-one",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "outer-product-image",
+      "kind": "vector",
+      "headline": "One Outer Product Makes a Separable Image",
+      "title": "Each Pixel Is a Row Factor Times a Column Factor",
+      "key": "Illustrative values: pixel (i,j) = uᵢvⱼ; one outer product captures a single separable pattern, not every image.",
+      "height": 620,
+      "program": "const u=[0.25,0.60,1.00], v=[0.20,0.55,0.80,1.00]; const x0=470,y0=155,cw=92,ch=92; draw('text',{x:95,y:72,'font-size':25,'font-weight':'bold',fill:'#222'},'Row factors uᵢ'); draw('text',{x:95,y:345,'font-size':25,'font-weight':'bold',fill:'#222'},'Column factors vⱼ'); draw('text',{x:480,y:72,'font-size':25,'font-weight':'bold',fill:'#222'},'Image pixels: Iᵢⱼ = uᵢvⱼ'); draw('text',{x:105,y:125,'font-size':19,fill:'#355f97'},'u = [0.25, 0.60, 1.00]'); draw('text',{x:105,y:398,'font-size':19,fill:'#146c5a'},'v = [0.20, 0.55, 0.80, 1.00]'); draw('text',{x:105,y:190,'font-size':18,fill:'#555'},'one value per image row'); draw('text',{x:105,y:435,'font-size':18,fill:'#555'},'one value per image column'); draw('arrow',{x1:300,y1:205,x2:430,y2:205,stroke:'#777','stroke-width':2}); draw('arrow',{x1:300,y1:430,x2:430,y2:430,stroke:'#777','stroke-width':2}); for(let i=0;i<3;i++){for(let j=0;j<4;j++){let z=u[i]*v[j], g=Math.round(255*(1-z)); let fill=`rgb(${g},${g},${g})`; let x=x0+j*cw,y=y0+i*ch; draw('rect',{x,y,width:cw-5,height:ch-5,fill,stroke:'#777','stroke-width':1}); draw('text',{x:x+(cw-5)/2,y:y+48,'font-size':19,'font-weight':'bold',fill:z>0.48?'white':'#222','text-anchor':'middle'},z.toFixed(3));}} draw('text',{x:470,y:475,'font-size':18,fill:'#333'},'Darkness grows where both factors are large.'); draw('text',{x:470,y:515,'font-size':18,fill:'#333'},'Every row is the same column pattern, scaled by uᵢ.'); draw('text',{x:470,y:555,'font-size':18,fill:'#333'},'Thus the image matrix has rank 1: one shared pattern.');"
+    }
+  ],
+  "prompt": "What can one outer product represent in an image?",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "What can one outer product represent in an image?"
+  },
+  "timeoutSeconds": 55,
+  "reasoningEffort": "low",
+  "firstTextMs": 5161,
+  "firstRenderedPanelMs": 17719,
+  "panels": [
+    {
+      "id": "outer-product-image",
+      "kind": "vector",
+      "readyMs": 17719,
+      "renderMs": 178.79
+    }
+  ],
+  "usage": {
+    "input_tokens": 6186,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 934,
+    "output_tokens_details": {
+      "reasoning_tokens": 240
+    },
+    "total_tokens": 7120,
+    "attribution": {
+      "items": {
+        "msg_054ca5a1a782ba6b016b0b893843ac87d2b755466f22cd6472": {
+          "input_tokens": 27,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 27,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_054ca5a1a782ba6b016b0b893d101487d2972a26d5300dad5f": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 694,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 694
+            }
+          ]
+        },
+        "rs_054ca5a1a782ba6b016b0b893cf49887d2ac890a02701f0a79": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 240
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6157,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 17720,
+  "charsPerSecond": 148,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"outer-product-image\",\"kind\":\"vector\",\"headline\":\"One Outer Product Makes a Separable Image\",\"title\":\"Each Pixel Is a Row Factor Times a Column Factor\",\"key\":\"Illustrative values: pixel (i,j) = uᵢvⱼ; one outer product captures a single separable pattern, not every image.\",\"height\":620,\"program\":\"const u=[0.25,0.60,1.00], v=[0.20,0.55,0.80,1.00]; const x0=470,y0=155,cw=92,ch=92; draw('text',{x:95,y:72,'font-size':25,'font-weight':'bold',fill:'#222'},'Row factors uᵢ'); draw('text',{x:95,y:345,'font-size':25,'font-weight':'bold',fill:'#222'},'Column factors vⱼ'); draw('text',{x:480,y:72,'font-size':25,'font-weight':'bold',fill:'#222'},'Image pixels: Iᵢⱼ = uᵢvⱼ'); draw('text',{x:105,y:125,'font-size':19,fill:'#355f97'},'u = [0.25, 0.60, 1.00]'); draw('text',{x:105,y:398,'font-size':19,fill:'#146c5a'},'v = [0.20, 0.55, 0.80, 1.00]'); draw('text',{x:105,y:190,'font-size':18,fill:'#555'},'one value per image row'); draw('text',{x:105,y:435,'font-size':18,fill:'#555'},'one value per image column'); draw('arrow',{x1:300,y1:205,x2:430,y2:205,stroke:'#777','stroke-width':2}); draw('arrow',{x1:300,y1:430,x2:430,y2:430,stroke:'#777','stroke-width':2}); for(let i=0;i<3;i++){for(let j=0;j<4;j++){let z=u[i]*v[j], g=Math.round(255*(1-z)); let fill=`rgb(${g},${g},${g})`; let x=x0+j*cw,y=y0+i*ch; draw('rect',{x,y,width:cw-5,height:ch-5,fill,stroke:'#777','stroke-width':1}); draw('text',{x:x+(cw-5)/2,y:y+48,'font-size':19,'font-weight':'bold',fill:z>0.48?'white':'#222','text-anchor':'middle'},z.toFixed(3));}} draw('text',{x:470,y:475,'font-size':18,fill:'#333'},'Darkness grows where both factors are large.'); draw('text',{x:470,y:515,'font-size':18,fill:'#333'},'Every row is the same column pattern, scaled by uᵢ.'); draw('text',{x:470,y:555,'font-size':18,fill:'#333'},'Thus the image matrix has rank 1: one shared pattern.');\"}",
+  "status": "complete",
+  "elapsedMs": 17720,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "outer-product-image",
+        "labelCount": 22,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "outer-product-image",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "outer-product-image",
+          "labelCount": 22,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "rank-one--luna--current.png",
+    "sha256": "b342a025c893a6932a2231ddd7658984d5a1d68360a370dc0aa93df0c108b7cf"
+  }
+}

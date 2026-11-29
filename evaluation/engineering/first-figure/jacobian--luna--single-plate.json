@@ -1,0 +1,126 @@
+{
+  "id": "jacobian",
+  "model": "gpt-6-luna",
+  "condition": "single-plate",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "jacobian",
+      "kind": "vector",
+      "headline": "A Jacobian Predicts a Parallelogram Near a Point",
+      "title": "Compare the true nonlinear image with its local linear prediction",
+      "height": 720,
+      "program": "const ox=330, oy=330, s=95; const map=(x,y)=>[x+0.35*x*y, y+0.25*x*x]; const p=[0.35,0.25], h=0.32; const F=map(...p); const J=[[1+0.35*p[1],0.35*p[0]],[0.5*p[0],1]]; const mul=(x,y)=>[J[0][0]*x+J[0][1]*y,J[1][0]*x+J[1][1]*y]; const corners=[[-h,-h],[h,-h],[h,h],[-h,h]]; const xy=(q,cx,cy,k)=>[cx+k*q[0],cy-k*q[1]]; const path=(pts,stroke,fill='none',w=3)=>fig.path([...pts,pts[0]],stroke,fill,w); draw('text',{x:270,y:42,'font-size':22,'font-weight':'bold','text-anchor':'middle'},'Input: square around p'); draw('text',{x:730,y:42,'font-size':22,'font-weight':'bold','text-anchor':'middle'},'Output near F(p): exact vs. Jacobian'); draw('line',{x1:500,y1:60,x2:500,y2:650,stroke:'#bbb','stroke-width':2}); const inPts=corners.map(q=>xy([p[0]+q[0],p[1]+q[1]],ox,oy,s)); path(inPts,'#355f97','#d9e8fa',2); draw('circle',{cx:ox+s*p[0],cy:oy-s*p[1],r:6,fill:'#146c5a'}); draw('text',{x:ox+s*p[0]+12,y:oy-s*p[1]-10,'font-size':17},'p'); draw('text',{x:265,y:570,'font-size':17,'text-anchor':'middle'},'side = 2h = 0.64'); const exact=corners.map(q=>map(p[0]+q[0],p[1]+q[1])); const pred=corners.map(q=>{const d=mul(...q);return [F[0]+d[0],F[1]+d[1]]}); const exactPx=exact.map(q=>xy(q,730,330,95)); const predPx=pred.map(q=>xy(q,730,330,95)); path(exactPx,'#146c5a','#c4e8dd',3); path(predPx,'#355f97','none',3); draw('circle',{cx:730+95*F[0],cy:330-95*F[1],r:6,fill:'#146c5a'}); draw('text',{x:730+95*F[0]+12,y:330-95*F[1]-12,'font-size':17},'F(p)'); for(let i=0;i<4;i++){const a=exactPx[i],b=predPx[i];draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#a12e36','stroke-width':2,'stroke-dasharray':'5 4'});} draw('text',{x:730,y:570,'font-size':17,'text-anchor':'middle'},'Dashed gaps show nonlinear deviation'); draw('rect',{x:95,y:625,width:18,height:18,fill:'#d9e8fa',stroke:'#355f97'}); draw('text',{x:122,y:640,'font-size':16,'text-anchor':'start'},'Input square'); draw('line',{x1:315,y1:634,x2:350,y2:634,stroke:'#146c5a','stroke-width':3}); draw('text',{x:358,y:640,'font-size':16,'text-anchor':'start'},'Exact mapped boundary'); draw('line',{x1:590,y1:634,x2:625,y2:634,stroke:'#355f97','stroke-width':3}); draw('text',{x:633,y:640,'font-size':16,'text-anchor':'start'},'Jacobian parallelogram'); draw('line',{x1:830,y1:634,x2:865,y2:634,stroke:'#a12e36','stroke-width':2,'stroke-dasharray':'5 4'}); draw('text',{x:873,y:640,'font-size':16,'text-anchor':'start'},'Difference');"
+    }
+  ],
+  "prompt": "Map a small square near a point through a nonlinear transformation. Compare the true boundary and the parallelogram predicted by the Jacobian.",
+  "instructionsSha256": "7ae40e41599091770386efe4ed1803114bc0a47a9f9c90765b7417c3951d4452",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Map a small square near a point through a nonlinear transformation. Compare the true boundary and the parallelogram predicted by the Jacobian."
+  },
+  "timeoutSeconds": 55,
+  "reasoningEffort": "low",
+  "firstTextMs": 1852,
+  "firstRenderedPanelMs": 20666,
+  "panels": [
+    {
+      "id": "jacobian",
+      "kind": "vector",
+      "readyMs": 20666,
+      "renderMs": 150.26
+    }
+  ],
+  "usage": {
+    "input_tokens": 6297,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1043,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7340,
+    "attribution": {
+      "items": {
+        "msg_08ae84ceb6cf4e40016b0b89339aa487d29f285220d4570303": {
+          "input_tokens": 44,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 44,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_08ae84ceb6cf4e40016b0b8934350487d2a5854e0ff7506b58": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1043,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1043
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6251,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 20667,
+  "charsPerSecond": 138,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"jacobian\",\"kind\":\"vector\",\"headline\":\"A Jacobian Predicts a Parallelogram Near a Point\",\"title\":\"Compare the true nonlinear image with its local linear prediction\",\"height\":720,\"program\":\"const ox=330, oy=330, s=95; const map=(x,y)=>[x+0.35*x*y, y+0.25*x*x]; const p=[0.35,0.25], h=0.32; const F=map(...p); const J=[[1+0.35*p[1],0.35*p[0]],[0.5*p[0],1]]; const mul=(x,y)=>[J[0][0]*x+J[0][1]*y,J[1][0]*x+J[1][1]*y]; const corners=[[-h,-h],[h,-h],[h,h],[-h,h]]; const xy=(q,cx,cy,k)=>[cx+k*q[0],cy-k*q[1]]; const path=(pts,stroke,fill='none',w=3)=>fig.path([...pts,pts[0]],stroke,fill,w); draw('text',{x:270,y:42,'font-size':22,'font-weight':'bold','text-anchor':'middle'},'Input: square around p'); draw('text',{x:730,y:42,'font-size':22,'font-weight':'bold','text-anchor':'middle'},'Output near F(p): exact vs. Jacobian'); draw('line',{x1:500,y1:60,x2:500,y2:650,stroke:'#bbb','stroke-width':2}); const inPts=corners.map(q=>xy([p[0]+q[0],p[1]+q[1]],ox,oy,s)); path(inPts,'#355f97','#d9e8fa',2); draw('circle',{cx:ox+s*p[0],cy:oy-s*p[1],r:6,fill:'#146c5a'}); draw('text',{x:ox+s*p[0]+12,y:oy-s*p[1]-10,'font-size':17},'p'); draw('text',{x:265,y:570,'font-size':17,'text-anchor':'middle'},'side = 2h = 0.64'); const exact=corners.map(q=>map(p[0]+q[0],p[1]+q[1])); const pred=corners.map(q=>{const d=mul(...q);return [F[0]+d[0],F[1]+d[1]]}); const exactPx=exact.map(q=>xy(q,730,330,95)); const predPx=pred.map(q=>xy(q,730,330,95)); path(exactPx,'#146c5a','#c4e8dd',3); path(predPx,'#355f97','none',3); draw('circle',{cx:730+95*F[0],cy:330-95*F[1],r:6,fill:'#146c5a'}); draw('text',{x:730+95*F[0]+12,y:330-95*F[1]-12,'font-size':17},'F(p)'); for(let i=0;i<4;i++){const a=exactPx[i],b=predPx[i];draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#a12e36','stroke-width':2,'stroke-dasharray':'5 4'});} draw('text',{x:730,y:570,'font-size':17,'text-anchor':'middle'},'Dashed gaps show nonlinear deviation'); draw('rect',{x:95,y:625,width:18,height:18,fill:'#d9e8fa',stroke:'#355f97'}); draw('text',{x:122,y:640,'font-size':16,'text-anchor':'start'},'Input square'); draw('line',{x1:315,y1:634,x2:350,y2:634,stroke:'#146c5a','stroke-width':3}); draw('text',{x:358,y:640,'font-size':16,'text-anchor':'start'},'Exact mapped boundary'); draw('line',{x1:590,y1:634,x2:625,y2:634,stroke:'#355f97','stroke-width':3}); draw('text',{x:633,y:640,'font-size':16,'text-anchor':'start'},'Jacobian parallelogram'); draw('line',{x1:830,y1:634,x2:865,y2:634,stroke:'#a12e36','stroke-width':2,'stroke-dasharray':'5 4'}); draw('text',{x:873,y:640,'font-size':16,'text-anchor':'start'},'Difference');\"}\n",
+  "status": "complete",
+  "elapsedMs": 20667,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "jacobian",
+        "labelCount": 10,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "jacobian",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "jacobian",
+          "labelCount": 10,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "jacobian--luna--single-plate.png",
+    "sha256": "65600069177dc023cc91cba22f53be09154b86faf07bacca80d94c3da480857d"
+  }
+}

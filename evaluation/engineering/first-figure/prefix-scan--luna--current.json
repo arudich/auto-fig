@@ -1,0 +1,184 @@
+{
+  "id": "prefix-scan",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "tree",
+      "kind": "vector",
+      "headline": "Exclusive Prefix Sum: Each Leaf Value Flows Through a Tree",
+      "title": "Eight inputs, one value traced through both sweeps",
+      "height": 650,
+      "program": "const xs=[145,245,345,445,555,655,755,855], y0=105; const vals=[3,1,4,2,5,0,6,2]; const levels=[105,200,295,390]; const teal='#146c5a', pale='#c4e8dd', blue='#355f97', bluep='#d9e8fa', orange='#c46b19', ink='#24313b', gray='#697681';\n// headers\ndraw('text',{x:500,y:34,'font-size':25,'font-weight':'bold','text-anchor':'middle',fill:ink},'Up-sweep builds subtree totals; down-sweep turns them into prefixes');\ndraw('text',{x:500,y:69,'font-size':17,'text-anchor':'middle',fill:gray},'Trace input x₃ = 2 (orange) → its contribution is carried in the right subtree');\n// tree edges in array-index heap layout; leaves at y390\nconst leafX=xs; const nodeX=[]; for(let d=1;d<=3;d++){let count=8/(2**d), arr=[]; for(let j=0;j<count;j++) arr.push((xs[j*2**d]+xs[(j+1)*2**d-1])/2); nodeX.push(arr)}\n// draw branch edges\nfor(let d=0;d<3;d++){let child=d===0?xs:nodeX[d-1], parent=nodeX[d]; for(let j=0;j<parent.length;j++){let a=parent[j], l=child[2*j],r=child[2*j+1]; let c=(d===0&&(j===1))?orange:'#9aa7b1'; draw('line',{x1:a,y1:levels[2-d],x2:l,y2:levels[3-d],stroke:c,'stroke-width':2}); draw('line',{x1:a,y1:levels[2-d],x2:r,y2:levels[3-d],stroke:c,'stroke-width':2})}}\n// Actually levels top-down: node depth coordinates root 105, depth1 200, depth2 295, leaves390. edges above were reversed; overlay correct lines\nfor(let d=0;d<3;d++){let parents=d===0?nodeX[2]:d===1?nodeX[1]:nodeX[0]; let children=d===0?nodeX[1]:d===1?nodeX[0]:xs; let py=levels[d], cy=levels[d+1]; for(let j=0;j<parents.length;j++){for(let q=0;q<2;q++){let cx=children[2*j+q]; let focus=(d===2&&j===1&&q===1)||(d===1&&j===0&&q===1)||(d===0&&j===0&&q===1); draw('line',{x1:parents[j],y1:py+17,x2:cx,y2:cy-16,stroke:focus?orange:'#b9c2c9','stroke-width':focus?4:2})}}}\n// node labels and values. cumulative subtree totals\nconst totals=[20,7,7,4,5,6,8,4,3,6,5,2,5,6,8]; // indices by levels root then... instead build\nfunction sum(a,b){return vals.slice(a,b).reduce((x,y)=>x+y,0)}\n// depth nodes\nfor(let d=0;d<3;d++){let n=2**d, span=8/n;for(let j=0;j<n;j++){let x=(xs[j*span]+xs[(j+1)*span-1])/2, s=sum(j*span,(j+1)*span);let fc=(d===2&&j===1)?'#f9d9d8': '#ffffff';draw('circle',{cx:x,cy:levels[d],r:22,fill:fc,stroke:(d===2&&j===1)?orange:blue,'stroke-width':2});draw('text',{x:x,y:levels[d]+6,'font-size':18,'font-weight':'bold','text-anchor':'middle',fill:ink},String(s));draw('text',{x:x,y:levels[d]-28,'font-size':13,'text-anchor':'middle',fill:gray},d===0?'total':`[${j*span}…${(j+1)*span-1}]`)}}\nfor(let i=0;i<8;i++){draw('circle',{cx:xs[i],cy:390,r:23,fill:i===3?'#f9d9d8':bluep,stroke:i===3?orange:blue,'stroke-width':i===3?3:2});draw('text',{x:xs[i],y:396,'font-size':18,'font-weight':'bold','text-anchor':'middle',fill:ink},String(vals[i]));draw('text',{x:xs[i],y:431,'font-size':14,'text-anchor':'middle',fill:gray},`x${i}`)}\n// sweep labels and equations\n draw('rect',{x:25,y:466,width:465,height:155,rx:12,fill:'#f5f8fa',stroke:'#cbd4da'});draw('text',{x:45,y:494,'font-size':19,'font-weight':'bold',fill:blue},'1  UP-SWEEP · add sibling totals');draw('text',{x:45,y:523,'font-size':17,fill:ink},'At each parent: left sum + right sum → subtree sum');draw('text',{x:45,y:553,'font-size':16,fill:ink},'For x₃ = 2: [2,3] sums to 4; [0,3] sums to 10.');draw('text',{x:45,y:585,'font-size':15,fill:gray},'Root total = 23; replace it with 0 before the down-sweep.');\ndraw('rect',{x:510,y:466,width:465,height:155,rx:12,fill:'#f5f8fa',stroke:'#cbd4da'});draw('text',{x:530,y:494,'font-size':19,'font-weight':'bold',fill:teal},'2  DOWN-SWEEP · pass the exclusive prefix');draw('text',{x:530,y:523,'font-size':17,fill:ink},'At parent prefix p with left total L:');draw('text',{x:530,y:550,'font-size':17,fill:ink},'left gets p; right gets p + L.');draw('text',{x:530,y:580,'font-size':16,fill:orange},'For x₃: prefix before [2,3] is 4; x₃ output = 4.');\n"
+    },
+    {
+      "op": "panel",
+      "id": "result",
+      "kind": "array",
+      "title": "Exclusive outputs (running sum before each input)",
+      "values": [
+        "0",
+        "3",
+        "4",
+        "8",
+        "10",
+        "15",
+        "15",
+        "21"
+      ],
+      "highlight": [
+        3
+      ],
+      "brackets": [
+        {
+          "range": [
+            0,
+            3
+          ],
+          "label": "Before x₃: 3 + 1 = 4",
+          "tone": "orange"
+        }
+      ]
+    }
+  ],
+  "prompt": "Compute an exclusive prefix sum on eight values. Make one leaf’s value traceable through the up-sweep and down-sweep.",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Compute an exclusive prefix sum on eight values. Make one leaf’s value traceable through the up-sweep and down-sweep."
+  },
+  "timeoutSeconds": 55,
+  "reasoningEffort": "low",
+  "firstTextMs": 1212,
+  "firstRenderedPanelMs": 29278,
+  "panels": [
+    {
+      "id": "tree",
+      "kind": "vector",
+      "readyMs": 29278,
+      "renderMs": 121.94
+    },
+    {
+      "id": "result",
+      "kind": "array",
+      "readyMs": 30604,
+      "renderMs": 27.7
+    }
+  ],
+  "usage": {
+    "input_tokens": 6202,
+    "input_tokens_details": {
+      "cached_tokens": 6016,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 2932,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 9134,
+    "attribution": {
+      "items": {
+        "msg_0da66453864cc0a3016b0b89516fa887d2934b77732938419a": {
+          "input_tokens": 43,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 43,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0da66453864cc0a3016b0b89523a6c87d2ab2f71992e82a907": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1638,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1638
+            }
+          ]
+        },
+        "msg_0da66453864cc0a3016b0b896fbaf087d2953b3323cec97e11": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1294,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1294
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6157,
+          "cached_tokens": 6016,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"tree\",\"kind\":\"vector\",\"headline\":\"Exclusive Prefix Sum: Each Leaf Value Flows Through a Tree\",\"title\":\"Eight inputs, one value traced through both sweeps\",\"height\":650,\"program\":\"const xs=[145,245,345,445,555,655,755,855], y0=105; const vals=[3,1,4,2,5,0,6,2]; const levels=[105,200,295,390]; const teal='#146c5a', pale='#c4e8dd', blue='#355f97', bluep='#d9e8fa', orange='#c46b19', ink='#24313b', gray='#697681';\\n// headers\\ndraw('text',{x:500,y:34,'font-size':25,'font-weight':'bold','text-anchor':'middle',fill:ink},'Up-sweep builds subtree totals; down-sweep turns them into prefixes');\\ndraw('text',{x:500,y:69,'font-size':17,'text-anchor':'middle',fill:gray},'Trace input x₃ = 2 (orange) → its contribution is carried in the right subtree');\\n// tree edges in array-index heap layout; leaves at y390\\nconst leafX=xs; const nodeX=[]; for(let d=1;d<=3;d++){let count=8/(2**d), arr=[]; for(let j=0;j<count;j++) arr.push((xs[j*2**d]+xs[(j+1)*2**d-1])/2); nodeX.push(arr)}\\n// draw branch edges\\nfor(let d=0;d<3;d++){let child=d===0?xs:nodeX[d-1], parent=nodeX[d]; for(let j=0;j<parent.length;j++){let a=parent[j], l=child[2*j],r=child[2*j+1]; let c=(d===0&&(j===1))?orange:'#9aa7b1'; draw('line',{x1:a,y1:levels[2-d],x2:l,y2:levels[3-d],stroke:c,'stroke-width':2}); draw('line',{x1:a,y1:levels[2-d],x2:r,y2:levels[3-d],stroke:c,'stroke-width':2})}}\\n// Actually levels top-down: node depth coordinates root 105, depth1 200, depth2 295, leaves390. edges above were reversed; overlay correct lines\\nfor(let d=0;d<3;d++){let parents=d===0?nodeX[2]:d===1?nodeX[1]:nodeX[0]; let children=d===0?nodeX[1]:d===1?nodeX[0]:xs; let py=levels[d], cy=levels[d+1]; for(let j=0;j<parents.length;j++){for(let q=0;q<2;q++){let cx=children[2*j+q]; let focus=(d===2&&j===1&&q===1)||(d===1&&j===0&&q===1)||(d===0&&j===0&&q===1); draw('line',{x1:parents[j],y1:py+17,x2:cx,y2:cy-16,stroke:focus?orange:'#b9c2c9','stroke-width':focus?4:2})}}}\\n// node labels and values. cumulative subtree totals\\nconst totals=[20,7,7,4,5,6,8,4,3,6,5,2,5,6,8]; // indices by levels root then... instead build\\nfunction sum(a,b){return vals.slice(a,b).reduce((x,y)=>x+y,0)}\\n// depth nodes\\nfor(let d=0;d<3;d++){let n=2**d, span=8/n;for(let j=0;j<n;j++){let x=(xs[j*span]+xs[(j+1)*span-1])/2, s=sum(j*span,(j+1)*span);let fc=(d===2&&j===1)?'#f9d9d8': '#ffffff';draw('circle',{cx:x,cy:levels[d],r:22,fill:fc,stroke:(d===2&&j===1)?orange:blue,'stroke-width':2});draw('text',{x:x,y:levels[d]+6,'font-size':18,'font-weight':'bold','text-anchor':'middle',fill:ink},String(s));draw('text',{x:x,y:levels[d]-28,'font-size':13,'text-anchor':'middle',fill:gray},d===0?'total':`[${j*span}…${(j+1)*span-1}]`)}}\\nfor(let i=0;i<8;i++){draw('circle',{cx:xs[i],cy:390,r:23,fill:i===3?'#f9d9d8':bluep,stroke:i===3?orange:blue,'stroke-width':i===3?3:2});draw('text',{x:xs[i],y:396,'font-size':18,'font-weight':'bold','text-anchor':'middle',fill:ink},String(vals[i]));draw('text',{x:xs[i],y:431,'font-size':14,'text-anchor':'middle',fill:gray},`x${i}`)}\\n// sweep labels and equations\\n draw('rect',{x:25,y:466,width:465,height:155,rx:12,fill:'#f5f8fa',stroke:'#cbd4da'});draw('text',{x:45,y:494,'font-size':19,'font-weight':'bold',fill:blue},'1  UP-SWEEP · add sibling totals');draw('text',{x:45,y:523,'font-size':17,fill:ink},'At each parent: left sum + right sum → subtree sum');draw('text',{x:45,y:553,'font-size':16,fill:ink},'For x₃ = 2: [2,3] sums to 4; [0,3] sums to 10.');draw('text',{x:45,y:585,'font-size':15,fill:gray},'Root total = 23; replace it with 0 before the down-sweep.');\\ndraw('rect',{x:510,y:466,width:465,height:155,rx:12,fill:'#f5f8fa',stroke:'#cbd4da'});draw('text',{x:530,y:494,'font-size':19,'font-weight':'bold',fill:teal},'2  DOWN-SWEEP · pass the exclusive prefix');draw('text',{x:530,y:523,'font-size':17,fill:ink},'At parent prefix p with left total L:');draw('text',{x:530,y:550,'font-size':17,fill:ink},'left gets p; right gets p + L.');draw('text',{x:530,y:580,'font-size':16,fill:orange},'For x₃: prefix before [2,3] is 4; x₃ output = 4.');\\n\"}{\"op\":\"panel\",\"id\":\"result\",\"kind\":\"array\",\"title\":\"Exclusive outputs (running sum before each input)\",\"values\":[\"0\",\"3\",\"4\",\"8\",\"10\",\"15\",\"15\",\"21\"],\"highlight\":[3],\"brackets\":[{\"range\":[0,3],\"label\":\"Before x₃: 3 + 1 = 4\",\"tone\":\"orange\"}]}\n\"} \n{\"op\":\"panel\",\"id\":\"tree\",\"kind\":\"vector\",\"headline\":\"Exclusive Prefix Sum: Each Leaf Value Flows Through a Tree\",\"title\":\"Eight inputs, one value traced through both sweeps\",\"height\":650,\"program\":\"const xs=[145,245,345,445,555,655,755,855], vals=[3,1,4,2,5,0,6,2], levels=[105,200,295,390], blue='#355f97', bluep='#d9e8fa', orange='#c46b19', ink='#24313b', gray='#697681';\\ndraw('text',{x:500,y:34,'font-size':25,'font-weight':'bold','text-anchor':'middle',fill:ink},'Up-sweep builds subtree totals; down-sweep turns them into prefixes');draw('text',{x:500,y:69,'font-size':17,'text-anchor':'middle',fill:gray},'Trace x₃ = 2 (orange): it joins the [2,3] subtree, whose total is 6');\\nconst nodeX=[];for(let d=1;d<=3;d++){let span=2**d,a=[];for(let j=0;j<8/span;j++)a.push((xs[j*span]+xs[(j+1)*span-1])/2);nodeX.push(a)}\\nfor(let d=0;d<3;d++){let parents=d===0?nodeX[2]:d===1?nodeX[1]:nodeX[0],children=d===0?nodeX[1]:d===1?nodeX[0]:xs;for(let j=0;j<parents.length;j++)for(let q=0;q<2;q++){let focus=(d===2&&j===1&&q===1)||(d===1&&j===0&&q===1)||(d===0&&j===0&&q===1);draw('line',{x1:parents[j],y1:levels[d]+20,x2:children[2*j+q],y2:levels[d+1]-23,stroke:focus?orange:'#b9c2c9','stroke-width':focus?4:2})}}\\nfunction sum(a,b){return vals.slice(a,b).reduce((x,y)=>x+y,0)}for(let d=0;d<3;d++){let n=2**d,span=8/n;for(let j=0;j<n;j++){let x=(xs[j*span]+xs[(j+1)*span-1])/2,s=sum(j*span,(j+1)*span),f=d===2&&j===1;draw('circle',{cx:x,cy:levels[d],r:22,fill:f?'#f9d9d8':'#fff',stroke:f?orange:blue,'stroke-width':f?3:2});draw('text',{x,y:levels[d]+6,'font-size':18,'font-weight':'bold','text-anchor':'middle',fill:ink},String(s));draw('text',{x,y:levels[d]-28,'font-size':13,'text-anchor':'middle',fill:gray},d===0?'total':`[${j*span}…${(j+1)*span-1}]`)}}\\nfor(let i=0;i<8;i++){draw('circle',{cx:xs[i],cy:390,r:23,fill:i===3?'#f9d9d8':bluep,stroke:i===3?orange:blue,'stroke-width':i===3?3:2});draw('text',{x:xs[i],y:396,'font-size':18,'font-weight':'bold','text-anchor':'middle',fill:ink},String(vals[i]));draw('text',{x:xs[i],y:431,'font-size':14,'text-anchor':'middle',fill:gray},`x${i}`)}\\ndraw('rect',{x:25,y:466,width:465,height:155,rx:12,fill:'#f5f8fa',stroke:'#cbd4da'});draw('text',{x:45,y:494,'font-size':19,'font-weight':'bold',fill:blue},'1  UP-SWEEP · add sibling totals');draw('text',{x:45,y:523,'font-size':17,fill:ink},'Each parent stores left sum + right sum.');draw('text',{x:45,y:553,'font-size':16,fill:ink},'For x₃ = 2: [2,3] total = 4 + 2 = 6.');draw('text',{x:45,y:585,'font-size':15,fill:gray},'Root total = 23; replace it with 0 for the down-sweep.');draw('rect',{x:510,y:466,width:465,height:155,rx:12,fill:'#f5f8fa',stroke:'#cbd4da'});draw('text',{x:530,y:494,'font-size':19,'font-weight':'bold',fill:'#146c5a'},'2  DOWN-SWEEP · pass the exclusive prefix');draw('text',{x:530,y:523,'font-size':17,fill:ink},'At prefix p with left-subtree total L:');draw('text',{x:530,y:550,'font-size':17,fill:ink},'left gets p; right gets p + L.');draw('text',{x:530,y:580,'font-size':16,fill:orange},'For x₃: prefix = 3 + 1 = 4; output is 4.')\"} \n{\"op\":\"panel\",\"id\":\"result\",\"kind\":\"array\",\"title\":\"Exclusive outputs (running sum before each input)\",\"values\":[\"0\",\"3\",\"4\",\"8\",\"10\",\"15\",\"15\",\"21\"],\"highlight\":[3],\"brackets\":[{\"range\":[0,3],\"label\":\"Before x₃: 3 + 1 = 4\",\"tone\":\"orange\"}]}",
+  "status": "failed",
+  "elapsedMs": 54094,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "tree",
+        "labelCount": 40,
+        "clipped": [],
+        "overlaps": [
+          [
+            "Trace input x₃ = 2 (orange) → its contribution is carried in the right subtree",
+            "total"
+          ]
+        ],
+        "overlapCount": 1
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "tree",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "tree",
+          "labelCount": 40,
+          "clipped": [],
+          "overlaps": [
+            [
+              "Trace input x₃ = 2 (orange) → its contribution is carried in the right subtree",
+              "total"
+            ]
+          ],
+          "overlapCount": 1
+        }
+      ]
+    },
+    "path": "prefix-scan--luna--current-first.png",
+    "sha256": "b1690590c0ed8b5d8343c99d7ec2a48b91a1d854d27429b6b38362ed60c61497"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "id": "buckling",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "buckling",
+      "kind": "vector",
+      "headline": "A Slender Column Can Buckle Before Its Material Yields",
+      "title": "Tiny sideways bends grow under compression",
+      "height": 620,
+      "program": "// Slender column under axial compression: compare an almost straight shape with a\n// bowed shape at the same load. The bow lengthens the column's load path.\nconst x0=265, x1=735, top=115, bottom=505;\ndraw('text',{x:500,y:48,'font-size':24,'font-weight':'bold','text-anchor':'middle',fill:'#243447'},'Same compressive load P; different stability');\n// loading arrows\nfor (const x of [x0,x1]) {\n  draw('line',{x1:x,y1:72,x2:x,y2:105,stroke:'#355f97','stroke-width':4});\n  draw('polygon',{points:`${x-8},99 ${x+8},99 ${x},112`,fill:'#355f97'});\n  draw('text',{x,y:66,'font-size':20,'text-anchor':'middle',fill:'#355f97'},'P');\n  draw('line',{x1:x,y1:548,x2:x,y2:515,stroke:'#355f97','stroke-width':4});\n  draw('polygon',{points:`${x-8},521 ${x+8},521 ${x},508`,fill:'#355f97'});\n}\n// bases\nfor (const x of [x0,x1]) {\n draw('line',{x1:x-38,y1:510,x2:x+38,y2:510,stroke:'#45515e','stroke-width':4});\n for(let i=-30;i<=30;i+=12) draw('line',{x1:x+i,y1:510,x2:x+i-12,y2:522,stroke:'#8a949e','stroke-width':2});\n}\n// straight, stable column and buckled column\n draw('line',{x1:x0,y1:112,x2:x0,y2:505,stroke:'#45515e','stroke-width':12,'stroke-linecap':'round'});\n draw('path',{d:`M ${x1} 112 C ${x1+78} 210 ${x1+78} 407 ${x1} 505`,fill:'none',stroke:'#146c5a','stroke-width':12,'stroke-linecap':'round'});\n// slenderness and lateral deflection dimensions\n draw('line',{x1:x0-56,y1:116,x2:x0-56,y2:502,stroke:'#7b8792','stroke-width':2});\n draw('line',{x1:x0-64,y1:116,x2:x0-48,y2:116,stroke:'#7b8792','stroke-width':2});\n draw('line',{x1:x0-64,y1:502,x2:x0-48,y2:502,stroke:'#7b8792','stroke-width':2});\n draw('text',{x:x0-88,y:310,'font-size':21,'text-anchor':'middle',fill:'#45515e'},'length L');\n draw('line',{x1:x1,y1:308,x2:x1+76,y2:308,stroke:'#146c5a','stroke-width':2,'stroke-dasharray':'6 5'});\n draw('line',{x1:x1+76,y1:298,x2:x1+76,y2:318,stroke:'#146c5a','stroke-width':2});\n draw('text',{x:x1+92,y:302,'font-size':18,fill:'#146c5a'},'sideways deflection');\n draw('text',{x:265,y:575,'font-size':20,'text-anchor':'middle','font-weight':'bold',fill:'#45515e'},'Straight shape: equilibrium');\n draw('text',{x:735,y:575,'font-size':20,'text-anchor':'middle','font-weight':'bold',fill:'#146c5a'},'Bent shape: instability can grow');\n draw('text',{x:500,y:610,'font-size':17,'text-anchor':'middle',fill:'#45515e'},'Compression amplifies a sideways bend; it need not crush or yield the material first.');"
+    }
+  ],
+  "prompt": "Why can a slender column lose stability below the material yield stress?",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Why can a slender column lose stability below the material yield stress?"
+  },
+  "timeoutSeconds": 55,
+  "reasoningEffort": "low",
+  "firstTextMs": 2023,
+  "firstRenderedPanelMs": 19114,
+  "panels": [
+    {
+      "id": "buckling",
+      "kind": "vector",
+      "readyMs": 19114,
+      "renderMs": 120.58
+    }
+  ],
+  "usage": {
+    "input_tokens": 6189,
+    "input_tokens_details": {
+      "cached_tokens": 6016,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 949,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7138,
+    "attribution": {
+      "items": {
+        "msg_02b3db4279f31aa7016b0b8962b71487d2a7bad63ab7bfb3d3": {
+          "input_tokens": 30,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 30,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_02b3db4279f31aa7016b0b89644bc887d2b820a2d07e760e65": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 949,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 949
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6157,
+          "cached_tokens": 6016,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 19425,
+  "charsPerSecond": 151,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"buckling\",\"kind\":\"vector\",\"headline\":\"A Slender Column Can Buckle Before Its Material Yields\",\"title\":\"Tiny sideways bends grow under compression\",\"height\":620,\"program\":\"// Slender column under axial compression: compare an almost straight shape with a\\n// bowed shape at the same load. The bow lengthens the column's load path.\\nconst x0=265, x1=735, top=115, bottom=505;\\ndraw('text',{x:500,y:48,'font-size':24,'font-weight':'bold','text-anchor':'middle',fill:'#243447'},'Same compressive load P; different stability');\\n// loading arrows\\nfor (const x of [x0,x1]) {\\n  draw('line',{x1:x,y1:72,x2:x,y2:105,stroke:'#355f97','stroke-width':4});\\n  draw('polygon',{points:`${x-8},99 ${x+8},99 ${x},112`,fill:'#355f97'});\\n  draw('text',{x,y:66,'font-size':20,'text-anchor':'middle',fill:'#355f97'},'P');\\n  draw('line',{x1:x,y1:548,x2:x,y2:515,stroke:'#355f97','stroke-width':4});\\n  draw('polygon',{points:`${x-8},521 ${x+8},521 ${x},508`,fill:'#355f97'});\\n}\\n// bases\\nfor (const x of [x0,x1]) {\\n draw('line',{x1:x-38,y1:510,x2:x+38,y2:510,stroke:'#45515e','stroke-width':4});\\n for(let i=-30;i<=30;i+=12) draw('line',{x1:x+i,y1:510,x2:x+i-12,y2:522,stroke:'#8a949e','stroke-width':2});\\n}\\n// straight, stable column and buckled column\\n draw('line',{x1:x0,y1:112,x2:x0,y2:505,stroke:'#45515e','stroke-width':12,'stroke-linecap':'round'});\\n draw('path',{d:`M ${x1} 112 C ${x1+78} 210 ${x1+78} 407 ${x1} 505`,fill:'none',stroke:'#146c5a','stroke-width':12,'stroke-linecap':'round'});\\n// slenderness and lateral deflection dimensions\\n draw('line',{x1:x0-56,y1:116,x2:x0-56,y2:502,stroke:'#7b8792','stroke-width':2});\\n draw('line',{x1:x0-64,y1:116,x2:x0-48,y2:116,stroke:'#7b8792','stroke-width':2});\\n draw('line',{x1:x0-64,y1:502,x2:x0-48,y2:502,stroke:'#7b8792','stroke-width':2});\\n draw('text',{x:x0-88,y:310,'font-size':21,'text-anchor':'middle',fill:'#45515e'},'length L');\\n draw('line',{x1:x1,y1:308,x2:x1+76,y2:308,stroke:'#146c5a','stroke-width':2,'stroke-dasharray':'6 5'});\\n draw('line',{x1:x1+76,y1:298,x2:x1+76,y2:318,stroke:'#146c5a','stroke-width':2});\\n draw('text',{x:x1+92,y:302,'font-size':18,fill:'#146c5a'},'sideways deflection');\\n draw('text',{x:265,y:575,'font-size':20,'text-anchor':'middle','font-weight':'bold',fill:'#45515e'},'Straight shape: equilibrium');\\n draw('text',{x:735,y:575,'font-size':20,'text-anchor':'middle','font-weight':'bold',fill:'#146c5a'},'Bent shape: instability can grow');\\n draw('text',{x:500,y:610,'font-size':17,'text-anchor':'middle',fill:'#45515e'},'Compression amplifies a sideways bend; it need not crush or yield the material first.');\"}",
+  "status": "complete",
+  "elapsedMs": 19425,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "buckling",
+        "labelCount": 8,
+        "clipped": [],
+        "overlaps": [
+          [
+            "Same compressive load P; different stability",
+            "P"
+          ],
+          [
+            "Same compressive load P; different stability",
+            "P"
+          ]
+        ],
+        "overlapCount": 2
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "buckling",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "buckling",
+          "labelCount": 8,
+          "clipped": [],
+          "overlaps": [
+            [
+              "Same compressive load P; different stability",
+              "P"
+            ],
+            [
+              "Same compressive load P; different stability",
+              "P"
+            ]
+          ],
+          "overlapCount": 2
+        }
+      ]
+    },
+    "path": "buckling--luna--current.png",
+    "sha256": "68182e2ea4d97816d6536eea057a25882b368cef3b0aa577ab6380ada4b871ae"
+  }
+}

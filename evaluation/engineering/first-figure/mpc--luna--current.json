@@ -1,0 +1,142 @@
+{
+  "id": "mpc",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "mpc",
+      "kind": "vector",
+      "headline": "Receding-Horizon Control: Apply One Move, Then Replan",
+      "title": "At Each Measurement, Keep The First Control And Recompute The Rest",
+      "height": 600,
+      "program": "// Two planning instants for xₜ₊₁ = xₜ + uₜ, with target x = 0.\n// Plan at t₀: x₀=5, controls [−2, −1.5, −1] predict [5, 3, 1.5, 0.5].\n// Apply only −2; an illustrative +1 disturbance makes the next measured state 4.\n// Replan at t₁ from x₁=4: controls [−4/3, −4/3, −4/3] predict [4, 8/3, 4/3, 0].\nconst ink='#243746', muted='#637582', blue='#355f97', pale='#d9e8fa', teal='#146c5a', mint='#c4e8dd', orange='#b86418', soft='#f3f6f8';\nfunction txt(x,y,s,size=18,color=ink,anchor='start',weight='normal'){draw('text',{x,y,'font-size':size,fill:color,'text-anchor':anchor,'font-weight':weight},s)}\nfunction box(x,y,w,h,fill,stroke='none',sw=1,rx=8){draw('rect',{x,y,width:w,height:h,rx,fill,stroke,'stroke-width':sw})}\nfunction arrow(x1,y1,x2,y2,color=ink,w=2){draw('line',{x1,y1,x2,y2,stroke:color,'stroke-width':w,'marker-end':'url(#arrow)'})}\n// Header / model\nbox(45,28,910,62,soft);\ntxt(70,54,'Simple plant:  xₜ₊₁ = xₜ + uₜ     ·     target x = 0',20,ink,'start','bold');\ntxt(70,78,'Illustrative disturbance: +1 after the first move',15,muted);\n// Two aligned planning lanes\nconst x0=95, x1=555, y0=155, y1=355, gap=112, r=23;\ntxt(65,126,'PLAN AT t₀',18,blue,'start','bold');\ntxt(65,326,'NEW MEASUREMENT · PLAN AT t₁',18,teal,'start','bold');\n// state nodes first plan\nconst xs=[x0,x0+gap,x0+2*gap,x0+3*gap];\nconst vals0=['5','3','1.5','0.5'];\nfor(let i=0;i<4;i++){\n draw('circle',{cx:xs[i],cy:y0,r,fill:i===0?'#ffffff':pale,stroke:blue,'stroke-width':2});\n txt(xs[i],y0+7,vals0[i],18,ink,'middle','bold');\n if(i<3){arrow(xs[i]+r+5,y0,xs[i+1]-r-7,y0,blue,2);txt((xs[i]+xs[i+1])/2,y0-18,['u₀ = −2','u₁ = −1.5','u₂ = −1'][i],16,blue,'middle','bold');}\n}\ntxt(xs[0],y0+48,'measured x₀',14,muted,'middle');\ntxt(xs[3],y0+48,'predicted',14,muted,'middle');\n// Applied first move and disturbance to measurement\nbox(434,207,170,48,mint,teal,2);txt(519,237,'APPLY u₀ = −2',17,teal,'middle','bold');\narrow(xs[1],y0+r+4,xs[1],y1-r-5,orange,3);\nbox(394,260,250,38,'#fff3e6',orange,1);txt(519,285,'actual x₁ = 5 − 2 + 1 = 4',16,orange,'middle','bold');\n// new plan states\nconst xs1=[x1,x1+gap,x1+2*gap,x1+3*gap];\nconst vals1=['4','2.67','1.33','0'];\nfor(let i=0;i<4;i++){\n draw('circle',{cx:xs1[i],cy:y1,r,fill:i===0?'#ffffff':mint,stroke:teal,'stroke-width':2});\n txt(xs1[i],y1+7,vals1[i],17,ink,'middle','bold');\n if(i<3){arrow(xs1[i]+r+5,y1,xs1[i+1]-r-7,y1,teal,2);txt((xs1[i]+xs1[i+1])/2,y1-18,['v₀ = −4/3','v₁ = −4/3','v₂ = −4/3'][i],15,teal,'middle','bold');}\n}\ntxt(xs1[0],y1+48,'new measurement',14,muted,'middle');txt(xs1[3],y1+48,'new prediction',14,muted,'middle');\n// Explicit discard/replan explanation\nbox(70,460,860,88,'#ffffff','#c9d3da',1,10);\ntxt(95,489,'KEEP',15,teal,'start','bold');txt(155,489,'the first planned control: u₀ = −2 was really applied.',17,ink);\ntxt(95,519,'REPLACE',15,orange,'start','bold');txt(195,519,'the unexecuted tail with a fresh sequence based on measured x₁ = 4.',17,ink);\ntxt(500,578,'The second sequence is a new forecast—not a continuation of the first.',16,muted,'middle');"
+    }
+  ],
+  "prompt": "Use two consecutive planning instants. Show which control from the first predicted sequence is actually applied and what changes after a new measurement.",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Use two consecutive planning instants. Show which control from the first predicted sequence is actually applied and what changes after a new measurement."
+  },
+  "timeoutSeconds": 55,
+  "reasoningEffort": "low",
+  "firstTextMs": 5043,
+  "firstRenderedPanelMs": 29374,
+  "panels": [
+    {
+      "id": "mpc",
+      "kind": "vector",
+      "readyMs": 29374,
+      "renderMs": 141.5
+    }
+  ],
+  "usage": {
+    "input_tokens": 6202,
+    "input_tokens_details": {
+      "cached_tokens": 6016,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1521,
+    "output_tokens_details": {
+      "reasoning_tokens": 160
+    },
+    "total_tokens": 7723,
+    "attribution": {
+      "items": {
+        "msg_08be8dde7b39f719016b0b89339f8087d2b6846f23f7bc1935": {
+          "input_tokens": 43,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 43,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_08be8dde7b39f719016b0b89375c2c87d2aeb95fdcbdcb0fa3": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1361,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1361
+            }
+          ]
+        },
+        "rs_08be8dde7b39f719016b0b893717d487d2b2c55216ed08f85f": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 160
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6157,
+          "cached_tokens": 6016,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 29375,
+  "charsPerSecond": 134,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"mpc\",\"kind\":\"vector\",\"headline\":\"Receding-Horizon Control: Apply One Move, Then Replan\",\"title\":\"At Each Measurement, Keep The First Control And Recompute The Rest\",\"height\":600,\"program\":\"// Two planning instants for xₜ₊₁ = xₜ + uₜ, with target x = 0.\\n// Plan at t₀: x₀=5, controls [−2, −1.5, −1] predict [5, 3, 1.5, 0.5].\\n// Apply only −2; an illustrative +1 disturbance makes the next measured state 4.\\n// Replan at t₁ from x₁=4: controls [−4/3, −4/3, −4/3] predict [4, 8/3, 4/3, 0].\\nconst ink='#243746', muted='#637582', blue='#355f97', pale='#d9e8fa', teal='#146c5a', mint='#c4e8dd', orange='#b86418', soft='#f3f6f8';\\nfunction txt(x,y,s,size=18,color=ink,anchor='start',weight='normal'){draw('text',{x,y,'font-size':size,fill:color,'text-anchor':anchor,'font-weight':weight},s)}\\nfunction box(x,y,w,h,fill,stroke='none',sw=1,rx=8){draw('rect',{x,y,width:w,height:h,rx,fill,stroke,'stroke-width':sw})}\\nfunction arrow(x1,y1,x2,y2,color=ink,w=2){draw('line',{x1,y1,x2,y2,stroke:color,'stroke-width':w,'marker-end':'url(#arrow)'})}\\n// Header / model\\nbox(45,28,910,62,soft);\\ntxt(70,54,'Simple plant:  xₜ₊₁ = xₜ + uₜ     ·     target x = 0',20,ink,'start','bold');\\ntxt(70,78,'Illustrative disturbance: +1 after the first move',15,muted);\\n// Two aligned planning lanes\\nconst x0=95, x1=555, y0=155, y1=355, gap=112, r=23;\\ntxt(65,126,'PLAN AT t₀',18,blue,'start','bold');\\ntxt(65,326,'NEW MEASUREMENT · PLAN AT t₁',18,teal,'start','bold');\\n// state nodes first plan\\nconst xs=[x0,x0+gap,x0+2*gap,x0+3*gap];\\nconst vals0=['5','3','1.5','0.5'];\\nfor(let i=0;i<4;i++){\\n draw('circle',{cx:xs[i],cy:y0,r,fill:i===0?'#ffffff':pale,stroke:blue,'stroke-width':2});\\n txt(xs[i],y0+7,vals0[i],18,ink,'middle','bold');\\n if(i<3){arrow(xs[i]+r+5,y0,xs[i+1]-r-7,y0,blue,2);txt((xs[i]+xs[i+1])/2,y0-18,['u₀ = −2','u₁ = −1.5','u₂ = −1'][i],16,blue,'middle','bold');}\\n}\\ntxt(xs[0],y0+48,'measured x₀',14,muted,'middle');\\ntxt(xs[3],y0+48,'predicted',14,muted,'middle');\\n// Applied first move and disturbance to measurement\\nbox(434,207,170,48,mint,teal,2);txt(519,237,'APPLY u₀ = −2',17,teal,'middle','bold');\\narrow(xs[1],y0+r+4,xs[1],y1-r-5,orange,3);\\nbox(394,260,250,38,'#fff3e6',orange,1);txt(519,285,'actual x₁ = 5 − 2 + 1 = 4',16,orange,'middle','bold');\\n// new plan states\\nconst xs1=[x1,x1+gap,x1+2*gap,x1+3*gap];\\nconst vals1=['4','2.67','1.33','0'];\\nfor(let i=0;i<4;i++){\\n draw('circle',{cx:xs1[i],cy:y1,r,fill:i===0?'#ffffff':mint,stroke:teal,'stroke-width':2});\\n txt(xs1[i],y1+7,vals1[i],17,ink,'middle','bold');\\n if(i<3){arrow(xs1[i]+r+5,y1,xs1[i+1]-r-7,y1,teal,2);txt((xs1[i]+xs1[i+1])/2,y1-18,['v₀ = −4/3','v₁ = −4/3','v₂ = −4/3'][i],15,teal,'middle','bold');}\\n}\\ntxt(xs1[0],y1+48,'new measurement',14,muted,'middle');txt(xs1[3],y1+48,'new prediction',14,muted,'middle');\\n// Explicit discard/replan explanation\\nbox(70,460,860,88,'#ffffff','#c9d3da',1,10);\\ntxt(95,489,'KEEP',15,teal,'start','bold');txt(155,489,'the first planned control: u₀ = −2 was really applied.',17,ink);\\ntxt(95,519,'REPLACE',15,orange,'start','bold');txt(195,519,'the unexecuted tail with a fresh sequence based on measured x₁ = 4.',17,ink);\\ntxt(500,578,'The second sequence is a new forecast—not a continuation of the first.',16,muted,'middle');\"}",
+  "status": "complete",
+  "elapsedMs": 29375,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "mpc",
+        "labelCount": 29,
+        "clipped": [],
+        "overlaps": [
+          [
+            "PLAN AT t₀",
+            "u₀ = −2"
+          ]
+        ],
+        "overlapCount": 1
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "mpc",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "mpc",
+          "labelCount": 29,
+          "clipped": [],
+          "overlaps": [
+            [
+              "PLAN AT t₀",
+              "u₀ = −2"
+            ]
+          ],
+          "overlapCount": 1
+        }
+      ]
+    },
+    "path": "mpc--luna--current.png",
+    "sha256": "cd933abca9473c85f95080009c276cf2a179e63dc7a73b1aa5ae57a2c49b9f22"
+  }
+}

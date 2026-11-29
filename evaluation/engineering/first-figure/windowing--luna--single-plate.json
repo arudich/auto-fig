@@ -1,0 +1,157 @@
+{
+  "id": "windowing",
+  "model": "gpt-6-luna",
+  "condition": "single-plate",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "window",
+      "kind": "vector",
+      "headline": "Windowing Trades Sidelobes for Main-Lobe Width",
+      "title": "A Finite Sinusoid Becomes a Windowed Spectrum",
+      "key": "Illustrative normalized magnitude spectra; rectangular window (blue), Hann taper (orange).",
+      "height": 760,
+      "program": "const W=1000,H=760; draw('text',{x:500,y:42,'font-size':25,'font-weight':'700','text-anchor':'middle',fill:'#222'},'Same sinusoid and record length · compare spectral leakage');\n// upper: time-domain window silhouettes\n draw('text',{x:65,y:105,'font-size':18,'font-weight':'700',fill:'#333'},'1  Multiply the sinusoid by a finite window');\n const x0=160,x1=905,yTop=135,yBot=260; draw('line',{x1:x0,y1:yBot,x2:x1,y2:yBot,stroke:'#777','stroke-width':1});\n for(let i=0;i<=180;i++){let x=x0+(x1-x0)*i/180, t=i/180, rect=1, hann=0.5-0.5*Math.cos(2*Math.PI*t); let wave=Math.sin(2*Math.PI*12*t); let yR=195-43*wave*rect, yH=195-43*wave*hann; if(i>0){let pt=(j,yy)=>[x0+(x1-x0)*j/180,yy]; let px=x0+(x1-x0)*(i-1)/180; let pWave=Math.sin(2*Math.PI*12*(i-1)/180); draw('line',{x1:px,y1:195-43*pWave,x2:x,y2:yR,stroke:'#355f97','stroke-width':1.5}); draw('line',{x1:px,y1:195-43*pWave*(0.5-0.5*Math.cos(2*Math.PI*(i-1)/180)),x2:x,y2:yH,stroke:'#d17a19','stroke-width':2});}}\n draw('text',{x:910,y:182,'font-size':15,fill:'#355f97'},'Rectangular'); draw('text',{x:910,y:210,'font-size':15,fill:'#d17a19'},'Hann taper'); draw('text',{x:500,y:279,'font-size':15,'text-anchor':'middle',fill:'#555'},'Both use the same finite duration; Hann smoothly fades the ends.');\n// spectra panels\n draw('text',{x:65,y:329,'font-size':18,'font-weight':'700',fill:'#333'},'2  The window sets the spectral shape around each sinusoid frequency');\n const left=160,right=900,top=365,bottom=640; function X(f){return left+(f/5)*(right-left)} function Y(a){return bottom-(a/1.05)*(bottom-top)};\n // grid and axes\n for(let a=0;a<=1.001;a+=0.25){let y=Y(a);draw('line',{x1:left,y1:y,x2:right,y2:y,stroke:'#ddd','stroke-width':1});draw('text',{x:145,y:y+5,'font-size':13,'text-anchor':'end',fill:'#666'},a.toFixed(2));}\n draw('line',{x1:left,y1:top,x2:left,y2:bottom,stroke:'#555','stroke-width':1.5});draw('line',{x1:left,y1:bottom,x2:right,y2:bottom,stroke:'#555','stroke-width':1.5});\n for(let f=0;f<=5;f++){let x=X(f);draw('line',{x1:x,y1:bottom,x2:x,y2:bottom+5,stroke:'#555'});draw('text',{x,y:bottom+24,'font-size':14,'text-anchor':'middle',fill:'#555'},String(f));}\n draw('text',{x:530,y:705,'font-size':16,'text-anchor':'middle',fill:'#333'},'Frequency offset from sinusoid (cycles across record)');draw('text',{x:65,y:355,'font-size':14,fill:'#555'},'Normalized magnitude');\n // model curves: sinc main lobe with sinc sidelobes; Hann transform proportional sinc(u)/(1-u²)\n function sinc(u){return Math.abs(u)<1e-8?1:Math.sin(Math.PI*u)/(Math.PI*u)}\n let ptsR=[],ptsH=[]; for(let i=0;i<=2000;i++){let f=5*i/2000; let r=Math.abs(sinc(f)); let h=Math.abs(sinc(f)/(1-f*f)); if(Math.abs(1-f*f)<1e-8)h=Math.PI/2; // Hann amplitude normalized peak\n ptsR.push([X(f),Y(r)]);ptsH.push([X(f),Y(h)]);}\n for(let i=1;i<ptsR.length;i++){draw('line',{x1:ptsR[i-1][0],y1:ptsR[i-1][1],x2:ptsR[i][0],y2:ptsR[i][1],stroke:'#355f97','stroke-width':2});draw('line',{x1:ptsH[i-1][0],y1:ptsH[i-1][1],x2:ptsH[i][0],y2:ptsH[i][1],stroke:'#d17a19','stroke-width':2.5});}\n // highlight decisive regions\n draw('rect',{x:X(0.9),y:top,width:X(2.5)-X(0.9),height:bottom-top,fill:'none',stroke:'#146c5a','stroke-width':1.5,'stroke-dasharray':'5 4'});\n draw('text',{x:X(1.72),y:top+22,'font-size':14,'text-anchor':'middle','font-weight':'700',fill:'#146c5a'},'Wider main lobe');\n draw('text',{x:X(3.75),y:Y(0.12),'font-size':14,'text-anchor':'middle','font-weight':'700',fill:'#146c5a'},'Much lower distant sidelobes');\n draw('line',{x1:620,y1:399,x2:620,y2:448,stroke:'#146c5a','stroke-width':1.5});\n draw('text',{x:500,y:735,'font-size':14,'text-anchor':'middle',fill:'#555'},'Trade-off: less leakage far from the peak, but poorer resolution of nearby frequencies.');"
+    },
+    {
+      "op": "panel",
+      "id": "window",
+      "kind": "vector",
+      "headline": "Windowing Trades Sidelobes for Main-Lobe Width",
+      "title": "A Finite Sinusoid Becomes a Windowed Spectrum",
+      "key": "Illustrative normalized magnitude spectra; rectangular window (blue), Hann taper (orange).",
+      "height": 760,
+      "program": "const W=1000,H=760; draw('text',{x:500,y:42,'font-size':25,'font-weight':'700','text-anchor':'middle',fill:'#222'},'Same sinusoid and record length · compare spectral leakage');\n// upper: time-domain window silhouettes\n draw('text',{x:65,y:105,'font-size':18,'font-weight':'700',fill:'#333'},'1  Multiply the sinusoid by a finite window');\n const x0=160,x1=905,yTop=135,yBot=260; draw('line',{x1:x0,y1:yBot,x2:x1,y2:yBot,stroke:'#777','stroke-width':1});\n for(let i=0;i<=180;i++){let x=x0+(x1-x0)*i/180, t=i/180, rect=1, hann=0.5-0.5*Math.cos(2*Math.PI*t); let wave=Math.sin(2*Math.PI*12*t); let yR=195-43*wave*rect, yH=195-43*wave*hann; if(i>0){let px=x0+(x1-x0)*(i-1)/180; let pWave=Math.sin(2*Math.PI*12*(i-1)/180); draw('line',{x1:px,y1:195-43*pWave,x2:x,y2:yR,stroke:'#355f97','stroke-width':1.5}); draw('line',{x1:px,y1:195-43*pWave*(0.5-0.5*Math.cos(2*Math.PI*(i-1)/180)),x2:x,y2:yH,stroke:'#d17a19','stroke-width':2});}}\n draw('text',{x:910,y:182,'font-size':15,fill:'#355f97'},'Rectangular'); draw('text',{x:910,y:210,'font-size':15,fill:'#d17a19'},'Hann taper'); draw('text',{x:500,y:279,'font-size':15,'text-anchor':'middle',fill:'#555'},'Both use the same finite duration; Hann smoothly fades the ends.');\n draw('text',{x:65,y:329,'font-size':18,'font-weight':'700',fill:'#333'},'2  The window sets the spectral shape around each sinusoid frequency');\n const left=160,right=900,top=365,bottom=640; function X(f){return left+(f/5)*(right-left)} function Y(a){return bottom-(a/1.05)*(bottom-top)};\n for(let a=0;a<=1.001;a+=0.25){let y=Y(a);draw('line',{x1:left,y1:y,x2:right,y2:y,stroke:'#ddd','stroke-width':1});draw('text',{x:145,y:y+5,'font-size':13,'text-anchor':'end',fill:'#666'},a.toFixed(2));}\n draw('line',{x1:left,y1:top,x2:left,y2:bottom,stroke:'#555','stroke-width':1.5});draw('line',{x1:left,y1:bottom,x2:right,y2:bottom,stroke:'#555','stroke-width':1.5});\n for(let f=0;f<=5;f++){let x=X(f);draw('line',{x1:x,y1:bottom,x2:x,y2:bottom+5,stroke:'#555'});draw('text',{x,y:bottom+24,'font-size':14,'text-anchor':'middle',fill:'#555'},String(f));}\n draw('text',{x:530,y:705,'font-size':16,'text-anchor':'middle',fill:'#333'},'Frequency offset from sinusoid (cycles across record)');draw('text',{x:65,y:355,'font-size':14,fill:'#555'},'Normalized magnitude');\n function sinc(u){return Math.abs(u)<1e-8?1:Math.sin(Math.PI*u)/(Math.PI*u)}\n let ptsR=[],ptsH=[]; for(let i=0;i<=2000;i++){let f=5*i/2000; let r=Math.abs(sinc(f)); let h=Math.abs(sinc(f)/(1-f*f)); if(Math.abs(1-f*f)<1e-8)h=Math.PI/2; ptsR.push([X(f),Y(r)]);ptsH.push([X(f),Y(h)]);}\n for(let i=1;i<ptsR.length;i++){draw('line',{x1:ptsR[i-1][0],y1:ptsR[i-1][1],x2:ptsR[i][0],y2:ptsR[i][1],stroke:'#355f97','stroke-width':2});draw('line',{x1:ptsH[i-1][0],y1:ptsH[i-1][1],x2:ptsH[i][0],y2:ptsH[i][1],stroke:'#d17a19','stroke-width':2.5});}\n draw('rect',{x:X(0.9),y:top,width:X(2.5)-X(0.9),height:bottom-top,fill:'none',stroke:'#146c5a','stroke-width':1.5,'stroke-dasharray':'5 4'});\n draw('text',{x:X(1.72),y:top+22,'font-size':14,'text-anchor':'middle','font-weight':'700',fill:'#146c5a'},'Wider main lobe');\n draw('text',{x:X(3.75),y:Y(0.12),'font-size':14,'text-anchor':'middle','font-weight':'700',fill:'#146c5a'},'Much lower distant sidelobes');\n draw('line',{x1:620,y1:399,x2:620,y2:448,stroke:'#146c5a','stroke-width':1.5});\n draw('text',{x:500,y:735,'font-size':14,'text-anchor':'middle',fill:'#555'},'Trade-off: less leakage far from the peak, but poorer resolution of nearby frequencies.');"
+    }
+  ],
+  "prompt": "Taking a finite segment of a sinusoid multiplies it by a window. A tapered window reduces distant spectral sidelobes but broadens the main lobe.",
+  "instructionsSha256": "7ae40e41599091770386efe4ed1803114bc0a47a9f9c90765b7417c3951d4452",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Taking a finite segment of a sinusoid multiplies it by a window. A tapered window reduces distant spectral sidelobes but broadens the main lobe."
+  },
+  "timeoutSeconds": 55,
+  "reasoningEffort": "low",
+  "firstTextMs": 968,
+  "firstRenderedPanelMs": 27339,
+  "panels": [
+    {
+      "id": "window",
+      "kind": "vector",
+      "readyMs": 27339,
+      "renderMs": 185.32
+    },
+    {
+      "id": "window",
+      "kind": "vector",
+      "readyMs": 52476,
+      "renderMs": 214.19
+    }
+  ],
+  "usage": {
+    "input_tokens": 6302,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 2856,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 9158,
+    "attribution": {
+      "items": {
+        "msg_080d1aa40cdcdf12016b0b89746dcc87d2b424a5208b319376": {
+          "input_tokens": 49,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 49,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_080d1aa40cdcdf12016b0b8974e99887d2a9a6b580ec45aeff": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1461,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1461
+            }
+          ]
+        },
+        "msg_080d1aa40cdcdf12016b0b898f3a7887d2990e7f7a2f39cff1": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1395,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1395
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6251,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 52478,
+  "charsPerSecond": 151,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"window\",\"kind\":\"vector\",\"headline\":\"Windowing Trades Sidelobes for Main-Lobe Width\",\"title\":\"A Finite Sinusoid Becomes a Windowed Spectrum\",\"key\":\"Illustrative normalized magnitude spectra; rectangular window (blue), Hann taper (orange).\",\"height\":760,\"program\":\"const W=1000,H=760; draw('text',{x:500,y:42,'font-size':25,'font-weight':'700','text-anchor':'middle',fill:'#222'},'Same sinusoid and record length · compare spectral leakage');\\n// upper: time-domain window silhouettes\\n draw('text',{x:65,y:105,'font-size':18,'font-weight':'700',fill:'#333'},'1  Multiply the sinusoid by a finite window');\\n const x0=160,x1=905,yTop=135,yBot=260; draw('line',{x1:x0,y1:yBot,x2:x1,y2:yBot,stroke:'#777','stroke-width':1});\\n for(let i=0;i<=180;i++){let x=x0+(x1-x0)*i/180, t=i/180, rect=1, hann=0.5-0.5*Math.cos(2*Math.PI*t); let wave=Math.sin(2*Math.PI*12*t); let yR=195-43*wave*rect, yH=195-43*wave*hann; if(i>0){let pt=(j,yy)=>[x0+(x1-x0)*j/180,yy]; let px=x0+(x1-x0)*(i-1)/180; let pWave=Math.sin(2*Math.PI*12*(i-1)/180); draw('line',{x1:px,y1:195-43*pWave,x2:x,y2:yR,stroke:'#355f97','stroke-width':1.5}); draw('line',{x1:px,y1:195-43*pWave*(0.5-0.5*Math.cos(2*Math.PI*(i-1)/180)),x2:x,y2:yH,stroke:'#d17a19','stroke-width':2});}}\\n draw('text',{x:910,y:182,'font-size':15,fill:'#355f97'},'Rectangular'); draw('text',{x:910,y:210,'font-size':15,fill:'#d17a19'},'Hann taper'); draw('text',{x:500,y:279,'font-size':15,'text-anchor':'middle',fill:'#555'},'Both use the same finite duration; Hann smoothly fades the ends.');\\n// spectra panels\\n draw('text',{x:65,y:329,'font-size':18,'font-weight':'700',fill:'#333'},'2  The window sets the spectral shape around each sinusoid frequency');\\n const left=160,right=900,top=365,bottom=640; function X(f){return left+(f/5)*(right-left)} function Y(a){return bottom-(a/1.05)*(bottom-top)};\\n // grid and axes\\n for(let a=0;a<=1.001;a+=0.25){let y=Y(a);draw('line',{x1:left,y1:y,x2:right,y2:y,stroke:'#ddd','stroke-width':1});draw('text',{x:145,y:y+5,'font-size':13,'text-anchor':'end',fill:'#666'},a.toFixed(2));}\\n draw('line',{x1:left,y1:top,x2:left,y2:bottom,stroke:'#555','stroke-width':1.5});draw('line',{x1:left,y1:bottom,x2:right,y2:bottom,stroke:'#555','stroke-width':1.5});\\n for(let f=0;f<=5;f++){let x=X(f);draw('line',{x1:x,y1:bottom,x2:x,y2:bottom+5,stroke:'#555'});draw('text',{x,y:bottom+24,'font-size':14,'text-anchor':'middle',fill:'#555'},String(f));}\\n draw('text',{x:530,y:705,'font-size':16,'text-anchor':'middle',fill:'#333'},'Frequency offset from sinusoid (cycles across record)');draw('text',{x:65,y:355,'font-size':14,fill:'#555'},'Normalized magnitude');\\n // model curves: sinc main lobe with sinc sidelobes; Hann transform proportional sinc(u)/(1-u²)\\n function sinc(u){return Math.abs(u)<1e-8?1:Math.sin(Math.PI*u)/(Math.PI*u)}\\n let ptsR=[],ptsH=[]; for(let i=0;i<=2000;i++){let f=5*i/2000; let r=Math.abs(sinc(f)); let h=Math.abs(sinc(f)/(1-f*f)); if(Math.abs(1-f*f)<1e-8)h=Math.PI/2; // Hann amplitude normalized peak\\n ptsR.push([X(f),Y(r)]);ptsH.push([X(f),Y(h)]);}\\n for(let i=1;i<ptsR.length;i++){draw('line',{x1:ptsR[i-1][0],y1:ptsR[i-1][1],x2:ptsR[i][0],y2:ptsR[i][1],stroke:'#355f97','stroke-width':2});draw('line',{x1:ptsH[i-1][0],y1:ptsH[i-1][1],x2:ptsH[i][0],y2:ptsH[i][1],stroke:'#d17a19','stroke-width':2.5});}\\n // highlight decisive regions\\n draw('rect',{x:X(0.9),y:top,width:X(2.5)-X(0.9),height:bottom-top,fill:'none',stroke:'#146c5a','stroke-width':1.5,'stroke-dasharray':'5 4'});\\n draw('text',{x:X(1.72),y:top+22,'font-size':14,'text-anchor':'middle','font-weight':'700',fill:'#146c5a'},'Wider main lobe');\\n draw('text',{x:X(3.75),y:Y(0.12),'font-size':14,'text-anchor':'middle','font-weight':'700',fill:'#146c5a'},'Much lower distant sidelobes');\\n draw('line',{x1:620,y1:399,x2:620,y2:448,stroke:'#146c5a','stroke-width':1.5});\\n draw('text',{x:500,y:735,'font-size':14,'text-anchor':'middle',fill:'#555'},'Trade-off: less leakage far from the peak, but poorer resolution of nearby frequencies.');\"}{\"op\":\"panel\",\"id\":\"window\",\"kind\":\"vector\",\"headline\":\"Windowing Trades Sidelobes for Main-Lobe Width\",\"title\":\"A Finite Sinusoid Becomes a Windowed Spectrum\",\"key\":\"Illustrative normalized magnitude spectra; rectangular window (blue), Hann taper (orange).\",\"height\":760,\"program\":\"const W=1000,H=760; draw('text',{x:500,y:42,'font-size':25,'font-weight':'700','text-anchor':'middle',fill:'#222'},'Same sinusoid and record length · compare spectral leakage');\\n// upper: time-domain window silhouettes\\n draw('text',{x:65,y:105,'font-size':18,'font-weight':'700',fill:'#333'},'1  Multiply the sinusoid by a finite window');\\n const x0=160,x1=905,yTop=135,yBot=260; draw('line',{x1:x0,y1:yBot,x2:x1,y2:yBot,stroke:'#777','stroke-width':1});\\n for(let i=0;i<=180;i++){let x=x0+(x1-x0)*i/180, t=i/180, rect=1, hann=0.5-0.5*Math.cos(2*Math.PI*t); let wave=Math.sin(2*Math.PI*12*t); let yR=195-43*wave*rect, yH=195-43*wave*hann; if(i>0){let px=x0+(x1-x0)*(i-1)/180; let pWave=Math.sin(2*Math.PI*12*(i-1)/180); draw('line',{x1:px,y1:195-43*pWave,x2:x,y2:yR,stroke:'#355f97','stroke-width':1.5}); draw('line',{x1:px,y1:195-43*pWave*(0.5-0.5*Math.cos(2*Math.PI*(i-1)/180)),x2:x,y2:yH,stroke:'#d17a19','stroke-width':2});}}\\n draw('text',{x:910,y:182,'font-size':15,fill:'#355f97'},'Rectangular'); draw('text',{x:910,y:210,'font-size':15,fill:'#d17a19'},'Hann taper'); draw('text',{x:500,y:279,'font-size':15,'text-anchor':'middle',fill:'#555'},'Both use the same finite duration; Hann smoothly fades the ends.');\\n draw('text',{x:65,y:329,'font-size':18,'font-weight':'700',fill:'#333'},'2  The window sets the spectral shape around each sinusoid frequency');\\n const left=160,right=900,top=365,bottom=640; function X(f){return left+(f/5)*(right-left)} function Y(a){return bottom-(a/1.05)*(bottom-top)};\\n for(let a=0;a<=1.001;a+=0.25){let y=Y(a);draw('line',{x1:left,y1:y,x2:right,y2:y,stroke:'#ddd','stroke-width':1});draw('text',{x:145,y:y+5,'font-size':13,'text-anchor':'end',fill:'#666'},a.toFixed(2));}\\n draw('line',{x1:left,y1:top,x2:left,y2:bottom,stroke:'#555','stroke-width':1.5});draw('line',{x1:left,y1:bottom,x2:right,y2:bottom,stroke:'#555','stroke-width':1.5});\\n for(let f=0;f<=5;f++){let x=X(f);draw('line',{x1:x,y1:bottom,x2:x,y2:bottom+5,stroke:'#555'});draw('text',{x,y:bottom+24,'font-size':14,'text-anchor':'middle',fill:'#555'},String(f));}\\n draw('text',{x:530,y:705,'font-size':16,'text-anchor':'middle',fill:'#333'},'Frequency offset from sinusoid (cycles across record)');draw('text',{x:65,y:355,'font-size':14,fill:'#555'},'Normalized magnitude');\\n function sinc(u){return Math.abs(u)<1e-8?1:Math.sin(Math.PI*u)/(Math.PI*u)}\\n let ptsR=[],ptsH=[]; for(let i=0;i<=2000;i++){let f=5*i/2000; let r=Math.abs(sinc(f)); let h=Math.abs(sinc(f)/(1-f*f)); if(Math.abs(1-f*f)<1e-8)h=Math.PI/2; ptsR.push([X(f),Y(r)]);ptsH.push([X(f),Y(h)]);}\\n for(let i=1;i<ptsR.length;i++){draw('line',{x1:ptsR[i-1][0],y1:ptsR[i-1][1],x2:ptsR[i][0],y2:ptsR[i][1],stroke:'#355f97','stroke-width':2});draw('line',{x1:ptsH[i-1][0],y1:ptsH[i-1][1],x2:ptsH[i][0],y2:ptsH[i][1],stroke:'#d17a19','stroke-width':2.5});}\\n draw('rect',{x:X(0.9),y:top,width:X(2.5)-X(0.9),height:bottom-top,fill:'none',stroke:'#146c5a','stroke-width':1.5,'stroke-dasharray':'5 4'});\\n draw('text',{x:X(1.72),y:top+22,'font-size':14,'text-anchor':'middle','font-weight':'700',fill:'#146c5a'},'Wider main lobe');\\n draw('text',{x:X(3.75),y:Y(0.12),'font-size':14,'text-anchor':'middle','font-weight':'700',fill:'#146c5a'},'Much lower distant sidelobes');\\n draw('line',{x1:620,y1:399,x2:620,y2:448,stroke:'#146c5a','stroke-width':1.5});\\n draw('text',{x:500,y:735,'font-size':14,'text-anchor':'middle',fill:'#555'},'Trade-off: less leakage far from the peak, but poorer resolution of nearby frequencies.');\"}",
+  "status": "complete",
+  "elapsedMs": 52478,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "window",
+        "labelCount": 22,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "window",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "window",
+          "labelCount": 22,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "windowing--luna--single-plate-first.png",
+    "sha256": "76bb97e9583fff4f0719f56a2e8a0e34f8bed5328d2088ea0a0f721c7123c145"
+  }
+}

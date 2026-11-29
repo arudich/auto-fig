@@ -1,0 +1,140 @@
+{
+  "id": "cfl",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "cfl",
+      "kind": "vector",
+      "headline": "Explicit Advection Needs Smaller Time Steps on Finer Grids",
+      "title": "One Time Step Must Respect the Distance Between Cells",
+      "height": 600,
+      "program": "const x0=110, x1=890, yTop=150, yBot=400; draw('line',{x1:80,y1:yBot,x2:930,y2:yBot,stroke:'#555','stroke-width':2}); draw('text',{x:80,y:105,'font-size':21,'font-weight':'bold'},'Same speed: u'); draw('text',{x:80,y:135,'font-size':17},'Information travels a distance u·Δt per step');\nfunction grid(x,n,label,dtText){const dx=540/n, left=x; for(let i=0;i<=n;i++){const xx=left+i*dx;draw('line',{x1:xx,y1:yTop,x2:xx,y2:yBot,stroke:'#555','stroke-width':i===0||i===n?2:1});} for(let i=0;i<n;i++){draw('rect',{x:left+i*dx,y:yTop,width:dx,height:yBot-yTop,fill:i===2?'#d9e8fa':'#f3f4f5',stroke:'none'});} for(let i=0;i<=n;i++){const xx=left+i*dx;draw('line',{x1:xx,y1:yTop,x2:xx,y2:yBot,stroke:'#555','stroke-width':i===0||i===n?2:1});} draw('text',{x:left+270,y:yTop-22,'text-anchor':'middle','font-size':23,'font-weight':'bold'},label); draw('text',{x:left+270,y:yBot+35,'text-anchor':'middle','font-size':19},'cell width Δx = '+(n===6?'coarse':'fine')); draw('text',{x:left+270,y:yBot+65,'text-anchor':'middle','font-size':18},dtText);}\ngrid(110,6,'Coarser grid','Stable step can be larger: Δt ≤ C·Δx/u');grid(650,12,'Finer grid','Half the Δx ⇒ about half the allowed Δt');\n// Shared visual cue: characteristic travels same distance, crossing more fine cells.\ndraw('line',{x1:155,y1:235,x2:305,y2:235,stroke:'#146c5a','stroke-width':6});draw('polygon',{points:'305,235 288,226 288,244',fill:'#146c5a'});draw('text',{x:230,y:215,'text-anchor':'middle','font-size':18,fill:'#146c5a'},'u·Δt');draw('line',{x1:695,y1:235,x2:845,y2:235,stroke:'#146c5a','stroke-width':6});draw('polygon',{points:'845,235 828,226 828,244',fill:'#146c5a'});draw('text',{x:770,y:215,'text-anchor':'middle','font-size':18,fill:'#146c5a'},'same travel');\ndraw('text',{x:500,y:500,'text-anchor':'middle','font-size':22,'font-weight':'bold'},'CFL condition:  C = u·Δt / Δx ≤ 1');draw('text',{x:500,y:540,'text-anchor':'middle','font-size':18},'At fixed u and stability limit C, shrinking Δx forces Δt to shrink in the same proportion.');"
+    }
+  ],
+  "prompt": "Why can an explicit advection solver need a smaller time step on a finer grid?",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Why can an explicit advection solver need a smaller time step on a finer grid?"
+  },
+  "timeoutSeconds": 55,
+  "reasoningEffort": "low",
+  "firstTextMs": 991,
+  "firstRenderedPanelMs": 15316,
+  "panels": [
+    {
+      "id": "cfl",
+      "kind": "vector",
+      "readyMs": 15316,
+      "renderMs": 141.97
+    }
+  ],
+  "usage": {
+    "input_tokens": 6193,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 793,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6986,
+    "attribution": {
+      "items": {
+        "msg_01bbd3d8a5b401cf016b0b894dfda087d28e1d403db5cd0c6c": {
+          "input_tokens": 34,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 34,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_01bbd3d8a5b401cf016b0b894e9dd087d2a1a8855dae7f8263": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 793,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 793
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6157,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 15318,
+  "charsPerSecond": 155,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"cfl\",\"kind\":\"vector\",\"headline\":\"Explicit Advection Needs Smaller Time Steps on Finer Grids\",\"title\":\"One Time Step Must Respect the Distance Between Cells\",\"height\":600,\"program\":\"const x0=110, x1=890, yTop=150, yBot=400; draw('line',{x1:80,y1:yBot,x2:930,y2:yBot,stroke:'#555','stroke-width':2}); draw('text',{x:80,y:105,'font-size':21,'font-weight':'bold'},'Same speed: u'); draw('text',{x:80,y:135,'font-size':17},'Information travels a distance u·Δt per step');\\nfunction grid(x,n,label,dtText){const dx=540/n, left=x; for(let i=0;i<=n;i++){const xx=left+i*dx;draw('line',{x1:xx,y1:yTop,x2:xx,y2:yBot,stroke:'#555','stroke-width':i===0||i===n?2:1});} for(let i=0;i<n;i++){draw('rect',{x:left+i*dx,y:yTop,width:dx,height:yBot-yTop,fill:i===2?'#d9e8fa':'#f3f4f5',stroke:'none'});} for(let i=0;i<=n;i++){const xx=left+i*dx;draw('line',{x1:xx,y1:yTop,x2:xx,y2:yBot,stroke:'#555','stroke-width':i===0||i===n?2:1});} draw('text',{x:left+270,y:yTop-22,'text-anchor':'middle','font-size':23,'font-weight':'bold'},label); draw('text',{x:left+270,y:yBot+35,'text-anchor':'middle','font-size':19},'cell width Δx = '+(n===6?'coarse':'fine')); draw('text',{x:left+270,y:yBot+65,'text-anchor':'middle','font-size':18},dtText);}\\ngrid(110,6,'Coarser grid','Stable step can be larger: Δt ≤ C·Δx/u');grid(650,12,'Finer grid','Half the Δx ⇒ about half the allowed Δt');\\n// Shared visual cue: characteristic travels same distance, crossing more fine cells.\\ndraw('line',{x1:155,y1:235,x2:305,y2:235,stroke:'#146c5a','stroke-width':6});draw('polygon',{points:'305,235 288,226 288,244',fill:'#146c5a'});draw('text',{x:230,y:215,'text-anchor':'middle','font-size':18,fill:'#146c5a'},'u·Δt');draw('line',{x1:695,y1:235,x2:845,y2:235,stroke:'#146c5a','stroke-width':6});draw('polygon',{points:'845,235 828,226 828,244',fill:'#146c5a'});draw('text',{x:770,y:215,'text-anchor':'middle','font-size':18,fill:'#146c5a'},'same travel');\\ndraw('text',{x:500,y:500,'text-anchor':'middle','font-size':22,'font-weight':'bold'},'CFL condition:  C = u·Δt / Δx ≤ 1');draw('text',{x:500,y:540,'text-anchor':'middle','font-size':18},'At fixed u and stability limit C, shrinking Δx forces Δt to shrink in the same proportion.');\"}",
+  "status": "complete",
+  "elapsedMs": 15318,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "cfl",
+        "labelCount": 12,
+        "clipped": [
+          "Half the Δx ⇒ about half the allowed Δt"
+        ],
+        "overlaps": [
+          [
+            "Information travels a distance u·Δt per step",
+            "Coarser grid"
+          ]
+        ],
+        "overlapCount": 1
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "cfl",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "cfl",
+          "labelCount": 12,
+          "clipped": [
+            "Half the Δx ⇒ about half the allowed Δt"
+          ],
+          "overlaps": [
+            [
+              "Information travels a distance u·Δt per step",
+              "Coarser grid"
+            ]
+          ],
+          "overlapCount": 1
+        }
+      ]
+    },
+    "path": "cfl--luna--current.png",
+    "sha256": "41646fd02fe03b5fa983d5e6b3500b522586aa39447c3790771c5d2368aaace1"
+  }
+}

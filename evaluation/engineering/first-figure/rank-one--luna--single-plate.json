@@ -1,0 +1,167 @@
+{
+  "id": "rank-one",
+  "model": "gpt-6-luna",
+  "condition": "single-plate",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "outer-product-image",
+      "kind": "vector",
+      "headline": "One Outer Product Makes a Rank-One Image",
+      "title": "Each Pixel Is Row Factor × Column Factor",
+      "key": "A rank-one image is built from one column pattern and one row pattern; every pixel is their product.",
+      "height": 760,
+      "program": "const x0=100,y0=205,cell=68; const a=[1.0,0.7,0.35,0.7,1.0], b=[0.25,0.65,1.0,0.55,0.15]; const n=5; const scale=0.82; fig.text(500,45,'I = u vᵀ  →  Iᵢⱼ = uᵢvⱼ',30,'#202b38','middle'); fig.text(500,88,'One shared computation: a vertical factor times a horizontal factor',18,'#526171','middle'); fig.text(65,190,'u',23,'#146c5a','middle'); fig.text(100,150,'row factor ↓',15,'#146c5a','middle'); fig.text(470,145,'column factor →  vᵀ',18,'#355f97','middle');\n// factor bars\nfor(let i=0;i<n;i++){let y=y0+i*cell; draw('rect',{x:66,y:y+10,width:52,height:48,rx:7,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':2}); fig.text(92,y+35,a[i].toFixed(2),17,'#123f37','middle');}\nfor(let j=0;j<n;j++){let x=x0+j*cell; draw('rect',{x:x+5,y:112,width:58,height:40,rx:7,fill:'#d9e8fa',stroke:'#355f97','stroke-width':2}); fig.text(x+34,133,b[j].toFixed(2),17,'#243f67','middle');}\nfig.text(470,180,'Image I',22,'#202b38','middle');\n// product image tiles\nfor(let i=0;i<n;i++){for(let j=0;j<n;j++){let v=a[i]*b[j];let x=x0+j*cell,y=y0+i*cell; let t=Math.round(247-155*v); let col='rgb('+t+','+Math.round(t+3)+','+Math.round(t+8)+')'; draw('rect',{x,y,width:cell,height:cell,fill:col,stroke:'#ffffff','stroke-width':2}); fig.text(x+cell/2,y+cell/2+6,v.toFixed(2),16,v>.63?'#ffffff':'#263444','middle');}}\nfig.text(470,570,'Rows repeat the same v pattern, scaled by uᵢ',18,'#526171','middle');\n// outline first row and first column to show factors\n draw('rect',{x:x0,y:y0,width:cell*n,height:cell,fill:'none',stroke:'#355f97','stroke-width':3}); draw('rect',{x:x0,y:y0,width:cell,height:cell*n,fill:'none',stroke:'#146c5a','stroke-width':3});\n// worked pixel\nfig.text(105,642,'Worked pixel',16,'#526171','start'); draw('rect',{x:220,y:610,width:55,height:42,rx:6,fill:'#f4f6f8',stroke:'#667788','stroke-width':1.5}); fig.text(247,632,'u₃',17,'#146c5a','middle'); fig.text(292,632,'×',19,'#526171','middle'); draw('rect',{x:310,y:610,width:55,height:42,rx:6,fill:'#f4f6f8',stroke:'#667788','stroke-width':1.5}); fig.text(337,632,'v₂',17,'#355f97','middle'); fig.text(385,632,'=',19,'#526171','middle'); draw('rect',{x:410,y:610,width:70,height:42,rx:6,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':2}); fig.text(445,632,'0.35',17,'#123f37','middle'); fig.text(590,632,'0.35 × 1.00 = 0.35',18,'#263444','middle');\nfig.text(500,706,'Useful for a simple shading pattern or separable approximation—not an arbitrary image.',16,'#526171','middle');"
+    },
+    {
+      "op": "panel",
+      "id": "outer-product-image",
+      "kind": "vector",
+      "headline": "One Outer Product Makes a Rank-One Image",
+      "title": "Each Pixel Is Row Factor × Column Factor",
+      "key": "A rank-one image is built from one column pattern and one row pattern; every pixel is their product.",
+      "height": 760,
+      "program": "const x0=100,y0=205,cell=68; const a=[1.0,0.7,0.35,0.7,1.0], b=[0.25,0.65,1.0,0.55,0.15]; const n=5; fig.text(500,45,'I = u vᵀ  →  Iᵢⱼ = uᵢvⱼ',30,'#202b38','middle'); fig.text(500,88,'One shared computation: a vertical factor times a horizontal factor',18,'#526171','middle'); fig.text(65,190,'u',23,'#146c5a','middle'); fig.text(100,150,'row factor ↓',15,'#146c5a','middle'); fig.text(470,145,'column factor →  vᵀ',18,'#355f97','middle'); for(let i=0;i<n;i++){let y=y0+i*cell; draw('rect',{x:66,y:y+10,width:52,height:48,rx:7,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':2}); fig.text(92,y+35,a[i].toFixed(2),17,'#123f37','middle');} for(let j=0;j<n;j++){let x=x0+j*cell; draw('rect',{x:x+5,y:112,width:58,height:40,rx:7,fill:'#d9e8fa',stroke:'#355f97','stroke-width':2}); fig.text(x+34,133,b[j].toFixed(2),17,'#243f67','middle');} fig.text(470,180,'Image I',22,'#202b38','middle'); for(let i=0;i<n;i++){for(let j=0;j<n;j++){let v=a[i]*b[j];let x=x0+j*cell,y=y0+i*cell; let t=Math.round(247-155*v); let col='rgb('+t+','+Math.round(t+3)+','+Math.round(t+8)+')'; draw('rect',{x,y,width:cell,height:cell,fill:col,stroke:'#ffffff','stroke-width':2}); fig.text(x+cell/2,y+cell/2+6,v.toFixed(2),16,v>.63?'#ffffff':'#263444','middle');}} fig.text(470,570,'Rows repeat the same v pattern, scaled by uᵢ',18,'#526171','middle'); draw('rect',{x:x0,y:y0,width:cell*n,height:cell,fill:'none',stroke:'#355f97','stroke-width':3}); draw('rect',{x:x0,y:y0,width:cell,height:cell*n,fill:'none',stroke:'#146c5a','stroke-width':3}); fig.text(105,642,'Worked pixel',16,'#526171','start'); draw('rect',{x:220,y:610,width:55,height:42,rx:6,fill:'#f4f6f8',stroke:'#667788','stroke-width':1.5}); fig.text(247,632,'u₃',17,'#146c5a','middle'); fig.text(292,632,'×',19,'#526171','middle'); draw('rect',{x:310,y:610,width:55,height:42,rx:6,fill:'#f4f6f8',stroke:'#667788','stroke-width':1.5}); fig.text(337,632,'v₂',17,'#355f97','middle'); fig.text(385,632,'=',19,'#526171','middle'); draw('rect',{x:410,y:610,width:70,height:42,rx:6,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':2}); fig.text(445,632,'0.35',17,'#123f37','middle'); fig.text(590,632,'0.35 × 1.00 = 0.35',18,'#263444','middle'); fig.text(500,706,'Useful for a simple shading pattern or separable approximation—not an arbitrary image.',16,'#526171','middle');"
+    }
+  ],
+  "prompt": "What can one outer product represent in an image?",
+  "instructionsSha256": "7ae40e41599091770386efe4ed1803114bc0a47a9f9c90765b7417c3951d4452",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "What can one outer product represent in an image?"
+  },
+  "timeoutSeconds": 55,
+  "reasoningEffort": "low",
+  "firstTextMs": 1121,
+  "firstRenderedPanelMs": 19609,
+  "panels": [
+    {
+      "id": "outer-product-image",
+      "kind": "vector",
+      "readyMs": 19609,
+      "renderMs": 126.72
+    },
+    {
+      "id": "outer-product-image",
+      "kind": "vector",
+      "readyMs": 37331,
+      "renderMs": 140.65
+    }
+  ],
+  "usage": {
+    "input_tokens": 6280,
+    "input_tokens_details": {
+      "cached_tokens": 6016,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 2010,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 8290,
+    "attribution": {
+      "items": {
+        "msg_050ee4c3be8e8d20016b0b8948c82087d281821d750ed4af94": {
+          "input_tokens": 27,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 27,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_050ee4c3be8e8d20016b0b89497b2887d2a3417d78efbba43d": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1027,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1027
+            }
+          ]
+        },
+        "msg_050ee4c3be8e8d20016b0b895d52b087d2a59a7dff23ced01a": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 983,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 983
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6251,
+          "cached_tokens": 6016,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 37333,
+  "charsPerSecond": 147,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"outer-product-image\",\"kind\":\"vector\",\"headline\":\"One Outer Product Makes a Rank-One Image\",\"title\":\"Each Pixel Is Row Factor × Column Factor\",\"key\":\"A rank-one image is built from one column pattern and one row pattern; every pixel is their product.\",\"height\":760,\"program\":\"const x0=100,y0=205,cell=68; const a=[1.0,0.7,0.35,0.7,1.0], b=[0.25,0.65,1.0,0.55,0.15]; const n=5; const scale=0.82; fig.text(500,45,'I = u vᵀ  →  Iᵢⱼ = uᵢvⱼ',30,'#202b38','middle'); fig.text(500,88,'One shared computation: a vertical factor times a horizontal factor',18,'#526171','middle'); fig.text(65,190,'u',23,'#146c5a','middle'); fig.text(100,150,'row factor ↓',15,'#146c5a','middle'); fig.text(470,145,'column factor →  vᵀ',18,'#355f97','middle');\\n// factor bars\\nfor(let i=0;i<n;i++){let y=y0+i*cell; draw('rect',{x:66,y:y+10,width:52,height:48,rx:7,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':2}); fig.text(92,y+35,a[i].toFixed(2),17,'#123f37','middle');}\\nfor(let j=0;j<n;j++){let x=x0+j*cell; draw('rect',{x:x+5,y:112,width:58,height:40,rx:7,fill:'#d9e8fa',stroke:'#355f97','stroke-width':2}); fig.text(x+34,133,b[j].toFixed(2),17,'#243f67','middle');}\\nfig.text(470,180,'Image I',22,'#202b38','middle');\\n// product image tiles\\nfor(let i=0;i<n;i++){for(let j=0;j<n;j++){let v=a[i]*b[j];let x=x0+j*cell,y=y0+i*cell; let t=Math.round(247-155*v); let col='rgb('+t+','+Math.round(t+3)+','+Math.round(t+8)+')'; draw('rect',{x,y,width:cell,height:cell,fill:col,stroke:'#ffffff','stroke-width':2}); fig.text(x+cell/2,y+cell/2+6,v.toFixed(2),16,v>.63?'#ffffff':'#263444','middle');}}\\nfig.text(470,570,'Rows repeat the same v pattern, scaled by uᵢ',18,'#526171','middle');\\n// outline first row and first column to show factors\\n draw('rect',{x:x0,y:y0,width:cell*n,height:cell,fill:'none',stroke:'#355f97','stroke-width':3}); draw('rect',{x:x0,y:y0,width:cell,height:cell*n,fill:'none',stroke:'#146c5a','stroke-width':3});\\n// worked pixel\\nfig.text(105,642,'Worked pixel',16,'#526171','start'); draw('rect',{x:220,y:610,width:55,height:42,rx:6,fill:'#f4f6f8',stroke:'#667788','stroke-width':1.5}); fig.text(247,632,'u₃',17,'#146c5a','middle'); fig.text(292,632,'×',19,'#526171','middle'); draw('rect',{x:310,y:610,width:55,height:42,rx:6,fill:'#f4f6f8',stroke:'#667788','stroke-width':1.5}); fig.text(337,632,'v₂',17,'#355f97','middle'); fig.text(385,632,'=',19,'#526171','middle'); draw('rect',{x:410,y:610,width:70,height:42,rx:6,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':2}); fig.text(445,632,'0.35',17,'#123f37','middle'); fig.text(590,632,'0.35 × 1.00 = 0.35',18,'#263444','middle');\\nfig.text(500,706,'Useful for a simple shading pattern or separable approximation—not an arbitrary image.',16,'#526171','middle');\"}  \n{\"op\":\"panel\",\"id\":\"outer-product-image\",\"kind\":\"vector\",\"headline\":\"One Outer Product Makes a Rank-One Image\",\"title\":\"Each Pixel Is Row Factor × Column Factor\",\"key\":\"A rank-one image is built from one column pattern and one row pattern; every pixel is their product.\",\"height\":760,\"program\":\"const x0=100,y0=205,cell=68; const a=[1.0,0.7,0.35,0.7,1.0], b=[0.25,0.65,1.0,0.55,0.15]; const n=5; fig.text(500,45,'I = u vᵀ  →  Iᵢⱼ = uᵢvⱼ',30,'#202b38','middle'); fig.text(500,88,'One shared computation: a vertical factor times a horizontal factor',18,'#526171','middle'); fig.text(65,190,'u',23,'#146c5a','middle'); fig.text(100,150,'row factor ↓',15,'#146c5a','middle'); fig.text(470,145,'column factor →  vᵀ',18,'#355f97','middle'); for(let i=0;i<n;i++){let y=y0+i*cell; draw('rect',{x:66,y:y+10,width:52,height:48,rx:7,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':2}); fig.text(92,y+35,a[i].toFixed(2),17,'#123f37','middle');} for(let j=0;j<n;j++){let x=x0+j*cell; draw('rect',{x:x+5,y:112,width:58,height:40,rx:7,fill:'#d9e8fa',stroke:'#355f97','stroke-width':2}); fig.text(x+34,133,b[j].toFixed(2),17,'#243f67','middle');} fig.text(470,180,'Image I',22,'#202b38','middle'); for(let i=0;i<n;i++){for(let j=0;j<n;j++){let v=a[i]*b[j];let x=x0+j*cell,y=y0+i*cell; let t=Math.round(247-155*v); let col='rgb('+t+','+Math.round(t+3)+','+Math.round(t+8)+')'; draw('rect',{x,y,width:cell,height:cell,fill:col,stroke:'#ffffff','stroke-width':2}); fig.text(x+cell/2,y+cell/2+6,v.toFixed(2),16,v>.63?'#ffffff':'#263444','middle');}} fig.text(470,570,'Rows repeat the same v pattern, scaled by uᵢ',18,'#526171','middle'); draw('rect',{x:x0,y:y0,width:cell*n,height:cell,fill:'none',stroke:'#355f97','stroke-width':3}); draw('rect',{x:x0,y:y0,width:cell,height:cell*n,fill:'none',stroke:'#146c5a','stroke-width':3}); fig.text(105,642,'Worked pixel',16,'#526171','start'); draw('rect',{x:220,y:610,width:55,height:42,rx:6,fill:'#f4f6f8',stroke:'#667788','stroke-width':1.5}); fig.text(247,632,'u₃',17,'#146c5a','middle'); fig.text(292,632,'×',19,'#526171','middle'); draw('rect',{x:310,y:610,width:55,height:42,rx:6,fill:'#f4f6f8',stroke:'#667788','stroke-width':1.5}); fig.text(337,632,'v₂',17,'#355f97','middle'); fig.text(385,632,'=',19,'#526171','middle'); draw('rect',{x:410,y:610,width:70,height:42,rx:6,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':2}); fig.text(445,632,'0.35',17,'#123f37','middle'); fig.text(590,632,'0.35 × 1.00 = 0.35',18,'#263444','middle'); fig.text(500,706,'Useful for a simple shading pattern or separable approximation—not an arbitrary image.',16,'#526171','middle');\"}",
+  "status": "complete",
+  "elapsedMs": 37333,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "outer-product-image",
+        "labelCount": 50,
+        "clipped": [],
+        "overlaps": [
+          [
+            "column factor →  vᵀ",
+            "0.15"
+          ]
+        ],
+        "overlapCount": 1
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "outer-product-image",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "outer-product-image",
+          "labelCount": 50,
+          "clipped": [],
+          "overlaps": [
+            [
+              "column factor →  vᵀ",
+              "0.15"
+            ]
+          ],
+          "overlapCount": 1
+        }
+      ]
+    },
+    "path": "rank-one--luna--single-plate-first.png",
+    "sha256": "eea9b6e1f3b4b3da86649a7cc16d5924b01ff5fa1759463ed7ea49365926f8f6"
+  }
+}

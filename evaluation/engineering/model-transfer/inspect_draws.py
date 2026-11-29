@@ -21,11 +21,16 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def specimen_image(report, specimen):
+    return report.parent / specimen['image'] if 'image' in specimen else report.with_suffix('.png')
+
+
 def prepare():
     PACKET.mkdir(parents=True, exist_ok=True)
     key_file = PACKET / 'key.json'
     key = read(key_file) if key_file.is_file() else {}
-    cases = read(HERE / 'plan.json')['comparisons']
+    plan = read(HERE / 'plan.json')
+    cases = plan.get('comparisons') or {t: [(plan['model'], arm) for arm in plan['arms']] for t in plan['topics']}
     for topic, arms in cases.items():
         paths = [HERE / f'{topic}--{model}--{arm}.json' for model, arm in arms]
         if any(not p.is_file() or read(p)['status'] == 'running' for p in paths):
@@ -33,15 +38,20 @@ def prepare():
         if not any(case.startswith(topic + '-') for case in key):
             SystemRandom().shuffle(paths)
             for index, path in enumerate(paths):
-                image = path.with_suffix('.png')
+                if plan.get('captureFirst'):
+                    first = read(path).get('firstFigure', {})
+                    image = HERE / first.get('path', path.stem + '-missing.png')
+                    assert not image.is_file() or digest(image) == first['sha256']
+                else:
+                    image = path.with_suffix('.png')
                 has_image = image.is_file()
                 key[f'{topic}-{chr(65+index)}'] = dict(record=path.name, recordSha256=digest(path),
-                                                      imageSha256=digest(image) if has_image else None)
+                                                      image=image.name, imageSha256=digest(image) if has_image else None)
         for name, specimen in key.items():
             if not name.startswith(topic + '-'):
                 continue
             report = HERE / specimen['record']
-            image = report.with_suffix('.png')
+            image = specimen_image(report, specimen)
             assert digest(report) == specimen['recordSha256']
             if specimen['imageSha256']:
                 assert digest(image) == specimen['imageSha256']
@@ -64,7 +74,7 @@ def join():
         writer.writerow(fields)
         for name, entry in key.items():
             record = HERE / entry['record']
-            image = record.with_suffix('.png')
+            image = specimen_image(record, entry)
             assert digest(record) == entry['recordSha256']
             assert (digest(image) if image.is_file() else None) == entry['imageSha256']
             topic, model, arm = record.stem.split('--')
