@@ -1,0 +1,65 @@
+{
+  "id": "heap-root-removed-sift-down",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "app",
+  "sourceBatch": "composition/release-transfer",
+  "source": "heap-root-removed-sift-down--sol--app.json",
+  "originalStatus": "complete",
+  "rawSha256": "7213c798c81f53fbf7786e4a1420db644c93adc380e328e46130a9e2edfcd693",
+  "rendererSha256": "b3aa4a510534ce171c41c766508356ad63f5ab249b17c66677e37c74d76632b6",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "heap",
+      "kind": "vector",
+      "headline": "Delete the Minimum From a Binary Min-Heap",
+      "title": "Move the Last Entry to the Root, Then Sift It Down",
+      "titleRole": "subtitle",
+      "span": "full",
+      "height": 730,
+      "program": "const start=[1,3,5,8,6,9,7], heap=start.slice(), removed=heap[0]; heap[0]=heap.pop(); const states=[{a:start,head:'1. Remove the Minimum',sub:'Save 1 to return. The last entry is 7.',accent:{0:'red',6:'blue'} }]; let p=0; const heads=['2. Move 7 to the Root','3. Check 7 at Its New Position']; while(2*p+1<heap.length){const l=2*p+1,r=l+1,c=r<heap.length&&heap[r]<heap[l]?r:l;if(heap[p]<=heap[c])break; const accent={};accent[p]='blue';accent[c]='teal';states.push({a:heap.slice(),head:heads[states.length-1],sub:`${heap[c]} < ${heap[c===l?r:l]}, so swap 7 with ${heap[c]} (slots ${p} and ${c}).`,accent,edge:[p,c]}); [heap[p],heap[c]]=[heap[c],heap[p]];p=c;} states.push({a:heap.slice(),head:'4. Stop at a Leaf',sub:`7 has no children. Return ${removed}; heap order is restored.`,accent:{1:'teal',[p]:'blue'}}); const ink='#192b3b',mut='#516273',edge='#aab8c4',palette={blue:['#d9e8fa','#355f97'],teal:['#c4e8dd','#146c5a'],red:['#f9d9d8','#a12e36'],neutral:['#f7f9fb','#aab8c4']}; const text=(x,y,s,size=18,color=ink,anchor='start',bold=false)=>draw('text',{x,y,fill:color,'font-size':size,'text-anchor':anchor,'font-weight':bold?700:400},s); text(28,25,'Match the small slot numbers: the array lists the tree top to bottom, left to right.',21); const xy=[[236,96],[123,150],[349,150],[67,207],[179,207],[293,207],[405,207]]; states.forEach((s,k)=>{const x=19+490*(k%2),y=46+337*Math.floor(k/2); draw('rect',{x,y,width:472,height:321,rx:14,fill:'#ffffff',stroke:'#cbd5df'}); const t=(a,b,...args)=>text(x+a,y+b,...args);t(19,31,s.head,23,ink,'start',true);t(19,57,s.sub,17,mut);for(let i=1;i<s.a.length;i++){const q=Math.floor((i-1)/2),[a,b]=xy[q],[c,d]=xy[i],pick=s.edge&&s.edge[0]===q&&s.edge[1]===i;fig.line([x+a,y+b],[x+c,y+d],pick?palette.teal[1]:edge,pick?4:2);} for(let i=0;i<7;i++){const [a,b]=xy[i],active=i<s.a.length,[fill,stroke]=palette[s.accent[i]||'neutral']; if(active){draw('circle',{cx:x+a,cy:y+b,r:19,fill,stroke,'stroke-width':s.accent[i]?2.6:1.4});t(a,b+7,s.a[i],23,ink,'middle',true);t(a+23,b+5,i,15,mut);} } fig.line([x+18,y+238],[x+454,y+238],'#e1e8ef',1); t(19,262,'Slot',15,mut);t(19,293,'Array',16,ink,'start',true); for(let i=0;i<7;i++){const a=84+i*55,active=i<s.a.length,[fill,stroke]=palette[s.accent[i]||'neutral'];t(a+23,262,i,15,mut,'middle');draw('rect',{x:x+a,y:y+268,width:46,height:36,rx:5,fill:active?fill:'#ffffff',stroke,'stroke-width':s.accent[i]?2.5:1.3,'stroke-dasharray':active?'none':'4 3'});t(a+23,293,active?s.a[i]:'–',21,active?ink:mut,'middle',active);} }); text(28,724,'At each step, swap only if the smaller child is less than the parent. A dashed slot is outside the heap.',18,mut);"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "heap",
+        "labelCount": 124,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0,
+        "strokeLabelRisks": [
+          {
+            "text": "3",
+            "primitive": "line"
+          },
+          {
+            "text": "7",
+            "primitive": "line"
+          },
+          {
+            "text": "6",
+            "primitive": "line"
+          }
+        ],
+        "croppedGeometryCount": 0,
+        "croppedGeometry": []
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 115,
+  "panels": [
+    {
+      "id": "heap",
+      "kind": "vector",
+      "readyMs": 115,
+      "renderMs": 114.75
+    }
+  ],
+  "totalMs": 115,
+  "charsPerSecond": 24897,
+  "status": "complete"
+}

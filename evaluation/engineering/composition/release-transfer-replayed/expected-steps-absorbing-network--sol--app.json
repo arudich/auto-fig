@@ -1,0 +1,61 @@
+{
+  "id": "expected-steps-absorbing-network",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "app",
+  "sourceBatch": "composition/release-transfer",
+  "source": "expected-steps-absorbing-network--sol--app.json",
+  "originalStatus": "complete",
+  "rawSha256": "995f4cb546e18e8b66f4fc8744eb757228dc8dd51177b483b0d8de54fbc02b83",
+  "rendererSha256": "b3aa4a510534ce171c41c766508356ad63f5ab249b17c66677e37c74d76632b6",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "exit-walk",
+      "kind": "vector",
+      "headline": "Why Exit Times in a Two-State Random Walk Solve Coupled Equations",
+      "title": "Count the First Step, Then Average What’s Left",
+      "titleRole": "subtitle",
+      "span": "full",
+      "height": 760,
+      "program": "const ink='#172b3c',muted='#4b5d6d',blue='#355f97',teal='#146c5a',gray='#596670',amber='#885014'; const states=[['A',blue,'#d9e8fa','E(A)'],['B',teal,'#c4e8dd','E(B)'],['Exit',gray,'#edf0f2','0']]; const p=[['¼','½','¼'],['¼','¼','½']]; function text(x,y,s,n=23,c=ink,a='middle',bold=false){draw('text',{x,y,fill:c,'font-size':n,'text-anchor':a,'dominant-baseline':'middle','font-weight':bold?700:400},s)} function box(x,y,w,h,f,s){draw('rect',{x,y,width:w,height:h,rx:9,fill:f,stroke:s,'stroke-width':1.5})} function line(x,y,u,v,c,w=2){fig.line([x,y],[u,v],c,w)} text(42,30,'E(A) and E(B) are the expected steps to reach Exit from A and B.',24,ink,'start'); text(166,84,'Step Taken',20,muted,'middle',true); text(361,84,'Route Probability',20,muted,'middle',true); text(579,84,'Where You Land',20,muted,'middle',true); text(836,84,'Weighted Steps Left',20,muted,'middle',true); function walk(i,y){const [from,c,f]=states[i]; box(42,y-23,80,46,f,c); text(82,y,'Start '+from,19,c,'middle',true); line(122,y,130,y,muted); box(130,y-23,72,46,'#fff0d9',amber); text(166,y,'+1',27,amber,'middle',true); line(202,y,241,y,muted); line(241,y-54,241,y+54,muted); states.forEach(([name,col,fill,e],j)=>{const yy=y+54*(j-1),prob=p[i][j]; fig.arrow([241,yy],[472,yy],col); box(334,yy-16,54,32,'#ffffff',col); text(361,yy,prob,24,col,'middle',true); box(478,yy-20,202,40,fill,col); text(579,yy,name+' : '+e+' left',22,col,'middle',true); line(682,yy,735,yy,col); text(836,yy,prob+' × '+e,24,col,'middle',true);}); const yy=y+107; text(45,yy,'E('+from+') =',25,ink,'start',true); text(166,yy,'1',26,amber,'middle',true); text(222,yy,'+',23); text(321,yy,p[i][0]+' E(A)',25,blue,'middle',true); text(418,yy,'+',23); text(519,yy,p[i][1]+' E(B)',25,teal,'middle',true); text(620,yy,'+',23); text(710,yy,p[i][2]+' × 0',25,gray,'middle',true); } walk(0,175); line(42,313,958,313,'#dce1e6',1); walk(1,407); line(42,548,958,548,'#dce1e6',1); text(42,579,'Each equation uses both expectations, so solve them together.',23,ink,'start',true); text(42,617,'Clearing fractions gives  3E(A) − 2E(B) = 4  and  −E(A) + 3E(B) = 4.',23,muted,'start'); box(42,652,445,70,'#d9e8fa',blue); box(510,652,448,70,'#c4e8dd',teal); text(264,687,'From A: 20/7 ≈ 2.86 steps',26,blue,'middle',true); text(734,687,'From B: 16/7 ≈ 2.29 steps',26,teal,'middle',true);"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "exit-walk",
+        "labelCount": 47,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0,
+        "strokeLabelRisks": [
+          {
+            "text": "¼",
+            "primitive": "line"
+          },
+          {
+            "text": "½",
+            "primitive": "line"
+          }
+        ],
+        "croppedGeometryCount": 0,
+        "croppedGeometry": []
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 116,
+  "panels": [
+    {
+      "id": "exit-walk",
+      "kind": "vector",
+      "readyMs": 116,
+      "renderMs": 116.23
+    }
+  ],
+  "totalMs": 116,
+  "charsPerSecond": 22087,
+  "status": "complete"
+}

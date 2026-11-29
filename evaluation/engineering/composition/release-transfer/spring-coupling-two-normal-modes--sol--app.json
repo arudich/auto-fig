@@ -1,0 +1,146 @@
+{
+  "id": "spring-coupling-two-normal-modes",
+  "model": "gpt-6.2-sol",
+  "condition": "app",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "normal_modes",
+      "kind": "vector",
+      "headline": "Two-Mass Normal Modes: The Center Spring Sets the Frequency Split",
+      "title": "Same Masses and Springs, Different Motion",
+      "titleRole": "subtitle",
+      "span": "full",
+      "height": 704,
+      "key": "Blue arrows: displacement from equilibrium. Purple arrows: net restoring force, drawn to a common scale.",
+      "program": "const ink='#233344', gray='#596674', pale='#c4ccd4', teal='#146c5a', blue='#355f97', purple='#70418e'; const X=[210,440], W=[54,596], a=39, r=21; const T=(x,y,s,n=20,c=ink)=>fig.text(x,y,s,n,c,'start'); function wall(x,y,sgn){fig.line([x,y-23],[x,y+23],gray,3);for(let j=-18;j<=18;j+=9)fig.line([x,y+j],[x+sgn*10,y+j+7],gray,1.5);} function spring(l,u,y,c){const p=[[l,y],[l+10,y]];for(let j=0;j<16;j++)p.push([l+10+(u-l-20)*(j+0.5)/16,y+(j%2?8:-8)]);p.push([u-10,y],[u,y]);fig.path(p,c,'none',2.8);} function chain(y,P){wall(W[0],y,-1);wall(W[1],y,1);spring(W[0],P[0]-r,y,gray);spring(P[0]+r,P[1]-r,y,teal);spring(P[1]+r,W[1],y,gray);P.forEach((x,i)=>{fig.rect({x:x-r,y:y-r,width:2*r,height:2*r,rx:5,fill:'#e5edf6',stroke:blue});fig.text(x,y,i===0?'1':'2',19,ink);});} function span(l,u,y,s){fig.line([l,y],[u,y],teal,1.6);for(const x of [l,u])fig.line([x,y-6],[x,y+6],teal,1.6);fig.text((l+u)/2,y+17,s,17,teal);} function guide(x,y){draw('line',{x1:x,x2:x,y1:y-52,y2:y+21,stroke:pale,'stroke-width':1.5,'stroke-dasharray':'4 4'});} T(44,22,'Equilibrium',23);chain(66,X);span(X[0]+r,X[1]-r,98,'L₀');T(638,44,'Both masses are 1; all three spring constants are 1.',16);T(638,72,'L₀ is the center spring’s equilibrium length.',17,teal);T(638,98,'Right is positive; a is the displacement amplitude.',16,gray); function mode(y,signs,heading,stretch,detail,force,freq,mag){fig.line([43,y-106],[958,y-106],'#dce2e8',1);T(44,y-80,heading,25);const P=X.map((x,i)=>x+a*signs[i]);X.forEach((x,i)=>{guide(x,y);fig.arrow([x,y-40],[P[i],y-40],blue);fig.text((x+P[i])/2,y-56,signs[i]>0?'+a':'−a',17,blue);});chain(y,P);span(P[0]+r,P[1]-r,y+36,stretch);P.forEach((x,i)=>fig.arrow([x,y+84],[x-signs[i]*mag*25,y+84],purple));T(638,y-50,detail[0],21,teal);T(638,y-19,detail[1],17);T(638,y+7,detail[2],17);T(638,y+47,force,21,purple);T(638,y+82,freq,21,ink);} mode(238,[1,1],'In Phase: Both Move Together','L₀ — Unchanged',['The Center Spring Does Not Change Length','Its ends shift equally, so it exerts no force.','Only the wall spring restores each mass.'],'Net force:  F₁ = −a,  F₂ = −a','Angular frequency:  ω = 1 rad/s',1);mode(473,[-1,1],'Out of Phase: Equal and Opposite Motion','L₀ + 2a — Stretched',['The Center Spring Stretches by 2a','Each wall spring pushes inward with force a.','The center spring also pulls inward with force 2a.'],'Net force:  F₁ = +3a,  F₂ = −3a','Angular frequency:  ω = √3 rad/s',3);fig.line([43,579],[958,579],'#dce2e8',1);T(45,605,'The center spring stays unchanged throughout in-phase motion. In the other mode, it alternately',18);T(45,631,'stretches and compresses, adding a restoring force in both halves of the cycle.',18);T(45,671,'With unit mass, Fᵢ = −ω²xᵢ: three times the restoring force at the same displacement means √3 times the frequency.',17,purple);"
+    }
+  ],
+  "prompt": "Explain the two normal modes of two equal masses on a line, with each mass connected to its wall and the two masses connected to each other. All masses and spring constants are 1. Show physically what happens to the center spring in each mode, why that changes the restoring force, and connect the shapes of motion to their different frequencies.",
+  "instructionsSha256": "a0c802018ad8b535858941519a017951945f4f61868bf8ff786716a769d2d466",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain the two normal modes of two equal masses on a line, with each mass connected to its wall and the two masses connected to each other. All masses and spring constants are 1. Show physically what happens to the center spring in each mode, why that changes the restoring force, and connect the shapes of motion to their different frequencies."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "ec327d15680aa47607eef22f41a7d1df23b254e1c9868c5eb551e9e29256d90c",
+  "firstTextMs": 8908,
+  "firstRenderedPanelMs": 31588,
+  "panels": [
+    {
+      "id": "normal_modes",
+      "kind": "vector",
+      "readyMs": 31588,
+      "renderMs": 139.52
+    }
+  ],
+  "usage": {
+    "input_tokens": 7793,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1482,
+    "output_tokens_details": {
+      "reasoning_tokens": 294
+    },
+    "total_tokens": 9275,
+    "attribution": {
+      "items": {
+        "msg_0ba583f8b69b00ed016b0c5833fe8087d2ad97e1bc66bc6c25": {
+          "input_tokens": 85,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 85,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0ba583f8b69b00ed016b0c583c638087d29436ff2e15ff749c": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1188,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1188
+            }
+          ]
+        },
+        "rs_0ba583f8b69b00ed016b0c583c507c87d2bf2866369fb97452": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 294
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 7706,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 31589,
+  "charsPerSecond": 138,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"normal_modes\",\"kind\":\"vector\",\"headline\":\"Two-Mass Normal Modes: The Center Spring Sets the Frequency Split\",\"title\":\"Same Masses and Springs, Different Motion\",\"titleRole\":\"subtitle\",\"span\":\"full\",\"height\":704,\"key\":\"Blue arrows: displacement from equilibrium. Purple arrows: net restoring force, drawn to a common scale.\",\"program\":\"const ink='#233344', gray='#596674', pale='#c4ccd4', teal='#146c5a', blue='#355f97', purple='#70418e'; const X=[210,440], W=[54,596], a=39, r=21; const T=(x,y,s,n=20,c=ink)=>fig.text(x,y,s,n,c,'start'); function wall(x,y,sgn){fig.line([x,y-23],[x,y+23],gray,3);for(let j=-18;j<=18;j+=9)fig.line([x,y+j],[x+sgn*10,y+j+7],gray,1.5);} function spring(l,u,y,c){const p=[[l,y],[l+10,y]];for(let j=0;j<16;j++)p.push([l+10+(u-l-20)*(j+0.5)/16,y+(j%2?8:-8)]);p.push([u-10,y],[u,y]);fig.path(p,c,'none',2.8);} function chain(y,P){wall(W[0],y,-1);wall(W[1],y,1);spring(W[0],P[0]-r,y,gray);spring(P[0]+r,P[1]-r,y,teal);spring(P[1]+r,W[1],y,gray);P.forEach((x,i)=>{fig.rect({x:x-r,y:y-r,width:2*r,height:2*r,rx:5,fill:'#e5edf6',stroke:blue});fig.text(x,y,i===0?'1':'2',19,ink);});} function span(l,u,y,s){fig.line([l,y],[u,y],teal,1.6);for(const x of [l,u])fig.line([x,y-6],[x,y+6],teal,1.6);fig.text((l+u)/2,y+17,s,17,teal);} function guide(x,y){draw('line',{x1:x,x2:x,y1:y-52,y2:y+21,stroke:pale,'stroke-width':1.5,'stroke-dasharray':'4 4'});} T(44,22,'Equilibrium',23);chain(66,X);span(X[0]+r,X[1]-r,98,'L₀');T(638,44,'Both masses are 1; all three spring constants are 1.',16);T(638,72,'L₀ is the center spring’s equilibrium length.',17,teal);T(638,98,'Right is positive; a is the displacement amplitude.',16,gray); function mode(y,signs,heading,stretch,detail,force,freq,mag){fig.line([43,y-106],[958,y-106],'#dce2e8',1);T(44,y-80,heading,25);const P=X.map((x,i)=>x+a*signs[i]);X.forEach((x,i)=>{guide(x,y);fig.arrow([x,y-40],[P[i],y-40],blue);fig.text((x+P[i])/2,y-56,signs[i]>0?'+a':'−a',17,blue);});chain(y,P);span(P[0]+r,P[1]-r,y+36,stretch);P.forEach((x,i)=>fig.arrow([x,y+84],[x-signs[i]*mag*25,y+84],purple));T(638,y-50,detail[0],21,teal);T(638,y-19,detail[1],17);T(638,y+7,detail[2],17);T(638,y+47,force,21,purple);T(638,y+82,freq,21,ink);} mode(238,[1,1],'In Phase: Both Move Together','L₀ — Unchanged',['The Center Spring Does Not Change Length','Its ends shift equally, so it exerts no force.','Only the wall spring restores each mass.'],'Net force:  F₁ = −a,  F₂ = −a','Angular frequency:  ω = 1 rad/s',1);mode(473,[-1,1],'Out of Phase: Equal and Opposite Motion','L₀ + 2a — Stretched',['The Center Spring Stretches by 2a','Each wall spring pushes inward with force a.','The center spring also pulls inward with force 2a.'],'Net force:  F₁ = +3a,  F₂ = −3a','Angular frequency:  ω = √3 rad/s',3);fig.line([43,579],[958,579],'#dce2e8',1);T(45,605,'The center spring stays unchanged throughout in-phase motion. In the other mode, it alternately',18);T(45,631,'stretches and compresses, adding a restoring force in both halves of the cycle.',18);T(45,671,'With unit mass, Fᵢ = −ω²xᵢ: three times the restoring force at the same displacement means √3 times the frequency.',17,purple);\"}",
+  "status": "complete",
+  "elapsedMs": 31589,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "normal_modes",
+        "labelCount": 32,
+        "clipped": [
+          "Both masses are 1; all three spring constants are 1.",
+          "Right is positive; a is the displacement amplitude.",
+          "The Center Spring Does Not Change Length",
+          "The center spring also pulls inward with force 2a."
+        ],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "normal_modes",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "normal_modes",
+          "labelCount": 32,
+          "clipped": [
+            "Both masses are 1; all three spring constants are 1.",
+            "Right is positive; a is the displacement amplitude.",
+            "The Center Spring Does Not Change Length",
+            "The center spring also pulls inward with force 2a."
+          ],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "spring-coupling-two-normal-modes--sol--app.png",
+    "sha256": "10b7e0068c3dc0aa510e94f2db97a84723b7a0766e0f223bfa46fabd5a0b0595"
+  }
+}

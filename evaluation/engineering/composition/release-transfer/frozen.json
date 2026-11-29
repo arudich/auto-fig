@@ -1,0 +1,155 @@
+{
+  "plan": {
+    "question": "Does the finished compact composition reference retain its cost advantage and close the first-figure quality gap on another independent set of mechanisms?",
+    "method": "Eight matched Sol pairs with the released renderer. Compare the normal app reference with the current opt-in composition reference, alternating which runs first. Both arms have the same renderer and both may choose their representation. The earlier two app comparisons used earlier compact references, so preserve all three summaries separately.",
+    "success": "Report usage, emitted bytes, first server panel time on matched successes, complete and displayable attempts, and visually clear first figures. Inspect the plots and exact source with independent arm names concealed. Retain the current default decision until the whole evidence supports a change.",
+    "budget": {
+      "solCalls": 16,
+      "retries": 0
+    },
+    "arms": [
+      {
+        "id": "app",
+        "reference": "default"
+      },
+      {
+        "id": "native",
+        "reference": "active compact"
+      }
+    ],
+    "cases": [
+      {
+        "id": "heap-root-removed-sift-down",
+        "title": "The Smaller Child Guides a Move Down the Heap",
+        "family": "heap structure and array state",
+        "exposure": "New worked deletion",
+        "order": [
+          "native",
+          "app"
+        ],
+        "prompt": "Explain deleting the minimum from the binary min-heap stored as [1,3,5,8,6,9,7]. Show how the last entry temporarily takes the root and how the choice of smaller child restores order. The reader should see which positions change in the tree and in its level-order storage without memorizing one view before reading the other.",
+        "check": "After moving 7 to the root the array is [7,3,5,8,6,9]. Swap with 3, then 6, yielding [3,6,5,8,7,9]. Show the competing children at the two choices and the unchanged entries."
+      },
+      {
+        "id": "rank-one-amendment-inverse-action",
+        "title": "A Rank-One Update Corrects One Direction",
+        "family": "matrix inverse updates and vector geometry",
+        "exposure": "New worked inverse problem",
+        "order": [
+          "app",
+          "native"
+        ],
+        "prompt": "Explain the idea behind the Sherman–Morrison inverse update with this worked solve. Begin with A=I, u=(1,1), v=(1,0), and right-hand side b=(2,1). Reuse the solution for A and correct it for A+uvᵀ. Show what v reads, why the correction lies along u, and how the correction changes the old solution. Include enough notation to connect the picture to the update.",
+        "check": "Updated matrix [[2,0],[1,1]], denominator 1+vᵀu=2, vᵀb=2. Subtract (1,1) from (2,1), giving (1,0). The picture explains both the scalar and the direction and can verify the result."
+      },
+      {
+        "id": "spring-coupling-two-normal-modes",
+        "title": "The Center Spring Stretches in Only One Mode",
+        "family": "mechanical modes and stiffness eigenvalues",
+        "exposure": "New two-oscillator example",
+        "order": [
+          "native",
+          "app"
+        ],
+        "prompt": "Explain the two normal modes of two equal masses on a line, with each mass connected to its wall and the two masses connected to each other. All masses and spring constants are 1. Show physically what happens to the center spring in each mode, why that changes the restoring force, and connect the shapes of motion to their different frequencies.",
+        "check": "Modes (1,1) and (1,−1), stiffness matrix [[2,−1],[−1,2]], eigenvalues 1 and 3, angular frequencies 1 and √3. Same displacement amplitude and spring identities make the motion and force differences visible."
+      },
+      {
+        "id": "pooled-rate-reversal-from-weights",
+        "title": "Changing the Group Mix Reverses the Ranking",
+        "family": "statistical rates and weighted composition",
+        "exposure": "New rate reversal counts",
+        "order": [
+          "app",
+          "native"
+        ],
+        "prompt": "Teach Simpson’s paradox with two systems and two difficulty groups. System A has 9/10 successes on easy cases and 20/100 on hard cases. System B has 8/10 and 1/10 respectively. Show why A wins within each group while B has the higher pooled rate. Let a reader see what the unequal group sizes do, beyond a table of percentages.",
+        "check": "A 90% vs B 80% in easy, A 20% vs B 10% in hard. Pooled A 29/110≈26.4%, B 9/20=45%. Both rates and group weights need a visual representation tied to the aggregate."
+      },
+      {
+        "id": "unwrap-phase-at-one-discontinuity",
+        "title": "Unwrapping Phase Restores a Smooth Progression",
+        "family": "phase measurements and discrete algorithm",
+        "exposure": "New sampled phase trace",
+        "order": [
+          "native",
+          "app"
+        ],
+        "prompt": "Teach phase unwrapping using five recorded angles 30°, 140°, −110°, 0°, 110°, in that order. The device wraps to [−180°,180°), and the actual change between adjacent recorded positions is known to be less than 180° in magnitude. Show the decision at the apparent large jump and how the one correction affects every later sample. Tie the reading on a circle or trace to the steps in the calculation.",
+        "check": "Apparent changes +110,−250,+110,+110. At −250 add 360 to recover +110. The unwrapped values are 30,140,250,360,470. State the short-step assumption near the jump it resolves."
+      },
+      {
+        "id": "edit-distance-adjacent-transposition",
+        "title": "A Transposition Adds a Shortcut in the Edit Grid",
+        "family": "dynamic programming and path interpretation",
+        "exposure": "New edit-grid example",
+        "order": [
+          "app",
+          "native"
+        ],
+        "prompt": "Compare ordinary Levenshtein edits with allowing an adjacent transposition on the words ‘form’ and ‘from’. Use a compact example that connects the changed substring to the cost table or its dependency graph. Show both ways to reach the final state and why the extra operation changes the cost.",
+        "check": "The strings differ in their middle length-two substring or↔ro. Ordinary cost is 2, optional adjacent transposition gives 1. The transposition jumps two prefix positions in each dimension once its guard matches. Preserve the matching prefix and suffix."
+      },
+      {
+        "id": "delaunay-flip-moving-corner",
+        "title": "A Circle Test Selects the Diagonal",
+        "family": "triangulation and geometric predicates",
+        "exposure": "New moving quadrilateral",
+        "order": [
+          "native",
+          "app"
+        ],
+        "prompt": "Explain a Delaunay edge flip with this fixed example. Points are A=(0,0), B=(4,0), C=(0,4), and D=(4,5) initially. Start with the diagonal B–C. Then move D to (4,3). Show how the circle through A,B,C detects that the current diagonal is no longer Delaunay and how the new diagonal changes the two triangles while preserving the boundary.",
+        "check": "Circle center (2,2), radius √8. D goes from distance √13 outside to √5 inside. Old triangles ABC and BCD share BC. New triangles ABD and ACD share AD. Same view scale aids comparison."
+      },
+      {
+        "id": "expected-steps-absorbing-network",
+        "title": "Expected Exit Time Counts Future Steps",
+        "family": "absorbing Markov chains and coupled equations",
+        "exposure": "New two-state walk",
+        "order": [
+          "app",
+          "native"
+        ],
+        "prompt": "Draw why the expected number of steps to exit a two-state random walk solves coupled equations. From A the probabilities are 1/4 to A, 1/2 to B and 1/4 to Exit. From B they are 1/4 to A, 1/4 to B and 1/2 to Exit. Show how taking one step adds one before averaging the remaining work, and tie each term in one equation to a visible route. Show the two expected step counts.",
+        "check": "a=1+a/4+b/2; b=1+a/4+b/4. Exit has zero remaining steps. Solution a=20/7, b=16/7. Including the step that exits makes the leading 1 necessary."
+      }
+    ]
+  },
+  "contracts": {
+    "heap-root-removed-sift-down": {
+      "app": "a0c802018ad8b535858941519a017951945f4f61868bf8ff786716a769d2d466",
+      "native": "6bbffeeac0f6910d94f5a3c9d025f395c7c9fe47fa2229810dd7af0dfb850f58"
+    },
+    "rank-one-amendment-inverse-action": {
+      "app": "a0c802018ad8b535858941519a017951945f4f61868bf8ff786716a769d2d466",
+      "native": "6bbffeeac0f6910d94f5a3c9d025f395c7c9fe47fa2229810dd7af0dfb850f58"
+    },
+    "spring-coupling-two-normal-modes": {
+      "app": "a0c802018ad8b535858941519a017951945f4f61868bf8ff786716a769d2d466",
+      "native": "6bbffeeac0f6910d94f5a3c9d025f395c7c9fe47fa2229810dd7af0dfb850f58"
+    },
+    "pooled-rate-reversal-from-weights": {
+      "app": "a0c802018ad8b535858941519a017951945f4f61868bf8ff786716a769d2d466",
+      "native": "6bbffeeac0f6910d94f5a3c9d025f395c7c9fe47fa2229810dd7af0dfb850f58"
+    },
+    "unwrap-phase-at-one-discontinuity": {
+      "app": "a0c802018ad8b535858941519a017951945f4f61868bf8ff786716a769d2d466",
+      "native": "6bbffeeac0f6910d94f5a3c9d025f395c7c9fe47fa2229810dd7af0dfb850f58"
+    },
+    "edit-distance-adjacent-transposition": {
+      "app": "a0c802018ad8b535858941519a017951945f4f61868bf8ff786716a769d2d466",
+      "native": "6bbffeeac0f6910d94f5a3c9d025f395c7c9fe47fa2229810dd7af0dfb850f58"
+    },
+    "delaunay-flip-moving-corner": {
+      "app": "a0c802018ad8b535858941519a017951945f4f61868bf8ff786716a769d2d466",
+      "native": "6bbffeeac0f6910d94f5a3c9d025f395c7c9fe47fa2229810dd7af0dfb850f58"
+    },
+    "expected-steps-absorbing-network": {
+      "app": "a0c802018ad8b535858941519a017951945f4f61868bf8ff786716a769d2d466",
+      "native": "6bbffeeac0f6910d94f5a3c9d025f395c7c9fe47fa2229810dd7af0dfb850f58"
+    }
+  },
+  "plannedCalls": 16,
+  "rendererSha256": "ec327d15680aa47607eef22f41a7d1df23b254e1c9868c5eb551e9e29256d90c"
+}

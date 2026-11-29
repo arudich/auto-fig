@@ -1,0 +1,135 @@
+{
+  "id": "edit-distance-adjacent-transposition",
+  "model": "gpt-6.2-sol",
+  "condition": "app",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "edit-paths",
+      "kind": "vector",
+      "span": "full",
+      "headline": "Edit Distance: An Adjacent Swap Adds a Shortcut",
+      "title": "From “form” to “from”: Two Substitutions or One Swap",
+      "key": "Each node compares prefixes of the two words. Arrows show added cost: matches are free, and each edit costs 1.",
+      "height": 340,
+      "program": "const ink='#243244', muted='#526174', blue='#355f97', teal='#146c5a'; const txt=(x,y,s,n=19,c=ink,b=false)=>draw('text',{x,y,'text-anchor':'middle','dominant-baseline':'middle','font-size':n,'font-weight':b?700:400,fill:c},s); txt(500,28,'f [or] m  →  f [ro] m',29,ink,true); txt(500,57,'Only the middle two letters change order.',18,muted); const xs=[100,360,620,880], y=138; const pairs=['f → f','fo → fr','for → fro','form → from']; const ij=['(1, 1)','(2, 2)','(3, 3)','(4, 4)']; for(let k=0;k<4;k++){draw('rect',{x:xs[k]-78,y:y-28,width:156,height:56,rx:9,fill:k===3?'#e9eef5':'#f7f9fc',stroke:'#a8b5c5'});txt(xs[k],y-8,pairs[k],21,ink,true);txt(xs[k],y+14,ij[k],15,muted);} for(let k=0;k<3;k++){const a=xs[k]+80,b=xs[k+1]-81,c=k<2?blue:muted; fig.arrow([a,y],[b,y],c);txt((a+b)/2,y-32,['o → r','r → o','Match m'][k],17,c,true);txt((a+b)/2,y+20,k<2?'+1':'+0',17,c,true);} draw('path',{d:'M 100 169 C 100 243, 620 243, 620 171',fill:'none',stroke:teal,'stroke-width':3});draw('polygon',{points:'620,168 614,180 626,180',fill:teal});txt(360,247,'Swap or → ro  ·  +1',20,teal,true);txt(255,285,'Ordinary Levenshtein: 1 + 1 + 0 = 2',20,blue,true);txt(745,285,'With Adjacent Swaps: 1 + 0 = 1',20,teal,true);txt(500,321,'One insertion or deletion changes the length; one substitution cannot fix both mismatches.',18,muted);"
+    }
+  ],
+  "prompt": "Compare ordinary Levenshtein edits with allowing an adjacent transposition on the words ‘form’ and ‘from’. Use a compact example that connects the changed substring to the cost table or its dependency graph. Show both ways to reach the final state and why the extra operation changes the cost.",
+  "instructionsSha256": "a0c802018ad8b535858941519a017951945f4f61868bf8ff786716a769d2d466",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Compare ordinary Levenshtein edits with allowing an adjacent transposition on the words ‘form’ and ‘from’. Use a compact example that connects the changed substring to the cost table or its dependency graph. Show both ways to reach the final state and why the extra operation changes the cost."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "ec327d15680aa47607eef22f41a7d1df23b254e1c9868c5eb551e9e29256d90c",
+  "firstTextMs": 6174,
+  "firstRenderedPanelMs": 17699,
+  "panels": [
+    {
+      "id": "edit-paths",
+      "kind": "vector",
+      "readyMs": 17699,
+      "renderMs": 141.02
+    }
+  ],
+  "usage": {
+    "input_tokens": 7783,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 823,
+    "output_tokens_details": {
+      "reasoning_tokens": 188
+    },
+    "total_tokens": 8606,
+    "attribution": {
+      "items": {
+        "msg_03f28237d5e65c28016b0c5854651487d2a7f6c53f71375480": {
+          "input_tokens": 75,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 75,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_03f28237d5e65c28016b0c585a2b8487d2a1a52ea7291438ff": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 635,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 635
+            }
+          ]
+        },
+        "rs_03f28237d5e65c28016b0c585a20d487d2870c03a66cf775e0": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 188
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 7706,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 17700,
+  "charsPerSecond": 143,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"edit-paths\",\"kind\":\"vector\",\"span\":\"full\",\"headline\":\"Edit Distance: An Adjacent Swap Adds a Shortcut\",\"title\":\"From “form” to “from”: Two Substitutions or One Swap\",\"key\":\"Each node compares prefixes of the two words. Arrows show added cost: matches are free, and each edit costs 1.\",\"height\":340,\"program\":\"const ink='#243244', muted='#526174', blue='#355f97', teal='#146c5a'; const txt=(x,y,s,n=19,c=ink,b=false)=>draw('text',{x,y,'text-anchor':'middle','dominant-baseline':'middle','font-size':n,'font-weight':b?700:400,fill:c},s); txt(500,28,'f [or] m  →  f [ro] m',29,ink,true); txt(500,57,'Only the middle two letters change order.',18,muted); const xs=[100,360,620,880], y=138; const pairs=['f → f','fo → fr','for → fro','form → from']; const ij=['(1, 1)','(2, 2)','(3, 3)','(4, 4)']; for(let k=0;k<4;k++){draw('rect',{x:xs[k]-78,y:y-28,width:156,height:56,rx:9,fill:k===3?'#e9eef5':'#f7f9fc',stroke:'#a8b5c5'});txt(xs[k],y-8,pairs[k],21,ink,true);txt(xs[k],y+14,ij[k],15,muted);} for(let k=0;k<3;k++){const a=xs[k]+80,b=xs[k+1]-81,c=k<2?blue:muted; fig.arrow([a,y],[b,y],c);txt((a+b)/2,y-32,['o → r','r → o','Match m'][k],17,c,true);txt((a+b)/2,y+20,k<2?'+1':'+0',17,c,true);} draw('path',{d:'M 100 169 C 100 243, 620 243, 620 171',fill:'none',stroke:teal,'stroke-width':3});draw('polygon',{points:'620,168 614,180 626,180',fill:teal});txt(360,247,'Swap or → ro  ·  +1',20,teal,true);txt(255,285,'Ordinary Levenshtein: 1 + 1 + 0 = 2',20,blue,true);txt(745,285,'With Adjacent Swaps: 1 + 0 = 1',20,teal,true);txt(500,321,'One insertion or deletion changes the length; one substitution cannot fix both mismatches.',18,muted);\"}",
+  "status": "complete",
+  "elapsedMs": 17700,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "edit-paths",
+        "labelCount": 20,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "edit-paths",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "edit-paths",
+          "labelCount": 20,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "edit-distance-adjacent-transposition--sol--app.png",
+    "sha256": "289716c8f6f5d964fc4a8770dde9cb8ca5cf41972dd112812c7ce1b5ef5625cf"
+  }
+}

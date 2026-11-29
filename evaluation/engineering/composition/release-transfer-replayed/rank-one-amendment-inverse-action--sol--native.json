@@ -1,0 +1,257 @@
+{
+  "id": "rank-one-amendment-inverse-action",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "sourceBatch": "composition/release-transfer",
+  "source": "rank-one-amendment-inverse-action--sol--native.json",
+  "originalStatus": "failed",
+  "rawSha256": "565230ccc801cd3813e57e6c9619ae63799de536e1369bfba4f2bc9e4f37e812",
+  "rendererSha256": "b3aa4a510534ce171c41c766508356ad63f5ab249b17c66677e37c74d76632b6",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Read One Coordinate, Correct Along One Direction",
+      "roles": {
+        "old": [
+          "blue",
+          "Old Solution"
+        ],
+        "read": [
+          "purple",
+          "First-Coordinate Read"
+        ],
+        "shift": [
+          "orange",
+          "Correction Along −u"
+        ],
+        "new": [
+          "teal",
+          "Updated Solution"
+        ]
+      },
+      "rows": [
+        [
+          "setup"
+        ],
+        {
+          "columns": [
+            "plane",
+            "solve"
+          ],
+          "widths": [
+            3,
+            2
+          ]
+        },
+        [
+          "rule"
+        ]
+      ],
+      "blocks": {
+        "setup": {
+          "kind": "steps",
+          "style": "sequence",
+          "items": [
+            [
+              "Start With the Original System",
+              "$A=I,\\quad u=(1,1),\\quad v=(1,0),\\quad b=(2,1)$"
+            ],
+            [
+              "Reuse the Old Solve",
+              "$x_0=A^{-1}b=(2,1)$",
+              "@old"
+            ]
+          ]
+        },
+        "plane": {
+          "kind": "frames",
+          "x": "$x_1$",
+          "y": "$x_2$",
+          "limits": [
+            -0.3,
+            3.1,
+            -0.7,
+            1.8
+          ],
+          "equal": true,
+          "points": {
+            "old": [
+              2,
+              1,
+              "@old"
+            ],
+            "new": [
+              1,
+              0,
+              "@new"
+            ]
+          },
+          "frames": [
+            {
+              "label": "Keep the Same Right-Hand Side",
+              "unlabeled": [
+                "old",
+                "new"
+              ],
+              "marks": [
+                [
+                  "guide",
+                  [
+                    "old",
+                    [
+                      2,
+                      0
+                    ]
+                  ],
+                  "",
+                  "@read"
+                ],
+                [
+                  "arrow",
+                  [
+                    "old",
+                    "new"
+                  ],
+                  "$-u=(-1,-1)$",
+                  "@shift"
+                ],
+                [
+                  "label",
+                  "old",
+                  "$x_0=(2,1)$",
+                  "@old"
+                ],
+                [
+                  "label",
+                  "new",
+                  "$x=(1,0)$",
+                  "@new"
+                ]
+              ]
+            }
+          ]
+        },
+        "solve": {
+          "kind": "steps",
+          "style": "sequence",
+          "items": [
+            [
+              "Read the First Coordinate",
+              "$v^{\\mathsf T}x=x_1$",
+              "@read",
+              "The old read is $v^{\\mathsf T}x_0=2$."
+            ],
+            [
+              "Correct Along $u$",
+              "$x+u(v^{\\mathsf T}x)=x_0$",
+              "@shift",
+              "The added term is a scalar times $u$, so subtracting it can only move the solution along $u$."
+            ],
+            [
+              "Use the Read After the Move",
+              "$s=v^{\\mathsf T}x=2-s\\;\\Rightarrow\\;s=1$",
+              "@read",
+              "Subtracting $su$ lowers the first coordinate from $2$ to $2-s$ because $v^{\\mathsf T}u=1$."
+            ],
+            [
+              "Land at the Updated Solution",
+              "$x=(2,1)-1(1,1)=(1,0)$",
+              "@new"
+            ]
+          ]
+        },
+        "rule": {
+          "kind": "steps",
+          "style": "results",
+          "items": [
+            [
+              "Sherman–Morrison Solve",
+              "$x=x_0-\\underbrace{\\frac{v^{\\mathsf T}x_0}{1+v^{\\mathsf T}A^{-1}u}}_{\\text{updated read }=\\,2/(1+1)=1}\\,A^{-1}u$",
+              "@shift",
+              "For invertible $A$ and a nonzero denominator, reuse $x_0=A^{-1}b$ and subtract a multiple of $A^{-1}u$. Here $A^{-1}u=u$."
+            ]
+          ]
+        }
+      },
+      "height": 911,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "setup",
+              "x": 24,
+              "y": 33,
+              "width": 952,
+              "height": 90
+            }
+          ]
+        },
+        {
+          "top": 148,
+          "blocks": [
+            {
+              "id": "plane",
+              "x": 24,
+              "y": 148,
+              "width": 556,
+              "height": 404
+            },
+            {
+              "id": "solve",
+              "x": 606,
+              "y": 148,
+              "width": 370,
+              "height": 539
+            }
+          ]
+        },
+        {
+          "top": 712,
+          "blocks": [
+            {
+              "id": "rule",
+              "x": 24,
+              "y": 712,
+              "width": 952,
+              "height": 174
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 42,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0,
+        "strokeLabelRisks": [],
+        "croppedGeometryCount": 0,
+        "croppedGeometry": []
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 374,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 374,
+      "renderMs": 14.02
+    }
+  ],
+  "totalMs": 374,
+  "charsPerSecond": 6296,
+  "status": "complete"
+}

@@ -1,0 +1,324 @@
+{
+  "id": "unwrap-phase-at-one-discontinuity",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Unwrap the Jump, Carry the Offset",
+      "rows": [
+        [
+          "trace"
+        ],
+        [
+          "decision"
+        ],
+        [
+          "samples"
+        ]
+      ],
+      "roles": {
+        "recorded": [
+          "blue",
+          "Recorded"
+        ],
+        "unwrapped": [
+          "teal",
+          "Unwrapped"
+        ],
+        "jump": [
+          "orange",
+          "Apparent Jump"
+        ],
+        "offset": [
+          "purple",
+          "Carried Offset"
+        ]
+      },
+      "blocks": {
+        "trace": {
+          "kind": "vector",
+          "height": 366,
+          "data": {
+            "recorded": [
+              30,
+              140,
+              -110,
+              0,
+              110
+            ],
+            "offset": [
+              0,
+              0,
+              360,
+              360,
+              360
+            ]
+          },
+          "program": "const r=colors.recorded.ink,u=colors.unwrapped.ink,j=colors.jump.ink,o=colors.offset.ink,n=colors.neutral.ink; const a=data.recorded.map((y,i)=>[i+1,y]), b=a.map(([x,y],i)=>[x,y+data.offset[i]]); const f=fig.axes([102,55,w-180,241],{x:[0.7,5.35],y:[-190,530],xLabel:'Sample order →',yLabel:'Angle (°)',xTicks:[1,2,3,4,5],yTicks:[-180,0,180,360,540].filter(y=>y<=530)}); const legend=(x,label,c)=>{fig.line([x,23],[x+30,23],c,4);fig.text(x+40,29,label,18,c,'start');}; legend(104,'Recorded',r);legend(302,'Unwrapped',u);legend(516,'+360° carried offset',o); for(let i=2;i<5;i++){const p=f.at(...a[i]),q=f.at(...b[i]);draw('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:o,'stroke-width':2,'stroke-dasharray':'5 5'});} f.path(a,r,3); f.path(b,u,4); fig.line(f.at(...a[1]),f.at(...a[2]),j,4); const dot=(p,c)=>{const [x,y]=f.at(...p);draw('circle',{cx:x,cy:y,r:5,fill:c,stroke:'white','stroke-width':1.5});}; a.forEach((p,i)=>dot(p,i<2?u:r)); b.slice(2).forEach(p=>dot(p,u)); const [sx,sy]=f.at(1.43,85);fig.text(sx-8,sy+29,'Both traces agree',16,n,'middle'); const [jx,jy]=f.at(2.49,14);fig.text(jx-17,jy+25,'−250°',19,j,'end'); const [ux,uy]=f.at(2.50,195);fig.text(ux-9,uy-12,'+110°',19,u,'middle'); const [tx,ty]=f.at(3,250);fig.text(tx-12,ty-12,'250°',16,u,'end'); const [rx,ry]=f.at(3,-110);fig.text(rx+12,ry+6,'−110°',16,r,'start'); fig.text(w/2,352,'At samples 3–5, each upper point is one full turn above its recorded point.',17,o,'middle');"
+        },
+        "decision": {
+          "kind": "steps",
+          "style": "sequence",
+          "items": [
+            [
+              "Spot the Apparent Jump",
+              "$-110°-140°=-250°$",
+              "@jump",
+              "The device reports angles in $[-180°,180°)$. The true step must have magnitude less than $180°$."
+            ],
+            [
+              "Choose the Allowed Step",
+              "$-250°+360°=+110°$",
+              "@unwrapped",
+              "On the circle, $-110°$ and $250°$ are the same reading. From $140°$, the allowed step lands at $250°$ on the unwrapped trace."
+            ],
+            [
+              "Carry the Offset",
+              "$0°\\to+360°$ at sample 3",
+              "@offset",
+              "The next two recorded steps are already $+110°$, so keep the offset at $+360°$. Do not add another turn."
+            ]
+          ]
+        },
+        "samples": {
+          "kind": "matrix",
+          "cols": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "rows": [
+            "Recorded angle",
+            "Running offset",
+            "Unwrapped angle"
+          ],
+          "values": [
+            [
+              [
+                "30°",
+                "@recorded"
+              ],
+              [
+                "140°",
+                "@recorded"
+              ],
+              [
+                "−110°",
+                "@jump"
+              ],
+              [
+                "0°",
+                "@recorded"
+              ],
+              [
+                "110°",
+                "@recorded"
+              ]
+            ],
+            [
+              "0°",
+              "0°",
+              [
+                "+360°",
+                "@offset"
+              ],
+              [
+                "+360°",
+                "@offset"
+              ],
+              [
+                "+360°",
+                "@offset"
+              ]
+            ],
+            [
+              [
+                "30°",
+                "@unwrapped"
+              ],
+              [
+                "140°",
+                "@unwrapped"
+              ],
+              [
+                "250°",
+                "@unwrapped"
+              ],
+              [
+                "360°",
+                "@unwrapped"
+              ],
+              [
+                "470°",
+                "@unwrapped"
+              ]
+            ]
+          ]
+        }
+      },
+      "height": 857,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "trace",
+              "x": 24,
+              "y": 33,
+              "width": 952,
+              "height": 366
+            }
+          ]
+        },
+        {
+          "top": 424,
+          "blocks": [
+            {
+              "id": "decision",
+              "x": 24,
+              "y": 424,
+              "width": 952,
+              "height": 230
+            }
+          ]
+        },
+        {
+          "top": 679,
+          "blocks": [
+            {
+              "id": "samples",
+              "x": 24,
+              "y": 679,
+              "width": 952,
+              "height": 153
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "Teach phase unwrapping using five recorded angles 30°, 140°, −110°, 0°, 110°, in that order. The device wraps to [−180°,180°), and the actual change between adjacent recorded positions is known to be less than 180° in magnitude. Show the decision at the apparent large jump and how the one correction affects every later sample. Tie the reading on a circle or trace to the steps in the calculation.",
+  "instructionsSha256": "6bbffeeac0f6910d94f5a3c9d025f395c7c9fe47fa2229810dd7af0dfb850f58",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Teach phase unwrapping using five recorded angles 30°, 140°, −110°, 0°, 110°, in that order. The device wraps to [−180°,180°), and the actual change between adjacent recorded positions is known to be less than 180° in magnitude. Show the decision at the apparent large jump and how the one correction affects every later sample. Tie the reading on a circle or trace to the steps in the calculation."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "ec327d15680aa47607eef22f41a7d1df23b254e1c9868c5eb551e9e29256d90c",
+  "firstTextMs": 5884,
+  "firstRenderedPanelMs": 27684,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 27684,
+      "renderMs": 120.1
+    }
+  ],
+  "usage": {
+    "input_tokens": 1715,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1304,
+    "output_tokens_details": {
+      "reasoning_tokens": 146
+    },
+    "total_tokens": 3019,
+    "attribution": {
+      "items": {
+        "msg_0ac379e10a629197016b0c58520f0c87d2ba61073db138664f": {
+          "input_tokens": 109,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 109,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0ac379e10a629197016b0c585751c487d2a3eaed1a17b6e443": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1158,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1158
+            }
+          ]
+        },
+        "rs_0ac379e10a629197016b0c58573bfc87d2b613c0cb488dfb44": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 146
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1604,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 27686,
+  "charsPerSecond": 145,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"Unwrap the Jump, Carry the Offset\",\n  \"rows\": [[\"trace\"], [\"decision\"], [\"samples\"]],\n  \"roles\": {\n    \"recorded\": [\"blue\", \"Recorded\"],\n    \"unwrapped\": [\"teal\", \"Unwrapped\"],\n    \"jump\": [\"orange\", \"Apparent Jump\"],\n    \"offset\": [\"purple\", \"Carried Offset\"]\n  },\n  \"blocks\": {\n    \"trace\": {\n      \"kind\": \"vector\",\n      \"height\": 366,\n      \"data\": {\n        \"recorded\": [30, 140, -110, 0, 110],\n        \"offset\": [0, 0, 360, 360, 360]\n      },\n      \"program\": \"const r=colors.recorded.ink,u=colors.unwrapped.ink,j=colors.jump.ink,o=colors.offset.ink,n=colors.neutral.ink; const a=data.recorded.map((y,i)=>[i+1,y]), b=a.map(([x,y],i)=>[x,y+data.offset[i]]); const f=fig.axes([102,55,w-180,241],{x:[0.7,5.35],y:[-190,530],xLabel:'Sample order →',yLabel:'Angle (°)',xTicks:[1,2,3,4,5],yTicks:[-180,0,180,360,540].filter(y=>y<=530)}); const legend=(x,label,c)=>{fig.line([x,23],[x+30,23],c,4);fig.text(x+40,29,label,18,c,'start');}; legend(104,'Recorded',r);legend(302,'Unwrapped',u);legend(516,'+360° carried offset',o); for(let i=2;i<5;i++){const p=f.at(...a[i]),q=f.at(...b[i]);draw('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:o,'stroke-width':2,'stroke-dasharray':'5 5'});} f.path(a,r,3); f.path(b,u,4); fig.line(f.at(...a[1]),f.at(...a[2]),j,4); const dot=(p,c)=>{const [x,y]=f.at(...p);draw('circle',{cx:x,cy:y,r:5,fill:c,stroke:'white','stroke-width':1.5});}; a.forEach((p,i)=>dot(p,i<2?u:r)); b.slice(2).forEach(p=>dot(p,u)); const [sx,sy]=f.at(1.43,85);fig.text(sx-8,sy+29,'Both traces agree',16,n,'middle'); const [jx,jy]=f.at(2.49,14);fig.text(jx-17,jy+25,'−250°',19,j,'end'); const [ux,uy]=f.at(2.50,195);fig.text(ux-9,uy-12,'+110°',19,u,'middle'); const [tx,ty]=f.at(3,250);fig.text(tx-12,ty-12,'250°',16,u,'end'); const [rx,ry]=f.at(3,-110);fig.text(rx+12,ry+6,'−110°',16,r,'start'); fig.text(w/2,352,'At samples 3–5, each upper point is one full turn above its recorded point.',17,o,'middle');\"\n    },\n    \"decision\": {\n      \"kind\": \"steps\",\n      \"style\": \"sequence\",\n      \"items\": [\n        [\"Spot the Apparent Jump\", \"$-110°-140°=-250°$\", \"@jump\", \"The device reports angles in $[-180°,180°)$. The true step must have magnitude less than $180°$.\"],\n        [\"Choose the Allowed Step\", \"$-250°+360°=+110°$\", \"@unwrapped\", \"On the circle, $-110°$ and $250°$ are the same reading. From $140°$, the allowed step lands at $250°$ on the unwrapped trace.\"],\n        [\"Carry the Offset\", \"$0°\\\\to+360°$ at sample 3\", \"@offset\", \"The next two recorded steps are already $+110°$, so keep the offset at $+360°$. Do not add another turn.\"]\n      ]\n    },\n    \"samples\": {\n      \"kind\": \"matrix\",\n      \"cols\": [\"1\", \"2\", \"3\", \"4\", \"5\"],\n      \"rows\": [\"Recorded angle\", \"Running offset\", \"Unwrapped angle\"],\n      \"values\": [\n        [[\"30°\", \"@recorded\"], [\"140°\", \"@recorded\"], [\"−110°\", \"@jump\"], [\"0°\", \"@recorded\"], [\"110°\", \"@recorded\"]],\n        [\"0°\", \"0°\", [\"+360°\", \"@offset\"], [\"+360°\", \"@offset\"], [\"+360°\", \"@offset\"]],\n        [[\"30°\", \"@unwrapped\"], [\"140°\", \"@unwrapped\"], [\"250°\", \"@unwrapped\"], [\"360°\", \"@unwrapped\"], [\"470°\", \"@unwrapped\"]]\n      ]\n    }\n  }\n}",
+  "status": "complete",
+  "elapsedMs": 27686,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 68,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 68,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "unwrap-phase-at-one-discontinuity--sol--native.png",
+    "sha256": "e7545f27d2ef52c47616ed08f638698ce157480638a3897688e54b10dfba90c7"
+  }
+}

@@ -1,0 +1,386 @@
+{
+  "id": "rank-one-amendment-inverse-action",
+  "model": "gpt-6.2-sol",
+  "condition": "app",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Sherman–Morrison: Reuse the Old Solution and Correct Along One Direction",
+      "title": "Worked Solve With A = I, u = (1, 1), v = (1, 0), and b = (2, 1)",
+      "titleRole": "subtitle",
+      "span": "full",
+      "rows": [
+        [
+          "picture"
+        ],
+        [
+          "solve"
+        ],
+        [
+          "general"
+        ]
+      ],
+      "roles": {
+        "old": [
+          "blue",
+          "Old Solution and Target"
+        ],
+        "add": [
+          "orange",
+          "Added Term"
+        ],
+        "fix": [
+          "teal",
+          "Correction and New Solution"
+        ]
+      },
+      "blocks": {
+        "picture": {
+          "kind": "frames",
+          "layout": "row",
+          "equal": true,
+          "limits": [
+            -0.45,
+            4.9,
+            -0.65,
+            3.7
+          ],
+          "x": "First Coordinate",
+          "y": "Second Coordinate",
+          "setup": "With $A=I$, the updated map sends $z\\mapsto z+u(v^Tz)$. The dot product $v^Tz=(1,0)\\cdot z=z_1$ reads only the first coordinate; that number scales the arrow along $u$.",
+          "points": {
+            "Old": [
+              2,
+              1,
+              "@old"
+            ]
+          },
+          "frames": [
+            {
+              "label": "Try the Old Solution",
+              "unlabeled": [
+                "Old"
+              ],
+              "marks": [
+                [
+                  "guide",
+                  [
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      2,
+                      0
+                    ]
+                  ],
+                  "",
+                  "@old"
+                ],
+                [
+                  "arrow",
+                  [
+                    "Old",
+                    [
+                      4,
+                      3
+                    ]
+                  ],
+                  "$u(v^Tx_0)=2u$",
+                  "@add"
+                ],
+                [
+                  "point",
+                  [
+                    4,
+                    3
+                  ],
+                  "$(4,3)$",
+                  "@add"
+                ],
+                [
+                  "point",
+                  "Old",
+                  "$x_0=b=(2,1)$",
+                  "@old"
+                ],
+                [
+                  "label",
+                  [
+                    2,
+                    -0.38
+                  ],
+                  "$v^Tx_0=2$",
+                  "@old"
+                ]
+              ],
+              "note": "The old solve $Ax_0=b$ gives $x_0=b$. Under the updated map, it overshoots the target by $2u$."
+            },
+            {
+              "label": "Move Back Along u",
+              "unlabeled": [
+                "Old"
+              ],
+              "marks": [
+                [
+                  "guide",
+                  [
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      2,
+                      0
+                    ]
+                  ],
+                  "",
+                  "@old"
+                ],
+                [
+                  "arrow",
+                  [
+                    "Old",
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  "$-u$",
+                  "@fix"
+                ],
+                [
+                  "point",
+                  "Old",
+                  "$x_0=b=(2,1)$",
+                  "@old"
+                ],
+                [
+                  "point",
+                  [
+                    1,
+                    0
+                  ],
+                  "$x=(1,0)$",
+                  "@fix"
+                ],
+                [
+                  "label",
+                  [
+                    1,
+                    -0.38
+                  ],
+                  "$v^Tx=1$",
+                  "@fix"
+                ]
+              ],
+              "note": "The corrected input reads $1$, so the updated map adds back exactly $u$: $(1,0)+(1,1)=(2,1)$."
+            }
+          ]
+        },
+        "solve": {
+          "kind": "steps",
+          "title": "Find the Step Size From the New Reading",
+          "style": "sequence",
+          "items": [
+            [
+              "Why This Direction?",
+              "$x+u(v^Tx)=x_0\\;\\Rightarrow\\;x-x_0=-u(v^Tx)$",
+              "@fix",
+              "The added term lies along $u$, so the correction must too."
+            ],
+            [
+              "How Far Back?",
+              "$x=x_0-\\alpha u,\\qquad \\alpha=v^Tx=2-\\alpha$",
+              "@add",
+              "Moving back by $\\alpha u$ lowers the first coordinate by $\\alpha$, since $v^Tu=1$."
+            ],
+            [
+              "Correct the Old Solution",
+              "$\\alpha=1,\\qquad x=(2,1)-1(1,1)=(1,0)$",
+              "@fix",
+              "Use the new reading, not the old reading of $2$."
+            ]
+          ]
+        },
+        "general": {
+          "kind": "steps",
+          "title": "The Same Shortcut for an Invertible A",
+          "style": "sequence",
+          "items": [
+            [
+              "Reuse the Original System",
+              "$x_0=A^{-1}b,\\qquad w=A^{-1}u$",
+              "@old",
+              "Solve with the same $A$ for both right-hand sides; no need to factor the updated matrix."
+            ],
+            [
+              "Apply the Sherman–Morrison Update",
+              "$x=x_0-w\\,\\frac{v^Tx_0}{1+v^Tw}$",
+              "@fix",
+              "Now the correction is along $w$. Its scale satisfies $\\alpha=v^T(x_0-\\alpha w)$, provided $1+v^Tw\\ne0$."
+            ]
+          ]
+        }
+      },
+      "height": 1138,
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "picture",
+              "x": 24,
+              "y": 33,
+              "width": 952,
+              "height": 495
+            }
+          ]
+        },
+        {
+          "top": 553,
+          "blocks": [
+            {
+              "id": "solve",
+              "x": 24,
+              "y": 553,
+              "width": 952,
+              "height": 338
+            }
+          ]
+        },
+        {
+          "top": 916,
+          "blocks": [
+            {
+              "id": "general",
+              "x": 24,
+              "y": 916,
+              "width": 952,
+              "height": 197
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "Explain the idea behind the Sherman–Morrison inverse update with this worked solve. Begin with A=I, u=(1,1), v=(1,0), and right-hand side b=(2,1). Reuse the solution for A and correct it for A+uvᵀ. Show what v reads, why the correction lies along u, and how the correction changes the old solution. Include enough notation to connect the picture to the update.",
+  "instructionsSha256": "a0c802018ad8b535858941519a017951945f4f61868bf8ff786716a769d2d466",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain the idea behind the Sherman–Morrison inverse update with this worked solve. Begin with A=I, u=(1,1), v=(1,0), and right-hand side b=(2,1). Reuse the solution for A and correct it for A+uvᵀ. Show what v reads, why the correction lies along u, and how the correction changes the old solution. Include enough notation to connect the picture to the update."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "ec327d15680aa47607eef22f41a7d1df23b254e1c9868c5eb551e9e29256d90c",
+  "firstTextMs": 4749,
+  "firstRenderedPanelMs": 22381,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 22381,
+      "renderMs": 34.52
+    }
+  ],
+  "usage": {
+    "input_tokens": 7819,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1021,
+    "output_tokens_details": {
+      "reasoning_tokens": 132
+    },
+    "total_tokens": 8840,
+    "attribution": {
+      "items": {
+        "msg_0332e34333b671b0016b0c58159c7c87d2b9f5bcce0f9e7ecc": {
+          "input_tokens": 111,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 111,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0332e34333b671b0016b0c58196ae487d2bad08e1fae12f845": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 889,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 889
+            }
+          ]
+        },
+        "rs_0332e34333b671b0016b0c58196ae887d2a4f1a927d8f7d105": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 132
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 7706,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 22382,
+  "charsPerSecond": 141,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"composition\",\"headline\":\"Sherman–Morrison: Reuse the Old Solution and Correct Along One Direction\",\"title\":\"Worked Solve With A = I, u = (1, 1), v = (1, 0), and b = (2, 1)\",\"titleRole\":\"subtitle\",\"span\":\"full\",\"rows\":[[\"picture\"],[\"solve\"],[\"general\"]],\"roles\":{\"old\":[\"blue\",\"Old Solution and Target\"],\"add\":[\"orange\",\"Added Term\"],\"fix\":[\"teal\",\"Correction and New Solution\"]},\"blocks\":{\"picture\":{\"kind\":\"frames\",\"layout\":\"row\",\"equal\":true,\"limits\":[-0.45,4.9,-0.65,3.7],\"x\":\"First Coordinate\",\"y\":\"Second Coordinate\",\"setup\":\"With $A=I$, the updated map sends $z\\\\mapsto z+u(v^Tz)$. The dot product $v^Tz=(1,0)\\\\cdot z=z_1$ reads only the first coordinate; that number scales the arrow along $u$.\",\"points\":{\"Old\":[2,1,\"@old\"]},\"frames\":[{\"label\":\"Try the Old Solution\",\"unlabeled\":[\"Old\"],\"marks\":[[\"guide\",[[2,1],[2,0]],\"\",\"@old\"],[\"arrow\",[\"Old\",[4,3]],\"$u(v^Tx_0)=2u$\",\"@add\"],[\"point\",[4,3],\"$(4,3)$\",\"@add\"],[\"point\",\"Old\",\"$x_0=b=(2,1)$\",\"@old\"],[\"label\",[2,-0.38],\"$v^Tx_0=2$\",\"@old\"]],\"note\":\"The old solve $Ax_0=b$ gives $x_0=b$. Under the updated map, it overshoots the target by $2u$.\"},{\"label\":\"Move Back Along u\",\"unlabeled\":[\"Old\"],\"marks\":[[\"guide\",[[2,1],[2,0]],\"\",\"@old\"],[\"arrow\",[\"Old\",[1,0]],\"$-u$\",\"@fix\"],[\"point\",\"Old\",\"$x_0=b=(2,1)$\",\"@old\"],[\"point\",[1,0],\"$x=(1,0)$\",\"@fix\"],[\"label\",[1,-0.38],\"$v^Tx=1$\",\"@fix\"]],\"note\":\"The corrected input reads $1$, so the updated map adds back exactly $u$: $(1,0)+(1,1)=(2,1)$.\"}]},\"solve\":{\"kind\":\"steps\",\"title\":\"Find the Step Size From the New Reading\",\"style\":\"sequence\",\"items\":[[\"Why This Direction?\",\"$x+u(v^Tx)=x_0\\\\;\\\\Rightarrow\\\\;x-x_0=-u(v^Tx)$\",\"@fix\",\"The added term lies along $u$, so the correction must too.\"],[\"How Far Back?\",\"$x=x_0-\\\\alpha u,\\\\qquad \\\\alpha=v^Tx=2-\\\\alpha$\",\"@add\",\"Moving back by $\\\\alpha u$ lowers the first coordinate by $\\\\alpha$, since $v^Tu=1$.\"],[\"Correct the Old Solution\",\"$\\\\alpha=1,\\\\qquad x=(2,1)-1(1,1)=(1,0)$\",\"@fix\",\"Use the new reading, not the old reading of $2$.\"]]},\"general\":{\"kind\":\"steps\",\"title\":\"The Same Shortcut for an Invertible A\",\"style\":\"sequence\",\"items\":[[\"Reuse the Original System\",\"$x_0=A^{-1}b,\\\\qquad w=A^{-1}u$\",\"@old\",\"Solve with the same $A$ for both right-hand sides; no need to factor the updated matrix.\"],[\"Apply the Sherman–Morrison Update\",\"$x=x_0-w\\\\,\\\\frac{v^Tx_0}{1+v^Tw}$\",\"@fix\",\"Now the correction is along $w$. Its scale satisfies $\\\\alpha=v^T(x_0-\\\\alpha w)$, provided $1+v^Tw\\\\ne0$.\"]]}}}\n",
+  "status": "complete",
+  "elapsedMs": 22382,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 65,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 65,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "rank-one-amendment-inverse-action--sol--app.png",
+    "sha256": "9abdf54e139cdd4bb9ef7d9396e5a9212baffee34ee9ffb68e79fa9a794419e2"
+  }
+}

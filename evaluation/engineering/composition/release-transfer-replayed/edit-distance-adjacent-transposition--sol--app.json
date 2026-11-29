@@ -1,0 +1,52 @@
+{
+  "id": "edit-distance-adjacent-transposition",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "app",
+  "sourceBatch": "composition/release-transfer",
+  "source": "edit-distance-adjacent-transposition--sol--app.json",
+  "originalStatus": "complete",
+  "rawSha256": "21895d544520426214a7b0c3c9162e45be7034ec1aa126ad00eb7ca30e5c52fc",
+  "rendererSha256": "b3aa4a510534ce171c41c766508356ad63f5ab249b17c66677e37c74d76632b6",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "edit-paths",
+      "kind": "vector",
+      "span": "full",
+      "headline": "Edit Distance: An Adjacent Swap Adds a Shortcut",
+      "title": "From “form” to “from”: Two Substitutions or One Swap",
+      "key": "Each node compares prefixes of the two words. Arrows show added cost: matches are free, and each edit costs 1.",
+      "height": 340,
+      "program": "const ink='#243244', muted='#526174', blue='#355f97', teal='#146c5a'; const txt=(x,y,s,n=19,c=ink,b=false)=>draw('text',{x,y,'text-anchor':'middle','dominant-baseline':'middle','font-size':n,'font-weight':b?700:400,fill:c},s); txt(500,28,'f [or] m  →  f [ro] m',29,ink,true); txt(500,57,'Only the middle two letters change order.',18,muted); const xs=[100,360,620,880], y=138; const pairs=['f → f','fo → fr','for → fro','form → from']; const ij=['(1, 1)','(2, 2)','(3, 3)','(4, 4)']; for(let k=0;k<4;k++){draw('rect',{x:xs[k]-78,y:y-28,width:156,height:56,rx:9,fill:k===3?'#e9eef5':'#f7f9fc',stroke:'#a8b5c5'});txt(xs[k],y-8,pairs[k],21,ink,true);txt(xs[k],y+14,ij[k],15,muted);} for(let k=0;k<3;k++){const a=xs[k]+80,b=xs[k+1]-81,c=k<2?blue:muted; fig.arrow([a,y],[b,y],c);txt((a+b)/2,y-32,['o → r','r → o','Match m'][k],17,c,true);txt((a+b)/2,y+20,k<2?'+1':'+0',17,c,true);} draw('path',{d:'M 100 169 C 100 243, 620 243, 620 171',fill:'none',stroke:teal,'stroke-width':3});draw('polygon',{points:'620,168 614,180 626,180',fill:teal});txt(360,247,'Swap or → ro  ·  +1',20,teal,true);txt(255,285,'Ordinary Levenshtein: 1 + 1 + 0 = 2',20,blue,true);txt(745,285,'With Adjacent Swaps: 1 + 0 = 1',20,teal,true);txt(500,321,'One insertion or deletion changes the length; one substitution cannot fix both mismatches.',18,muted);"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "edit-paths",
+        "labelCount": 20,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0,
+        "strokeLabelRisks": [],
+        "croppedGeometryCount": 0,
+        "croppedGeometry": []
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 115,
+  "panels": [
+    {
+      "id": "edit-paths",
+      "kind": "vector",
+      "readyMs": 115,
+      "renderMs": 114.89
+    }
+  ],
+  "totalMs": 115,
+  "charsPerSecond": 14383,
+  "status": "complete"
+}

@@ -1,0 +1,227 @@
+{
+  "id": "expected-steps-absorbing-network",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "sourceBatch": "composition/release-transfer",
+  "source": "expected-steps-absorbing-network--sol--native.json",
+  "originalStatus": "complete",
+  "rawSha256": "47546230c8d48d775f49a04522dd13bf152fbfbcd3e3459aac4b7d74c44446f7",
+  "rendererSha256": "b3aa4a510534ce171c41c766508356ad63f5ab249b17c66677e37c74d76632b6",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Count One Step, Then Average",
+      "rows": [
+        [
+          "routes"
+        ],
+        [
+          "equations"
+        ],
+        [
+          "results"
+        ]
+      ],
+      "roles": {
+        "landA": "blue",
+        "landB": "teal",
+        "exit": "orange"
+      },
+      "blocks": {
+        "routes": {
+          "kind": "flow",
+          "title": "First Step From A",
+          "direction": "auto",
+          "stages": [
+            [
+              "start"
+            ],
+            [
+              "a",
+              "b",
+              "exit"
+            ]
+          ],
+          "nodes": {
+            "start": [
+              "Start at A · Count 1 step",
+              "neutral"
+            ],
+            "a": [
+              "Back at A · $a$ steps left on average",
+              "@landA"
+            ],
+            "b": [
+              "At B · $b$ steps left on average",
+              "@landB"
+            ],
+            "exit": [
+              "At Exit · $0$ steps left",
+              "@exit"
+            ]
+          },
+          "links": [
+            [
+              "start",
+              "a",
+              "$\\frac{1}{4}$",
+              "@landA"
+            ],
+            [
+              "start",
+              "b",
+              "$\\frac{1}{2}$",
+              "@landB"
+            ],
+            [
+              "start",
+              "exit",
+              "$\\frac{1}{4}$",
+              "@exit"
+            ]
+          ]
+        },
+        "equations": {
+          "kind": "matrix",
+          "title": "Average the Work Left After That Step",
+          "cols": [
+            "Expected Total",
+            "Step Taken",
+            "Land at A",
+            "Land at B",
+            "Land at Exit"
+          ],
+          "values": [
+            [
+              [
+                "$a =$",
+                "@landA"
+              ],
+              "$1$",
+              [
+                "$+\\frac{1}{4}a$",
+                "@landA"
+              ],
+              [
+                "$+\\frac{1}{2}b$",
+                "@landB"
+              ],
+              [
+                "$+\\frac{1}{4}\\cdot 0$",
+                "@exit"
+              ]
+            ],
+            [
+              [
+                "$b =$",
+                "@landB"
+              ],
+              "$1$",
+              [
+                "$+\\frac{1}{4}a$",
+                "@landA"
+              ],
+              [
+                "$+\\frac{1}{4}b$",
+                "@landB"
+              ],
+              [
+                "$+\\frac{1}{2}\\cdot 0$",
+                "@exit"
+              ]
+            ]
+          ]
+        },
+        "results": {
+          "kind": "steps",
+          "title": "Solve the Two Equations Together",
+          "style": "results",
+          "items": [
+            [
+              "Starting at A",
+              "$a = \\frac{20}{7}$ steps",
+              "@landA"
+            ],
+            [
+              "Starting at B",
+              "$b = \\frac{16}{7}$ steps",
+              "@landB"
+            ]
+          ]
+        }
+      },
+      "height": 717,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 8,
+          "blocks": [
+            {
+              "id": "routes",
+              "x": 24,
+              "y": 8,
+              "width": 952,
+              "height": 303
+            }
+          ]
+        },
+        {
+          "top": 336,
+          "blocks": [
+            {
+              "id": "equations",
+              "x": 24,
+              "y": 336,
+              "width": 952,
+              "height": 177
+            }
+          ]
+        },
+        {
+          "top": 538,
+          "blocks": [
+            {
+              "id": "results",
+              "x": 24,
+              "y": 538,
+              "width": 952,
+              "height": 154
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 32,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0,
+        "strokeLabelRisks": [],
+        "croppedGeometryCount": 0,
+        "croppedGeometry": []
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 88,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 88,
+      "renderMs": 1.95
+    }
+  ],
+  "totalMs": 88,
+  "charsPerSecond": 18695,
+  "status": "complete"
+}

@@ -1,0 +1,165 @@
+{
+  "id": "pooled-rate-reversal-from-weights",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "A Wins in Each Group, B Wins Overall",
+      "height": 530,
+      "data": {
+        "easy": [
+          [
+            9,
+            10
+          ],
+          [
+            8,
+            10
+          ]
+        ],
+        "hard": [
+          [
+            20,
+            100
+          ],
+          [
+            1,
+            10
+          ]
+        ]
+      },
+      "program": "const ink=colors.black.ink, muted=colors.neutral.ink, rule='#d9dfe6'; const groups=[{key:'easy',name:'Easy Cases',c:colors.blue},{key:'hard',name:'Hard Cases',c:colors.purple}]; function text(x,y,s,size=17,c=ink,a='start'){fig.text(x,y,s,size,c,a);} function bold(x,y,s,size=20,c=ink){draw('text',{x,y,fill:c,'font-size':size,'font-weight':700},s);} function rect(x,y,width,height,fill,stroke='none'){draw('rect',{x,y,width,height,fill,stroke,'stroke-width':1});} function bar(x,y,width,height,f,c){rect(x,y,width,height,c.fill);rect(x,y,width*f,height,c.ink);rect(x,y,width,height,'none',c.ink);} function pct(s,n,d=0){return (100*s/n).toFixed(d)+'%';} bold(42,36,'1  Compare Like With Like',23); text(42,61,'Within each difficulty group, A succeeds more often.',17,muted); groups.forEach((g,j)=>{const left=42+j*480, x=left+51, width=275; bold(left,96,g.name,19,g.c.ink); data[g.key].forEach(([s,n],i)=>{const y=111+i*43;bold(left,y+18,i===0?'A':'B',17);bar(x,y,width,23,s/n,g.c);text(x+width+12,y+17,'$'+s+'/'+n+'$ · '+pct(s,n),17);}); const y=190;fig.line([x,y],[x+width,y],rule,1);text(x,211,'0%',14,muted,'middle');text(x+width,211,'100%',14,muted,'middle');}); fig.line([42,231],[958,231],rule,1); bold(42,264,'2  Pool the Actual Cases',23); text(42,290,'Each case takes the same width. The longer the segment, the more it counts.',17,muted); rect(710,250,18,13,muted);text(736,263,'Success',15);rect(820,250,18,13,colors.neutral.fill,muted);text(846,263,'Not a success',15); const x0=132,k=6; [0,1].forEach(i=>{const y=330+i*61;bold(42,y+20,i===0?'System A':'System B',17);let cases=0,wins=0;groups.forEach(g=>{const [s,n]=data[g.key][i],x=x0+k*cases,width=k*n;bar(x,y,width,27,s/n,g.c);const label=n===100?'100 hard':String(n);text(x+width/2,y-8,label,15,g.c.ink,'middle');cases+=n;wins+=s;}); text(807,y+20,'$'+wins+'/'+cases+'$  =  '+pct(wins,cases,1),19);}); const axisY=443;fig.line([x0,axisY],[x0+110*k,axisY],rule,1);[0,20,60,110].forEach(n=>{const x=x0+k*n;fig.line([x,axisY-4],[x,axisY+4],muted,1);text(x,466,String(n),14,muted,'middle');});text(807,466,'Cases',14,muted);rect(42,484,916,34,colors.purple.fill);text(55,507,'Hard cases are $100/110$ of A’s workload but only $10/20$ of B’s. That difference in mix flips the ranking.',17);",
+      "title": ""
+    }
+  ],
+  "prompt": "Teach Simpson’s paradox with two systems and two difficulty groups. System A has 9/10 successes on easy cases and 20/100 on hard cases. System B has 8/10 and 1/10 respectively. Show why A wins within each group while B has the higher pooled rate. Let a reader see what the unequal group sizes do, beyond a table of percentages.",
+  "instructionsSha256": "6bbffeeac0f6910d94f5a3c9d025f395c7c9fe47fa2229810dd7af0dfb850f58",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Teach Simpson’s paradox with two systems and two difficulty groups. System A has 9/10 successes on easy cases and 20/100 on hard cases. System B has 8/10 and 1/10 respectively. Show why A wins within each group while B has the higher pooled rate. Let a reader see what the unequal group sizes do, beyond a table of percentages."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "ec327d15680aa47607eef22f41a7d1df23b254e1c9868c5eb551e9e29256d90c",
+  "firstTextMs": 14495,
+  "firstRenderedPanelMs": 32132,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 32132,
+      "renderMs": 253.12
+    }
+  ],
+  "usage": {
+    "input_tokens": 1701,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1548,
+    "output_tokens_details": {
+      "reasoning_tokens": 620
+    },
+    "total_tokens": 3249,
+    "attribution": {
+      "items": {
+        "msg_0f70fee4725823cc016b0c5858e5cc87d2bbf449bf8b8f90f3": {
+          "input_tokens": 95,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 95,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0f70fee4725823cc016b0c5867134087d2bd01137f045ec955": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 928,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 928
+            }
+          ]
+        },
+        "rs_0f70fee4725823cc016b0c5864b45c87d2bbfda1e087a1f6c2": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        },
+        "rs_0f70fee4725823cc016b0c586700d887d28a4002bb5254b80e": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 104
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1604,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 32134,
+  "charsPerSecond": 141,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"A Wins in Each Group, B Wins Overall\",\n  \"height\": 530,\n  \"data\": {\n    \"easy\": [[9, 10], [8, 10]],\n    \"hard\": [[20, 100], [1, 10]]\n  },\n  \"program\": \"const ink=colors.black.ink, muted=colors.neutral.ink, rule='#d9dfe6'; const groups=[{key:'easy',name:'Easy Cases',c:colors.blue},{key:'hard',name:'Hard Cases',c:colors.purple}]; function text(x,y,s,size=17,c=ink,a='start'){fig.text(x,y,s,size,c,a);} function bold(x,y,s,size=20,c=ink){draw('text',{x,y,fill:c,'font-size':size,'font-weight':700},s);} function rect(x,y,width,height,fill,stroke='none'){draw('rect',{x,y,width,height,fill,stroke,'stroke-width':1});} function bar(x,y,width,height,f,c){rect(x,y,width,height,c.fill);rect(x,y,width*f,height,c.ink);rect(x,y,width,height,'none',c.ink);} function pct(s,n,d=0){return (100*s/n).toFixed(d)+'%';} bold(42,36,'1  Compare Like With Like',23); text(42,61,'Within each difficulty group, A succeeds more often.',17,muted); groups.forEach((g,j)=>{const left=42+j*480, x=left+51, width=275; bold(left,96,g.name,19,g.c.ink); data[g.key].forEach(([s,n],i)=>{const y=111+i*43;bold(left,y+18,i===0?'A':'B',17);bar(x,y,width,23,s/n,g.c);text(x+width+12,y+17,'$'+s+'/'+n+'$ · '+pct(s,n),17);}); const y=190;fig.line([x,y],[x+width,y],rule,1);text(x,211,'0%',14,muted,'middle');text(x+width,211,'100%',14,muted,'middle');}); fig.line([42,231],[958,231],rule,1); bold(42,264,'2  Pool the Actual Cases',23); text(42,290,'Each case takes the same width. The longer the segment, the more it counts.',17,muted); rect(710,250,18,13,muted);text(736,263,'Success',15);rect(820,250,18,13,colors.neutral.fill,muted);text(846,263,'Not a success',15); const x0=132,k=6; [0,1].forEach(i=>{const y=330+i*61;bold(42,y+20,i===0?'System A':'System B',17);let cases=0,wins=0;groups.forEach(g=>{const [s,n]=data[g.key][i],x=x0+k*cases,width=k*n;bar(x,y,width,27,s/n,g.c);const label=n===100?'100 hard':String(n);text(x+width/2,y-8,label,15,g.c.ink,'middle');cases+=n;wins+=s;}); text(807,y+20,'$'+wins+'/'+cases+'$  =  '+pct(wins,cases,1),19);}); const axisY=443;fig.line([x0,axisY],[x0+110*k,axisY],rule,1);[0,20,60,110].forEach(n=>{const x=x0+k*n;fig.line([x,axisY-4],[x,axisY+4],muted,1);text(x,466,String(n),14,muted,'middle');});text(807,466,'Cases',14,muted);rect(42,484,916,34,colors.purple.fill);text(55,507,'Hard cases are $100/110$ of A’s workload but only $10/20$ of B’s. That difference in mix flips the ranking.',17);\"\n}",
+  "status": "complete",
+  "elapsedMs": 32134,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 34,
+        "clipped": [
+          "Hard cases are $100/110$ of A’s workload but only $10/20$ of B’s. That difference in mix flips the ranking."
+        ],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 34,
+          "clipped": [
+            "Hard cases are $100/110$ of A’s workload but only $10/20$ of B’s. That difference in mix flips the ranking."
+          ],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "pooled-rate-reversal-from-weights--sol--native.png",
+    "sha256": "432ef7eb5501420180730f5ff3c2f38a056ad2201ff7c36a6eb00cc8e1ba7e78"
+  }
+}

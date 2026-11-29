@@ -1,0 +1,84 @@
+{
+  "id": "rank-one-amendment-inverse-action",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "commands": [],
+  "prompt": "Explain the idea behind the Sherman–Morrison inverse update with this worked solve. Begin with A=I, u=(1,1), v=(1,0), and right-hand side b=(2,1). Reuse the solution for A and correct it for A+uvᵀ. Show what v reads, why the correction lies along u, and how the correction changes the old solution. Include enough notation to connect the picture to the update.",
+  "instructionsSha256": "6bbffeeac0f6910d94f5a3c9d025f395c7c9fe47fa2229810dd7af0dfb850f58",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain the idea behind the Sherman–Morrison inverse update with this worked solve. Begin with A=I, u=(1,1), v=(1,0), and right-hand side b=(2,1). Reuse the solution for A and correct it for A+uvᵀ. Show what v reads, why the correction lies along u, and how the correction changes the old solution. Include enough notation to connect the picture to the update."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "ec327d15680aa47607eef22f41a7d1df23b254e1c9868c5eb551e9e29256d90c",
+  "firstTextMs": 5312,
+  "usage": {
+    "input_tokens": 1717,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1003,
+    "output_tokens_details": {
+      "reasoning_tokens": 179
+    },
+    "total_tokens": 2720,
+    "attribution": {
+      "items": {
+        "msg_02ecb51a7ac55078016b0c582c740c87d2bef903e3c2f53319": {
+          "input_tokens": 111,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 111,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_02ecb51a7ac55078016b0c583167e087d2b770987031b930dd": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 824,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 824
+            }
+          ]
+        },
+        "rs_02ecb51a7ac55078016b0c583167e487d2aa6bcdaf07d611b7": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 179
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1604,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "\nx=x_0-\\underbrace{\\frac{v^{\\mathsf{T}}x_0}{1+v^{\\mathsf{T}}A^{-1}u}}_{\\text{updated read }=\\,2/(1+1)=1}\\,A^{-1}u\n      ^\nParseFatalException: Unknown symbol: \\underbrace, found '\\'  (at char 6), (line:1, col:7)",
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"Read One Coordinate, Correct Along One Direction\",\n  \"roles\": {\n    \"old\": [\"blue\", \"Old Solution\"],\n    \"read\": [\"purple\", \"First-Coordinate Read\"],\n    \"shift\": [\"orange\", \"Correction Along −u\"],\n    \"new\": [\"teal\", \"Updated Solution\"]\n  },\n  \"rows\": [\n    [\"setup\"],\n    {\"columns\": [\"plane\", \"solve\"], \"widths\": [3, 2]},\n    [\"rule\"]\n  ],\n  \"blocks\": {\n    \"setup\": {\n      \"kind\": \"steps\",\n      \"style\": \"sequence\",\n      \"items\": [\n        [\"Start With the Original System\", \"$A=I,\\\\quad u=(1,1),\\\\quad v=(1,0),\\\\quad b=(2,1)$\"],\n        [\"Reuse the Old Solve\", \"$x_0=A^{-1}b=(2,1)$\", \"@old\"]\n      ]\n    },\n    \"plane\": {\n      \"kind\": \"frames\",\n      \"x\": \"$x_1$\",\n      \"y\": \"$x_2$\",\n      \"limits\": [-0.3, 3.1, -0.7, 1.8],\n      \"equal\": true,\n      \"points\": {\n        \"old\": [2, 1, \"@old\"],\n        \"new\": [1, 0, \"@new\"]\n      },\n      \"frames\": [\n        {\n          \"label\": \"Keep the Same Right-Hand Side\",\n          \"unlabeled\": [\"old\", \"new\"],\n          \"marks\": [\n            [\"guide\", [\"old\", [2, 0]], \"\", \"@read\"],\n            [\"arrow\", [\"old\", \"new\"], \"$-u=(-1,-1)$\", \"@shift\"],\n            [\"label\", \"old\", \"$x_0=(2,1)$\", \"@old\"],\n            [\"label\", \"new\", \"$x=(1,0)$\", \"@new\"]\n          ]\n        }\n      ]\n    },\n    \"solve\": {\n      \"kind\": \"steps\",\n      \"style\": \"sequence\",\n      \"items\": [\n        [\"Read the First Coordinate\", \"$v^{\\\\mathsf T}x=x_1$\", \"@read\", \"The old read is $v^{\\\\mathsf T}x_0=2$.\"],\n        [\"Correct Along $u$\", \"$x+u(v^{\\\\mathsf T}x)=x_0$\", \"@shift\", \"The added term is a scalar times $u$, so subtracting it can only move the solution along $u$.\"],\n        [\"Use the Read After the Move\", \"$s=v^{\\\\mathsf T}x=2-s\\\\;\\\\Rightarrow\\\\;s=1$\", \"@read\", \"Subtracting $su$ lowers the first coordinate from $2$ to $2-s$ because $v^{\\\\mathsf T}u=1$.\"],\n        [\"Land at the Updated Solution\", \"$x=(2,1)-1(1,1)=(1,0)$\", \"@new\"]\n      ]\n    },\n    \"rule\": {\n      \"kind\": \"steps\",\n      \"style\": \"results\",\n      \"items\": [\n        [\"Sherman–Morrison Solve\", \"$x=x_0-\\\\underbrace{\\\\frac{v^{\\\\mathsf T}x_0}{1+v^{\\\\mathsf T}A^{-1}u}}_{\\\\text{updated read }=\\\\,2/(1+1)=1}\\\\,A^{-1}u$\", \"@shift\", \"For invertible $A$ and a nonzero denominator, reuse $x_0=A^{-1}b$ and subtract a multiple of $A^{-1}u$. Here $A^{-1}u=u$.\"]\n      ]\n    }\n  }\n}",
+  "status": "failed",
+  "elapsedMs": 21393
+}

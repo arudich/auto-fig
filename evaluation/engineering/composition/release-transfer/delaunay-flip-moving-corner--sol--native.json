@@ -1,0 +1,133 @@
+{
+  "id": "delaunay-flip-moving-corner",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "When the Circumcircle Forces a Flip",
+      "height": 458,
+      "program": "const ink=colors.black.ink, blue=colors.blue.ink, orange=colors.orange.ink, teal=colors.teal.ink; const r=Math.sqrt(8); const stages=[{title:'1  ·  Start with B–C',y:5,caption:'Outside: keep B–C',test:'$D=(4,5):\\quad 13>8$'},{title:'2  ·  Move D Down',y:3,caption:'Inside: B–C fails',test:'$D=(4,3):\\quad 5<8$'},{title:'3  ·  Flip to A–D',y:3,caption:'Replace the two triangles',test:'$ABC,\\ BCD\\;\\longrightarrow\\; ABD,\\ ACD$'}]; stages.forEach((s,i)=>{const l=14+330*i; const f=fig.frame([l+34,58,248,248],[-1.1,5.1],[-0.6,5.6]); const A=f.at(0,0),B=f.at(4,0),C=f.at(0,4),D=f.at(4,s.y),O=f.at(2,2); const c=i===2?teal:i===1?orange:blue; fig.textBox([l,8,312,34],s.title,{size:21,color:ink,weight:700,align:'center'}); if(i<2){draw('circle',{cx:O[0],cy:O[1],r:40*r,fill:colors.blue.fill,'fill-opacity':0.38,stroke:blue,'stroke-width':2,'stroke-dasharray':'6 4'});} else {fig.path([A,B,D,A],'none',colors.teal.fill,0); fig.path([A,D,C,A],'none',colors.blue.fill,0);} [[A,B],[B,D],[D,C],[C,A]].forEach(([a,b])=>fig.line(a,b,ink,2.4)); fig.line(i===2?A:B,i===2?D:C,c,4.5); if(i===1){const P=f.at(4,5);draw('circle',{cx:P[0],cy:P[1],r:4.5,fill:'none',stroke:orange,'stroke-width':1.5});fig.arrow([P[0],P[1]+9],[D[0],D[1]-10],orange);} [[A,'A',-12,18,'end'],[B,'B',12,18,'start'],[C,'C',-12,-6,'end'],[D,'D',12,5,'start']].forEach(([p,n,dx,dy,anchor])=>{draw('circle',{cx:p[0],cy:p[1],r:4.6,fill:n==='D'&&i===1?orange:ink,stroke:'white','stroke-width':1});fig.text(p[0]+dx,p[1]+dy,n,18,ink,anchor);}); fig.textBox([l,317,312,28],s.caption,{size:19,color:c,weight:700,align:'center'});fig.textBox([l,347,312,28],s.test,{size:18,color:ink,weight:500,align:'center'});}); fig.line([29,390],[971,390],colors.neutral.ink,1); fig.textBox([30,400,460,48],'Circumcircle of $ABC$: $(x-2)^2+(y-2)^2=8$.\\nCompare D’s squared distance from $(2,2)$ with $8$.',{size:17,color:ink,weight:500}); fig.textBox([519,400,448,48],'The flip changes only the shared edge.\\nAfter D moves, the boundary stays A–B–D–C–A.',{size:17,color:ink,weight:500});",
+      "title": ""
+    }
+  ],
+  "prompt": "Explain a Delaunay edge flip with this fixed example. Points are A=(0,0), B=(4,0), C=(0,4), and D=(4,5) initially. Start with the diagonal B–C. Then move D to (4,3). Show how the circle through A,B,C detects that the current diagonal is no longer Delaunay and how the new diagonal changes the two triangles while preserving the boundary.",
+  "instructionsSha256": "6bbffeeac0f6910d94f5a3c9d025f395c7c9fe47fa2229810dd7af0dfb850f58",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain a Delaunay edge flip with this fixed example. Points are A=(0,0), B=(4,0), C=(0,4), and D=(4,5) initially. Start with the diagonal B–C. Then move D to (4,3). Show how the circle through A,B,C detects that the current diagonal is no longer Delaunay and how the new diagonal changes the two triangles while preserving the boundary."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "ec327d15680aa47607eef22f41a7d1df23b254e1c9868c5eb551e9e29256d90c",
+  "firstTextMs": 7368,
+  "firstRenderedPanelMs": 25151,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 25151,
+      "renderMs": 302.37
+    }
+  ],
+  "usage": {
+    "input_tokens": 1714,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1186,
+    "output_tokens_details": {
+      "reasoning_tokens": 283
+    },
+    "total_tokens": 2900,
+    "attribution": {
+      "items": {
+        "msg_0c5eb53a67bd5bec016b0c587a09a487d287f89f36f03202ce": {
+          "input_tokens": 108,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 108,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0c5eb53a67bd5bec016b0c5881065487d2b7b4e5518cdc7f91": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 903,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 903
+            }
+          ]
+        },
+        "rs_0c5eb53a67bd5bec016b0c5881065887d28b73316e3171d3b4": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 283
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1604,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 25152,
+  "charsPerSecond": 122,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"When the Circumcircle Forces a Flip\",\n  \"height\": 458,\n  \"program\": \"const ink=colors.black.ink, blue=colors.blue.ink, orange=colors.orange.ink, teal=colors.teal.ink; const r=Math.sqrt(8); const stages=[{title:'1  ·  Start with B–C',y:5,caption:'Outside: keep B–C',test:'$D=(4,5):\\\\quad 13>8$'},{title:'2  ·  Move D Down',y:3,caption:'Inside: B–C fails',test:'$D=(4,3):\\\\quad 5<8$'},{title:'3  ·  Flip to A–D',y:3,caption:'Replace the two triangles',test:'$ABC,\\\\ BCD\\\\;\\\\longrightarrow\\\\; ABD,\\\\ ACD$'}]; stages.forEach((s,i)=>{const l=14+330*i; const f=fig.frame([l+34,58,248,248],[-1.1,5.1],[-0.6,5.6]); const A=f.at(0,0),B=f.at(4,0),C=f.at(0,4),D=f.at(4,s.y),O=f.at(2,2); const c=i===2?teal:i===1?orange:blue; fig.textBox([l,8,312,34],s.title,{size:21,color:ink,weight:700,align:'center'}); if(i<2){draw('circle',{cx:O[0],cy:O[1],r:40*r,fill:colors.blue.fill,'fill-opacity':0.38,stroke:blue,'stroke-width':2,'stroke-dasharray':'6 4'});} else {fig.path([A,B,D,A],'none',colors.teal.fill,0); fig.path([A,D,C,A],'none',colors.blue.fill,0);} [[A,B],[B,D],[D,C],[C,A]].forEach(([a,b])=>fig.line(a,b,ink,2.4)); fig.line(i===2?A:B,i===2?D:C,c,4.5); if(i===1){const P=f.at(4,5);draw('circle',{cx:P[0],cy:P[1],r:4.5,fill:'none',stroke:orange,'stroke-width':1.5});fig.arrow([P[0],P[1]+9],[D[0],D[1]-10],orange);} [[A,'A',-12,18,'end'],[B,'B',12,18,'start'],[C,'C',-12,-6,'end'],[D,'D',12,5,'start']].forEach(([p,n,dx,dy,anchor])=>{draw('circle',{cx:p[0],cy:p[1],r:4.6,fill:n==='D'&&i===1?orange:ink,stroke:'white','stroke-width':1});fig.text(p[0]+dx,p[1]+dy,n,18,ink,anchor);}); fig.textBox([l,317,312,28],s.caption,{size:19,color:c,weight:700,align:'center'});fig.textBox([l,347,312,28],s.test,{size:18,color:ink,weight:500,align:'center'});}); fig.line([29,390],[971,390],colors.neutral.ink,1); fig.textBox([30,400,460,48],'Circumcircle of $ABC$: $(x-2)^2+(y-2)^2=8$.\\\\nCompare D’s squared distance from $(2,2)$ with $8$.',{size:17,color:ink,weight:500}); fig.textBox([519,400,448,48],'The flip changes only the shared edge.\\\\nAfter D moves, the boundary stays A–B–D–C–A.',{size:17,color:ink,weight:500});\"\n}",
+  "status": "complete",
+  "elapsedMs": 25152,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 25,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 25,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "delaunay-flip-moving-corner--sol--native.png",
+    "sha256": "e3376211fa0d3ebe1ef09bc80e26a1ea6dc68daf4b41148b895cfcae52730fdd"
+  }
+}

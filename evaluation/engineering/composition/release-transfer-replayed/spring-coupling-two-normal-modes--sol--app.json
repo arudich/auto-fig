@@ -1,0 +1,58 @@
+{
+  "id": "spring-coupling-two-normal-modes",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "app",
+  "sourceBatch": "composition/release-transfer",
+  "source": "spring-coupling-two-normal-modes--sol--app.json",
+  "originalStatus": "complete",
+  "rawSha256": "0108c43b7a9fc8b398b63e4a4d9bc8a4bb4e1b2185228fd33c898b54b36f97c7",
+  "rendererSha256": "b3aa4a510534ce171c41c766508356ad63f5ab249b17c66677e37c74d76632b6",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "normal_modes",
+      "kind": "vector",
+      "headline": "Two-Mass Normal Modes: The Center Spring Sets the Frequency Split",
+      "title": "Same Masses and Springs, Different Motion",
+      "titleRole": "subtitle",
+      "span": "full",
+      "height": 704,
+      "key": "Blue arrows: displacement from equilibrium. Purple arrows: net restoring force, drawn to a common scale.",
+      "program": "const ink='#233344', gray='#596674', pale='#c4ccd4', teal='#146c5a', blue='#355f97', purple='#70418e'; const X=[210,440], W=[54,596], a=39, r=21; const T=(x,y,s,n=20,c=ink)=>fig.text(x,y,s,n,c,'start'); function wall(x,y,sgn){fig.line([x,y-23],[x,y+23],gray,3);for(let j=-18;j<=18;j+=9)fig.line([x,y+j],[x+sgn*10,y+j+7],gray,1.5);} function spring(l,u,y,c){const p=[[l,y],[l+10,y]];for(let j=0;j<16;j++)p.push([l+10+(u-l-20)*(j+0.5)/16,y+(j%2?8:-8)]);p.push([u-10,y],[u,y]);fig.path(p,c,'none',2.8);} function chain(y,P){wall(W[0],y,-1);wall(W[1],y,1);spring(W[0],P[0]-r,y,gray);spring(P[0]+r,P[1]-r,y,teal);spring(P[1]+r,W[1],y,gray);P.forEach((x,i)=>{fig.rect({x:x-r,y:y-r,width:2*r,height:2*r,rx:5,fill:'#e5edf6',stroke:blue});fig.text(x,y,i===0?'1':'2',19,ink);});} function span(l,u,y,s){fig.line([l,y],[u,y],teal,1.6);for(const x of [l,u])fig.line([x,y-6],[x,y+6],teal,1.6);fig.text((l+u)/2,y+17,s,17,teal);} function guide(x,y){draw('line',{x1:x,x2:x,y1:y-52,y2:y+21,stroke:pale,'stroke-width':1.5,'stroke-dasharray':'4 4'});} T(44,22,'Equilibrium',23);chain(66,X);span(X[0]+r,X[1]-r,98,'L₀');T(638,44,'Both masses are 1; all three spring constants are 1.',16);T(638,72,'L₀ is the center spring’s equilibrium length.',17,teal);T(638,98,'Right is positive; a is the displacement amplitude.',16,gray); function mode(y,signs,heading,stretch,detail,force,freq,mag){fig.line([43,y-106],[958,y-106],'#dce2e8',1);T(44,y-80,heading,25);const P=X.map((x,i)=>x+a*signs[i]);X.forEach((x,i)=>{guide(x,y);fig.arrow([x,y-40],[P[i],y-40],blue);fig.text((x+P[i])/2,y-56,signs[i]>0?'+a':'−a',17,blue);});chain(y,P);span(P[0]+r,P[1]-r,y+36,stretch);P.forEach((x,i)=>fig.arrow([x,y+84],[x-signs[i]*mag*25,y+84],purple));T(638,y-50,detail[0],21,teal);T(638,y-19,detail[1],17);T(638,y+7,detail[2],17);T(638,y+47,force,21,purple);T(638,y+82,freq,21,ink);} mode(238,[1,1],'In Phase: Both Move Together','L₀ — Unchanged',['The Center Spring Does Not Change Length','Its ends shift equally, so it exerts no force.','Only the wall spring restores each mass.'],'Net force:  F₁ = −a,  F₂ = −a','Angular frequency:  ω = 1 rad/s',1);mode(473,[-1,1],'Out of Phase: Equal and Opposite Motion','L₀ + 2a — Stretched',['The Center Spring Stretches by 2a','Each wall spring pushes inward with force a.','The center spring also pulls inward with force 2a.'],'Net force:  F₁ = +3a,  F₂ = −3a','Angular frequency:  ω = √3 rad/s',3);fig.line([43,579],[958,579],'#dce2e8',1);T(45,605,'The center spring stays unchanged throughout in-phase motion. In the other mode, it alternately',18);T(45,631,'stretches and compresses, adding a restoring force in both halves of the cycle.',18);T(45,671,'With unit mass, Fᵢ = −ω²xᵢ: three times the restoring force at the same displacement means √3 times the frequency.',17,purple);"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "normal_modes",
+        "labelCount": 32,
+        "clipped": [
+          "Both masses are 1; all three spring constants are 1.",
+          "Right is positive; a is the displacement amplitude.",
+          "The Center Spring Does Not Change Length",
+          "The center spring also pulls inward with force 2a."
+        ],
+        "overlaps": [],
+        "overlapCount": 0,
+        "strokeLabelRisks": [],
+        "croppedGeometryCount": 0,
+        "croppedGeometry": []
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 113,
+  "panels": [
+    {
+      "id": "normal_modes",
+      "kind": "vector",
+      "readyMs": 113,
+      "renderMs": 113.16
+    }
+  ],
+  "totalMs": 113,
+  "charsPerSecond": 27748,
+  "status": "complete"
+}

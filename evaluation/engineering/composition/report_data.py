@@ -101,3 +101,31 @@ def report_data():
         timingNote='First server panel time uses prompts where both arms rendered a panel.',
         qualityNote='Clear means engineering review passed fidelity, visible evidence and readability. No new figures have a reader acceptance.',
         examples=examples,candidates=candidates)
+
+
+def release_data():
+    data = study('release-transfer')
+    tags = {
+        'heap-root-removed-sift-down': 'Heap Deletion',
+        'rank-one-amendment-inverse-action': 'Inverse Update',
+        'spring-coupling-two-normal-modes': 'Coupled Springs',
+        'pooled-rate-reversal-from-weights': 'Pooled Rates',
+        'unwrap-phase-at-one-discontinuity': 'Phase Unwrapping',
+        'edit-distance-adjacent-transposition': 'Edit Distance',
+        'delaunay-flip-moving-corner': 'Delaunay Edge Flip',
+        'expected-steps-absorbing-network': 'Expected Exit Time',
+    }
+    cases = {}
+    for row in data['rows']:
+        case = cases.setdefault(row['id'], {'label':tags[row['id']]})
+        case[row['arm']] = {key:row[key] for key in ('totalTokens','displayable','strict','firstSeconds','status')}
+    summary = comparison('release-transfer','Released Library')
+    gain = summary['firstPanelGainSeconds']
+    summary.update(firstPanelDifferenceSeconds=abs(gain),
+                   firstPanelDirection='compact earlier' if gain>0 else 'compact later' if gain<0 else 'same time')
+    replay = study('release-transfer-replayed')['arms']
+    return dict(cases=list(cases.values()), summary=summary,
+                replays=dict(compactRendered=replay['native']['statuses'].get('complete',0),
+                             fullRendered=replay['app']['statuses'].get('complete',0)),
+                decision='Keep the full Sol reference as the default. Offer compact composition on request.',
+                scope='Eight new paired prompts on the same released renderer. Clear figures pass engineering review.')

@@ -1,0 +1,211 @@
+{
+  "id": "heap-root-removed-sift-down",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Delete the Minimum, Then Sift Down",
+      "height": 704,
+      "roles": {
+        "mover": [
+          "blue",
+          "Track 7"
+        ],
+        "chosen": [
+          "teal",
+          "Smaller Child"
+        ],
+        "removed": [
+          "orange",
+          "Minimum Removed"
+        ]
+      },
+      "data": {
+        "stages": [
+          {
+            "title": "1  Start at the Root",
+            "note": "Remove the minimum, 1. Use the last entry, 7, to fill its place.",
+            "a": [
+              1,
+              3,
+              5,
+              8,
+              6,
+              9,
+              7
+            ],
+            "picked": null
+          },
+          {
+            "title": "2  Move 7 to the Root",
+            "note": "The last slot is gone. At the root, 7 is larger than both children.",
+            "a": [
+              7,
+              3,
+              5,
+              8,
+              6,
+              9,
+              null
+            ],
+            "picked": null
+          },
+          {
+            "title": "3  Swap With 3",
+            "note": "Of the two children, 3 and 5, choose 3. The 7 moves to slot 1.",
+            "a": [
+              3,
+              7,
+              5,
+              8,
+              6,
+              9,
+              null
+            ],
+            "picked": 3
+          },
+          {
+            "title": "4  Swap With 6",
+            "note": "Of the two children, 8 and 6, choose 6. The 7 is now a leaf: stop.",
+            "a": [
+              3,
+              6,
+              5,
+              8,
+              7,
+              9,
+              null
+            ],
+            "picked": 6
+          }
+        ]
+      },
+      "program": "const ink='#172436', muted='#4B5C70', rule='#D7E0E9'; const bx=[250,149,351,98,200,300,402], by=[58,96,96,134,134,134,134]; const rect=(x,y,width,height,fill,stroke,rx=8)=>draw('rect',{x,y,width,height,rx,fill,stroke,'stroke-width':1.2}); const label=(x,y,width,height,text,size=17,color=ink,align='left')=>fig.textBox([x,y,width,height],text,{size,color,weight:700,align}); const shade=(v,s)=>v===7?colors.mover:v===1?colors.removed:v===s.picked&&v!==null?colors.chosen:{ink,fill:'#FFFFFF'}; label(28,2,470,25,'Tree  ·  Read Each Level Left to Right',20); label(524,2,450,25,'Level-Order Array  ·  Same Slot Numbers',20); const keys=[['Track 7',colors.mover,28],['Smaller child swapped up',colors.chosen,151],['Minimum removed',colors.removed,399]]; keys.forEach(([text,c,x])=>{rect(x,38,13,13,c.fill,c.ink,3);fig.text(x+21,50,text,15,muted,'start');}); data.stages.forEach((s,k)=>{const y=66+154*k; rect(18,y,964,148,k%2===0?'#F5F8FC':'#FFFFFF',rule,12); label(32,y+7,260,25,s.title,19); fig.text(302,y+26,s.note,17,muted,'start'); fig.line([493,y+41],[493,y+135],rule,1); s.a.forEach((v,i)=>{if(i>0&&v!==null){const p=Math.floor((i-1)/2);fig.line([bx[p],y+by[p]-8],[bx[i],y+by[i]-8],'#9AAAC0',1.6);}}); s.a.forEach((v,i)=>{const x=bx[i], cy=y+by[i]-8, ax=524+62*i, c=shade(v,s); fig.text(ax+26,y+65,String(i),15,muted,'middle'); if(v===null){draw('rect',{x:ax,y:y+76,width:52,height:39,rx:6,fill:'none',stroke:'#9AAAC0','stroke-dasharray':'4 3'});fig.text(ax+26,y+101,'—',19,muted,'middle');return;} const border=(v===7||v===1||v===s.picked)?c.ink:'#A4B3C5'; draw('circle',{cx:x,cy,r:15,fill:c.fill,stroke:border,'stroke-width':1.5});label(x-15,cy-13,30,26,String(v),20,c.ink,'center');fig.text(x+22,cy+5,String(i),14,muted,'start');rect(ax,y+76,52,39,c.fill,border,6);label(ax,y+76,52,39,String(v),21,c.ink,'center');});}); fig.text(524,698,'—  Slot no longer in the heap',15,muted,'start');",
+      "title": ""
+    }
+  ],
+  "prompt": "Explain deleting the minimum from the binary min-heap stored as [1,3,5,8,6,9,7]. Show how the last entry temporarily takes the root and how the choice of smaller child restores order. The reader should see which positions change in the tree and in its level-order storage without memorizing one view before reading the other.",
+  "instructionsSha256": "6bbffeeac0f6910d94f5a3c9d025f395c7c9fe47fa2229810dd7af0dfb850f58",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain deleting the minimum from the binary min-heap stored as [1,3,5,8,6,9,7]. Show how the last entry temporarily takes the root and how the choice of smaller child restores order. The reader should see which positions change in the tree and in its level-order storage without memorizing one view before reading the other."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "ec327d15680aa47607eef22f41a7d1df23b254e1c9868c5eb551e9e29256d90c",
+  "firstTextMs": 11500,
+  "firstRenderedPanelMs": 32275,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 32275,
+      "renderMs": 138.65
+    }
+  ],
+  "usage": {
+    "input_tokens": 1695,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1536,
+    "output_tokens_details": {
+      "reasoning_tokens": 415
+    },
+    "total_tokens": 3231,
+    "attribution": {
+      "items": {
+        "msg_094d7e5b864b7619016b0c5815868887d29925bbdc51a36eb5": {
+          "input_tokens": 89,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 89,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_094d7e5b864b7619016b0c5820451887d2b9016fc2c28165ec": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1121,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1121
+            }
+          ]
+        },
+        "rs_094d7e5b864b7619016b0c582030e887d28342219d7cc570da": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 415
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1604,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 32277,
+  "charsPerSecond": 137,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Delete the Minimum, Then Sift Down\",\n  \"height\": 704,\n  \"roles\": {\n    \"mover\": [\"blue\", \"Track 7\"],\n    \"chosen\": [\"teal\", \"Smaller Child\"],\n    \"removed\": [\"orange\", \"Minimum Removed\"]\n  },\n  \"data\": {\n    \"stages\": [\n      {\"title\": \"1  Start at the Root\", \"note\": \"Remove the minimum, 1. Use the last entry, 7, to fill its place.\", \"a\": [1, 3, 5, 8, 6, 9, 7], \"picked\": null},\n      {\"title\": \"2  Move 7 to the Root\", \"note\": \"The last slot is gone. At the root, 7 is larger than both children.\", \"a\": [7, 3, 5, 8, 6, 9, null], \"picked\": null},\n      {\"title\": \"3  Swap With 3\", \"note\": \"Of the two children, 3 and 5, choose 3. The 7 moves to slot 1.\", \"a\": [3, 7, 5, 8, 6, 9, null], \"picked\": 3},\n      {\"title\": \"4  Swap With 6\", \"note\": \"Of the two children, 8 and 6, choose 6. The 7 is now a leaf: stop.\", \"a\": [3, 6, 5, 8, 7, 9, null], \"picked\": 6}\n    ]\n  },\n  \"program\": \"const ink='#172436', muted='#4B5C70', rule='#D7E0E9'; const bx=[250,149,351,98,200,300,402], by=[58,96,96,134,134,134,134]; const rect=(x,y,width,height,fill,stroke,rx=8)=>draw('rect',{x,y,width,height,rx,fill,stroke,'stroke-width':1.2}); const label=(x,y,width,height,text,size=17,color=ink,align='left')=>fig.textBox([x,y,width,height],text,{size,color,weight:700,align}); const shade=(v,s)=>v===7?colors.mover:v===1?colors.removed:v===s.picked&&v!==null?colors.chosen:{ink,fill:'#FFFFFF'}; label(28,2,470,25,'Tree  ·  Read Each Level Left to Right',20); label(524,2,450,25,'Level-Order Array  ·  Same Slot Numbers',20); const keys=[['Track 7',colors.mover,28],['Smaller child swapped up',colors.chosen,151],['Minimum removed',colors.removed,399]]; keys.forEach(([text,c,x])=>{rect(x,38,13,13,c.fill,c.ink,3);fig.text(x+21,50,text,15,muted,'start');}); data.stages.forEach((s,k)=>{const y=66+154*k; rect(18,y,964,148,k%2===0?'#F5F8FC':'#FFFFFF',rule,12); label(32,y+7,260,25,s.title,19); fig.text(302,y+26,s.note,17,muted,'start'); fig.line([493,y+41],[493,y+135],rule,1); s.a.forEach((v,i)=>{if(i>0&&v!==null){const p=Math.floor((i-1)/2);fig.line([bx[p],y+by[p]-8],[bx[i],y+by[i]-8],'#9AAAC0',1.6);}}); s.a.forEach((v,i)=>{const x=bx[i], cy=y+by[i]-8, ax=524+62*i, c=shade(v,s); fig.text(ax+26,y+65,String(i),15,muted,'middle'); if(v===null){draw('rect',{x:ax,y:y+76,width:52,height:39,rx:6,fill:'none',stroke:'#9AAAC0','stroke-dasharray':'4 3'});fig.text(ax+26,y+101,'—',19,muted,'middle');return;} const border=(v===7||v===1||v===s.picked)?c.ink:'#A4B3C5'; draw('circle',{cx:x,cy,r:15,fill:c.fill,stroke:border,'stroke-width':1.5});label(x-15,cy-13,30,26,String(v),20,c.ink,'center');fig.text(x+22,cy+5,String(i),14,muted,'start');rect(ax,y+76,52,39,c.fill,border,6);label(ax,y+76,52,39,String(v),21,c.ink,'center');});}); fig.text(524,698,'—  Slot no longer in the heap',15,muted,'start');\"\n}",
+  "status": "complete",
+  "elapsedMs": 32277,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 120,
+        "clipped": [
+          "—  Slot no longer in the heap"
+        ],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 120,
+          "clipped": [
+            "—  Slot no longer in the heap"
+          ],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "heap-root-removed-sift-down--sol--native.png",
+    "sha256": "3374eaefcf413265f679d55b5cd3a8dfd6733f5fe10f6ee93977016ef0bcc684"
+  }
+}

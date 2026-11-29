@@ -1,0 +1,310 @@
+{
+  "id": "expected-steps-absorbing-network",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Count One Step, Then Average",
+      "rows": [
+        [
+          "routes"
+        ],
+        [
+          "equations"
+        ],
+        [
+          "results"
+        ]
+      ],
+      "roles": {
+        "landA": "blue",
+        "landB": "teal",
+        "exit": "orange"
+      },
+      "blocks": {
+        "routes": {
+          "kind": "flow",
+          "title": "First Step From A",
+          "direction": "auto",
+          "stages": [
+            [
+              "start"
+            ],
+            [
+              "a",
+              "b",
+              "exit"
+            ]
+          ],
+          "nodes": {
+            "start": [
+              "Start at A · Count 1 step",
+              "neutral"
+            ],
+            "a": [
+              "Back at A · $a$ steps left on average",
+              "@landA"
+            ],
+            "b": [
+              "At B · $b$ steps left on average",
+              "@landB"
+            ],
+            "exit": [
+              "At Exit · $0$ steps left",
+              "@exit"
+            ]
+          },
+          "links": [
+            [
+              "start",
+              "a",
+              "$\\frac{1}{4}$",
+              "@landA"
+            ],
+            [
+              "start",
+              "b",
+              "$\\frac{1}{2}$",
+              "@landB"
+            ],
+            [
+              "start",
+              "exit",
+              "$\\frac{1}{4}$",
+              "@exit"
+            ]
+          ]
+        },
+        "equations": {
+          "kind": "matrix",
+          "title": "Average the Work Left After That Step",
+          "cols": [
+            "Expected Total",
+            "Step Taken",
+            "Land at A",
+            "Land at B",
+            "Land at Exit"
+          ],
+          "values": [
+            [
+              [
+                "$a =$",
+                "@landA"
+              ],
+              "$1$",
+              [
+                "$+\\frac{1}{4}a$",
+                "@landA"
+              ],
+              [
+                "$+\\frac{1}{2}b$",
+                "@landB"
+              ],
+              [
+                "$+\\frac{1}{4}\\cdot 0$",
+                "@exit"
+              ]
+            ],
+            [
+              [
+                "$b =$",
+                "@landB"
+              ],
+              "$1$",
+              [
+                "$+\\frac{1}{4}a$",
+                "@landA"
+              ],
+              [
+                "$+\\frac{1}{4}b$",
+                "@landB"
+              ],
+              [
+                "$+\\frac{1}{2}\\cdot 0$",
+                "@exit"
+              ]
+            ]
+          ]
+        },
+        "results": {
+          "kind": "steps",
+          "title": "Solve the Two Equations Together",
+          "style": "results",
+          "items": [
+            [
+              "Starting at A",
+              "$a = \\frac{20}{7}$ steps",
+              "@landA"
+            ],
+            [
+              "Starting at B",
+              "$b = \\frac{16}{7}$ steps",
+              "@landB"
+            ]
+          ]
+        }
+      },
+      "height": 717,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 8,
+          "blocks": [
+            {
+              "id": "routes",
+              "x": 24,
+              "y": 8,
+              "width": 952,
+              "height": 303
+            }
+          ]
+        },
+        {
+          "top": 336,
+          "blocks": [
+            {
+              "id": "equations",
+              "x": 24,
+              "y": 336,
+              "width": 952,
+              "height": 177
+            }
+          ]
+        },
+        {
+          "top": 538,
+          "blocks": [
+            {
+              "id": "results",
+              "x": 24,
+              "y": 538,
+              "width": 952,
+              "height": 154
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "Draw why the expected number of steps to exit a two-state random walk solves coupled equations. From A the probabilities are 1/4 to A, 1/2 to B and 1/4 to Exit. From B they are 1/4 to A, 1/4 to B and 1/2 to Exit. Show how taking one step adds one before averaging the remaining work, and tie each term in one equation to a visible route. Show the two expected step counts.",
+  "instructionsSha256": "6bbffeeac0f6910d94f5a3c9d025f395c7c9fe47fa2229810dd7af0dfb850f58",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Draw why the expected number of steps to exit a two-state random walk solves coupled equations. From A the probabilities are 1/4 to A, 1/2 to B and 1/4 to Exit. From B they are 1/4 to A, 1/4 to B and 1/2 to Exit. Show how taking one step adds one before averaging the remaining work, and tie each term in one equation to a visible route. Show the two expected step counts."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "ec327d15680aa47607eef22f41a7d1df23b254e1c9868c5eb551e9e29256d90c",
+  "firstTextMs": 8192,
+  "firstRenderedPanelMs": 19063,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 19063,
+      "renderMs": 2.02
+    }
+  ],
+  "usage": {
+    "input_tokens": 1724,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 876,
+    "output_tokens_details": {
+      "reasoning_tokens": 314
+    },
+    "total_tokens": 2600,
+    "attribution": {
+      "items": {
+        "msg_0d39949a6cbf08f0016b0c58a2860087d2b38cc7ffecafc7a0": {
+          "input_tokens": 118,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 118,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0d39949a6cbf08f0016b0c58aa200887d2a78c5be34bef63f6": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 562,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 562
+            }
+          ]
+        },
+        "rs_0d39949a6cbf08f0016b0c58aa200c87d282e9e331a53913a0": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 314
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1604,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 19064,
+  "charsPerSecond": 151,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"Count One Step, Then Average\",\n  \"rows\": [[\"routes\"], [\"equations\"], [\"results\"]],\n  \"roles\": {\n    \"landA\": \"blue\",\n    \"landB\": \"teal\",\n    \"exit\": \"orange\"\n  },\n  \"blocks\": {\n    \"routes\": {\n      \"kind\": \"flow\",\n      \"title\": \"First Step From A\",\n      \"direction\": \"auto\",\n      \"stages\": [[\"start\"], [\"a\", \"b\", \"exit\"]],\n      \"nodes\": {\n        \"start\": [\"Start at A · Count 1 step\", \"neutral\"],\n        \"a\": [\"Back at A · $a$ steps left on average\", \"@landA\"],\n        \"b\": [\"At B · $b$ steps left on average\", \"@landB\"],\n        \"exit\": [\"At Exit · $0$ steps left\", \"@exit\"]\n      },\n      \"links\": [\n        [\"start\", \"a\", \"$\\\\frac{1}{4}$\", \"@landA\"],\n        [\"start\", \"b\", \"$\\\\frac{1}{2}$\", \"@landB\"],\n        [\"start\", \"exit\", \"$\\\\frac{1}{4}$\", \"@exit\"]\n      ]\n    },\n    \"equations\": {\n      \"kind\": \"matrix\",\n      \"title\": \"Average the Work Left After That Step\",\n      \"cols\": [\"Expected Total\", \"Step Taken\", \"Land at A\", \"Land at B\", \"Land at Exit\"],\n      \"values\": [\n        [[\"$a =$\", \"@landA\"], \"$1$\", [\"$+\\\\frac{1}{4}a$\", \"@landA\"], [\"$+\\\\frac{1}{2}b$\", \"@landB\"], [\"$+\\\\frac{1}{4}\\\\cdot 0$\", \"@exit\"]],\n        [[\"$b =$\", \"@landB\"], \"$1$\", [\"$+\\\\frac{1}{4}a$\", \"@landA\"], [\"$+\\\\frac{1}{4}b$\", \"@landB\"], [\"$+\\\\frac{1}{2}\\\\cdot 0$\", \"@exit\"]]\n      ]\n    },\n    \"results\": {\n      \"kind\": \"steps\",\n      \"title\": \"Solve the Two Equations Together\",\n      \"style\": \"results\",\n      \"items\": [\n        [\"Starting at A\", \"$a = \\\\frac{20}{7}$ steps\", \"@landA\"],\n        [\"Starting at B\", \"$b = \\\\frac{16}{7}$ steps\", \"@landB\"]\n      ]\n    }\n  }\n}",
+  "status": "complete",
+  "elapsedMs": 19064,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 32,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 32,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "expected-steps-absorbing-network--sol--native.png",
+    "sha256": "c009da06a9d4957a893b63b239cec6828e6b67e5dded250e1d7665cec9f00d03"
+  }
+}

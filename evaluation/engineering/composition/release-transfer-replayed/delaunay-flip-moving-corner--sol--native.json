@@ -1,0 +1,50 @@
+{
+  "id": "delaunay-flip-moving-corner",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "sourceBatch": "composition/release-transfer",
+  "source": "delaunay-flip-moving-corner--sol--native.json",
+  "originalStatus": "complete",
+  "rawSha256": "5e2eb368c40ccc3d2ba2005c24f3822324c7b62b6db9c0a09c3044d5797d829d",
+  "rendererSha256": "b3aa4a510534ce171c41c766508356ad63f5ab249b17c66677e37c74d76632b6",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "When the Circumcircle Forces a Flip",
+      "height": 458,
+      "program": "const ink=colors.black.ink, blue=colors.blue.ink, orange=colors.orange.ink, teal=colors.teal.ink; const r=Math.sqrt(8); const stages=[{title:'1  ·  Start with B–C',y:5,caption:'Outside: keep B–C',test:'$D=(4,5):\\quad 13>8$'},{title:'2  ·  Move D Down',y:3,caption:'Inside: B–C fails',test:'$D=(4,3):\\quad 5<8$'},{title:'3  ·  Flip to A–D',y:3,caption:'Replace the two triangles',test:'$ABC,\\ BCD\\;\\longrightarrow\\; ABD,\\ ACD$'}]; stages.forEach((s,i)=>{const l=14+330*i; const f=fig.frame([l+34,58,248,248],[-1.1,5.1],[-0.6,5.6]); const A=f.at(0,0),B=f.at(4,0),C=f.at(0,4),D=f.at(4,s.y),O=f.at(2,2); const c=i===2?teal:i===1?orange:blue; fig.textBox([l,8,312,34],s.title,{size:21,color:ink,weight:700,align:'center'}); if(i<2){draw('circle',{cx:O[0],cy:O[1],r:40*r,fill:colors.blue.fill,'fill-opacity':0.38,stroke:blue,'stroke-width':2,'stroke-dasharray':'6 4'});} else {fig.path([A,B,D,A],'none',colors.teal.fill,0); fig.path([A,D,C,A],'none',colors.blue.fill,0);} [[A,B],[B,D],[D,C],[C,A]].forEach(([a,b])=>fig.line(a,b,ink,2.4)); fig.line(i===2?A:B,i===2?D:C,c,4.5); if(i===1){const P=f.at(4,5);draw('circle',{cx:P[0],cy:P[1],r:4.5,fill:'none',stroke:orange,'stroke-width':1.5});fig.arrow([P[0],P[1]+9],[D[0],D[1]-10],orange);} [[A,'A',-12,18,'end'],[B,'B',12,18,'start'],[C,'C',-12,-6,'end'],[D,'D',12,5,'start']].forEach(([p,n,dx,dy,anchor])=>{draw('circle',{cx:p[0],cy:p[1],r:4.6,fill:n==='D'&&i===1?orange:ink,stroke:'white','stroke-width':1});fig.text(p[0]+dx,p[1]+dy,n,18,ink,anchor);}); fig.textBox([l,317,312,28],s.caption,{size:19,color:c,weight:700,align:'center'});fig.textBox([l,347,312,28],s.test,{size:18,color:ink,weight:500,align:'center'});}); fig.line([29,390],[971,390],colors.neutral.ink,1); fig.textBox([30,400,460,48],'Circumcircle of $ABC$: $(x-2)^2+(y-2)^2=8$.\\nCompare D’s squared distance from $(2,2)$ with $8$.',{size:17,color:ink,weight:500}); fig.textBox([519,400,448,48],'The flip changes only the shared edge.\\nAfter D moves, the boundary stays A–B–D–C–A.',{size:17,color:ink,weight:500});",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 25,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0,
+        "strokeLabelRisks": [],
+        "croppedGeometryCount": 0,
+        "croppedGeometry": []
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 294,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 294,
+      "renderMs": 293.6
+    }
+  ],
+  "totalMs": 294,
+  "charsPerSecond": 7404,
+  "status": "complete"
+}

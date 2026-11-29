@@ -1,0 +1,264 @@
+{
+  "id": "edit-distance-adjacent-transposition",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "One Swap Saves an Edit",
+      "rows": [
+        [
+          "evidence"
+        ],
+        [
+          "paths"
+        ],
+        [
+          "result"
+        ]
+      ],
+      "blocks": {
+        "evidence": {
+          "kind": "steps",
+          "items": [
+            [
+              "Reversed Pair",
+              "$\\mathrm{f}[\\mathrm{or}]\\mathrm{m} \\;\\to\\; \\mathrm{f}[\\mathrm{ro}]\\mathrm{m}$",
+              "teal",
+              "Start after matching f for free. Each node shows the running cost for the source / target prefixes below it."
+            ]
+          ]
+        },
+        "paths": {
+          "kind": "vector",
+          "height": 194,
+          "views": [
+            {
+              "label": "Ordinary Levenshtein",
+              "swap": false
+            },
+            {
+              "label": "With Adjacent Transposition",
+              "swap": true
+            }
+          ],
+          "program": "const x=[.10,.365,.635,.90].map(t=>t*w), y=118, r=16; const blue=colors.blue.ink, teal=colors.teal.ink, neutral=colors.neutral.ink; const prefix=['f / f','fo / fr','for / fro','form / from']; const states=['$D(1,1)$','$D(2,2)$','$D(3,3)$','$D(4,4)$']; const costs=view.swap?[0,null,1,1]:[0,1,2,2]; function edge(i,j,label,cost,ink){const mid=(x[i]+x[j])/2; fig.arrow([x[i]+r+3,y],[x[j]-r-3,y],ink); fig.text(mid,76,label,14,ink,'middle'); fig.text(mid,95,cost,13,ink,'middle');} if(view.swap){const a=x[0], b=x[2], top=y-r-3; draw('path',{d:`M ${a} ${top} C ${a} 30 ${b} 30 ${b} ${top}`,fill:'none',stroke:teal,'stroke-width':2.5}); draw('polygon',{points:`${b-5},${top-9} ${b+5},${top-9} ${b},${top+1}`,fill:teal}); fig.text((a+b)/2,36,'swap or → ro · +1',15,teal,'middle');}else{edge(0,1,'o → r','+1',blue);edge(1,2,'r → o','+1',blue);} edge(2,3,'match m','+0',neutral); for(let i=0;i<4;i++){if(costs[i]===null)continue;const tone=i===0?'neutral':view.swap?'teal':'blue';const ink=colors[tone].ink;draw('circle',{cx:x[i],cy:y,r,fill:colors[tone].fill,stroke:ink,'stroke-width':i===3?3:1.5});fig.text(x[i],y+5,String(costs[i]),16,ink,'middle');fig.text(x[i],155,states[i],14,neutral,'middle');fig.text(x[i],176,prefix[i],13,neutral,'middle');}"
+        },
+        "result": {
+          "kind": "steps",
+          "style": "compare",
+          "items": [
+            [
+              "Ordinary Levenshtein",
+              "$D(4,4)=2$",
+              "blue",
+              "The reversed pair has two mismatches. One substitution fixes only one, and a single insertion or deletion changes the length."
+            ],
+            [
+              "With Adjacent Transposition",
+              "$D(4,4)=1$",
+              "teal",
+              "One swap fixes both mismatches, adding a direct dependency from $D(1,1)$ to $D(3,3)$."
+            ]
+          ]
+        }
+      },
+      "height": 561,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 8,
+          "blocks": [
+            {
+              "id": "evidence",
+              "x": 24,
+              "y": 8,
+              "width": 952,
+              "height": 131
+            }
+          ]
+        },
+        {
+          "top": 164,
+          "blocks": [
+            {
+              "id": "paths",
+              "x": 24,
+              "y": 164,
+              "width": 952,
+              "height": 194
+            }
+          ]
+        },
+        {
+          "top": 383,
+          "blocks": [
+            {
+              "id": "result",
+              "x": 24,
+              "y": 383,
+              "width": 952,
+              "height": 153
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "Compare ordinary Levenshtein edits with allowing an adjacent transposition on the words ‘form’ and ‘from’. Use a compact example that connects the changed substring to the cost table or its dependency graph. Show both ways to reach the final state and why the extra operation changes the cost.",
+  "instructionsSha256": "6bbffeeac0f6910d94f5a3c9d025f395c7c9fe47fa2229810dd7af0dfb850f58",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Compare ordinary Levenshtein edits with allowing an adjacent transposition on the words ‘form’ and ‘from’. Use a compact example that connects the changed substring to the cost table or its dependency graph. Show both ways to reach the final state and why the extra operation changes the cost."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "ec327d15680aa47607eef22f41a7d1df23b254e1c9868c5eb551e9e29256d90c",
+  "firstTextMs": 17126,
+  "firstRenderedPanelMs": 33007,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 33007,
+      "renderMs": 147.67
+    }
+  ],
+  "usage": {
+    "input_tokens": 1681,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1580,
+    "output_tokens_details": {
+      "reasoning_tokens": 731
+    },
+    "total_tokens": 3261,
+    "attribution": {
+      "items": {
+        "msg_0d98a1db0e8fc4f1016b0c5866be7087d29fc02ad153b598c2": {
+          "input_tokens": 75,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 75,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0d98a1db0e8fc4f1016b0c5877899c87d2957355bc2254c314": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 849,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 849
+            }
+          ]
+        },
+        "rs_0d98a1db0e8fc4f1016b0c5873236087d29535ab5f7df49eb6": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        },
+        "rs_0d98a1db0e8fc4f1016b0c58777ae487d2a5204b5cc7461c3f": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 215
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1604,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 33008,
+  "charsPerSecond": 150,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"One Swap Saves an Edit\",\n  \"rows\": [[\"evidence\"], [\"paths\"], [\"result\"]],\n  \"blocks\": {\n    \"evidence\": {\n      \"kind\": \"steps\",\n      \"items\": [\n        [\"Reversed Pair\", \"$\\\\mathrm{f}[\\\\mathrm{or}]\\\\mathrm{m} \\\\;\\\\to\\\\; \\\\mathrm{f}[\\\\mathrm{ro}]\\\\mathrm{m}$\", \"teal\", \"Start after matching f for free. Each node shows the running cost for the source / target prefixes below it.\"]\n      ]\n    },\n    \"paths\": {\n      \"kind\": \"vector\",\n      \"height\": 194,\n      \"views\": [\n        {\"label\": \"Ordinary Levenshtein\", \"swap\": false},\n        {\"label\": \"With Adjacent Transposition\", \"swap\": true}\n      ],\n      \"program\": \"const x=[.10,.365,.635,.90].map(t=>t*w), y=118, r=16; const blue=colors.blue.ink, teal=colors.teal.ink, neutral=colors.neutral.ink; const prefix=['f / f','fo / fr','for / fro','form / from']; const states=['$D(1,1)$','$D(2,2)$','$D(3,3)$','$D(4,4)$']; const costs=view.swap?[0,null,1,1]:[0,1,2,2]; function edge(i,j,label,cost,ink){const mid=(x[i]+x[j])/2; fig.arrow([x[i]+r+3,y],[x[j]-r-3,y],ink); fig.text(mid,76,label,14,ink,'middle'); fig.text(mid,95,cost,13,ink,'middle');} if(view.swap){const a=x[0], b=x[2], top=y-r-3; draw('path',{d:`M ${a} ${top} C ${a} 30 ${b} 30 ${b} ${top}`,fill:'none',stroke:teal,'stroke-width':2.5}); draw('polygon',{points:`${b-5},${top-9} ${b+5},${top-9} ${b},${top+1}`,fill:teal}); fig.text((a+b)/2,36,'swap or → ro · +1',15,teal,'middle');}else{edge(0,1,'o → r','+1',blue);edge(1,2,'r → o','+1',blue);} edge(2,3,'match m','+0',neutral); for(let i=0;i<4;i++){if(costs[i]===null)continue;const tone=i===0?'neutral':view.swap?'teal':'blue';const ink=colors[tone].ink;draw('circle',{cx:x[i],cy:y,r,fill:colors[tone].fill,stroke:ink,'stroke-width':i===3?3:1.5});fig.text(x[i],y+5,String(costs[i]),16,ink,'middle');fig.text(x[i],155,states[i],14,neutral,'middle');fig.text(x[i],176,prefix[i],13,neutral,'middle');}\"\n    },\n    \"result\": {\n      \"kind\": \"steps\",\n      \"style\": \"compare\",\n      \"items\": [\n        [\"Ordinary Levenshtein\", \"$D(4,4)=2$\", \"blue\", \"The reversed pair has two mismatches. One substitution fixes only one, and a single insertion or deletion changes the length.\"],\n        [\"With Adjacent Transposition\", \"$D(4,4)=1$\", \"teal\", \"One swap fixes both mismatches, adding a direct dependency from $D(1,1)$ to $D(3,3)$.\"]\n      ]\n    }\n  }\n}",
+  "status": "complete",
+  "elapsedMs": 33008,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 45,
+        "clipped": [
+          "$D(1,1)$",
+          "f / f",
+          "$D(2,2)$",
+          "fo / fr",
+          "$D(3,3)$",
+          "for / fro",
+          "$D(4,4)$",
+          "form / from",
+          "$D(1,1)$",
+          "f / f",
+          "$D(3,3)$",
+          "for / fro",
+          "$D(4,4)$",
+          "form / from"
+        ],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 45,
+          "clipped": [
+            "$D(1,1)$",
+            "f / f",
+            "$D(2,2)$",
+            "fo / fr",
+            "$D(3,3)$",
+            "for / fro",
+            "$D(4,4)$",
+            "form / from",
+            "$D(1,1)$",
+            "f / f",
+            "$D(3,3)$",
+            "for / fro",
+            "$D(4,4)$",
+            "form / from"
+          ],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "edit-distance-adjacent-transposition--sol--native.png",
+    "sha256": "b21a039735bc54087fec438255a6cb25f2eaca86ea3e9f357cd147b460eadf5f"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "spring-coupling-two-normal-modes",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "sourceBatch": "composition/release-transfer",
+  "source": "spring-coupling-two-normal-modes--sol--native.json",
+  "originalStatus": "failed",
+  "rawSha256": "5bb893f2379c49ed5ef395e551c8e6e3be1d7d4def3c2d20fa18aba1bb2c8da8",
+  "rendererSha256": "b3aa4a510534ce171c41c766508356ad63f5ab249b17c66677e37c74d76632b6",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "The Center Spring Sets the Modes Apart",
+      "height": 552,
+      "program": "const ink=colors.black.ink, muted=colors.neutral.ink, blue=colors.blue.ink, orange=colors.orange.ink, purple=colors.purple.ink; const box=(x,y,ww,hh,s,size,color=ink)=>fig.textBox([x,y,ww,hh],s,{size,color,weight:700}); const text=(x,y,s,size,color=ink,anchor='start')=>fig.text(x,y,s,size,color,anchor); const rule=(x1,y1,x2,y2)=>fig.line([x1,y1],[x2,y2],colors.neutral.fill,1.5); const spring=(l,r,y,c)=>{const p=[[l,y],[l+8,y]]; for(let i=1;i<=18;i++)p.push([l+8+(r-l-16)*i/19,y+(i%2?-8:8)]); p.push([r-8,y],[r,y]);fig.path(p,c,'none',2.4);}; const wall=(x,y,d)=>{for(let i=-23;i<=20;i+=8)fig.line([x+d*10,y+i+6],[x,y+i],muted,1.2);fig.line([x,y-27],[x,y+27],ink,2.4);}; text(40,28,'$m_1=m_2=1$; all three springs have $k=1$.',19); text(40,58,'Dashed lines: equilibrium',16,muted); fig.arrow([269,52],[295,52],blue);text(307,58,'displacement',16,blue); fig.arrow([435,52],[461,52],purple);text(473,58,'net restoring force',16,purple); text(953,58,'Positive is right →',16,muted,'end'); rule(40,75,960,75); const modes=[{top:85,title:'In Phase',sign:1,change:'$\\\\Delta\\\\ell=x_2-x_1=0$',why:'The center spring keeps its length. Only the wall springs restore the masses.',force:'$(F_1,F_2)=-1(x_1,x_2)$',freq:'$\\\\omega=1$ rad/s'},{top:297,title:'Out of Phase',sign:-1,change:'$\\\\Delta\\\\ell=x_2-x_1=-2a$',why:'The compressed center spring pushes outward, adding $2a$ to each wall spring’s restoring force.',force:'$(F_1,F_2)=-3(x_1,x_2)$',freq:'$\\\\omega=\\\\sqrt{3}$ rad/s'}]; for(const M of modes){const t=M.top,y=t+104, eq=[216,425], x=[250,425+34*M.sign], l=63,r=579,b=23; box(40,t,510,32,M.title,26); for(let i=0;i<2;i++){draw('line',{x1:eq[i],y1:y-37,x2:eq[i],y2:y+31,stroke:muted,'stroke-width':1.4,'stroke-dasharray':'4 4'});fig.arrow([eq[i],y-24],[x[i],y-24],blue);text((eq[i]+x[i])/2,y-35,i===1&&M.sign<0?'$-a$':'$+a$',16,blue,'middle');} wall(l,y,-1);wall(r,y,1);spring(l,x[0]-b,y,muted);spring(x[0]+b,x[1]-b,y,orange);spring(x[1]+b,r,y,muted); for(let i=0;i<2;i++){draw('rect',{x:x[i]-b,y:y-16,width:2*b,height:32,rx:5,fill:colors.blue.fill,stroke:blue,'stroke-width':2});text(x[i],y+5,i===0?'1':'2',16,blue,'middle');const len=M.sign===1?23:69;fig.arrow([x[i],y+44],[x[i]-(i===0?1:M.sign)*len,y+44],purple);} text((x[0]+x[1])/2,y+30,M.sign===1?'Unchanged':'Compressed',16,orange,'middle'); rule(609,t+9,609,t+188);box(631,t+2,325,25,'Center Spring Length Change',17,orange);text(631,t+52,M.change,23,orange);fig.textBox([631,t+63,327,53],M.why,{size:17,color:ink});text(631,t+143,M.force,22,purple);box(631,t+154,327,35,M.freq,26,purple); } rule(40,286,960,286);rule(40,503,960,503);text(40,532,'Same mass, stronger restoring force: $F_i=-m_i\\\\omega^2 x_i$, so 3× the force per displacement gives $\\\\sqrt{3}$× the frequency.',19);",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 31,
+        "clipped": [
+          "Same mass, stronger restoring force: $F_i=-m_i\\omega^2 x_i$, so 3× the force per displacement gives $\\sqrt{3}$× the frequency."
+        ],
+        "overlaps": [],
+        "overlapCount": 0,
+        "strokeLabelRisks": [],
+        "croppedGeometryCount": 0,
+        "croppedGeometry": []
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 224,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 224,
+      "renderMs": 223.63
+    }
+  ],
+  "totalMs": 224,
+  "charsPerSecond": 12973,
+  "status": "complete"
+}

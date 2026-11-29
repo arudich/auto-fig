@@ -1,0 +1,135 @@
+{
+  "id": "delaunay-flip-moving-corner",
+  "model": "gpt-6.2-sol",
+  "condition": "app",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Delaunay Edge Flips: The Empty-Circle Test",
+      "title": "Flip the Shared Edge When the Opposite Vertex Enters the Circumcircle",
+      "titleRole": "subtitle",
+      "span": "full",
+      "height": 432,
+      "program": "const ink='#243247', blue='#355f97', red='#a12e36', teal='#146c5a', gray='#687585'; const fixed={A:[0,0],B:[4,0],C:[0,4]}; const states=[{title:'1. Start With B–C',y:5,edge:['B','C'],tri:['ABC','BCD'],tone:blue,fill:['#edf3fb','#d9e8fa'],result:'D Is Outside → Keep B–C'},{title:'2. Move D Down',y:3,edge:['B','C'],tri:['ABC','BCD'],tone:red,fill:['#fdf1f1','#f9d9d8'],result:'D Is Inside → Flip B–C'},{title:'3. Draw A–D Instead',y:3,edge:['A','D'],tri:['ABD','ACD'],tone:teal,fill:['#e9f5f1','#c4e8dd'],result:'Same Boundary, New Triangles'}]; function text(x,y,t,size=17,color=ink,anchor='middle',bold=false){draw('text',{x,y,fill:color,'font-size':size,'text-anchor':anchor,'font-weight':bold?700:400},t);} function dot(p,r,fill,stroke=fill){draw('circle',{cx:p[0],cy:p[1],r,fill,stroke,'stroke-width':1.7});} states.forEach((s,i)=>{const left=i*333, u=37; const at=([x,y])=>[left+80+u*x,270-u*y]; const p={...fixed,D:[4,s.y]}; const xy=k=>at(p[k]); text(left+166,31,s.title,22,ink,'middle',true); s.tri.forEach((t,j)=>fig.path([...t].map(xy),'none',s.fill[j])); if(i<2){const c=at([2,2]);draw('circle',{cx:c[0],cy:c[1],r:u*Math.sqrt(8),fill:'none',stroke:blue,'stroke-width':1.8,'stroke-dasharray':'5 4'});} fig.path(['A','B','D','C','A'].map(xy),ink,'none',2.5); fig.line(xy(s.edge[0]),xy(s.edge[1]),s.tone,4); if(i===1){const old=at([4,5]);dot(old,4,'white',gray);fig.arrow([old[0],old[1]+8],[old[0],xy('D')[1]-10],gray);} s.tri.forEach((t,j)=>{const loc=(i<2?[[1.03,1.08],[2.88,i===0?3.15:2.45]]:[[2.83,0.75],[1.05,2.53]])[j];const q=at(loc);text(q[0],q[1],'△'+t,19,ink,'middle',true);}); const offsets={A:[-9,22,'middle'],B:[7,22,'middle'],C:[-10,-9,'end'],D:[10,-4,'start']}; Object.keys(p).forEach(k=>{const q=xy(k),[dx,dy,a]=offsets[k];dot(q,k==='D'?5:4,k==='D'?s.tone:ink);text(q[0]+dx,q[1]+dy,k==='D'?'D (4, '+s.y+')':k,17,k==='D'?s.tone:ink,a,true);}); text(left+166,334,s.result,18,s.tone,'middle',true); if(i<2){const d2=(p.D[0]-2)**2+(p.D[1]-2)**2;text(left+166,363,'Distance² to Center: '+d2+(d2>8?' > ':' < ')+'8',16);}else{text(left+166,363,'A–B–D–C–A Is Unchanged',16);} }); fig.line([35,386],[965,386],'#d4dce5',1); text(500,414,'Dashed Circle Through A(0, 0), B(4, 0), C(0, 4):   (x − 2)² + (y − 2)² = 8',18,blue);"
+    }
+  ],
+  "prompt": "Explain a Delaunay edge flip with this fixed example. Points are A=(0,0), B=(4,0), C=(0,4), and D=(4,5) initially. Start with the diagonal B–C. Then move D to (4,3). Show how the circle through A,B,C detects that the current diagonal is no longer Delaunay and how the new diagonal changes the two triangles while preserving the boundary.",
+  "instructionsSha256": "a0c802018ad8b535858941519a017951945f4f61868bf8ff786716a769d2d466",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain a Delaunay edge flip with this fixed example. Points are A=(0,0), B=(4,0), C=(0,4), and D=(4,5) initially. Start with the diagonal B–C. Then move D to (4,3). Show how the circle through A,B,C detects that the current diagonal is no longer Delaunay and how the new diagonal changes the two triangles while preserving the boundary."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "ec327d15680aa47607eef22f41a7d1df23b254e1c9868c5eb551e9e29256d90c",
+  "firstTextMs": 7548,
+  "firstRenderedPanelMs": 25826,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 25826,
+      "renderMs": 142.71
+    }
+  ],
+  "usage": {
+    "input_tokens": 7816,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1233,
+    "output_tokens_details": {
+      "reasoning_tokens": 209
+    },
+    "total_tokens": 9049,
+    "attribution": {
+      "items": {
+        "msg_0e7faeb4165f5b9d016b0c5893dde087d29fa1ae0e5665d3a6": {
+          "input_tokens": 108,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 108,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0e7faeb4165f5b9d016b0c589b0a0887d2b5e04461a426038e": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1024,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1024
+            }
+          ]
+        },
+        "rs_0e7faeb4165f5b9d016b0c589b0a0c87d28b13c28bd5e6338b": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 209
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 7706,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 25827,
+  "charsPerSecond": 136,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Delaunay Edge Flips: The Empty-Circle Test\",\"title\":\"Flip the Shared Edge When the Opposite Vertex Enters the Circumcircle\",\"titleRole\":\"subtitle\",\"span\":\"full\",\"height\":432,\"program\":\"const ink='#243247', blue='#355f97', red='#a12e36', teal='#146c5a', gray='#687585'; const fixed={A:[0,0],B:[4,0],C:[0,4]}; const states=[{title:'1. Start With B–C',y:5,edge:['B','C'],tri:['ABC','BCD'],tone:blue,fill:['#edf3fb','#d9e8fa'],result:'D Is Outside → Keep B–C'},{title:'2. Move D Down',y:3,edge:['B','C'],tri:['ABC','BCD'],tone:red,fill:['#fdf1f1','#f9d9d8'],result:'D Is Inside → Flip B–C'},{title:'3. Draw A–D Instead',y:3,edge:['A','D'],tri:['ABD','ACD'],tone:teal,fill:['#e9f5f1','#c4e8dd'],result:'Same Boundary, New Triangles'}]; function text(x,y,t,size=17,color=ink,anchor='middle',bold=false){draw('text',{x,y,fill:color,'font-size':size,'text-anchor':anchor,'font-weight':bold?700:400},t);} function dot(p,r,fill,stroke=fill){draw('circle',{cx:p[0],cy:p[1],r,fill,stroke,'stroke-width':1.7});} states.forEach((s,i)=>{const left=i*333, u=37; const at=([x,y])=>[left+80+u*x,270-u*y]; const p={...fixed,D:[4,s.y]}; const xy=k=>at(p[k]); text(left+166,31,s.title,22,ink,'middle',true); s.tri.forEach((t,j)=>fig.path([...t].map(xy),'none',s.fill[j])); if(i<2){const c=at([2,2]);draw('circle',{cx:c[0],cy:c[1],r:u*Math.sqrt(8),fill:'none',stroke:blue,'stroke-width':1.8,'stroke-dasharray':'5 4'});} fig.path(['A','B','D','C','A'].map(xy),ink,'none',2.5); fig.line(xy(s.edge[0]),xy(s.edge[1]),s.tone,4); if(i===1){const old=at([4,5]);dot(old,4,'white',gray);fig.arrow([old[0],old[1]+8],[old[0],xy('D')[1]-10],gray);} s.tri.forEach((t,j)=>{const loc=(i<2?[[1.03,1.08],[2.88,i===0?3.15:2.45]]:[[2.83,0.75],[1.05,2.53]])[j];const q=at(loc);text(q[0],q[1],'△'+t,19,ink,'middle',true);}); const offsets={A:[-9,22,'middle'],B:[7,22,'middle'],C:[-10,-9,'end'],D:[10,-4,'start']}; Object.keys(p).forEach(k=>{const q=xy(k),[dx,dy,a]=offsets[k];dot(q,k==='D'?5:4,k==='D'?s.tone:ink);text(q[0]+dx,q[1]+dy,k==='D'?'D (4, '+s.y+')':k,17,k==='D'?s.tone:ink,a,true);}); text(left+166,334,s.result,18,s.tone,'middle',true); if(i<2){const d2=(p.D[0]-2)**2+(p.D[1]-2)**2;text(left+166,363,'Distance² to Center: '+d2+(d2>8?' > ':' < ')+'8',16);}else{text(left+166,363,'A–B–D–C–A Is Unchanged',16);} }); fig.line([35,386],[965,386],'#d4dce5',1); text(500,414,'Dashed Circle Through A(0, 0), B(4, 0), C(0, 4):   (x − 2)² + (y − 2)² = 8',18,blue);\"}",
+  "status": "complete",
+  "elapsedMs": 25827,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 28,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 28,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "delaunay-flip-moving-corner--sol--app.png",
+    "sha256": "394c8cfd6bedb824d9a030060337e2dcbe7d931656950941d2b4f006a831d8d3"
+  }
+}

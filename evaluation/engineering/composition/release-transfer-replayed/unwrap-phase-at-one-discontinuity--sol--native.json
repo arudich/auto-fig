@@ -1,0 +1,241 @@
+{
+  "id": "unwrap-phase-at-one-discontinuity",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "sourceBatch": "composition/release-transfer",
+  "source": "unwrap-phase-at-one-discontinuity--sol--native.json",
+  "originalStatus": "complete",
+  "rawSha256": "86e3e76eea2e327ec3dce7377840ac0eb86397dab1efafc145ec63a535db7ab2",
+  "rendererSha256": "b3aa4a510534ce171c41c766508356ad63f5ab249b17c66677e37c74d76632b6",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Unwrap the Jump, Carry the Offset",
+      "rows": [
+        [
+          "trace"
+        ],
+        [
+          "decision"
+        ],
+        [
+          "samples"
+        ]
+      ],
+      "roles": {
+        "recorded": [
+          "blue",
+          "Recorded"
+        ],
+        "unwrapped": [
+          "teal",
+          "Unwrapped"
+        ],
+        "jump": [
+          "orange",
+          "Apparent Jump"
+        ],
+        "offset": [
+          "purple",
+          "Carried Offset"
+        ]
+      },
+      "blocks": {
+        "trace": {
+          "kind": "vector",
+          "height": 366,
+          "data": {
+            "recorded": [
+              30,
+              140,
+              -110,
+              0,
+              110
+            ],
+            "offset": [
+              0,
+              0,
+              360,
+              360,
+              360
+            ]
+          },
+          "program": "const r=colors.recorded.ink,u=colors.unwrapped.ink,j=colors.jump.ink,o=colors.offset.ink,n=colors.neutral.ink; const a=data.recorded.map((y,i)=>[i+1,y]), b=a.map(([x,y],i)=>[x,y+data.offset[i]]); const f=fig.axes([102,55,w-180,241],{x:[0.7,5.35],y:[-190,530],xLabel:'Sample order →',yLabel:'Angle (°)',xTicks:[1,2,3,4,5],yTicks:[-180,0,180,360,540].filter(y=>y<=530)}); const legend=(x,label,c)=>{fig.line([x,23],[x+30,23],c,4);fig.text(x+40,29,label,18,c,'start');}; legend(104,'Recorded',r);legend(302,'Unwrapped',u);legend(516,'+360° carried offset',o); for(let i=2;i<5;i++){const p=f.at(...a[i]),q=f.at(...b[i]);draw('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:o,'stroke-width':2,'stroke-dasharray':'5 5'});} f.path(a,r,3); f.path(b,u,4); fig.line(f.at(...a[1]),f.at(...a[2]),j,4); const dot=(p,c)=>{const [x,y]=f.at(...p);draw('circle',{cx:x,cy:y,r:5,fill:c,stroke:'white','stroke-width':1.5});}; a.forEach((p,i)=>dot(p,i<2?u:r)); b.slice(2).forEach(p=>dot(p,u)); const [sx,sy]=f.at(1.43,85);fig.text(sx-8,sy+29,'Both traces agree',16,n,'middle'); const [jx,jy]=f.at(2.49,14);fig.text(jx-17,jy+25,'−250°',19,j,'end'); const [ux,uy]=f.at(2.50,195);fig.text(ux-9,uy-12,'+110°',19,u,'middle'); const [tx,ty]=f.at(3,250);fig.text(tx-12,ty-12,'250°',16,u,'end'); const [rx,ry]=f.at(3,-110);fig.text(rx+12,ry+6,'−110°',16,r,'start'); fig.text(w/2,352,'At samples 3–5, each upper point is one full turn above its recorded point.',17,o,'middle');"
+        },
+        "decision": {
+          "kind": "steps",
+          "style": "sequence",
+          "items": [
+            [
+              "Spot the Apparent Jump",
+              "$-110°-140°=-250°$",
+              "@jump",
+              "The device reports angles in $[-180°,180°)$. The true step must have magnitude less than $180°$."
+            ],
+            [
+              "Choose the Allowed Step",
+              "$-250°+360°=+110°$",
+              "@unwrapped",
+              "On the circle, $-110°$ and $250°$ are the same reading. From $140°$, the allowed step lands at $250°$ on the unwrapped trace."
+            ],
+            [
+              "Carry the Offset",
+              "$0°\\to+360°$ at sample 3",
+              "@offset",
+              "The next two recorded steps are already $+110°$, so keep the offset at $+360°$. Do not add another turn."
+            ]
+          ]
+        },
+        "samples": {
+          "kind": "matrix",
+          "cols": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "rows": [
+            "Recorded angle",
+            "Running offset",
+            "Unwrapped angle"
+          ],
+          "values": [
+            [
+              [
+                "30°",
+                "@recorded"
+              ],
+              [
+                "140°",
+                "@recorded"
+              ],
+              [
+                "−110°",
+                "@jump"
+              ],
+              [
+                "0°",
+                "@recorded"
+              ],
+              [
+                "110°",
+                "@recorded"
+              ]
+            ],
+            [
+              "0°",
+              "0°",
+              [
+                "+360°",
+                "@offset"
+              ],
+              [
+                "+360°",
+                "@offset"
+              ],
+              [
+                "+360°",
+                "@offset"
+              ]
+            ],
+            [
+              [
+                "30°",
+                "@unwrapped"
+              ],
+              [
+                "140°",
+                "@unwrapped"
+              ],
+              [
+                "250°",
+                "@unwrapped"
+              ],
+              [
+                "360°",
+                "@unwrapped"
+              ],
+              [
+                "470°",
+                "@unwrapped"
+              ]
+            ]
+          ]
+        }
+      },
+      "height": 857,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "trace",
+              "x": 24,
+              "y": 33,
+              "width": 952,
+              "height": 366
+            }
+          ]
+        },
+        {
+          "top": 424,
+          "blocks": [
+            {
+              "id": "decision",
+              "x": 24,
+              "y": 424,
+              "width": 952,
+              "height": 230
+            }
+          ]
+        },
+        {
+          "top": 679,
+          "blocks": [
+            {
+              "id": "samples",
+              "x": 24,
+              "y": 679,
+              "width": 952,
+              "height": 153
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 68,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0,
+        "strokeLabelRisks": [],
+        "croppedGeometryCount": 0,
+        "croppedGeometry": []
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 333,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 333,
+      "renderMs": 114.39
+    }
+  ],
+  "totalMs": 333,
+  "charsPerSecond": 9521,
+  "status": "complete"
+}

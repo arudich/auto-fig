@@ -1,0 +1,160 @@
+{
+  "id": "edit-distance-adjacent-transposition",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "sourceBatch": "composition/release-transfer",
+  "source": "edit-distance-adjacent-transposition--sol--native.json",
+  "originalStatus": "complete",
+  "rawSha256": "ed43774ac85550b9b18f483799cd0daddbe4d302da46ea13386a43a15fc2a7b0",
+  "rendererSha256": "b3aa4a510534ce171c41c766508356ad63f5ab249b17c66677e37c74d76632b6",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "One Swap Saves an Edit",
+      "rows": [
+        [
+          "evidence"
+        ],
+        [
+          "paths"
+        ],
+        [
+          "result"
+        ]
+      ],
+      "blocks": {
+        "evidence": {
+          "kind": "steps",
+          "items": [
+            [
+              "Reversed Pair",
+              "$\\mathrm{f}[\\mathrm{or}]\\mathrm{m} \\;\\to\\; \\mathrm{f}[\\mathrm{ro}]\\mathrm{m}$",
+              "teal",
+              "Start after matching f for free. Each node shows the running cost for the source / target prefixes below it."
+            ]
+          ]
+        },
+        "paths": {
+          "kind": "vector",
+          "height": 194,
+          "views": [
+            {
+              "label": "Ordinary Levenshtein",
+              "swap": false
+            },
+            {
+              "label": "With Adjacent Transposition",
+              "swap": true
+            }
+          ],
+          "program": "const x=[.10,.365,.635,.90].map(t=>t*w), y=118, r=16; const blue=colors.blue.ink, teal=colors.teal.ink, neutral=colors.neutral.ink; const prefix=['f / f','fo / fr','for / fro','form / from']; const states=['$D(1,1)$','$D(2,2)$','$D(3,3)$','$D(4,4)$']; const costs=view.swap?[0,null,1,1]:[0,1,2,2]; function edge(i,j,label,cost,ink){const mid=(x[i]+x[j])/2; fig.arrow([x[i]+r+3,y],[x[j]-r-3,y],ink); fig.text(mid,76,label,14,ink,'middle'); fig.text(mid,95,cost,13,ink,'middle');} if(view.swap){const a=x[0], b=x[2], top=y-r-3; draw('path',{d:`M ${a} ${top} C ${a} 30 ${b} 30 ${b} ${top}`,fill:'none',stroke:teal,'stroke-width':2.5}); draw('polygon',{points:`${b-5},${top-9} ${b+5},${top-9} ${b},${top+1}`,fill:teal}); fig.text((a+b)/2,36,'swap or → ro · +1',15,teal,'middle');}else{edge(0,1,'o → r','+1',blue);edge(1,2,'r → o','+1',blue);} edge(2,3,'match m','+0',neutral); for(let i=0;i<4;i++){if(costs[i]===null)continue;const tone=i===0?'neutral':view.swap?'teal':'blue';const ink=colors[tone].ink;draw('circle',{cx:x[i],cy:y,r,fill:colors[tone].fill,stroke:ink,'stroke-width':i===3?3:1.5});fig.text(x[i],y+5,String(costs[i]),16,ink,'middle');fig.text(x[i],155,states[i],14,neutral,'middle');fig.text(x[i],176,prefix[i],13,neutral,'middle');}"
+        },
+        "result": {
+          "kind": "steps",
+          "style": "compare",
+          "items": [
+            [
+              "Ordinary Levenshtein",
+              "$D(4,4)=2$",
+              "blue",
+              "The reversed pair has two mismatches. One substitution fixes only one, and a single insertion or deletion changes the length."
+            ],
+            [
+              "With Adjacent Transposition",
+              "$D(4,4)=1$",
+              "teal",
+              "One swap fixes both mismatches, adding a direct dependency from $D(1,1)$ to $D(3,3)$."
+            ]
+          ]
+        }
+      },
+      "height": 561,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 8,
+          "blocks": [
+            {
+              "id": "evidence",
+              "x": 24,
+              "y": 8,
+              "width": 952,
+              "height": 131
+            }
+          ]
+        },
+        {
+          "top": 164,
+          "blocks": [
+            {
+              "id": "paths",
+              "x": 24,
+              "y": 164,
+              "width": 952,
+              "height": 194
+            }
+          ]
+        },
+        {
+          "top": 383,
+          "blocks": [
+            {
+              "id": "result",
+              "x": 24,
+              "y": 383,
+              "width": 952,
+              "height": 153
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 45,
+        "clipped": [
+          "$D(1,1)$",
+          "f / f",
+          "$D(2,2)$",
+          "fo / fr",
+          "$D(3,3)$",
+          "for / fro",
+          "$D(4,4)$",
+          "form / from",
+          "$D(1,1)$",
+          "f / f",
+          "$D(3,3)$",
+          "for / fro",
+          "$D(4,4)$",
+          "form / from"
+        ],
+        "overlaps": [],
+        "overlapCount": 0,
+        "strokeLabelRisks": [],
+        "croppedGeometryCount": 0,
+        "croppedGeometry": []
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 222,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 222,
+      "renderMs": 141.67
+    }
+  ],
+  "totalMs": 222,
+  "charsPerSecond": 10733,
+  "status": "complete"
+}

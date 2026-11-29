@@ -1,0 +1,157 @@
+{
+  "id": "pooled-rate-reversal-from-weights",
+  "model": "gpt-6.2-sol",
+  "condition": "app",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "simpson",
+      "kind": "vector",
+      "span": "full",
+      "headline": "Simpson’s Paradox: How Unequal Group Sizes Reverse the Winner",
+      "title": "A Wins on Easy and Hard Cases, but B Wins When the Cases Are Pooled",
+      "titleRole": "subtitle",
+      "height": 575,
+      "data": [
+        [
+          [
+            9,
+            10
+          ],
+          [
+            20,
+            100
+          ]
+        ],
+        [
+          [
+            8,
+            10
+          ],
+          [
+            1,
+            10
+          ]
+        ]
+      ],
+      "program": "const ink='#223047', muted='#4b5a6d', edge='#c9d2dd', names=['Easy','Hard'], dark=['#355f97','#146c5a'], light=['#d9e8fa','#c4e8dd']; const text=(x,y,s,z=18,c=ink,a='start',b=false)=>draw('text',{x,y,fill:c,'font-size':z,'text-anchor':a,'font-weight':b?700:400},s); const rect=(x,y,width,height,fill,stroke='none')=>draw('rect',{x,y,width,height,fill,stroke}); const line=(x,y,X,Y,c=edge)=>draw('line',{x1:x,y1:y,x2:X,y2:Y,stroke:c,'stroke-width':1}); const x0=112,W=620,H=108,P=778,PW=175; text(x0,24,'Width = Share of Cases',21,ink,'start',true); text(x0,51,'Dark height = success rate within that group',17,muted); text(P,24,'Pooled Rate',21,ink,'start',true); text(P,51,'All successes ÷ all cases',16,muted); line(753,10,753,405); const pct=(s,n)=>Number((100*s/n).toFixed(1))+'%'; data.forEach((groups,i)=>{const y=100+i*175,N=groups.reduce((v,g)=>v+g[1],0),S=groups.reduce((v,g)=>v+g[0],0); let x=x0; text(24,y+58,'System '+['A','B'][i],18,ink,'start',true); groups.forEach(([s,n],j)=>{const w=W*n/N,sh=H*s/n,cx=x+w/2; rect(x,y,w,H,light[j]); rect(x,y+H-sh,w,sh,dark[j]); text(cx,y-11,names[j],17,dark[j],'middle',true); text(cx,y+H+24,s+'/'+n+' = '+pct(s,n),17,dark[j],'middle',true); x+=w;}); draw('rect',{x:x0,y,width:W,height:H,fill:'none',stroke:edge}); text(P,y+29,(i===0?'≈ ':'')+pct(S,N),31,ink,'start',true); text(P,y+56,S+'/'+N+' successes',17,muted); rect(P,y+70,PW,13,'#e6ebf1'); rect(P,y+70,PW*S/N,13,ink); text(P,y+106,i===0?'91% hard cases':'50% hard cases',17,muted);}); text(x0,431,'The dark area gives the pooled rate: A’s long, low hard-case block dominates its total.',18,ink,'start',true); line(x0,452,953,452); text(x0,484,'What If Both Systems Faced the Same Mix?',21,ink,'start',true); text(x0,512,'With half easy and half hard for both, keep the group rates and give them equal weight:',17,muted); data.forEach((g,i)=>{const p=g.map(([s,n])=>100*s/n); text(x0+i*350,545,['A','B'][i]+': ('+p[0]+'% + '+p[1]+'%) ÷ 2 = '+((p[0]+p[1])/2)+'%'+(i===0?'  ·  A wins':''),19,ink,'start',true);});"
+    }
+  ],
+  "prompt": "Teach Simpson’s paradox with two systems and two difficulty groups. System A has 9/10 successes on easy cases and 20/100 on hard cases. System B has 8/10 and 1/10 respectively. Show why A wins within each group while B has the higher pooled rate. Let a reader see what the unequal group sizes do, beyond a table of percentages.",
+  "instructionsSha256": "a0c802018ad8b535858941519a017951945f4f61868bf8ff786716a769d2d466",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Teach Simpson’s paradox with two systems and two difficulty groups. System A has 9/10 successes on easy cases and 20/100 on hard cases. System B has 8/10 and 1/10 respectively. Show why A wins within each group while B has the higher pooled rate. Let a reader see what the unequal group sizes do, beyond a table of percentages."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "ec327d15680aa47607eef22f41a7d1df23b254e1c9868c5eb551e9e29256d90c",
+  "firstTextMs": 5981,
+  "firstRenderedPanelMs": 22112,
+  "panels": [
+    {
+      "id": "simpson",
+      "kind": "vector",
+      "readyMs": 22112,
+      "renderMs": 135.19
+    }
+  ],
+  "usage": {
+    "input_tokens": 7803,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1038,
+    "output_tokens_details": {
+      "reasoning_tokens": 166
+    },
+    "total_tokens": 8841,
+    "attribution": {
+      "items": {
+        "msg_0717e62ee5675f73016b0c58422b4487d2925a0dafb41892ef": {
+          "input_tokens": 95,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 95,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0717e62ee5675f73016b0c5847c34487d2b8e09f115f444eb7": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 872,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 872
+            }
+          ]
+        },
+        "rs_0717e62ee5675f73016b0c5847b10087d2be7216ef151e761a": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 166
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 7706,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 22114,
+  "charsPerSecond": 144,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"simpson\",\"kind\":\"vector\",\"span\":\"full\",\"headline\":\"Simpson’s Paradox: How Unequal Group Sizes Reverse the Winner\",\"title\":\"A Wins on Easy and Hard Cases, but B Wins When the Cases Are Pooled\",\"titleRole\":\"subtitle\",\"height\":575,\"data\":[[[9,10],[20,100]],[[8,10],[1,10]]],\"program\":\"const ink='#223047', muted='#4b5a6d', edge='#c9d2dd', names=['Easy','Hard'], dark=['#355f97','#146c5a'], light=['#d9e8fa','#c4e8dd']; const text=(x,y,s,z=18,c=ink,a='start',b=false)=>draw('text',{x,y,fill:c,'font-size':z,'text-anchor':a,'font-weight':b?700:400},s); const rect=(x,y,width,height,fill,stroke='none')=>draw('rect',{x,y,width,height,fill,stroke}); const line=(x,y,X,Y,c=edge)=>draw('line',{x1:x,y1:y,x2:X,y2:Y,stroke:c,'stroke-width':1}); const x0=112,W=620,H=108,P=778,PW=175; text(x0,24,'Width = Share of Cases',21,ink,'start',true); text(x0,51,'Dark height = success rate within that group',17,muted); text(P,24,'Pooled Rate',21,ink,'start',true); text(P,51,'All successes ÷ all cases',16,muted); line(753,10,753,405); const pct=(s,n)=>Number((100*s/n).toFixed(1))+'%'; data.forEach((groups,i)=>{const y=100+i*175,N=groups.reduce((v,g)=>v+g[1],0),S=groups.reduce((v,g)=>v+g[0],0); let x=x0; text(24,y+58,'System '+['A','B'][i],18,ink,'start',true); groups.forEach(([s,n],j)=>{const w=W*n/N,sh=H*s/n,cx=x+w/2; rect(x,y,w,H,light[j]); rect(x,y+H-sh,w,sh,dark[j]); text(cx,y-11,names[j],17,dark[j],'middle',true); text(cx,y+H+24,s+'/'+n+' = '+pct(s,n),17,dark[j],'middle',true); x+=w;}); draw('rect',{x:x0,y,width:W,height:H,fill:'none',stroke:edge}); text(P,y+29,(i===0?'≈ ':'')+pct(S,N),31,ink,'start',true); text(P,y+56,S+'/'+N+' successes',17,muted); rect(P,y+70,PW,13,'#e6ebf1'); rect(P,y+70,PW*S/N,13,ink); text(P,y+106,i===0?'91% hard cases':'50% hard cases',17,muted);}); text(x0,431,'The dark area gives the pooled rate: A’s long, low hard-case block dominates its total.',18,ink,'start',true); line(x0,452,953,452); text(x0,484,'What If Both Systems Faced the Same Mix?',21,ink,'start',true); text(x0,512,'With half easy and half hard for both, keep the group rates and give them equal weight:',17,muted); data.forEach((g,i)=>{const p=g.map(([s,n])=>100*s/n); text(x0+i*350,545,['A','B'][i]+': ('+p[0]+'% + '+p[1]+'%) ÷ 2 = '+((p[0]+p[1])/2)+'%'+(i===0?'  ·  A wins':''),19,ink,'start',true);});\"}",
+  "status": "complete",
+  "elapsedMs": 22114,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "simpson",
+        "labelCount": 25,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "simpson",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "simpson",
+          "labelCount": 25,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "pooled-rate-reversal-from-weights--sol--app.png",
+    "sha256": "1795a5e8adb519e15bbc62483d5ac9fbdf64bdbd114a4e796f7c56e110886bdc"
+  }
+}
