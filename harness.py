@@ -66,16 +66,21 @@ REVISION_GUIDE = """When an edit changes how the reader follows the picture, cha
 
 FRAMES_REVISION = """Revise the existing figure in one JSON command. Preserve its objective, id and everything outside the requested change. For a local edit use {"op":"editFrames","id":"main","set":{"functions":{"f":"2*x"}},"views":{"0":{"note":"New explanation"}}}. set changes shared fields and views maps zero-based view numbers to changes. Named points, functions, and move entries merge; lists replace. Omit every unchanged field. Keep internal function identifiers stable. A shared function change refreshes its curves and measurements. Update literal annotations that quote the old result, and preserve the axes except when the requested data need new limits. For a wording-only edit use caption. For a new composition you may replace the panel with op:"panel" and the same id. End after the closing brace."""
 
+COMPOSITION_REVISION = """Revise the displayed composition in one JSON command. Preserve its objective and keep unrelated evidence. Use {"op":"editComposition","id":"main","set":{"roles":{"input":"blue"}},"blocks":{"result":{"title":"Read the Final Value"}}}. In set, roles and data merge by name. A replacement tone retains the role's legend label. In blocks, fields merge into each named block; null removes a block. To add or remove blocks, update set.rows to list the new arrangement. A replacement kind needs its full block fields. Use shared data or a role change to update its references together. End after the closing brace."""
+
 def for_turn(prompt):
     try:
         context = json.loads(prompt)
     except ValueError:
         return instructions()
     if isinstance(context,dict) and context.get('scene'):
+        if all(isinstance(p,dict) and p.get('kind')=='composition' for p in context['scene']):
+            return COMPOSITION_REVISION+'\n\n'+composition_signature()+'\n'
         if all(isinstance(p,dict) and p.get('kind')=='frames' for p in context['scene']):
             return FRAMES_REVISION+'\n\nReference for new marks or a different composition\n'+frames_signature()+'\n'
         kinds=', '.join(str(p.get('id'))+' ('+str(p.get('kind'))+')' for p in context['scene'] if isinstance(p,dict))
-        return instructions() + '\n' + REVISION_GUIDE + '\nDisplayed panels: '+kinds+('. Use editVector only on the listed vector panels.' if any(isinstance(p,dict) and p.get('kind')=='vector' for p in context['scene']) else '. No editable vector program exists here. To construct custom artwork, send a new op:panel of kind:vector with the same id and a complete program.')
+        composition = '\n'+COMPOSITION_REVISION if any(isinstance(p,dict) and p.get('kind')=='composition' for p in context['scene']) else ''
+        return instructions() + '\n' + REVISION_GUIDE + composition + '\nDisplayed panels: '+kinds+('. Use editVector only on the listed vector panels.' if any(isinstance(p,dict) and p.get('kind')=='vector' for p in context['scene']) else '. No editable vector program exists here. To construct custom artwork, send a new op:panel of kind:vector with the same id and a complete program.')
     route = context.get('drawing_contract') if isinstance(context, dict) else None
     if route == 'frames':
         return frames_instructions()
@@ -93,6 +98,11 @@ def for_turn(prompt):
 def frames_signature():
     catalog = (ROOT/'drawing-api.md').read_text().splitlines()
     return next(line for line in catalog if line.startswith('frames:'))
+
+
+def composition_signature():
+    catalog = (ROOT/'drawing-api.md').read_text().splitlines()
+    return next(line for line in catalog if line.startswith('composition:'))
 
 
 def frames_instructions():

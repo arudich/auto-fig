@@ -13,6 +13,7 @@ WIDTH, MARGIN, GUTTER = 1000, 24, 26
 BODY_WIDTH = WIDTH - 2 * MARGIN
 KINDS = {'frames', 'matrix', 'steps', 'vector'}
 IDENTIFIER = re.compile(r'[A-Za-z][A-Za-z0-9_-]{0,23}')
+DATA_PATH = re.compile(r'[A-Za-z][A-Za-z0-9_-]{0,23}(?:\.(?:[A-Za-z][A-Za-z0-9_-]{0,23}|[0-9]{1,4})){0,7}')
 
 
 @dataclass
@@ -37,6 +38,49 @@ def block_content(value):
     return value
 
 
+def shared_data(panel):
+    data = panel.get('data', {})
+    if (not isinstance(data, dict) or len(data) > 24 or
+            not all(isinstance(key, str) and IDENTIFIER.fullmatch(key) for key in data)):
+        raise ValueError('Supply up to 24 shared data values keyed by short names.')
+    return data
+
+
+def data_at(path, data):
+    if not isinstance(path, str) or not DATA_PATH.fullmatch(path):
+        raise ValueError('Use a shared data path such as samples or samples.0.')
+    value = data
+    for key in path.split('.'):
+        if isinstance(value, dict) and key in value:
+            value = value[key]
+        elif isinstance(value, list) and key.isascii() and key.isdecimal() and int(key) < len(value):
+            value = value[int(key)]
+        else:
+            raise ValueError(f'Unknown shared data path {path!r}.')
+    return value
+
+
+def resolve_data(value, data, allowance):
+    # Count the resolved tree, including references in multiple blocks.
+    # Data is literal JSON, so a value copied from the data table cannot refer back.
+    allowance[0] -= 1
+    if allowance[0] < 0:
+        raise ValueError('The resolved blocks contain too much shared data.')
+    if isinstance(value, dict):
+        if '$ref' in value:
+            if len(value) != 1:
+                raise ValueError('A shared data reference has only a $ref field.')
+            return resolve_data(data_at(value['$ref'], data), {}, allowance)
+        return {key: resolve_data(item, data, allowance) for key, item in value.items()}
+    if isinstance(value, list):
+        return [resolve_data(item, data, allowance) for item in value]
+    if isinstance(value, str):
+        allowance[0] -= len(value) // 16
+        if allowance[0] < 0:
+            raise ValueError('The resolved blocks contain too much shared data.')
+    return value
+
+
 def read_plan(panel):
     from figures import items
 
@@ -45,13 +89,15 @@ def read_plan(panel):
         raise ValueError('Supply 1–8 blocks keyed by identifier.')
     if not all(isinstance(key, str) and IDENTIFIER.fullmatch(key) for key in blocks):
         raise ValueError('Use short identifiers for blocks.')
-    rows = [[row] if isinstance(row, str) else items(row,3) for row in items(panel.get('rows'),6)]
+    rows = [[row] if isinstance(row, str) else items(row, 3) for row in items(panel.get('rows'), 8)]
     ordered = [name for row in rows for name in row]
     if not all(isinstance(name, str) for name in ordered) or sorted(ordered) != sorted(blocks):
         raise ValueError('List each block exactly once in rows.')
     if type(panel.get('numbered', False)) is not bool:
         raise ValueError('Use true or false for numbered sections.')
-    return rows, {name: block_content(block) for name, block in blocks.items()}
+    data = shared_data(panel)
+    allowance = [15000]
+    return rows, {name: block_content(resolve_data(block, data, allowance)) for name, block in blocks.items()}
 
 
 def minimum_width(block):

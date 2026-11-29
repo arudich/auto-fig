@@ -85,7 +85,7 @@ def events(chunks, report_progress=False, scene=(), *, vector_data=None, payload
                 subtype = command.get('kind',op)
                 if isinstance(subtype,str) and (subtype==op or subtype not in figures.DRAW):
                     command=dict(command,kind=op,op='panel')
-            edits=('restyle','caption','editVector','editFrames')
+            edits=('restyle','caption','editVector','editFrames','editComposition')
             if not isinstance(command,dict) or command.get('op') not in ('panel','delete','noop',*edits):
                 raise ValueError('The model returned an unsupported drawing command.')
             consecutive_noops = consecutive_noops + 1 if command['op'] == 'noop' else 0

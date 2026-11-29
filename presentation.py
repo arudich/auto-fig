@@ -3,6 +3,7 @@ from figures import TONES, words
 from evidence_frames import FRAME_VIEW_FIELDS
 
 FRAME_FIELDS = {'headline','title','key','setup','footer','x','y','limits','equal','layout','base','points','functions','roles'}
+COMPOSITION_FIELDS = {'headline','title','key','rows','roles','numbered','data'}
 
 
 def updated_fields(before,changes,allowed):
@@ -42,6 +43,38 @@ def edit_frames(panel, command):
     return dict(panel,frames=frames)
 
 
+def edit_composition(panel, command):
+    changes = command.get('set', {})
+    edits = command.get('blocks', {})
+    if (not isinstance(changes, dict) or changes.keys() - COMPOSITION_FIELDS or
+            not isinstance(edits, dict) or not (changes or edits)):
+        raise ValueError('Supply figure changes in set or block changes keyed by name in blocks.')
+    updated = dict(panel, **changes)
+    for field in ('roles', 'data'):
+        if field not in changes:
+            continue
+        if not isinstance(changes[field], dict):
+            raise ValueError(f'{field} changes must be an object keyed by name.')
+        merged = dict(panel.get(field, {}))
+        for name, value in changes[field].items():
+            old = merged.get(name)
+            if field == 'roles' and isinstance(old, list) and isinstance(value, str):
+                value = [value, old[1]]
+            merged[name] = value
+        updated[field] = merged
+    blocks = dict(panel['blocks'])
+    for name, changes in edits.items():
+        if changes is None and name in blocks:
+            del blocks[name]
+        elif isinstance(changes, dict):
+            before = blocks.get(name, {})
+            same_kind = changes.get('kind', before.get('kind')) == before.get('kind')
+            blocks[name] = dict(before if same_kind else {}, **changes)
+        else:
+            raise ValueError('Edit blocks with an object or remove an existing block with null.')
+    return dict(updated, blocks=blocks)
+
+
 def edited_panels(command, scene, previous_vector_edit=None):
     target = command.get('id', '*')
     panels = [p for p in scene.values() if p.get('op') == 'panel' and target in ('*', p['id'])]
@@ -51,6 +84,10 @@ def edited_panels(command, scene, previous_vector_edit=None):
         if target=='*' or panels[0].get('kind')!='frames':
             raise ValueError('Select one displayed frames panel to edit.')
         return [edit_frames(panels[0],command)]
+    if command['op']=='editComposition':
+        if target=='*' or panels[0].get('kind')!='composition':
+            raise ValueError('Select one displayed composition panel to edit.')
+        return [edit_composition(panels[0],command)]
     if command['op'] == 'editVector':
         if target=='*' or panels[0].get('kind')!='vector':
             raise ValueError('Select one displayed vector panel to edit.')

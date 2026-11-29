@@ -82,3 +82,41 @@ class TestComposition(unittest.TestCase):
         diag,rule=ET.fromstring(event['svg']).findall('{*}svg')
         self.assertEqual(diag.get('height'),'100')
         self.assertGreater(int(rule.get('height')),110)
+
+    def test_edits_refresh_data_roles_and_order_without_repeating_blocks(self):
+        spec = panel([['table','check']],{
+            'table':dict(kind='matrix',values=[[[
+                {'$ref':'values.midpoint.0'},'@observed']]]),
+            'check':dict(kind='vector',height=90,data={'$ref':'values'},
+                         program="fig.text(w/2,40,'Value '+data.midpoint[0],22,colors.observed.ink)")
+        }, roles={'observed':['teal','Measured']}, data={'values':{'midpoint':[7]}})
+        original = draw(spec)
+        changes = dict(op='editComposition',id='main',
+                       set=dict(roles={'observed':'purple'},data={'values':{'midpoint':[12]}},
+                                rows=[['check'],['table']]),
+                       blocks={'table':{'title':'Read the Measurement'}})
+        revised = next(events([json.dumps(changes)], scene=[original['command']]))
+        self.assertEqual(revised['command']['roles']['observed'],['purple','Measured'])
+        self.assertEqual(revised['command']['blocks']['check'],spec['blocks']['check'])
+        self.assertEqual([row['blocks'][0]['id'] for row in revised['command']['layoutSummary']],['check','table'])
+        root = ET.fromstring(revised['svg'])
+        diagram, matrix = root.findall('{*}svg')
+        self.assertEqual(diagram.find('.//{*}text').text,'Value 12')
+        self.assertEqual(diagram.find('.//{*}text').get('fill'),TONES['purple'][1])
+        self.assertEqual(matrix.find('.//{*}text').text,'12')
+        self.assertEqual(matrix.find('.//{*}rect').get('fill'),TONES['purple'][0])
+        self.assertEqual(spec['data']['values']['midpoint'],[7])
+        self.assertIn('editComposition',for_turn(input_context([], [original['command']], 'Make the measurement purple.')))
+
+    def test_dangling_reference_or_removed_block_rejects_the_whole_edit(self):
+        spec = panel(['table'],{'table':dict(kind='matrix',values={'$ref':'values'})},data={'values':[[1]]})
+        before = draw(spec)['command']
+        for changes,error in (
+            ({'blocks':{'table':None}},'1–8 blocks'),
+            ({'blocks':{'table':{'values':{'$ref':'missing'}}}},'Unknown shared data path'),
+            ({'set':{'data':{'values':{'$ref':'values'}}}},'Unknown shared data path')
+        ):
+            update = dict(op='editComposition',id='main',**changes)
+            with self.assertRaisesRegex(ValueError,error):
+                next(events([json.dumps(update)], scene=[before]))
+        self.assertEqual(before['blocks'],spec['blocks'])
