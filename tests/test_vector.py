@@ -82,13 +82,21 @@ class VectorTests(unittest.TestCase):
             proof = view.find('{*}g[@role="img"]')
             self.assertIn(r'\frac',proof.get('aria-label'))
             line = view.find('{*}text')
-            self.assertEqual(line.get('x'), '34')
+            self.assertEqual(line.get('x'), '32')
             self.assertTrue(40 < float(line.get('y')) < 150)
 
     def test_text_box_reports_when_its_view_cannot_hold_the_label(self):
         panel=dict(kind='vector',height=240,program="fig.textBox([50,20,40,40],'Displacement')")
         with self.assertRaisesRegex(ValueError, 'larger textBox'):
             figures.render(panel)
+
+    def test_label_box_accepts_a_single_line_in_an_ordinary_line_height(self):
+        panel=dict(kind='vector',height=240,program="""
+            fig.textBox([50,20,240,24],'Elapsed Time',{size:18,minSize:18,weight:400});
+        """)
+        label=ElementTree.fromstring(figures.render(panel)).find('{*}text')
+        self.assertEqual(label.get('font-size'),'18')
+        self.assertEqual(label.get('y'),'32.0')
 
     def test_filled_geometry_protects_the_closing_edge_of_a_face(self):
         from vector_labels import shape_stroke

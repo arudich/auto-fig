@@ -24,16 +24,16 @@ _text_path = TextToPath()
 
 
 @lru_cache(maxsize=512)
-def text_width(label, size, weight=600):
+def text_width(label, size, weight=600, *, family='DejaVu Sans', padding=5):
     label, math_text = prepare_label(label)
     if math_text:
-        return float(svg_math(label,size,weight)[1])+4
+        return float(svg_math(label,size,weight)[1])+min(4,padding)
     with TEXT_LOCK:
-        font = FontProperties(family='DejaVu Sans',size=size,weight=weight)
-        return float(_text_path.get_text_width_height_descent(label,font,False)[0])+5
+        font = FontProperties(family=family,size=size,weight=weight)
+        return float(_text_path.get_text_width_height_descent(label,font,False)[0])+padding
 
 
-def wrap(label, size, width, weight):
+def wrap(label, size, width, weight, measure=text_width):
     label, has_math = prepare_label(label.strip())
     if has_math:
         tokens = []
@@ -52,7 +52,7 @@ def wrap(label, size, width, weight):
     lines, line = [], ''
     for word in tokens:
         following = (line+' '+word).strip()
-        if line and text_width(following,size,weight)>width:
+        if line and measure(following,size,weight)>width:
             lines.append(line)
             line = word
         else:

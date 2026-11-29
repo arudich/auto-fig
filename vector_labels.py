@@ -1,7 +1,9 @@
 """Place named vector callouts near their evidence, with measured label bounds."""
 from collections import defaultdict
+from functools import lru_cache, partial
 import math
 import re
+from matplotlib.font_manager import FontProperties, findfont
 
 from evidence_frames import (
     INK, Svg, box_overlaps, centered_lines, line_heights,
@@ -136,6 +138,17 @@ def expand_callouts(marks, width, height):
     return map_viewports(marks,width,height,placed_callouts)
 
 
+@lru_cache(maxsize=1)
+def boxed_font_family():
+    for family in ('Arial', 'Liberation Sans'):
+        try:
+            findfont(FontProperties(family=family), fallback_to_default=False)
+        except ValueError:
+            continue
+        return family
+    return 'DejaVu Sans'
+
+
 def boxed_text(attrs, label, width, height):
     keys = {'x','y','width','height','size','minSize','weight','color','align'}
     if (not isinstance(attrs, dict) or set(attrs) != keys or not isinstance(label, str)
@@ -147,23 +160,29 @@ def boxed_text(attrs, label, width, height):
         raise ValueError('Place textBox inside its drawing view.')
     size, minimum, weight = (attrs[key] for key in ('size','minSize','weight'))
     if (not all(type(v) is int for v in (size,minimum,weight)) or
-            not 14 <= minimum <= size <= 72 or weight not in (500,600,700,800,900)):
-        raise ValueError('Use readable textBox sizes of 14–72 and a weight of 500–900.')
-    anchors = {'left':(4,'start'), 'center':(w/2,'middle'), 'right':(w-4,'end')}
+            not 14 <= minimum <= size <= 72 or weight not in (400,500,600,700,800,900)):
+        raise ValueError('Use readable textBox sizes of 14–72 and a weight of 400–900.')
+    anchors = {'left':(2,'start'), 'center':(w/2,'middle'), 'right':(w-2,'end')}
     align = attrs['align']
     if not isinstance(align, str) or align not in anchors:
         raise ValueError('Align textBox left, center or right.')
+    family = boxed_font_family()
+    measure = partial(text_width, family=family, padding=0)
+    available = w - 4
     for chosen in range(size,minimum-1,-1):
-        lines = [part for line in wrap(label,chosen,w-8,weight)
-                 for part in ([line] if text_width(line,chosen,weight)<=w-8 else math_clauses(line))]
+        lines = [part for line in wrap(label,chosen,available,weight,measure)
+                 for part in ([line] if measure(line,chosen,weight)<=available else math_clauses(line))]
         heights = list(line_heights(lines,chosen,weight))
-        if sum(heights)>h-6 or any(text_width(line,chosen,weight)>w-8 for line in lines):
+        # Line heights include interline spacing. The outer faces of the
+        # first and last line can use that space without clipping text.
+        if sum(heights)>h+4 or any(measure(line,chosen,weight)>available for line in lines):
             continue
         offset, anchor = anchors[align]
         cursor = y + (h-sum(heights))/2
         svg = Svg()
         for line, row_height in zip(lines,heights):
             svg.text(x+offset,cursor+row_height/2,line,chosen,attrs['color'],weight,anchor)
+            svg.marks[-1][1]['font-family'] = family + ', Arial, sans-serif'
             cursor += row_height
         return svg.marks
     raise ValueError(f'Give {label[:64]!r} a larger textBox or shorten the label.')
