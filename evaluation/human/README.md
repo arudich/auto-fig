@@ -1,6 +1,6 @@
 # Human Figure Reviews
 
-66 annotated conversation turns, 13 additional Studio follow-ups and 3 marked branch preferences. Each observation links an editorial interpretation to the original words or selection event. An approval applies to the version and scope the reader actually judged.
+67 annotated conversation turns, 13 additional Studio follow-ups and 3 marked branch preferences. Each observation links an editorial interpretation to the original words or selection event. An approval applies to the version and scope the reader actually judged.
 
 [Historical comparisons](comparisons.json) · [Human observations](observations.jsonl) · [Image provenance](evidence.json) · [Blind-review results](summary.json) · [Original conversation](transcripts/) · [Studio histories](studio/) · [Recording the next review](MAINTENANCE.md)
 
@@ -1052,6 +1052,16 @@ Exported.  I've noticed a sort of trend where Luna doesn't seem capable of any m
 <details><summary>Original words</summary>
 
 Once again, you have returned control to me without giving me any action items or context even for offering you guidance. I'm happy to offer guidance if you need it, but you are supposed to be in charge of this project. Please update the project guidelines so that we don't have this misunderstanding again.
+
+</details>
+
+**T126**
+
+- Change · handoff — The prior assistant stopped after completing the requested QR calibration even though an authorized experiment remained.
+
+<details><summary>Original words</summary>
+
+Once again you have returned. You have returned control to me without any action items for me. I've told you not to do this a bunch of times, and I've told you to put it in the project directions to not do this. Did you put this instruction in the project directions?
 
 </details>
 
