@@ -8,6 +8,7 @@ from functools import lru_cache
 
 from brackets import range_bracket
 from curves import sample
+from evidence_frames import frames_height, frames_svg
 from math_labels import check_caption, prepare_label
 from matplotlib.text import Text
 from label_layout import place_labels
@@ -436,6 +437,7 @@ from parent_walk import parent_walk
 
 DRAW={'projection':projection,'window-product':window_product,'parent-walk':parent_walk,'diffusion':diffusion,'successor':successor,'curvature':curvature,'butterfly':butterfly,'threshold':threshold,'partition':partition,'linearization':linearization,'cohort':cohort,'links':links,'sampled':sampled,'accumulation':accumulation,'schedule':schedule,'linear-map':linear_map,'vector':vector,'elimination':elimination,'codebook':codebook,'cycle':cycle,'strips':strips,'spatial':spatial_views,'pointmap':pointmap,'trace':trace,'layers3d':layers3d,'geometry':geometry,'matrix':matrix,'array':array,'plot':plot,'tree':tree}
 DRAW['state-rows'] = state_rows
+DRAW['frames'] = frames_svg
 
 
 @lru_cache(maxsize=96)
@@ -445,7 +447,7 @@ def _render(encoded):
     if kind not in DRAW:raise ValueError('Unknown panel kind.')
     for value, limit in ((p.get('headline',''),120), (p['title'],160), (p.get('key',''),640)):
         check_caption(words(value,limit))
-    if kind in ('vector','state-rows'):return DRAW[kind](p)
+    if kind in ('vector','state-rows','frames'):return DRAW[kind](p)
     strip=kind=='array'
     with mpl.rc_context({'svg.fonttype':'none','svg.hashsalt':'autofig','font.family':'sans-serif','font.sans-serif':['DejaVu Sans','Arial','sans-serif'],
                          'text.usetex':False,'text.parse_math':False,'axes.unicode_minus':False}):
@@ -576,6 +578,12 @@ def unpack_computed_data(panel):
     fields = {'butterfly': ('samples', 'k'), 'curvature': ('matrix', 'path')}
     fallback = {'parent-walk':'Finding a Representative', 'successor':'Clockwise Ownership on a Hash Ring','diffusion':'Diffusion on a Weighted Network'}
     kind = panel.get('kind')
+    if kind == 'frames':
+        title=panel.get('title','')
+        if title and prepare_label(title)[1]:
+            setup=' · '.join(s for s in (panel.get('setup',''),title) if s)
+            panel=dict(panel,title='',setup=setup)
+        return dict(panel,height=frames_height(panel),span='full',title=panel.get('title',''))
     if kind == 'state-rows':
         rows = panel.get('rows')
         columns = panel.get('columns')
@@ -586,6 +594,8 @@ def unpack_computed_data(panel):
         panel = dict(panel,title=panel.get('headline') or fallback[kind])
     if isinstance(kind,str) and kind in fallback:
         panel = {k:figure_title_case(v) if k in ('headline','title') else v for k,v in panel.items()}
+    if isinstance(kind,str) and kind in DRAW and 'title' not in panel:
+        panel = dict(panel,title='')
     if panel.get('kind') not in fields or 'data' not in panel:
         return panel
     nested = panel['data']

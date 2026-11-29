@@ -77,7 +77,6 @@ def restore_math_labels(ctx, source, output):
 
 
 def vector(panel):
-    from math_labels import prepare_label, svg_math
     height=panel.get('height',600)
     source=panel.get('program')
     if type(height) is not int or not 180<=height<=1800:
@@ -112,11 +111,15 @@ def vector(panel):
         raise ValueError('Vector calculation timed out.') from exc
     if proc.returncode:
         raise ValueError('Vector calculation failed: '+proc.stderr.strip()[:400])
-    marks=json.loads(proc.stdout)
+    return marks_svg(json.loads(proc.stdout), height)
+
+
+def marks_svg(marks, canvas_height):
+    from math_labels import prepare_label, svg_math
     if not isinstance(marks,list) or not 1<=len(marks)<=16000:
         raise ValueError('Draw 1–16000 static vector marks.')
-    root=Element('svg',{'xmlns':'http://www.w3.org/2000/svg','viewBox':f'0 0 1000 {height}',
-                        'width':'1000','height':str(height),'font-family':'Arial, sans-serif'})
+    root=Element('svg',{'xmlns':'http://www.w3.org/2000/svg','viewBox':f'0 0 1000 {canvas_height}',
+                        'width':'1000','height':str(canvas_height),'font-family':'Arial, sans-serif'})
     arrow_ids={}
     definitions=None
     parent = root

@@ -19,32 +19,34 @@ def scalar(node, limit):
     raise ValueError('Expected a bounded numeric literal in the curve expression.')
 
 
-def evaluate(node, x):
+def evaluate(node, x, y=None):
     if isinstance(node, ast.Constant):
         return scalar(node, 1e8)
     if isinstance(node, ast.Name) and node.id in ('x','pi'):
         return x if node.id=='x' else math.pi
+    if isinstance(node, ast.Name) and node.id=='y' and y is not None:
+        return y
     if isinstance(node, ast.UnaryOp) and isinstance(node.op,(ast.USub,ast.UAdd)):
-        y=evaluate(node.operand,x)
-        return -y if isinstance(node.op,ast.USub) else y
+        value=evaluate(node.operand,x,y)
+        return -value if isinstance(node.op,ast.USub) else value
     if isinstance(node, ast.BinOp):
         if type(node.op) in BINARY:
-            return BINARY[type(node.op)](evaluate(node.left,x),evaluate(node.right,x))
+            return BINARY[type(node.op)](evaluate(node.left,x,y),evaluate(node.right,x,y))
         if isinstance(node.op,ast.Div):
             denominator=scalar(node.right,1e8)
             if denominator:
-                return evaluate(node.left,x)/denominator
+                return evaluate(node.left,x,y)/denominator
         if isinstance(node.op,ast.Pow):
             exponent=scalar(node.right,12)
             if int(exponent)==exponent and exponent>=0:
-                return np.power(evaluate(node.left,x),int(exponent))
+                return np.power(evaluate(node.left,x,y),int(exponent))
     if (isinstance(node,ast.Call) and isinstance(node.func,ast.Name)
             and node.func.id in FUNCTIONS and len(node.args)==1 and not node.keywords):
-        return FUNCTIONS[node.func.id](evaluate(node.args[0],x))
+        return FUNCTIONS[node.func.id](evaluate(node.args[0],x,y))
     raise ValueError('Unsupported curve expression. Use the plot API reference.')
 
 
-def values_at(expression, x):
+def values_at(expression, x, *, y=None):
     if not isinstance(expression,str) or len(expression)>180:
         raise ValueError('Use a curve expression of at most 180 characters.')
     try:
@@ -54,10 +56,10 @@ def values_at(expression, x):
     if sum(1 for _ in ast.walk(tree))>90:
         raise ValueError('Curve expression is too complex.')
     with np.errstate(all='ignore'):
-        y=np.broadcast_to(evaluate(tree.body,x),x.shape)
-    if not np.isfinite(y).all():
+        values=np.broadcast_to(evaluate(tree.body,x,y),x.shape)
+    if not np.isfinite(values).all():
         raise ValueError('Curve values must be finite across the requested domain.')
-    return y
+    return values
 
 
 def sample(expression, domain):
