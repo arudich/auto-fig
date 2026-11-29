@@ -29,6 +29,7 @@ const pick=(box,text,on,handler)=>{
   b.disabled=busy;b.onclick=handler;box.append(b);return b;
 };
 const imageUrl=id=>'/api/'+endpoint+'&image='+encodeURIComponent(id);
+const roomUrl=id=>'review.html?room='+encodeURIComponent(id);
 const number=id=>data.revisions.findIndex(r=>r.id===id)+1;
 const suggestionIds=()=>JSON.parse(localStorage.getItem(draftKey()+'.suggestions')||'[]');
 const draftKey=(revision=selected.id)=>JSON.stringify(['autofig.review.draft',room,revision]);
@@ -61,6 +62,7 @@ function lineageFor(revision=selected){
 function render(){
   $('title').textContent=data.title;
   $('version').textContent='Revision '+number(selected.id)+' · '+(names[selected.model]||selected.model);
+  if(!selected.parent&&data.dataCase?.draftNote)$('version').textContent+=' · '+data.dataCase.draftNote;
   const extent=data.editExtents?.[selected.id];
   if(extent)$('version').textContent+=' · '+({captions:'Captions changed; drawing identical',appearance:'Presentation changed',labels:'Labels inside the drawing changed',body:'Figure body changed','same artwork':'Identical vector artwork',unchanged:'Identical scene'}[extent]);
   $('compare').hidden=!selected.parent;$('compare').disabled=busy;
@@ -161,7 +163,7 @@ function render(){
   }
   $('logbook').replaceChildren();
   for(const r of lineageFor()){
-    addEntry(r.parent?'Revision '+number(r.id)+' · from '+number(r.parent):'Original prompt',r.text);
+    if(r.parent||!data.dataCase)addEntry(r.parent?'Revision '+number(r.id)+' · from '+number(r.parent):'Original prompt',r.text);
     const step=data.automatedChain?.stages.find(s=>s.id===r.id);
     if(step?.critique)addEntry(data.automatedChain.critic.toUpperCase()+' critic · '+number(r.id),step.critique.observation+'\n'+step.critique.instruction);
     for(const f of data.feedback.filter(f=>f.revision===r.id&&['request','comment'].includes(f.kind))){
@@ -203,6 +205,7 @@ function render(){
   for(const [id,name] of Object.entries(names))pick($('models'),name,id===model,()=>{model=id;render();});
   for(const id of ['words','note','expand','suggest'])$(id).disabled=busy;
   $('revise').disabled=busy||!!drawing;
+  $('exportNext').disabled=busy||!!drawing;
   $('stopDraw').hidden=!drawing;
   $('stopDraw').disabled=!!drawing?.saving||!!drawing?.controller.signal.aborted;
   for(const b of $('micActions').querySelectorAll('button'))b.disabled=busy;
@@ -390,6 +393,37 @@ $('compare').onclick=()=>{
 $('expand').onclick=$('figure').onclick=()=>{$('zoomImage').src=imageUrl(selected.id);$('zoom').showModal();};
 $('zoomImage').onclick=$('close').onclick=()=>$('zoom').close();
 window.addEventListener('pagehide',()=>finishDictation());
+function showDataCase(report){
+  $('reviewNav').classList.remove('selected');$('reviewNav').removeAttribute('aria-current');
+  $('reportingNav').classList.add('selected');$('reportingNav').setAttribute('aria-current','page');
+  $('caseNav').hidden=false;
+  $('caseProgress').textContent='Case '+report.number+' of '+report.count;
+  for(const [id,target] of [['previousCase',report.previousRoom],['nextCase',report.nextRoom]]){
+    $(id).hidden=!target;
+    if(target)$(id).href=roomUrl(target);
+  }
+  $('exportNext').hidden=!report.nextRoom;
+  $('casePrompt').hidden=false;$('casePromptText').textContent=data.originalObjective||data.prompt;
+  const ref=$('referenceFigure'),url='/api/reviews/reference?case='+encodeURIComponent(report.id);
+  ref.src=url;ref.alt=report.reference.figure;
+  const credit=$('referenceCredit');
+  credit.textContent=report.reference.credit+(report.reference.source?' · ':'');
+  if(report.reference.source){
+    const link=make('a','Source');link.href=report.reference.source;link.target='_blank';link.rel='noopener';
+    credit.append(link);
+  }
+  const toggle=$('toggleReference');toggle.hidden=false;
+  function setReference(visible){
+    $('referencePanel').hidden=!visible;
+    $('figurePair').classList.toggle('with-reference',visible);
+    $('drawingLabel').hidden=!visible;
+    toggle.setAttribute('aria-expanded',String(visible));
+    toggle.textContent=visible?'Hide reference':'Show reference';
+  }
+  setReference(true);
+  toggle.onclick=()=>setReference($('referencePanel').hidden);
+  $('expandReference').onclick=()=>{$('zoomImage').src=url;$('zoom').showModal();};
+}
 async function open(){
   const [list,detail,settings]=await Promise.all(['reviews',endpoint,'status'].map(async p=>(await api(p)).json()));
   data=detail;$('brand').textContent=settings.name;
@@ -397,12 +431,19 @@ async function open(){
     const grading=document.querySelector('.grading'),optional=make('details');
     grading.before(optional);optional.append(make('summary','Optional detailed grade'),grading);
   }
-  if(list.length>1)for(const item of list){const a=make('a',item.title);a.href='review.html?room='+encodeURIComponent(item.id);$('rooms').append(a);}
-  $('export').onclick=async()=>{
-    const button=$('export');button.disabled=true;
-    try{const message=await saveExport({kind:'review',room});button.title=message;status(message);}
-    catch(err){status(err.message);}finally{button.disabled=false;}
-  };
+  if(data.dataCase)showDataCase(data.dataCase);
+  else if(list.length>1)for(const item of list){const a=make('a',item.title);a.href=roomUrl(item.id);$('rooms').append(a);}
+  async function exportReview(next){
+    const button=$('export'),advance=$('exportNext');
+    button.disabled=true;advance.disabled=true;
+    try{
+      const message=await saveExport({kind:'review',room});button.title=message;status(message);
+      if(next)location.assign(roomUrl(next));
+    }catch(err){status(err.message);}
+    finally{button.disabled=false;advance.disabled=busy||!!drawing;}
+  }
+  $('export').onclick=()=>exportReview();
+  $('exportNext').onclick=()=>exportReview(data.dataCase?.nextRoom);
   addMicrophone($('words'),$('micActions'),'Review feedback');
   if(names[settings.defaultModel])model=settings.defaultModel;
   select(params.get('v'));

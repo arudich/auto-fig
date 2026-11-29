@@ -20,6 +20,10 @@ These five development cases test whether the drawer can make a standalone repor
 
 ## Run and review
 
+In Review Studio, choose **Data reporting**. Every case opens with its original prompt, a zoomable reference and the first available Sol draft. **Export & next** saves the current review and opens the next case. The usual revision, reviewer and grading controls apply to every case. Revisions load the same data snapshot from disk. Exports retain the case ID, data and reference hashes, and any reviewer suggestions used in a revision.
+
+The first Old Faithful attempt needed support for the SVG pixel-rendering attribute. The room uses an exact renderer replay. The first 3D k-means attempt needed local sizing and label-position changes to render cleanly. Both original failures remain in `runs/initial/`, with the visible drafts in `runs/recovery/`.
+
 ```sh
 .venv/bin/python -m evaluation.data_reporting.build --verify
 .venv/bin/python evaluate_drawer.py --data-case penguin-bill-trends --out evaluation/data_reporting/runs

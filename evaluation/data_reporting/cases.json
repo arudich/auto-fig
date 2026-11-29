@@ -2,7 +2,9 @@
   "penguin-bill-trends": {
     "title": "Penguin Bill Trends by Species",
     "split": "development",
-    "sourceFiles": ["penguins.csv"],
+    "sourceFiles": [
+      "penguins.csv"
+    ],
     "dataSource": "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/v0.1.0/inst/extdata/penguins.csv",
     "dataLicense": "CC0 1.0",
     "reference": {
@@ -21,12 +23,15 @@
       "species": "Species names, indexed from 0.",
       "points": "The complete bill pairs in [bill length in mm, bill depth in mm, species index] order.",
       "fits": "Pairs of regression endpoints [[x0,y0],[x1,y1]]. The first is the pooled fit. The next three match species order. Coordinates are in mm."
-    }
+    },
+    "initialRun": "runs/initial/penguin-bill-trends-gpt-6.2-sol-text.json"
   },
   "mauna-loa-co2": {
     "title": "Mauna Loa Monthly CO₂",
     "split": "development",
-    "sourceFiles": ["co2-mm-mlo.csv"],
+    "sourceFiles": [
+      "co2-mm-mlo.csv"
+    ],
     "dataSource": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
     "dataLicense": "Public NOAA/GML trends data. The CSV header requests attribution to the producers.",
     "reference": {
@@ -41,12 +46,15 @@
     "prompt": "Report how the seasonal cycle and longer-term change appear together in the recent Mauna Loa CO₂ record. Put the monthly and seasonally adjusted series on the same time scale. Show the supplied monthly uncertainty on the adjusted series and label the units.",
     "fields": {
       "series": "70 ordered months. Each row is [decimal year, monthly mean ppm, deseasonalized mean ppm, uncertainty ppm]. Use the supplied uncertainty as the error-bar half-length."
-    }
+    },
+    "initialRun": "runs/initial/mauna-loa-co2-gpt-6.2-sol-text.json"
   },
   "old-faithful-density": {
     "title": "Old Faithful Eruption and Waiting-Time Density",
     "split": "development",
-    "sourceFiles": ["faithfuld.csv.gz"],
+    "sourceFiles": [
+      "faithfuld.csv.gz"
+    ],
     "dataSource": "https://vincentarelbundock.github.io/Rdatasets/csv/ggplot2/faithfuld.csv",
     "dataLicense": "ggplot2 bundled data exported by Rdatasets. See the ggplot2 faithfuld documentation.",
     "reference": {
@@ -64,7 +72,8 @@
       "eruptionMinutes": "75 eruption durations, ascending, one per grid row.",
       "density": "75 by 75 integer grid. density[row][col] / densityScale is the estimated joint density at that pair of axis coordinates.",
       "densityScale": "Divisor for integer density values."
-    }
+    },
+    "initialRun": "runs/recovery/old-faithful-density-gpt-6.2-sol-text.json"
   },
   "kmeans-3d-trajectory": {
     "title": "K-Means Center Movement in 3D",
@@ -80,7 +89,8 @@
     "fields": {
       "points": "Fixed rows of [x,y,z], in arbitrary units.",
       "states": "Ordered by iteration from 0. Each state has centers (three [x,y,z] coordinates in stable cluster order), labels (centroid index per input point), inertia (sum of squared point-to-assigned-center distances), and changed (assignment changes since the previous state; null for iteration 0)."
-    }
+    },
+    "initialRun": "runs/recovery/kmeans-3d-trajectory-gpt-6.2-sol-text.json"
   },
   "crossing-chirps": {
     "title": "Crossing Frequency Sweeps",
@@ -101,6 +111,7 @@
       "powerDeciDb": "Integer grid [frequency row][time column]. Divide by 10 for power spectral density, in dB referred to one amplitude-unit squared per Hz.",
       "windowSamples": "Hann window length, measured in samples.",
       "overlapSamples": "Number of shared samples in adjacent windows."
-    }
+    },
+    "initialRun": "runs/initial/crossing-chirps-gpt-6.2-sol-text.json"
   }
 }

@@ -116,6 +116,9 @@ def import_reader_room(data):
         archive['automatedChain']=data['automatedChain']
     if data.get('originalObjective'):
         archive['originalObjective']=data['originalObjective']
+    if data.get('dataCase'):
+        report = data['dataCase']
+        archive['dataCase'] = {key:report[key] for key in ('id','datasetSha256','referenceSha256')}
     if data.get('machineEvents'):archive['machineEvents']=data['machineEvents']
     archive['revisions']=[]
     pictures={}

@@ -9,7 +9,7 @@ import sys
 from xml.etree.ElementTree import Element, SubElement, tostring
 
 TAGS = set('path polygon polyline rect circle ellipse line text'.split())
-ATTRS = set('d points x y x1 y1 x2 y2 cx cy r rx ry width height transform fill stroke stroke-width stroke-dasharray stroke-linecap stroke-linejoin opacity fill-opacity stroke-opacity fill-rule marker-end paint-order font-family font-size font-weight text-anchor dominant-baseline'.split())
+ATTRS = set('d points x y x1 y1 x2 y2 cx cy r rx ry width height transform fill stroke stroke-width stroke-dasharray stroke-linecap stroke-linejoin opacity fill-opacity stroke-opacity fill-rule marker-end paint-order shape-rendering font-family font-size font-weight text-anchor dominant-baseline'.split())
 TEXT_ATTRS = ATTRS | {'letter-spacing'}
 JS_LITERAL = re.compile(r""" //[^\n]* | /\*[\s\S]*?\*/ |
                               (?P<string>"(?:[^"\\\r\n]|\\.)*"|'(?:[^'\\\r\n]|\\.)*') """, re.X)
@@ -198,6 +198,8 @@ def marks_svg(marks, canvas_height, *, canvas_width=1000, fit_labels=False):
                 parts=v.split()
                 if not parts or len(parts)!=len(set(parts)) or set(parts)-{'fill','stroke','markers'}:
                     raise ValueError('Paint order uses fill, stroke and markers.')
+            if k=='shape-rendering' and v not in ('auto','optimizeSpeed','crispEdges','geometricPrecision'):
+                raise ValueError('Use a supported SVG shape-rendering mode.')
             clean[k]=v
         if 'marker-end' in clean:
             if tag not in ('line','path','polyline') or not re.fullmatch(r'url\(#[A-Za-z][\w-]{0,64}\)',clean['marker-end']):

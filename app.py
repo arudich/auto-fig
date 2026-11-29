@@ -16,6 +16,7 @@ import harness
 import mic_bridge
 import review_studio
 from evaluation.feedback.report import collect as reader_feedback
+from evaluation import data_reporting
 import project_exports
 import sqlite3
 import auth
@@ -208,6 +209,12 @@ class Handler(SimpleHTTPRequestHandler):
             return self.png(report.read_bytes())
         if url.path == "/api/refinements":
             return self.reply(review_studio.refinement_studies.catalog())
+        if url.path == "/api/reviews/reference":
+            try:
+                name=parse_qs(url.query).get('case',[''])[0]
+                return self.png(data_reporting.reference_image(name))
+            except (ValueError, OSError) as error:
+                return self.reply({'error':str(error)},404)
         if url.path == "/api/reviews":
             query=parse_qs(url.query)
             try:
@@ -310,8 +317,16 @@ class Handler(SimpleHTTPRequestHandler):
                 if not image.startswith(b"\x89PNG\r\n\x1a\n"):
                     raise ValueError("Visual review requires a rendered PNG.")
                 preview["preview_png"]=image
-            prompt = harness.input_context(data["recent"],data["scene"],data["text"],data.get('originalObjective'),
-                                           compact=bool(data.get('reviewRoom')))
+            dataset = None
+            room = data.get('reviewRoom')
+            reporting_case = data_reporting.case_for_room(room)
+            if reporting_case:
+                case, dataset, _, _ = data_reporting.review_case(reporting_case)
+                prompt = data_reporting.drawer_context(case,dataset,data['recent'],data['scene'],
+                                                       data['text'],case['prompt'])
+            else:
+                prompt = harness.input_context(data["recent"],data["scene"],data["text"],data.get('originalObjective'),
+                                               compact=bool(room))
         except (KeyError, TypeError, ValueError, OSError, sqlite3.Error) as e:
             return self.reply({"error":str(e)},400)
         self.send_response(200)
@@ -346,7 +361,8 @@ class Handler(SimpleHTTPRequestHandler):
                     output.append(delta)
                     yield delta
             try:
-                for event in events(recorded(chunks) if capture else chunks, report_progress=not local_edit, scene=data["scene"]):
+                for event in events(recorded(chunks) if capture else chunks, report_progress=not local_edit,
+                                    scene=data["scene"],dataset=dataset):
                     emit(event)
             finally:
                 if hasattr(chunks, 'close'):

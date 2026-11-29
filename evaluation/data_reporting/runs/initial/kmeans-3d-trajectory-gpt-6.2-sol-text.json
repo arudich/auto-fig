@@ -1,0 +1,77 @@
+{
+  "topic": "kmeans-3d-trajectory",
+  "model": "gpt-6.2-sol",
+  "revision": "a5d6e979bcc5",
+  "passage": "Show how these three k-means centers move through the same 3D point cloud. Use the fixed original points in every view. Make initialization, a middle iteration, and convergence comparable from a common camera. Connect the movement to the measured decrease in the objective.",
+  "styleSha256": null,
+  "commands": [],
+  "datasetSha256": "b534b2ced85cbc57f28dcbf3bf1c6dd75e475ebdaff86dfac0573925cd81ddb3",
+  "inputBytes": 3749,
+  "contractSha256": "1c62a1ab5173b97e255816ae7ffc69782f77d5fae123c890e2fb8b3001957e43",
+  "reasoningEffort": "default",
+  "firstTextMs": 13771,
+  "usage": {
+    "input_tokens": 4156,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 2168,
+    "output_tokens_details": {
+      "reasoning_tokens": 516
+    },
+    "total_tokens": 6324,
+    "attribution": {
+      "items": {
+        "msg_01455e45f99ee45e016b0c86517b7487d2b1a6e95c9c3f34ae": {
+          "input_tokens": 2151,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 2151,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_01455e45f99ee45e016b0c865dc19887d2a4c0a560063e8a2d": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1652,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1652
+            }
+          ]
+        },
+        "rs_01455e45f99ee45e016b0c865d8ea887d29facf67e6396703a": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2003,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "Vector calculation failed: Error: Give axes a rectangle at least 180 wide and 145 high.\n    at axes (<input>:120)\n    at <anonymous> (<input>:51)\n    at <anonymous> (<input>:59)\n    at <anonymous> (<input>:59)\n    at <eval> (<input>:60)",
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"As Centers Move, Inertia Falls\",\n  \"height\": 596,\n  \"program\": \"const {points,states}=data.dataset;\\nconst last=states.length-1, mid=Math.floor(last/2), shown=[0,mid,last];\\nconst ink='#172638', muted='#526478', light='#dbe4ed', dot='#8190a2';\\nconst palette=[colors.blue.ink,colors.teal.ink,colors.orange.ink];\\nconst fmt=v=>v.toFixed(2);\\nfunction text(x,y,s,size=14,fill=ink,anchor='start',weight=400){draw('text',{x,y,fill,'font-size':size,'text-anchor':anchor,'font-weight':weight},s);}\\nfunction diamond(x,y,r,c){fig.path([[x,y-r],[x+r,y],[x,y+r],[x-r,y],[x,y-r]],'#ffffff',c,1.8);}\\ntext(22,24,'Same 66 points · same orthographic view'.replace('66',points.length),15,muted);\\nconst key=w-389;\\nfor(let j=0;j<3;j++){diamond(key+j*70,19,6,palette[j]);text(key+11+j*70,24,'C'+j,14,ink,'start',700);}\\nfig.arrow([key+224,19],[key+247,19],muted);text(key+256,24,'Center movement',13,muted);\\nconst all=points.concat(states.flatMap(s=>s.centers));\\nconst lo=[0,1,2].map(j=>Math.floor(Math.min(...all.map(q=>q[j]))-.1));\\nconst hi=[0,1,2].map(j=>Math.ceil(Math.max(...all.map(q=>q[j]))+.1));\\nconst gap=12, margin=16, card=(w-2*margin-2*gap)/3;\\nconst names=['Initialization','Middle Iteration','Convergence'];\\nconst notes=['All three seeds start in one group.','C1 and C2 have moved away from the seeds.',states[last].changed+' points change assignments on the last update.'];\\nshown.forEach((t,k)=>{\\n  const left=margin+k*(card+gap);\\n  draw('rect',{x:left,y:41,width:card,height:292,rx:12,fill:'#f8fafc',stroke:light});\\n  text(left+14,67,names[k],17,ink,'start',700);\\n  text(left+card-14,67,'t = '+t,13,muted,'end',700);\\n  const p=fig.space3d([left+15,78,card-30,212],[lo,hi]);\\n  const floor=(a,b)=>[a,b,lo[2]];\\n  for(let x=lo[0];x<=hi[0];x+=2)p.line(floor(x,lo[1]),floor(x,hi[1]),light,0.8);\\n  for(let y=lo[1];y<=hi[1];y+=2)p.line(floor(lo[0],y),floor(hi[0],y),light,0.8);\\n  points.forEach(q=>{const [cx,cy]=p.at(q);draw('circle',{cx,cy,r:2.8,fill:dot,opacity:.62});});\\n  const start=k?shown[k-1]:0;\\n  for(let j=0;j<3;j++){\\n    const c=palette[j], trail=states.slice(start,t+1).map(s=>p.at(s.centers[j]));\\n    if(trail.length>1&&trail.some(a=>Math.hypot(a[0]-trail[0][0],a[1]-trail[0][1])>1)){\\n      fig.path(trail,'#ffffff','none',4.8);\\n      for(let n=1;n<trail.length;n++){\\n        const a=trail[n-1],b=trail[n];\\n        if(Math.hypot(b[0]-a[0],b[1]-a[1])>13)fig.arrow(a,b,c);else fig.line(a,b,c,2);\\n      }\\n      trail.slice(0,-1).forEach(([cx,cy])=>draw('circle',{cx,cy,r:2.7,fill:'#ffffff',stroke:c,'stroke-width':1.3}));\\n    }\\n  }\\n  for(let j=0;j<3;j++){const [x,y]=p.at(states[t].centers[j]);diamond(x,y,7,palette[j]);}\\n  const origin=p.at(lo), a=[left+32,279];\\n  ['x','y','z'].forEach((lab,j)=>{const q=lo.slice();q[j]+=1;const b=p.at(q),dx=b[0]-origin[0],dy=b[1]-origin[1],m=Math.hypot(dx,dy)||1;const tip=[a[0]+15*dx/m,a[1]+15*dy/m];fig.line(a,tip,muted,1);text(tip[0]+7*dx/m,tip[1]+7*dy/m+3,lab,10,muted,'middle');});\\n  fig.textBox([left+13,298,card-26,26],notes[k],{size:13,color:muted});\\n});\\ntext(22,363,'Measured Inertia',18,ink,'start',700);\\nfig.text(187,363,'$J_t=\\\\\\\\sum_i\\\\\\\\|x_i-\\\\\\\\mu_{\\\\\\\\ell_i^{(t)}}^{(t)}\\\\\\\\|^2$',15,muted);\\nconst pct=100*(1-states[last].inertia/states[0].inertia);\\ntext(w-22,363,'−'+pct.toFixed(1)+'% from initialization',16,ink,'end',700);\\nconst f=fig.axes([62,382,w-93,143],{x:[-.25,last+.25],y:[0,Math.ceil(states[0].inertia/500)*500],xLabel:'Iteration',yLabel:'',xTicks:states.map((_,i)=>i),yTicks:[0,500,1000,1500]});\\nconst trace=states.map((s,i)=>[i,s.inertia]);\\nf.path(trace,ink,'none',2.5);\\ntrace.forEach(([i,v])=>{const [cx,cy]=f.at(i,v),major=shown.includes(i);draw('circle',{cx,cy,r:major?5.2:3.8,fill:major?ink:'#ffffff',stroke:ink,'stroke-width':1.6});text(cx,cy-12,fmt(v),13,major?ink:muted,'middle',major?700:400);});\\nconst prev=states[last-1], end=states[last];\\nconst moved=end.centers.map((q,j)=>q.some((v,d)=>v!==prev.centers[j][d])?'C'+j:null).filter(Boolean).join(' and ');\\ntext(22,583,'Final Update',14,ink,'start',700);\\ntext(125,583,moved+' move even though assignments stay fixed. Inertia falls from '+fmt(prev.inertia)+' to '+fmt(end.inertia)+'.',14,muted);\"\n}"
+}

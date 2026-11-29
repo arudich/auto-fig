@@ -13,6 +13,7 @@ import re
 import sqlite3
 
 import refinement_studies
+from evaluation import data_reporting
 
 from PIL import Image
 
@@ -154,6 +155,13 @@ def get(room=None,ident=None,export=False):
                      'Fresh Sol drawing from the same original prompt.',parent='initial',ident='sol-draft')
         if not room:return [dict(r) for r in db.execute('SELECT id,title FROM rooms ORDER BY rowid DESC')]
         room=token(room)
+        case = data_reporting.case_for_room(room)
+        report = None
+        if case:
+            spec, _, file, report = data_reporting.review_case(case)
+            if not db.execute('SELECT 1 FROM rooms WHERE id=?',(room,)).fetchone():
+                register(db,room,spec['title'],file,spec['prompt'])
+                pin_objective(db,room,spec['prompt'])
         chain=None
         if ident:
             row=db.execute('SELECT png FROM revisions WHERE room=? AND id=?',(room,token(ident))).fetchone()
@@ -168,6 +176,8 @@ def get(room=None,ident=None,export=False):
         if not row:raise ValueError('Unknown review room')
         result=dict(row)
         result['drawingMode']=DRAWING_MODE
+        if report:
+            result['dataCase']=report
         if chain:result['automatedChain']=chain
         objective=db.execute('SELECT text FROM objectives WHERE room=?',(room,)).fetchone()
         result['originalObjective']=objective[0] if objective else result['prompt']
@@ -385,8 +395,12 @@ def post(action,data):
                     reader_words=reader_words.replace(addition,'',1) if addition in reader_words else ''
                 technical_event(db,room,values[1],values[2],'suggestion-used',dict(sources=refs,readerText=reader_words.strip()))
             if kind=='request' and data.get('model'):
-                technical_event(db,room,values[1],values[2],'draw-start',dict(model=words(data['model'],120),
-                                                                            drawingMode=DRAWING_MODE))
+                detail = dict(model=words(data['model'],120),drawingMode=DRAWING_MODE)
+                case = data_reporting.case_for_room(room)
+                if case:
+                    report = data_reporting.review_case(case)[-1]
+                    detail.update(dataCase=case, datasetSha256=report['datasetSha256'])
+                technical_event(db,room,values[1],values[2],'draw-start',detail)
         else:raise ValueError('Unknown review operation')
         dirty(db,room)
     return {'saved':True}

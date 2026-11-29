@@ -5,7 +5,7 @@ import json
 import os
 from pathlib import Path
 
-from evaluation.data_reporting import cases as reporting_cases, load_case
+from evaluation.data_reporting import cases as reporting_cases, drawer_context, load_case
 from export_trial import export
 from harness import for_turn, input_context, revision
 from providers import DEFAULT_MODEL, stream_http
@@ -57,11 +57,9 @@ def main():
     image = STYLE.read_bytes() if args.style else None
     report = dict(topic=topic, model=args.model, revision=revision(), passage=prompt,
                   styleSha256=hashlib.sha256(image).hexdigest() if image else None, commands=[])
-    context = input_context([], [], prompt, compact=args.data_case is not None)
+    context = input_context([], [], prompt)
     if dataset is not None:
-        context = json.dumps(dict(json.loads(context), dataset=dataset, fields=case['fields'],
-                                  source=case.get('dataSource', 'Generated benchmark measurements')),
-                             ensure_ascii=False,separators=(',',':'),allow_nan=False)
+        context = drawer_context(case, dataset, [], [], prompt)
         report.update(datasetSha256=digest, inputBytes=len(context.encode()))
     if args.revise:
         previous = json.loads(args.revise.read_text())
@@ -85,8 +83,9 @@ def main():
             from review_edit import edit
             edit(previous,args.fields,args.feedback,report)
         else:
+            limits = {'time_limit': 180} if dataset is not None else {}
             chunks = stream_http('direct', context, lambda usage: report.update(usage=usage),
-                                 model=args.model, example_png=image, preview_png=preview)
+                                 model=args.model, example_png=image, preview_png=preview, **limits)
             def capture():
                 for delta in chunks:
                     raw.append(delta)
@@ -102,6 +101,7 @@ def main():
                 chunks.close()
     except Exception as error:
         report['error'] = str(error)
+    if dataset is not None or 'error' in report:
         report['rawOutput'] = ''.join(raw)
     png=stem.parent / (stem.name+'.png')
     if 'error' not in report:
