@@ -9,6 +9,38 @@ from app import Handler
 
 
 class ComparisonTransport(unittest.TestCase):
+    def test_review_turns_default_to_compact_for_the_first_draw_and_revisions(self):
+        panel = dict(op='panel', kind='vector', id='main', height=220,
+                     headline='Trace the Sample', program="fig.text(500,110,'Sample')")
+        objective = 'Show the sample before and after an update.'
+        inputs = []
+
+        def stream(provider, prompt, usage, **options):
+            inputs.append(json.loads(prompt))
+            yield json.dumps(panel)
+
+        with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server, patch('app.stream_http',side_effect=stream):
+            threading.Thread(target=server.serve_forever,daemon=True).start()
+            origin = f'http://127.0.0.1:{server.server_port}'
+            try:
+                for scene, text in [([],objective),([panel],'Change the sample label.')]:
+                    payload = dict(provider='direct',session='review',reviewRoom='fixture',
+                                   text=text,scene=scene,recent=[],originalObjective=objective,capture=True)
+                    request = Request(origin+'/api/turn',json.dumps(payload).encode(),
+                                      headers={'Origin':origin,'Content-Type':'application/json'})
+                    with urlopen(request) as response:
+                        events = [json.loads(line) for line in response]
+                    contract = events[0]['instructions']
+                    self.assertEqual(inputs[-1]['drawing_mode'],'compact')
+                    self.assertEqual(inputs[-1]['originalObjective'],objective)
+                    self.assertIn('fig.strip',contract)
+                    self.assertEqual('editVector' in contract,bool(scene))
+                    event_types = [event['type'] for event in events]
+                    self.assertIn('done',event_types)
+                    self.assertNotIn('error',event_types)
+            finally:
+                server.shutdown()
+
     def test_composition_edits_reach_the_same_figure_through_the_live_endpoint(self):
         spec = dict(op='panel',kind='composition',id='main',headline='Watch the Sample Change',
                     rows=[{'columns':['matrix','result'],'widths':[2,1]}],

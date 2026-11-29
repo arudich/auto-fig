@@ -18,6 +18,7 @@ from PIL import Image
 
 ROOT=Path(__file__).resolve().parent
 RUBRIC_DIMENSIONS=('orientation','mechanism','evidence','legibility')
+DRAWING_MODE='compact'
 SEED=ROOT/'evaluation/engineering/mechanism-networks/graph-laplacian--luna--current.json'
 
 def token(value):
@@ -166,6 +167,7 @@ def get(room=None,ident=None,export=False):
         row=db.execute('SELECT * FROM rooms WHERE id=?',(room,)).fetchone()
         if not row:raise ValueError('Unknown review room')
         result=dict(row)
+        result['drawingMode']=DRAWING_MODE
         if chain:result['automatedChain']=chain
         objective=db.execute('SELECT text FROM objectives WHERE room=?',(room,)).fetchone()
         result['originalObjective']=objective[0] if objective else result['prompt']
@@ -383,7 +385,8 @@ def post(action,data):
                     reader_words=reader_words.replace(addition,'',1) if addition in reader_words else ''
                 technical_event(db,room,values[1],values[2],'suggestion-used',dict(sources=refs,readerText=reader_words.strip()))
             if kind=='request' and data.get('model'):
-                technical_event(db,room,values[1],values[2],'draw-start',dict(model=words(data['model'],120)))
+                technical_event(db,room,values[1],values[2],'draw-start',dict(model=words(data['model'],120),
+                                                                            drawingMode=DRAWING_MODE))
         else:raise ValueError('Unknown review operation')
         dirty(db,room)
     return {'saved':True}

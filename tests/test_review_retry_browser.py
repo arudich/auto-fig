@@ -25,6 +25,7 @@ async function send(text){
 }
 (async()=>{try{
  await until(()=>el('version')?.textContent.includes('Revision 1'));
+ if(!el('models').textContent.includes('Compact'))throw Error('Compact mode is not shown');
  if(el('models').querySelector('[aria-pressed=true]').textContent!=='Sol'||
     el('reviewerChoices').querySelector('[aria-pressed=true]').textContent!=='Sol')throw Error('Sol is not the default');
  await send('The title should teach the method.');

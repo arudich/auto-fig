@@ -22,12 +22,15 @@ def instructions():
     return index + '\n\n' + (ROOT / 'drawing.md').read_text() + '\n'+HEADLINE_RULE+'\nDrawing API\n' + schema
 
 
-def input_context(recent,scene,text,objective=None):
+def input_context(recent,scene,text,objective=None,*,compact=False):
     data={'recent':recent,'scene':scene,'text':text}
     if objective is not None:
         if not isinstance(objective,str) or not objective.strip() or len(objective)>48000:
             raise ValueError('Expected an original figure question of up to 48000 characters.')
         data['originalObjective']=objective
+    if compact:
+        data['drawing_mode']='compact'
+        return json.dumps(data,ensure_ascii=False)
     # Retrieve by the requested operation. Ongoing edits retain the full command set.
     has_points=re.search(r"\bpoints?\b",text,re.I)
     window_search=re.search(r"\b(search|query|selection) (box|window|region)|\brange (search|query)",text,re.I)
@@ -74,11 +77,31 @@ FRAMES_REVISION = """Revise the existing figure in one JSON command. Preserve it
 
 COMPOSITION_REVISION = """Revise the displayed composition in one JSON command. Preserve its objective and keep unrelated evidence. Use {"op":"editComposition","id":"main","set":{"roles":{"input":"blue"}},"blocks":{"result":{"title":"Read the Final Value"}}}. In set, roles and data merge by name. A replacement tone retains the role's legend label. In blocks, fields merge into each named block; null removes a block. To add or remove blocks, update set.rows to list the new arrangement. A replacement kind needs its full block fields. Use shared data or a role change to update its references together. End after the closing brace."""
 
+COMPACT_REVISION = """Use the shortest drawing code that delivers the requested visual change. Keep the original question and any useful evidence. Use a local edit when it can deliver the change. For a redesign, use the compact drawing operations and bind shared data, colors and coordinates once. Compare new labels against the available space and keep captions and marks legible."""
+
+
+def compact_turn(scene):
+    if not scene:
+        return composition_instructions()
+    edits = [COMPACT_REVISION]
+    kinds = {panel.get('kind') for panel in scene if isinstance(panel,dict)}
+    if 'composition' in kinds:
+        edits.append(COMPOSITION_REVISION)
+    if 'frames' in kinds:
+        edits.append(FRAMES_REVISION)
+    if 'vector' in kinds:
+        edits.append(REVISION_GUIDE)
+    edits.append(composition_instructions())
+    return '\n\n'.join(edits)
+
+
 def for_turn(prompt):
     try:
         context = json.loads(prompt)
     except ValueError:
         return instructions()
+    if isinstance(context,dict) and context.get('drawing_mode')=='compact':
+        return compact_turn(context.get('scene'))
     if isinstance(context,dict) and context.get('scene'):
         if all(isinstance(p,dict) and p.get('kind')=='composition' for p in context['scene']):
             return COMPOSITION_REVISION+'\n\n'+composition_signature()+'\n'

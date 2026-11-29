@@ -199,7 +199,7 @@ function render(){
     for(const [value,caption] of options)pick(row,caption,value===current,()=>recordGrade(kind,value===current?'clear':value));
     $(['decision','preference'].includes(kind)?'verdict':'rubric').append(row);
   }
-  $('models').replaceChildren(make('span','Draw with'));
+  $('models').replaceChildren(make('span',data.drawingMode==='compact'?'Draw with · Compact':'Draw with'));
   for(const [id,name] of Object.entries(names))pick($('models'),name,id===model,()=>{model=id;render();});
   for(const id of ['words','note','expand','suggest'])$(id).disabled=busy;
   $('revise').disabled=busy||!!drawing;
