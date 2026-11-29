@@ -1,0 +1,22 @@
+{
+  "id": "finite-elements",
+  "model": "gpt-6-luna",
+  "condition": "data",
+  "commands": [],
+  "prompt": "A piecewise-linear temperature field on a mesh is specified by its nodal values. Each local element contributes to shared entries of the assembled stiffness matrix. Neighboring elements therefore couple at shared nodes.",
+  "instructionsSha256": "2b0b4c87b5b4e322c7c24a5503a894a5117c1777b3871a1cbda763b190141cc6",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "A piecewise-linear temperature field on a mesh is specified by its nodal values. Each local element contributes to shared entries of the assembled stiffness matrix. Neighboring elements therefore couple at shared nodes."
+  },
+  "timeoutSeconds": 60,
+  "reasoningEffort": "low",
+  "payloadKind": "state-rows",
+  "firstTextMs": 976,
+  "error": "Vector calculation failed: Error: State rows need unique column names and one value per column. Focus is a zero-based column index.\n    at stateRows (<input>:70)\n    at <anonymous> (<input>:2)\n    at <eval> (<input>:5)",
+  "rawOutput": "{\"headline\":\"Shared Nodes Couple Elements\",\"title\":\"Assembly Sums Contributions at Shared Nodes\",\"columns\":[\"Node 1\",\"Node 2\",\"Node 3\",\"Node 4\"],\"rows\":[[\"Element 1 nodes\",[1,2,3,0]],[\"Element 2 nodes\",[0,0,3,4]],[\"Shared node\",\"—\",\"—\",3],[\"Assembled matrix entry K₃₃\",\"—\",\"—\",\"K₃₃⁽¹⁾ + K₃₃⁽²⁾\"]],\"key\":\"Element 1 and Element 2 both include node 3, so their local stiffness contributions add to the same assembled entry.\"}",
+  "status": "failed",
+  "elapsedMs": 3639
+}

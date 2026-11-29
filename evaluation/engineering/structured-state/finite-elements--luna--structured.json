@@ -1,0 +1,116 @@
+{
+  "id": "finite-elements",
+  "model": "gpt-6-luna",
+  "condition": "structured",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "assembly",
+      "kind": "vector",
+      "headline": "How Neighboring Mesh Elements Assemble Shared Stiffness Entries",
+      "title": "Two Linear Elements Share Node 2",
+      "key": "Illustrative 1D mesh: unit-length elements, conductivity 1. Each element adds its local matrix into the global rows and columns for its nodes.",
+      "height": 760,
+      "program": "// Mesh and piecewise-linear temperature field\nfig.text(500,38,'Nodal temperatures define a piecewise-linear field',22,'#222');\nconst xs=[170,500,830], ys=[185,125,55];\nfig.line([xs[0],ys[0]],[xs[1],ys[1]],'#355f97',5);\nfig.line([xs[1],ys[1]],[xs[2],ys[2]],'#355f97',5);\nfor(let i=0;i<3;i++){fig.circle(xs[i],ys[i],9,'#146c5a');fig.text(xs[i],ys[i]-25,`${i+1}: ${[20,30,50][i]}°C`,17,'#222');}\nfig.text(335,160,'Element e₁',16,'#355f97');fig.text(665,100,'Element e₂',16,'#355f97');\nfig.text(500,225,'Local stiffness:  K⁽ᵉ⁾ = [[1, −1], [−1, 1]]',20,'#222');\nfig.text(500,262,'Each element contributes to the global entries indexed by its endpoint nodes.',16,'#555');\n// Contributions and shared node emphasis\nfig.text(260,315,'e₁ → nodes (1, 2)',18,'#355f97');\nfig.text(740,315,'e₂ → nodes (2, 3)',18,'#355f97');\nconst cells=(x,y,vals,stroke)=>{let w=62,h=42;for(let r=0;r<2;r++)for(let c=0;c<2;c++){let xx=x+c*w, yy=y+r*h;draw('rect',{x:xx,y:yy,width:w,height:h,fill:'#fff',stroke:stroke,'stroke-width':2});fig.text(xx+w/2,yy+h/2,String(vals[r][c]),19,'#222');}};\ncells(205,335,[[1,-1],[-1,1]],'#355f97');cells(685,335,[[1,-1],[-1,1]],'#355f97');\nfig.text(500,430,'Assembly adds contributions wherever global node indices coincide',18,'#222');\nfig.arrow([300,455],[420,500],'#355f97');fig.arrow([700,455],[580,500],'#355f97');\n// Global matrix\nfig.text(500,495,'Global stiffness matrix  K',20,'#222');\nlet M=[[1,-1,0],[-1,2,-1],[0,-1,1]], x0=365,y0=525,w=70,h=48;\nfor(let r=0;r<3;r++)for(let c=0;c<3;c++){let x=x0+c*w,y=y0+r*h, shared=(r===1&&c===1);draw('rect',{x,y,width:w,height:h,fill:shared?'#c4e8dd':'#fff',stroke:shared?'#146c5a':'#888','stroke-width':shared?3:1.5});fig.text(x+w/2,y+h/2,String(M[r][c]),20,'#222');}\nfor(let i=0;i<3;i++){fig.text(x0-28,y0+i*h+h/2,String(i+1),16,'#222');fig.text(x0+i*w+w/2,y0-12,String(i+1),16,'#222');}\nfig.text(500,710,'At shared node 2:  K₂₂ = 1 (from e₁) + 1 (from e₂) = 2',18,'#146c5a');"
+    }
+  ],
+  "prompt": "A piecewise-linear temperature field on a mesh is specified by its nodal values. Each local element contributes to shared entries of the assembled stiffness matrix. Neighboring elements therefore couple at shared nodes.",
+  "instructionsSha256": "b8153a6d085df4ee14084ea8939ae031f871ee8055e072d51f1e42d2c87de1ab",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "A piecewise-linear temperature field on a mesh is specified by its nodal values. Each local element contributes to shared entries of the assembled stiffness matrix. Neighboring elements therefore couple at shared nodes."
+  },
+  "timeoutSeconds": 60,
+  "reasoningEffort": "low",
+  "firstTextMs": 4363,
+  "firstRenderedPanelMs": 20618,
+  "panels": [
+    {
+      "id": "assembly",
+      "kind": "vector",
+      "readyMs": 20618,
+      "renderMs": 115.52
+    }
+  ],
+  "usage": {
+    "input_tokens": 6369,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1082,
+    "output_tokens_details": {
+      "reasoning_tokens": 179
+    },
+    "total_tokens": 7451,
+    "attribution": {
+      "items": {
+        "msg_0b77223603ac5c93016b0b81ab63f087d28e84128f5a6cce8b": {
+          "input_tokens": 56,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 56,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0b77223603ac5c93016b0b81af43ac87d2bb198647f0a3e049": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 903,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 903
+            }
+          ]
+        },
+        "rs_0b77223603ac5c93016b0b81af280887d2a49bf32e2735fb91": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 179
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6311,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 20620,
+  "charsPerSecond": 141,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"assembly\",\"kind\":\"vector\",\"headline\":\"How Neighboring Mesh Elements Assemble Shared Stiffness Entries\",\"title\":\"Two Linear Elements Share Node 2\",\"key\":\"Illustrative 1D mesh: unit-length elements, conductivity 1. Each element adds its local matrix into the global rows and columns for its nodes.\",\"height\":760,\"program\":\"// Mesh and piecewise-linear temperature field\\nfig.text(500,38,'Nodal temperatures define a piecewise-linear field',22,'#222');\\nconst xs=[170,500,830], ys=[185,125,55];\\nfig.line([xs[0],ys[0]],[xs[1],ys[1]],'#355f97',5);\\nfig.line([xs[1],ys[1]],[xs[2],ys[2]],'#355f97',5);\\nfor(let i=0;i<3;i++){fig.circle(xs[i],ys[i],9,'#146c5a');fig.text(xs[i],ys[i]-25,`${i+1}: ${[20,30,50][i]}°C`,17,'#222');}\\nfig.text(335,160,'Element e₁',16,'#355f97');fig.text(665,100,'Element e₂',16,'#355f97');\\nfig.text(500,225,'Local stiffness:  K⁽ᵉ⁾ = [[1, −1], [−1, 1]]',20,'#222');\\nfig.text(500,262,'Each element contributes to the global entries indexed by its endpoint nodes.',16,'#555');\\n// Contributions and shared node emphasis\\nfig.text(260,315,'e₁ → nodes (1, 2)',18,'#355f97');\\nfig.text(740,315,'e₂ → nodes (2, 3)',18,'#355f97');\\nconst cells=(x,y,vals,stroke)=>{let w=62,h=42;for(let r=0;r<2;r++)for(let c=0;c<2;c++){let xx=x+c*w, yy=y+r*h;draw('rect',{x:xx,y:yy,width:w,height:h,fill:'#fff',stroke:stroke,'stroke-width':2});fig.text(xx+w/2,yy+h/2,String(vals[r][c]),19,'#222');}};\\ncells(205,335,[[1,-1],[-1,1]],'#355f97');cells(685,335,[[1,-1],[-1,1]],'#355f97');\\nfig.text(500,430,'Assembly adds contributions wherever global node indices coincide',18,'#222');\\nfig.arrow([300,455],[420,500],'#355f97');fig.arrow([700,455],[580,500],'#355f97');\\n// Global matrix\\nfig.text(500,495,'Global stiffness matrix  K',20,'#222');\\nlet M=[[1,-1,0],[-1,2,-1],[0,-1,1]], x0=365,y0=525,w=70,h=48;\\nfor(let r=0;r<3;r++)for(let c=0;c<3;c++){let x=x0+c*w,y=y0+r*h, shared=(r===1&&c===1);draw('rect',{x,y,width:w,height:h,fill:shared?'#c4e8dd':'#fff',stroke:shared?'#146c5a':'#888','stroke-width':shared?3:1.5});fig.text(x+w/2,y+h/2,String(M[r][c]),20,'#222');}\\nfor(let i=0;i<3;i++){fig.text(x0-28,y0+i*h+h/2,String(i+1),16,'#222');fig.text(x0+i*w+w/2,y0-12,String(i+1),16,'#222');}\\nfig.text(500,710,'At shared node 2:  K₂₂ = 1 (from e₁) + 1 (from e₂) = 2',18,'#146c5a');\"}",
+  "status": "complete",
+  "elapsedMs": 20620,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "assembly",
+        "labelCount": 36,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

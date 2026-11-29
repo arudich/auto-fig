@@ -9,6 +9,8 @@ from statistics import median
 
 def outcome(path):
     run = json.loads(path.read_bytes())
+    if run.get('mode') == 'offline':
+        return None
     image = path.with_suffix('.png')
     layout = run.get('layout', {}).get('panels', [])
     panels = [p for p in run['commands'] if p.get('op') == 'panel']
@@ -28,7 +30,7 @@ def outcome(path):
 
 def summarize(folder):
     paths = sorted(folder.glob('*--*--*.json'))
-    runs = [outcome(path) for path in paths]
+    runs = [r for path in paths if (r := outcome(path)) is not None]
     arms = []
     for arm in sorted({r['arm'] for r in runs}):
         group = [r for r in runs if r['arm'] == arm]

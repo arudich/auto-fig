@@ -1,0 +1,151 @@
+{
+  "id": "heap",
+  "model": "gpt-6-luna",
+  "condition": "structured",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "heap",
+      "kind": "vector",
+      "headline": "Removing the Heap Minimum: Move the Last Item Down",
+      "title": "Swap With The Smaller Child Until Heap Order Holds",
+      "height": 680,
+      "program": "const xs=[250,500,750]; const R=42; function node(x,y,label,fill='#d9e8fa'){draw('circle',{cx:x,cy:y,r:R,fill,stroke:'#355f97','stroke-width':3});draw('text',{x,y:y+8,'text-anchor':'middle','font-size':25,'font-weight':'bold',fill:'#17324d'},label)} function edge(a,b,c,d,col='#7890a8',dash=''){draw('line',{x1:a,y1:b,x2:c,y2:d,stroke:col,'stroke-width':3,'stroke-dasharray':dash})} function tree(vals,highlight,tag){const p=[[500,112],[365,235],[635,235],[300,360],[430,360],[570,360],[700,360]]; const e=[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]];e.forEach(([a,b])=>edge(...p[a],...p[b])); vals.forEach((v,i)=>{if(v!==null)node(...p[i],String(v),highlight.includes(i)?'#c4e8dd':'#d9e8fa')});draw('text',{x:500,y:420,'text-anchor':'middle','font-size':18,fill:'#355f97'},tag)} draw('text',{x:250,y:48,'text-anchor':'middle','font-size':22,'font-weight':'bold'},'1 · Replace root with last item');tree([2,5,3,9,7,4,8],[0],'Last item 8 moves to root'); draw('text',{x:750,y:48,'text-anchor':'middle','font-size':22,'font-weight':'bold'},'2 · Compare both children');tree([3,5,4,9,7,8,null],[0,2],'Smaller child is 3 (not 5)');draw('text',{x:500,y:488,'text-anchor':'middle','font-size':22,'font-weight':'bold',fill:'#146c5a'},'3 · Swap down locally'); const p=[[500,545],[365,625],[635,625]];edge(...p[0],...p[1]);edge(...p[0],...p[2]);node(...p[0],'3');node(...p[1],'5');node(...p[2],'8','#c4e8dd');draw('text',{x:500,y:670,'text-anchor':'middle','font-size':19,fill:'#17324d'},'Now compare 8 with its children; stop when both are ≥ 8, or it reaches a leaf.')"
+    }
+  ],
+  "prompt": "When the minimum leaves a binary heap, the last item fills its slot. Swapping it with the smaller child repairs the heap order locally until both children are large enough.",
+  "instructionsSha256": "b8153a6d085df4ee14084ea8939ae031f871ee8055e072d51f1e42d2c87de1ab",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "When the minimum leaves a binary heap, the last item fills its slot. Swapping it with the smaller child repairs the heap order locally until both children are large enough."
+  },
+  "timeoutSeconds": 60,
+  "reasoningEffort": "low",
+  "firstTextMs": 1145,
+  "firstRenderedPanelMs": 12418,
+  "panels": [
+    {
+      "id": "heap",
+      "kind": "vector",
+      "readyMs": 12418,
+      "renderMs": 144.02
+    }
+  ],
+  "usage": {
+    "input_tokens": 6364,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1389,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7753,
+    "attribution": {
+      "items": {
+        "msg_0cfb2549c13e8541016b0b818142a087d28b804ceb721dfcd5": {
+          "input_tokens": 51,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 51,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0cfb2549c13e8541016b0b8181c85887d29443c0b85e40fb75": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 744,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 744
+            }
+          ]
+        },
+        "msg_0cfb2549c13e8541016b0b818f3f4487d28305e42c07a6a300": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 645,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 645
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6311,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"heap\",\"kind\":\"vector\",\"headline\":\"Removing the Heap Minimum: Move the Last Item Down\",\"title\":\"Swap With The Smaller Child Until Heap Order Holds\",\"height\":680,\"program\":\"const xs=[250,500,750]; const R=42; function node(x,y,label,fill='#d9e8fa'){draw('circle',{cx:x,cy:y,r:R,fill,stroke:'#355f97','stroke-width':3});draw('text',{x,y:y+8,'text-anchor':'middle','font-size':25,'font-weight':'bold',fill:'#17324d'},label)} function edge(a,b,c,d,col='#7890a8',dash=''){draw('line',{x1:a,y1:b,x2:c,y2:d,stroke:col,'stroke-width':3,'stroke-dasharray':dash})} function tree(vals,highlight,tag){const p=[[500,112],[365,235],[635,235],[300,360],[430,360],[570,360],[700,360]]; const e=[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]];e.forEach(([a,b])=>edge(...p[a],...p[b])); vals.forEach((v,i)=>{if(v!==null)node(...p[i],String(v),highlight.includes(i)?'#c4e8dd':'#d9e8fa')});draw('text',{x:500,y:420,'text-anchor':'middle','font-size':18,fill:'#355f97'},tag)} draw('text',{x:250,y:48,'text-anchor':'middle','font-size':22,'font-weight':'bold'},'1 · Replace root with last item');tree([2,5,3,9,7,4,8],[0],'Last item 8 moves to root'); draw('text',{x:750,y:48,'text-anchor':'middle','font-size':22,'font-weight':'bold'},'2 · Compare both children');tree([3,5,4,9,7,8,null],[0,2],'Smaller child is 3 (not 5)');draw('text',{x:500,y:488,'text-anchor':'middle','font-size':22,'font-weight':'bold',fill:'#146c5a'},'3 · Swap down locally'); const p=[[500,545],[365,625],[635,625]];edge(...p[0],...p[1]);edge(...p[0],...p[2]);node(...p[0],'3');node(...p[1],'5');node(...p[2],'8','#c4e8dd');draw('text',{x:500,y:670,'text-anchor':'middle','font-size':19,fill:'#17324d'},'Now compare 8 with its children; stop when both are ≥ 8, or it reaches a leaf.')\"} \n(end) \n<|im_start|final> \n<|im_end|> \n^^^\nOops invalid vector node (...p[i], String(v), fill) JS spread syntax arguments: node(...p[i],String(v),...) valid. tree layout combines two trees x positions identical! first x positions centered 500, second also 500, but headings x 250/750, overlap. Need fix standalone clear panels side by side, each mini tree x centers 250 and 750. final also tree. current code overlap both copies exactly and duplicate labels. Need respond corrected.{\"op\":\"panel\",\"id\":\"heap\",\"kind\":\"vector\",\"headline\":\"Removing the Heap Minimum: Move the Last Item Down\",\"title\":\"Swap With The Smaller Child Until Heap Order Holds\",\"height\":700,\"program\":\"const R=34;function node(x,y,v,fill='#d9e8fa'){draw('circle',{cx:x,cy:y,r:R,fill,stroke:'#355f97','stroke-width':3});draw('text',{x,y:y+8,'text-anchor':'middle','font-size':22,'font-weight':'bold',fill:'#17324d'},String(v))}function edge(a,b){draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#7890a8','stroke-width':3})}function mini(cx,top,vals,mark,label){draw('text',{x:cx,y:top,'text-anchor':'middle','font-size':21,'font-weight':'bold'},label);const ps=[[cx,top+65],[cx-72,top+145],[cx+72,top+145],[cx-108,top+225],[cx-36,top+225],[cx+36,top+225],[cx+108,top+225]];[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]].forEach(([a,b])=>edge(ps[a],ps[b]));vals.forEach((v,i)=>{if(v!==null)node(...ps[i],v,mark.includes(i)?'#c4e8dd':'#d9e8fa')})}mini(250,38,[8,5,3,9,7,4,6],[0],'1 · Last item 8 replaces minimum');draw('text',{x:250,y:315,'text-anchor':'middle','font-size':18,fill:'#17324d'},'Compare children 5 and 3');draw('text',{x:250,y:343,'text-anchor':'middle','font-size':18,'font-weight':'bold',fill:'#146c5a'},'Choose smaller child: 3');mini(750,38,[3,5,8,9,7,4,6],[2],'2 · Swap 8 with smaller child');draw('text',{x:750,y:315,'text-anchor':'middle','font-size':18,fill:'#17324d'},'At 8, children are 4 and 6');draw('text',{x:750,y:343,'text-anchor':'middle','font-size':18,'font-weight':'bold',fill:'#146c5a'},'Both are smaller: swap again');mini(500,400,[3,5,4,9,7,8,6],[5,6],'3 · Heap order restored');draw('text',{x:500,y:680,'text-anchor':'middle','font-size':19,fill:'#17324d'},'Stop when the item is ≤ both children, or has no children.')\"}",
+  "status": "failed",
+  "elapsedMs": 26267,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "heap",
+        "labelCount": 22,
+        "clipped": [],
+        "overlaps": [
+          [
+            "9",
+            "9"
+          ],
+          [
+            "5",
+            "5"
+          ],
+          [
+            "Last item 8 moves to root",
+            "Smaller child is 3 (not 5)"
+          ],
+          [
+            "7",
+            "7"
+          ],
+          [
+            "2",
+            "3"
+          ],
+          [
+            "4",
+            "8"
+          ],
+          [
+            "3",
+            "4"
+          ]
+        ],
+        "overlapCount": 7
+      }
+    ]
+  }
+}

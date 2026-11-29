@@ -1,0 +1,122 @@
+{
+  "id": "dynamic-programming",
+  "model": "gpt-6-luna",
+  "condition": "rows",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "dp",
+      "kind": "vector",
+      "headline": "Weighted Interval Scheduling: Take Or Skip Each Job",
+      "title": "Finish-Time Order Turns Compatibility Into A Prefix",
+      "key": "Illustrative jobs; touching endpoints count as compatible.",
+      "height": 520,
+      "program": "const jobs=[{n:'A',s:0,f:2,v:4},{n:'B',s:1,f:4,v:7},{n:'C',s:2,f:3,v:3},{n:'D',s:4,f:6,v:5},{n:'E',s:3,f:7,v:8}]; const x0=90, scale=90, y0=130, row=68; draw('text',{x:90,y:46,'font-size':20,'font-weight':'bold'},'Jobs sorted by finish time  →'); draw('text',{x:90,y:78,'font-size':16},'Job interval · payout'); draw('line',{x1:x0,y1:95,x2:760,y2:95,stroke:'#777','stroke-width':2}); for(let t=0;t<=8;t++){let x=x0+t*scale;draw('line',{x1:x,y1:90,x2:x,y2:470,stroke:'#ddd','stroke-width':1});draw('text',{x,y:490,'font-size':14,'text-anchor':'middle'},String(t));} jobs.forEach((j,i)=>{let y=y0+i*row;draw('text',{x:42,y:y+5,'font-size':18,'font-weight':'bold','text-anchor':'middle'},j.n);draw('line',{x1:x0+j.s*scale,y1:y,x2:x0+j.f*scale,y2:y,stroke:'#355f97','stroke-width':18,'stroke-linecap':'round'});draw('text',{x:x0+j.f*scale+16,y:y+6,'font-size':15},`payout ${j.v}`);}); draw('text',{x:825,y:112,'font-size':17,'font-weight':'bold','text-anchor':'middle'},'Best total'); const dp=[0,4,7,7,12,15]; const ps=['0','0','1','1','3']; const take=[4,7,3,5,8]; jobs.forEach((j,i)=>{let y=y0+i*row;draw('rect',{x:795,y:y-21,width:92,height:42,rx:8,fill:'#f4f6f8',stroke:'#999'});draw('text',{x:841,y:y+6,'font-size':17,'text-anchor':'middle','font-weight':'bold'},String(dp[i+1]));draw('text',{x:910,y:y+5,'font-size':15},`p${i}=${ps[i]}: best compatible prefix`);}); draw('text',{x:90,y:510,'font-size':16},'Recurrence: best[i] = max(best[i−1], payout[i] + best[pᵢ]);  pᵢ = number of earlier jobs finishing by this job’s start.'); draw('text',{x:90,y:540,'font-size':16,'font-weight':'bold'},'Here: skip A; take B and D → total payout 12.');"
+    },
+    {
+      "op": "panel",
+      "id": "rows",
+      "kind": "vector",
+      "title": "The Two Choices Reuse Earlier Prefix Optima",
+      "height": 340,
+      "program": "draw('text',{x:55,y:42,'font-size':20,'font-weight':'bold'},'Each row asks: skip this job, or take it plus the compatible prefix?'); const data=[['A',4,0,0,4,'take'],['B',7,0,4,7,'take'],['C',3,7,4,7,'skip'],['D',5,7,7,12,'take'],['E',8,12,7,15,'take']];const x=[70,210,390,550,700,875]; const heads=['Job','payout','skip: best[i−1]','prefix pᵢ','take: payout + best[pᵢ]','best[i]'];heads.forEach((h,i)=>draw('text',{x:x[i],y:90,'font-size':15,'font-weight':'bold','text-anchor':'middle'},h));data.forEach((r,k)=>{let y=145+k*38;draw('line',{x1:35,y1:y-17,x2:950,y2:y-17,stroke:'#ddd'});[r[0],String(r[1]),String(r[2]),String(r[3]),String(r[4]),String(r[5]==='take'?Math.max(r[2],r[4]):Math.max(r[2],r[4]))].forEach((v,i)=>draw('text',{x:x[i],y:y+5,'font-size':16,'text-anchor':'middle','font-weight':i===5?'bold':'normal',fill:i===5?'#146c5a':'#222'},v));}); draw('text',{x:55,y:350,'font-size':16},'Best prefix values: 0 → 4 → 7 → 7 → 12 → 15.  E wins at the end: 8 + best[3] = 15.');"
+    },
+    {
+      "op": "delete",
+      "id": "rows"
+    },
+    {
+      "op": "panel",
+      "id": "dp",
+      "kind": "vector",
+      "headline": "Weighted Interval Scheduling: Take Or Skip Each Job",
+      "title": "Finish-Time Order Turns Compatibility Into A Prefix",
+      "key": "Illustrative jobs; touching endpoints count as compatible.",
+      "height": 590,
+      "program": "const J=[['A',0,2,4,0],['B',1,4,7,0],['C',2,3,3,1],['D',4,6,5,3],['E',3,7,8,2]]; const x0=90,S=88,y0=118,row=61; draw('text',{x:45,y:44,'font-size':18,'font-weight':'bold'},'Jobs sorted by finish time'); draw('text',{x:44,y:77,'font-size':14},'Job'); draw('text',{x:90,y:77,'font-size':14},'time');for(let t=0;t<=8;t++){let x=x0+t*S;draw('line',{x1:x,y1:88,x2:x,y2:420,stroke:'#e1e1e1'});draw('text',{x,y:438,'font-size':13,'text-anchor':'middle'},String(t));} const best=[0,4,7,7,12,15]; J.forEach((j,i)=>{let y=y0+i*row;draw('text',{x:50,y:y+5,'font-size':17,'font-weight':'bold','text-anchor':'middle'},j[0]);draw('line',{x1:x0+j[1]*S,y1:y,x2:x0+j[2]*S,y2:y,stroke:'#355f97','stroke-width':15,'stroke-linecap':'round'});draw('text',{x:x0+j[2]*S+10,y:y+5,'font-size':13},`$${j[3]}`);});draw('text',{x:835,y:98,'font-size':15,'font-weight':'bold','text-anchor':'middle'},'best prefix');J.forEach((j,i)=>{let y=y0+i*row;draw('rect',{x:800,y:y-18,width:70,height:36,rx:7,fill:'#c4e8dd',stroke:'#146c5a'});draw('text',{x:835,y:y+6,'font-size':17,'font-weight':'bold','text-anchor':'middle'},String(best[i+1]));draw('text',{x:885,y:y+5,'font-size':14},`p=${j[4]} · take $${j[3]} + best[${j[4]}]`);});draw('text',{x:50,y:478,'font-size':16,'font-weight':'bold'},'At each finish: best[i] = max(skip: best[i−1], take: payout[i] + best[pᵢ]).');draw('text',{x:50,y:512,'font-size':15},'pᵢ counts earlier jobs finishing by this start; endpoints may touch.');draw('text',{x:50,y:552,'font-size':16,'font-weight':'bold',fill:'#146c5a'},'Outcome: take B and D → $12; the full optimum is A, C, D, E → $20.');"
+    },
+    {
+      "op": "panel",
+      "id": "dp",
+      "kind": "vector",
+      "headline": "Weighted Interval Scheduling: Take Or Skip Each Job",
+      "title": "Finish-Time Order Turns Compatibility Into A Prefix",
+      "key": "Illustrative jobs; touching endpoints count as compatible.",
+      "height": 590,
+      "program": "const J=[['A',0,2,4,0],['B',1,4,7,0],['C',2,3,3,1],['D',4,6,5,3],['E',3,7,8,2]]; const x0=90,S=88,y0=118,row=61; draw('text',{x:45,y:44,'font-size':18,'font-weight':'bold'},'Jobs sorted by finish time'); draw('text',{x:44,y:77,'font-size':14},'Job');for(let t=0;t<=8;t++){let x=x0+t*S;draw('line',{x1:x,y1:88,x2:x,y2:420,stroke:'#e1e1e1'});draw('text',{x,y:438,'font-size':13,'text-anchor':'middle'},String(t));} const best=[0,4,7,7,12,15]; J.forEach((j,i)=>{let y=y0+i*row;draw('text',{x:50,y:y+5,'font-size':17,'font-weight':'bold','text-anchor':'middle'},j[0]);draw('line',{x1:x0+j[1]*S,y1:y,x2:x0+j[2]*S,y2:y,stroke:'#355f97','stroke-width':15,'stroke-linecap':'round'});draw('text',{x:x0+j[2]*S+10,y:y+5,'font-size':13},`$${j[3]}`);});draw('text',{x:835,y:98,'font-size':15,'font-weight':'bold','text-anchor':'middle'},'best prefix');J.forEach((j,i)=>{let y=y0+i*row;draw('rect',{x:800,y:y-18,width:70,height:36,rx:7,fill:'#c4e8dd',stroke:'#146c5a'});draw('text',{x:835,y:y+6,'font-size':17,'font-weight':'bold','text-anchor':'middle'},String(best[i+1]));draw('text',{x:885,y:y+5,'font-size':13},`p=${j[4]} | take ${j[3]} + best[${j[4]}]`);});draw('text',{x:50,y:478,'font-size':16,'font-weight':'bold'},'At each finish: best[i] = max(skip: best[i−1], take: payout[i] + best[pᵢ]).');draw('text',{x:50,y:512,'font-size':15},'pᵢ counts earlier jobs finishing by this start; endpoints may touch.');draw('text',{x:50,y:552,'font-size':15,'font-weight':'bold',fill:'#146c5a'},'Optimum: A + C + D + E = $20 (beats B + D = $12).');"
+    },
+    {
+      "op": "panel",
+      "id": "dp",
+      "kind": "vector",
+      "headline": "Weighted Interval Scheduling: Take Or Skip Each Job",
+      "title": "Finish-Time Order Turns Compatibility Into A Prefix",
+      "key": "Illustrative jobs; touching endpoints count as compatible.",
+      "height": 600,
+      "program": "const J=[['A',0,2,4,0],['B',1,4,7,0],['C',2,3,3,1],['D',4,6,5,3],['E',3,7,8,2]]; const x0=88,S=75,y0=118,row=61; draw('text',{x:40,y:44,'font-size':18,'font-weight':'bold'},'Jobs sorted by finish time');for(let t=0;t<=8;t++){let x=x0+t*S;draw('line',{x1:x,y1:88,x2:x,y2:420,stroke:'#e1e1e1'});draw('text',{x,y:438,'font-size':13,'text-anchor':'middle'},String(t));} const best=[0,4,7,7,12,15]; J.forEach((j,i)=>{let y=y0+i*row;draw('text',{x:45,y:y+5,'font-size':17,'font-weight':'bold','text-anchor':'middle'},j[0]);draw('line',{x1:x0+j[1]*S,y1:y,x2:x0+j[2]*S,y2:y,stroke:'#355f97','stroke-width':15,'stroke-linecap':'round'});draw('text',{x:x0+j[2]*S+9,y:y+5,'font-size':13},`$${j[3]}`);});draw('text',{x:745,y:98,'font-size':15,'font-weight':'bold','text-anchor':'middle'},'best');J.forEach((j,i)=>{let y=y0+i*row;draw('rect',{x:715,y:y-18,width:60,height:36,rx:7,fill:'#c4e8dd',stroke:'#146c5a'});draw('text',{x:745,y:y+6,'font-size':17,'font-weight':'bold','text-anchor':'middle'},String(best[i+1]));draw('text',{x:790,y:y+5,'font-size':13},`p=${j[4]}; take ${j[3]} + best[${j[4]}]`);});draw('text',{x:40,y:478,'font-size':16,'font-weight':'bold'},'best[i] = max(skip: best[i−1], take: payout[i] + best[pᵢ]).');draw('text',{x:40,y:512,'font-size':15},'pᵢ = earlier jobs ending by this start; touching endpoints are compatible.');draw('text',{x:40,y:552,'font-size':15,'font-weight':'bold',fill:'#146c5a'},'Optimum: A + C + D + E = $20; alternative B + D = $12.');"
+    },
+    {
+      "op": "noop"
+    }
+  ],
+  "prompt": "A machine may accept nonoverlapping jobs with different payouts. Sorted by finish time, taking a job leaves the best compatible prefix; skipping it leaves the previous prefix.",
+  "instructionsSha256": "7ce709f47cfed43bcf8d0b5706245cf4374a612d461f1f13eae2385bf153b384",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "A machine may accept nonoverlapping jobs with different payouts. Sorted by finish time, taking a job leaves the best compatible prefix; skipping it leaves the previous prefix."
+  },
+  "timeoutSeconds": 70,
+  "reasoningEffort": "low",
+  "firstTextMs": 1047,
+  "firstRenderedPanelMs": 13966,
+  "panels": [
+    {
+      "id": "dp",
+      "kind": "vector",
+      "readyMs": 13966,
+      "renderMs": 119.65
+    },
+    {
+      "id": "rows",
+      "kind": "vector",
+      "readyMs": 21934,
+      "renderMs": 144.21
+    },
+    {
+      "id": "dp",
+      "kind": "vector",
+      "readyMs": 34932,
+      "renderMs": 142.3
+    },
+    {
+      "id": "dp",
+      "kind": "vector",
+      "readyMs": 47219,
+      "renderMs": 140.69
+    },
+    {
+      "id": "dp",
+      "kind": "vector",
+      "readyMs": 59302,
+      "renderMs": 144.7
+    }
+  ],
+  "error": "Inference exceeded 70 seconds.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"dp\",\"kind\":\"vector\",\"headline\":\"Weighted Interval Scheduling: Take Or Skip Each Job\",\"title\":\"Finish-Time Order Turns Compatibility Into A Prefix\",\"key\":\"Illustrative jobs; touching endpoints count as compatible.\",\"height\":520,\"program\":\"const jobs=[{n:'A',s:0,f:2,v:4},{n:'B',s:1,f:4,v:7},{n:'C',s:2,f:3,v:3},{n:'D',s:4,f:6,v:5},{n:'E',s:3,f:7,v:8}]; const x0=90, scale=90, y0=130, row=68; draw('text',{x:90,y:46,'font-size':20,'font-weight':'bold'},'Jobs sorted by finish time  →'); draw('text',{x:90,y:78,'font-size':16},'Job interval · payout'); draw('line',{x1:x0,y1:95,x2:760,y2:95,stroke:'#777','stroke-width':2}); for(let t=0;t<=8;t++){let x=x0+t*scale;draw('line',{x1:x,y1:90,x2:x,y2:470,stroke:'#ddd','stroke-width':1});draw('text',{x,y:490,'font-size':14,'text-anchor':'middle'},String(t));} jobs.forEach((j,i)=>{let y=y0+i*row;draw('text',{x:42,y:y+5,'font-size':18,'font-weight':'bold','text-anchor':'middle'},j.n);draw('line',{x1:x0+j.s*scale,y1:y,x2:x0+j.f*scale,y2:y,stroke:'#355f97','stroke-width':18,'stroke-linecap':'round'});draw('text',{x:x0+j.f*scale+16,y:y+6,'font-size':15},`payout ${j.v}`);}); draw('text',{x:825,y:112,'font-size':17,'font-weight':'bold','text-anchor':'middle'},'Best total'); const dp=[0,4,7,7,12,15]; const ps=['0','0','1','1','3']; const take=[4,7,3,5,8]; jobs.forEach((j,i)=>{let y=y0+i*row;draw('rect',{x:795,y:y-21,width:92,height:42,rx:8,fill:'#f4f6f8',stroke:'#999'});draw('text',{x:841,y:y+6,'font-size':17,'text-anchor':'middle','font-weight':'bold'},String(dp[i+1]));draw('text',{x:910,y:y+5,'font-size':15},`p${i}=${ps[i]}: best compatible prefix`);}); draw('text',{x:90,y:510,'font-size':16},'Recurrence: best[i] = max(best[i−1], payout[i] + best[pᵢ]);  pᵢ = number of earlier jobs finishing by this job’s start.'); draw('text',{x:90,y:540,'font-size':16,'font-weight':'bold'},'Here: skip A; take B and D → total payout 12.');\"} \n{\"op\":\"panel\",\"id\":\"rows\",\"kind\":\"vector\",\"title\":\"The Two Choices Reuse Earlier Prefix Optima\",\"height\":340,\"program\":\"draw('text',{x:55,y:42,'font-size':20,'font-weight':'bold'},'Each row asks: skip this job, or take it plus the compatible prefix?'); const data=[['A',4,0,0,4,'take'],['B',7,0,4,7,'take'],['C',3,7,4,7,'skip'],['D',5,7,7,12,'take'],['E',8,12,7,15,'take']];const x=[70,210,390,550,700,875]; const heads=['Job','payout','skip: best[i−1]','prefix pᵢ','take: payout + best[pᵢ]','best[i]'];heads.forEach((h,i)=>draw('text',{x:x[i],y:90,'font-size':15,'font-weight':'bold','text-anchor':'middle'},h));data.forEach((r,k)=>{let y=145+k*38;draw('line',{x1:35,y1:y-17,x2:950,y2:y-17,stroke:'#ddd'});[r[0],String(r[1]),String(r[2]),String(r[3]),String(r[4]),String(r[5]==='take'?Math.max(r[2],r[4]):Math.max(r[2],r[4]))].forEach((v,i)=>draw('text',{x:x[i],y:y+5,'font-size':16,'text-anchor':'middle','font-weight':i===5?'bold':'normal',fill:i===5?'#146c5a':'#222'},v));}); draw('text',{x:55,y:350,'font-size':16},'Best prefix values: 0 → 4 → 7 → 7 → 12 → 15.  E wins at the end: 8 + best[3] = 15.');\"} \n{\"op\":\"delete\",\"id\":\"rows\"}\n{\"op\":\"panel\",\"id\":\"dp\",\"kind\":\"vector\",\"headline\":\"Weighted Interval Scheduling: Take Or Skip Each Job\",\"title\":\"Finish-Time Order Turns Compatibility Into A Prefix\",\"key\":\"Illustrative jobs; touching endpoints count as compatible.\",\"height\":590,\"program\":\"const J=[['A',0,2,4,0],['B',1,4,7,0],['C',2,3,3,1],['D',4,6,5,3],['E',3,7,8,2]]; const x0=90,S=88,y0=118,row=61; draw('text',{x:45,y:44,'font-size':18,'font-weight':'bold'},'Jobs sorted by finish time'); draw('text',{x:44,y:77,'font-size':14},'Job'); draw('text',{x:90,y:77,'font-size':14},'time');for(let t=0;t<=8;t++){let x=x0+t*S;draw('line',{x1:x,y1:88,x2:x,y2:420,stroke:'#e1e1e1'});draw('text',{x,y:438,'font-size':13,'text-anchor':'middle'},String(t));} const best=[0,4,7,7,12,15]; J.forEach((j,i)=>{let y=y0+i*row;draw('text',{x:50,y:y+5,'font-size':17,'font-weight':'bold','text-anchor':'middle'},j[0]);draw('line',{x1:x0+j[1]*S,y1:y,x2:x0+j[2]*S,y2:y,stroke:'#355f97','stroke-width':15,'stroke-linecap':'round'});draw('text',{x:x0+j[2]*S+10,y:y+5,'font-size':13},`$${j[3]}`);});draw('text',{x:835,y:98,'font-size':15,'font-weight':'bold','text-anchor':'middle'},'best prefix');J.forEach((j,i)=>{let y=y0+i*row;draw('rect',{x:800,y:y-18,width:70,height:36,rx:7,fill:'#c4e8dd',stroke:'#146c5a'});draw('text',{x:835,y:y+6,'font-size':17,'font-weight':'bold','text-anchor':'middle'},String(best[i+1]));draw('text',{x:885,y:y+5,'font-size':14},`p=${j[4]} · take $${j[3]} + best[${j[4]}]`);});draw('text',{x:50,y:478,'font-size':16,'font-weight':'bold'},'At each finish: best[i] = max(skip: best[i−1], take: payout[i] + best[pᵢ]).');draw('text',{x:50,y:512,'font-size':15},'pᵢ counts earlier jobs finishing by this start; endpoints may touch.');draw('text',{x:50,y:552,'font-size':16,'font-weight':'bold',fill:'#146c5a'},'Outcome: take B and D → $12; the full optimum is A, C, D, E → $20.');\"} \n{\"op\":\"panel\",\"id\":\"dp\",\"kind\":\"vector\",\"headline\":\"Weighted Interval Scheduling: Take Or Skip Each Job\",\"title\":\"Finish-Time Order Turns Compatibility Into A Prefix\",\"key\":\"Illustrative jobs; touching endpoints count as compatible.\",\"height\":590,\"program\":\"const J=[['A',0,2,4,0],['B',1,4,7,0],['C',2,3,3,1],['D',4,6,5,3],['E',3,7,8,2]]; const x0=90,S=88,y0=118,row=61; draw('text',{x:45,y:44,'font-size':18,'font-weight':'bold'},'Jobs sorted by finish time'); draw('text',{x:44,y:77,'font-size':14},'Job');for(let t=0;t<=8;t++){let x=x0+t*S;draw('line',{x1:x,y1:88,x2:x,y2:420,stroke:'#e1e1e1'});draw('text',{x,y:438,'font-size':13,'text-anchor':'middle'},String(t));} const best=[0,4,7,7,12,15]; J.forEach((j,i)=>{let y=y0+i*row;draw('text',{x:50,y:y+5,'font-size':17,'font-weight':'bold','text-anchor':'middle'},j[0]);draw('line',{x1:x0+j[1]*S,y1:y,x2:x0+j[2]*S,y2:y,stroke:'#355f97','stroke-width':15,'stroke-linecap':'round'});draw('text',{x:x0+j[2]*S+10,y:y+5,'font-size':13},`$${j[3]}`);});draw('text',{x:835,y:98,'font-size':15,'font-weight':'bold','text-anchor':'middle'},'best prefix');J.forEach((j,i)=>{let y=y0+i*row;draw('rect',{x:800,y:y-18,width:70,height:36,rx:7,fill:'#c4e8dd',stroke:'#146c5a'});draw('text',{x:835,y:y+6,'font-size':17,'font-weight':'bold','text-anchor':'middle'},String(best[i+1]));draw('text',{x:885,y:y+5,'font-size':13},`p=${j[4]} | take ${j[3]} + best[${j[4]}]`);});draw('text',{x:50,y:478,'font-size':16,'font-weight':'bold'},'At each finish: best[i] = max(skip: best[i−1], take: payout[i] + best[pᵢ]).');draw('text',{x:50,y:512,'font-size':15},'pᵢ counts earlier jobs finishing by this start; endpoints may touch.');draw('text',{x:50,y:552,'font-size':15,'font-weight':'bold',fill:'#146c5a'},'Optimum: A + C + D + E = $20 (beats B + D = $12).');\"} \n{\"op\":\"panel\",\"id\":\"dp\",\"kind\":\"vector\",\"headline\":\"Weighted Interval Scheduling: Take Or Skip Each Job\",\"title\":\"Finish-Time Order Turns Compatibility Into A Prefix\",\"key\":\"Illustrative jobs; touching endpoints count as compatible.\",\"height\":600,\"program\":\"const J=[['A',0,2,4,0],['B',1,4,7,0],['C',2,3,3,1],['D',4,6,5,3],['E',3,7,8,2]]; const x0=88,S=75,y0=118,row=61; draw('text',{x:40,y:44,'font-size':18,'font-weight':'bold'},'Jobs sorted by finish time');for(let t=0;t<=8;t++){let x=x0+t*S;draw('line',{x1:x,y1:88,x2:x,y2:420,stroke:'#e1e1e1'});draw('text',{x,y:438,'font-size':13,'text-anchor':'middle'},String(t));} const best=[0,4,7,7,12,15]; J.forEach((j,i)=>{let y=y0+i*row;draw('text',{x:45,y:y+5,'font-size':17,'font-weight':'bold','text-anchor':'middle'},j[0]);draw('line',{x1:x0+j[1]*S,y1:y,x2:x0+j[2]*S,y2:y,stroke:'#355f97','stroke-width':15,'stroke-linecap':'round'});draw('text',{x:x0+j[2]*S+9,y:y+5,'font-size':13},`$${j[3]}`);});draw('text',{x:745,y:98,'font-size':15,'font-weight':'bold','text-anchor':'middle'},'best');J.forEach((j,i)=>{let y=y0+i*row;draw('rect',{x:715,y:y-18,width:60,height:36,rx:7,fill:'#c4e8dd',stroke:'#146c5a'});draw('text',{x:745,y:y+6,'font-size':17,'font-weight':'bold','text-anchor':'middle'},String(best[i+1]));draw('text',{x:790,y:y+5,'font-size':13},`p=${j[4]}; take ${j[3]} + best[${j[4]}]`);});draw('text',{x:40,y:478,'font-size':16,'font-weight':'bold'},'best[i] = max(skip: best[i−1], take: payout[i] + best[pᵢ]).');draw('text',{x:40,y:512,'font-size':15},'pᵢ = earlier jobs ending by this start; touching endpoints are compatible.');draw('text',{x:40,y:552,'font-size':15,'font-weight':'bold',fill:'#146c5a'},'Optimum: A + C + D + E = $20; alternative B + D = $12.');\"} \n{\"op\":\"noop\"} \n{\"op\":\"panel\",\"id\":\"jobs\",\"kind\":\"vector\",\"headline\":\"Weighted Interval Scheduling: Take Or Skip Each Job\",\"title\":\"Each Job Reuses The Best Compatible Finish-Time Prefix\",\"key\":\"Illustrative jobs; intervals are [start, finish), so touching endpoints are compatible.\",\"height\":620,\"program\":\"const J=[['A',0,2,4,0],['B',1,4,7,0],['C',2,3,3,1],['D',4,6,5,3],['E',3,7,8,2]];const x0=80,S=68,y0=117,row=59;draw('text',{x:32,y:43,'font-size':18,'font-weight':'bold'},'Jobs in increasing finish time');for(let t=0;t<=8;t++){let x=x0+t*S;draw('line',{x1:x,y1:85,x2:x,y2:414,stroke:'#e3e3e3'});draw('text',{x,y:432,'font-size':13,'text-anchor':'middle'},String(t));}const best=[0,4,7,7,12,15];J.forEach((j,i)=>{let y=y0+i*row;draw('text',{x:38,y:y+5,'font-size':17,'font-weight':'bold','text-anchor':'middle'},j[0]);draw('line',{x1:x0+j[1]*S,y1:y,x2:x0+j[2]*S,y2:y,stroke:'#355f97','stroke-width':14,'stroke-linecap':'round'});draw('text',{x:x0+j[2]*S+8,y:y+5,'font-size':13},`$${j[3]}`);});draw('text',{x:666,y:98,'font-size':15,'font-weight':'bold','text-anchor':'middle'},'best[i]');J.forEach((j,i)=>{let y=y0+i*row;draw('rect',{x:641,y:y-17,width:50,height:34,rx:6,fill:'#c4e8dd',stroke:'#146c5a'});draw('text',{x:666,y:y+6,'font-size':16,'font-weight':'bold','text-anchor':'middle'},String(best[i+1]));draw('text',{x:703,y:y+5,'font-size':13},`p=${j[4]} · take ${j[3]} + best[${j[4]}]`);});draw('text',{x:32,y:465,'font-size':16,'font-weight':'bold'},'best[i] = max(skip: best[i−1], take: payout[i] + best[pᵢ]).');draw('text',{x:32",
+  "status": "failed",
+  "elapsedMs": 70007,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "dp",
+        "labelCount": 34,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "markov",
+  "model": "gpt-6-luna",
+  "condition": "baseline",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "exchange",
+      "kind": "diffusion",
+      "headline": "Two-Tank Water Exchange Conserves Total While Flow Continues",
+      "title": "Equal Fractional Exchange Settles at Equal Levels",
+      "edges": [
+        [
+          "Tank A",
+          "Tank B",
+          0.2
+        ]
+      ],
+      "dt": 1,
+      "unit": "min",
+      "quantity": "Water (L)",
+      "initial": {
+        "Tank A": 8,
+        "Tank B": 2
+      },
+      "focus": "Tank A",
+      "view": "snapshots"
+    },
+    {
+      "op": "panel",
+      "id": "mechanism",
+      "kind": "vector",
+      "title": "Each Minute, Flow Shrinks the Difference",
+      "height": 440,
+      "program": "const x1=260,x2=740,y=185; const r=78; draw('circle',{cx:x1,cy:y,r,fill:'#d9e8fa',stroke:'#355f97','stroke-width':3}); draw('circle',{cx:x2,cy:y,r,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':3}); draw('text',{x:x1,y:y-12,'text-anchor':'middle','font-size':24,'font-weight':'bold',fill:'#243447'},'Tank A'); draw('text',{x:x1,y:y+22,'text-anchor':'middle','font-size':20,fill:'#243447'},'8 L'); draw('text',{x:x2,y:y-12,'text-anchor':'middle','font-size':24,'font-weight':'bold',fill:'#243447'},'Tank B'); draw('text',{x:x2,y:y+22,'text-anchor':'middle','font-size':20,fill:'#243447'},'2 L'); draw('path',{d:'M 340 155 C 445 95, 555 95, 660 155',fill:'none',stroke:'#355f97','stroke-width':4,'marker-end':'url(#arrow)' }); draw('path',{d:'M 660 215 C 555 275, 445 275, 340 215',fill:'none',stroke:'#146c5a','stroke-width':4,'marker-end':'url(#arrow)' }); draw('text',{x:500,y:102,'text-anchor':'middle','font-size':20,fill:'#355f97'},'20% of A: 1.6 L'); draw('text',{x:500,y:298,'text-anchor':'middle','font-size':20,fill:'#146c5a'},'20% of B: 0.4 L'); draw('text',{x:500,y:360,'text-anchor':'middle','font-size':22,'font-weight':'bold',fill:'#243447'},'After 1 min: A = 6.8 L · B = 3.2 L'); draw('text',{x:500,y:400,'text-anchor':'middle','font-size':19,fill:'#243447'},'A gives 1.6 L and receives 0.4 L → net change −1.2 L');"
+    }
+  ],
+  "prompt": "Water cycles between two tanks. Each minute a fixed fraction in each tank moves to the other. The total stays constant; the amounts can settle even though water continues to move.",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Water cycles between two tanks. Each minute a fixed fraction in each tank moves to the other. The total stays constant; the amounts can settle even though water continues to move."
+  },
+  "timeoutSeconds": 60,
+  "reasoningEffort": "low",
+  "firstTextMs": 1234,
+  "firstRenderedPanelMs": 3010,
+  "panels": [
+    {
+      "id": "exchange",
+      "kind": "diffusion",
+      "readyMs": 3010,
+      "renderMs": 79.26
+    },
+    {
+      "id": "mechanism",
+      "kind": "vector",
+      "readyMs": 12639,
+      "renderMs": 138.81
+    }
+  ],
+  "error": "Use labels of at most 160 characters.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"exchange\",\"kind\":\"diffusion\",\"headline\":\"Two-Tank Water Exchange Conserves Total While Flow Continues\",\"title\":\"Equal Fractional Exchange Settles at Equal Levels\",\"edges\":[[\"Tank A\",\"Tank B\",0.2]],\"dt\":1,\"unit\":\"min\",\"quantity\":\"Water (L)\",\"initial\":{\"Tank A\":8,\"Tank B\":2},\"focus\":\"Tank A\",\"view\":\"snapshots\"} \n{\"op\":\"panel\",\"id\":\"mechanism\",\"kind\":\"vector\",\"title\":\"Each Minute, Flow Shrinks the Difference\",\"height\":440,\"program\":\"const x1=260,x2=740,y=185; const r=78; draw('circle',{cx:x1,cy:y,r,fill:'#d9e8fa',stroke:'#355f97','stroke-width':3}); draw('circle',{cx:x2,cy:y,r,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':3}); draw('text',{x:x1,y:y-12,'text-anchor':'middle','font-size':24,'font-weight':'bold',fill:'#243447'},'Tank A'); draw('text',{x:x1,y:y+22,'text-anchor':'middle','font-size':20,fill:'#243447'},'8 L'); draw('text',{x:x2,y:y-12,'text-anchor':'middle','font-size':24,'font-weight':'bold',fill:'#243447'},'Tank B'); draw('text',{x:x2,y:y+22,'text-anchor':'middle','font-size':20,fill:'#243447'},'2 L'); draw('path',{d:'M 340 155 C 445 95, 555 95, 660 155',fill:'none',stroke:'#355f97','stroke-width':4,'marker-end':'url(#arrow)' }); draw('path',{d:'M 660 215 C 555 275, 445 275, 340 215',fill:'none',stroke:'#146c5a','stroke-width':4,'marker-end':'url(#arrow)' }); draw('text',{x:500,y:102,'text-anchor':'middle','font-size':20,fill:'#355f97'},'20% of A: 1.6 L'); draw('text',{x:500,y:298,'text-anchor':'middle','font-size':20,fill:'#146c5a'},'20% of B: 0.4 L'); draw('text',{x:500,y:360,'text-anchor':'middle','font-size':22,'font-weight':'bold',fill:'#243447'},'After 1 min: A = 6.8 L · B = 3.2 L'); draw('text',{x:500,y:400,'text-anchor':'middle','font-size':19,fill:'#243447'},'A gives 1.6 L and receives 0.4 L → net change −1.2 L');\"} \n{\"op\":\"caption\",\"id\":\"mechanism\",\"field\":\"key\",\"text\":\"Illustrative assumption: each tank sends 20% of its current water to the other each minute. Arrows show simultaneous transfers; net change is inflow minus outflow.\"}",
+  "status": "failed",
+  "elapsedMs": 13507,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "mechanism",
+        "labelCount": 8,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

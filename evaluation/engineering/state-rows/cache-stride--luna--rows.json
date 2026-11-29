@@ -1,0 +1,21 @@
+{
+  "id": "cache-stride",
+  "model": "gpt-6-luna",
+  "condition": "rows",
+  "commands": [],
+  "prompt": "Trace eight reads through a tiny direct-mapped cache. Choose addresses that keep evicting each other despite unused lines.",
+  "instructionsSha256": "7ce709f47cfed43bcf8d0b5706245cf4374a612d461f1f13eae2385bf153b384",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Trace eight reads through a tiny direct-mapped cache. Choose addresses that keep evicting each other despite unused lines."
+  },
+  "timeoutSeconds": 70,
+  "reasoningEffort": "low",
+  "firstTextMs": 977,
+  "error": "SVG attributes must be strings or numbers.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"cache\",\"kind\":\"vector\",\"headline\":\"Direct-Mapped Caches: Same Index, Repeated Evictions\",\"title\":\"Trace 8 Reads Through a 4-Line Cache\",\"height\":620,\"program\":\"const reads=[0,4,8,0,4,8,0,4]; const colors=['#355f97','#a12e36','#146c5a']; const names=['Block 0','Block 1','Block 2']; const xs=[425,555,685,815]; const ys=[200,290,380,470]; fig.text(500,48,'Address = block number × 4 + byte offset',22,'#222'); fig.text(500,82,'Index = block mod 4  ·  Tag = floor(block ÷ 4)',18,'#444'); fig.text(130,150,'READ',17,'#444'); fig.text(270,150,'BLOCK → INDEX',17,'#444'); fig.text(620,150,'CACHE LINES (valid tag)',17,'#444'); fig.text(925,150,'RESULT',17,'#444'); const state=[null,null,null,null]; reads.forEach((b,i)=>{ const row=ys[i%4]; const col=i<4?0:1; const x=col===0?60:60; const y=ys[i]; const idx=b%4, tag=Math.floor(b/4); const hit=state[idx]===tag; const evicted=state[idx]!==null&&!hit; fig.text(130,y+5,String(i+1),22,'#222'); fig.text(270,y+5,'B'+b+' → L'+idx,20,colors[b%3]); const bx=xs[idx]; fig.arrow([345,y],[bx-55,y],hit?'#146c5a':(evicted?'#a12e36':'#777')); fig.circle(bx,y,7,hit?'#146c5a':(evicted?'#a12e36':'#777')); state[idx]=tag; for(let j=0;j<4;j++){ const xx=xs[j]; draw('rect',{x:xx-48,y:y-24,width:96,height:48,rx:7,fill:j===idx? (hit?'#c4e8dd':'#f9d9d8'):'#f3f4f5',stroke:j===idx?(hit?'#146c5a':'#a12e36'):'#b8bec5','stroke-width':2}); fig.text(xx,y+6,state[j]===null?'—':'T'+state[j],19,'#222'); fig.text(xx,y-31,'L'+j,14,'#555'); } fig.text(925,y+5,hit?'HIT':(evicted?'MISS · evict':'MISS · empty'),17,hit?'#146c5a':'#a12e36'); }); fig.text(500,565,'All three blocks map to L0; L1–L3 stay unused.',22,'#222'); fig.text(500,600,'Each read replaces L0’s tag, so even a returning block misses.',18,'#444');\"}",
+  "status": "failed",
+  "elapsedMs": 13246
+}

@@ -1,0 +1,132 @@
+{
+  "id": "cache-stride",
+  "model": "gpt-6-luna",
+  "condition": "baseline",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "cache",
+      "kind": "vector",
+      "headline": "Why Direct-Mapped Cache Reads Keep Evicting Each Other",
+      "title": "Eight Reads, Four Cache Lines",
+      "key": "Index = address mod 4; tag = ⌊address / 4⌋. Each index has only one line, so a new tag replaces the old one.",
+      "height": 760,
+      "program": "const W=1200; const left=250, top=245, cw=112, gap=4; const steps=[{a:0,i:0,t:0},{a:4,i:0,t:1},{a:1,i:1,t:0},{a:8,i:0,t:2},{a:0,i:0,t:0},{a:12,i:0,t:3},{a:2,i:2,t:0},{a:4,i:0,t:1}]; let cache=[null,null,null,null]; const states=[]; for(const s of steps){const hit=cache[s.i]===s.t; cache[s.i]=s.t; states.push({hit, c:cache.slice(), i:s.i});} draw('text',{x:250,y:66,'font-size':21,'font-weight':'bold',fill:'#222'},'Four indices, but addresses 0, 4, 8, and 12 all compete for index 0'); draw('text',{x:250,y:105,'font-size':17,fill:'#444'},'Address = 4 × tag + index  ·  Each read can occupy only its indexed line'); draw('text',{x:210,y:178,'font-size':16,'font-weight':'bold',fill:'#333','text-anchor':'end'},'READ'); draw('text',{x:210,y:211,'font-size':16,'font-weight':'bold',fill:'#333','text-anchor':'end'},'INDEX'); for(let r=0;r<4;r++) draw('text',{x:210,y:top+44+r*74,'font-size':16,'font-weight':'bold',fill:'#333','text-anchor':'end'},'Line '+r); for(let j=0;j<8;j++){const x=left+j*(cw+gap),s=steps[j],z=states[j]; draw('rect',{x,y:145,width:cw,height:42,rx:5,fill:s.i===0?'#f9d9d8':'#eef1f4',stroke:'#aab1b8'}); draw('text',{x:x+cw/2,y:173,'font-size':18,'font-weight':'bold',fill:'#222','text-anchor':'middle'},'Read '+s.a); draw('rect',{x,y:190,width:cw,height:36,rx:4,fill:s.i===0?'#f9d9d8':'#fff',stroke:'#c5cbd1'}); draw('text',{x:x+cw/2,y:215,'font-size':16,fill:'#333','text-anchor':'middle'},String(s.i)); for(let r=0;r<4;r++){const yy=top+r*74; const val=z.c[r]; let fill='#f4f5f6', txt='empty'; if(val!==null){fill=r===0?'#f9d9d8':(r===1||r===2?'#c4e8dd':'#f4f5f6');txt='tag '+val;} draw('rect',{x,y:yy,width:cw,height:58,rx:5,fill,stroke:r===z.i?'#355f97':'#c5cbd1','stroke-width':r===z.i?2:1}); draw('text',{x:x+cw/2,y:yy+35,'font-size':16,'font-weight':r===z.i?'bold':'normal',fill:val===null?'#888':'#222','text-anchor':'middle'},txt);} const outcome=z.hit?'HIT':'MISS'; draw('text',{x:x+cw/2,y:top+4*74+25,'font-size':15,'font-weight':'bold',fill:z.hit?'#146c5a':'#a12e36','text-anchor':'middle'},outcome); draw('line',{x1:x+cw/2,y1:226,x2:x+cw/2,y2:top-8,stroke:s.i===0?'#a12e36':'#87919a','stroke-width':2,opacity:0.8}); } draw('text',{x:250,y:top+4*74+65,'font-size':15,fill:'#444'},'After each read: the blue outline marks the line accessed. All eight are misses; line 3 stays unused.'); draw('rect',{x:250,y:top-18,width:4*(cw+gap)-gap,height:4*74+8,fill:'none',stroke:'#a12e36','stroke-width':2,'stroke-dasharray':'7 5',opacity:0.55}); draw('text',{x:1040,y:top+18,'font-size':14,fill:'#a12e36'},'Conflict set: index 0');"
+    }
+  ],
+  "prompt": "Trace eight reads through a tiny direct-mapped cache. Choose addresses that keep evicting each other despite unused lines.",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Trace eight reads through a tiny direct-mapped cache. Choose addresses that keep evicting each other despite unused lines."
+  },
+  "timeoutSeconds": 70,
+  "reasoningEffort": "low",
+  "firstTextMs": 8207,
+  "firstRenderedPanelMs": 28096,
+  "panels": [
+    {
+      "id": "cache",
+      "kind": "vector",
+      "readyMs": 28096,
+      "renderMs": 141.22
+    }
+  ],
+  "usage": {
+    "input_tokens": 6200,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1487,
+    "output_tokens_details": {
+      "reasoning_tokens": 384
+    },
+    "total_tokens": 7687,
+    "attribution": {
+      "items": {
+        "msg_0a5a63ddc7cfe395016b0b7fe2002c87d29359f104735590a6": {
+          "input_tokens": 41,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 41,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0a5a63ddc7cfe395016b0b7fe9b78487d2a9eb893312c34135": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1103,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1103
+            }
+          ]
+        },
+        "rs_0a5a63ddc7cfe395016b0b7fe99bc887d2a95896489c051b4f": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 384
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6157,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 28097,
+  "charsPerSecond": 143,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"cache\",\"kind\":\"vector\",\"headline\":\"Why Direct-Mapped Cache Reads Keep Evicting Each Other\",\"title\":\"Eight Reads, Four Cache Lines\",\"key\":\"Index = address mod 4; tag = ⌊address / 4⌋. Each index has only one line, so a new tag replaces the old one.\",\"height\":760,\"program\":\"const W=1200; const left=250, top=245, cw=112, gap=4; const steps=[{a:0,i:0,t:0},{a:4,i:0,t:1},{a:1,i:1,t:0},{a:8,i:0,t:2},{a:0,i:0,t:0},{a:12,i:0,t:3},{a:2,i:2,t:0},{a:4,i:0,t:1}]; let cache=[null,null,null,null]; const states=[]; for(const s of steps){const hit=cache[s.i]===s.t; cache[s.i]=s.t; states.push({hit, c:cache.slice(), i:s.i});} draw('text',{x:250,y:66,'font-size':21,'font-weight':'bold',fill:'#222'},'Four indices, but addresses 0, 4, 8, and 12 all compete for index 0'); draw('text',{x:250,y:105,'font-size':17,fill:'#444'},'Address = 4 × tag + index  ·  Each read can occupy only its indexed line'); draw('text',{x:210,y:178,'font-size':16,'font-weight':'bold',fill:'#333','text-anchor':'end'},'READ'); draw('text',{x:210,y:211,'font-size':16,'font-weight':'bold',fill:'#333','text-anchor':'end'},'INDEX'); for(let r=0;r<4;r++) draw('text',{x:210,y:top+44+r*74,'font-size':16,'font-weight':'bold',fill:'#333','text-anchor':'end'},'Line '+r); for(let j=0;j<8;j++){const x=left+j*(cw+gap),s=steps[j],z=states[j]; draw('rect',{x,y:145,width:cw,height:42,rx:5,fill:s.i===0?'#f9d9d8':'#eef1f4',stroke:'#aab1b8'}); draw('text',{x:x+cw/2,y:173,'font-size':18,'font-weight':'bold',fill:'#222','text-anchor':'middle'},'Read '+s.a); draw('rect',{x,y:190,width:cw,height:36,rx:4,fill:s.i===0?'#f9d9d8':'#fff',stroke:'#c5cbd1'}); draw('text',{x:x+cw/2,y:215,'font-size':16,fill:'#333','text-anchor':'middle'},String(s.i)); for(let r=0;r<4;r++){const yy=top+r*74; const val=z.c[r]; let fill='#f4f5f6', txt='empty'; if(val!==null){fill=r===0?'#f9d9d8':(r===1||r===2?'#c4e8dd':'#f4f5f6');txt='tag '+val;} draw('rect',{x,y:yy,width:cw,height:58,rx:5,fill,stroke:r===z.i?'#355f97':'#c5cbd1','stroke-width':r===z.i?2:1}); draw('text',{x:x+cw/2,y:yy+35,'font-size':16,'font-weight':r===z.i?'bold':'normal',fill:val===null?'#888':'#222','text-anchor':'middle'},txt);} const outcome=z.hit?'HIT':'MISS'; draw('text',{x:x+cw/2,y:top+4*74+25,'font-size':15,'font-weight':'bold',fill:z.hit?'#146c5a':'#a12e36','text-anchor':'middle'},outcome); draw('line',{x1:x+cw/2,y1:226,x2:x+cw/2,y2:top-8,stroke:s.i===0?'#a12e36':'#87919a','stroke-width':2,opacity:0.8}); } draw('text',{x:250,y:top+4*74+65,'font-size':15,fill:'#444'},'After each read: the blue outline marks the line accessed. All eight are misses; line 3 stays unused.'); draw('rect',{x:250,y:top-18,width:4*(cw+gap)-gap,height:4*74+8,fill:'none',stroke:'#a12e36','stroke-width':2,'stroke-dasharray':'7 5',opacity:0.55}); draw('text',{x:1040,y:top+18,'font-size':14,fill:'#a12e36'},'Conflict set: index 0');\"}",
+  "status": "complete",
+  "elapsedMs": 28097,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "cache",
+        "labelCount": 66,
+        "clipped": [
+          "Read 2",
+          "2",
+          "tag 3",
+          "tag 0",
+          "tag 0",
+          "empty",
+          "MISS",
+          "Read 4",
+          "0",
+          "tag 1",
+          "tag 0",
+          "tag 0",
+          "empty",
+          "MISS",
+          "Conflict set: index 0"
+        ],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

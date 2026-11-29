@@ -1,0 +1,55 @@
+{
+  "plan": {
+    "question": "Can Luna use the state panel if the experiment requests its data directly?",
+    "stage": "development",
+    "model": "luna",
+    "workers": 2,
+    "timeoutSeconds": 60,
+    "topics": [
+      "cache-stride",
+      "finite-elements"
+    ],
+    "arms": {
+      "data": "Make a self-contained figure. Return one JSON object with short Title Case headline and title, columns (1–12 short names), rows (2–10 arrays), and optional key (a short closing explanation). Each row is [actionLabel,[one short string or number per column],optional zero-based focus column]. The renderer aligns columns and highlights every value that changes from the preceding row. Example payload: {\"headline\":\"Flow Between Compartments\",\"title\":\"Follow One Exchange\",\"columns\":[\"Left\",\"Right\"],\"rows\":[[\"Before\",[6,4]],[\"Move 2\",[4,6],1]]}. Keep row labels and values concise. Use the rows to show the decisive sequence of changes, use the same definitions and values across the example, and make the final answer readable from the values. End after the object."
+    },
+    "payloadKinds": {
+      "data": "state-rows"
+    },
+    "criteria": "Check that both streams finish and render the typed panel. Check all eight cache reads and the displayed shared entry in the finite-element figure against the states actually shown. Score explanatory completeness separately from valid data and latency.",
+    "budget": "Two Luna calls on previously used development families. This is an adoption diagnostic with a shorter contract and no concurrent control, separate from the matched trial."
+  },
+  "cells": [
+    {
+      "row": {
+        "id": "cache-stride",
+        "domain": "Systems and computation",
+        "style": "directed",
+        "split": "development",
+        "prompt": "Trace eight reads through a tiny direct-mapped cache. Choose addresses that keep evicting each other despite unused lines.",
+        "criterion": "Index and tag explain actual hit/miss sequence.",
+        "title": "Cache strides"
+      },
+      "model": "luna",
+      "condition": "data",
+      "timeout": 60,
+      "payloadKind": "state-rows",
+      "contract": "Make a self-contained figure. Return one JSON object with short Title Case headline and title, columns (1–12 short names), rows (2–10 arrays), and optional key (a short closing explanation). Each row is [actionLabel,[one short string or number per column],optional zero-based focus column]. The renderer aligns columns and highlights every value that changes from the preceding row. Example payload: {\"headline\":\"Flow Between Compartments\",\"title\":\"Follow One Exchange\",\"columns\":[\"Left\",\"Right\"],\"rows\":[[\"Before\",[6,4]],[\"Move 2\",[4,6],1]]}. Keep row labels and values concise. Use the rows to show the decisive sequence of changes, use the same definitions and values across the example, and make the final answer readable from the values. End after the object."
+    },
+    {
+      "row": {
+        "id": "finite-elements",
+        "domain": "Physical and computational engineering",
+        "style": "mechanism",
+        "split": "development",
+        "prompt": "A piecewise-linear temperature field on a mesh is specified by its nodal values. Each local element contributes to shared entries of the assembled stiffness matrix. Neighboring elements therefore couple at shared nodes.",
+        "criterion": "Local basis support and assembly into common degrees of freedom.",
+        "title": "Finite elements"
+      },
+      "model": "luna",
+      "condition": "data",
+      "timeout": 60,
+      "payloadKind": "state-rows",
+      "contract": "Make a self-contained figure. Return one JSON object with short Title Case headline and title, columns (1–12 short names), rows (2–10 arrays), and optional key (a short closing explanation). Each row is [actionLabel,[one short string or number per column],optional zero-based focus column]. The renderer aligns columns and highlights every value that changes from the preceding row. Example payload: {\"headline\":\"Flow Between Compartments\",\"title\":\"Follow One Exchange\",\"columns\":[\"Left\",\"Right\"],\"rows\":[[\"Before\",[6,4]],[\"Move 2\",[4,6],1]]}. Keep row labels and values concise. Use the rows to show the decisive sequence of changes, use the same definitions and values across the example, and make the final answer readable from the values. End after the object."
+    }
+  ]
+}

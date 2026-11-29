@@ -1,0 +1,122 @@
+{
+  "id": "heap",
+  "model": "gpt-6-luna",
+  "condition": "baseline",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "heap",
+      "kind": "vector",
+      "headline": "Removing a Heap Minimum Restores Order by Sifting Down",
+      "title": "The Last Item Moves Down Until Both Children Are Larger",
+      "height": 640,
+      "program": "const teal='#146c5a', blue='#355f97', red='#a12e36', pale='#d9e8fa', green='#c4e8dd';\nfunction node(x,y,v,fill=green,stroke=teal){draw('circle',{cx:x,cy:y,r:27,fill,stroke,'stroke-width':3});draw('text',{x,y:y+7,'font-size':22,'font-weight':'bold','text-anchor':'middle',fill:'#17332d'},String(v));}\nfunction edge(x1,y1,x2,y2,color='#65736f',dash=''){draw('line',{x1,y1,x2,y2,stroke:color,'stroke-width':3,'stroke-dasharray':dash});}\nfunction label(x,y,s,color='#24332f',size=19,anchor='middle'){draw('text',{x,y,'font-size':size,'text-anchor':anchor,fill:color},s);}\n// two complete heap states, same positions\nconst xs=[250,130,370,75,185,325,415], ys=[185,285,285,385,385,385,385];\nlabel(250,58,'Before: remove root 1');\n[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]].forEach(([a,b])=>edge(xs[a],ys[a],xs[b],ys[b]));\n[1,3,2,7,6,4,5].forEach((v,i)=>node(xs[i],ys[i],v,i===0?'#f9d9d8':green,i===0?red:teal));\nlabel(250,443,'Take last item 5; compare children 3 and 2',blue,18);\n// movement cue\nlabel(555,230,'Replace root with last item',blue,18,'start');\nedge(535,250,535,285,blue);\n// after state\nconst x2=[760,640,880,585,695,835,925], y2=ys;\nlabel(755,58,'After: sift 5 down');\n[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]].forEach(([a,b])=>edge(x2[a],y2[a],x2[b],y2[b]));\n[2,3,4,7,6,5].forEach((v,i)=>node(x2[i],y2[i],v,i===0?green:(i===5?'#fff3df':green),i===5?'#c77b16':teal));\n// explicit swap sequence along active path\nedge(760,222,880,262,red,'6 5');\nedge(880,312,835,362,red,'6 5');\nlabel(830,443,'5 > 2, then 5 > 4: stop',red,18);\n// bottom rule\nlabel(500,510,'At each step, swap with the smaller child—not just any child.', '#24332f',20);\nlabel(500,550,'That choice leaves the other child ≥ the new parent, so the local heap order holds.', '#24332f',17);\n// compact legend\ndraw('circle',{cx:310,cy:600,r:10,fill:green,stroke:teal,'stroke-width':2});label(330,606,'heap item','#24332f',16,'start');\ndraw('circle',{cx:500,cy:600,r:10,fill:'#fff3df',stroke:'#c77b16','stroke-width':2});label(520,606,'moved last item','#24332f',16,'start');\ndraw('line',{x1:710,y1:600,x2:750,y2:600,stroke:red,'stroke-width':3,'stroke-dasharray':'6 5'});label(760,606,'swap path','#24332f',16,'start');"
+    }
+  ],
+  "prompt": "When the minimum leaves a binary heap, the last item fills its slot. Swapping it with the smaller child repairs the heap order locally until both children are large enough.",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "When the minimum leaves a binary heap, the last item fills its slot. Swapping it with the smaller child repairs the heap order locally until both children are large enough."
+  },
+  "timeoutSeconds": 60,
+  "reasoningEffort": "low",
+  "firstTextMs": 1533,
+  "firstRenderedPanelMs": 18348,
+  "panels": [
+    {
+      "id": "heap",
+      "kind": "vector",
+      "readyMs": 18348,
+      "renderMs": 133.58
+    }
+  ],
+  "usage": {
+    "input_tokens": 6210,
+    "input_tokens_details": {
+      "cached_tokens": 6016,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 944,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7154,
+    "attribution": {
+      "items": {
+        "msg_0d848c39b0e7cc10016b0b81812df487d28256dfaa69e22059": {
+          "input_tokens": 51,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 51,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0d848c39b0e7cc10016b0b8182350887d29ee8b211a3a648a7": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 938,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 938
+            }
+          ]
+        },
+        "msg_0d848c39b0e7cc10016b0b81931be887d2b3eb8cd3de121acc": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 6,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 6
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6157,
+          "cached_tokens": 6016,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"heap\",\"kind\":\"vector\",\"headline\":\"Removing a Heap Minimum Restores Order by Sifting Down\",\"title\":\"The Last Item Moves Down Until Both Children Are Larger\",\"height\":640,\"program\":\"const teal='#146c5a', blue='#355f97', red='#a12e36', pale='#d9e8fa', green='#c4e8dd';\\nfunction node(x,y,v,fill=green,stroke=teal){draw('circle',{cx:x,cy:y,r:27,fill,stroke,'stroke-width':3});draw('text',{x,y:y+7,'font-size':22,'font-weight':'bold','text-anchor':'middle',fill:'#17332d'},String(v));}\\nfunction edge(x1,y1,x2,y2,color='#65736f',dash=''){draw('line',{x1,y1,x2,y2,stroke:color,'stroke-width':3,'stroke-dasharray':dash});}\\nfunction label(x,y,s,color='#24332f',size=19,anchor='middle'){draw('text',{x,y,'font-size':size,'text-anchor':anchor,fill:color},s);}\\n// two complete heap states, same positions\\nconst xs=[250,130,370,75,185,325,415], ys=[185,285,285,385,385,385,385];\\nlabel(250,58,'Before: remove root 1');\\n[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]].forEach(([a,b])=>edge(xs[a],ys[a],xs[b],ys[b]));\\n[1,3,2,7,6,4,5].forEach((v,i)=>node(xs[i],ys[i],v,i===0?'#f9d9d8':green,i===0?red:teal));\\nlabel(250,443,'Take last item 5; compare children 3 and 2',blue,18);\\n// movement cue\\nlabel(555,230,'Replace root with last item',blue,18,'start');\\nedge(535,250,535,285,blue);\\n// after state\\nconst x2=[760,640,880,585,695,835,925], y2=ys;\\nlabel(755,58,'After: sift 5 down');\\n[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]].forEach(([a,b])=>edge(x2[a],y2[a],x2[b],y2[b]));\\n[2,3,4,7,6,5].forEach((v,i)=>node(x2[i],y2[i],v,i===0?green:(i===5?'#fff3df':green),i===5?'#c77b16':teal));\\n// explicit swap sequence along active path\\nedge(760,222,880,262,red,'6 5');\\nedge(880,312,835,362,red,'6 5');\\nlabel(830,443,'5 > 2, then 5 > 4: stop',red,18);\\n// bottom rule\\nlabel(500,510,'At each step, swap with the smaller child—not just any child.', '#24332f',20);\\nlabel(500,550,'That choice leaves the other child ≥ the new parent, so the local heap order holds.', '#24332f',17);\\n// compact legend\\ndraw('circle',{cx:310,cy:600,r:10,fill:green,stroke:teal,'stroke-width':2});label(330,606,'heap item','#24332f',16,'start');\\ndraw('circle',{cx:500,cy:600,r:10,fill:'#fff3df',stroke:'#c77b16','stroke-width':2});label(520,606,'moved last item','#24332f',16,'start');\\ndraw('line',{x1:710,y1:600,x2:750,y2:600,stroke:red,'stroke-width':3,'stroke-dasharray':'6 5'});label(760,606,'swap path','#24332f',16,'start');\"}} 🔚\n⟂",
+  "status": "failed",
+  "elapsedMs": 18415,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "heap",
+        "labelCount": 23,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}
