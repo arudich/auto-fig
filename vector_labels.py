@@ -7,6 +7,7 @@ from evidence_frames import (
     INK, Svg, box_overlaps, centered_lines, line_heights,
     place_label, stroke_samples, text_width, wrap,
 )
+from math_labels import math_clauses
 
 
 def text_box(attrs, label):
@@ -133,6 +134,47 @@ def map_viewports(marks, width, height, transform):
 
 def expand_callouts(marks, width, height):
     return map_viewports(marks,width,height,placed_callouts)
+
+
+def boxed_text(attrs, label, width, height):
+    keys = {'x','y','width','height','size','minSize','weight','color','align'}
+    if (not isinstance(attrs, dict) or set(attrs) != keys or not isinstance(label, str)
+            or not label.strip() or len(label) > 420):
+        raise ValueError('Give textBox a rectangle and a short readable label.')
+    x, y, w, h = (attrs[key] for key in ('x','y','width','height'))
+    if (not all(type(v) in (int,float) and math.isfinite(v) for v in (x,y,w,h)) or
+            min(x,y) < 0 or min(w,h) <= 0 or x+w > width+.05 or y+h > height+.05):
+        raise ValueError('Place textBox inside its drawing view.')
+    size, minimum, weight = (attrs[key] for key in ('size','minSize','weight'))
+    if (not all(type(v) is int for v in (size,minimum,weight)) or
+            not 14 <= minimum <= size <= 72 or weight not in (500,600,700,800,900)):
+        raise ValueError('Use readable textBox sizes of 14–72 and a weight of 500–900.')
+    anchors = {'left':(4,'start'), 'center':(w/2,'middle'), 'right':(w-4,'end')}
+    align = attrs['align']
+    if not isinstance(align, str) or align not in anchors:
+        raise ValueError('Align textBox left, center or right.')
+    for chosen in range(size,minimum-1,-1):
+        lines = [part for line in wrap(label,chosen,w-8,weight)
+                 for part in ([line] if text_width(line,chosen,weight)<=w-8 else math_clauses(line))]
+        heights = list(line_heights(lines,chosen,weight))
+        if sum(heights)>h-6 or any(text_width(line,chosen,weight)>w-8 for line in lines):
+            continue
+        offset, anchor = anchors[align]
+        cursor = y + (h-sum(heights))/2
+        svg = Svg()
+        for line, row_height in zip(lines,heights):
+            svg.text(x+offset,cursor+row_height/2,line,chosen,attrs['color'],weight,anchor)
+            cursor += row_height
+        return svg.marks
+    raise ValueError(f'Give {label[:64]!r} a larger textBox or shorten the label.')
+
+
+def expand_text_boxes(marks, width, height):
+    def expand(scope, w, h):
+        return [mark for tag, attrs, text in scope
+                for mark in (boxed_text(attrs,text,w,h) if tag=='textBox' else [[tag,attrs,text]])]
+
+    return map_viewports(marks,width,height,expand)
 
 
 def fit_scope_text(marks, width, height):

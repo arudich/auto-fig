@@ -68,7 +68,7 @@ def restore_math_labels(ctx, source, output):
         return output
     marks = json.loads(output)
     for mark in marks:
-        if mark[0] in ('text','callout') and mark[2] in replacements:
+        if mark[0] in ('text','callout','textBox') and mark[2] in replacements:
             corrections = replacements[mark[2]]
             if len(corrections) != 1:
                 raise ValueError('Use escaped backslashes or String.raw in ambiguous math labels.')
@@ -128,6 +128,9 @@ def marks_svg(marks, canvas_height, *, canvas_width=1000, fit_labels=False):
     from math_labels import prepare_label, svg_math
     if not isinstance(marks,list) or not 1<=len(marks)<=16000:
         raise ValueError('Draw 1–16000 static vector marks.')
+    if any(mark[0]=='textBox' for mark in marks):
+        from vector_labels import expand_text_boxes
+        marks=expand_text_boxes(marks,canvas_width,canvas_height)
     if fit_labels:
         from vector_labels import fit_viewport_text
         marks=fit_viewport_text(marks,canvas_width,canvas_height)

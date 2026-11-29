@@ -5,6 +5,11 @@ const fig = (() => {
     draw('text', {x, y, fill: color, 'font-size': size, 'font-weight': 600,
       'text-anchor': anchor, 'dominant-baseline': 'middle'}, content);
   }
+  function textBox([x, y, width, height], content, {
+    size = 19, minSize = 15, weight = 600, color = ink, align = 'left'
+  } = {}) {
+    draw('textBox', {x, y, width, height, size, minSize, weight, color, align}, content);
+  }
   function line(a, b, color = ink, width = 2) {
     draw('line', {x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: color, 'stroke-width': width});
   }
@@ -348,5 +353,5 @@ const fig = (() => {
     text(x+17,y,marker,16,'#ffffff');
     text(x+40,y,label,19,ink,'start');
   }
-  return {frame,axes,grid,space3d,text,line,path,arrow,circle,rect,couplings,snapshots,compare,probe,callout,stateRows,section};
+  return {frame,axes,grid,space3d,text,textBox,line,path,arrow,circle,rect,couplings,snapshots,compare,probe,callout,stateRows,section};
 })();

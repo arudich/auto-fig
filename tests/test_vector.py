@@ -72,6 +72,24 @@ class VectorTests(unittest.TestCase):
         root=ElementTree.fromstring(figures.render(panel))
         self.assertEqual([label.text for label in root.findall('{*}text')], ['3'])
 
+    def test_text_box_wraps_formulas_and_stays_in_matched_view(self):
+        panel = dict(kind='vector',height=290,views=[{'label':'One'},{'label':'Two'}],program=r"""
+            fig.textBox([30,40,215,110], 'Preserve the sample mean: $\mu = \frac{a+b}{2}$',
+                        {size:23,minSize:17,weight:700,color:colors.teal.ink});
+        """)
+        root = ElementTree.fromstring(figures.render(panel))
+        for view in root.findall('{*}svg'):
+            proof = view.find('{*}g[@role="img"]')
+            self.assertIn(r'\frac',proof.get('aria-label'))
+            line = view.find('{*}text')
+            self.assertEqual(line.get('x'), '34')
+            self.assertTrue(40 < float(line.get('y')) < 150)
+
+    def test_text_box_reports_when_its_view_cannot_hold_the_label(self):
+        panel=dict(kind='vector',height=240,program="fig.textBox([50,20,40,40],'Displacement')")
+        with self.assertRaisesRegex(ValueError, 'larger textBox'):
+            figures.render(panel)
+
     def test_filled_geometry_protects_the_closing_edge_of_a_face(self):
         from vector_labels import shape_stroke
         outline = shape_stroke('polygon', {'points':'0,0 100,0 100,100'})

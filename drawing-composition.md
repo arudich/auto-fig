@@ -21,3 +21,5 @@ One chart or one custom program can be top-level kind:"frames" or "vector" with 
 fig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],xLabel,yLabel,xTicks,yTicks}) lays out grids, ticks and labels inside its rectangle. It returns the same drawing helpers as fig.frame. A curve can return a scalar y or a parametric [x,y]. An omitted range uses the horizontal axis limits. Use f.band(a,b,lo,hi,fill) to shade between scalar functions or constant levels.
 
 For a measured gap in a custom plot, f.gap([2,3],[2,5],"Margin",colors.teal.ink) shows and returns 2. It draws the ties, bracket and label from the same data points, which must share x or y.
+
+Use fig.textBox([left,top,width,height],text,{size:20,color,weight:700,align:"left"}) for a label or formula inside an allotted region. It wraps and fits at readable sizes. Other alignments: center, right.
