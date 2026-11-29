@@ -142,6 +142,40 @@ const fig = (() => {
       }
     }
   }
+  function paintView(x, y, width, height, state, paint) {
+    if (!state || typeof state.label !== 'string' || !state.label.trim())
+      throw Error('Give every view an action or state label.');
+    text(x + 4, y + 15, state.label, 21, ink, 'start');
+    marks.push(['viewport', {x, y: y + 31, width, height}, '']);
+    paint(state, width, height);
+    marks.push(['endViewport', {}, '']);
+  }
+  // Equal local viewports keep comparison geometry independent of the page layout.
+  function compare([x, y, width, height], views, paint) {
+    const gap = 28;
+    if (!Array.isArray(views) || views.length < 2 || views.length > 3 ||
+        ![x,y,width,height].every(Number.isFinite) || height < 110 || typeof paint !== 'function')
+      throw Error('Give two or three labeled views and a drawing callback.');
+    const pane = (width - gap * (views.length - 1)) / views.length;
+    if (pane < 160) throw Error('Give each comparison view at least 160 px of width.');
+    views.forEach((view, index) => paintView(x + index * (pane + gap), y, pane, height - 36, view, paint));
+  }
+  // Mark the exact witness and place its label clear of the marker.
+  function probe(at, label, offset = [26,-24], color = '#355f97') {
+    const point = p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite);
+    if (!point(at) || !point(offset) || typeof label !== 'string' || !label.trim())
+      throw Error('A probe needs a point, label and label offset.');
+    const [x,y] = at, [dx,dy] = offset, length = Math.hypot(dx,dy);
+    if (length < 20 || (Math.abs(dx) < 16 && Math.abs(dy) < 25))
+      throw Error('Give the probe label room beside the marker.');
+    const along = distance => [x + dx * distance / length, y + dy * distance / length];
+    line(along(7),along(length - 11),'#ffffff',5);
+    line(along(7),along(length - 11),color,1.8);
+    circle(x,y,8,'#ffffff');
+    circle(x,y,5.5,color);
+    const anchor = Math.abs(dx) < 16 ? 'middle' : dx > 0 ? 'start' : 'end';
+    text(x + dx,y + dy,label,18,color,anchor);
+  }
   // Each state uses the same local coordinate system inside its own SVG viewport.
   function snapshots([x, y, width, height], states, paint) {
     if (!Array.isArray(states) || states.length < 2 || states.length > 4 ||
@@ -149,15 +183,7 @@ const fig = (() => {
         height / states.length < 72 || typeof paint !== 'function')
       throw Error('Use two to four snapshots with room for each state.');
     const pitch = height / states.length, body = pitch - 36;
-    states.forEach((state, index) => {
-      if (!state || typeof state.label !== 'string' || !state.label.trim())
-        throw Error('Give every snapshot an action or state label.');
-      const top = y + index * pitch;
-      text(x + 4, top + 15, state.label, 21, ink, 'start');
-      marks.push(['viewport', {x, y: top + 31, width, height: body}, '']);
-      paint(state, width, body);
-      marks.push(['endViewport', {}, '']);
-    });
+    states.forEach((state, index) => paintView(x,y + index * pitch,width,body,state,paint));
   }
   // Center on the existing header baseline. Reserve one line above the evidence.
   function section(x, y, width, marker, label, color = '#355f97') {
@@ -168,5 +194,5 @@ const fig = (() => {
     text(x+17,y,marker,16,'#ffffff');
     text(x+40,y,label,19,ink,'start');
   }
-  return {frame,grid,text,line,path,arrow,circle,rect,couplings,snapshots,stateRows,section};
+  return {frame,grid,text,line,path,arrow,circle,rect,couplings,snapshots,compare,probe,stateRows,section};
 })();

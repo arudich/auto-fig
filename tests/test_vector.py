@@ -76,6 +76,27 @@ class VectorTests(unittest.TestCase):
         values = root.findall('{*}text')
         self.assertEqual([v.text for v in values], ['Voltage','Mode','Start','10','hold','Adjust','11','hold','Check','11','hold'])
 
+    def test_compare_keeps_matched_probes_in_equal_local_viewports(self):
+        panel = dict(kind='vector', title='A shared point',
+                     program="""fig.compare([30,20,940,300],[
+                       {label:'Input', at:[200,120]}, {label:'Output', at:[210,110]}
+                     ], (view,w,h) => {
+                       fig.line([20,h-20],[w-20,h-20]);
+                       fig.probe(view.at,'A',[-26,-24]);
+                     })""")
+        root = ElementTree.fromstring(figures.render(panel))
+        left,right = root.findall('{*}svg')
+        self.assertEqual([v.get('x') for v in (left,right)], ['30','514'])
+        self.assertEqual([v.get('width') for v in (left,right)], ['456','456'])
+        self.assertEqual([v.get('y') for v in (left,right)], ['51','51'])
+        for view, x, y in ((left,200,120),(right,210,110)):
+            self.assertEqual(view.get('overflow'),'hidden')
+            label = view.find('{*}text')
+            self.assertEqual((label.text, label.get('text-anchor')), ('A','end'))
+            self.assertEqual((int(label.get('x')),int(label.get('y'))),(x-26,y-24))
+            self.assertEqual([(int(dot.get('cx')),int(dot.get('cy'))) for dot in view.findall('{*}circle')],
+                             [(x,y),(x,y)])
+
     def test_state_rows_reject_inconsistent_or_unreadable_data(self):
         for box, rows in [
             ([0,0,600,220], "[['Start',[1,2]], ['Update',[3]]]"),

@@ -14,7 +14,9 @@ BRACED_SCRIPT = re.compile(r'[_^]\{')
 DELIMITERS = re.compile(r'\\\((.*?)\\\)|\\\[(.*?)\\\]|\$\$(.*?)\$\$', re.S)
 DOLLAR = re.compile(r'(?<!\\)\$')
 MONEY = re.compile(r'\d[\d,]*(?:\.\d+)?(?:\b|$)')
-UNBRACED_FONT = re.compile(r'\\(mathbf|mathrm|mathit|mathsf|mathtt|mathcal|mathbb|mathfrak)\s+([A-Za-z0-9]|\\[A-Za-z]+)')
+UNBRACED_FONT = re.compile(r'\\(mathbf|mathrm|mathit|mathsf|mathtt|mathcal|mathbb|mathfrak|boldsymbol)(?![A-Za-z])\s*([A-Za-z0-9]|\\[A-Za-z]+)')
+BOLD_ALIAS = re.compile(r'\\bm(?![A-Za-z])')
+COMPACT_FRACTION = re.compile(r'\\frac\s*([0-9])\s*([0-9])')
 RELATION_ALIAS = re.compile(r'\\(le|ge|ne)(?![A-Za-z])')
 RELATION_NAMES = {'le': 'leq', 'ge': 'geq', 'ne': 'neq'}
 ERROR = 'Use balanced $...$ for a body equation, or write the label in Unicode.'
@@ -22,6 +24,8 @@ ERROR = 'Use balanced $...$ for a body equation, or write the label in Unicode.'
 
 def _math(fragment):
     fragment = RELATION_ALIAS.sub(lambda m: '\\' + RELATION_NAMES[m[1]], fragment)
+    fragment = BOLD_ALIAS.sub(lambda _: r'\boldsymbol', fragment)
+    fragment = COMPACT_FRACTION.sub(lambda m: r'\frac{' + m[1] + '}{' + m[2] + '}', fragment)
     return UNBRACED_FONT.sub(lambda m: '\\' + m[1] + '{' + m[2] + '}', fragment)
 
 
