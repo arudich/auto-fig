@@ -1,0 +1,134 @@
+{
+  "id": "svm-margin",
+  "model": "gpt-6.2-sol",
+  "condition": "full",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "support-points",
+      "kind": "vector",
+      "span": "full",
+      "headline": "Support Vectors Pin Down the Hard-Margin Classifier",
+      "title": "Move One Point at a Time and Refit on the Same Scale",
+      "titleRole": "subtitle",
+      "height": 456,
+      "program": "const blue='#355f97',teal='#146c5a',ink='#253449',gray='#536174',light='#a8b2bf',purple='#69448c'; const s=39,Y=177; function txt(x,y,t,size=17,c=ink,a='middle',bold=false){draw('text',{x,y,fill:c,'font-size':size,'text-anchor':a,'font-weight':bold?700:400},t);} function line(x1,y1,x2,y2,c,w=1,d=''){draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,'stroke-dasharray':d});} function point(x,y,c,support=false,ghost=false){if(support)draw('circle',{cx:x,cy:y,r:11,fill:'#fff',stroke:ink,'stroke-width':1.8});draw('circle',{cx:x,cy:y,r:6,fill:ghost?'#fff':c,stroke:ghost?purple:c,'stroke-width':ghost?2:1});} point(156,19,blue);txt(169,25,'Class −',16,ink,'start');point(273,19,teal);txt(286,25,'Class +',16,ink,'start');point(395,19,teal,true);txt(414,25,'Support Vector',16,ink,'start');line(580,19,604,19,ink,3);txt(612,25,'Decision Boundary',16,ink,'start');line(787,19,811,19,gray,2,'5 4');txt(819,25,'Margin Edge',16,ink,'start'); const cases=[{c:171,title:'Original Fit',b:1.5,d:3.25,out:'Two Points Touch the Margin',info:'A and B are the support vectors.'},{c:500,title:'Move D, a Distant Point',b:1.5,d:2.25,out:'Boundary Stays at x = 0',info:'D stays outside the margin.'},{c:829,title:'Move B, a Margin Point',b:-0.5,d:3.25,out:'Boundary Shifts to x = −1',info:'B enters the old margin.'}]; for(let i=0;i<cases.length;i++){const v=cases[i], x=t=>v.c+s*t, y=t=>Y-s*t, a=-1.5,b=v.b,m=(a+b)/2;txt(v.c,61,v.title,21,ink,'middle',true);draw('rect',{x:x(-3.65),y:77,width:7.3*s,height:190,fill:'#fbfcfe',stroke:'#d6dee8',rx:5}); draw('rect',{x:x(a),y:78,width:(b-a)*s,height:188,fill:'#edf1f6'});line(x(a),78,x(a),266,gray,1.6,'5 4');line(x(b),78,x(b),266,gray,1.6,'5 4'); if(i===2){line(x(0),80,x(0),261,light,2.5,'3 5');txt(x(0)+7,97,'Old Boundary',13,gray,'start');} line(x(m),78,x(m),266,ink,2.7);line(x(a),Y,x(b),Y,ink,3); if(i===1)fig.arrow([x(3.25)-8,y(1.6)],[x(v.d)+8,y(1.6)],purple); if(i===2){fig.arrow([x(1.5)-9,Y],[x(b)+12,Y],purple);} for(const p of [[-3.05,1.85],[-2.42,.65],[-2.75,-1.05],[-2.14,-1.76]])point(x(p[0]),y(p[1]),blue);for(const p of [[2.55,.53],[2.05,-.91],[3.14,-1.65]])point(x(p[0]),y(p[1]),teal);if(i===1)point(x(3.25),y(1.6),teal,false,true);if(i===2)point(x(1.5),Y,teal,false,true);point(x(v.d),y(1.6),teal);txt(x(v.d),y(1.6)-12,'D',15,i===1?purple:teal,'middle',true);point(x(a),Y,blue,true);point(x(b),Y,teal,true);txt(x(a),Y+29,'A',17,blue,'middle',true);txt(x(b),Y+29,'B',17,i===2?purple:teal,'middle',true);line(x(a),275,x(b),275,gray,1.6);line(x(a),270,x(a),281,gray,1.6);line(x(b),270,x(b),281,gray,1.6);txt(x(m),301,'Margin Width: '+(b-a),16,gray);txt(v.c,338,v.out,19,ink,'middle',true);txt(v.c,364,v.info,16,gray);} line(30,387,970,387,'#d6dee8',1);txt(500,413,'The margin strip must fit between A and B, so it can’t be wider than the segment joining them.',19);txt(500,439,'The midpoint boundary attains that width. Points strictly outside the strip don’t limit it.',19);"
+    }
+  ],
+  "prompt": "Show me why only a few training points pin down a hard-margin linear classifier. Move a distant point and a point on the margin in separate examples.",
+  "instructionsSha256": "8656b771567f8a78a8a36ba9a8f09cd056377d57747c290e5bb0e4e8c6f0043d",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Show me why only a few training points pin down a hard-margin linear classifier. Move a distant point and a point on the margin in separate examples."
+  },
+  "timeoutSeconds": 95,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 12253,
+  "firstRenderedPanelMs": 37582,
+  "panels": [
+    {
+      "id": "support-points",
+      "kind": "vector",
+      "readyMs": 37582,
+      "renderMs": 124.19
+    }
+  ],
+  "usage": {
+    "input_tokens": 6358,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1784,
+    "output_tokens_details": {
+      "reasoning_tokens": 516
+    },
+    "total_tokens": 8142,
+    "attribution": {
+      "items": {
+        "msg_0de93d0b4b7c54b8016b0b9728d38087d2a3d36a55c8afad0a": {
+          "input_tokens": 47,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 47,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0de93d0b4b7c54b8016b0b9733ee4487d29a2e6317011028ab": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1268,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1268
+            }
+          ]
+        },
+        "rs_0de93d0b4b7c54b8016b0b9733c52887d2a6e9651375d8b9a8": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6309,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 37584,
+  "charsPerSecond": 125,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"support-points\",\"kind\":\"vector\",\"span\":\"full\",\"headline\":\"Support Vectors Pin Down the Hard-Margin Classifier\",\"title\":\"Move One Point at a Time and Refit on the Same Scale\",\"titleRole\":\"subtitle\",\"height\":456,\"program\":\"const blue='#355f97',teal='#146c5a',ink='#253449',gray='#536174',light='#a8b2bf',purple='#69448c'; const s=39,Y=177; function txt(x,y,t,size=17,c=ink,a='middle',bold=false){draw('text',{x,y,fill:c,'font-size':size,'text-anchor':a,'font-weight':bold?700:400},t);} function line(x1,y1,x2,y2,c,w=1,d=''){draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,'stroke-dasharray':d});} function point(x,y,c,support=false,ghost=false){if(support)draw('circle',{cx:x,cy:y,r:11,fill:'#fff',stroke:ink,'stroke-width':1.8});draw('circle',{cx:x,cy:y,r:6,fill:ghost?'#fff':c,stroke:ghost?purple:c,'stroke-width':ghost?2:1});} point(156,19,blue);txt(169,25,'Class −',16,ink,'start');point(273,19,teal);txt(286,25,'Class +',16,ink,'start');point(395,19,teal,true);txt(414,25,'Support Vector',16,ink,'start');line(580,19,604,19,ink,3);txt(612,25,'Decision Boundary',16,ink,'start');line(787,19,811,19,gray,2,'5 4');txt(819,25,'Margin Edge',16,ink,'start'); const cases=[{c:171,title:'Original Fit',b:1.5,d:3.25,out:'Two Points Touch the Margin',info:'A and B are the support vectors.'},{c:500,title:'Move D, a Distant Point',b:1.5,d:2.25,out:'Boundary Stays at x = 0',info:'D stays outside the margin.'},{c:829,title:'Move B, a Margin Point',b:-0.5,d:3.25,out:'Boundary Shifts to x = −1',info:'B enters the old margin.'}]; for(let i=0;i<cases.length;i++){const v=cases[i], x=t=>v.c+s*t, y=t=>Y-s*t, a=-1.5,b=v.b,m=(a+b)/2;txt(v.c,61,v.title,21,ink,'middle',true);draw('rect',{x:x(-3.65),y:77,width:7.3*s,height:190,fill:'#fbfcfe',stroke:'#d6dee8',rx:5}); draw('rect',{x:x(a),y:78,width:(b-a)*s,height:188,fill:'#edf1f6'});line(x(a),78,x(a),266,gray,1.6,'5 4');line(x(b),78,x(b),266,gray,1.6,'5 4'); if(i===2){line(x(0),80,x(0),261,light,2.5,'3 5');txt(x(0)+7,97,'Old Boundary',13,gray,'start');} line(x(m),78,x(m),266,ink,2.7);line(x(a),Y,x(b),Y,ink,3); if(i===1)fig.arrow([x(3.25)-8,y(1.6)],[x(v.d)+8,y(1.6)],purple); if(i===2){fig.arrow([x(1.5)-9,Y],[x(b)+12,Y],purple);} for(const p of [[-3.05,1.85],[-2.42,.65],[-2.75,-1.05],[-2.14,-1.76]])point(x(p[0]),y(p[1]),blue);for(const p of [[2.55,.53],[2.05,-.91],[3.14,-1.65]])point(x(p[0]),y(p[1]),teal);if(i===1)point(x(3.25),y(1.6),teal,false,true);if(i===2)point(x(1.5),Y,teal,false,true);point(x(v.d),y(1.6),teal);txt(x(v.d),y(1.6)-12,'D',15,i===1?purple:teal,'middle',true);point(x(a),Y,blue,true);point(x(b),Y,teal,true);txt(x(a),Y+29,'A',17,blue,'middle',true);txt(x(b),Y+29,'B',17,i===2?purple:teal,'middle',true);line(x(a),275,x(b),275,gray,1.6);line(x(a),270,x(a),281,gray,1.6);line(x(b),270,x(b),281,gray,1.6);txt(x(m),301,'Margin Width: '+(b-a),16,gray);txt(v.c,338,v.out,19,ink,'middle',true);txt(v.c,364,v.info,16,gray);} line(30,387,970,387,'#d6dee8',1);txt(500,413,'The margin strip must fit between A and B, so it can’t be wider than the segment joining them.',19);txt(500,439,'The midpoint boundary attains that width. Points strictly outside the strip don’t limit it.',19);\"}",
+  "status": "complete",
+  "elapsedMs": 37584,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "support-points",
+        "labelCount": 29,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "support-points",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "support-points",
+          "labelCount": 29,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "svm-margin--sol--full.png",
+    "sha256": "9a47414ce2f4471a86704423bb427197100b3bd4688b2ed58b00bf9bc088545f"
+  }
+}

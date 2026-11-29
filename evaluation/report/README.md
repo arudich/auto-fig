@@ -2,7 +2,7 @@
 
 [![Progress and the slide-quality decision](progress.png)](progress.png)
 
-[Spring Before at full size](../engineering/sol-linked-views/phase-portrait--sol--baseline.png) · [Spring With Point Probes at full size](../engineering/sol-linked-views/phase-portrait--local--linked-render.png) · [Build Graph With Matched Views at full size](../engineering/sol-linked-views/toposort--local--linked-render.png) · [Report source](authors/sol-linked-views-2.json)
+[Stress Transformation · Full at full size](../engineering/sol-api-reference/stress-transform--sol--full.png) · [Stress Transformation · Focused at full size](../engineering/sol-api-reference/stress-transform--sol--focused.png) · [SVM Margin · Full at full size](../engineering/sol-api-reference/svm-margin--sol--full.png) · [SVM Margin · Focused at full size](../engineering/sol-api-reference/svm-margin--sol--focused.png) · [Particle Filter · Full at full size](../engineering/sol-api-reference/particle-filter--sol--full.png) · [Particle Filter · Focused at full size](../engineering/sol-api-reference/particle-filter--sol--focused.png) · [Stress Transformation · Full · Math Fix at full size](../engineering/sol-api-reference/replays/stress-transform--sol--full.png) · [Stress Transformation · Focused · Math Fix at full size](../engineering/sol-api-reference/replays/stress-transform--sol--focused.png) · [Report source](authors/sol-api-reference-2.json)
 
 <details><summary>Experiment plots and complete run atlas</summary>
 
@@ -284,20 +284,23 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R120](../engineering/window-replay/sampling-jitter--luna--payload.json) | sampling-jitter | luna · payload | [PNG](../engineering/window-replay/sampling-jitter--luna--payload.png) · Reader accepted | Same original Luna commands. Equal-scale detail windows expose both measured errors and their 15.9-fold ratio. |
 | [R168](authors/scale-transfer-2.json) | scale-transfer | 6.2-sol · attempt 2 | [PNG](authors/scale-transfer-2.png) | — |
 | [R109](../engineering/transfer-replays/shaft-encoder--luna--payload.json) | shaft-encoder | luna · payload | [PNG](../engineering/transfer-replays/shaft-encoder--luna--payload.png) | The original two cosine expressions agree at all six 10 Hz encoder ticks. The measured residual is at floating-point roundoff. Recovered offline. |
+| [R832](authors/sol-api-reference-2.json) | sol-api-reference | 6.2-sol · attempt 2 | [PNG](authors/sol-api-reference-2.png) | — |
 | [R817](authors/sol-linked-views-2.json) | sol-linked-views | 6.2-sol · attempt 2 | [PNG](authors/sol-linked-views-2.png) | — |
+| [R825](../engineering/sol-api-reference/replays/stress-transform--sol--focused.json) | stress-transform | sol · focused | [PNG](../engineering/sol-api-reference/replays/stress-transform--sol--focused.png) | — |
+| [R826](../engineering/sol-api-reference/replays/stress-transform--sol--full.json) | stress-transform | sol · full | [PNG](../engineering/sol-api-reference/replays/stress-transform--sol--full.png) | — |
 | [R018](../engineering/replays/svd--luna--compact.json) | svd | luna · compact | [PNG](../engineering/replays/svd--luna--compact.png) | — |
 | [R019](../engineering/replays/svd--terra--computed.json) | svd | terra · computed | [PNG](../engineering/replays/svd--terra--computed.png) | — |
 | [R802](authors/terra-quality-time-2.json) | terra-quality-time | 6.2-sol · attempt 2 | [PNG](authors/terra-quality-time-2.png) | — |
-| [R813](../engineering/sol-linked-views/toposort--local--linked-render.json) | toposort | editor · Linked view refactor of Sol commands | [PNG](../engineering/sol-linked-views/toposort--local--linked-render.png) | — |
-| [R043](../engineering/round2-replays/trie--luna--native.json) | trie | luna · native | — | Replay still rejected: Invalid figure panel field: 'nodes' |
-| [R044](../engineering/round2-replays/trust-region--luna--native.json) | trust-region | luna · native | — | Replay still rejected: Vector calculation failed: TypeError: not a function |
 
 ### Offline replays · page 13 of 13
 
-[![Offline replays · page 13 of 13](atlas/offline-replays-R110.png)](atlas/offline-replays-R110.png)
+[![Offline replays · page 13 of 13](atlas/offline-replays-R813.png)](atlas/offline-replays-R813.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R813](../engineering/sol-linked-views/toposort--local--linked-render.json) | toposort | editor · Linked view refactor of Sol commands | [PNG](../engineering/sol-linked-views/toposort--local--linked-render.png) | — |
+| [R043](../engineering/round2-replays/trie--luna--native.json) | trie | luna · native | — | Replay still rejected: Invalid figure panel field: 'nodes' |
+| [R044](../engineering/round2-replays/trust-region--luna--native.json) | trust-region | luna · native | — | Replay still rejected: Vector calculation failed: TypeError: not a function |
 | [R110](../engineering/transfer-replays/union-find--luna--shortlist.json) | union-find | luna · shortlist | [PNG](../engineering/transfer-replays/union-find--luna--shortlist.png) | The longer heading now renders. Two after-state arrows point past the root into empty space even though the caption states the correct parents. |
 | [R483](../engineering/caption-recovery/voronoi-vertices--luna--candidate.json) | voronoi-vertices | luna · candidate | [PNG](../engineering/caption-recovery/voronoi-vertices--luna--candidate.png) | — |
 | [R045](../engineering/round2-replays/work-stealing--luna--fieldguide.json) | work-stealing | luna · fieldguide | [PNG](../engineering/round2-replays/work-stealing--luna--fieldguide.png) | The same five tasks make a four-slot versus three-slot schedule, visibly moving D to the idle worker. |
@@ -1055,6 +1058,19 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R117](../engineering/snapshot-check/immutable-snapshot--luna--current.json) | immutable-snapshot | luna · current | [PNG](../engineering/snapshot-check/immutable-snapshot--luna--current.png) | All three states give correct bindings and read values. Several edges run through other handle labels. |
 | [R118](../engineering/snapshot-check/immutable-snapshot--luna--payload.json) | immutable-snapshot | luna · payload | [PNG](../engineering/snapshot-check/immutable-snapshot--luna--payload.png) | All three states and the final CAT/BAT readings can be verified. Several diagonal edges intersect node labels. |
 
+### Sol-api-reference · page 1 of 1
+
+[![Sol-api-reference · page 1 of 1](atlas/sol-api-reference-R823.png)](atlas/sol-api-reference-R823.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R823](../engineering/sol-api-reference/particle-filter--sol--focused.json) | particle-filter | sol · focused | [PNG](../engineering/sol-api-reference/particle-filter--sol--focused.png) | The weighted sampling intervals and counts agree. The motion panel depicts one parent dot per mode branching into three children, implying that prediction changes the particle count from two to six without an explanation. |
+| [R824](../engineering/sol-api-reference/particle-filter--sol--full.json) | particle-filter | sol · full | [PNG](../engineering/sol-api-reference/particle-filter--sol--full.png) | Four initial particles, weights, number-line draws and final copy counts are traceable. The right mode has 20% weight and the four displayed draws remap to A, A, B, B. |
+| [R827](../engineering/sol-api-reference/stress-transform--sol--focused.json) | stress-transform | sol · focused | [PNG](../engineering/sol-api-reference/stress-transform--sol--focused.png) | The two face normals match the circle endpoints, and the signed shear convention and half-stress magnitudes agree. Several equation labels show literal sigma instead of a Greek symbol. |
+| [R828](../engineering/sol-api-reference/stress-transform--sol--full.json) | stress-transform | sol · full | [PNG](../engineering/sol-api-reference/stress-transform--sol--full.png) | Three matching face and circle states make the doubled angle and the two traction components visible. A malformed field label shows literal sigma and au instead of the intended Greek symbols. |
+| [R829](../engineering/sol-api-reference/svm-margin--sol--focused.json) | svm-margin | sol · focused | [PNG](../engineering/sol-api-reference/svm-margin--sol--focused.png) | A clear, consistent scale and the marked segment show why one move is irrelevant and the other tilts and narrows the separating strip. |
+| [R830](../engineering/sol-api-reference/svm-margin--sol--full.json) | svm-margin | sol · full | [PNG](../engineering/sol-api-reference/svm-margin--sol--full.png) | Matched positions make the distant move and the binding move easy to compare. The reported boundary and width follow from the opposite-class pair in each panel. |
+
 ### Sol-linked-views · page 1 of 1
 
 [![Sol-linked-views · page 1 of 1](atlas/sol-linked-views-R808.png)](atlas/sol-linked-views-R808.png)
@@ -1248,9 +1264,9 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R417](../refinement/runs/red-black-tree--terra--luna/draw-1-attempt-1.json) | red-black-tree | terra · terra--luna draw-1-attempt-1 | [PNG](../refinement/runs/red-black-tree--terra--luna/draw-1-attempt-1.png) | The diagram’s NIL leaves are visibly misaligned/overlapping under D and E, making several paths hard to trace. More importantly, the claim that every path has 3 black nodes is correct only when counting A, C, G and the NIL leaf on the longest path (or A, D/E and NIL on the left), while other branches have fewer black internal nodes; the caption’s wording blurs this distinction. Replace the caption with “Every root-to-NIL path has 3 black nodes, counting NIL” and spread the overlapping NIL boxes under D and E so each child link ends at its own leaf. Preserve: Keep the two contrasting valid paths, the red/black coloring, and the three-step explanation leading to the height bound. |
 | [R418](../refinement/runs/red-black-tree--terra--luna/draw-2-attempt-1.json) | red-black-tree | terra · terra--luna draw-2-attempt-1 | [PNG](../refinement/runs/red-black-tree--terra--luna/draw-2-attempt-1.png) | The example does not actually show equal black counts: A→C→NIL contains only two black nodes (A and C), while A→B→D→NIL contains three (A, D, and NIL); the short path’s NIL is drawn gray, despite the caption saying every NIL is black. Make all NIL leaves visually black, and change the short-path example to one with three black nodes as stated, or correct the stated count and path so the two paths genuinely match. Preserve: Keep the labeled tree and the numbered explanation connecting equal black counts and separated red nodes to the height bound; these make the balancing argument easy to follow. |
 
-### Sol report generation · page 1 of 6
+### Sol report generation · page 1 of 7
 
-[![Sol report generation · page 1 of 6](atlas/Sol-report-generation-R185.png)](atlas/Sol-report-generation-R185.png)
+[![Sol report generation · page 1 of 7](atlas/Sol-report-generation-R185.png)](atlas/Sol-report-generation-R185.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
@@ -1265,9 +1281,9 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R608](authors/claim-evidence-1.json) | claim-evidence | 6.2-sol · attempt 1 | [PNG](authors/claim-evidence-1.png) | — |
 | [R088](authors/comparison-1.json) | comparison | 6.2-sol · attempt 1 | [PNG](authors/comparison-1.png) | — |
 
-### Sol report generation · page 2 of 6
+### Sol report generation · page 2 of 7
 
-[![Sol report generation · page 2 of 6](atlas/Sol-report-generation-R419.png)](atlas/Sol-report-generation-R419.png)
+[![Sol report generation · page 2 of 7](atlas/Sol-report-generation-R419.png)](atlas/Sol-report-generation-R419.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
@@ -1282,9 +1298,9 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R195](authors/fft-groups-1.json) | fft-groups | 6.2-sol · attempt 1 | [PNG](authors/fft-groups-1.png) | — |
 | [R202](authors/fft-pairs-1.json) | fft-pairs | 6.2-sol · attempt 1 | [PNG](authors/fft-pairs-1.png) | — |
 
-### Sol report generation · page 3 of 6
+### Sol report generation · page 3 of 7
 
-[![Sol report generation · page 3 of 6](atlas/Sol-report-generation-R187.png)](atlas/Sol-report-generation-R187.png)
+[![Sol report generation · page 3 of 7](atlas/Sol-report-generation-R187.png)](atlas/Sol-report-generation-R187.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
@@ -1299,9 +1315,9 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R089](authors/history-1.json) | history | 6.2-sol · attempt 1 | [PNG](authors/history-1.png) | — |
 | [R244](authors/human-history-1.json) | human-history | 6.2-sol · attempt 1 | [PNG](authors/human-history-1.png) | — |
 
-### Sol report generation · page 4 of 6
+### Sol report generation · page 4 of 7
 
-[![Sol report generation · page 4 of 6](atlas/Sol-report-generation-R111.png)](atlas/Sol-report-generation-R111.png)
+[![Sol report generation · page 4 of 7](atlas/Sol-report-generation-R111.png)](atlas/Sol-report-generation-R111.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
@@ -1316,9 +1332,9 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R525](authors/pulse-review-1.json) | pulse-review | 6.2-sol · attempt 1 | [PNG](authors/pulse-review-1.png) | — |
 | [R633](authors/qr-factor-roles-1.json) | qr-factor-roles | 6.2-sol · attempt 1 | [PNG](authors/qr-factor-roles-1.png) | — |
 
-### Sol report generation · page 5 of 6
+### Sol report generation · page 5 of 7
 
-[![Sol report generation · page 5 of 6](atlas/Sol-report-generation-R779.png)](atlas/Sol-report-generation-R779.png)
+[![Sol report generation · page 5 of 7](atlas/Sol-report-generation-R779.png)](atlas/Sol-report-generation-R779.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
@@ -1333,13 +1349,14 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R157](authors/sampling-choice-1.json) | sampling-choice | 6.2-sol · attempt 1 | [PNG](authors/sampling-choice-1.png) | — |
 | [R167](authors/scale-transfer-1.json) | scale-transfer | 6.2-sol · attempt 1 | — | — |
 
-### Sol report generation · page 6 of 6
+### Sol report generation · page 6 of 7
 
-[![Sol report generation · page 6 of 6](atlas/Sol-report-generation-R090.png)](atlas/Sol-report-generation-R090.png)
+[![Sol report generation · page 6 of 7](atlas/Sol-report-generation-R090.png)](atlas/Sol-report-generation-R090.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
 | [R090](authors/selection-1.json) | selection | 6.2-sol · attempt 1 | [PNG](authors/selection-1.png) | — |
+| [R831](authors/sol-api-reference-1.json) | sol-api-reference | 6.2-sol · attempt 1 | [PNG](authors/sol-api-reference-1.png) | — |
 | [R816](authors/sol-linked-views-1.json) | sol-linked-views | 6.2-sol · attempt 1 | [PNG](authors/sol-linked-views-1.png) | — |
 | [R666](authors/state-batches-1.json) | state-batches | 6.2-sol · attempt 1 | [PNG](authors/state-batches-1.png) | — |
 | [R567](authors/structural-review-1.json) | structural-review | 6.2-sol · attempt 1 | [PNG](authors/structural-review-1.png) | — |
@@ -1348,6 +1365,13 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R801](authors/terra-quality-time-1.json) | terra-quality-time | 6.2-sol · attempt 1 | — | — |
 | [R173](authors/threshold-legend-1.json) | threshold-legend | 6.2-sol · attempt 1 | [PNG](authors/threshold-legend-1.png) | — |
 | [R372](authors/whole-network-1.json) | whole-network | 6.2-sol · attempt 1 | [PNG](authors/whole-network-1.png) | — |
+
+### Sol report generation · page 7 of 7
+
+[![Sol report generation · page 7 of 7](atlas/Sol-report-generation-R644.png)](atlas/Sol-report-generation-R644.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
 | [R644](authors/worked-use-1.json) | worked-use | 6.2-sol · attempt 1 | [PNG](authors/worked-use-1.png) | — |
 
 ### Historical blind readers · page 1 of 3

@@ -1,0 +1,133 @@
+{
+  "id": "particle-filter",
+  "model": "gpt-6.2-sol",
+  "condition": "focused",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "particle-filter",
+      "kind": "vector",
+      "headline": "Particle Filters: Resampling Turns Weights Into Copies and Can Lose a Mode",
+      "title": "One Illustrative Update With Six Particles and Two Plausible Locations",
+      "span": "full",
+      "height": 620,
+      "program": "const ink='#223349',muted='#506176',edge='#a7b3bf',teal='#087b80',purple='#7950a0'; const ps=[{id:'A₁',x:220,w:30},{id:'A₂',x:318,w:30},{id:'A₃',x:416,w:20},{id:'B₁',x:640,w:8},{id:'B₂',x:738,w:7},{id:'B₃',x:836,w:5}]; const draws=[6,14,27,41,55,73]; let cum=0; for(let i=0;i<ps.length;i++){const p=ps[i];p.lo=cum;cum+=p.w;p.hi=cum;p.c=i<3?teal:purple;p.n=draws.filter(d=>d>=p.lo&&d<p.hi).length;} const bands=[{x:170,w:296,label:'Mode A',c:teal,fill:'#eaf6f5'},{x:590,w:296,label:'Mode B',c:purple,fill:'#f4eef9'}]; function tracks(y,h){for(const b of bands)fig.rect({x:b.x,y,width:b.w,height:h,fill:b.fill,rx:9});} function section(n,y,title,note){fig.text(40,y,n,15,muted,'start');fig.text(68,y,title,19,ink,'start');fig.text(960,y,note,15,muted,'end');} tracks(59,193); for(const b of bands)fig.text(b.x+b.w/2,47,b.label+' · Location Cluster',17,b.c); section('1',83,'Predict With the Motion Model','Predicted Position →'); for(let j=0;j<2;j++){const g=ps.slice(j*3,j*3+3),x=g[1].x,c=g[1].c;fig.circle(x,104,5,c);for(const p of g){fig.arrow([x,111],[p.x,142],c);fig.circle(p.x,149,6,c);}} section('2',184,'Weight by Sensor Fit','Better Predictions Get More Weight'); for(const p of ps){fig.circle(p.x,212,4+Math.sqrt(p.w),p.c);fig.text(p.x,239,p.id+'  '+p.w+'%',15,p.c);} section('3',283,'Draw Six Times With Replacement','Interval Width = Chance of Copying That Particle'); const sx=v=>170+7.16*v; for(const p of ps){fig.rect({x:sx(p.lo),y:306,width:7.16*p.w,height:32,fill:p.c,stroke:'#ffffff'});fig.text(sx((p.lo+p.hi)/2),328,p.id,15,'#ffffff');} for(const d of draws){fig.circle(sx(d),370,4,ink);fig.arrow([sx(d),362],[sx(d),340],ink);} fig.text(170,395,'0%',14,muted);fig.text(sx(80),395,'80%',14,muted);fig.text(sx(100),395,'100%',14,muted);fig.text(435,395,'●  One Draw',14,ink); fig.line([sx(80),406],[sx(100),406],purple,2);for(const d of [80,100])fig.line([sx(d),401],[sx(d),411],purple,2);fig.text(sx(90),430,'Mode B: 20%, No Hits',15,purple); section('4',471,'Replace Weights With Copy Counts','Each New Copy Has Equal Weight (1/6)'); tracks(485,75); for(const p of ps){fig.text(p.x,547,p.id+' × '+p.n,15,p.c);for(let k=0;k<p.n;k++)fig.circle(p.x,525-13*k,5,p.c);} fig.text(318,582,'Mode A Survives',17,teal);fig.text(738,582,'Mode B Is Lost in This Draw',17,purple);fig.text(500,609,'With six independent draws, a mode with 20% of the weight is missed about 26% of the time:  $0.8^6$.',16,ink);"
+    }
+  ],
+  "prompt": "Particles spread under a motion model and are weighted by how well they predict a sensor reading. Resampling turns unequal weights into unequal copy counts. It can also lose plausible modes.",
+  "instructionsSha256": "4709459487fe11a623d2ed98e859543f804e3b4528a47acb95a8d13a54281fc7",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Particles spread under a motion model and are weighted by how well they predict a sensor reading. Resampling turns unequal weights into unequal copy counts. It can also lose plausible modes."
+  },
+  "timeoutSeconds": 95,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 6368,
+  "firstRenderedPanelMs": 25977,
+  "panels": [
+    {
+      "id": "particle-filter",
+      "kind": "vector",
+      "readyMs": 25977,
+      "renderMs": 213.06
+    }
+  ],
+  "usage": {
+    "input_tokens": 2352,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1229,
+    "output_tokens_details": {
+      "reasoning_tokens": 229
+    },
+    "total_tokens": 3581,
+    "attribution": {
+      "items": {
+        "msg_09f629c3b5c76b0e016b0b972ac6a887d2a78a10148b0ff2f5": {
+          "input_tokens": 52,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 52,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_09f629c3b5c76b0e016b0b9730c12487d2ba1c83f40f8e5e06": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1000,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1000
+            }
+          ]
+        },
+        "rs_09f629c3b5c76b0e016b0b9730c12487d287c4a55038f36daa": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 229
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2298,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 25978,
+  "charsPerSecond": 136,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"particle-filter\",\"kind\":\"vector\",\"headline\":\"Particle Filters: Resampling Turns Weights Into Copies and Can Lose a Mode\",\"title\":\"One Illustrative Update With Six Particles and Two Plausible Locations\",\"span\":\"full\",\"height\":620,\"program\":\"const ink='#223349',muted='#506176',edge='#a7b3bf',teal='#087b80',purple='#7950a0'; const ps=[{id:'A₁',x:220,w:30},{id:'A₂',x:318,w:30},{id:'A₃',x:416,w:20},{id:'B₁',x:640,w:8},{id:'B₂',x:738,w:7},{id:'B₃',x:836,w:5}]; const draws=[6,14,27,41,55,73]; let cum=0; for(let i=0;i<ps.length;i++){const p=ps[i];p.lo=cum;cum+=p.w;p.hi=cum;p.c=i<3?teal:purple;p.n=draws.filter(d=>d>=p.lo&&d<p.hi).length;} const bands=[{x:170,w:296,label:'Mode A',c:teal,fill:'#eaf6f5'},{x:590,w:296,label:'Mode B',c:purple,fill:'#f4eef9'}]; function tracks(y,h){for(const b of bands)fig.rect({x:b.x,y,width:b.w,height:h,fill:b.fill,rx:9});} function section(n,y,title,note){fig.text(40,y,n,15,muted,'start');fig.text(68,y,title,19,ink,'start');fig.text(960,y,note,15,muted,'end');} tracks(59,193); for(const b of bands)fig.text(b.x+b.w/2,47,b.label+' · Location Cluster',17,b.c); section('1',83,'Predict With the Motion Model','Predicted Position →'); for(let j=0;j<2;j++){const g=ps.slice(j*3,j*3+3),x=g[1].x,c=g[1].c;fig.circle(x,104,5,c);for(const p of g){fig.arrow([x,111],[p.x,142],c);fig.circle(p.x,149,6,c);}} section('2',184,'Weight by Sensor Fit','Better Predictions Get More Weight'); for(const p of ps){fig.circle(p.x,212,4+Math.sqrt(p.w),p.c);fig.text(p.x,239,p.id+'  '+p.w+'%',15,p.c);} section('3',283,'Draw Six Times With Replacement','Interval Width = Chance of Copying That Particle'); const sx=v=>170+7.16*v; for(const p of ps){fig.rect({x:sx(p.lo),y:306,width:7.16*p.w,height:32,fill:p.c,stroke:'#ffffff'});fig.text(sx((p.lo+p.hi)/2),328,p.id,15,'#ffffff');} for(const d of draws){fig.circle(sx(d),370,4,ink);fig.arrow([sx(d),362],[sx(d),340],ink);} fig.text(170,395,'0%',14,muted);fig.text(sx(80),395,'80%',14,muted);fig.text(sx(100),395,'100%',14,muted);fig.text(435,395,'●  One Draw',14,ink); fig.line([sx(80),406],[sx(100),406],purple,2);for(const d of [80,100])fig.line([sx(d),401],[sx(d),411],purple,2);fig.text(sx(90),430,'Mode B: 20%, No Hits',15,purple); section('4',471,'Replace Weights With Copy Counts','Each New Copy Has Equal Weight (1/6)'); tracks(485,75); for(const p of ps){fig.text(p.x,547,p.id+' × '+p.n,15,p.c);for(let k=0;k<p.n;k++)fig.circle(p.x,525-13*k,5,p.c);} fig.text(318,582,'Mode A Survives',17,teal);fig.text(738,582,'Mode B Is Lost in This Draw',17,purple);fig.text(500,609,'With six independent draws, a mode with 20% of the weight is missed about 26% of the time:  $0.8^6$.',16,ink);\"}",
+  "status": "complete",
+  "elapsedMs": 25978,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "particle-filter",
+        "labelCount": 40,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "particle-filter",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "particle-filter",
+          "labelCount": 40,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "particle-filter--sol--focused.png",
+    "sha256": "b7d66a9ccac3f6699de1c87cf10021cee40765fa7e3afa1b11962d28df3cb0e8"
+  }
+}

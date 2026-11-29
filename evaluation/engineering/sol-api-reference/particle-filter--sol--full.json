@@ -1,0 +1,133 @@
+{
+  "id": "particle-filter",
+  "model": "gpt-6.2-sol",
+  "condition": "full",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "particle-filter",
+      "kind": "vector",
+      "headline": "Particle Filters: How Resampling Can Lose a Plausible Mode",
+      "title": "Follow Four Particles Through Motion, Weighting, and Resampling",
+      "span": "full",
+      "height": 690,
+      "program": "const ink='#243246',muted='#526176',edge='#aab6c4',blue='#355f97',orange='#a65a22'; const p=[{id:'A',x:345,s:45,c:blue,f:'#d9e8fa'},{id:'B',x:505,s:35,c:blue,f:'#bed5f4'},{id:'C',x:720,s:12,c:orange,f:'#fbe8d4'},{id:'D',x:880,s:8,c:orange,f:'#f6d5b3'}]; const draws=[.10,.28,.58,.74]; const t=(x,y,s,n=18,c=ink,a='start',bold=false)=>draw('text',{x,y,fill:c,'font-size':n,'text-anchor':a,'font-weight':bold?700:400},s); const box=(x,y,width,height,fill,stroke='none',rx=10)=>draw('rect',{x,y,width,height,fill,stroke,rx}); const dot=(x,y,r,fill,stroke='none')=>draw('circle',{cx:x,cy:y,r,fill,stroke,'stroke-width':2}); const line=(x,y,X,Y,c=edge,w=1)=>fig.line([x,y],[X,Y],c,w); const sum=p.reduce((a,q)=>a+q.s,0); let end=0; p.forEach(q=>{q.w=q.s/sum;q.lo=end;q.hi=end+=q.s;}); const picks=draws.map(u=>p.find(q=>100*u<q.hi)); const count=q=>picks.filter(v=>v===q).length; const right=p.slice(2).reduce((a,q)=>a+q.w,0); const bands=(y,h)=>{box(263,y,323,h,'#f3f7fc');box(638,y,323,h,'#fdf7f0');}; bands(18,284); bands(511,117); t(425,44,'Left Mode',20,blue,'middle',true); t(800,44,'Right Mode',20,orange,'middle',true); t(26,42,'1  Predict',21,ink,'start',true); t(26,66,'Sample each particle’s',16,muted); t(26,86,'next position from',16,muted); t(26,106,'the motion model.',16,muted); t(26,128,'Illustrative positions',14,muted); [425,800].forEach((x,i)=>{[-7,7].forEach((d,j)=>{dot(x+d,77,5,i?orange:blue);fig.arrow([x+d,87],[p[2*i+j].x,124],i?orange:blue);});}); p.forEach(q=>{dot(q.x,140,9,q.c);t(q.x,168,q.id,18,q.c,'middle',true);}); line(279,186,943,186); t(943,181,'Position →',14,muted,'end'); t(26,216,'2  Weight',21,ink,'start',true); t(26,240,'Sensor reports a ping.',16,muted); t(26,262,'Normalize the particles’',16,muted); t(26,282,'predicted ping chances.',16,muted); p.forEach(q=>{line(q.x,188,q.x,203);t(q.x,223,'Ping: '+q.s+'%',16,muted,'middle');box(q.x-58,236,116,43,q.f);t(q.x,263,q.id+'  ·  '+Math.round(q.w*100)+'%',19,q.c,'middle',true);}); t(26,326,'3  Resample',21,ink,'start',true); t(26,350,'Draw four numbers',16,muted); t(26,371,'independently from',16,muted); t(26,392,'0 to 1. Each draw',16,muted); t(26,413,'makes one copy.',16,muted); const X=u=>263+698*u; t(263,326,'Sampling Scale: Interval Width = Particle Weight',18,ink,'start',true); p.forEach(q=>{const l=X(q.lo/100),r=X(q.hi/100);box(l,346,r-l,41,q.f,'white',0);t((l+r)/2,372,q.id,18,q.c,'middle',true);}); t(X(0),408,'0',15,muted,'middle'); t(X(1),408,'1',15,muted,'middle'); const boundary=X(1-right); line(boundary,346,boundary,397,ink,2); t(boundary,416,(1-right).toFixed(2),15,ink,'middle'); draws.forEach((u,i)=>{const x=X(u),q=picks[i];fig.arrow([x,423],[x,387],ink);t(x,448,u.toFixed(2)+' → '+q.id,16,q.c,'middle',true);}); const mid=(boundary+X(1))/2; line(boundary,457,X(1),457,orange,2); line(boundary,452,boundary,457,orange,2); line(X(1),452,X(1),457,orange,2); t(mid,480,'No Draws in Right Mode',16,orange,'middle',true); t(26,539,'After Resampling',21,ink,'start',true); t(26,563,'Same positions;',16,muted); t(26,584,'each copy weighs ¼.',16,muted); p.forEach(q=>{const n=count(q);if(n){for(let j=0;j<n;j++)dot(q.x+22*(j-(n-1)/2),548,8,q.c);}else{draw('circle',{cx:q.x,cy:548,r:9,fill:'none',stroke:q.c,'stroke-width':2,'stroke-dasharray':'3 3'});} t(q.x,582,q.id+' × '+n,18,q.c,'middle',true);}); t(425,612,'Left Mode: 4 of 4 Copies',17,blue,'middle',true); t(800,612,'Right Mode: 0 of 4 Copies',17,orange,'middle',true); t(263,662,'The right mode had '+Math.round(right*100)+'% of the weight. The chance all four draws miss it is '+(1-right).toFixed(2)+'⁴ ≈ '+Math.round(100*(1-right)**4)+'%.',18,ink);"
+    }
+  ],
+  "prompt": "Particles spread under a motion model and are weighted by how well they predict a sensor reading. Resampling turns unequal weights into unequal copy counts. It can also lose plausible modes.",
+  "instructionsSha256": "8656b771567f8a78a8a36ba9a8f09cd056377d57747c290e5bb0e4e8c6f0043d",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Particles spread under a motion model and are weighted by how well they predict a sensor reading. Resampling turns unequal weights into unequal copy counts. It can also lose plausible modes."
+  },
+  "timeoutSeconds": 95,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 9601,
+  "firstRenderedPanelMs": 39548,
+  "panels": [
+    {
+      "id": "particle-filter",
+      "kind": "vector",
+      "readyMs": 39548,
+      "renderMs": 144.29
+    }
+  ],
+  "usage": {
+    "input_tokens": 6363,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1909,
+    "output_tokens_details": {
+      "reasoning_tokens": 399
+    },
+    "total_tokens": 8272,
+    "attribution": {
+      "items": {
+        "msg_01a2fa8d6438b90d016b0b9702886c87d287a2a492efec8e1f": {
+          "input_tokens": 52,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 52,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_01a2fa8d6438b90d016b0b970bca0887d2a33d655bdb2da9f3": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1510,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1510
+            }
+          ]
+        },
+        "rs_01a2fa8d6438b90d016b0b970bbab887d29a49f0cc0c6a8aac": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 399
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6309,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 39550,
+  "charsPerSecond": 129,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"particle-filter\",\"kind\":\"vector\",\"headline\":\"Particle Filters: How Resampling Can Lose a Plausible Mode\",\"title\":\"Follow Four Particles Through Motion, Weighting, and Resampling\",\"span\":\"full\",\"height\":690,\"program\":\"const ink='#243246',muted='#526176',edge='#aab6c4',blue='#355f97',orange='#a65a22'; const p=[{id:'A',x:345,s:45,c:blue,f:'#d9e8fa'},{id:'B',x:505,s:35,c:blue,f:'#bed5f4'},{id:'C',x:720,s:12,c:orange,f:'#fbe8d4'},{id:'D',x:880,s:8,c:orange,f:'#f6d5b3'}]; const draws=[.10,.28,.58,.74]; const t=(x,y,s,n=18,c=ink,a='start',bold=false)=>draw('text',{x,y,fill:c,'font-size':n,'text-anchor':a,'font-weight':bold?700:400},s); const box=(x,y,width,height,fill,stroke='none',rx=10)=>draw('rect',{x,y,width,height,fill,stroke,rx}); const dot=(x,y,r,fill,stroke='none')=>draw('circle',{cx:x,cy:y,r,fill,stroke,'stroke-width':2}); const line=(x,y,X,Y,c=edge,w=1)=>fig.line([x,y],[X,Y],c,w); const sum=p.reduce((a,q)=>a+q.s,0); let end=0; p.forEach(q=>{q.w=q.s/sum;q.lo=end;q.hi=end+=q.s;}); const picks=draws.map(u=>p.find(q=>100*u<q.hi)); const count=q=>picks.filter(v=>v===q).length; const right=p.slice(2).reduce((a,q)=>a+q.w,0); const bands=(y,h)=>{box(263,y,323,h,'#f3f7fc');box(638,y,323,h,'#fdf7f0');}; bands(18,284); bands(511,117); t(425,44,'Left Mode',20,blue,'middle',true); t(800,44,'Right Mode',20,orange,'middle',true); t(26,42,'1  Predict',21,ink,'start',true); t(26,66,'Sample each particle’s',16,muted); t(26,86,'next position from',16,muted); t(26,106,'the motion model.',16,muted); t(26,128,'Illustrative positions',14,muted); [425,800].forEach((x,i)=>{[-7,7].forEach((d,j)=>{dot(x+d,77,5,i?orange:blue);fig.arrow([x+d,87],[p[2*i+j].x,124],i?orange:blue);});}); p.forEach(q=>{dot(q.x,140,9,q.c);t(q.x,168,q.id,18,q.c,'middle',true);}); line(279,186,943,186); t(943,181,'Position →',14,muted,'end'); t(26,216,'2  Weight',21,ink,'start',true); t(26,240,'Sensor reports a ping.',16,muted); t(26,262,'Normalize the particles’',16,muted); t(26,282,'predicted ping chances.',16,muted); p.forEach(q=>{line(q.x,188,q.x,203);t(q.x,223,'Ping: '+q.s+'%',16,muted,'middle');box(q.x-58,236,116,43,q.f);t(q.x,263,q.id+'  ·  '+Math.round(q.w*100)+'%',19,q.c,'middle',true);}); t(26,326,'3  Resample',21,ink,'start',true); t(26,350,'Draw four numbers',16,muted); t(26,371,'independently from',16,muted); t(26,392,'0 to 1. Each draw',16,muted); t(26,413,'makes one copy.',16,muted); const X=u=>263+698*u; t(263,326,'Sampling Scale: Interval Width = Particle Weight',18,ink,'start',true); p.forEach(q=>{const l=X(q.lo/100),r=X(q.hi/100);box(l,346,r-l,41,q.f,'white',0);t((l+r)/2,372,q.id,18,q.c,'middle',true);}); t(X(0),408,'0',15,muted,'middle'); t(X(1),408,'1',15,muted,'middle'); const boundary=X(1-right); line(boundary,346,boundary,397,ink,2); t(boundary,416,(1-right).toFixed(2),15,ink,'middle'); draws.forEach((u,i)=>{const x=X(u),q=picks[i];fig.arrow([x,423],[x,387],ink);t(x,448,u.toFixed(2)+' → '+q.id,16,q.c,'middle',true);}); const mid=(boundary+X(1))/2; line(boundary,457,X(1),457,orange,2); line(boundary,452,boundary,457,orange,2); line(X(1),452,X(1),457,orange,2); t(mid,480,'No Draws in Right Mode',16,orange,'middle',true); t(26,539,'After Resampling',21,ink,'start',true); t(26,563,'Same positions;',16,muted); t(26,584,'each copy weighs ¼.',16,muted); p.forEach(q=>{const n=count(q);if(n){for(let j=0;j<n;j++)dot(q.x+22*(j-(n-1)/2),548,8,q.c);}else{draw('circle',{cx:q.x,cy:548,r:9,fill:'none',stroke:q.c,'stroke-width':2,'stroke-dasharray':'3 3'});} t(q.x,582,q.id+' × '+n,18,q.c,'middle',true);}); t(425,612,'Left Mode: 4 of 4 Copies',17,blue,'middle',true); t(800,612,'Right Mode: 0 of 4 Copies',17,orange,'middle',true); t(263,662,'The right mode had '+Math.round(right*100)+'% of the weight. The chance all four draws miss it is '+(1-right).toFixed(2)+'⁴ ≈ '+Math.round(100*(1-right)**4)+'%.',18,ink);\"}",
+  "status": "complete",
+  "elapsedMs": 39550,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "particle-filter",
+        "labelCount": 52,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "particle-filter",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "particle-filter",
+          "labelCount": 52,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "particle-filter--sol--full.png",
+    "sha256": "6be9a4d05202830f92d06dd5aca0d2c9913b63e0b60f805f76e608b872923f9c"
+  }
+}

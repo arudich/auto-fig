@@ -1,0 +1,134 @@
+{
+  "id": "stress-transform",
+  "model": "gpt-6.2-sol",
+  "condition": "full",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "mohr",
+      "kind": "vector",
+      "headline": "Uniaxial Tension: A 45° Element Rotation Sweeps 90° on Mohr’s Circle",
+      "title": "Follow the Same Face From Zero Shear to Maximum Shear Magnitude",
+      "titleRole": "subtitle",
+      "span": "full",
+      "height": 622,
+      "program": "const ink='#253343', muted='#566575', grid='#bec9d4', blue='#355f97', teal='#146c5a', purple='#744797'; const txt=(x,y,s,z=19,c=ink,a='middle')=>fig.text(x,y,s,z,c,a); const line=(a,b,c=grid,w=1.5)=>fig.line(a,b,c,w); const dash=(a,b,c=grid,w=1.5)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':w,'stroke-dasharray':'5 5'}); const add=(p,v,k)=>[p[0]+k*v[0],p[1]+k*v[1]]; const arc=(o,r,a,b,c,w)=>{const pp=Array.from({length:41},(_,i)=>{const t=a+(b-a)*i/40;return [o[0]+r*Math.cos(t),o[1]+r*Math.sin(t)]});fig.path(pp,c,'none',w);return pp}; const angles=[0,22.5,45]; const rows=angles.map((deg,i)=>{const th=deg*Math.PI/180,c=Math.cos(th),s=Math.sin(th);return {deg,th,c,s,N:c*c,T:-s*c,id:'ABC'[i]}}); txt(262,31,'Rotated Face in a Fixed Stress Field',23); txt(751,31,'Mohr’s Circle for That Face',23); txt(262,60,'$\\sigma_x=\\sigma_0>0,\\quad \\sigma_y=\\tau_{xy}=0$',19); txt(751,60,'Positive Shear Plotted Upward',17,muted); line([513,22],[513,575],grid,1); const readings=[['1','0'],['(2+\\\\sqrt{2})/4','-\\\\sqrt{2}/4'],['1/2','-1/2']]; rows.forEach(({deg,th,c,s,N,T,id},i)=>{const o=[145,145+151*i],n=[c,-s],m=[-s,-c],h=44; const p=(a,b)=>add(add(o,n,a*h),m,b*h); const f=p(1,0),endN=add(f,n,69*N),end=add(endN,m,69*T); fig.path([p(-1,-1),p(1,-1),p(1,1),p(-1,1)],grid,'#f2f6f9',1.8); line(p(1,-1),p(1,1),purple,4.5); dash(o,add(o,[1,0],73),muted,1); line(o,f,muted,1); if(i)arc(o,29,-th,0,purple,1.8); if(i)dash(f,end,muted,2); fig.arrow(f,endN,blue); if(i)fig.arrow(endN,end,teal); draw('circle',{cx:f[0],cy:f[1],r:3.5,fill:purple}); txt(291,o[1]-34,id+'   ·   '+deg+'°',23,purple,'start'); const r=readings[i]; txt(291,o[1], '$\\\\sigma_n/\\\\sigma_0='+r[0]+'$',20,blue,'start'); txt(291,o[1]+31,'$\\\\tau/\\\\sigma_0='+r[1]+'$',20,teal,'start'); if(i<2)line([39,o[1]+76],[483,o[1]+76],'#e2e8ef',1); }); const O=[744,283],R=143; const cp=(n,t)=>[O[0]+2*R*(n-.5),O[1]-2*R*t]; const left=cp(0,0),bottom=cp(.5,-.5); draw('circle',{cx:O[0],cy:O[1],r:R,fill:'#f7f9fc',stroke:grid,'stroke-width':2}); fig.arrow([565,O[1]],[944,O[1]],ink); fig.arrow([left[0],449],[left[0],102],ink); txt(611,98,'$\\\\tau/\\\\sigma_0$',19); txt(937,256,'$\\\\sigma_n/\\\\sigma_0$',19); txt(584,307,'0',17,muted); txt(887,260,'1',17,muted); txt(725,264,'½',17,muted); dash([left[0],bottom[1]],bottom,grid,1.6); txt(574,bottom[1],'−½',17,muted); rows.slice(1).forEach(d=>line(O,cp(d.N,d.T),grid,1.5)); const pArc=arc(O,62,0,Math.PI/2,purple,2); fig.arrow(pArc[36],pArc[40],purple); txt(793,351,'90°',19,purple); arc(O,R,0,Math.PI/2,purple,4); rows.forEach(d=>{const pt=cp(d.N,d.T);draw('circle',{cx:pt[0],cy:pt[1],r:6.5,fill:purple,stroke:'white','stroke-width':2});}); txt(900,306,'A · 0°',20,purple,'start'); txt(859,397,'B · 22.5°',20,purple,'start'); txt(744,454,'C · 45°',20,purple); txt(755,493,'$\\\\sigma_n=\\\\frac{\\\\sigma_0}{2}(1+\\\\cos 2\\\\theta),\\\\qquad \\\\tau=-\\\\frac{\\\\sigma_0}{2}\\\\sin 2\\\\theta$',22); txt(751,538,'The face normal turns counterclockwise by θ;',18,ink); txt(751,562,'the circle point turns clockwise by 2θ.',18,ink); fig.arrow([43,532],[73,532],blue); txt(83,532,'Normal',17,blue,'start'); fig.arrow([182,532],[212,532],teal); txt(222,532,'Shear',17,teal,'start'); dash([312,532],[342,532],muted,2); txt(352,532,'Total Traction',17,muted,'start'); txt(257,560,'θ is measured from the loading axis to the face normal.',16,muted); line([38,580],[962,580],grid,1); txt(500,603,'At 45°, the two components have equal magnitude: $\\\\sigma_n=\\\\sigma_0/2$ and $|\\\\tau|=\\\\sigma_0/2$.',20);"
+    }
+  ],
+  "prompt": "Rotate a tiny planar material element through 45 degrees in uniaxial tension. Link the changing normal and shear tractions to Mohr’s circle.",
+  "instructionsSha256": "8656b771567f8a78a8a36ba9a8f09cd056377d57747c290e5bb0e4e8c6f0043d",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Rotate a tiny planar material element through 45 degrees in uniaxial tension. Link the changing normal and shear tractions to Mohr’s circle."
+  },
+  "timeoutSeconds": 95,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 13551,
+  "firstRenderedPanelMs": 43285,
+  "panels": [
+    {
+      "id": "mohr",
+      "kind": "vector",
+      "readyMs": 43285,
+      "renderMs": 254.54
+    }
+  ],
+  "usage": {
+    "input_tokens": 6359,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 2096,
+    "output_tokens_details": {
+      "reasoning_tokens": 516
+    },
+    "total_tokens": 8455,
+    "attribution": {
+      "items": {
+        "msg_0475cdea61a1e251016b0b9701751887d28b2feefbaa36f823": {
+          "input_tokens": 48,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 48,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0475cdea61a1e251016b0b970ea29087d2bbcd8167e883d1d4": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1580,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1580
+            }
+          ]
+        },
+        "rs_0475cdea61a1e251016b0b970e920487d2aaacd77d8bc49a1b": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6309,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 43287,
+  "charsPerSecond": 128,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"mohr\",\"kind\":\"vector\",\"headline\":\"Uniaxial Tension: A 45° Element Rotation Sweeps 90° on Mohr’s Circle\",\"title\":\"Follow the Same Face From Zero Shear to Maximum Shear Magnitude\",\"titleRole\":\"subtitle\",\"span\":\"full\",\"height\":622,\"program\":\"const ink='#253343', muted='#566575', grid='#bec9d4', blue='#355f97', teal='#146c5a', purple='#744797'; const txt=(x,y,s,z=19,c=ink,a='middle')=>fig.text(x,y,s,z,c,a); const line=(a,b,c=grid,w=1.5)=>fig.line(a,b,c,w); const dash=(a,b,c=grid,w=1.5)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':w,'stroke-dasharray':'5 5'}); const add=(p,v,k)=>[p[0]+k*v[0],p[1]+k*v[1]]; const arc=(o,r,a,b,c,w)=>{const pp=Array.from({length:41},(_,i)=>{const t=a+(b-a)*i/40;return [o[0]+r*Math.cos(t),o[1]+r*Math.sin(t)]});fig.path(pp,c,'none',w);return pp}; const angles=[0,22.5,45]; const rows=angles.map((deg,i)=>{const th=deg*Math.PI/180,c=Math.cos(th),s=Math.sin(th);return {deg,th,c,s,N:c*c,T:-s*c,id:'ABC'[i]}}); txt(262,31,'Rotated Face in a Fixed Stress Field',23); txt(751,31,'Mohr’s Circle for That Face',23); txt(262,60,'$\\\\sigma_x=\\\\sigma_0>0,\\\\quad \\\\sigma_y=\\\\tau_{xy}=0$',19); txt(751,60,'Positive Shear Plotted Upward',17,muted); line([513,22],[513,575],grid,1); const readings=[['1','0'],['(2+\\\\\\\\sqrt{2})/4','-\\\\\\\\sqrt{2}/4'],['1/2','-1/2']]; rows.forEach(({deg,th,c,s,N,T,id},i)=>{const o=[145,145+151*i],n=[c,-s],m=[-s,-c],h=44; const p=(a,b)=>add(add(o,n,a*h),m,b*h); const f=p(1,0),endN=add(f,n,69*N),end=add(endN,m,69*T); fig.path([p(-1,-1),p(1,-1),p(1,1),p(-1,1)],grid,'#f2f6f9',1.8); line(p(1,-1),p(1,1),purple,4.5); dash(o,add(o,[1,0],73),muted,1); line(o,f,muted,1); if(i)arc(o,29,-th,0,purple,1.8); if(i)dash(f,end,muted,2); fig.arrow(f,endN,blue); if(i)fig.arrow(endN,end,teal); draw('circle',{cx:f[0],cy:f[1],r:3.5,fill:purple}); txt(291,o[1]-34,id+'   ·   '+deg+'°',23,purple,'start'); const r=readings[i]; txt(291,o[1], '$\\\\\\\\sigma_n/\\\\\\\\sigma_0='+r[0]+'$',20,blue,'start'); txt(291,o[1]+31,'$\\\\\\\\tau/\\\\\\\\sigma_0='+r[1]+'$',20,teal,'start'); if(i<2)line([39,o[1]+76],[483,o[1]+76],'#e2e8ef',1); }); const O=[744,283],R=143; const cp=(n,t)=>[O[0]+2*R*(n-.5),O[1]-2*R*t]; const left=cp(0,0),bottom=cp(.5,-.5); draw('circle',{cx:O[0],cy:O[1],r:R,fill:'#f7f9fc',stroke:grid,'stroke-width':2}); fig.arrow([565,O[1]],[944,O[1]],ink); fig.arrow([left[0],449],[left[0],102],ink); txt(611,98,'$\\\\\\\\tau/\\\\\\\\sigma_0$',19); txt(937,256,'$\\\\\\\\sigma_n/\\\\\\\\sigma_0$',19); txt(584,307,'0',17,muted); txt(887,260,'1',17,muted); txt(725,264,'½',17,muted); dash([left[0],bottom[1]],bottom,grid,1.6); txt(574,bottom[1],'−½',17,muted); rows.slice(1).forEach(d=>line(O,cp(d.N,d.T),grid,1.5)); const pArc=arc(O,62,0,Math.PI/2,purple,2); fig.arrow(pArc[36],pArc[40],purple); txt(793,351,'90°',19,purple); arc(O,R,0,Math.PI/2,purple,4); rows.forEach(d=>{const pt=cp(d.N,d.T);draw('circle',{cx:pt[0],cy:pt[1],r:6.5,fill:purple,stroke:'white','stroke-width':2});}); txt(900,306,'A · 0°',20,purple,'start'); txt(859,397,'B · 22.5°',20,purple,'start'); txt(744,454,'C · 45°',20,purple); txt(755,493,'$\\\\\\\\sigma_n=\\\\\\\\frac{\\\\\\\\sigma_0}{2}(1+\\\\\\\\cos 2\\\\\\\\theta),\\\\\\\\qquad \\\\\\\\tau=-\\\\\\\\frac{\\\\\\\\sigma_0}{2}\\\\\\\\sin 2\\\\\\\\theta$',22); txt(751,538,'The face normal turns counterclockwise by θ;',18,ink); txt(751,562,'the circle point turns clockwise by 2θ.',18,ink); fig.arrow([43,532],[73,532],blue); txt(83,532,'Normal',17,blue,'start'); fig.arrow([182,532],[212,532],teal); txt(222,532,'Shear',17,teal,'start'); dash([312,532],[342,532],muted,2); txt(352,532,'Total Traction',17,muted,'start'); txt(257,560,'θ is measured from the loading axis to the face normal.',16,muted); line([38,580],[962,580],grid,1); txt(500,603,'At 45°, the two components have equal magnitude: $\\\\\\\\sigma_n=\\\\\\\\sigma_0/2$ and $|\\\\\\\\tau|=\\\\\\\\sigma_0/2$.',20);\"}",
+  "status": "complete",
+  "elapsedMs": 43287,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "mohr",
+        "labelCount": 31,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "mohr",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "mohr",
+          "labelCount": 31,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "stress-transform--sol--full.png",
+    "sha256": "ae4d63ae5a8a83d6558ed0934b20f56ee0f2b309fd8dbf3174a37094c15aba7d"
+  }
+}

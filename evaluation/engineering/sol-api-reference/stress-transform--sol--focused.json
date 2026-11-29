@@ -1,0 +1,139 @@
+{
+  "id": "stress-transform",
+  "model": "gpt-6.2-sol",
+  "condition": "focused",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "mohr_rotation",
+      "kind": "vector",
+      "headline": "Mohr’s Circle: A Face Rotation Sweeps Twice the Angle",
+      "title": "Normal and Shear Tractions in Uniaxial Tension",
+      "key": "Blue = normal traction · Teal = shear traction · A and B track the same face at two orientations.",
+      "height": 475,
+      "program": "const ink='#23364a', muted='#586b7c', faint='#a7b4c0', blue='#285eaa', teal='#007b75', A='#7951a0', B='#bb5b18'; const T=(x,y,s,z=18,c=ink,a='middle')=>fig.text(x,y,s,z,c,a); const dash=(p,q,c)=>draw('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:c,'stroke-width':1.3,'stroke-dasharray':'5 4'}); const add=(p,v,k)=>[p[0]+k*v[0],p[1]+k*v[1]]; const states=[{id:'A',a:0,x:119,c:A},{id:'B',a:Math.PI/4,x:347,c:B}].map(q=>({...q,n:[Math.cos(q.a),-Math.sin(q.a)],m:[-Math.sin(q.a),-Math.cos(q.a)],s:Math.cos(q.a)**2,t:-Math.sin(q.a)*Math.cos(q.a)})); T(258,29,'Rotate the Face, Not the Load',21); T(255,60,'$\\sigma_x=\\sigma_0>0,\\quad \\sigma_y=\\tau_{xy}=0$',19); T(255,85,'Tension Stays Along the Horizontal Axis',15,muted); T(752,29,'Follow the Same Face on Mohr’s Circle',21); fig.line([510,22],[510,362],'#dce4ec',1); const r=48,L=76; for(const q of states){const p=[q.x,210], f=add(p,q.n,r), e1=add(f,q.m,r),e2=add(f,q.m,-r); fig.path([e1,e2,add(e2,q.n,-2*r),add(e1,q.n,-2*r)],faint,'#f3f6fa',1.6); fig.line(e1,e2,q.c,4); if(q.a){dash(p,[p[0]+58,p[1]],faint); dash(p,f,faint); const arc=[];for(let i=0;i<=20;i++){const a=q.a*i/20;arc.push([p[0]+23*Math.cos(a),p[1]-23*Math.sin(a)]);}fig.path(arc,muted,'none',1.5);T(385,202,'45°',13,muted);} fig.circle(f[0],f[1],3.5,q.c); const nn=add(f,q.n,L*q.s);fig.arrow(f,nn,blue); if(q.a){const tt=add(f,q.m,L*q.t);fig.arrow(f,tt,teal); T(435,140,'$\\sigma_0/2$',17,blue);T(443,221,'$|\\tau|=\\sigma_0/2$',16,teal);T(347,124,'$+s$',14,muted);fig.arrow(add(f,q.m,9),add(f,q.m,46),muted);}else{T(205,191,'$\\sigma_0$',18,blue);T(204,238,'$\\tau=0$',16,teal);} T(q.x,310,`${q.id} · ${q.a?'45°':'0°'} Face Normal`,18,q.c);} T(257,346,'On B, the Shear Arrow Points Against +s.',16,muted); const X=714,Y=199,R=114; const xy=(s,t)=>[X+R*(2*s-1),Y-R*2*t]; const z=xy(0,0); fig.arrow([567,Y],[932,Y],muted);fig.arrow([z[0],344],[z[0],62],muted); T(944,205,'$\\sigma_n$',19,blue);T(600,51,'$\\tau$',19,teal); const circ=[]; for(let i=0;i<=240;i++){const a=2*Math.PI*i/240;circ.push([X+R*Math.cos(a),Y+R*Math.sin(a)]);}fig.path(circ,muted,'none',2); const b=xy(states[1].s,states[1].t),a=xy(states[0].s,states[0].t); dash(b,[b[0],Y],blue);dash(b,[z[0],b[1]],teal); fig.circle(X,Y,3,muted);T(X,182,'$\\sigma_0/2$',16,blue);T(585,b[1]+5,'$-\\sigma_0/2$',16,teal,'end');T(847,225,'$\\sigma_0$',16,blue); const arc=[];for(let i=0;i<=40;i++){const t=(0.02+0.94*i/40)*Math.PI/2;arc.push([X+78*Math.cos(t),Y+78*Math.sin(t)]);}fig.path(arc,B,'none',2.4);fig.arrow(arc[36],arc[40],B);T(785,277,'90°',17,B);fig.circle(a[0],a[1],6,A);fig.circle(b[0],b[1],6,B);T(846,179,'A',19,A);T(729,340,'B',19,B); fig.line([38,369],[962,369],'#dce4ec',1);T(500,405,'$\\sigma_n=\\sigma_0\\cos^2\\theta=\\frac{\\sigma_0}{2}(1+\\cos 2\\theta),\\qquad \\tau=-\\sigma_0\\sin\\theta\\cos\\theta=-\\frac{\\sigma_0}{2}\\sin 2\\theta$',22); T(500,446,'A 45° Counterclockwise Turn of the Face Normal Gives a 90° Clockwise Sweep to Maximum Shear Magnitude.',16,ink);"
+    }
+  ],
+  "prompt": "Rotate a tiny planar material element through 45 degrees in uniaxial tension. Link the changing normal and shear tractions to Mohr’s circle.",
+  "instructionsSha256": "21088aea42517b63ffa427d5a8c0233331e27c587c0d37b1462351c469399bf8",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Rotate a tiny planar material element through 45 degrees in uniaxial tension. Link the changing normal and shear tractions to Mohr’s circle."
+  },
+  "timeoutSeconds": 95,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 14987,
+  "firstRenderedPanelMs": 42815,
+  "panels": [
+    {
+      "id": "mohr_rotation",
+      "kind": "vector",
+      "readyMs": 42815,
+      "renderMs": 188.31
+    }
+  ],
+  "usage": {
+    "input_tokens": 2359,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 2071,
+    "output_tokens_details": {
+      "reasoning_tokens": 669
+    },
+    "total_tokens": 4430,
+    "attribution": {
+      "items": {
+        "msg_0b9c0231b2c66c04016b0b972d645087d2af4f4cbb6f6e1240": {
+          "input_tokens": 48,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 48,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0b9c0231b2c66c04016b0b973c02dc87d2bb87f3ba416b4f3a": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1402,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1402
+            }
+          ]
+        },
+        "rs_0b9c0231b2c66c04016b0b9738d18c87d28e182879784f32d3": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        },
+        "rs_0b9c0231b2c66c04016b0b973c02dc87d2a42445000d6cdcd5": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 153
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2309,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 42817,
+  "charsPerSecond": 117,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"mohr_rotation\",\"kind\":\"vector\",\"headline\":\"Mohr’s Circle: A Face Rotation Sweeps Twice the Angle\",\"title\":\"Normal and Shear Tractions in Uniaxial Tension\",\"key\":\"Blue = normal traction · Teal = shear traction · A and B track the same face at two orientations.\",\"height\":475,\"program\":\"const ink='#23364a', muted='#586b7c', faint='#a7b4c0', blue='#285eaa', teal='#007b75', A='#7951a0', B='#bb5b18'; const T=(x,y,s,z=18,c=ink,a='middle')=>fig.text(x,y,s,z,c,a); const dash=(p,q,c)=>draw('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:c,'stroke-width':1.3,'stroke-dasharray':'5 4'}); const add=(p,v,k)=>[p[0]+k*v[0],p[1]+k*v[1]]; const states=[{id:'A',a:0,x:119,c:A},{id:'B',a:Math.PI/4,x:347,c:B}].map(q=>({...q,n:[Math.cos(q.a),-Math.sin(q.a)],m:[-Math.sin(q.a),-Math.cos(q.a)],s:Math.cos(q.a)**2,t:-Math.sin(q.a)*Math.cos(q.a)})); T(258,29,'Rotate the Face, Not the Load',21); T(255,60,'$\\\\sigma_x=\\\\sigma_0>0,\\\\quad \\\\sigma_y=\\\\tau_{xy}=0$',19); T(255,85,'Tension Stays Along the Horizontal Axis',15,muted); T(752,29,'Follow the Same Face on Mohr’s Circle',21); fig.line([510,22],[510,362],'#dce4ec',1); const r=48,L=76; for(const q of states){const p=[q.x,210], f=add(p,q.n,r), e1=add(f,q.m,r),e2=add(f,q.m,-r); fig.path([e1,e2,add(e2,q.n,-2*r),add(e1,q.n,-2*r)],faint,'#f3f6fa',1.6); fig.line(e1,e2,q.c,4); if(q.a){dash(p,[p[0]+58,p[1]],faint); dash(p,f,faint); const arc=[];for(let i=0;i<=20;i++){const a=q.a*i/20;arc.push([p[0]+23*Math.cos(a),p[1]-23*Math.sin(a)]);}fig.path(arc,muted,'none',1.5);T(385,202,'45°',13,muted);} fig.circle(f[0],f[1],3.5,q.c); const nn=add(f,q.n,L*q.s);fig.arrow(f,nn,blue); if(q.a){const tt=add(f,q.m,L*q.t);fig.arrow(f,tt,teal); T(435,140,'$\\\\sigma_0/2$',17,blue);T(443,221,'$|\\\\tau|=\\\\sigma_0/2$',16,teal);T(347,124,'$+s$',14,muted);fig.arrow(add(f,q.m,9),add(f,q.m,46),muted);}else{T(205,191,'$\\\\sigma_0$',18,blue);T(204,238,'$\\\\tau=0$',16,teal);} T(q.x,310,`${q.id} · ${q.a?'45°':'0°'} Face Normal`,18,q.c);} T(257,346,'On B, the Shear Arrow Points Against +s.',16,muted); const X=714,Y=199,R=114; const xy=(s,t)=>[X+R*(2*s-1),Y-R*2*t]; const z=xy(0,0); fig.arrow([567,Y],[932,Y],muted);fig.arrow([z[0],344],[z[0],62],muted); T(944,205,'$\\\\sigma_n$',19,blue);T(600,51,'$\\\\tau$',19,teal); const circ=[]; for(let i=0;i<=240;i++){const a=2*Math.PI*i/240;circ.push([X+R*Math.cos(a),Y+R*Math.sin(a)]);}fig.path(circ,muted,'none',2); const b=xy(states[1].s,states[1].t),a=xy(states[0].s,states[0].t); dash(b,[b[0],Y],blue);dash(b,[z[0],b[1]],teal); fig.circle(X,Y,3,muted);T(X,182,'$\\\\sigma_0/2$',16,blue);T(585,b[1]+5,'$-\\\\sigma_0/2$',16,teal,'end');T(847,225,'$\\\\sigma_0$',16,blue); const arc=[];for(let i=0;i<=40;i++){const t=(0.02+0.94*i/40)*Math.PI/2;arc.push([X+78*Math.cos(t),Y+78*Math.sin(t)]);}fig.path(arc,B,'none',2.4);fig.arrow(arc[36],arc[40],B);T(785,277,'90°',17,B);fig.circle(a[0],a[1],6,A);fig.circle(b[0],b[1],6,B);T(846,179,'A',19,A);T(729,340,'B',19,B); fig.line([38,369],[962,369],'#dce4ec',1);T(500,405,'$\\\\sigma_n=\\\\sigma_0\\\\cos^2\\\\theta=\\\\frac{\\\\sigma_0}{2}(1+\\\\cos 2\\\\theta),\\\\qquad \\\\tau=-\\\\sigma_0\\\\sin\\\\theta\\\\cos\\\\theta=-\\\\frac{\\\\sigma_0}{2}\\\\sin 2\\\\theta$',22); T(500,446,'A 45° Counterclockwise Turn of the Face Normal Gives a 90° Clockwise Sweep to Maximum Shear Magnitude.',16,ink);\"}",
+  "status": "complete",
+  "elapsedMs": 42817,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "mohr_rotation",
+        "labelCount": 23,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "mohr_rotation",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "mohr_rotation",
+          "labelCount": 23,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "stress-transform--sol--focused.png",
+    "sha256": "9329cd59134964727799997c636561a1f5541dac806dcf525bbdb7a7f7fba609"
+  }
+}
