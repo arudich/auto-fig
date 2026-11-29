@@ -1,0 +1,134 @@
+{
+  "id": "importance-sampling",
+  "model": "gpt-6.2-sol",
+  "condition": "full",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "importance",
+      "kind": "vector",
+      "span": "full",
+      "headline": "Importance Sampling: See More Rare Losses Without Changing the Mean",
+      "title": "Illustrative Model: A $1,000 Loss Has a 1% Chance; Otherwise the Loss Is Zero",
+      "titleRole": "subtitle",
+      "height": 492,
+      "program": "const ink='#172534', muted='#526171', red='#a12e36', blush='#f9d9d8', blue='#355f97'; const t=(x,y,s,z=19,c=ink,a='start',w=400)=>draw('text',{x,y,fill:c,'font-size':z,'text-anchor':a,'font-weight':w},s); const line=(x1,y1,x2,y2,c='#d7dee5')=>fig.line([x1,y1],[x2,y2],c,1); const box=(x,y,width,height,fill,stroke='none')=>fig.rect({x,y,width,height,fill,stroke,rx:8}); t(28,30,'Sampling Rule',18,muted); t(278,30,'Large-Loss Draws',18,muted,'middle'); t(480,30,'Weight on a Large Loss',18,muted,'middle'); t(699,30,'Weighted Loss per Hit',18,muted,'middle'); t(895,30,'Mean per Draw',18,muted,'middle'); const p=1,L=1000; const rows=[{name:'Ordinary Sampling',rate:1,symbol:'p',y:106},{name:'Importance Sampling',rate:20,symbol:'q',y:238}]; rows.forEach(r=>{const {y,rate,symbol}=r; box(18,y-58,964,118,r.symbol==='q'?'#f1f6fc':'#f7f8fa'); t(30,y-4,r.name,19,ink,'start',700); t(30,y+23,r.symbol==='q'?'Proposal q':'Original distribution p',17,muted); for(let i=0;i<100;i++){draw('circle',{cx:228+(i%20)*5.25,cy:y-31+Math.floor(i/20)*7,r:2.35,fill:i<rate?red:'#c8d0d9'});} t(278,y+22,rate+' per 100',20,red,'middle',700); t(278,y+44,'on average',15,muted,'middle'); const wt=p/rate, weighted=L*wt; t(480,y+3, r.symbol==='p'?'1% ÷ 1% = 1':'1% ÷ 20% = 1/20',23,blue,'middle',700); t(480,y+30,'Original ÷ sampling',15,muted,'middle'); t(699,y+3,'$1,000 × '+(wt===1?'1':'1/20'),22,ink,'middle'); t(699,y+32,'= $'+weighted.toLocaleString('en-US'),23,red,'middle',700); fig.arrow([345,y-5],[375,y-5],muted); fig.arrow([586,y-5],[611,y-5],muted); fig.arrow([793,y-5],[817,y-5],muted); t(895,y-2,rate+'% × $'+weighted.toLocaleString('en-US'),21,ink,'middle'); t(895,y+31,'= $'+(rate/100*weighted),25,ink,'middle',700); }); t(30,326,'Zero-loss draws contribute $0 under either rule.',17,muted); box(18,347,964,125,'#eef4fb'); t(37,376,'Why the Mean Stays the Same',21,ink,'start',700); t(37,411,'$q(x)\\\\,\\\\times\\\\,\\\\frac{p(x)}{q(x)}\\\\,\\\\times\\\\,x = p(x)\\\\,x$',22,blue); t(390,402,'At each loss x, the weight cancels the change in sampling density.',18,ink); t(390,433,'The proposal must cover every nonzero loss possible under p.',18,muted);"
+    }
+  ],
+  "prompt": "Rare large losses barely appear under ordinary sampling. We can draw from a distribution that visits them often, then weight each draw by the original density divided by the sampling density.",
+  "instructionsSha256": "273d9bc8a31177966aeeb1e37217233caae651894d6136c11972ba24bba7bd2a",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Rare large losses barely appear under ordinary sampling. We can draw from a distribution that visits them often, then weight each draw by the original density divided by the sampling density."
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 6503,
+  "firstRenderedPanelMs": 25068,
+  "panels": [
+    {
+      "id": "importance",
+      "kind": "vector",
+      "readyMs": 25068,
+      "renderMs": 199.68
+    }
+  ],
+  "usage": {
+    "input_tokens": 6448,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1156,
+    "output_tokens_details": {
+      "reasoning_tokens": 231
+    },
+    "total_tokens": 7604,
+    "attribution": {
+      "items": {
+        "msg_0b817299683a4f1d016b0ba14fb22087d2ba13dbdaddd64452": {
+          "input_tokens": 51,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 51,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0b817299683a4f1d016b0ba155a03c87d2af4fc32e35f75cef": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 925,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 925
+            }
+          ]
+        },
+        "rs_0b817299683a4f1d016b0ba155a03c87d29f39751980e478c6": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 231
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6395,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 25070,
+  "charsPerSecond": 131,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"importance\",\"kind\":\"vector\",\"span\":\"full\",\"headline\":\"Importance Sampling: See More Rare Losses Without Changing the Mean\",\"title\":\"Illustrative Model: A $1,000 Loss Has a 1% Chance; Otherwise the Loss Is Zero\",\"titleRole\":\"subtitle\",\"height\":492,\"program\":\"const ink='#172534', muted='#526171', red='#a12e36', blush='#f9d9d8', blue='#355f97'; const t=(x,y,s,z=19,c=ink,a='start',w=400)=>draw('text',{x,y,fill:c,'font-size':z,'text-anchor':a,'font-weight':w},s); const line=(x1,y1,x2,y2,c='#d7dee5')=>fig.line([x1,y1],[x2,y2],c,1); const box=(x,y,width,height,fill,stroke='none')=>fig.rect({x,y,width,height,fill,stroke,rx:8}); t(28,30,'Sampling Rule',18,muted); t(278,30,'Large-Loss Draws',18,muted,'middle'); t(480,30,'Weight on a Large Loss',18,muted,'middle'); t(699,30,'Weighted Loss per Hit',18,muted,'middle'); t(895,30,'Mean per Draw',18,muted,'middle'); const p=1,L=1000; const rows=[{name:'Ordinary Sampling',rate:1,symbol:'p',y:106},{name:'Importance Sampling',rate:20,symbol:'q',y:238}]; rows.forEach(r=>{const {y,rate,symbol}=r; box(18,y-58,964,118,r.symbol==='q'?'#f1f6fc':'#f7f8fa'); t(30,y-4,r.name,19,ink,'start',700); t(30,y+23,r.symbol==='q'?'Proposal q':'Original distribution p',17,muted); for(let i=0;i<100;i++){draw('circle',{cx:228+(i%20)*5.25,cy:y-31+Math.floor(i/20)*7,r:2.35,fill:i<rate?red:'#c8d0d9'});} t(278,y+22,rate+' per 100',20,red,'middle',700); t(278,y+44,'on average',15,muted,'middle'); const wt=p/rate, weighted=L*wt; t(480,y+3, r.symbol==='p'?'1% ÷ 1% = 1':'1% ÷ 20% = 1/20',23,blue,'middle',700); t(480,y+30,'Original ÷ sampling',15,muted,'middle'); t(699,y+3,'$1,000 × '+(wt===1?'1':'1/20'),22,ink,'middle'); t(699,y+32,'= $'+weighted.toLocaleString('en-US'),23,red,'middle',700); fig.arrow([345,y-5],[375,y-5],muted); fig.arrow([586,y-5],[611,y-5],muted); fig.arrow([793,y-5],[817,y-5],muted); t(895,y-2,rate+'% × $'+weighted.toLocaleString('en-US'),21,ink,'middle'); t(895,y+31,'= $'+(rate/100*weighted),25,ink,'middle',700); }); t(30,326,'Zero-loss draws contribute $0 under either rule.',17,muted); box(18,347,964,125,'#eef4fb'); t(37,376,'Why the Mean Stays the Same',21,ink,'start',700); t(37,411,'$q(x)\\\\\\\\,\\\\\\\\times\\\\\\\\,\\\\\\\\frac{p(x)}{q(x)}\\\\\\\\,\\\\\\\\times\\\\\\\\,x = p(x)\\\\\\\\,x$',22,blue); t(390,402,'At each loss x, the weight cancels the change in sampling density.',18,ink); t(390,433,'The proposal must cover every nonzero loss possible under p.',18,muted);\"}",
+  "status": "complete",
+  "elapsedMs": 25070,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "importance",
+        "labelCount": 30,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "importance",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "importance",
+          "labelCount": 30,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "importance-sampling--sol--full.png",
+    "sha256": "3132363f08e0f977e8652b179a8df96ad111fd0751470b25db98613c9ad7c915"
+  }
+}

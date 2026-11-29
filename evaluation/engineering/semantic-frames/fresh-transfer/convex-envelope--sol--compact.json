@@ -1,0 +1,253 @@
+{
+  "id": "convex-envelope",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "The Lower Convex Envelope Gives the Least Cost at Fixed Composition",
+      "key": "Blue: unmixed cost · Teal: lower convex envelope · Orange: cost saving",
+      "setup": "Illustrative costs. Mix 75% of the $x=0$ state with 25% of the $x=1$ state. The overall composition stays fixed at $\\bar{x}=0.75(0)+0.25(1)=0.25$.",
+      "x": "Composition $x$ (mole fraction)",
+      "y": "Cost ($\\mathrm{USD/mol}$)",
+      "limits": [
+        -0.08,
+        1.12,
+        0,
+        8
+      ],
+      "functions": {
+        "unmixed": "2+2*x+16*x*(1-x)",
+        "envelope": "2+2*x"
+      },
+      "base": [
+        [
+          "curve",
+          [
+            "unmixed",
+            [
+              0,
+              1
+            ]
+          ],
+          "",
+          "blue"
+        ],
+        [
+          "curve",
+          [
+            "envelope",
+            [
+              0,
+              1
+            ]
+          ],
+          "",
+          "teal"
+        ],
+        [
+          "guide",
+          [
+            [
+              0.25,
+              0
+            ],
+            [
+              "envelope",
+              0.25
+            ]
+          ],
+          "",
+          "neutral"
+        ],
+        [
+          "span",
+          [
+            [
+              "envelope",
+              0.25
+            ],
+            [
+              "unmixed",
+              0.25
+            ]
+          ],
+          "Saving: 3.0 USD/mol",
+          "orange"
+        ],
+        [
+          "point",
+          [
+            "envelope",
+            0
+          ],
+          "75% from $x=0$: 2.0 USD/mol",
+          "teal"
+        ],
+        [
+          "point",
+          [
+            "envelope",
+            1
+          ],
+          "25% from $x=1$: 4.0 USD/mol",
+          "teal"
+        ],
+        [
+          "point",
+          [
+            "unmixed",
+            0.25
+          ],
+          "Unmixed: 5.5 USD/mol",
+          "blue"
+        ],
+        [
+          "point",
+          [
+            "envelope",
+            0.25
+          ],
+          "Mixed: $0.75(2)+0.25(4)=2.5$ USD/mol",
+          "teal"
+        ],
+        [
+          "label",
+          [
+            0.25,
+            0
+          ],
+          "$\\bar{x}=0.25$",
+          "neutral"
+        ]
+      ],
+      "frames": [
+        {
+          "label": "Same Overall Composition, Two Costs"
+        }
+      ],
+      "footer": "The endpoint chord lies below the unmixed curve. Any convex function below that curve must also lie at or below the chord, so the chord is the lower convex envelope in this example.",
+      "height": 517,
+      "span": "full",
+      "title": ""
+    }
+  ],
+  "prompt": "Explain what a lower convex envelope means for mixing between two states when cost is a nonconvex function of composition. Show the geometry of one mixture, how its fractions determine overall composition, and why its cost can be lower than the unmixed cost at that composition.",
+  "instructionsSha256": "0bda08f345345985a396642f0ee923ebb71e98975d892f377fc4269cb122b234",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain what a lower convex envelope means for mixing between two states when cost is a nonconvex function of composition. Show the geometry of one mixture, how its fractions determine overall composition, and why its cost can be lower than the unmixed cost at that composition."
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 5109,
+  "firstRenderedPanelMs": 14467,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 14467,
+      "renderMs": 55.46
+    }
+  ],
+  "usage": {
+    "input_tokens": 780,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 666,
+    "output_tokens_details": {
+      "reasoning_tokens": 136
+    },
+    "total_tokens": 1446,
+    "attribution": {
+      "items": {
+        "msg_03d1eec0e2744078016b0ba5cb42f487d29e35eb8cb1814def": {
+          "input_tokens": 70,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 70,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_03d1eec0e2744078016b0ba5ceb1b487d2b201121aa511e045": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 530,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 530
+            }
+          ]
+        },
+        "rs_03d1eec0e2744078016b0ba5ceb1b887d2973db0bcf50825f5": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 136
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 708,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 14468,
+  "charsPerSecond": 155,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"frames\",\n  \"headline\": \"The Lower Convex Envelope Gives the Least Cost at Fixed Composition\",\n  \"key\": \"Blue: unmixed cost · Teal: lower convex envelope · Orange: cost saving\",\n  \"setup\": \"Illustrative costs. Mix 75% of the $x=0$ state with 25% of the $x=1$ state. The overall composition stays fixed at $\\\\bar{x}=0.75(0)+0.25(1)=0.25$.\",\n  \"x\": \"Composition $x$ (mole fraction)\",\n  \"y\": \"Cost ($\\\\mathrm{USD/mol}$)\",\n  \"limits\": [-0.08, 1.12, 0, 8],\n  \"functions\": {\n    \"unmixed\": \"2+2*x+16*x*(1-x)\",\n    \"envelope\": \"2+2*x\"\n  },\n  \"base\": [\n    [\"curve\", [\"unmixed\", [0, 1]], \"\", \"blue\"],\n    [\"curve\", [\"envelope\", [0, 1]], \"\", \"teal\"],\n    [\"guide\", [[0.25, 0], [\"envelope\", 0.25]], \"\", \"neutral\"],\n    [\"span\", [[\"envelope\", 0.25], [\"unmixed\", 0.25]], \"Saving: 3.0 USD/mol\", \"orange\"],\n    [\"point\", [\"envelope\", 0], \"75% from $x=0$: 2.0 USD/mol\", \"teal\"],\n    [\"point\", [\"envelope\", 1], \"25% from $x=1$: 4.0 USD/mol\", \"teal\"],\n    [\"point\", [\"unmixed\", 0.25], \"Unmixed: 5.5 USD/mol\", \"blue\"],\n    [\"point\", [\"envelope\", 0.25], \"Mixed: $0.75(2)+0.25(4)=2.5$ USD/mol\", \"teal\"],\n    [\"label\", [0.25, 0], \"$\\\\bar{x}=0.25$\", \"neutral\"]\n  ],\n  \"frames\": [{\"label\": \"Same Overall Composition, Two Costs\"}],\n  \"footer\": \"The endpoint chord lies below the unmixed curve. Any convex function below that curve must also lie at or below the chord, so the chord is the lower convex envelope in this example.\"\n}",
+  "status": "complete",
+  "elapsedMs": 14468,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 24,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 24,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "convex-envelope--sol--compact.png",
+    "sha256": "789b5ac14005650055efa819c2c28002f4f7fc6f1de61ef3385cbb9278f3caeb"
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "id": "damped-step-probes",
+  "model": "gpt-6.2-sol",
+  "condition": "frames-preview",
+  "mode": "offline",
+  "sourceBatch": "semantic-frames/integration",
+  "source": "damped-step-probes--sol--frames-preview.json",
+  "instructionsSha256": "0bda08f345345985a396642f0ee923ebb71e98975d892f377fc4269cb122b234",
+  "rawSha256": "906f20db31499cd8ffce498c3f86a472ea7abee1aae1f46b171dd5bc371e4566",
+  "originalStatus": "failed",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "Higher Damping Reduces First Overshoot",
+      "layout": "row",
+      "setup": "Calculated unit-step responses with natural frequency fixed at $\\omega_n=1\\,\\mathrm{rad/s}$. The dashed line marks the final value $y=1$.",
+      "x": "Time $t$ (s)",
+      "y": "Normalized displacement $y$ (dimensionless)",
+      "limits": [
+        0,
+        8,
+        0,
+        1.85
+      ],
+      "functions": {
+        "low": "1-exp(-0.2*x)*(cos(sqrt(1-0.2*0.2)*x)+0.2*sin(sqrt(1-0.2*0.2)*x)/sqrt(1-0.2*0.2))",
+        "high": "1-exp(-0.5*x)*(cos(sqrt(1-0.5*0.5)*x)+0.5*sin(sqrt(1-0.5*0.5)*x)/sqrt(1-0.5*0.5))"
+      },
+      "base": [
+        [
+          "guide",
+          [
+            [
+              0,
+              1
+            ],
+            [
+              8,
+              1
+            ]
+          ],
+          "",
+          "neutral"
+        ]
+      ],
+      "frames": [
+        {
+          "label": "Lower Damping: $\\zeta=0.2$",
+          "marks": [
+            [
+              "curve",
+              [
+                "low",
+                [
+                  0,
+                  8
+                ]
+              ],
+              "",
+              "blue"
+            ],
+            [
+              "span",
+              [
+                [
+                  3.206374575,
+                  1
+                ],
+                [
+                  "low",
+                  3.206374575
+                ]
+              ],
+              "",
+              "blue"
+            ],
+            [
+              "point",
+              [
+                "low",
+                3.206374575
+              ],
+              "$52.7\\%$ overshoot at $3.21\\,\\mathrm{s}$",
+              "blue"
+            ]
+          ]
+        },
+        {
+          "label": "Higher Damping: $\\zeta=0.5$",
+          "marks": [
+            [
+              "curve",
+              [
+                "high",
+                [
+                  0,
+                  8
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "span",
+              [
+                [
+                  3.627598728,
+                  1
+                ],
+                [
+                  "high",
+                  3.627598728
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "point",
+              [
+                "high",
+                3.627598728
+              ],
+              "$16.3\\%$ overshoot at $3.63\\,\\mathrm{s}$",
+              "orange"
+            ]
+          ]
+        }
+      ],
+      "footer": "Higher damping lowers $\\omega_d$, so the first peak occurs later at $t_p=\\pi/\\omega_d$. The faster exponential decay leaves less overshoot: $y(t_p)-1=\\exp(-\\zeta\\omega_n t_p)$.",
+      "height": 487,
+      "span": "full",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 34,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 254,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 254,
+      "renderMs": 50.1
+    }
+  ],
+  "totalMs": 254,
+  "charsPerSecond": 5879,
+  "status": "complete"
+}

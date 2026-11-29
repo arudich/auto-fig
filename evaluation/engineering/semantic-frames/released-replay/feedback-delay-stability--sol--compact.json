@@ -1,0 +1,275 @@
+{
+  "id": "feedback-delay-stability",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "mode": "offline",
+  "sourceBatch": "semantic-frames/final-fresh",
+  "source": "feedback-delay-stability--sol--compact.json",
+  "instructionsSha256": "3ae868eefa0bbf697b1c11c207a9c11950748620442ad605ffc00b6999c634e6",
+  "rawSha256": "5a447f0d49053fbfefff2d5c0349bdb851f326268a72549dab0569492bae359e",
+  "originalStatus": "complete",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "A One-Sample Delay Turns Cancellation Into Sustained Oscillation",
+      "setup": "Exact iterates of $x[n+1]=x[n]-x[n-k]$. Both panels start with $x[-1]=x[0]=1$ and subtract with unit gain; only the delay $k$ changes.",
+      "layout": "row",
+      "limits": [
+        -1.5,
+        7.5,
+        -1.5,
+        1.6
+      ],
+      "x": "Sample index $n$ (samples)",
+      "y": "State $x[n]$ (dimensionless)",
+      "points": {
+        "previous": [
+          -1,
+          1,
+          "neutral"
+        ],
+        "initial": [
+          0,
+          1,
+          "neutral"
+        ]
+      },
+      "base": [
+        [
+          "guide",
+          [
+            [
+              -1,
+              0
+            ],
+            [
+              7,
+              0
+            ]
+          ],
+          "",
+          "neutral"
+        ]
+      ],
+      "frames": [
+        {
+          "label": "No Delay: $k=0$",
+          "note": "Subtracting the current state cancels it exactly: $x[n+1]=x[n]-x[n]=0$ at every update.",
+          "marks": [
+            [
+              "path",
+              [
+                "previous",
+                "initial",
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ],
+                [
+                  5,
+                  0
+                ],
+                [
+                  6,
+                  0
+                ],
+                [
+                  7,
+                  0
+                ]
+              ],
+              "",
+              "blue"
+            ],
+            [
+              "points",
+              [
+                "previous",
+                "initial",
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ],
+                [
+                  5,
+                  0
+                ],
+                [
+                  6,
+                  0
+                ],
+                [
+                  7,
+                  0
+                ]
+              ],
+              "",
+              "blue"
+            ],
+            [
+              "label",
+              [
+                1,
+                0
+              ],
+              "$x[1]=0$",
+              "blue"
+            ]
+          ]
+        },
+        {
+          "label": "One-Sample Delay: $k=1$",
+          "note": "At $n=1$ the state is zero, but the controller still subtracts $x[0]=1$. The pair $(x[5],x[6])=(1,1)$ matches the starting pair, so the same six-sample cycle repeats indefinitely.",
+          "marks": [
+            [
+              "path",
+              [
+                "previous",
+                "initial",
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  -1
+                ],
+                [
+                  3,
+                  -1
+                ],
+                [
+                  4,
+                  0
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  7,
+                  0
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "points",
+              [
+                "previous",
+                "initial",
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  -1
+                ],
+                [
+                  3,
+                  -1
+                ],
+                [
+                  4,
+                  0
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  7,
+                  0
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "label",
+              [
+                2,
+                -1
+              ],
+              "$x[2]=0-1=-1$",
+              "orange"
+            ],
+            [
+              "label",
+              [
+                6,
+                1
+              ],
+              "Starting pair repeats",
+              "orange"
+            ]
+          ]
+        }
+      ],
+      "height": 537,
+      "span": "full",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 39,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 301,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 301,
+      "renderMs": 25.99
+    }
+  ],
+  "totalMs": 301,
+  "charsPerSecond": 5494,
+  "status": "complete"
+}

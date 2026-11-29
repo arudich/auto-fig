@@ -1,0 +1,134 @@
+{
+  "id": "interval-invariance",
+  "model": "gpt-6.2-sol",
+  "condition": "full",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "interval-safety",
+      "kind": "vector",
+      "span": "full",
+      "headline": "Certifying Scalar Safety With an Interval",
+      "title": "Compare the Full One-Step Reach With the Safe Set",
+      "titleRole": "subtitle",
+      "height": 530,
+      "program": "const ink='#233143',muted='#526174',blue='#355f97',teal='#146c5a',red='#a12e36',X=v=>600+240*v; const T=(x,y,s,size=20,c=ink,anchor='start',bold=false)=>draw('text',{x,y,fill:c,'font-size':size,'text-anchor':anchor,'font-weight':bold?700:400},s); const line=(x1,y1,x2,y2,c,width=1,dash)=>draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':width,...(dash?{'stroke-dasharray':dash}:{})}); const box=(x,y,width,height,fill)=>draw('rect',{x,y,width,height,fill}); const bar=(lo,hi,y,h,c)=>box(X(lo),y-h/2,X(hi)-X(lo),h,c); const cap=(v,y,c)=>line(X(v),y-9,X(v),y+9,c,2); const fmt=n=>String(Math.round(n*100)/100).replace('-','−'); const interval=r=>'['+fmt(-r)+', '+fmt(r)+']'; const R=1,d=.25; T(36,34,'x_next = a x + w',25,ink,'start',true); T(303,34,'Safe Set S = [−1, 1]   ·   Disturbance Budget |w| ≤ 0.25',22); box(X(-R),92,X(R)-X(-R),328,'#edf2f8'); line(X(-1.35),92,X(1.35),92,muted); for(const v of [-1,0,1]){line(X(v),87,X(v),97,muted,2);T(X(v),77,fmt(v),18,muted,'middle');} for(const v of [-R,R])line(X(v),98,X(v),420,muted,1.5,'5 5'); line(36,255,939,255,'#dce2eb'); function row(a,y){const r=Math.abs(a)*R,q=r+d,ok=q<=R,c=ok?teal:red; T(36,y,'a = '+fmt(a)+'   ·   Nominally Stable',22,ink,'start',true); T(36,y+39,'Nominal '+interval(r),19,blue); bar(-r,r,y+33,10,blue); cap(-r,y+33,blue);cap(r,y+33,blue); T(36,y+85,'With Disturbance '+interval(q),19); bar(-q,q,y+79,12,'#c4e8dd'); bar(-r,r,y+79,12,blue); if(!ok){bar(-q,-R,y+79,12,red);bar(R,q,y+79,12,red);} cap(-q,y+79,c);cap(q,y+79,c); T(36,y+122,ok?'SAFE: Entire Reach Stays Inside S':'UNSAFE: Reach Extends Beyond S',18,c,'start',true); if(ok){line(X(r),y+64,X(q),y+64,teal,1.5);line(X(r),y+61,X(r),y+68,teal);line(X(q),y+61,X(q),y+68,teal);T(X((r+q)/2),y+57,'+0.25',16,teal,'middle');}else{T(600,y+122,'Boundary Test: x = 1, w = 0.25  →  x_next = '+fmt(q),18,red,'middle');}} row(.5,118);row(.9,276); line(36,429,939,429,'#dce2eb'); T(36,457,'Certificate: |a|·1 + 0.25 ≤ 1, so |a| ≤ 0.75.',21,ink,'start',true); T(36,486,'If the whole one-step reach lies in S, repeat the same test at every step.',20); T(36,515,'Nominal stability (|a| < 1) only guarantees decay when w = 0.',19,muted);"
+    }
+  ],
+  "prompt": "Show how an interval and bounded additive disturbance can certify that a scalar system stays within a safe set, even when nominal stability alone does not. Use x_next = a x + w, a common interval and disturbance budget, and two stable choices of a with different safety outcomes.",
+  "instructionsSha256": "273d9bc8a31177966aeeb1e37217233caae651894d6136c11972ba24bba7bd2a",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Show how an interval and bounded additive disturbance can certify that a scalar system stays within a safe set, even when nominal stability alone does not. Use x_next = a x + w, a common interval and disturbance budget, and two stable choices of a with different safety outcomes."
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 7053,
+  "firstRenderedPanelMs": 26229,
+  "panels": [
+    {
+      "id": "interval-safety",
+      "kind": "vector",
+      "readyMs": 26229,
+      "renderMs": 139.39
+    }
+  ],
+  "usage": {
+    "input_tokens": 6469,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1256,
+    "output_tokens_details": {
+      "reasoning_tokens": 277
+    },
+    "total_tokens": 7725,
+    "attribution": {
+      "items": {
+        "msg_00d135c265e13c45016b0ba5bd661087d2b31fc664e6cccb36": {
+          "input_tokens": 72,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 72,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_00d135c265e13c45016b0ba5c411ec87d2a2770bcbd58fdaa0": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 979,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 979
+            }
+          ]
+        },
+        "rs_00d135c265e13c45016b0ba5c4004887d2ae03a996165420f2": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 277
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6395,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 26230,
+  "charsPerSecond": 124,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"interval-safety\",\"kind\":\"vector\",\"span\":\"full\",\"headline\":\"Certifying Scalar Safety With an Interval\",\"title\":\"Compare the Full One-Step Reach With the Safe Set\",\"titleRole\":\"subtitle\",\"height\":530,\"program\":\"const ink='#233143',muted='#526174',blue='#355f97',teal='#146c5a',red='#a12e36',X=v=>600+240*v; const T=(x,y,s,size=20,c=ink,anchor='start',bold=false)=>draw('text',{x,y,fill:c,'font-size':size,'text-anchor':anchor,'font-weight':bold?700:400},s); const line=(x1,y1,x2,y2,c,width=1,dash)=>draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':width,...(dash?{'stroke-dasharray':dash}:{})}); const box=(x,y,width,height,fill)=>draw('rect',{x,y,width,height,fill}); const bar=(lo,hi,y,h,c)=>box(X(lo),y-h/2,X(hi)-X(lo),h,c); const cap=(v,y,c)=>line(X(v),y-9,X(v),y+9,c,2); const fmt=n=>String(Math.round(n*100)/100).replace('-','−'); const interval=r=>'['+fmt(-r)+', '+fmt(r)+']'; const R=1,d=.25; T(36,34,'x_next = a x + w',25,ink,'start',true); T(303,34,'Safe Set S = [−1, 1]   ·   Disturbance Budget |w| ≤ 0.25',22); box(X(-R),92,X(R)-X(-R),328,'#edf2f8'); line(X(-1.35),92,X(1.35),92,muted); for(const v of [-1,0,1]){line(X(v),87,X(v),97,muted,2);T(X(v),77,fmt(v),18,muted,'middle');} for(const v of [-R,R])line(X(v),98,X(v),420,muted,1.5,'5 5'); line(36,255,939,255,'#dce2eb'); function row(a,y){const r=Math.abs(a)*R,q=r+d,ok=q<=R,c=ok?teal:red; T(36,y,'a = '+fmt(a)+'   ·   Nominally Stable',22,ink,'start',true); T(36,y+39,'Nominal '+interval(r),19,blue); bar(-r,r,y+33,10,blue); cap(-r,y+33,blue);cap(r,y+33,blue); T(36,y+85,'With Disturbance '+interval(q),19); bar(-q,q,y+79,12,'#c4e8dd'); bar(-r,r,y+79,12,blue); if(!ok){bar(-q,-R,y+79,12,red);bar(R,q,y+79,12,red);} cap(-q,y+79,c);cap(q,y+79,c); T(36,y+122,ok?'SAFE: Entire Reach Stays Inside S':'UNSAFE: Reach Extends Beyond S',18,c,'start',true); if(ok){line(X(r),y+64,X(q),y+64,teal,1.5);line(X(r),y+61,X(r),y+68,teal);line(X(q),y+61,X(q),y+68,teal);T(X((r+q)/2),y+57,'+0.25',16,teal,'middle');}else{T(600,y+122,'Boundary Test: x = 1, w = 0.25  →  x_next = '+fmt(q),18,red,'middle');}} row(.5,118);row(.9,276); line(36,429,939,429,'#dce2eb'); T(36,457,'Certificate: |a|·1 + 0.25 ≤ 1, so |a| ≤ 0.75.',21,ink,'start',true); T(36,486,'If the whole one-step reach lies in S, repeat the same test at every step.',20); T(36,515,'Nominal stability (|a| < 1) only guarantees decay when w = 0.',19,muted);\"}",
+  "status": "complete",
+  "elapsedMs": 26230,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "interval-safety",
+        "labelCount": 18,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "interval-safety",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "interval-safety",
+          "labelCount": 18,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "interval-invariance--sol--full.png",
+    "sha256": "f70e0cf56f4347c564eb6a60980d7295321ac7d319247c2db88d2e518655834c"
+  }
+}

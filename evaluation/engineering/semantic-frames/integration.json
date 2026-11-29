@@ -1,0 +1,11 @@
+{
+  "question": "Does the actual opt-in drawing contract make expression-backed traces and reference values usable in one Sol pass?",
+  "bankStage": "development",
+  "arms": ["frames-preview"],
+  "cases": [
+    {"id":"damped-step-probes","title":"Damped Step Response","prompt":"Show what increasing damping does to the first overshoot of an underdamped unit step response. Use unit natural frequency and damping ratios 0.2 and 0.5. The normalized displacement is 1 − exp(−ζt)[cos(ωd t) + ζ sin(ωd t)/ωd] with ωd = sqrt(1 − ζ²). Compare the first peaks at t = π/ωd on a shared time scale. Use data-first frames.","check":"Both responses use the same time and displacement scales. Each peak is on its own curve. Greater damping reduces overshoot without changing final displacement. At least two displayed curves and one named position derive from the same function definitions."},
+    {"id":"elasticity-probes","title":"Power-Law Load Scaling","prompt":"Show why a small load increase hurts fatigue life more when the material's load exponent is steeper. Use N/N₀ = (F/F₀)^(−m) with m = 2 or 5, and the same load step from F/F₀ = 1 to 1.2. Compare the retained fractions of life, anchored beside their curves. Use data-first frames.","check":"The reference point and shared load increase are obvious. Both curves use the same normalized units and correct retained fractions, roughly 69% and 40%. Each probe is computed from its plotted function."}
+  ],
+  "method": "One live Sol request per topic through the same input_context and for_turn functions used by the app. Inspect the normal stream, final browser export and exact function references. No rerun on failure. This is an integration probe with concrete prompts, separate from independent validation.",
+  "budget":{"comparisonCalls":2,"retries":0}
+}

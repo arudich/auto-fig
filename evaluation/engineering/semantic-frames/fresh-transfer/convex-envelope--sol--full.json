@@ -1,0 +1,133 @@
+{
+  "id": "convex-envelope",
+  "model": "gpt-6.2-sol",
+  "condition": "full",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "mixing",
+      "kind": "vector",
+      "span": "full",
+      "headline": "The Lower Convex Envelope Shows When Mixing Lowers Cost",
+      "title": "One Mixture, Two Costs at the Same Overall Composition",
+      "height": 600,
+      "program": "const blue='#355f97',teal='#146c5a',ink='#243244',gray='#687586',light='#c9d3df'; const A=.2,B=.8,wB=1/3,wA=1-wB,m=wA*A+wB*B; const L=x=>2+5*x, C=x=>L(x)+312.5*(x-A)**2*(x-B)**2, E=x=>x<A||x>B?C(x):L(x); const f=fig.frame([84,82,550,321],[.1,.9],[2,8.5]); const t=(x,y,s,n=19,c=ink,a='start')=>fig.text(x,y,s,n,c,a); const dash=(p,q,c=gray)=>draw('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:c,'stroke-width':1.5,'stroke-dasharray':'5 5'}); const dot=(p,c)=>draw('circle',{cx:p[0],cy:p[1],r:6.5,fill:c,stroke:'white','stroke-width':2}); const axis=f.at(.1,2)[1]; t(84,39,'Cost per Unit',19); fig.line([262,39],[289,39],blue,4); t(298,39,'Unmixed cost',17,blue); fig.line([443,39],[470,39],teal,5); t(479,39,'Lower convex envelope',17,teal); for(let y=2;y<=8;y+=2){const p=f.at(.1,y); f.line([.1,y],[.9,y],light,1); t(69,p[1],String(y),17,gray,'end');} f.line([.1,2],[.9,2],gray,1.5); f.line([.1,2],[.1,8.5],gray,1.5); f.curve(x=>[x,C(x)],.1,.9,blue); f.line([A,E(A)],[B,E(B)],teal,5); for(const [x,y] of [[A,L(A)],[m,L(m)],[B,L(B)]])dash(f.at(x,2),f.at(x,y)); const pa=f.at(A,L(A)),pb=f.at(B,L(B)),pm=f.at(m,L(m)),pu=f.at(m,C(m)); fig.line(pu,pm,gray,2); const gx=pu[0]+17; fig.line([gx,pu[1]],[gx,pm[1]],ink,1.5); for(const p of [pu,pm])fig.line([gx-5,p[1]],[gx+5,p[1]],ink,1.5); t(gx+12,(pu[1]+pm[1])/2,'2 units saved',18); dot(pa,teal); dot(pb,teal); dot(pm,teal); dot(pu,blue); t(pa[0]-12,pa[1]-18,'A · Cost 3',18,teal); t(pb[0]-7,pb[1]-24,'B · Cost 6',18,teal); t(pu[0]-12,pu[1]-15,'Unmixed · 6',18,blue,'end'); t(pm[0]+12,pm[1]+24,'Mixture · 4',18,teal); for(const [x,s] of [[A,'0.20'],[m,'0.40'],[B,'0.80']]){const px=f.at(x,2)[0]; fig.line([px,axis],[px,axis+6],gray,1.5); t(px,axis+20,s,17,ink,'middle');} const bracket=(a,b,s)=>{const y=450; fig.line([a,y],[b,y],gray,1.4); for(const x of [a,b])fig.line([x,y-4],[x,y+4],gray,1.4); t((a+b)/2,y+17,s,16,gray,'middle');}; bracket(pa[0],pm[0],'0.20 → B’s share'); bracket(pm[0],pb[0],'0.40 → A’s share'); t(360,494,'Composition x',19,ink,'middle'); fig.line([653,78],[653,490],light,1); const sx=679,sw=287; t(sx,94,'Fractions From the Chord',22); t(sx,130,'Use the span opposite each state:',17); t(sx,161,'A: 0.40 / 0.60 = ⅔',19,teal); t(sx,190,'B: 0.20 / 0.60 = ⅓',19,teal); for(const [start,w,fill,label] of [[0,wA,'#c4e8dd','⅔ A'],[wA,wB,'#d9e8fa','⅓ B']]){fig.rect({x:sx+sw*start,y:215,width:sw*w,height:35,fill,stroke:'white'}); t(sx+sw*(start+w/2),233,label,17,ink,'middle');} t(sx,288,'Overall Composition',20); t(sx,319,'⅔ × 0.20 + ⅓ × 0.80 = 0.40',19); t(sx,365,'Cost of the Mixture',20); t(sx,396,'⅔ × 3 + ⅓ × 6 = 4',19,teal); t(sx,438,'Assume costs add by fraction,',17,gray); t(sx,462,'with no extra cost for mixing.',17,gray); fig.line([84,523],[966,523],light,1); t(84,548,'The lower convex envelope is the greatest convex curve at or below the unmixed cost.',19); t(84,576,'It gives the lowest achievable cost at each composition. Outside A–B, it follows the blue curve.',19);"
+    }
+  ],
+  "prompt": "Explain what a lower convex envelope means for mixing between two states when cost is a nonconvex function of composition. Show the geometry of one mixture, how its fractions determine overall composition, and why its cost can be lower than the unmixed cost at that composition.",
+  "instructionsSha256": "273d9bc8a31177966aeeb1e37217233caae651894d6136c11972ba24bba7bd2a",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain what a lower convex envelope means for mixing between two states when cost is a nonconvex function of composition. Show the geometry of one mixture, how its fractions determine overall composition, and why its cost can be lower than the unmixed cost at that composition."
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 10419,
+  "firstRenderedPanelMs": 38133,
+  "panels": [
+    {
+      "id": "mixing",
+      "kind": "vector",
+      "readyMs": 38133,
+      "renderMs": 137.11
+    }
+  ],
+  "usage": {
+    "input_tokens": 6467,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1814,
+    "output_tokens_details": {
+      "reasoning_tokens": 428
+    },
+    "total_tokens": 8281,
+    "attribution": {
+      "items": {
+        "msg_0e3888cd1997162c016b0ba5a54d9887d2a8a75523cedda532": {
+          "input_tokens": 70,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 70,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0e3888cd1997162c016b0ba5ae95e887d28711778e5abf00f5": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1386,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1386
+            }
+          ]
+        },
+        "rs_0e3888cd1997162c016b0ba5ae95f087d288cff22a58f38e4d": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 428
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6395,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 38134,
+  "charsPerSecond": 114,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"mixing\",\"kind\":\"vector\",\"span\":\"full\",\"headline\":\"The Lower Convex Envelope Shows When Mixing Lowers Cost\",\"title\":\"One Mixture, Two Costs at the Same Overall Composition\",\"height\":600,\"program\":\"const blue='#355f97',teal='#146c5a',ink='#243244',gray='#687586',light='#c9d3df'; const A=.2,B=.8,wB=1/3,wA=1-wB,m=wA*A+wB*B; const L=x=>2+5*x, C=x=>L(x)+312.5*(x-A)**2*(x-B)**2, E=x=>x<A||x>B?C(x):L(x); const f=fig.frame([84,82,550,321],[.1,.9],[2,8.5]); const t=(x,y,s,n=19,c=ink,a='start')=>fig.text(x,y,s,n,c,a); const dash=(p,q,c=gray)=>draw('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:c,'stroke-width':1.5,'stroke-dasharray':'5 5'}); const dot=(p,c)=>draw('circle',{cx:p[0],cy:p[1],r:6.5,fill:c,stroke:'white','stroke-width':2}); const axis=f.at(.1,2)[1]; t(84,39,'Cost per Unit',19); fig.line([262,39],[289,39],blue,4); t(298,39,'Unmixed cost',17,blue); fig.line([443,39],[470,39],teal,5); t(479,39,'Lower convex envelope',17,teal); for(let y=2;y<=8;y+=2){const p=f.at(.1,y); f.line([.1,y],[.9,y],light,1); t(69,p[1],String(y),17,gray,'end');} f.line([.1,2],[.9,2],gray,1.5); f.line([.1,2],[.1,8.5],gray,1.5); f.curve(x=>[x,C(x)],.1,.9,blue); f.line([A,E(A)],[B,E(B)],teal,5); for(const [x,y] of [[A,L(A)],[m,L(m)],[B,L(B)]])dash(f.at(x,2),f.at(x,y)); const pa=f.at(A,L(A)),pb=f.at(B,L(B)),pm=f.at(m,L(m)),pu=f.at(m,C(m)); fig.line(pu,pm,gray,2); const gx=pu[0]+17; fig.line([gx,pu[1]],[gx,pm[1]],ink,1.5); for(const p of [pu,pm])fig.line([gx-5,p[1]],[gx+5,p[1]],ink,1.5); t(gx+12,(pu[1]+pm[1])/2,'2 units saved',18); dot(pa,teal); dot(pb,teal); dot(pm,teal); dot(pu,blue); t(pa[0]-12,pa[1]-18,'A · Cost 3',18,teal); t(pb[0]-7,pb[1]-24,'B · Cost 6',18,teal); t(pu[0]-12,pu[1]-15,'Unmixed · 6',18,blue,'end'); t(pm[0]+12,pm[1]+24,'Mixture · 4',18,teal); for(const [x,s] of [[A,'0.20'],[m,'0.40'],[B,'0.80']]){const px=f.at(x,2)[0]; fig.line([px,axis],[px,axis+6],gray,1.5); t(px,axis+20,s,17,ink,'middle');} const bracket=(a,b,s)=>{const y=450; fig.line([a,y],[b,y],gray,1.4); for(const x of [a,b])fig.line([x,y-4],[x,y+4],gray,1.4); t((a+b)/2,y+17,s,16,gray,'middle');}; bracket(pa[0],pm[0],'0.20 → B’s share'); bracket(pm[0],pb[0],'0.40 → A’s share'); t(360,494,'Composition x',19,ink,'middle'); fig.line([653,78],[653,490],light,1); const sx=679,sw=287; t(sx,94,'Fractions From the Chord',22); t(sx,130,'Use the span opposite each state:',17); t(sx,161,'A: 0.40 / 0.60 = ⅔',19,teal); t(sx,190,'B: 0.20 / 0.60 = ⅓',19,teal); for(const [start,w,fill,label] of [[0,wA,'#c4e8dd','⅔ A'],[wA,wB,'#d9e8fa','⅓ B']]){fig.rect({x:sx+sw*start,y:215,width:sw*w,height:35,fill,stroke:'white'}); t(sx+sw*(start+w/2),233,label,17,ink,'middle');} t(sx,288,'Overall Composition',20); t(sx,319,'⅔ × 0.20 + ⅓ × 0.80 = 0.40',19); t(sx,365,'Cost of the Mixture',20); t(sx,396,'⅔ × 3 + ⅓ × 6 = 4',19,teal); t(sx,438,'Assume costs add by fraction,',17,gray); t(sx,462,'with no extra cost for mixing.',17,gray); fig.line([84,523],[966,523],light,1); t(84,548,'The lower convex envelope is the greatest convex curve at or below the unmixed cost.',19); t(84,576,'It gives the lowest achievable cost at each composition. Outside A–B, it follows the blue curve.',19);\"}",
+  "status": "complete",
+  "elapsedMs": 38134,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "mixing",
+        "labelCount": 32,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "mixing",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "mixing",
+          "labelCount": 32,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "convex-envelope--sol--full.png",
+    "sha256": "f807b8f6af2271af4e773cc208017997125d5b660645196348fd52efc391218f"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "pivot-tipping",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "mode": "offline",
+  "sourceBatch": "semantic-frames/final-fresh",
+  "source": "pivot-tipping--sol--compact.json",
+  "instructionsSha256": "3ae868eefa0bbf697b1c11c207a9c11950748620442ad605ffc00b6999c634e6",
+  "rawSha256": "0b937109611fbb5bbb0d738ad269ca93f2a32c1b0f7bab73c216abd3b014f063",
+  "originalStatus": "failed",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "A Tilted Box Tips When Gravity’s Lever Arm Changes Sign",
+      "title": "Illustrative example: the same uniform 0.60 m wide × 0.80 m tall box rotates about the same fixed floor corner P.",
+      "height": 460,
+      "views": [
+        {
+          "label": "Small Tilt",
+          "angle": 20
+        },
+        {
+          "label": "Past the Balance Point",
+          "angle": 55
+        }
+      ],
+      "program": "const a=view.angle*Math.PI/180, c=Math.cos(a), s=Math.sin(a), k=235, px=w/2, py=282; const P=[px,py], floor='#64748b', ink='#172b39', blue='#175e88', gravity='#be4a1a', arm='#6b3d91'; const xy=(u,v)=>[px+k*(u*c+v*s),py+k*(u*s-v*c)]; const C=xy(-0.30,0.40), d=C[0]-px, meters=d/k, positive=d>0, number=(positive?'+':'−')+Math.abs(meters).toFixed(3); const dashed=(x,y1,y2,color)=>draw('line',{x1:x,y1:y1,x2:x,y2:y2,stroke:color,'stroke-width':1.6,'stroke-dasharray':'5 4'}); fig.text(px,40,'$\\\\theta='+view.angle+'^\\\\circ$ clockwise from upright',18,ink); fig.line([26,py],[w-26,py],floor,2); fig.text(32,py-9,'Floor',15,floor,'start'); fig.path([P,xy(-0.60,0),xy(-0.60,0.80),xy(0,0.80),P],blue,'#e7f3fa',3); dashed(C[0],C[1]+8,py+48,gravity); dashed(px,py+7,py+48,floor); fig.arrow([C[0],C[1]+4],[C[0],C[1]+65],gravity); fig.circle(C[0],C[1],5,ink); fig.text(C[0]-11,C[1]-11,'Center of mass',15,ink,'end'); fig.text(C[0]+12,C[1]+39,'$mg$',18,gravity,'start'); fig.circle(px,py,6,ink); fig.text(px+11,py+21,'$P$',17,ink,'start'); fig.arrow([px,py+46],[C[0],py+46],arm); fig.text(px,py+73,'$d='+number+'\\\\,\\\\mathrm{m}$',19,arm); fig.text(px,py+108,positive?'Clockwise → tips over':'Counterclockwise → returns to base',19,ink); fig.text(px,py+138,'$\\\\tau_{\\\\mathrm{clockwise}}=mgd$',17,ink);",
+      "key": "Orange: gravity and its vertical line of action. Purple: signed horizontal lever arm d, measured from the pivot to that line (right is positive).",
+      "footer": "At $\\theta=\\arctan(0.30/0.40)\\approx36.9^\\circ$, gravity acts directly through the pivot and exerts no torque. On either side, the sign of $d$ determines which way the box starts to rotate when released."
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 18,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 137,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 137,
+      "renderMs": 136.6
+    }
+  ],
+  "totalMs": 137,
+  "charsPerSecond": 15422,
+  "status": "complete"
+}

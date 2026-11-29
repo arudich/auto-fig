@@ -1,0 +1,129 @@
+{
+  "id": "dijkstra",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "mode": "offline",
+  "sourceBatch": "semantic-frames/ablation",
+  "source": "dijkstra--sol--compact.json",
+  "instructionsSha256": "f8183a2be32562923c5e0d95ce727020c4a1f2d29baded82ca870a8bacbee748",
+  "rawSha256": "9e38a214766d195f2fc8738bfbef5e8c65ba7bc93f99866cdfadabc4d2f3bb41",
+  "originalStatus": "failed",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "Nonnegative Edges Make the Smallest Distance Final",
+      "setup": "Illustrative graph: s is settled. Edge labels are nonnegative costs, and d(v) is the cheapest cost found so far from s to v.",
+      "points": {
+        "s": [
+          0,
+          0,
+          "neutral"
+        ],
+        "u": [
+          4,
+          0,
+          "blue"
+        ],
+        "x": [
+          2,
+          2,
+          "orange"
+        ]
+      },
+      "base": [
+        [
+          "arrow",
+          [
+            "s",
+            "u"
+          ],
+          "4",
+          "blue"
+        ],
+        [
+          "arrow",
+          [
+            "s",
+            "x"
+          ],
+          "6",
+          "orange"
+        ],
+        [
+          "arrow",
+          [
+            "x",
+            "u"
+          ],
+          "1",
+          "orange"
+        ],
+        [
+          "label",
+          [
+            4,
+            -0.6
+          ],
+          "d(u) = 4",
+          "blue"
+        ],
+        [
+          "label",
+          [
+            2,
+            2.6
+          ],
+          "d(x) = 6",
+          "orange"
+        ]
+      ],
+      "frames": [
+        {
+          "label": "Pick the Smallest Tentative Distance",
+          "focus": [
+            "u"
+          ],
+          "note": "The direct edge reaches u for 4. Since 4 < 6, Dijkstra picks u next."
+        },
+        {
+          "label": "Check Where a Detour First Leaves the Settled Set",
+          "focus": [
+            "x"
+          ],
+          "note": "The detour reaches x for 6, then adds 1: 7 ≥ 4. In general, if v is the first unsettled vertex on a route to u, its settled predecessor has already relaxed the edge into v. So the route’s prefix costs at least d(v) ≥ d(u), and the remaining edges cannot lower that cost."
+        }
+      ],
+      "key": "Blue: route that attains d(u). Orange: detour.",
+      "height": 604,
+      "span": "full",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 30,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 26,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 26,
+      "renderMs": 3.09
+    }
+  ],
+  "totalMs": 26,
+  "charsPerSecond": 47900,
+  "status": "complete"
+}

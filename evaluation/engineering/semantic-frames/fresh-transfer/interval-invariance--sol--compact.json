@@ -1,0 +1,260 @@
+{
+  "id": "interval-invariance",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "Two Stable Gains, Only One Safe Interval",
+      "layout": "row",
+      "setup": "Illustrative, dimensionless example: $x_{\\mathrm{next}}=ax+w$. Both views use the same safe set $x\\in[-1,1]$ and disturbance budget $|w|\\le 0.35$ at every step. Only $a$ changes.",
+      "key": "Shading: possible next states. Dashed lines: safety limits.",
+      "x": "Current state $x$",
+      "y": "Next state $x_{\\mathrm{next}}$",
+      "limits": [
+        -1.25,
+        1.45,
+        -1.45,
+        1.45
+      ],
+      "functions": {
+        "upperA": "0.5*x+0.35",
+        "lowerA": "0.5*x-0.35",
+        "upperB": "0.9*x+0.35",
+        "lowerB": "0.9*x-0.35"
+      },
+      "base": [
+        [
+          "guide",
+          [
+            [
+              -1.25,
+              1
+            ],
+            [
+              1.45,
+              1
+            ]
+          ],
+          "$+1$ limit",
+          "neutral"
+        ],
+        [
+          "guide",
+          [
+            [
+              -1.25,
+              -1
+            ],
+            [
+              1.45,
+              -1
+            ]
+          ],
+          "$-1$ limit",
+          "neutral"
+        ]
+      ],
+      "frames": [
+        {
+          "label": "$a=0.50$ · Safe",
+          "marks": [
+            [
+              "area",
+              [
+                [
+                  "lowerA",
+                  -1
+                ],
+                [
+                  "lowerA",
+                  1
+                ],
+                [
+                  "upperA",
+                  1
+                ],
+                [
+                  "upperA",
+                  -1
+                ]
+              ],
+              "",
+              "teal"
+            ],
+            [
+              "value",
+              [
+                "upperA",
+                1
+              ],
+              "Max: ",
+              "teal"
+            ]
+          ],
+          "note": "Next-state interval $[-0.85,0.85]$ lies inside $[-1,1]$."
+        },
+        {
+          "label": "$a=0.90$ · Unsafe",
+          "marks": [
+            [
+              "area",
+              [
+                [
+                  "lowerB",
+                  -1
+                ],
+                [
+                  "lowerB",
+                  1
+                ],
+                [
+                  "upperB",
+                  1
+                ],
+                [
+                  "upperB",
+                  -1
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "value",
+              [
+                "upperB",
+                1
+              ],
+              "Max: ",
+              "red"
+            ]
+          ],
+          "note": "Next-state interval $[-1.25,1.25]$ crosses both limits. At $x=1$, $w=0.35$ gives $x_{\\mathrm{next}}=1.25$."
+        }
+      ],
+      "footer": "Both gains satisfy nominal stability ($|a|<1$). Remaining safe from every $x\\in[-1,1]$ under every allowed disturbance requires $\\max|x_{\\mathrm{next}}|=|a|+0.35\\le1$. When this holds for one step, it holds at every step.",
+      "height": 555,
+      "span": "full",
+      "title": ""
+    }
+  ],
+  "prompt": "Show how an interval and bounded additive disturbance can certify that a scalar system stays within a safe set, even when nominal stability alone does not. Use x_next = a x + w, a common interval and disturbance budget, and two stable choices of a with different safety outcomes.",
+  "instructionsSha256": "0bda08f345345985a396642f0ee923ebb71e98975d892f377fc4269cb122b234",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Show how an interval and bounded additive disturbance can certify that a scalar system stays within a safe set, even when nominal stability alone does not. Use x_next = a x + w, a common interval and disturbance budget, and two stable choices of a with different safety outcomes."
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 10971,
+  "firstRenderedPanelMs": 24103,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 24103,
+      "renderMs": 22.22
+    }
+  ],
+  "usage": {
+    "input_tokens": 782,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1095,
+    "output_tokens_details": {
+      "reasoning_tokens": 454
+    },
+    "total_tokens": 1877,
+    "attribution": {
+      "items": {
+        "msg_0bcb7b3dc573ba7c016b0ba5a55bc087d2bb5775f778d9b163": {
+          "input_tokens": 72,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 72,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0bcb7b3dc573ba7c016b0ba5af256c87d2942208a10e631b01": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 641,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 641
+            }
+          ]
+        },
+        "rs_0bcb7b3dc573ba7c016b0ba5aefc5487d2b5b5791881168e46": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 454
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 708,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 24104,
+  "charsPerSecond": 128,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"frames\",\n  \"headline\": \"Two Stable Gains, Only One Safe Interval\",\n  \"layout\": \"row\",\n  \"setup\": \"Illustrative, dimensionless example: $x_{\\\\mathrm{next}}=ax+w$. Both views use the same safe set $x\\\\in[-1,1]$ and disturbance budget $|w|\\\\le 0.35$ at every step. Only $a$ changes.\",\n  \"key\": \"Shading: possible next states. Dashed lines: safety limits.\",\n  \"x\": \"Current state $x$\",\n  \"y\": \"Next state $x_{\\\\mathrm{next}}$\",\n  \"limits\": [-1.25, 1.45, -1.45, 1.45],\n  \"functions\": {\n    \"upperA\": \"0.5*x+0.35\",\n    \"lowerA\": \"0.5*x-0.35\",\n    \"upperB\": \"0.9*x+0.35\",\n    \"lowerB\": \"0.9*x-0.35\"\n  },\n  \"base\": [\n    [\"guide\", [[-1.25, 1], [1.45, 1]], \"$+1$ limit\", \"neutral\"],\n    [\"guide\", [[-1.25, -1], [1.45, -1]], \"$-1$ limit\", \"neutral\"]\n  ],\n  \"frames\": [\n    {\n      \"label\": \"$a=0.50$ · Safe\",\n      \"marks\": [\n        [\"area\", [[\"lowerA\", -1], [\"lowerA\", 1], [\"upperA\", 1], [\"upperA\", -1]], \"\", \"teal\"],\n        [\"value\", [\"upperA\", 1], \"Max: \", \"teal\"]\n      ],\n      \"note\": \"Next-state interval $[-0.85,0.85]$ lies inside $[-1,1]$.\"\n    },\n    {\n      \"label\": \"$a=0.90$ · Unsafe\",\n      \"marks\": [\n        [\"area\", [[\"lowerB\", -1], [\"lowerB\", 1], [\"upperB\", 1], [\"upperB\", -1]], \"\", \"orange\"],\n        [\"value\", [\"upperB\", 1], \"Max: \", \"red\"]\n      ],\n      \"note\": \"Next-state interval $[-1.25,1.25]$ crosses both limits. At $x=1$, $w=0.35$ gives $x_{\\\\mathrm{next}}=1.25$.\"\n    }\n  ],\n  \"footer\": \"Both gains satisfy nominal stability ($|a|<1$). Remaining safe from every $x\\\\in[-1,1]$ under every allowed disturbance requires $\\\\max|x_{\\\\mathrm{next}}|=|a|+0.35\\\\le1$. When this holds for one step, it holds at every step.\"\n}",
+  "status": "complete",
+  "elapsedMs": 24104,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 37,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 37,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "interval-invariance--sol--compact.png",
+    "sha256": "14d572c94774fb25a1423162886fcd5ef55b9d071cb29b73137ccbdf288e01cf"
+  }
+}

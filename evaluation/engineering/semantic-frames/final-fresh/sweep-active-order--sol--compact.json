@@ -1,0 +1,302 @@
+{
+  "id": "sweep-active-order",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "A Segment Crossing Swaps Adjacent Neighbors",
+      "title": "Left-to-right sweep of three fixed segments (illustrative coordinates)",
+      "layout": "row",
+      "limits": [
+        1.6,
+        2.4,
+        1.6,
+        2.8
+      ],
+      "x": "$x$ (cm) → sweep direction",
+      "y": "$y$ (cm)",
+      "key": "Blue: A · Orange: B · Teal: C · Dashed: sweep line",
+      "functions": {
+        "A": "x",
+        "B": "4-x",
+        "C": "2.6"
+      },
+      "base": [
+        [
+          "curve",
+          [
+            "A",
+            [
+              1.7,
+              2.3
+            ]
+          ],
+          "",
+          "blue"
+        ],
+        [
+          "curve",
+          [
+            "B",
+            [
+              1.7,
+              2.3
+            ]
+          ],
+          "",
+          "orange"
+        ],
+        [
+          "curve",
+          [
+            "C",
+            [
+              1.7,
+              2.3
+            ]
+          ],
+          "",
+          "teal"
+        ],
+        [
+          "label",
+          [
+            "C",
+            2.3
+          ],
+          "$C$",
+          "teal"
+        ],
+        [
+          "point",
+          [
+            "A",
+            2
+          ],
+          "A–B crossing: $(2,2)$ cm",
+          "black"
+        ]
+      ],
+      "frames": [
+        {
+          "label": "Just Before: $x=1.9\\,\\mathrm{cm}$",
+          "marks": [
+            [
+              "guide",
+              [
+                [
+                  1.9,
+                  1.6
+                ],
+                [
+                  1.9,
+                  2.8
+                ]
+              ],
+              "",
+              "neutral"
+            ],
+            [
+              "point",
+              [
+                "A",
+                1.9
+              ],
+              "",
+              "blue"
+            ],
+            [
+              "point",
+              [
+                "B",
+                1.9
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "point",
+              [
+                "C",
+                1.9
+              ],
+              "",
+              "teal"
+            ]
+          ],
+          "note": "Bottom to top: A (1.9 cm), B (2.1 cm), C (2.6 cm). The sweep tests adjacent A and B and schedules their crossing."
+        },
+        {
+          "label": "Just After: $x=2.1\\,\\mathrm{cm}$",
+          "marks": [
+            [
+              "guide",
+              [
+                [
+                  2.1,
+                  1.6
+                ],
+                [
+                  2.1,
+                  2.8
+                ]
+              ],
+              "",
+              "neutral"
+            ],
+            [
+              "point",
+              [
+                "A",
+                2.1
+              ],
+              "",
+              "blue"
+            ],
+            [
+              "point",
+              [
+                "B",
+                2.1
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "point",
+              [
+                "C",
+                2.1
+              ],
+              "",
+              "teal"
+            ]
+          ],
+          "note": "Bottom to top: B (1.9 cm), A (2.1 cm), C (2.6 cm). A and B have swapped; C is still on top."
+        }
+      ],
+      "footer": "While three segments remain active, if $y_A<y_B<y_C$, then A and C cannot trade places with B still strictly between them. By continuity, an adjacent gap ($y_B-y_A$ or $y_C-y_B$) must reach zero first, or both reach zero together at a three-way crossing.",
+      "height": 522,
+      "span": "full"
+    }
+  ],
+  "prompt": "Explain how a left-to-right sweep-line algorithm detects a crossing by tracking the vertical order of active line segments. Use the same few segments and compare positions immediately before and after a crossing. Explain why a nonadjacent pair cannot exchange order before some adjacent pair collides.",
+  "instructionsSha256": "3ae868eefa0bbf697b1c11c207a9c11950748620442ad605ffc00b6999c634e6",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain how a left-to-right sweep-line algorithm detects a crossing by tracking the vertical order of active line segments. Use the same few segments and compare positions immediately before and after a crossing. Explain why a nonadjacent pair cannot exchange order before some adjacent pair collides."
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 6144,
+  "firstRenderedPanelMs": 19695,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 19695,
+      "renderMs": 38.11
+    }
+  ],
+  "usage": {
+    "input_tokens": 850,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 924,
+    "output_tokens_details": {
+      "reasoning_tokens": 253
+    },
+    "total_tokens": 1774,
+    "attribution": {
+      "items": {
+        "msg_09c44086df157649016b0ba7e4641887d2b62db2abba844317": {
+          "input_tokens": 71,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 71,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_09c44086df157649016b0ba7ea319087d28fbcc73da1fefb73": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 671,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 671
+            }
+          ]
+        },
+        "rs_09c44086df157649016b0ba7ea08a887d28b15ce5240a404ec": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 253
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 777,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 19696,
+  "charsPerSecond": 132,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"frames\",\n  \"headline\": \"A Segment Crossing Swaps Adjacent Neighbors\",\n  \"title\": \"Left-to-right sweep of three fixed segments (illustrative coordinates)\",\n  \"layout\": \"row\",\n  \"limits\": [1.6, 2.4, 1.6, 2.8],\n  \"x\": \"$x$ (cm) → sweep direction\",\n  \"y\": \"$y$ (cm)\",\n  \"key\": \"Blue: A · Orange: B · Teal: C · Dashed: sweep line\",\n  \"functions\": {\n    \"A\": \"x\",\n    \"B\": \"4-x\",\n    \"C\": \"2.6\"\n  },\n  \"base\": [\n    [\"curve\", [\"A\", [1.7, 2.3]], \"\", \"blue\"],\n    [\"curve\", [\"B\", [1.7, 2.3]], \"\", \"orange\"],\n    [\"curve\", [\"C\", [1.7, 2.3]], \"\", \"teal\"],\n    [\"label\", [\"C\", 2.3], \"$C$\", \"teal\"],\n    [\"point\", [\"A\", 2], \"A–B crossing: $(2,2)$ cm\", \"black\"]\n  ],\n  \"frames\": [\n    {\n      \"label\": \"Just Before: $x=1.9\\\\,\\\\mathrm{cm}$\",\n      \"marks\": [\n        [\"guide\", [[1.9, 1.6], [1.9, 2.8]], \"\", \"neutral\"],\n        [\"point\", [\"A\", 1.9], \"\", \"blue\"],\n        [\"point\", [\"B\", 1.9], \"\", \"orange\"],\n        [\"point\", [\"C\", 1.9], \"\", \"teal\"]\n      ],\n      \"note\": \"Bottom to top: A (1.9 cm), B (2.1 cm), C (2.6 cm). The sweep tests adjacent A and B and schedules their crossing.\"\n    },\n    {\n      \"label\": \"Just After: $x=2.1\\\\,\\\\mathrm{cm}$\",\n      \"marks\": [\n        [\"guide\", [[2.1, 1.6], [2.1, 2.8]], \"\", \"neutral\"],\n        [\"point\", [\"A\", 2.1], \"\", \"blue\"],\n        [\"point\", [\"B\", 2.1], \"\", \"orange\"],\n        [\"point\", [\"C\", 2.1], \"\", \"teal\"]\n      ],\n      \"note\": \"Bottom to top: B (1.9 cm), A (2.1 cm), C (2.6 cm). A and B have swapped; C is still on top.\"\n    }\n  ],\n  \"footer\": \"While three segments remain active, if $y_A<y_B<y_C$, then A and C cannot trade places with B still strictly between them. By continuity, an adjacent gap ($y_B-y_A$ or $y_C-y_B$) must reach zero first, or both reach zero together at a three-way crossing.\"\n}",
+  "status": "complete",
+  "elapsedMs": 19696,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 36,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 36,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "sweep-active-order--sol--compact.png",
+    "sha256": "74060c22e71df49f06375840d54a738863e6e6d7d114d32ea6b36510ad502eef"
+  }
+}

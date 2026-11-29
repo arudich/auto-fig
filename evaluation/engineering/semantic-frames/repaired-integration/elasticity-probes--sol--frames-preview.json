@@ -1,0 +1,157 @@
+{
+  "id": "elasticity-probes",
+  "model": "gpt-6.2-sol",
+  "condition": "frames-preview",
+  "mode": "offline",
+  "sourceBatch": "semantic-frames/integration",
+  "source": "elasticity-probes--sol--frames-preview.json",
+  "instructionsSha256": "0bda08f345345985a396642f0ee923ebb71e98975d892f377fc4269cb122b234",
+  "rawSha256": "dcaa3e3765bce76625434a3395afc53df63e5c13bbd125882b1795d8c6a410e5",
+  "originalStatus": "complete",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "A Steeper Load Exponent Cuts Fatigue Life More",
+      "layout": "row",
+      "setup": "Illustrative model: $N/N_0=(F/F_0)^{-m}$. Both cases start at $N/N_0=1$ and receive the same 20% load increase.",
+      "x": "Load ratio $F/F_0$ (unitless)",
+      "y": "Retained fatigue life $N/N_0$ (unitless)",
+      "limits": [
+        0.96,
+        1.37,
+        0.15,
+        1.1
+      ],
+      "functions": {
+        "m2": "x^(-2)",
+        "m5": "x^(-5)"
+      },
+      "base": [
+        [
+          "guide",
+          [
+            [
+              1.2,
+              0.25
+            ],
+            [
+              1.2,
+              1.02
+            ]
+          ],
+          "",
+          "neutral"
+        ],
+        [
+          "arrow",
+          [
+            [
+              1,
+              0.22
+            ],
+            [
+              1.2,
+              0.22
+            ]
+          ],
+          "+20% load",
+          "neutral"
+        ],
+        [
+          "point",
+          [
+            1,
+            1
+          ],
+          "",
+          "neutral"
+        ]
+      ],
+      "frames": [
+        {
+          "label": "Load Exponent $m=2$",
+          "marks": [
+            [
+              "curve",
+              [
+                "m2",
+                [
+                  1,
+                  1.2
+                ]
+              ],
+              "",
+              "blue"
+            ],
+            [
+              "point",
+              [
+                "m2",
+                1.2
+              ],
+              "69.4% retained",
+              "blue"
+            ]
+          ]
+        },
+        {
+          "label": "Load Exponent $m=5$",
+          "marks": [
+            [
+              "curve",
+              [
+                "m5",
+                [
+                  1,
+                  1.2
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "point",
+              [
+                "m5",
+                1.2
+              ],
+              "40.2% retained",
+              "orange"
+            ]
+          ]
+        }
+      ],
+      "footer": "Each unit increase in $m$ multiplies retained life by another factor of $1/1.2$, so the same load step costs more life at $m=5$.",
+      "height": 487,
+      "span": "full",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 32,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 251,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 251,
+      "renderMs": 20.45
+    }
+  ],
+  "totalMs": 251,
+  "charsPerSecond": 4617,
+  "status": "complete"
+}

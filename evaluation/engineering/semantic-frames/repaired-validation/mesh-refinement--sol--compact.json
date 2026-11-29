@@ -1,0 +1,285 @@
+{
+  "id": "mesh-refinement",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "mode": "offline",
+  "sourceBatch": "semantic-frames/validation",
+  "source": "mesh-refinement--sol--compact.json",
+  "instructionsSha256": "6c3da767fb4c808b059b0f26231c083660f8b1d5e29085dea796b1788ae9692b",
+  "rawSha256": "ece3ee2f69f395adedb007e86d20a58c2b9b868750dc803992825d89d93754b9",
+  "originalStatus": "complete",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "Refinement Buys Accuracy Where Curvature Is High",
+      "setup": "Illustrative example · Same function, same four intervals, same linear interpolation. The function has $f''=2$ in the shaded interval and is linear outside it.",
+      "key": "Blue dots: mesh nodes · Orange: interpolation error",
+      "limits": [
+        0,
+        4,
+        0,
+        0.3
+      ],
+      "x": "Position x",
+      "y": "Absolute error |Iₕf − f|",
+      "base": [
+        [
+          "area",
+          [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              0.3
+            ],
+            [
+              2,
+              0.3
+            ]
+          ],
+          "",
+          "neutral"
+        ],
+        [
+          "guide",
+          [
+            [
+              0,
+              0.25
+            ],
+            [
+              4,
+              0.25
+            ]
+          ],
+          "",
+          "neutral"
+        ]
+      ],
+      "frames": [
+        {
+          "label": "Uniform Mesh",
+          "marks": [
+            [
+              "line",
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "curve",
+              [
+                "(x-2)*(3-x)",
+                [
+                  2,
+                  3
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "line",
+              [
+                [
+                  3,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "points",
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ]
+              ],
+              "",
+              "blue"
+            ],
+            [
+              "point",
+              [
+                2.5,
+                0.25
+              ],
+              "",
+              "orange"
+            ]
+          ],
+          "note": "Peak error: ¼. Splitting the straight region adds no accuracy."
+        },
+        {
+          "label": "Adapted Mesh",
+          "marks": [
+            [
+              "line",
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "curve",
+              [
+                "(x-2)*(2.5-x)",
+                [
+                  2,
+                  2.5
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "curve",
+              [
+                "(x-2.5)*(3-x)",
+                [
+                  2.5,
+                  3
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "line",
+              [
+                [
+                  3,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "points",
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2.5,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ]
+              ],
+              "",
+              "blue"
+            ],
+            [
+              "points",
+              [
+                [
+                  2.25,
+                  0.0625
+                ],
+                [
+                  2.75,
+                  0.0625
+                ]
+              ],
+              "",
+              "orange"
+            ]
+          ],
+          "note": "Peak error: ¹⁄₁₆. Halving the interval width where the function bends cuts the peak error by 4×."
+        }
+      ],
+      "height": 495,
+      "span": "full",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 29,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 61,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 61,
+      "renderMs": 4.17
+    }
+  ],
+  "totalMs": 61,
+  "charsPerSecond": 25692,
+  "status": "complete"
+}

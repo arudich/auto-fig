@@ -1,0 +1,140 @@
+{
+  "id": "pivot-tipping",
+  "model": "gpt-6.2-sol",
+  "condition": "full",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "box-tipping",
+      "kind": "vector",
+      "span": "full",
+      "headline": "Why a Tilted Box Returns or Tips Over",
+      "title": "The Same Uniform Box and Floor Corner, Released From Rest",
+      "titleRole": "subtitle",
+      "height": 530,
+      "program": "const W=170,H=216,px=245,py=319,dy=370,ink='#253449',muted='#596779',blue='#355f97',teal='#146c5a',red='#a12e36'; const txt=(x,y,s,n=17,c=ink,a='middle',b=false)=>draw('text',{x,y,'font-size':n,fill:c,'text-anchor':a,'font-weight':b?700:400},s); const line=(x,y,X,Y,c,w=1,d='')=>draw('line',{x1:x,y1:y,x2:X,y2:Y,stroke:c,'stroke-width':w,'stroke-dasharray':d}); const dot=(x,y,r,c)=>draw('circle',{cx:x,cy:y,r,fill:c,stroke:'white','stroke-width':2}); line(500,12,500,447,'#d5dce4'); for(const [ox,deg] of [[19,14],[519,58]]){const t=deg*Math.PI/180,c=Math.cos(t),s=Math.sin(t),x0=ox+px; const at=(u,v)=>[x0+u*c+v*s,py+u*s-v*c]; const P=at(0,0),A=at(-W,0),B=at(-W,H),C=at(0,H),M=at(-W/2,H/2); const [mx,my]=M; const left=mx<x0,k=left?teal:red; txt(ox+230,27,left?'Small Tilt · 14°':'Past the Balance Point · 58°',22,ink,'middle',true); draw('polygon',{points:[P,A,B,C].map(q=>q.join(',')).join(' '),fill:'#d9e8fa',stroke:blue,'stroke-width':2.5,'stroke-linejoin':'round'}); line(...A,...P,blue,6); line(ox+24,py,ox+446,py,ink,2); for(let x=ox+32;x<ox+447;x+=17)line(x,py+1,x-6,py+8,'#bbc4ce'); line(x0,50,x0,dy,muted,1.4,'5 5'); line(mx,my,mx,dy,blue,1.8,'5 5'); fig.arrow([mx,my],[mx,my+66],blue); dot(mx,my,6,blue); const labelx=mx+(left?-12:12),anchor=left?'end':'start'; txt(labelx,my+5,'Center of Mass',16,ink,anchor); txt(labelx,my+55,'Gravity (mg)',16,blue,anchor,true); dot(x0,py,6,ink); txt(x0+10,345,'Pivot',15,ink,'start'); line(x0,dy-7,x0,dy+7,ink,2); line(mx,dy-7,mx,dy+7,k,2); fig.arrow([x0,dy],[mx,dy],k); txt((mx+x0)/2,398,left?'d < 0':'d > 0',20,k,'middle',true); txt(ox+230,433,left?'↺  Counterclockwise: Returns to Base':'↻  Clockwise: Tips Over',21,k,'middle',true); } line(45,451,955,451,'#d5dce4'); txt(500,478,'d = horizontal distance from the pivot to gravity’s line of action, signed positive to the right.',18); const balance=(Math.atan(W/H)*180/Math.PI).toFixed(1); txt(500,507,'Gravity’s torque is −mgd (counterclockwise positive). Directly over the pivot ('+balance+'°), d = 0.',18);"
+    }
+  ],
+  "prompt": "Show why a rigid box tilted about a floor corner can return to its base at a small angle but tip over after its center of mass passes over the pivot. Keep the same box and pivot in both views. Make it possible to see the direction of gravity and the lever arm that changes sign.",
+  "instructionsSha256": "273d9bc8a31177966aeeb1e37217233caae651894d6136c11972ba24bba7bd2a",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Show why a rigid box tilted about a floor corner can return to its base at a small angle but tip over after its center of mass passes over the pivot. Keep the same box and pivot in both views. Make it possible to see the direction of gravity and the lever arm that changes sign."
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 17368,
+  "firstRenderedPanelMs": 33351,
+  "panels": [
+    {
+      "id": "box-tipping",
+      "kind": "vector",
+      "readyMs": 33351,
+      "renderMs": 143.34
+    }
+  ],
+  "usage": {
+    "input_tokens": 6473,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1609,
+    "output_tokens_details": {
+      "reasoning_tokens": 722
+    },
+    "total_tokens": 8082,
+    "attribution": {
+      "items": {
+        "msg_0537eb7b1ddb5516016b0ba7e470e887d291a278c91a082a1f": {
+          "input_tokens": 76,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 76,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0537eb7b1ddb5516016b0ba7f56a3487d2b50ccb6cf7671762": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 887,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 887
+            }
+          ]
+        },
+        "rs_0537eb7b1ddb5516016b0ba7f075a487d2afa7ca02bb228d39": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        },
+        "rs_0537eb7b1ddb5516016b0ba7f56a3887d299c26d821d5b2069": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 206
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6395,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 33353,
+  "charsPerSecond": 140,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"box-tipping\",\"kind\":\"vector\",\"span\":\"full\",\"headline\":\"Why a Tilted Box Returns or Tips Over\",\"title\":\"The Same Uniform Box and Floor Corner, Released From Rest\",\"titleRole\":\"subtitle\",\"height\":530,\"program\":\"const W=170,H=216,px=245,py=319,dy=370,ink='#253449',muted='#596779',blue='#355f97',teal='#146c5a',red='#a12e36'; const txt=(x,y,s,n=17,c=ink,a='middle',b=false)=>draw('text',{x,y,'font-size':n,fill:c,'text-anchor':a,'font-weight':b?700:400},s); const line=(x,y,X,Y,c,w=1,d='')=>draw('line',{x1:x,y1:y,x2:X,y2:Y,stroke:c,'stroke-width':w,'stroke-dasharray':d}); const dot=(x,y,r,c)=>draw('circle',{cx:x,cy:y,r,fill:c,stroke:'white','stroke-width':2}); line(500,12,500,447,'#d5dce4'); for(const [ox,deg] of [[19,14],[519,58]]){const t=deg*Math.PI/180,c=Math.cos(t),s=Math.sin(t),x0=ox+px; const at=(u,v)=>[x0+u*c+v*s,py+u*s-v*c]; const P=at(0,0),A=at(-W,0),B=at(-W,H),C=at(0,H),M=at(-W/2,H/2); const [mx,my]=M; const left=mx<x0,k=left?teal:red; txt(ox+230,27,left?'Small Tilt · 14°':'Past the Balance Point · 58°',22,ink,'middle',true); draw('polygon',{points:[P,A,B,C].map(q=>q.join(',')).join(' '),fill:'#d9e8fa',stroke:blue,'stroke-width':2.5,'stroke-linejoin':'round'}); line(...A,...P,blue,6); line(ox+24,py,ox+446,py,ink,2); for(let x=ox+32;x<ox+447;x+=17)line(x,py+1,x-6,py+8,'#bbc4ce'); line(x0,50,x0,dy,muted,1.4,'5 5'); line(mx,my,mx,dy,blue,1.8,'5 5'); fig.arrow([mx,my],[mx,my+66],blue); dot(mx,my,6,blue); const labelx=mx+(left?-12:12),anchor=left?'end':'start'; txt(labelx,my+5,'Center of Mass',16,ink,anchor); txt(labelx,my+55,'Gravity (mg)',16,blue,anchor,true); dot(x0,py,6,ink); txt(x0+10,345,'Pivot',15,ink,'start'); line(x0,dy-7,x0,dy+7,ink,2); line(mx,dy-7,mx,dy+7,k,2); fig.arrow([x0,dy],[mx,dy],k); txt((mx+x0)/2,398,left?'d < 0':'d > 0',20,k,'middle',true); txt(ox+230,433,left?'↺  Counterclockwise: Returns to Base':'↻  Clockwise: Tips Over',21,k,'middle',true); } line(45,451,955,451,'#d5dce4'); txt(500,478,'d = horizontal distance from the pivot to gravity’s line of action, signed positive to the right.',18); const balance=(Math.atan(W/H)*180/Math.PI).toFixed(1); txt(500,507,'Gravity’s torque is −mgd (counterclockwise positive). Directly over the pivot ('+balance+'°), d = 0.',18);\"}",
+  "status": "complete",
+  "elapsedMs": 33353,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "box-tipping",
+        "labelCount": 14,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "box-tipping",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "box-tipping",
+          "labelCount": 14,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "pivot-tipping--sol--full.png",
+    "sha256": "fb2cd613923e9d59344770e588437c027b38a303ad503c2a2134851c0d06bfe7"
+  }
+}

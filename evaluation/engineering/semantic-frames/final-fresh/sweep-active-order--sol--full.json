@@ -1,0 +1,133 @@
+{
+  "id": "sweep-active-order",
+  "model": "gpt-6.2-sol",
+  "condition": "full",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "sweep",
+      "kind": "vector",
+      "span": "full",
+      "headline": "A Sweep Line Detects Crossings Between Vertical Neighbors",
+      "title": "The Same Three Segments Just Before, At, and Just After a Crossing",
+      "height": 556,
+      "program": "const ink='#243447',muted='#526477',grid='#9aabbb'; const seg=[{id:'A',color:'#355f97',y:x=>2-.65*x},{id:'B',color:'#a12e36',y:x=>2+.65*x},{id:'C',color:'#146c5a',y:x=>4}]; const f=fig.frame([50,77,900,216],[-2,2],[.4,4.7]); const T=(x,y,s,n=19,c=ink,a='middle',bold=false)=>draw('text',{x,y,'font-size':n,fill:c,'text-anchor':a,'font-weight':bold?700:400},s); const cuts=[[-.65,'Just Before'],[0,'At the Crossing'],[.65,'Just After']]; for(const [x,label] of cuts){const [px]=f.at(x,0);draw('line',{x1:px,y1:70,x2:px,y2:300,stroke:x===0?muted:grid,'stroke-width':x===0?2:1.6,'stroke-dasharray':'5 5'});T(px,56,label,18,ink,'middle',true);} fig.arrow([103,55],[225,55],muted);T(164,37,'Sweep Direction',15,muted); for(const s of seg){f.line([-1.85,s.y(-1.85)],[1.85,s.y(1.85)],s.color,4);const [lx,ly]=f.at(-1.85,s.y(-1.85));T(lx-12,ly+6,s.id,20,s.color,'end',true);const [rx,ry]=f.at(1.85,s.y(1.85));T(rx+12,ry+6,s.id,20,s.color,'start',true);} for(const [x] of cuts){const [px]=f.at(x,0);const levels=seg.map(s=>({id:s.id,y:s.y(x),color:s.color})).sort((a,b)=>b.y-a.y);for(const s of levels){if(x===0&&s.id==='B')continue;const [,py]=f.at(x,s.y);draw('circle',{cx:px,cy:py,r:x===0&&s.id==='A'?8:5.5,fill:'#fff',stroke:x===0&&s.id==='A'?ink:s.color,'stroke-width':3});} fig.rect({x:px-68,y:315,width:136,height:38,rx:8,fill:x===0?'#e8edf2':'#f4f7fa',stroke:'#c4ced7'});T(px,341,x===0?'C > A = B':levels.map(s=>s.id).join(' > '),20,ink,'middle',true);} T(170,329,'Active Order',18,ink,'middle',true);T(170,349,'Highest to Lowest',15,muted);T(500,385,'Test neighboring pairs for future intersections. At this event, swap A and B.',20);fig.rect({x:50,y:414,width:900,height:124,rx:10,fill:'#f4f7fa',stroke:'#c4ced7'});T(72,445,'Why a Nonadjacent Pair Cannot Swap First',21,ink,'start',true);T(72,475,'Before the crossing, A is between C and B. While that order holds, y_C ≥ y_A ≥ y_B.',19,ink,'start');T(72,505,'If C and B meet, A must meet them too, unless a neighboring pair has already met.',19,ink,'start');"
+    }
+  ],
+  "prompt": "Explain how a left-to-right sweep-line algorithm detects a crossing by tracking the vertical order of active line segments. Use the same few segments and compare positions immediately before and after a crossing. Explain why a nonadjacent pair cannot exchange order before some adjacent pair collides.",
+  "instructionsSha256": "273d9bc8a31177966aeeb1e37217233caae651894d6136c11972ba24bba7bd2a",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain how a left-to-right sweep-line algorithm detects a crossing by tracking the vertical order of active line segments. Use the same few segments and compare positions immediately before and after a crossing. Explain why a nonadjacent pair cannot exchange order before some adjacent pair collides."
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 5193,
+  "firstRenderedPanelMs": 22327,
+  "panels": [
+    {
+      "id": "sweep",
+      "kind": "vector",
+      "readyMs": 22327,
+      "renderMs": 141.29
+    }
+  ],
+  "usage": {
+    "input_tokens": 6468,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1043,
+    "output_tokens_details": {
+      "reasoning_tokens": 185
+    },
+    "total_tokens": 7511,
+    "attribution": {
+      "items": {
+        "msg_06331ecadb6f4bc2016b0ba7f92b8487d2949f200b0c646ef4": {
+          "input_tokens": 71,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 71,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_06331ecadb6f4bc2016b0ba7fd9bbc87d2a21a2a1c21e9c7f0": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 858,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 858
+            }
+          ]
+        },
+        "rs_06331ecadb6f4bc2016b0ba7fd72cc87d2b7a8f819c83c6d34": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 185
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6395,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 22329,
+  "charsPerSecond": 131,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"sweep\",\"kind\":\"vector\",\"span\":\"full\",\"headline\":\"A Sweep Line Detects Crossings Between Vertical Neighbors\",\"title\":\"The Same Three Segments Just Before, At, and Just After a Crossing\",\"height\":556,\"program\":\"const ink='#243447',muted='#526477',grid='#9aabbb'; const seg=[{id:'A',color:'#355f97',y:x=>2-.65*x},{id:'B',color:'#a12e36',y:x=>2+.65*x},{id:'C',color:'#146c5a',y:x=>4}]; const f=fig.frame([50,77,900,216],[-2,2],[.4,4.7]); const T=(x,y,s,n=19,c=ink,a='middle',bold=false)=>draw('text',{x,y,'font-size':n,fill:c,'text-anchor':a,'font-weight':bold?700:400},s); const cuts=[[-.65,'Just Before'],[0,'At the Crossing'],[.65,'Just After']]; for(const [x,label] of cuts){const [px]=f.at(x,0);draw('line',{x1:px,y1:70,x2:px,y2:300,stroke:x===0?muted:grid,'stroke-width':x===0?2:1.6,'stroke-dasharray':'5 5'});T(px,56,label,18,ink,'middle',true);} fig.arrow([103,55],[225,55],muted);T(164,37,'Sweep Direction',15,muted); for(const s of seg){f.line([-1.85,s.y(-1.85)],[1.85,s.y(1.85)],s.color,4);const [lx,ly]=f.at(-1.85,s.y(-1.85));T(lx-12,ly+6,s.id,20,s.color,'end',true);const [rx,ry]=f.at(1.85,s.y(1.85));T(rx+12,ry+6,s.id,20,s.color,'start',true);} for(const [x] of cuts){const [px]=f.at(x,0);const levels=seg.map(s=>({id:s.id,y:s.y(x),color:s.color})).sort((a,b)=>b.y-a.y);for(const s of levels){if(x===0&&s.id==='B')continue;const [,py]=f.at(x,s.y);draw('circle',{cx:px,cy:py,r:x===0&&s.id==='A'?8:5.5,fill:'#fff',stroke:x===0&&s.id==='A'?ink:s.color,'stroke-width':3});} fig.rect({x:px-68,y:315,width:136,height:38,rx:8,fill:x===0?'#e8edf2':'#f4f7fa',stroke:'#c4ced7'});T(px,341,x===0?'C > A = B':levels.map(s=>s.id).join(' > '),20,ink,'middle',true);} T(170,329,'Active Order',18,ink,'middle',true);T(170,349,'Highest to Lowest',15,muted);T(500,385,'Test neighboring pairs for future intersections. At this event, swap A and B.',20);fig.rect({x:50,y:414,width:900,height:124,rx:10,fill:'#f4f7fa',stroke:'#c4ced7'});T(72,445,'Why a Nonadjacent Pair Cannot Swap First',21,ink,'start',true);T(72,475,'Before the crossing, A is between C and B. While that order holds, y_C ≥ y_A ≥ y_B.',19,ink,'start');T(72,505,'If C and B meet, A must meet them too, unless a neighboring pair has already met.',19,ink,'start');\"}",
+  "status": "complete",
+  "elapsedMs": 22329,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "sweep",
+        "labelCount": 19,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "sweep",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "sweep",
+          "labelCount": 19,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "sweep-active-order--sol--full.png",
+    "sha256": "2cab644a79aba2dfc25fbeda8d828b376f00df2c9c3c9747a831fe46c2083829"
+  }
+}

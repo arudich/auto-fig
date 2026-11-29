@@ -1,0 +1,434 @@
+{
+  "id": "fan-state-track",
+  "model": "gpt-6.2-sol",
+  "condition": "frames-preview",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "Hysteresis Prevents Cooling Fan Chatter Near the Setpoint",
+      "layout": "stack",
+      "setup": "Both controllers start OFF and read the same illustrative temperature sequence.",
+      "key": "Blue: temperature · Teal: fan ON · Gray: fan OFF",
+      "xLabel": "Sample number",
+      "yLabel": "Temperature (°C)",
+      "limits": [
+        0.5,
+        12.5,
+        26,
+        32.5
+      ],
+      "points": {
+        "A": [
+          1,
+          27,
+          "blue"
+        ],
+        "B": [
+          2,
+          30.4,
+          "blue"
+        ],
+        "C": [
+          3,
+          29.7,
+          "blue"
+        ],
+        "D": [
+          4,
+          30.3,
+          "blue"
+        ],
+        "E": [
+          5,
+          29.7,
+          "blue"
+        ],
+        "F": [
+          6,
+          31.2,
+          "blue"
+        ],
+        "G": [
+          7,
+          29.7,
+          "blue"
+        ],
+        "H": [
+          8,
+          30.3,
+          "blue"
+        ],
+        "I": [
+          9,
+          29.7,
+          "blue"
+        ],
+        "J": [
+          10,
+          27,
+          "blue"
+        ]
+      },
+      "base": [
+        [
+          "path",
+          [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J"
+          ],
+          "",
+          "blue"
+        ],
+        [
+          "points",
+          [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J"
+          ],
+          "",
+          "blue"
+        ]
+      ],
+      "frames": [
+        {
+          "label": "Single Threshold",
+          "marks": [
+            [
+              "guide",
+              [
+                [
+                  1,
+                  30
+                ],
+                [
+                  10,
+                  30
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "label",
+              [
+                11.2,
+                30
+              ],
+              "30 °C threshold",
+              "orange"
+            ]
+          ],
+          "tracks": [
+            {
+              "label": "Fan after reading · 8 switches",
+              "at": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "I",
+                "J"
+              ],
+              "states": [
+                "OFF",
+                "ON",
+                "OFF",
+                "ON",
+                "OFF",
+                "ON",
+                "OFF",
+                "ON",
+                "OFF",
+                "OFF"
+              ],
+              "colors": {
+                "OFF": "neutral",
+                "ON": "teal"
+              }
+            }
+          ],
+          "note": "ON at $T \\ge 30\\,°\\mathrm{C}$; OFF below it."
+        },
+        {
+          "label": "Separate On and Off Thresholds",
+          "marks": [
+            [
+              "guide",
+              [
+                [
+                  1,
+                  31
+                ],
+                [
+                  10,
+                  31
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "guide",
+              [
+                [
+                  1,
+                  28
+                ],
+                [
+                  10,
+                  28
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "label",
+              [
+                11.2,
+                31
+              ],
+              "31 °C: switch on",
+              "orange"
+            ],
+            [
+              "label",
+              [
+                11.2,
+                28
+              ],
+              "28 °C: switch off",
+              "orange"
+            ],
+            [
+              "label",
+              [
+                3,
+                29.2
+              ],
+              "29.7 °C",
+              "blue"
+            ],
+            [
+              "label",
+              [
+                7,
+                29.2
+              ],
+              "29.7 °C",
+              "blue"
+            ]
+          ],
+          "tracks": [
+            {
+              "label": "Fan before reading",
+              "at": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "I",
+                "J"
+              ],
+              "states": [
+                "OFF",
+                "OFF",
+                "OFF",
+                "OFF",
+                "OFF",
+                "OFF",
+                "ON",
+                "ON",
+                "ON",
+                "ON"
+              ],
+              "colors": {
+                "OFF": "neutral",
+                "ON": "teal"
+              }
+            },
+            {
+              "label": "Fan after reading · 2 switches",
+              "at": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "I",
+                "J"
+              ],
+              "states": [
+                "OFF",
+                "OFF",
+                "OFF",
+                "OFF",
+                "OFF",
+                "ON",
+                "ON",
+                "ON",
+                "ON",
+                "OFF"
+              ],
+              "colors": {
+                "OFF": "neutral",
+                "ON": "teal"
+              }
+            }
+          ],
+          "note": "Switch ON at or above 31 °C, switch OFF at or below 28 °C, and keep the previous state in between."
+        }
+      ],
+      "footer": "At the same 29.7 °C, the fan stays OFF at sample 3 but stays ON at sample 7. Inside the band, the temperature alone does not determine the fan state.",
+      "height": 1150,
+      "span": "full",
+      "title": ""
+    }
+  ],
+  "prompt": "Show why hysteresis keeps a cooling fan from chattering when temperature fluctuates near a threshold. Compare a single switching threshold with separate switch-on and switch-off thresholds for the same temperature sequence. Make the effect of previous fan state visible. Use data-first frames.",
+  "instructionsSha256": "3ae868eefa0bbf697b1c11c207a9c11950748620442ad605ffc00b6999c634e6",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Show why hysteresis keeps a cooling fan from chattering when temperature fluctuates near a threshold. Compare a single switching threshold with separate switch-on and switch-off thresholds for the same temperature sequence. Make the effect of previous fan state visible. Use data-first frames.",
+    "drawing_contract": "frames"
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 7751,
+  "firstRenderedPanelMs": 27967,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 27967,
+      "renderMs": 7.57
+    }
+  ],
+  "usage": {
+    "input_tokens": 854,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1340,
+    "output_tokens_details": {
+      "reasoning_tokens": 330
+    },
+    "total_tokens": 2194,
+    "attribution": {
+      "items": {
+        "msg_06383f16487c304c016b0ba77443a487d288454bed0c794e34": {
+          "input_tokens": 75,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 75,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_06383f16487c304c016b0ba77ba2bc87d2a10d6ac1cf91b98f": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1010,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1010
+            }
+          ]
+        },
+        "rs_06383f16487c304c016b0ba77ba2c087d29756262f0de1d1c7": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 330
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 777,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 27968,
+  "charsPerSecond": 135,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"frames\",\n  \"headline\": \"Hysteresis Prevents Cooling Fan Chatter Near the Setpoint\",\n  \"layout\": \"stack\",\n  \"setup\": \"Both controllers start OFF and read the same illustrative temperature sequence.\",\n  \"key\": \"Blue: temperature · Teal: fan ON · Gray: fan OFF\",\n  \"xLabel\": \"Sample number\",\n  \"yLabel\": \"Temperature (°C)\",\n  \"limits\": [0.5, 12.5, 26, 32.5],\n  \"points\": {\n    \"A\": [1, 27, \"blue\"],\n    \"B\": [2, 30.4, \"blue\"],\n    \"C\": [3, 29.7, \"blue\"],\n    \"D\": [4, 30.3, \"blue\"],\n    \"E\": [5, 29.7, \"blue\"],\n    \"F\": [6, 31.2, \"blue\"],\n    \"G\": [7, 29.7, \"blue\"],\n    \"H\": [8, 30.3, \"blue\"],\n    \"I\": [9, 29.7, \"blue\"],\n    \"J\": [10, 27, \"blue\"]\n  },\n  \"base\": [\n    [\"path\", [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\", \"G\", \"H\", \"I\", \"J\"], \"\", \"blue\"],\n    [\"points\", [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\", \"G\", \"H\", \"I\", \"J\"], \"\", \"blue\"]\n  ],\n  \"frames\": [\n    {\n      \"label\": \"Single Threshold\",\n      \"marks\": [\n        [\"guide\", [[1, 30], [10, 30]], \"\", \"orange\"],\n        [\"label\", [11.2, 30], \"30 °C threshold\", \"orange\"]\n      ],\n      \"tracks\": [\n        {\n          \"label\": \"Fan after reading · 8 switches\",\n          \"at\": [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\", \"G\", \"H\", \"I\", \"J\"],\n          \"states\": [\"OFF\", \"ON\", \"OFF\", \"ON\", \"OFF\", \"ON\", \"OFF\", \"ON\", \"OFF\", \"OFF\"],\n          \"colors\": {\"OFF\": \"neutral\", \"ON\": \"teal\"}\n        }\n      ],\n      \"note\": \"ON at $T \\\\ge 30\\\\,°\\\\mathrm{C}$; OFF below it.\"\n    },\n    {\n      \"label\": \"Separate On and Off Thresholds\",\n      \"marks\": [\n        [\"guide\", [[1, 31], [10, 31]], \"\", \"orange\"],\n        [\"guide\", [[1, 28], [10, 28]], \"\", \"orange\"],\n        [\"label\", [11.2, 31], \"31 °C: switch on\", \"orange\"],\n        [\"label\", [11.2, 28], \"28 °C: switch off\", \"orange\"],\n        [\"label\", [3, 29.2], \"29.7 °C\", \"blue\"],\n        [\"label\", [7, 29.2], \"29.7 °C\", \"blue\"]\n      ],\n      \"tracks\": [\n        {\n          \"label\": \"Fan before reading\",\n          \"at\": [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\", \"G\", \"H\", \"I\", \"J\"],\n          \"states\": [\"OFF\", \"OFF\", \"OFF\", \"OFF\", \"OFF\", \"OFF\", \"ON\", \"ON\", \"ON\", \"ON\"],\n          \"colors\": {\"OFF\": \"neutral\", \"ON\": \"teal\"}\n        },\n        {\n          \"label\": \"Fan after reading · 2 switches\",\n          \"at\": [\"A\", \"B\", \"C\", \"D\", \"E\", \"F\", \"G\", \"H\", \"I\", \"J\"],\n          \"states\": [\"OFF\", \"OFF\", \"OFF\", \"OFF\", \"OFF\", \"ON\", \"ON\", \"ON\", \"ON\", \"OFF\"],\n          \"colors\": {\"OFF\": \"neutral\", \"ON\": \"teal\"}\n        }\n      ],\n      \"note\": \"Switch ON at or above 31 °C, switch OFF at or below 28 °C, and keep the previous state in between.\"\n    }\n  ],\n  \"footer\": \"At the same 29.7 °C, the fan stays OFF at sample 3 but stays ON at sample 7. Inside the band, the temperature alone does not determine the fan state.\"\n}",
+  "status": "complete",
+  "elapsedMs": 27968,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 66,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 66,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "fan-state-track--sol--frames-preview.png",
+    "sha256": "ea1951e1b6e9970bb713e1af67322f3701bd97f49bd7ca4657f9232a9426c13b"
+  }
+}

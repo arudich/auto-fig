@@ -1,0 +1,170 @@
+{
+  "id": "line-search",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "mode": "offline",
+  "sourceBatch": "semantic-frames/validation",
+  "source": "line-search--sol--compact.json",
+  "instructionsSha256": "f56297594165cf6f029b0b3e163702657f42a03c55ad85e4926123e87d652145",
+  "rawSha256": "7a7c02c16e422a18b26b9ea35d70423dd3b789f3b34564da8561b0fe8b84fe1a",
+  "originalStatus": "failed",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "Backtracking Tests for Sufficient Decrease",
+      "setup": "Illustrative example: Fix the start $x$ and direction $p$. Along that direction, $\\phi(\\alpha)=f(x+\\alpha p)=4-4\\alpha+3\\alpha^2$. Accept if $\\phi(\\alpha)\\le\\phi(0)+c\\alpha\\phi'(0)=4-2\\alpha$, with $c=1/2$.",
+      "key": "Blue: actual objective. Orange: Armijo acceptance ceiling. Shrink only the step length and stop at the first passing trial.",
+      "x": "Step length α",
+      "y": "Objective value",
+      "limits": [
+        0,
+        1.15,
+        1.65,
+        4.25
+      ],
+      "points": {
+        "Start": [
+          0,
+          4,
+          "neutral"
+        ]
+      },
+      "base": [
+        [
+          "curve",
+          [
+            "4-4*x+3*x^2",
+            [
+              0,
+              1.1
+            ]
+          ],
+          "",
+          "blue"
+        ],
+        [
+          "line",
+          [
+            "Start",
+            [
+              1.1,
+              1.8
+            ]
+          ],
+          "",
+          "orange"
+        ]
+      ],
+      "frames": [
+        {
+          "label": "Try α = 1",
+          "marks": [
+            [
+              "guide",
+              [
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ]
+              ],
+              "",
+              "neutral"
+            ],
+            [
+              "point",
+              [
+                1,
+                3
+              ],
+              "Actual: 3",
+              "blue"
+            ],
+            [
+              "point",
+              [
+                1,
+                2
+              ],
+              "Ceiling: 2",
+              "orange"
+            ]
+          ],
+          "note": "Reject: 3 is below the starting value of 4, but above the ceiling of 2."
+        },
+        {
+          "label": "Halve to α = ½",
+          "marks": [
+            [
+              "guide",
+              [
+                [
+                  0.5,
+                  2.75
+                ],
+                [
+                  0.5,
+                  3
+                ]
+              ],
+              "",
+              "neutral"
+            ],
+            [
+              "point",
+              [
+                0.5,
+                2.75
+              ],
+              "Actual: 2.75",
+              "blue"
+            ],
+            [
+              "point",
+              [
+                0.5,
+                3
+              ],
+              "Ceiling: 3",
+              "orange"
+            ]
+          ],
+          "note": "Accept: 2.75 is below the ceiling of 3."
+        }
+      ],
+      "height": 474,
+      "span": "full",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 37,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 116,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 116,
+      "renderMs": 3.84
+    }
+  ],
+  "totalMs": 116,
+  "charsPerSecond": 11738,
+  "status": "complete"
+}

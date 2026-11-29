@@ -1,0 +1,161 @@
+{
+  "id": "mesh-refinement",
+  "model": "gpt-6.2-sol",
+  "condition": "short-vector",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Refinement Pays Where the Solution Bends",
+      "title": "Illustrative example: linear interpolation with four cells per mesh",
+      "height": 410,
+      "key": "Moving one node into the cell that crosses the kink cuts the peak error by 3×. The straight sections are already exact.",
+      "views": [
+        {
+          "label": "Uniform Mesh",
+          "nodes": [
+            0,
+            0.25,
+            0.5,
+            0.75,
+            1
+          ]
+        },
+        {
+          "label": "Adaptively Refined Mesh",
+          "nodes": [
+            0,
+            0.5,
+            0.625,
+            0.75,
+            1
+          ]
+        }
+      ],
+      "program": "const ink='#233548', muted='#546779', grid='#DCE4EA', fit='#B64C17', tint='#F9D4BC'; const k=0.60, f=x=>Math.abs(x-k), n=view.nodes; const X=x=>55+(w-82)*x, Y=y=>300-350*y; const j=n.findIndex(x=>x>k), a=n[j-1], b=n[j]; const err=f(a)+(f(b)-f(a))*(k-a)/(b-a); const xk=X(k), ye=Y(err), y0=Y(0); fig.text(w/2,25,view.label,20,ink); fig.line([X(0),53],[X(0)+22,53],fit,3); fig.text(X(0)+28,58,'Linear fit',14,fit,'start'); fig.line([X(0.48),53],[X(0.48)+22,53],ink,3); fig.text(X(0.48)+28,58,'f(x) = |x − 0.60|',14,ink,'start'); for(const y of [0,0.2,0.4,0.6]){fig.line([X(0),Y(y)],[X(1),Y(y)],grid,1); fig.text(X(0)-9,Y(y)+5,y.toFixed(1),13,muted,'end');} fig.line([X(0),Y(0.6)],[X(0),y0],grid,1); fig.path([[X(a),Y(f(a))],[xk,ye],[X(b),Y(f(b))],[xk,y0],[X(a),Y(f(a))]],'none',tint,0); fig.path([[X(0),Y(f(0))],[xk,y0],[X(1),Y(f(1))]],ink,'none',2.5); fig.path([[X(a),Y(f(a))],[X(b),Y(f(b))]],fit,'none',3); for(const x of n)fig.circle(X(x),Y(f(x)),4.2,x===a||x===b?fit:ink); fig.line([xk,ye],[xk,y0],fit,2); for(const y of [ye,y0])fig.line([xk-4,y],[xk+4,y],fit,2); fig.text(xk,211,'Peak error: '+err.toFixed(2),16,fit); fig.line([xk,220],[xk,ye-5],fit,1); fig.line([xk,y0+5],[xk,355],grid,1.5); const ym=339; fig.text(X(0)-9,ym+5,'Mesh',12,muted,'end'); fig.line([X(0),ym],[X(1),ym],muted,2); fig.line([X(a),ym],[X(b),ym],fit,5); for(const x of n)fig.line([X(x),ym-7],[X(x),ym+7],ink,1.8); fig.text(X(0),365,'0',13,muted); fig.text(xk,373,'0.60',13,muted); fig.text(X(1),365,'1',13,muted); fig.text(X(1)+15,365,'x',13,muted); fig.text(w/2,399,'Cell width at kink: '+String(b-a),15,fit);"
+    }
+  ],
+  "prompt": "Where does adaptive mesh refinement buy accuracy?",
+  "instructionsSha256": "111d4d9a5ea06864223f6b56efb0d380ac0fc261d76ec231f834eb8cddb1942d",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Where does adaptive mesh refinement buy accuracy?"
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 22433,
+  "firstRenderedPanelMs": 39451,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 39451,
+      "renderMs": 141.19
+    }
+  ],
+  "usage": {
+    "input_tokens": 444,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1918,
+    "output_tokens_details": {
+      "reasoning_tokens": 989
+    },
+    "total_tokens": 2362,
+    "attribution": {
+      "items": {
+        "msg_0611ef528d109a59016b0ba3d9b69087d2bafed4084face4f4": {
+          "input_tokens": 25,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 25,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0611ef528d109a59016b0ba3efcbf087d2b489beade764b9b8": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 929,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 929
+            }
+          ]
+        },
+        "rs_0611ef528d109a59016b0ba3e5f32887d28cc0ba6fbf5624b2": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        },
+        "rs_0611ef528d109a59016b0ba3efcbf487d29d4937ba5c955a8e": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 473
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 417,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 39452,
+  "charsPerSecond": 124,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Refinement Pays Where the Solution Bends\",\n  \"title\": \"Illustrative example: linear interpolation with four cells per mesh\",\n  \"height\": 410,\n  \"key\": \"Moving one node into the cell that crosses the kink cuts the peak error by 3×. The straight sections are already exact.\",\n  \"views\": [\n    {\"label\": \"Uniform Mesh\", \"nodes\": [0, 0.25, 0.5, 0.75, 1]},\n    {\"label\": \"Adaptively Refined Mesh\", \"nodes\": [0, 0.5, 0.625, 0.75, 1]}\n  ],\n  \"program\": \"const ink='#233548', muted='#546779', grid='#DCE4EA', fit='#B64C17', tint='#F9D4BC'; const k=0.60, f=x=>Math.abs(x-k), n=view.nodes; const X=x=>55+(w-82)*x, Y=y=>300-350*y; const j=n.findIndex(x=>x>k), a=n[j-1], b=n[j]; const err=f(a)+(f(b)-f(a))*(k-a)/(b-a); const xk=X(k), ye=Y(err), y0=Y(0); fig.text(w/2,25,view.label,20,ink); fig.line([X(0),53],[X(0)+22,53],fit,3); fig.text(X(0)+28,58,'Linear fit',14,fit,'start'); fig.line([X(0.48),53],[X(0.48)+22,53],ink,3); fig.text(X(0.48)+28,58,'f(x) = |x − 0.60|',14,ink,'start'); for(const y of [0,0.2,0.4,0.6]){fig.line([X(0),Y(y)],[X(1),Y(y)],grid,1); fig.text(X(0)-9,Y(y)+5,y.toFixed(1),13,muted,'end');} fig.line([X(0),Y(0.6)],[X(0),y0],grid,1); fig.path([[X(a),Y(f(a))],[xk,ye],[X(b),Y(f(b))],[xk,y0],[X(a),Y(f(a))]],'none',tint,0); fig.path([[X(0),Y(f(0))],[xk,y0],[X(1),Y(f(1))]],ink,'none',2.5); fig.path([[X(a),Y(f(a))],[X(b),Y(f(b))]],fit,'none',3); for(const x of n)fig.circle(X(x),Y(f(x)),4.2,x===a||x===b?fit:ink); fig.line([xk,ye],[xk,y0],fit,2); for(const y of [ye,y0])fig.line([xk-4,y],[xk+4,y],fit,2); fig.text(xk,211,'Peak error: '+err.toFixed(2),16,fit); fig.line([xk,220],[xk,ye-5],fit,1); fig.line([xk,y0+5],[xk,355],grid,1.5); const ym=339; fig.text(X(0)-9,ym+5,'Mesh',12,muted,'end'); fig.line([X(0),ym],[X(1),ym],muted,2); fig.line([X(a),ym],[X(b),ym],fit,5); for(const x of n)fig.line([X(x),ym-7],[X(x),ym+7],ink,1.8); fig.text(X(0),365,'0',13,muted); fig.text(xk,373,'0.60',13,muted); fig.text(X(1),365,'1',13,muted); fig.text(X(1)+15,365,'x',13,muted); fig.text(w/2,399,'Cell width at kink: '+String(b-a),15,fit);\"\n}",
+  "status": "complete",
+  "elapsedMs": 39452,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 30,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 30,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "mesh-refinement--sol--short-vector.png",
+    "sha256": "2a6ab7bbf2831d334c6c4e9c417ed4f2c6390aa9fc61167a4e3d4e76702306da"
+  }
+}

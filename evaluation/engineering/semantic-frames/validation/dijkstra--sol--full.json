@@ -1,0 +1,134 @@
+{
+  "id": "dijkstra",
+  "model": "gpt-6.2-sol",
+  "condition": "full",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "dijkstra",
+      "kind": "vector",
+      "headline": "Why Dijkstra Can Finalize the Smallest Tentative Distance",
+      "title": "With Nonnegative Edge Weights, a Path Can Only Get Longer or Stay the Same",
+      "titleRole": "subtitle",
+      "span": "full",
+      "height": 625,
+      "program": "const ink='#223044',muted='#536174',blue='#355f97',teal='#146c5a',light='#d9e8fa',gray='#d1d9e2'; const t=(x,y,s,n=19,c=ink,a='middle',bold=false)=>draw('text',{x,y,'font-size':n,fill:c,'text-anchor':a,'font-weight':bold?700:400},s); const line=(x,y,X,Y,c,w=2)=>fig.line([x,y],[X,Y],c,w); const circ=(x,y,r,fill,stroke)=>draw('circle',{cx:x,cy:y,r,fill,stroke,'stroke-width':2}); const box=(x,y,w,h,fill,stroke)=>fig.rect({x,y,width:w,height:h,fill,stroke,rx:12}); const head=(x,y,ang,c)=>{const dx=Math.cos(ang),dy=Math.sin(ang);fig.path([[x,y],[x-11*dx+5*dy,y-11*dy-5*dx],[x-11*dx-5*dy,y-11*dy+5*dx]],c,c,1);}; const X=[90,265,465,665,884],Y=157,R=22; t(44,27,'Example: s and a are already finalized',20,ink,'start',true); t(956,27,'d = best path cost found so far',19,muted,'end'); draw('path',{d:'M 285 147 C 420 48, 723 48, 864 147',fill:'none',stroke:teal,'stroke-width':3}); head(864,147,0.61,teal); t(570,84,'3',20,teal); const weights=[2,4,2,1]; for(let i=0;i<4;i++){const l=X[i]+R,r=X[i+1]-R,c=i===0?teal:blue;line(l,Y,r,Y,c,3);head(r,Y,0,c);t((l+r)/2,Y-13,String(weights[i]),20,c);} const d=[0,2,5,6]; const names=['s','a','b','c','u'], vals=[d[0],d[1],d[3],'∞',d[2]]; for(let i=0;i<5;i++){const x=X[i],c=i===4?teal:i<2?muted:blue;circ(x,Y,R,i===4?'#c4e8dd':i<2?'#eef1f5':'white',c);t(x,Y+7,names[i],23,c,'middle',true);t(x,201,'d = '+vals[i],20,c,'middle',i===4);} t(X[4],226,'Smallest Unfinalized',17,teal,'middle',true); line(44,247,956,247,gray); t(44,280,'Compare the Two Routes to u on One Cost Scale',23,ink,'start',true); const p=k=>335+64*k; line(p(0),327,p(9),327,muted,1.5); for(let k=0;k<=9;k++){line(p(k),322,p(k),333,muted,1.5);t(p(k),313,String(k),16,muted);} draw('line',{x1:p(5),y1:334,x2:p(5),y2:456,stroke:teal,'stroke-width':1.5,'stroke-dasharray':'4 5'}); t(44,363,'Known: s → a → u',20,teal,'start'); t(44,424,'Via b: s → a → b → c → u',20,blue,'start'); const bar=(a,b,y,c,label)=>{line(p(a),y,p(b),y,c,8);line(p(b),y-7,p(b),y+7,c,2);t((p(a)+p(b))/2,y-12,label,17,c);}; bar(0,2,357,teal,'2');bar(2,5,357,teal,'+3');circ(p(5),357,5,teal,teal);t(p(5)+15,364,'5 · Finalize u',19,teal,'start',true);bar(0,2,418,blue,'2');bar(2,6,418,blue,'+4');bar(6,8,418,blue,'+2');bar(8,9,418,blue,'+1');circ(p(6),418,5,blue,blue);t(p(6),450,'6 at b: Already Too High',17,blue,'middle',true);t(p(9)+12,424,'9',19,blue,'start',true); box(44,480,912,129,'#f4f7fa',gray);t(64,509,'Why This Works for Every Path to u',21,ink,'start',true);t(64,539,'Let x be its first unfinalized vertex (possibly u). The edge into x was already checked',19,ink,'start');t(64,565,'from a finalized vertex, so the cost to reach x on this path is at least d[x].',19,ink,'start');t(64,592,'Full path cost ≥ cost to reach x ≥ d[x] ≥ d[u]. And a path of cost d[u] is already known.',19,teal,'start',true);"
+    }
+  ],
+  "prompt": "Why is it safe for Dijkstra’s algorithm to finalize a distance?",
+  "instructionsSha256": "273d9bc8a31177966aeeb1e37217233caae651894d6136c11972ba24bba7bd2a",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Why is it safe for Dijkstra’s algorithm to finalize a distance?"
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 5267,
+  "firstRenderedPanelMs": 30680,
+  "panels": [
+    {
+      "id": "dijkstra",
+      "kind": "vector",
+      "readyMs": 30680,
+      "renderMs": 141.3
+    }
+  ],
+  "usage": {
+    "input_tokens": 6428,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1472,
+    "output_tokens_details": {
+      "reasoning_tokens": 200
+    },
+    "total_tokens": 7900,
+    "attribution": {
+      "items": {
+        "msg_0ba16e43052b67b4016b0ba13e9fc487d28cec31ecd9f69580": {
+          "input_tokens": 31,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 31,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0ba16e43052b67b4016b0ba143684887d2a40ff8852a2c224c": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1272,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1272
+            }
+          ]
+        },
+        "rs_0ba16e43052b67b4016b0ba1433f4c87d2b7990225fbed3fb1": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 200
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6395,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 30681,
+  "charsPerSecond": 120,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"dijkstra\",\"kind\":\"vector\",\"headline\":\"Why Dijkstra Can Finalize the Smallest Tentative Distance\",\"title\":\"With Nonnegative Edge Weights, a Path Can Only Get Longer or Stay the Same\",\"titleRole\":\"subtitle\",\"span\":\"full\",\"height\":625,\"program\":\"const ink='#223044',muted='#536174',blue='#355f97',teal='#146c5a',light='#d9e8fa',gray='#d1d9e2'; const t=(x,y,s,n=19,c=ink,a='middle',bold=false)=>draw('text',{x,y,'font-size':n,fill:c,'text-anchor':a,'font-weight':bold?700:400},s); const line=(x,y,X,Y,c,w=2)=>fig.line([x,y],[X,Y],c,w); const circ=(x,y,r,fill,stroke)=>draw('circle',{cx:x,cy:y,r,fill,stroke,'stroke-width':2}); const box=(x,y,w,h,fill,stroke)=>fig.rect({x,y,width:w,height:h,fill,stroke,rx:12}); const head=(x,y,ang,c)=>{const dx=Math.cos(ang),dy=Math.sin(ang);fig.path([[x,y],[x-11*dx+5*dy,y-11*dy-5*dx],[x-11*dx-5*dy,y-11*dy+5*dx]],c,c,1);}; const X=[90,265,465,665,884],Y=157,R=22; t(44,27,'Example: s and a are already finalized',20,ink,'start',true); t(956,27,'d = best path cost found so far',19,muted,'end'); draw('path',{d:'M 285 147 C 420 48, 723 48, 864 147',fill:'none',stroke:teal,'stroke-width':3}); head(864,147,0.61,teal); t(570,84,'3',20,teal); const weights=[2,4,2,1]; for(let i=0;i<4;i++){const l=X[i]+R,r=X[i+1]-R,c=i===0?teal:blue;line(l,Y,r,Y,c,3);head(r,Y,0,c);t((l+r)/2,Y-13,String(weights[i]),20,c);} const d=[0,2,5,6]; const names=['s','a','b','c','u'], vals=[d[0],d[1],d[3],'∞',d[2]]; for(let i=0;i<5;i++){const x=X[i],c=i===4?teal:i<2?muted:blue;circ(x,Y,R,i===4?'#c4e8dd':i<2?'#eef1f5':'white',c);t(x,Y+7,names[i],23,c,'middle',true);t(x,201,'d = '+vals[i],20,c,'middle',i===4);} t(X[4],226,'Smallest Unfinalized',17,teal,'middle',true); line(44,247,956,247,gray); t(44,280,'Compare the Two Routes to u on One Cost Scale',23,ink,'start',true); const p=k=>335+64*k; line(p(0),327,p(9),327,muted,1.5); for(let k=0;k<=9;k++){line(p(k),322,p(k),333,muted,1.5);t(p(k),313,String(k),16,muted);} draw('line',{x1:p(5),y1:334,x2:p(5),y2:456,stroke:teal,'stroke-width':1.5,'stroke-dasharray':'4 5'}); t(44,363,'Known: s → a → u',20,teal,'start'); t(44,424,'Via b: s → a → b → c → u',20,blue,'start'); const bar=(a,b,y,c,label)=>{line(p(a),y,p(b),y,c,8);line(p(b),y-7,p(b),y+7,c,2);t((p(a)+p(b))/2,y-12,label,17,c);}; bar(0,2,357,teal,'2');bar(2,5,357,teal,'+3');circ(p(5),357,5,teal,teal);t(p(5)+15,364,'5 · Finalize u',19,teal,'start',true);bar(0,2,418,blue,'2');bar(2,6,418,blue,'+4');bar(6,8,418,blue,'+2');bar(8,9,418,blue,'+1');circ(p(6),418,5,blue,blue);t(p(6),450,'6 at b: Already Too High',17,blue,'middle',true);t(p(9)+12,424,'9',19,blue,'start',true); box(44,480,912,129,'#f4f7fa',gray);t(64,509,'Why This Works for Every Path to u',21,ink,'start',true);t(64,539,'Let x be its first unfinalized vertex (possibly u). The edge into x was already checked',19,ink,'start');t(64,565,'from a finalized vertex, so the cost to reach x on this path is at least d[x].',19,ink,'start');t(64,592,'Full path cost ≥ cost to reach x ≥ d[x] ≥ d[u]. And a path of cost d[u] is already known.',19,teal,'start',true);\"}",
+  "status": "complete",
+  "elapsedMs": 30681,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "dijkstra",
+        "labelCount": 44,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "dijkstra",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "dijkstra",
+          "labelCount": 44,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "dijkstra--sol--full.png",
+    "sha256": "e8e19bd3facf9d4b91bd260cf8a0347d305dcf02be7c0cac09072fdbd404610e"
+  }
+}

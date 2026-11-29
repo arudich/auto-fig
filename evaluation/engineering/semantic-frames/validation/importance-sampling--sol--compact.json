@@ -1,0 +1,256 @@
+{
+  "id": "importance-sampling",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "Oversample Rare Losses, Preserve the Mean",
+      "setup": "Illustrative example: loss $L$ is either $0$ or $100$ dollars. Only the sampling probabilities change.",
+      "x": "Loss L (dollars)",
+      "y": "Probability of drawing that loss",
+      "limits": [
+        -20,
+        125,
+        0,
+        1.12
+      ],
+      "frames": [
+        {
+          "label": "Ordinary Sampling From p",
+          "marks": [
+            [
+              "line",
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0.99
+                ]
+              ],
+              "",
+              "neutral"
+            ],
+            [
+              "point",
+              [
+                0,
+                0.99
+              ],
+              "0.99",
+              "neutral"
+            ],
+            [
+              "line",
+              [
+                [
+                  100,
+                  0
+                ],
+                [
+                  100,
+                  0.01
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "point",
+              [
+                100,
+                0.01
+              ],
+              "0.01",
+              "orange"
+            ]
+          ],
+          "note": "A \\$100 loss appears in 1% of draws. Mean loss: $0.01 × 100 = 1$ dollar."
+        },
+        {
+          "label": "Importance Sampling From q",
+          "marks": [
+            [
+              "line",
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0.5
+                ]
+              ],
+              "",
+              "neutral"
+            ],
+            [
+              "point",
+              [
+                0,
+                0.5
+              ],
+              "0.50",
+              "neutral"
+            ],
+            [
+              "line",
+              [
+                [
+                  100,
+                  0
+                ],
+                [
+                  100,
+                  0.5
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "point",
+              [
+                100,
+                0.5
+              ],
+              "0.50",
+              "orange"
+            ]
+          ],
+          "note": "A \\$100 loss appears in 50% of draws. Its weight $p(100)/q(100)=0.01/0.50=0.02$ turns it into a \\$2 contribution. Mean weighted loss: $0.50 × 2 = 1$ dollar."
+        }
+      ],
+      "key": "Zero-loss draws contribute zero in both cases. The same mean is estimated with less noise: per-draw variance falls from 99 to 1 dollars².",
+      "height": 516,
+      "span": "full",
+      "title": ""
+    }
+  ],
+  "prompt": "Rare large losses barely appear under ordinary sampling. We can draw from a distribution that visits them often, then weight each draw by the original density divided by the sampling density.",
+  "instructionsSha256": "a978372c686cb78de4f2b409d909e0b5288841acbe1bf8b26af62e01ec3b34da",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Rare large losses barely appear under ordinary sampling. We can draw from a distribution that visits them often, then weight each draw by the original density divided by the sampling density."
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 5875,
+  "firstRenderedPanelMs": 15151,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 15151,
+      "renderMs": 15.19
+    }
+  ],
+  "usage": {
+    "input_tokens": 1231,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 696,
+    "output_tokens_details": {
+      "reasoning_tokens": 226
+    },
+    "total_tokens": 1927,
+    "attribution": {
+      "items": {
+        "msg_06399949ba0f31e7016b0ba16938d487d2815e1d89ec0d7254": {
+          "input_tokens": 51,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 51,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_06399949ba0f31e7016b0ba16eb82c87d290d0f964e9ae8054": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 470,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 470
+            }
+          ]
+        },
+        "rs_06399949ba0f31e7016b0ba16eb82c87d2b131898a59c59a3d": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 226
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1178,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 15152,
+  "charsPerSecond": 145,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"frames\",\n  \"headline\": \"Oversample Rare Losses, Preserve the Mean\",\n  \"setup\": \"Illustrative example: loss $L$ is either $0$ or $100$ dollars. Only the sampling probabilities change.\",\n  \"x\": \"Loss L (dollars)\",\n  \"y\": \"Probability of drawing that loss\",\n  \"limits\": [-20, 125, 0, 1.12],\n  \"frames\": [\n    {\n      \"label\": \"Ordinary Sampling From p\",\n      \"marks\": [\n        [\"line\", [[0, 0], [0, 0.99]], \"\", \"neutral\"],\n        [\"point\", [0, 0.99], \"0.99\", \"neutral\"],\n        [\"line\", [[100, 0], [100, 0.01]], \"\", \"orange\"],\n        [\"point\", [100, 0.01], \"0.01\", \"orange\"]\n      ],\n      \"note\": \"A \\\\$100 loss appears in 1% of draws. Mean loss: $0.01 × 100 = 1$ dollar.\"\n    },\n    {\n      \"label\": \"Importance Sampling From q\",\n      \"marks\": [\n        [\"line\", [[0, 0], [0, 0.5]], \"\", \"neutral\"],\n        [\"point\", [0, 0.5], \"0.50\", \"neutral\"],\n        [\"line\", [[100, 0], [100, 0.5]], \"\", \"orange\"],\n        [\"point\", [100, 0.5], \"0.50\", \"orange\"]\n      ],\n      \"note\": \"A \\\\$100 loss appears in 50% of draws. Its weight $p(100)/q(100)=0.01/0.50=0.02$ turns it into a \\\\$2 contribution. Mean weighted loss: $0.50 × 2 = 1$ dollar.\"\n    }\n  ],\n  \"key\": \"Zero-loss draws contribute zero in both cases. The same mean is estimated with less noise: per-draw variance falls from 99 to 1 dollars².\"\n}",
+  "status": "complete",
+  "elapsedMs": 15152,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 34,
+        "clipped": [
+          "\\$100 loss appears in 50% of draws. Its weight $p(100)/q(100)=0.01/0.50=0.02$ turns it into a \\$2"
+        ],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 34,
+          "clipped": [
+            "\\$100 loss appears in 50% of draws. Its weight $p(100)/q(100)=0.01/0.50=0.02$ turns it into a \\$2"
+          ],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "importance-sampling--sol--compact.png",
+    "sha256": "1bb85b03f6c3eb8da060d328c27352727da861e9fc443a359f6e977fe3cc29b1"
+  }
+}

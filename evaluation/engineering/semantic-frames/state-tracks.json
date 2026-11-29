@@ -1,0 +1,10 @@
+{
+  "question": "Can Sol align discrete outcomes to the same plotted process with the compact production API?",
+  "bankStage": "development",
+  "arms": ["frames-preview"],
+  "cases": [
+    {"id":"fan-state-track","title":"Fan Hysteresis","prompt":"Show why hysteresis keeps a cooling fan from chattering when temperature fluctuates near a threshold. Compare a single switching threshold with separate switch-on and switch-off thresholds for the same temperature sequence. Make the effect of previous fan state visible. Use data-first frames.","check":"Use the same plotted readings and checked state tracks. Show at least one case of the same temperature producing different outputs under hysteresis. Verify every state against the thresholds."},
+    {"id":"queue-state-track","title":"Queue After a Burst","prompt":"Show how a one-tick burst can leave a queue busy even when arrivals fall below capacity. Start empty with arrivals [1, 1, 6, 1, 1, 1, 0] and a capacity of 2 jobs per tick. New arrivals are available to be served immediately. Show how completion and backlog evolve, and make visible when capacity is fully used or partly idle. Use data-first frames.","check":"The arithmetic uses service before carrying backlog forward. All seven arrival and state positions align. Visible values and state distinguish a busy tick due to earlier work from one with idle capacity."}
+  ],
+  "method":"Two exposed engineering integration probes using the deployed compact reference. One Sol call apiece. Score uptake, timing, output tokens, correct state at each x and legibility. No explicit API example seeded into the case prompt. No independent quality claim."
+}

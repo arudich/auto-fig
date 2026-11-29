@@ -1,4 +1,16 @@
-# Which Drawing Operations Help Luna?
+# Drawing API Results
+
+## Sol Draws From Shared Data
+
+On seven unfamiliar mechanisms, the compact reference reduced paired median usage by 76% and estimated Standard API cost by 54%. The median first server panel was 4.5 s earlier among the six pairs with both panels. The compact arm passed strict visual inspection on 3/7 first figures and the full reference on 5/7. These are engineering scores. [Frozen comparisons](semantic-frames/fresh-transfer.json) · [Later transfer](semantic-frames/final-fresh.json) · [Sol’s visual report](../report/progress.png)
+
+A four-topic control kept the editorial brief short in both arms. Adding the data API reduced generated tokens by a paired median 43% and first-panel time by 16.2 s among three pairs with both panels. The compact arm earned 3/4 strict passes and short vector earned 2/4. This control uses already inspected prompts. [Paired control](semantic-frames/ablation/assessment.json)
+
+The renderer now computes named curves and their probes from one equation, places annotations near their marks, and aligns categorical states with a timeline. Exact offline commands verified parsing and layout repairs, with 20/20 rendering and 17/20 strict engineering passes in the repair groups. A live coefficient edit through the local app reached the first panel in 3.14 s using 101 output tokens. Its visible probe changed to 0.2048, and the unedited probe stayed at 0.8. [Feedback delay replay](semantic-frames/released-replay/feedback-delay-stability--sol--compact.png) · [Fan states](semantic-frames/state-tracks/fan-state-track--sol--frames-preview.png) · [App edit](semantic-frames/app-probe/transfer-curve-scale--sol--app.png)
+
+Offer the compact reference on request. Keep the full Sol default while the live quality gap remains. The next comparison for promotion measures the repaired path on reserved topics and checks first-image clarity as well as completion.
+
+## Which Drawing Operations Helped Luna?
 
 Luna’s strongest gains came when one short command delegated both the calculation and the picture to the renderer. A density shaded to a cutoff and the height of its integral stayed mathematically consistent. A two-by-two matrix determined every direction and length in a four-stage SVD. Providing lower-level drawing helpers alone produced almost no change in median latency on the four matched tasks.
 

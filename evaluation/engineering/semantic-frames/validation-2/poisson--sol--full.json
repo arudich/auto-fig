@@ -1,0 +1,134 @@
+{
+  "id": "poisson",
+  "model": "gpt-6.2-sol",
+  "condition": "full",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "poisson-waits",
+      "kind": "vector",
+      "headline": "Poisson Processes Have Exponential Waiting Times",
+      "title": "Waiting Past Time t Means Counting Zero Arrivals by Time t",
+      "titleRole": "subtitle",
+      "span": "full",
+      "height": 480,
+      "program": "const ink='#263449', blue='#355f97', teal='#146c5a', gray='#627082'; const x0=94, xt=425, end=758; const txt=(x,y,s,n=20,c=ink,a='start')=>fig.text(x,y,s,n,c,a); fig.rect({x:x0,y:45,width:xt-x0,height:228,fill:'#d9e8fa',rx:5}); draw('line',{x1:xt,y1:45,x2:xt,y2:273,stroke:blue,'stroke-width':2,'stroke-dasharray':'6 5'}); txt((x0+xt)/2,23,'Counting Window (0, t]',22,blue,'middle'); txt(610,23,'Illustrative Arrival Paths',19,gray,'middle'); const paths=[{y:90,arr:[548,684],count:0},{y:207,arr:[263,505,690],count:1}]; for(const {y,arr,count} of paths){fig.arrow([x0,y],[end,y],gray); for(const x of [x0,xt])fig.line([x,y-6],[x,y+6],gray,2); txt(x0-13,y,'0',18,gray,'end'); txt(xt,y-17,'t',19,blue,'middle'); for(const x of arr)fig.circle(x,y,7,ink); const first=arr[0], by=y+26; fig.line([x0,by],[first,by],teal,3); for(const x of [x0,first])fig.line([x,by-5],[x,by+5],teal,2); txt((x0+first)/2,by+19,'W: Time to First Arrival',18,teal,'middle'); txt(778,y-10,'N(t) = '+count,23,blue); txt(778,y+18,count===0?'W > t':'W ≤ t',23,teal);} fig.circle(754,298,5,ink); txt(768,298,'Arrival',17,gray); txt(838,298,'Time →',17,gray); fig.line([65,321],[935,321],'#ccd4df',1); txt(500,347,'At Constant Rate λ, the Count N(t) Is Poisson With Mean λt',22,ink,'middle'); txt(500,389,'P(W > t)   =   P(N(t) = 0)   =   exp(−λt)',29,ink,'middle'); txt(500,426,'So W Is Exponential With Rate λ and Mean 1/λ.',22,teal,'middle'); txt(500,460,'After Each Arrival, the Process Starts Fresh: Successive Gaps Are Independent With the Same Law.',18,gray,'middle');"
+    }
+  ],
+  "prompt": "How are the Poisson process and exponential waiting times related?",
+  "instructionsSha256": "273d9bc8a31177966aeeb1e37217233caae651894d6136c11972ba24bba7bd2a",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "How are the Poisson process and exponential waiting times related?"
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 7705,
+  "firstRenderedPanelMs": 20569,
+  "panels": [
+    {
+      "id": "poisson-waits",
+      "kind": "vector",
+      "readyMs": 20569,
+      "renderMs": 136.83
+    }
+  ],
+  "usage": {
+    "input_tokens": 6426,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 967,
+    "output_tokens_details": {
+      "reasoning_tokens": 290
+    },
+    "total_tokens": 7393,
+    "attribution": {
+      "items": {
+        "msg_0d34aea4125d6915016b0ba315565487d28621481ba643577c": {
+          "input_tokens": 29,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 29,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0d34aea4125d6915016b0ba31c93d887d2b28fec5c08b40cc6": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 677,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 677
+            }
+          ]
+        },
+        "rs_0d34aea4125d6915016b0ba31c83dc87d2a149cdb58585419e": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 290
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6395,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 20570,
+  "charsPerSecond": 139,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"poisson-waits\",\"kind\":\"vector\",\"headline\":\"Poisson Processes Have Exponential Waiting Times\",\"title\":\"Waiting Past Time t Means Counting Zero Arrivals by Time t\",\"titleRole\":\"subtitle\",\"span\":\"full\",\"height\":480,\"program\":\"const ink='#263449', blue='#355f97', teal='#146c5a', gray='#627082'; const x0=94, xt=425, end=758; const txt=(x,y,s,n=20,c=ink,a='start')=>fig.text(x,y,s,n,c,a); fig.rect({x:x0,y:45,width:xt-x0,height:228,fill:'#d9e8fa',rx:5}); draw('line',{x1:xt,y1:45,x2:xt,y2:273,stroke:blue,'stroke-width':2,'stroke-dasharray':'6 5'}); txt((x0+xt)/2,23,'Counting Window (0, t]',22,blue,'middle'); txt(610,23,'Illustrative Arrival Paths',19,gray,'middle'); const paths=[{y:90,arr:[548,684],count:0},{y:207,arr:[263,505,690],count:1}]; for(const {y,arr,count} of paths){fig.arrow([x0,y],[end,y],gray); for(const x of [x0,xt])fig.line([x,y-6],[x,y+6],gray,2); txt(x0-13,y,'0',18,gray,'end'); txt(xt,y-17,'t',19,blue,'middle'); for(const x of arr)fig.circle(x,y,7,ink); const first=arr[0], by=y+26; fig.line([x0,by],[first,by],teal,3); for(const x of [x0,first])fig.line([x,by-5],[x,by+5],teal,2); txt((x0+first)/2,by+19,'W: Time to First Arrival',18,teal,'middle'); txt(778,y-10,'N(t) = '+count,23,blue); txt(778,y+18,count===0?'W > t':'W ≤ t',23,teal);} fig.circle(754,298,5,ink); txt(768,298,'Arrival',17,gray); txt(838,298,'Time →',17,gray); fig.line([65,321],[935,321],'#ccd4df',1); txt(500,347,'At Constant Rate λ, the Count N(t) Is Poisson With Mean λt',22,ink,'middle'); txt(500,389,'P(W > t)   =   P(N(t) = 0)   =   exp(−λt)',29,ink,'middle'); txt(500,426,'So W Is Exponential With Rate λ and Mean 1/λ.',22,teal,'middle'); txt(500,460,'After Each Arrival, the Process Starts Fresh: Successive Gaps Are Independent With the Same Law.',18,gray,'middle');\"}",
+  "status": "complete",
+  "elapsedMs": 20570,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "poisson-waits",
+        "labelCount": 18,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "poisson-waits",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "poisson-waits",
+          "labelCount": 18,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "poisson--sol--full.png",
+    "sha256": "a299f9895f43e58d5efa04c973863769265c19bbbb101ae471a5e08fdfc1b276"
+  }
+}

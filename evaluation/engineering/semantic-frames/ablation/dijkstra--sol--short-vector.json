@@ -1,0 +1,133 @@
+{
+  "id": "dijkstra",
+  "model": "gpt-6.2-sol",
+  "condition": "short-vector",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Nonnegative Edges Make the Minimum Final",
+      "key": "Illustrative graph. Filled nodes are already settled; rings are unsettled. Edge labels show costs.",
+      "height": 532,
+      "program": "const ink='#172b3a', muted='#526675', teal='#007d73', orange='#a04d17', grid='#d7e1e7'; const X=c=>175+105*c; const top=130, alt=260, axis=334; const text=(x,y,s,z=18,c=ink,a='middle')=>fig.text(x,y,s,z,c,a); const ln=(x1,y1,x2,y2,c,w)=>fig.line([x1,y1],[x2,y2],c,w); const node=(cost,y,name,c,settled)=>{const x=X(cost); draw('circle',{cx:x,cy:y,r:8,fill:settled?ink:'#fff',stroke:settled?ink:c,'stroke-width':3}); text(x,y-19,name,18,c);}; const edge=(a,b,y,label,c)=>{const l=X(a)+11,r=X(b)-12; ln(l,y,r,y,c,3); fig.path([[r-8,y-4],[r,y],[r-8,y+4]],c,'none',2.5); text((l+r)/2,y-12,label,16,c);}; text(40,36,'Dijkstra picks the unsettled vertex u with the smallest tentative distance.',23,ink,'start'); for(let i=0;i<=6;i++) ln(X(i),83,X(i),axis,i===4?'#9ecbc5':grid,i===4?2:1); text(152,top+5,'Best known',17,teal,'end'); text(152,alt+5,'Another route',17,orange,'end'); edge(0,2,top,'+2',muted); edge(2,4,top,'+2',teal); edge(0,2,alt,'+2',muted); edge(2,5,alt,'+3',orange); edge(5,6,alt,'+1',orange); node(0,top,'s',ink,true); node(2,top,'p',ink,true); node(4,top,'u',teal,false); node(0,alt,'s',ink,true); node(2,alt,'p',ink,true); node(5,alt,'x',orange,false); node(6,alt,'u',orange,false); text(X(4),top+31,'d(u) = 4',19,teal); text(X(5),alt+32,'d(x) = 5',19,orange); text(X(5),alt+54,'first unsettled',15,orange); text(X(6),alt+32,'arrives at 6',17,orange); ln(X(0),axis,X(6),axis,muted,1.5); for(let i=0;i<=6;i++){ln(X(i),axis-4,X(i),axis+4,muted,1.5);text(X(i),axis+23,String(i),16,i===4?teal:muted);} text((X(0)+X(6))/2,axis+48,'Cumulative cost from s',17,muted); draw('rect',{x:34,y:400,width:932,height:118,rx:9,fill:'#edf6f5'}); text(55,430,'On any route to u, let x be its first unsettled vertex (possibly u itself).',19,ink,'start'); text(55,459,'The settled predecessor already offered x a cost no higher than that route’s prefix.',19,ink,'start'); text(55,491,'Route cost ≥ prefix cost ≥ d(x) ≥ d(u)',22,teal,'start'); text(502,491,'Nonnegative edges can only add cost.',18,ink,'start');",
+      "title": ""
+    }
+  ],
+  "prompt": "Why is it safe for Dijkstra’s algorithm to finalize a distance?",
+  "instructionsSha256": "111d4d9a5ea06864223f6b56efb0d380ac0fc261d76ec231f834eb8cddb1942d",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Why is it safe for Dijkstra’s algorithm to finalize a distance?"
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 11563,
+  "firstRenderedPanelMs": 29251,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 29251,
+      "renderMs": 119.14
+    }
+  ],
+  "usage": {
+    "input_tokens": 450,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1402,
+    "output_tokens_details": {
+      "reasoning_tokens": 516
+    },
+    "total_tokens": 1852,
+    "attribution": {
+      "items": {
+        "msg_0cfe1d1bf49adcad016b0ba3c2093487d2ac63c5861215e474": {
+          "input_tokens": 31,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 31,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0cfe1d1bf49adcad016b0ba3cd09d087d29ee9aa38865c71d1": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 886,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 886
+            }
+          ]
+        },
+        "rs_0cfe1d1bf49adcad016b0ba3cce53887d2a91952a2a79d0803": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 417,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 29252,
+  "charsPerSecond": 128,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Nonnegative Edges Make the Minimum Final\",\n  \"key\": \"Illustrative graph. Filled nodes are already settled; rings are unsettled. Edge labels show costs.\",\n  \"height\": 532,\n  \"program\": \"const ink='#172b3a', muted='#526675', teal='#007d73', orange='#a04d17', grid='#d7e1e7'; const X=c=>175+105*c; const top=130, alt=260, axis=334; const text=(x,y,s,z=18,c=ink,a='middle')=>fig.text(x,y,s,z,c,a); const ln=(x1,y1,x2,y2,c,w)=>fig.line([x1,y1],[x2,y2],c,w); const node=(cost,y,name,c,settled)=>{const x=X(cost); draw('circle',{cx:x,cy:y,r:8,fill:settled?ink:'#fff',stroke:settled?ink:c,'stroke-width':3}); text(x,y-19,name,18,c);}; const edge=(a,b,y,label,c)=>{const l=X(a)+11,r=X(b)-12; ln(l,y,r,y,c,3); fig.path([[r-8,y-4],[r,y],[r-8,y+4]],c,'none',2.5); text((l+r)/2,y-12,label,16,c);}; text(40,36,'Dijkstra picks the unsettled vertex u with the smallest tentative distance.',23,ink,'start'); for(let i=0;i<=6;i++) ln(X(i),83,X(i),axis,i===4?'#9ecbc5':grid,i===4?2:1); text(152,top+5,'Best known',17,teal,'end'); text(152,alt+5,'Another route',17,orange,'end'); edge(0,2,top,'+2',muted); edge(2,4,top,'+2',teal); edge(0,2,alt,'+2',muted); edge(2,5,alt,'+3',orange); edge(5,6,alt,'+1',orange); node(0,top,'s',ink,true); node(2,top,'p',ink,true); node(4,top,'u',teal,false); node(0,alt,'s',ink,true); node(2,alt,'p',ink,true); node(5,alt,'x',orange,false); node(6,alt,'u',orange,false); text(X(4),top+31,'d(u) = 4',19,teal); text(X(5),alt+32,'d(x) = 5',19,orange); text(X(5),alt+54,'first unsettled',15,orange); text(X(6),alt+32,'arrives at 6',17,orange); ln(X(0),axis,X(6),axis,muted,1.5); for(let i=0;i<=6;i++){ln(X(i),axis-4,X(i),axis+4,muted,1.5);text(X(i),axis+23,String(i),16,i===4?teal:muted);} text((X(0)+X(6))/2,axis+48,'Cumulative cost from s',17,muted); draw('rect',{x:34,y:400,width:932,height:118,rx:9,fill:'#edf6f5'}); text(55,430,'On any route to u, let x be its first unsettled vertex (possibly u itself).',19,ink,'start'); text(55,459,'The settled predecessor already offered x a cost no higher than that route’s prefix.',19,ink,'start'); text(55,491,'Route cost ≥ prefix cost ≥ d(x) ≥ d(u)',22,teal,'start'); text(502,491,'Nonnegative edges can only add cost.',18,ink,'start');\"\n}",
+  "status": "complete",
+  "elapsedMs": 29252,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 31,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 31,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "dijkstra--sol--short-vector.png",
+    "sha256": "d7ea5522deca9477aeb05496f19f6b93ec3e23b587a3b74fc6ce36438fd3525e"
+  }
+}

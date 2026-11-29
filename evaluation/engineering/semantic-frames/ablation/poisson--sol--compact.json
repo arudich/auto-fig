@@ -1,0 +1,269 @@
+{
+  "id": "poisson",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "Poisson Counts Yield Exponential Waits",
+      "setup": "$N(t)$ counts arrivals in $(0,t]$, and $T$ is the time to the first arrival. Illustrative rate: $\\lambda=2$ arrivals per minute.",
+      "limits": [
+        -0.2,
+        2.65,
+        -0.65,
+        0.85
+      ],
+      "points": {
+        "A": [
+          1.5,
+          0,
+          "blue"
+        ],
+        "B": [
+          2.25,
+          0,
+          "blue"
+        ]
+      },
+      "base": [
+        [
+          "line",
+          [
+            [
+              0,
+              0
+            ],
+            [
+              2.5,
+              0
+            ]
+          ],
+          "",
+          "neutral"
+        ],
+        [
+          "guide",
+          [
+            [
+              1,
+              -0.14
+            ],
+            [
+              1,
+              0.67
+            ]
+          ],
+          "",
+          "neutral"
+        ],
+        [
+          "label",
+          [
+            0,
+            -0.21
+          ],
+          "$0$",
+          "neutral"
+        ],
+        [
+          "label",
+          [
+            1,
+            -0.21
+          ],
+          "$t=1$ min",
+          "neutral"
+        ]
+      ],
+      "frames": [
+        {
+          "label": "Count Arrivals by the Cutoff",
+          "unlabeled": [
+            "A",
+            "B"
+          ],
+          "marks": [
+            [
+              "line",
+              [
+                [
+                  0,
+                  0.32
+                ],
+                [
+                  1,
+                  0.32
+                ]
+              ],
+              "$N(t)=0$",
+              "teal"
+            ]
+          ],
+          "note": "$N(t)\\sim\\mathrm{Poisson}(\\lambda t)$, so $P(N(t)=0)=e^{-\\lambda t}$."
+        },
+        {
+          "label": "Measure the First Wait",
+          "unlabeled": [
+            "A",
+            "B"
+          ],
+          "marks": [
+            [
+              "arrow",
+              [
+                [
+                  0,
+                  0.32
+                ],
+                [
+                  1.5,
+                  0.32
+                ]
+              ],
+              "$T=1.5$ min",
+              "blue"
+            ],
+            [
+              "guide",
+              [
+                [
+                  1.5,
+                  0.06
+                ],
+                [
+                  1.5,
+                  0.32
+                ]
+              ],
+              "",
+              "blue"
+            ]
+          ],
+          "note": "$T>t$ exactly when $N(t)=0$. Thus $P(T>t)=e^{-\\lambda t}$, the exponential survival probability."
+        }
+      ],
+      "key": "Blue dots are the same illustrative arrivals in both views. At the 1-minute cutoff, both probabilities are e⁻² ≈ 0.135. Successive interarrival times are independent and exponential with the same rate λ.",
+      "height": 474,
+      "span": "full",
+      "title": ""
+    }
+  ],
+  "prompt": "How are the Poisson process and exponential waiting times related?",
+  "instructionsSha256": "f8183a2be32562923c5e0d95ce727020c4a1f2d29baded82ca870a8bacbee748",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "How are the Poisson process and exponential waiting times related?"
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 5020,
+  "firstRenderedPanelMs": 15797,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 15797,
+      "renderMs": 9.19
+    }
+  ],
+  "usage": {
+    "input_tokens": 885,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 714,
+    "output_tokens_details": {
+      "reasoning_tokens": 183
+    },
+    "total_tokens": 1599,
+    "attribution": {
+      "items": {
+        "msg_035158d3918be9a7016b0ba3c1edf487d2ab892d98d3be7905": {
+          "input_tokens": 29,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 29,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_035158d3918be9a7016b0ba3c6808087d2ae49312b1254d5b7": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 531,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 531
+            }
+          ]
+        },
+        "rs_035158d3918be9a7016b0ba3c661a487d2a02106ac83332e67": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 183
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 854,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 15798,
+  "charsPerSecond": 133,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"frames\",\n  \"headline\": \"Poisson Counts Yield Exponential Waits\",\n  \"setup\": \"$N(t)$ counts arrivals in $(0,t]$, and $T$ is the time to the first arrival. Illustrative rate: $\\\\lambda=2$ arrivals per minute.\",\n  \"limits\": [-0.2, 2.65, -0.65, 0.85],\n  \"points\": {\n    \"A\": [1.5, 0, \"blue\"],\n    \"B\": [2.25, 0, \"blue\"]\n  },\n  \"base\": [\n    [\"line\", [[0, 0], [2.5, 0]], \"\", \"neutral\"],\n    [\"guide\", [[1, -0.14], [1, 0.67]], \"\", \"neutral\"],\n    [\"label\", [0, -0.21], \"$0$\", \"neutral\"],\n    [\"label\", [1, -0.21], \"$t=1$ min\", \"neutral\"]\n  ],\n  \"frames\": [\n    {\n      \"label\": \"Count Arrivals by the Cutoff\",\n      \"unlabeled\": [\"A\", \"B\"],\n      \"marks\": [\n        [\"line\", [[0, 0.32], [1, 0.32]], \"$N(t)=0$\", \"teal\"]\n      ],\n      \"note\": \"$N(t)\\\\sim\\\\mathrm{Poisson}(\\\\lambda t)$, so $P(N(t)=0)=e^{-\\\\lambda t}$.\"\n    },\n    {\n      \"label\": \"Measure the First Wait\",\n      \"unlabeled\": [\"A\", \"B\"],\n      \"marks\": [\n        [\"arrow\", [[0, 0.32], [1.5, 0.32]], \"$T=1.5$ min\", \"blue\"],\n        [\"guide\", [[1.5, 0.06], [1.5, 0.32]], \"\", \"blue\"]\n      ],\n      \"note\": \"$T>t$ exactly when $N(t)=0$. Thus $P(T>t)=e^{-\\\\lambda t}$, the exponential survival probability.\"\n    }\n  ],\n  \"key\": \"Blue dots are the same illustrative arrivals in both views. At the 1-minute cutoff, both probabilities are e⁻² ≈ 0.135. Successive interarrival times are independent and exponential with the same rate λ.\"\n}",
+  "status": "complete",
+  "elapsedMs": 15798,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 13,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 13,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "poisson--sol--compact.png",
+    "sha256": "29409494324451d3f812d393d4d91608efe38c98efb35e3e3ef123ca193ea3f1"
+  }
+}

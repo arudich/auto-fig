@@ -1,0 +1,185 @@
+{
+  "id": "poisson",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "mode": "offline",
+  "sourceBatch": "semantic-frames/ablation",
+  "source": "poisson--sol--compact.json",
+  "instructionsSha256": "f8183a2be32562923c5e0d95ce727020c4a1f2d29baded82ca870a8bacbee748",
+  "rawSha256": "4efdf2cc39f3653f98dc733996ef88549a3395b0cae8118552b8fad4972c1bf8",
+  "originalStatus": "complete",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "Poisson Counts Yield Exponential Waits",
+      "setup": "$N(t)$ counts arrivals in $(0,t]$, and $T$ is the time to the first arrival. Illustrative rate: $\\lambda=2$ arrivals per minute.",
+      "limits": [
+        -0.2,
+        2.65,
+        -0.65,
+        0.85
+      ],
+      "points": {
+        "A": [
+          1.5,
+          0,
+          "blue"
+        ],
+        "B": [
+          2.25,
+          0,
+          "blue"
+        ]
+      },
+      "base": [
+        [
+          "line",
+          [
+            [
+              0,
+              0
+            ],
+            [
+              2.5,
+              0
+            ]
+          ],
+          "",
+          "neutral"
+        ],
+        [
+          "guide",
+          [
+            [
+              1,
+              -0.14
+            ],
+            [
+              1,
+              0.67
+            ]
+          ],
+          "",
+          "neutral"
+        ],
+        [
+          "label",
+          [
+            0,
+            -0.21
+          ],
+          "$0$",
+          "neutral"
+        ],
+        [
+          "label",
+          [
+            1,
+            -0.21
+          ],
+          "$t=1$ min",
+          "neutral"
+        ]
+      ],
+      "frames": [
+        {
+          "label": "Count Arrivals by the Cutoff",
+          "unlabeled": [
+            "A",
+            "B"
+          ],
+          "marks": [
+            [
+              "line",
+              [
+                [
+                  0,
+                  0.32
+                ],
+                [
+                  1,
+                  0.32
+                ]
+              ],
+              "$N(t)=0$",
+              "teal"
+            ]
+          ],
+          "note": "$N(t)\\sim\\mathrm{Poisson}(\\lambda t)$, so $P(N(t)=0)=e^{-\\lambda t}$."
+        },
+        {
+          "label": "Measure the First Wait",
+          "unlabeled": [
+            "A",
+            "B"
+          ],
+          "marks": [
+            [
+              "arrow",
+              [
+                [
+                  0,
+                  0.32
+                ],
+                [
+                  1.5,
+                  0.32
+                ]
+              ],
+              "$T=1.5$ min",
+              "blue"
+            ],
+            [
+              "guide",
+              [
+                [
+                  1.5,
+                  0.06
+                ],
+                [
+                  1.5,
+                  0.32
+                ]
+              ],
+              "",
+              "blue"
+            ]
+          ],
+          "note": "$T>t$ exactly when $N(t)=0$. Thus $P(T>t)=e^{-\\lambda t}$, the exponential survival probability."
+        }
+      ],
+      "key": "",
+      "footer": "Blue dots are the same illustrative arrivals in both views. At the 1-minute cutoff, both probabilities are e⁻² ≈ 0.135. Successive interarrival times are independent and exponential with the same rate λ.",
+      "height": 555,
+      "span": "full",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 16,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 183,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 183,
+      "renderMs": 9.81
+    }
+  ],
+  "totalMs": 183,
+  "charsPerSecond": 7855,
+  "status": "complete"
+}

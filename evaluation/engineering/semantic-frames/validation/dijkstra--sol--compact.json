@@ -1,0 +1,196 @@
+{
+  "id": "dijkstra",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "Nonnegative Weights Make the Minimum Final",
+      "setup": "Illustrative graph: only the source $s$ is settled. $d(v)$ is the best distance found so far; arrows show edge weights.",
+      "points": {
+        "s": [
+          0,
+          0,
+          "neutral"
+        ],
+        "u": [
+          6,
+          0,
+          "teal"
+        ],
+        "x": [
+          3,
+          3,
+          "orange"
+        ]
+      },
+      "base": [
+        [
+          "arrow",
+          [
+            "s",
+            "u"
+          ],
+          "3",
+          "teal"
+        ],
+        [
+          "arrow",
+          [
+            "s",
+            "x"
+          ],
+          "5",
+          "orange"
+        ],
+        [
+          "arrow",
+          [
+            "x",
+            "u"
+          ],
+          "1",
+          "orange"
+        ]
+      ],
+      "frames": [
+        {
+          "label": "Pick the Smallest Unsettled Distance",
+          "focus": [
+            "u"
+          ],
+          "note": "$d(u)=3$ and $d(x)=5$. Dijkstra picks $u$."
+        },
+        {
+          "label": "A Detour Cannot Beat It",
+          "focus": [
+            "x"
+          ],
+          "note": "The detour reaches its first unsettled vertex, $x$, at cost 5. The remaining edge adds 1, so it reaches $u$ at cost 6, not below 3."
+        }
+      ],
+      "key": "In general, let x be the first unsettled vertex on any path to u. Its settled predecessor already relaxed the edge into x, so the prefix costs at least d(x) ≥ d(u). Nonnegative edges cannot lower that cost. Since a path of cost d(u) is already known, d(u) is final.",
+      "height": 516,
+      "span": "full",
+      "title": ""
+    }
+  ],
+  "prompt": "Why is it safe for Dijkstra’s algorithm to finalize a distance?",
+  "instructionsSha256": "4d214a998423af8ab3f7b3d71a66cdc01a29b5d581acfefc42c54b38775a7dd2",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Why is it safe for Dijkstra’s algorithm to finalize a distance?"
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 7647,
+  "firstRenderedPanelMs": 14778,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 14778,
+      "renderMs": 2.9
+    }
+  ],
+  "usage": {
+    "input_tokens": 1173,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 664,
+    "output_tokens_details": {
+      "reasoning_tokens": 287
+    },
+    "total_tokens": 1837,
+    "attribution": {
+      "items": {
+        "msg_0968c731513311e4016b0ba12f001c87d295e0b39284d2539f": {
+          "input_tokens": 31,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 31,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0968c731513311e4016b0ba136402087d2842399dc84a0fe50": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 377,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 377
+            }
+          ]
+        },
+        "rs_0968c731513311e4016b0ba1362f0087d293c350225bdb9111": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 287
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1140,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 14779,
+  "charsPerSecond": 162,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"frames\",\n  \"headline\": \"Nonnegative Weights Make the Minimum Final\",\n  \"setup\": \"Illustrative graph: only the source $s$ is settled. $d(v)$ is the best distance found so far; arrows show edge weights.\",\n  \"points\": {\n    \"s\": [0, 0, \"neutral\"],\n    \"u\": [6, 0, \"teal\"],\n    \"x\": [3, 3, \"orange\"]\n  },\n  \"base\": [\n    [\"arrow\", [\"s\", \"u\"], \"3\", \"teal\"],\n    [\"arrow\", [\"s\", \"x\"], \"5\", \"orange\"],\n    [\"arrow\", [\"x\", \"u\"], \"1\", \"orange\"]\n  ],\n  \"frames\": [\n    {\n      \"label\": \"Pick the Smallest Unsettled Distance\",\n      \"focus\": [\"u\"],\n      \"note\": \"$d(u)=3$ and $d(x)=5$. Dijkstra picks $u$.\"\n    },\n    {\n      \"label\": \"A Detour Cannot Beat It\",\n      \"focus\": [\"x\"],\n      \"note\": \"The detour reaches its first unsettled vertex, $x$, at cost 5. The remaining edge adds 1, so it reaches $u$ at cost 6, not below 3.\"\n    }\n  ],\n  \"key\": \"In general, let x be the first unsettled vertex on any path to u. Its settled predecessor already relaxed the edge into x, so the prefix costs at least d(x) ≥ d(u). Nonnegative edges cannot lower that cost. Since a path of cost d(u) is already known, d(u) is final.\"\n}",
+  "status": "complete",
+  "elapsedMs": 14779,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 21,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 21,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "dijkstra--sol--compact.png",
+    "sha256": "77d9a8a6ba1b513be9bca66fe28fbcba76412c8abbea2ced496ae014c76fb58d"
+  }
+}

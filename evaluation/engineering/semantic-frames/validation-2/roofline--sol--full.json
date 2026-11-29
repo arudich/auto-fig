@@ -1,0 +1,134 @@
+{
+  "id": "roofline",
+  "model": "gpt-6.2-sol",
+  "condition": "full",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "roofline",
+      "kind": "vector",
+      "headline": "The Roofline Bend Marks a Switch From Bandwidth to Compute",
+      "title": "The Lower of Two Hardware Ceilings Sets the Performance Bound",
+      "titleRole": "subtitle",
+      "span": "full",
+      "height": 570,
+      "program": "const blue='#355f97',teal='#146c5a',ink='#263341',muted='#546271',grid='#dce3ea'; const B=100,P=800,K=P/B; const X=i=>145+150*Math.log2(i),Y=p=>362-59*Math.log2(p/B); const text=(x,y,s,n=19,c=ink,a='start',weight=400)=>draw('text',{x,y,fill:c,'font-size':n,'text-anchor':a,'font-weight':weight},s); const line=(x1,y1,x2,y2,c,w=1,dash='')=>draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,'stroke-dasharray':dash,'stroke-linecap':'round'}); const xk=X(K),yk=Y(P),base=390,end=X(32); text(145,31,'Performance (GFLOP/s)',21,ink,'start',600); text(end,31,'Illustrative Hardware · Log Scales',17,muted,'end'); for(const p of [100,200,400,800,1600,3200]){line(145,Y(p),end,Y(p),grid);text(131,Y(p)+6,String(p),16,muted,'end');} line(145,Y(3200),145,base,muted,1.5);line(145,base,end,base,muted,1.5); for(const i of [1,2,4,8,16,32]){line(X(i),base,X(i),base+6,muted);text(X(i),base+26,String(i),17,i===K?ink:muted,'middle',i===K?700:400);} line(xk,yk,xk,base,'#8a96a3',1.5,'4 6');line(145,yk,xk,yk,teal,2,'7 7');line(xk,yk,end,Y(B*32),blue,2,'7 7');line(145,Y(B),xk,yk,blue,5);line(xk,yk,end,yk,teal,5);draw('circle',{cx:xk,cy:yk,r:7,fill:'#fff',stroke:ink,'stroke-width':3});text(161,yk-12,'Peak Compute: 800 GFLOP/s',19,teal,'start',600);text(770,77,'Bandwidth Ceiling',18,blue,'middle',600);text(770,101,'100 GB/s × Intensity',17,blue,'middle');text(770,yk+32,'Compute-Bound',21,teal,'middle',700);text(292,333,'Bandwidth-Bound',21,blue,'middle',700);line(xk+6,yk+8,xk+35,yk+94,muted,1.2);text(xk+43,yk+105,'Bend: Both Ceilings Are Equal',18,ink,'start',700);text(xk+43,yk+129,'800 GFLOP/s ÷ 100 GB/s = 8 FLOP/Byte',17,ink);text(520,447,'Arithmetic Intensity (Floating-Point Operations per Byte Moved)',19,ink,'middle',600);line(145,476,895,476,grid);text(145,509,'Left of the Bend',18,blue,'start',700);text(145,535,'More work per byte raises the bound.',17,ink);text(555,509,'Right of the Bend',18,teal,'start',700);text(555,535,'More work per byte cannot raise the bound.',17,ink);"
+    }
+  ],
+  "prompt": "What does the bend in a roofline performance model mean?",
+  "instructionsSha256": "273d9bc8a31177966aeeb1e37217233caae651894d6136c11972ba24bba7bd2a",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "What does the bend in a roofline performance model mean?"
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 4611,
+  "firstRenderedPanelMs": 21740,
+  "panels": [
+    {
+      "id": "roofline",
+      "kind": "vector",
+      "readyMs": 21740,
+      "renderMs": 111.9
+    }
+  ],
+  "usage": {
+    "input_tokens": 6426,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 998,
+    "output_tokens_details": {
+      "reasoning_tokens": 131
+    },
+    "total_tokens": 7424,
+    "attribution": {
+      "items": {
+        "msg_0e087c2706911f0c016b0ba30d494087d28fb45c5ffc43b741": {
+          "input_tokens": 29,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 29,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0e087c2706911f0c016b0ba311731887d2a758a4d6ec9c2095": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 867,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 867
+            }
+          ]
+        },
+        "rs_0e087c2706911f0c016b0ba311630c87d283a06b346c9a4584": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 131
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6395,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 21838,
+  "charsPerSecond": 130,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"roofline\",\"kind\":\"vector\",\"headline\":\"The Roofline Bend Marks a Switch From Bandwidth to Compute\",\"title\":\"The Lower of Two Hardware Ceilings Sets the Performance Bound\",\"titleRole\":\"subtitle\",\"span\":\"full\",\"height\":570,\"program\":\"const blue='#355f97',teal='#146c5a',ink='#263341',muted='#546271',grid='#dce3ea'; const B=100,P=800,K=P/B; const X=i=>145+150*Math.log2(i),Y=p=>362-59*Math.log2(p/B); const text=(x,y,s,n=19,c=ink,a='start',weight=400)=>draw('text',{x,y,fill:c,'font-size':n,'text-anchor':a,'font-weight':weight},s); const line=(x1,y1,x2,y2,c,w=1,dash='')=>draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,'stroke-dasharray':dash,'stroke-linecap':'round'}); const xk=X(K),yk=Y(P),base=390,end=X(32); text(145,31,'Performance (GFLOP/s)',21,ink,'start',600); text(end,31,'Illustrative Hardware · Log Scales',17,muted,'end'); for(const p of [100,200,400,800,1600,3200]){line(145,Y(p),end,Y(p),grid);text(131,Y(p)+6,String(p),16,muted,'end');} line(145,Y(3200),145,base,muted,1.5);line(145,base,end,base,muted,1.5); for(const i of [1,2,4,8,16,32]){line(X(i),base,X(i),base+6,muted);text(X(i),base+26,String(i),17,i===K?ink:muted,'middle',i===K?700:400);} line(xk,yk,xk,base,'#8a96a3',1.5,'4 6');line(145,yk,xk,yk,teal,2,'7 7');line(xk,yk,end,Y(B*32),blue,2,'7 7');line(145,Y(B),xk,yk,blue,5);line(xk,yk,end,yk,teal,5);draw('circle',{cx:xk,cy:yk,r:7,fill:'#fff',stroke:ink,'stroke-width':3});text(161,yk-12,'Peak Compute: 800 GFLOP/s',19,teal,'start',600);text(770,77,'Bandwidth Ceiling',18,blue,'middle',600);text(770,101,'100 GB/s × Intensity',17,blue,'middle');text(770,yk+32,'Compute-Bound',21,teal,'middle',700);text(292,333,'Bandwidth-Bound',21,blue,'middle',700);line(xk+6,yk+8,xk+35,yk+94,muted,1.2);text(xk+43,yk+105,'Bend: Both Ceilings Are Equal',18,ink,'start',700);text(xk+43,yk+129,'800 GFLOP/s ÷ 100 GB/s = 8 FLOP/Byte',17,ink);text(520,447,'Arithmetic Intensity (Floating-Point Operations per Byte Moved)',19,ink,'middle',600);line(145,476,895,476,grid);text(145,509,'Left of the Bend',18,blue,'start',700);text(145,535,'More work per byte raises the bound.',17,ink);text(555,509,'Right of the Bend',18,teal,'start',700);text(555,535,'More work per byte cannot raise the bound.',17,ink);\"}",
+  "status": "complete",
+  "elapsedMs": 21838,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "roofline",
+        "labelCount": 26,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "roofline",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "roofline",
+          "labelCount": 26,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "roofline--sol--full.png",
+    "sha256": "c7a640f81a55697fa162cebde87b46ed27547978ae6e8a8744c04e1a811a3f52"
+  }
+}

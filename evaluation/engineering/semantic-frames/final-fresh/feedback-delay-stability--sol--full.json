@@ -1,0 +1,138 @@
+{
+  "id": "feedback-delay-stability",
+  "model": "gpt-6.2-sol",
+  "condition": "full",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "feedback_delay",
+      "kind": "vector",
+      "span": "full",
+      "headline": "Negative Feedback With a One-Sample Delay: From Cancellation to Oscillation",
+      "title": "Same Starting Values and Update Rule, Different Sample Subtracted",
+      "titleRole": "subtitle",
+      "height": 656,
+      "program": "const ink='#203047', gray='#586579', grid='#dce3eb', blue='#355f97', teal='#146c5a'; const t=(x,y,s,size=18,c=ink,a='start',bold=false)=>draw('text',{x,y,fill:c,'font-size':size,'text-anchor':a,'font-weight':bold?700:400},s); const line=(x1,y1,x2,y2,c,w=1,d)=>draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,'stroke-dasharray':d||'none'}); const X=n=>178+82*(n+1); t(44,29,'$x[n+1]=x[n]-x[n-k]$',25); t(430,29,'$x[-1]=x[0]=1$ in both cases',20); function panel(k,top,c,light){ const v=[1,1]; for(let n=0;n<=7;n++)v.push(v[n+1]-v[n+1-k]); const Y=a=>top+102-38*a; t(44,top+23,k===0?'No Delay · k = 0':'One-Sample Delay · k = 1',23,c,'start',true); t(956,top+23,k===0?'Subtract the current sample':'Subtract the previous sample',19,c,'end'); t(45,Y(1)+4,'$x[n]$',18,gray); for(const a of [1,0,-1]){line(142,Y(a),950,Y(a),a===0?'#91a0b1':grid,a===0?1.6:1);t(128,Y(a)+5,String(a).replace('-','−'),16,gray,'end');} for(let n=-1;n<=8;n++){line(X(n),Y(1),X(n),Y(-1)+5,grid);t(X(n),Y(-1)+25,String(n).replace('-','−'),16,gray,'middle');} t(950,Y(-1)+25,'$n$',17,gray,'end'); line(X(-1),Y(v[0]),X(0),Y(v[1]),gray,2,'4 5'); fig.path(v.slice(1).map((a,i)=>[X(i),Y(a)]),c,'none',2.5); for(let n=-1;n<=8;n++)draw('circle',{cx:X(n),cy:Y(v[n+1]),r:n===1||n===2?7:5,fill:n<=0?'#fff':c,stroke:c,'stroke-width':2}); if(k===1){for(const n of [-1,5]){const y=Y(1)-12; line(X(n),y,X(n+1),y,c,2);line(X(n),y,X(n),y+4,c,2);line(X(n+1),y,X(n+1),y+4,c,2);}} const by=top+183; draw('rect',{x:44,y:by,width:912,height:66,rx:9,fill:light}); line(499,by+10,499,by+56,'#adb9c7'); t(63,by+27,'$x[1]=1-1=0$',21,c,'start',true); t(63,by+52,k===0?'Subtract $x[0]$: the current 1.':'Subtract $x[-1]$: the previous 1.',18); t(519,by+27,k===0?'$x[2]=0-0=0$':'$x[2]=0-1=-1$',21,c,'start',true); t(519,by+52,k===0?'At zero, the current correction is zero too.':'At zero, the controller still subtracts the old 1.',18); } panel(0,47,blue,'#d9e8fa'); panel(1,321,teal,'#c4e8dd'); t(44,609,'Why It Repeats',19,teal,'start',true); t(44,638,'The marked pairs are both $(1,1)$. Each pair fixes the next sample, so the same sequence repeats every 6 steps.',18);"
+    }
+  ],
+  "prompt": "Show how a one-sample delay changes the effect of negative feedback. Use x[n+1] = x[n] − x[n−k], with x[−1] = x[0] = 1, comparing k = 0 and k = 1. Explain why the first controller reaches zero and the delayed one keeps oscillating.",
+  "instructionsSha256": "273d9bc8a31177966aeeb1e37217233caae651894d6136c11972ba24bba7bd2a",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Show how a one-sample delay changes the effect of negative feedback. Use x[n+1] = x[n] − x[n−k], with x[−1] = x[0] = 1, comparing k = 0 and k = 1. Explain why the first controller reaches zero and the delayed one keeps oscillating."
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 5487,
+  "firstRenderedPanelMs": 25202,
+  "panels": [
+    {
+      "id": "feedback_delay",
+      "kind": "vector",
+      "readyMs": 25202,
+      "renderMs": 157.9
+    }
+  ],
+  "usage": {
+    "input_tokens": 6485,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1200,
+    "output_tokens_details": {
+      "reasoning_tokens": 211
+    },
+    "total_tokens": 7685,
+    "attribution": {
+      "items": {
+        "msg_0c7d2f6997227d7b016b0ba7f8194c87d281a5762bece2ab78": {
+          "input_tokens": 88,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 88,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0c7d2f6997227d7b016b0ba7fd213c87d2a14273e8ecbd5015": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 989,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 989
+            }
+          ]
+        },
+        "rs_0c7d2f6997227d7b016b0ba7fcf85887d28be4263ff8e17f90": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 211
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6395,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 25204,
+  "charsPerSecond": 122,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"feedback_delay\",\"kind\":\"vector\",\"span\":\"full\",\"headline\":\"Negative Feedback With a One-Sample Delay: From Cancellation to Oscillation\",\"title\":\"Same Starting Values and Update Rule, Different Sample Subtracted\",\"titleRole\":\"subtitle\",\"height\":656,\"program\":\"const ink='#203047', gray='#586579', grid='#dce3eb', blue='#355f97', teal='#146c5a'; const t=(x,y,s,size=18,c=ink,a='start',bold=false)=>draw('text',{x,y,fill:c,'font-size':size,'text-anchor':a,'font-weight':bold?700:400},s); const line=(x1,y1,x2,y2,c,w=1,d)=>draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,'stroke-dasharray':d||'none'}); const X=n=>178+82*(n+1); t(44,29,'$x[n+1]=x[n]-x[n-k]$',25); t(430,29,'$x[-1]=x[0]=1$ in both cases',20); function panel(k,top,c,light){ const v=[1,1]; for(let n=0;n<=7;n++)v.push(v[n+1]-v[n+1-k]); const Y=a=>top+102-38*a; t(44,top+23,k===0?'No Delay · k = 0':'One-Sample Delay · k = 1',23,c,'start',true); t(956,top+23,k===0?'Subtract the current sample':'Subtract the previous sample',19,c,'end'); t(45,Y(1)+4,'$x[n]$',18,gray); for(const a of [1,0,-1]){line(142,Y(a),950,Y(a),a===0?'#91a0b1':grid,a===0?1.6:1);t(128,Y(a)+5,String(a).replace('-','−'),16,gray,'end');} for(let n=-1;n<=8;n++){line(X(n),Y(1),X(n),Y(-1)+5,grid);t(X(n),Y(-1)+25,String(n).replace('-','−'),16,gray,'middle');} t(950,Y(-1)+25,'$n$',17,gray,'end'); line(X(-1),Y(v[0]),X(0),Y(v[1]),gray,2,'4 5'); fig.path(v.slice(1).map((a,i)=>[X(i),Y(a)]),c,'none',2.5); for(let n=-1;n<=8;n++)draw('circle',{cx:X(n),cy:Y(v[n+1]),r:n===1||n===2?7:5,fill:n<=0?'#fff':c,stroke:c,'stroke-width':2}); if(k===1){for(const n of [-1,5]){const y=Y(1)-12; line(X(n),y,X(n+1),y,c,2);line(X(n),y,X(n),y+4,c,2);line(X(n+1),y,X(n+1),y+4,c,2);}} const by=top+183; draw('rect',{x:44,y:by,width:912,height:66,rx:9,fill:light}); line(499,by+10,499,by+56,'#adb9c7'); t(63,by+27,'$x[1]=1-1=0$',21,c,'start',true); t(63,by+52,k===0?'Subtract $x[0]$: the current 1.':'Subtract $x[-1]$: the previous 1.',18); t(519,by+27,k===0?'$x[2]=0-0=0$':'$x[2]=0-1=-1$',21,c,'start',true); t(519,by+52,k===0?'At zero, the current correction is zero too.':'At zero, the controller still subtracts the old 1.',18); } panel(0,47,blue,'#d9e8fa'); panel(1,321,teal,'#c4e8dd'); t(44,609,'Why It Repeats',19,teal,'start',true); t(44,638,'The marked pairs are both $(1,1)$. Each pair fixes the next sample, so the same sequence repeats every 6 steps.',18);\"}",
+  "status": "complete",
+  "elapsedMs": 25204,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "feedback_delay",
+        "labelCount": 46,
+        "clipped": [
+          "The marked pairs are both $(1,1)$. Each pair fixes the next sample, so the same sequence repeats every 6 steps."
+        ],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "feedback_delay",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "feedback_delay",
+          "labelCount": 46,
+          "clipped": [
+            "The marked pairs are both $(1,1)$. Each pair fixes the next sample, so the same sequence repeats every 6 steps."
+          ],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "feedback-delay-stability--sol--full.png",
+    "sha256": "cb2d0ae3191013b26fd33d2bf83e02a219215e7fe100cf1b56d39a98780f003e"
+  }
+}

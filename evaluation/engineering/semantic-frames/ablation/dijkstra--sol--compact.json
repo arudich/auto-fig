@@ -1,0 +1,83 @@
+{
+  "id": "dijkstra",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "commands": [],
+  "prompt": "Why is it safe for Dijkstra’s algorithm to finalize a distance?",
+  "instructionsSha256": "f8183a2be32562923c5e0d95ce727020c4a1f2d29baded82ca870a8bacbee748",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Why is it safe for Dijkstra’s algorithm to finalize a distance?"
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 9423,
+  "usage": {
+    "input_tokens": 887,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 810,
+    "output_tokens_details": {
+      "reasoning_tokens": 400
+    },
+    "total_tokens": 1697,
+    "attribution": {
+      "items": {
+        "msg_074068b1a7d720c2016b0ba3dfc80087d28dc7ffabb63c7bf0": {
+          "input_tokens": 31,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 31,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_074068b1a7d720c2016b0ba3e8ca9087d2bcc83f87e7b845a2": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 410,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 410
+            }
+          ]
+        },
+        "rs_074068b1a7d720c2016b0ba3e8a19c87d2bb4eba49811d6b53": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 400
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 854,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "Use labels of at most 160 characters.",
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"frames\",\n  \"headline\": \"Nonnegative Edges Make the Smallest Distance Final\",\n  \"setup\": \"Illustrative graph: s is settled. Edge labels are nonnegative costs, and d(v) is the cheapest cost found so far from s to v.\",\n  \"points\": {\n    \"s\": [0, 0, \"neutral\"],\n    \"u\": [4, 0, \"blue\"],\n    \"x\": [2, 2, \"orange\"]\n  },\n  \"base\": [\n    [\"arrow\", [\"s\", \"u\"], \"4\", \"blue\"],\n    [\"arrow\", [\"s\", \"x\"], \"6\", \"orange\"],\n    [\"arrow\", [\"x\", \"u\"], \"1\", \"orange\"],\n    [\"label\", [4, -0.6], \"d(u) = 4\", \"blue\"],\n    [\"label\", [2, 2.6], \"d(x) = 6\", \"orange\"]\n  ],\n  \"frames\": [\n    {\n      \"label\": \"Pick the Smallest Tentative Distance\",\n      \"focus\": [\"u\"],\n      \"note\": \"The direct edge reaches u for 4. Since 4 < 6, Dijkstra picks u next.\"\n    },\n    {\n      \"label\": \"Check Where a Detour First Leaves the Settled Set\",\n      \"focus\": [\"x\"],\n      \"note\": \"The detour reaches x for 6, then adds 1: 7 ≥ 4. In general, if v is the first unsettled vertex on a route to u, its settled predecessor has already relaxed the edge into v. So the route’s prefix costs at least d(v) ≥ d(u), and the remaining edges cannot lower that cost.\"\n    }\n  ],\n  \"key\": \"Blue: route that attains d(u). Orange: detour.\"\n}",
+  "status": "failed",
+  "elapsedMs": 17503
+}

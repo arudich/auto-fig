@@ -85,8 +85,18 @@ def run(row, model, condition, folder, timeout, contract_override=None, *, examp
                 for chunk in stream:
                     raw.append(chunk)
                     yield chunk
+            received=capture()
             try:
-                measure(capture(),report,payload_kind=kind)
+                measure(received,report,payload_kind=kind)
+            except (ValueError,RuntimeError):
+                # Preserve the failing command and the usage of the same request.
+                # The request deadline still bounds a provider that leaves the stream open.
+                try:
+                    for _ in received:
+                        pass
+                except Exception as tail_error:
+                    report['streamError']=str(tail_error) or type(tail_error).__name__
+                raise
             finally:
                 stream.close()
     except (Exception, KeyboardInterrupt) as exc:

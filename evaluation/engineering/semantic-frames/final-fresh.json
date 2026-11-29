@@ -1,0 +1,15 @@
+{
+  "question": "After fixing state-color overrides, wider labels and aligned tracks, does the compact contract match full on a fresh set of mechanisms?",
+  "bankStage": "development",
+  "baseline": "1c96420",
+  "compactReference": "preview",
+  "arms": ["full", "compact"],
+  "cases": [
+    {"id":"feedback-delay-stability","title":"Feedback Delay","order":["compact","full"],"prompt":"Show how a one-sample delay changes the effect of negative feedback. Use x[n+1] = x[n] − x[n−k], with x[−1] = x[0] = 1, comparing k = 0 and k = 1. Explain why the first controller reaches zero and the delayed one keeps oscillating.","check":"Both trajectories follow the recurrence, with the same start and gain. One delayed update visibly uses an older value and shows how that creates the opposite-sign error. The persistent cycle is explained."},
+    {"id":"pivot-tipping","title":"Restoring and Tipping Torque","order":["full","compact"],"prompt":"Show why a rigid box tilted about a floor corner can return to its base at a small angle but tip over after its center of mass passes over the pivot. Keep the same box and pivot in both views. Make it possible to see the direction of gravity and the lever arm that changes sign.","check":"The box and COM rotate consistently about one fixed pivot. Gravity stays vertical in both views. On opposite sides of the pivot, correctly drawn moment arms and directions explain restoring versus tipping."},
+    {"id":"sweep-active-order","title":"Sweep-Line Intersection","order":["compact","full"],"prompt":"Explain how a left-to-right sweep-line algorithm detects a crossing by tracking the vertical order of active line segments. Use the same few segments and compare positions immediately before and after a crossing. Explain why a nonadjacent pair cannot exchange order before some adjacent pair collides.","check":"The same segments and two vertical sweeps make the local order change visible. Other segments retain order, and the adjacent-pair argument applies to the continuous sweep, not only to the two drawn positions."}
+  ],
+  "method": "Three new prompts outside the original bank, held separate from all prior samples. Use the actual preview contract without task-specific reference material, the same full baseline and the current renderer. One Sol attempt per arm per topic. Grade masked PNGs from the frozen checks and account for all usage. The original test reserve remains separate.",
+  "success": "Advance to a reserve test only if the compact arm has no software failures, at least as many strict first and final passes and at least 35% paired median total-token savings.",
+  "budget":{"comparisonCalls":6,"retries":0}
+}

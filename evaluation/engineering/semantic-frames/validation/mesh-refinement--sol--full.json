@@ -1,0 +1,133 @@
+{
+  "id": "mesh-refinement",
+  "model": "gpt-6.2-sol",
+  "condition": "full",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "amr",
+      "kind": "vector",
+      "headline": "Adaptive Mesh Refinement Buys Accuracy Where the Coarse Mesh Misses Detail",
+      "title": "Same 8 Cells, Redistributed Around a Narrow Front",
+      "span": "full",
+      "height": 530,
+      "program": "const ink='#233247', muted='#526174', grid='#cbd4de', blue='#355f97', teal='#146c5a', pale='#c4e8dd'; const u=x=>0.5+0.5*Math.tanh((x-0.5)/0.08); const cases=[{name:'Uniform Mesh',xs:Array.from({length:9},(_,i)=>i/8),c:blue},{name:'Adaptively Refined Mesh',xs:[0,0.25,0.375,0.4375,0.5,0.5625,0.625,0.75,1],c:teal}]; for(const a of cases){a.at=x=>{let j=a.xs.findIndex((v,i)=>i>0&&v>=x); if(j<0)j=a.xs.length-1;const l=a.xs[j-1],r=a.xs[j];return u(l)+(u(r)-u(l))*(x-l)/(r-l);};a.err=x=>Math.abs(u(x)-a.at(x));a.peak=Math.max(...Array.from({length:8193},(_,i)=>a.err(i/8192)));} const ymax=Math.ceil(Math.max(...cases.map(a=>a.peak))*100)/100; fig.text(50,19,'Illustration: Connect exact samples with straight lines on each mesh.',17,muted,'start'); fig.line([678,19],[702,19],ink,2); fig.text(710,19,'Exact profile',15,muted,'start'); fig.line([822,19],[846,19],teal,4); fig.text(854,19,'Mesh approximation',15,muted,'start'); for(let i=0;i<2;i++){const a=cases[i],L=62+i*481,W=393; const X=x=>L+W*x; const f=fig.frame([L,81,W,145],[0,1],[0,1]); const e=fig.frame([L,332,W,99],[0,1],[0,ymax]); fig.text(L,56,a.name,21,ink,'start'); if(i===1)draw('rect',{x:X(.375),y:78,width:W*.25,height:353,fill:pale,opacity:.35}); for(const v of [0,1]){f.line([0,v],[1,v],grid,1);fig.text(L-9,f.at(0,v)[1],String(v),13,muted,'end');} f.line([0,0],[0,1],grid,1); f.path(a.xs.map(x=>[x,u(x)]),a.c,'none',4); f.curve(x=>[x,u(x)],0,1,ink); for(const x of a.xs){const pt=f.at(x,u(x));draw('circle',{cx:pt[0],cy:pt[1],r:3.5,fill:a.c,stroke:'#fff','stroke-width':1});} for(let j=1;j<a.xs.length;j++){const l=a.xs[j-1],r=a.xs[j];draw('rect',{x:X(l),y:247,width:X(r)-X(l),height:19,fill:i===1&&l>=.375&&r<=.625?pale:'#f2f5f9',stroke:a.c,'stroke-width':1});} fig.text(X(.5),286,i===0?'Equal Cell Widths':'Smallest Cells Around the Front',16,a.c); fig.text(L,312,'Absolute Error',17,ink,'start'); fig.text(L+W,312,'Peak ≈ '+(100*a.peak).toFixed(1)+'% of full jump',15,a.c,'end'); for(const v of [0,ymax/2,ymax]){e.line([0,v],[1,v],grid,1);fig.text(L-9,e.at(0,v)[1],Math.round(100*v)+'%',13,muted,'end');} e.line([0,0],[0,ymax],grid,1); e.curve(x=>[x,a.err(x)],0,1,a.c,0); for(const x of [0,.5,1])fig.text(X(x),450,String(x),14,muted); fig.text(X(.5),470,'Position',15,muted); } fig.text(500,507,'Refine where the estimated error is large; keep cells coarse where they already resolve the solution.',18,ink);"
+    }
+  ],
+  "prompt": "Where does adaptive mesh refinement buy accuracy?",
+  "instructionsSha256": "273d9bc8a31177966aeeb1e37217233caae651894d6136c11972ba24bba7bd2a",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Where does adaptive mesh refinement buy accuracy?"
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 6814,
+  "firstRenderedPanelMs": 27288,
+  "panels": [
+    {
+      "id": "amr",
+      "kind": "vector",
+      "readyMs": 27288,
+      "renderMs": 141.28
+    }
+  ],
+  "usage": {
+    "input_tokens": 6422,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1308,
+    "output_tokens_details": {
+      "reasoning_tokens": 283
+    },
+    "total_tokens": 7730,
+    "attribution": {
+      "items": {
+        "msg_08f43a72f6aff101016b0ba1420e8887d2b3bf98dce754aa57": {
+          "input_tokens": 25,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 25,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_08f43a72f6aff101016b0ba148880c87d299e5d21001959689": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1025,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1025
+            }
+          ]
+        },
+        "rs_08f43a72f6aff101016b0ba1486b8087d2b2e6624c66dcd983": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 283
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6395,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 27289,
+  "charsPerSecond": 127,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"amr\",\"kind\":\"vector\",\"headline\":\"Adaptive Mesh Refinement Buys Accuracy Where the Coarse Mesh Misses Detail\",\"title\":\"Same 8 Cells, Redistributed Around a Narrow Front\",\"span\":\"full\",\"height\":530,\"program\":\"const ink='#233247', muted='#526174', grid='#cbd4de', blue='#355f97', teal='#146c5a', pale='#c4e8dd'; const u=x=>0.5+0.5*Math.tanh((x-0.5)/0.08); const cases=[{name:'Uniform Mesh',xs:Array.from({length:9},(_,i)=>i/8),c:blue},{name:'Adaptively Refined Mesh',xs:[0,0.25,0.375,0.4375,0.5,0.5625,0.625,0.75,1],c:teal}]; for(const a of cases){a.at=x=>{let j=a.xs.findIndex((v,i)=>i>0&&v>=x); if(j<0)j=a.xs.length-1;const l=a.xs[j-1],r=a.xs[j];return u(l)+(u(r)-u(l))*(x-l)/(r-l);};a.err=x=>Math.abs(u(x)-a.at(x));a.peak=Math.max(...Array.from({length:8193},(_,i)=>a.err(i/8192)));} const ymax=Math.ceil(Math.max(...cases.map(a=>a.peak))*100)/100; fig.text(50,19,'Illustration: Connect exact samples with straight lines on each mesh.',17,muted,'start'); fig.line([678,19],[702,19],ink,2); fig.text(710,19,'Exact profile',15,muted,'start'); fig.line([822,19],[846,19],teal,4); fig.text(854,19,'Mesh approximation',15,muted,'start'); for(let i=0;i<2;i++){const a=cases[i],L=62+i*481,W=393; const X=x=>L+W*x; const f=fig.frame([L,81,W,145],[0,1],[0,1]); const e=fig.frame([L,332,W,99],[0,1],[0,ymax]); fig.text(L,56,a.name,21,ink,'start'); if(i===1)draw('rect',{x:X(.375),y:78,width:W*.25,height:353,fill:pale,opacity:.35}); for(const v of [0,1]){f.line([0,v],[1,v],grid,1);fig.text(L-9,f.at(0,v)[1],String(v),13,muted,'end');} f.line([0,0],[0,1],grid,1); f.path(a.xs.map(x=>[x,u(x)]),a.c,'none',4); f.curve(x=>[x,u(x)],0,1,ink); for(const x of a.xs){const pt=f.at(x,u(x));draw('circle',{cx:pt[0],cy:pt[1],r:3.5,fill:a.c,stroke:'#fff','stroke-width':1});} for(let j=1;j<a.xs.length;j++){const l=a.xs[j-1],r=a.xs[j];draw('rect',{x:X(l),y:247,width:X(r)-X(l),height:19,fill:i===1&&l>=.375&&r<=.625?pale:'#f2f5f9',stroke:a.c,'stroke-width':1});} fig.text(X(.5),286,i===0?'Equal Cell Widths':'Smallest Cells Around the Front',16,a.c); fig.text(L,312,'Absolute Error',17,ink,'start'); fig.text(L+W,312,'Peak ≈ '+(100*a.peak).toFixed(1)+'% of full jump',15,a.c,'end'); for(const v of [0,ymax/2,ymax]){e.line([0,v],[1,v],grid,1);fig.text(L-9,e.at(0,v)[1],Math.round(100*v)+'%',13,muted,'end');} e.line([0,0],[0,ymax],grid,1); e.curve(x=>[x,a.err(x)],0,1,a.c,0); for(const x of [0,.5,1])fig.text(X(x),450,String(x),14,muted); fig.text(X(.5),470,'Position',15,muted); } fig.text(500,507,'Refine where the estimated error is large; keep cells coarse where they already resolve the solution.',18,ink);\"}",
+  "status": "complete",
+  "elapsedMs": 27289,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "amr",
+        "labelCount": 30,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "amr",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "amr",
+          "labelCount": 30,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "mesh-refinement--sol--full.png",
+    "sha256": "c1df137e3f7618e8d5c1f6ae360a5ee08e5e4e4fe4a1bfd07d87f60c81201146"
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "id": "convex-envelope",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "mode": "offline",
+  "sourceBatch": "semantic-frames/fresh-transfer",
+  "source": "convex-envelope--sol--compact.json",
+  "instructionsSha256": "0bda08f345345985a396642f0ee923ebb71e98975d892f377fc4269cb122b234",
+  "rawSha256": "1dcec4d1a4a31257eab55f990943c0419442fcf42fa8aa46dca02aaccc431c06",
+  "originalStatus": "complete",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "The Lower Convex Envelope Gives the Least Cost at Fixed Composition",
+      "key": "Blue: unmixed cost · Teal: lower convex envelope · Orange: cost saving",
+      "setup": "Illustrative costs. Mix 75% of the $x=0$ state with 25% of the $x=1$ state. The overall composition stays fixed at $\\bar{x}=0.75(0)+0.25(1)=0.25$.",
+      "x": "Composition $x$ (mole fraction)",
+      "y": "Cost ($\\mathrm{USD/mol}$)",
+      "limits": [
+        -0.08,
+        1.12,
+        0,
+        8
+      ],
+      "functions": {
+        "unmixed": "2+2*x+16*x*(1-x)",
+        "envelope": "2+2*x"
+      },
+      "base": [
+        [
+          "curve",
+          [
+            "unmixed",
+            [
+              0,
+              1
+            ]
+          ],
+          "",
+          "blue"
+        ],
+        [
+          "curve",
+          [
+            "envelope",
+            [
+              0,
+              1
+            ]
+          ],
+          "",
+          "teal"
+        ],
+        [
+          "guide",
+          [
+            [
+              0.25,
+              0
+            ],
+            [
+              "envelope",
+              0.25
+            ]
+          ],
+          "",
+          "neutral"
+        ],
+        [
+          "span",
+          [
+            [
+              "envelope",
+              0.25
+            ],
+            [
+              "unmixed",
+              0.25
+            ]
+          ],
+          "Saving: 3.0 USD/mol",
+          "orange"
+        ],
+        [
+          "point",
+          [
+            "envelope",
+            0
+          ],
+          "75% from $x=0$: 2.0 USD/mol",
+          "teal"
+        ],
+        [
+          "point",
+          [
+            "envelope",
+            1
+          ],
+          "25% from $x=1$: 4.0 USD/mol",
+          "teal"
+        ],
+        [
+          "point",
+          [
+            "unmixed",
+            0.25
+          ],
+          "Unmixed: 5.5 USD/mol",
+          "blue"
+        ],
+        [
+          "point",
+          [
+            "envelope",
+            0.25
+          ],
+          "Mixed: $0.75(2)+0.25(4)=2.5$ USD/mol",
+          "teal"
+        ],
+        [
+          "label",
+          [
+            0.25,
+            0
+          ],
+          "$\\bar{x}=0.25$",
+          "neutral"
+        ]
+      ],
+      "frames": [
+        {
+          "label": "Same Overall Composition, Two Costs"
+        }
+      ],
+      "footer": "The endpoint chord lies below the unmixed curve. Any convex function below that curve must also lie at or below the chord, so the chord is the lower convex envelope in this example.",
+      "height": 517,
+      "span": "full",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 24,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 230,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 230,
+      "renderMs": 61.71
+    }
+  ],
+  "totalMs": 230,
+  "charsPerSecond": 6307,
+  "status": "complete"
+}

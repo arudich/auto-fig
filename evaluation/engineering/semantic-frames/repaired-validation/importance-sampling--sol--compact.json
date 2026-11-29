@@ -1,0 +1,167 @@
+{
+  "id": "importance-sampling",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "mode": "offline",
+  "sourceBatch": "semantic-frames/validation",
+  "source": "importance-sampling--sol--compact.json",
+  "instructionsSha256": "a978372c686cb78de4f2b409d909e0b5288841acbe1bf8b26af62e01ec3b34da",
+  "rawSha256": "81149f465d54d41bb2549fbbfe88a2b9acdbabaf068737f0e5c6f07151748737",
+  "originalStatus": "complete",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "Oversample Rare Losses, Preserve the Mean",
+      "setup": "Illustrative example: loss $L$ is either $0$ or $100$ dollars. Only the sampling probabilities change.",
+      "x": "Loss L (dollars)",
+      "y": "Probability of drawing that loss",
+      "limits": [
+        -20,
+        125,
+        0,
+        1.12
+      ],
+      "frames": [
+        {
+          "label": "Ordinary Sampling From p",
+          "marks": [
+            [
+              "line",
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0.99
+                ]
+              ],
+              "",
+              "neutral"
+            ],
+            [
+              "point",
+              [
+                0,
+                0.99
+              ],
+              "0.99",
+              "neutral"
+            ],
+            [
+              "line",
+              [
+                [
+                  100,
+                  0
+                ],
+                [
+                  100,
+                  0.01
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "point",
+              [
+                100,
+                0.01
+              ],
+              "0.01",
+              "orange"
+            ]
+          ],
+          "note": "A \\$100 loss appears in 1% of draws. Mean loss: $0.01 × 100 = 1$ dollar."
+        },
+        {
+          "label": "Importance Sampling From q",
+          "marks": [
+            [
+              "line",
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0.5
+                ]
+              ],
+              "",
+              "neutral"
+            ],
+            [
+              "point",
+              [
+                0,
+                0.5
+              ],
+              "0.50",
+              "neutral"
+            ],
+            [
+              "line",
+              [
+                [
+                  100,
+                  0
+                ],
+                [
+                  100,
+                  0.5
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "point",
+              [
+                100,
+                0.5
+              ],
+              "0.50",
+              "orange"
+            ]
+          ],
+          "note": "A \\$100 loss appears in 50% of draws. Its weight $p(100)/q(100)=0.01/0.50=0.02$ turns it into a \\$2 contribution. Mean weighted loss: $0.50 × 2 = 1$ dollar."
+        }
+      ],
+      "key": "Zero-loss draws contribute zero in both cases. The same mean is estimated with less noise: per-draw variance falls from 99 to 1 dollars².",
+      "height": 516,
+      "span": "full",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 34,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 141,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 141,
+      "renderMs": 3.15
+    }
+  ],
+  "totalMs": 142,
+  "charsPerSecond": 9520,
+  "status": "complete"
+}

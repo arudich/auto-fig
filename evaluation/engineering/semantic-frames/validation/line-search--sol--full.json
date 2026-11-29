@@ -1,0 +1,144 @@
+{
+  "id": "line-search",
+  "model": "gpt-6.2-sol",
+  "condition": "full",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "armijo",
+      "kind": "vector",
+      "span": "full",
+      "headline": "Backtracking Line Search Tests for Sufficient Decrease",
+      "title": "The Armijo Rule Compares the Trial Loss With a Step-Dependent Ceiling",
+      "titleRole": "subtitle",
+      "height": 550,
+      "program": "const ink='#202b38', muted='#526171', blue='#355f97', teal='#146c5a', red='#a12e36', gray='#9ca7b4'; const T=(x,y,s,n=19,c=ink,a='start')=>fig.text(x,y,s,n,c,a); const loss=a=>4-4*a+3.5*a*a, ceiling=a=>4-a; const f=fig.frame([82,105,514,290],[0,1.12],[2.5,4.2]); const dash=(p,q,c)=>draw('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:c,'stroke-width':2,'stroke-dasharray':'6 6'}); T(45,25,'$f(x+\\\\alpha p)\\\\;\\\\leq\\\\; f(x)+c\\\\alpha\\\\nabla f(x)^\\\\top p$',25); T(45,61,'Keep the direction $p$ fixed; try a step length $\\\\alpha$.',18,muted); T(82,94,'Loss',17,muted); f.line([0,2.5],[1.12,2.5],gray,1.5); f.line([0,2.5],[0,4.2],gray,1.5); dash(f.at(0,4),f.at(1.12,4),gray); let p=f.at(1.12,4); T(p[0]-3,p[1]-13,'Starting loss: 4',17,muted,'end'); f.curve(a=>[a,loss(a)],0,1.09,blue); f.line([0,4],[1.09,ceiling(1.09)],ink,2.5); fig.circle(...f.at(0,4),5,ink); for(const [a,col] of [[0.5,teal],[1,red]]){const v=f.at(a,loss(a)),b=f.at(a,ceiling(a)),x=f.at(a,2.5); dash(x,v[1]>b[1]?v:b,gray); fig.line(v,b,col,3); draw('circle',{cx:b[0],cy:b[1],r:6,fill:'white',stroke:ink,'stroke-width':2}); fig.circle(...v,7,col); T(x[0],414,String(a),18,ink,'middle');} T(82,414,'0',18,ink,'middle'); T(596,414,'Step length $\\\\alpha$',17,muted,'end'); fig.line([84,451],[110,451],blue,3); T(119,451,'Actual trial loss',17); fig.line([305,451],[331,451],ink,2.5); T(340,451,'Maximum acceptable loss',17); const card=(y,bg,col,title,compare,why)=>{fig.rect({x:625,y,width:338,height:108,rx:11,fill:bg});T(643,y+23,title,19,col);T(643,y+54,compare,22);T(643,y+85,why,17,muted);}; card(105,'#f9d9d8',red,'1. Try $\\\\alpha=1$ → Reject','$3.5 > 3$','Loss went down, but not enough.'); fig.arrow([794,216],[794,246],muted); T(808,231,'Halve $\\\\alpha$',16,muted); card(251,'#c4e8dd',teal,'2. Try $\\\\alpha=0.5$ → Accept','$2.875 \\\\leq 3.5$','Stop at the first passing step.'); T(625,394,'Illustrative Example',18); T(625,423,'$f(x+\\\\alpha p)=4-4\\\\alpha+3.5\\\\alpha^2$',17,muted); T(625,451,'$c=0.25$; initial slope along $p$ is $-4$.',17,muted); fig.line([45,481],[963,481],'#d2d8e0',1); T(45,507,'The required drop is a fraction $c$ of the drop predicted by the initial slope.',19); T(45,533,'It tests the loss at the trial point—not whether the step minimizes it.',18,muted);"
+    }
+  ],
+  "prompt": "What does backtracking line search actually test?",
+  "instructionsSha256": "273d9bc8a31177966aeeb1e37217233caae651894d6136c11972ba24bba7bd2a",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "What does backtracking line search actually test?"
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 3854,
+  "firstRenderedPanelMs": 24413,
+  "panels": [
+    {
+      "id": "armijo",
+      "kind": "vector",
+      "readyMs": 24413,
+      "renderMs": 253.04
+    }
+  ],
+  "usage": {
+    "input_tokens": 6423,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1154,
+    "output_tokens_details": {
+      "reasoning_tokens": 124
+    },
+    "total_tokens": 7577,
+    "attribution": {
+      "items": {
+        "msg_074c26ce196dfa5b016b0ba174bbdc87d2b956febc63ce9864": {
+          "input_tokens": 26,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 26,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_074c26ce196dfa5b016b0ba178228487d28e6e2e5239e73c3e": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1030,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1030
+            }
+          ]
+        },
+        "rs_074c26ce196dfa5b016b0ba177f93887d287c6e8050b649e2d": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 124
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6395,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 24415,
+  "charsPerSecond": 123,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"armijo\",\"kind\":\"vector\",\"span\":\"full\",\"headline\":\"Backtracking Line Search Tests for Sufficient Decrease\",\"title\":\"The Armijo Rule Compares the Trial Loss With a Step-Dependent Ceiling\",\"titleRole\":\"subtitle\",\"height\":550,\"program\":\"const ink='#202b38', muted='#526171', blue='#355f97', teal='#146c5a', red='#a12e36', gray='#9ca7b4'; const T=(x,y,s,n=19,c=ink,a='start')=>fig.text(x,y,s,n,c,a); const loss=a=>4-4*a+3.5*a*a, ceiling=a=>4-a; const f=fig.frame([82,105,514,290],[0,1.12],[2.5,4.2]); const dash=(p,q,c)=>draw('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:c,'stroke-width':2,'stroke-dasharray':'6 6'}); T(45,25,'$f(x+\\\\\\\\alpha p)\\\\\\\\;\\\\\\\\leq\\\\\\\\; f(x)+c\\\\\\\\alpha\\\\\\\\nabla f(x)^\\\\\\\\top p$',25); T(45,61,'Keep the direction $p$ fixed; try a step length $\\\\\\\\alpha$.',18,muted); T(82,94,'Loss',17,muted); f.line([0,2.5],[1.12,2.5],gray,1.5); f.line([0,2.5],[0,4.2],gray,1.5); dash(f.at(0,4),f.at(1.12,4),gray); let p=f.at(1.12,4); T(p[0]-3,p[1]-13,'Starting loss: 4',17,muted,'end'); f.curve(a=>[a,loss(a)],0,1.09,blue); f.line([0,4],[1.09,ceiling(1.09)],ink,2.5); fig.circle(...f.at(0,4),5,ink); for(const [a,col] of [[0.5,teal],[1,red]]){const v=f.at(a,loss(a)),b=f.at(a,ceiling(a)),x=f.at(a,2.5); dash(x,v[1]>b[1]?v:b,gray); fig.line(v,b,col,3); draw('circle',{cx:b[0],cy:b[1],r:6,fill:'white',stroke:ink,'stroke-width':2}); fig.circle(...v,7,col); T(x[0],414,String(a),18,ink,'middle');} T(82,414,'0',18,ink,'middle'); T(596,414,'Step length $\\\\\\\\alpha$',17,muted,'end'); fig.line([84,451],[110,451],blue,3); T(119,451,'Actual trial loss',17); fig.line([305,451],[331,451],ink,2.5); T(340,451,'Maximum acceptable loss',17); const card=(y,bg,col,title,compare,why)=>{fig.rect({x:625,y,width:338,height:108,rx:11,fill:bg});T(643,y+23,title,19,col);T(643,y+54,compare,22);T(643,y+85,why,17,muted);}; card(105,'#f9d9d8',red,'1. Try $\\\\\\\\alpha=1$ → Reject','$3.5 > 3$','Loss went down, but not enough.'); fig.arrow([794,216],[794,246],muted); T(808,231,'Halve $\\\\\\\\alpha$',16,muted); card(251,'#c4e8dd',teal,'2. Try $\\\\\\\\alpha=0.5$ → Accept','$2.875 \\\\\\\\leq 3.5$','Stop at the first passing step.'); T(625,394,'Illustrative Example',18); T(625,423,'$f(x+\\\\\\\\alpha p)=4-4\\\\\\\\alpha+3.5\\\\\\\\alpha^2$',17,muted); T(625,451,'$c=0.25$; initial slope along $p$ is $-4$.',17,muted); fig.line([45,481],[963,481],'#d2d8e0',1); T(45,507,'The required drop is a fraction $c$ of the drop predicted by the initial slope.',19); T(45,533,'It tests the loss at the trial point—not whether the step minimizes it.',18,muted);\"}",
+  "status": "complete",
+  "elapsedMs": 24415,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "armijo",
+        "labelCount": 22,
+        "clipped": [],
+        "overlaps": [
+          [
+            "Step length $\\alpha$",
+            "1"
+          ]
+        ],
+        "overlapCount": 1
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "armijo",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "armijo",
+          "labelCount": 22,
+          "clipped": [],
+          "overlaps": [
+            [
+              "Step length $\\alpha$",
+              "1"
+            ]
+          ],
+          "overlapCount": 1
+        }
+      ]
+    },
+    "path": "line-search--sol--full.png",
+    "sha256": "fdbb7a10e98c4bef77d6492204c7ee45bf92aeb2fac3766a0adca1231cafb562"
+  }
+}

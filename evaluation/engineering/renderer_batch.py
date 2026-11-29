@@ -24,7 +24,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def audit(atlas):
+def audit(atlas,kind='vector'):
     contracts = {}
     for path in (ROOT/'evaluation').rglob('*.txt'):
         raw = path.read_bytes()
@@ -38,7 +38,7 @@ def audit(atlas):
         if not isinstance(record,dict) or not record.get('model') or record.get('mode')=='offline':
             continue
         panel = next((c for c in record.get('commands',[]) if c.get('op')=='panel'),None)
-        if not panel or panel.get('kind')!='vector':
+        if not panel or panel.get('kind')!=kind:
             continue
         name = sha256(json.dumps(panel,sort_keys=True).encode()).hexdigest()
         panels[name] = panel
@@ -65,27 +65,31 @@ def replay(item):
         return name,dict(status='rejected',error=str(error))
 
 
-def run(atlas, workers):
+def run(atlas, workers, kind='vector'):
     started = perf_counter()
-    trials,panels = audit(atlas)
+    trials,panels = audit(atlas,kind)
     with ProcessPoolExecutor(max_workers=workers,mp_context=get_context('spawn')) as pool:
         results = dict(pool.map(replay,panels.items(),chunksize=4))
     exposed = [r for r in trials if r['offered']]
-    return dict(atlasSha256=sha256(atlas.read_bytes()).hexdigest(), workers=workers,
-                wallSeconds=round(perf_counter()-started,2), firstVectorRecords=len(trials),
-                uniquePanels=len(results), rendererOutcomes=dict(Counter(r['status'] for r in results.values())),
+    common=dict(atlasSha256=sha256(atlas.read_bytes()).hexdigest(),workers=workers,
+                wallSeconds=round(perf_counter()-started,2),uniquePanels=len(results),
+                rendererOutcomes=dict(Counter(r['status'] for r in results.values())),panelReplays=results)
+    if kind!='vector':
+        return dict(common,kind=kind,firstPanelRecords=len(trials),firstPanelTrials=trials)
+    return dict(common,firstVectorRecords=len(trials),
                 knownReferences=sum(r['knownReference'] for r in trials), sawHelpers=len(exposed),
                 directCallsWhenOffered=sum(bool(set(r['offered']) & set(r['sourceCalls'])) for r in exposed),
                 sawNativeViews=sum(r['nativeOffered'] for r in trials),
                 sawMatchedHint=sum(r['matchedHint'] for r in trials),
                 usedNativeViews=sum(r['nativeUsed'] for r in trials),
                 scope='Saved first vector commands from model runs. References may be missing for older records. Source calls count direct calls in the program text. Local replays exercise SVG generation.',
-                firstVectorTrials=trials,panelReplays=results)
+                firstVectorTrials=trials)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--atlas',type=Path,default=ATLAS)
     parser.add_argument('--workers',type=int,choices=range(1,9),default=4)
+    parser.add_argument('--kind',choices=('vector','frames'),default='vector')
     args = parser.parse_args()
-    print(json.dumps(run(args.atlas,args.workers),ensure_ascii=False,indent=2))
+    print(json.dumps(run(args.atlas,args.workers,args.kind),ensure_ascii=False,indent=2))

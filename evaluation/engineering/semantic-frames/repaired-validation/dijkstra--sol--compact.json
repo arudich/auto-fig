@@ -1,0 +1,111 @@
+{
+  "id": "dijkstra",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "mode": "offline",
+  "sourceBatch": "semantic-frames/validation",
+  "source": "dijkstra--sol--compact.json",
+  "instructionsSha256": "4d214a998423af8ab3f7b3d71a66cdc01a29b5d581acfefc42c54b38775a7dd2",
+  "rawSha256": "c751fd1ae9e515a9bd622c4679bd9ca2047058bd21ce7525411434199e96893e",
+  "originalStatus": "complete",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "Nonnegative Weights Make the Minimum Final",
+      "setup": "Illustrative graph: only the source $s$ is settled. $d(v)$ is the best distance found so far; arrows show edge weights.",
+      "points": {
+        "s": [
+          0,
+          0,
+          "neutral"
+        ],
+        "u": [
+          6,
+          0,
+          "teal"
+        ],
+        "x": [
+          3,
+          3,
+          "orange"
+        ]
+      },
+      "base": [
+        [
+          "arrow",
+          [
+            "s",
+            "u"
+          ],
+          "3",
+          "teal"
+        ],
+        [
+          "arrow",
+          [
+            "s",
+            "x"
+          ],
+          "5",
+          "orange"
+        ],
+        [
+          "arrow",
+          [
+            "x",
+            "u"
+          ],
+          "1",
+          "orange"
+        ]
+      ],
+      "frames": [
+        {
+          "label": "Pick the Smallest Unsettled Distance",
+          "focus": [
+            "u"
+          ],
+          "note": "$d(u)=3$ and $d(x)=5$. Dijkstra picks $u$."
+        },
+        {
+          "label": "A Detour Cannot Beat It",
+          "focus": [
+            "x"
+          ],
+          "note": "The detour reaches its first unsettled vertex, $x$, at cost 5. The remaining edge adds 1, so it reaches $u$ at cost 6, not below 3."
+        }
+      ],
+      "key": "In general, let x be the first unsettled vertex on any path to u. Its settled predecessor already relaxed the edge into x, so the prefix costs at least d(x) ≥ d(u). Nonnegative edges cannot lower that cost. Since a path of cost d(u) is already known, d(u) is final.",
+      "height": 516,
+      "span": "full",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 21,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 226,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 226,
+      "renderMs": 3.03
+    }
+  ],
+  "totalMs": 226,
+  "charsPerSecond": 5115,
+  "status": "complete"
+}

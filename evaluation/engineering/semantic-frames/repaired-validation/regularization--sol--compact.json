@@ -1,0 +1,138 @@
+{
+  "id": "regularization",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "mode": "offline",
+  "sourceBatch": "semantic-frames/validation",
+  "source": "regularization--sol--compact.json",
+  "instructionsSha256": "3c93df60c14067855f4d3d44cfcfcb1a27e8e9bc15aaa5258965ab04e6726a6f",
+  "rawSha256": "a6e18dbf80cf11401da869c6c965f4ed6eaee55e6859b0bcef376aab4aee4cf2",
+  "originalStatus": "failed",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "Ridge Trades Fit for Smaller Coefficients",
+      "setup": "Illustrative example: fit loss $L=(β₁+β₂−4)^2+(β₁−β₂−4)^2/9$.",
+      "key": "",
+      "x": "Coefficient β₁",
+      "y": "Coefficient β₂",
+      "equal": true,
+      "limits": [
+        -2.5,
+        4.7,
+        -2.5,
+        4.7
+      ],
+      "points": {
+        "Least squares": [
+          4,
+          0,
+          "blue"
+        ],
+        "Ridge": [
+          2,
+          1,
+          "orange"
+        ]
+      },
+      "base": [
+        [
+          "ellipse",
+          [
+            4,
+            0,
+            1.5,
+            0.5,
+            -45
+          ],
+          "",
+          "blue"
+        ],
+        [
+          "ellipse",
+          [
+            4,
+            0,
+            3,
+            1,
+            -45
+          ],
+          "",
+          "blue"
+        ]
+      ],
+      "frames": [
+        {
+          "label": "Minimize Fit Loss",
+          "hide": [
+            "Ridge"
+          ],
+          "focus": [
+            "Least squares"
+          ],
+          "note": "The long valley allows large coefficient changes for little loss in fit. At (4, 0): fit loss 0, squared norm 16."
+        },
+        {
+          "label": "Add a Cost for Coefficient Size",
+          "focus": [
+            "Ridge"
+          ],
+          "marks": [
+            [
+              "ellipse",
+              [
+                0,
+                0,
+                2.2360679775,
+                2.2360679775
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "arrow",
+              [
+                "Least squares",
+                "Ridge"
+              ],
+              "",
+              "neutral"
+            ]
+          ],
+          "note": "Minimize $L+(2/3)(β₁²+β₂²)$. The contours touch at (2, 1): fit loss rises to 2, but squared norm falls to 5."
+        }
+      ],
+      "footer": "Blue ellipses: equal fit loss ($L=0.5$ and $L=2$). Orange circle: equal squared coefficient norm ($β₁²+β₂²=5$).",
+      "height": 527,
+      "span": "full",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 34,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 138,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 138,
+      "renderMs": 5.51
+    }
+  ],
+  "totalMs": 138,
+  "charsPerSecond": 9032,
+  "status": "complete"
+}

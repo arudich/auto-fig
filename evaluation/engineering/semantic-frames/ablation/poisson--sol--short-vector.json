@@ -1,0 +1,133 @@
+{
+  "id": "poisson",
+  "model": "gpt-6.2-sol",
+  "condition": "short-vector",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Poisson Arrivals Have Exponential Gaps",
+      "key": "Illustrative rate: λ = 1 arrival per minute.",
+      "height": 530,
+      "program": "const ink='#17263a', muted='#526174', axis='#9aa7b6', blue='#17668a', pale='#e7f3f8', guide='#74a9bf'; const X=t=>110+220*t, Y=p=>441-140*p; const arrivals=[1.4,2,3], cutoff=1, p=Math.exp(-cutoff); function dashed(x,y0,y1,c){for(let y=y0;y<y1;y+=9)fig.line([x,y],[x,Math.min(y+5,y1)],c,1.5);} function bracket(a,b,y,label){fig.line([X(a),y],[X(b),y],ink,1.4);for(const t of [a,b])fig.line([X(t),y-5],[X(t),y+5],ink,1.4);fig.text((X(a)+X(b))/2,y-11,label,17,ink);} fig.text(110,27,'One sample path',18,muted,'start'); bracket(0,arrivals[0],68,'$T_1$'); bracket(arrivals[0],arrivals[1],68,'$T_2$'); bracket(arrivals[1],arrivals[2],68,'$T_3$'); draw('rect',{x:X(0),y:91,width:X(cutoff)-X(0),height:30,fill:pale}); fig.line([X(0),106],[X(3.5),106],axis,2); fig.line([X(0),98],[X(0),114],ink,2); for(const t of arrivals)fig.circle(X(t),106,6,ink); dashed(X(cutoff),88,146,guide); fig.text((X(0)+X(cutoff))/2,112,'No arrivals',16,blue); fig.text(X(0),143,'Start',15,muted); fig.text(X(cutoff),165,'$t=1$ min',16,blue); fig.text(X(arrivals[0]),143,'First arrival',15,muted); fig.text(110,215,'The first wait exceeds $t$ exactly when the count by $t$ is zero.',20,ink,'start'); fig.text(110,249,'$P(T_1>t)=P(N(t)=0)=e^{-\\lambda t}$',25,blue,'start'); fig.text(540,248,'$N(t)$ counts arrivals in $(0,t]$.',17,muted,'start'); fig.text(110,285,'Probability the first wait exceeds $t$',17,muted,'start'); fig.line([X(0),Y(1)],[X(0),Y(0)],axis,1.5); fig.line([X(0),Y(0)],[X(3.5),Y(0)],axis,1.5); for(const q of [0,1])fig.text(X(0)-13,Y(q)+5,String(q),14,muted,'end'); const pts=Array.from({length:141},(_,i)=>{const t=i/40; return [X(t),Y(Math.exp(-t))];}); fig.path(pts,blue,'none',3.5); dashed(X(cutoff),Y(p),Y(0),guide); fig.circle(X(cutoff),Y(p),5,blue); fig.text(X(cutoff)+13,Y(p)-9,'$e^{-1} \\approx 0.368$',17,blue,'start'); for(const t of [0,1,2,3]){fig.line([X(t),441],[X(t),447],axis,1.5);fig.text(X(t),466,String(t),15,t===cutoff?blue:muted);} fig.text(X(3.5),466,'$t$ (min)',15,muted,'end'); fig.text(110,508,'The process restarts at each arrival: the gaps are independent Exponential($\\lambda$).',18,ink,'start');",
+      "title": ""
+    }
+  ],
+  "prompt": "How are the Poisson process and exponential waiting times related?",
+  "instructionsSha256": "111d4d9a5ea06864223f6b56efb0d380ac0fc261d76ec231f834eb8cddb1942d",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "How are the Poisson process and exponential waiting times related?"
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 6974,
+  "firstRenderedPanelMs": 25741,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 25741,
+      "renderMs": 179.57
+    }
+  ],
+  "usage": {
+    "input_tokens": 448,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1218,
+    "output_tokens_details": {
+      "reasoning_tokens": 282
+    },
+    "total_tokens": 1666,
+    "attribution": {
+      "items": {
+        "msg_0a31326a08eb311a016b0ba3d25d2487d2b6470e311a80f9ee": {
+          "input_tokens": 29,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 29,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0a31326a08eb311a016b0ba3d9020c87d2a7a806253794d233": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 936,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 936
+            }
+          ]
+        },
+        "rs_0a31326a08eb311a016b0ba3d8d91887d28da3754e7d76bbcc": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 282
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 417,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 25742,
+  "charsPerSecond": 123,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Poisson Arrivals Have Exponential Gaps\",\n  \"key\": \"Illustrative rate: λ = 1 arrival per minute.\",\n  \"height\": 530,\n  \"program\": \"const ink='#17263a', muted='#526174', axis='#9aa7b6', blue='#17668a', pale='#e7f3f8', guide='#74a9bf'; const X=t=>110+220*t, Y=p=>441-140*p; const arrivals=[1.4,2,3], cutoff=1, p=Math.exp(-cutoff); function dashed(x,y0,y1,c){for(let y=y0;y<y1;y+=9)fig.line([x,y],[x,Math.min(y+5,y1)],c,1.5);} function bracket(a,b,y,label){fig.line([X(a),y],[X(b),y],ink,1.4);for(const t of [a,b])fig.line([X(t),y-5],[X(t),y+5],ink,1.4);fig.text((X(a)+X(b))/2,y-11,label,17,ink);} fig.text(110,27,'One sample path',18,muted,'start'); bracket(0,arrivals[0],68,'$T_1$'); bracket(arrivals[0],arrivals[1],68,'$T_2$'); bracket(arrivals[1],arrivals[2],68,'$T_3$'); draw('rect',{x:X(0),y:91,width:X(cutoff)-X(0),height:30,fill:pale}); fig.line([X(0),106],[X(3.5),106],axis,2); fig.line([X(0),98],[X(0),114],ink,2); for(const t of arrivals)fig.circle(X(t),106,6,ink); dashed(X(cutoff),88,146,guide); fig.text((X(0)+X(cutoff))/2,112,'No arrivals',16,blue); fig.text(X(0),143,'Start',15,muted); fig.text(X(cutoff),165,'$t=1$ min',16,blue); fig.text(X(arrivals[0]),143,'First arrival',15,muted); fig.text(110,215,'The first wait exceeds $t$ exactly when the count by $t$ is zero.',20,ink,'start'); fig.text(110,249,'$P(T_1>t)=P(N(t)=0)=e^{-\\\\lambda t}$',25,blue,'start'); fig.text(540,248,'$N(t)$ counts arrivals in $(0,t]$.',17,muted,'start'); fig.text(110,285,'Probability the first wait exceeds $t$',17,muted,'start'); fig.line([X(0),Y(1)],[X(0),Y(0)],axis,1.5); fig.line([X(0),Y(0)],[X(3.5),Y(0)],axis,1.5); for(const q of [0,1])fig.text(X(0)-13,Y(q)+5,String(q),14,muted,'end'); const pts=Array.from({length:141},(_,i)=>{const t=i/40; return [X(t),Y(Math.exp(-t))];}); fig.path(pts,blue,'none',3.5); dashed(X(cutoff),Y(p),Y(0),guide); fig.circle(X(cutoff),Y(p),5,blue); fig.text(X(cutoff)+13,Y(p)-9,'$e^{-1} \\\\approx 0.368$',17,blue,'start'); for(const t of [0,1,2,3]){fig.line([X(t),441],[X(t),447],axis,1.5);fig.text(X(t),466,String(t),15,t===cutoff?blue:muted);} fig.text(X(3.5),466,'$t$ (min)',15,muted,'end'); fig.text(110,508,'The process restarts at each arrival: the gaps are independent Exponential($\\\\lambda$).',18,ink,'start');\"\n}",
+  "status": "complete",
+  "elapsedMs": 25742,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 21,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 21,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "poisson--sol--short-vector.png",
+    "sha256": "220574fb6582d0fe9feeddf59b09deb6672ffe121d2eb6088fb84b896a36c695"
+  }
+}

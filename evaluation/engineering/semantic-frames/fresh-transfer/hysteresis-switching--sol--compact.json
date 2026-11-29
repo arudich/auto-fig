@@ -1,0 +1,366 @@
+{
+  "id": "hysteresis-switching",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "Hysteresis Reduces Cooling Fan Chatter",
+      "title": "Same Illustrative Temperatures, Different Switching Rules",
+      "key": "Orange dot: fan ON · Blue dot: fan OFF · Dashed line: switching threshold",
+      "layout": "stack",
+      "x": "Sample Number",
+      "y": "Temperature (°C)",
+      "limits": [
+        0.5,
+        9.5,
+        47,
+        53.5
+      ],
+      "points": {
+        "s1": [
+          1,
+          49
+        ],
+        "s2": [
+          2,
+          50.5
+        ],
+        "s3": [
+          3,
+          49.5
+        ],
+        "s4": [
+          4,
+          50.5
+        ],
+        "s5": [
+          5,
+          49.5
+        ],
+        "s6": [
+          6,
+          52
+        ],
+        "s7": [
+          7,
+          50.5
+        ],
+        "s8": [
+          8,
+          49.5
+        ],
+        "s9": [
+          9,
+          48
+        ]
+      },
+      "base": [
+        [
+          "path",
+          [
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5",
+            "s6",
+            "s7",
+            "s8",
+            "s9"
+          ],
+          "",
+          "neutral"
+        ]
+      ],
+      "setup": "The fan starts OFF in both cases. Each dot shows the fan state after that sample is read.",
+      "frames": [
+        {
+          "label": "Single Threshold · 6 State Changes",
+          "marks": [
+            [
+              "guide",
+              [
+                [
+                  0.6,
+                  50
+                ],
+                [
+                  9.4,
+                  50
+                ]
+              ],
+              "50 °C",
+              "neutral"
+            ],
+            [
+              "point",
+              "s1",
+              "",
+              "blue"
+            ],
+            [
+              "point",
+              "s2",
+              "",
+              "orange"
+            ],
+            [
+              "point",
+              "s3",
+              "",
+              "blue"
+            ],
+            [
+              "point",
+              "s4",
+              "",
+              "orange"
+            ],
+            [
+              "point",
+              "s5",
+              "",
+              "blue"
+            ],
+            [
+              "point",
+              "s6",
+              "",
+              "orange"
+            ],
+            [
+              "point",
+              "s7",
+              "",
+              "orange"
+            ],
+            [
+              "point",
+              "s8",
+              "",
+              "blue"
+            ],
+            [
+              "point",
+              "s9",
+              "",
+              "blue"
+            ]
+          ],
+          "note": "ON at $T\\ge50\\,\\mathrm{°C}$; OFF below. Small crossings repeatedly flip the fan."
+        },
+        {
+          "label": "Separate Thresholds · 2 State Changes",
+          "marks": [
+            [
+              "guide",
+              [
+                [
+                  0.6,
+                  52
+                ],
+                [
+                  9.4,
+                  52
+                ]
+              ],
+              "Switch on: 52 °C",
+              "neutral"
+            ],
+            [
+              "guide",
+              [
+                [
+                  0.6,
+                  48
+                ],
+                [
+                  9.4,
+                  48
+                ]
+              ],
+              "Switch off: 48 °C",
+              "neutral"
+            ],
+            [
+              "point",
+              "s1",
+              "",
+              "blue"
+            ],
+            [
+              "point",
+              "s2",
+              "50.5 °C: stays OFF",
+              "blue"
+            ],
+            [
+              "point",
+              "s3",
+              "",
+              "blue"
+            ],
+            [
+              "point",
+              "s4",
+              "",
+              "blue"
+            ],
+            [
+              "point",
+              "s5",
+              "",
+              "blue"
+            ],
+            [
+              "point",
+              "s6",
+              "Turns ON",
+              "orange"
+            ],
+            [
+              "point",
+              "s7",
+              "50.5 °C: stays ON",
+              "orange"
+            ],
+            [
+              "point",
+              "s8",
+              "",
+              "orange"
+            ],
+            [
+              "point",
+              "s9",
+              "Turns OFF",
+              "blue"
+            ]
+          ],
+          "note": "Switch ON at or above 52 °C and OFF at or below 48 °C. Between them, keep the previous state."
+        }
+      ],
+      "height": 926,
+      "span": "full"
+    }
+  ],
+  "prompt": "Show why hysteresis keeps a cooling fan from chattering when temperature fluctuates near a threshold. Compare a single switching threshold with separate switch-on and switch-off thresholds for the same temperature sequence. Make the effect of previous fan state visible.",
+  "instructionsSha256": "0bda08f345345985a396642f0ee923ebb71e98975d892f377fc4269cb122b234",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Show why hysteresis keeps a cooling fan from chattering when temperature fluctuates near a threshold. Compare a single switching threshold with separate switch-on and switch-off thresholds for the same temperature sequence. Make the effect of previous fan state visible."
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 6410,
+  "firstRenderedPanelMs": 21853,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 21853,
+      "renderMs": 10.16
+    }
+  ],
+  "usage": {
+    "input_tokens": 774,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1029,
+    "output_tokens_details": {
+      "reasoning_tokens": 254
+    },
+    "total_tokens": 1803,
+    "attribution": {
+      "items": {
+        "msg_07084b59909cd05c016b0ba5c25db887d285db53c21983872c": {
+          "input_tokens": 64,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 64,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_07084b59909cd05c016b0ba5c8687487d285881c4993797adb": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 775,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 775
+            }
+          ]
+        },
+        "rs_07084b59909cd05c016b0ba5c8687487d2948ad5f95e03104a": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 254
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 708,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 21865,
+  "charsPerSecond": 138,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"frames\",\n  \"headline\": \"Hysteresis Reduces Cooling Fan Chatter\",\n  \"title\": \"Same Illustrative Temperatures, Different Switching Rules\",\n  \"key\": \"Orange dot: fan ON · Blue dot: fan OFF · Dashed line: switching threshold\",\n  \"layout\": \"stack\",\n  \"x\": \"Sample Number\",\n  \"y\": \"Temperature (°C)\",\n  \"limits\": [0.5, 9.5, 47, 53.5],\n  \"points\": {\n    \"s1\": [1, 49],\n    \"s2\": [2, 50.5],\n    \"s3\": [3, 49.5],\n    \"s4\": [4, 50.5],\n    \"s5\": [5, 49.5],\n    \"s6\": [6, 52],\n    \"s7\": [7, 50.5],\n    \"s8\": [8, 49.5],\n    \"s9\": [9, 48]\n  },\n  \"base\": [\n    [\"path\", [\"s1\", \"s2\", \"s3\", \"s4\", \"s5\", \"s6\", \"s7\", \"s8\", \"s9\"], \"\", \"neutral\"]\n  ],\n  \"setup\": \"The fan starts OFF in both cases. Each dot shows the fan state after that sample is read.\",\n  \"frames\": [\n    {\n      \"label\": \"Single Threshold · 6 State Changes\",\n      \"marks\": [\n        [\"guide\", [[0.6, 50], [9.4, 50]], \"50 °C\", \"neutral\"],\n        [\"point\", \"s1\", \"\", \"blue\"],\n        [\"point\", \"s2\", \"\", \"orange\"],\n        [\"point\", \"s3\", \"\", \"blue\"],\n        [\"point\", \"s4\", \"\", \"orange\"],\n        [\"point\", \"s5\", \"\", \"blue\"],\n        [\"point\", \"s6\", \"\", \"orange\"],\n        [\"point\", \"s7\", \"\", \"orange\"],\n        [\"point\", \"s8\", \"\", \"blue\"],\n        [\"point\", \"s9\", \"\", \"blue\"]\n      ],\n      \"note\": \"ON at $T\\\\ge50\\\\,\\\\mathrm{°C}$; OFF below. Small crossings repeatedly flip the fan.\"\n    },\n    {\n      \"label\": \"Separate Thresholds · 2 State Changes\",\n      \"marks\": [\n        [\"guide\", [[0.6, 52], [9.4, 52]], \"Switch on: 52 °C\", \"neutral\"],\n        [\"guide\", [[0.6, 48], [9.4, 48]], \"Switch off: 48 °C\", \"neutral\"],\n        [\"point\", \"s1\", \"\", \"blue\"],\n        [\"point\", \"s2\", \"50.5 °C: stays OFF\", \"blue\"],\n        [\"point\", \"s3\", \"\", \"blue\"],\n        [\"point\", \"s4\", \"\", \"blue\"],\n        [\"point\", \"s5\", \"\", \"blue\"],\n        [\"point\", \"s6\", \"Turns ON\", \"orange\"],\n        [\"point\", \"s7\", \"50.5 °C: stays ON\", \"orange\"],\n        [\"point\", \"s8\", \"\", \"orange\"],\n        [\"point\", \"s9\", \"Turns OFF\", \"blue\"]\n      ],\n      \"note\": \"Switch ON at or above 52 °C and OFF at or below 48 °C. Between them, keep the previous state.\"\n    }\n  ]\n}",
+  "status": "complete",
+  "elapsedMs": 21865,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 48,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 48,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "hysteresis-switching--sol--compact.png",
+    "sha256": "bd776dfc1a0309901d11dae95522f0dd1d9329646f9165b63649c66127a6d09c"
+  }
+}

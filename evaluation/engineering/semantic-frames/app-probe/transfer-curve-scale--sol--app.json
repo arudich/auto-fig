@@ -1,0 +1,314 @@
+{
+  "id": "transfer-curve-scale",
+  "model": "gpt-6.2-sol",
+  "condition": "app",
+  "prompt": "Keep both curves, their names and the probe at 0.8. Lower the orange Quartic curve coefficient to 0.5 so its equation becomes y=0.5*x^4. Make a small edit to the existing figure and update the displayed orange equation.",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "Linear vs. Quartic Transfer at x = 0.8",
+      "limits": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "equal": true,
+      "x": "Input $x$ (unitless)",
+      "y": "Output $y$ (unitless)",
+      "functions": {
+        "Linear": "x",
+        "Quartic": "0.5*x^4"
+      },
+      "base": [
+        [
+          "guide",
+          [
+            [
+              0.8,
+              0
+            ],
+            [
+              "Linear",
+              0.8
+            ]
+          ],
+          null,
+          "neutral"
+        ],
+        [
+          "curve",
+          [
+            "Linear",
+            [
+              0,
+              1
+            ]
+          ],
+          "Linear: $y=x$",
+          "blue"
+        ],
+        [
+          "curve",
+          [
+            "Quartic",
+            [
+              0,
+              1
+            ]
+          ],
+          "Quartic: $y=0.5x^4$",
+          "orange"
+        ]
+      ],
+      "frames": [
+        {
+          "label": "Same Input, Different Outputs",
+          "marks": [
+            [
+              "point",
+              [
+                "Linear",
+                0.8
+              ],
+              null,
+              "blue"
+            ],
+            [
+              "value",
+              [
+                "Linear",
+                0.8
+              ],
+              "Linear: $y=$",
+              "blue"
+            ],
+            [
+              "point",
+              [
+                "Quartic",
+                0.8
+              ],
+              null,
+              "orange"
+            ],
+            [
+              "value",
+              [
+                "Quartic",
+                0.8
+              ],
+              "Quartic: $y=$",
+              "orange"
+            ]
+          ]
+        }
+      ],
+      "footer": "Illustrative outputs are computed from the functions, not measured experimentally.",
+      "height": 441,
+      "span": "full",
+      "title": ""
+    }
+  ],
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "renderMs": 110.13887499999875
+    }
+  ],
+  "bankStage": "development",
+  "instructions": "Revise the existing figure in one JSON command. Preserve its objective, id and everything outside the requested change. For a local edit use {\"op\":\"editFrames\",\"id\":\"main\",\"set\":{\"functions\":{\"f\":\"2*x\"}},\"views\":{\"0\":{\"note\":\"New explanation\"}}}. set changes shared fields and views maps zero-based view numbers to changes. Named points, functions, and move entries merge; lists replace. Omit every unchanged field. Keep internal function identifiers stable. A shared function change refreshes its curves and measurements. Update literal annotations that quote the old result, and preserve the axes except when the requested data need new limits. For a wording-only edit use caption. For a new composition you may replace the panel with op:\"panel\" and the same id. End after the closing brace.\n\nReference for new marks or a different composition\nframes: Shared-scale plots and diagrams from data. Example: {\"op\":\"panel\",\"id\":\"main\",\"kind\":\"frames\",\"headline\":\"Compare the Same Points\",\"points\":{\"A\":[0,1,\"blue\"],\"B\":[2,2,\"orange\"]},\"base\":[[\"line\",[\"A\",\"B\"]]],\"frames\":[{\"label\":\"Before\"},{\"label\":\"After\",\"move\":{\"B\":[3,1]},\"focus\":[\"B\"],\"note\":\"B changed position\"}]}. Up to four views. layout:\"row\"|\"grid\"|\"stack\". Keys in each view: label, note, points, marks, move, focus, hide, unlabeled, tracks. Put local drawing operations in marks. Base and local marks follow current coordinates. A mark is [kind,data,optionalLabel,optionalTone]. point/label/value take a named point or [x,y]; value appends the numeric y. points/path/area take a list of positions. line/guide/arrow/span use two positions: guide is dashed, span has end caps. ellipse:[cx,cy,rx,ry,optionalDegrees]. curve:[\"expression\",[xmin,xmax]]. map:[[positions],\"x output expression\",\"y output expression\"] samples a transformed boundary. projection:[P,A,B] draws P to its perpendicular foot on AB. Optional functions:{\"loss\":\"4-4*x+3*x^2\"} lets you use \"loss\" in a curve and [\"loss\",x] as any position. Define an expression once so a move, curve and value stay consistent. Each view can use tracks:[{\"label\":\"Mode\",\"at\":[\"A\",\"B\"],\"states\":[\"Standby\",\"Run\"],\"colors\":{\"Standby\":\"neutral\",\"Run\":\"teal\"}}]. Tracks align states to named points or numeric x values under the plot. Optional x/y axis labels, equal:true, limits:[xmin,xmax,ymin,ymax]. The renderer shares limits and places labels. setup and footer may contain typeset math. Tones: blue, teal, orange, purple, red, neutral, black.\n",
+  "context": {
+    "recent": [
+      "Draw two transfer curves over inputs 0 to 1. Label the blue curve Linear with y=x and the orange curve Quadratic with y=x^2. At the shared input x=0.8 show the measured output beside each curve. Keep a common scale, use named functions and computed value labels. Use data-first frames."
+    ],
+    "scene": [
+      {
+        "op": "panel",
+        "id": "main",
+        "kind": "frames",
+        "headline": "Linear vs. Quartic Transfer at x = 0.8",
+        "limits": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "equal": true,
+        "x": "Input $x$ (unitless)",
+        "y": "Output $y$ (unitless)",
+        "functions": {
+          "Linear": "x",
+          "Quartic": "x^4"
+        },
+        "base": [
+          [
+            "guide",
+            [
+              [
+                0.8,
+                0
+              ],
+              [
+                "Linear",
+                0.8
+              ]
+            ],
+            null,
+            "neutral"
+          ],
+          [
+            "curve",
+            [
+              "Linear",
+              [
+                0,
+                1
+              ]
+            ],
+            "Linear: $y=x$",
+            "blue"
+          ],
+          [
+            "curve",
+            [
+              "Quartic",
+              [
+                0,
+                1
+              ]
+            ],
+            "Quartic: $y=x^4$",
+            "orange"
+          ]
+        ],
+        "frames": [
+          {
+            "label": "Same Input, Different Outputs",
+            "marks": [
+              [
+                "point",
+                [
+                  "Linear",
+                  0.8
+                ],
+                null,
+                "blue"
+              ],
+              [
+                "value",
+                [
+                  "Linear",
+                  0.8
+                ],
+                "Linear: $y=$",
+                "blue"
+              ],
+              [
+                "point",
+                [
+                  "Quartic",
+                  0.8
+                ],
+                null,
+                "orange"
+              ],
+              [
+                "value",
+                [
+                  "Quartic",
+                  0.8
+                ],
+                "Quartic: $y=$",
+                "orange"
+              ]
+            ]
+          }
+        ],
+        "footer": "Illustrative outputs are computed from the functions, not measured experimentally.",
+        "height": 441,
+        "span": "full",
+        "title": ""
+      }
+    ],
+    "text": "Keep both curves, their names and the probe at 0.8. Lower the orange Quartic curve coefficient to 0.5 so its equation becomes y=0.5*x^4. Make a small edit to the existing figure and update the displayed orange equation.",
+    "originalObjective": "Draw two transfer curves over inputs 0 to 1. Label the blue curve Linear with y=x and the orange curve Quadratic with y=x^2. At the shared input x=0.8 show the measured output beside each curve. Keep a common scale, use named functions and computed value labels. Use data-first frames."
+  },
+  "firstTextMs": 1129,
+  "firstRenderedPanelMs": 3144,
+  "totalMs": 3145,
+  "rawOutput": "{\"op\":\"editFrames\",\"id\":\"main\",\"set\":{\"functions\":{\"Quartic\":\"0.5*x^4\"},\"base\":[[\"guide\",[[0.8,0],[\"Linear\",0.8]],null,\"neutral\"],[\"curve\",[\"Linear\",[0,1]],\"Linear: $y=x$\",\"blue\"],[\"curve\",[\"Quartic\",[0,1]],\"Quartic: $y=0.5x^4$\",\"orange\"]]}}",
+  "usage": {
+    "input_tokens": 1112,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 101,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1213,
+    "attribution": {
+      "items": {
+        "msg_0c91b8ec1f53ead4016b0ba9f825c887d2a190e69f6ff18914": {
+          "input_tokens": 514,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 514,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0c91b8ec1f53ead4016b0ba9f8eed087d295ed53ec1e1e9fb3": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 101,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 101
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 596,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "status": "complete",
+  "elapsedMs": 3145,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 18,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

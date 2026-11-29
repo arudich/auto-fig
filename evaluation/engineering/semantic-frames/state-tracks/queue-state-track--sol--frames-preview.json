@@ -1,0 +1,455 @@
+{
+  "id": "queue-state-track",
+  "model": "gpt-6.2-sol",
+  "condition": "frames-preview",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "One Arrival Burst Keeps the Queue Busy",
+      "layout": "stack",
+      "setup": "Illustrative queue, initially empty. Capacity is fixed at 2 jobs per tick, and new arrivals can be served in the same tick.",
+      "x": "Tick",
+      "y": "Jobs",
+      "limits": [
+        0.5,
+        7.5,
+        -0.5,
+        7
+      ],
+      "key": "Orange: arrivals · Teal: completions · Purple: end-of-tick backlog · Dashed: capacity",
+      "points": {
+        "a1": [
+          1,
+          1,
+          "orange"
+        ],
+        "a2": [
+          2,
+          1,
+          "orange"
+        ],
+        "a3": [
+          3,
+          6,
+          "orange"
+        ],
+        "a4": [
+          4,
+          1,
+          "orange"
+        ],
+        "a5": [
+          5,
+          1,
+          "orange"
+        ],
+        "a6": [
+          6,
+          1,
+          "orange"
+        ],
+        "a7": [
+          7,
+          0,
+          "orange"
+        ],
+        "c1": [
+          1,
+          1,
+          "teal"
+        ],
+        "c2": [
+          2,
+          1,
+          "teal"
+        ],
+        "c3": [
+          3,
+          2,
+          "teal"
+        ],
+        "c4": [
+          4,
+          2,
+          "teal"
+        ],
+        "c5": [
+          5,
+          2,
+          "teal"
+        ],
+        "c6": [
+          6,
+          2,
+          "teal"
+        ],
+        "c7": [
+          7,
+          1,
+          "teal"
+        ],
+        "b1": [
+          1,
+          0,
+          "purple"
+        ],
+        "b2": [
+          2,
+          0,
+          "purple"
+        ],
+        "b3": [
+          3,
+          4,
+          "purple"
+        ],
+        "b4": [
+          4,
+          3,
+          "purple"
+        ],
+        "b5": [
+          5,
+          2,
+          "purple"
+        ],
+        "b6": [
+          6,
+          1,
+          "purple"
+        ],
+        "b7": [
+          7,
+          0,
+          "purple"
+        ]
+      },
+      "frames": [
+        {
+          "label": "Arrivals and Completions per Tick",
+          "hide": [
+            "b1",
+            "b2",
+            "b3",
+            "b4",
+            "b5",
+            "b6",
+            "b7"
+          ],
+          "marks": [
+            [
+              "guide",
+              [
+                [
+                  0.6,
+                  2
+                ],
+                [
+                  7.4,
+                  2
+                ]
+              ],
+              "Capacity: 2 jobs/tick",
+              "neutral"
+            ],
+            [
+              "path",
+              [
+                "c1",
+                "c2",
+                "c3",
+                "c4",
+                "c5",
+                "c6",
+                "c7"
+              ],
+              "",
+              "teal"
+            ],
+            [
+              "points",
+              [
+                "c1",
+                "c2",
+                "c3",
+                "c4",
+                "c5",
+                "c6",
+                "c7"
+              ],
+              "",
+              "teal"
+            ],
+            [
+              "points",
+              [
+                "a1",
+                "a2",
+                "a3",
+                "a4",
+                "a5",
+                "a6",
+                "a7"
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "label",
+              "a3",
+              "6 arrive",
+              "orange"
+            ],
+            [
+              "label",
+              "c5",
+              "2 completed per tick",
+              "teal"
+            ]
+          ],
+          "tracks": [
+            {
+              "label": "Capacity Use",
+              "at": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "states": [
+                "1 idle",
+                "1 idle",
+                "Full",
+                "Full",
+                "Full",
+                "Full",
+                "1 idle"
+              ],
+              "colors": {
+                "1 idle": "neutral",
+                "Full": "teal"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Backlog After Service",
+          "hide": [
+            "a1",
+            "a2",
+            "a3",
+            "a4",
+            "a5",
+            "a6",
+            "a7",
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "c5",
+            "c6",
+            "c7"
+          ],
+          "marks": [
+            [
+              "path",
+              [
+                "b1",
+                "b2",
+                "b3",
+                "b4",
+                "b5",
+                "b6",
+                "b7"
+              ],
+              "",
+              "purple"
+            ],
+            [
+              "points",
+              [
+                "b1",
+                "b2",
+                "b3",
+                "b4",
+                "b5",
+                "b6",
+                "b7"
+              ],
+              "",
+              "purple"
+            ],
+            [
+              "value",
+              "b1",
+              "",
+              "purple"
+            ],
+            [
+              "value",
+              "b2",
+              "",
+              "purple"
+            ],
+            [
+              "value",
+              "b3",
+              "Jobs waiting: ",
+              "purple"
+            ],
+            [
+              "value",
+              "b4",
+              "",
+              "purple"
+            ],
+            [
+              "value",
+              "b5",
+              "",
+              "purple"
+            ],
+            [
+              "value",
+              "b6",
+              "",
+              "purple"
+            ],
+            [
+              "value",
+              "b7",
+              "Queue clears: ",
+              "purple"
+            ]
+          ]
+        }
+      ],
+      "footer": "At ticks 4–6, one new job and one job from the backlog keep both service slots busy. At tick 7, the last waiting job is served and one slot goes idle.",
+      "height": 978,
+      "span": "full",
+      "title": ""
+    }
+  ],
+  "prompt": "Show how a one-tick burst can leave a queue busy even when arrivals fall below capacity. Start empty with arrivals [1, 1, 6, 1, 1, 1, 0] and a capacity of 2 jobs per tick. New arrivals are available to be served immediately. Show how completion and backlog evolve, and make visible when capacity is fully used or partly idle. Use data-first frames.",
+  "instructionsSha256": "3ae868eefa0bbf697b1c11c207a9c11950748620442ad605ffc00b6999c634e6",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Show how a one-tick burst can leave a queue busy even when arrivals fall below capacity. Start empty with arrivals [1, 1, 6, 1, 1, 1, 0] and a capacity of 2 jobs per tick. New arrivals are available to be served immediately. Show how completion and backlog evolve, and make visible when capacity is fully used or partly idle. Use data-first frames.",
+    "drawing_contract": "frames"
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 6899,
+  "firstRenderedPanelMs": 28118,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 28118,
+      "renderMs": 10.32
+    }
+  ],
+  "usage": {
+    "input_tokens": 889,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1356,
+    "output_tokens_details": {
+      "reasoning_tokens": 284
+    },
+    "total_tokens": 2245,
+    "attribution": {
+      "items": {
+        "msg_0ec590ac67b3a726016b0ba77442f487d2961636157719655a": {
+          "input_tokens": 110,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 110,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0ec590ac67b3a726016b0ba77aa94487d28464c0b15ba4bf24": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1072,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1072
+            }
+          ]
+        },
+        "rs_0ec590ac67b3a726016b0ba77aa94887d28c45a0fa519d3332": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 284
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 777,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 28703,
+  "charsPerSecond": 122,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"frames\",\n  \"headline\": \"One Arrival Burst Keeps the Queue Busy\",\n  \"layout\": \"stack\",\n  \"setup\": \"Illustrative queue, initially empty. Capacity is fixed at 2 jobs per tick, and new arrivals can be served in the same tick.\",\n  \"x\": \"Tick\",\n  \"y\": \"Jobs\",\n  \"limits\": [0.5, 7.5, -0.5, 7],\n  \"key\": \"Orange: arrivals · Teal: completions · Purple: end-of-tick backlog · Dashed: capacity\",\n  \"points\": {\n    \"a1\": [1, 1, \"orange\"],\n    \"a2\": [2, 1, \"orange\"],\n    \"a3\": [3, 6, \"orange\"],\n    \"a4\": [4, 1, \"orange\"],\n    \"a5\": [5, 1, \"orange\"],\n    \"a6\": [6, 1, \"orange\"],\n    \"a7\": [7, 0, \"orange\"],\n    \"c1\": [1, 1, \"teal\"],\n    \"c2\": [2, 1, \"teal\"],\n    \"c3\": [3, 2, \"teal\"],\n    \"c4\": [4, 2, \"teal\"],\n    \"c5\": [5, 2, \"teal\"],\n    \"c6\": [6, 2, \"teal\"],\n    \"c7\": [7, 1, \"teal\"],\n    \"b1\": [1, 0, \"purple\"],\n    \"b2\": [2, 0, \"purple\"],\n    \"b3\": [3, 4, \"purple\"],\n    \"b4\": [4, 3, \"purple\"],\n    \"b5\": [5, 2, \"purple\"],\n    \"b6\": [6, 1, \"purple\"],\n    \"b7\": [7, 0, \"purple\"]\n  },\n  \"frames\": [\n    {\n      \"label\": \"Arrivals and Completions per Tick\",\n      \"hide\": [\"b1\", \"b2\", \"b3\", \"b4\", \"b5\", \"b6\", \"b7\"],\n      \"marks\": [\n        [\"guide\", [[0.6, 2], [7.4, 2]], \"Capacity: 2 jobs/tick\", \"neutral\"],\n        [\"path\", [\"c1\", \"c2\", \"c3\", \"c4\", \"c5\", \"c6\", \"c7\"], \"\", \"teal\"],\n        [\"points\", [\"c1\", \"c2\", \"c3\", \"c4\", \"c5\", \"c6\", \"c7\"], \"\", \"teal\"],\n        [\"points\", [\"a1\", \"a2\", \"a3\", \"a4\", \"a5\", \"a6\", \"a7\"], \"\", \"orange\"],\n        [\"label\", \"a3\", \"6 arrive\", \"orange\"],\n        [\"label\", \"c5\", \"2 completed per tick\", \"teal\"]\n      ],\n      \"tracks\": [\n        {\n          \"label\": \"Capacity Use\",\n          \"at\": [1, 2, 3, 4, 5, 6, 7],\n          \"states\": [\"1 idle\", \"1 idle\", \"Full\", \"Full\", \"Full\", \"Full\", \"1 idle\"],\n          \"colors\": {\"1 idle\": \"neutral\", \"Full\": \"teal\"}\n        }\n      ]\n    },\n    {\n      \"label\": \"Backlog After Service\",\n      \"hide\": [\"a1\", \"a2\", \"a3\", \"a4\", \"a5\", \"a6\", \"a7\", \"c1\", \"c2\", \"c3\", \"c4\", \"c5\", \"c6\", \"c7\"],\n      \"marks\": [\n        [\"path\", [\"b1\", \"b2\", \"b3\", \"b4\", \"b5\", \"b6\", \"b7\"], \"\", \"purple\"],\n        [\"points\", [\"b1\", \"b2\", \"b3\", \"b4\", \"b5\", \"b6\", \"b7\"], \"\", \"purple\"],\n        [\"value\", \"b1\", \"\", \"purple\"],\n        [\"value\", \"b2\", \"\", \"purple\"],\n        [\"value\", \"b3\", \"Jobs waiting: \", \"purple\"],\n        [\"value\", \"b4\", \"\", \"purple\"],\n        [\"value\", \"b5\", \"\", \"purple\"],\n        [\"value\", \"b6\", \"\", \"purple\"],\n        [\"value\", \"b7\", \"Queue clears: \", \"purple\"]\n      ]\n    }\n  ],\n  \"footer\": \"At ticks 4–6, one new job and one job from the backlog keep both service slots busy. At tick 7, the last waiting job is served and one slot goes idle.\"\n}",
+  "status": "complete",
+  "elapsedMs": 28703,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 63,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 63,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "queue-state-track--sol--frames-preview.png",
+    "sha256": "6e11318438738398c153c9964bb77ed263f2325f78634cea01b186466fdd3551"
+  }
+}

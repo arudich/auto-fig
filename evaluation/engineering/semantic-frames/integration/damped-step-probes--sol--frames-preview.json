@@ -1,0 +1,84 @@
+{
+  "id": "damped-step-probes",
+  "model": "gpt-6.2-sol",
+  "condition": "frames-preview",
+  "commands": [],
+  "prompt": "Show what increasing damping does to the first overshoot of an underdamped unit step response. Use unit natural frequency and damping ratios 0.2 and 0.5. The normalized displacement is 1 − exp(−ζt)[cos(ωd t) + ζ sin(ωd t)/ωd] with ωd = sqrt(1 − ζ²). Compare the first peaks at t = π/ωd on a shared time scale. Use data-first frames.",
+  "instructionsSha256": "0bda08f345345985a396642f0ee923ebb71e98975d892f377fc4269cb122b234",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Show what increasing damping does to the first overshoot of an underdamped unit step response. Use unit natural frequency and damping ratios 0.2 and 0.5. The normalized displacement is 1 − exp(−ζt)[cos(ωd t) + ζ sin(ωd t)/ωd] with ωd = sqrt(1 − ζ²). Compare the first peaks at t = π/ωd on a shared time scale. Use data-first frames.",
+    "drawing_contract": "frames"
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 5305,
+  "usage": {
+    "input_tokens": 832,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 731,
+    "output_tokens_details": {
+      "reasoning_tokens": 146
+    },
+    "total_tokens": 1563,
+    "attribution": {
+      "items": {
+        "msg_02139b07bc9f6eba016b0ba4e5d8fc87d2b43e91f43e38ed7b": {
+          "input_tokens": 122,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 122,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_02139b07bc9f6eba016b0ba4eace9c87d29016bd9cc2aa3fbf": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 585,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 585
+            }
+          ]
+        },
+        "rs_02139b07bc9f6eba016b0ba4eabecc87d28c3bb92ab5748c49": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 146
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 708,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "Expected a bounded numeric literal in the curve expression.",
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"frames\",\n  \"headline\": \"Higher Damping Reduces First Overshoot\",\n  \"layout\": \"row\",\n  \"setup\": \"Calculated unit-step responses with natural frequency fixed at $\\\\omega_n=1\\\\,\\\\mathrm{rad/s}$. The dashed line marks the final value $y=1$.\",\n  \"x\": \"Time $t$ (s)\",\n  \"y\": \"Normalized displacement $y$ (dimensionless)\",\n  \"limits\": [0, 8, 0, 1.85],\n  \"functions\": {\n    \"low\": \"1-exp(-0.2*x)*(cos(sqrt(1-0.2*0.2)*x)+0.2*sin(sqrt(1-0.2*0.2)*x)/sqrt(1-0.2*0.2))\",\n    \"high\": \"1-exp(-0.5*x)*(cos(sqrt(1-0.5*0.5)*x)+0.5*sin(sqrt(1-0.5*0.5)*x)/sqrt(1-0.5*0.5))\"\n  },\n  \"base\": [\n    [\"guide\", [[0, 1], [8, 1]], \"\", \"neutral\"]\n  ],\n  \"frames\": [\n    {\n      \"label\": \"Lower Damping: $\\\\zeta=0.2$\",\n      \"marks\": [\n        [\"curve\", [\"low\", [0, 8]], \"\", \"blue\"],\n        [\"span\", [[3.206374575, 1], [\"low\", 3.206374575]], \"\", \"blue\"],\n        [\"point\", [\"low\", 3.206374575], \"$52.7\\\\%$ overshoot at $3.21\\\\,\\\\mathrm{s}$\", \"blue\"]\n      ]\n    },\n    {\n      \"label\": \"Higher Damping: $\\\\zeta=0.5$\",\n      \"marks\": [\n        [\"curve\", [\"high\", [0, 8]], \"\", \"orange\"],\n        [\"span\", [[3.627598728, 1], [\"high\", 3.627598728]], \"\", \"orange\"],\n        [\"point\", [\"high\", 3.627598728], \"$16.3\\\\%$ overshoot at $3.63\\\\,\\\\mathrm{s}$\", \"orange\"]\n      ]\n    }\n  ],\n  \"footer\": \"Higher damping lowers $\\\\omega_d$, so the first peak occurs later at $t_p=\\\\pi/\\\\omega_d$. The faster exponential decay leaves less overshoot: $y(t_p)-1=\\\\exp(-\\\\zeta\\\\omega_n t_p)$.\"\n}",
+  "status": "failed",
+  "elapsedMs": 16415
+}

@@ -1,0 +1,370 @@
+{
+  "id": "mesh-refinement",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "Refinement Buys Accuracy Where Curvature Is High",
+      "setup": "Illustrative example · Same function, same four intervals, same linear interpolation. The function has $f''=2$ in the shaded interval and is linear outside it.",
+      "key": "Blue dots: mesh nodes · Orange: interpolation error",
+      "limits": [
+        0,
+        4,
+        0,
+        0.3
+      ],
+      "x": "Position x",
+      "y": "Absolute error |Iₕf − f|",
+      "base": [
+        [
+          "area",
+          [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              0.3
+            ],
+            [
+              2,
+              0.3
+            ]
+          ],
+          "",
+          "neutral"
+        ],
+        [
+          "guide",
+          [
+            [
+              0,
+              0.25
+            ],
+            [
+              4,
+              0.25
+            ]
+          ],
+          "",
+          "neutral"
+        ]
+      ],
+      "frames": [
+        {
+          "label": "Uniform Mesh",
+          "marks": [
+            [
+              "line",
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "curve",
+              [
+                "(x-2)*(3-x)",
+                [
+                  2,
+                  3
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "line",
+              [
+                [
+                  3,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "points",
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ]
+              ],
+              "",
+              "blue"
+            ],
+            [
+              "point",
+              [
+                2.5,
+                0.25
+              ],
+              "",
+              "orange"
+            ]
+          ],
+          "note": "Peak error: ¼. Splitting the straight region adds no accuracy."
+        },
+        {
+          "label": "Adapted Mesh",
+          "marks": [
+            [
+              "line",
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "curve",
+              [
+                "(x-2)*(2.5-x)",
+                [
+                  2,
+                  2.5
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "curve",
+              [
+                "(x-2.5)*(3-x)",
+                [
+                  2.5,
+                  3
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "line",
+              [
+                [
+                  3,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "points",
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2.5,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ]
+              ],
+              "",
+              "blue"
+            ],
+            [
+              "points",
+              [
+                [
+                  2.25,
+                  0.0625
+                ],
+                [
+                  2.75,
+                  0.0625
+                ]
+              ],
+              "",
+              "orange"
+            ]
+          ],
+          "note": "Peak error: ¹⁄₁₆. Halving the interval width where the function bends cuts the peak error by 4×."
+        }
+      ],
+      "height": 495,
+      "span": "full",
+      "title": ""
+    }
+  ],
+  "prompt": "Where does adaptive mesh refinement buy accuracy?",
+  "instructionsSha256": "6c3da767fb4c808b059b0f26231c083660f8b1d5e29085dea796b1788ae9692b",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Where does adaptive mesh refinement buy accuracy?"
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 6508,
+  "firstRenderedPanelMs": 18176,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 18176,
+      "renderMs": 4.71
+    }
+  ],
+  "usage": {
+    "input_tokens": 1015,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 844,
+    "output_tokens_details": {
+      "reasoning_tokens": 251
+    },
+    "total_tokens": 1859,
+    "attribution": {
+      "items": {
+        "msg_02d605adc3779a45016b0ba12f408087d28f0b4244bc3b6f89": {
+          "input_tokens": 25,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 25,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_02d605adc3779a45016b0ba135637887d2860a3d7ea4400c22": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 593,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 593
+            }
+          ]
+        },
+        "rs_02d605adc3779a45016b0ba135547887d2bb0000de7987789a": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 251
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 988,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 18177,
+  "charsPerSecond": 135,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"frames\",\n  \"headline\": \"Refinement Buys Accuracy Where Curvature Is High\",\n  \"setup\": \"Illustrative example · Same function, same four intervals, same linear interpolation. The function has $f''=2$ in the shaded interval and is linear outside it.\",\n  \"key\": \"Blue dots: mesh nodes · Orange: interpolation error\",\n  \"limits\": [0, 4, 0, 0.30],\n  \"x\": \"Position x\",\n  \"y\": \"Absolute error |Iₕf − f|\",\n  \"base\": [\n    [\"area\", [[2, 0], [3, 0], [3, 0.30], [2, 0.30]], \"\", \"neutral\"],\n    [\"guide\", [[0, 0.25], [4, 0.25]], \"\", \"neutral\"]\n  ],\n  \"frames\": [\n    {\n      \"label\": \"Uniform Mesh\",\n      \"marks\": [\n        [\"line\", [[0, 0], [2, 0]], \"\", \"orange\"],\n        [\"curve\", [\"(x-2)*(3-x)\", [2, 3]], \"\", \"orange\"],\n        [\"line\", [[3, 0], [4, 0]], \"\", \"orange\"],\n        [\"points\", [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0]], \"\", \"blue\"],\n        [\"point\", [2.5, 0.25], \"\", \"orange\"]\n      ],\n      \"note\": \"Peak error: ¼. Splitting the straight region adds no accuracy.\"\n    },\n    {\n      \"label\": \"Adapted Mesh\",\n      \"marks\": [\n        [\"line\", [[0, 0], [2, 0]], \"\", \"orange\"],\n        [\"curve\", [\"(x-2)*(2.5-x)\", [2, 2.5]], \"\", \"orange\"],\n        [\"curve\", [\"(x-2.5)*(3-x)\", [2.5, 3]], \"\", \"orange\"],\n        [\"line\", [[3, 0], [4, 0]], \"\", \"orange\"],\n        [\"points\", [[0, 0], [2, 0], [2.5, 0], [3, 0], [4, 0]], \"\", \"blue\"],\n        [\"points\", [[2.25, 0.0625], [2.75, 0.0625]], \"\", \"orange\"]\n      ],\n      \"note\": \"Peak error: ¹⁄₁₆. Halving the interval width where the function bends cuts the peak error by 4×.\"\n    }\n  ]\n}",
+  "status": "complete",
+  "elapsedMs": 18177,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 29,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 29,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "mesh-refinement--sol--compact.png",
+    "sha256": "48c713de998aa665820719ef69399a9a2e9dd5abd91121d31979f4741c03ab3d"
+  }
+}

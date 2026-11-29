@@ -11,7 +11,7 @@ ENG=HERE.parent
 ROOT=ENG.parents[1]
 sys.path[:0]=[str(ROOT),str(ENG)]
 from evaluation.learning.coverage import assigned_stage, coverage
-from harness import ROUTE_KINDS, input_context, MATCHED_VIEW_REQUEST, MATCHED_VIEW_GUIDE
+from harness import ROUTE_KINDS, for_turn, frames_instructions, input_context, MATCHED_VIEW_REQUEST, MATCHED_VIEW_GUIDE
 from pilot import run
 from title_review import RULE
 
@@ -28,6 +28,15 @@ def compact(case):
     lookup=signatures((ROOT/'drawing-api.md').read_text())
     names=['frames',*case.get('alternatives',[])]
     return (HERE/'brief.txt').read_text()+'\n'+'\n'.join(f'{name}: {lookup[name]}' for name in names)+'\n'
+
+
+def short_vector():
+    short=(HERE/'brief.txt').read_text()
+    start=short.index('Use frames whenever')
+    end=short.index('\n\nvector:',start)
+    return (short[:start]+'Draw in vector. For a comparison, define shared data, a common transform, '
+            'and the small amount of state that changes. Choose custom geometry where it improves the evidence. '
+            'Only add a second panel if the first would omit an essential part of the answer.'+short[end:])
 
 
 def baseline(row, ref):
@@ -51,15 +60,22 @@ def freeze(stage):
     archive={row['id']:row for row in coverage()['rows']}
     rows=[]
     for case in plan['cases']:
-        row=bank[case['id']]
-        previous=archive[row['id']]
-        if assigned_stage(row)!=stage or previous['challengeOnly']:
+        row=bank.get(case['id'],case)
+        previous=archive.get(row['id'],{})
+        if assigned_stage(row)!=plan.get('bankStage',stage) or previous.get('challengeOnly'):
             raise ValueError('Study case is outside its allowed bank stage.')
-        if stage!='development' and (previous['exact'] or previous['related']):
+        if plan.get('fresh',stage!='development') and (previous.get('exact') or previous.get('related')):
             raise ValueError('The validation case already has a recorded run.')
         contracts={}
         for arm in plan.get('arms',['compact']):
-            text=compact(case) if arm=='compact' else baseline(row,plan['baseline'])
+            if arm=='compact':
+                text=frames_instructions() if plan.get('compactReference')=='preview' or stage=='fresh-transfer' else compact(case)
+            elif arm=='short-vector':
+                text=short_vector()
+            elif arm=='frames-preview':
+                text=for_turn(input_context([],[],row['prompt']))
+            else:
+                text=baseline(row,plan['baseline'])
             digest=hashlib.sha256(text.encode()).hexdigest()
             contract=folder/'contracts'/(digest+'.txt')
             contract.parent.mkdir(exist_ok=True)
@@ -86,7 +102,7 @@ def live(stage, ident):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage',choices=['development','validation'])
+    parser.add_argument('stage',choices=['development','validation','validation-2','ablation','integration','fresh-transfer','state-tracks','final-fresh'])
     parser.add_argument('target')
     args=parser.parse_args()
     if args.target=='freeze':

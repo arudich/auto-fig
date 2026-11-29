@@ -1,0 +1,47 @@
+{
+  "id": "seam-carving-adjacency",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "mode": "offline",
+  "sourceBatch": "semantic-frames/fresh-transfer",
+  "source": "seam-carving-adjacency--sol--compact.json",
+  "instructionsSha256": "0bda08f345345985a396642f0ee923ebb71e98975d892f377fc4269cb122b234",
+  "rawSha256": "575fd283b3ace5503ea72980575084e1d0858c66bc5b247e5e22e5195c6d52c1",
+  "originalStatus": "complete",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Connectivity Changes Which Pixels Seam Carving Removes",
+      "height": 520,
+      "program": "const E=[[1,3,8,9],[8,4,3,1],[8,7,1,6]]; const D=E.map(row=>row.slice()); for(let r=1;r<E.length;r++) for(let c=0;c<E[0].length;c++) D[r][c]=E[r][c]+Math.min(...D[r-1].slice(Math.max(0,c-1),c+2)); const ink='#192638', muted='#526174', orange='#a94b15', teal='#00766b'; fig.text(500,27,'Same illustrative energy image in both views · Cell values are in arbitrary energy units (a.u.)',17,muted); function panel(x,label,cols,color,tint,connected){ const X=c=>x+76*c,Y=r=>149+67*r; fig.text(x+114,68,label,23,ink); fig.text(x+114,93,connected?'One pixel per row, with $|\\\\Delta c|\\\\leq 1$':'One pixel per row, no step constraint',16,muted); fig.text(x-15,113,'Column $c$',13,muted,'end'); fig.text(x-41,132,'Row $r$',13,muted,'end'); for(let c=0;c<4;c++)fig.text(X(c),119,''+(c+1),15,muted); for(let r=0;r<3;r++){fig.text(x-49,Y(r)+5,''+(r+1),15,muted); for(let c=0;c<4;c++)draw('rect',{x:X(c)-32,y:Y(r)-25,width:64,height:50,rx:6,fill:cols[r]===c?tint:'#f4f6f9',stroke:cols[r]===c?color:'#d8dfe7','stroke-width':cols[r]===c?2:1});} for(let r=0;r<2;r++){const a=[X(cols[r]),Y(r)],b=[X(cols[r+1]),Y(r+1)]; if(Math.abs(cols[r+1]-cols[r])>1) draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:color,'stroke-width':3,'stroke-dasharray':'6 5'}); else fig.line(a,b,color,3);} for(let r=0;r<3;r++)for(let c=0;c<4;c++){if(cols[r]===c)fig.circle(X(c),Y(r),16,color); fig.text(X(c),Y(r)+6,''+E[r][c],19,cols[r]===c?'#ffffff':ink);} if(!connected){draw('rect',{x:x+60,y:169,width:108,height:25,rx:5,fill:'#ffffff',stroke:color}); fig.text(x+114,187,'3-column jump',14,color);} const values=cols.map((c,r)=>E[r][c]); fig.text(x+114,331,'$'+values.join('+')+'='+values.reduce((a,b)=>a+b,0)+'$ a.u. · '+(connected?'Minimum connected seam':'Not a valid seam'),18,color); if(connected){fig.text(x+114,362,'Best connected total ending in each column (a.u.)',15,muted); for(let c=0;c<4;c++){if(D[2][c]===Math.min(...D[2]))fig.circle(X(c),387,16,tint); fig.text(X(c),393,''+D[2][c],18,c===cols[2]?color:ink);}} } panel(145,'Independent Row Minima',[0,3,2],orange,'#fff0df',false); panel(627,'Minimum Connected Seam',[0,1,2],teal,'#e2f5ef',true); fig.line([500,58],[500,395],'#d8dfe7',1); fig.line([52,415],[948,415],'#d8dfe7',1); fig.text(500,443,'To find the seam, start with the top-row energies. For each later cell, add its energy to',17,ink); fig.text(500,465,'the cheapest total from directly above or one column diagonally above.',17,ink); fig.text(500,496,'Both choices remove one pixel per row, but only the connected seam makes a continuous cut.',17,muted);",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 58,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 162,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 162,
+      "renderMs": 161.62
+    }
+  ],
+  "totalMs": 162,
+  "charsPerSecond": 16764,
+  "status": "complete"
+}

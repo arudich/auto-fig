@@ -1,0 +1,134 @@
+{
+  "id": "curvature",
+  "model": "gpt-6.2-sol",
+  "condition": "full",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "slope-curvature",
+      "kind": "vector",
+      "headline": "Slope Tells How Steep; Curvature Tells How Sharply a Curve Bends",
+      "title": "Same Slope at the Marked Point, Different Curvature",
+      "titleRole": "subtitle",
+      "span": "full",
+      "height": 370,
+      "program": "const ink='#263747', blue='#355f97', teal='#146c5a'; const s=76, cy=215; function panel(cx,b){ const at=(x,y)=>[cx+s*x,cy-s*y]; const f=x=>0.5*x+b*x*x; fig.text(cx,30,b?'Parabola: y = ½x + ½x²':'Straight Line: y = ½x',25,ink); const pts=Array.from({length:161},(_,i)=>{const x=-1.72+3.44*i/160;return at(x,f(x));}); fig.path(pts,ink,'none',3.5); const p=at(-0.68,-0.34),q=at(0.68,0.34); draw('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:blue,'stroke-width':5,'stroke-dasharray':'7 5'}); for(const x of [-1.18,1.18]){const m=0.5+2*b*x; const [px,py]=at(x,f(x)); const d=29/Math.hypot(1,m); fig.arrow([px-d,py+m*d],[px+d,py-m*d],teal);} draw('circle',{cx,cy,r:7,fill:blue,stroke:'white','stroke-width':2}); fig.text(cx,282,'Slope = ½ at the Dot',23,blue); fig.text(cx,316,b?'Curvature > 0: Tangent Turns':'Curvature = 0: Tangent Stays Parallel',21,teal); } fig.line([500,20],[500,326],'#d6dfe7',1); panel(249,0); panel(751,0.5); draw('line',{x1:172,y1:351,x2:217,y2:351,stroke:blue,'stroke-width':4,'stroke-dasharray':'7 5'}); fig.text(229,351,'Tangent at the Dot',19,ink,'start'); fig.arrow([510,351],[555,351],teal); fig.text(568,351,'Tangent Directions Nearby',19,ink,'start');"
+    }
+  ],
+  "prompt": "How is curvature different from slope?",
+  "instructionsSha256": "273d9bc8a31177966aeeb1e37217233caae651894d6136c11972ba24bba7bd2a",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "How is curvature different from slope?"
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 8927,
+  "firstRenderedPanelMs": 20025,
+  "panels": [
+    {
+      "id": "slope-curvature",
+      "kind": "vector",
+      "readyMs": 20025,
+      "renderMs": 120.68
+    }
+  ],
+  "usage": {
+    "input_tokens": 6421,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 936,
+    "output_tokens_details": {
+      "reasoning_tokens": 376
+    },
+    "total_tokens": 7357,
+    "attribution": {
+      "items": {
+        "msg_0bf321ecefd06030016b0ba304804087d2bbe5e096a56993bb": {
+          "input_tokens": 24,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 24,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0bf321ecefd06030016b0ba30d0f0087d2bf662bd8b73c1333": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 560,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 560
+            }
+          ]
+        },
+        "rs_0bf321ecefd06030016b0ba30ce60c87d285b1df431854d5f8": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 376
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6395,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 20052,
+  "charsPerSecond": 129,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"slope-curvature\",\"kind\":\"vector\",\"headline\":\"Slope Tells How Steep; Curvature Tells How Sharply a Curve Bends\",\"title\":\"Same Slope at the Marked Point, Different Curvature\",\"titleRole\":\"subtitle\",\"span\":\"full\",\"height\":370,\"program\":\"const ink='#263747', blue='#355f97', teal='#146c5a'; const s=76, cy=215; function panel(cx,b){ const at=(x,y)=>[cx+s*x,cy-s*y]; const f=x=>0.5*x+b*x*x; fig.text(cx,30,b?'Parabola: y = ½x + ½x²':'Straight Line: y = ½x',25,ink); const pts=Array.from({length:161},(_,i)=>{const x=-1.72+3.44*i/160;return at(x,f(x));}); fig.path(pts,ink,'none',3.5); const p=at(-0.68,-0.34),q=at(0.68,0.34); draw('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:blue,'stroke-width':5,'stroke-dasharray':'7 5'}); for(const x of [-1.18,1.18]){const m=0.5+2*b*x; const [px,py]=at(x,f(x)); const d=29/Math.hypot(1,m); fig.arrow([px-d,py+m*d],[px+d,py-m*d],teal);} draw('circle',{cx,cy,r:7,fill:blue,stroke:'white','stroke-width':2}); fig.text(cx,282,'Slope = ½ at the Dot',23,blue); fig.text(cx,316,b?'Curvature > 0: Tangent Turns':'Curvature = 0: Tangent Stays Parallel',21,teal); } fig.line([500,20],[500,326],'#d6dfe7',1); panel(249,0); panel(751,0.5); draw('line',{x1:172,y1:351,x2:217,y2:351,stroke:blue,'stroke-width':4,'stroke-dasharray':'7 5'}); fig.text(229,351,'Tangent at the Dot',19,ink,'start'); fig.arrow([510,351],[555,351],teal); fig.text(568,351,'Tangent Directions Nearby',19,ink,'start');\"}",
+  "status": "complete",
+  "elapsedMs": 20052,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "slope-curvature",
+        "labelCount": 8,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "slope-curvature",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "slope-curvature",
+          "labelCount": 8,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "curvature--sol--full.png",
+    "sha256": "178fc7919ec0bf616bafbfbe291f55db077b5ff4c201c7748c0e5eaffd39f022"
+  }
+}

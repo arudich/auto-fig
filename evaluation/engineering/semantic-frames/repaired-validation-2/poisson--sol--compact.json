@@ -1,0 +1,220 @@
+{
+  "id": "poisson",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "mode": "offline",
+  "sourceBatch": "semantic-frames/validation-2",
+  "source": "poisson--sol--compact.json",
+  "instructionsSha256": "f9d59abdce60491e92b1ae86ac0b7cb668ab53a3b41f7cf092be290d8807ec32",
+  "rawSha256": "23f1b58441e4fee7f7936215b478861d55dd63106e2db33c7b7af98b976b4a0b",
+  "originalStatus": "failed",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "Poisson Arrivals Have Exponential Gaps",
+      "setup": "Illustrative arrival times. $N(t)$ counts arrivals by time $t$; $T_1$ is the first waiting time. The Poisson rate is $\\lambda$ arrivals per unit time.",
+      "x": "Time",
+      "limits": [
+        -0.4,
+        5.8,
+        -0.55,
+        1.2
+      ],
+      "base": [
+        [
+          "line",
+          [
+            [
+              0,
+              0
+            ],
+            [
+              5.5,
+              0
+            ]
+          ],
+          "",
+          "neutral"
+        ],
+        [
+          "points",
+          [
+            [
+              2,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "",
+          "blue"
+        ],
+        [
+          "line",
+          [
+            [
+              0,
+              0.65
+            ],
+            [
+              2,
+              0.65
+            ]
+          ],
+          "$T_1=2$",
+          "blue"
+        ],
+        [
+          "line",
+          [
+            [
+              2,
+              0.65
+            ],
+            [
+              5,
+              0.65
+            ]
+          ],
+          "$T_2=3$",
+          "blue"
+        ]
+      ],
+      "frames": [
+        {
+          "label": "Before the First Arrival",
+          "marks": [
+            [
+              "line",
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "guide",
+              [
+                [
+                  1,
+                  -0.18
+                ],
+                [
+                  1,
+                  0.42
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "label",
+              [
+                1,
+                -0.31
+              ],
+              "$t=1$",
+              "orange"
+            ]
+          ],
+          "note": "No arrival by the cutoff: $N(1)=0$ and $T_1>1$."
+        },
+        {
+          "label": "After the First Arrival",
+          "marks": [
+            [
+              "line",
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "point",
+              [
+                2,
+                0
+              ],
+              "",
+              "blue"
+            ],
+            [
+              "guide",
+              [
+                [
+                  3,
+                  -0.18
+                ],
+                [
+                  3,
+                  0.42
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "label",
+              [
+                3,
+                -0.31
+              ],
+              "$t=3$",
+              "orange"
+            ]
+          ],
+          "note": "One arrival by the cutoff: $N(3)=1$ and $T_1\\le 3$."
+        }
+      ],
+      "key": "",
+      "footer": "Waiting longer than t means seeing zero arrivals: $\\Pr(T_1>t)=\\Pr(N(t)=0)=e^{-\\lambda t}$. The process starts afresh at each arrival, so all successive gaps are independent exponentials with rate λ.",
+      "height": 512,
+      "span": "full",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 22,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 285,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 285,
+      "renderMs": 9.29
+    }
+  ],
+  "totalMs": 285,
+  "charsPerSecond": 5038,
+  "status": "complete"
+}

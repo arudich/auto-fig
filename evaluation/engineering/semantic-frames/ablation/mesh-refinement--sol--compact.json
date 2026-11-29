@@ -1,0 +1,298 @@
+{
+  "id": "mesh-refinement",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "Smaller Cells Pay Off Where the Curve Bends",
+      "setup": "Illustrative example: approximate $f(x)=(\\max(0,1-4x))^2$ by joining exact samples with straight lines. Both meshes use four cells.",
+      "key": "Orange: exact curve • Blue: linear interpolant and mesh nodes • Red: largest vertical error",
+      "limits": [
+        0,
+        1,
+        -0.08,
+        1.06
+      ],
+      "x": "x",
+      "y": "Function value",
+      "points": {
+        "L": [
+          0,
+          1,
+          "blue"
+        ],
+        "J": [
+          0.25,
+          0,
+          "blue"
+        ],
+        "M": [
+          0.5,
+          0,
+          "blue"
+        ],
+        "R": [
+          1,
+          0,
+          "blue"
+        ]
+      },
+      "base": [
+        [
+          "curve",
+          [
+            "(1-4*x)^2",
+            [
+              0,
+              0.25
+            ]
+          ],
+          "",
+          "orange"
+        ],
+        [
+          "line",
+          [
+            "J",
+            "R"
+          ],
+          "",
+          "orange"
+        ]
+      ],
+      "frames": [
+        {
+          "label": "Uniform Mesh",
+          "points": {
+            "U": [
+              0.75,
+              0,
+              "blue"
+            ]
+          },
+          "unlabeled": [
+            "L",
+            "J",
+            "M",
+            "U",
+            "R"
+          ],
+          "marks": [
+            [
+              "path",
+              [
+                "L",
+                "J",
+                "M",
+                "U",
+                "R"
+              ],
+              "",
+              "blue"
+            ],
+            [
+              "line",
+              [
+                [
+                  0.125,
+                  0.25
+                ],
+                [
+                  0.125,
+                  0.5
+                ]
+              ],
+              "",
+              "red"
+            ]
+          ],
+          "note": "One cell spans the bend. Maximum error: 0.25."
+        },
+        {
+          "label": "Adapted Mesh",
+          "points": {
+            "A": [
+              0.125,
+              0.25,
+              "blue"
+            ]
+          },
+          "unlabeled": [
+            "L",
+            "A",
+            "J",
+            "M",
+            "R"
+          ],
+          "marks": [
+            [
+              "path",
+              [
+                "L",
+                "A",
+                "J",
+                "M",
+                "R"
+              ],
+              "",
+              "blue"
+            ],
+            [
+              "line",
+              [
+                [
+                  0.0625,
+                  0.5625
+                ],
+                [
+                  0.0625,
+                  0.625
+                ]
+              ],
+              "",
+              "red"
+            ],
+            [
+              "line",
+              [
+                [
+                  0.1875,
+                  0.0625
+                ],
+                [
+                  0.1875,
+                  0.125
+                ]
+              ],
+              "",
+              "red"
+            ]
+          ],
+          "note": "Move one node from the flat region into the bend. Halving the cell width there cuts the maximum error to 0.0625—one quarter as large."
+        }
+      ],
+      "height": 516,
+      "span": "full",
+      "title": ""
+    }
+  ],
+  "prompt": "Where does adaptive mesh refinement buy accuracy?",
+  "instructionsSha256": "f8183a2be32562923c5e0d95ce727020c4a1f2d29baded82ca870a8bacbee748",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Where does adaptive mesh refinement buy accuracy?"
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 11678,
+  "firstRenderedPanelMs": 23235,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 23235,
+      "renderMs": 6.83
+    }
+  ],
+  "usage": {
+    "input_tokens": 881,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1093,
+    "output_tokens_details": {
+      "reasoning_tokens": 516
+    },
+    "total_tokens": 1974,
+    "attribution": {
+      "items": {
+        "msg_04e3422addb2d788016b0ba3c1e19c87d290a51e33ceea677f": {
+          "input_tokens": 25,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 25,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_04e3422addb2d788016b0ba3cd248c87d28e20dbc3d913b7bf": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 577,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 577
+            }
+          ]
+        },
+        "rs_04e3422addb2d788016b0ba3ccfb8887d284c6237028837d90": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 854,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 23236,
+  "charsPerSecond": 132,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"frames\",\n  \"headline\": \"Smaller Cells Pay Off Where the Curve Bends\",\n  \"setup\": \"Illustrative example: approximate $f(x)=(\\\\max(0,1-4x))^2$ by joining exact samples with straight lines. Both meshes use four cells.\",\n  \"key\": \"Orange: exact curve • Blue: linear interpolant and mesh nodes • Red: largest vertical error\",\n  \"limits\": [0, 1, -0.08, 1.06],\n  \"x\": \"x\",\n  \"y\": \"Function value\",\n  \"points\": {\n    \"L\": [0, 1, \"blue\"],\n    \"J\": [0.25, 0, \"blue\"],\n    \"M\": [0.5, 0, \"blue\"],\n    \"R\": [1, 0, \"blue\"]\n  },\n  \"base\": [\n    [\"curve\", [\"(1-4*x)^2\", [0, 0.25]], \"\", \"orange\"],\n    [\"line\", [\"J\", \"R\"], \"\", \"orange\"]\n  ],\n  \"frames\": [\n    {\n      \"label\": \"Uniform Mesh\",\n      \"points\": {\"U\": [0.75, 0, \"blue\"]},\n      \"unlabeled\": [\"L\", \"J\", \"M\", \"U\", \"R\"],\n      \"marks\": [\n        [\"path\", [\"L\", \"J\", \"M\", \"U\", \"R\"], \"\", \"blue\"],\n        [\"line\", [[0.125, 0.25], [0.125, 0.5]], \"\", \"red\"]\n      ],\n      \"note\": \"One cell spans the bend. Maximum error: 0.25.\"\n    },\n    {\n      \"label\": \"Adapted Mesh\",\n      \"points\": {\"A\": [0.125, 0.25, \"blue\"]},\n      \"unlabeled\": [\"L\", \"A\", \"J\", \"M\", \"R\"],\n      \"marks\": [\n        [\"path\", [\"L\", \"A\", \"J\", \"M\", \"R\"], \"\", \"blue\"],\n        [\"line\", [[0.0625, 0.5625], [0.0625, 0.625]], \"\", \"red\"],\n        [\"line\", [[0.1875, 0.0625], [0.1875, 0.125]], \"\", \"red\"]\n      ],\n      \"note\": \"Move one node from the flat region into the bend. Halving the cell width there cuts the maximum error to 0.0625—one quarter as large.\"\n    }\n  ]\n}",
+  "status": "complete",
+  "elapsedMs": 23236,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 34,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 34,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "mesh-refinement--sol--compact.png",
+    "sha256": "715691783fb2bac131edffcaba8f0bf41dadb5d4b00107c0a24260c370481fce"
+  }
+}

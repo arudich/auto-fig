@@ -1,0 +1,134 @@
+{
+  "id": "least-squares",
+  "model": "gpt-6.2-sol",
+  "condition": "full",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "residual",
+      "kind": "vector",
+      "span": "full",
+      "headline": "The Projection Residual Is Perpendicular to the Model’s Column Space",
+      "title": "Follow the Arrow From the Projected Point Back to the Measurement",
+      "titleRole": "subtitle",
+      "height": 435,
+      "program": "const ink='#253448', muted='#52647a', blue='#355f97', teal='#146c5a', purple='#704297'; const O=[210,305], u=[150,0], v=[92,-60]; const p=(a,b)=>[O[0]+a*u[0]+b*v[0],O[1]+a*u[1]+b*v[1]]; const H=p(1.55,1), Y=[H[0],78]; const label=(x,y,s,size=21,c=ink,anchor='start')=>fig.text(x,y,s,size,c,anchor); const line=(a,b,c,w,dash)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':w,'stroke-dasharray':dash}); const arrow=(a,b,c,w=4)=>{const dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy),x=dx/n,y=dy/n;const q=[b[0]-12*x,b[1]-12*y];line(a,q,c,w);fig.path([b,[q[0]-5*y,q[1]+5*x],[q[0]+5*y,q[1]-5*x]],c,c,1);}; fig.path([p(-.72,-.7),p(2.96,-.7),p(2.96,1.85),p(-.72,1.85)],'#a0b6d1','#edf4fc',2); line(p(-.62,1),p(2.82,1),'#a0b6d1',1.4,'5 5'); arrow(O,Y,ink,3); arrow(O,H,blue,4); arrow(O,p(1,0),teal,3); arrow(O,p(0,1),teal,3); const [hx,hy]=H; fig.path([[hx,hy-18],[hx+18,hy-18],[hx+18,hy]],purple,'none',1.8); arrow(H,Y,purple,5); fig.circle(...O,4,ink); fig.circle(...H,4,blue); fig.circle(...Y,4,ink); label(187,321,'0',18); label(348,325,'$a_1$',19,teal); label(283,227,'$a_2$',19,teal); label(363,258,'$\\hat y=Ax_*$',22,blue); label(549,68,'Measurement $y$',22,ink); label(550,150,'Residual $r=y-\\hat y$',24,purple); label(589,221,'$90^\\circ$',17,purple); label(555,293,'Column Space',23,blue); label(555,319,'$\\operatorname{span}(a_1,a_2)$',21,blue); fig.rect({x:73,y:372,width:854,height:48,rx:10,fill:'#f3eef8'}); label(500,396,'The residual is orthogonal to every model column:  $A^\\top r=0$.',22,purple,'middle');"
+    }
+  ],
+  "prompt": "Show where the residual points after projecting a measurement onto the span of the model columns.",
+  "instructionsSha256": "273d9bc8a31177966aeeb1e37217233caae651894d6136c11972ba24bba7bd2a",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Show where the residual points after projecting a measurement onto the span of the model columns."
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 5494,
+  "firstRenderedPanelMs": 20926,
+  "panels": [
+    {
+      "id": "residual",
+      "kind": "vector",
+      "readyMs": 20926,
+      "renderMs": 222.46
+    }
+  ],
+  "usage": {
+    "input_tokens": 6431,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 989,
+    "output_tokens_details": {
+      "reasoning_tokens": 222
+    },
+    "total_tokens": 7420,
+    "attribution": {
+      "items": {
+        "msg_07c6da836ef7e383016b0ba12e5d3087d28aba00cd2b62bba3": {
+          "input_tokens": 34,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 34,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_07c6da836ef7e383016b0ba133637487d2be3224e250287372": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 767,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 767
+            }
+          ]
+        },
+        "rs_07c6da836ef7e383016b0ba133637887d2bcfb84579c4f65c2": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 222
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6395,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 20927,
+  "charsPerSecond": 117,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"residual\",\"kind\":\"vector\",\"span\":\"full\",\"headline\":\"The Projection Residual Is Perpendicular to the Model’s Column Space\",\"title\":\"Follow the Arrow From the Projected Point Back to the Measurement\",\"titleRole\":\"subtitle\",\"height\":435,\"program\":\"const ink='#253448', muted='#52647a', blue='#355f97', teal='#146c5a', purple='#704297'; const O=[210,305], u=[150,0], v=[92,-60]; const p=(a,b)=>[O[0]+a*u[0]+b*v[0],O[1]+a*u[1]+b*v[1]]; const H=p(1.55,1), Y=[H[0],78]; const label=(x,y,s,size=21,c=ink,anchor='start')=>fig.text(x,y,s,size,c,anchor); const line=(a,b,c,w,dash)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':w,'stroke-dasharray':dash}); const arrow=(a,b,c,w=4)=>{const dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy),x=dx/n,y=dy/n;const q=[b[0]-12*x,b[1]-12*y];line(a,q,c,w);fig.path([b,[q[0]-5*y,q[1]+5*x],[q[0]+5*y,q[1]-5*x]],c,c,1);}; fig.path([p(-.72,-.7),p(2.96,-.7),p(2.96,1.85),p(-.72,1.85)],'#a0b6d1','#edf4fc',2); line(p(-.62,1),p(2.82,1),'#a0b6d1',1.4,'5 5'); arrow(O,Y,ink,3); arrow(O,H,blue,4); arrow(O,p(1,0),teal,3); arrow(O,p(0,1),teal,3); const [hx,hy]=H; fig.path([[hx,hy-18],[hx+18,hy-18],[hx+18,hy]],purple,'none',1.8); arrow(H,Y,purple,5); fig.circle(...O,4,ink); fig.circle(...H,4,blue); fig.circle(...Y,4,ink); label(187,321,'0',18); label(348,325,'$a_1$',19,teal); label(283,227,'$a_2$',19,teal); label(363,258,'$\\\\hat y=Ax_*$',22,blue); label(549,68,'Measurement $y$',22,ink); label(550,150,'Residual $r=y-\\\\hat y$',24,purple); label(589,221,'$90^\\\\circ$',17,purple); label(555,293,'Column Space',23,blue); label(555,319,'$\\\\operatorname{span}(a_1,a_2)$',21,blue); fig.rect({x:73,y:372,width:854,height:48,rx:10,fill:'#f3eef8'}); label(500,396,'The residual is orthogonal to every model column:  $A^\\\\top r=0$.',22,purple,'middle');\"}",
+  "status": "complete",
+  "elapsedMs": 20927,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "residual",
+        "labelCount": 10,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "residual",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "residual",
+          "labelCount": 10,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "least-squares--sol--full.png",
+    "sha256": "79e25fddccf3498b78f8b85e5f7c9f945ca4310c95a072abf268922b7ecec23f"
+  }
+}

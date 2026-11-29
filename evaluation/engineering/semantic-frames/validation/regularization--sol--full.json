@@ -1,0 +1,139 @@
+{
+  "id": "regularization",
+  "model": "gpt-6.2-sol",
+  "condition": "full",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "ridge-valley",
+      "kind": "vector",
+      "headline": "Ridge Regression Trades a Little Fit for Smaller Coefficients",
+      "title": "One Fit Valley, Two Choices",
+      "span": "full",
+      "height": 485,
+      "program": "const blue='#355f97', paleBlue='#d9e8fa', teal='#146c5a', paleTeal='#c4e8dd', ink='#253344', gray='#5a6879', light='#9ca8b4'; const O=[142,373], s=62, lam=.05; const xy=(u,v)=>[u+v,v-u], p=([x,y])=>[O[0]+s*x,O[1]-s*y]; const A=xy(2,3), B=xy(2*.1/(.1+2*lam),3/(1+2*lam)); const loss=([x,y])=>.1*((x-y)/2-2)**2+((x+y)/2-3)**2; const penalty=([x,y])=>lam*(x*x+y*y); const r=q=>Math.hypot(...q); const text=(x,y,t,n=18,c=ink,a='start',bold=false)=>draw('text',{x,y,fill:c,'font-size':n,'text-anchor':a,'font-weight':bold?700:400},t); const line=(a,b,c,w=1.5,dash)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':w,...(dash?{'stroke-dasharray':dash}:{})}); const rect=(x,y,w,h,fill)=>draw('rect',{x,y,width:w,height:h,fill}); const circle=(q,rad,fill,stroke)=>draw('circle',{cx:q[0],cy:q[1],r:rad,fill,stroke,'stroke-width':2}); const curve=(fn,lo,hi,c,w,dash)=>draw('polyline',{points:Array.from({length:161},(_,i)=>p(fn(lo+(hi-lo)*i/160)).join(',')).join(' '),fill:'none',stroke:c,'stroke-width':w,...(dash?{'stroke-dasharray':dash}:{})}); text(40,27,'Illustrative Least-Squares Fit',21,ink,'start',true); line([111,O[1]],[561,O[1]],light); line([O[0],406],[O[0],79],light); text(570,380,'$β_1$',19); text(132,73,'$β_2$',19,ink,'end'); text(131,395,'0',16,gray,'end'); for(const q of [A,B]){const d=r(q);curve(t=>[d*Math.cos(t),d*Math.sin(t)],-.13,1.15,teal,1.5,'5 5');line(O,p(q),teal,2);} for(const L of [.035,loss(B),.39])curve(t=>xy(2+Math.sqrt(L/.1)*Math.cos(t),3+Math.sqrt(L)*Math.sin(t)),0,2*Math.PI,blue,L===loss(B)?2.6:1.4); circle(O,3,ink,ink); const a=p(A),b=p(B); line([a[0]+7,a[1]+4],[488,330],gray,1.2); text(494,336,'A · Best Fit',17,ink,'start',true); line([b[0]-4,b[1]-7],[338,210],gray,1.2); text(334,201,'B · Ridge Fit',18,ink,'end',true); circle(a,6,'white',ink);circle(b,7,ink,'white'); line([54,430],[81,430],blue,2);text(91,436,'Equal fit loss',16,gray);line([219,430],[246,430],teal,2,'5 5');text(256,436,'Equal coefficient norm (distance from 0)',16,gray); line([618,43],[618,441],'#dce2e8'); text(643,48,'Compare the Total Cost',21,ink,'start',true); text(643,79,'$\\mathrm{Fit\\ loss}+\\lambda(\\beta_1^2+\\beta_2^2)$',20);text(643,108,'Illustrative penalty weight: $\\lambda=0.05$',16,gray);rect(643,130,15,15,paleBlue);text(665,143,'Fit loss',16,blue);rect(748,130,15,15,paleTeal);text(770,143,'Penalty',16,teal); const k=193, x=643; for(const [q,y,name] of [[A,194,'A · Best Fit'],[B,302,'B · Ridge Fit']]){const l=loss(q), n=penalty(q), end=x+k*(l+n);text(x,y,name,18,ink,'start',true);if(l>0)rect(x,y+11,k*l,29,paleBlue);rect(x+k*l,y+11,k*n,29,paleTeal);line([end,y+10],[end,y+41],ink,2);text(end+9,y+33,(l+n).toFixed(2),18,ink,'start',true);text(x,y+65,l.toFixed(2),17,blue);text(x+40,y+65,'+',17,gray);text(x+59,y+65,n.toFixed(2),17,teal);} text(643,403,'The penalty drops more',18,ink,'start',true);text(643,428,'than the fit loss rises.',18,ink,'start',true);"
+    }
+  ],
+  "prompt": "Two coefficients fit my measurements almost equally well along a long valley. Ridge regression adds a cost for large coefficient norm, making one location preferable.",
+  "instructionsSha256": "273d9bc8a31177966aeeb1e37217233caae651894d6136c11972ba24bba7bd2a",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Two coefficients fit my measurements almost equally well along a long valley. Ridge regression adds a cost for large coefficient norm, making one location preferable."
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 19858,
+  "firstRenderedPanelMs": 45138,
+  "panels": [
+    {
+      "id": "ridge-valley",
+      "kind": "vector",
+      "readyMs": 45138,
+      "renderMs": 219.9
+    }
+  ],
+  "usage": {
+    "input_tokens": 6442,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 2185,
+    "output_tokens_details": {
+      "reasoning_tokens": 919
+    },
+    "total_tokens": 8627,
+    "attribution": {
+      "items": {
+        "msg_06ac3751da1096e5016b0ba15e615487d2a630f951989a4890": {
+          "input_tokens": 45,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 45,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_06ac3751da1096e5016b0ba171b11887d2a92f3a576dacce8f": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1266,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1266
+            }
+          ]
+        },
+        "rs_06ac3751da1096e5016b0ba169833087d2bc01059ab1456ff9": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        },
+        "rs_06ac3751da1096e5016b0ba171886087d2b2a86210da9694a8": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 403
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6395,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 45139,
+  "charsPerSecond": 123,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"ridge-valley\",\"kind\":\"vector\",\"headline\":\"Ridge Regression Trades a Little Fit for Smaller Coefficients\",\"title\":\"One Fit Valley, Two Choices\",\"span\":\"full\",\"height\":485,\"program\":\"const blue='#355f97', paleBlue='#d9e8fa', teal='#146c5a', paleTeal='#c4e8dd', ink='#253344', gray='#5a6879', light='#9ca8b4'; const O=[142,373], s=62, lam=.05; const xy=(u,v)=>[u+v,v-u], p=([x,y])=>[O[0]+s*x,O[1]-s*y]; const A=xy(2,3), B=xy(2*.1/(.1+2*lam),3/(1+2*lam)); const loss=([x,y])=>.1*((x-y)/2-2)**2+((x+y)/2-3)**2; const penalty=([x,y])=>lam*(x*x+y*y); const r=q=>Math.hypot(...q); const text=(x,y,t,n=18,c=ink,a='start',bold=false)=>draw('text',{x,y,fill:c,'font-size':n,'text-anchor':a,'font-weight':bold?700:400},t); const line=(a,b,c,w=1.5,dash)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':w,...(dash?{'stroke-dasharray':dash}:{})}); const rect=(x,y,w,h,fill)=>draw('rect',{x,y,width:w,height:h,fill}); const circle=(q,rad,fill,stroke)=>draw('circle',{cx:q[0],cy:q[1],r:rad,fill,stroke,'stroke-width':2}); const curve=(fn,lo,hi,c,w,dash)=>draw('polyline',{points:Array.from({length:161},(_,i)=>p(fn(lo+(hi-lo)*i/160)).join(',')).join(' '),fill:'none',stroke:c,'stroke-width':w,...(dash?{'stroke-dasharray':dash}:{})}); text(40,27,'Illustrative Least-Squares Fit',21,ink,'start',true); line([111,O[1]],[561,O[1]],light); line([O[0],406],[O[0],79],light); text(570,380,'$β_1$',19); text(132,73,'$β_2$',19,ink,'end'); text(131,395,'0',16,gray,'end'); for(const q of [A,B]){const d=r(q);curve(t=>[d*Math.cos(t),d*Math.sin(t)],-.13,1.15,teal,1.5,'5 5');line(O,p(q),teal,2);} for(const L of [.035,loss(B),.39])curve(t=>xy(2+Math.sqrt(L/.1)*Math.cos(t),3+Math.sqrt(L)*Math.sin(t)),0,2*Math.PI,blue,L===loss(B)?2.6:1.4); circle(O,3,ink,ink); const a=p(A),b=p(B); line([a[0]+7,a[1]+4],[488,330],gray,1.2); text(494,336,'A · Best Fit',17,ink,'start',true); line([b[0]-4,b[1]-7],[338,210],gray,1.2); text(334,201,'B · Ridge Fit',18,ink,'end',true); circle(a,6,'white',ink);circle(b,7,ink,'white'); line([54,430],[81,430],blue,2);text(91,436,'Equal fit loss',16,gray);line([219,430],[246,430],teal,2,'5 5');text(256,436,'Equal coefficient norm (distance from 0)',16,gray); line([618,43],[618,441],'#dce2e8'); text(643,48,'Compare the Total Cost',21,ink,'start',true); text(643,79,'$\\\\mathrm{Fit\\\\ loss}+\\\\lambda(\\\\beta_1^2+\\\\beta_2^2)$',20);text(643,108,'Illustrative penalty weight: $\\\\lambda=0.05$',16,gray);rect(643,130,15,15,paleBlue);text(665,143,'Fit loss',16,blue);rect(748,130,15,15,paleTeal);text(770,143,'Penalty',16,teal); const k=193, x=643; for(const [q,y,name] of [[A,194,'A · Best Fit'],[B,302,'B · Ridge Fit']]){const l=loss(q), n=penalty(q), end=x+k*(l+n);text(x,y,name,18,ink,'start',true);if(l>0)rect(x,y+11,k*l,29,paleBlue);rect(x+k*l,y+11,k*n,29,paleTeal);line([end,y+10],[end,y+41],ink,2);text(end+9,y+33,(l+n).toFixed(2),18,ink,'start',true);text(x,y+65,l.toFixed(2),17,blue);text(x+40,y+65,'+',17,gray);text(x+59,y+65,n.toFixed(2),17,teal);} text(643,403,'The penalty drops more',18,ink,'start',true);text(643,428,'than the fit loss rises.',18,ink,'start',true);\"}",
+  "status": "complete",
+  "elapsedMs": 45139,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "ridge-valley",
+        "labelCount": 25,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "ridge-valley",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "ridge-valley",
+          "labelCount": 25,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "regularization--sol--full.png",
+    "sha256": "4d42d4f532947a7e2e9bc7f6fc62d3679982c80da30be9c161d72308e977c1a4"
+  }
+}
