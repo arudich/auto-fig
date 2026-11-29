@@ -27,8 +27,10 @@ def cells(plan):
         baseline = for_turn(input_context([], [], row['prompt']))
         arms = list(plan['arms'].items())
         for condition, addon in arms if index % 2 == 0 else reversed(arms):
+            kind = plan.get('payloadKinds', {}).get(condition)
             yield dict(row=row, model=plan['model'], condition=condition,
-                       timeout=plan['timeoutSeconds'], contract=baseline + ('\n' + addon if addon else ''))
+                       timeout=plan['timeoutSeconds'], payloadKind=kind,
+                       contract=addon if kind else baseline + ('\n' + addon if addon else ''))
 
 
 def result_path(folder, cell):
@@ -61,6 +63,8 @@ def execute(folder, plan):
             pending.append((index, cell))
         elif json.loads(path.read_bytes()).get('status') == 'running':
             raise ValueError(f'Inspect the unresolved worker before resuming: {path.name}')
+    if not pending and (folder / 'batch.json').exists():
+        return
     active = {}
     started = time.monotonic()
     try:
@@ -101,7 +105,8 @@ def main():
     folder = args.folder
     if args.worker is not None:
         cell = json.loads((folder / 'schedule.json').read_bytes())['cells'][args.worker]
-        run(cell['row'], cell['model'], cell['condition'], folder, cell['timeout'], contract_override=cell['contract'])
+        run(cell['row'], cell['model'], cell['condition'], folder, cell['timeout'],
+            contract_override=cell['contract'], panel_kind=cell.get('payloadKind'))
         return
     plan = json.loads((folder / 'plan.json').read_bytes())
     if not 1 <= plan['workers'] <= 4 or plan['timeoutSeconds'] < 1:

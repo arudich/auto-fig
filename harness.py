@@ -81,7 +81,7 @@ def lookup(query=''):
     """All query terms must occur in the record. An empty query returns the catalog."""
     terms = re.findall(r'\w+', query.casefold())
     records = json.loads((ROOT / 'harness-memory.json').read_text())
-    contract = (ROOT / 'drawing-api.md').read_text()
+    contract = (ROOT / 'drawing-api.md').read_text().rstrip() + '\n' + (ROOT / 'experimental-api.md').read_text()
     capabilities = dict(re.findall(r'^([\w-]+): (.*?)(?=^[\w-]+: |\Z)', contract, re.M | re.S))
     def matches(value):
         content = json.dumps(value, ensure_ascii=False).casefold()

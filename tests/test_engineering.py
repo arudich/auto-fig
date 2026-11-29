@@ -62,6 +62,20 @@ class EngineeringFigures(unittest.TestCase):
         with self.assertRaises(ValueError):
             next(events([json.dumps(dict(cmd,op='unknown'))]))
 
+    def test_structured_state_panel_streams_with_derived_height(self):
+        command = dict(op='panel', kind='state-rows', id='trace', title='Follow the Transfer',
+                       columns=['Left', 'Right'], rows=[['Before', [6,4]], ['After', [4,6], 1]],
+                       height=55)
+        encoded = json.dumps(command)
+        event = next(events([encoded[:21], encoded[21:]]))
+        self.assertEqual(event['command']['height'], 202)
+        self.assertEqual(event['command']['span'], 'full')
+        root = ElementTree.fromstring(event['svg'])
+        self.assertEqual(root.get('viewBox'), '0 0 1000 202')
+        self.assertEqual([r.get('stroke-width') for r in root.findall('{*}rect')], ['1','1','1','3'])
+        with self.assertRaisesRegex(ValueError, 'one value per column'):
+            next(events([json.dumps(dict(command, rows=[['Before',[6,4]],['Broken',[1]]]))]))
+
     def test_sampled_alias_at_every_clock_tick_and_shift_error(self):
         from sampled_views import sampled
         ax=Figure().subplots()
