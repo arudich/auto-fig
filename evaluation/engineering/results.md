@@ -1,5 +1,17 @@
 # Drawing API Results
 
+## Compact Recoding of Reader-Reviewed Figures
+
+Three offline recodes preserve the original reading order and visible evidence, with no inference requests. The same measured strip handles search ranges, card candidates and sampled states. The shared trace aligns its samples with the state rows. It reserves a gutter for threshold labels, and measured text boxes preserve intentional line breaks.
+
+| Figure | Original source bytes | Compact source bytes | What the recode preserves |
+|---|---:|---:|---|
+| Binary Search | 4,000 | 2,162 | Four probes, three keep brackets, the linear scan and two matching cost summaries |
+| Four-Card Parity | 6,396 | 3,528 | The same-suit pair, six eligible hearts, the permutation lookup and the two roles |
+| Hysteresis | 2,294 | 1,655 | The aligned trace and state rows, three guides, both 49 °C examples and the 6-to-2 switch comparison |
+
+All three browser exports reported zero clipped labels, label collisions and cropped strokes. Visual checks use the reader-reviewed sources as development references. Source counts compare the original Python files for the first two cases and the original JavaScript program for hysteresis. Counts exclude the presentation envelope surrounding each JavaScript program. They measure code the author supplied. Inference latency and token usage are outside the offline check. [Rebuild script](composition/approved_recodes.py) · [Exact references and audits](composition/approved-recodes/comparison.json)
+
 ## Sol Composes Linked Blocks
 
 Two independent waves of eight prompts paired the normal Sol app reference with compact composition. The compact arm used **74.8% and 72.0% fewer total tokens** by paired median, wrote **21.4% and 13.3% fewer response bytes**, and reached its first panel **6.91 s and 2.52 s earlier** on the five and seven pairs with panels in both arms. It earned 4/8 clear live figures in each wave. The normal app earned 6/8 and 5/8. An independent Sol reader preferred the normal app in **11 of 13 image-only comparisons** of exact response replays. It repeatedly identified evidence that was hard to trace from the drawing to the result. These are engineering and model assessments. [First wave](composition/production-comparison/assessment.json) · [Second wave](composition/replication/assessment.json) · [First image-only comparison](composition/story-reader/frozen.json) · [Second image-only comparison](composition/story-reader-replication/frozen.json)

@@ -806,6 +806,16 @@ Each keyed row links to its saved record and, when available, its exported figur
 |---|---|---|---|---|
 | [R139](../engineering/color-transfer/exposure-sampling--luna--current.json) | exposure-sampling | luna · current | [PNG](../engineering/color-transfer/exposure-sampling--luna--current.png) | Neutral destinations, correct complete counts. The prompt allows either wavelength. Luna highlighted the complementary infrared share (60% to 37.5%); it missed the predeclared visible-light comparison (40% to 62.5%). The same panel was emitted twice. |
 
+### Approved-recodes · page 1 of 1
+
+[![Approved-recodes · page 1 of 1](atlas/approved-recodes-R1630.png)](atlas/approved-recodes-R1630.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R1630](../engineering/composition/approved-recodes/binary-search--local--recode.json) | binary-search | local · approved-reference recode | [PNG](../engineering/composition/approved-recodes/binary-search--local--recode.png) | — |
+| [R1631](../engineering/composition/approved-recodes/four-card-parity--local--recode.json) | four-card-parity | local · approved-reference recode | [PNG](../engineering/composition/approved-recodes/four-card-parity--local--recode.png) | — |
+| [R1632](../engineering/composition/approved-recodes/hysteresis--local--recode.json) | hysteresis | local · approved-reference recode | [PNG](../engineering/composition/approved-recodes/hysteresis--local--recode.png) | — |
+
 ### Architecture · page 1 of 2
 
 [![Architecture · page 1 of 2](atlas/architecture-R935.png)](atlas/architecture-R935.png)

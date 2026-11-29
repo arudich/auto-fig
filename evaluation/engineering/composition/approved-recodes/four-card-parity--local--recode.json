@@ -1,0 +1,34 @@
+{
+  "id": "four-card-parity",
+  "model": "local",
+  "condition": "approved-reference recode",
+  "mode": "local",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Four Face-Up Cards: The Parity Code",
+      "title": "",
+      "height": 1403,
+      "program": "const ranks='A 2 3 4 5 6 7 8 9 10 J Q K'.split(' '), first=6, pocket=10;\nconst {red,teal,orange,neutral,black}=colors;\nconst card=(s,style='outline')=>[s,/[♦♥]/.test(s)?red:black,style];\nconst heart=i=>ranks[i-1]+'♥', table=['6♥','4♣','K♠','K♦'], hand=['6♥','10♥','K♦','4♣','K♠'];\nconst heading=(y,s)=>fig.text(36,y,s,25,black.ink,'start');\nconst note=(x,y,width,height,s,size=18,color)=>fig.textBox([x,y,width,height],s,{size,color,weight:700});\nconst divider=y=>fig.line([36,y],[964,y],'#cbd7d5');\nconst role=(y,name,title,tone)=>{\n  fig.strip([36,y-16,154,32],[[name,tone,'solid']],{size:18});\n  fig.text(209,y,title,25,black.ink,'start');\n};\nheading(20,'Which Heart Is in the Pocket?');\nfig.strip([36,48,556,102],table.map(s=>card(s)),{size:25,captions:table.map((_,i)=>'Slot '+(i+1))});\nfig.arrow([612,81],[657,81],teal.ink);\nfig.strip([683,48,133,102],[['?',black,'solid']],{size:35,captions:['Pocket']});\ndivider(161);\n\nrole(192,'Player','Choose a Same-Suit Pair',black);\nfig.strip([36,222,928,41],[['Five Cards, Four Suits   →   At Least One Suit Repeats',teal]],{size:22});\nfig.strip([52,281,896,93],hand.map((s,i)=>card(s,i<2?'tint':'outline')),{\n  size:24,brackets:[[0,1,'Pair the Hearts',teal]]\n});\nheading(397,'Add the Two Ranks');\nfig.strip([36,420,928,84],[\n  ['Even Sum\\nPocket the Higher. Show the Lower in Slot 1.',teal],\n  ['Odd Sum\\nPocket the Lower. Show the Higher in Slot 1.',neutral]\n],{size:20});\nnote(36,517,420,32,`This Hand: ${first} + ${pocket} = ${first+pocket} →`,22);\nfig.strip([459,518,505,60],[card('10♥','tint'),card('6♥')],{\n  captions:['Pocket the Higher','Show in Slot 1']\n});\ndivider(593);\n\nheading(622,'Which Cards Could Be in the Pocket?');\nnote(36,645,928,33,'6♥ in Slot 1 → Only the 12 Other Hearts Can Be in the Pocket.',22);\nconst ranges=[ranks.slice(0,5).map((_,i)=>i+1),ranks.slice(6).map((_,i)=>i+7)];\nlet eligible=0;\nfor(const [i,range] of ranges.entries()) {\n  const [x,width]=i?[427,537]:[36,376], higher=Boolean(i);\n  note(x,684,width,29,higher?'Higher Than 6♥':'Lower Than 6♥',22,teal.ink);\n  note(x,718,width,56,higher?'A higher card goes in the pocket\\nonly for an even sum.':\n    'A lower card goes in the pocket\\nonly for an odd sum.');\n  const fits=r=>((r+first)%2===0)===higher;\n  fig.strip([x,787,width,79],range.map(r=>fits(r)?card(heart(r),'tint'):[heart(r),neutral]),{\n    size:21,captions:range.map(r=>fits(r)?'No. '+(++eligible):'')\n  });\n}\nnote(36,870,928,32,'Six Possible Pocket Cards, Numbered From Lowest to Highest.');\ndivider(916);\n\nheading(947,'Encode the Candidate With the Last Three Slots');\nnote(36,973,273,45,'Rank the Other Three',20);\nfig.strip([313,976,520,87],['K♠','K♦','4♣'].map(s=>card(s)),{\n  size:25,captions:['1 · Highest','2 · Middle','3 · Lowest']\n});\nnote(36,1070,928,28,'Break Rank Ties by Suit     ♠ > ♥ > ♦ > ♣      ·      K♠ Outranks K♦.',20);\nconst orders=['123','132','213','231','312','321'];\nfor (const [row,name] of ['Candidate','Slot Order'].entries()) {\n  const y=1117+35*row;\n  note(36,y,195,31,name,17);\n  fig.strip([232,y,732,32],orders.map((order,i)=>\n    [row?order.split('').join(' '):i+1,i===4?orange:neutral]),{size:20});\n}\ndivider(1203);\n\nrole(1234,'Accomplice','Read the Four Slots',teal);\nfig.strip([36,1277,534,99],table.map(s=>card(s,'tint')),{\n  size:25,captions:['Same Suit','3 · Lowest','1 · Highest','2 · Middle']\n});\nnote(600,1277,364,35,'3 1 2 → Fifth Candidate',24,orange.ink);\nfig.strip([600,1324,364,49],[card('10♥','tint')],{size:29});",
+      "fitLabels": true
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 92,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0,
+        "strokeLabelRisks": [],
+        "croppedGeometryCount": 0,
+        "croppedGeometry": []
+      }
+    ]
+  },
+  "status": "complete"
+}
