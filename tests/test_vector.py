@@ -130,6 +130,16 @@ class VectorTests(unittest.TestCase):
         self.assertEqual(canonical_panel_captions(panel),
                          dict(title="Compare q and −q", key="For z′=iz, velocity is tangent."))
 
+    def test_math_control_words_end_before_subscripts_and_preserve_js_character_escapes(self):
+        program = r"""
+          fig.text(200,30,'$\sigma_x=\tau_{xy}+2\pi2$');
+          fig.text(200,60,'$\x41_1=\u03c3_0+\u{03C4}_x$');
+          fig.text(200,90,'$\\sigma_x$');
+        """
+        root = ElementTree.fromstring(figures.render(dict(kind='vector', title='Formula', program=program)))
+        self.assertEqual([node.get('aria-label') for node in root],
+                         [r'$\sigma_x=\tau_{xy}+2\pi2$', '$A_1=σ_0+τ_x$', r'$\sigma_x$'])
+
     def test_rect_helper_uses_the_same_validation_as_raw_rectangles(self):
         panel = dict(kind='vector',title='Frame',
                      program="fig.rect({x:20,y:20,width:100,height:50,rx:8,fill:'#e7eff2'});")

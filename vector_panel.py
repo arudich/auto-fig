@@ -13,7 +13,12 @@ TEXT_ATTRS = ATTRS | {'letter-spacing'}
 JS_LITERAL = re.compile(r""" //[^\n]* | /\*[\s\S]*?\*/ |
                               (?P<string>"(?:[^"\\\r\n]|\\.)*"|'(?:[^'\\\r\n]|\\.)*') """, re.X)
 MATH_SPAN = re.compile(r'(?<!\\)\$(?:[^$\\\r\n]|\\.)+\$')
-MATH_ESCAPE = re.compile(r'\\(?:\\|([A-Za-z]{2,})\b)')
+# A TeX control word ends before a subscript or digit. JavaScript character
+# escapes in the same literal must still be interpreted normally.
+MATH_ESCAPE = re.compile(r'''\\(?:
+    \\ | x[0-9A-Fa-f]{2} | u(?:[0-9A-Fa-f]{4}|\{[0-9A-Fa-f]+\}) |
+    (?P<control>[A-Za-z]{2,})(?![A-Za-z])
+)''', re.X)
 PRELUDE = """
 const marks=[];
 function draw(tag,attrs,text=''){
@@ -45,7 +50,7 @@ def restore_math_labels(ctx, source, output):
     replacements = {}
 
     def preserve(match):
-        return '\\' + match[0] if match[1] else match[0]
+        return '\\' + match[0] if match['control'] else match[0]
 
     for match in JS_LITERAL.finditer(source):
         literal = match['string']
