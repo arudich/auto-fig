@@ -72,3 +72,13 @@ class TestComposition(unittest.TestCase):
         self.assertIn('composition:',contract)
         self.assertIn('composition.rows',contract)
         self.assertIn('Refer to them as "@name"',contract)
+
+    def test_compact_blocks_can_hold_one_result_or_a_short_wide_diagram(self):
+        spec=panel([['diagram','rule']],{
+            'diagram':dict(kind='vector',height=100,program="fig.circle(w/2,50,9,'#355f97')"),
+            'rule':dict(kind='steps',items=[['Multiply',r'$A=\begin{bmatrix}1&0\\0&1\\0&0\end{bmatrix}$']])
+        })
+        event=draw(spec)
+        diag,rule=ET.fromstring(event['svg']).findall('{*}svg')
+        self.assertEqual(diag.get('height'),'100')
+        self.assertGreater(int(rule.get('height')),110)

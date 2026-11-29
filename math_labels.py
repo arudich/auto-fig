@@ -6,6 +6,7 @@ from matplotlib.font_manager import FontProperties
 from matplotlib.mathtext import get_unicode_index
 from matplotlib.path import Path
 from matplotlib.textpath import TextPath, TextToPath
+from matplotlib.transforms import Affine2D
 
 # Paths and ordinary identifiers can contain backslashes and underscores too.
 RAW_COMMAND = re.compile(r'\\([A-Za-z]+)\b')
@@ -20,6 +21,8 @@ COMPACT_FRACTION = re.compile(r'\\frac\s*([0-9])\s*([0-9])')
 RELATION_ALIAS = re.compile(r'\\(le|ge|ne)(?![A-Za-z])')
 RELATION_NAMES = {'le': 'leq', 'ge': 'geq', 'ne': 'neq'}
 ERROR = 'Use balanced $...$ for a body equation, or write the label in Unicode.'
+MATRIX = re.compile(r'\\begin\{(pmatrix|bmatrix|Bmatrix|vmatrix|Vmatrix|matrix)\}(.*?)\\end\{\1\}',re.S)
+MATRIX_BRACKETS = {'pmatrix':'()', 'bmatrix':'[]', 'Bmatrix':'{}', 'vmatrix':'||', 'Vmatrix':'‖‖'}
 
 
 def _math(fragment):
@@ -95,12 +98,94 @@ def check_caption(value):
                          'Place typeset equations inside the drawing.')
 
 
+def math_shape(text,font):
+    outline = TextPath((0,0),text,size=font.get_size_in_points(),prop=font,usetex=False)
+    advance,height,depth = TextToPath().get_text_width_height_descent(text,font,ismath=True)
+    return outline,advance,height,depth
+
+
+def matrix_shape(match,font):
+    size=font.get_size_in_points()
+    entries=[[cell.strip() for cell in row.split('&')] for row in re.split(r'\\\\',match[2])]
+    if not 1<=len(entries)<=8 or not 1<=len(entries[0])<=8 or any(len(row)!=len(entries[0]) for row in entries):
+        raise ValueError('Use a rectangular math matrix with up to eight rows and columns.')
+    cells=[[math_shape('$'+cell+'$',font) if cell else None for cell in row] for row in entries]
+    widths=[max(max((cell[1] for cell in col if cell),default=0),size*.42) for col in zip(*cells)]
+    row_extents=[(max([size*.75,*[cell[2]-cell[3] for cell in row if cell]]),
+                  max([size*.12,*[cell[3] for cell in row if cell]])) for row in cells]
+    gap=size*.28
+    content_height=sum(above+below for above,below in row_extents)+gap*(len(entries)-1)
+    top=content_height/2+size*.2
+    bottom=top-content_height
+    left=0
+    fragments=[]
+    pair=MATRIX_BRACKETS.get(match[1])
+    if pair:
+        bracket,advance,_,_=math_shape('$'+('\\'+pair[0] if pair[0]=='{' else pair[0])+'$',font)
+        bounds=bracket.get_extents()
+        fragments.append(bracket.transformed(Affine2D().translate(0,-bounds.y0)
+                         .scale(1,(content_height+size*.14)/bounds.height).translate(0,bottom-size*.07)))
+        left=advance+gap
+    starts=[]
+    x=left
+    for width in widths:
+        starts.append(x)
+        x+=width+size*.40
+    right=x-size*.40
+    y=top
+    for row,(above,below) in zip(cells,row_extents):
+        baseline=y-above
+        for cell,x,width in zip(row,starts,widths):
+            if cell:
+                fragments.append(cell[0].transformed(Affine2D().translate(x+(width-cell[1])/2,baseline)))
+        y=baseline-below-gap
+    if pair:
+        bracket,advance,_,_=math_shape('$'+('\\'+pair[1] if pair[1]=='}' else pair[1])+'$',font)
+        bounds=bracket.get_extents()
+        fragments.append(bracket.transformed(Affine2D().translate(0,-bounds.y0)
+                         .scale(1,(content_height+size*.14)/bounds.height).translate(right+gap,bottom-size*.07)))
+        right+=gap+advance
+    path=Path.make_compound_path(*fragments)
+    extent=path.get_extents()
+    return path,right,extent.height,max(0,-extent.y0)
+
+
+def math_with_matrices(text,font):
+    fragments=[]
+    x=0
+    in_math=False
+    for part in DOLLAR.split(text):
+        matches=list(MATRIX.finditer(part)) if in_math else []
+        cursor=0
+        for match in [*matches,None]:
+            end=match.start() if match else len(part)
+            rest=part[cursor:end]
+            if rest.strip():
+                if in_math:
+                    shape,advance,_,_=math_shape('$'+rest+'$',font)
+                else:
+                    shape=TextPath((0,0),rest,size=font.get_size_in_points(),prop=font)
+                    advance=TextToPath().get_text_width_height_descent(rest,font,ismath=False)[0]
+                fragments.append(shape.transformed(Affine2D().translate(x,0)))
+                x+=advance
+            elif rest and not in_math:
+                x+=TextToPath().get_text_width_height_descent(rest,font,ismath=False)[0]
+            if match:
+                shape,advance,_,_=matrix_shape(match,font)
+                fragments.append(shape.transformed(Affine2D().translate(x,0)))
+                x+=advance
+                cursor=match.end()
+        in_math=not in_math
+    shape=Path.make_compound_path(*fragments)
+    bounds=shape.get_extents()
+    return shape,x,bounds.height,max(0,-bounds.y0)
+
+
 @lru_cache(maxsize=256)
 def svg_math(text, size, weight):
     """Produce a self-contained glyph path with an advance width in SVG units."""
     font = FontProperties(family='DejaVu Sans', size=size, weight=weight)
-    outline = TextPath((0, 0), text, size=size, prop=font, usetex=False)
-    advance, height, depth = TextToPath().get_text_width_height_descent(text, font, ismath=True)
+    outline, advance, height, depth = math_with_matrices(text,font) if MATRIX.search(text) else math_shape(text,font)
     letters = {Path.MOVETO:'M', Path.LINETO:'L', Path.CURVE3:'Q', Path.CURVE4:'C', Path.CLOSEPOLY:'Z'}
     pieces = []
     for coords, code in outline.iter_segments(curves=True, simplify=False):

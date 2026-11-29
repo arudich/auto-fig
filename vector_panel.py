@@ -79,8 +79,9 @@ def restore_math_labels(ctx, source, output):
 def vector(panel, *, canvas_width=1000, roles=None):
     height=panel.get('height',600)
     source=panel.get('program')
-    if type(height) is not int or not 180<=height<=1800:
-        raise ValueError('Vector height must be 180–1800.')
+    minimum=72 if roles is not None else 180
+    if type(height) is not int or not minimum<=height<=1800:
+        raise ValueError(f'Vector height must be {minimum}–1800.')
     if not isinstance(source,str) or not 1<=len(source)<=40000:
         raise ValueError('Supply a vector program of at most 40000 characters.')
     if 'views' in panel:

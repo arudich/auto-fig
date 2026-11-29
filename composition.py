@@ -5,6 +5,7 @@ from xml.etree import ElementTree as ET
 
 from drawing_roles import read_roles, resolve_tone
 from evidence_frames import GRID, INK, MUTED, Svg, canonical_frame_views, frame_tone, frames_height, frames_svg, text_width, wrap
+from math_labels import prepare_label, svg_math
 from vector_panel import marks_svg, vector
 
 
@@ -68,6 +69,8 @@ def minimum_width(block):
     if kind == 'matrix':
         columns, rows, _ = matrix_data(block)
         return min(850, max(250, 68 * len(columns) + (112 if rows else 12)))
+    if kind == 'steps':
+        return min(BODY_WIDTH,max(260,int(step_word_width(block)+36)))
     return 260
 
 
@@ -142,8 +145,8 @@ def block_height(block,width):
     if kind=='steps':
         return steps_layout(block,width)[-1]
     h=block.get('height',250)
-    if type(h) is not int or not 180<=h<=900:
-        raise ValueError('Use a custom block height of 180–900.')
+    if type(h) is not int or not 72<=h<=900:
+        raise ValueError('Use a custom block height of 72–900.')
     return h
 
 
@@ -179,7 +182,7 @@ def matrix_layout(block,width):
     left = min(width*.31, max(34, max((text_width(label,17,700) for label in rows),default=0)+16)) if rows else 4
     cell = (width-left-4)/len(columns)
     cols = [wrap(label,16,cell-9,700) for label in columns]
-    top = max(map(len,cols),default=0)*22+12
+    top = max((sum(line_heights(lines,16,700)) for lines in cols),default=0)+12
     cells=[]
     heights=[]
     for i,row in enumerate(values):
@@ -192,15 +195,25 @@ def matrix_layout(block,width):
             text=words(content,80) if content is not None else ''
             current.append((wrap(text,18,cell-11,700),text,tone))
         label=wrap(rows[i],17,left-8,700) if rows else []
-        height=max(38,22*max(len(label),max(len(lines) for lines,_,_ in current))+14)
+        height=max(38,max(sum(line_heights(label,17,700)),
+                          *(sum(line_heights(lines,18,700)) for lines,_,_ in current))+14)
         cells.append((label,current))
         heights.append(height)
     return cols,left,cell,top,cells,heights,top+sum(heights)+6
 
 
-def centered_lines(svg,lines,x,y,size,color=INK,*,spacing=22,weight=700):
-    for i,line in enumerate(lines):
-        svg.text(x,y+(i-(len(lines)-1)/2)*spacing,line,size,color,weight)
+def line_heights(lines,size,weight):
+    for line in lines:
+        text,has_math=prepare_label(line)
+        yield max(size+5,int(svg_math(text,size,weight)[2]+9)) if has_math else size+5
+
+
+def centered_lines(svg,lines,x,y,size,color=INK,*,weight=700):
+    heights=list(line_heights(lines,size,weight))
+    cursor=y-sum(heights)/2
+    for line,height in zip(lines,heights):
+        svg.text(x,cursor+height/2,line,size,color,weight)
+        cursor+=height
 
 
 def matrix_svg(block,width,roles):
@@ -224,21 +237,35 @@ def matrix_svg(block,width,roles):
     return marks_svg(svg.marks,height,canvas_width=width)
 
 
-def steps_layout(block,width):
+def step_data(block):
     from figures import items, words
 
+    for item in items(block.get('items'),6):
+        label,value,*tone=items(item,3,2)
+        yield words(label,68),words(value,320),tone[0] if tone else 'neutral'
+
+
+def step_word_width(block):
+    return max((text_width(word,size,weight)
+                for label,value,_ in step_data(block)
+                for text,size,weight in ((label,20,700),(value,18,600))
+                for word in wrap(text,size,1,weight)),default=0)
+
+
+def steps_layout(block,width):
     steps=[]
-    raw=items(block.get('items'),6,2)
-    columns=min(3,len(raw)) if width>=720 else 1
+    raw=list(step_data(block))
+    minimum=max(220,step_word_width(block)+32)
+    columns=min(3,len(raw),max(1,int((width+28)/(minimum+28))))
     gutter=28 if columns>1 else 12
     card_width=(width-(columns-1)*gutter)/columns
-    for item in raw:
-        title,value,*tone=items(item,3,2)
-        labels=wrap(words(title,68),20,card_width-30,700)
-        values=wrap(words(value,100),18,card_width-30,600)
-        steps.append((labels,values,tone[0] if tone else 'neutral'))
+    for title,value,tone in raw:
+        labels=wrap(title,20,card_width-30,700)
+        values=wrap(value,18,card_width-30,600)
+        steps.append((labels,values,tone))
     rows=[steps[i:i+columns] for i in range(0,len(steps),columns)]
-    heights=[max(74,max(24*len(labels)+23*len(values)+29 for labels,values,_ in row)) for row in rows]
+    heights=[max(74,max(sum(line_heights(labels,20,700))+sum(line_heights(values,18,600))+29
+                        for labels,values,_ in row)) for row in rows]
     return card_width,gutter,rows,heights,sum(heights)+gutter*(len(heights)-1)+8
 
 
@@ -251,10 +278,11 @@ def steps_svg(block,width,roles):
             x=i*(card+gutter)
             bg,fg=frame_tone(resolve_tone(tone,roles))
             svg.draw('rect',x=x+1,y=y,width=card-2,height=h,rx=6,fill=bg,stroke=GRID,**{'stroke-width':1})
-            for j,text in enumerate(labels):
-                svg.text(x+15,y+21+24*j,text,20,fg,700,'start')
-            for j,text in enumerate(values):
-                svg.text(x+15,y+21+24*len(labels)+23*j,text,18,INK,600,'start')
+            cursor=y+12
+            for texts,size,weight,color in ((labels,20,700,fg),(values,18,600,INK)):
+                for text,line_height in zip(texts,line_heights(texts,size,weight)):
+                    svg.text(x+15,cursor+line_height/2,text,size,color,weight,'start')
+                    cursor+=line_height
             if i+1<len(steps):
                 svg.line((x+card+4,y+h/2),(x+card+gutter-4,y+h/2),MUTED,2,arrow=True)
         y+=h+gutter

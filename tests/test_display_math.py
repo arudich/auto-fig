@@ -14,6 +14,15 @@ def panel(kind, label):
 
 
 class DisplayMathTests(unittest.TestCase):
+    def test_vector_formula_can_include_a_matrix_and_surrounding_terms(self):
+        label=r'$R=\frac15\begin{pmatrix}3&4\\-4&3\end{pmatrix},\quad RA$'
+        svg=ET.fromstring(render(panel('vector',label)))
+        group=svg.find('.//{*}g[@role="img"]')
+        self.assertIn(r'\begin{pmatrix}',group.get('aria-label'))
+        self.assertGreater(len(group.find('{*}path').get('d')),400)
+        with self.assertRaisesRegex(ValueError,'rectangular math matrix'):
+            render(panel('vector',r'$\begin{bmatrix}1&2\\3\end{bmatrix}$'))
+
     def test_typeset_bodies_and_reject_invalid_commands_before_display(self):
         for kind in ('array', 'vector'):
             for label in (r'$\frac{a}{b}$', r'\(z^2\)', r'\[u_{i}\]', r'\frac{x}{y}', 't_{3}',
