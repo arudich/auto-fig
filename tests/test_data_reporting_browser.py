@@ -13,7 +13,7 @@ from unittest.mock import patch
 
 from app import Handler
 from browser_runtime import browser_executable, browser_unavailable
-from evaluation.data_reporting import load_case, reference_image
+from evaluation.data_reporting import cases, load_case, reference_image
 import review_studio
 
 BROWSER = browser_executable()
@@ -31,7 +31,7 @@ async function waitFor(check){
 const assert=(condition,message)=>{if(!condition)throw Error(message);};
 (async()=>{
   try{
-    await waitFor(()=>el('caseProgress')?.textContent==='Case 1 of 5' &&
+    await waitFor(()=>el('caseProgress')?.textContent==='Case 1 of __CASE_COUNT__' &&
                      el('referenceFigure')?.naturalWidth && el('figure')?.naturalWidth);
     assert(el('casePromptText').textContent.includes('bill length and bill depth'),'Missing original prompt');
     assert(el('version').textContent.includes('Revision 1'),'Missing first draft');
@@ -49,7 +49,7 @@ const assert=(condition,message)=>{if(!condition)throw Error(message);};
     accept.click();
     await waitFor(()=>el('status').textContent.includes('Grade saved'));
     el('exportNext').click();
-    await waitFor(()=>el('caseProgress')?.textContent==='Case 2 of 5' && el('referenceFigure')?.naturalWidth);
+    await waitFor(()=>el('caseProgress')?.textContent==='Case 2 of __CASE_COUNT__' && el('referenceFigure')?.naturalWidth);
     assert(el('previousCase').href.endsWith('room=data-penguin-bill-trends'),'Previous case link missing');
     await fetch('/finished',{method:'POST',body:'ok'});
   }catch(error){await fetch('/finished',{method:'POST',body:error.message});}
@@ -74,7 +74,7 @@ class DataReportingBrowserTests(unittest.TestCase):
                     self.send_response(200)
                     self.send_header('Content-Type','text/html')
                     self.end_headers()
-                    self.wfile.write(PAGE.encode())
+                    self.wfile.write(PAGE.replace('__CASE_COUNT__', str(len(cases()))).encode())
                 else:
                     super().do_GET()
 

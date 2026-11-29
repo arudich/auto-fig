@@ -152,6 +152,18 @@ Each keyed row links to its saved record and, when available, its exported figur
 |---|---|---|---|---|
 | [R1655](../data_reporting/refinement/library-iteration-1/old-faithful-density.json) | old-faithful-density | local · library iteration 1 | — | Vector calculation failed: TypeError: not a function     at cellExtent (<input>:156)     at heatmap (<input>:163)     at <anonymous> (<input>:7)     at <anonymous> (<input>:18)     at <anonymous> (<input>:18)     at <eval> (<input>:19) |
 
+### Data-reporting second batch · page 1 of 1
+
+[![Data-reporting second batch · page 1 of 1](atlas/data-reporting-second-batch-R1684.png)](atlas/data-reporting-second-batch-R1684.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R1684](../data_reporting/runs/batch-2/advected-square-pulse-gpt-6.2-sol-text.json) | advected-square-pulse | 6.2-sol · text | [PNG](../data_reporting/runs/batch-2/advected-square-pulse-gpt-6.2-sol-text.png) | — |
+| [R1685](../data_reporting/runs/batch-2/census-age-pyramid-gpt-6.2-sol-text.json) | census-age-pyramid | 6.2-sol · text | [PNG](../data_reporting/runs/batch-2/census-age-pyramid-gpt-6.2-sol-text.png) | — |
+| [R1686](../data_reporting/runs/batch-2/karate-club-links-gpt-6.2-sol-text.json) | karate-club-links | 6.2-sol · text | [PNG](../data_reporting/runs/batch-2/karate-club-links-gpt-6.2-sol-text.png) | — |
+| [R1687](../data_reporting/runs/batch-2/reliability-with-censoring-gpt-6.2-sol-text.json) | reliability-with-censoring | 6.2-sol · text | [PNG](../data_reporting/runs/batch-2/reliability-with-censoring-gpt-6.2-sol-text.png) | — |
+| [R1688](../data_reporting/runs/batch-2/swarm-obstacle-routes-gpt-6.2-sol-text.json) | swarm-obstacle-routes | 6.2-sol · text | [PNG](../data_reporting/runs/batch-2/swarm-obstacle-routes-gpt-6.2-sol-text.png) | — |
+
 ### Data-reporting drafts · page 1 of 1
 
 [![Data-reporting drafts · page 1 of 1](atlas/data-reporting-drafts-R1636.png)](atlas/data-reporting-drafts-R1636.png)

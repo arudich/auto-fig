@@ -134,6 +134,8 @@ def records():
             group='editorial planning' if d.get('phase')=='planning' else 'offline replays' if replay else 'Sol report generation' if path.parent==OUT/'authors' else batch if engineering else 'earlier trials'
             if rel.parts[:3]==('evaluation','data_reporting','runs'):
                 group='data-reporting replays' if d.get('mode')=='local' else 'data-reporting drafts'
+                if batch=='batch-2':
+                    group='data-reporting second batch'
                 if batch.startswith('refined-'):
                     group='data-reporting '+batch.removeprefix('refined-').replace('-',' ')
             if rel.parts[:3]==('evaluation','data_reporting','refinement'):

@@ -96,5 +96,7 @@ def chirps(data):
 
 
 def draw_reference(name, data, path):
-    artist = {'kmeans-3d-trajectory': trajectory, 'crossing-chirps': chirps}[name]
+    from .second_references import ARTISTS
+
+    artist = {'kmeans-3d-trajectory': trajectory, 'crossing-chirps': chirps, **ARTISTS}[name]
     artist(data).savefig(path, dpi=145)

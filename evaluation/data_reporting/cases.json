@@ -113,5 +113,127 @@
       "overlapSamples": "Number of shared samples in adjacent windows."
     },
     "initialRun": "runs/initial/crossing-chirps-gpt-6.2-sol-text.json"
+  },
+  "census-age-pyramid": {
+    "title": "The U.S. Population by Age and Sex",
+    "sourceFiles": [
+      "census-da-table-1a.xlsx",
+      "census-da-published.png"
+    ],
+    "dataSource": "https://www.census.gov/data/tables/2020/demo/popest/2020-demographic-analysis-tables.html",
+    "dataLicense": "U.S. Census Bureau published aggregate estimates.",
+    "reference": {
+      "kind": "local",
+      "source": "https://www.census.gov/content/dam/Census/newsroom/press-kits/2020/2020-demographic-analysis/presentation-2020-demographic-analysis-news-conference.pdf#page=24",
+      "figure": "Age 0–84 adaptation of page 24, Middle Series",
+      "credit": "U.S. Census Bureau, Population Division, 2020 Demographic Analysis (December 2020 release)"
+    },
+    "preparation": "Within each sex section of Table 1A, sum the two middle-series population columns for each single age 0–84. The workbook groups everyone 85 and older. Retain the range where it matches the source slide at single-year resolution.",
+    "prompt": "Draw a population pyramid for the U.S. population on April 1, 2020. Mirror male and female estimates on a shared age axis, ages 0 through 84. Make it easy to find the largest age cohort and compare the two sides at older ages. Identify the estimates as the Census Bureau’s Demographic Analysis middle series.",
+    "fields": {
+      "ages": "Single-year ages 0 through 84, in ascending order.",
+      "maleThousands": "Male population estimates in thousands, one per age.",
+      "femaleThousands": "Female population estimates in thousands, one per age."
+    },
+    "split": "reporting-batch-2",
+    "initialRun": "runs/batch-2/census-age-pyramid-gpt-6.2-sol-text.json"
+  },
+  "reliability-with-censoring": {
+    "title": "Survival in a 20-Unit Reliability Test",
+    "sourceFiles": [
+      "nist-apr413-events.csv",
+      "apr413_r01.gif"
+    ],
+    "dataSource": "https://www.itl.nist.gov/div898/handbook/apr/section4/apr413.htm",
+    "dataLicense": "NIST/SEMATECH e-Handbook example with attribution.",
+    "reference": {
+      "kind": "local",
+      "source": "https://www.itl.nist.gov/div898/handbook/apr/section4/apr413.htm",
+      "asset": "https://www.itl.nist.gov/div898/handbook/apr/section4/apr413_r01.gif",
+      "figure": "Survival Curve with the published dashed interval redrawn as shading",
+      "credit": "NIST/SEMATECH e-Handbook of Statistical Methods, §8.4.1.3"
+    },
+    "preparation": "Transcribe all 11 rows of the published event table. Calculate a Kaplan–Meier estimate and two-sided log Greenwood 95% confidence bounds truncated at 1. Check the traces against the published figure.",
+    "prompt": "Explain what the 20-unit test says about survival through 500 hours. A unit removed while still operating stops contributing observations but is not counted as a failure. Use the supplied Kaplan–Meier estimate and its interval, and make that distinction visible in the test timeline.",
+    "fields": {
+      "events": "[hour, failures, right-censored units] at each event.",
+      "estimates": "[hour, survival probability after the event, 95% lower bound, 95% upper bound, units at risk just before the event]. At hour zero, before any events, all units are at risk. Estimates continue unchanged until the next event.",
+      "initialUnits": "Number of units at the start of the test."
+    },
+    "split": "reporting-batch-2",
+    "initialRun": "runs/batch-2/reliability-with-censoring-gpt-6.2-sol-text.json"
+  },
+  "karate-club-links": {
+    "title": "Friendship Ties and the Karate Club Split",
+    "sourceFiles": [
+      "networkx-social.py.txt",
+      "networkx-LICENSE"
+    ],
+    "dataSource": "https://networkx.org/documentation/stable/reference/generated/networkx.generators.social.karate_club_graph.html",
+    "dataLicense": "NetworkX 3.4.2 snapshot and BSD-3-Clause license, included with attribution.",
+    "reference": {
+      "kind": "local",
+      "source": "https://networkx.org/documentation/stable/reference/generated/networkx.generators.social.karate_club_graph.html",
+      "figure": "All observed links, grouped by membership after the split",
+      "credit": "Auto Fig rendering of the NetworkX dataset from Wayne W. Zachary, Journal of Anthropological Research 33(4), 1977, pp. 452–473"
+    },
+    "preparation": "Read NetworkX 3.4.2 karate_club_graph literals. Reproduce its undirected edge insertion order for weight conflicts. Preserve the resulting 34 members, 78 links, memberships and optional deterministic layout.",
+    "prompt": "Use these observed social ties to show what the karate club split looked like. The membership labels are the eventual factions. Help the reader see which ties span the divide and how common those ties are.",
+    "fields": {
+      "clubs": "Names of the two groups formed after the split.",
+      "members": "Group index for every club member, indexed from zero. Layout and links use the same indices.",
+      "links": "Undirected links [member index, member index, number of observed interaction contexts]. Each observed pair occurs once. Compare pair counts unless explicitly labeling weights.",
+      "layout": "Optional [x,y] display coordinates for each member, in the same order as members. Coordinates represent layout only."
+    },
+    "split": "reporting-batch-2",
+    "initialRun": "runs/batch-2/karate-club-links-gpt-6.2-sol-text.json"
+  },
+  "advected-square-pulse": {
+    "title": "A Square Pulse on Two Numerical Schemes",
+    "sourceFiles": [],
+    "dataSource": "Deterministic NumPy simulation of periodic 1D constant-speed advection.",
+    "reference": {
+      "kind": "local",
+      "source": "https://www.clawpack.org/fvmhp_materials/",
+      "figure": "Exact transport versus two computed results on the same grid",
+      "credit": "Auto Fig simulation and Matplotlib reference. Numerical background from Randall J. LeVeque, Finite Volume Methods for Hyperbolic Problems"
+    },
+    "preparation": "Start with 19 unit cells in a 96-cell periodic domain. Begin at cell 14 (zero-based) and advance first-order upwind and Lax–Wendroff for 60 steps at Courant number 0.4. The exact shift is an integer number of cells.",
+    "prompt": "Show what upwind and Lax–Wendroff do to the same transported square pulse. Use the supplied exact solution to make the differences visible.",
+    "fields": {
+      "x": "Normalized cell-center positions on a periodic domain of length 1.",
+      "initial": "Cell values before any time steps.",
+      "exact": "Exact cell values after the indicated steps.",
+      "upwind": "First-order upwind cell values at the same final time.",
+      "laxWendroff": "Lax–Wendroff cell values at the same final time.",
+      "steps": "Number of updates in both schemes.",
+      "courant": "Courant number: distance moved in one update, in cell widths."
+    },
+    "split": "reporting-batch-2",
+    "initialRun": "runs/batch-2/advected-square-pulse-gpt-6.2-sol-text.json"
+  },
+  "swarm-obstacle-routes": {
+    "title": "Particle Swarm Search Around Two Obstacles",
+    "sourceFiles": [],
+    "dataSource": "Deterministic NumPy implementation of particle swarm optimization on a two-waypoint path problem.",
+    "reference": {
+      "kind": "local",
+      "source": "https://doi.org/10.1109/ICNN.1995.488968",
+      "figure": "Three route snapshots and the clearance of the best-so-far route throughout the run",
+      "credit": "Auto Fig simulation. Particle swarm algorithm based on Kennedy and Eberhart, 1995"
+    },
+    "preparation": "Seed a 14-particle swarm with random waypoint heights and velocities. Advance up to step 40 using current velocity, personal best and global best. Measure every entire line segment against both disks. Rank feasible routes by length above every infeasible route. Keep initial, first-feasible and final snapshots plus the complete best-so-far history.",
+    "prompt": "Explain how particle swarm optimization finds a path around these two obstacles. Each particle represents an entire route through two waypoints. The optimizer prefers short routes that satisfy the minimum clearance, updating candidates from their own best choices and the swarm’s best choice. Show how the best available route becomes feasible, and make it clear what is changing as the optimization proceeds.",
+    "fields": {
+      "start": "Fixed start [x,y].",
+      "goal": "Fixed goal [x,y].",
+      "obstacles": "Circles [center x, center y, radius]. All lengths use the same arbitrary unit.",
+      "waypointX": "Two fixed x-coordinates. Particle coordinates are the corresponding two y values.",
+      "minimumClearance": "Required minimum distance from a route segment to the nearest obstacle boundary.",
+      "history": "One row per step, indexed from zero: [length of best-so-far route, signed clearance of that route, currently feasible particle count]. Negative clearance means a segment entered a disk.",
+      "snapshots": "Three records with step index, candidates (every particle’s two waypoint y values), and leader (the best-so-far route’s two waypoint y values)."
+    },
+    "split": "reporting-batch-2",
+    "initialRun": "runs/batch-2/swarm-obstacle-routes-gpt-6.2-sol-text.json"
   }
 }

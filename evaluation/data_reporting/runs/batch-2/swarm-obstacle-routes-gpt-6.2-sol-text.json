@@ -1,0 +1,537 @@
+{
+  "topic": "swarm-obstacle-routes",
+  "model": "gpt-6.2-sol",
+  "revision": "02baedab7f97",
+  "passage": "Explain how particle swarm optimization finds a path around these two obstacles. Each particle represents an entire route through two waypoints. The optimizer prefers short routes that satisfy the minimum clearance, updating candidates from their own best choices and the swarm’s best choice. Show how the best available route becomes feasible, and make it clear what is changing as the optimization proceeds.",
+  "styleSha256": null,
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "The Swarm Finds a Clear Route, Then Shortens It",
+      "height": 557,
+      "program": "const d=data.dataset,H=d.history,S=d.snapshots,N=S[0].candidates.length,m=d.minimumClearance,k=H.findIndex(r=>r[1]>=m),last=H.length-1; const ink=colors.black.ink,gray=colors.neutral.ink,blue=colors.blue.ink,teal=colors.teal.ink,orange=colors.orange.ink; const txt=(x,y,s,z=15,c=ink,a='start')=>fig.text(x,y,s,z,c,a); const bold=(x,y,s,z=18,c=ink)=>fig.textBox([x,y,315,26],s,{size:z,color:c,weight:700}); const line=(a,b,c,sw=1,extra={})=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':sw,...extra}); const disk=(p,r,fill,stroke,extra={})=>draw('circle',{cx:p[0],cy:p[1],r,fill,stroke,...extra}); const route=q=>[d.start,[d.waypointX[0],q[0]],[d.waypointX[1],q[1]],d.goal];\ntxt(22,25,'One particle is one full route: the waypoint x-positions stay fixed; only their two heights change.',19); txt(22,51,'Each particle adjusts those heights using its own best route and the swarm’s best route so far.',18,gray);\nline([22,78],[44,78],blue,1.4,{'stroke-opacity':0.5}); txt(51,83,'Current routes',15,gray); line([197,78],[219,78],orange,3); line([222,78],[244,78],teal,3); txt(251,83,'Best so far: below / meets clearance',15,gray); disk([553,77],6,colors.neutral.fill,gray); txt(566,83,'Obstacle',15,gray); disk([663,77],7,'none',gray,{'stroke-dasharray':'3 2'}); txt(676,83,'Required clearance: '+m.toFixed(2),15,gray);\nconst stage=['Short but blocked','First feasible best','Shorter, still feasible'];\nS.forEach((s,i)=>{const left=20+i*327,L=left+3; const r=H[s.step],c=r[1]>=m?teal:orange; bold(L,103,'Step '+s.step+'  ·  '+stage[i],18,c); const scale=33, X=x=>left+153+scale*x,Y=y=>192-scale*y,P=(x,y)=>[X(x),Y(y)]; d.waypointX.forEach(x=>line(P(x,1.65),P(x,-1.96),gray,1,{'stroke-dasharray':'2 4','stroke-opacity':0.48})); d.obstacles.forEach(([x,y,r])=>{disk(P(x,y),scale*(r+m),'none',gray,{'stroke-dasharray':'4 3','stroke-opacity':0.85});disk(P(x,y),scale*r,colors.neutral.fill,gray,{'stroke-opacity':0.65});}); s.candidates.forEach(q=>{const ps=route(q).map(p=>P(...p)); draw('polyline',{points:ps.map(p=>p.join(',')).join(' '),fill:'none',stroke:blue,'stroke-opacity':0.22,'stroke-width':1.15});}); const ps=route(s.leader).map(p=>P(...p)); fig.path(ps,c,'none',3.2); ps.slice(1,3).forEach(p=>disk(p,3.7,c,'white',{'stroke-width':1})); [0,3].forEach(j=>disk(ps[j],3.6,ink,'white',{'stroke-width':1})); txt(ps[0][0],ps[0][1]-10,'S',13,ink,'middle'); txt(ps[3][0],ps[3][1]-10,'G',13,ink,'middle'); txt(L,278,'Best route: '+r[0].toFixed(5)+' long  ·  '+r[1].toFixed(5).replace('-','−')+' clearance',14,c); txt(L,301,r[2]+' of '+N+' current routes meet clearance',14,gray);});\nline([22,319],[978,319],gray,1,{'stroke-opacity':0.24});\nconst A=fig.axes([22,330,462,190],{title:'Best Route’s Signed Clearance',x:[0,last],y:[-1,0.35],xTicks:[0,10,20,30,40],yTicks:[-1,-0.5,0,m],xLabel:'Step'}); const B=fig.axes([518,330,460,190],{title:'Best Route Length After Feasibility',x:[0,last],y:[8.745,8.775],xTicks:[0,10,20,30,40],yTicks:[8.75,8.76,8.77],xLabel:'Step'});\nconst dash={'stroke-dasharray':'4 4','stroke-opacity':0.64}; line(A.at(0,m),A.at(last,m),teal,1,dash); line(A.at(k,-1),A.at(k,0.35),gray,1,dash); line(B.at(k,8.745),B.at(k,8.775),gray,1,dash); for(let i=1;i<H.length;i++){line(A.at(i-1,H[i-1][1]),A.at(i,H[i][1]),i<=k?orange:teal,2.6); if(i>k)line(B.at(i-1,H[i-1][0]),B.at(i,H[i][0]),teal,2.6);} [0,k,last].forEach(i=>disk(A.at(i,H[i][1]),4,i<k?orange:teal,'white',{'stroke-width':1})); [k,last].forEach(i=>disk(B.at(i,H[i][0]),4,teal,'white',{'stroke-width':1})); const q=A.at(last,m); txt(q[0]-8,q[1]+20,m.toFixed(2)+' minimum',13,teal,'end');\ntxt(22,543,'Negative clearance means the route enters an obstacle. The best-so-far route is remembered even when fewer current routes are feasible.',15,gray);",
+      "data": {
+        "dataset": {
+          "start": [
+            -4,
+            0
+          ],
+          "goal": [
+            4,
+            0
+          ],
+          "obstacles": [
+            [
+              -1.3,
+              0.25,
+              1.14
+            ],
+            [
+              1.35,
+              -0.15,
+              1.03
+            ]
+          ],
+          "waypointX": [
+            -2.0,
+            2.0
+          ],
+          "minimumClearance": 0.2,
+          "history": [
+            [
+              8.05033,
+              -0.84988,
+              0
+            ],
+            [
+              8.17005,
+              -0.55818,
+              0
+            ],
+            [
+              8.48307,
+              -0.07981,
+              0
+            ],
+            [
+              8.76825,
+              0.22018,
+              3
+            ],
+            [
+              8.76825,
+              0.22018,
+              14
+            ],
+            [
+              8.76825,
+              0.22018,
+              14
+            ],
+            [
+              8.76825,
+              0.22018,
+              8
+            ],
+            [
+              8.76825,
+              0.22018,
+              3
+            ],
+            [
+              8.76825,
+              0.22018,
+              7
+            ],
+            [
+              8.76825,
+              0.22018,
+              10
+            ],
+            [
+              8.76396,
+              0.21503,
+              11
+            ],
+            [
+              8.76396,
+              0.21503,
+              6
+            ],
+            [
+              8.76396,
+              0.21503,
+              6
+            ],
+            [
+              8.76396,
+              0.21503,
+              9
+            ],
+            [
+              8.76396,
+              0.21503,
+              7
+            ],
+            [
+              8.75921,
+              0.21087,
+              9
+            ],
+            [
+              8.75921,
+              0.21087,
+              7
+            ],
+            [
+              8.75921,
+              0.21087,
+              5
+            ],
+            [
+              8.75921,
+              0.21087,
+              7
+            ],
+            [
+              8.75921,
+              0.21087,
+              12
+            ],
+            [
+              8.75911,
+              0.21156,
+              10
+            ],
+            [
+              8.75911,
+              0.21156,
+              4
+            ],
+            [
+              8.75515,
+              0.20688,
+              7
+            ],
+            [
+              8.75363,
+              0.20428,
+              11
+            ],
+            [
+              8.75308,
+              0.20382,
+              11
+            ],
+            [
+              8.75308,
+              0.20382,
+              6
+            ],
+            [
+              8.75064,
+              0.20114,
+              5
+            ],
+            [
+              8.75006,
+              0.20038,
+              11
+            ],
+            [
+              8.74963,
+              0.20073,
+              9
+            ],
+            [
+              8.74963,
+              0.20073,
+              6
+            ],
+            [
+              8.74963,
+              0.20073,
+              9
+            ],
+            [
+              8.74905,
+              0.2007,
+              9
+            ],
+            [
+              8.74905,
+              0.2007,
+              7
+            ],
+            [
+              8.74905,
+              0.2007,
+              10
+            ],
+            [
+              8.74905,
+              0.2007,
+              7
+            ],
+            [
+              8.74905,
+              0.2007,
+              8
+            ],
+            [
+              8.74905,
+              0.2007,
+              7
+            ],
+            [
+              8.74905,
+              0.2007,
+              6
+            ],
+            [
+              8.74905,
+              0.2007,
+              10
+            ],
+            [
+              8.74781,
+              0.2003,
+              10
+            ],
+            [
+              8.74781,
+              0.2003,
+              6
+            ]
+          ],
+          "snapshots": [
+            {
+              "step": 0,
+              "candidates": [
+                [
+                  -0.24691,
+                  -0.13767
+                ],
+                [
+                  0.10395,
+                  -0.19875
+                ],
+                [
+                  0.01717,
+                  -0.16923
+                ],
+                [
+                  -0.06389,
+                  -0.17319
+                ],
+                [
+                  0.12259,
+                  -0.32289
+                ],
+                [
+                  -0.22979,
+                  -0.31449
+                ],
+                [
+                  -0.29777,
+                  -0.33641
+                ],
+                [
+                  0.18176,
+                  -0.23783
+                ],
+                [
+                  0.22423,
+                  -0.11064
+                ],
+                [
+                  -0.0762,
+                  -0.29377
+                ],
+                [
+                  -0.35593,
+                  -0.0714
+                ],
+                [
+                  -0.08695,
+                  -0.26307
+                ],
+                [
+                  0.05132,
+                  0.04494
+                ],
+                [
+                  -0.03324,
+                  0.2744
+                ]
+              ],
+              "leader": [
+                -0.29777,
+                -0.33641
+              ]
+            },
+            {
+              "step": 3,
+              "candidates": [
+                [
+                  -0.99258,
+                  -1.18147
+                ],
+                [
+                  -1.00274,
+                  -1.44899
+                ],
+                [
+                  -1.02444,
+                  -1.4348
+                ],
+                [
+                  -0.99052,
+                  -1.28294
+                ],
+                [
+                  -0.94808,
+                  -1.76222
+                ],
+                [
+                  -0.66291,
+                  -1.41593
+                ],
+                [
+                  -0.74999,
+                  -1.41136
+                ],
+                [
+                  -1.09725,
+                  -1.43913
+                ],
+                [
+                  -1.12781,
+                  -1.28661
+                ],
+                [
+                  -1.04129,
+                  -1.48196
+                ],
+                [
+                  -0.83013,
+                  -1.37313
+                ],
+                [
+                  -0.4468,
+                  -1.60908
+                ],
+                [
+                  -1.08937,
+                  -1.55019
+                ],
+                [
+                  -1.11817,
+                  -1.61061
+                ]
+              ],
+              "leader": [
+                -1.04129,
+                -1.48196
+              ]
+            },
+            {
+              "step": 40,
+              "candidates": [
+                [
+                  -1.04469,
+                  -1.44083
+                ],
+                [
+                  -1.03185,
+                  -1.45555
+                ],
+                [
+                  -1.03566,
+                  -1.45482
+                ],
+                [
+                  -1.03492,
+                  -1.46193
+                ],
+                [
+                  -1.07021,
+                  -1.45447
+                ],
+                [
+                  -1.04571,
+                  -1.44699
+                ],
+                [
+                  -1.03751,
+                  -1.4596
+                ],
+                [
+                  -1.04334,
+                  -1.44044
+                ],
+                [
+                  -1.0646,
+                  -1.44844
+                ],
+                [
+                  -1.0334,
+                  -1.45433
+                ],
+                [
+                  -1.04625,
+                  -1.45817
+                ],
+                [
+                  -1.03369,
+                  -1.45455
+                ],
+                [
+                  -1.0477,
+                  -1.45843
+                ],
+                [
+                  -1.03935,
+                  -1.45136
+                ]
+              ],
+              "leader": [
+                -1.03686,
+                -1.45494
+              ]
+            }
+          ]
+        }
+      },
+      "title": ""
+    }
+  ],
+  "datasetSha256": "3c86a7bd8b6cab436465d3dea9295561c7b9de97026f72a0954966297944a7e6",
+  "inputBytes": 3272,
+  "contractSha256": "258611de0e301ff2d28f89585ef301a172d2cd52ce75282b2d415e73b521f250",
+  "reasoningEffort": "default",
+  "instructions": "Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a short Title Case headline, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.\n\nSend one JSON object and stop. For a new or replacement panel, use fields \"op\":\"panel\", \"id\":\"main\", \"kind\", \"headline\". Use Unicode in headline/title/key and typeset math with $...$ in the body.\n\nFor distinct regions, use this composition shape:\n{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"composition\",\"headline\":\"Update the State\",\"rows\":[[\"map\"],[\"old\",\"new\"]],\"roles\":{\"active\":[\"blue\",\"Active Value\"]},\"blocks\":{\"map\":{\"kind\":\"steps\",\"items\":[[\"Read the input\",4,\"@active\"]]},\"old\":{\"kind\":\"matrix\",\"values\":[[[4,\"@active\"]]]},\"new\":{\"kind\":\"matrix\",\"values\":[[[5,\"@active\"]]]}}}\nrows lists block IDs from left to right, then down. Use each ID once. The renderer fits and wraps rows for readable text. Give major evidence its own row, or put it beside a stack with rows:[[\"chart\",[\"inputs\",\"results\"]]]. To favor the chart's size, use {\"columns\":[\"chart\",[\"inputs\",\"results\"]],\"widths\":[2,1]} as a row. Widths are relative preferences. Set numbered:true for chronological stages. Set a short title on a block only where it orients the reader. It can draw roles with strings or [tone,legend label]. Tones: blue, teal, orange, purple, red, neutral, black. Bind data once at composition.data and use {\"$ref\":\"samples\"} or {\"$ref\":\"samples.0\"} as any block value. {\"$ref\":\"\"} binds the entire data object.\n\nBlock types and when to use them:\n- matrix for values changing at aligned indices. values:[[cell,...]], optional rows and cols (labels). Cell = number, text, null or [value,tone,optionalColumnSpan]. sparse:true leaves blank areas around null. groups:[[row,firstCol,lastCol,label,tone]] brackets a contiguous range. links:[[[row,col],[nextRow,col],tone]] joins data across adjacent rows. Index from zero.\n- frames for views sharing coordinates. points:{name:[x,y,tone]}, functions:{name:\"x^2\"}, limits:[xmin,xmax,ymin,ymax], optional x,y labels and equal:true. base:[[mark,geometry,label,tone],...]. frames:[{label,note,move:{name:[x,y]},focus:[names],hide,unlabeled,points,marks}]. Marks point/label/value at a named point or [x,y]; line/guide/arrow/span on two positions; gap:[A,B] labels the distance between positions with the same x or y and draws a bracket tied to both. points/path/area on lists of positions; curve:[expressionOrFunctionName,[lo,hi]]; band:[firstFunction,secondFunction,[lo,hi]]; ellipse:[cx,cy,rx,ry,degrees]; projection:[P,A,B]. A position may be [functionName,x]. To put several decisions under one trace, use tracks:[{label,at:[namesOrX],states:[text],colors:{state:tone},symbols:{state:\"✓\"}}] in the same view. If you draw several frames, use layout:\"row\"|\"grid\"|\"stack\".\n- steps for short actions and results. items:[[heading,value,optionalTone,optionalNote],...], style:\"sequence\"|\"compare\"|\"results\". Use results to emphasize a short value. Put any supporting sentence in the optional note. Use compare for alternatives without an implied arrow.\n- flow for transfer, split and merge across two to five stages. stages:[[\"input\"],[\"left\",\"right\"]], nodes:{input:[label,tone],...}, links:[[from,to,optionalLabel,optionalTone],...] between consecutive stages. direction:\"auto\" draws across when there is room.\n- graph for a network with its own topology or a cycle. nodes:{A:[x,y,tone,optionalLabel],...}, links:[[idA,idB,label,tone]], optional directed:false. Coordinates have Y up. views:[{label:\"Before\"},{label:\"After\",hide:[\"A\"],links:[...]}] preserves node positions across up to three views. An absent per-view links field reuses the shared list. Use groups:[[[idA,idB],label,tone]] to enclose spatially distinct node groups and colors:{id:tone} to change node styling in a view.\n- vector for custom shapes, physical diagrams or evidence that needs geometry beyond the typed blocks. height and program (JavaScript), optional data. w,h are local bounds, data is JSON, colors.blue.ink/fill and colors.roleName.ink/fill supply shared colors. fig.text(x,y,label,size,color,anchor), fig.callout([x,y],label,color) automatically places the label, fig.line([x,y],[x,y],color,width), fig.arrow(a,b,color), fig.circle(x,y,r,color), fig.path(points,stroke,fill,width), draw(tag,attrs,label) for literal SVG shapes. fig.frame([left,top,width,height],[xmin,xmax],[ymin,ymax]) maps data coordinates with at(x,y), line, arrow, path, curve(fn,lo,hi,color). SVG y increases downward.\n\nOne chart or one custom program can be top-level kind:\"frames\" or \"vector\" with those fields directly on the panel. Top-level vector is 1000 units wide. Use views:[{label,...},...] to reuse one program with a local view,w,h in matched plots. Let the chosen evidence determine the layout.\n\n\"vector with matched views\" syntax is the same inside a block. Use local view,w,h and a common program to compare corresponding panels. In a physical or 3D diagram, use const p=fig.space3d([left,top,width,height],[[xmin,ymin,zmin],[xmax,ymax,zmax]]) for an equal-scale orthographic projection. It supplies p.at(point), p.line(a,b,color,width), p.arrow(a,b,color), p.path(points,stroke,fill), p.box(lo,hi,stroke,fill), and p.label([x,y,z],text,color). For arbitrary faces p.faces([{points,fill,stroke}]) paints back-to-front. Reuse the same domain and camera for comparisons.\n\nWith matched views, the heading reserves space above local h. Short bottom labels can grow the views together, keeping their coordinates and pushing later blocks down. Use fitLabels:false to keep an intentionally fixed viewport.\n\nfig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],title,xLabel,yLabel,xTicks,yTicks}) lays out the heading, grids, ticks and labels inside its rectangle. Use title to reserve a heading above the marks. It returns the same drawing helpers as fig.frame. A curve can return a scalar y or a parametric [x,y]. An omitted range uses the horizontal axis limits. Use f.band(a,b,lo,hi,fill) to shade between scalar functions or constant levels.\n\nFor a regular scalar grid, use fig.heatmap(rect,{columns,rows,values,divisor,range,palette,legend,title,xLabel,yLabel}). Columns and rows are ascending bin centers, values is row-major from the lowest y, and divisor defaults to 1. range is the numeric color interval. Optional x and y limits align the heatmap with another plot and crop partial edge bins. Palette defaults to magma. It renders one continuous grid plus the legend and returns the axes mapping p.at(x,y) for data-linked labels. Use fig.callout(p.at(x,y),label,color) for a peak or landmark.\n\nFor repeated 3D snapshots, p.scatter(points,{groups,palette}) plots fixed XYZ rows. Pass each view's assignment array as groups and reuse the same palette for points and their summary marks.\n\nFor a measured gap in a custom plot, f.gap([2,3],[2,5],\"Margin\",colors.teal.ink) shows and returns 2. It draws the ties, bracket and label from the same data points, which must share x or y.\n\nUse fig.textBox([left,top,width,height],text,{size:20,color,weight:700,align:\"left\"}) for a label or formula inside an allotted region. It wraps and fits at readable sizes and preserves explicit newlines. Other alignments: center, right.\n\nUse fig.strip(rect, values, {columns,captions,brackets}) for ordered cells, such as an array range, candidate cards or state snapshots. The rectangle includes the caption and bracket space. A cell is a value, null for an empty slot, or [value,colors.role,\"tint\"|\"solid\"|\"outline\"]. A bracket is [firstIndex,lastIndex,label,colors.role]; ranges are inclusive and disjoint. Use columns to preserve cell width as a shorter row is centered. Optional palette maps states to colors, and previous outlines state changes and returns their count as strip.changes. strip.x(index) gives the center of a cell.\n\nUse fig.sampleTrace(rect, values, {range:[lo,hi],guides:[[value,label,colors.role]],band:[lo,hi,colors.role],focus:[indices]}) for equally spaced readings. It places readings and step numbers together, reserves space for guide labels and returns {left,width,x}. Give a strip the same left and width to align its states with the trace. Optional focusDepth extends highlighted columns through those strips.\n\n\nUse the supplied dataset and field definitions as the source of all marks and numeric claims. In a vector panel read data.dataset. A composition has the dataset in shared data under dataset. To use it in a vector block, set that block's data to {\"$ref\":\"dataset\"} and read data directly inside its program. A typed block can refer to an array with {\"$ref\":\"dataset.fieldName\"}. The renderer attaches the dataset. Omit the original rows from your response. Compute any filtering and new summaries from the attached values. Retain exact units and distinguish measured data from fitted or derived quantities.\nUse fig.heatmap for regular grids with a labeled color scale. Give chart panels clear heading lanes with fig.axes title or fig.heatmap title. Place callouts beside the evidence with leaders clear of the letters. When the prompt asks to keep a gap or boundary visible, show it with spacing or contrast. Add a label only if it conveys a fact the marks do not already show. For matched 3D snapshots of changing assignments, use p.scatter(points,{groups:currentAssignments,palette}) and reuse those colors for the corresponding centers or trajectories. Preserve the camera and bounds so the reader can follow the same point across views.",
+  "firstTextMs": 16077,
+  "firstRenderedPanelMs": 45610,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 45610,
+      "renderMs": 197.88
+    }
+  ],
+  "usage": {
+    "input_tokens": 3666,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 2215,
+    "output_tokens_details": {
+      "reasoning_tokens": 720
+    },
+    "total_tokens": 5881,
+    "attribution": {
+      "items": {
+        "msg_0a66066cb7f2512d016b0c92c8959087d28c14d55ef37061cd": {
+          "input_tokens": 1351,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 1351,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0a66066cb7f2512d016b0c92d83db487d2babf0a5a1e1529a2": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1495,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1495
+            }
+          ]
+        },
+        "rs_0a66066cb7f2512d016b0c92d401ec87d29d88e22358318b81": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        },
+        "rs_0a66066cb7f2512d016b0c92d82ba087d295205a0c03d287a4": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 204
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2313,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 45611,
+  "charsPerSecond": 132,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"The Swarm Finds a Clear Route, Then Shortens It\",\n  \"height\": 557,\n  \"program\": \"const d=data.dataset,H=d.history,S=d.snapshots,N=S[0].candidates.length,m=d.minimumClearance,k=H.findIndex(r=>r[1]>=m),last=H.length-1; const ink=colors.black.ink,gray=colors.neutral.ink,blue=colors.blue.ink,teal=colors.teal.ink,orange=colors.orange.ink; const txt=(x,y,s,z=15,c=ink,a='start')=>fig.text(x,y,s,z,c,a); const bold=(x,y,s,z=18,c=ink)=>fig.textBox([x,y,315,26],s,{size:z,color:c,weight:700}); const line=(a,b,c,sw=1,extra={})=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':sw,...extra}); const disk=(p,r,fill,stroke,extra={})=>draw('circle',{cx:p[0],cy:p[1],r,fill,stroke,...extra}); const route=q=>[d.start,[d.waypointX[0],q[0]],[d.waypointX[1],q[1]],d.goal];\\ntxt(22,25,'One particle is one full route: the waypoint x-positions stay fixed; only their two heights change.',19); txt(22,51,'Each particle adjusts those heights using its own best route and the swarm’s best route so far.',18,gray);\\nline([22,78],[44,78],blue,1.4,{'stroke-opacity':0.5}); txt(51,83,'Current routes',15,gray); line([197,78],[219,78],orange,3); line([222,78],[244,78],teal,3); txt(251,83,'Best so far: below / meets clearance',15,gray); disk([553,77],6,colors.neutral.fill,gray); txt(566,83,'Obstacle',15,gray); disk([663,77],7,'none',gray,{'stroke-dasharray':'3 2'}); txt(676,83,'Required clearance: '+m.toFixed(2),15,gray);\\nconst stage=['Short but blocked','First feasible best','Shorter, still feasible'];\\nS.forEach((s,i)=>{const left=20+i*327,L=left+3; const r=H[s.step],c=r[1]>=m?teal:orange; bold(L,103,'Step '+s.step+'  ·  '+stage[i],18,c); const scale=33, X=x=>left+153+scale*x,Y=y=>192-scale*y,P=(x,y)=>[X(x),Y(y)]; d.waypointX.forEach(x=>line(P(x,1.65),P(x,-1.96),gray,1,{'stroke-dasharray':'2 4','stroke-opacity':0.48})); d.obstacles.forEach(([x,y,r])=>{disk(P(x,y),scale*(r+m),'none',gray,{'stroke-dasharray':'4 3','stroke-opacity':0.85});disk(P(x,y),scale*r,colors.neutral.fill,gray,{'stroke-opacity':0.65});}); s.candidates.forEach(q=>{const ps=route(q).map(p=>P(...p)); draw('polyline',{points:ps.map(p=>p.join(',')).join(' '),fill:'none',stroke:blue,'stroke-opacity':0.22,'stroke-width':1.15});}); const ps=route(s.leader).map(p=>P(...p)); fig.path(ps,c,'none',3.2); ps.slice(1,3).forEach(p=>disk(p,3.7,c,'white',{'stroke-width':1})); [0,3].forEach(j=>disk(ps[j],3.6,ink,'white',{'stroke-width':1})); txt(ps[0][0],ps[0][1]-10,'S',13,ink,'middle'); txt(ps[3][0],ps[3][1]-10,'G',13,ink,'middle'); txt(L,278,'Best route: '+r[0].toFixed(5)+' long  ·  '+r[1].toFixed(5).replace('-','−')+' clearance',14,c); txt(L,301,r[2]+' of '+N+' current routes meet clearance',14,gray);});\\nline([22,319],[978,319],gray,1,{'stroke-opacity':0.24});\\nconst A=fig.axes([22,330,462,190],{title:'Best Route’s Signed Clearance',x:[0,last],y:[-1,0.35],xTicks:[0,10,20,30,40],yTicks:[-1,-0.5,0,m],xLabel:'Step'}); const B=fig.axes([518,330,460,190],{title:'Best Route Length After Feasibility',x:[0,last],y:[8.745,8.775],xTicks:[0,10,20,30,40],yTicks:[8.75,8.76,8.77],xLabel:'Step'});\\nconst dash={'stroke-dasharray':'4 4','stroke-opacity':0.64}; line(A.at(0,m),A.at(last,m),teal,1,dash); line(A.at(k,-1),A.at(k,0.35),gray,1,dash); line(B.at(k,8.745),B.at(k,8.775),gray,1,dash); for(let i=1;i<H.length;i++){line(A.at(i-1,H[i-1][1]),A.at(i,H[i][1]),i<=k?orange:teal,2.6); if(i>k)line(B.at(i-1,H[i-1][0]),B.at(i,H[i][0]),teal,2.6);} [0,k,last].forEach(i=>disk(A.at(i,H[i][1]),4,i<k?orange:teal,'white',{'stroke-width':1})); [k,last].forEach(i=>disk(B.at(i,H[i][0]),4,teal,'white',{'stroke-width':1})); const q=A.at(last,m); txt(q[0]-8,q[1]+20,m.toFixed(2)+' minimum',13,teal,'end');\\ntxt(22,543,'Negative clearance means the route enters an obstacle. The best-so-far route is remembered even when fewer current routes are feasible.',15,gray);\"\n}"
+}

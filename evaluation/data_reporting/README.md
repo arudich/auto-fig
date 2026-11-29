@@ -1,6 +1,25 @@
 # Data-Reporting Benchmark
 
-These five development cases test whether the drawer can make a standalone report from fixed data. The prompt and field descriptions travel with the full data. The chart used for grading lives in `references/`. Keep the reference image, evaluator checks, and reference drawing source on the grading side of the workflow.
+These ten cases test whether the drawer can make a standalone report from fixed data. The prompt and field descriptions travel with the full data. The chart used for grading lives in `references/`. Keep the reference image, evaluator checks, and reference drawing source on the grading side of the workflow.
+
+## Second Batch
+
+| Case | Drawing task | Grading reference |
+|---|---|---|
+| `census-age-pyramid` | Compare the two sides of a population pyramid and find the largest single-year cohort | [Pyramid](references/census-age-pyramid.png) · [Census Bureau slide 24](https://www.census.gov/content/dam/Census/newsroom/press-kits/2020/2020-demographic-analysis/presentation-2020-demographic-analysis-news-conference.pdf#page=24) |
+| `reliability-with-censoring` | Show failures, confidence bounds, and the 500-hour removal on a survival curve | [Survival curve](references/reliability-with-censoring.png) · [NIST test and published plot](https://www.itl.nist.gov/div898/handbook/apr/section4/apr413.htm) |
+| `karate-club-links` | Show which observed ties span the eventual divide and count their share | [Network](references/karate-club-links.png) · [NetworkX source and research citation](https://networkx.org/documentation/stable/reference/generated/networkx.generators.social.karate_club_graph.html) |
+| `advected-square-pulse` | Compare numerical smearing and ringing against a shared exact solution | [Transport simulation](references/advected-square-pulse.png) |
+| `swarm-obstacle-routes` | Trace feasible route discovery using all candidate routes and the best-so-far trajectory | [Swarm simulation](references/swarm-obstacle-routes.png) |
+
+- Census Table 1A supplies the middle estimates for both sexes. The workbook combines ages 85 and above, so the benchmark uses ages 0–84. All 170 prepared bar endpoints agree with the published slide within 1.81 pixels after scaling the slide to 1,200 px wide.
+- The NIST case uses all 11 event rows and a verified reconstruction of the published survival and confidence traces. The last failure leaves 50% estimated survival at 386 hours. At 500 hours, all ten remaining units are removed while operating. The estimate stays at 50%.
+- The karate club case retains all 34 members, 78 ties and their recorded weights. There are 67 within-faction ties and 11 cross-faction ties. Force-directed coordinates are optional drawing aids.
+- The transport and swarm cases are deterministic simulations. The pulse moves exactly 24 cells, and both numerical schemes conserve its mass. The swarm begins with no feasible paths and finds its first feasible path at step 3. The references and drawer use the same computed arrays.
+
+The five first Sol responses are in [runs/batch-2](runs/batch-2/). Review Studio starts the batch at [Case 6](http://127.0.0.1:8768/review.html?room=data-census-age-pyramid). The Census draft crowds the 29 and 30 age labels, and the reliability draft clips the start of a caption. Both initial PNGs preserve those issues for review.
+
+## First Batch
 
 | Case | Drawing task | Grading reference |
 |---|---|---|

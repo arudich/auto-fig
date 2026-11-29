@@ -11,6 +11,8 @@ import numpy as np
 from matplotlib.mlab import specgram
 from PIL import Image
 
+from . import second_batch
+
 ROOT = Path(__file__).resolve().parent
 SOURCES = ROOT / 'sources'
 DATA = ROOT / 'data'
@@ -168,6 +170,11 @@ BUILDERS = {
     'old-faithful-density': old_faithful,
     'kmeans-3d-trajectory': k_means,
     'crossing-chirps': spectrogram,
+    'census-age-pyramid': lambda: second_batch.age_sex(SOURCES),
+    'reliability-with-censoring': lambda: second_batch.survival_test(SOURCES),
+    'karate-club-links': lambda: second_batch.club_network(SOURCES),
+    'advected-square-pulse': lambda: second_batch.advection(SOURCES),
+    'swarm-obstacle-routes': lambda: second_batch.swarm_paths(SOURCES),
 }
 
 
