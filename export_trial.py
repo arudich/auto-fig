@@ -100,7 +100,7 @@ plate.download('figure','png');
 """
         if layout is not None:
             # Keep the diagnostic outside the plate, so it cannot change exported pixels.
-            probe = (ROOT/'web/label-check.js').read_text() + """
+            probe = (ROOT/'web/label-check.js').read_text().replace('export function ', 'function ') + """
 const audit = document.createElement('meta');
 audit.name = 'autofig-layout';
 audit.content = btoa(Array.from(new TextEncoder().encode(JSON.stringify(measureLabels(entries))),

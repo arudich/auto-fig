@@ -16,5 +16,13 @@ export function revisionContext(data, path, currentRequest) {
       text.push((f.kind==='request'?'Earlier revision request: ':'Reader comment: ')+f.value);
     }
   }
+  const last = path[path.length-1];
+  const priorLayout = [...(data.machineEvents||[])].reverse().find(event=>
+    event.kind==='machine-draw-end' && event.value.includes('Label layout:') &&
+    (event.revision===last?.id || JSON.parse(event.value).request===last?.id));
+  if (priorLayout) {
+    const detail=JSON.parse(priorLayout.value).detail;
+    text.push('Previous local layout check: '+detail.slice(detail.indexOf('Label layout:')));
+  }
   return text;
 }

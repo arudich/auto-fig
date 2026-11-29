@@ -1,3 +1,4 @@
+import {checkPanelLayout} from './label-check.js';
 import {revisionContext} from './review-context.js';
 import {saveExport} from './project-exports.js';
 import {Plate} from './plates.js';
@@ -303,6 +304,7 @@ async function drawRevision(){
               render();status(job.message);
             }
             if(event.type==='command'){
+              checkPanelLayout(event.command,event.svg);
               sawCommand=true;
               const nextScene=new Map(scene);
               if(!apply(nextScene,event.command))continue;

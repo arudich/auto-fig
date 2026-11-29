@@ -67,7 +67,8 @@ class LearningEvidenceTests(unittest.TestCase):
                      '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')):
             self.skipTest('PNG export requires Chromium')
         program="""fig.text(0,40,'Clipped μ',22); fig.text(150,90,'First',20);
-                   fig.text(152,90,'Second',20); fig.text(800,150,'Clear',20);"""
+                   fig.text(152,90,'Second',20); fig.text(800,150,'Clear',20);
+                   fig.text(450,220,'$x^2$',24); fig.text(450,220,'Term',24);"""
         record=dict(commands=[dict(op='panel',id='main',title='Probe',kind='vector',program=program)])
         with tempfile.TemporaryDirectory() as folder:
             plain=Path(folder)/'plain.png'
@@ -79,4 +80,5 @@ class LearningEvidenceTests(unittest.TestCase):
             row,=layout['panels']
             self.assertEqual(row['clipped'],['Clipped μ'])
             self.assertEqual(set(row['overlaps'][0]),{'First','Second'})
-            self.assertEqual(row['overlapCount'],1)
+            self.assertIn({'$x^2$', 'Term'}, [set(pair) for pair in row['overlaps']])
+            self.assertEqual(row['overlapCount'],2)

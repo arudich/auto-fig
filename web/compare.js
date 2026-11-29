@@ -1,3 +1,4 @@
+import {checkPanelLayout} from './label-check.js';
 import {saveExport} from './project-exports.js';
 import {Plate} from './plates.js';
 import {apply} from './scene.js';
@@ -247,6 +248,7 @@ async function deliver(w,b,passages,audience,batch,visualReview=false){
             if(e.type==='error')throw Error(e.message);
             if(e.type==='done'){done=true;t.metrics.charsPerSecond=e.charsPerSecond;continue;}
             if(e.type!=='command')continue;
+            checkPanelLayout(e.command,e.svg);
             t.metrics.firstCommandMs??=elapsed();t.commands.push({atMs:elapsed(),command:e.command,renderMs:e.renderMs});
             if(apply(scene,e.command)){
               b.scene=[...scene.values()];save(w);

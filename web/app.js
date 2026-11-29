@@ -1,3 +1,4 @@
+import {checkPanelLayout} from './label-check.js';
 import {saveExport,saveFigure} from './project-exports.js';
 import {apply,Renderer} from './scene.js';
 import {Plate} from './plates.js';
@@ -313,6 +314,7 @@ async function processPassage({e,sub,meta,itemScene,message}){
         if(event.type==='done'){done=true;m.rate=event.charsPerSecond;continue;}
         if(event.type!=='command')continue;
         const c=event.command;
+        checkPanelLayout(c,event.svg);
         if(c.op!=='noop'&&m.first==null)m.first=performance.now()-started;
         const changed=apply(target,c);
         if(changed){

@@ -7,7 +7,7 @@ export function apply(scene,c) {
   if (c.op==='noop') return false;
   if (!/^[\w-]{1,80}$/.test(c.id)) throw Error('Invalid object ID');
   if(c.op==='panel'){
-    if(!['curvature','butterfly','threshold','partition','linearization','cohort','links','sampled','schedule','accumulation','linear-map','vector','elimination','codebook','cycle','strips','geometry','array','matrix','plot','tree','layers3d','pointmap','trace','spatial'].includes(c.kind))throw Error('Unknown figure panel.');
+    if(!['projection','curvature','butterfly','threshold','partition','linearization','cohort','links','sampled','schedule','accumulation','linear-map','vector','elimination','codebook','cycle','strips','geometry','array','matrix','plot','tree','layers3d','pointmap','trace','spatial'].includes(c.kind))throw Error('Unknown figure panel.');
     if(JSON.stringify(scene.get(c.id))===JSON.stringify(c))return false;
     if(![...scene.values()].some(v=>v.op==='panel'))scene.clear();
     if(!scene.has(c.id)&&scene.size>=32)throw Error('Figure panel limit reached.');

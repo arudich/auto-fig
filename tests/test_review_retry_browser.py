@@ -11,6 +11,7 @@ import unittest
 from unittest.mock import patch
 
 from app import Handler
+from figures import render
 import review_studio
 
 BROWSER=next((p for n in ('chromium','google-chrome','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
@@ -60,6 +61,12 @@ async function send(text){
  if(el('words').value!=='Keep this timed-out request')throw Error('Could not reload saved request');
  const n=el('versions').querySelectorAll('button').length;
  if(n!==revisionsBeforeStall)throw Error('Stalled attempt created a revision');
+ await send('Show the real layout regression');
+ if(!el('attempt').textContent.includes('Label layout:')||el('versions').querySelectorAll('button').length!==n)
+   throw Error('Overlapping panel replaced the saved figure');
+ const w=el('words');w.value='Retry with a projection';w.dispatchEvent(new Event('input'));el('revise').click();
+ await until(()=>el('versions').querySelectorAll('button').length===n+1&&!el('revise').disabled);
+ if(!el('status').textContent.includes('saved'))throw Error('Projection revision was not saved');
  el('words').value='Retry the saved instructions';el('words').dispatchEvent(new Event('input'));
  el('reviewerChoices').querySelectorAll('button')[1].click();
  if(el('models').querySelector('[aria-pressed=true]').textContent!=='Luna')throw Error('Reviewer changed drawer');
@@ -78,6 +85,9 @@ async function send(text){
 class RetryBrowserTests(unittest.TestCase):
     def test_error_and_no_change_remain_visible_across_reload(self):
         payloads=[];finished=threading.Event();outcome=[];release_stalls=threading.Event()
+        archive=Path(__file__).resolve().parents[1]/'evaluation/human/reader-rooms/projection-qr-71d7e0fe12.json'
+        rejected=next(r for r in json.loads(archive.read_bytes())['revisions']
+                      if r['sha']=='4d2995bfb8f3b4e811ac69584d762eb6d184e008175e47b25c2ffa8ca0b30e0b')
         class Fixture(Handler):
             def log_message(self,*args):pass
             def do_GET(self):
@@ -98,6 +108,13 @@ class RetryBrowserTests(unittest.TestCase):
                     if len(payloads)==3:
                         panel=dict(payloads[-1]['scene'][0],headline='A New Lesson')
                         data=[dict(type='command',command=panel),dict(type='error',message='Malformed trailing command')]
+                    if len(payloads)==6:
+                        panel=rejected['scene'][0]
+                        data=[dict(type='command',command=panel,svg=render(panel)),dict(type='done')]
+                    if len(payloads)==7:
+                        panel=dict(op='panel',id='test-projection',kind='projection',title='Projection',
+                                   cases=[dict(label='Vector',axis=[1,0],vector=[1,1])])
+                        data=[dict(type='command',command=panel,svg=render(panel)),dict(type='done')]
                     self.send_response(200);self.send_header('Content-Type','application/x-ndjson');self.end_headers()
                     if len(payloads) in (4,5):
                         self.wfile.write(b'{"type":"modelText"}\n');self.wfile.flush()
@@ -118,7 +135,8 @@ class RetryBrowserTests(unittest.TestCase):
                     self.assertIn('Earlier revision request: The title should teach the method.',payloads[1]['recent'])
                     room=review_studio.get('graph-diffusion')
                     terminal=[json.loads(e['value'])['state'] for e in room['machineEvents'] if e['kind']=='machine-draw-end']
-                    self.assertEqual(terminal,['failed','no-change','partial','failed','failed'])
+                    self.assertEqual(terminal,['failed','no-change','partial','failed','failed','failed','saved'])
+                    self.assertTrue(any(line.startswith('Previous local layout check: Label layout:') for line in payloads[6]['recent']))
                     suggestion=next(json.loads(e['value']) for e in room['machineEvents'] if e['kind']=='machine-design-end')
                     self.assertEqual(suggestion['model'],'gpt-6.2-sol')
                     used=next(json.loads(e['value']) for e in room['machineEvents'] if e['kind']=='machine-suggestion-used')

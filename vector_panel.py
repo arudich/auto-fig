@@ -117,7 +117,7 @@ def vector(panel):
             y += height - depth
         elif baseline == 'text-after-edge':
             y -= depth
-        outer = SubElement(parent, 'g', clean)
+        outer = SubElement(parent, 'g', {**clean, 'role': 'img', 'aria-label': label})
         SubElement(outer, 'path', {'d': outline, 'transform': f'translate({x} {y}) scale(1 -1)'})
     if parent is not root:
         raise ValueError('Unclosed snapshot boundary.')
