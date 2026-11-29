@@ -144,6 +144,8 @@ def records():
                     condition=batch.replace('-',' ')
             if path.parent==OUT/'authors' and d.get('purpose')=='data-figure-refinement':
                 group='data-reporting study report'
+            if path.parent==OUT/'authors' and d.get('purpose')=='reader-style-proposals':
+                group='reader style proposals'
             critic_note=(d.get('review') or {}).get('observation') if 'reviewImage' in d else None
             rows.append(dict(path=str(rel),group=group,
                              topic=topic,model=model,arm=condition,status=state,first=None if first is None else first/1000,

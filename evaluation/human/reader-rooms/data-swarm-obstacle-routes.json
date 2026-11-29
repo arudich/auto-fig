@@ -1,0 +1,482 @@
+{
+  "schema": "autofig.reader-room.v1",
+  "id": "data-swarm-obstacle-routes",
+  "title": "Particle Swarm Search Around Two Obstacles",
+  "prompt": "Explain how particle swarm optimization finds a path around these two obstacles. Each particle represents an entire route through two waypoints. The optimizer prefers short routes that satisfy the minimum clearance, updating candidates from their own best choices and the swarm’s best choice. Show how the best available route becomes feasible, and make it clear what is changing as the optimization proceeds.",
+  "feedback": [
+    {
+      "created": "2026-11-29T21:37:09.984789+00:00",
+      "id": "f2dd3891-1a05-4bad-ac34-3a882b6ea880",
+      "kind": "comment",
+      "revision": "initial",
+      "value": "better than the reference"
+    },
+    {
+      "created": "2026-11-29T21:37:12.550213+00:00",
+      "id": "b4e1f238-90b9-423f-92d5-ee77cac3add0",
+      "kind": "decision",
+      "revision": "initial",
+      "value": "slide-ready"
+    }
+  ],
+  "originalObjective": "Explain how particle swarm optimization finds a path around these two obstacles. Each particle represents an entire route through two waypoints. The optimizer prefers short routes that satisfy the minimum clearance, updating candidates from their own best choices and the swarm’s best choice. Show how the best available route becomes feasible, and make it clear what is changing as the optimization proceeds.",
+  "dataCase": {
+    "id": "swarm-obstacle-routes",
+    "datasetSha256": "3c86a7bd8b6cab436465d3dea9295561c7b9de97026f72a0954966297944a7e6",
+    "referenceSha256": "aac7c3691fc8975329d42c3b872636b6450636c2c0a87dc17e5b46d784676966"
+  },
+  "revisions": [
+    {
+      "created": "2026-11-29 21:03:28",
+      "id": "initial",
+      "model": "gpt-6.2-sol",
+      "parent": null,
+      "scene": [
+        {
+          "data": {
+            "dataset": {
+              "goal": [
+                4,
+                0
+              ],
+              "history": [
+                [
+                  8.05033,
+                  -0.84988,
+                  0
+                ],
+                [
+                  8.17005,
+                  -0.55818,
+                  0
+                ],
+                [
+                  8.48307,
+                  -0.07981,
+                  0
+                ],
+                [
+                  8.76825,
+                  0.22018,
+                  3
+                ],
+                [
+                  8.76825,
+                  0.22018,
+                  14
+                ],
+                [
+                  8.76825,
+                  0.22018,
+                  14
+                ],
+                [
+                  8.76825,
+                  0.22018,
+                  8
+                ],
+                [
+                  8.76825,
+                  0.22018,
+                  3
+                ],
+                [
+                  8.76825,
+                  0.22018,
+                  7
+                ],
+                [
+                  8.76825,
+                  0.22018,
+                  10
+                ],
+                [
+                  8.76396,
+                  0.21503,
+                  11
+                ],
+                [
+                  8.76396,
+                  0.21503,
+                  6
+                ],
+                [
+                  8.76396,
+                  0.21503,
+                  6
+                ],
+                [
+                  8.76396,
+                  0.21503,
+                  9
+                ],
+                [
+                  8.76396,
+                  0.21503,
+                  7
+                ],
+                [
+                  8.75921,
+                  0.21087,
+                  9
+                ],
+                [
+                  8.75921,
+                  0.21087,
+                  7
+                ],
+                [
+                  8.75921,
+                  0.21087,
+                  5
+                ],
+                [
+                  8.75921,
+                  0.21087,
+                  7
+                ],
+                [
+                  8.75921,
+                  0.21087,
+                  12
+                ],
+                [
+                  8.75911,
+                  0.21156,
+                  10
+                ],
+                [
+                  8.75911,
+                  0.21156,
+                  4
+                ],
+                [
+                  8.75515,
+                  0.20688,
+                  7
+                ],
+                [
+                  8.75363,
+                  0.20428,
+                  11
+                ],
+                [
+                  8.75308,
+                  0.20382,
+                  11
+                ],
+                [
+                  8.75308,
+                  0.20382,
+                  6
+                ],
+                [
+                  8.75064,
+                  0.20114,
+                  5
+                ],
+                [
+                  8.75006,
+                  0.20038,
+                  11
+                ],
+                [
+                  8.74963,
+                  0.20073,
+                  9
+                ],
+                [
+                  8.74963,
+                  0.20073,
+                  6
+                ],
+                [
+                  8.74963,
+                  0.20073,
+                  9
+                ],
+                [
+                  8.74905,
+                  0.2007,
+                  9
+                ],
+                [
+                  8.74905,
+                  0.2007,
+                  7
+                ],
+                [
+                  8.74905,
+                  0.2007,
+                  10
+                ],
+                [
+                  8.74905,
+                  0.2007,
+                  7
+                ],
+                [
+                  8.74905,
+                  0.2007,
+                  8
+                ],
+                [
+                  8.74905,
+                  0.2007,
+                  7
+                ],
+                [
+                  8.74905,
+                  0.2007,
+                  6
+                ],
+                [
+                  8.74905,
+                  0.2007,
+                  10
+                ],
+                [
+                  8.74781,
+                  0.2003,
+                  10
+                ],
+                [
+                  8.74781,
+                  0.2003,
+                  6
+                ]
+              ],
+              "minimumClearance": 0.2,
+              "obstacles": [
+                [
+                  -1.3,
+                  0.25,
+                  1.14
+                ],
+                [
+                  1.35,
+                  -0.15,
+                  1.03
+                ]
+              ],
+              "snapshots": [
+                {
+                  "candidates": [
+                    [
+                      -0.24691,
+                      -0.13767
+                    ],
+                    [
+                      0.10395,
+                      -0.19875
+                    ],
+                    [
+                      0.01717,
+                      -0.16923
+                    ],
+                    [
+                      -0.06389,
+                      -0.17319
+                    ],
+                    [
+                      0.12259,
+                      -0.32289
+                    ],
+                    [
+                      -0.22979,
+                      -0.31449
+                    ],
+                    [
+                      -0.29777,
+                      -0.33641
+                    ],
+                    [
+                      0.18176,
+                      -0.23783
+                    ],
+                    [
+                      0.22423,
+                      -0.11064
+                    ],
+                    [
+                      -0.0762,
+                      -0.29377
+                    ],
+                    [
+                      -0.35593,
+                      -0.0714
+                    ],
+                    [
+                      -0.08695,
+                      -0.26307
+                    ],
+                    [
+                      0.05132,
+                      0.04494
+                    ],
+                    [
+                      -0.03324,
+                      0.2744
+                    ]
+                  ],
+                  "leader": [
+                    -0.29777,
+                    -0.33641
+                  ],
+                  "step": 0
+                },
+                {
+                  "candidates": [
+                    [
+                      -0.99258,
+                      -1.18147
+                    ],
+                    [
+                      -1.00274,
+                      -1.44899
+                    ],
+                    [
+                      -1.02444,
+                      -1.4348
+                    ],
+                    [
+                      -0.99052,
+                      -1.28294
+                    ],
+                    [
+                      -0.94808,
+                      -1.76222
+                    ],
+                    [
+                      -0.66291,
+                      -1.41593
+                    ],
+                    [
+                      -0.74999,
+                      -1.41136
+                    ],
+                    [
+                      -1.09725,
+                      -1.43913
+                    ],
+                    [
+                      -1.12781,
+                      -1.28661
+                    ],
+                    [
+                      -1.04129,
+                      -1.48196
+                    ],
+                    [
+                      -0.83013,
+                      -1.37313
+                    ],
+                    [
+                      -0.4468,
+                      -1.60908
+                    ],
+                    [
+                      -1.08937,
+                      -1.55019
+                    ],
+                    [
+                      -1.11817,
+                      -1.61061
+                    ]
+                  ],
+                  "leader": [
+                    -1.04129,
+                    -1.48196
+                  ],
+                  "step": 3
+                },
+                {
+                  "candidates": [
+                    [
+                      -1.04469,
+                      -1.44083
+                    ],
+                    [
+                      -1.03185,
+                      -1.45555
+                    ],
+                    [
+                      -1.03566,
+                      -1.45482
+                    ],
+                    [
+                      -1.03492,
+                      -1.46193
+                    ],
+                    [
+                      -1.07021,
+                      -1.45447
+                    ],
+                    [
+                      -1.04571,
+                      -1.44699
+                    ],
+                    [
+                      -1.03751,
+                      -1.4596
+                    ],
+                    [
+                      -1.04334,
+                      -1.44044
+                    ],
+                    [
+                      -1.0646,
+                      -1.44844
+                    ],
+                    [
+                      -1.0334,
+                      -1.45433
+                    ],
+                    [
+                      -1.04625,
+                      -1.45817
+                    ],
+                    [
+                      -1.03369,
+                      -1.45455
+                    ],
+                    [
+                      -1.0477,
+                      -1.45843
+                    ],
+                    [
+                      -1.03935,
+                      -1.45136
+                    ]
+                  ],
+                  "leader": [
+                    -1.03686,
+                    -1.45494
+                  ],
+                  "step": 40
+                }
+              ],
+              "start": [
+                -4,
+                0
+              ],
+              "waypointX": [
+                -2.0,
+                2.0
+              ]
+            }
+          },
+          "headline": "The Swarm Finds a Clear Route, Then Shortens It",
+          "height": 557,
+          "id": "main",
+          "kind": "vector",
+          "op": "panel",
+          "program": "const d=data.dataset,H=d.history,S=d.snapshots,N=S[0].candidates.length,m=d.minimumClearance,k=H.findIndex(r=>r[1]>=m),last=H.length-1; const ink=colors.black.ink,gray=colors.neutral.ink,blue=colors.blue.ink,teal=colors.teal.ink,orange=colors.orange.ink; const txt=(x,y,s,z=15,c=ink,a='start')=>fig.text(x,y,s,z,c,a); const bold=(x,y,s,z=18,c=ink)=>fig.textBox([x,y,315,26],s,{size:z,color:c,weight:700}); const line=(a,b,c,sw=1,extra={})=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':sw,...extra}); const disk=(p,r,fill,stroke,extra={})=>draw('circle',{cx:p[0],cy:p[1],r,fill,stroke,...extra}); const route=q=>[d.start,[d.waypointX[0],q[0]],[d.waypointX[1],q[1]],d.goal];\ntxt(22,25,'One particle is one full route: the waypoint x-positions stay fixed; only their two heights change.',19); txt(22,51,'Each particle adjusts those heights using its own best route and the swarm’s best route so far.',18,gray);\nline([22,78],[44,78],blue,1.4,{'stroke-opacity':0.5}); txt(51,83,'Current routes',15,gray); line([197,78],[219,78],orange,3); line([222,78],[244,78],teal,3); txt(251,83,'Best so far: below / meets clearance',15,gray); disk([553,77],6,colors.neutral.fill,gray); txt(566,83,'Obstacle',15,gray); disk([663,77],7,'none',gray,{'stroke-dasharray':'3 2'}); txt(676,83,'Required clearance: '+m.toFixed(2),15,gray);\nconst stage=['Short but blocked','First feasible best','Shorter, still feasible'];\nS.forEach((s,i)=>{const left=20+i*327,L=left+3; const r=H[s.step],c=r[1]>=m?teal:orange; bold(L,103,'Step '+s.step+'  ·  '+stage[i],18,c); const scale=33, X=x=>left+153+scale*x,Y=y=>192-scale*y,P=(x,y)=>[X(x),Y(y)]; d.waypointX.forEach(x=>line(P(x,1.65),P(x,-1.96),gray,1,{'stroke-dasharray':'2 4','stroke-opacity':0.48})); d.obstacles.forEach(([x,y,r])=>{disk(P(x,y),scale*(r+m),'none',gray,{'stroke-dasharray':'4 3','stroke-opacity':0.85});disk(P(x,y),scale*r,colors.neutral.fill,gray,{'stroke-opacity':0.65});}); s.candidates.forEach(q=>{const ps=route(q).map(p=>P(...p)); draw('polyline',{points:ps.map(p=>p.join(',')).join(' '),fill:'none',stroke:blue,'stroke-opacity':0.22,'stroke-width':1.15});}); const ps=route(s.leader).map(p=>P(...p)); fig.path(ps,c,'none',3.2); ps.slice(1,3).forEach(p=>disk(p,3.7,c,'white',{'stroke-width':1})); [0,3].forEach(j=>disk(ps[j],3.6,ink,'white',{'stroke-width':1})); txt(ps[0][0],ps[0][1]-10,'S',13,ink,'middle'); txt(ps[3][0],ps[3][1]-10,'G',13,ink,'middle'); txt(L,278,'Best route: '+r[0].toFixed(5)+' long  ·  '+r[1].toFixed(5).replace('-','−')+' clearance',14,c); txt(L,301,r[2]+' of '+N+' current routes meet clearance',14,gray);});\nline([22,319],[978,319],gray,1,{'stroke-opacity':0.24});\nconst A=fig.axes([22,330,462,190],{title:'Best Route’s Signed Clearance',x:[0,last],y:[-1,0.35],xTicks:[0,10,20,30,40],yTicks:[-1,-0.5,0,m],xLabel:'Step'}); const B=fig.axes([518,330,460,190],{title:'Best Route Length After Feasibility',x:[0,last],y:[8.745,8.775],xTicks:[0,10,20,30,40],yTicks:[8.75,8.76,8.77],xLabel:'Step'});\nconst dash={'stroke-dasharray':'4 4','stroke-opacity':0.64}; line(A.at(0,m),A.at(last,m),teal,1,dash); line(A.at(k,-1),A.at(k,0.35),gray,1,dash); line(B.at(k,8.745),B.at(k,8.775),gray,1,dash); for(let i=1;i<H.length;i++){line(A.at(i-1,H[i-1][1]),A.at(i,H[i][1]),i<=k?orange:teal,2.6); if(i>k)line(B.at(i-1,H[i-1][0]),B.at(i,H[i][0]),teal,2.6);} [0,k,last].forEach(i=>disk(A.at(i,H[i][1]),4,i<k?orange:teal,'white',{'stroke-width':1})); [k,last].forEach(i=>disk(B.at(i,H[i][0]),4,teal,'white',{'stroke-width':1})); const q=A.at(last,m); txt(q[0]-8,q[1]+20,m.toFixed(2)+' minimum',13,teal,'end');\ntxt(22,543,'Negative clearance means the route enters an obstacle. The best-so-far route is remembered even when fewer current routes are feasible.',15,gray);",
+          "title": ""
+        }
+      ],
+      "sha": "39182b610f25345cdb52dcf5b043d15ac6a959491cc0f5eae59f1c6ba8e02dab",
+      "text": "Explain how particle swarm optimization finds a path around these two obstacles. Each particle represents an entire route through two waypoints. The optimizer prefers short routes that satisfy the minimum clearance, updating candidates from their own best choices and the swarm’s best choice. Show how the best available route becomes feasible, and make it clear what is changing as the optimization proceeds."
+    }
+  ]
+}

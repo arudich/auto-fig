@@ -42,6 +42,28 @@ Open a review to read the complete original turn. Signal names and summaries are
 | [Revision 1](reader-rooms/images/b21a039735bc54087fec438255a6cb25f2eaca86ea3e9f357cd147b460eadf5f.png) | revise | — |
 | [Revision 2](reader-rooms/images/f553e7d880966968f6bc9dc6868d46228eb3c73365ead353a015ac58382745aa.png) | slide-ready | current |
 
+### A Square Pulse on Two Numerical Schemes
+
+[Original transcript and every selection](reader-rooms/data-advected-square-pulse.json)
+
+| Reviewed figure | Latest slide decision | Latest preference vs. parent |
+|---|---|---|
+| [Revision 1](reader-rooms/images/c6b4c16f342889ff0b2d646e301dcfff2dfe22ea5f5c7a147a982aa9a982d592.png) | — | — |
+| [Revision 2](reader-rooms/images/36a1e391a90bef8e694aea32904696eba6e7545b387251c73ca713a7ede458df.png) | — | — |
+| [Revision 3](reader-rooms/images/75a27990114342b4d291b7a2da4c03964d3ea483e1c0406abcc21ef69c956004.png) | — | — |
+| [Revision 4](reader-rooms/images/21d2736827c782774d8ec17c1fb39cbb2247c6eec48d535ce8109f28c18c8013.png) | — | — |
+| [Revision 5](reader-rooms/images/678c440c0557d4694ba4c795b1286badb91c7f56de3f8a546d934fa902838cb0.png) | — | — |
+| [Revision 6](reader-rooms/images/665191809b50df6c9e5ce37cef4d991ac5ca606889147d261136987d80dad1eb.png) | slide-ready | — |
+
+### The U.S. Population by Age and Sex
+
+[Original transcript and every selection](reader-rooms/data-census-age-pyramid.json)
+
+| Reviewed figure | Latest slide decision | Latest preference vs. parent |
+|---|---|---|
+| [Revision 1](reader-rooms/images/0b8c78ec7a779973baf2be6f415755d0bd043808b7faa94bb9eb0f03600b5cd9.png) | — | — |
+| [Revision 2](reader-rooms/images/e4d5b14967e9b3e3caa50a70b1bc9b2e8f9cad7016beaa2799a09e06f962b027.png) | slide-ready | current |
+
 ### Crossing Frequency Sweeps
 
 [Original transcript and every selection](reader-rooms/data-crossing-chirps.json)
@@ -50,6 +72,15 @@ Open a review to read the complete original turn. Signal names and summaries are
 |---|---|---|
 | [Revision 1](reader-rooms/images/e6b5d742da0c6c1c4b828fec0c5f5c52e98bcf2548585966213d1d5558597004.png) | — | — |
 | [Revision 2](reader-rooms/images/0b4d8abb88433fc55a375b7bd29fa46c9286b5b6559fee1a180b33fa2429585b.png) | slide-ready | current |
+
+### Friendship Ties and the Karate Club Split
+
+[Original transcript and every selection](reader-rooms/data-karate-club-links.json)
+
+| Reviewed figure | Latest slide decision | Latest preference vs. parent |
+|---|---|---|
+| [Revision 1](reader-rooms/images/726043e2e10c857dba3947bbc47beb4ef40fbe0a2114b5f6eaa5d2856812ff4f.png) | — | — |
+| [Revision 2](reader-rooms/images/15fad26d3bc3f6ac3e28abbdba0a13fa203a26a31adbfab87de93c013d0d6773.png) | slide-ready | — |
 
 ### K-Means Center Movement in 3D
 
@@ -85,6 +116,25 @@ Open a review to read the complete original turn. Signal names and summaries are
 | Reviewed figure | Latest slide decision | Latest preference vs. parent |
 |---|---|---|
 | [Revision 1](reader-rooms/images/d46511956ba5498cb5c9313a73df2d0785ffd8d026020869d05a3fcb506230cd.png) | slide-ready | — |
+
+### Survival in a 20-Unit Reliability Test
+
+[Original transcript and every selection](reader-rooms/data-reliability-with-censoring.json)
+
+| Reviewed figure | Latest slide decision | Latest preference vs. parent |
+|---|---|---|
+| [Revision 1](reader-rooms/images/559b8f605925a488168262d859df47ad1f7026389982b5b0fe0aa160fccd4b7f.png) | — | — |
+| [Revision 2](reader-rooms/images/4e7db1c799e796bf1f2eabda9752b57ce91a28e15f92ceaf72b5acd35c66b9e9.png) | — | — |
+| [Revision 3](reader-rooms/images/32b3711270bc5c65383520148dd39890268a0aef509a2d5db09c30263f9f0fc6.png) | — | — |
+| [Revision 4](reader-rooms/images/c3cccbb7a8e279de19a53c50b92ae91c23faa00ae173727b1ea79fb6ebb055e0.png) | slide-ready | — |
+
+### Particle Swarm Search Around Two Obstacles
+
+[Original transcript and every selection](reader-rooms/data-swarm-obstacle-routes.json)
+
+| Reviewed figure | Latest slide decision | Latest preference vs. parent |
+|---|---|---|
+| [Revision 1](reader-rooms/images/39182b610f25345cdb52dcf5b043d15ac6a959491cc0f5eae59f1c6ba8e02dab.png) | slide-ready | — |
 
 ### Heat Diffusion on a Graph
 
