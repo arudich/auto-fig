@@ -73,6 +73,11 @@ class EngineeringFigures(unittest.TestCase):
         root = ElementTree.fromstring(event['svg'])
         self.assertEqual(root.get('viewBox'), '0 0 1000 202')
         self.assertEqual([r.get('stroke-width') for r in root.findall('{*}rect')], ['1','1','1','3'])
+        wide = dict(command, columns=['Read','Address','Line','Tag','Hit?','Cache After','Misses'],
+                    rows=[['Start',['—']*7],['Read 1',[1,'0x00',0,0,'No',0,1]]])
+        text = {t.text: t.attrib for t in ElementTree.fromstring(render(wide)).findall('{*}text')}
+        self.assertEqual(text['Cache']['x'], text['After']['x'])
+        self.assertLess(float(text['Cache']['y']),float(text['After']['y']))
         with self.assertRaisesRegex(ValueError, 'one value per column'):
             next(events([json.dumps(dict(command, rows=[['Before',[6,4]],['Broken',[1]]]))]))
 

@@ -76,8 +76,21 @@ const fig = (() => {
       return size;
     }
     const center = (col) => left + labelWidth + (col + .5) * cellWidth;
-    columns.forEach((label, col) =>
-      text(center(col), top + rowHeight / 2, label, fit(label, cellWidth - 12), '#4c6072'));
+    columns.forEach((label, col) => {
+      const y = top + rowHeight / 2, usable = cellWidth - 12;
+      const maximum = Math.floor(usable / (14 * .92));
+      if (label.length <= maximum) {
+        text(center(col), y, label, fit(label, usable), '#4c6072');
+        return;
+      }
+      const words = label.trim().split(/\s+/);
+      const breakAt = words.findIndex((_, index) => index > 0 &&
+        words.slice(0,index).join(' ').length <= maximum && words.slice(index).join(' ').length <= maximum);
+      if (breakAt < 0 || rowHeight < 36)
+        throw Error('Shorten the state column headings or give the rows more space.');
+      text(center(col), y - 9, words.slice(0,breakAt).join(' '), 14, '#4c6072');
+      text(center(col), y + 9, words.slice(breakAt).join(' '), 14, '#4c6072');
+    });
     rows.forEach(([label, values, focus], row) => {
       const y = top + (row + 1) * rowHeight;
       text(left + 4, y + rowHeight / 2, label, fit(label, labelWidth - 12), ink, 'start');
