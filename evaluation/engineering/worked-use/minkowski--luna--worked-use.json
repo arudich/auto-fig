@@ -1,0 +1,116 @@
+{
+  "id": "minkowski",
+  "model": "gpt-6-luna",
+  "condition": "worked-use",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "minkowski",
+      "kind": "vector",
+      "headline": "A Segment Plus a Disk Sweeps Out a Capsule",
+      "title": "Minkowski Sum: Add Every Pair of Points",
+      "key": "Each point in the capsule is a segment point plus a disk offset.",
+      "height": 600,
+      "program": "// Inputs, shown at a shared scale\nfig.text(212,52,'Inputs',24,'#222');\nfig.line([105,150],[305,150],'#355f97',8);\nfig.circle(105,150,5,'#355f97'); fig.circle(305,150,5,'#355f97');\nfig.text(205,177,'segment S',18,'#355f97');\nfig.circle(405,150,55,'#c4e8dd');\ndraw('circle',{cx:405,cy:150,r:55,fill:'none',stroke:'#146c5a','stroke-width':3});\nfig.text(405,225,'disk D',18,'#146c5a');\nfig.text(500,155,'+',30,'#222');\nfig.text(735,52,'Sum S + D',24,'#222');\n// Capsule: the disk translated to every point of the segment\nconst x1=600,x2=820,y=150,r=55;\ndraw('path',{d:`M ${x1} ${y-r} L ${x2} ${y-r} A ${r} ${r} 0 0 1 ${x2} ${y+r} L ${x1} ${y+r} A ${r} ${r} 0 0 1 ${x1} ${y-r} Z`,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':3});\nfig.line([x1,y],[x2,y],'#355f97',5);\nfig.text(x1, y+82,'segment endpoints',16,'#355f97');\n// A concrete sum point: centerline point plus disk offset\nfig.circle(710,150,5,'#355f97');\nfig.arrow([710,150],[710,105],'#a12e36');\nfig.circle(710,105,6,'#a12e36');\nfig.text(746,111,'q in D',16,'#a12e36','start');\nfig.text(710,285,'Choose any p ∈ S, then add any q ∈ D: p + q.',19,'#222');\nfig.text(710,318,'All such sums fill the capsule; its radius is the disk radius.',17,'#444');\n// Radius shown on the result\nfig.line([845,150],[845,95],'#a12e36',2);\nfig.text(867,125,'r',18,'#a12e36','start');"
+    }
+  ],
+  "prompt": "Explain the Minkowski sum of a line segment and a disk.",
+  "instructionsSha256": "fde34e3fbe1493af0977baf2d0d671bba08957aeeb0de4c0438261bac23cb9b5",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain the Minkowski sum of a line segment and a disk."
+  },
+  "timeoutSeconds": 80,
+  "reasoningEffort": "low",
+  "firstTextMs": 4538,
+  "firstRenderedPanelMs": 15902,
+  "panels": [
+    {
+      "id": "minkowski",
+      "kind": "vector",
+      "readyMs": 15902,
+      "renderMs": 137.3
+    }
+  ],
+  "usage": {
+    "input_tokens": 6255,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 797,
+    "output_tokens_details": {
+      "reasoning_tokens": 165
+    },
+    "total_tokens": 7052,
+    "attribution": {
+      "items": {
+        "msg_04b7614aa5accb67016b0b7ae52a6887d29fb2429d0d8a4740": {
+          "input_tokens": 30,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 30,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_04b7614aa5accb67016b0b7ae90a1c87d2a539d05ebc5e7be1": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 632,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 632
+            }
+          ]
+        },
+        "rs_04b7614aa5accb67016b0b7ae8e56087d2a37152c2263ec9dc": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 165
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6223,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 15903,
+  "charsPerSecond": 140,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"minkowski\",\"kind\":\"vector\",\"headline\":\"A Segment Plus a Disk Sweeps Out a Capsule\",\"title\":\"Minkowski Sum: Add Every Pair of Points\",\"key\":\"Each point in the capsule is a segment point plus a disk offset.\",\"height\":600,\"program\":\"// Inputs, shown at a shared scale\\nfig.text(212,52,'Inputs',24,'#222');\\nfig.line([105,150],[305,150],'#355f97',8);\\nfig.circle(105,150,5,'#355f97'); fig.circle(305,150,5,'#355f97');\\nfig.text(205,177,'segment S',18,'#355f97');\\nfig.circle(405,150,55,'#c4e8dd');\\ndraw('circle',{cx:405,cy:150,r:55,fill:'none',stroke:'#146c5a','stroke-width':3});\\nfig.text(405,225,'disk D',18,'#146c5a');\\nfig.text(500,155,'+',30,'#222');\\nfig.text(735,52,'Sum S + D',24,'#222');\\n// Capsule: the disk translated to every point of the segment\\nconst x1=600,x2=820,y=150,r=55;\\ndraw('path',{d:`M ${x1} ${y-r} L ${x2} ${y-r} A ${r} ${r} 0 0 1 ${x2} ${y+r} L ${x1} ${y+r} A ${r} ${r} 0 0 1 ${x1} ${y-r} Z`,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':3});\\nfig.line([x1,y],[x2,y],'#355f97',5);\\nfig.text(x1, y+82,'segment endpoints',16,'#355f97');\\n// A concrete sum point: centerline point plus disk offset\\nfig.circle(710,150,5,'#355f97');\\nfig.arrow([710,150],[710,105],'#a12e36');\\nfig.circle(710,105,6,'#a12e36');\\nfig.text(746,111,'q in D',16,'#a12e36','start');\\nfig.text(710,285,'Choose any p ∈ S, then add any q ∈ D: p + q.',19,'#222');\\nfig.text(710,318,'All such sums fill the capsule; its radius is the disk radius.',17,'#444');\\n// Radius shown on the result\\nfig.line([845,150],[845,95],'#a12e36',2);\\nfig.text(867,125,'r',18,'#a12e36','start');\"}",
+  "status": "complete",
+  "elapsedMs": 15904,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "minkowski",
+        "labelCount": 10,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

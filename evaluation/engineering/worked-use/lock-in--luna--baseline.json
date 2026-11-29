@@ -1,0 +1,129 @@
+{
+  "id": "lock-in",
+  "model": "gpt-6-luna",
+  "condition": "baseline",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "lockin",
+      "kind": "vector",
+      "headline": "Lock-In Amplifiers Recover Weak Signals by Synchronous Detection",
+      "title": "Multiply by a Reference, Then Average",
+      "key": "Signal: blue · Reference: orange · Product: teal · Low-pass average: purple",
+      "height": 760,
+      "program": "// Shared time axis and three aligned traces: input, reference, product/average.\nconst x0=100, x1=930, W=x1-x0;\nfunction X(t){return x0+W*t;}\nfunction Y(v,mid,scale){return mid-v*scale;}\nfunction txt(x,y,s,size=18,color='#222',anchor='start'){draw('text',{x,y,'font-size':size,fill:color,'text-anchor':anchor,'font-family':'Arial'},s);}\nfunction line(x1,y1,x2,y2,c,w=2,dash=''){draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,'stroke-dasharray':dash});}\nconst blue='#355f97', orange='#c8791a', teal='#146c5a', purple='#7553a6', gray='#777';\n// headings\n txt(34,47,'1  Measured signal: large noise can hide a tiny tone',21,'#222');\n txt(34,287,'2  Multiply sample-by-sample by a frequency/phase-matched reference',21,'#222');\n txt(34,540,'3  Low-pass filter removes fast oscillation; the coherent part remains',21,'#222');\n// time labels and baseline helper\nconst N=1200, cycles=5, amp=.18, noise=.53;\nfunction sig(t){return amp*Math.sin(2*Math.PI*cycles*t)+noise*(.62*Math.sin(2*Math.PI*23*t+.5)+.38*Math.sin(2*Math.PI*37*t+1.1));}\nfunction ref(t){return Math.sin(2*Math.PI*cycles*t);}\nfor(const mid of [160,395,650]) line(x0,mid,x1,mid,'#bbb',1);\n// input\nfor(let i=0;i<N;i++){let t=i/N,t2=(i+1)/N;line(X(t),Y(sig(t),160,85),X(t2),Y(sig(t2),160,85),blue,2);}\n// small true signal envelope indication\nline(x0,Y(amp,160,85),x1,Y(amp,160,85),'#a12e36',1,'5 5');line(x0,Y(-amp,160,85),x1,Y(-amp,160,85),'#a12e36',1,'5 5');\ntxt(930,133,'weak tone ±A',15,'#a12e36','end');\n// reference\nfor(let i=0;i<N;i++){let t=i/N,t2=(i+1)/N;line(X(t),Y(ref(t),395,65),X(t2),Y(ref(t2),395,65),orange,2);}\n// product actual and smooth term, scale product for readability\nfunction prod(t){return sig(t)*ref(t);}\nfor(let i=0;i<N;i++){let t=i/N,t2=(i+1)/N;line(X(t),Y(prod(t),650,68),X(t2),Y(prod(t2),650,68),teal,1.5);}\n// average predicted A/2 = .09; draw mean and envelope of doubled-frequency coherent term\nline(x0,Y(amp/2,650,68),x1,Y(amp/2,650,68),purple,3);\ntxt(930,Y(amp/2,650,68)-9,'mean = A/2',16,purple,'end');\n// axes and labels\nfor(const [mid,label] of [[160,'voltage'],[395,'reference r(t)'],[650,'x(t)·r(t)']]){txt(89,mid+5,label,14,gray,'end');}\ntxt(x0,735,'0',15,gray,'middle');txt(x1,735,'time →',15,gray,'end');\n// annotation formula\n txt(115,220,'x(t) = A sin(ωt + φ) + noise',18,blue);\n txt(115,457,'Choose r(t) = sin(ωt): only matching frequency/phase builds a steady product',17,orange);\n txt(115,710,'For a phase error φ: mean = (A/2) cos φ. Calibrate ×2 (and phase) to report amplitude.',17,'#333');"
+    }
+  ],
+  "prompt": "How does a lock-in amplifier recover a weak periodic signal?",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "How does a lock-in amplifier recover a weak periodic signal?"
+  },
+  "timeoutSeconds": 80,
+  "reasoningEffort": "low",
+  "firstTextMs": 1067,
+  "firstRenderedPanelMs": 19702,
+  "panels": [
+    {
+      "id": "lockin",
+      "kind": "vector",
+      "readyMs": 19702,
+      "renderMs": 208.85
+    }
+  ],
+  "usage": {
+    "input_tokens": 6188,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 2150,
+    "output_tokens_details": {
+      "reasoning_tokens": 207
+    },
+    "total_tokens": 8338,
+    "attribution": {
+      "items": {
+        "msg_0eb9d1e2d02cb453016b0b7b1b5ef087d2ae4958b1e9647fb9": {
+          "input_tokens": 29,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 29,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0eb9d1e2d02cb453016b0b7b1bf4cc87d293a1b6794fde181c": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1029,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1029
+            }
+          ]
+        },
+        "msg_0eb9d1e2d02cb453016b0b7b3238ec87d2967c393e8669d6d3": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 914,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 914
+            }
+          ]
+        },
+        "rs_0eb9d1e2d02cb453016b0b7b321d6087d28d1382d3c48fe3ea": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 207
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6157,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"lockin\",\"kind\":\"vector\",\"headline\":\"Lock-In Amplifiers Recover Weak Signals by Synchronous Detection\",\"title\":\"Multiply by a Reference, Then Average\",\"key\":\"Signal: blue · Reference: orange · Product: teal · Low-pass average: purple\",\"height\":760,\"program\":\"// Shared time axis and three aligned traces: input, reference, product/average.\\nconst x0=100, x1=930, W=x1-x0;\\nfunction X(t){return x0+W*t;}\\nfunction Y(v,mid,scale){return mid-v*scale;}\\nfunction txt(x,y,s,size=18,color='#222',anchor='start'){draw('text',{x,y,'font-size':size,fill:color,'text-anchor':anchor,'font-family':'Arial'},s);}\\nfunction line(x1,y1,x2,y2,c,w=2,dash=''){draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,'stroke-dasharray':dash});}\\nconst blue='#355f97', orange='#c8791a', teal='#146c5a', purple='#7553a6', gray='#777';\\n// headings\\n txt(34,47,'1  Measured signal: large noise can hide a tiny tone',21,'#222');\\n txt(34,287,'2  Multiply sample-by-sample by a frequency/phase-matched reference',21,'#222');\\n txt(34,540,'3  Low-pass filter removes fast oscillation; the coherent part remains',21,'#222');\\n// time labels and baseline helper\\nconst N=1200, cycles=5, amp=.18, noise=.53;\\nfunction sig(t){return amp*Math.sin(2*Math.PI*cycles*t)+noise*(.62*Math.sin(2*Math.PI*23*t+.5)+.38*Math.sin(2*Math.PI*37*t+1.1));}\\nfunction ref(t){return Math.sin(2*Math.PI*cycles*t);}\\nfor(const mid of [160,395,650]) line(x0,mid,x1,mid,'#bbb',1);\\n// input\\nfor(let i=0;i<N;i++){let t=i/N,t2=(i+1)/N;line(X(t),Y(sig(t),160,85),X(t2),Y(sig(t2),160,85),blue,2);}\\n// small true signal envelope indication\\nline(x0,Y(amp,160,85),x1,Y(amp,160,85),'#a12e36',1,'5 5');line(x0,Y(-amp,160,85),x1,Y(-amp,160,85),'#a12e36',1,'5 5');\\ntxt(930,133,'weak tone ±A',15,'#a12e36','end');\\n// reference\\nfor(let i=0;i<N;i++){let t=i/N,t2=(i+1)/N;line(X(t),Y(ref(t),395,65),X(t2),Y(ref(t2),395,65),orange,2);}\\n// product actual and smooth term, scale product for readability\\nfunction prod(t){return sig(t)*ref(t);}\\nfor(let i=0;i<N;i++){let t=i/N,t2=(i+1)/N;line(X(t),Y(prod(t),650,68),X(t2),Y(prod(t2),650,68),teal,1.5);}\\n// average predicted A/2 = .09; draw mean and envelope of doubled-frequency coherent term\\nline(x0,Y(amp/2,650,68),x1,Y(amp/2,650,68),purple,3);\\ntxt(930,Y(amp/2,650,68)-9,'mean = A/2',16,purple,'end');\\n// axes and labels\\nfor(const [mid,label] of [[160,'voltage'],[395,'reference r(t)'],[650,'x(t)·r(t)']]){txt(89,mid+5,label,14,gray,'end');}\\ntxt(x0,735,'0',15,gray,'middle');txt(x1,735,'time →',15,gray,'end');\\n// annotation formula\\n txt(115,220,'x(t) = A sin(ωt + φ) + noise',18,blue);\\n txt(115,457,'Choose r(t) = sin(ωt): only matching frequency/phase builds a steady product',17,orange);\\n txt(115,710,'For a phase error φ: mean = (A/2) cos φ. Calibrate ×2 (and phase) to report amplitude.',17,'#333');\"})\"}{\"op\":\"panel\",\"id\":\"lockin\",\"kind\":\"vector\",\"headline\":\"A Lock-In Amplifier Recovers a Weak Tone by Synchronous Averaging\",\"title\":\"Multiply by a Matched Reference, Then Low-Pass Filter\",\"key\":\"Blue: noisy input · Orange: reference · Teal: product · Purple: running average\",\"height\":760,\"program\":\"const L=115,R=950,W=R-L,N=900,blue='#355f97',orange='#c8791a',teal='#146c5a',purple='#7553a6',gray='#777';\\nfunction X(t){return L+W*t} function Y(v,m,s){return m-v*s}\\nfunction text(x,y,s,size=18,c='#222',anchor='start'){draw('text',{x,y,'font-size':size,fill:c,'text-anchor':anchor,'font-family':'Arial'},s)}\\nfunction seg(x1,y1,x2,y2,c,w=2,dash){draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,...(dash?{'stroke-dasharray':dash}:{})})}\\ntext(35,46,'1  The weak periodic signal is buried in noise',21);\\ntext(35,278,'2  Multiply by a reference at the signal’s frequency and phase',21);\\ntext(35,518,'3  Average the product: noise cancels; the matched tone accumulates',21);\\nconst A=.22, cycles=5;\\nfunction r(t){return Math.sin(2*Math.PI*cycles*t)}\\nfunction noise(t){return .63*Math.sin(2*Math.PI*23*t+.5)+.42*Math.sin(2*Math.PI*37*t+1.1)}\\nfunction x(t){return A*r(t)+noise(t)}\\nfunction p(t){return x(t)*r(t)}\\nfunction avg(t){const n=Math.max(1,Math.floor(t*3000));let sum=0;for(let j=0;j<n;j++){let u=t*(j+.5)/n;sum+=p(u)}return sum/n}\\nfor(const m of [150,390,630])seg(L,m,R,m,'#bbb',1);\\nfor(let i=0;i<N;i++){let a=i/N,b=(i+1)/N;seg(X(a),Y(x(a),150,62),X(b),Y(x(b),150,62),blue,1.5)}\\ntext(L,194,'x(t) = A sin(ωt) + noise',17,blue);\\nfor(let i=0;i<N;i++){let a=i/N,b=(i+1)/N;seg(X(a),Y(r(a),390,55),X(b),Y(r(b),390,55),orange,1.8)}\\ntext(L,447,'r(t) = sin(ωt)',17,orange);\\nfor(let i=0;i<N;i++){let a=i/N,b=(i+1)/N;seg(X(a),Y(p(a),630,54),X(b),Y(p(b),630,54),teal,1.2)}\\nfor(let i=0;i<N;i++){let a=i/N,b=(i+1)/N;seg(X(a),Y(avg(a),630,54),X(b),Y(avg(b),630,54),purple,3)}\\nseg(L,Y(A/2,630,54),R,Y(A/2,630,54),'#999',1,'5 5');\\ntext(R,603,'running average → A/2',16,purple,'end');\\ntext(L,720,'Because sin² averages to 1/2, the coherent tone leaves a steady value; unrelated noise averages toward zero.',17,'#333');\\ntext(L,746,'For phase offset φ, the mean is (A/2) cos φ; calibrate the gain and reference phase.',16,'#333');\\ntext(80,155,'voltage',14,gray,'end');text(80,395,'reference',14,gray,'end');text(80,635,'product',14,gray,'end');text(R,680,'time →',15,gray,'end');\"}",
+  "status": "failed",
+  "elapsedMs": 39800,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "lockin",
+        "labelCount": 13,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "lock-in",
+  "model": "gpt-6-luna",
+  "condition": "worked-use",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "lockin",
+      "kind": "vector",
+      "headline": "A Lock-In Amplifier Finds a Weak Signal at a Known Frequency",
+      "title": "Multiply by a reference, then average away unrelated frequencies",
+      "key": "Illustrative example: signal = 0.2 cos(ωt + 60°) + 1.0 cos(3ωt); reference = cos(ωt). Low-pass averaging keeps the matching component.",
+      "height": 720,
+      "program": "const ink='#243447', teal='#146c5a', blue='#355f97', red='#a12e36', pale='#e8eef4';\nconst x0=88,x1=900,W=x1-x0;\nfunction txt(x,y,s,size=18,color=ink,anchor='start',weight='normal'){draw('text',{x,y,'font-size':size,fill:color,'text-anchor':anchor,'font-weight':weight},s)}\nfunction line(a,b,c=ink,w=2,dash=''){draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':w,'stroke-dasharray':dash})}\nfunction path(points,c,w=3){draw('polyline',{points:points.map(p=>p.join(',')).join(' '),fill:'none',stroke:c,'stroke-width':w,'stroke-linejoin':'round','stroke-linecap':'round'})}\nfunction wave(fn,yc,amp,color){let p=[];for(let i=0;i<=500;i++){let t=i/500*4*Math.PI;p.push([x0+i/500*W,yc-amp*fn(t)])}path(p,color,3)}\n// Three aligned evidence rows: input components, reference, product\nconst rows=[160,330,520], amps=[55,46,58];\nfor(let r=0;r<3;r++){line([x0,rows[r]],[x1,rows[r]],'#b8c4d0',1);}\nfor(let i=0;i<=4;i++){let x=x0+i*W/4;line([x,112],[x,566],'#e2e8ee',1);txt(x,600,`${i}π/2ω`,14,'#526273','middle')}\ntxt(88,82,'INPUT SIGNAL  x(t)',18,ink,'start','bold');\ntxt(88,259,'KNOWN REFERENCE  r(t) = cos(ωt)',18,blue,'start','bold');\ntxt(88,426,'MIXER OUTPUT  x(t) · r(t)',18,teal,'start','bold');\n// Input: weak desired fundamental plus larger third harmonic\nwave(t=>0.2*Math.cos(t+Math.PI/3)+1.0*Math.cos(3*t),160,48,ink);\n// desired component cue as dotted curve\nlet pp=[];for(let i=0;i<=300;i++){let t=i/300*4*Math.PI;pp.push([x0+i/300*W,160-48*0.2*Math.cos(t+Math.PI/3)])}path(pp,red,2);\n// reference\nwave(t=>Math.cos(t),330,43,blue);\n// Product has DC mean and twice-frequency ripple plus 2ω and 4ω terms from third harmonic\nwave(t=>(0.2*Math.cos(t+Math.PI/3)+Math.cos(3*t))*Math.cos(t),520,54,teal);\n// low-pass output at right, highlighted numeric result\n draw('rect',{x:684,y:626,width:216,height:56,rx:10,fill:'#c4e8dd',stroke:teal,'stroke-width':2});\ntxt(792,651,'LOW-PASS / AVERAGE',14,teal,'middle','bold');txt(792,674,'0.05 = (0.2/2) cos 60°',16,ink,'middle','bold');\n// arrows and annotation\nfig.arrow([909,520],[945,520],teal);txt(963,514,'average over many cycles',16,teal,'start');txt(963,538,'fast ripples cancel',16,teal,'start');\n// equation strip\n draw('rect',{x:88,y:626,width:555,height:56,rx:10,fill:'#f3f6f9',stroke:'#c7d1dc','stroke-width':1});\ntxt(365,651,'cos a cos b = ½[cos(a−b) + cos(a+b)]',17,ink,'middle');txt(365,674,'Matching ω creates a slow/DC term; other tones stay oscillatory.',15,ink,'middle');\n// legend desired weak component\nline([590,92],[624,92],red,3,'5 4');txt(632,98,'weak component to recover',15,red);"
+    },
+    {
+      "op": "panel",
+      "id": "lockin",
+      "kind": "vector",
+      "headline": "A Lock-In Amplifier Finds a Weak Signal at a Known Frequency",
+      "title": "Multiply by a reference, then average away unrelated frequencies",
+      "key": "Illustrative: x(t)=0.2 cos(ωt+60°)+cos(3ωt), r(t)=cos(ωt). Averaging x·r leaves the in-phase amplitude: (0.2/2)cos60°=0.05; other-frequency terms cancel over many cycles.",
+      "height": 720,
+      "program": "const ink='#243447', teal='#146c5a', blue='#355f97', red='#a12e36';\nconst x0=90,x1=890,W=x1-x0;\nfunction text(x,y,s,size=18,color=ink,anchor='start',weight='normal'){draw('text',{x,y,'font-size':size,fill:color,'text-anchor':anchor,'font-weight':weight},s)}\nfunction ln(x1,y1,x2,y2,color='#d4dde6',w=1,dash=''){draw('line',{x1,y1,x2,y2,stroke:color,'stroke-width':w,'stroke-dasharray':dash})}\nfunction curve(fn,yc,scale,color,dash=''){let pts=[];for(let i=0;i<=500;i++){let u=i/500,t=4*Math.PI*u;pts.push(`${x0+u*W},${yc-scale*fn(t)}`)}draw('polyline',{points:pts.join(' '),fill:'none',stroke:color,'stroke-width':3,'stroke-linejoin':'round','stroke-dasharray':dash})}\nconst ys=[150,322,494];\nfor(let j=0;j<3;j++){ln(x0,ys[j],x1,ys[j]);}\nfor(let i=0;i<=8;i++){let x=x0+i*W/8;ln(x,104,x,550,'#edf1f5');}\ntext(x0,76,'1  INPUT: weak tone buried under a larger harmonic',18,ink,'start','bold');\ncurve(t=>.2*Math.cos(t+Math.PI/3)+Math.cos(3*t),ys[0],48,ink);\ncurve(t=>.2*Math.cos(t+Math.PI/3),ys[0],48,red,'6 5');\ntext(x1,ys[0]-12,'signal',15,ink,'end');text(x1,ys[0]+40,'weak ω component',14,red,'end');\ntext(x0,248,'2  MULTIPLY by a phase-locked reference',18,ink,'start','bold');\ncurve(t=>Math.cos(t),ys[1],42,blue);\ntext(x1,ys[1]-48,'r(t) = cos(ωt)',15,blue,'end');\ntext(x0,420,'3  PRODUCT: matching frequencies create a nonzero mean',18,ink,'start','bold');\ncurve(t=>(.2*Math.cos(t+Math.PI/3)+Math.cos(3*t))*Math.cos(t),ys[2],52,teal);\n// indicate average level\nln(x0,ys[2]-5,x1,ys[2]-5,teal,2,'8 5');\ntext(x1,ys[2]-17,'mean = 0.05',15,teal,'end','bold');\n// equation / takeaway band\n draw('rect',{x:90,y:570,width:800,height:88,rx:12,fill:'#f4f7fa',stroke:'#ccd6df','stroke-width':1});\ntext(490,598,'cos a cos b = ½[cos(a−b) + cos(a+b)]',18,ink,'middle','bold');\ntext(490,626,'ω × ω → DC term: ½·0.2·cos 60° = 0.05; unrelated tones oscillate and average to zero.',16,ink,'middle');\ntext(490,648,'The reference phase sets which component is measured; tune it to recover amplitude and phase.',15,blue,'middle');"
+    },
+    {
+      "op": "noop"
+    },
+    {
+      "op": "noop"
+    }
+  ],
+  "prompt": "How does a lock-in amplifier recover a weak periodic signal?",
+  "instructionsSha256": "fde34e3fbe1493af0977baf2d0d671bba08957aeeb0de4c0438261bac23cb9b5",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "How does a lock-in amplifier recover a weak periodic signal?"
+  },
+  "timeoutSeconds": 80,
+  "reasoningEffort": "low",
+  "firstTextMs": 937,
+  "firstRenderedPanelMs": 20503,
+  "panels": [
+    {
+      "id": "lockin",
+      "kind": "vector",
+      "readyMs": 20503,
+      "renderMs": 142.71
+    },
+    {
+      "id": "lockin",
+      "kind": "vector",
+      "readyMs": 36909,
+      "renderMs": 147.07
+    }
+  ],
+  "error": "Stopped a repeating no-change stream. Any completed panels are preserved.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"lockin\",\"kind\":\"vector\",\"headline\":\"A Lock-In Amplifier Finds a Weak Signal at a Known Frequency\",\"title\":\"Multiply by a reference, then average away unrelated frequencies\",\"key\":\"Illustrative example: signal = 0.2 cos(ωt + 60°) + 1.0 cos(3ωt); reference = cos(ωt). Low-pass averaging keeps the matching component.\",\"height\":720,\"program\":\"const ink='#243447', teal='#146c5a', blue='#355f97', red='#a12e36', pale='#e8eef4';\\nconst x0=88,x1=900,W=x1-x0;\\nfunction txt(x,y,s,size=18,color=ink,anchor='start',weight='normal'){draw('text',{x,y,'font-size':size,fill:color,'text-anchor':anchor,'font-weight':weight},s)}\\nfunction line(a,b,c=ink,w=2,dash=''){draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':w,'stroke-dasharray':dash})}\\nfunction path(points,c,w=3){draw('polyline',{points:points.map(p=>p.join(',')).join(' '),fill:'none',stroke:c,'stroke-width':w,'stroke-linejoin':'round','stroke-linecap':'round'})}\\nfunction wave(fn,yc,amp,color){let p=[];for(let i=0;i<=500;i++){let t=i/500*4*Math.PI;p.push([x0+i/500*W,yc-amp*fn(t)])}path(p,color,3)}\\n// Three aligned evidence rows: input components, reference, product\\nconst rows=[160,330,520], amps=[55,46,58];\\nfor(let r=0;r<3;r++){line([x0,rows[r]],[x1,rows[r]],'#b8c4d0',1);}\\nfor(let i=0;i<=4;i++){let x=x0+i*W/4;line([x,112],[x,566],'#e2e8ee',1);txt(x,600,`${i}π/2ω`,14,'#526273','middle')}\\ntxt(88,82,'INPUT SIGNAL  x(t)',18,ink,'start','bold');\\ntxt(88,259,'KNOWN REFERENCE  r(t) = cos(ωt)',18,blue,'start','bold');\\ntxt(88,426,'MIXER OUTPUT  x(t) · r(t)',18,teal,'start','bold');\\n// Input: weak desired fundamental plus larger third harmonic\\nwave(t=>0.2*Math.cos(t+Math.PI/3)+1.0*Math.cos(3*t),160,48,ink);\\n// desired component cue as dotted curve\\nlet pp=[];for(let i=0;i<=300;i++){let t=i/300*4*Math.PI;pp.push([x0+i/300*W,160-48*0.2*Math.cos(t+Math.PI/3)])}path(pp,red,2);\\n// reference\\nwave(t=>Math.cos(t),330,43,blue);\\n// Product has DC mean and twice-frequency ripple plus 2ω and 4ω terms from third harmonic\\nwave(t=>(0.2*Math.cos(t+Math.PI/3)+Math.cos(3*t))*Math.cos(t),520,54,teal);\\n// low-pass output at right, highlighted numeric result\\n draw('rect',{x:684,y:626,width:216,height:56,rx:10,fill:'#c4e8dd',stroke:teal,'stroke-width':2});\\ntxt(792,651,'LOW-PASS / AVERAGE',14,teal,'middle','bold');txt(792,674,'0.05 = (0.2/2) cos 60°',16,ink,'middle','bold');\\n// arrows and annotation\\nfig.arrow([909,520],[945,520],teal);txt(963,514,'average over many cycles',16,teal,'start');txt(963,538,'fast ripples cancel',16,teal,'start');\\n// equation strip\\n draw('rect',{x:88,y:626,width:555,height:56,rx:10,fill:'#f3f6f9',stroke:'#c7d1dc','stroke-width':1});\\ntxt(365,651,'cos a cos b = ½[cos(a−b) + cos(a+b)]',17,ink,'middle');txt(365,674,'Matching ω creates a slow/DC term; other tones stay oscillatory.',15,ink,'middle');\\n// legend desired weak component\\nline([590,92],[624,92],red,3,'5 4');txt(632,98,'weak component to recover',15,red);\"} \n {\"op\":\"panel\",\"id\":\"lockin\",\"kind\":\"vector\",\"headline\":\"A Lock-In Amplifier Finds a Weak Signal at a Known Frequency\",\"title\":\"Multiply by a reference, then average away unrelated frequencies\",\"key\":\"Illustrative: x(t)=0.2 cos(ωt+60°)+cos(3ωt), r(t)=cos(ωt). Averaging x·r leaves the in-phase amplitude: (0.2/2)cos60°=0.05; other-frequency terms cancel over many cycles.\",\"height\":720,\"program\":\"const ink='#243447', teal='#146c5a', blue='#355f97', red='#a12e36';\\nconst x0=90,x1=890,W=x1-x0;\\nfunction text(x,y,s,size=18,color=ink,anchor='start',weight='normal'){draw('text',{x,y,'font-size':size,fill:color,'text-anchor':anchor,'font-weight':weight},s)}\\nfunction ln(x1,y1,x2,y2,color='#d4dde6',w=1,dash=''){draw('line',{x1,y1,x2,y2,stroke:color,'stroke-width':w,'stroke-dasharray':dash})}\\nfunction curve(fn,yc,scale,color,dash=''){let pts=[];for(let i=0;i<=500;i++){let u=i/500,t=4*Math.PI*u;pts.push(`${x0+u*W},${yc-scale*fn(t)}`)}draw('polyline',{points:pts.join(' '),fill:'none',stroke:color,'stroke-width':3,'stroke-linejoin':'round','stroke-dasharray':dash})}\\nconst ys=[150,322,494];\\nfor(let j=0;j<3;j++){ln(x0,ys[j],x1,ys[j]);}\\nfor(let i=0;i<=8;i++){let x=x0+i*W/8;ln(x,104,x,550,'#edf1f5');}\\ntext(x0,76,'1  INPUT: weak tone buried under a larger harmonic',18,ink,'start','bold');\\ncurve(t=>.2*Math.cos(t+Math.PI/3)+Math.cos(3*t),ys[0],48,ink);\\ncurve(t=>.2*Math.cos(t+Math.PI/3),ys[0],48,red,'6 5');\\ntext(x1,ys[0]-12,'signal',15,ink,'end');text(x1,ys[0]+40,'weak ω component',14,red,'end');\\ntext(x0,248,'2  MULTIPLY by a phase-locked reference',18,ink,'start','bold');\\ncurve(t=>Math.cos(t),ys[1],42,blue);\\ntext(x1,ys[1]-48,'r(t) = cos(ωt)',15,blue,'end');\\ntext(x0,420,'3  PRODUCT: matching frequencies create a nonzero mean',18,ink,'start','bold');\\ncurve(t=>(.2*Math.cos(t+Math.PI/3)+Math.cos(3*t))*Math.cos(t),ys[2],52,teal);\\n// indicate average level\\nln(x0,ys[2]-5,x1,ys[2]-5,teal,2,'8 5');\\ntext(x1,ys[2]-17,'mean = 0.05',15,teal,'end','bold');\\n// equation / takeaway band\\n draw('rect',{x:90,y:570,width:800,height:88,rx:12,fill:'#f4f7fa',stroke:'#ccd6df','stroke-width':1});\\ntext(490,598,'cos a cos b = ½[cos(a−b) + cos(a+b)]',18,ink,'middle','bold');\\ntext(490,626,'ω × ω → DC term: ½·0.2·cos 60° = 0.05; unrelated tones oscillate and average to zero.',16,ink,'middle');\\ntext(490,648,'The reference phase sets which component is measured; tune it to recover amplitude and phase.',15,blue,'middle');\"} \n{\"op\":\"noop\"} \n{\"op\":\"noop\"} \n{\"op\":\"noop\"}",
+  "status": "failed",
+  "elapsedMs": 37074,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "lockin",
+        "labelCount": 10,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}
