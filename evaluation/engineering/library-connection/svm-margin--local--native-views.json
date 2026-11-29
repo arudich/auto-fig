@@ -1,0 +1,133 @@
+{
+  "id": "svm-margin",
+  "mode": "offline",
+  "source": "svm-margin--sol--focused.json",
+  "sourceBatch": "sol-api-reference",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "hard-margin",
+      "kind": "vector",
+      "headline": "Why Support Vectors Pin Down a Hard-Margin Linear Classifier",
+      "title": "Move One Training Point at a Time, Then Refit",
+      "height": 337,
+      "span": "full",
+      "program": "const ink='#203247', muted='#566779', red='#a83f61', blue='#14698b', rail='#756799', gap='#b76811', ghost='#929eaa'; const dash=(p,q,c,w,d)=>draw('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:c,'stroke-width':w,'stroke-dasharray':d}); function point(p,positive){if(positive)fig.circle(p[0],p[1],5.5,blue);else fig.rect({x:p[0]-5,y:p[1]-5,width:10,height:10,fill:red,rx:1});} const v=view,{A,neg,pos}=data,x=(w-261)/2,y=221,s=29; const at=([a,b])=>[x+s*a,y-s*b]; const dx=v.b[0]-A[0],dy=v.b[1]-A[1]; const m=[(A[0]+v.b[0])/2,(A[1]+v.b[1])/2]; const cross=(p,h)=>at([p[0]-dy/dx*(h-p[1]),h]);  fig.rect({x,y:y-203,width:261,height:203,fill:'#fafbfd',stroke:'#dbe2ea',rx:3}); fig.path([cross(A,0),cross(v.b,0),cross(v.b,7),cross(A,7)],'none','#efebf7',0); if(v.old)dash(at([4,0]),at([4,7]),ghost,1.6,'2 5'); [A,v.b].forEach(p=>dash(cross(p,0),cross(p,7),rail,1.7,'6 5')); fig.line(cross(m,0),cross(m,7),ink,2.8); fig.line(at(A),at(v.b),gap,3); fig.circle(...at(m),4,gap); if(v.move){const p=at(v.move[0]),q=at(v.move[1]),d=Math.hypot(q[0]-p[0],q[1]-p[1]),u=[(q[0]-p[0])/d,(q[1]-p[1])/d]; draw('circle',{cx:p[0],cy:p[1],r:5,fill:'none',stroke:ghost,'stroke-width':1.7}); fig.arrow([p[0]+7*u[0],p[1]+7*u[1]],[q[0]-11*u[0],q[1]-11*u[1]],ghost);} [...neg,A].forEach(p=>point(at(p),false)); [...pos,v.b,v.d].forEach(p=>point(at(p),true)); const a=at(A),b=at(v.b),e=at(v.d); fig.text(a[0]-13,a[1]+5,'A',16,red); fig.text(b[0]+(v.old?0:12),b[1]-11,'B',16,blue); fig.text(e[0]+(v.moveD?0:13),e[1]-9,'D',16,blue); fig.text(w/2,253,v.result,17,ink); fig.text(w/2,278,v.measure,17,gap);",
+      "views": [
+        {
+          "label": "1. Starting Classifier",
+          "b": [
+            6,
+            3
+          ],
+          "d": [
+            8,
+            4.8
+          ],
+          "result": "A and B Are Support Vectors",
+          "measure": "$|AB|=4$ units"
+        },
+        {
+          "label": "2. Move the Distant Point D",
+          "b": [
+            6,
+            3
+          ],
+          "d": [
+            7,
+            5.8
+          ],
+          "move": [
+            [
+              8,
+              4.8
+            ],
+            [
+              7,
+              5.8
+            ]
+          ],
+          "moveD": true,
+          "result": "Same Boundary, Same Margin",
+          "measure": "$|AB|=4$ units"
+        },
+        {
+          "label": "3. Move the Margin Point B",
+          "b": [
+            5,
+            4
+          ],
+          "d": [
+            8,
+            4.8
+          ],
+          "move": [
+            [
+              6,
+              3
+            ],
+            [
+              5,
+              4
+            ]
+          ],
+          "old": true,
+          "result": "Boundary Tilts, Margin Narrows",
+          "measure": "$|AB|=\\sqrt{10}\\approx3.16$ units"
+        }
+      ],
+      "data": {
+        "A": [
+          2,
+          3
+        ],
+        "neg": [
+          [
+            1,
+            1.3
+          ],
+          [
+            1,
+            4.9
+          ]
+        ],
+        "pos": [
+          [
+            7,
+            1.2
+          ]
+        ]
+      },
+      "key": "Squares = negative · circles = positive · dashed = margin edges · dotted = old boundary. The margin is widest when both A and B touch its edges."
+    }
+  ],
+  "replayAuthor": "editor",
+  "replayLabel": "Native view layout from saved drawing",
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "hard-margin",
+        "labelCount": 18,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "svgParity": false,
+  "wireBytesBefore": 3130,
+  "wireBytesAfter": 2487,
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 183,
+  "panels": [
+    {
+      "id": "hard-margin",
+      "kind": "vector",
+      "readyMs": 183,
+      "renderMs": 183.04
+    }
+  ],
+  "totalMs": 183,
+  "charsPerSecond": 14088
+}

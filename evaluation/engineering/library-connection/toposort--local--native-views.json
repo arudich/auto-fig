@@ -1,0 +1,64 @@
+{
+  "id": "toposort",
+  "mode": "offline",
+  "source": "toposort--sol--linked-views.json",
+  "sourceBatch": "sol-linked-views",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "build-cycle",
+      "kind": "vector",
+      "headline": "Build Graphs: A Dependency Cycle Can Leave No Task Ready",
+      "title": "After the Shared Dependency Finishes, What Can Run Next?",
+      "titleRole": "subtitle",
+      "span": "full",
+      "key": "Arrows point from a prerequisite to the task that needs it. A task is ready when all its prerequisites are done.",
+      "height": 490,
+      "program": "const ink='#233247', muted='#536477', teal='#146c5a', red='#a12e36', blue='#355f97'; const tasks=['Core','App','Tests']; const base=[['Core','App'],['Core','Tests'],['App','Tests']]; const pos={Core:[225,109],App:[103,239],Tests:[347,239]}; function box(x,y,w,h,fill,stroke){draw('rect',{x,y,width:w,height:h,rx:10,fill,stroke,'stroke-width':1.5});} function txt(x,y,s,size,color=ink,bold=false,a='middle'){draw('text',{x,y,fill:color,'font-size':size,'font-weight':bold?700:400,'text-anchor':a,'dominant-baseline':'middle'},s);} function path(d,c){draw('path',{d,fill:'none',stroke:c,'stroke-width':3,'stroke-linecap':'round'});} const {cycle}=view;const edges=cycle?[...base,['Tests','App']]:base;const unmet=(t,done)=>edges.filter(([p,q])=>q===t&&!done.includes(p)).length;const ready=done=>tasks.filter(t=>!done.includes(t)&&unmet(t,done)===0);const done=ready([]).slice(0,1);const next=ready(done);const order=[...done];for(let r=ready(order);r.length;r=ready(order))order.push(r[0]);box(0,2,w,h-4,'#ffffff','#d8e0e8');for(const edge of [[[190,140],[124,208]],[[260,140],[326,208]]])fig.arrow(...edge,blue);fig.arrow([174,239],[276,239],cycle?red:muted);if(cycle){path('M 347 270 V 292 Q 347 308 326 308 H 124 Q 103 308 103 292 V 280',red);fig.arrow([103,282],[103,270],red);txt(225,329,'New dependency: App needs Tests',17,red,true);}for(const t of tasks){const [x,y]=pos[t],n=unmet(t,done),isDone=done.includes(t),isReady=next.includes(t);const fg=isDone?blue:isReady?teal:cycle?red:muted;const fill=isDone?'#d9e8fa':isReady?'#c4e8dd':cycle?'#f9d9d8':'#f4f6f8';box(x-71,y-31,142,62,fill,fg);txt(x,y-10,t,22,fg,true);txt(x,y+13,isDone?'Done · Shared':n===0?'0 unmet · Ready':`${n} unmet · Waiting`,15,fg);}const accent=cycle?red:teal;box(19,351,426,56,cycle?'#f9d9d8':'#c4e8dd',accent);txt(35,369,`Ready now: ${next.join(', ')||'none'}`,18,accent,true,'start');txt(35,391,cycle?`${order.join(', ')} built; App and Tests wait on each other.`:`Valid build order: ${order.join(' → ')}`,17,ink,false,'start');",
+      "views": [
+        {
+          "label": "Without a Dependency Cycle"
+        },
+        {
+          "label": "With a Dependency Cycle",
+          "cycle": true
+        }
+      ],
+      "viewBounds": [
+        32,
+        10,
+        936,
+        472
+      ]
+    }
+  ],
+  "replayAuthor": "editor",
+  "replayLabel": "Native view layout from saved drawing",
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "build-cycle",
+        "labelCount": 19,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "svgParity": true,
+  "wireBytesBefore": 2827,
+  "wireBytesAfter": 2513,
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 0,
+  "panels": [
+    {
+      "id": "build-cycle",
+      "kind": "vector",
+      "readyMs": 0,
+      "renderMs": 0.02
+    }
+  ],
+  "totalMs": 0,
+  "charsPerSecond": null
+}
