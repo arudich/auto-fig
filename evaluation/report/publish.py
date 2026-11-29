@@ -43,6 +43,8 @@ def publish(workers=2):
             raise ValueError('Select a completed Sol handoff.')
         shutil.copyfile(entry.with_suffix('.png'),OUT/'progress.png')
         text.extend(['[![Progress and the slide-quality decision](progress.png)](progress.png)',''])
+        if 'release' in authors:
+            text.extend([f"[Released API comparison across eight new topics]({link(authors['release'].with_suffix('.png'))})",''])
         data=brief['prompt']['data']
         specimens=data.get('candidates',data.get('examples',[]))
         text.extend([' · '.join(f"[{e['key']} at full size]({link(ROOT/e['path'])})" for e in specimens)
@@ -51,7 +53,7 @@ def publish(workers=2):
     text.extend([
           'Sol authored the plots through the Auto Fig drawing harness. Open a summary figure for the comparison, or use the atlas to inspect an individual attempt. Times are seconds from request start to a server-rendered panel. Each reviewed figure receives 0–2 points apiece for fidelity, visible evidence and legibility.',''])
     text.extend(['[Engineering findings and experiment decisions](../engineering/results.md) · [Machine-readable observations](observations.json)',''])
-    order=[s for s in ('selection','latency','comparison','history') if s in authors]
+    order=[s for s in ('release','selection','latency','comparison','history') if s in authors]
     for name in order:
         file=authors[name]
         d=json.loads(file.read_text())

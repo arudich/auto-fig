@@ -20,6 +20,7 @@ MODEL='gpt-6.2-sol'
 CROSS_MODEL_REPORT = """Draw a compact evidence report on whether Auto Fig's drawer and reviewer improvements transfer beyond Luna. Lead with the six-topic crossed comparison: strict passes, legibility and first panel time for Luna and Sol given the same earlier and current contracts. Give the four independent Sol validation results with readable labels. Compare the two models' recovery of the important mark in the fixed-pixel review probe. Report the development-bank coverage and how many of the 27 new Luna draws completed. Explain the common math-rendering fix and the next action briefly. Use large text, Title Case headings, generous margins, and actual data. Exact specimens are linked separately. Scope conclusions to the measured sample; no inference about model training."""
 REQUESTS={
  'compact-composition': """Create a standalone visual checkpoint titled 'Compact Composition Cuts Sol’s Token Use' on one line. Omit a subtitle and outer title. Lead with two matched eight-topic waves from data.comparisons. Give the blue default and teal compact figures the same median-token scale and show each paired usage reduction. Align clear live figures out of eight alongside the median tokens. Show first server panel gain and the number of timed pairs with separate labels. A short key explains the engineering grades and which timings are paired. Below that, show the image-only Sol preference from data.blind. Keep that independent visual judgment separate from the engineering counts. Below the comparisons embed the actual Sol tilted disk PNG at close to full content width, using exactly one evidenceSlots entry keyed 'Sol Draws a Tilted Disk' at the supplied aspect ratio. Label it once as a specimen from the spatial study. Below it, use three equal columns with gutters for local robustness, spatial helper use, and measurement helper use. Use data.local, data.spatial and data.measurement. Give the typed and custom measurement use on separate lines and say they were different prompt sets. Give all counts short lines of at most about 24 characters and at least 16 units tall. Skip secondary measurements if they would clutter the page. Give the decision and next test their own lines below with ample margin. No reader vote is requested.""",
+ 'composition-release-transfer': """Draw a concise results figure titled 'Compact and Full Sol on the Released Engine'. Use the panel headline and omit the subtitle. Give each of the eight new topics in data.cases one row. Plot its two reported token counts using blue for full Sol and teal for compact with a common horizontal scale. Alongside each pair distinguish Clear (strict), Other Figure (complete stream), and No Figure (missing), using direct words or a short key with distinct mark shapes. A missing token metric should remain visibly missing. Summarize the paired median token savings, clear figures out of eight, and the first server panel comparison. Use firstPanelDirection and firstPanelDifferenceSeconds alongside the timed-pair count, because compact can be later. Note that the two compact failures rendered when replayed with renderer fixes. Distinguish that offline result from the original performance. State data.scope and the default decision. Give every label room and read counts and times from data. Choose short Title Case headings, large type and a simple layout. No decorative geometry or repeated explanations.""",
  'first-figure-quality': """Make a compact visual audit titled "What the First Figures Lost". Use three aligned outcome bands for Full Live, Compact Live and Same Compact Commands Replayed. Each represents the same seven topics. Read all counts from data.counts and use a short visible legend distinguishing clear evidence, harder to read, missing or wrong main evidence, and no figure. Include the actual Feedback Delay examples below this comparison in evidenceSlots keyed exactly Live Output and Same Command Replayed. Put short labels above the images and give each image its supplied aspect ratio and roughly 440 of the canvas units in width. Give the reader one short cue to look for the trajectories. Briefly state the Tipping outcome and the limits and engineering decision from data. The replay used the exact same response bytes. Use large legible text and ample spacing. Omit a subtitle and decorative elements.""",
  'data-first-sol': "Make a standalone report on reducing Sol's drawing code with a shared data API. Use a short one-line Title Case headline, 'Sol Draws With One Quarter of the Tokens'. The main result is data.latest across seven unfamiliar topics from two batches. Show total-token medians and paired percentage, the estimated Standard API cost medians and savings, matched first-panel time, and separate live completion and strict-quality counts. Show the short-vector control in data.short separately. For this comparison comparable short briefs differ by access to the shared data API. Show the paired generated-token reduction and paired first-panel timing. Group original attempts separately from exact-command offline repairs in data.repaired. Distinguish 'rendered successfully' from quality. Explain the current opt-in decision and what to test before making it the default. Use short labels, generous spacing, and short arm names 'Data API' and 'Full' with room between them. Use the supplied scope and pricing note where necessary. Do not put a long subtitle below the headline. Exact specimen PNGs open separately.",
  'library-connection': "Draw a standalone experiment report about how Auto Fig will validate drawing API work quickly. Lead with the observed gap between recorded helper exposure and use, then show the new model-to-renderer path in three steps from matching request to vector views field to a shared renderer layout. Show actual data for the breadth and duration of the local SVG batch, with zero model requests for the check. Show command bytes before and after for the build graph and SVM margin. These are offline conversions of saved figures. The build graph matches the previous offline layout. The SVM margin uses the same points and boundaries with a more compact key. Identify the next open question using data.limit. Use short Title Case headings, simple marks, and ample margins. Do not imply the native form has been chosen by a live model. Omit a generic subtitle. The actual figures open separately.",
@@ -72,7 +73,7 @@ REQUESTS={
 'history': """What did the engineering experiments actually teach us? Design a standalone quantitative figure contrasting the two repeated before/after latency pairs and the four matched early instruction variants. Show every repeat of the two speed comparisons. Make clear that fast first marks and successful finished drawings are different. The repeated revised SVD acquired extra panels then failed. On the four-task comparison preserve failed attempts and distinguish fidelity, evidence and readability. Summed scores each out of 8 (four tasks x 2), clean counts out of 4. No folding the unmatched tasks into a cross-model ranking. Select a visual structure the evidence deserves.""",
 'comparison': """Design a stand-alone paired experiment figure. Each prompt received one Luna request with each contract. Explain where the guide won or lost on strict success (complete, fidelity=2, evidence=2, legibility>=1). Show paired first-panel times including unavailable first panels, quality scores or their totals, task identities and development versus held-out split. Use actual data for every mark. Choose your own visual structure. Show the reader why aggregate speed alone would conceal failures. The first time measures server-side rendering.""",
 }
-def draw(name,data,attempt,feedback=''):
+def draw(name,data,attempt,feedback='',revise=None):
     dest=OUT/'authors'
     dest.mkdir(exist_ok=True)
     file=dest/(name+'-'+str(attempt)+'.json')
@@ -81,7 +82,18 @@ def draw(name,data,attempt,feedback=''):
     brief = CROSS_MODEL_REPORT if name == 'harness-transfer' and data.get('crossModel') else REQUESTS[name]
     task=brief+''' Return exactly one complete vector panel using the standard Auto Fig drawing API.
 The local renderer binds the supplied JSON object as the JavaScript variable data. Read numbers and labels directly from data. Do not emit a copy, hardcode observed values, or declare data. Use fig.text or other supported marks. The outer plate supplies headline and title. All graphic design and drawing code are yours.'''
-    context=json.loads(input_context([],[],task))
+    scene=[]
+    parent=None
+    if revise is not None:
+        parent=name+'-'+str(revise)+'.json'
+        prior=json.loads((dest/parent).read_bytes())
+        scene=prior['commands']
+        if (not feedback.strip() or prior.get('error') or prior.get('exportError') or
+                len(scene)!=1 or scene[0].get('kind')!='vector'):
+            raise ValueError('Revise a completed vector report and provide its requested edit.')
+        data=prior['prompt']['data']
+        task='Revise the displayed evidence report as requested. Preserve its data and use one editVector command.'
+    context=json.loads(input_context([],scene,task))
     # The report author explicitly requests a vector template even when its subject
     # also matches a specialized first-turn calculation.
     context.pop('drawing_contract',None)
@@ -92,6 +104,8 @@ The local renderer binds the supplied JSON object as the JavaScript variable dat
     contract=for_turn(prompt)
     report=dict(model=MODEL,purpose=name,prompt=context,instructions=contract,
                 instructionsSha256=hashlib.sha256(contract.encode()).hexdigest(),commands=[])
+    if parent:
+        report['parent']=parent
     if 'examples' in data:
         # Images are bound after inference; no target image bytes go to the model.
         report['figureImages']={item['key']:base64.b64encode((ROOT/item['path']).read_bytes()).decode('ascii')
@@ -106,7 +120,7 @@ The local renderer binds the supplied JSON object as the JavaScript variable dat
                     raw.append(delta)
                     yield delta
             try:
-                measure(chunks(),report,vector_data=data)
+                measure(chunks(),report,vector_data=data,scene=scene)
             finally:
                 stream.close()
         if len(report['commands'])!=1 or report['commands'][0].get('kind')!='vector':
@@ -139,7 +153,7 @@ def replay_report(name,source_attempt,attempt):
     report={k:original[k] for k in ('model','purpose','prompt','instructionsSha256','figureImages') if k in original}
     report.update(mode='offline',source=source.name,commands=[])
     try:
-        measure([raw],report,vector_data=original['prompt']['data'])
+        measure([raw],report,vector_data=original['prompt']['data'],scene=original['prompt'].get('scene',[]))
         export(report,dest.with_suffix('.png'))
     except Exception as exc:
         report['error']=str(exc)
@@ -149,9 +163,10 @@ def replay_report(name,source_attempt,attempt):
 
 
 def data_for(name, study=None):
-    if name=='compact-composition':
+    if name in ('compact-composition','composition-release-transfer'):
         from runpy import run_path
-        return run_path(str(ENG/'composition/report_data.py'))['report_data']()
+        build = 'report_data' if name=='compact-composition' else 'release_data'
+        return run_path(str(ENG/'composition/report_data.py'))[build]()
     if name=='first-figure-quality':
         from runpy import run_path
         return run_path(str(ENG/'semantic-frames/quality_audit.py'))['report_data']()
@@ -629,7 +644,9 @@ if __name__=='__main__':
     parser.add_argument('name',choices=[*REQUESTS,'handoff'])
     parser.add_argument('--attempt',type=int,default=1)
     parser.add_argument('--feedback',default='')
-    parser.add_argument('--replay-attempt',type=int,help='Render a saved report response locally.')
+    prior=parser.add_mutually_exclusive_group()
+    prior.add_argument('--replay-attempt',type=int,help='Render a saved report response locally.')
+    prior.add_argument('--revise-attempt',type=int,help='Send a focused edit of an earlier vector report to Sol.')
     parser.add_argument('--study',help='Project-relative matched study folder for a harness-transfer report.')
     args=parser.parse_args()
     name=args.name
@@ -642,4 +659,4 @@ if __name__=='__main__':
     if args.replay_attempt is not None:
         replay_report(name,args.replay_attempt,args.attempt)
     else:
-        draw(name,data_for(name,args.study),args.attempt,args.feedback)
+        draw(name,data_for(name,args.study),args.attempt,args.feedback,args.revise_attempt)

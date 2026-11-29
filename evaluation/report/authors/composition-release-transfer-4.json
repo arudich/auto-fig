@@ -1,0 +1,534 @@
+{
+  "model": "gpt-6.2-sol",
+  "purpose": "composition-release-transfer",
+  "prompt": {
+    "recent": [],
+    "scene": [
+      {
+        "op": "panel",
+        "id": "released-sol",
+        "kind": "vector",
+        "headline": "Compact and Full Sol on the Released Engine",
+        "title": "Released Results",
+        "span": "full",
+        "height": 824,
+        "program": "const ink='#202934', muted='#4e5b69', guide='#d6dde4', blue=colors.blue.ink, teal=colors.teal.ink; const s=data.summary, rows=data.cases, series=[['app','Full Sol',blue],['native','Compact',teal]]; const fmt=v=>v.toLocaleString('en-US'); const numeric=v=>Number.isFinite(v); const observed=rows.flatMap(c=>series.map(([k])=>c[k].totalTokens)).filter(numeric); const max=Math.max(1000,Math.ceil(Math.max(0,...observed)/1000)*1000); const left=252,right=862; const x=v=>left+(right-left)*v/max; const bold=(x,y,t,size=22)=>draw('text',{x,y:y+size*0.34,fill:ink,'font-size':size,'font-weight':650},t); const label=(x,y,t,size=21,color=ink,anchor='start')=>fig.text(x,y,t,size,color,anchor); function symbol(px,py,k,color){if(k==='clear')fig.circle(px,py,6.5,color);else if(k==='other')fig.rect({x:px-6,y:py-6,width:12,height:12,fill:'#ffffff',stroke:color,'stroke-width':2.5});else {fig.line([px-5,py-5],[px+5,py+5],color,2.5);fig.line([px-5,py+5],[px+5,py-5],color,2.5);}} series.forEach(([,name,color],i)=>{const p=38+i*147;fig.line([p,29],[p+25,29],color,5);label(p+34,29,name,20,color);}); [['clear','Clear (Strict)',383],['other','Other Figure (Complete Stream)',535],['missing','No Figure (Missing)',841]].forEach(([k,t,p])=>{symbol(p,29,k,muted);label(p+14,29,t,18,muted);}); bold(30,75,'Topic',21); bold(left,75,'Reported Tokens',21); [0,max/2,max].forEach(v=>{fig.line([x(v),101],[x(v),514],guide,1.3);label(x(v),538,fmt(v),19,muted,'middle');}); rows.forEach((c,i)=>{const y=122+i*53;label(30,y,c.label,22);series.forEach(([k,,color],j)=>{const a=c[k], yy=y+(j===0?-11:11);const outcome=a.status==='missing'?'missing':a.strict?'clear':'other';if(numeric(a.totalTokens)){const end=x(a.totalTokens);fig.line([left,yy],[end,yy],color,3);symbol(end,yy,outcome,color);label(end+13,yy,fmt(a.totalTokens),18,color);}else{symbol(right+22,yy,outcome,color);label(right+35,yy,'No count',17,color);}});}); bold(30,589,'Paired Median Token Savings',21); label(30,624,fmt(s.tokenReductionPercent)+'% fewer tokens',25); bold(360,589,'Clear Figures',21); label(360,624,'Full Sol '+s.clearApp+'/'+s.n,22,blue); label(505,624,'Compact '+s.clearCompact+'/'+s.n,22,teal); bold(708,589,'First Server Panel',21); const direction=s.firstPanelDirection; label(708,620,direction.charAt(0).toUpperCase()+direction.slice(1)+' by '+s.firstPanelDifferenceSeconds.toFixed(2)+' s',22); label(708,648,s.timedPairs+' timed pairs · median difference',17,muted); const failed=rows.filter(c=>c.native.status==='missing').length; bold(30,684,'Offline Replay',21); label(184,684,'Both compact failures rendered with renderer fixes ('+data.replays.compactRendered+'/'+s.n+' compact overall).',20); label(30,741,data.scope,19,muted); bold(30,788,'Default',21); label(128,788,data.decision,20);",
+        "data": {
+          "cases": [
+            {
+              "label": "Heap Deletion",
+              "native": {
+                "totalTokens": 3231,
+                "displayable": false,
+                "strict": false,
+                "firstSeconds": 32.275,
+                "status": "complete"
+              },
+              "app": {
+                "totalTokens": 9052,
+                "displayable": true,
+                "strict": true,
+                "firstSeconds": 26.63,
+                "status": "complete"
+              }
+            },
+            {
+              "label": "Inverse Update",
+              "app": {
+                "totalTokens": 8840,
+                "displayable": true,
+                "strict": true,
+                "firstSeconds": 22.381,
+                "status": "complete"
+              },
+              "native": {
+                "totalTokens": 2720,
+                "displayable": false,
+                "strict": false,
+                "firstSeconds": null,
+                "status": "missing"
+              }
+            },
+            {
+              "label": "Coupled Springs",
+              "native": {
+                "totalTokens": 3126,
+                "displayable": false,
+                "strict": false,
+                "firstSeconds": null,
+                "status": "missing"
+              },
+              "app": {
+                "totalTokens": 9275,
+                "displayable": false,
+                "strict": false,
+                "firstSeconds": 31.588,
+                "status": "complete"
+              }
+            },
+            {
+              "label": "Pooled Rates",
+              "app": {
+                "totalTokens": 8841,
+                "displayable": true,
+                "strict": true,
+                "firstSeconds": 22.112,
+                "status": "complete"
+              },
+              "native": {
+                "totalTokens": 3249,
+                "displayable": false,
+                "strict": false,
+                "firstSeconds": 32.132,
+                "status": "complete"
+              }
+            },
+            {
+              "label": "Phase Unwrapping",
+              "native": {
+                "totalTokens": 3019,
+                "displayable": true,
+                "strict": true,
+                "firstSeconds": 27.684,
+                "status": "complete"
+              },
+              "app": {
+                "totalTokens": 9828,
+                "displayable": true,
+                "strict": false,
+                "firstSeconds": 41.543,
+                "status": "complete"
+              }
+            },
+            {
+              "label": "Edit Distance",
+              "app": {
+                "totalTokens": 8606,
+                "displayable": true,
+                "strict": true,
+                "firstSeconds": 17.699,
+                "status": "complete"
+              },
+              "native": {
+                "totalTokens": 3261,
+                "displayable": false,
+                "strict": false,
+                "firstSeconds": 33.007,
+                "status": "complete"
+              }
+            },
+            {
+              "label": "Delaunay Edge Flip",
+              "native": {
+                "totalTokens": 2900,
+                "displayable": true,
+                "strict": true,
+                "firstSeconds": 25.151,
+                "status": "complete"
+              },
+              "app": {
+                "totalTokens": 9049,
+                "displayable": true,
+                "strict": true,
+                "firstSeconds": 25.826,
+                "status": "complete"
+              }
+            },
+            {
+              "label": "Expected Exit Time",
+              "app": {
+                "totalTokens": 9008,
+                "displayable": true,
+                "strict": true,
+                "firstSeconds": 24.789,
+                "status": "complete"
+              },
+              "native": {
+                "totalTokens": 2600,
+                "displayable": true,
+                "strict": true,
+                "firstSeconds": 19.063,
+                "status": "complete"
+              }
+            }
+          ],
+          "summary": {
+            "label": "Released Library",
+            "n": 8,
+            "appTokens": 9028.5,
+            "compactTokens": 3072.5,
+            "tokenReductionPercent": 67.1,
+            "codeReductionPercent": 6.9,
+            "displayableApp": 7,
+            "displayableCompact": 3,
+            "clearApp": 6,
+            "clearCompact": 3,
+            "firstPanelGainSeconds": -2.48,
+            "timedPairs": 6,
+            "firstPanelDifferenceSeconds": 2.48,
+            "firstPanelDirection": "compact later"
+          },
+          "replays": {
+            "compactRendered": 8,
+            "fullRendered": 8
+          },
+          "decision": "Keep the full Sol reference as the default. Offer compact composition on request.",
+          "scope": "Eight new paired prompts on the same released renderer. Clear figures pass engineering review."
+        }
+      }
+    ],
+    "text": "Revise the displayed evidence report as requested. Preserve its data and use one editVector command.",
+    "data": {
+      "cases": [
+        {
+          "label": "Heap Deletion",
+          "native": {
+            "totalTokens": 3231,
+            "displayable": false,
+            "strict": false,
+            "firstSeconds": 32.275,
+            "status": "complete"
+          },
+          "app": {
+            "totalTokens": 9052,
+            "displayable": true,
+            "strict": true,
+            "firstSeconds": 26.63,
+            "status": "complete"
+          }
+        },
+        {
+          "label": "Inverse Update",
+          "app": {
+            "totalTokens": 8840,
+            "displayable": true,
+            "strict": true,
+            "firstSeconds": 22.381,
+            "status": "complete"
+          },
+          "native": {
+            "totalTokens": 2720,
+            "displayable": false,
+            "strict": false,
+            "firstSeconds": null,
+            "status": "missing"
+          }
+        },
+        {
+          "label": "Coupled Springs",
+          "native": {
+            "totalTokens": 3126,
+            "displayable": false,
+            "strict": false,
+            "firstSeconds": null,
+            "status": "missing"
+          },
+          "app": {
+            "totalTokens": 9275,
+            "displayable": false,
+            "strict": false,
+            "firstSeconds": 31.588,
+            "status": "complete"
+          }
+        },
+        {
+          "label": "Pooled Rates",
+          "app": {
+            "totalTokens": 8841,
+            "displayable": true,
+            "strict": true,
+            "firstSeconds": 22.112,
+            "status": "complete"
+          },
+          "native": {
+            "totalTokens": 3249,
+            "displayable": false,
+            "strict": false,
+            "firstSeconds": 32.132,
+            "status": "complete"
+          }
+        },
+        {
+          "label": "Phase Unwrapping",
+          "native": {
+            "totalTokens": 3019,
+            "displayable": true,
+            "strict": true,
+            "firstSeconds": 27.684,
+            "status": "complete"
+          },
+          "app": {
+            "totalTokens": 9828,
+            "displayable": true,
+            "strict": false,
+            "firstSeconds": 41.543,
+            "status": "complete"
+          }
+        },
+        {
+          "label": "Edit Distance",
+          "app": {
+            "totalTokens": 8606,
+            "displayable": true,
+            "strict": true,
+            "firstSeconds": 17.699,
+            "status": "complete"
+          },
+          "native": {
+            "totalTokens": 3261,
+            "displayable": false,
+            "strict": false,
+            "firstSeconds": 33.007,
+            "status": "complete"
+          }
+        },
+        {
+          "label": "Delaunay Edge Flip",
+          "native": {
+            "totalTokens": 2900,
+            "displayable": true,
+            "strict": true,
+            "firstSeconds": 25.151,
+            "status": "complete"
+          },
+          "app": {
+            "totalTokens": 9049,
+            "displayable": true,
+            "strict": true,
+            "firstSeconds": 25.826,
+            "status": "complete"
+          }
+        },
+        {
+          "label": "Expected Exit Time",
+          "app": {
+            "totalTokens": 9008,
+            "displayable": true,
+            "strict": true,
+            "firstSeconds": 24.789,
+            "status": "complete"
+          },
+          "native": {
+            "totalTokens": 2600,
+            "displayable": true,
+            "strict": true,
+            "firstSeconds": 19.063,
+            "status": "complete"
+          }
+        }
+      ],
+      "summary": {
+        "label": "Released Library",
+        "n": 8,
+        "appTokens": 9028.5,
+        "compactTokens": 3072.5,
+        "tokenReductionPercent": 67.1,
+        "codeReductionPercent": 6.9,
+        "displayableApp": 7,
+        "displayableCompact": 3,
+        "clearApp": 6,
+        "clearCompact": 3,
+        "firstPanelGainSeconds": -2.48,
+        "timedPairs": 6,
+        "firstPanelDifferenceSeconds": 2.48,
+        "firstPanelDirection": "compact later"
+      },
+      "replays": {
+        "compactRendered": 8,
+        "fullRendered": 8
+      },
+      "decision": "Keep the full Sol reference as the default. Offer compact composition on request.",
+      "scope": "Eight new paired prompts on the same released renderer. Clear figures pass engineering review."
+    },
+    "review": "Shorten the outcome legend labels exactly to Clear, Other Figure, and No Figure so the key fits. Leave the full and compact swatches as they are. Remove the redundant subtitle Released Results by setting title to an empty string. Keep the header, data, three tick labels, outcomes, and every other mark. Send one editVector using exact source anchors."
+  },
+  "instructionsSha256": "5fcf9bd9d30fd96949007fa348b1eb80436b59449b3b890ab3ed7bb5b6eae86e",
+  "mode": "offline",
+  "source": "composition-release-transfer-3.json",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "released-sol",
+      "kind": "vector",
+      "headline": "Compact and Full Sol on the Released Engine",
+      "title": "",
+      "span": "full",
+      "height": 824,
+      "program": "const ink='#202934', muted='#4e5b69', guide='#d6dde4', blue=colors.blue.ink, teal=colors.teal.ink; const s=data.summary, rows=data.cases, series=[['app','Full Sol',blue],['native','Compact',teal]]; const fmt=v=>v.toLocaleString('en-US'); const numeric=v=>Number.isFinite(v); const observed=rows.flatMap(c=>series.map(([k])=>c[k].totalTokens)).filter(numeric); const max=Math.max(1000,Math.ceil(Math.max(0,...observed)/1000)*1000); const left=252,right=862; const x=v=>left+(right-left)*v/max; const bold=(x,y,t,size=22)=>draw('text',{x,y:y+size*0.34,fill:ink,'font-size':size,'font-weight':650},t); const label=(x,y,t,size=21,color=ink,anchor='start')=>fig.text(x,y,t,size,color,anchor); function symbol(px,py,k,color){if(k==='clear')fig.circle(px,py,6.5,color);else if(k==='other')fig.rect({x:px-6,y:py-6,width:12,height:12,fill:'#ffffff',stroke:color,'stroke-width':2.5});else {fig.line([px-5,py-5],[px+5,py+5],color,2.5);fig.line([px-5,py+5],[px+5,py-5],color,2.5);}} series.forEach(([,name,color],i)=>{const p=38+i*147;fig.line([p,29],[p+25,29],color,5);label(p+34,29,name,20,color);}); [['clear','Clear',383],['other','Other Figure',535],['missing','No Figure',841]].forEach(([k,t,p])=>{symbol(p,29,k,muted);label(p+14,29,t,18,muted);}); bold(30,75,'Topic',21); bold(left,75,'Reported Tokens',21); [0,max/2,max].forEach(v=>{fig.line([x(v),101],[x(v),514],guide,1.3);label(x(v),538,fmt(v),19,muted,'middle');}); rows.forEach((c,i)=>{const y=122+i*53;label(30,y,c.label,22);series.forEach(([k,,color],j)=>{const a=c[k], yy=y+(j===0?-11:11);const outcome=a.status==='missing'?'missing':a.strict?'clear':'other';if(numeric(a.totalTokens)){const end=x(a.totalTokens);fig.line([left,yy],[end,yy],color,3);symbol(end,yy,outcome,color);label(end+13,yy,fmt(a.totalTokens),18,color);}else{symbol(right+22,yy,outcome,color);label(right+35,yy,'No count',17,color);}});}); bold(30,589,'Paired Median Token Savings',21); label(30,624,fmt(s.tokenReductionPercent)+'% fewer tokens',25); bold(360,589,'Clear Figures',21); label(360,624,'Full Sol '+s.clearApp+'/'+s.n,22,blue); label(505,624,'Compact '+s.clearCompact+'/'+s.n,22,teal); bold(708,589,'First Server Panel',21); const direction=s.firstPanelDirection; label(708,620,direction.charAt(0).toUpperCase()+direction.slice(1)+' by '+s.firstPanelDifferenceSeconds.toFixed(2)+' s',22); label(708,648,s.timedPairs+' timed pairs · median difference',17,muted); const failed=rows.filter(c=>c.native.status==='missing').length; bold(30,684,'Offline Replay',21); label(184,684,'Both compact failures rendered with renderer fixes ('+data.replays.compactRendered+'/'+s.n+' compact overall).',20); label(30,741,data.scope,19,muted); bold(30,788,'Default',21); label(128,788,data.decision,20);",
+      "data": {
+        "cases": [
+          {
+            "label": "Heap Deletion",
+            "native": {
+              "totalTokens": 3231,
+              "displayable": false,
+              "strict": false,
+              "firstSeconds": 32.275,
+              "status": "complete"
+            },
+            "app": {
+              "totalTokens": 9052,
+              "displayable": true,
+              "strict": true,
+              "firstSeconds": 26.63,
+              "status": "complete"
+            }
+          },
+          {
+            "label": "Inverse Update",
+            "app": {
+              "totalTokens": 8840,
+              "displayable": true,
+              "strict": true,
+              "firstSeconds": 22.381,
+              "status": "complete"
+            },
+            "native": {
+              "totalTokens": 2720,
+              "displayable": false,
+              "strict": false,
+              "firstSeconds": null,
+              "status": "missing"
+            }
+          },
+          {
+            "label": "Coupled Springs",
+            "native": {
+              "totalTokens": 3126,
+              "displayable": false,
+              "strict": false,
+              "firstSeconds": null,
+              "status": "missing"
+            },
+            "app": {
+              "totalTokens": 9275,
+              "displayable": false,
+              "strict": false,
+              "firstSeconds": 31.588,
+              "status": "complete"
+            }
+          },
+          {
+            "label": "Pooled Rates",
+            "app": {
+              "totalTokens": 8841,
+              "displayable": true,
+              "strict": true,
+              "firstSeconds": 22.112,
+              "status": "complete"
+            },
+            "native": {
+              "totalTokens": 3249,
+              "displayable": false,
+              "strict": false,
+              "firstSeconds": 32.132,
+              "status": "complete"
+            }
+          },
+          {
+            "label": "Phase Unwrapping",
+            "native": {
+              "totalTokens": 3019,
+              "displayable": true,
+              "strict": true,
+              "firstSeconds": 27.684,
+              "status": "complete"
+            },
+            "app": {
+              "totalTokens": 9828,
+              "displayable": true,
+              "strict": false,
+              "firstSeconds": 41.543,
+              "status": "complete"
+            }
+          },
+          {
+            "label": "Edit Distance",
+            "app": {
+              "totalTokens": 8606,
+              "displayable": true,
+              "strict": true,
+              "firstSeconds": 17.699,
+              "status": "complete"
+            },
+            "native": {
+              "totalTokens": 3261,
+              "displayable": false,
+              "strict": false,
+              "firstSeconds": 33.007,
+              "status": "complete"
+            }
+          },
+          {
+            "label": "Delaunay Edge Flip",
+            "native": {
+              "totalTokens": 2900,
+              "displayable": true,
+              "strict": true,
+              "firstSeconds": 25.151,
+              "status": "complete"
+            },
+            "app": {
+              "totalTokens": 9049,
+              "displayable": true,
+              "strict": true,
+              "firstSeconds": 25.826,
+              "status": "complete"
+            }
+          },
+          {
+            "label": "Expected Exit Time",
+            "app": {
+              "totalTokens": 9008,
+              "displayable": true,
+              "strict": true,
+              "firstSeconds": 24.789,
+              "status": "complete"
+            },
+            "native": {
+              "totalTokens": 2600,
+              "displayable": true,
+              "strict": true,
+              "firstSeconds": 19.063,
+              "status": "complete"
+            }
+          }
+        ],
+        "summary": {
+          "label": "Released Library",
+          "n": 8,
+          "appTokens": 9028.5,
+          "compactTokens": 3072.5,
+          "tokenReductionPercent": 67.1,
+          "codeReductionPercent": 6.9,
+          "displayableApp": 7,
+          "displayableCompact": 3,
+          "clearApp": 6,
+          "clearCompact": 3,
+          "firstPanelGainSeconds": -2.48,
+          "timedPairs": 6,
+          "firstPanelDifferenceSeconds": 2.48,
+          "firstPanelDirection": "compact later"
+        },
+        "replays": {
+          "compactRendered": 8,
+          "fullRendered": 8
+        },
+        "decision": "Keep the full Sol reference as the default. Offer compact composition on request.",
+        "scope": "Eight new paired prompts on the same released renderer. Clear figures pass engineering review."
+      }
+    }
+  ],
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 109,
+  "panels": [
+    {
+      "id": "released-sol",
+      "kind": "vector",
+      "readyMs": 109,
+      "renderMs": 109.16
+    }
+  ],
+  "totalMs": 109,
+  "charsPerSecond": 2545
+}
