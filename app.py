@@ -43,7 +43,7 @@ def session(key, model=MODEL):
         return sessions[key]
 
 
-def events(chunks, report_progress=False, scene=(), *, vector_data=None, payload_kind=None):
+def events(chunks, report_progress=False, scene=(), *, vector_data=None, payload_kind=None, dataset=None):
     displayed={p["id"]:p for p in scene}
     vector_edits={}
     decoder = json.JSONDecoder()
@@ -96,6 +96,11 @@ def events(chunks, report_progress=False, scene=(), *, vector_data=None, payload
                 if resolved['op']!='noop' and not re.fullmatch(r'[A-Za-z0-9_-]{1,80}',str(resolved.get('id',''))):
                     raise ValueError('The model returned an invalid object ID.')
                 if resolved['op']=='panel':
+                    if dataset is not None and resolved.get('kind') in ('vector','composition'):
+                        data = resolved.get('data', {})
+                        if not isinstance(data, dict):
+                            raise ValueError('Drawing data must be an object when a dataset is attached.')
+                        resolved = dict(resolved,data={**data,'dataset':dataset})
                     resolved=figures.canonical_panel_captions(figures.unpack_computed_data(resolved))
                 event={'type':'command','command':resolved}
                 if resolved['op']=='panel':

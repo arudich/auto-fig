@@ -10,9 +10,10 @@ from harness import input_context, revision
 from providers import DEFAULT_MODEL, stream_http
 
 
-def measure(chunks, report, *, vector_data=None, payload_kind=None, scene=()):
+def measure(chunks, report, *, vector_data=None, payload_kind=None, scene=(), dataset=None):
     started = time.perf_counter()
-    for event in events(chunks, report_progress=True, scene=scene, vector_data=vector_data, payload_kind=payload_kind):
+    for event in events(chunks, report_progress=True, scene=scene, vector_data=vector_data,
+                        payload_kind=payload_kind, dataset=dataset):
         elapsed = round((time.perf_counter() - started) * 1000)
         if event['type'] == 'modelText':
             report['firstTextMs'] = elapsed

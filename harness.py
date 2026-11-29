@@ -79,6 +79,8 @@ COMPOSITION_REVISION = """Revise the displayed composition in one JSON command. 
 
 COMPACT_REVISION = """Use the shortest drawing code that delivers the requested visual change. Keep the original question and any useful evidence. Use a local edit when it can deliver the change. For a redesign, use the compact drawing operations and bind shared data, colors and coordinates once. Compare new labels against the available space and keep captions and marks legible."""
 
+DATA_REPORT_GUIDE = """Use the supplied dataset and field definitions as the source of all marks and numeric claims. In a vector panel read data.dataset. A composition has the dataset in shared data under dataset. To use it in a vector block, set that block's data to {"$ref":"dataset"} and read data directly inside its program. A typed block can refer to an array with {"$ref":"dataset.fieldName"}. The renderer attaches the dataset. Omit the original rows from your response. Compute any filtering and new summaries from the attached values. Retain exact units and distinguish measured data from fitted or derived quantities."""
+
 
 def compact_turn(scene):
     if not scene:
@@ -101,7 +103,8 @@ def for_turn(prompt):
     except ValueError:
         return instructions()
     if isinstance(context,dict) and context.get('drawing_mode')=='compact':
-        return compact_turn(context.get('scene'))
+        guide = compact_turn(context.get('scene'))
+        return guide+'\n\n'+DATA_REPORT_GUIDE if 'dataset' in context else guide
     if isinstance(context,dict) and context.get('scene'):
         if all(isinstance(p,dict) and p.get('kind')=='composition' for p in context['scene']):
             return COMPOSITION_REVISION+'\n\n'+composition_signature()+'\n'

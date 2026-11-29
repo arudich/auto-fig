@@ -1,0 +1,106 @@
+{
+  "penguin-bill-trends": {
+    "title": "Penguin Bill Trends by Species",
+    "split": "development",
+    "sourceFiles": ["penguins.csv"],
+    "dataSource": "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/v0.1.0/inst/extdata/penguins.csv",
+    "dataLicense": "CC0 1.0",
+    "reference": {
+      "kind": "published",
+      "source": "https://journal.r-project.org/articles/RJ-2022-020/RJ-2022-020.pdf#page=6",
+      "sourcePdfSha256": "ee079287d02c2222e73c71badd311beaa3f73bb0caaab3780aa8beb54e3d693c",
+      "figureCode": "https://github.com/apreshill/penguins_paper/blob/master/penguins_plots.R",
+      "figureCodeSha256": "d6d03272b664bb505fe24708575ac33377e5d4d61022c8b877c6653000c16f65",
+      "figure": "PDF Figure 4 (online article Figure 5), both panels",
+      "credit": "Horst, Hill, and Gorman, The R Journal 14(1), 2022, doi:10.32614/RJ-2022-020",
+      "license": "CC BY 4.0. Cropped from the published PDF, page 249."
+    },
+    "preparation": "Use all 342 penguins with both bill measurements, regardless of missing sex. Calculate ordinary least-squares depth on length for the pooled observations and each species. Keep each line within its own observed length range.",
+    "prompt": "Make a standalone comparison of the relationship between bill length and bill depth before and after accounting for species. Use the same axes and the same observations in both views. Put the pooled fit beside the species fits so the reader can see how grouping changes the conclusion.",
+    "fields": {
+      "species": "Species names, indexed from 0.",
+      "points": "The complete bill pairs in [bill length in mm, bill depth in mm, species index] order.",
+      "fits": "Pairs of regression endpoints [[x0,y0],[x1,y1]]. The first is the pooled fit. The next three match species order. Coordinates are in mm."
+    }
+  },
+  "mauna-loa-co2": {
+    "title": "Mauna Loa Monthly CO₂",
+    "split": "development",
+    "sourceFiles": ["co2-mm-mlo.csv"],
+    "dataSource": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+    "dataLicense": "Public NOAA/GML trends data. The CSV header requests attribution to the producers.",
+    "reference": {
+      "kind": "published",
+      "source": "https://gml.noaa.gov/ccgg/trends/mlo.html",
+      "asset": "https://gml.noaa.gov/webdata/ccgg/trends/co2_trend_mlo.png",
+      "figure": "Recent Monthly Mean CO₂, 2026-11-19 release, first chart",
+      "credit": "Xin Lan, NOAA/GML and Ralph Keeling, Scripps Institution of Oceanography",
+      "license": "NOAA/GML chart reproduced as published with attribution"
+    },
+    "preparation": "Select January 2021 through October 2026 inclusive from the pinned NOAA CSV. Use both published CO₂ values and the uncertainty column as supplied. The source documents Maunakea substitution after the November 2022 eruption. This dataset preserves those published values.",
+    "prompt": "Report how the seasonal cycle and longer-term change appear together in the recent Mauna Loa CO₂ record. Put the monthly and seasonally adjusted series on the same time scale. Show the supplied monthly uncertainty on the adjusted series and label the units.",
+    "fields": {
+      "series": "70 ordered months. Each row is [decimal year, monthly mean ppm, deseasonalized mean ppm, uncertainty ppm]. Use the supplied uncertainty as the error-bar half-length."
+    }
+  },
+  "old-faithful-density": {
+    "title": "Old Faithful Eruption and Waiting-Time Density",
+    "split": "development",
+    "sourceFiles": ["faithfuld.csv.gz"],
+    "dataSource": "https://vincentarelbundock.github.io/Rdatasets/csv/ggplot2/faithfuld.csv",
+    "dataLicense": "ggplot2 bundled data exported by Rdatasets. See the ggplot2 faithfuld documentation.",
+    "reference": {
+      "kind": "published",
+      "source": "https://ggplot2.tidyverse.org/articles/faq-axes.html#how-can-i-remove-the-space-between-the-plot-and-the-axis",
+      "asset": "https://ggplot2.tidyverse.org/articles/faq-axes_files/figure-html/unnamed-chunk-26-1.png",
+      "figure": "The Old Faithful density heatmap with the panel expansion removed",
+      "credit": "ggplot2 documentation, FAQ: Axes",
+      "license": "MIT, ggplot2 documentation. See sources/ggplot2-LICENSE.md."
+    },
+    "preparation": "Use all 5,625 cells of the ggplot2 faithfuld estimate. Sort both axes ascending and transpose into rows of eruption duration and columns of waiting time. Pack density by rounding density times 100,000,000. Maximum absolute density error is 5e-9. The estimate comes from the dataset. No bandwidth or sampling choices are needed.",
+    "prompt": "Plot this two-dimensional density estimate as a heatmap. Help a reader spot the two common combinations of eruption duration and waiting time. Use waiting time on the horizontal axis, eruption duration on the vertical axis, and label the density scale. Keep the low-density gap visible.",
+    "fields": {
+      "waitingMinutes": "75 waiting times, ascending, one per grid column.",
+      "eruptionMinutes": "75 eruption durations, ascending, one per grid row.",
+      "density": "75 by 75 integer grid. density[row][col] / densityScale is the estimated joint density at that pair of axis coordinates.",
+      "densityScale": "Divisor for integer density values."
+    }
+  },
+  "kmeans-3d-trajectory": {
+    "title": "K-Means Center Movement in 3D",
+    "split": "development",
+    "sourceFiles": [],
+    "reference": {
+      "kind": "local",
+      "figure": "Matched 3D snapshots with the measured objective",
+      "credit": "Auto Fig benchmark reference, drawn with Matplotlib from the frozen NumPy computation"
+    },
+    "preparation": "NumPy 2.0.2 generates 66 points, then evaluates successive Lloyd nearest-center assignments and centroid updates from three observed starting points. Keep all assignments and stable center identities. Iteration 0 precedes the first center update.",
+    "prompt": "Show how these three k-means centers move through the same 3D point cloud. Use the fixed original points in every view. Make initialization, a middle iteration, and convergence comparable from a common camera. Connect the movement to the measured decrease in the objective.",
+    "fields": {
+      "points": "Fixed rows of [x,y,z], in arbitrary units.",
+      "states": "Ordered by iteration from 0. Each state has centers (three [x,y,z] coordinates in stable cluster order), labels (centroid index per input point), inertia (sum of squared point-to-assigned-center distances), and changed (assignment changes since the previous state; null for iteration 0)."
+    }
+  },
+  "crossing-chirps": {
+    "title": "Crossing Frequency Sweeps",
+    "split": "development",
+    "sourceFiles": [],
+    "reference": {
+      "kind": "local",
+      "figure": "A time-aligned waveform and spectrogram of the same generated signal",
+      "credit": "Auto Fig benchmark reference, drawn with Matplotlib from matplotlib.mlab.specgram output"
+    },
+    "preparation": "Mix two linear chirps and small seeded noise at 320 Hz for 4.8 s. Use a 128-sample Hann window, 96-sample overlap, and power spectral density. Keep 0–80 Hz, quantize displayed power to 0.1 dB, and round waveform samples to four decimals.",
+    "prompt": "Report what the waveform and the time-frequency view reveal about this recorded signal. Align both views in time so a reader can find the crossing of the two frequency sweeps and follow each sweep on both sides of it. Use the supplied power grid and a labeled color scale.",
+    "fields": {
+      "sampleRateHz": "Uniform waveform sample rate, in Hz.",
+      "samples": "Waveform amplitudes. Sample i is at i / sampleRateHz seconds.",
+      "seconds": "The center times of the 45 spectral windows in seconds.",
+      "frequencyHz": "33 frequency bins in ascending Hz, one per row of the power grid.",
+      "powerDeciDb": "Integer grid [frequency row][time column]. Divide by 10 for power spectral density, in dB referred to one amplitude-unit squared per Hz.",
+      "windowSamples": "Hann window length, measured in samples.",
+      "overlapSamples": "Number of shared samples in adjacent windows."
+    }
+  }
+}

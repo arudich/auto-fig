@@ -121,6 +121,8 @@ Mark a preferred turn for each model and add review notes before choosing **Expo
 
 ### Engineering prompt bank
 
+The [data-reporting benchmark](evaluation/data_reporting/README.md) pairs fixed datasets with grading references. Run a case with `.venv/bin/python evaluate_drawer.py --data-case penguin-bill-trends --out evaluation/data_reporting/runs`.
+
 The comparison page includes 100 prompts grouped by engineering domain. Choose a starting point to load its passage. Each benchmark record also has an evaluator-only criterion and a development or holdout designation. The comparison page sends only the passage to the drawer. [Prompt bank](evaluation/engineering/prompts.json) · [Study design](evaluation/engineering/design.md) · [Results and figures](evaluation/engineering/results.md)
 
 Run selected live cells with the connected subscription from the project directory. Existing cells in the output folder are reused. Choose a fresh output folder for an independent repetition. Reserved prompts require an explicit flag.

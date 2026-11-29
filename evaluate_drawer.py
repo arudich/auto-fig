@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 
+from evaluation.data_reporting import cases as reporting_cases, load_case
 from export_trial import export
 from harness import for_turn, input_context, revision
 from providers import DEFAULT_MODEL, stream_http
@@ -27,6 +28,7 @@ def main():
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument('topic', nargs='?', choices=TOPICS)
     source.add_argument('--draft', type=Path, help='New text prompt for developing a reference figure.')
+    source.add_argument('--data-case', choices=reporting_cases(), help='Run a pinned data-reporting prompt.')
     parser.add_argument('--model', default=DEFAULT_MODEL, help='Defaults to Sol 6.2.')
     parser.add_argument('--style', action='store_true')
     parser.add_argument('--revise', type=Path, help='Previous trial report to revise after human review.')
@@ -41,20 +43,32 @@ def main():
         parser.error('Scoped edits require a text-only revision.')
     if bool(args.revise) != bool(args.feedback):
         parser.error('Use --revise and --feedback together.')
-    if args.draft and args.style:
+    if args.style and not args.topic:
         parser.error("Image trials use the registered test topics to keep style material separate.")
-    topic = args.topic or args.draft.stem
+    topic = args.topic or args.data_case or args.draft.stem
     args.out.mkdir(parents=True, exist_ok=True)
     stem = args.out / (topic + '-' + args.model + ('-style' if args.style else '-text'))
-    prompt = passage(topic) if args.topic else args.draft.read_text().strip()
+    dataset = None
+    if args.data_case:
+        case, dataset, digest = load_case(topic)
+        prompt = case['prompt']
+    else:
+        prompt = passage(topic) if args.topic else args.draft.read_text().strip()
     image = STYLE.read_bytes() if args.style else None
     report = dict(topic=topic, model=args.model, revision=revision(), passage=prompt,
                   styleSha256=hashlib.sha256(image).hexdigest() if image else None, commands=[])
-    context = input_context([], [], prompt)
+    context = input_context([], [], prompt, compact=args.data_case is not None)
+    if dataset is not None:
+        context = json.dumps(dict(json.loads(context), dataset=dataset, fields=case['fields'],
+                                  source=case.get('dataSource', 'Generated benchmark measurements')),
+                             ensure_ascii=False,separators=(',',':'),allow_nan=False)
+        report.update(datasetSha256=digest, inputBytes=len(context.encode()))
     if args.revise:
         previous = json.loads(args.revise.read_text())
         if previous['passage'] != prompt or previous.get('styleSha256') != report['styleSha256']:
             parser.error('Revision requires a matching passage and style condition.')
+        if previous.get('datasetSha256') != report.get('datasetSha256'):
+            parser.error('Revision requires the same benchmark data snapshot.')
         data = json.loads(context)
         data.update(previousDrawing=previous.get('rawOutput') or previous['commands'], review=args.feedback,
                     instruction="Return the complete revised drawing.")
@@ -78,7 +92,7 @@ def main():
                     raw.append(delta)
                     yield delta
             try:
-                measure(capture(), report)
+                measure(capture(), report, dataset=dataset)
             except (ValueError, KeyError, TypeError, IndexError):
                 # Keep already-requested commands available for offline renderer repairs.
                 for delta in chunks:
