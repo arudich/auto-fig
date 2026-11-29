@@ -88,7 +88,7 @@ For one development passage, run the following from the project directory. The l
 .venv/bin/python trial.py --replay trial.json
 ```
 
-Compare first text, first rendered panel, complete time and provider token counts. The app measures browser-visible changes separately. Record each diagnosis, edit, prediction, model, context and observed outcome in `harness-memory.json`; leave untested outcomes null. Inspect whether the figure answers the question, shows the mechanism, and can be read on its own. Tune on development passages. Reserve separate prompts for evaluation and report their results before using their feedback to revise the harness. Compare model or instruction changes on the same passages and distinguish single observations from repeated measurements. Luna uses low reasoning effort by default; set `AUTOFIG_RESPONSES_EFFORT` for direct trials.
+Compare first text, first rendered panel, complete time and provider token counts. The app measures browser-visible changes separately. Record each diagnosis, edit, prediction, model, context and observed outcome in `harness-memory.json`; leave untested outcomes null. Inspect whether the figure answers the question, shows the mechanism, and can be read on its own. Tune on development passages. Reserve separate prompts for evaluation and report their results before using their feedback to revise the harness. Use Sol 6.2 for new live evaluations. Compare instruction changes on the same passages and distinguish single observations from repeated measurements.
 
 ### Fast previews and offline refinement
 
@@ -100,9 +100,9 @@ Before spending allowance, replay saved commands, run the tests, and inspect the
 
 ### Reviewed reference figures
 
-Run a new text prompt through Sol with `.venv/bin/python evaluate_drawer.py --draft prompt.md --out evaluation/review`. A registered development topic such as `binary-search` defaults to Luna. Both use the direct subscription transport, the drawing contract and the studio renderer. Each invocation makes one request. Output files use stable model and condition names and are overwritten on revision.
+Run a new text prompt through Sol with `.venv/bin/python evaluate_drawer.py --draft prompt.md --out evaluation/review`. Registered topics such as `binary-search` also default to Sol 6.2. Both use the direct subscription transport, the drawing contract and the studio renderer. Each invocation makes one request. Output files use stable model and condition names and are overwritten on revision.
 
-For a handoff, pass the same topic or draft, `--model gpt-6-luna --revise PATH_TO_SOL_REPORT --feedback "your critique"`. For a single-panel draft, `--fields headline setup` locks all other fields during the merge. Keep independent first attempts and reviewed handoffs distinct when comparing results. Inspect the exported PNG and check the actual decisions, membership, and outcome before accepting a figure.
+For a handoff, pass the same topic or draft, `--revise PATH_TO_SOL_REPORT --feedback "your critique"`. For a single-panel draft, `--fields headline setup` locks all other fields during the merge. Keep independent first attempts and reviewed handoffs distinct when comparing results. Inspect the exported PNG and check the actual decisions, membership, and outcome before accepting a figure.
 
 Use `--style` on a registered topic to attach the fixed swept-collision figure from the separate example pool. The four reviewed topics are binary search, spatial trees, majority-color encoding, and same-suit encoding. No target PNG goes to the model. Keep swept collision and its variants out of the scored pool. Use identical prompt, model, reasoning effort, contract and renderer for paired trials. First-render latency is measured server-side.
 
@@ -122,7 +122,7 @@ The comparison page includes 100 prompts grouped by engineering domain. Choose a
 Run selected live cells with the connected subscription from the project directory. Existing cells in the output folder are reused. Choose a fresh output folder for an independent repetition. Reserved prompts require an explicit flag.
 
 ```sh
-.venv/bin/python evaluation/engineering/pilot.py --model luna --condition current kd-tree --out /tmp/autofig-round2
+.venv/bin/python evaluation/engineering/pilot.py --model sol --condition current kd-tree --out /tmp/autofig-sol-evaluation
 .venv/bin/python evaluation/engineering/replay.py evaluation/engineering/runs/svd--terra--computed.json --out /tmp/autofig-replay
 ```
 

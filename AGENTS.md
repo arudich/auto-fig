@@ -6,7 +6,11 @@ The products are a drawer that can explain an unfamiliar mathematical or enginee
 
 Use a single Sol 6.2 draw by default. Keep visual review, headline review, and Sol self-review available on demand, with automation and training using explicitly selected review passes. Preserve recorded model choices for existing comparisons.
 
+Use Sol 6.2 for new live project evaluations, including drawer, reviewer, library, and latency studies. Use archived observations for historical comparisons and offline replays. Wait for the user to accept Sol's drawing quality before revisiting weaker models.
+
 For each proposed harness improvement, state the difficulty in terms of something a reader needs to perceive or infer. Identify the responsible layer and an observable check. Illustrate the same check on two unrelated kinds of problem that need different pictures. If the proposal only makes sense with the original subject, symbols, layout or example, treat it as a figure edit. A specialized calculation can live in the plotting library. Its availability must leave the drawer free to choose the explanation. Put mechanically detectable defects at the rendering boundary and regression-test all affected output paths.
+
+Design a new drawing operation around the data and relationships already in the figure author's plan. Keep ordinary drawing primitives familiar. A higher-level operation should remove real decisions or computation, such as a shared scale, consistent geometry, generated labels, or a calculation that drives several marks. Show the same figure expressed both ways and compare instructions needed, emitted command size, and visual fidelity before measuring Sol's selection and latency.
 
 Separate a reader preference, an engineering guarantee and a hypothesis about figure quality. Before calling a change a quality improvement, freeze the change and comparison criteria, compare with the prior harness on independent prompt families excluded from tuning, and retain failures, regressions and costs. For reviewer changes, check agreement with held-out human judgments separately from drawer quality. Development examples and passing software tests support narrower claims. In handoffs, lead with the reusable mechanism, its evidence and what remains unknown.
 

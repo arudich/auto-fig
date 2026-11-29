@@ -1,14 +1,13 @@
 """Run one isolated direct-subscription drawing trial, or replay its commands offline."""
 import argparse
 import json
-import os
 import sys
 import time
 from pathlib import Path
 
 from app import events
 from harness import input_context, revision
-from providers import MODEL, stream_http
+from providers import DEFAULT_MODEL, stream_http
 
 
 def measure(chunks, report, *, vector_data=None, payload_kind=None, scene=()):
@@ -42,11 +41,10 @@ def main():
         report.update(mode='offline', sourceRevision=prior['revision'])
         chunks = (json.dumps(c) for c in prior['commands'])
     else:
-        report.update(mode='direct', model=MODEL, passage=args.live,
-                      reasoningEffort=os.getenv('AUTOFIG_RESPONSES_EFFORT','low') if MODEL=='gpt-6-luna' else None)
+        report.update(mode='direct', model=DEFAULT_MODEL, passage=args.live, reasoningEffort='provider default')
         prompt = input_context([],[],args.live)
         def capture():
-            for delta in stream_http('direct', prompt, lambda usage: report.update(usage=usage)):
+            for delta in stream_http('direct', prompt, lambda usage: report.update(usage=usage), model=DEFAULT_MODEL):
                 raw.append(delta)
                 yield delta
         raw = []

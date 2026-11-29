@@ -128,7 +128,7 @@ def run(row, model, condition, folder, timeout, contract_override=None, *, examp
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--model',choices=MODELS,required=True)
+    parser.add_argument('--model',choices=MODELS,default='sol',help='Defaults to Sol 6.2.')
     parser.add_argument('--condition',choices=CONDITIONS,required=True)
     parser.add_argument('ids',nargs='+')
     parser.add_argument('--split', choices=STAGES, help='Select the assigned evaluation stage. Defaults to development.')
