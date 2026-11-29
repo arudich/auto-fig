@@ -61,6 +61,24 @@ function geometryRisk(root, labels) {
   };
 }
 
+function coveredLabels(root, labels) {
+  const covers = [...root.querySelectorAll('rect,image')].filter(node=>{
+    if(node.closest('defs,clipPath'))return false;
+    const box=node.getBoundingClientRect();
+    if(box.width<120 || box.height<40)return false;
+    const style=getComputedStyle(node);
+    return Number(style.opacity)>=.95 &&
+      (node.localName==='image'||(style.fill!=='none' && Number(style.fillOpacity)>=.95));
+  }).map(node=>({node,box:node.getBoundingClientRect()}));
+  return labels.filter(label=>covers.some(({node,box})=>{
+    if(node.ownerSVGElement!==label.viewport||
+       !(label.node.compareDocumentPosition(node)&Node.DOCUMENT_POSITION_FOLLOWING))return false;
+    const width = Math.min(label.box.right,box.right)-Math.max(label.box.left,box.left);
+    const height = Math.min(label.box.bottom,box.bottom)-Math.max(label.box.top,box.top);
+    return width>.65*label.box.width && height>.22*label.box.height;
+  })).map(label=>label.text);
+}
+
 export function measureLabels(entries, {strokes=false}={}) {
   const panels = [];
   for (const [spec, art] of entries) {
@@ -71,11 +89,13 @@ export function measureLabels(entries, {strokes=false}={}) {
     try {
       const frames = new Map();
       const labels = [...root.querySelectorAll('text, g[role="img"][aria-label]')].map(node => ({
+        node,
         text: node.getAttribute('aria-label') || node.textContent,
         box: node.getBoundingClientRect(),
         viewport: node.ownerSVGElement
       })).filter(label => label.text.trim() && label.box.width && label.box.height);
       const panel = {id:spec.id, labelCount:labels.length, clipped:[], overlaps:[], overlapCount:0};
+      panel.covered=coveredLabels(root,labels);
       panels.push(panel);
       for (const {text,box,viewport} of labels) {
         if (!frames.has(viewport)) frames.set(viewport,viewportBounds(viewport,root));
@@ -119,6 +139,7 @@ export function checkPanelLayout(spec, art) {
     problems.push(a + ' overlaps ' + b);
   }
   if (panel.clipped.length) problems.push(quoted(panel.clipped[0]) + ' runs outside the panel');
+  if (panel.covered.length) problems.push(quoted(panel.covered[0]) + ' is covered by later artwork');
   if (problems.length)
     throw Error('Label layout: ' + problems.join('. ') + '. Move or shorten the labels and draw again.');
 }

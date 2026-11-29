@@ -50,7 +50,7 @@ def shape_stroke(tag, attrs):
             first = (float(attrs.get('x1',attrs.get('x',0))),float(attrs.get('y1',attrs.get('y',0))))
             last = (float(attrs.get('x2',0)),float(attrs.get('y2',0)))
             return stroke_samples([first,last])
-        if tag in ('polyline', 'polygon'):
+        if tag in ('polyline', 'dataPolyline', 'polygon'):
             numbers = [float(x) for x in re.split(r'[,\s]+',attrs.get('points','').strip()) if x]
             points = list(zip(numbers[::2], numbers[1::2]))
             if tag == 'polygon' and points:
@@ -261,3 +261,90 @@ def fit_scope_text(marks, width, height):
 def fit_viewport_text(marks, width, height):
     """Correct small edge overruns while keeping all text in its authored view."""
     return map_viewports(marks,width,height,fit_scope_text)
+
+
+def filled_rect(attrs):
+    try:
+        if ('transform' in attrs or attrs.get('fill') in (None,'none','transparent') or
+                float(attrs.get('opacity',1))*float(attrs.get('fill-opacity',1)) < .95):
+            return None
+        x,y,w,h = (float(attrs[key]) for key in ('x','y','width','height'))
+        return (x,y,x+w,y+h) if w>=120 and h>=40 else None
+    except (KeyError,TypeError,ValueError):
+        return None
+
+
+def protect_scope(marks, width, height):
+    """Keep labels just above plot backgrounds and stop same-ink leaders at labels."""
+    rects = [(i,box) for i,(tag,attrs,_) in enumerate(marks)
+             if tag=='rect' and isinstance(attrs,dict) and (box:=filled_rect(attrs))]
+    labels = {i:box for i,(tag,attrs,text) in enumerate(marks)
+              if tag=='text' and isinstance(attrs,dict) and 'transform' not in attrs
+              and text.strip() and (box:=text_box(attrs,text))}
+    moved = list(marks)
+    front = []
+    for i, (x0,y0,x1,y1) in labels.items():
+        for j,(left,top,right,bottom) in rects:
+            horizontal = min(x1,right)-max(x0,left)
+            if j<=i or horizontal < .7*(x1-x0) or not y0 < top < y1 or y1 > bottom:
+                continue
+            tag,attrs,label = moved[i]
+            dy=top-y1-3
+            above=(x0,y0+dy,x1,y1+dy)
+            if above[1]>=4 and not any(box_overlaps(above,other) for k,other in labels.items() if k!=i):
+                moved[i]=[tag,dict(attrs,y=float(attrs['y'])+dy),label]
+                labels[i]=above
+            else:
+                # If the heading has no free lane, keep it visible over the
+                # background. Don't change its coordinates or obscure the trace.
+                front.append(i)
+            break
+    same_ink = defaultdict(list)
+    for i,box in labels.items():
+        same_ink[moved[i][1].get('fill')].append(box)
+    for i,(tag,attrs,value) in enumerate(moved):
+        if tag!='polyline' or not isinstance(attrs,dict) or 'transform' in attrs or 'marker-end' in attrs:
+            continue
+        boxes=same_ink.get(attrs.get('stroke'))
+        if not boxes or not attrs.get('points'):
+            continue
+        points=leader_points(attrs['points'])
+        # An untyped, long polyline is likely to be data or geometry.
+        if not 2<=len(points)<=3:
+            continue
+        for box in boxes:
+            if inside(points[-1],box) and any(not inside(p,box) for p in points[:-1]):
+                points=stop_at_label(points,box)
+                moved[i]=[tag,dict(attrs,points=' '.join(f'{x:.3f},{y:.3f}' for x,y in points)),value]
+                break
+    if not front:
+        return moved
+    deferred=set(front)
+    return [mark for i,mark in enumerate(moved) if i not in deferred] + [moved[i] for i in front]
+
+
+def leader_points(value):
+    try:
+        values=[float(n) for n in re.split(r'[,\s]+',value.strip()) if n]
+    except (AttributeError,ValueError):
+        return []
+    return list(zip(values[::2],values[1::2]))
+
+
+def inside(point, box):
+    x,y=point
+    return box[0]<=x<=box[2] and box[1]<=y<=box[3]
+
+
+def stop_at_label(points, box):
+    first=len(points)-1
+    while inside(points[first-1],box):
+        first-=1
+    a,b=points[first-1:first+1]
+    t=max((lo-v)/(w-v) if v<lo else (hi-v)/(w-v)
+          for v,w,lo,hi in zip(a,b,box[:2],box[2:]) if v<lo or v>hi)
+    return [*points[:first],tuple(v+t*(w-v) for v,w in zip(a,b))]
+
+
+def protect_vector_labels(marks, width, height):
+    return map_viewports(marks,width,height,protect_scope)

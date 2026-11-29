@@ -5,6 +5,60 @@ import figures
 
 
 class VectorTests(unittest.TestCase):
+    def test_heatmap_uses_one_contiguous_raster_and_ascending_data_coordinates(self):
+        import base64
+        from io import BytesIO
+        from PIL import Image
+
+        panel = dict(kind='vector', height=360, program="""
+            fig.heatmap([30,20,800,320],{
+              columns:[0,1,2],rows:[5,6],values:[[0,1,2],[3,4,5]],
+              range:[0,5],xLabel:'Position',yLabel:'Time',title:'Measured Field',
+              legend:'PSD (dB re 1 amplitude unit²/Hz)'
+            });
+        """)
+        art = ElementTree.fromstring(figures.render(panel))
+        image, legend = art.findall('{*}image')
+        self.assertTrue(image.get('clip-path').startswith('url(#autofig-raster-'))
+        self.assertEqual(image.get('image-rendering'),'pixelated')
+        for mark,size in [(image,(3,2)),(legend,(1,64))]:
+            with Image.open(BytesIO(base64.b64decode(mark.get('href').split(',')[1]))) as png:
+                self.assertEqual(png.size,size)
+                self.assertEqual(png.getchannel('A').getextrema(),(255,255))
+                self.assertGreater(sum(png.getpixel((0,0))[:3]),sum(png.getpixel((0,size[1]-1))[:3]))
+
+    def test_saved_headings_and_leaders_avoid_paint_order_collisions(self):
+        panel = dict(kind='vector',height=280,program="""
+            fig.text(140,75,'Series Heading',18);
+            fig.rect({x:32,y:71,width:600,height:120,fill:'#edf3f7'});
+            fig.path([[300,111],[360,129],[412,129]],colors.blue.ink,1.8);
+            fig.text(412,129,'Sample label',17,colors.blue.ink);
+        """)
+        art=ElementTree.fromstring(figures.render(panel))
+        heading=next(el for el in art.findall('{*}text') if el.text=='Series Heading')
+        self.assertLess(float(heading.get('y')),65)
+        points=art.find('{*}polyline').get('points').split()
+        self.assertLess(float(points[-1].split(',')[0]),390)
+
+    def test_data_polyline_preserves_vertices_near_same_color_text(self):
+        panel = dict(kind='vector',height=240,program="""
+            const f=fig.frame([60,20,500,160],[0,2],[0,2]);
+            f.path([[0,0],[1,1],[2,2]],colors.blue.ink);
+            fig.text(560,20,'2.0',18,colors.blue.ink);
+        """)
+        art=ElementTree.fromstring(figures.render(panel))
+        self.assertEqual(art.find('{*}polyline').get('points').split()[-1],'560.00,20.00')
+
+    def test_spatial_scatter_accepts_named_palette_roles(self):
+        panel = dict(kind='vector',height=250,program="""
+            const f=fig.space3d([40,20,550,190],[[0,0,0],[2,2,2]]);
+            f.scatter([[0,0,0],[0,1,0]],{groups:[1,0],palette:[colors.blue,colors.orange]});
+        """)
+        art=ElementTree.fromstring(figures.render(panel))
+        tones=[circle.get('fill') for circle in art.findall('{*}circle')]
+        self.assertEqual(len(set(tones)),2)
+        self.assertTrue(all(tone.startswith('#') for tone in tones))
+
     def test_axes_and_frames_accept_ordinary_scalar_functions(self):
         panel=dict(kind='vector',title='',height=300,program="""
             const f=fig.axes([30,10,460,250],{
@@ -97,6 +151,14 @@ class VectorTests(unittest.TestCase):
         label=ElementTree.fromstring(figures.render(panel)).find('{*}text')
         self.assertEqual(label.get('font-size'),'18')
         self.assertEqual(label.get('y'),'32.0')
+
+    def test_label_box_promotes_small_requests_to_the_readable_floor(self):
+        panel = dict(kind='composition', rows=['caption'], blocks={'caption': dict(
+            kind='vector', height=44, program="fig.textBox([20,6,500,27],'A short note',{size:13})")})
+        root = ElementTree.fromstring(figures.render(panel))
+        label = next(label for label in root.iter('{http://www.w3.org/2000/svg}text')
+                     if label.text == 'A short note')
+        self.assertEqual(label.get('font-size'), '14')
 
     def test_box_preserves_authored_line_breaks_even_when_they_could_fit(self):
         panel = dict(kind='vector', height=240, program=r"""

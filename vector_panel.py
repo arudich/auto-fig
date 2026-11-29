@@ -1,5 +1,7 @@
 """Compute static SVG marks in an isolated, resource-limited QuickJS process."""
 from functools import lru_cache
+import base64
+from io import BytesIO
 import json
 import math
 from pathlib import Path
@@ -11,6 +13,7 @@ from xml.etree.ElementTree import Element, SubElement, tostring
 TAGS = set('path polygon polyline rect circle ellipse line text'.split())
 ATTRS = set('d points x y x1 y1 x2 y2 cx cy r rx ry width height transform fill stroke stroke-width stroke-dasharray stroke-linecap stroke-linejoin opacity fill-opacity stroke-opacity fill-rule marker-end paint-order shape-rendering font-family font-size font-weight text-anchor dominant-baseline'.split())
 TEXT_ATTRS = ATTRS | {'letter-spacing'}
+MIN_EMBEDDED_HEIGHT = 36
 JS_LITERAL = re.compile(r""" //[^\n]* | /\*[\s\S]*?\*/ |
                               (?P<string>"(?:[^"\\\r\n]|\\.)*"|'(?:[^'\\\r\n]|\\.)*') """, re.X)
 MATH_SPAN = re.compile(r'(?<!\\)\$(?:[^$\\\r\n]|\\.)+\$')
@@ -98,7 +101,7 @@ def _vector_layout(encoded, canvas_width, encoded_palette, embedded):
     panel = json.loads(encoded)
     height=panel.get('height',600)
     source=panel.get('program')
-    minimum=72 if embedded else 180
+    minimum=MIN_EMBEDDED_HEIGHT if embedded else 180
     if type(height) is not int or not minimum<=height<=1800:
         raise ValueError(f'Vector height must be {minimum}–1800.')
     if not isinstance(source,str) or not 1<=len(source)<=40000:
@@ -140,7 +143,48 @@ def _vector_layout(encoded, canvas_width, encoded_palette, embedded):
     if fit_labels and 'views' in panel:
         from vector_labels import grow_matched_views
         marks, height = grow_matched_views(marks, height)
+    from vector_labels import protect_vector_labels
+    marks = protect_vector_labels(marks, canvas_width, height)
     return marks_svg(marks, height, canvas_width=canvas_width, fit_labels=fit_labels), height
+
+
+def raster_grid(parent, attrs, index):
+    """One continuous image keeps adjacent cells free of SVG antialiasing seams."""
+    from matplotlib import colormaps
+    import numpy as np
+    from PIL import Image
+
+    required = {'bounds','grid','scale','range','palette'}
+    if not isinstance(attrs,dict) or not required<=attrs.keys() or attrs.keys()-required-{'clip'}:
+        raise ValueError('Invalid raster grid.')
+    bounds = attrs['bounds']
+    clip = attrs.get('clip')
+    for region in (bounds,) if clip is None else (bounds,clip):
+        if (not isinstance(region,list) or len(region)!=4 or
+                not all(type(n) in (int,float) and math.isfinite(n) for n in region) or min(region[2:])<=0):
+            raise ValueError('Raster bounds must be finite and have positive area.')
+    grid = np.asarray(attrs['grid'],dtype=float)
+    if grid.ndim!=2 or not 0<grid.size<=16000 or not np.isfinite(grid).all():
+        raise ValueError('Use a rectangular heatmap with 1–16000 finite values.')
+    if attrs['palette'] not in ('magma','viridis','cividis','inferno','plasma'):
+        raise ValueError('Choose a supported heatmap palette.')
+    low,high = attrs['range']
+    scale = attrs['scale']
+    if not all(type(n) in (int,float) and math.isfinite(n) for n in (low,high,scale)) or high<=low or scale<=0:
+        raise ValueError('Use increasing color limits and a positive divisor.')
+    colors = colormaps[attrs['palette']](np.clip((grid[::-1]/scale-low)/(high-low),0,1),bytes=True)
+    buffer = BytesIO()
+    Image.fromarray(colors).save(buffer,format='PNG')
+    geometry = ('x','y','width','height')
+    image = dict(zip(geometry,map(str,bounds)), preserveAspectRatio='none',
+                 href='data:image/png;base64,'+base64.b64encode(buffer.getvalue()).decode())
+    image['image-rendering']='pixelated'
+    if clip is not None:
+        ident=f'autofig-raster-{index}'
+        region=SubElement(parent,'clipPath',id=ident)
+        SubElement(region,'rect',dict(zip(geometry,map(str,clip))))
+        image['clip-path']=f'url(#{ident})'
+    SubElement(parent,'image',image)
 
 
 def marks_svg(marks, canvas_height, *, canvas_width=1000, fit_labels=False):
@@ -161,7 +205,7 @@ def marks_svg(marks, canvas_height, *, canvas_width=1000, fit_labels=False):
     arrow_ids={}
     definitions=None
     parent = root
-    for tag,attrs,value in marks:
+    for index,(tag,attrs,value) in enumerate(marks):
         if tag == 'g' and attrs == {} and value == '':
             continue
         if tag == 'viewport':
@@ -176,6 +220,11 @@ def marks_svg(marks, canvas_height, *, canvas_width=1000, fit_labels=False):
                 raise ValueError('Unmatched snapshot boundary.')
             parent = root
             continue
+        if tag == 'rasterGrid':
+            raster_grid(parent,attrs,index)
+            continue
+        if tag == 'dataPolyline':
+            tag = 'polyline'
         if tag not in TAGS or not isinstance(attrs,dict) or attrs.keys()-(TEXT_ATTRS if tag=='text' else ATTRS):
             raise ValueError(f'Unsupported vector element or attribute on {tag}.')
         if tag=='line':

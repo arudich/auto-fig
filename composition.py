@@ -13,7 +13,7 @@ from evidence_frames import (
 from flow_block import flow_svg, min_flow_width, prepare_flow, shared_flow_direction
 from graph_block import graph_height, graph_svg, min_graph_width
 from math_labels import math_clauses
-from vector_panel import marks_svg, vector, vector_layout
+from vector_panel import MIN_EMBEDDED_HEIGHT, marks_svg, vector, vector_layout
 
 
 WIDTH, MARGIN, GUTTER = 1000, 24, 26
@@ -309,8 +309,8 @@ def block_height(block,width,roles):
     if kind=='graph':
         return graph_height(block)
     h=block.get('height',250)
-    if type(h) is not int or not 72<=h<=900:
-        raise ValueError('Use a custom block height of 72–900.')
+    if type(h) is not int or not MIN_EMBEDDED_HEIGHT<=h<=900:
+        raise ValueError(f'Use a custom block height of {MIN_EMBEDDED_HEIGHT}–900.')
     if 'views' in block and block.get('fitLabels', True):
         return vector_layout(dict(block,height=h),canvas_width=width,roles=roles)[1]
     return h

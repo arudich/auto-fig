@@ -6,8 +6,10 @@ const fig = (() => {
       'text-anchor': anchor, 'dominant-baseline': 'middle'}, content);
   }
   function textBox([x, y, width, height], content, {
-    size = 19, minSize = 15, weight = 600, color = ink, align = 'left'
+    size = 19, minSize, weight = 600, color = ink, align = 'left'
   } = {}) {
+    size = Math.max(size, 14);
+    minSize ??= Math.min(size, 15);
     draw('textBox', {x, y, width, height, size, minSize, weight, color, align}, content);
   }
   function line(a, b, color = ink, width = 2) {
@@ -29,12 +31,12 @@ const fig = (() => {
   function rect(attributes) {
     draw('rect',attributes);
   }
-  function path(points, color = ink, fill = 'none', weight = 3) {
+  function path(points, color = ink, fill = 'none', weight = 3, lineTag = 'polyline') {
     if (typeof fill === 'number') {
       weight = fill;
       fill = 'none';
     }
-    draw(fill === 'none' ? 'polyline' : 'polygon', {
+    draw(fill === 'none' ? lineTag : 'polygon', {
       points: points.map(p => p.map(n => n.toFixed(2)).join(',')).join(' '),
       fill, stroke: color, 'stroke-width': weight, 'stroke-linejoin': 'round'});
   }
@@ -49,7 +51,7 @@ const fig = (() => {
       throw Error('frame needs positive dimensions and increasing limits');
     const at = (x, y) => [left + width * (x-xmin)/(xmax-xmin), top + height * (ymax-y)/(ymax-ymin)];
     function dataPath(points, color, fill, weight) {
-      path(points.map(p => at(...p)), color, fill, weight);
+      path(points.map(p => at(...p)), color, fill, weight, 'dataPolyline');
     }
     function curve(fn, lo = xmin, hi = xmax, color = ink, fillTo) {
       const points = Array.from({length: 513}, (_, i) => {
@@ -115,11 +117,12 @@ const fig = (() => {
     return Array.from({length:Math.min(20,last-first+1)},(_,i)=>(i+first)*step);
   }
   // The rectangle includes room for axis labels. All returned plot helpers use data units.
-  function axes([left,top,width,height], {x,y,xLabel='',yLabel='',xTicks,yTicks}={}) {
+  function axes([left,top,width,height], {x,y,xLabel='',yLabel='',xTicks,yTicks,title='',gridlines=true}={}) {
     if (width<180 || height<145 || ![left,top,width,height].every(Number.isFinite))
       throw Error('Give axes a rectangle at least 180 wide and 145 high.');
-    const w=width-75,h=height-79;
-    const horizontal=[left+56,top+32,w,h];
+    const inset=title && yLabel ? 26 : 0;
+    const w=width-75,h=height-79-inset;
+    const horizontal=[left+56,top+32+inset,w,h];
     const f=frame(horizontal,x,y);
     const ticks = (specified,limits,target) => {
       if (specified===undefined) return axisTicks(limits,target);
@@ -134,18 +137,64 @@ const fig = (() => {
     const bottom=f.at(xmin,ymin)[1];
     for (const tick of ticks(xTicks,x,Math.max(2,Math.min(8,Math.floor(w/67))))) {
       const p=f.at(tick,ymin);
-      line(p,f.at(tick,ymax),grid,1);
+      if(gridlines)line(p,f.at(tick,ymax),grid,1);
       text(p[0],bottom+15,number(tick),15,muted);
     }
     for (const tick of ticks(yTicks,y,Math.max(2,Math.min(7,Math.floor(h/44))))) {
       const p=f.at(xmin,tick);
-      line(p,f.at(xmax,tick),grid,1);
+      if(gridlines)line(p,f.at(xmax,tick),grid,1);
       text(p[0]-8,p[1],number(tick),15,muted,'end');
     }
     f.line([xmin,ymin],[xmax,ymin],muted,1.5);
     f.line([xmin,ymin],[xmin,ymax],muted,1.5);
-    if(yLabel)text(horizontal[0],top+15,yLabel,17,ink,'start');
+    if(title)textBox([horizontal[0],top,w,30],title,{size:20,weight:700});
+    if(yLabel)text(horizontal[0],top+15+inset,yLabel,17,ink,'start');
     if(xLabel)text(horizontal[0]+w/2,bottom+35,xLabel,17,ink);
+    return f;
+  }
+  function cellExtent(centers) {
+    if (!Array.isArray(centers) || centers.length<2 || !centers.every(Number.isFinite))
+      throw Error('A heatmap axis needs two or more finite bin centers.');
+    const last=centers[centers.length-1], step=(last-centers[0])/(centers.length-1);
+    if (!(step>0) || centers.some((v,i)=>Math.abs(v-centers[0]-i*step)>step*1e-5))
+      throw Error('A heatmap uses regular, ascending bin centers.');
+    return [centers[0]-step/2,last+step/2];
+  }
+  function heatmap([left,top,width,height], {
+    columns, rows, values, divisor=1, range, palette='magma', legend='Value',
+    x=cellExtent(columns), y=cellExtent(rows), ...labels
+  }) {
+    const xd=cellExtent(columns), yd=cellExtent(rows);
+    const f=axes([left,top,width-142,height],{x,y,...labels,gridlines:false});
+    const plot=([a,b],[c,d])=>{
+      const [sx,sy]=f.at(a,d), [ex,ey]=f.at(b,c);
+      return [sx,sy,ex-sx,ey-sy];
+    };
+    if (!Array.isArray(values) || values.length!==rows.length ||
+        values.some(row=>!Array.isArray(row)||row.length!==columns.length))
+      throw Error('Use one heatmap row per vertical bin and one value per horizontal bin.');
+    if (!(Number.isFinite(divisor) && divisor>0))
+      throw Error('The heatmap divisor must be positive.');
+    if (range===undefined) {
+      const raw=values.flat();
+      const lo=Math.min(...raw)/divisor, hi=Math.max(...raw)/divisor;
+      range=lo===hi?[lo-.5,hi+.5]:[lo,hi];
+    }
+    const clip=plot(x,y);
+    const raster=(bounds,grid,scale,area)=>marks.push(['rasterGrid',{bounds,clip:area,grid,scale,range,palette},'']);
+    raster(plot(xd,yd),values,divisor,clip);
+    const legendHeight = legend.length > 16 ? 60 : 36;
+    const sx=clip[0]+clip[2]+19, sy=clip[1]+legendHeight+14;
+    const sh=Math.min(220,clip[3]-legendHeight-24);
+    if(sh<18)throw Error('Give the heatmap legend more vertical room.');
+    textBox([sx,clip[1]-1,125,legendHeight],legend,{size:16,weight:700});
+    const [low,high]=range;
+    raster([sx,sy,16,sh],Array.from({length:64},(_,i)=>[low+(high-low)*i/63]),1);
+    for(const v of [high,(low+high)/2,low]){
+      const yy=sy+sh*(high-v)/(high-low);
+      line([sx+16,yy],[sx+22,yy],ink,1);
+      text(sx+28,yy,String(+v.toPrecision(4)),15,ink,'start');
+    }
     return f;
   }
   function grid([left, top, width, height], rows, columns) {
@@ -314,10 +363,22 @@ const fig = (() => {
       const sides = [[[0,2,3,1],[4,5,7,6]],[[0,1,5,4],[2,6,7,3]],[[0,4,6,2],[1,3,7,5]]];
       faces(sides.map((choices,i)=>({points:choices[Number(towardsViewer[i]>=0)].map(j=>points[j]),fill,stroke:color})));
     }
-    return {at, faces, box,
+    function scatter(points, {groups, palette=[ink], radius=3, opacity=.85}={}) {
+      const fills = palette.map(color => typeof color === 'string' ? color : color?.ink);
+      if (!Array.isArray(points) || points.length>4000 || !points.every(position) ||
+          !fills.length || !fills.every(color=>typeof color==='string') ||
+          (groups!==undefined && (!Array.isArray(groups)||groups.length!==points.length||
+           groups.some(i=>!Number.isInteger(i)||i<0||i>=palette.length))))
+        throw Error('Give 3D points and one palette index per point.');
+      points.forEach((point,i)=>{
+        const [cx,cy]=at(point);
+        draw('circle',{cx,cy,r:radius,opacity,fill:fills[groups?.[i]??0]});
+      });
+    }
+    return {at, faces, box, scatter,
       line: (a,b,color,width)=>line(at(a),at(b),color,width),
       arrow: (a,b,color)=>arrow(at(a),at(b),color),
-      path: (points,color,fill,weight)=>path(points.map(at),color,fill,weight),
+      path: (points,color,fill,weight)=>path(points.map(at),color,fill,weight,'dataPolyline'),
       label: (point,content,color)=>callout(at(point),content,color)};
   }
   // Label snapshots once and compare each value at the same column across rows.
@@ -461,5 +522,5 @@ const fig = (() => {
     text(x+17,y,marker,16,'#ffffff');
     text(x+40,y,label,19,ink,'start');
   }
-  return {frame,axes,grid,strip,sampleTrace,space3d,text,textBox,line,path,arrow,circle,rect,couplings,snapshots,compare,probe,callout,stateRows,section};
+  return {frame,axes,heatmap,grid,strip,sampleTrace,space3d,text,textBox,line,path,arrow,circle,rect,couplings,snapshots,compare,probe,callout,stateRows,section};
 })();
