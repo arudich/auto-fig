@@ -1,6 +1,6 @@
 # Human Figure Reviews
 
-67 annotated conversation turns, 13 additional Studio follow-ups and 3 marked branch preferences. Each observation links an editorial interpretation to the original words or selection event. An approval applies to the version and scope the reader actually judged.
+68 annotated conversation turns, 13 additional Studio follow-ups and 3 marked branch preferences. Each observation links an editorial interpretation to the original words or selection event. An approval applies to the version and scope the reader actually judged.
 
 [Historical comparisons](comparisons.json) · [Human observations](observations.jsonl) · [Image provenance](evidence.json) · [Blind-review results](summary.json) · [Original conversation](transcripts/) · [Studio histories](studio/) · [Recording the next review](MAINTENANCE.md)
 
@@ -1152,5 +1152,22 @@ Okay. So, which step heads for the valley floor? Position x selects a point. Los
 <details><summary>Original words</summary>
 
 Although I do not understand every step, I think this is a very good figure, and you can mark this as ready for... You can mark this as a good example. Still, I think we should expect it to be an extremely hard one in training data, and I would be surprised if we ever reached this quality from a simple question about explaining LBFGS. But that is honestly what I am aiming for. So, now decide our next research direction. How can we continue to pursue an extreme level of polish, working from what we have?
+
+</details>
+
+### Hysteresis
+
+**T156** [hysteresis-full-reviewed reviewed PNG snapshot](images/7a1b5f3aad5a6ff7ad6db0610fcd2dd99dcd93123a08ff4cc15a05b486a53f8d.png) · [hysteresis-compact-reviewed reviewed PNG snapshot](images/08fc40f12aa201750094c47d3769b284d6c30baadb7160ab8749a19f37d6d5ef.png)
+
+- Keep · story — The full figure needs one slide because it makes the central comparison directly.
+- Accept · acceptance — The reader accepts this exact full-reference figure as a good standalone explanation.
+- Change · typography — The compact figure’s principal strokes are too thin for comfortable reading.
+- Preference · comparison — The reader prefers the full figure for how it reads with the same information.
+- Change · typography — The reader wants large bold labels.
+- Change · encoding — The reader wants a compact operation that makes a shared visual and creative color coding easy to express.
+
+<details><summary>Original words</summary>
+
+Okay, the full hysteresis figure I think is very solid. It makes its point in one slide when only one slide is necessary. So yeah, the full hysteresis figure is very good. Repaired compact hysteresis, I'm immediately noticing a plot with thinner, harder to read lines. It has the same information I would get there, but it's definitely not as fun to read. It doesn't have the large bold labels, and it doesn't... yeah. So, like if the large bold labels are something that the model had to figure out on its own because it wasn't in the library, and in the repaired version the model was using the tools available, and that's why we end up with these two plots and none of the creative, like, color coding, then yeah, that is evidence that we just need to make our API simple, elegant, and expressive so that we can get something more like the first plot.
 
 </details>
