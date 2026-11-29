@@ -10,6 +10,10 @@ from xml.etree.ElementTree import Element, SubElement, tostring
 TAGS = set('path polygon polyline rect circle ellipse line text'.split())
 ATTRS = set('d points x y x1 y1 x2 y2 cx cy r rx ry width height transform fill stroke stroke-width stroke-dasharray stroke-linecap stroke-linejoin opacity fill-opacity stroke-opacity fill-rule marker-end font-family font-size font-weight text-anchor dominant-baseline'.split())
 TEXT_ATTRS = ATTRS | {'letter-spacing'}
+JS_LITERAL = re.compile(r""" //[^\n]* | /\*[\s\S]*?\*/ |
+                              (?P<string>"(?:[^"\\\r\n]|\\.)*"|'(?:[^'\\\r\n]|\\.)*') """, re.X)
+MATH_SPAN = re.compile(r'(?<!\\)\$(?:[^$\\\r\n]|\\.)+\$')
+MATH_ESCAPE = re.compile(r'\\(?:\\|([A-Za-z]{2,})\b)')
 PRELUDE = """
 const marks=[];
 function draw(tag,attrs,text=''){
@@ -30,6 +34,41 @@ def state_rows(panel):
                         (data.rows.some(row => row.length === 3) ? ' · Blue outline: selected column' : '');
                       fig.text(44,(data.rows.length+1)*44+44,legend,18,'#355f97','start');""",
     })
+
+
+def restore_math_labels(ctx, source, output):
+    """Restore single TeX backslashes consumed by ordinary JavaScript string literals."""
+    if '$' not in source or '\\' not in source:
+        return output
+    from quickjs import JSException
+
+    replacements = {}
+
+    def preserve(match):
+        return '\\' + match[0] if match[1] else match[0]
+
+    for match in JS_LITERAL.finditer(source):
+        literal = match['string']
+        if not literal:
+            continue
+        repaired = MATH_SPAN.sub(lambda span: MATH_ESCAPE.sub(preserve, span[0]), literal)
+        if repaired != literal:
+            try:
+                label = ctx.eval('(' + literal + ')')
+                corrected = ctx.eval('(' + repaired + ')')
+            except JSException:
+                continue
+            replacements.setdefault(label, set()).add(corrected)
+    if not replacements:
+        return output
+    marks = json.loads(output)
+    for mark in marks:
+        if mark[0] == 'text' and mark[2] in replacements:
+            corrections = replacements[mark[2]]
+            if len(corrections) != 1:
+                raise ValueError('Use escaped backslashes or String.raw in ambiguous math labels.')
+            mark[2] = next(iter(corrections))
+    return json.dumps(marks, ensure_ascii=True, separators=(',', ':'))
 
 
 def vector(panel):
@@ -143,10 +182,12 @@ if __name__=='__main__':
     try:
         ctx.eval(PRELUDE)
         ctx.eval(Path(__file__).with_name('vector_tools.js').read_text())
-        ctx.eval('(()=>{'+sys.stdin.read()+'\n})()')
+        source = sys.stdin.read()
+        ctx.eval('(()=>{'+source+'\n})()')
         output=ctx.eval('JSON.stringify(marks)')
         if not isinstance(output,str) or len(output)>1500000:
             raise ValueError('Vector output too large.')
+        output=restore_math_labels(ctx,source,output)
         print(output)
     except Exception as exc:
         sys.exit(str(exc))

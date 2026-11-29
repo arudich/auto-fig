@@ -81,5 +81,9 @@ def join():
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('stage',choices=['prepare','join'])
+    parser.add_argument('--study',type=Path,default=HERE)
     stages = {'prepare': prepare, 'join': join}
-    stages[parser.parse_args().stage]()
+    args = parser.parse_args()
+    HERE = args.study.resolve()
+    PACKET = ROOT / '.local' / (HERE.name + '-grading')
+    stages[args.stage]()

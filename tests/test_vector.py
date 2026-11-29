@@ -86,3 +86,18 @@ class VectorTests(unittest.TestCase):
                 panel = dict(kind='vector', title='State',
                              program=f"fig.stateRows({box},['Left','Right'],{rows})")
                 figures.render(panel)
+
+    def test_math_escapes_survive_ordinary_javascript_literals(self):
+        program = r"""
+          fig.text(50,30,'$P_{\mathrm{cr}}=\pi^2 EI/L^2$');
+          fig.text(50,60,"At $|x|\leq 1$, use $\frac{1}{2}$.");
+          fig.text(50,90,'$\sqrt{4}$');
+          fig.text(50,120,'$\pi$');
+          fig.text(50,150,'$\\pi$');
+          fig.text(150,50,'ordinary text');
+        """
+        root = ElementTree.fromstring(figures.render(dict(kind='vector', title='Formula', program=program)))
+        self.assertEqual([node.get('aria-label') for node in root[:-1]],
+                         [r'$P_{\mathrm{cr}}=\pi^2 EI/L^2$', r'At $|x|\leq 1$, use $\frac{1}{2}$.',
+                          r'$\sqrt{4}$',r'$\pi$',r'$\pi$'])
+        self.assertEqual(root[-1].text, 'ordinary text')
