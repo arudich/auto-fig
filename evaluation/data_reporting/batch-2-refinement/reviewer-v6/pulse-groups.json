@@ -1,0 +1,187 @@
+{
+  "id": "pulse-groups",
+  "model": "gpt-6.2-sol",
+  "condition": "reviewer-v6",
+  "commands": [],
+  "previewSha256": "678c440c0557d4694ba4c795b1286badb91c7f56de3f8a546d934fa902838cb0",
+  "reviewImage": "evaluation/human/reader-rooms/images/678c440c0557d4694ba4c795b1286badb91c7f56de3f8a546d934fa902838cb0.png",
+  "originalObjective": "Show what upwind and Lax–Wendroff do to the same transported square pulse. Use the supplied exact solution to make the differences visible.",
+  "prompt": "{\"originalQuestion\": \"Show what upwind and Lax–Wendroff do to the same transported square pulse. Use the supplied exact solution to make the differences visible.\", \"readerRequest\": \"\"}",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nBefore proposing an edit, inspect the picture for hidden glyphs under later artwork, leaders that touch letters, and unintended background-colored seams between adjacent samples. A blocky raster can still be correct. Check whether a repeated view preserves the same coordinates and shows the changing state of the evidence as well as the moving summary marks. When the data's changing membership or category explains that movement, check whether the individual marks carry the same category encoding as the summary. Check annotation economy: keep labels that identify measurements or explain a relationship, and flag text that only names already-obvious negative space. Name each material defect you can actually point to, then prioritize one coherent repair. A clean panel with visible evidence can be kept.\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n\nInspect each check independently before deciding whether to revise. Record defects in findings, including secondary defects that matter to the reader. Leave a field empty when it passes. Put descriptions of what works in trace and preserve.\n\n- headings: read the main title and actual subheadings independently of the brief. Naming the methods or a recognizable operation can establish the subject. Identify a missing subject or an unsolicited question heading.\n- legibility: inspect letters and ticks at the edges and guides that meet or cross text. Identify each visible collision or crop. Compare the space above and below an axis label with the spacing inside the two linked sections, and flag conspicuously cramped or detached labels.\n- quantities: read the actual words immediately beside the main values. Identify any unspecified object, units, group or denominator. Ask if the settings say what happens in one update, trial or unit of measurement. A number that can be deduced by adding the plotted parts can still need a plain label.\n- symbols: locate a key or direct label for each unfamiliar event or marker. Report when the association has to be deduced from color or proximity, or a text explanation is cropped so the symbol's mapping is ambiguous.\n- uncertainty: state what the shaded interval covers and what visible evidence identifies how it was obtained. Flag missing scope, a pointwise interval presented as if it described the whole curve, and an unexplained interval method when the interval is a central result. Describe missing information separately from suspected calculation errors.\n- setup: follow the original state through the operation to the outcome, where that sequence is needed. If the figure compares a result to a reference, check that the reference has a visible meaning and the reader knows what operation or input produced it.\n- economy: look at all small print and settings. Name technical terms that only repeat an accessible definition and raw identifier lists that merely repeat the visual's categorical counts or relationships. When a list compensates for hard-to-follow marks, propose making those marks readable. Keep detail that adds evidence.\n- credits: distinguish the study's identity from a bibliographic source line. If a source footer is doing both jobs, propose carrying the necessary context in the title or labels and keeping the citation with the metadata. Preserve on-canvas attribution justified by the brief.\n- grouping: compare where the shared settings and shared key are placed and whether spacing, alignment or a common enclosure makes them read as a group. Check which items get the strongest color and why. Give layout advice when accent or loose placement creates a second reading path. Uniform type and neutral grouping can work.\n\nUse observation for the highest-priority problem and instruction for one coherent edit that preserves the important evidence. Return finish only when no material defect remains.",
+  "responseFormat": {
+    "type": "json_schema",
+    "name": "visual_edit_review",
+    "strict": true,
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "findings",
+        "decision",
+        "trace",
+        "observation",
+        "instruction",
+        "preserve"
+      ],
+      "properties": {
+        "findings": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "headings",
+            "legibility",
+            "quantities",
+            "symbols",
+            "uncertainty",
+            "setup",
+            "economy",
+            "credits",
+            "grouping"
+          ],
+          "properties": {
+            "headings": {
+              "type": "string",
+              "description": "One specific visible issue, or empty if this check passes."
+            },
+            "legibility": {
+              "type": "string",
+              "description": "One specific visible issue, or empty if this check passes."
+            },
+            "quantities": {
+              "type": "string",
+              "description": "One specific visible issue, or empty if this check passes."
+            },
+            "symbols": {
+              "type": "string",
+              "description": "One specific visible issue, or empty if this check passes."
+            },
+            "uncertainty": {
+              "type": "string",
+              "description": "One specific visible issue, or empty if this check passes."
+            },
+            "setup": {
+              "type": "string",
+              "description": "One specific visible issue, or empty if this check passes."
+            },
+            "economy": {
+              "type": "string",
+              "description": "One specific visible issue, or empty if this check passes."
+            },
+            "credits": {
+              "type": "string",
+              "description": "One specific visible issue, or empty if this check passes."
+            },
+            "grouping": {
+              "type": "string",
+              "description": "One specific visible issue, or empty if this check passes."
+            }
+          }
+        },
+        "trace": {
+          "type": "string"
+        },
+        "observation": {
+          "type": "string"
+        },
+        "instruction": {
+          "type": "string"
+        },
+        "preserve": {
+          "type": "string"
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "revise",
+            "finish"
+          ]
+        }
+      }
+    }
+  },
+  "usage": {
+    "input_tokens": 4518,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 450,
+    "output_tokens_details": {
+      "reasoning_tokens": 161
+    },
+    "total_tokens": 4968,
+    "attribution": {
+      "items": {
+        "msg_04bcf88d68a2d096016b0ca15e1b1c87d2b5f619c657b8f902": {
+          "input_tokens": 2850,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 44,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 2806,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_04bcf88d68a2d096016b0ca162c38487d2b3e22f4df71daa46": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 289,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 289
+            }
+          ]
+        },
+        "rs_04bcf88d68a2d096016b0ca162942c87d2b922aa66bd3a588a": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 161
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1343,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        },
+        "text.format": {
+          "input_tokens": 323,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\n  \"findings\": {\n    \"headings\": \"\",\n    \"legibility\": \"\",\n    \"quantities\": \"\",\n    \"symbols\": \"\",\n    \"uncertainty\": \"\",\n    \"setup\": \"\",\n    \"economy\": \"\",\n    \"credits\": \"\",\n    \"grouping\": \"\"\n  },\n  \"trace\": \"The figure asks what happens when upwind and Lax–Wendroff transport the same square pulse, matching the original question. The top arrow shows the exact pulse shifting right by 0.25 without changing shape; on matching axes below, the same dashed reference makes the blue ramps and the orange excursions to −0.21 and 1.21 visible.\",\n  \"observation\": \"No material defect: the reader can compare each numerical curve directly with the exact pulse at the same positions and on the same scale. The headline states the finding for this specific comparison, and both panels substantiate it.\",\n  \"instruction\": \"Leave as drawn. On export, check that the dashed reference edges still align at the same x positions in both lower panels and that both extrema labels remain readable.\",\n  \"preserve\": \"Keep the initial-to-exact translation, the shared run settings, and the matched lower axes with the exact pulse overlaid in each panel. Retain the extrema markers because they quantify the ringing.\",\n  \"decision\": \"finish\"\n}",
+  "review": {
+    "decision": "finish",
+    "trace": "The figure asks what happens when upwind and Lax–Wendroff transport the same square pulse, matching the original question. The top arrow shows the exact pulse shifting right by 0.25 without changing shape; on matching axes below, the same dashed reference makes the blue ramps and the orange excursions to −0.21 and 1.21 visible.",
+    "observation": "No material defect: the reader can compare each numerical curve directly with the exact pulse at the same positions and on the same scale. The headline states the finding for this specific comparison, and both panels substantiate it.",
+    "instruction": "Leave as drawn. On export, check that the dashed reference edges still align at the same x positions in both lower panels and that both extrema labels remain readable.",
+    "preserve": "Keep the initial-to-exact translation, the shared run settings, and the matched lower axes with the exact pulse overlaid in each panel. Retain the extrema markers because they quantify the ringing.",
+    "findings": {}
+  },
+  "status": "complete",
+  "elapsedMs": 10523
+}

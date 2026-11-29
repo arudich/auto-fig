@@ -93,6 +93,12 @@ function render(){
     const r=suggestion.review;
     designBox.append(make('strong',r.decision==='finish'?'Reviewer would keep this figure':names[reviewer]+'’s suggested edit'),
       make('p',r.observation));
+    const findings=Object.values(r.findings||{});
+    if(findings.length){
+      const list=make('ul');
+      findings.forEach(finding=>list.append(make('li',finding)));
+      designBox.append(list);
+    }
     if(r.decision==='revise'){
       designBox.append(make('p',r.instruction));
       const use=make('button','Add suggestion to draft','secondary');use.type='button';use.disabled=busy;

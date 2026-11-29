@@ -1,0 +1,132 @@
+{
+  "id": "pulse-color",
+  "model": "gpt-6.2-sol",
+  "condition": "baseline",
+  "commands": [],
+  "previewSha256": "21d2736827c782774d8ec17c1fb39cbb2247c6eec48d535ce8109f28c18c8013",
+  "reviewImage": "evaluation/human/reader-rooms/images/21d2736827c782774d8ec17c1fb39cbb2247c6eec48d535ce8109f28c18c8013.png",
+  "originalObjective": "Show what upwind and Lax–Wendroff do to the same transported square pulse. Use the supplied exact solution to make the differences visible.",
+  "prompt": "{\"originalQuestion\": \"Show what upwind and Lax–Wendroff do to the same transported square pulse. Use the supplied exact solution to make the differences visible.\", \"readerRequest\": \"\"}",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nBefore proposing an edit, inspect the picture for hidden glyphs under later artwork, leaders that touch letters, and unintended background-colored seams between adjacent samples. A blocky raster can still be correct. Check whether a repeated view preserves the same coordinates and shows the changing state of the evidence as well as the moving summary marks. When the data's changing membership or category explains that movement, check whether the individual marks carry the same category encoding as the summary. Check annotation economy: keep labels that identify measurements or explain a relationship, and flag text that only names already-obvious negative space. Name each material defect you can actually point to, then prioritize one coherent repair. A clean panel with visible evidence can be kept.\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.",
+  "responseFormat": {
+    "type": "json_schema",
+    "name": "visual_edit_review",
+    "strict": true,
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "trace",
+        "observation",
+        "instruction",
+        "preserve"
+      ],
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "revise",
+            "finish"
+          ]
+        },
+        "trace": {
+          "type": "string"
+        },
+        "observation": {
+          "type": "string"
+        },
+        "instruction": {
+          "type": "string"
+        },
+        "preserve": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "usage": {
+    "input_tokens": 3579,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 374,
+    "output_tokens_details": {
+      "reasoning_tokens": 162
+    },
+    "total_tokens": 3953,
+    "attribution": {
+      "items": {
+        "msg_00bf20fa30ef7195016b0c9fdc1d8487d2ac616609fb6156b7": {
+          "input_tokens": 2850,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 44,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 2806,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_00bf20fa30ef7195016b0c9fe03e2c87d293bfee9ccf790f79": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 212,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 212
+            }
+          ]
+        },
+        "rs_00bf20fa30ef7195016b0c9fe0152487d295d7c511dc1f9bf0": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 162
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 647,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        },
+        "text.format": {
+          "input_tokens": 80,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\n  \"decision\": \"finish\",\n  \"trace\": \"The figure answers what happens when upwind and Lax–Wendroff transport the same square pulse. The top panel shows the exact pulse shifting 0.25 units right without changing shape, and the matched lower panels overlay that dashed reference on each numerical result.\",\n  \"observation\": \"No material defect interrupts the comparison: the blue curve turns the exact vertical edges into ramps, while the brown curve visibly dips below 0 and rises above 1. The headline names that contrast without depending on the example’s numerical values.\",\n  \"instruction\": \"Leave the figure as drawn. Check that both lower panels retain the same scales and dashed step locations so readers can compare edge spreading and ringing directly.\",\n  \"preserve\": \"Keep the top-panel translation, the shared time-step and Courant settings, and the exact final pulse in both lower panels. Retain the labeled undershoot and overshoot, which quantify the visible ringing.\"\n}",
+  "review": {
+    "decision": "finish",
+    "trace": "The figure answers what happens when upwind and Lax–Wendroff transport the same square pulse. The top panel shows the exact pulse shifting 0.25 units right without changing shape, and the matched lower panels overlay that dashed reference on each numerical result.",
+    "observation": "No material defect interrupts the comparison: the blue curve turns the exact vertical edges into ramps, while the brown curve visibly dips below 0 and rises above 1. The headline names that contrast without depending on the example’s numerical values.",
+    "instruction": "Leave the figure as drawn. Check that both lower panels retain the same scales and dashed step locations so readers can compare edge spreading and ringing directly.",
+    "preserve": "Keep the top-panel translation, the shared time-step and Courant settings, and the exact final pulse in both lower panels. Retain the labeled undershoot and overshoot, which quantify the visible ringing."
+  },
+  "status": "complete",
+  "elapsedMs": 8665
+}

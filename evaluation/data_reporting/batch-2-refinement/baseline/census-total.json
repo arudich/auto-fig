@@ -1,0 +1,132 @@
+{
+  "id": "census-total",
+  "model": "gpt-6.2-sol",
+  "condition": "baseline",
+  "commands": [],
+  "previewSha256": "0b8c78ec7a779973baf2be6f415755d0bd043808b7faa94bb9eb0f03600b5cd9",
+  "reviewImage": "evaluation/human/reader-rooms/images/0b8c78ec7a779973baf2be6f415755d0bd043808b7faa94bb9eb0f03600b5cd9.png",
+  "originalObjective": "Draw a population pyramid for the U.S. population on April 1, 2020. Mirror male and female estimates on a shared age axis, ages 0 through 84. Make it easy to find the largest age cohort and compare the two sides at older ages. Identify the estimates as the Census Bureau’s Demographic Analysis middle series.",
+  "prompt": "{\"originalQuestion\": \"Draw a population pyramid for the U.S. population on April 1, 2020. Mirror male and female estimates on a shared age axis, ages 0 through 84. Make it easy to find the largest age cohort and compare the two sides at older ages. Identify the estimates as the Census Bureau’s Demographic Analysis middle series.\", \"readerRequest\": \"\"}",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nBefore proposing an edit, inspect the picture for hidden glyphs under later artwork, leaders that touch letters, and unintended background-colored seams between adjacent samples. A blocky raster can still be correct. Check whether a repeated view preserves the same coordinates and shows the changing state of the evidence as well as the moving summary marks. When the data's changing membership or category explains that movement, check whether the individual marks carry the same category encoding as the summary. Check annotation economy: keep labels that identify measurements or explain a relationship, and flag text that only names already-obvious negative space. Name each material defect you can actually point to, then prioritize one coherent repair. A clean panel with visible evidence can be kept.\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.",
+  "responseFormat": {
+    "type": "json_schema",
+    "name": "visual_edit_review",
+    "strict": true,
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "trace",
+        "observation",
+        "instruction",
+        "preserve"
+      ],
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "revise",
+            "finish"
+          ]
+        },
+        "trace": {
+          "type": "string"
+        },
+        "observation": {
+          "type": "string"
+        },
+        "instruction": {
+          "type": "string"
+        },
+        "preserve": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "usage": {
+    "input_tokens": 5854,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 436,
+    "output_tokens_details": {
+      "reasoning_tokens": 216
+    },
+    "total_tokens": 6290,
+    "attribution": {
+      "items": {
+        "msg_0360881762a5a395016b0c9fd1b29887d2a509897b360ff2a2": {
+          "input_tokens": 5125,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 83,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 5042,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0360881762a5a395016b0c9fd7667887d2bfc6f8763ed9e831": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 220,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 220
+            }
+          ]
+        },
+        "rs_0360881762a5a395016b0c9fd742e087d2a4552b70315efb6b": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 216
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 647,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        },
+        "text.format": {
+          "input_tokens": 80,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\n  \"decision\": \"revise\",\n  \"trace\": \"The figure answers the requested April 1, 2020 question: how many males and females were estimated at each age from 0 to 84? The mirrored bars share a scale, the gold band marks the largest combined cohort, and the age-84 labels show 421 thousand males versus 596 thousand females.\",\n  \"observation\": \"The result headline fits the request, but the central age labels 29 and 30 visibly overlap. That makes it hard to match the highlighted bars to age 29 without relying on the headline.\",\n  \"instruction\": \"Omit the routine age-30 label and center the bold 29 directly on the gold band in the shared age column. Check that the 29 lines up with both highlighted bars and reads without interference.\",\n  \"preserve\": \"Keep the mirrored bars and equal scales, the combined-cohort callout, the age-84 comparison, and the Census Bureau’s Demographic Analysis Middle Series credit.\"\n}",
+  "review": {
+    "decision": "revise",
+    "trace": "The figure answers the requested April 1, 2020 question: how many males and females were estimated at each age from 0 to 84? The mirrored bars share a scale, the gold band marks the largest combined cohort, and the age-84 labels show 421 thousand males versus 596 thousand females.",
+    "observation": "The result headline fits the request, but the central age labels 29 and 30 visibly overlap. That makes it hard to match the highlighted bars to age 29 without relying on the headline.",
+    "instruction": "Omit the routine age-30 label and center the bold 29 directly on the gold band in the shared age column. Check that the 29 lines up with both highlighted bars and reads without interference.",
+    "preserve": "Keep the mirrored bars and equal scales, the combined-cohort callout, the age-84 comparison, and the Census Bureau’s Demographic Analysis Middle Series credit."
+  },
+  "status": "complete",
+  "elapsedMs": 10799
+}

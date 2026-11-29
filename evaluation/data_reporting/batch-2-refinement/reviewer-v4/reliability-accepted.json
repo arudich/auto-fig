@@ -1,0 +1,166 @@
+{
+  "id": "reliability-accepted",
+  "model": "gpt-6.2-sol",
+  "condition": "reviewer-v4",
+  "commands": [],
+  "previewSha256": "c3cccbb7a8e279de19a53c50b92ae91c23faa00ae173727b1ea79fb6ebb055e0",
+  "reviewImage": "evaluation/human/reader-rooms/images/c3cccbb7a8e279de19a53c50b92ae91c23faa00ae173727b1ea79fb6ebb055e0.png",
+  "originalObjective": "Explain what the 20-unit test says about survival through 500 hours. A unit removed while still operating stops contributing observations but is not counted as a failure. Use the supplied Kaplan–Meier estimate and its interval, and make that distinction visible in the test timeline.",
+  "prompt": "{\"originalQuestion\": \"Explain what the 20-unit test says about survival through 500 hours. A unit removed while still operating stops contributing observations but is not counted as a failure. Use the supplied Kaplan–Meier estimate and its interval, and make that distinction visible in the test timeline.\", \"readerRequest\": \"\"}",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nBefore proposing an edit, inspect the picture for hidden glyphs under later artwork, leaders that touch letters, and unintended background-colored seams between adjacent samples. A blocky raster can still be correct. Check whether a repeated view preserves the same coordinates and shows the changing state of the evidence as well as the moving summary marks. When the data's changing membership or category explains that movement, check whether the individual marks carry the same category encoding as the summary. Check annotation economy: keep labels that identify measurements or explain a relationship, and flag text that only names already-obvious negative space. Name each material defect you can actually point to, then prioritize one coherent repair. A clean panel with visible evidence can be kept.\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n\nRead the headline without the brief and identify the specific subject or operation. Then assess the first panel and its heading against the brief. For a comparison of outcomes, locate the input and the ideal operation that produced the reference before reading the outcomes. Ask what the reader can learn from the visible evidence alone.\n\nTrace each decisive number, event mark, and uncertainty band to what it counts, measures, or estimates. Identify which groups are included in a reported total. Name unkeyed marks, units without a physical meaning, and unexplained interval scope or method when they change interpretation. Preserve useful terminology that has a visible role or a plain-language reading at first use. Identify clipped letters, touching guides, colliding ticks, and axis titles whose spacing obscures which chart they label. Whitespace, typography, and neutral grouping are layout choices. Flag them when they cause visible ambiguity or misleading emphasis. A color change should express a difference the reader can name. Keep context that identifies the data and move a bibliographic footer when it contributes only credit and the reader did not request it. Flag a repeated detail only if the figure already shows it clearly.\n\nThe checks are independent. Complete them before making a decision. For each, give a short specific finding with the label or mark you can point to. Use an empty string where the figure works:\n- headings: read the main title and the actual subheadings. A named method, object, or observable real-world activity can establish the subject. Flag a question heading when the brief calls for an explanation or a result.\n- legibility: look at axes, edges and line endings as well as the central drawing. Report clipped characters, guide contacts and competing labels. Compare close spacing with how clearly a label belongs to a chart or section.\n- meaning: say what the displayed totals combine, what each nonobvious symbol denotes and which estimate an interval describes. When a definition, unit, population or method is missing, name the missing part. Keep technical details that help explain the evidence.\n- setup: find the state before the operation, the operation and a visible consequence when the question depends on them. If the mechanism is already clear from labeled evidence, preserve it.\n- economy: find any text block that repeats the picture or another label without making interpretation easier. Check bibliographic footers separately. Preserve credits justified by the brief or necessary context. Plain-language units can make a duplicated technical label unnecessary.\n- grouping: check whether related setup and annotations form a visible group and whether accented colors correspond to a real distinction. Use proximity and neutral space when those convey the grouping. Keep good groups even if their individual labels use the same style.\n\nIn observation, summarize the most consequential problem a reader can see. In instruction, prioritize one coherent repair. Call finish when the approved standards and original task are met.",
+  "responseFormat": {
+    "type": "json_schema",
+    "name": "visual_edit_review",
+    "strict": true,
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "findings",
+        "decision",
+        "trace",
+        "observation",
+        "instruction",
+        "preserve"
+      ],
+      "properties": {
+        "findings": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "headings",
+            "legibility",
+            "meaning",
+            "setup",
+            "economy",
+            "grouping"
+          ],
+          "properties": {
+            "headings": {
+              "type": "string"
+            },
+            "legibility": {
+              "type": "string"
+            },
+            "meaning": {
+              "type": "string"
+            },
+            "setup": {
+              "type": "string"
+            },
+            "economy": {
+              "type": "string"
+            },
+            "grouping": {
+              "type": "string"
+            }
+          }
+        },
+        "trace": {
+          "type": "string"
+        },
+        "observation": {
+          "type": "string"
+        },
+        "instruction": {
+          "type": "string"
+        },
+        "preserve": {
+          "type": "string"
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "revise",
+            "finish"
+          ]
+        }
+      }
+    }
+  },
+  "usage": {
+    "input_tokens": 4404,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 502,
+    "output_tokens_details": {
+      "reasoning_tokens": 223
+    },
+    "total_tokens": 4906,
+    "attribution": {
+      "items": {
+        "msg_079227a3233e78f1016b0ca0a7654087d2ae9678268aca88e6": {
+          "input_tokens": 2874,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 68,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 2806,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_079227a3233e78f1016b0ca0ad5ec887d2b438af7bb4b47f96": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 279,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 279
+            }
+          ]
+        },
+        "rs_079227a3233e78f1016b0ca0ad32c487d2a1076b8f9f5e1606": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 223
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1365,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        },
+        "text.format": {
+          "input_tokens": 163,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\n  \"findings\": {\n    \"headings\": \"\",\n    \"legibility\": \"\",\n    \"meaning\": \"\",\n    \"setup\": \"\",\n    \"economy\": \"\",\n    \"grouping\": \"\"\n  },\n  \"trace\": \"The figure answers what a 20-unit test says about survival through 500 hours. Each of the 10 orange failure notches aligns with a drop in the Kaplan–Meier curve, while the green diamond marks 10 removals at 500 hours, where the curve ends without dropping; the endpoint callout gives 50% estimated survival and a 95% confidence interval of 32.3%–77.5%.\",\n  \"observation\": \"The figure prevents the key misreading that removal counts as failure: the diamond has its own label, marks the end of observation, and aligns with a flat endpoint rather than a drop. The shaded band is identified as showing a separate interval at each time.\",\n  \"instruction\": \"Leave as drawn: the shared time alignment and distinct event marks already let readers see which events lower the estimate and which only end observation.\",\n  \"preserve\": \"Keep the 20-unit test context, the aligned failure notches and removal diamond, and the 500-hour estimate with its supplied confidence interval.\",\n  \"decision\": \"finish\"\n}",
+  "review": {
+    "decision": "finish",
+    "trace": "The figure answers what a 20-unit test says about survival through 500 hours. Each of the 10 orange failure notches aligns with a drop in the Kaplan–Meier curve, while the green diamond marks 10 removals at 500 hours, where the curve ends without dropping; the endpoint callout gives 50% estimated survival and a 95% confidence interval of 32.3%–77.5%.",
+    "observation": "The figure prevents the key misreading that removal counts as failure: the diamond has its own label, marks the end of observation, and aligns with a flat endpoint rather than a drop. The shaded band is identified as showing a separate interval at each time.",
+    "instruction": "Leave as drawn: the shared time alignment and distinct event marks already let readers see which events lower the estimate and which only end observation.",
+    "preserve": "Keep the 20-unit test context, the aligned failure notches and removal diamond, and the 500-hour estimate with its supplied confidence interval.",
+    "findings": {}
+  },
+  "status": "complete",
+  "elapsedMs": 11641
+}

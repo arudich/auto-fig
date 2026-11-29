@@ -1,0 +1,132 @@
+{
+  "id": "census-total",
+  "model": "gpt-6.2-sol",
+  "condition": "reviewer-v3",
+  "commands": [],
+  "previewSha256": "0b8c78ec7a779973baf2be6f415755d0bd043808b7faa94bb9eb0f03600b5cd9",
+  "reviewImage": "evaluation/human/reader-rooms/images/0b8c78ec7a779973baf2be6f415755d0bd043808b7faa94bb9eb0f03600b5cd9.png",
+  "originalObjective": "Draw a population pyramid for the U.S. population on April 1, 2020. Mirror male and female estimates on a shared age axis, ages 0 through 84. Make it easy to find the largest age cohort and compare the two sides at older ages. Identify the estimates as the Census Bureau’s Demographic Analysis middle series.",
+  "prompt": "{\"originalQuestion\": \"Draw a population pyramid for the U.S. population on April 1, 2020. Mirror male and female estimates on a shared age axis, ages 0 through 84. Make it easy to find the largest age cohort and compare the two sides at older ages. Identify the estimates as the Census Bureau’s Demographic Analysis middle series.\", \"readerRequest\": \"\"}",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nBefore proposing an edit, inspect the picture for hidden glyphs under later artwork, leaders that touch letters, and unintended background-colored seams between adjacent samples. A blocky raster can still be correct. Check whether a repeated view preserves the same coordinates and shows the changing state of the evidence as well as the moving summary marks. When the data's changing membership or category explains that movement, check whether the individual marks carry the same category encoding as the summary. Check annotation economy: keep labels that identify measurements or explain a relationship, and flag text that only names already-obvious negative space. Name each material defect you can actually point to, then prioritize one coherent repair. A clean panel with visible evidence can be kept.\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n\nRead the headline without the brief and identify the specific subject or operation. Then assess the first panel and its heading against the brief. For a comparison of outcomes, locate the input and the ideal operation that produced the reference before reading the outcomes. Ask what the reader can learn from the visible evidence alone.\n\nTrace each decisive number, event mark, and uncertainty band to what it counts, measures, or estimates. Identify which groups are included in a reported total. Name unkeyed marks, units without a physical meaning, and unexplained interval scope or method when they change interpretation. Preserve useful terminology that has a visible role or a plain-language reading at first use. Identify clipped letters, touching guides, colliding ticks, and axis titles whose spacing obscures which chart they label. Whitespace, typography, and neutral grouping are layout choices. Flag them when they cause visible ambiguity or misleading emphasis. A color change should express a difference the reader can name. Keep context that identifies the data and move a bibliographic footer when it contributes only credit and the reader did not request it. Flag a repeated detail only if the figure already shows it clearly.\n\nIn observation, name each material issue with the label or mark a reader can point to. In instruction, prioritize one coherent repair. Call finish when the approved standards and the original task are met.",
+  "responseFormat": {
+    "type": "json_schema",
+    "name": "visual_edit_review",
+    "strict": true,
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "trace",
+        "observation",
+        "instruction",
+        "preserve"
+      ],
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "revise",
+            "finish"
+          ]
+        },
+        "trace": {
+          "type": "string"
+        },
+        "observation": {
+          "type": "string"
+        },
+        "instruction": {
+          "type": "string"
+        },
+        "preserve": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "usage": {
+    "input_tokens": 6270,
+    "input_tokens_details": {
+      "cached_tokens": 4224,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 447,
+    "output_tokens_details": {
+      "reasoning_tokens": 199
+    },
+    "total_tokens": 6717,
+    "attribution": {
+      "items": {
+        "msg_0aa29b2fbfcaf343016b0ca0288d5087d2a812374f9df88227": {
+          "input_tokens": 5125,
+          "cached_tokens": 4144,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 83,
+              "cached_tokens": 83,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 5042,
+              "cached_tokens": 4061,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0aa29b2fbfcaf343016b0ca02ddf8887d28cc22e9b7c3967cb": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 248,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 248
+            }
+          ]
+        },
+        "rs_0aa29b2fbfcaf343016b0ca02da75487d29feca5b95506c953": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 199
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1063,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        },
+        "text.format": {
+          "input_tokens": 80,
+          "cached_tokens": 80,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\n  \"decision\": \"revise\",\n  \"trace\": \"The figure answers which single-year age cohort was largest on April 1, 2020, and how male and female estimates compare at older ages. Mirrored bars on equal scales show the comparison, a gold band marks the largest cohort, and the age-84 labels show 421 thousand males versus 596 thousand females.\",\n  \"observation\": \"The central age labels sit slightly below their corresponding bar centers, and the labels for 29 and 30 visibly overlap beside the gold band. That makes it harder to match the headline’s finding to the exact pair of bars that supports it.\",\n  \"instruction\": \"Align the age labels with their bar centers and omit the routine 30 tick so the highlighted 29 stands alone in the center gutter. Check that the 29 label and both highlighted bars line up horizontally.\",\n  \"preserve\": \"Keep the result headline, the mirrored bars on equal scales for ages 0–84, and the age-84 comparison. Retain the April 1, 2020 date and the U.S. Census Bureau’s Demographic Analysis Middle Series identification.\"\n}",
+  "review": {
+    "decision": "revise",
+    "trace": "The figure answers which single-year age cohort was largest on April 1, 2020, and how male and female estimates compare at older ages. Mirrored bars on equal scales show the comparison, a gold band marks the largest cohort, and the age-84 labels show 421 thousand males versus 596 thousand females.",
+    "observation": "The central age labels sit slightly below their corresponding bar centers, and the labels for 29 and 30 visibly overlap beside the gold band. That makes it harder to match the headline’s finding to the exact pair of bars that supports it.",
+    "instruction": "Align the age labels with their bar centers and omit the routine 30 tick so the highlighted 29 stands alone in the center gutter. Check that the 29 label and both highlighted bars line up horizontally.",
+    "preserve": "Keep the result headline, the mirrored bars on equal scales for ages 0–84, and the age-84 comparison. Retain the April 1, 2020 date and the U.S. Census Bureau’s Demographic Analysis Middle Series identification."
+  },
+  "status": "complete",
+  "elapsedMs": 10758
+}

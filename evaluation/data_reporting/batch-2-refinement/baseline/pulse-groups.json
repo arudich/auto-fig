@@ -1,0 +1,132 @@
+{
+  "id": "pulse-groups",
+  "model": "gpt-6.2-sol",
+  "condition": "baseline",
+  "commands": [],
+  "previewSha256": "678c440c0557d4694ba4c795b1286badb91c7f56de3f8a546d934fa902838cb0",
+  "reviewImage": "evaluation/human/reader-rooms/images/678c440c0557d4694ba4c795b1286badb91c7f56de3f8a546d934fa902838cb0.png",
+  "originalObjective": "Show what upwind and Lax–Wendroff do to the same transported square pulse. Use the supplied exact solution to make the differences visible.",
+  "prompt": "{\"originalQuestion\": \"Show what upwind and Lax–Wendroff do to the same transported square pulse. Use the supplied exact solution to make the differences visible.\", \"readerRequest\": \"\"}",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nBefore proposing an edit, inspect the picture for hidden glyphs under later artwork, leaders that touch letters, and unintended background-colored seams between adjacent samples. A blocky raster can still be correct. Check whether a repeated view preserves the same coordinates and shows the changing state of the evidence as well as the moving summary marks. When the data's changing membership or category explains that movement, check whether the individual marks carry the same category encoding as the summary. Check annotation economy: keep labels that identify measurements or explain a relationship, and flag text that only names already-obvious negative space. Name each material defect you can actually point to, then prioritize one coherent repair. A clean panel with visible evidence can be kept.\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.",
+  "responseFormat": {
+    "type": "json_schema",
+    "name": "visual_edit_review",
+    "strict": true,
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "trace",
+        "observation",
+        "instruction",
+        "preserve"
+      ],
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "revise",
+            "finish"
+          ]
+        },
+        "trace": {
+          "type": "string"
+        },
+        "observation": {
+          "type": "string"
+        },
+        "instruction": {
+          "type": "string"
+        },
+        "preserve": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "usage": {
+    "input_tokens": 3579,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 354,
+    "output_tokens_details": {
+      "reasoning_tokens": 148
+    },
+    "total_tokens": 3933,
+    "attribution": {
+      "items": {
+        "msg_0d90296c8142e8fa016b0c9fdc6f4c87d293c1ed5aa885aca4": {
+          "input_tokens": 2850,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 44,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 2806,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0d90296c8142e8fa016b0c9fe04c8887d2b9e3c7a6cc0cbb45": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 206,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 206
+            }
+          ]
+        },
+        "rs_0d90296c8142e8fa016b0c9fe02de087d2a49c79cc80152019": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 148
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 647,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        },
+        "text.format": {
+          "input_tokens": 80,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\n  \"decision\": \"finish\",\n  \"trace\": \"The figure answers the requested question: what happens when upwind and Lax–Wendroff transport the same square pulse? The top panel shows the exact pulse shifting right without changing shape, and the two lower panels overlay that same dashed reference on matching axes.\",\n  \"observation\": \"The headline’s contrast is visible in the curves: upwind spreads the exact vertical edges into ramps, while Lax–Wendroff oscillates past the exact levels of 0 and 1. The labeled extrema, −0.21 and 1.21, make the ringing measurable.\",\n  \"instruction\": \"Leave as drawn. Check that the dashed edges align at the same x positions in both lower panels and that both marked extrema remain visible.\",\n  \"preserve\": \"Keep the initial-to-exact translation, the shared run settings and aligned scales, and the dashed exact reference in both method panels.\"\n}",
+  "review": {
+    "decision": "finish",
+    "trace": "The figure answers the requested question: what happens when upwind and Lax–Wendroff transport the same square pulse? The top panel shows the exact pulse shifting right without changing shape, and the two lower panels overlay that same dashed reference on matching axes.",
+    "observation": "The headline’s contrast is visible in the curves: upwind spreads the exact vertical edges into ramps, while Lax–Wendroff oscillates past the exact levels of 0 and 1. The labeled extrema, −0.21 and 1.21, make the ringing measurable.",
+    "instruction": "Leave as drawn. Check that the dashed edges align at the same x positions in both lower panels and that both marked extrema remain visible.",
+    "preserve": "Keep the initial-to-exact translation, the shared run settings and aligned scales, and the dashed exact reference in both method panels."
+  },
+  "status": "complete",
+  "elapsedMs": 8424
+}

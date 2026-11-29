@@ -15,9 +15,9 @@ ROOMS = HERE.parent / 'human' / 'reader-rooms'
 STUDY = HERE / 'refinement'
 
 
-def run(arm, workers):
-    plans = json.loads((STUDY / 'review_cases.json').read_bytes())
-    folder = STUDY / arm
+def run(arm, workers, study=STUDY):
+    plans = json.loads((study / 'review_cases.json').read_bytes())
+    folder = study / arm
     folder.mkdir(exist_ok=True)
     contract = instructions()
     (folder/'instructions.txt').write_text(contract)
@@ -51,7 +51,8 @@ def run(arm, workers):
 
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('arm',choices=('baseline','reviewer-v2','reviewer-v3'))
+    parser.add_argument('arm',choices=('baseline','reviewer-v2','reviewer-v3','reviewer-v4','reviewer-v5','reviewer-v6'))
+    parser.add_argument('--study',type=Path,default=STUDY)
     parser.add_argument('--workers',type=int,default=3)
     args=parser.parse_args()
-    run(args.arm,args.workers)
+    run(args.arm,args.workers,args.study)
