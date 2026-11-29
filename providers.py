@@ -17,15 +17,30 @@ ROOT = Path(__file__).resolve().parent
 MODEL = os.getenv("AUTOFIG_MODEL", "gpt-6-luna")
 
 
-def post(url, body, key=None):
+def post(url, body, key=None, *, timeout=100):
     headers = {"Content-Type": "application/json"}
     if key:
         headers["Authorization"] = "Bearer " + key
     req = urllib.request.Request(url, json.dumps(body).encode(), headers)
-    return urllib.request.urlopen(req, timeout=100)
+    return urllib.request.urlopen(req, timeout=timeout)
 
 
-def stream_http(provider, prompt, on_usage=None, *, model=None, preview_png=None, example_png=None, instructions_override=None, output_limit=None, comparison_png=None):
+def _bounded_lines(response, deadline):
+    """Check elapsed time even if the provider keeps sending non-drawing data."""
+    pending = b''
+    while time.monotonic() < deadline:
+        chunk = response.read1(8192)
+        if not chunk:
+            if pending:
+                yield pending
+            return
+        lines = (pending + chunk).split(b'\n')
+        pending = lines.pop()
+        yield from lines
+    raise TimeoutError("The provider reached the three-minute drawing limit.")
+
+
+def stream_http(provider, prompt, on_usage=None, *, model=None, preview_png=None, example_png=None, instructions_override=None, output_limit=None, comparison_png=None, time_limit=None):
     if comparison_png is not None and (not preview_png or example_png or provider=='ollama'):
         raise ValueError('Paired image review requires two images and a Responses provider.')
     preview=base64.b64encode(preview_png).decode("ascii") if preview_png else None
@@ -41,6 +56,7 @@ def stream_http(provider, prompt, on_usage=None, *, model=None, preview_png=None
                 if msg.get("done"):
                     return
         raise ValueError("Ollama disconnected before completion.")
+    deadline = time.monotonic() + time_limit if time_limit is not None else None
     key = auth.token() if provider == "direct" else os.getenv(
         "AUTOFIG_USER_API_KEY" if provider == "user-key" else "AUTOFIG_MANAGED_API_KEY")
     if not key:
@@ -64,8 +80,11 @@ def stream_http(provider, prompt, on_usage=None, *, model=None, preview_png=None
         body["max_output_tokens"] = output_limit
     if model == "gpt-6-luna":
         body["reasoning"] = {"effort": os.getenv("AUTOFIG_RESPONSES_EFFORT", "low")}
-    with post("https://api.openai.com/v1/responses", body, key) as res:
-        for line in res:
+    if deadline is not None and deadline <= time.monotonic():
+        raise TimeoutError("The provider reached the three-minute drawing limit.")
+    options = {} if deadline is None else {"timeout": min(60, deadline - time.monotonic())}
+    with post("https://api.openai.com/v1/responses", body, key, **options) as res:
+        for line in (res if deadline is None else _bounded_lines(res, deadline)):
             if not line.startswith(b"data:"):
                 continue
             data = line[5:].strip()

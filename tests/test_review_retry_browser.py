@@ -39,6 +39,28 @@ async function send(text){
  await until(()=>frame.contentDocument!==partialPage);
  await until(()=>el('attempt')?.textContent.includes('Malformed trailing command'));
  if(el('words').value!=='Retry the saved instructions')throw Error('Partial revision lost retry draft');
+ const revisionsBeforeStall=el('versions').querySelectorAll('button').length;
+ const waiting=send('Stop this stalled drawing');
+ await until(()=>el('status').textContent.includes('Luna is generating')&&!el('stopDraw').hidden);
+ const grade=el('verdict').querySelector('button');
+ if(grade.disabled||el('compare').disabled||el('expand').disabled)throw Error('Stalled drawing locked the room');
+ grade.click();
+ await until(()=>el('status').textContent.includes('Grade saved'));
+ el('stopDraw').click();
+ await waiting;
+ if(!el('attempt').textContent.includes('Drawing stopped')||el('words').value!=='Stop this stalled drawing')
+   throw Error('Stop did not preserve the request');
+ const clock=frame.contentWindow;
+ const realTimer=clock.setTimeout.bind(clock);
+ clock.setTimeout=(fn,ms,...args)=>realTimer(fn,ms===60000?250:ms,...args);
+ await send('Keep this timed-out request');
+ if(!el('attempt').textContent.includes('No drawing progress')||el('stopDraw').hidden===false)
+   throw Error('Timeout did not restore controls');
+ el('words').value='';el('restoreRequest').click();
+ if(el('words').value!=='Keep this timed-out request')throw Error('Could not reload saved request');
+ const n=el('versions').querySelectorAll('button').length;
+ if(n!==revisionsBeforeStall)throw Error('Stalled attempt created a revision');
+ el('words').value='Retry the saved instructions';el('words').dispatchEvent(new Event('input'));
  el('reviewerChoices').querySelectorAll('button')[1].click();
  if(el('models').querySelector('[aria-pressed=true]').textContent!=='Luna')throw Error('Reviewer changed drawer');
  el('suggest').click();
@@ -55,7 +77,7 @@ async function send(text){
 @unittest.skipUnless(BROWSER,'Chrome required for the review-room integration check')
 class RetryBrowserTests(unittest.TestCase):
     def test_error_and_no_change_remain_visible_across_reload(self):
-        payloads=[];finished=threading.Event();outcome=[]
+        payloads=[];finished=threading.Event();outcome=[];release_stalls=threading.Event()
         class Fixture(Handler):
             def log_message(self,*args):pass
             def do_GET(self):
@@ -77,6 +99,10 @@ class RetryBrowserTests(unittest.TestCase):
                         panel=dict(payloads[-1]['scene'][0],headline='A New Lesson')
                         data=[dict(type='command',command=panel),dict(type='error',message='Malformed trailing command')]
                     self.send_response(200);self.send_header('Content-Type','application/x-ndjson');self.end_headers()
+                    if len(payloads) in (4,5):
+                        self.wfile.write(b'{"type":"modelText"}\n');self.wfile.flush()
+                        release_stalls.wait(20)
+                        return
                     self.wfile.write(('\n'.join(map(json.dumps,data))+'\n').encode());return
                 return super().do_POST()
         with TemporaryDirectory() as tmp,patch.dict(os.environ,{'AUTOFIG_REVIEW_DB':str(Path(tmp)/'review.db')}),patch('project_exports.sync_reviews'),patch('visual_review.review',return_value=dict(
@@ -92,12 +118,13 @@ class RetryBrowserTests(unittest.TestCase):
                     self.assertIn('Earlier revision request: The title should teach the method.',payloads[1]['recent'])
                     room=review_studio.get('graph-diffusion')
                     terminal=[json.loads(e['value'])['state'] for e in room['machineEvents'] if e['kind']=='machine-draw-end']
-                    self.assertEqual(terminal,['failed','no-change','partial'])
+                    self.assertEqual(terminal,['failed','no-change','partial','failed','failed'])
                     suggestion=next(json.loads(e['value']) for e in room['machineEvents'] if e['kind']=='machine-design-end')
                     self.assertEqual(suggestion['model'],'gpt-6.2-sol')
                     used=next(json.loads(e['value']) for e in room['machineEvents'] if e['kind']=='machine-suggestion-used')
                     self.assertEqual(used['readerText'],'Retry the saved instructions')
                 finally:
+                    release_stalls.set()
                     proc.terminate()
                     try:proc.wait(timeout=4)
                     except subprocess.TimeoutExpired:proc.kill();proc.wait()

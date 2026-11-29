@@ -324,7 +324,11 @@ class Handler(SimpleHTTPRequestHandler):
             if local_edit:
                 chunks=[json.dumps(local_edit)]
             else:
-                chunks = session(data["session"],model).stream(prompt, isolated=data.get("isolated") is True,**preview) if provider == "codex" else stream_http(provider,prompt,usage.update,model=model,**preview)
+                if provider == "codex":
+                    chunks = session(data["session"],model).stream(prompt, isolated=data.get("isolated") is True,**preview)
+                else:
+                    limits = {"time_limit": 180} if data.get("reviewRoom") and provider == "direct" else {}
+                    chunks = stream_http(provider,prompt,usage.update,model=model,**preview,**limits)
             output=[]
             def recorded(stream):
                 for delta in stream:
