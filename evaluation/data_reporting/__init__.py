@@ -17,6 +17,11 @@ def case_for_room(room):
         name = room[len(ROOM_PREFIX):]
         if name in cases():
             return name
+    if isinstance(room, str) and room.startswith('chain-'):
+        from refinement_studies import reporting_case
+        name = reporting_case(room)
+        if name and name in cases():
+            return name
 
 
 def reference_image(name):

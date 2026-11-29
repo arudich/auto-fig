@@ -43,6 +43,8 @@ The five first Sol responses are in [runs/batch-2](runs/batch-2/). Review Studio
 
 In Review Studio, choose **Data reporting**. Every case opens with its original prompt, a zoomable reference and the first available Sol draft. **Export & next** saves the current review and opens the next case. The usual revision, reviewer and grading controls apply to every case. Revisions load the same data snapshot from disk. Exports retain the case ID, data and reference hashes, and any reviewer suggestions used in a revision.
 
+To prepare an independent review with an automated critique, run `.venv/bin/python -m evaluation.data_reporting.seed_review CASE`. The generated chain opens with the original reference, a fresh Compact draw, Sol’s visual critique, and one revision when Sol proposes an edit. The chain keeps the case and dataset attached for any reader follow-up.
+
 The first Old Faithful attempt needed support for the SVG pixel-rendering attribute. The room uses an exact renderer replay. The first 3D k-means attempt needed local sizing and label-position changes to render cleanly. Both original failures remain in `runs/initial/`, with the visible drafts in `runs/recovery/`.
 
 The [review-driven refinement study](refinement/results.md) compares approved figures with shorter local recodes, calibrates the Sol reviewer on the archived images, and records fresh Sol draws and exact-command renderer recoveries.

@@ -1,12 +1,22 @@
 """Read the frozen automated chains and open their actual figures for human follow-up."""
 import json
 from pathlib import Path
+import re
 
 ROOT=Path(__file__).resolve().parent
 RUNS=ROOT/'evaluation/refinement/runs'
 
 def read(path):
     return json.loads(path.read_text())
+
+def reporting_case(room):
+    if not re.fullmatch(r'chain-[A-Za-z0-9_-]{1,94}',room):
+        return None
+    path=RUNS/room.removeprefix('chain-')/'chain.json'
+    if path.is_file():
+        manifest=read(path)
+        if manifest['room']==room:
+            return manifest.get('dataCase')
 
 def summary(path):
     record=read(path)
@@ -15,6 +25,8 @@ def summary(path):
         item=dict(stage)
         if 'criticism' in item:
             critic=read(ROOT/item['criticism'])
+            if record.get('dataCase') and critic['imageSha256']!=item['sha']:
+                raise ValueError('Critique pixels differ from the reviewed revision.')
             item['critique']=critic.get('review')
             item['criticStatus']=critic['status']
             item['criticError']=critic.get('error')
@@ -54,9 +66,16 @@ def load_room(db,room):
     if not path.is_file():return None
     data=summary(path)
     if data['room']!=room:raise ValueError('Unexpected chain room')
+    if data.get('dataCase'):
+        from evaluation.data_reporting import load_case
+        case,_,digest=load_case(data['dataCase'])
+        if data['datasetSha256']!=digest or data['originalObjective']!=case['prompt']:
+            raise ValueError('Chain uses a different reporting prompt or dataset.')
     prior=None
     for stage in data['stages']:
         run=read(ROOT/stage['run'])
+        if data.get('dataCase') and run['datasetSha256']!=digest:
+            raise ValueError('Chain drawing uses a different dataset.')
         existing=db.execute('SELECT sha,parent FROM revisions WHERE room=? AND id=?',(room,stage['id'])).fetchone()
         if existing:
             if tuple(existing)!=(stage['sha'],prior):raise ValueError('Frozen chain revision changed')

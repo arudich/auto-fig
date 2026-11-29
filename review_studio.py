@@ -159,7 +159,7 @@ def get(room=None,ident=None,export=False):
         report = None
         if case:
             spec, _, file, report = data_reporting.review_case(case)
-            if not db.execute('SELECT 1 FROM rooms WHERE id=?',(room,)).fetchone():
+            if not room.startswith('chain-') and not db.execute('SELECT 1 FROM rooms WHERE id=?',(room,)).fetchone():
                 register(db,room,spec['title'],file,spec['prompt'])
                 pin_objective(db,room,spec['prompt'])
         chain=None
@@ -172,6 +172,8 @@ def get(room=None,ident=None,export=False):
             return row['png']
         if room.startswith('chain-'):
             chain=refinement_studies.load_room(db,room)
+            if chain and report:
+                report.update(draftNote='Fresh Compact draw')
         row=db.execute('SELECT * FROM rooms WHERE id=?',(room,)).fetchone()
         if not row:raise ValueError('Unknown review room')
         result=dict(row)

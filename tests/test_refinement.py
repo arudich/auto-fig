@@ -8,11 +8,30 @@ from unittest.mock import patch
 import review_studio
 from curvature_view import trace_with_coefficients
 from evaluation.human import capture
+from evaluation.data_reporting import case_for_room, drawer_context, load_case
 from figures import render
 from refinement_studies import catalog
 
 
 class RefinementTests(unittest.TestCase):
+    def test_data_chain_keeps_the_pinned_case_for_reader_revisions(self):
+        chain=next(c for c in catalog() if c.get('protocol')=='data-review' and c['topic']=='kmeans-3d-trajectory')
+        room=chain['room']
+        case_id=case_for_room(room)
+        spec,dataset,digest=load_case(case_id)
+        with TemporaryDirectory() as tmp, patch.dict(os.environ,{'AUTOFIG_REVIEW_DB':str(Path(tmp)/'reviews.db')}):
+            room_data=review_studio.get(room,export=True)
+            self.assertEqual(room_data['dataCase']['datasetSha256'],digest)
+            self.assertEqual(room_data['originalObjective'],spec['prompt'])
+            self.assertTrue(room_data['automatedChain']['stages'][0]['critique']['instruction'])
+            draft=room_data['revisions'][-1]
+            self.assertEqual(draft['parent'],'initial')
+            context=json.loads(drawer_context(spec,dataset,[],draft['scene'],'Clarify the arrows',spec['prompt']))
+            self.assertEqual(context['dataset'],dataset)
+            self.assertEqual(context['drawing_mode'],'compact')
+            self.assertNotIn('dataset',context['scene'][0]['data'])
+            self.assertEqual(room_data['feedback'],[])
+
     def test_coefficient_view_uses_computed_weights_and_supported_text(self):
         _,alpha,beta=trace_with_coefficients({})
         self.assertEqual(alpha.tolist(),[-1.8,-3.0])
