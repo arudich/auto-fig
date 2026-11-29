@@ -2,7 +2,7 @@
 
 [![Progress and the slide-quality decision](progress.png)](progress.png)
 
-[Build Graph at full size](../engineering/library-connection/toposort--local--native-views.png) · [SVM Margin at full size](../engineering/library-connection/svm-margin--local--native-views.png) · [Report source](authors/library-connection-2.json)
+[Robust Invariance at full size](../engineering/semantic-frames/fresh-transfer/interval-invariance--sol--compact.png) · [Seam Carving at full size](../engineering/semantic-frames/fresh-transfer/seam-carving-adjacency--sol--compact.png) · [Hysteresis State Tracks at full size](../engineering/semantic-frames/state-tracks/fan-state-track--sol--frames-preview.png) · [Feedback Delay (Offline Replay) at full size](../engineering/semantic-frames/released-replay/feedback-delay-stability--sol--compact.png) · [Damped Step Response (Offline Replay) at full size](../engineering/semantic-frames/laid-out-integration/damped-step-probes--sol--frames-preview.png) · [Report source](authors/data-first-sol-4.json)
 
 <details><summary>Experiment plots and complete run atlas</summary>
 
@@ -88,13 +88,14 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R003](../../examples/sequence-alignment/prompt-gpt-6-sol-text.json) | sequence-alignment | 6-sol · revision | [PNG](../../examples/sequence-alignment/prompt-gpt-6-sol-text.png) | — |
 | [R002](../../examples/sequence-alignment/appearance-review.json) | sequence-alignment | 6-sol · text | — | — |
 
-### Offline replays · page 1 of 13
+### Offline replays · page 1 of 17
 
-[![Offline replays · page 1 of 13](atlas/offline-replays-R837.png)](atlas/offline-replays-R837.png)
+[![Offline replays · page 1 of 17](atlas/offline-replays-R837.png)](atlas/offline-replays-R837.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
 | [R837](../engineering/library-connection/renderer-batch.json) | Archived Vector Panels | local · local SVG regression batch | — | 202 of 202 distinct first panels rendered. The batch file contains every result. |
+| [R926](../engineering/semantic-frames/renderer-batch.json) | Archived Vector Panels | local · local SVG regression batch | — | 18 of 18 distinct first panels rendered. The batch file contains every result. |
 | [R038](../engineering/round2-replays/aliasing--luna--fieldguide.json) | aliasing | luna · fieldguide | [PNG](../engineering/round2-replays/aliasing--luna--fieldguide.png) | Curves render but generally disagree at the stated sample times. Dots at the origin alone conceal this. |
 | [R127](../engineering/cohort-replays/bayes--luna--current.json) | bayes | luna · current | [PNG](../engineering/cohort-replays/bayes--luna--current.png) | Same saved command. Source and selected shares are now paired within each category, with selection rates computed from that category. |
 | [R039](../engineering/round2-replays/bezier--luna--fieldguide.json) | bezier | luna · fieldguide | [PNG](../engineering/round2-replays/bezier--luna--fieldguide.png) | All three recursive interpolation levels use the same points and reach (3,4). Some small labels touch their marks. |
@@ -103,14 +104,14 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R510](../engineering/label-bounds/bootstrap--luna--parent.json) | bootstrap | luna · parent | [PNG](../engineering/label-bounds/bootstrap--luna--parent.png) | — |
 | [R511](../engineering/label-bounds/bootstrap--luna--sheet.json) | bootstrap | luna · sheet | [PNG](../engineering/label-bounds/bootstrap--luna--sheet.png) | — |
 | [R136](../engineering/destination-replay/bottle-inspection--luna--current.json) | bottle-inspection | luna · current | [PNG](../engineering/destination-replay/bottle-inspection--luna--current.png) | Offline replay of unchanged raw text. Both destinations, rates and focal shares are correct. The subtitle vaguely implies a common scanner rule. |
-| [R140](../engineering/outcome-color/bottle-inspection--luna--current.json) | bottle-inspection | luna · current | [PNG](../engineering/outcome-color/bottle-inspection--luna--current.png) | Unmodified saved command. The neutral inspection branch forwards 18 of the 30 inspected bottles from the plastic group. |
 
-### Offline replays · page 2 of 13
+### Offline replays · page 2 of 17
 
-[![Offline replays · page 2 of 13](atlas/offline-replays-R340.png)](atlas/offline-replays-R340.png)
+[![Offline replays · page 2 of 17](atlas/offline-replays-R140.png)](atlas/offline-replays-R140.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R140](../engineering/outcome-color/bottle-inspection--luna--current.json) | bottle-inspection | luna · current | [PNG](../engineering/outcome-color/bottle-inspection--luna--current.png) | Unmodified saved command. The neutral inspection branch forwards 18 of the 30 inspected bottles from the plastic group. |
 | [R340](../engineering/diffusion-marked-ticks/bottleneck--luna--current.json) | bottleneck | luna · current | [PNG](../engineering/diffusion-marked-ticks/bottleneck--luna--current.png) · Reader accepted | Shows the full update, labels the link rates and marks the measured early ticks. |
 | [R341](../engineering/diffusion-paired-state/bottleneck--luna--current.json) | bottleneck | luna · current | [PNG](../engineering/diffusion-paired-state/bottleneck--luna--current.png) | All six initial and updated values appear in fixed locations. The preferred curves remain. |
 | [R345](../engineering/diffusion-recovery/bottleneck--luna--current.json) | bottleneck | luna · current | [PNG](../engineering/diffusion-recovery/bottleneck--luna--current.png) | Exact failed output now displays both contrasts with the missing-title fallback. |
@@ -120,14 +121,14 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R128](../engineering/cohort-replays/cache-misses--luna--current.json) | cache-misses | luna · current | [PNG](../engineering/cohort-replays/cache-misses--luna--current.png) · Reader declined | Same saved command. Writes are 20/200 overall and 6/15 among misses. The figure also gives the 30% write miss rate versus 5% for reads. Editorially ready for reader calibration. |
 | [R141](../engineering/outcome-color/cache-misses--luna--current.json) | cache-misses | luna · current | [PNG](../engineering/outcome-color/cache-misses--luna--current.png) · Reader preferred the muted-red miss branch | Verified 185 hits and 15 misses. Offline color edit. Red denotes the miss, and blue and orange still identify reads and writes. |
 | [R653](../engineering/selected-state/cache-stride--local--header-wrap.json) | cache-stride | local · Same Data With Wrapped Headers | [PNG](../engineering/selected-state/cache-stride--local--header-wrap.png) | — |
-| [R016](../engineering/replays/cdf--luna--compact.json) | cdf | luna · compact | [PNG](../engineering/replays/cdf--luna--compact.png) | — |
 
-### Offline replays · page 3 of 13
+### Offline replays · page 3 of 17
 
-[![Offline replays · page 3 of 13](atlas/offline-replays-R736.png)](atlas/offline-replays-R736.png)
+[![Offline replays · page 3 of 17](atlas/offline-replays-R016.png)](atlas/offline-replays-R016.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R016](../engineering/replays/cdf--luna--compact.json) | cdf | luna · compact | [PNG](../engineering/replays/cdf--luna--compact.png) | — |
 | [R736](../engineering/first-figure/cfl--local--before-alias.json) | cfl | local · Fail-Fast Boundary | — | — |
 | [R737](../engineering/first-figure/cfl--local--boundary.json) | cfl | local · Fail-Fast Boundary | — | — |
 | [R738](../engineering/first-figure/cfl--local--rectangle.json) | cfl | local · Rectangle Helper | [PNG](../engineering/first-figure/cfl--local--rectangle.png) | — |
@@ -135,33 +136,50 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R742](../engineering/first-figure/cluster-membership--local--rectangle.json) | cluster-membership | local · Rectangle Helper | [PNG](../engineering/first-figure/cluster-membership--local--rectangle.png) | — |
 | [R040](../engineering/round2-replays/condition-number--luna--fieldguide.json) | condition-number | luna · fieldguide | [PNG](../engineering/round2-replays/condition-number--luna--fieldguide.png) | The numeric 20-fold amplification is correct but the arrows use different scales and small labels collide. |
 | [R041](../engineering/round2-replays/condition-number--luna--native.json) | condition-number | luna · native | [PNG](../engineering/round2-replays/condition-number--luna--native.png) | The thin ellipse is visible. The noise arrow follows its long direction despite being labeled as amplified along the weak direction. Cropped heading. |
+| [R885](../engineering/semantic-frames/repaired-fresh-transfer/convex-envelope--sol--compact.json) | convex-envelope | sol · compact | [PNG](../engineering/semantic-frames/repaired-fresh-transfer/convex-envelope--sol--compact.png) | The mixture and unmixed values are separated with a leader. Exact math and endpoint chord unchanged. |
 | [R042](../engineering/round2-replays/critical-path--luna--fieldguide.json) | critical-path | luna · fieldguide | — | Replay still rejected: Use labels of at most 20 characters. |
-| [R169](../engineering/threshold-final/decision-stump--luna--current.json) | decision-stump | luna · current | [PNG](../engineering/threshold-final/decision-stump--luna--current.png) · Reader accepted | Actual PNG has equal inter-entry gaps of 45 px at 2400 px wide. The red ring identifies reading 4. |
-| [R170](../engineering/threshold-label-width/decision-stump--luna--current.json) | decision-stump | luna · current | [PNG](../engineering/threshold-label-width/decision-stump--luna--current.png) | A longer first label exposes the mismatch between plotting and export font metrics. |
 
-### Offline replays · page 4 of 13
+### Offline replays · page 4 of 17
 
-[![Offline replays · page 4 of 13](atlas/offline-replays-R171.png)](atlas/offline-replays-R171.png)
+[![Offline replays · page 4 of 17](atlas/offline-replays-R897.png)](atlas/offline-replays-R897.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R897](../engineering/semantic-frames/repaired-validation-2/curvature--sol--compact.json) | curvature | sol · compact | [PNG](../engineering/semantic-frames/repaired-validation-2/curvature--sol--compact.png) | Turning appears in the parabola, but the planned steep straight control is absent. |
+| [R873](../engineering/semantic-frames/laid-out-integration/damped-step-probes--sol--frames-preview.json) | damped-step-probes | sol · frames-preview | [PNG](../engineering/semantic-frames/laid-out-integration/damped-step-probes--sol--frames-preview.png) | — |
+| [R889](../engineering/semantic-frames/repaired-integration/damped-step-probes--sol--frames-preview.json) | damped-step-probes | sol · frames-preview | [PNG](../engineering/semantic-frames/repaired-integration/damped-step-probes--sol--frames-preview.png) | — |
+| [R169](../engineering/threshold-final/decision-stump--luna--current.json) | decision-stump | luna · current | [PNG](../engineering/threshold-final/decision-stump--luna--current.png) · Reader accepted | Actual PNG has equal inter-entry gaps of 45 px at 2400 px wide. The red ring identifies reading 4. |
+| [R170](../engineering/threshold-label-width/decision-stump--luna--current.json) | decision-stump | luna · current | [PNG](../engineering/threshold-label-width/decision-stump--luna--current.png) | A longer first label exposes the mismatch between plotting and export font metrics. |
 | [R171](../engineering/threshold-legend/decision-stump--luna--current.json) | decision-stump | luna · current | [PNG](../engineering/threshold-legend/decision-stump--luna--current.png) | Correct outcomes and single-branch rules. Gaps still differ in the browser because of font substitution. |
 | [R172](../engineering/threshold-width-final/decision-stump--luna--current.json) | decision-stump | luna · current | [PNG](../engineering/threshold-width-final/decision-stump--luna--current.png) | With Ventilation needed and OK, the exported entry gaps are 45 and 47 px at 2400 px wide. |
+| [R878](../engineering/semantic-frames/repaired-ablation/dijkstra--sol--compact.json) | dijkstra | sol · compact | [PNG](../engineering/semantic-frames/repaired-ablation/dijkstra--sol--compact.png) | Arrowheads, chosen minimum and first detour vertex are visible. The lower bound is stated in the expanded note. |
+| [R891](../engineering/semantic-frames/repaired-validation/dijkstra--sol--compact.json) | dijkstra | sol · compact | [PNG](../engineering/semantic-frames/repaired-validation/dijkstra--sol--compact.png) | Directional arrows remain visible next to the selected node. The two tentative costs and the detour are readable. |
 | [R586](authors/direction-audit-2.json) | direction-audit | 6.2-sol · attempt 2 | [PNG](authors/direction-audit-2.png) | — |
+
+### Offline replays · page 5 of 17
+
+[![Offline replays · page 5 of 17](atlas/offline-replays-R512.png)](atlas/offline-replays-R512.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
 | [R512](../engineering/label-bounds/eigenmodes--luna--sheet.json) | eigenmodes | luna · sheet | [PNG](../engineering/label-bounds/eigenmodes--luna--sheet.png) | — |
+| [R874](../engineering/semantic-frames/laid-out-integration/elasticity-probes--sol--frames-preview.json) | elasticity-probes | sol · frames-preview | [PNG](../engineering/semantic-frames/laid-out-integration/elasticity-probes--sol--frames-preview.png) | — |
+| [R890](../engineering/semantic-frames/repaired-integration/elasticity-probes--sol--frames-preview.json) | elasticity-probes | sol · frames-preview | [PNG](../engineering/semantic-frames/repaired-integration/elasticity-probes--sol--frames-preview.png) | — |
 | [R680](../engineering/model-transfer/euler-identity--local--caption.json) | euler-identity | local · Portable Math Caption | — | — |
 | [R346](../engineering/diffusion-recovery/exchange--luna--current.json) | exchange | luna · current | [PNG](../engineering/diffusion-recovery/exchange--luna--current.png) | Single-node group uses chamber trajectories and computed first-step values. |
 | [R369](../engineering/ring-sized/failover--luna--current.json) | failover | luna · current | [PNG](../engineering/ring-sized/failover--luna--current.png) | Native-size ring and ownership trace. No new inference. |
+| [R875](../engineering/semantic-frames/released-replay/feedback-delay-stability--sol--compact.json) | feedback-delay-stability | sol · compact | [PNG](../engineering/semantic-frames/released-replay/feedback-delay-stability--sol--compact.png) | The recovered plots show both exact trajectories, the delayed subtraction and the repeated pair. |
+| [R882](../engineering/semantic-frames/repaired-final-fresh/feedback-delay-stability--sol--compact.json) | feedback-delay-stability | sol · compact | [PNG](../engineering/semantic-frames/repaired-final-fresh/feedback-delay-stability--sol--compact.png) | — |
 | [R208](../engineering/fft-accepted-tone/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-accepted-tone/fft--luna--current.png) | Single-tone control. Even and odd totals add to 4 and cancel to 0. The lower caption is removed. |
 | [R207](../engineering/fft-accepted/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-accepted/fft--luna--current.png) | One-line headline. The comparison now opens directly with the fixed samples and their phase arrows. |
-| [R189](../engineering/fft-formula/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-formula/fft--luna--current.png) | The formula and paired weights are readable, but the viewer must infer the vector addition that determines the spectrum bars. |
 
-### Offline replays · page 5 of 13
+### Offline replays · page 6 of 17
 
-[![Offline replays · page 5 of 13](atlas/offline-replays-R197.png)](atlas/offline-replays-R197.png)
+[![Offline replays · page 6 of 17](atlas/offline-replays-R189.png)](atlas/offline-replays-R189.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R189](../engineering/fft-formula/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-formula/fft--luna--current.png) | The formula and paired weights are readable, but the viewer must infer the vector addition that determines the spectrum bars. |
 | [R197](../engineering/fft-frequency-pairs/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-frequency-pairs/fft--luna--current.png) | Correct selected pair and contrasting E2 and T2. Subtitle is attached to the headline but the blank gap to the body is 212 px. |
 | [R198](../engineering/fft-frequency-tone/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-frequency-tone/fft--luna--current.png) | Saved cosine reproduced paired outputs 4 and 0. Initial subtitle layout. |
 | [R199](../engineering/fft-frequency-transfer/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-frequency-transfer/fft--luna--current.png) | Identical mixed inputs; selected frequencies 2 and 6 yield conjugate outputs 1−2i and 1+2i. Initial subtitle layout. |
@@ -171,15 +189,16 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R204](../engineering/fft-pair-rule/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-pair-rule/fft--luna--current.png) · “This is overall fantastic.” The reader followed both partial sums and the sign change from the arrows. They requested a one-line headline and removal of the extra-cycles sentence above the arrows. | The pair map now immediately quantifies the four-cycle separation as half a turn per sample step; title grouping verified in the exported image. |
 | [R193](../engineering/fft-shared-sums/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-shared-sums/fft--luna--current.png) · Reader values the subtitle and phase arrows. Requested tighter subtitle hierarchy, an immediate meaning for bin, values independent of index parity, and an explanation of why outputs 1 and 5 share sums and how 2 and 6 compare. | Both weighted groups precede their reuse. Bin results and highlighted magnitudes match. Unwrapped rotations are compared at fixed positions 2 and 1. |
 | [R194](../engineering/fft-shared-tone/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-shared-tone/fft--luna--current.png) | Same layout on the cosine. The two half-sums equal 2; their addition and cancellation match spectrum magnitudes 4 and 0. |
-| [R190](../engineering/fft-single-tone/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-single-tone/fft--luna--prior.png) | The cosine yields E=T=2. The aligned vectors reinforce at bin 1 and cancel at bin 5; labels also explain the mirror peak at 7. |
 
-### Offline replays · page 6 of 13
+### Offline replays · page 7 of 17
 
-[![Offline replays · page 6 of 13](atlas/offline-replays-R191.png)](atlas/offline-replays-R191.png)
+[![Offline replays · page 7 of 17](atlas/offline-replays-R190.png)](atlas/offline-replays-R190.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R190](../engineering/fft-single-tone/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-single-tone/fft--luna--prior.png) | The cosine yields E=T=2. The aligned vectors reinforce at bin 1 and cancel at bin 5; labels also explain the mirror peak at 7. |
 | [R191](../engineering/fft-sums/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-sums/fft--luna--prior.png) · Reader prefers this figure overall and wants to keep its title. Requested revision: name and show both smaller sums first, identify both highlighted outputs, and compare the same sample at two frequencies. | The components of the DFT, signs at every sampled index and both resultant lengths are traceable in one example. |
+| [R900](../engineering/semantic-frames/replays/fft--sol--compact.json) | fft | sol · Same model output through repaired API | [PNG](../engineering/semantic-frames/replays/fft--sol--compact.png) | — |
 | [R196](authors/fft-groups-2.json) | fft-groups | 6.2-sol · attempt 2 | [PNG](authors/fft-groups-2.png) | — |
 | [R203](authors/fft-pairs-2.json) | fft-pairs | 6.2-sol · attempt 2 | [PNG](authors/fft-pairs-2.png) | — |
 | [R206](authors/fft-pairs-3.json) | fft-pairs | 6.2-sol · attempt 3 | [PNG](authors/fft-pairs-3.png) | — |
@@ -187,123 +206,166 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R762](authors/first-figure-2.json) | first-figure | 6.2-sol · attempt 2 | [PNG](authors/first-figure-2.png) | — |
 | [R351](../engineering/network-clockwise/four-reservoirs--luna--current.json) | four-reservoirs | luna · current | [PNG](../engineering/network-clockwise/four-reservoirs--luna--current.png) | Same command with A, B, C, D clockwise, preserving the orientation given in the prompt. |
 | [R718](../engineering/sol-validation/green-theorem--local--math.json) | green-theorem | local · TeX Escape Repair | [PNG](../engineering/sol-validation/green-theorem--local--math.png) | — |
-| [R342](../engineering/diffusion-paired-state/half-step--luna--current.json) | half-step | luna · current | [PNG](../engineering/diffusion-paired-state/half-step--luna--current.png) | The comparison preserves the whole chain through the second half-second tick. |
-| [R362](../engineering/parent-routes/halving--luna--current.json) | halving | luna · current | [PNG](../engineering/parent-routes/halving--luna--current.png) | X now passes around R on the way to C. The second traversal spans three links and takes two halving iterations. |
 
-### Offline replays · page 7 of 13
+### Offline replays · page 8 of 17
 
-[![Offline replays · page 7 of 13](atlas/offline-replays-R456.png)](atlas/offline-replays-R456.png)
+[![Offline replays · page 8 of 17](atlas/offline-replays-R342.png)](atlas/offline-replays-R342.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R342](../engineering/diffusion-paired-state/half-step--luna--current.json) | half-step | luna · current | [PNG](../engineering/diffusion-paired-state/half-step--luna--current.png) | The comparison preserves the whole chain through the second half-second tick. |
+| [R362](../engineering/parent-routes/halving--luna--current.json) | halving | luna · current | [PNG](../engineering/parent-routes/halving--luna--current.png) | X now passes around R on the way to C. The second traversal spans three links and takes two halving iterations. |
 | [R456](authors/harness-transfer-3.json) | harness-transfer | 6.2-sol · attempt 3 | [PNG](authors/harness-transfer-3.png) | — |
+| [R886](../engineering/semantic-frames/repaired-fresh-transfer/hysteresis-switching--sol--compact.json) | hysteresis-switching | sol · compact | [PNG](../engineering/semantic-frames/repaired-fresh-transfer/hysteresis-switching--sol--compact.png) | The track colors now show the correct switching sequence, with different states at the same 50.5 °C. |
 | [R112](../engineering/lifetime-replay/immutable-snapshot--luna--payload.json) | immutable-snapshot | luna · payload | [PNG](../engineering/lifetime-replay/immutable-snapshot--luna--payload.png) | Offline editorial correction marks Y absent before allocation. The same original node layout now shows when Y is created and all three readings stay checkable. |
+| [R892](../engineering/semantic-frames/repaired-validation/importance-sampling--sol--compact.json) | importance-sampling | sol · compact | [PNG](../engineering/semantic-frames/repaired-validation/importance-sampling--sol--compact.png) | The full equation and both probabilities are readable now. The weight still appears only in prose below the graph. |
 | [R481](../engineering/caption-and-path/integrator-windup--luna--parent.json) | integrator-windup | luna · parent | [PNG](../engineering/caption-and-path/integrator-windup--luna--parent.png) | — |
 | [R482](../engineering/caption-recovery/integrator-windup--luna--parent.json) | integrator-windup | luna · parent | — | — |
 | [R513](../engineering/label-bounds/integrator-windup--luna--sheet.json) | integrator-windup | luna · sheet | [PNG](../engineering/label-bounds/integrator-windup--luna--sheet.png) | — |
+| [R887](../engineering/semantic-frames/repaired-fresh-transfer/interval-invariance--sol--compact.json) | interval-invariance | sol · compact | [PNG](../engineering/semantic-frames/repaired-fresh-transfer/interval-invariance--sol--compact.png) | Aligned intervals still show the safe and unsafe reach sets. |
+
+### Offline replays · page 9 of 17
+
+[![Offline replays · page 9 of 17](atlas/offline-replays-R155.png)](atlas/offline-replays-R155.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
 | [R155](../engineering/sampling-steps/inverse-cdf--luna--current.json) | inverse-cdf | luna · current | [PNG](../engineering/sampling-steps/inverse-cdf--luna--current.png) · Reader preferred Steps for tracing a draw on the number line | Same counts and draw. Shared editorial captions. Aligned names and chances plus the dotted projection identify C. |
 | [R156](../engineering/sampling-strip/inverse-cdf--luna--current.json) | inverse-cdf | luna · current | [PNG](../engineering/sampling-strip/inverse-cdf--luna--current.png) | Same counts and draw. Shared editorial captions. Contiguous lengths and the pointer identify C. |
 | [R743](../engineering/first-figure/jacobian--local--boundary.json) | jacobian | local · Fail-Fast Boundary | — | — |
 | [R684](../engineering/model-transfer/jacobian--local--math.json) | jacobian | local · TeX Escape Repair | [PNG](../engineering/model-transfer/jacobian--local--math.png) | — |
+| [R901](../engineering/semantic-frames/replays/jacobian--sol--compact.json) | jacobian | sol · Same model output through repaired API | [PNG](../engineering/semantic-frames/replays/jacobian--sol--compact.png) | — |
 | [R148](../engineering/focus-recovery/jobs-long--luna--current.json) | jobs-long | luna · current | [PNG](../engineering/focus-recovery/jobs-long--luna--current.png) | Saved response. Correct numeric headline, original trailing error persists. |
-
-### Offline replays · page 8 of 13
-
-[![Offline replays · page 8 of 13](atlas/offline-replays-R149.png)](atlas/offline-replays-R149.png)
-
-| Run | Topic | Model · condition | Figure | Review |
-|---|---|---|---|---|
 | [R149](../engineering/focus-recovery/jobs-short--luna--current.json) | jobs-short | luna · current | [PNG](../engineering/focus-recovery/jobs-short--luna--current.png) | Saved failed response. Validation applies to the displayed headline and recovers the correct first figure. |
 | [R370](../engineering/ring-sized/join--luna--current.json) | join | luna · current | [PNG](../engineering/ring-sized/join--luna--current.png) | Same command at its native aspect ratio with a distinct marker for the joining node. |
 | [R017](../engineering/replays/lbfgs--luna--computed.json) | lbfgs | luna · computed | [PNG](../engineering/replays/lbfgs--luna--computed.png) | — |
 | [R177](../engineering/mechanism-replays/lbfgs--luna--current.json) | lbfgs | luna · current | [PNG](../engineering/mechanism-replays/lbfgs--luna--current.png) | Preserved the final useful panel, including both stored pairs and opposite-order passes. Parser reports the no-change loop on the third consecutive noop. |
+
+### Offline replays · page 10 of 17
+
+[![Offline replays · page 10 of 17](atlas/offline-replays-R178.png)](atlas/offline-replays-R178.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
 | [R178](../engineering/mechanism-replays/lbfgs--luna--payload.json) | lbfgs | luna · payload | [PNG](../engineering/mechanism-replays/lbfgs--luna--payload.png) | Replay honors the supplied quadratic. The orange direction is slightly rotated from vertical, and the tightly packed numeric trail takes work to read. |
 | [R583](../engineering/direction-audit/directions.json) | lbfgs | luna · structural candidate | [PNG](../engineering/direction-audit/directions.png) · Reader declined | — |
 | [R584](../engineering/direction-audit/pair-by-pair.json) | lbfgs | luna · structural candidate | [PNG](../engineering/direction-audit/pair-by-pair.png) · Reader declined | — |
 | [R557](../engineering/structural-revision/lbfgs--luna--inspection.json) | lbfgs | luna · structural candidate | [PNG](../engineering/structural-revision/lbfgs--luna--inspection.png) | — |
+| [R893](../engineering/semantic-frames/repaired-validation/least-squares--sol--compact.json) | least-squares | sol · compact | [PNG](../engineering/semantic-frames/repaired-validation/least-squares--sol--compact.png) | Arrowheads clearly connect the projection, residual and measurement in the correct directions. |
 | [R836](authors/library-connection-2.json) | library-connection | 6.2-sol · attempt 2 | [PNG](authors/library-connection-2.png) | — |
+| [R879](../engineering/semantic-frames/repaired-ablation/line-search--sol--compact.json) | line-search | sol · compact | [PNG](../engineering/semantic-frames/repaired-ablation/line-search--sol--compact.png) | The two steps remain aligned with their correctly evaluated loss and threshold. |
+| [R894](../engineering/semantic-frames/repaired-validation/line-search--sol--compact.json) | line-search | sol · compact | [PNG](../engineering/semantic-frames/repaired-validation/line-search--sol--compact.png) | Both inequalities agree with the curves. The common scale and marked values compare the two trials directly. |
 | [R514](../engineering/label-bounds/matched-filter--luna--parent.json) | matched-filter | luna · parent | [PNG](../engineering/label-bounds/matched-filter--luna--parent.png) · Reader declined | — |
+| [R535](../engineering/title-retry-recovery/matched-filter--luna--restored.json) | matched-filter | luna · restored review context | [PNG](../engineering/title-retry-recovery/matched-filter--luna--restored.png) | — |
 
-### Offline replays · page 9 of 13
+### Offline replays · page 11 of 17
 
-[![Offline replays · page 9 of 13](atlas/offline-replays-R535.png)](atlas/offline-replays-R535.png)
+[![Offline replays · page 11 of 17](atlas/offline-replays-R515.png)](atlas/offline-replays-R515.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
-| [R535](../engineering/title-retry-recovery/matched-filter--luna--restored.json) | matched-filter | luna · restored review context | [PNG](../engineering/title-retry-recovery/matched-filter--luna--restored.png) | — |
 | [R515](../engineering/label-bounds/matched-filter--luna--sheet.json) | matched-filter | luna · sheet | [PNG](../engineering/label-bounds/matched-filter--luna--sheet.png) · Reader declined | — |
 | [R523](../engineering/window-product/matched-filter--library--initial-size.json) | matched-filter | luna · sheet | [PNG](../engineering/window-product/matched-filter--library--initial-size.png) | — |
 | [R524](../engineering/window-product/matched-filter--library--same-data.json) | matched-filter | luna · sheet | [PNG](../engineering/window-product/matched-filter--library--same-data.png) · Reader declined | — |
+| [R880](../engineering/semantic-frames/repaired-ablation/mesh-refinement--sol--compact.json) | mesh-refinement | sol · compact | [PNG](../engineering/semantic-frames/repaired-ablation/mesh-refinement--sol--compact.png) | The same interpolants and exact errors are clear in the paired views. |
+| [R895](../engineering/semantic-frames/repaired-validation/mesh-refinement--sol--compact.json) | mesh-refinement | sol · compact | [PNG](../engineering/semantic-frames/repaired-validation/mesh-refinement--sol--compact.png) | The same function and interval count, the chosen region, and the lower interpolation error are clear. |
 | [R639](../engineering/worked-use/minkowski--local--clearance-draft.json) | minkowski | luna · baseline | [PNG](../engineering/worked-use/minkowski--local--clearance-draft.png) | — |
 | [R640](../engineering/worked-use/minkowski--local--clearance-example.json) | minkowski | luna · baseline | [PNG](../engineering/worked-use/minkowski--local--clearance-example.png) · Reader accepted | — |
 | [R641](../engineering/worked-use/minkowski--local--construction.json) | minkowski | luna · baseline | [PNG](../engineering/worked-use/minkowski--local--construction.png) | — |
 | [R746](../engineering/first-figure/mpc--local--boundary.json) | mpc | local · Fail-Fast Boundary | — | — |
 | [R749](../engineering/first-figure/pareto--local--boundary.json) | pareto | local · Fail-Fast Boundary | — | — |
-| [R750](../engineering/first-figure/pca--local--boundary.json) | pca | local · Fail-Fast Boundary | — | — |
 
-### Offline replays · page 10 of 13
+### Offline replays · page 12 of 17
 
-[![Offline replays · page 10 of 13](atlas/offline-replays-R810.png)](atlas/offline-replays-R810.png)
+[![Offline replays · page 12 of 17](atlas/offline-replays-R750.png)](atlas/offline-replays-R750.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R750](../engineering/first-figure/pca--local--boundary.json) | pca | local · Fail-Fast Boundary | — | — |
 | [R810](../engineering/sol-linked-views/phase-portrait--local--linked-render.json) | phase-portrait | editor · Linked view refactor of Sol commands | [PNG](../engineering/sol-linked-views/phase-portrait--local--linked-render.png) | — |
+| [R876](../engineering/semantic-frames/released-replay/pivot-tipping--sol--compact.json) | pivot-tipping | sol · compact | [PNG](../engineering/semantic-frames/released-replay/pivot-tipping--sol--compact.png) | Unit typography no longer blocks the panel. The torque formula is too close to the bottom of the view. |
+| [R883](../engineering/semantic-frames/repaired-final-fresh/pivot-tipping--sol--compact.json) | pivot-tipping | sol · compact | [PNG](../engineering/semantic-frames/repaired-final-fresh/pivot-tipping--sol--compact.png) | — |
+| [R881](../engineering/semantic-frames/repaired-ablation/poisson--sol--compact.json) | poisson | sol · compact | [PNG](../engineering/semantic-frames/repaired-ablation/poisson--sol--compact.png) | Visible event and cutoff alignment carries the count-to-wait relationship. |
+| [R898](../engineering/semantic-frames/repaired-validation-2/poisson--sol--compact.json) | poisson | sol · compact | [PNG](../engineering/semantic-frames/repaired-validation-2/poisson--sol--compact.png) | The same arrival path before and after its first event connects the count to the waiting-time inequality. |
 | [R751](../engineering/first-figure/poisson-surface--local--boundary.json) | poisson-surface | local · Fail-Fast Boundary | — | — |
 | [R558](../engineering/structural-revision/pulse--luna--replay.json) | pulse | luna · structural sol-review | [PNG](../engineering/structural-revision/pulse--luna--replay.png) | — |
 | [R605](../engineering/explanation-brief-replay/qr--luna--direct.json) | qr | luna · direct | — | — |
 | [R606](../engineering/explanation-brief-replay/qr--luna--planned.json) | qr | luna · planned | — | — |
+
+### Offline replays · page 13 of 17
+
+[![Offline replays · page 13 of 17](atlas/offline-replays-R617.png)](atlas/offline-replays-R617.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
 | [R617](../engineering/qr-introduction/qr--local--reading-order-draft.json) | qr | luna · projection-probe | [PNG](../engineering/qr-introduction/qr--local--reading-order-draft.png) | — |
 | [R618](../engineering/qr-introduction/qr--local--reading-order.json) | qr | luna · projection-probe | [PNG](../engineering/qr-introduction/qr--local--reading-order.png) · Reader declined | — |
 | [R630](../engineering/qr-factor-roles/qr--local--caption-draft.json) | qr | luna · retry from saved reader request | [PNG](../engineering/qr-factor-roles/qr--local--caption-draft.png) | — |
 | [R631](../engineering/qr-factor-roles/qr--local--factor-roles.json) | qr | luna · retry from saved reader request | [PNG](../engineering/qr-factor-roles/qr--local--factor-roles.png) · Reader declined | — |
 | [R632](../engineering/qr-factor-roles/qr--local--spacing-draft.json) | qr | luna · retry from saved reader request | [PNG](../engineering/qr-factor-roles/qr--local--spacing-draft.png) | — |
-
-### Offline replays · page 11 of 13
-
-[![Offline replays · page 11 of 13](atlas/offline-replays-R626.png)](atlas/offline-replays-R626.png)
-
-| Run | Topic | Model · condition | Figure | Review |
-|---|---|---|---|---|
 | [R626](../engineering/qr-review-recovery/qr--local--layout-draft.json) | qr | luna · retry from saved reader request | [PNG](../engineering/qr-review-recovery/qr--local--layout-draft.png) | — |
 | [R627](../engineering/qr-review-recovery/qr--local--shared-plane.json) | qr | luna · retry from saved reader request | [PNG](../engineering/qr-review-recovery/qr--local--shared-plane.png) · Reader declined | — |
 | [R780](authors/quality-time-2.json) | quality-time | 6.2-sol · attempt 2 | [PNG](authors/quality-time-2.png) | — |
 | [R707](../engineering/model-transfer/quat-double-cover--local--caption.json) | quat-double-cover | local · Portable Math Caption | [PNG](../engineering/model-transfer/quat-double-cover--local--caption.png) | — |
 | [R158](../engineering/sampling-cutoffs/queue-boundary--luna--current.json) | queue-boundary | luna · current | [PNG](../engineering/sampling-cutoffs/queue-boundary--luna--current.png) | Number-line projection, both limits, and selected class agree. Offline replay. Both limits are explicit; the interior case repeats one tick. |
+
+### Offline replays · page 14 of 17
+
+[![Offline replays · page 14 of 17](atlas/offline-replays-R160.png)](atlas/offline-replays-R160.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
 | [R160](../engineering/sampling-labels/queue-boundary--luna--current.json) | queue-boundary | luna · current | [PNG](../engineering/sampling-labels/queue-boundary--luna--current.png) | Number-line projection, both limits, and selected class agree. Final offline typography labels each internal cutoff once. |
 | [R520](../engineering/queue-smoothing-replay/queue-spike--luna--shortlist.json) | queue-spike | luna · shortlist | [PNG](../engineering/queue-smoothing-replay/queue-spike--luna--shortlist.png) | — |
 | [R159](../engineering/sampling-cutoffs/queue-threshold--luna--current.json) | queue-threshold | luna · current | [PNG](../engineering/sampling-cutoffs/queue-threshold--luna--current.png) | Number-line projection, both limits, and selected class agree. Offline replay. Both limits are explicit; the interior case repeats one tick. |
 | [R161](../engineering/sampling-labels/queue-threshold--luna--current.json) | queue-threshold | luna · current | [PNG](../engineering/sampling-labels/queue-threshold--luna--current.png) | Number-line projection, both limits, and selected class agree. Final offline typography labels each internal cutoff once. |
 | [R754](../engineering/first-figure/rank-one--local--boundary.json) | rank-one | local · Fail-Fast Boundary | — | — |
+| [R621](authors/reader-question-3.json) | reader-question | 6.2-sol · attempt 3 | [PNG](authors/reader-question-3.png) | — |
+| [R896](../engineering/semantic-frames/repaired-validation/regularization--sol--compact.json) | regularization | sol · compact | [PNG](../engineering/semantic-frames/repaired-validation/regularization--sol--compact.png) | The blue fit contours and orange norm circle make the penalty trade-off readable in the same coefficient plane. |
+| [R271](authors/review-studio-2.json) | review-studio | 6.2-sol · attempt 2 | [PNG](authors/review-studio-2.png) | — |
+| [R899](../engineering/semantic-frames/repaired-validation-2/roofline--sol--compact.json) | roofline | sol · compact | [PNG](../engineering/semantic-frames/repaired-validation-2/roofline--sol--compact.png) | The same line marks both slopes with a calculated knee. Both example costs and axis units are visible. |
+| [R120](../engineering/window-replay/sampling-jitter--luna--payload.json) | sampling-jitter | luna · payload | [PNG](../engineering/window-replay/sampling-jitter--luna--payload.png) · Reader accepted | Same original Luna commands. Equal-scale detail windows expose both measured errors and their 15.9-fold ratio. |
 
-### Offline replays · page 12 of 13
+### Offline replays · page 15 of 17
 
-[![Offline replays · page 12 of 13](atlas/offline-replays-R621.png)](atlas/offline-replays-R621.png)
+[![Offline replays · page 15 of 17](atlas/offline-replays-R168.png)](atlas/offline-replays-R168.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
-| [R621](authors/reader-question-3.json) | reader-question | 6.2-sol · attempt 3 | [PNG](authors/reader-question-3.png) | — |
-| [R271](authors/review-studio-2.json) | review-studio | 6.2-sol · attempt 2 | [PNG](authors/review-studio-2.png) | — |
-| [R120](../engineering/window-replay/sampling-jitter--luna--payload.json) | sampling-jitter | luna · payload | [PNG](../engineering/window-replay/sampling-jitter--luna--payload.png) · Reader accepted | Same original Luna commands. Equal-scale detail windows expose both measured errors and their 15.9-fold ratio. |
 | [R168](authors/scale-transfer-2.json) | scale-transfer | 6.2-sol · attempt 2 | [PNG](authors/scale-transfer-2.png) | — |
+| [R888](../engineering/semantic-frames/repaired-fresh-transfer/seam-carving-adjacency--sol--compact.json) | seam-carving-adjacency | sol · compact | [PNG](../engineering/semantic-frames/repaired-fresh-transfer/seam-carving-adjacency--sol--compact.png) | Matched energy grids still show the exact valid and invalid paths. |
 | [R109](../engineering/transfer-replays/shaft-encoder--luna--payload.json) | shaft-encoder | luna · payload | [PNG](../engineering/transfer-replays/shaft-encoder--luna--payload.png) | The original two cosine expressions agree at all six 10 Hz encoder ticks. The measured residual is at floating-point roundoff. Recovered offline. |
 | [R832](authors/sol-api-reference-2.json) | sol-api-reference | 6.2-sol · attempt 2 | [PNG](authors/sol-api-reference-2.png) | — |
 | [R817](authors/sol-linked-views-2.json) | sol-linked-views | 6.2-sol · attempt 2 | [PNG](authors/sol-linked-views-2.png) | — |
 | [R825](../engineering/sol-api-reference/replays/stress-transform--sol--focused.json) | stress-transform | sol · focused | [PNG](../engineering/sol-api-reference/replays/stress-transform--sol--focused.png) | — |
 | [R826](../engineering/sol-api-reference/replays/stress-transform--sol--full.json) | stress-transform | sol · full | [PNG](../engineering/sol-api-reference/replays/stress-transform--sol--full.png) | — |
 | [R018](../engineering/replays/svd--luna--compact.json) | svd | luna · compact | [PNG](../engineering/replays/svd--luna--compact.png) | — |
+| [R019](../engineering/replays/svd--terra--computed.json) | svd | terra · computed | [PNG](../engineering/replays/svd--terra--computed.png) | — |
+| [R833](../engineering/library-connection/svm-margin--local--native-views.json) | svm-margin | editor · Native view layout from saved drawing | [PNG](../engineering/library-connection/svm-margin--local--native-views.png) | — |
 
-### Offline replays · page 13 of 13
+### Offline replays · page 16 of 17
 
-[![Offline replays · page 13 of 13](atlas/offline-replays-R019.png)](atlas/offline-replays-R019.png)
+[![Offline replays · page 16 of 17](atlas/offline-replays-R877.png)](atlas/offline-replays-R877.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
-| [R019](../engineering/replays/svd--terra--computed.json) | svd | terra · computed | [PNG](../engineering/replays/svd--terra--computed.png) | — |
-| [R833](../engineering/library-connection/svm-margin--local--native-views.json) | svm-margin | editor · Native view layout from saved drawing | [PNG](../engineering/library-connection/svm-margin--local--native-views.png) | — |
+| [R877](../engineering/semantic-frames/released-replay/sweep-active-order--sol--compact.json) | sweep-active-order | sol · compact | [PNG](../engineering/semantic-frames/released-replay/sweep-active-order--sol--compact.png) | The same three segments and crossed sweep ordering survive the replay. |
+| [R884](../engineering/semantic-frames/repaired-final-fresh/sweep-active-order--sol--compact.json) | sweep-active-order | sol · compact | [PNG](../engineering/semantic-frames/repaired-final-fresh/sweep-active-order--sol--compact.png) | — |
 | [R802](authors/terra-quality-time-2.json) | terra-quality-time | 6.2-sol · attempt 2 | [PNG](authors/terra-quality-time-2.png) | — |
 | [R813](../engineering/sol-linked-views/toposort--local--linked-render.json) | toposort | editor · Linked view refactor of Sol commands | [PNG](../engineering/sol-linked-views/toposort--local--linked-render.png) | — |
 | [R834](../engineering/library-connection/toposort--local--native-views.json) | toposort | editor · Native view layout from saved drawing | [PNG](../engineering/library-connection/toposort--local--native-views.png) | — |
+| [R846](../engineering/semantic-frames/app-figure-spacing/transfer-curve-before--sol--app.json) | transfer-curve-before | sol · app | [PNG](../engineering/semantic-frames/app-figure-spacing/transfer-curve-before--sol--app.png) | — |
+| [R853](../engineering/semantic-frames/app-probe-replay/transfer-curve-before--sol--app.json) | transfer-curve-before | sol · app | [PNG](../engineering/semantic-frames/app-probe-replay/transfer-curve-before--sol--app.png) | — |
+| [R847](../engineering/semantic-frames/app-figure-spacing/transfer-curve-edit--sol--app.json) | transfer-curve-edit | sol · app | [PNG](../engineering/semantic-frames/app-figure-spacing/transfer-curve-edit--sol--app.png) | — |
+| [R848](../engineering/semantic-frames/app-figure-spacing/transfer-curve-scale--sol--app.json) | transfer-curve-scale | sol · app | [PNG](../engineering/semantic-frames/app-figure-spacing/transfer-curve-scale--sol--app.png) | — |
 | [R043](../engineering/round2-replays/trie--luna--native.json) | trie | luna · native | — | Replay still rejected: Invalid figure panel field: 'nodes' |
+
+### Offline replays · page 17 of 17
+
+[![Offline replays · page 17 of 17](atlas/offline-replays-R044.png)](atlas/offline-replays-R044.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
 | [R044](../engineering/round2-replays/trust-region--luna--native.json) | trust-region | luna · native | — | Replay still rejected: Vector calculation failed: TypeError: not a function |
 | [R110](../engineering/transfer-replays/union-find--luna--shortlist.json) | union-find | luna · shortlist | [PNG](../engineering/transfer-replays/union-find--luna--shortlist.png) | The longer heading now renders. Two after-state arrows point past the root into empty space even though the caption states the correct parents. |
 | [R483](../engineering/caption-recovery/voronoi-vertices--luna--candidate.json) | voronoi-vertices | luna · candidate | [PNG](../engineering/caption-recovery/voronoi-vertices--luna--candidate.png) | — |
@@ -1040,6 +1102,127 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R085](../engineering/selection/union-find--luna--current.json) | union-find | luna · current | [PNG](../engineering/selection/union-find--luna--current.png) | The chain and new root are named. Several after-state edges join a common line below the root and crowd the heading. |
 | [R086](../engineering/selection/union-find--luna--shortlist.json) | union-find | luna · shortlist | — | An 84-character panel title exceeded the renderer limit before the first panel. |
 
+### Ablation · page 1 of 1
+
+[![Ablation · page 1 of 1](atlas/ablation-R838.png)](atlas/ablation-R838.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R838](../engineering/semantic-frames/ablation/dijkstra--sol--compact.json) | dijkstra | sol · compact | — | Use labels of at most 160 characters. |
+| [R839](../engineering/semantic-frames/ablation/dijkstra--sol--short-vector.json) | dijkstra | sol · short-vector | [PNG](../engineering/semantic-frames/ablation/dijkstra--sol--short-vector.png) | Aligned cumulative costs make both the first unsettled vertex and lower-bound comparison easy to see. |
+| [R840](../engineering/semantic-frames/ablation/line-search--sol--compact.json) | line-search | sol · compact | [PNG](../engineering/semantic-frames/ablation/line-search--sol--compact.png) | Aligned trials compare actual values to correctly labeled Armijo ceilings. |
+| [R841](../engineering/semantic-frames/ablation/line-search--sol--short-vector.json) | line-search | sol · short-vector | [PNG](../engineering/semantic-frames/ablation/line-search--sol--short-vector.png) | Both decisions are correct, but the dashed bound crosses the label at the smaller trial. |
+| [R842](../engineering/semantic-frames/ablation/mesh-refinement--sol--compact.json) | mesh-refinement | sol · compact | [PNG](../engineering/semantic-frames/ablation/mesh-refinement--sol--compact.png) | Each graph compares the exact and interpolated functions, and the highlighted gaps and notes give correct errors. |
+| [R843](../engineering/semantic-frames/ablation/mesh-refinement--sol--short-vector.json) | mesh-refinement | sol · short-vector | [PNG](../engineering/semantic-frames/ablation/mesh-refinement--sol--short-vector.png) | The same kink and smaller error are clear, but both view titles repeat and tick labels are clipped near the lower edge. |
+| [R844](../engineering/semantic-frames/ablation/poisson--sol--compact.json) | poisson | sol · compact | [PNG](../engineering/semantic-frames/ablation/poisson--sol--compact.png) | The same timeline and cutoff show the count and the waiting time. The figures, rate, and formula agree. |
+| [R845](../engineering/semantic-frames/ablation/poisson--sol--short-vector.json) | poisson | sol · short-vector | [PNG](../engineering/semantic-frames/ablation/poisson--sol--short-vector.png) | The observation window and survival curve connect one arrival path to the probability of waiting longer. |
+
+### App-probe · page 1 of 1
+
+[![App-probe · page 1 of 1](atlas/app-probe-R850.png)](atlas/app-probe-R850.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R850](../engineering/semantic-frames/app-probe/transfer-curve-before--sol--app.json) | transfer-curve-before | sol · app | — | — |
+| [R849](../engineering/semantic-frames/app-probe/transfer-curve-before--sol--app-origin-missing.json) | transfer-curve-before | sol · app-origin-missing | — | — |
+| [R851](../engineering/semantic-frames/app-probe/transfer-curve-edit--sol--app.json) | transfer-curve-edit | sol · app | [PNG](../engineering/semantic-frames/app-probe/transfer-curve-edit--sol--app.png) | — |
+| [R852](../engineering/semantic-frames/app-probe/transfer-curve-scale--sol--app.json) | transfer-curve-scale | sol · app | [PNG](../engineering/semantic-frames/app-probe/transfer-curve-scale--sol--app.png) | — |
+
+### Development · page 1 of 1
+
+[![Development · page 1 of 1](atlas/development-R854.png)](atlas/development-R854.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R854](../engineering/semantic-frames/development/fft--sol--compact.json) | fft | sol · compact | — | — |
+| [R855](../engineering/semantic-frames/development/jacobian--sol--compact.json) | jacobian | sol · compact | — | — |
+| [R856](../engineering/semantic-frames/development/pca--sol--compact.json) | pca | sol · compact | [PNG](../engineering/semantic-frames/development/pca--sol--compact.png) | — |
+
+### Final-fresh · page 1 of 1
+
+[![Final-fresh · page 1 of 1](atlas/final-fresh-R857.png)](atlas/final-fresh-R857.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R857](../engineering/semantic-frames/final-fresh/feedback-delay-stability--sol--compact.json) | feedback-delay-stability | sol · compact | [PNG](../engineering/semantic-frames/final-fresh/feedback-delay-stability--sol--compact.png) | The notes identify the correct recurrence but both plots show only the two initial values. The renderer skipped the model’s local drawing field. |
+| [R858](../engineering/semantic-frames/final-fresh/feedback-delay-stability--sol--full.json) | feedback-delay-stability | sol · full | [PNG](../engineering/semantic-frames/final-fresh/feedback-delay-stability--sol--full.png) | Both trajectories and their update arithmetic are shown. The last line is clipped at the right. |
+| [R859](../engineering/semantic-frames/final-fresh/pivot-tipping--sol--compact.json) | pivot-tipping | sol · compact | — | Use Unicode for mathematical notation in the headline, title or key. Place typeset equations inside the drawing. |
+| [R860](../engineering/semantic-frames/final-fresh/pivot-tipping--sol--full.json) | pivot-tipping | sol · full | [PNG](../engineering/semantic-frames/final-fresh/pivot-tipping--sol--full.png) | The same box rotates about a fixed pivot. Vertical gravity and signed moment arms give the correct torque directions. |
+| [R861](../engineering/semantic-frames/final-fresh/sweep-active-order--sol--compact.json) | sweep-active-order | sol · compact | [PNG](../engineering/semantic-frames/final-fresh/sweep-active-order--sol--compact.png) | Two consistent scale views mark the before and after vertical orders at their actual positions, with the continuity argument stated. |
+| [R862](../engineering/semantic-frames/final-fresh/sweep-active-order--sol--full.json) | sweep-active-order | sol · full | [PNG](../engineering/semantic-frames/final-fresh/sweep-active-order--sol--full.png) | The fixed curves and three sweep positions make adjacent exchange and unchanged C visible. |
+
+### Fresh-transfer · page 1 of 1
+
+[![Fresh-transfer · page 1 of 1](atlas/fresh-transfer-R863.png)](atlas/fresh-transfer-R863.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R863](../engineering/semantic-frames/fresh-transfer/convex-envelope--sol--compact.json) | convex-envelope | sol · compact | [PNG](../engineering/semantic-frames/fresh-transfer/convex-envelope--sol--compact.png) | Correct endpoint chord and mixture arithmetic, with label plates and overlapping lettering at the green mixture and left endpoint. |
+| [R864](../engineering/semantic-frames/fresh-transfer/convex-envelope--sol--full.json) | convex-envelope | sol · full | [PNG](../engineering/semantic-frames/fresh-transfer/convex-envelope--sol--full.png) | The graphic shows mixing and fractions well. In the drawn geometry the purported envelope intersects the unmixed curve near its support points, and two labels cross the chord. |
+| [R865](../engineering/semantic-frames/fresh-transfer/hysteresis-switching--sol--compact.json) | hysteresis-switching | sol · compact | [PNG](../engineering/semantic-frames/fresh-transfer/hysteresis-switching--sol--compact.png) | The sampled sequence and hysteresis rule are correct. The key promises dot colors for fan state, but the dots appear uniformly blue. State across the sequence is mostly left to the labels. |
+| [R866](../engineering/semantic-frames/fresh-transfer/hysteresis-switching--sol--full.json) | hysteresis-switching | sol · full | [PNG](../engineering/semantic-frames/fresh-transfer/hysteresis-switching--sol--full.png) | An aligned state row and two marked occurrences of 49 °C make the role of prior state immediately visible. |
+| [R867](../engineering/semantic-frames/fresh-transfer/interval-invariance--sol--compact.json) | interval-invariance | sol · compact | [PNG](../engineering/semantic-frames/fresh-transfer/interval-invariance--sol--compact.png) | The common safety strip and both visible sets of possibilities make the arithmetic and bound violation easy to compare. |
+| [R868](../engineering/semantic-frames/fresh-transfer/interval-invariance--sol--full.json) | interval-invariance | sol · full | [PNG](../engineering/semantic-frames/fresh-transfer/interval-invariance--sol--full.png) | Aligned interval endpoints show how the same disturbance expands both ranges and pushes only the larger one outside the safe region. |
+| [R869](../engineering/semantic-frames/fresh-transfer/seam-carving-adjacency--sol--compact.json) | seam-carving-adjacency | sol · compact | [PNG](../engineering/semantic-frames/fresh-transfer/seam-carving-adjacency--sol--compact.png) | Both paths use the same energy cells. The invalid jump is explicit, and the displayed dynamic-programming totals verify the cost-six seam. |
+| [R870](../engineering/semantic-frames/fresh-transfer/seam-carving-adjacency--sol--full.json) | seam-carving-adjacency | sol · full | [PNG](../engineering/semantic-frames/fresh-transfer/seam-carving-adjacency--sol--full.png) | The red jump and green continuous seam show the contrast, and the final-column costs verify the minimum. |
+
+### Integration · page 1 of 1
+
+[![Integration · page 1 of 1](atlas/integration-R871.png)](atlas/integration-R871.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R871](../engineering/semantic-frames/integration/damped-step-probes--sol--frames-preview.json) | damped-step-probes | sol · frames-preview | — | The engine rejected a denominator written as an expression. No live image. |
+| [R872](../engineering/semantic-frames/integration/elasticity-probes--sol--frames-preview.json) | elasticity-probes | sol · frames-preview | [PNG](../engineering/semantic-frames/integration/elasticity-probes--sol--frames-preview.png) | Both highlighted retention values agree with the same modeled load increase. |
+
+### State-tracks · page 1 of 1
+
+[![State-tracks · page 1 of 1](atlas/state-tracks-R902.png)](atlas/state-tracks-R902.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R902](../engineering/semantic-frames/state-tracks/fan-state-track--sol--frames-preview.json) | fan-state-track | sol · frames-preview | [PNG](../engineering/semantic-frames/state-tracks/fan-state-track--sol--frames-preview.png) | States align with all ten readings and the comparison shows both previous and next mode at the same temperature. |
+| [R903](../engineering/semantic-frames/state-tracks/queue-state-track--sol--frames-preview.json) | queue-state-track | sol · frames-preview | [PNG](../engineering/semantic-frames/state-tracks/queue-state-track--sol--frames-preview.png) | The backlog and capacity rows agree with the model. Teal covers orange where early arrival and service values coincide. |
+
+### Validation · page 1 of 2
+
+[![Validation · page 1 of 2](atlas/validation-R904.png)](atlas/validation-R904.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R904](../engineering/semantic-frames/validation/dijkstra--sol--compact.json) | dijkstra | sol · compact | [PNG](../engineering/semantic-frames/validation/dijkstra--sol--compact.png) | The detour arrives at the first unsettled vertex above the selected value. The two scales match and the bound is correct. Named nodes obscure arrowheads, so graph direction is difficult to read. |
+| [R905](../engineering/semantic-frames/validation/dijkstra--sol--full.json) | dijkstra | sol · full | [PNG](../engineering/semantic-frames/validation/dijkstra--sol--full.png) | A common cost scale tracks the same graph and shows that the route through b already exceeds the chosen distance. The general lower-bound proof follows the worked example. |
+| [R906](../engineering/semantic-frames/validation/importance-sampling--sol--compact.json) | importance-sampling | sol · compact | [PNG](../engineering/semantic-frames/validation/importance-sampling--sol--compact.png) | The probabilities and variance are numerically consistent. The quantity that connects frequency to mean is in a clipped proposal caption, and the rotated axis label touches tick numbers. |
+| [R907](../engineering/semantic-frames/validation/importance-sampling--sol--full.json) | importance-sampling | sol · full | [PNG](../engineering/semantic-frames/validation/importance-sampling--sol--full.png) | Same large loss under two rules. Frequency, ratio, weighted contribution and equal expectation are legible in sequence. The density formula gives the general mechanism. |
+| [R908](../engineering/semantic-frames/validation/least-squares--sol--compact.json) | least-squares | sol · compact | [PNG](../engineering/semantic-frames/validation/least-squares--sol--compact.png) | The exact coordinates and right angle identify a valid decomposition. The residual's direction is explained in the key but its arrowhead is difficult to distinguish from the target dot. |
+| [R909](../engineering/semantic-frames/validation/least-squares--sol--full.json) | least-squares | sol · full | [PNG](../engineering/semantic-frames/validation/least-squares--sol--full.png) | The residual visibly starts at the projection and terminates at the measurement. The right angle, two basis vectors and equation establish orthogonality to the column space. |
+| [R910](../engineering/semantic-frames/validation/line-search--sol--compact.json) | line-search | sol · compact | — | Use labels of at most 160 characters. |
+| [R911](../engineering/semantic-frames/validation/line-search--sol--full.json) | line-search | sol · full | [PNG](../engineering/semantic-frames/validation/line-search--sol--full.png) | The same objective and sufficient-decrease line establish the large reject and small accept. The horizontal axis label overlaps the tick for the large step. |
+| [R912](../engineering/semantic-frames/validation/mesh-refinement--sol--compact.json) | mesh-refinement | sol · compact | [PNG](../engineering/semantic-frames/validation/mesh-refinement--sol--compact.png) | Both meshes use four intervals; the adapted mesh moves a node into the curved interval. The common scale gives the correct quarter to sixteenth change in interpolation error. |
+| [R913](../engineering/semantic-frames/validation/mesh-refinement--sol--full.json) | mesh-refinement | sol · full | [PNG](../engineering/semantic-frames/validation/mesh-refinement--sol--full.png) | The same narrow front and eight cells are preserved. Cell boundaries align with the measured error beneath each fit, which makes the redistribution mechanism visible. |
+
+### Validation · page 2 of 2
+
+[![Validation · page 2 of 2](atlas/validation-R914.png)](atlas/validation-R914.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R914](../engineering/semantic-frames/validation/regularization--sol--compact.json) | regularization | sol · compact | — | Use Unicode for mathematical notation in the headline, title or key. Place typeset equations inside the drawing. |
+| [R915](../engineering/semantic-frames/validation/regularization--sol--full.json) | regularization | sol · full | [PNG](../engineering/semantic-frames/validation/regularization--sol--full.png) | The same loss valley, norm contours and cost bars show the trade between fit and penalty. The labels collide with the contours, especially around the fitted points. |
+
+### Validation-2 · page 1 of 1
+
+[![Validation-2 · page 1 of 1](atlas/validation-2-R916.png)](atlas/validation-2-R916.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R916](../engineering/semantic-frames/validation-2/curvature--sol--compact.json) | curvature | sol · compact | [PNG](../engineering/semantic-frames/validation-2/curvature--sol--compact.png) | The examples share a tangent and only one bends, but starting both horizontally leaves out the planned steep straight control. |
+| [R917](../engineering/semantic-frames/validation-2/curvature--sol--full.json) | curvature | sol · full | [PNG](../engineering/semantic-frames/validation-2/curvature--sol--full.png) | The same nonzero slope appears at both marked points. Only the parabola shows tangent rotation. |
+| [R918](../engineering/semantic-frames/validation-2/poisson--sol--compact.json) | poisson | sol · compact | — | SVG attributes must be strings or numbers. |
+| [R919](../engineering/semantic-frames/validation-2/poisson--sol--full.json) | poisson | sol · full | [PNG](../engineering/semantic-frames/validation-2/poisson--sol--full.png) | The shaded fixed observation window and the two arrival examples explicitly connect the zero count to the survival probability. |
+| [R920](../engineering/semantic-frames/validation-2/roofline--sol--compact.json) | roofline | sol · compact | — | Use labels of at most 42 characters. |
+| [R921](../engineering/semantic-frames/validation-2/roofline--sol--full.json) | roofline | sol · full | [PNG](../engineering/semantic-frames/validation-2/roofline--sol--full.png) | Both limits and units are present. The rising segment crosses its Bandwidth-Bound text. |
+
 ### Snapshot-brief · page 1 of 1
 
 [![Snapshot-brief · page 1 of 1](atlas/snapshot-brief-R465.png)](atlas/snapshot-brief-R465.png)
@@ -1292,90 +1475,94 @@ Each keyed row links to its saved record and, when available, its exported figur
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
 | [R419](authors/critic-chains-1.json) | critic-chains | 6.2-sol · attempt 1 | [PNG](authors/critic-chains-1.png) | — |
+| [R922](authors/data-first-sol-1.json) | data-first-sol | 6.2-sol · attempt 1 | [PNG](authors/data-first-sol-1.png) | — |
+| [R923](authors/data-first-sol-2.json) | data-first-sol | 6.2-sol · attempt 2 | [PNG](authors/data-first-sol-2.png) | — |
+| [R924](authors/data-first-sol-3.json) | data-first-sol | 6.2-sol · attempt 3 | [PNG](authors/data-first-sol-3.png) | — |
+| [R925](authors/data-first-sol-4.json) | data-first-sol | 6.2-sol · attempt 4 | [PNG](authors/data-first-sol-4.png) | — |
 | [R585](authors/direction-audit-1.json) | direction-audit | 6.2-sol · attempt 1 | [PNG](authors/direction-audit-1.png) | — |
 | [R321](authors/drawer-memory-1.json) | drawer-memory | 6.2-sol · attempt 1 | [PNG](authors/drawer-memory-1.png) | — |
 | [R396](authors/equal-rates-1.json) | equal-rates | 6.2-sol · attempt 1 | — | — |
 | [R397](authors/equal-rates-2.json) | equal-rates | 6.2-sol · attempt 2 | [PNG](authors/equal-rates-2.png) | — |
 | [R398](authors/equal-rates-3.json) | equal-rates | 6.2-sol · attempt 3 | [PNG](authors/equal-rates-3.png) | — |
+
+### Sol report generation · page 3 of 7
+
+[![Sol report generation · page 3 of 7](atlas/Sol-report-generation-R607.png)](atlas/Sol-report-generation-R607.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
 | [R607](authors/explanation-brief-1.json) | explanation-brief | 6.2-sol · attempt 1 | [PNG](authors/explanation-brief-1.png) | — |
 | [R209](authors/fft-finish-1.json) | fft-finish | 6.2-sol · attempt 1 | [PNG](authors/fft-finish-1.png) | — |
 | [R195](authors/fft-groups-1.json) | fft-groups | 6.2-sol · attempt 1 | [PNG](authors/fft-groups-1.png) | — |
 | [R202](authors/fft-pairs-1.json) | fft-pairs | 6.2-sol · attempt 1 | [PNG](authors/fft-pairs-1.png) | — |
-
-### Sol report generation · page 3 of 7
-
-[![Sol report generation · page 3 of 7](atlas/Sol-report-generation-R187.png)](atlas/Sol-report-generation-R187.png)
-
-| Run | Topic | Model · condition | Figure | Review |
-|---|---|---|---|---|
 | [R187](authors/fft-reader-review-1.json) | fft-reader-review | 6.2-sol · attempt 1 | [PNG](authors/fft-reader-review-1.png) | — |
 | [R192](authors/fft-sum-1.json) | fft-sum | 6.2-sol · attempt 1 | [PNG](authors/fft-sum-1.png) | — |
 | [R761](authors/first-figure-1.json) | first-figure | 6.2-sol · attempt 1 | [PNG](authors/first-figure-1.png) | — |
 | [R121](authors/handoff-1.json) | handoff | 6.2-sol · attempt 1 | [PNG](authors/handoff-1.png) | — |
 | [R122](authors/handoff-2.json) | handoff | 6.2-sol · attempt 2 | [PNG](authors/handoff-2.png) | — |
 | [R454](authors/harness-transfer-1.json) | harness-transfer | 6.2-sol · attempt 1 | [PNG](authors/harness-transfer-1.png) | — |
+
+### Sol report generation · page 4 of 7
+
+[![Sol report generation · page 4 of 7](atlas/Sol-report-generation-R455.png)](atlas/Sol-report-generation-R455.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
 | [R455](authors/harness-transfer-2.json) | harness-transfer | 6.2-sol · attempt 2 | [PNG](authors/harness-transfer-2.png) | — |
 | [R725](authors/harness-transfer-4.json) | harness-transfer | 6.2-sol · attempt 4 | [PNG](authors/harness-transfer-4.png) | — |
 | [R089](authors/history-1.json) | history | 6.2-sol · attempt 1 | [PNG](authors/history-1.png) | — |
 | [R244](authors/human-history-1.json) | human-history | 6.2-sol · attempt 1 | [PNG](authors/human-history-1.png) | — |
-
-### Sol report generation · page 4 of 7
-
-[![Sol report generation · page 4 of 7](atlas/Sol-report-generation-R111.png)](atlas/Sol-report-generation-R111.png)
-
-| Run | Topic | Model · condition | Figure | Review |
-|---|---|---|---|---|
 | [R111](authors/latency-1.json) | latency | 6.2-sol · attempt 1 | [PNG](authors/latency-1.png) | — |
 | [R446](authors/lbfgs-reader-review-1.json) | lbfgs-reader-review | 6.2-sol · attempt 1 | [PNG](authors/lbfgs-reader-review-1.png) | — |
 | [R835](authors/library-connection-1.json) | library-connection | 6.2-sol · attempt 1 | [PNG](authors/library-connection-1.png) | — |
 | [R371](authors/network-refinement-1.json) | network-refinement | 6.2-sol · attempt 1 | [PNG](authors/network-refinement-1.png) | — |
 | [R142](authors/outcome-color-1.json) | outcome-color | 6.2-sol · attempt 1 | [PNG](authors/outcome-color-1.png) | — |
 | [R143](authors/outcome-color-2.json) | outcome-color | 6.2-sol · attempt 2 | [PNG](authors/outcome-color-2.png) | — |
+
+### Sol report generation · page 5 of 7
+
+[![Sol report generation · page 5 of 7](atlas/Sol-report-generation-R471.png)](atlas/Sol-report-generation-R471.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
 | [R471](authors/project-charter-1.json) | project-charter | 6.2-sol · attempt 1 | — | — |
 | [R322](authors/project-exports-1.json) | project-exports | 6.2-sol · attempt 1 | [PNG](authors/project-exports-1.png) | — |
 | [R323](authors/project-exports-2.json) | project-exports | 6.2-sol · attempt 2 | [PNG](authors/project-exports-2.png) | — |
 | [R525](authors/pulse-review-1.json) | pulse-review | 6.2-sol · attempt 1 | [PNG](authors/pulse-review-1.png) | — |
-
-### Sol report generation · page 5 of 7
-
-[![Sol report generation · page 5 of 7](atlas/Sol-report-generation-R633.png)](atlas/Sol-report-generation-R633.png)
-
-| Run | Topic | Model · condition | Figure | Review |
-|---|---|---|---|---|
 | [R633](authors/qr-factor-roles-1.json) | qr-factor-roles | 6.2-sol · attempt 1 | [PNG](authors/qr-factor-roles-1.png) | — |
 | [R779](authors/quality-time-1.json) | quality-time | 6.2-sol · attempt 1 | [PNG](authors/quality-time-1.png) | — |
 | [R472](authors/reader-friction-1.json) | reader-friction | 6.2-sol · attempt 1 | [PNG](authors/reader-friction-1.png) | — |
 | [R619](authors/reader-question-1.json) | reader-question | 6.2-sol · attempt 1 | [PNG](authors/reader-question-1.png) | — |
 | [R620](authors/reader-question-2.json) | reader-question | 6.2-sol · attempt 2 | [PNG](authors/reader-question-2.png) | — |
 | [R536](authors/repeat-repair-1.json) | repeat-repair | 6.2-sol · attempt 1 | — | — |
+
+### Sol report generation · page 6 of 7
+
+[![Sol report generation · page 6 of 7](atlas/Sol-report-generation-R537.png)](atlas/Sol-report-generation-R537.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
 | [R537](authors/repeat-repair-2.json) | repeat-repair | 6.2-sol · attempt 2 | [PNG](authors/repeat-repair-2.png) | — |
 | [R270](authors/review-studio-1.json) | review-studio | 6.2-sol · attempt 1 | — | — |
 | [R401](authors/revision-scope-1.json) | revision-scope | 6.2-sol · attempt 1 | [PNG](authors/revision-scope-1.png) | — |
 | [R157](authors/sampling-choice-1.json) | sampling-choice | 6.2-sol · attempt 1 | [PNG](authors/sampling-choice-1.png) | — |
-
-### Sol report generation · page 6 of 7
-
-[![Sol report generation · page 6 of 7](atlas/Sol-report-generation-R167.png)](atlas/Sol-report-generation-R167.png)
-
-| Run | Topic | Model · condition | Figure | Review |
-|---|---|---|---|---|
 | [R167](authors/scale-transfer-1.json) | scale-transfer | 6.2-sol · attempt 1 | — | — |
 | [R090](authors/selection-1.json) | selection | 6.2-sol · attempt 1 | [PNG](authors/selection-1.png) | — |
 | [R831](authors/sol-api-reference-1.json) | sol-api-reference | 6.2-sol · attempt 1 | [PNG](authors/sol-api-reference-1.png) | — |
 | [R816](authors/sol-linked-views-1.json) | sol-linked-views | 6.2-sol · attempt 1 | [PNG](authors/sol-linked-views-1.png) | — |
 | [R666](authors/state-batches-1.json) | state-batches | 6.2-sol · attempt 1 | [PNG](authors/state-batches-1.png) | — |
 | [R567](authors/structural-review-1.json) | structural-review | 6.2-sol · attempt 1 | [PNG](authors/structural-review-1.png) | — |
+
+### Sol report generation · page 7 of 7
+
+[![Sol report generation · page 7 of 7](atlas/Sol-report-generation-R568.png)](atlas/Sol-report-generation-R568.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
 | [R568](authors/structural-review-2.json) | structural-review | 6.2-sol · attempt 2 | [PNG](authors/structural-review-2.png) | — |
 | [R807](authors/terra-cost-1.json) | terra-cost | 6.2-sol · attempt 1 | [PNG](authors/terra-cost-1.png) | — |
 | [R801](authors/terra-quality-time-1.json) | terra-quality-time | 6.2-sol · attempt 1 | — | — |
 | [R173](authors/threshold-legend-1.json) | threshold-legend | 6.2-sol · attempt 1 | [PNG](authors/threshold-legend-1.png) | — |
-
-### Sol report generation · page 7 of 7
-
-[![Sol report generation · page 7 of 7](atlas/Sol-report-generation-R372.png)](atlas/Sol-report-generation-R372.png)
-
-| Run | Topic | Model · condition | Figure | Review |
-|---|---|---|---|---|
 | [R372](authors/whole-network-1.json) | whole-network | 6.2-sol · attempt 1 | [PNG](authors/whole-network-1.png) | — |
 | [R644](authors/worked-use-1.json) | worked-use | 6.2-sol · attempt 1 | [PNG](authors/worked-use-1.png) | — |
 
