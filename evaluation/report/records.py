@@ -129,6 +129,14 @@ def records():
                              image=image_path,
                              note=review['review'] if review else None,
                              readerSlideReady=reader_accepted,**reader_note))
+    for path in sorted(ENG.glob('*/renderer-batch.json')):
+        batch=json.loads(path.read_text())
+        count=batch['uniquePanels']
+        rendered=batch['rendererOutcomes'].get('rendered',0)
+        rows.append(dict(path=str(path.relative_to(ROOT)),group='offline replays',topic='Archived Vector Panels',
+                         model='local',arm='local SVG regression batch',status='complete',first=None,
+                         end=batch['wallSeconds'],scores=None,image=None,readerSlideReady=None,
+                         note=f'{rendered} of {count} distinct first panels rendered. The batch file contains every result.'))
     blind=ROOT/'evaluation/blind'
     cases={c['id']:c for c in json.loads((blind/'calibration.json').read_text())['figures']}
     history=json.loads((ROOT/'evaluation/human/comparison.json').read_text())

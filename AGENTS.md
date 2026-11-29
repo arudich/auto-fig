@@ -18,6 +18,8 @@ Visual story, reading order and continuity through time are standing priorities 
 
 For a proposed modification, log the affected complaint, responsible layer, predicted visible difference, baseline, comparison criteria, cost and decision. Run a bounded comparison, inspect the pixels and record successes, regressions, missing figures and uncertain outcomes. Test reviewer changes against specific human observations withheld from the reviewer. Group examples by topic when testing transfer. Report which modification types have helped, on what evidence, and where the effect is still unknown. Keep an unsuccessful candidate in the experiment record; promotion requires evidence appropriate to the claim. On intake and before handoff inspect the live complaint log for unclassified material and update the links between interventions and outcomes.
 
+For API or renderer work, start with the local batch in `evaluation/engineering/renderer_batch.py`. Check what the model’s exact recorded instructions offered and what the saved code used. Use saved commands to check compatibility and compare the effort required to express the same figure. Use live draws for open questions about model choice or figure quality after those checks.
+
 Commit completed work at natural, verified checkpoints. Keep each commit focused on one change and stage the files that belong to it. The user's personal notes live in `Todos.md` and stay outside version control.
 
 Use Sol through Auto Fig’s drawing harness for visual experiment reports. Publish every recorded attempt, including failures and offline replays, in the run atlas.
