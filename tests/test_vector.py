@@ -265,6 +265,23 @@ class VectorTests(unittest.TestCase):
             self.assertEqual([(int(dot.get('cx')),int(dot.get('cy'))) for dot in view.findall('{*}circle')],
                              [(x,y),(x,y)])
 
+    def test_matched_bodies_grow_together_without_moving_foot_labels(self):
+        panel = dict(kind='vector', height=200, views=[{'label':'Start'}, {'label':'End','note':True}],
+                     program="""
+                     fig.text(w/2,110,'Measurement');
+                     if(view.note) {
+                       fig.text(w/2,164,'$x^2$',18);
+                       fig.textBox([50,188,w-100,32],'Meter reading');
+                     }
+                     """)
+        root = ElementTree.fromstring(figures.render(panel))
+        left, right = root.findall('{*}svg')
+        self.assertEqual(left.get('height'),right.get('height'))
+        self.assertGreaterEqual(float(right.get('height')),220)
+        self.assertGreaterEqual(float(root.get('height')),float(right.get('y'))+float(right.get('height')))
+        self.assertEqual(right.find('{*}text').get('y'),'110')
+        self.assertEqual(right.find('{*}g').get('aria-label'),'$x^2$')
+
     def test_vector_views_use_shared_data_and_run_through_the_stream_and_revision(self):
         import json
         from app import events

@@ -1,4 +1,5 @@
 """Compute static SVG marks in an isolated, resource-limited QuickJS process."""
+from functools import lru_cache
 import json
 import math
 from pathlib import Path
@@ -77,18 +78,34 @@ def restore_math_labels(ctx, source, output):
 
 
 def vector(panel, *, canvas_width=1000, roles=None):
+    return vector_layout(panel, canvas_width=canvas_width, roles=roles)[0]
+
+
+def vector_layout(panel, *, canvas_width=1000, roles=None):
+    """Return the rendered art and its height, sharing the work with the composer."""
     from drawing_roles import read_roles, vector_palette
 
+    palette = vector_palette(read_roles(panel.get('roles', {})) if roles is None else roles)
+    encoded_palette = json.dumps(palette, ensure_ascii=True, separators=(',',':'))
+    keys = ('height','program','views','viewBounds','data','fitLabels')
+    spec = {key:panel[key] for key in keys if key in panel}
+    encoded = json.dumps(spec, ensure_ascii=True, allow_nan=False, separators=(',',':'))
+    return _vector_layout(encoded, canvas_width, encoded_palette, roles is not None)
+
+
+@lru_cache(maxsize=48)
+def _vector_layout(encoded, canvas_width, encoded_palette, embedded):
+    panel = json.loads(encoded)
     height=panel.get('height',600)
     source=panel.get('program')
-    minimum=72 if roles is not None else 180
+    minimum=72 if embedded else 180
     if type(height) is not int or not minimum<=height<=1800:
         raise ValueError(f'Vector height must be {minimum}–1800.')
     if not isinstance(source,str) or not 1<=len(source)<=40000:
         raise ValueError('Supply a vector program of at most 40000 characters.')
     if 'views' in panel:
         views = panel['views']
-        margin = 40 if roles is None else 12
+        margin = 12 if embedded else 40
         bounds = panel.get('viewBounds', [margin, 0, canvas_width-2*margin, height])
         if (not isinstance(views,list) or not 2<=len(views)<=3 or
                 not all(isinstance(v,dict) and isinstance(v.get('label'),str) and
@@ -108,8 +125,6 @@ def vector(panel, *, canvas_width=1000, roles=None):
     if 'data' in panel:
         encoded=json.dumps(panel['data'],ensure_ascii=True,allow_nan=False,separators=(',',':'))
         source='const data=JSON.parse('+json.dumps(encoded)+');\n'+source
-    palette = vector_palette(read_roles(panel.get('roles', {})) if roles is None else roles)
-    encoded_palette = json.dumps(palette,ensure_ascii=True,separators=(',',':'))
     source = f'((w,h,colors)=>{{(()=>{{\n{source}\n}})()}})({canvas_width},{height},{encoded_palette});'
     try:
         proc=subprocess.run([sys.executable,'-I',str(Path(__file__).resolve())],input=source,
@@ -118,10 +133,14 @@ def vector(panel, *, canvas_width=1000, roles=None):
         raise ValueError('Vector calculation timed out.') from exc
     if proc.returncode:
         raise ValueError('Vector calculation failed: '+proc.stderr.strip()[:400])
-    fit_labels = panel.get('fitLabels', roles is not None or 'views' in panel)
+    fit_labels = panel.get('fitLabels', embedded or 'views' in panel)
     if type(fit_labels) is not bool:
         raise ValueError('Use true or false for fitLabels.')
-    return marks_svg(json.loads(proc.stdout), height, canvas_width=canvas_width, fit_labels=fit_labels)
+    marks = json.loads(proc.stdout)
+    if fit_labels and 'views' in panel:
+        from vector_labels import grow_matched_views
+        marks, height = grow_matched_views(marks, height)
+    return marks_svg(marks, height, canvas_width=canvas_width, fit_labels=fit_labels), height
 
 
 def marks_svg(marks, canvas_height, *, canvas_width=1000, fit_labels=False):

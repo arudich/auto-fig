@@ -199,6 +199,40 @@ def expand_text_boxes(marks, width, height):
     return map_viewports(marks,width,height,expand)
 
 
+def grow_matched_views(marks, panel_height):
+    """Give side-by-side view bodies the same measured bottom edge."""
+    panes = []
+    required = 0
+    current = None
+    for index, (tag, attrs, label) in enumerate(marks):
+        if tag == 'viewport':
+            current = attrs
+            panes.append(index)
+        elif tag == 'endViewport':
+            current = None
+        elif current is not None and isinstance(attrs, dict):
+            bottom = None
+            if tag == 'text' and 'transform' not in attrs and label.strip():
+                bounds = text_box(attrs, label)
+                if bounds:
+                    bottom = bounds[3]
+            elif tag == 'textBox' and all(type(attrs.get(key)) in (int, float) for key in ('y','height')):
+                bottom = attrs['y'] + attrs['height']
+            if bottom is not None and math.isfinite(bottom) and bottom > current['height']:
+                required = max(required, math.ceil(bottom + 5))
+    if not required:
+        return marks, panel_height
+    result = list(marks)
+    for index in panes:
+        tag, attrs, label = marks[index]
+        height = max(attrs['height'], required)
+        result[index] = [tag, dict(attrs, height=height), label]
+        panel_height = max(panel_height, math.ceil(attrs['y'] + height + 5))
+    if panel_height > 1800:
+        raise ValueError('Matched views need more than 1800 units to fit their labels. Shorten or split the figure.')
+    return result, panel_height
+
+
 def fit_scope_text(marks, width, height):
     boxes={i:text_box(attrs,text) for i,(tag,attrs,text) in enumerate(marks)
            if tag=='text' and isinstance(attrs,dict) and text.strip()}

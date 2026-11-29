@@ -13,7 +13,7 @@ from evidence_frames import (
 from flow_block import flow_svg, min_flow_width, prepare_flow, shared_flow_direction
 from graph_block import graph_height, graph_svg, min_graph_width
 from math_labels import math_clauses
-from vector_panel import marks_svg, vector
+from vector_panel import marks_svg, vector, vector_layout
 
 
 WIDTH, MARGIN, GUTTER = 1000, 24, 26
@@ -209,19 +209,19 @@ def column_widths(row):
     return widths
 
 
-def size_columns(row, content, widths):
+def size_columns(row, content, widths, roles):
     columns = [column for column, _, _ in row]
     contents = [[content[name] for name in column] for column in columns]
     if all(len(column) == 1 for column in columns):
         contents = [[block] for block in shared_flow_direction([col[0] for col in contents], widths)]
-    return [[(name, width, block_height(block, width), block) for name, block in zip(column, specs)]
+    return [[(name, width, block_height(block, width, roles), block) for name, block in zip(column, specs)]
             for column, specs, width in zip(columns, contents, widths)]
 
 
-def sized_rows(rows, content):
+def sized_rows(rows, content, roles):
     for row in fitted_rows(rows, content):
         try:
-            yield size_columns(row, content, column_widths(row))
+            yield size_columns(row, content, column_widths(row), roles)
         except LayoutWidthError:
             if len(row) == 1:
                 raise
@@ -230,11 +230,11 @@ def sized_rows(rows, content):
                 # more space than their preliminary widths allowed.
                 balanced = [(column, need, None) for column, need, _ in row]
                 try:
-                    yield size_columns(balanced, content, column_widths(balanced))
+                    yield size_columns(balanced, content, column_widths(balanced), roles)
                     continue
                 except LayoutWidthError:
                     pass
-            yield from sized_rows([[(column, None)] for column, _, _ in row], content)
+            yield from sized_rows([[(column, None)] for column, _, _ in row], content, roles)
 
 
 def legend_layout(roles):
@@ -270,7 +270,7 @@ def _figure_layout(encoded):
     y = max(8, legend_height)
     numbered = panel.get('numbered', False)
     blocks = []
-    for row in sized_rows(requested, content):
+    for row in sized_rows(requested, content, roles):
         x = MARGIN
         headings = [[wrap(words(spec.get('title',''),100),23,
                            width-(54 if numbered else 12),700) for _,width,_,spec in column]
@@ -296,7 +296,7 @@ def title_space(lines,numbered):
     return max(28,height)+16 if height or numbered else 0
 
 
-def block_height(block,width):
+def block_height(block,width,roles):
     kind=block['kind']
     if kind=='frames':
         return frames_height(block,canvas_width=width)
@@ -311,6 +311,8 @@ def block_height(block,width):
     h=block.get('height',250)
     if type(h) is not int or not 72<=h<=900:
         raise ValueError('Use a custom block height of 72–900.')
+    if 'views' in block and block.get('fitLabels', True):
+        return vector_layout(dict(block,height=h),canvas_width=width,roles=roles)[1]
     return h
 
 
@@ -568,7 +570,7 @@ def rendered_block(block,roles):
         return flow_svg(value,width,roles)
     if kind=='graph':
         return graph_svg(value,width,roles)
-    return vector(dict(value,height=block.body_height),canvas_width=width,roles=roles)
+    return vector(dict(value,height=value.get('height',250)),canvas_width=width,roles=roles)
 
 
 def composition_svg(panel):

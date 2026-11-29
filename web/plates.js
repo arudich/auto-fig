@@ -112,12 +112,20 @@ function cache(spec,svg){
   if(!svg)return;
   const key=JSON.stringify(spec);
   if(artCache.size>=96)artCache.delete(artCache.keys().next().value);
-  if(spec.appearance){
+  const measured=spec.kind==='composition'||(spec.kind==='vector'&&spec.views);
+  let aspect;
+  if(spec.appearance||measured){
     const doc=new DOMParser().parseFromString(svg,'image/svg+xml');
-    applyAppearance(doc.documentElement,spec.appearance,'ink');
-    svg=new XMLSerializer().serializeToString(doc);
+    if(measured){
+      const {width,height}=doc.documentElement.viewBox.baseVal;
+      if(width>0&&height>0)aspect=height/width;
+    }
+    if(spec.appearance){
+      applyAppearance(doc.documentElement,spec.appearance,'ink');
+      svg=new XMLSerializer().serializeToString(doc);
+    }
   }
-  artCache.set(key,'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg));
+  artCache.set(key,{url:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg),aspect});
 }
 export class Plate {
   constructor(svg){this.svg=svg;this.revision=0;}
@@ -136,7 +144,7 @@ export class Plate {
     cache(spec,svg);
     // Decode the new art before the swap so the paint estimate includes image readiness.
     if(svg){
-      const img=new Image();img.src=artCache.get(JSON.stringify(spec));await img.decode();
+      const img=new Image();img.src=artCache.get(JSON.stringify(spec)).url;await img.decode();
     }
     await this.restore(scene,name);
   }
@@ -171,10 +179,10 @@ export class Plate {
         const x=38+j*478;
         const start=!p.title||p===subtitle||p===task||p.title===headline?y:label(root,p.title,x,y+17,width,21,600,ink);
         const art=artCache.get(JSON.stringify(p));
-        const h=p.kind==='projection'?width*.45:p.kind==='parent-walk'?width*.46:['diffusion','window-product'].includes(p.kind)?width*.74:p.kind==='successor'?width*6.1/12:p.kind==='curvature'?width*5/11:p.kind==='butterfly'?width*13.55/12:p.kind==='threshold'?width*4.2/9:p.kind==='partition'?width*(1.6+.55*p.bins.length)/9:p.kind==='linearization'?width*.47:p.kind==='cohort'?width*(3.4+1.15*Math.ceil(p.groups.length/2))/10:p.kind==='links'?width*(1.65*p.states.length+.15)/9:p.kind==='sampled'?width*4.5/8:['vector','state-rows','frames','composition'].includes(p.kind)?width*(p.height??600)/1000:denseGeometry(p)?width*.6:p.kind==='elimination'?Math.max(324,84*(p.probes.length+Number(!!p.linear))):p.kind==='codebook'?580+(p.ring?350:0)+87*((p.setup?.length||0)+(p.proof?.length||0)):p.kind==='strips'?84*p.strips.length+18:p.kind==='spatial'?462:p.kind==='trace'?Math.max(300,98*p.steps.length):p.kind==='array'?101+33*(p.brackets?.length||0):pair?247:345;
+        const h=art?.aspect?width*art.aspect:p.kind==='projection'?width*.45:p.kind==='parent-walk'?width*.46:['diffusion','window-product'].includes(p.kind)?width*.74:p.kind==='successor'?width*6.1/12:p.kind==='curvature'?width*5/11:p.kind==='butterfly'?width*13.55/12:p.kind==='threshold'?width*4.2/9:p.kind==='partition'?width*(1.6+.55*p.bins.length)/9:p.kind==='linearization'?width*.47:p.kind==='cohort'?width*(3.4+1.15*Math.ceil(p.groups.length/2))/10:p.kind==='links'?width*(1.65*p.states.length+.15)/9:p.kind==='sampled'?width*4.5/8:['vector','state-rows','frames','composition'].includes(p.kind)?width*(p.height??600)/1000:denseGeometry(p)?width*.6:p.kind==='elimination'?Math.max(324,84*(p.probes.length+Number(!!p.linear))):p.kind==='codebook'?580+(p.ring?350:0)+87*((p.setup?.length||0)+(p.proof?.length||0)):p.kind==='strips'?84*p.strips.length+18:p.kind==='spatial'?462:p.kind==='trace'?Math.max(300,98*p.steps.length):p.kind==='array'?101+33*(p.brackets?.length||0):pair?247:345;
         if(art){
           const img=node('image',{x,y:start+4,width,height:h,preserveAspectRatio:'xMidYMid meet'});
-          img.setAttributeNS(XLINK,'xlink:href',art);root.append(img);
+          img.setAttributeNS(XLINK,'xlink:href',art.url);root.append(img);
         }
         const end=p.key?label(root,appearanceLabel(p.key,p.appearance),x,start+h+28,width,17,400,muted):start+h+17;
         bottom=Math.max(bottom,end);
