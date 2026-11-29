@@ -98,6 +98,48 @@ class VectorTests(unittest.TestCase):
         self.assertEqual(label.get('font-size'),'18')
         self.assertEqual(label.get('y'),'32.0')
 
+    def test_box_preserves_authored_line_breaks_even_when_they_could_fit(self):
+        panel = dict(kind='vector', height=240, program=r"""
+            fig.textBox([32,20,420,66], 'Charge the cell\nMeasure terminal voltage');
+        """)
+        root = ElementTree.fromstring(figures.render(panel))
+        self.assertEqual([label.text for label in root.findall('{*}text')],
+                         ['Charge the cell', 'Measure terminal voltage'])
+
+    def test_strip_keeps_narrowed_cells_brackets_and_state_changes_aligned(self):
+        panel = dict(kind='vector', height=240, program="""
+            const narrow=fig.strip([40,18,400,87],[7,[11,colors.teal,'solid']],{
+              columns:4,brackets:[[1,1,'Remaining candidate',colors.teal]]
+            });
+            const track=fig.strip([40,118,400,32],['LOW','LOW','HIGH','LOW'],{
+              tone:colors.blue,previous:'LOW',palette:{HIGH:colors.blue}
+            });
+            fig.text(narrow.x(1),180,track.changes+' Changes');
+        """)
+        root = ElementTree.fromstring(figures.render(panel))
+        labels = {label.text: label for label in root.findall('{*}text')}
+        self.assertEqual(float(labels['11'].get('x')), 290)
+        self.assertEqual(labels['11'].get('fill'), '#ffffff')
+        self.assertEqual(float(labels['HIGH'].get('x')), 290)
+        self.assertEqual(float(labels['2 Changes'].get('x')), 290)
+        self.assertIn('Remaining candidate', labels)
+        chips = [node for node in root.findall('{*}rect') if float(node.get('y')) == 118]
+        self.assertEqual([node.get('stroke') != 'none' for node in chips], [False, False, True, True])
+
+    def test_sample_trace_separates_guide_labels_and_shares_cell_positions(self):
+        panel = dict(kind='vector', height=340, program="""
+            const p=fig.sampleTrace([42,18,700,240],[.2,.5,.8,.6],{
+              range:[0,1],focus:[2],guides:[[.5,'Requested speed',colors.teal],
+                [.51,'Observed speed',colors.purple]]
+            });
+            fig.strip([p.left,280,p.width,32],['Start','Ramp','Peak','Settle']);
+        """)
+        root = ElementTree.fromstring(figures.render(panel))
+        labels = {label.text: label for label in root.findall('{*}text')}
+        self.assertAlmostEqual(float(labels['Peak'].get('x')), float(labels['0.8'].get('x')))
+        self.assertGreater(float(labels['Requested speed'].get('y')) -
+                           float(labels['Observed speed'].get('y')), 32)
+
     def test_box_preserves_three_lines_with_typographic_spacing_when_tight(self):
         panel=dict(kind='vector',height=240,program="""
             fig.textBox([50,20,327,53],

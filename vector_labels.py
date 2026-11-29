@@ -169,8 +169,9 @@ def boxed_text(attrs, label, width, height):
     family = boxed_font_family()
     measure = partial(text_width, family=family, padding=0)
     available = w - 4
+    paragraphs = [paragraph for paragraph in label.splitlines() if paragraph.strip()]
     for chosen in range(size,minimum-1,-1):
-        lines = [part for line in wrap(label,chosen,available,weight,measure)
+        lines = [part for paragraph in paragraphs for line in wrap(paragraph,chosen,available,weight,measure)
                  for part in ([line] if measure(line,chosen,weight)<=available else math_clauses(line))]
         heights = list(line_heights(lines,chosen,weight))
         if chosen == minimum and len(heights) > 1 and sum(heights) > h + 4:

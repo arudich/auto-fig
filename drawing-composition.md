@@ -22,4 +22,8 @@ fig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],xLabel,yLabel,xTic
 
 For a measured gap in a custom plot, f.gap([2,3],[2,5],"Margin",colors.teal.ink) shows and returns 2. It draws the ties, bracket and label from the same data points, which must share x or y.
 
-Use fig.textBox([left,top,width,height],text,{size:20,color,weight:700,align:"left"}) for a label or formula inside an allotted region. It wraps and fits at readable sizes. Other alignments: center, right.
+Use fig.textBox([left,top,width,height],text,{size:20,color,weight:700,align:"left"}) for a label or formula inside an allotted region. It wraps and fits at readable sizes and preserves explicit newlines. Other alignments: center, right.
+
+Use fig.strip(rect, values, {columns,captions,brackets}) for ordered cells, such as an array range, candidate cards or state snapshots. The rectangle includes the caption and bracket space. A cell is a value, null for an empty slot, or [value,colors.role,"tint"|"solid"|"outline"]. A bracket is [firstIndex,lastIndex,label,colors.role]; ranges are inclusive and disjoint. Use columns to preserve cell width as a shorter row is centered. Optional palette maps states to colors, and previous outlines state changes and returns their count as strip.changes. strip.x(index) gives the center of a cell.
+
+Use fig.sampleTrace(rect, values, {range:[lo,hi],guides:[[value,label,colors.role]],band:[lo,hi,colors.role],focus:[indices]}) for equally spaced readings. It places readings and step numbers together, reserves space for guide labels and returns {left,width,x}. Give a strip the same left and width to align its states with the trace. Optional focusDepth extends highlighted columns through those strips.

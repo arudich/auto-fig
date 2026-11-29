@@ -160,6 +160,114 @@ const fig = (() => {
       if (label !== '' && label != null) text(x+w/2,y+h/2,label,Math.min(19,h*.65));
     }};
   }
+  const neutral = {fill: '#edf1f3', ink: '#43596a'};
+  function strip([left, top, width, height], values, {
+    columns = values.length, tone = neutral, style = 'tint', size = 19,
+    captions = [], brackets = [], palette = {}, previous
+  } = {}) {
+    if (!Array.isArray(values) || !values.length || !Number.isInteger(columns) ||
+        columns < values.length || columns > 32 ||
+        ![left,top,width,height].every(Number.isFinite) || width/columns < 20 ||
+        (captions.length && captions.length !== values.length))
+      throw Error('A strip needs 1–32 cells and one caption per cell, when captions are used.');
+    const pitch = width/columns, offset = (columns-values.length)*pitch/2;
+    const middle = index => left+offset+(index+.5)*pitch;
+    const gap = Math.min(4,pitch*.12), edge = index => middle(index)-pitch/2;
+    const body = height-(captions.length ? 34 : 0)-(brackets.length ? 46 : 0);
+    if (body < 23) throw Error('Give the strip room for the cells, captions and brackets.');
+    let changes = 0;
+    for (const [i, item] of values.entries()) {
+      const [label, color = palette[String(item)] ?? tone, cellStyle = style] =
+        Array.isArray(item) ? item : [item];
+      const changed = previous !== undefined && label !== previous;
+      if (changed) changes++;
+      if (previous !== undefined) previous = label;
+      if (!['tint','solid','outline'].includes(cellStyle))
+        throw Error('Use tint, solid or outline for a strip cell.');
+      if (label !== null) {
+        const fill = cellStyle === 'solid' ? color.ink : cellStyle === 'outline' ? '#ffffff' : color.fill;
+        const stroke = changed ? tone.ink : cellStyle === 'outline' ? color.ink : 'none';
+        rect({x:edge(i)+gap/2,y:top,width:pitch-gap,height:body,rx:4,fill,stroke});
+        if (label !== '') textBox([edge(i)+gap/2+1,top,pitch-gap-2,body],String(label),{
+          size,minSize:14,weight:700,color:cellStyle === 'solid' ? '#ffffff' : color.ink,align:'center'
+        });
+      }
+      if (captions[i] != null && captions[i] !== '')
+        textBox([edge(i)+1,top+body+2,pitch-2,30],String(captions[i]),{
+          size:15,minSize:14,weight:700,color:color.ink,align:'center'
+        });
+    }
+    const y = top+body+(captions.length ? 34 : 0);
+    let last = -1;
+    for (const [index, [first,end,label,color = tone]] of brackets.entries()) {
+      if (![first,end].every(Number.isInteger) || first<=last || end<first || end>=values.length)
+        throw Error('Strip brackets need ordered, disjoint, zero-based ranges.');
+      const a=edge(first)+gap/2, b=edge(end+1)-gap/2;
+      path([[a,y+2],[a,y+9],[b,y+9],[b,y+2]],color.ink,1.8);
+      // Give each caption the surrounding free space up to the neighboring bracket.
+      const lo = index ? (edge(last+1)+edge(first))/2 : left;
+      const hi = index+1<brackets.length ? (edge(end+1)+edge(brackets[index+1][0]))/2 : left+width;
+      const center = (a+b)/2, boxWidth = Math.min(hi-lo,Math.max(b-a,190));
+      const x = Math.max(lo,Math.min(hi-boxWidth,center-boxWidth/2));
+      textBox([x,y+11,boxWidth,33],String(label),{size:16,weight:700,color:color.ink,align:'center'});
+      last=end;
+    }
+    return {x:middle,pitch,changes};
+  }
+  // A sampled trace and any strips below it share the same equal-width columns.
+  function sampleTrace([left, top, width, height], values, {
+    range, guides = [], band, focus = [], accent = {fill:'#eeeaf5',ink:'#70489b'}, focusDepth = height
+  } = {}) {
+    if (!Array.isArray(values) || values.length<2 || values.length>24 ||
+        ![left,top,width,height,focusDepth].every(Number.isFinite) || focusDepth<height ||
+        !Array.isArray(range) || range.length!==2 || !range.every(Number.isFinite) ||
+        range[1]<=range[0] || values.some(v=>!Number.isFinite(v)||v<range[0]||v>range[1]) ||
+        !focus.every(i=>Number.isInteger(i)&&i>=0&&i<values.length))
+      throw Error('A sampled trace needs finite samples within an increasing vertical range.');
+    const gutter = guides.length ? Math.min(175,width*.26) : 0;
+    const plotWidth=width-gutter, pitch=plotWidth/values.length;
+    if (pitch<22 || height<125)
+      throw Error('Give the trace room for the reading and step numbers under every sample.');
+    const x = index => left+(index+.5)*pitch;
+    const y = value => top+8+(height-65)*(range[1]-value)/(range[1]-range[0]);
+    const gap = 37, guideTop = top+16, guideBottom = top+height-60;
+    if (guides.length && (guides.length-1)*gap > guideBottom-guideTop)
+      throw Error('Give each guide a readable label lane beside the trace.');
+    if (band) {
+      const [lo,hi,color]=band;
+      if (!Number.isFinite(lo) || !Number.isFinite(hi) || lo<range[0] || hi>range[1] || lo>=hi)
+        throw Error('Keep a shaded band inside the trace range.');
+      rect({x:left,y:y(hi),width:plotWidth,height:y(lo)-y(hi),fill:color.fill,'fill-opacity':.55});
+    }
+    for (const i of focus)
+      rect({x:x(i)-pitch*.4,y:top,width:pitch*.8,height:focusDepth,fill:accent.fill,'fill-opacity':.6});
+    const ordered = [...guides].sort(([a],[b])=>b-a);
+    let previous = guideTop-gap;
+    for (const [i,[level,label,color,width = 1.5]] of ordered.entries()) {
+      if (!Number.isFinite(level) || level<range[0] || level>range[1])
+        throw Error('Keep guide values within the trace range.');
+      draw('line',{x1:left,y1:y(level),x2:left+plotWidth,y2:y(level),stroke:color.ink,
+        'stroke-width':width,'stroke-dasharray':'6 5'});
+      const actual=y(level), latest=guideBottom-(ordered.length-i-1)*gap;
+      const lane=Math.min(latest,Math.max(previous+gap,actual));
+      if (Math.abs(lane-actual)>2)
+        line([left+plotWidth,actual],[left+plotWidth+7,lane],color.ink,1.2);
+      textBox([left+plotWidth+7,lane-16,gutter-7,32],label,{
+        size:16,weight:700,color:color.ink
+      });
+      previous=lane;
+    }
+    path(values.map((value,i)=>[x(i),y(value)]),ink,3.5);
+    for (const [i,value] of values.entries()) {
+      const selected=focus.includes(i), color=selected ? accent.ink : ink;
+      draw('circle',{cx:x(i),cy:y(value),r:selected?6:4.5,fill:color,stroke:'#ffffff','stroke-width':1.5});
+      textBox([left+i*pitch,top+height-46,pitch,24],String(value),{
+        size:18,weight:700,color,align:'center'
+      });
+      text(x(i),top+height-10,i+1,15,neutral.ink);
+    }
+    return {left,width:plotWidth,x};
+  }
   // Orthographic geometry with one equal spatial scale and a declared domain.
   function space3d([left, top, width, height], [lo, hi], [azimuth, elevation] = [35, 26]) {
     const position = point => Array.isArray(point) && point.length === 3 && point.every(Number.isFinite);
@@ -353,5 +461,5 @@ const fig = (() => {
     text(x+17,y,marker,16,'#ffffff');
     text(x+40,y,label,19,ink,'start');
   }
-  return {frame,axes,grid,space3d,text,textBox,line,path,arrow,circle,rect,couplings,snapshots,compare,probe,callout,stateRows,section};
+  return {frame,axes,grid,strip,sampleTrace,space3d,text,textBox,line,path,arrow,circle,rect,couplings,snapshots,compare,probe,callout,stateRows,section};
 })();
