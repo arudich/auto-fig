@@ -111,6 +111,15 @@ Sealed grader prediction versus the latest explicit choice on the original pair:
 
 Sealed grader prediction versus the latest explicit choice on the original pair: **abstain**.
 
+### A Segment Swept by a Disk
+
+[Original transcript and every selection](reader-rooms/worked-use-minkowski-ff9c6c9cb3.json)
+
+| Reviewed figure | Latest slide decision | Latest preference vs. parent |
+|---|---|---|
+| [Revision 1](reader-rooms/images/ff9c6c9cb3d29fca2678d756f7ff0a606b24395d0045de4ff1ac3905a1a7f362.png) | — | — |
+| [Revision 2](reader-rooms/images/844c356f85c22b08092b7f7a229485dc59cfc12c315a1b409202627f935ca718.png) | slide-ready | current |
+
 ### References
 
 **T003**
