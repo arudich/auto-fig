@@ -526,5 +526,22 @@
       "evaluation/engineering/qr-introduction/handoff.json",
       "evaluation/report/authors/reader-question-3.png"
     ]
+  },
+  {
+    "id": "review-stall-recovery",
+    "themes": [
+      "process"
+    ],
+    "layer": "Review Studio",
+    "change": "Separate draw progress from the review controls, persist the submitted draft, and allow cancellation and a bounded wait.",
+    "signal": "A stalled request cannot block comparison or grading. Stop and timeout leave the parent figure and a reloadable prompt.",
+    "sample": "The stalled QR draw, a bounded retry of its saved text, and a deterministic Chrome fixture.",
+    "result": "No figure arrived on the original request. Stop, timeout, concurrent grading and draft recovery passed the Chrome regression. Luna returned a figure on retry in 15.9 seconds; it met the matrix part of the request.",
+    "decision": "Ship the review controls and timeout. Save the separately checked QR revision for review.",
+    "sources": [
+      "evaluation/engineering/qr-review-recovery/review-outcome.json",
+      "evaluation/engineering/qr-review-recovery/qr--luna--retry.json",
+      "evaluation/engineering/qr-review-recovery/qr--local--shared-plane.png"
+    ]
   }
 ]

@@ -99,9 +99,9 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R125](../engineering/calibrated/newton--luna--before-calibration.json) | newton | luna · before-calibration | [PNG](../engineering/calibrated/newton--luna--before-calibration.png) | The first intercept is correct. For x squared at 0.2 the tangent intercept is 0.1, while the drawing labels zero and supplies no large-jump example. Inset obscures the main graph. |
 | [R126](../engineering/calibrated/newton--luna--current.json) | newton | luna · current | [PNG](../engineering/calibrated/newton--luna--current.png) | The large intercept is numerically correct at about 52.14, outside the displayed domain. Different functions and different heights contradict the same-height key. The tangent crosses the neighboring chart; malformed tail. |
 
-### Offline replays · page 1 of 9
+### Offline replays · page 1 of 10
 
-[![Offline replays · page 1 of 9](atlas/offline-replays-R038.png)](atlas/offline-replays-R038.png)
+[![Offline replays · page 1 of 10](atlas/offline-replays-R038.png)](atlas/offline-replays-R038.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
@@ -116,9 +116,9 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R341](../engineering/diffusion-paired-state/bottleneck--luna--current.json) | bottleneck | luna · current | [PNG](../engineering/diffusion-paired-state/bottleneck--luna--current.png) | All six initial and updated values appear in fixed locations. The preferred curves remain. |
 | [R345](../engineering/diffusion-recovery/bottleneck--luna--current.json) | bottleneck | luna · current | [PNG](../engineering/diffusion-recovery/bottleneck--luna--current.png) | Exact failed output now displays both contrasts with the missing-title fallback. |
 
-### Offline replays · page 2 of 9
+### Offline replays · page 2 of 10
 
-[![Offline replays · page 2 of 9](atlas/offline-replays-R347.png)](atlas/offline-replays-R347.png)
+[![Offline replays · page 2 of 10](atlas/offline-replays-R347.png)](atlas/offline-replays-R347.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
@@ -133,9 +133,9 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R169](../engineering/threshold-final/decision-stump--luna--current.json) | decision-stump | luna · current | [PNG](../engineering/threshold-final/decision-stump--luna--current.png) · Reader accepted | Actual PNG has equal inter-entry gaps of 45 px at 2400 px wide. The red ring identifies reading 4. |
 | [R170](../engineering/threshold-label-width/decision-stump--luna--current.json) | decision-stump | luna · current | [PNG](../engineering/threshold-label-width/decision-stump--luna--current.png) | A longer first label exposes the mismatch between plotting and export font metrics. |
 
-### Offline replays · page 3 of 9
+### Offline replays · page 3 of 10
 
-[![Offline replays · page 3 of 9](atlas/offline-replays-R171.png)](atlas/offline-replays-R171.png)
+[![Offline replays · page 3 of 10](atlas/offline-replays-R171.png)](atlas/offline-replays-R171.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
@@ -150,9 +150,9 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R189](../engineering/fft-formula/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-formula/fft--luna--current.png) | The formula and paired weights are readable, but the viewer must infer the vector addition that determines the spectrum bars. |
 | [R197](../engineering/fft-frequency-pairs/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-frequency-pairs/fft--luna--current.png) | Correct selected pair and contrasting E2 and T2. Subtitle is attached to the headline but the blank gap to the body is 212 px. |
 
-### Offline replays · page 4 of 9
+### Offline replays · page 4 of 10
 
-[![Offline replays · page 4 of 9](atlas/offline-replays-R198.png)](atlas/offline-replays-R198.png)
+[![Offline replays · page 4 of 10](atlas/offline-replays-R198.png)](atlas/offline-replays-R198.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
@@ -167,9 +167,9 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R190](../engineering/fft-single-tone/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-single-tone/fft--luna--prior.png) | The cosine yields E=T=2. The aligned vectors reinforce at bin 1 and cancel at bin 5; labels also explain the mirror peak at 7. |
 | [R191](../engineering/fft-sums/fft--luna--current.json) | fft | luna · current | [PNG](../engineering/fft-sums/fft--luna--prior.png) · Reader prefers this figure overall and wants to keep its title. Requested revision: name and show both smaller sums first, identify both highlighted outputs, and compare the same sample at two frequencies. | The components of the DFT, signs at every sampled index and both resultant lengths are traceable in one example. |
 
-### Offline replays · page 5 of 9
+### Offline replays · page 5 of 10
 
-[![Offline replays · page 5 of 9](atlas/offline-replays-R196.png)](atlas/offline-replays-R196.png)
+[![Offline replays · page 5 of 10](atlas/offline-replays-R196.png)](atlas/offline-replays-R196.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
@@ -184,9 +184,9 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R112](../engineering/lifetime-replay/immutable-snapshot--luna--payload.json) | immutable-snapshot | luna · payload | [PNG](../engineering/lifetime-replay/immutable-snapshot--luna--payload.png) | Offline editorial correction marks Y absent before allocation. The same original node layout now shows when Y is created and all three readings stay checkable. |
 | [R481](../engineering/caption-and-path/integrator-windup--luna--parent.json) | integrator-windup | luna · parent | [PNG](../engineering/caption-and-path/integrator-windup--luna--parent.png) | — |
 
-### Offline replays · page 6 of 9
+### Offline replays · page 6 of 10
 
-[![Offline replays · page 6 of 9](atlas/offline-replays-R482.png)](atlas/offline-replays-R482.png)
+[![Offline replays · page 6 of 10](atlas/offline-replays-R482.png)](atlas/offline-replays-R482.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
@@ -201,9 +201,9 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R177](../engineering/mechanism-replays/lbfgs--luna--current.json) | lbfgs | luna · current | [PNG](../engineering/mechanism-replays/lbfgs--luna--current.png) | Preserved the final useful panel, including both stored pairs and opposite-order passes. Parser reports the no-change loop on the third consecutive noop. |
 | [R178](../engineering/mechanism-replays/lbfgs--luna--payload.json) | lbfgs | luna · payload | [PNG](../engineering/mechanism-replays/lbfgs--luna--payload.png) | Replay honors the supplied quadratic. The orange direction is slightly rotated from vertical, and the tightly packed numeric trail takes work to read. |
 
-### Offline replays · page 7 of 9
+### Offline replays · page 7 of 10
 
-[![Offline replays · page 7 of 9](atlas/offline-replays-R583.png)](atlas/offline-replays-R583.png)
+[![Offline replays · page 7 of 10](atlas/offline-replays-R583.png)](atlas/offline-replays-R583.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
@@ -218,29 +218,31 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R558](../engineering/structural-revision/pulse--luna--replay.json) | pulse | luna · structural sol-review | [PNG](../engineering/structural-revision/pulse--luna--replay.png) | — |
 | [R605](../engineering/explanation-brief-replay/qr--luna--direct.json) | qr | luna · direct | — | — |
 
-### Offline replays · page 8 of 9
+### Offline replays · page 8 of 10
 
-[![Offline replays · page 8 of 9](atlas/offline-replays-R606.png)](atlas/offline-replays-R606.png)
+[![Offline replays · page 8 of 10](atlas/offline-replays-R606.png)](atlas/offline-replays-R606.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
 | [R606](../engineering/explanation-brief-replay/qr--luna--planned.json) | qr | luna · planned | — | — |
 | [R617](../engineering/qr-introduction/qr--local--reading-order-draft.json) | qr | luna · projection-probe | [PNG](../engineering/qr-introduction/qr--local--reading-order-draft.png) | — |
-| [R618](../engineering/qr-introduction/qr--local--reading-order.json) | qr | luna · projection-probe | [PNG](../engineering/qr-introduction/qr--local--reading-order.png) | — |
+| [R618](../engineering/qr-introduction/qr--local--reading-order.json) | qr | luna · projection-probe | [PNG](../engineering/qr-introduction/qr--local--reading-order.png) · Reader declined | — |
+| [R626](../engineering/qr-review-recovery/qr--local--layout-draft.json) | qr | luna · retry from saved reader request | [PNG](../engineering/qr-review-recovery/qr--local--layout-draft.png) | — |
+| [R627](../engineering/qr-review-recovery/qr--local--shared-plane.json) | qr | luna · retry from saved reader request | [PNG](../engineering/qr-review-recovery/qr--local--shared-plane.png) | — |
 | [R158](../engineering/sampling-cutoffs/queue-boundary--luna--current.json) | queue-boundary | luna · current | [PNG](../engineering/sampling-cutoffs/queue-boundary--luna--current.png) | Number-line projection, both limits, and selected class agree. Offline replay. Both limits are explicit; the interior case repeats one tick. |
 | [R160](../engineering/sampling-labels/queue-boundary--luna--current.json) | queue-boundary | luna · current | [PNG](../engineering/sampling-labels/queue-boundary--luna--current.png) | Number-line projection, both limits, and selected class agree. Final offline typography labels each internal cutoff once. |
 | [R520](../engineering/queue-smoothing-replay/queue-spike--luna--shortlist.json) | queue-spike | luna · shortlist | [PNG](../engineering/queue-smoothing-replay/queue-spike--luna--shortlist.png) | — |
 | [R159](../engineering/sampling-cutoffs/queue-threshold--luna--current.json) | queue-threshold | luna · current | [PNG](../engineering/sampling-cutoffs/queue-threshold--luna--current.png) | Number-line projection, both limits, and selected class agree. Offline replay. Both limits are explicit; the interior case repeats one tick. |
 | [R161](../engineering/sampling-labels/queue-threshold--luna--current.json) | queue-threshold | luna · current | [PNG](../engineering/sampling-labels/queue-threshold--luna--current.png) | Number-line projection, both limits, and selected class agree. Final offline typography labels each internal cutoff once. |
-| [R621](authors/reader-question-3.json) | reader-question | 6.2-sol · attempt 3 | [PNG](authors/reader-question-3.png) | — |
-| [R271](authors/review-studio-2.json) | review-studio | 6.2-sol · attempt 2 | [PNG](authors/review-studio-2.png) | — |
 
-### Offline replays · page 9 of 9
+### Offline replays · page 9 of 10
 
-[![Offline replays · page 9 of 9](atlas/offline-replays-R120.png)](atlas/offline-replays-R120.png)
+[![Offline replays · page 9 of 10](atlas/offline-replays-R621.png)](atlas/offline-replays-R621.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R621](authors/reader-question-3.json) | reader-question | 6.2-sol · attempt 3 | [PNG](authors/reader-question-3.png) | — |
+| [R271](authors/review-studio-2.json) | review-studio | 6.2-sol · attempt 2 | [PNG](authors/review-studio-2.png) | — |
 | [R120](../engineering/window-replay/sampling-jitter--luna--payload.json) | sampling-jitter | luna · payload | [PNG](../engineering/window-replay/sampling-jitter--luna--payload.png) · Reader accepted | Same original Luna commands. Equal-scale detail windows expose both measured errors and their 15.9-fold ratio. |
 | [R168](authors/scale-transfer-2.json) | scale-transfer | 6.2-sol · attempt 2 | [PNG](authors/scale-transfer-2.png) | — |
 | [R109](../engineering/transfer-replays/shaft-encoder--luna--payload.json) | shaft-encoder | luna · payload | [PNG](../engineering/transfer-replays/shaft-encoder--luna--payload.png) | The original two cosine expressions agree at all six 10 Hz encoder ticks. The measured residual is at floating-point roundoff. Recovered offline. |
@@ -249,6 +251,13 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R043](../engineering/round2-replays/trie--luna--native.json) | trie | luna · native | — | Replay still rejected: Invalid figure panel field: 'nodes' |
 | [R044](../engineering/round2-replays/trust-region--luna--native.json) | trust-region | luna · native | — | Replay still rejected: Vector calculation failed: TypeError: not a function |
 | [R110](../engineering/transfer-replays/union-find--luna--shortlist.json) | union-find | luna · shortlist | [PNG](../engineering/transfer-replays/union-find--luna--shortlist.png) | The longer heading now renders. Two after-state arrows point past the root into empty space even though the caption states the correct parents. |
+
+### Offline replays · page 10 of 10
+
+[![Offline replays · page 10 of 10](atlas/offline-replays-R483.png)](atlas/offline-replays-R483.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
 | [R483](../engineering/caption-recovery/voronoi-vertices--luna--candidate.json) | voronoi-vertices | luna · candidate | [PNG](../engineering/caption-recovery/voronoi-vertices--luna--candidate.png) | — |
 | [R045](../engineering/round2-replays/work-stealing--luna--fieldguide.json) | work-stealing | luna · fieldguide | [PNG](../engineering/round2-replays/work-stealing--luna--fieldguide.png) | The same five tasks make a four-slot versus three-slot schedule, visibly moving D to the idle worker. |
 
@@ -626,6 +635,14 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R114](../engineering/postfix/phase-offset--luna--payload.json) | phase-offset | luna · payload | [PNG](../engineering/postfix/phase-offset--luna--payload.png) | At all five 4 Hz ticks the sine and cosine are distinct. The markers and signed differences show it. |
 | [R115](../engineering/postfix/shared-snapshot--luna--current.json) | shared-snapshot | luna · current | [PNG](../engineering/postfix/shared-snapshot--luna--current.png) | The program chooses an in-place edit before copying, an assumption the prompt leaves open. The last state runs off the drawing area. |
 | [R116](../engineering/postfix/shared-snapshot--luna--payload.json) | shared-snapshot | luna · payload | [PNG](../engineering/postfix/shared-snapshot--luna--payload.png) | All three mappings are right. S keeps pointing to X. Unchanged contents cannot be established from those arrows alone; the prompt left mutation ambiguous. |
+
+### Qr-review-recovery · page 1 of 1
+
+[![Qr-review-recovery · page 1 of 1](atlas/qr-review-recovery-R628.png)](atlas/qr-review-recovery-R628.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R628](../engineering/qr-review-recovery/qr--luna--retry.json) | qr | luna · retry from saved reader request | [PNG](../engineering/qr-review-recovery/qr--luna--retry.png) | — |
 
 ### Queue-smoothing · page 1 of 1
 
@@ -1305,6 +1322,7 @@ Each keyed row links to its saved record and, when available, its exported figur
 |---|---|---|---|---|
 | [R449](../human/reader-rooms/turns/chain-lbfgs--luna--luna--verified/aaf7f9f9-9a5f-474b-be8a-38d7d40d46b1.json) | L-BFGS · Luna drawer / Luna critic · revised guidance | sol · reader request | [PNG](../human/reader-rooms/images/c7c230e4d10bce97f93c1ea526ddb8b5d37a9b24ab97abd45474627b75a713a8.png) · Reader declined | fix the overlaps between figures and also start over from scratch and make a better figure this is very confusing there is a lot of formulas without much visual aid to understand them the variables are not easily followed the bowl shaped cost function is not clear |
 | [R448](../human/reader-rooms/turns/chain-lbfgs--luna--luna--verified/92b134fb-be66-43d8-b9e0-5ac962faebd6.json) | L-BFGS · Luna drawer / Luna critic · revised guidance | terra · reader request | [PNG](../human/reader-rooms/images/82bc0765e2f2731c5ad29c92a49faa120415a31d3ed349b462edee916c4451dc.png) | Total failure to use feedback.  Try again.  I'm looking for a drastically improved figure. |
+| [R629](../human/reader-rooms/turns/projection-qr-71d7e0fe12/7944d945-e449-48be-88fc-4505b71613a0.json) | QR From a Short Prompt | luna · reader request | — | since qr factorization is what this is called and not just qr the title should reflect that and not assume that everybody who reads the figure knew the prompt the figure is pretty effective at communicating the change of basis in qr factorization but it would do even better to illustrate the matrices and to draw more things sharing the same space so that we can see the transformed at work · The provider connection stalled. Auto Fig closed it. Your revision request is saved. |
 
 ### Local png export · page 1 of 1
 

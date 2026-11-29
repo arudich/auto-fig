@@ -1,0 +1,113 @@
+{
+  "mode": "offline",
+  "sourceBatch": "qr-review-recovery",
+  "source": "qr--luna--retry.json",
+  "condition": "local edit of the saved QR request",
+  "commands": [
+    {
+      "op": "panel",
+      "kind": "vector",
+      "id": "qr-intro",
+      "height": 468,
+      "span": "full",
+      "title": "QR Factorization Expresses Columns in an Orthonormal Basis",
+      "headline": "QR Factorization Expresses Columns in an Orthonormal Basis",
+      "data": {
+        "columns": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "basis": [
+          [
+            0.7071067811865475,
+            0.7071067811865475
+          ],
+          [
+            -0.7071067811865475,
+            0.7071067811865475
+          ]
+        ],
+        "along": [
+          0.9999999999999998,
+          0.9999999999999998
+        ],
+        "A": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "Q": [
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "R": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "program": "const ink='#203448',teal='#146c5a',violet='#72548e',muted='#516575';\nconst txt=(x,y,word,size=21,color=ink,weight=600)=>\n  draw('text',{x,y,'font-size':size,'font-weight':weight,fill:color},word);\nconst line=(x,y,u,v,color='#cedadd',width=1.4)=>fig.line([x,y],[u,v],color,width);\n\ntxt(26,48,'Build the Second Column in Q’s Directions',24,ink,720);\ntxt(26,79,'Both bases and the reconstructed column share one coordinate plane.',17,muted);\nconst origin=[230,361],k=128;\nconst point=([x,y])=>[origin[0]+k*x,origin[1]-k*y];\nconst drawArrow=(v,color)=>fig.arrow(origin,point(v),color);\nconst [a1,a2]=data.columns;\nconst [q1,q2]=data.basis;\nfor(let i=-1;i<=2;i++){\n  line(origin[0]+i*k,104,origin[0]+i*k,origin[1]+18);\n}\nfor(let i=0;i<=2;i++)line(53,origin[1]-i*k,488,origin[1]-i*k);\nline(origin[0],104,origin[0],origin[1]+19,'#9eb1b8',1.4);\nline(53,origin[1],488,origin[1],'#9eb1b8',1.4);\n\ndrawArrow(a1,ink);drawArrow(a2,ink);drawArrow(q1,teal);drawArrow(q2,violet);\nconst foot=data.along;\nfig.line(point([.08,.08]),point([0,.16]),muted,1.2);\nfig.line(point([0,.16]),point([-.08,.08]),muted,1.2);\nfig.arrow(point(foot),point(a2),violet);\nfig.circle(...origin,4,ink);\ntxt(371,243,'a₁ = √2 q₁',19);\ntxt(190,101,'a₂',22,ink,730);\ntxt(273,289,'q₁',22,teal,730);\ntxt(104,268,'q₂',22,violet,730);\ntxt(321,173,'Add √2 q₂',20,violet,700);\n\nline(517,30,517,440);\ntxt(545,48,'Read the Same Example as Matrices',24,ink,720);\ntxt(545,79,'A holds the original columns. Q holds the unit directions.',17,muted);\ntxt(545,104,'R tells you how far to go along each of those directions.',17,muted);\n\nfunction matrix(x,y,name,scale,entries,colors){\n  txt(x,y,name,31,ink,730);\n  if(scale)txt(x+54,y,scale,23,ink,640);\n  const left=x+132;\n  line(left,y-24,left,y+39,ink,2);\n  line(left,y-24,left+8,y-24,ink,2);\n  line(left,y+39,left+8,y+39,ink,2);\n  line(left+92,y-24,left+92,y+39,ink,2);\n  line(left+84,y-24,left+92,y-24,ink,2);\n  line(left+84,y+39,left+92,y+39,ink,2);\n  for(let row=0;row<2;row++)for(let col=0;col<2;col++){\n    txt(left+20+38*col,y+28*row,String(entries[row][col]),23,colors[row][col],680);\n  }\n}\nmatrix(555,151,'A =','',data.A,[[ink,ink],[ink,ink]]);\nmatrix(555,246,'Q =','1/√2',data.Q,[[teal,violet],[teal,violet]]);\nmatrix(555,341,'R =','√2',data.R,[[teal,teal],[violet,violet]]);\ntxt(804,341,'Along q₁',17,teal,680);txt(804,369,'Along q₂',17,violet,680);\ntxt(546,424,'$A=QR$',28,ink,720);\ntxt(673,423,'Each column of R rebuilds one column of A.',16,muted,550);\n"
+    },
+    {
+      "op": "panel",
+      "id": "qr-column-addition",
+      "kind": "projection",
+      "title": "Add the First Column to the Second",
+      "key": "Only the coordinate along q₁ changes. Both unit directions stay fixed.",
+      "cases": [
+        {
+          "label": "Original a₂=(0,2)",
+          "axis": [
+            1,
+            1
+          ],
+          "vector": [
+            0,
+            2
+          ]
+        },
+        {
+          "label": "After adding a₁: a₂′=(1,3)",
+          "axis": [
+            1,
+            1
+          ],
+          "vector": [
+            1,
+            3
+          ]
+        }
+      ],
+      "along": "Along q₁  ·  r₁₂",
+      "across": "Along q₂  ·  r₂₂",
+      "unit": ""
+    }
+  ],
+  "parentSha256": "7d608906f790bb12eb8b22c53f674c224035d9fc72fd60c9ee17b6e89830f983",
+  "originalRequestId": "7944d945-e449-48be-88fc-4505b71613a0",
+  "imageSha256": "57aeaee01324712800ae2d9cedaf55861202e66ece1d098b70053b04da47a87c",
+  "room": "projection-qr-71d7e0fe12",
+  "revision": "shared-plane-57aeaee013"
+}
