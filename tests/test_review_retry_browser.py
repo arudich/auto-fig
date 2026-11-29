@@ -26,6 +26,8 @@ async function send(text){
 }
 (async()=>{try{
  await until(()=>el('version')?.textContent.includes('Revision 1'));
+ if(el('models').querySelector('[aria-pressed=true]').textContent!=='Sol'||
+    el('reviewerChoices').querySelector('[aria-pressed=true]').textContent!=='Sol')throw Error('Sol is not the default');
  await send('The title should teach the method.');
  if(!el('attempt').textContent.includes('Fixture provider error')||!el('words').value)throw Error('Failure lost');
  await send('Revise as described');
@@ -42,7 +44,7 @@ async function send(text){
  if(el('words').value!=='Retry the saved instructions')throw Error('Partial revision lost retry draft');
  const revisionsBeforeStall=el('versions').querySelectorAll('button').length;
  const waiting=send('Stop this stalled drawing');
- await until(()=>el('status').textContent.includes('Luna is generating')&&!el('stopDraw').hidden);
+ await until(()=>el('status').textContent.includes('Sol is generating')&&!el('stopDraw').hidden);
  const grade=el('verdict').querySelector('button');
  if(grade.disabled||el('compare').disabled||el('expand').disabled)throw Error('Stalled drawing locked the room');
  grade.click();
@@ -67,9 +69,11 @@ async function send(text){
  const w=el('words');w.value='Retry with a projection';w.dispatchEvent(new Event('input'));el('revise').click();
  await until(()=>el('versions').querySelectorAll('button').length===n+1&&!el('revise').disabled);
  if(!el('status').textContent.includes('saved'))throw Error('Projection revision was not saved');
+ const check=el('titleCheck').querySelector('button');
+ if(!check||check.disabled)throw Error('Headline check is unavailable on demand');
  el('words').value='Retry the saved instructions';el('words').dispatchEvent(new Event('input'));
  el('reviewerChoices').querySelectorAll('button')[1].click();
- if(el('models').querySelector('[aria-pressed=true]').textContent!=='Luna')throw Error('Reviewer changed drawer');
+ if(el('models').querySelector('[aria-pressed=true]').textContent!=='Sol')throw Error('Reviewer changed drawer');
  el('suggest').click();
  await until(()=>el('designReview').querySelector('button') && !el('suggest').disabled);
  el('designReview').querySelector('button').click();
@@ -84,7 +88,7 @@ async function send(text){
 @unittest.skipUnless(BROWSER,'Chrome required for the review-room integration check')
 class RetryBrowserTests(unittest.TestCase):
     def test_error_and_no_change_remain_visible_across_reload(self):
-        payloads=[];finished=threading.Event();outcome=[];release_stalls=threading.Event()
+        payloads=[];headline_checks=[];finished=threading.Event();outcome=[];release_stalls=threading.Event()
         archive=Path(__file__).resolve().parents[1]/'evaluation/human/reader-rooms/projection-qr-71d7e0fe12.json'
         rejected=next(r for r in json.loads(archive.read_bytes())['revisions']
                       if r['sha']=='4d2995bfb8f3b4e811ac69584d762eb6d184e008175e47b25c2ffa8ca0b30e0b')
@@ -99,7 +103,7 @@ class RetryBrowserTests(unittest.TestCase):
                     outcome.append(self.rfile.read(int(self.headers['Content-Length'])).decode())
                     self.send_response(204);self.end_headers();finished.set();return
                 if self.path=='/api/reviews/check-title':
-                    self.rfile.read(int(self.headers['Content-Length']))
+                    headline_checks.append(self.rfile.read(int(self.headers['Content-Length'])))
                     self.send_response(200);self.end_headers();self.wfile.write(b'{}');return
                 if self.path=='/api/turn':
                     payloads.append(json.loads(self.rfile.read(int(self.headers['Content-Length']))))
@@ -123,7 +127,7 @@ class RetryBrowserTests(unittest.TestCase):
                     self.wfile.write(('\n'.join(map(json.dumps,data))+'\n').encode());return
                 return super().do_POST()
         with TemporaryDirectory() as tmp,patch.dict(os.environ,{'AUTOFIG_REVIEW_DB':str(Path(tmp)/'review.db')}),patch('project_exports.sync_reviews'),patch('visual_review.review',return_value=dict(
-                decision='revise',trace='Two states',observation='A missing link',instruction='Draw the missing connection.',preserve='The graph.')):
+                decision='revise',trace='Two states',observation='A missing link',instruction='Draw the missing connection.',preserve='The graph.')) as review:
             with ThreadingHTTPServer(('127.0.0.1',0),Fixture) as server:
                 thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
                 proc=subprocess.Popen([BROWSER,'--headless','--disable-gpu','--no-first-run','--use-mock-keychain',
@@ -132,6 +136,10 @@ class RetryBrowserTests(unittest.TestCase):
                 try:
                     self.assertTrue(finished.wait(40),'Browser did not finish')
                     self.assertEqual(outcome,['ok'])
+                    self.assertEqual({payload['model'] for payload in payloads},{'gpt-6.2-sol'})
+                    self.assertEqual(review.call_count,1)
+                    self.assertTrue(review.call_args.kwargs['structured'])
+                    self.assertEqual(headline_checks,[])
                     self.assertIn('Earlier revision request: The title should teach the method.',payloads[1]['recent'])
                     room=review_studio.get('graph-diffusion')
                     terminal=[json.loads(e['value'])['state'] for e in room['machineEvents'] if e['kind']=='machine-draw-end']

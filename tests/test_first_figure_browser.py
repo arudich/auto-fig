@@ -23,7 +23,6 @@ const wait = ms=>new Promise(r=>setTimeout(r,ms));
 async function until(fn){for(let i=0;i<180;i++){if(fn())return;await wait(50)}throw Error(fn.toString());}
 try {
   for(const kind of __KINDS__) if(!apply(new Map(),{op:'panel',kind,id:'p'})) throw Error(kind);
-  localStorage.setItem('autofig.provider','direct');
   localStorage.setItem('autofig.welcome','1');
   view.src='/';
   await until(()=>get('activity')?.textContent==='Recorded example'||get('activity')?.textContent==='Ready for input');
@@ -53,6 +52,7 @@ class FirstFigureBrowserTests(unittest.TestCase):
     def test_renderer_supported_panel_survives_a_failed_tail_in_both_workspaces(self):
         done = threading.Event()
         outcome = []
+        requests = []
         panel = unpack_computed_data(dict(op='panel', id='transfer', kind='state-rows',
                      headline='Track a Shared Value', title='Two Steps',
                      columns=['Left','Right'], rows=[['Before',[6,4]], ['After',[4,6],1]]))
@@ -65,7 +65,7 @@ class FirstFigureBrowserTests(unittest.TestCase):
 
             def do_GET(self):
                 if self.path == '/api/status':
-                    return self.reply(dict(name='Auto Fig', connected=True))
+                    return self.reply(dict(name='Auto Fig', connected=True, defaultModel='gpt-6.2-sol'))
                 if self.path == '/fixture':
                     self.send_response(200)
                     self.send_header('Content-Type','text/html; charset=utf-8')
@@ -82,7 +82,7 @@ class FirstFigureBrowserTests(unittest.TestCase):
                     done.set()
                     return
                 if self.path == '/api/turn':
-                    self.rfile.read(int(self.headers['Content-Length']))
+                    requests.append(json.loads(self.rfile.read(int(self.headers['Content-Length']))))
                     self.send_response(200)
                     self.send_header('Content-Type','application/x-ndjson')
                     self.end_headers()
@@ -99,6 +99,8 @@ class FirstFigureBrowserTests(unittest.TestCase):
             try:
                 self.assertTrue(done.wait(32), 'The browser fixture did not finish.')
                 self.assertEqual(outcome,['ok'])
+                self.assertEqual([r['provider'] for r in requests], ['direct','direct'])
+                self.assertEqual(requests[1]['model'],'gpt-6.2-sol')
             finally:
                 proc.terminate()
                 try:

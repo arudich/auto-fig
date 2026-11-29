@@ -14,7 +14,8 @@ import auth
 from harness import for_turn, instructions, REVISION_GUIDE
 
 ROOT = Path(__file__).resolve().parent
-MODEL = os.getenv("AUTOFIG_MODEL", "gpt-6-luna")
+DEFAULT_MODEL = "gpt-6.2-sol"
+MODEL = os.getenv("AUTOFIG_MODEL", DEFAULT_MODEL)
 
 
 def post(url, body, key=None, *, timeout=100):
@@ -40,7 +41,7 @@ def _bounded_lines(response, deadline):
     raise TimeoutError("The provider reached the three-minute drawing limit.")
 
 
-def stream_http(provider, prompt, on_usage=None, *, model=None, preview_png=None, example_png=None, instructions_override=None, output_limit=None, comparison_png=None, time_limit=None):
+def stream_http(provider, prompt, on_usage=None, *, model=None, preview_png=None, example_png=None, instructions_override=None, output_limit=None, comparison_png=None, time_limit=None, text_format=None):
     if comparison_png is not None and (not preview_png or example_png or provider=='ollama'):
         raise ValueError('Paired image review requires two images and a Responses provider.')
     preview=base64.b64encode(preview_png).decode("ascii") if preview_png else None
@@ -78,6 +79,8 @@ def stream_http(provider, prompt, on_usage=None, *, model=None, preview_png=None
             "input": [{"role": "user", "content": content}]}
     if output_limit is not None:
         body["max_output_tokens"] = output_limit
+    if text_format is not None:
+        body["text"] = {"format": text_format}
     if model == "gpt-6-luna":
         body["reasoning"] = {"effort": os.getenv("AUTOFIG_RESPONSES_EFFORT", "low")}
     if deadline is not None and deadline <= time.monotonic():

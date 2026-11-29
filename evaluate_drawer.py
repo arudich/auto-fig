@@ -7,7 +7,7 @@ from pathlib import Path
 
 from export_trial import export
 from harness import for_turn, input_context, revision
-from providers import stream_http
+from providers import MODEL, stream_http
 from trial import measure
 
 ROOT = Path(__file__).resolve().parent
@@ -43,7 +43,7 @@ def main():
         parser.error('Use --revise and --feedback together.')
     if args.draft and args.style:
         parser.error("Image trials use the registered test topics to keep style material separate.")
-    args.model = args.model or ('gpt-6-sol' if args.draft else 'gpt-6-luna')
+    args.model = args.model or (MODEL if args.draft else 'gpt-6-luna')
     topic = args.topic or args.draft.stem
     args.out.mkdir(parents=True, exist_ok=True)
     stem = args.out / (topic + '-' + args.model + ('-style' if args.style else '-text'))

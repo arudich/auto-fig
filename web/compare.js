@@ -68,7 +68,7 @@ function branch(model,provider){
   return {id:crypto.randomUUID(),model,provider,selected:true,turns:[],scene:[],draft:'',preferredTurn:null};
 }
 function create(source=null){
-  const pref=current?active(current).map(b=>[b.model,b.provider]):[['gpt-6-luna','direct']];
+  const pref=current?active(current).map(b=>[b.model,b.provider]):[[settings.defaultModel||'gpt-6.2-sol','direct']];
   const w={id:crypto.randomUUID(),created:new Date().toISOString(),title:source?.title||'Untitled conversation',
     source:source?structuredClone(source):null,sharedDraft:source?.passages[0]||'',branches:pref.map(([m,p])=>branch(m,p))};
   workspaces.unshift(w);save(w);open(w);return w;

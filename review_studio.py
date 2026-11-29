@@ -269,7 +269,7 @@ def suggest_visual_edit(room, ident, focus, model=None):
     import visual_review
     if not isinstance(focus,str) or len(focus)>12000:
         raise ValueError('A review focus must fit in the feedback field.')
-    model=model or visual_review.MODEL
+    model=model or visual_review.DEFAULT_MODEL
     if model not in visual_review.MODELS:raise ValueError('Unknown visual reviewer.')
     focus=focus.strip()
     with database() as db:
@@ -278,7 +278,7 @@ def suggest_visual_edit(room, ident, focus, model=None):
                        (room,ident)).fetchone()
         if not row:raise ValueError('Unknown revision.')
         signature=hashlib.sha256(json.dumps([ident,row['sha'],row['objective'],focus,model,
-                                             visual_review.instructions()]).encode()).hexdigest()
+                                             visual_review.instructions(),visual_review.REVIEW_FORMAT]).encode()).hexdigest()
         db.execute('BEGIN IMMEDIATE')
         prior=db.execute("SELECT kind,value,created FROM feedback WHERE room=? AND revision=? "
                          "AND kind IN ('machine-design-start','machine-design-end') ORDER BY rowid DESC",(room,ident))
@@ -295,7 +295,7 @@ def suggest_visual_edit(room, ident, focus, model=None):
         dirty(db,room)
     start=monotonic()
     try:
-        record['review']=visual_review.review(row['objective'],row['png'],focus,record,model=model)
+        record['review']=visual_review.review(row['objective'],row['png'],focus,record,model=model,structured=True)
         record['status']='complete'
     except Exception as error:
         record.update(status='failed',error=str(error)[:1600])

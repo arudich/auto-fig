@@ -9,7 +9,7 @@ icons();
 const $=id=>document.getElementById(id), body=$('dialog-body'), dialog=$('dialog');
 const names={codex:'Codex App Server',direct:'ChatGPT · Direct Responses',ollama:'Ollama', 'user-key':'User API key',managed:'Application API key'};
 let archive=repository.read(), run, scene=new Map(), busy=false, replaying=false, pending=[],connected=false;
-let provider=localStorage.getItem('autofig.provider')||'codex';
+let provider=localStorage.getItem('autofig.provider')||'direct';
 const render=new Renderer($('drawing'));
 const plate=new Plate($('sheet'));
 function plateMode(on,size=scene.size){

@@ -20,8 +20,8 @@ async function api(path,data,signal=AbortSignal.timeout(15000)){
 const params=new URLSearchParams(location.search),room=params.get('room')||'graph-diffusion';
 const endpoint='reviews?room='+encodeURIComponent(room);
 const {finishDictation,addMicrophone}=dictationControls(make,api,status);
-let data,selected,busy=false,model='gpt-6-luna';
-let reviewer='gpt-6-luna',drawing=null;
+let data,selected,busy=false,model='gpt-6.2-sol';
+let reviewer='gpt-6.2-sol',drawing=null;
 const DRAW_IDLE_MS=60000,DRAW_LIMIT_MS=180000;
 const names={'gpt-6-luna':'Luna','gpt-6.1-terra':'Terra','gpt-6.2-sol':'Sol'};
 const pick=(box,text,on,handler)=>{
@@ -339,9 +339,6 @@ async function drawRevision(){
       await reload();
       if(selected.id===parent)select(id);
       status((partialReason?'Partial revision ':'Revision ')+number(id)+' saved.'+(partialReason?' '+partialReason:''));
-      if(!partialReason)api('reviews/check-title',{room,id},AbortSignal.timeout(120000)).then(async()=>{
-        await reload();render();
-      }).catch(()=>{});
     }else{
       const detail=sawCommand?'No new figure. The returned commands made no visible change. Your request is saved.':
         'No new figure. The response ended without a drawing command. Your request is saved.';
@@ -407,7 +404,8 @@ async function open(){
     catch(err){status(err.message);}finally{button.disabled=false;}
   };
   addMicrophone($('words'),$('micActions'),'Review feedback');
-  select(params.get('v'));if(names[selected.model])model=selected.model;render();
+  if(names[settings.defaultModel])model=settings.defaultModel;
+  select(params.get('v'));
   if(selected.parent&&params.get('compare')==='1')$('compare').click();
 }
 open().catch(err=>{status(err.message);$('compose').hidden=true;});

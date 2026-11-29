@@ -231,7 +231,7 @@ class Handler(SimpleHTTPRequestHandler):
         if url.path == "/api/harness":
             return self.reply(harness.lookup(parse_qs(url.query).get("q", [""])[0]))
         if self.path == "/api/status":
-            return self.reply({"connected":auth.status(),"name":os.getenv("AUTOFIG_NAME","Auto Fig")})
+            return self.reply({"connected":auth.status(),"name":os.getenv("AUTOFIG_NAME","Auto Fig"),"defaultModel":MODEL})
         super().do_GET()
 
     def png(self,image):

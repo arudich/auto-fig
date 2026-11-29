@@ -37,9 +37,10 @@ class VisualRevisionTests(unittest.TestCase):
     def test_visual_suggestions_are_bound_to_model_focus_and_revision(self):
         with TemporaryDirectory() as folder,patch.dict(os.environ,{'AUTOFIG_REVIEW_DB':str(Path(folder)/'studio.db')}),patch.object(capture,'HERE',Path(folder)/'archive'):
             original=review_studio.get('graph-diffusion')
-            def fake(objective,png,focus,record,*,model):
+            def fake(objective,png,focus,record,*,model,structured):
                 self.assertTrue(png.startswith(b'\x89PNG'))
                 self.assertEqual(objective,original['originalObjective'])
+                self.assertTrue(structured)
                 return dict(decision='revise',trace='The same vertices appear.',observation='The flow is hard to trace.',
                             instruction='Draw the flow on the graph.',preserve='Keep all vertex temperatures.')
             with patch.object(visual_review,'review',side_effect=fake) as reviewer:

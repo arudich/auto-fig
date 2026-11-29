@@ -14,7 +14,7 @@ python3 -m venv .venv
 
 Open http://127.0.0.1:8765. Use the same browser and address to keep access to the same session library. Set PORT to change the port. Set AUTOFIG_NAME to change the visible project name and the name used to register a new ChatGPT connection.
 
-Open **Inference settings → Continue with ChatGPT** and authorize this installation to use your eligible plan. Both subscription transports use this grant. The Codex transport is selected initially. The direct Responses transport is available in the same selector. Microphone mode uses the browser’s SpeechRecognition implementation and may send audio to the browser vendor. Use a supported browser such as Chrome and grant microphone permission.
+Open **Inference settings → Continue with ChatGPT** and authorize this installation to use your eligible plan. New sessions use direct Responses by default. Codex App Server remains available in inference settings. Microphone mode uses the browser’s SpeechRecognition implementation and may send audio to the browser vendor. Use a supported browser such as Chrome and grant microphone permission.
 
 ## Develop the drawing skill
 
@@ -42,7 +42,7 @@ Record feedback and hand-reviewed experiments in the [drawing journal](DRAWING-J
 
 AUTOFIG_CODEX_EFFORT selects the Codex reasoning effort and defaults to low. Normal turns carry the most recent 48,000 characters of prior transcript plus the scene. Isolated item runs use the selected passage alone.
 
-AUTOFIG_MODEL selects the OpenAI model for both subscription and API transports. The default is gpt-6-luna. Choose a model available to your account. AUTOFIG_OLLAMA_MODEL defaults to qwen2.5:7b. The server never switches billing providers automatically.
+AUTOFIG_MODEL selects the OpenAI drawing model for subscription and API transports. The default is gpt-6.2-sol. Each drawing turn uses one pass. You can request a separate Sol visual review in Review Studio or have Sol review and revise its own figure in Compare Models. AUTOFIG_OLLAMA_MODEL defaults to qwen2.5:7b.
 
 ## Latency measurements
 
