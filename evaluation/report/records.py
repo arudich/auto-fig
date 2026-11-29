@@ -102,7 +102,8 @@ def records():
             state=('running' if d.get('status')=='running' else
                    'export failed' if d.get('exportError') else
                    'partial' if d.get('error') and partial else
-                   'failed' if d.get('error') else 'complete' if complete is not None else 'unmeasured')
+                   'failed' if d.get('error') or d.get('status')=='failed' else
+                   'complete' if complete is not None or d.get('status')=='complete' else 'unmeasured')
             if path.parent==OUT/'authors':
                 topic=d['purpose']
                 condition='attempt '+path.stem.rsplit('-',1)[-1]
@@ -117,6 +118,9 @@ def records():
                 if event and event['value'] in ('slide-ready','revise'):
                     reader_accepted=event['value']=='slide-ready'
             reader_note={'readerQualification':qualifications[image_path]} if image_path in qualifications else {}
+            layout_defects=sum(panel.get('overlapCount',0)+len(panel.get('clipped',[]))
+                               for panel in d.get('layout',{}).get('panels',[]))
+            layout_note=f'{layout_defects} clipped or overlapping SVG labels.' if layout_defects else None
             if d.get('phase')=='drawer' and ROOT/'evaluation/refinement/runs' in path.parents:
                 rows.append(dict(path=str(rel),group='chain drawing edits',topic=topic,model=d['model'].split('-')[-1],
                                  arm=path.parent.name.split('--',1)[1]+' '+path.stem,status=d['status'],
@@ -127,7 +131,7 @@ def records():
                              topic=topic,model=model,arm=condition,status=state,first=None if first is None else first/1000,
                              end=None if complete is None else complete/1000,scores=[int(review[k]) for k in SCORES] if review else None,
                              image=image_path,
-                             note=review['review'] if review else None,
+                             note=review['review'] if review else d.get('error') or d.get('exportError') or layout_note,
                              readerSlideReady=reader_accepted,**reader_note))
     for path in sorted(ENG.glob('*/renderer-batch.json')):
         batch=json.loads(path.read_text())
@@ -137,6 +141,46 @@ def records():
                          model='local',arm='local SVG regression batch',status='complete',first=None,
                          end=batch['wallSeconds'],scores=None,image=None,readerSlideReady=None,
                          note=f'{rendered} of {count} distinct first panels rendered. The batch file contains every result.'))
+    for path in sorted((ENG/'composition').glob('*/checks.json')):
+        batch=json.loads(path.read_text())
+        count=batch['controls']
+        passed=batch['statuses'].get('complete',0)
+        rows.append(dict(path=str(path.relative_to(ROOT)),group='composition controls',topic='Composed Layout Geometry',
+                         model='local',arm=path.parent.name,status=f'{passed}/{count} rendered',first=None,end=None,
+                         scores=None,image=None,readerSlideReady=None,
+                         note=f"{batch['browserScenes']} browser exports. {len(batch['browserDefects'])} label layout failures."))
+    for history_path in sorted((ENG/'composition').glob('historical-*.json')):
+        data=json.loads(history_path.read_text())
+        regressions=data['transitions'].get('complete → failed',0)
+        rows.append(dict(path=str(history_path.relative_to(ROOT)),group='offline replays',
+                         topic='Archived Sol Figure Compatibility',model='local',arm=history_path.stem,
+                         status='complete',first=None,end=None,scores=None,image=None,readerSlideReady=None,
+                         note=f"{data['uniquePanels']} exact commands. {regressions} new render failures."))
+    path=ENG/'composition/layout-intents.json'
+    if path.is_file():
+        data=json.loads(path.read_text())
+        counts=data['statuses']
+        rows.append(dict(path=str(path.relative_to(ROOT)),group='composition controls',
+                         topic='Original Layout Requests',model='local',arm='compiled arrangement audit',
+                         status='complete',first=None,end=None,scores=None,image=None,readerSlideReady=None,
+                         note=f"{counts.get('fits',0)} fit, {counts.get('reflows',0)} reflowed, {counts.get('rejected',0)} rejected."))
+    for frozen in sorted((ENG/'composition').glob('story-reader*/frozen.json')):
+        reader_folder=frozen.parent
+        setup=json.loads(frozen.read_text())
+        for case in setup['cases']:
+            path=reader_folder/(case['id']+'--pair.json')
+            if not path.is_file():
+                continue
+            data=json.loads(path.read_text())
+            expected=[item['sha256'] for item in case['cases']]
+            if data['imageSha256']!=expected:
+                raise ValueError('The composition reader used a different image.')
+            review=data.get('review',{})
+            rows.append(dict(path=str(path.relative_to(ROOT)),group='composition blind readers',
+                             topic=case['id'],model='sol',arm=reader_folder.name,status=data['status'],
+                             first=None,end=data.get('elapsedMs',0)/1000,scores=None,image=None,
+                             comparedImages=[item['path'] for item in case['cases']],blindChoice=review.get('choice'),
+                             note=review.get('reason') or data.get('error'),readerSlideReady=None))
     blind=ROOT/'evaluation/blind'
     cases={c['id']:c for c in json.loads((blind/'calibration.json').read_text())['figures']}
     history=json.loads((ROOT/'evaluation/human/comparison.json').read_text())
