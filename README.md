@@ -44,6 +44,8 @@ AUTOFIG_CODEX_EFFORT selects the Codex reasoning effort and defaults to low. Nor
 
 AUTOFIG_MODEL selects the OpenAI drawing model for subscription and API transports. The default is gpt-6.2-sol. Each drawing turn uses one pass. You can request a separate Sol visual review in Review Studio or have Sol review and revise its own figure in Compare Models. AUTOFIG_OLLAMA_MODEL defaults to qwen2.5:7b.
 
+To try the compact figure path, add “Use data-first frames” to a new prompt. It gives Sol a short reference for shared-scale plots, geometry, and state changes. Curves and named measurements can use the same equation, and the renderer places labels and applies consistent scales. Custom drawing is still available for other compositions.
+
 ## Latency measurements
 
 Each completed JSON object is decoded as soon as its closing brace arrives. The server draws each complete panel immediately in a warm Matplotlib process, caches its SVG and includes it in the stream. The browser composes the figure while inference continues. A fresh Codex session can prepare its thread before the first passage. A no-op completes a turn without a redraw. Finalized microphone passages enter the transcript immediately, including while another turn is running. Interim recognition stays visible without starting speculative inference.

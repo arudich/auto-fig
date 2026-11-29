@@ -85,12 +85,13 @@ def events(chunks, report_progress=False, scene=(), *, vector_data=None, payload
                 subtype = command.get('kind',op)
                 if isinstance(subtype,str) and (subtype==op or subtype not in figures.DRAW):
                     command=dict(command,kind=op,op='panel')
-            if not isinstance(command,dict) or command.get('op') not in ('panel','delete','noop','restyle','caption','editVector'):
+            edits=('restyle','caption','editVector','editFrames')
+            if not isinstance(command,dict) or command.get('op') not in ('panel','delete','noop',*edits):
                 raise ValueError('The model returned an unsupported drawing command.')
             consecutive_noops = consecutive_noops + 1 if command['op'] == 'noop' else 0
             if consecutive_noops >= 3:
                 raise ValueError('Stopped a repeating no-change stream. Any completed panels are preserved.')
-            commands=edited_panels(command,displayed,vector_edits.get(str(command.get('id')))) if command['op'] in ('restyle','caption','editVector') else [command]
+            commands=edited_panels(command,displayed,vector_edits.get(str(command.get('id')))) if command['op'] in edits else [command]
             for resolved in commands:
                 if resolved['op']!='noop' and not re.fullmatch(r'[A-Za-z0-9_-]{1,80}',str(resolved.get('id',''))):
                     raise ValueError('The model returned an invalid object ID.')

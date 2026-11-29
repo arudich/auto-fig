@@ -7,6 +7,10 @@ from title_review import RULE as HEADLINE_RULE
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+FRAMES_REQUEST = re.compile(
+    r"(?:^|[.!?]\s+)(?:please\s+)?use (?:the )?(?:auto fig['’]s )?"
+    r"(?:(?:data[ -]first|shared[ -]scale) frames|frames (?:API|renderer|operation))\b",
+    re.I)
 
 
 def instructions():
@@ -42,6 +46,8 @@ def input_context(recent,scene,text,objective=None):
         data['drawing_contract']='interval'
     if not scene and has_points and window_search:
         data['drawing_contract']='spatial-first'
+    if not scene and FRAMES_REQUEST.search(text):
+        data['drawing_contract']='frames'
     return json.dumps(data,ensure_ascii=False)
 
 
@@ -58,15 +64,21 @@ MATCHED_VIEW_GUIDE = """For a matched comparison, the direct layout is a vector 
 
 REVISION_GUIDE = """When an edit changes how the reader follows the picture, change the body marks, grouping or panel layout where the evidence lives. Preserve the working data and calculation. You may replace entire panels. For a displayed vector you can edit its existing program without re-emitting data arrays: {"op":"editVector","id":"panel-id","edits":[{"find":"exact unique source fragment","put":"replacement JS"}],"title":"","height":600}. Replacements apply in order, together. Copy each anchor exactly. Omit title and height to keep them; an empty title removes the panel subtitle. Use the existing fig drawing API. If the requested change is just wording, caption is sufficient. Use fig.section(x,y,width,marker,label,color) for a visually distinct heading immediately above existing evidence (y is its center; reserve 30 px). Use fig.arrow([x1,y1],[x2,y2],color) for directed links; the renderer supplies line markers automatically, so omit raw defs and marker definitions. Keep changes local to the scope where their coordinates are defined. If the request changes the body and an obsolete subtitle, remove it in the same validated edit. Stop after the change is complete."""
 
+FRAMES_REVISION = """Revise the existing figure in one JSON command. Preserve its objective, id and everything outside the requested change. For a local edit use {"op":"editFrames","id":"main","set":{"functions":{"f":"2*x"}},"views":{"0":{"note":"New explanation"}}}. set changes shared fields and views maps zero-based view numbers to changes. Named points, functions, and move entries merge; lists replace. Omit every unchanged field. Keep internal function identifiers stable. A shared function change refreshes its curves and measurements. Update literal annotations that quote the old result, and preserve the axes except when the requested data need new limits. For a wording-only edit use caption. For a new composition you may replace the panel with op:"panel" and the same id. End after the closing brace."""
+
 def for_turn(prompt):
     try:
         context = json.loads(prompt)
     except ValueError:
         return instructions()
     if isinstance(context,dict) and context.get('scene'):
+        if all(isinstance(p,dict) and p.get('kind')=='frames' for p in context['scene']):
+            return FRAMES_REVISION+'\n\nReference for new marks or a different composition\n'+frames_signature()+'\n'
         kinds=', '.join(str(p.get('id'))+' ('+str(p.get('kind'))+')' for p in context['scene'] if isinstance(p,dict))
         return instructions() + '\n' + REVISION_GUIDE + '\nDisplayed panels: '+kinds+('. Use editVector only on the listed vector panels.' if any(isinstance(p,dict) and p.get('kind')=='vector' for p in context['scene']) else '. No editable vector program exists here. To construct custom artwork, send a new op:panel of kind:vector with the same id and a complete program.')
     route = context.get('drawing_contract') if isinstance(context, dict) else None
+    if route == 'frames':
+        return frames_instructions()
     if not isinstance(route, str) or route not in ROUTE_KINDS:
         text = context.get('text') if isinstance(context, dict) else None
         guide = '\n\n'+MATCHED_VIEW_GUIDE if isinstance(text,str) and MATCHED_VIEW_REQUEST.search(text) else ''
@@ -78,8 +90,17 @@ def for_turn(prompt):
             + '\n'.join(signatures))
 
 
+def frames_signature():
+    catalog = (ROOT/'drawing-api.md').read_text().splitlines()
+    return next(line for line in catalog if line.startswith('frames:'))
+
+
+def frames_instructions():
+    return (ROOT/'drawing-frames.md').read_text().rstrip()+'\n\n'+frames_signature()+'\n'
+
+
 def revision():
-    return hashlib.sha256(instructions().encode() + Path(__file__).read_bytes()).hexdigest()[:12]
+    return hashlib.sha256(instructions().encode() + frames_instructions().encode() + Path(__file__).read_bytes()).hexdigest()[:12]
 
 
 def lookup(query=''):

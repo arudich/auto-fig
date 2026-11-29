@@ -8,7 +8,7 @@ from functools import lru_cache
 
 from brackets import range_bracket
 from curves import sample
-from evidence_frames import frames_height, frames_svg
+from evidence_frames import canonical_frame_views, frames_height, frames_svg
 from math_labels import check_caption, prepare_label
 from matplotlib.text import Text
 from label_layout import place_labels
@@ -547,6 +547,11 @@ def _plain_caption_atom(match):
     body = match[1]
     if len(body) == 1 and body.isalpha():
         return body
+    quantity=re.fullmatch(
+        r'([+−-]?(?:\d+(?:\.\d+)?|\.\d+))(?:\s|\\[,; ])*\\(?:mathrm|text)\{([A-Za-z0-9/%· µ°²³]+)\}',
+        body)
+    if quantity:
+        return quantity[1].replace('-','−')+' '+quantity[2]
     # Adjacent letters retain their product notation. Only normalize expressions
     # whose grouping is preserved by ordinary text and Unicode digit subscripts.
     atom = r'[A-Za-z](?:_(?:[0-9]|\{[0-9]+\}))?′?'
@@ -579,12 +584,13 @@ def unpack_computed_data(panel):
     fallback = {'parent-walk':'Finding a Representative', 'successor':'Clockwise Ownership on a Hash Ring','diffusion':'Diffusion on a Weighted Network'}
     kind = panel.get('kind')
     if kind == 'frames':
+        panel=dict(panel,frames=canonical_frame_views(panel.get('frames')))
         title=panel.get('title','')
         if title and prepare_label(title)[1]:
             setup=' · '.join(s for s in (panel.get('setup',''),title) if s)
             panel=dict(panel,title='',setup=setup)
         key=panel.get('key','')
-        if key and prepare_label(key)[1]:
+        if isinstance(key,str) and (len(key)>160 or prepare_label(key)[1]):
             footer=' · '.join(s for s in (panel.get('footer',''),key) if s)
             panel=dict(panel,key='',footer=footer)
         return dict(panel,height=frames_height(panel),span='full',title=panel.get('title',''))

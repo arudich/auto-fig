@@ -14,8 +14,10 @@ from vector_panel import marks_svg
 
 WIDTH, PAD, GUTTER = 1000, 24, 20
 INK, MUTED, GRID = '#243347', '#4e6175', '#dce5ec'
-State = namedtuple('State','label note points origins focus unlabeled marks')
+State = namedtuple('State','points origins focus unlabeled marks tracks')
 Mark = namedtuple('Mark','kind points label tone')
+Track = namedtuple('Track','label x values colors')
+FRAME_VIEW_FIELDS = {'label','note','points','move','focus','hide','unlabeled','marks','tracks'}
 _text_path = TextToPath()
 
 
@@ -23,9 +25,9 @@ _text_path = TextToPath()
 def text_width(label, size, weight=600):
     label, math_text = prepare_label(label)
     if math_text:
-        return svg_math(label,size,weight)[1]+4
+        return float(svg_math(label,size,weight)[1])+4
     font = FontProperties(family='DejaVu Sans',size=size,weight=weight)
-    return _text_path.get_text_width_height_descent(label,font,False)[0]+5
+    return float(_text_path.get_text_width_height_descent(label,font,False)[0])+5
 
 
 def wrap(label, size, width, weight):
@@ -64,24 +66,35 @@ def frame_tone(color):
     return tone(color)
 
 
-def position(value, named):
-    from figures import point
+def coordinate(value, functions):
+    from figures import number, point
+    if isinstance(value,list) and len(value)==2 and isinstance(value[0],str):
+        import numpy as np
+        name,x=value
+        if name not in functions:
+            raise ValueError(f'Unknown function {name!r}. Define it in functions.')
+        x=number(x)
+        return x,number(float(values_at(functions[name],np.asarray(x,dtype=float))))
+    return point(value)
+
+
+def position(value, named, functions):
     if isinstance(value,str):
         if value not in named:
             raise ValueError(f'Unknown point {value!r}. Use a name from points or supply [x,y].')
         return named[value][:2]
-    return point(value)
+    return coordinate(value,functions)
 
 
-def coordinate_lists(value):
-    from figures import point, words
+def coordinate_lists(value, functions):
+    from figures import words
     if not isinstance(value,dict) or len(value)>36:
         raise ValueError('Use an object with at most 36 named points.')
     result = {}
     for name,entry in value.items():
         if not words(name,24).strip() or not isinstance(entry,list) or len(entry) not in (2,3):
-            raise ValueError('Named points use "name":[x,y,optionalTone].')
-        x,y=point(entry[:2])
+            raise ValueError('Named points use "name":[x,y,optionalTone] or [function,x,optionalTone].')
+        x,y=coordinate(entry[:2],functions)
         color=entry[2] if len(entry)==3 else 'blue'
         frame_tone(color)
         result[name]=(x,y,color)
@@ -101,35 +114,39 @@ def ellipse(data):
         yield (x+u*cos-v*sin,y+u*sin+v*cos)
 
 
-def read_mark(mark, named):
+def read_mark(mark, named, functions):
     from figures import items, point, words
     kind,data,*options=items(mark,4,2)
     if not isinstance(kind,str):
         raise ValueError('Start each mark with its kind.')
-    label=words(options[0],62) if options else ''
-    color=options[1] if len(options)>1 else 'neutral'
+    label=words(options[0],160) if options and options[0] is not None else ''
+    color=options[1] if len(options)>1 and options[1] is not None else 'neutral'
     frame_tone(color)
-    if kind in ('point','label'):
-        coordinates=[position(data,named)]
-    elif kind in ('line','guide','arrow','path','area','points'):
+    if kind in ('point','label','value'):
+        coordinates=[position(data,named,functions)]
+        if kind=='value':
+            label=f'{label} {coordinates[0][1]:.5g}'.strip()
+    elif kind in ('line','guide','arrow','span','path','area','points'):
         minimum=3 if kind=='area' else 2
-        maximum=minimum if kind in ('line','guide','arrow') else 72
-        coordinates=[position(v,named) for v in items(data,maximum,minimum)]
+        maximum=minimum if kind in ('line','guide','arrow','span') else 72
+        coordinates=[position(v,named,functions) for v in items(data,maximum,minimum)]
     elif kind=='ellipse':
         coordinates=list(ellipse(data))
     elif kind=='curve':
         expression,domain=items(data,2,2)
+        if isinstance(expression,str):
+            expression=functions.get(expression,expression)
         xs,ys=sample(expression,point(domain))
         coordinates=list(zip(xs,ys))
     elif kind=='map':
         import numpy as np
         vertices,expr_x,expr_y=items(data,3,3)
-        points=[position(v,named) for v in items(vertices,24,2)]
+        points=[position(v,named,functions) for v in items(vertices,24,2)]
         spans=[np.linspace(p,q,97,endpoint=False) for p,q in zip(points,points[1:])]
         x,y=np.concatenate([*spans,[points[-1]]]).T
         coordinates=list(zip(values_at(expr_x,x,y=y),values_at(expr_y,x,y=y)))
     elif kind=='projection':
-        p,a,b=(position(v,named) for v in items(data,3,3))
+        p,a,b=(position(v,named,functions) for v in items(data,3,3))
         dx,dy=b[0]-a[0],b[1]-a[1]
         length=dx*dx+dy*dy
         if not length:
@@ -137,25 +154,72 @@ def read_mark(mark, named):
         t=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/length
         coordinates=[p,(a[0]+t*dx,a[1]+t*dy)]
     else:
-        raise ValueError('Unknown frames mark. Use point, points, label, line, guide, arrow, path, area, ellipse, curve, map or projection.')
+        raise ValueError('Unknown frames mark. Use point, points, label, value, line, guide, arrow, span, path, area, ellipse, curve, map or projection.')
     return Mark(kind,coordinates,label,color)
 
 
+def read_track(track,named):
+    from figures import items, number, words
+    if not isinstance(track,dict):
+        raise ValueError('Each track needs a label, sample positions and states.')
+    at=items(track.get('at'),32,2)
+    values=[words(v,24) for v in items(track.get('states'),32,2)]
+    x=[]
+    for value in at:
+        if isinstance(value,str) and value not in named:
+            raise ValueError(f'Unknown track point {value!r}.')
+        x.append(named[value][0] if isinstance(value,str) else number(value))
+    if len(x)!=len(values) or any(a>=b for a,b in zip(x,x[1:])):
+        raise ValueError('Track states need one strictly increasing x coordinate per state.')
+    supplied=track.get('colors',{})
+    unique=list(dict.fromkeys(values))
+    if not isinstance(supplied,dict) or len(supplied)>16:
+        raise ValueError('Track colors map state text to a tone.')
+    if len(unique)>4:
+        raise ValueError('Use at most four distinct states in one track.')
+    default=('neutral','blue','orange','purple')
+    colors={v:frame_tone(supplied.get(v,default[i])) for i,v in enumerate(unique)}
+    return Track(words(track.get('label',''),40),x,values,colors)
+
+
+def canonical_frame_views(value):
+    from figures import items
+    frames=[]
+    for view in items(value,4):
+        if not isinstance(view,dict):
+            raise ValueError('Each frame must be an object.')
+        if 'add' in view:
+            if 'marks' in view and view['marks']!=view['add']:
+                raise ValueError('Use marks for the local drawing operations in a view.')
+            view=dict(view)
+            view['marks']=view.pop('add')
+        unknown=set(view)-FRAME_VIEW_FIELDS
+        if unknown:
+            raise ValueError('Unknown view field '+repr(sorted(unknown)[0])+'. Use marks for local drawing operations.')
+        frames.append(view)
+    return frames
+
+
 def states(panel):
-    from figures import items, point, words
-    original=coordinate_lists(panel.get('points',{}))
+    from figures import items
+    functions=panel.get('functions',{})
+    if (not isinstance(functions,dict) or len(functions)>12
+            or not all(re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{0,23}',key) and isinstance(value,str)
+                       for key,value in functions.items())):
+        raise ValueError('Supply up to twelve named mathematical functions as "name":"expression in x".')
+    original=coordinate_lists(panel.get('points',{}),functions)
     base=items(panel.get('base',[]),40,0)
     for frame in items(panel['frames'],4):
         if not isinstance(frame,dict):
             raise ValueError('Each frame must be an object.')
-        points={**original,**coordinate_lists(frame.get('points',{}))}
+        points={**original,**coordinate_lists(frame.get('points',{}),functions)}
         moves=frame.get('move',{})
         if not isinstance(moves,dict) or moves.keys()-points.keys():
             raise ValueError('Move only named points that exist in this frame.')
         origins={}
         for name,value in moves.items():
             x,y,color=points[name]
-            new=point(value)
+            new=coordinate(value,functions)
             if new != (x,y):
                 origins[name]=(x,y)
                 points[name]=(*new,color)
@@ -164,10 +228,10 @@ def states(panel):
         unlabeled=items(frame.get('unlabeled',[]),36,0)
         if not all(isinstance(name,str) and name in points for name in [*hidden,*focus,*unlabeled]):
             raise ValueError('Use existing point names in focus, hide and unlabeled.')
-        marks=[read_mark(mark,points) for mark in [*base,*items(frame.get('marks',[]),64,0)]]
+        marks=[read_mark(mark,points,functions) for mark in [*base,*items(frame.get('marks',[]),64,0)]]
         visible={name:p for name,p in points.items() if name not in hidden}
-        yield State(words(frame.get('label',''),64),words(frame.get('note',''),160),visible,
-                    {name:p for name,p in origins.items() if name in visible},focus,unlabeled,marks)
+        tracks=[read_track(t,points) for t in items(frame.get('tracks',[]),4,0)]
+        yield State(visible,{name:p for name,p in origins.items() if name in visible},focus,unlabeled,marks,tracks)
 
 
 def limits(panel, frames):
@@ -182,6 +246,7 @@ def limits(panel, frames):
     if not positions:
         raise ValueError('Draw at least one point or mark in the frames.')
     xs,ys=zip(*positions)
+    xs=(*xs,*(x for state in frames for track in state.tracks for x in track.x))
     def bounds(values):
         lo,hi=min(values),max(values)
         pad=max((hi-lo)*.13,1e-12) if hi>lo else .8
@@ -200,8 +265,8 @@ def box_overlaps(a,b):
     return max(a[0],b[0])<min(a[2],b[2]) and max(a[1],b[1])<min(a[3],b[3])
 
 
-def label_box(x,y,width):
-    return x-width/2-2,y-11,x+width/2+2,y+11
+def label_box(x,y,width,height):
+    return x-width/2-2,y-height/2,x+width/2+2,y+height/2
 
 
 def stroke_samples(points):
@@ -223,7 +288,7 @@ def arrow_segment(a, b, start_padding, end_padding):
             tuple(v+(u-v)*end for u,v in zip(a,b)))
 
 
-def place_label(anchor, width, bounds, obstacles, strokes, *, tight=False):
+def place_label(anchor, width, height, bounds, obstacles, strokes, *, tight=False):
     x,y=anchor
     distances=(8,18,30,48,70) if tight else (13,25,38,54,76)
     best=None
@@ -231,7 +296,7 @@ def place_label(anchor, width, bounds, obstacles, strokes, *, tight=False):
         for dx,dy in ((1,-1),(-1,-1),(1,1),(-1,1),(0,-1),(0,1),(1,0),(-1,0)):
             tx=x+dx*(width/2+dist)
             ty=y+dy*dist
-            rect=label_box(tx,ty,width)
+            rect=label_box(tx,ty,width,height)
             if (rect[0]<bounds[0] or rect[1]<bounds[1] or rect[2]>bounds[2] or rect[3]>bounds[3]):
                 continue
             hits=sum(box_overlaps(rect,b) for b in obstacles)
@@ -241,11 +306,29 @@ def place_label(anchor, width, bounds, obstacles, strokes, *, tight=False):
                 best=score,(tx,ty),rect
             if not hits and not lines:
                 return (tx,ty),rect
+    # A wide annotation near an endpoint can run out of local candidates.
+    # Search the available plot area before allowing it to cover another label.
+    low_x,low_y=bounds[0]+width/2+2,bounds[1]+height/2
+    high_x,high_y=bounds[2]-width/2-2,bounds[3]-height/2
+    if (best is None or best[0][0]) and low_x<=high_x and low_y<=high_y:
+        xs=[low_x+i*28 for i in range(int((high_x-low_x)/28)+1)]+[high_x]
+        ys=[low_y+i*18 for i in range(int((high_y-low_y)/18)+1)]+[high_y]
+        locations=sorted(((tx,ty) for ty in ys for tx in xs),key=lambda p:math.dist(anchor,p))
+        for tx,ty in locations:
+            rect=label_box(tx,ty,width,height)
+            if any(box_overlaps(rect,b) for b in obstacles):
+                continue
+            lines=sum(any(rect[0]<=px<=rect[2] and rect[1]<=py<=rect[3] for px,py in path) for path in strokes)
+            score=(0,lines,math.dist(anchor,(tx,ty)))
+            if best is None or score<best[0]:
+                best=score,(tx,ty),rect
+            if not lines:
+                return best[1],best[2]
     if best:
         return best[1],best[2]
     tx=min(bounds[2]-width/2-2,max(bounds[0]+width/2+2,x))
-    ty=min(bounds[3]-11,max(bounds[1]+11,y))
-    return (tx,ty),label_box(tx,ty,width)
+    ty=min(bounds[3]-height/2,max(bounds[1]+height/2,y))
+    return (tx,ty),label_box(tx,ty,width,height)
 
 
 class Svg:
@@ -269,6 +352,15 @@ class Svg:
     def dot(self,p,size,fill,stroke='none',width=1.5):
         self.draw('circle',cx=p[0],cy=p[1],r=size,fill=fill,stroke=stroke,**{'stroke-width':width})
 
+    def span(self,a,b,color):
+        length=math.dist(a,b)
+        if not length:
+            return
+        dx,dy=(b[1]-a[1])*5/length,(a[0]-b[0])*5/length
+        self.line(a,b,color,2)
+        for x,y in (a,b):
+            self.line((x-dx,y-dy),(x+dx,y+dy),color,2)
+
     def path(self,points,color,width,fill='none',closed=False):
         tag='polygon' if closed else 'polyline'
         self.draw(tag,points=' '.join(f'{x:.2f},{y:.2f}' for x,y in points),fill=fill,stroke=color,
@@ -277,10 +369,14 @@ class Svg:
 
 def paint(svg, frame, width, height, domain, axis, equal):
     xmin,xmax,ymin,ymax=domain
-    ys = steps(ymin,ymax) if any(axis) else []
+    x_lines=wrap(axis[0],15,width-48,600)
+    bottom=height-34-19*len(x_lines) if x_lines else height-12
+    y_lines=wrap(axis[1],15,bottom-28,600)
+    ys=steps(ymin,ymax) if y_lines else []
     tick_width = max((text_width(f'{v:.5g}',13,500) for v in ys), default=0)
-    left = max(50,tick_width+(34 if axis[1] else 18)) if any(axis) else 12
-    top,right,bottom=(12,width-18,height-54) if any(axis) else (12,width-12,height-12)
+    left=max(50,tick_width+16+18*len(y_lines)) if y_lines else 18
+    axis_left=left
+    top,right=12,width-(18 if any(axis) else 12)
     sx,sy=(right-left)/(xmax-xmin),(bottom-top)/(ymax-ymin)
     if equal:
         scale=min(sx,sy)
@@ -290,25 +386,29 @@ def paint(svg, frame, width, height, domain, axis, equal):
         right,bottom=left+sx*(xmax-xmin),top+sy*(ymax-ymin)
     def xy(p):
         return float(left+(p[0]-xmin)*sx),float(top+(ymax-p[1])*sy)
-    if any(axis):
+    if x_lines:
         for v in steps(xmin,xmax):
             x,_=xy((v,0))
             svg.line((x,top),(x,bottom))
             svg.text(x,bottom+16,f'{v:.5g}',13,MUTED,500)
+        svg.line((left,bottom),(right,bottom),MUTED)
+        for i,line in enumerate(x_lines):
+            svg.text((left+right)/2,bottom+36+i*19,line,15)
+    if y_lines:
         for v in ys:
             _,y=xy((0,v))
             svg.line((left,y),(right,y))
             svg.text(left-10,y,f'{v:.5g}',13,MUTED,500,'end')
-        svg.line((left,bottom),(right,bottom),MUTED)
         svg.line((left,top),(left,bottom),MUTED)
-        svg.text((left+right)/2,min(height-9,bottom+36),axis[0],15)
-        if axis[1]:
-            y=(top+bottom)/2
-            svg.marks.append(['text',{'x':12,'y':y,'fill':INK,'font-size':15,'font-weight':600,
+        y=(top+bottom)/2
+        for i,line in enumerate(y_lines):
+            x=12+left-axis_left+i*18
+            svg.marks.append(['text',{'x':x,'y':y,'fill':INK,'font-size':15,'font-weight':600,
                                       'text-anchor':'middle','dominant-baseline':'middle',
-                                      'transform':f'rotate(-90 12 {y})'},axis[1]])
-    label_area=(4,1,width-4,bottom-1 if any(axis) else height-1)
+                                      'transform':f'rotate(-90 {x} {y})'},line])
+    label_area=(left+1 if y_lines else 4,1,width-4,bottom-1 if x_lines else height-1)
     spots,strokes,labels=[],[],[]
+    explicit_dots={}
     def visible(p):
         return left-1<=p[0]<=right+1 and top-1<=p[1]<=bottom+1
     dot_radii = {xy(p): 10 if name in frame.focus else 6 for name,p in frame.points.items()}
@@ -321,8 +421,7 @@ def paint(svg, frame, width, height, domain, axis, equal):
         points=[xy(p) for p in mark.points]
         if mark.kind in ('point','points'):
             for x,y in points:
-                svg.dot((x,y),5.5,color,'#ffffff')
-                spots.append((x-8,y-8,x+8,y+8))
+                explicit_dots[(x,y)]=color
         elif mark.kind in ('line','guide','arrow','projection'):
             arrow=mark.kind in ('arrow','projection')
             if arrow:
@@ -335,47 +434,105 @@ def paint(svg, frame, width, height, domain, axis, equal):
             svg.line(*segment,color,width=2.4,arrow=arrow,dash=mark.kind=='guide')
             if mark.kind=='projection':
                 svg.dot(points[-1],4,'#ffffff',color,2)
-        elif mark.kind!='label':
+        elif mark.kind=='span':
+            svg.span(*points,color)
+        elif mark.kind not in ('label','value'):
             svg.path(points,color,2.2,fill if mark.kind=='area' else 'none',mark.kind=='area')
         if len(points)>1 and mark.kind!='points':
             strokes.append(stroke_samples(points))
         if mark.label:
-            anchor=(tuple(sum(pair)/2 for pair in zip(*points)) if mark.kind in ('line','arrow','projection','guide')
+            anchor=(tuple(sum(pair)/2 for pair in zip(*points)) if mark.kind in ('line','arrow','projection','guide','span')
                     else points[len(points)//2])
             if visible(anchor):
                 labels.append((anchor,mark.label,color,mark.kind=='label'))
+    named_dots={}
     for name,p in frame.points.items():
         at=xy(p)
-        if not visible(at):
-            continue
-        _,color=frame_tone(p[2])
-        if name in frame.origins:
-            origin=xy(frame.origins[name])
-            distance=math.dist(origin,at)
-            if distance>10:
-                edge=tuple(b+(a-b)*7/distance for a,b in zip(origin,at))
-                svg.line(origin,edge,color,width=2,arrow=True,dash=True)
-            svg.dot(origin,5,'#ffffff',color)
-        if name in frame.focus:
-            svg.dot(at,9,'#ffffff',color,2)
-        svg.dot(at,5,color,'#ffffff')
-        spots.append((at[0]-8,at[1]-8,at[0]+8,at[1]+8))
-        if name not in frame.unlabeled:
-            labels.append((at,name,color,False))
+        if visible(at):
+            named_dots.setdefault(at,[]).append((name,frame_tone(p[2])[1]))
+    for at,group in named_dots.items():
+        explicit=explicit_dots.pop(at,None)
+        if explicit is not None and len(group)==1:
+            group=[(group[0][0],explicit)]
+        for name,color in group:
+            if name in frame.origins:
+                origin=xy(frame.origins[name])
+                distance=math.dist(origin,at)
+                if distance>10:
+                    edge=tuple(b+(a-b)*7/distance for a,b in zip(origin,at))
+                    svg.line(origin,edge,color,width=2,arrow=True,dash=True)
+                svg.dot(origin,5,'#ffffff',color)
+            if name in frame.focus:
+                svg.dot(at,10,'#ffffff',color,2)
+            if name not in frame.unlabeled:
+                labels.append((at,name,color,False))
+        colors=list(dict.fromkeys(color for _,color in group))
+        if explicit and explicit not in colors:
+            colors.append(explicit)
+        visible_colors=colors[:3]
+        for i,color in enumerate(visible_colors):
+            svg.dot(at,5.5+2*(len(visible_colors)-i-1),color,'#ffffff',1)
+        spots.append((at[0]-9,at[1]-9,at[0]+9,at[1]+9))
+    for (x,y),color in explicit_dots.items():
+        svg.dot((x,y),5.5,color,'#ffffff')
+        spots.append((x-8,y-8,x+8,y+8))
     for at,label,color,free in labels:
-        w=text_width(label,16)
-        natural=label_box(*at,w)
+        target_width=min(285,(right-left)*.72)
+        lines=wrap(label,16,target_width,600)
+        if not lines:
+            continue
+        w=max(text_width(line,16) for line in lines)
+        line_height=22
+        label_height=line_height*len(lines)
+        natural=label_box(*at,w,label_height)
         if (free and natural[0]>=label_area[0] and natural[1]>=label_area[1]
                 and natural[2]<=label_area[2] and natural[3]<=label_area[3]
                 and not any(box_overlaps(natural, spot) for spot in spots)):
             just,box=at,natural
         else:
-            just,box=place_label(at,w,label_area,spots,strokes,tight=free)
+            just,box=place_label(at,w,label_height,label_area,spots,strokes,tight=free)
         if just!=at and math.dist(just,at)>w/2+33:
             svg.line(at,just,color,.85)
-        svg.draw('rect',x=box[0],y=box[1]+1,width=box[2]-box[0],height=20,rx=3,fill='#ffffff',opacity=.95)
-        svg.text(*just,label,16,color)
+        svg.draw('rect',x=box[0],y=box[1]+1,width=box[2]-box[0],height=label_height-2,rx=3,fill='#ffffff',opacity=.95)
+        for i,line in enumerate(lines):
+            svg.text(just[0],box[1]+(i+.5)*line_height,line,16,color)
         spots.append(box)
+    top=height
+    for track in frame.tracks:
+        draw_track(svg,track,[xy((x,ymin))[0] for x in track.x],left,right,top,width)
+        top+=track_layout(track.label,track.values,width)[2]
+
+
+def track_layout(label,values,width):
+    title=wrap(label,15,width-30,700)
+    key='  ·  '.join(f'{i} {v}' for i,v in enumerate(dict.fromkeys(values),1))
+    legend=wrap(key,13,width-30,600)
+    return title,legend,28+18*(len(title)+len(legend))
+
+
+def draw_track(svg,track,centers,left,right,top,width):
+    title,legend,_=track_layout(track.label,track.values,width)
+    for i,line in enumerate(title):
+        svg.text(14,top+10+18*i,line,15,INK,700,'start')
+    y=top+18*len(title)+2
+    edges=[max(left-12,centers[0]-(centers[1]-centers[0])/2),
+           *((a+b)/2 for a,b in zip(centers,centers[1:])),
+           min(right+12,centers[-1]+(centers[-1]-centers[-2])/2)]
+    numbers={value:i for i,value in enumerate(track.colors,1)}
+    dense=False
+    for a,b,x,value in zip(edges,edges[1:],centers,track.values):
+        chip_width=min(82,max(5,2*min(x-a,b-x)-4))
+        fill,ink=track.colors[value]
+        svg.draw('rect',x=x-chip_width/2,y=y,width=chip_width,height=20,rx=4,fill=fill,stroke=ink,**{'stroke-width':1})
+        if text_width(value,13,700)+2<=chip_width:
+            svg.text(x,y+10,value,13,ink,700)
+        else:
+            dense=True
+            if chip_width>=12:
+                svg.text(x,y+10,str(numbers[value]),11,ink,700)
+    if dense:
+        for i,line in enumerate(legend):
+            svg.text(14,y+33+i*18,line,13,MUTED,600,'start')
 
 
 def prepare_frames(panel):
@@ -389,16 +546,26 @@ def prepare_frames(panel):
     columns={'row':len(frames),'grid':min(2,len(frames)),'stack':1}[layout]
     width=(WIDTH-2*PAD-(columns-1)*GUTTER)/columns
     plot_height=260 if columns==3 else 300 if columns==2 else 330
-    heads=[wrap(words(f.get('label',''),64),21,width-20,700) for f in frames]
-    notes=[wrap(words(f.get('note',''),160),17,width-32,600) for f in frames]
+    heads=[wrap(words(f.get('label',''),120),21,width-28,700) for f in frames]
+    notes=[wrap(words(f.get('note',''),400),17,width-32,600) for f in frames]
     heading_height=max(1,max(map(len,heads)))*25+12 if any(heads) else 10
     rows=[]
+    track_heights=[]
     for start in range(0,len(frames),columns):
         count=max(map(len,notes[start:start+columns]))
-        rows.append(heading_height+plot_height+(14+21*count if count else 10))
+        heights=[]
+        for f in frames[start:start+columns]:
+            tracks=items(f.get('tracks',[]),4,0)
+            if not all(isinstance(t,dict) for t in tracks):
+                raise ValueError('Each track needs a label, sample positions and states.')
+            heights.append(sum(track_layout(words(t.get('label',''),40),
+                                            [words(v,24) for v in items(t.get('states'),32,2)],width)[2]
+                               for t in tracks))
+        track_heights.append(max(heights))
+        rows.append(heading_height+plot_height+track_heights[-1]+(14+21*count if count else 10))
     setup=wrap(words(panel.get('setup',''),480),19,WIDTH-2*PAD,600)
     footer=wrap(words(panel.get('footer',''),480),17,WIDTH-2*PAD-24,600)
-    return columns,width,plot_height,heading_height,heads,notes,rows,setup,footer
+    return columns,width,plot_height,heading_height,heads,notes,track_heights,rows,setup,footer
 
 
 def frames_height(panel):
@@ -410,11 +577,11 @@ def frames_svg(panel):
     from figures import words
     parsed=list(states(panel))
     domain=limits(panel,parsed)
-    axis=(words(panel.get('x',''),42),words(panel.get('y',''),42))
+    axis=(words(panel.get('x',''),120),words(panel.get('y',''),120))
     equal=panel.get('equal',not any(axis))
     if type(equal) is not bool:
         raise ValueError('Use true or false for equal scales.')
-    columns,width,plot_height,head_h,heads,notes,rows,setup,footer=prepare_frames(panel)
+    columns,width,plot_height,head_h,heads,notes,track_heights,rows,setup,footer=prepare_frames(panel)
     svg=Svg()
     for n,line in enumerate(setup):
         svg.text(WIDTH/2,14+n*27,line,19,MUTED)
@@ -426,13 +593,14 @@ def frames_svg(panel):
         for n,line in enumerate(heads[i]):
             svg.text(left+14,y+16+n*25,line,21,INK,700,'start')
         plot_top=y+head_h
-        svg.draw('viewport',x=left,y=plot_top,width=width,height=plot_height)
+        visual_height=plot_height+track_heights[row]
+        svg.draw('viewport',x=left,y=plot_top,width=width,height=visual_height)
         paint(svg,frame,width,plot_height,domain,axis,equal)
         svg.draw('endViewport')
         if notes[i]:
-            svg.line((left+12,plot_top+plot_height),(left+width-12,plot_top+plot_height))
+            svg.line((left+12,plot_top+visual_height),(left+width-12,plot_top+visual_height))
             for n,line in enumerate(notes[i]):
-                svg.text(left+16,plot_top+plot_height+14+n*21,line,17,MUTED,600,'start')
+                svg.text(left+16,plot_top+visual_height+14+n*21,line,17,MUTED,600,'start')
     footer_y=sum(rows)+len(rows)*GUTTER+7+len(setup)*27
     for n,line in enumerate(footer):
         svg.text(PAD+12,footer_y+6+n*22,line,17,MUTED,600,'start')

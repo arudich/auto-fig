@@ -1,5 +1,45 @@
 """Apply a compact presentation edit against the displayed scene."""
 from figures import TONES, words
+from evidence_frames import FRAME_VIEW_FIELDS
+
+FRAME_FIELDS = {'headline','title','key','setup','footer','x','y','limits','equal','layout','base','points','functions'}
+
+
+def updated_fields(before,changes,allowed):
+    if not isinstance(changes,dict) or set(changes)-allowed:
+        raise ValueError('Supply only editable fields for the shared data or a numbered view.')
+    updated=dict(before,**changes)
+    for field in ('points','functions','move'):
+        if field not in changes:
+            continue
+        after=changes[field]
+        if not isinstance(after,dict):
+            raise ValueError(f'{field} changes must be an object keyed by name.')
+        previous=before.get(field,{})
+        mapping={**previous,**after}
+        if field=='points':
+            for name,value in after.items():
+                old=previous.get(name)
+                if isinstance(old,list) and len(old)==3 and isinstance(value,list) and len(value)==2:
+                    mapping[name]=[*value,old[2]]
+        updated[field]=mapping
+    return updated
+
+
+def edit_frames(panel, command):
+    views=command.get('views',{})
+    changes=command.get('set',{})
+    if not isinstance(views,dict) or not (changes or views):
+        raise ValueError('Supply shared changes in set or per-view changes in views.')
+    panel=updated_fields(panel,changes,FRAME_FIELDS)
+    frames=list(panel['frames'])
+    index={str(i):i for i in range(len(frames))}
+    if set(views)-index.keys():
+        raise ValueError('Use existing zero-based view numbers.')
+    for key,fields in views.items():
+        i=index[key]
+        frames[i]=updated_fields(frames[i],fields,FRAME_VIEW_FIELDS)
+    return dict(panel,frames=frames)
 
 
 def edited_panels(command, scene, previous_vector_edit=None):
@@ -7,6 +47,10 @@ def edited_panels(command, scene, previous_vector_edit=None):
     panels = [p for p in scene.values() if p.get('op') == 'panel' and target in ('*', p['id'])]
     if not panels:
         raise ValueError('No displayed panel matches the edit.')
+    if command['op']=='editFrames':
+        if target=='*' or panels[0].get('kind')!='frames':
+            raise ValueError('Select one displayed frames panel to edit.')
+        return [edit_frames(panels[0],command)]
     if command['op'] == 'editVector':
         if target=='*' or panels[0].get('kind')!='vector':
             raise ValueError('Select one displayed vector panel to edit.')

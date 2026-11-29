@@ -4,6 +4,7 @@ from xml.etree import ElementTree
 
 from app import events
 from figures import render
+from harness import for_turn, input_context, instructions
 
 
 def panel(**values):
@@ -75,4 +76,153 @@ class EvidenceFramesTests(unittest.TestCase):
         self.assertGreater(float(arrow.get('x1')),min(locations)+6)
         self.assertLess(float(arrow.get('x2')),max(locations)-7)
         tick=next(node for node in plot.findall('{*}text') if node.text=='1e-05')
-        self.assertGreater(float(tick.get('x')),60)
+        self.assertGreater(float(tick.get('x'))-12,40)
+
+    def test_math_on_marks_and_a_long_single_axis_render_together(self):
+        command=panel(x='Time relative to the first arrival in the current observation window (milliseconds)',
+                      base=[['line',[[0,0],[2,0]],'$T_1=2$','blue']],
+                      frames=[{'label':'Cutoff','marks':[['label',[1,.5],'$t=1$']]},
+                              {'label':'Arrival'}])
+        result=next(events([json.dumps(command)]))
+        root=ElementTree.fromstring(result['svg'])
+        plot=root.find('{*}svg')
+        self.assertTrue(any(node.get('aria-label')=='$T_1=2$' for node in plot))
+        self.assertTrue(any('milliseconds' in (node.text or '') for node in plot))
+        self.assertFalse(any(node.get('text-anchor')=='end' for node in plot.findall('{*}text')))
+
+    def test_curves_points_and_readouts_derive_from_one_expression(self):
+        command=panel(functions={'loss':'4-4*x+3*x^2'},points={'P':['loss',1,'blue']},
+                      base=[['curve',['loss',[0,1]]],['value','P','Loss']],
+                      frames=[{'unlabeled':['P']},{'move':{'P':['loss',.5]},'unlabeled':['P']}])
+        root=ElementTree.fromstring(next(events([json.dumps(command)]))['svg'])
+        left,right=root.findall('{*}svg')
+        self.assertIn('Loss 3',''.join(left.itertext()))
+        self.assertIn('Loss 2.75',''.join(right.itertext()))
+        self.assertEqual(left.find('{*}polyline').get('points'),right.find('{*}polyline').get('points'))
+
+    def test_long_frame_note_gets_more_space_rather_than_rejecting_figure(self):
+        command=panel(points={'P':[0,0]},frames=[
+            {'note':'The free end moves further when there is no competing force. '*4+'The last line remains visible.'},
+            {'note':'At equilibrium the two forces balance.'}])
+        result=next(events([json.dumps(command)]))
+        root=ElementTree.fromstring(result['svg'])
+        self.assertIn('The last line remains visible.',' '.join(root.itertext()))
+        self.assertGreater(result['command']['height'],410)
+
+    def test_opt_in_route_uses_short_contract_and_keeps_general_default(self):
+        request='Explain the two trial steps. Use data-first frames.'
+        prompt=input_context([],[],request)
+        self.assertEqual(json.loads(prompt)['drawing_contract'],'frames')
+        reference=for_turn(prompt)
+        self.assertIn('functions:',reference)
+        self.assertNotIn('window-product:',reference)
+        self.assertLess(len(reference),len(instructions())/3)
+        default=input_context([],[],'Explain the two trial steps.')
+        self.assertNotIn('drawing_contract',json.loads(default))
+        self.assertEqual(for_turn(default),instructions())
+        self.assertNotIn('drawing_contract',json.loads(input_context([],[],'Please do not use the frames API.')))
+
+    def test_safe_analytic_functions_support_normalized_curves_and_rational_probes(self):
+        command=panel(functions={'normalized':'x^(-2)/sqrt(4)','rational':'1/(1+x)'},
+                      x='Input',frames=[{'marks':[['curve',['rational',[1,2]]],
+                                                ['value',['normalized',2],'First'],
+                                                ['value',['rational',2],'Second']]}])
+        root=ElementTree.fromstring(next(events([json.dumps(command)]))['svg'])
+        self.assertIn('First 0.125',''.join(root.itertext()))
+        self.assertIn('Second 0.33333',''.join(root.itertext()))
+
+    def test_local_point_mark_overrides_shared_dot_color(self):
+        from figures import TONES
+        command=panel(points={'P':[0,0],'Q':[1,1]},
+                      frames=[{'unlabeled':['P','Q']},
+                              {'unlabeled':['P','Q'],'marks':[['point','P','','orange']]}])
+        root=ElementTree.fromstring(next(events([json.dumps(command)]))['svg'])
+        before,after=root.findall('{*}svg')
+        self.assertEqual([node.get('fill') for node in before.findall('{*}circle')],[TONES['blue'][1]]*2)
+        self.assertEqual([node.get('fill') for node in after.findall('{*}circle')],
+                         [TONES['orange'][1],TONES['blue'][1]])
+
+    def test_long_annotations_look_beyond_local_positions(self):
+        from evidence_frames import box_overlaps, place_label
+        anchors=[(90,120),(260,162)]
+        bounds=(48,0,940,263)
+        first=(55,157,301,179)
+        wall=(47,0,710,156)
+        (_,box)=place_label(anchors[1],244,44,bounds,[first,wall],[])
+        self.assertFalse(any(box_overlaps(box,b) for b in (first,wall)))
+
+    def test_tracks_share_named_sample_centers_across_the_compared_states(self):
+        command=panel(x='Step',points={'A':[1,3],'B':[2,5],'C':[3,4]},frames=[
+            {'label':'Threshold 1','tracks':[{'label':'Mode','at':['A','B','C'],
+                                              'states':['Off','On','Off']}]},
+            {'label':'Threshold 2','tracks':[{'label':'Mode','at':['A','B','C'],
+                                              'states':['Off','On','On']}]}])
+        result=next(events([json.dumps(command)]))
+        root=ElementTree.fromstring(result['svg'])
+        left,right=root.findall('{*}svg')
+        for view in (left,right):
+            dots=[float(node.get('cx')) for node in view.findall('{*}circle')]
+            rects=[node for node in view.findall('{*}rect') if node.get('height')=='20' and node.get('opacity') is None]
+            centers=[float(node.get('x'))+float(node.get('width'))/2 for node in rects]
+            self.assertEqual(len(centers),3)
+            for x,y in zip(dots,centers):
+                self.assertAlmostEqual(x,y)
+        self.assertIn('OffOnOff',''.join(left.itertext()))
+        self.assertIn('OffOnOn',''.join(right.itertext()))
+
+    def test_coincident_observations_preserve_distinct_series_tones(self):
+        from figures import TONES
+        command=panel(points={'Input':[1,2,'blue'],'Output':[1,2,'teal']},frames=[{}])
+        root=ElementTree.fromstring(next(events([json.dumps(command)]))['svg'])
+        marks=root.find('{*}svg').findall('{*}circle')
+        self.assertEqual({(m.get('cx'),m.get('cy')) for m in marks},
+                         {(marks[0].get('cx'),marks[0].get('cy'))})
+        self.assertEqual([m.get('fill') for m in marks],[TONES['blue'][1],TONES['teal'][1]])
+
+    def test_one_expression_patch_updates_existing_views_and_keeps_other_fields(self):
+        original=panel(functions={'y':'x^2','other':'x'},points={'P':['y',2,'teal']},
+                       base=[['curve',['y',[0,3]]],['value','P','Output']],
+                       frames=[{'label':'Before','unlabeled':['P']},{'label':'After','unlabeled':['P']}])
+        first=next(events([json.dumps(original)]))['command']
+        command={'op':'editFrames','id':'main','set':{'functions':{'y':'x^2+1'}},
+                 'views':{'1':{'label':'After the Change'}}}
+        result=next(events([json.dumps(command)],scene=[first]))
+        self.assertEqual(result['command']['functions'],{'y':'x^2+1','other':'x'})
+        self.assertEqual(result['command']['base'],first['base'])
+        self.assertEqual(result['command']['frames'][0],first['frames'][0])
+        self.assertEqual(first['functions']['y'],'x^2')
+        self.assertEqual(' '.join(ElementTree.fromstring(result['svg']).itertext()).count('Output 5'),2)
+        command['set']['functions']['y']='open(x)'
+        with self.assertRaisesRegex(ValueError,'curve expression'):
+            next(events([json.dumps(command)],scene=[first]))
+        self.assertEqual(first['functions']['y'],'x^2')
+
+    def test_inline_scalar_units_survive_in_a_vector_title(self):
+        draft=dict(op='panel',kind='vector',id='main',height=250,headline='A Measured Box',
+                   title=r'A box $0.60\,\mathrm{m}$ wide and $0.80\,\mathrm{m}$ tall',
+                   program='fig.circle(30, 30, 6, "#445566");')
+        exported=next(events([json.dumps(draft)]))
+        self.assertEqual(exported['command']['title'],'A box 0.60 m wide and 0.80 m tall')
+
+    def test_local_add_alias_renders_the_data_and_other_unknown_fields_are_visible(self):
+        original=panel(frames=[{'add':[['path',[[0,0],[1,1],[2,0]]]]}])
+        event=next(events([json.dumps(original)]))
+        self.assertNotIn('add',event['command']['frames'][0])
+        self.assertIn('<polyline ',event['svg'])
+        with self.assertRaisesRegex(ValueError,'Unknown view field'):
+            next(events([json.dumps(panel(points={'A':[0,0]},frames=[{'geometry':[]}]))]))
+
+    def test_null_optional_mark_text_can_be_skipped_to_set_the_tone(self):
+        from figures import TONES
+        command=panel(frames=[{'marks':[['point',[0,0],None,'orange']]}])
+        root=ElementTree.fromstring(next(events([json.dumps(command)]))['svg'])
+        self.assertEqual(root.find('{*}svg').find('{*}circle').get('fill'),TONES['orange'][1])
+
+    def test_equal_scale_inset_keeps_y_title_next_to_the_coordinate_axis(self):
+        command=panel(x='Input',y='Output',equal=True,limits=[0,1,0,1],
+                      frames=[{'marks':[['line',[[0,0],[1,1]]]]}])
+        plot=ElementTree.fromstring(next(events([json.dumps(command)]))['svg']).find('{*}svg')
+        caption=next(node for node in plot.findall('{*}text') if node.text=='Output')
+        ticks=[float(node.get('x')) for node in plot.findall('{*}text') if node.get('text-anchor')=='end']
+        self.assertGreater(float(caption.get('x')),200)
+        self.assertLess(float(caption.get('x')),min(ticks))

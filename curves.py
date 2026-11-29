@@ -6,7 +6,7 @@ import operator
 import numpy as np
 
 SAMPLES = 1025
-FUNCTIONS = {'sin':np.sin, 'cos':np.cos, 'exp':np.exp, 'abs':np.abs}
+FUNCTIONS = {'sin':np.sin, 'cos':np.cos, 'exp':np.exp, 'abs':np.abs, 'sqrt':np.sqrt, 'log':np.log}
 BINARY = {ast.Add:operator.add, ast.Sub:operator.sub, ast.Mult:operator.mul}
 
 
@@ -33,13 +33,11 @@ def evaluate(node, x, y=None):
         if type(node.op) in BINARY:
             return BINARY[type(node.op)](evaluate(node.left,x,y),evaluate(node.right,x,y))
         if isinstance(node.op,ast.Div):
-            denominator=scalar(node.right,1e8)
-            if denominator:
-                return evaluate(node.left,x,y)/denominator
+            return np.divide(evaluate(node.left,x,y),evaluate(node.right,x,y))
         if isinstance(node.op,ast.Pow):
             exponent=scalar(node.right,12)
-            if int(exponent)==exponent and exponent>=0:
-                return np.power(evaluate(node.left,x,y),int(exponent))
+            if int(exponent)==exponent:
+                return np.power(np.asarray(evaluate(node.left,x,y),dtype=float),int(exponent))
     if (isinstance(node,ast.Call) and isinstance(node.func,ast.Name)
             and node.func.id in FUNCTIONS and len(node.args)==1 and not node.keywords):
         return FUNCTIONS[node.func.id](evaluate(node.args[0],x,y))
@@ -57,8 +55,8 @@ def values_at(expression, x, *, y=None):
         raise ValueError('Curve expression is too complex.')
     with np.errstate(all='ignore'):
         values=np.broadcast_to(evaluate(tree.body,x,y),x.shape)
-    if not np.isfinite(values).all():
-        raise ValueError('Curve values must be finite across the requested domain.')
+    if not np.isfinite(values).all() or np.max(np.abs(values))>1e12:
+        raise ValueError('Curve values must be finite and bounded across the requested domain.')
     return values
 
 
