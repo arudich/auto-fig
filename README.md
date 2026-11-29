@@ -81,7 +81,7 @@ See [the authentication investigation](AUTHENTICATION.md) for supported subscrip
 
 [Open Luna’s reservoir plot from the 3.04-second trial](examples/luna-reservoir.png)
 
-The drawer receives the active rules in `drawing.md` and the compact command signatures in `drawing-api.md`. Query the local reviewer API with `GET /api/harness?q=latency`, or run `.venv/bin/python harness.py subtitle`. Omit the query for all capabilities and review records. The revision identifies the exact instruction text. The reviewer’s memory follows the paper’s distinction between the drawing policy and the history used to improve it. [Self-Improvement Memory, §3](https://arxiv.org/html/2611.18856v1)
+The drawer receives the [plotting standards](drawing-standards.md), the active drawing brief, and command signatures for the current task. Query the local reviewer API with `GET /api/harness?q=latency`, or run `.venv/bin/python harness.py subtitle`. Omit the query for all capabilities and review records. The revision identifies the exact instruction text. The reviewer’s memory follows the paper’s distinction between the drawing policy and the history used to improve it. [Self-Improvement Memory, §3](https://arxiv.org/html/2611.18856v1)
 
 For one development passage, run the following from the project directory. The live command spends the connected account’s allowance once. Replay renders the saved commands locally.
 

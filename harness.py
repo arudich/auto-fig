@@ -17,9 +17,18 @@ COMPOSITION_REQUEST = re.compile(
     re.I)
 
 
+def plotting_standards():
+    return (ROOT / 'drawing-standards.md').read_text().strip()
+
+
+def editorial_instructions():
+    return '\n\n'.join(((ROOT / 'drawing.md').read_text().rstrip(),
+                        HEADLINE_RULE, plotting_standards()))
+
+
 def instructions():
     index, schema = (ROOT / 'drawing-api.md').read_text().split('\n\n', 1)
-    return index + '\n\n' + (ROOT / 'drawing.md').read_text() + '\n'+HEADLINE_RULE+'\nDrawing API\n' + schema
+    return index + '\n\n' + editorial_instructions() + '\n\nDrawing API\n' + schema
 
 
 def input_context(recent,scene,text,objective=None,*,compact=False):
@@ -109,9 +118,10 @@ def for_turn(prompt):
         return guide+'\n\n'+DATA_REPORT_GUIDE+'\n'+DATA_PLOT_GUIDE if 'dataset' in context else guide
     if isinstance(context,dict) and context.get('scene'):
         if all(isinstance(p,dict) and p.get('kind')=='composition' for p in context['scene']):
-            return COMPOSITION_REVISION+'\n\n'+composition_signature()+'\n'
+            return '\n\n'.join((COMPOSITION_REVISION, plotting_standards(), composition_signature()))+'\n'
         if all(isinstance(p,dict) and p.get('kind')=='frames' for p in context['scene']):
-            return FRAMES_REVISION+'\n\nReference for new marks or a different composition\n'+frames_signature()+'\n'
+            reference = 'Reference for new marks or a different composition\n'+frames_signature()
+            return '\n\n'.join((FRAMES_REVISION, plotting_standards(), reference))+'\n'
         kinds=', '.join(str(p.get('id'))+' ('+str(p.get('kind'))+')' for p in context['scene'] if isinstance(p,dict))
         composition = '\n'+COMPOSITION_REVISION if any(isinstance(p,dict) and p.get('kind')=='composition' for p in context['scene']) else ''
         return instructions() + '\n' + REVISION_GUIDE + composition + '\nDisplayed panels: '+kinds+('. Use editVector only on the listed vector panels.' if any(isinstance(p,dict) and p.get('kind')=='vector' for p in context['scene']) else '. No editable vector program exists here. To construct custom artwork, send a new op:panel of kind:vector with the same id and a complete program.')
@@ -127,7 +137,7 @@ def for_turn(prompt):
     prefixes = tuple(kind + ':' for kind in (*ROUTE_KINDS[route], 'vector'))
     catalog = (ROOT / 'drawing-api.md').read_text().splitlines()
     signatures = [line for line in catalog if line.startswith(prefixes)]
-    return ((ROOT / 'drawing.md').read_text() + '\n'+HEADLINE_RULE+'\nAvailable operations for this turn\n'
+    return (editorial_instructions() + '\n\nAvailable operations for this turn\n'
             + '\n'.join(signatures))
 
 
@@ -144,11 +154,12 @@ def composition_signature():
 def frames_instructions():
     catalog=(ROOT/'drawing-api.md').read_text().splitlines()
     capabilities=[line for line in catalog if line.startswith(('frames:','composition:'))]
-    return (ROOT/'drawing-frames.md').read_text().rstrip()+'\n\n'+'\n'.join(capabilities)+'\n'
+    return '\n\n'.join(((ROOT/'drawing-frames.md').read_text().rstrip(), plotting_standards(),
+                        '\n'.join(capabilities)))+'\n'
 
 
 def composition_instructions():
-    return (ROOT/'drawing-composition.md').read_text()
+    return (ROOT/'drawing-composition.md').read_text().rstrip()+'\n\n'+plotting_standards()+'\n'
 
 
 def revision():

@@ -50,3 +50,20 @@ class HarnessTests(unittest.TestCase):
                 self.assertIn('\nvector:', contract)
                 for kind in ROUTE_KINDS.get(route, ()):
                     self.assertIn('\n' + kind + ':', contract)
+
+    def test_plotting_standards_reach_full_compact_and_typed_draws_and_edits(self):
+        import json
+        from harness import ROOT, ROUTE_KINDS, for_turn
+
+        standards = (ROOT / 'drawing-standards.md').read_text().strip()
+        contexts = [{'drawing_contract': route} for route in (None, *ROUTE_KINDS, 'frames', 'composition')]
+        contexts.extend({'scene': [{'kind': kind}]} for kind in ('vector', 'composition', 'frames'))
+        contexts.extend([
+            {'drawing_mode': 'compact'},
+            {'drawing_mode': 'compact', 'dataset': {}},
+            {'drawing_mode': 'compact', 'scene': [{'kind': 'composition'}]},
+        ])
+        self.assertEqual(instructions().count(standards), 1)
+        for context in contexts:
+            with self.subTest(context=context):
+                self.assertEqual(for_turn(json.dumps(context)).count(standards), 1)
