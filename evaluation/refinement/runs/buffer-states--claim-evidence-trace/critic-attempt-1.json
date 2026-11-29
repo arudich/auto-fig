@@ -1,0 +1,81 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "image": "evaluation/refinement/runs/buffer-states--claim-evidence-trace/input.png",
+  "imageSha256": "c0ef60c1306c6b111bea29b9134c41fbe2ae11dd814d41ebbf25463eda91f967",
+  "sourceSha256": "d6b3f67843b5b28e77267e7ddc224b33a8c021745c5f37d1143375455739209f",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.\nBefore deciding, pick the relationship the title and opening promise. Trace it in the pixels. Name what is shown on each side of the relationship, one thing that is held fixed or preserved, and the marks that connect them. For an algorithm, check that the identity of a tracked object survives the change. For a geometric relation, check it on the drawn objects themselves. Treat an assertion in a caption as a claim unless the necessary data or marks back it up. Distinguish evidence absent from evidence visibly inconsistent. Call out the first point where the figure would make the reader supply the missing evidence themselves. When the visible evidence supports the claim, name the strongest mark and avoid proposing decorative work.\n",
+  "prompt": "{\"originalQuestion\": \"Read this as a standalone explanation. Judge the explanation visible in the image.\", \"readerRequest\": \"\"}",
+  "status": "complete",
+  "usage": {
+    "input_tokens": 11927,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 313,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 12240,
+    "attribution": {
+      "items": {
+        "msg_04a0c7bb0a24732e016b0b6f195a5087d2ae58aee70a1118d5": {
+          "input_tokens": 11281,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 29,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 11252,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_04a0c7bb0a24732e016b0b6f1a67bc87d2926331c0faa5c7cc": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 313,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 313
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 644,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The headline promises that double buffering keeps pixels being painted offscreen. The upper diagram shows A displayed while B is painted, and the middle diagram shows the displayed buffer changing from complete frame A to finished frame B at vertical blank; the lower diagram contrasts this with one buffer being scanned top-to-bottom while it is edited, using a dashed scan/update line and old-blue versus new-green rows to depict tearing.\",\"observation\":\"The central claim is supported by the separate A/B buffers and the explicit whole-frame swap at blank; the lower dashed line also makes the single-buffer failure mode visible. However, the lower section’s heading says the same buffer is edited, while its caption says the scanout switches complete images—those describe different cases, so a reader may mistake the single-buffer tearing example for part of the double-buffer swap sequence; the headline is general, not tied to example data.\",\"instruction\":\"Revise the lower section into a clearly labeled single-buffer contrast, separate from the double-buffer sequence: label its box “one buffer: scanned and edited” and identify the dashed line as the scan position when the update occurs. Check that a reader can point to the old rows above and new rows below that line and distinguish this from the separate A-to-B swap at vertical blank.\",\"preserve\":\"Keep the A-displayed/B-being-painted diagram, the complete-frame swap at vertical blank, and the old/new row colors and dashed tear line; together they provide the evidence for both the solution and the tearing contrast.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The headline promises that double buffering keeps pixels being painted offscreen. The upper diagram shows A displayed while B is painted, and the middle diagram shows the displayed buffer changing from complete frame A to finished frame B at vertical blank; the lower diagram contrasts this with one buffer being scanned top-to-bottom while it is edited, using a dashed scan/update line and old-blue versus new-green rows to depict tearing.",
+    "observation": "The central claim is supported by the separate A/B buffers and the explicit whole-frame swap at blank; the lower dashed line also makes the single-buffer failure mode visible. However, the lower section’s heading says the same buffer is edited, while its caption says the scanout switches complete images—those describe different cases, so a reader may mistake the single-buffer tearing example for part of the double-buffer swap sequence; the headline is general, not tied to example data.",
+    "instruction": "Revise the lower section into a clearly labeled single-buffer contrast, separate from the double-buffer sequence: label its box “one buffer: scanned and edited” and identify the dashed line as the scan position when the update occurs. Check that a reader can point to the old rows above and new rows below that line and distinguish this from the separate A-to-B swap at vertical blank.",
+    "preserve": "Keep the A-displayed/B-being-painted diagram, the complete-frame swap at vertical blank, and the old/new row colors and dashed tear line; together they provide the evidence for both the solution and the tearing contrast."
+  },
+  "elapsedMs": 7187
+}

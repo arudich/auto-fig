@@ -18,6 +18,7 @@ from trial import measure
 
 MODEL='gpt-6.2-sol'
 REQUESTS={
+ 'claim-evidence': "Generate a restrained research checkpoint. The reader just marked QR Needs Revision, matching the saved forecast. They did not supply a diagnosis. Show the main measured result as a two-column or paired comparison naming all four images. The numbers are named targets (2/4 in each arm), not slide acceptance. Show the SVD example quantitatively: the flawed sketch's input is 90 degrees and output about 61 degrees, while the computed control's output is 90 degrees. Both reviewers wrongly challenged the computed control, and the trace reviewer also blamed the valid sketch inputs. The two arms both missed the absent B-to-display state. Show the decision and the next test from data. Avoid long paragraphs and any user question. No screenshots are supplied. Respect Title Case, simple labels and generous margins. Keep to one compact panel.",
  'explanation-brief': 'Draw a short editorial research decision figure for the project owner. Show clean, partial and missing outputs on the same two development prompts, then separate the conditional projection prototype on QR and gravity (different sample). Show how the two QR component lengths change, or how a single gravity angle cannot demonstrate a comparison. Give the next research choice. Use three legible groups. No claims of reader acceptance or measured speed advantages across unmatched tasks. Candidates are linked outside the figure.',
  'direction-audit': """Design a concise one-decision handoff. The reader wants to see how L-BFGS history turns the next search step. Show the two actual lower-panel crops stacked with generous width at their supplied aspect ratios in evidenceSlots keyed One Landscape and One per Stage. Label the first Revision 1 (both arrows share a landscape), the second Revision 2 (one landscape per stage). Do not draw substitutes. The upper calculation is identical. Make it immediately clear what the viewer is deciding and how to answer. Give just one compact line for the correctness check and one for the judge switching votes in reversed order. State what the human preference changes. Use the plate's outer headline once.""",
  'structural-review': """Create a compact reader-facing figure about whether a reviewer helps a drawer rethink a picture. Compare three matched pulse revisions in three rows: Luna advice to Luna, identical Luna advice to Sol, and Sol advice to Luna. First two changed only the subtitle; the third revised three existing body headings, ended partial and finished on offline replay. Never imply it changed geometry. Briefly show three L-BFGS draws yielded no image although the critic proposed tracing stored pairs into the search direction. Human acceptance applies only to the separate historical Sol figure. Close with the decision and next test. No embedded screenshots; candidates open separately. Keep labels readable.""",
@@ -131,6 +132,10 @@ def replay_report(name,source_attempt,attempt):
 
 
 def data_for(name, study=None):
+    if name=='claim-evidence':
+        from runpy import run_path
+        load = run_path(str(ROOT/'evaluation/feedback/claim-evidence/score.py'))
+        return load['report_data']()
     if name=='explanation-brief':
         return json.loads((ENG/'explanation-brief/assessment.json').read_bytes())
     if name=='direction-audit':

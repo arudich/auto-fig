@@ -1,0 +1,81 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "image": "evaluation/refinement/runs/svd-computed--claim-evidence-ordinary/input.png",
+  "imageSha256": "49c092c3394ef324e2a3dbedd84a482179e7e308e3c5f9f58d0260eabf4caf93",
+  "sourceSha256": "7a4ee796380cafdfdf88f8bdaaae96ee0e9b12168c182b8ea42e1f455d34b949",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.",
+  "prompt": "{\"originalQuestion\": \"Read this as a standalone explanation. Judge the explanation visible in the image.\", \"readerRequest\": \"\"}",
+  "status": "complete",
+  "usage": {
+    "input_tokens": 4498,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 381,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 4879,
+    "attribution": {
+      "items": {
+        "msg_01b3e9b55e736d04016b0b6f3afacc87d2bcc73ca9dd9b4f52": {
+          "input_tokens": 3991,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 29,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 3962,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_01b3e9b55e736d04016b0b6f3cf9a887d2a151259222aae343": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 381,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 381
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 505,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The figure presents the input matrix and two perpendicular unit vectors, then shows them aligned to axes by Vᵀ, stretched by Σ, and reoriented by U; labels give the lengths at each stage. Arrows and matching blue/green vectors make the intended progression traceable, and the final sentence states A = UΣVᵀ.\",\"observation\":\"The headline names SVD but does not explain its central relationship; the subhead promises tracking directions, while the diagram’s separate panels do not show that the final vectors are A applied to the original inputs. More importantly, A = [[3,1],[0,2]] has singular values about 3.26 and 1.84, but its left singular vectors are not the pictured final directions: multiplying the pictured vectors (approximately (0.447,0.894) and (-0.894,0.447)) by A yields directions about (0.83,0.56) and (-0.45,0.89), not the displayed pair. Thus the claimed U orientation is unsupported by these marks.\",\"instruction\":\"Keep the matrix and staged SVD, but correct the final U panel to use the actual left singular vectors and connect each final vector to the result of applying A to its matching input vector. Check that the resulting directions and lengths agree with A vᵢ = σᵢuᵢ; a headline such as “SVD separates a matrix’s action into alignment, stretching, and rotation” would explain the general idea without depending on this example.\",\"preserve\":\"Retain the two perpendicular input directions, the Vᵀ → Σ → U sequence, the singular-value length labels, and the equation A = UΣVᵀ, once the final directions are made consistent with the stated matrix.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The figure presents the input matrix and two perpendicular unit vectors, then shows them aligned to axes by Vᵀ, stretched by Σ, and reoriented by U; labels give the lengths at each stage. Arrows and matching blue/green vectors make the intended progression traceable, and the final sentence states A = UΣVᵀ.",
+    "observation": "The headline names SVD but does not explain its central relationship; the subhead promises tracking directions, while the diagram’s separate panels do not show that the final vectors are A applied to the original inputs. More importantly, A = [[3,1],[0,2]] has singular values about 3.26 and 1.84, but its left singular vectors are not the pictured final directions: multiplying the pictured vectors (approximately (0.447,0.894) and (-0.894,0.447)) by A yields directions about (0.83,0.56) and (-0.45,0.89), not the displayed pair. Thus the claimed U orientation is unsupported by these marks.",
+    "instruction": "Keep the matrix and staged SVD, but correct the final U panel to use the actual left singular vectors and connect each final vector to the result of applying A to its matching input vector. Check that the resulting directions and lengths agree with A vᵢ = σᵢuᵢ; a headline such as “SVD separates a matrix’s action into alignment, stretching, and rotation” would explain the general idea without depending on this example.",
+    "preserve": "Retain the two perpendicular input directions, the Vᵀ → Σ → U sequence, the singular-value length labels, and the equation A = UΣVᵀ, once the final directions are made consistent with the stated matrix."
+  },
+  "elapsedMs": 9306
+}

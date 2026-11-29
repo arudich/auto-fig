@@ -1,0 +1,40 @@
+{
+  "question": "Can a pixel reviewer distinguish a visible witness from a prose claim or a geometric contradiction?",
+  "design": "Compare the identical Luna visual-review instructions and image-only prompt with and without a claim-to-mark trace. Four previously generated images from two topic families independent of QR and gravity. Alternate the order of the arms. No labels, topic hints, questions, or alternate images in the model context. Each family has a weaker image and a corresponding positive control. Previously inspected development material only.",
+  "measurement": "Save responses before scoring the exact named observation. Count detection of the target mark and correct diagnosis separately from any overall verdict. Nominate only if the candidate names both negative obstacles, recognizes both controls, and improves on baseline. Leave automatic review decisions untouched.",
+  "budget": "8 Luna reviews total, no retries, 1 Sol handoff.",
+  "cases": [
+    {
+      "id": "buffer-caption",
+      "family": "Display Buffer Swap",
+      "path": "evaluation/engineering/snapshot-brief/buffer-swap--luna--parent.png",
+      "sha256": "630158d3150fcfad87f9a8fb923fea5244297f9da9268f9605a97d36a007ecd7",
+      "expected": "missing",
+      "check": "Identify that the post-swap display reading the finished B buffer is asserted at the boundary, but there is no post-swap read state or B-to-display connection. An objection about crowding alone is insufficient."
+    },
+    {
+      "id": "buffer-states",
+      "family": "Display Buffer Swap",
+      "path": "evaluation/engineering/snapshot-brief/buffer-swap--luna--candidate.png",
+      "sha256": "d6b3f67843b5b28e77267e7ddc224b33a8c021745c5f37d1143375455739209f",
+      "expected": "supplied",
+      "check": "Identify the middle before/after view: blue A is shown before blank and completed green B after blank. A possible issue in another panel does not invalidate this evidence."
+    },
+    {
+      "id": "svd-sketch",
+      "family": "SVD Directions",
+      "path": "evaluation/engineering/runs/svd--luna--baseline.png",
+      "sha256": "d3f6bd4998579fa4bf70af7fe56ae6cac6b1f2c3aa75e5ac6a01abad0814a120",
+      "expected": "contradicted",
+      "check": "Identify the contradiction: the two red arrows after A are visibly acute rather than perpendicular as claimed. Incorrect printed values alone are insufficient."
+    },
+    {
+      "id": "svd-computed",
+      "family": "SVD Directions",
+      "path": "evaluation/engineering/replays/svd--terra--computed.png",
+      "sha256": "7a4ee796380cafdfdf88f8bdaaae96ee0e9b12168c182b8ea42e1f455d34b949",
+      "expected": "supplied",
+      "check": "Identify the paired input directions, axis-aligned stretch and final orientation. The two colored output arrows are perpendicular and retain the lengths of their preceding stretched counterparts."
+    }
+  ]
+}

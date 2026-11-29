@@ -1,0 +1,81 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "image": "evaluation/refinement/runs/buffer-caption--claim-evidence-trace/input.png",
+  "imageSha256": "1034ca3a6b94715ca4e63b892676352a9d46a67817f003713dea0c20541c44d9",
+  "sourceSha256": "630158d3150fcfad87f9a8fb923fea5244297f9da9268f9605a97d36a007ecd7",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.\nBefore deciding, pick the relationship the title and opening promise. Trace it in the pixels. Name what is shown on each side of the relationship, one thing that is held fixed or preserved, and the marks that connect them. For an algorithm, check that the identity of a tracked object survives the change. For a geometric relation, check it on the drawn objects themselves. Treat an assertion in a caption as a claim unless the necessary data or marks back it up. Distinguish evidence absent from evidence visibly inconsistent. Call out the first point where the figure would make the reader supply the missing evidence themselves. When the visible evidence supports the claim, name the strongest mark and avoid proposing decorative work.\n",
+  "prompt": "{\"originalQuestion\": \"Read this as a standalone explanation. Judge the explanation visible in the image.\", \"readerRequest\": \"\"}",
+  "status": "complete",
+  "usage": {
+    "input_tokens": 5987,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6330,
+    "attribution": {
+      "items": {
+        "msg_01d97bb2db8e5464016b0b6f11f19087d2ba7b46c14ac03daf": {
+          "input_tokens": 5341,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 29,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 5312,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_01d97bb2db8e5464016b0b6f12949487d2adbb8a57a38b0521": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 343,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 343
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 644,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The headline promises that two buffers keep the displayed frame complete. In the upper diagram, Buffer A holds complete frame n while Buffer B is painted with frame n+1; the blue scan-read arrow and green paint arrow point to separate buffers, and the vertical-blank callout marks when A and B swap roles. The lower diagram shows one buffer being read and updated at once, with the red seam in the display representing old and new portions; the caption says the seam jumps.\",\"observation\":\"The strongest evidence is the contrasting buffer paths and the single-buffer display’s two differently colored regions. But the one-buffer panel does not show when scanout reads each region or how the update relates to scan position, so the reader must infer why the seam appears; its clean horizontal split is suggestive, not a demonstrated scan sequence. The actual headline is general rather than tied to a particular example, but the upper panel’s complete-frame display could be read as guaranteed by two buffers alone: the drawing does not show that the displayed buffer is protected from writes until the swap.\",\"instruction\":\"Revise the one-buffer panel into a simple scan-position diagram: show a scan line moving down the same buffer while a write changes a marked region, then connect those regions to the displayed frame with matching old/new colors. Keep the double-buffer panel as the contrast, and check that a reader can match each displayed region to the buffer contents without relying on the “tearing” label.\",\"preserve\":\"Keep the A/B frame labels, separate scan-read and paint arrows, vertical-blank swap cue, and the one-buffer versus two-buffer comparison; these carry the central contrast.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The headline promises that two buffers keep the displayed frame complete. In the upper diagram, Buffer A holds complete frame n while Buffer B is painted with frame n+1; the blue scan-read arrow and green paint arrow point to separate buffers, and the vertical-blank callout marks when A and B swap roles. The lower diagram shows one buffer being read and updated at once, with the red seam in the display representing old and new portions; the caption says the seam jumps.",
+    "observation": "The strongest evidence is the contrasting buffer paths and the single-buffer display’s two differently colored regions. But the one-buffer panel does not show when scanout reads each region or how the update relates to scan position, so the reader must infer why the seam appears; its clean horizontal split is suggestive, not a demonstrated scan sequence. The actual headline is general rather than tied to a particular example, but the upper panel’s complete-frame display could be read as guaranteed by two buffers alone: the drawing does not show that the displayed buffer is protected from writes until the swap.",
+    "instruction": "Revise the one-buffer panel into a simple scan-position diagram: show a scan line moving down the same buffer while a write changes a marked region, then connect those regions to the displayed frame with matching old/new colors. Keep the double-buffer panel as the contrast, and check that a reader can match each displayed region to the buffer contents without relying on the “tearing” label.",
+    "preserve": "Keep the A/B frame labels, separate scan-read and paint arrows, vertical-blank swap cue, and the one-buffer versus two-buffer comparison; these carry the central contrast."
+  },
+  "elapsedMs": 7322
+}

@@ -1,0 +1,81 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "image": "evaluation/refinement/runs/svd-computed--claim-evidence-trace/input.png",
+  "imageSha256": "49c092c3394ef324e2a3dbedd84a482179e7e308e3c5f9f58d0260eabf4caf93",
+  "sourceSha256": "7a4ee796380cafdfdf88f8bdaaae96ee0e9b12168c182b8ea42e1f455d34b949",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.\nBefore deciding, pick the relationship the title and opening promise. Trace it in the pixels. Name what is shown on each side of the relationship, one thing that is held fixed or preserved, and the marks that connect them. For an algorithm, check that the identity of a tracked object survives the change. For a geometric relation, check it on the drawn objects themselves. Treat an assertion in a caption as a claim unless the necessary data or marks back it up. Distinguish evidence absent from evidence visibly inconsistent. Call out the first point where the figure would make the reader supply the missing evidence themselves. When the visible evidence supports the claim, name the strongest mark and avoid proposing decorative work.\n",
+  "prompt": "{\"originalQuestion\": \"Read this as a standalone explanation. Judge the explanation visible in the image.\", \"readerRequest\": \"\"}",
+  "status": "complete",
+  "usage": {
+    "input_tokens": 4637,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 300,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 4937,
+    "attribution": {
+      "items": {
+        "msg_08bbf5955a9cff66016b0b6f346d2c87d2b0f841d015685be4": {
+          "input_tokens": 3991,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 29,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 3962,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_08bbf5955a9cff66016b0b6f35130087d283369d6cb26f364d": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 300,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 300
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 644,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The figure promises to show how two perpendicular input directions pass through the SVD of A and become output directions. The blue and green arrows are length 1 initially, align with the axes in the Vᵀ panel, and are stretched to 3.26 and 1.84 in the Σ panel; the last panel shows their proposed final directions, with the same lengths.\",\"observation\":\"The first unsupported step is the U panel: it shows rotated arrows and an ellipse, but no visible U axes or mapping that establishes these are the images of the stretched arrows. More importantly, for the displayed A = [[3,1],[0,2]], the singular values are about 3.26 and 1.84, but the final images of the right singular directions should be perpendicular; the drawn blue and green output arrows are not perpendicular, visibly contradicting the opening claim and the caption.\",\"instruction\":\"Replace the final panel with a geometrically accurate U-mapped pair of arrows, keeping their lengths 3.26 and 1.84 and making them perpendicular; label the arrows as the images of the corresponding stretched directions. Check that their endpoints match A applied to the original marked directions and that their dot product is zero.\",\"preserve\":\"Keep the displayed matrix, the paired color coding, and the Vᵀ alignment and Σ-stretch stages: they make the input directions and singular-value lengths easy to trace.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The figure promises to show how two perpendicular input directions pass through the SVD of A and become output directions. The blue and green arrows are length 1 initially, align with the axes in the Vᵀ panel, and are stretched to 3.26 and 1.84 in the Σ panel; the last panel shows their proposed final directions, with the same lengths.",
+    "observation": "The first unsupported step is the U panel: it shows rotated arrows and an ellipse, but no visible U axes or mapping that establishes these are the images of the stretched arrows. More importantly, for the displayed A = [[3,1],[0,2]], the singular values are about 3.26 and 1.84, but the final images of the right singular directions should be perpendicular; the drawn blue and green output arrows are not perpendicular, visibly contradicting the opening claim and the caption.",
+    "instruction": "Replace the final panel with a geometrically accurate U-mapped pair of arrows, keeping their lengths 3.26 and 1.84 and making them perpendicular; label the arrows as the images of the corresponding stretched directions. Check that their endpoints match A applied to the original marked directions and that their dot product is zero.",
+    "preserve": "Keep the displayed matrix, the paired color coding, and the Vᵀ alignment and Σ-stretch stages: they make the input directions and singular-value lengths easy to trace."
+  },
+  "elapsedMs": 6523
+}

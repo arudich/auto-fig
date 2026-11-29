@@ -1,0 +1,81 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "image": "evaluation/refinement/runs/buffer-caption--claim-evidence-ordinary/input.png",
+  "imageSha256": "1034ca3a6b94715ca4e63b892676352a9d46a67817f003713dea0c20541c44d9",
+  "sourceSha256": "630158d3150fcfad87f9a8fb923fea5244297f9da9268f9605a97d36a007ecd7",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.",
+  "prompt": "{\"originalQuestion\": \"Read this as a standalone explanation. Judge the explanation visible in the image.\", \"readerRequest\": \"\"}",
+  "status": "complete",
+  "usage": {
+    "input_tokens": 5848,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 294,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6142,
+    "attribution": {
+      "items": {
+        "msg_07f8bd3eb31de497016b0b6f0ad1ac87d282d990bff4b02ad6": {
+          "input_tokens": 5341,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 29,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 5312,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_07f8bd3eb31de497016b0b6f0bfdc487d288874604b410fe22": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 294,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 294
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 505,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The upper diagram shows the display scanning complete frame A while the GPU paints frame n+1 in B, then labels vertical blank as the swap point. The lower diagram shows scanout and writing into the same buffer at once, with a horizontal seam separating old and new image regions in the displayed result.\",\"observation\":\"The intended comparison is recognizable, but the single-buffer case is harder to follow: the red “update happens here” mark is inside the buffer, while the red write arrow is detached from that location and the green writer arrow overlaps the buffer’s bottom caption. This weakens the link between concurrent writing and the tear; moreover, the headline states a general claim, but the figure only illustrates one scanout and does not establish that double buffering alone guarantees complete displayed frames without a safe swap.\",\"instruction\":\"Rework the lower panel so a clearly marked write band crosses the same image region as the scan line, and connect that overlap directly to the seam in the display; move the explanatory caption clear of the buffer and arrows. Check that a reader can trace scanout and writing to their crossing, then see the corresponding seam without relying on the arrows’ prose labels.\",\"preserve\":\"Keep the A/B double-buffer example, the single-buffer contrast, and the vertical-blank swap point; they provide the relevant inputs and comparison for explaining why changing the scan source only at the boundary avoids mid-frame updates.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The upper diagram shows the display scanning complete frame A while the GPU paints frame n+1 in B, then labels vertical blank as the swap point. The lower diagram shows scanout and writing into the same buffer at once, with a horizontal seam separating old and new image regions in the displayed result.",
+    "observation": "The intended comparison is recognizable, but the single-buffer case is harder to follow: the red “update happens here” mark is inside the buffer, while the red write arrow is detached from that location and the green writer arrow overlaps the buffer’s bottom caption. This weakens the link between concurrent writing and the tear; moreover, the headline states a general claim, but the figure only illustrates one scanout and does not establish that double buffering alone guarantees complete displayed frames without a safe swap.",
+    "instruction": "Rework the lower panel so a clearly marked write band crosses the same image region as the scan line, and connect that overlap directly to the seam in the display; move the explanatory caption clear of the buffer and arrows. Check that a reader can trace scanout and writing to their crossing, then see the corresponding seam without relying on the arrows’ prose labels.",
+    "preserve": "Keep the A/B double-buffer example, the single-buffer contrast, and the vertical-blank swap point; they provide the relevant inputs and comparison for explaining why changing the scan source only at the boundary avoids mid-frame updates."
+  },
+  "elapsedMs": 7384
+}
