@@ -23,6 +23,26 @@ class EvidenceFramesTests(unittest.TestCase):
         self.assertEqual(points[0][0],points[-1][0])
         self.assertLess(points[0][1],points[-1][1])
 
+    def test_gap_recalculates_the_value_and_uses_the_same_role_in_both_views(self):
+        spec = panel(x='Time',y='Load',limits=[0,4,0,8],equal=False,
+                     roles={'reserve':'orange'}, points={'Actual':[2,2],'Limit':[2,7]},
+                     base=[['gap',['Actual','Limit'],'Reserve','@reserve']],
+                     frames=[{'label':'Before'},{'label':'After','move':{'Actual':[2,4]}}])
+        root = ElementTree.fromstring(render(spec))
+        before, after = root.findall('{*}svg')
+        for view, value in ((before, 5), (after, 3)):
+            label = next(t for t in view.findall('{*}text') if t.text == f'Reserve {value}')
+            ties = [line for line in view.findall('{*}line[@stroke-dasharray]')
+                    if line.get('stroke') == label.get('fill')]
+            self.assertEqual(len(ties), 2)
+            self.assertTrue(all(line.get('y1') == line.get('y2') for line in ties))
+            self.assertTrue(all(abs(float(line.get('x2')) - float(line.get('x1'))) == 14 for line in ties))
+
+    def test_gap_guard_prevents_a_diagonal_from_being_labeled_as_one_axis(self):
+        spec = panel(points={'P':[0,0],'Q':[1,1]},base=[['gap',['P','Q']]],frames=[{}])
+        with self.assertRaisesRegex(ValueError, 'share x or y'):
+            render(spec)
+
     def test_common_scale_and_moved_point_rewrite_edges_at_stream_boundary(self):
         command=panel(points={'A':[0,0],'B':[2,2,'teal']},
                       base=[['line',['A','B']]],

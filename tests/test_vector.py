@@ -30,6 +30,24 @@ class VectorTests(unittest.TestCase):
         self.assertEqual(len(points),1026)
         self.assertEqual(points[256],points[-257])
 
+    def test_callout_finds_clear_space_beyond_a_busy_geometry_band(self):
+        panel = dict(kind='vector', height=380, program="""
+            for(let y=90;y<=270;y+=9) fig.line([20,y],[980,y],colors.blue.ink,2);
+            fig.circle(500,180,6,colors.orange.ink);
+            fig.callout([500,180],'Selected Contour',colors.orange.ink);
+        """)
+        root = ElementTree.fromstring(figures.render(panel))
+        label = root.find('{*}text')
+        for box in root.findall('{*}rect'):
+            self.assertTrue(float(box.get('y')) + float(box.get('height')) < 90 or float(box.get('y')) > 270)
+        self.assertEqual(label.text, 'Selected Contour')
+        self.assertTrue(float(label.get('y')) < 90 or float(label.get('y')) > 270)
+
+    def test_filled_geometry_protects_the_closing_edge_of_a_face(self):
+        from vector_labels import shape_stroke
+        outline = shape_stroke('polygon', {'points':'0,0 100,0 100,100'})
+        self.assertIn((50.0,50.0), outline)
+
     def test_orthographic_geometry_keeps_bounds_and_labels_in_their_view(self):
         program="""
             const p=fig.space3d([50,40,w-100,220],[[0,0,0],[1,1,2]]);

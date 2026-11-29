@@ -144,10 +144,16 @@ def read_mark(mark, named, functions, roles):
         coordinates=[position(data,named,functions)]
         if kind=='value':
             label=f'{label} {coordinates[0][1]:.5g}'.strip()
-    elif kind in ('line','guide','arrow','span','path','area','points'):
+    elif kind in ('line','guide','arrow','span','gap','path','area','points'):
         minimum=3 if kind=='area' else 2
-        maximum=minimum if kind in ('line','guide','arrow','span') else 72
+        maximum=minimum if kind in ('line','guide','arrow','span','gap') else 72
         coordinates=[position(v,named,functions) for v in items(data,maximum,minimum)]
+        if kind == 'gap':
+            a, b = coordinates
+            dx, dy = abs(a[0] - b[0]), abs(a[1] - b[1])
+            if min(dx, dy) > 1e-8:
+                raise ValueError('A gap measures two positions that share x or y.')
+            label = f'{label} {max(dx, dy):.5g}'.strip()
     elif kind=='ellipse':
         coordinates=list(ellipse(data))
     elif kind=='curve':
@@ -181,7 +187,7 @@ def read_mark(mark, named, functions, roles):
         t=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/length
         coordinates=[p,(a[0]+t*dx,a[1]+t*dy)]
     else:
-        raise ValueError('Unknown frames mark. Use point, points, label, value, line, guide, arrow, span, path, area, ellipse, curve, band, map or projection.')
+        raise ValueError('Unknown frames mark. Use point, points, label, value, line, guide, arrow, span, gap, path, area, ellipse, curve, band, map or projection.')
     return Mark(kind,coordinates,label,color)
 
 
@@ -324,7 +330,7 @@ def arrow_segment(a, b, start_padding, end_padding):
             tuple(v+(u-v)*end for u,v in zip(a,b)))
 
 
-def place_label(anchor, width, height, bounds, obstacles, strokes, *, tight=False):
+def place_label(anchor, width, height, bounds, obstacles, strokes, *, tight=False, avoid_strokes=False):
     x,y=anchor
     distances=(8,18,30,48,70) if tight else (13,25,38,54,76)
     best=None
@@ -343,10 +349,10 @@ def place_label(anchor, width, height, bounds, obstacles, strokes, *, tight=Fals
             if not hits and not lines:
                 return (tx,ty),rect
     # A wide annotation near an endpoint can run out of local candidates.
-    # Search the available plot area before allowing it to cover another label.
+    # Search the plot before covering a label or obscuring a protected trace.
     low_x,low_y=bounds[0]+width/2+2,bounds[1]+height/2
     high_x,high_y=bounds[2]-width/2-2,bounds[3]-height/2
-    if (best is None or best[0][0]) and low_x<=high_x and low_y<=high_y:
+    if (best is None or best[0][0] or (avoid_strokes and best[0][1])) and low_x<=high_x and low_y<=high_y:
         xs=[low_x+i*28 for i in range(int((high_x-low_x)/28)+1)]+[high_x]
         ys=[low_y+i*18 for i in range(int((high_y-low_y)/18)+1)]+[high_y]
         locations=sorted(((tx,ty) for ty in ys for tx in xs),key=lambda p:math.dist(anchor,p))
@@ -401,6 +407,21 @@ class Svg:
         tag='polygon' if closed else 'polyline'
         self.draw(tag,points=' '.join(f'{x:.2f},{y:.2f}' for x,y in points),fill=fill,stroke=color,
                   **{'stroke-width':width,'stroke-linejoin':'round','stroke-linecap':'round'})
+
+
+def paint_gap(svg, points, bounds, color):
+    a, b = points
+    if math.dist(a, b) < .5:
+        return points
+    axis = 0 if abs(a[0] - b[0]) < abs(a[1] - b[1]) else 1
+    lo, hi = bounds[axis], bounds[axis + 2]
+    origin = (a[axis] + b[axis]) / 2
+    lift = 14 if hi - origin >= origin - lo else -14
+    offsets = [(x + lift, y) if axis == 0 else (x, y + lift) for x, y in points]
+    for actual, moved in zip(points, offsets):
+        svg.line(actual, moved, color, 1.2, dash=True)
+    svg.span(*offsets, color)
+    return offsets
 
 
 def paint(svg, frame, width, height, domain, axis, equal, *, track_column=False):
@@ -493,6 +514,8 @@ def paint(svg, frame, width, height, domain, axis, equal, *, track_column=False)
                 svg.dot(points[-1],4,'#ffffff',color,2)
         elif mark.kind=='span':
             svg.span(*points,color)
+        elif mark.kind == 'gap':
+            points = paint_gap(svg, points, (left,top,right,bottom), color)
         elif mark.kind not in ('label','value') and (not track_column or not filled):
             svg.path(points,color,4 if track_column and not filled else 2.2,
                      fill if filled else 'none',filled)
@@ -500,7 +523,7 @@ def paint(svg, frame, width, height, domain, axis, equal, *, track_column=False)
             strokes.append(stroke_samples(points))
         if mark.label and id(mark) not in references:
             witness=(points[len(points)//4],points[-1-len(points)//4]) if mark.kind=='band' else points
-            anchor=(tuple(sum(pair)/2 for pair in zip(*witness)) if mark.kind in ('line','arrow','projection','guide','span','band')
+            anchor=(tuple(sum(pair)/2 for pair in zip(*witness)) if mark.kind in ('line','arrow','projection','guide','span','gap','band')
                     else points[len(points)//2])
             if visible(anchor):
                 labels.append((anchor,mark.label,color,mark.kind=='label'))

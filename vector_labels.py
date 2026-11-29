@@ -47,9 +47,12 @@ def shape_stroke(tag, attrs):
             first = (float(attrs.get('x1',attrs.get('x',0))),float(attrs.get('y1',attrs.get('y',0))))
             last = (float(attrs.get('x2',0)),float(attrs.get('y2',0)))
             return stroke_samples([first,last])
-        if tag=='polyline':
+        if tag in ('polyline', 'polygon'):
             numbers = [float(x) for x in re.split(r'[,\s]+',attrs.get('points','').strip()) if x]
-            return stroke_samples(list(zip(numbers[::2],numbers[1::2])))
+            points = list(zip(numbers[::2], numbers[1::2]))
+            if tag == 'polygon' and points:
+                points.append(points[0])
+            return stroke_samples(points)
     except (TypeError,ValueError):
         return []
     return []
@@ -90,7 +93,8 @@ def placed_callouts(marks, width, height):
         lines=wrap(text,18,min(235,width-24),700)
         label_width=max(text_width(line,18,700) for line in lines)+6
         label_height=sum(line_heights(lines,18,700))+4
-        location, box=place_label(anchor,label_width,label_height,(8,8,width-8,height-8),obstacles,strokes)
+        location, box = place_label(anchor, label_width, label_height, (8,8,width-8,height-8),
+                                    obstacles, strokes, avoid_strokes=True)
         if (box[0]<8 or box[1]<8 or box[2]>width-8 or box[3]>height-8 or
                 any(box_overlaps(box,other) for other in obstacles)):
             raise ValueError(f'No clear space remains for callout {text!r}. Give its view more room.')
@@ -99,9 +103,11 @@ def placed_callouts(marks, width, height):
         ink=attrs.get('fill',INK)
         x1,y1,x2,y2=box
         end=(min(x2,max(x1,anchor[0])),min(y2,max(y1,anchor[1])))
-        if math.dist(anchor,end)>2:
-            svg.line(anchor,end,'#ffffff',5)
-            svg.line(anchor,end,ink,1.6)
+        length = math.dist(anchor, end)
+        if length > 2:
+            if length <= 50:
+                svg.line(anchor, end, '#ffffff', 5)
+            svg.line(anchor, end, ink, 1.6, dash=length > 50)
         svg.draw('rect',x=x1,y=y1,width=x2-x1,height=y2-y1,rx=3,fill='#ffffff')
         centered_lines(svg,lines,*location,18,ink)
         additions.extend(svg.marks)
