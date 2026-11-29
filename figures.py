@@ -8,6 +8,7 @@ from functools import lru_cache
 
 from brackets import range_bracket
 from curves import sample
+from composition import composition_summary, composition_svg
 from evidence_frames import canonical_frame_views, frames_height, frames_svg
 from math_labels import check_caption, prepare_label
 from matplotlib.text import Text
@@ -438,6 +439,7 @@ from parent_walk import parent_walk
 DRAW={'projection':projection,'window-product':window_product,'parent-walk':parent_walk,'diffusion':diffusion,'successor':successor,'curvature':curvature,'butterfly':butterfly,'threshold':threshold,'partition':partition,'linearization':linearization,'cohort':cohort,'links':links,'sampled':sampled,'accumulation':accumulation,'schedule':schedule,'linear-map':linear_map,'vector':vector,'elimination':elimination,'codebook':codebook,'cycle':cycle,'strips':strips,'spatial':spatial_views,'pointmap':pointmap,'trace':trace,'layers3d':layers3d,'geometry':geometry,'matrix':matrix,'array':array,'plot':plot,'tree':tree}
 DRAW['state-rows'] = state_rows
 DRAW['frames'] = frames_svg
+DRAW['composition'] = composition_svg
 
 
 @lru_cache(maxsize=96)
@@ -447,7 +449,7 @@ def _render(encoded):
     if kind not in DRAW:raise ValueError('Unknown panel kind.')
     for value, limit in ((p.get('headline',''),120), (p['title'],160), (p.get('key',''),640)):
         check_caption(words(value,limit))
-    if kind in ('vector','state-rows','frames'):return DRAW[kind](p)
+    if kind in ('vector','state-rows','frames','composition'):return DRAW[kind](p)
     strip=kind=='array'
     with mpl.rc_context({'svg.fonttype':'none','svg.hashsalt':'autofig','font.family':'sans-serif','font.sans-serif':['DejaVu Sans','Arial','sans-serif'],
                          'text.usetex':False,'text.parse_math':False,'axes.unicode_minus':False}):
@@ -547,6 +549,9 @@ def _plain_caption_atom(match):
     body = match[1]
     if len(body) == 1 and body.isalpha():
         return body
+    numeric = r'[+−-]?(?:\d+(?:\.\d*)?|\.\d+)'
+    if re.fullmatch(rf'[(\[]\s*{numeric}(?:\s*,\s*{numeric}){{1,3}}\s*[)\]]', body):
+        return body.replace('-', '−')
     quantity=re.fullmatch(
         r'([+−-]?(?:\d+(?:\.\d+)?|\.\d+))(?:\s|\\[,; ])*\\(?:mathrm|text)\{([A-Za-z0-9/%· µ°²³]+)\}',
         body)
@@ -583,6 +588,9 @@ def unpack_computed_data(panel):
     fields = {'butterfly': ('samples', 'k'), 'curvature': ('matrix', 'path')}
     fallback = {'parent-walk':'Finding a Representative', 'successor':'Clockwise Ownership on a Hash Ring','diffusion':'Diffusion on a Weighted Network'}
     kind = panel.get('kind')
+    if kind == 'composition':
+        layout=composition_summary(panel)
+        return dict(panel,height=layout['height'],span='full',title=panel.get('title',''),layoutSummary=layout['rows'])
     if kind == 'frames':
         panel=dict(panel,frames=canonical_frame_views(panel.get('frames')))
         title=panel.get('title','')
@@ -623,7 +631,7 @@ def render(panel):
     panel=canonical_panel_captions(unpack_computed_data(panel))
     # Matplotlib has process-global font and rc caches. Cache inside the lock to deduplicate concurrent renders.
     panel={k:v for k,v in panel.items() if k!='appearance'}
-    encoded=json.dumps(panel,sort_keys=panel.get('kind')!='spatial',separators=(',',':'),allow_nan=False)
+    encoded=json.dumps(panel,sort_keys=panel.get('kind') not in ('spatial','composition'),separators=(',',':'),allow_nan=False)
     if len(encoded)>60000: raise ValueError('Figure panel is too large.')
     with _lock:
         try:

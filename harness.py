@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 FRAMES_REQUEST = re.compile(
     r"(?:^|[.!?]\s+)(?:please\s+)?use (?:the )?(?:auto fig['’]s )?"
-    r"(?:(?:data[ -]first|shared[ -]scale) frames|frames (?:API|renderer|operation))\b",
+    r"(?:(?:data[ -]first|shared[ -]scale) frames|(?:frames|composition) (?:API|renderer|operation))\b",
     re.I)
 
 
@@ -96,7 +96,9 @@ def frames_signature():
 
 
 def frames_instructions():
-    return (ROOT/'drawing-frames.md').read_text().rstrip()+'\n\n'+frames_signature()+'\n'
+    catalog=(ROOT/'drawing-api.md').read_text().splitlines()
+    capabilities=[line for line in catalog if line.startswith(('frames:','composition:'))]
+    return (ROOT/'drawing-frames.md').read_text().rstrip()+'\n\n'+'\n'.join(capabilities)+'\n'
 
 
 def revision():
@@ -119,4 +121,11 @@ def lookup(query=''):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('query', nargs='*')
-    print(json.dumps(lookup(' '.join(parser.parse_args().query)), indent=2, ensure_ascii=False))
+    parser.add_argument('--layout', type=Path, help='Show the rendered block bounds of a composition command.')
+    args=parser.parse_args()
+    if args.layout:
+        from composition import composition_summary
+        result=composition_summary(json.loads(args.layout.read_bytes()))
+    else:
+        result=lookup(' '.join(args.query))
+    print(json.dumps(result, indent=2, ensure_ascii=False))

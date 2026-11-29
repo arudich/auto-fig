@@ -170,6 +170,24 @@ class EvidenceFramesTests(unittest.TestCase):
         self.assertIn('OffOnOff',''.join(left.itertext()))
         self.assertIn('OffOnOn',''.join(right.itertext()))
 
+    def test_one_plot_with_two_tracks_connects_focus_to_both_outcomes(self):
+        command=panel(x='Sample',points={'A':[1,2],'B':[2,5,'purple'],'C':[3,4]},
+                      base=[['path',['A','B','C']]], frames=[{
+                          'unlabeled':['A','B','C'],'focus':['B'],
+                          'tracks':[{'label':'Rule One','at':['A','B','C'],'states':['Wait','Run','Wait']},
+                                    {'label':'Rule Two','at':['A','B','C'],'states':['Wait','Wait','Run']}]}])
+        root=ElementTree.fromstring(next(events([json.dumps(command)]))['svg'])
+        view=root.find('{*}svg')
+        stripe=view.find('{*}rect[@opacity="0.52"]')
+        center=float(stripe.get('x'))+float(stripe.get('width'))/2
+        chips=[n for n in view.findall('{*}rect') if n.get('height')=='30']
+        for chip in (chips[1],chips[4]):
+            self.assertAlmostEqual(center,float(chip.get('x'))+float(chip.get('width'))/2)
+            self.assertLess(float(chip.get('y')),float(stripe.get('y'))+float(stripe.get('height')))
+        self.assertEqual(view.find('{*}polyline').get('stroke-width'),'4')
+        title=next(n for n in view.findall('{*}text') if n.text=='Rule Two')
+        self.assertEqual((title.get('font-size'),title.get('font-weight')),('20','700'))
+
     def test_coincident_observations_preserve_distinct_series_tones(self):
         from figures import TONES
         command=panel(points={'Input':[1,2,'blue'],'Output':[1,2,'teal']},frames=[{}])
@@ -203,6 +221,15 @@ class EvidenceFramesTests(unittest.TestCase):
                    program='fig.circle(30, 30, 6, "#445566");')
         exported=next(events([json.dumps(draft)]))
         self.assertEqual(exported['command']['title'],'A box 0.60 m wide and 0.80 m tall')
+
+    def test_coordinate_tuples_and_intervals_survive_in_a_vector_caption(self):
+        draft=dict(op='panel',kind='vector',id='main',height=250,headline='Grid Intersections',
+                   title='From $(0, 0.35)$ to $(6, 2.75)$',
+                   key='Check $[-1, 1)$ on the axis',
+                   program='fig.circle(30, 30, 6, "#445566");')
+        figure=next(events([json.dumps(draft)]))['command']
+        self.assertEqual(figure['title'],'From (0, 0.35) to (6, 2.75)')
+        self.assertEqual(figure['key'],'Check [−1, 1) on the axis')
 
     def test_local_add_alias_renders_the_data_and_other_unknown_fields_are_visible(self):
         original=panel(frames=[{'add':[['path',[[0,0],[1,1],[2,0]]]]}])

@@ -2,14 +2,14 @@
 from figures import TONES, words
 from evidence_frames import FRAME_VIEW_FIELDS
 
-FRAME_FIELDS = {'headline','title','key','setup','footer','x','y','limits','equal','layout','base','points','functions'}
+FRAME_FIELDS = {'headline','title','key','setup','footer','x','y','limits','equal','layout','base','points','functions','roles'}
 
 
 def updated_fields(before,changes,allowed):
     if not isinstance(changes,dict) or set(changes)-allowed:
         raise ValueError('Supply only editable fields for the shared data or a numbered view.')
     updated=dict(before,**changes)
-    for field in ('points','functions','move'):
+    for field in ('points','functions','move','roles'):
         if field not in changes:
             continue
         after=changes[field]

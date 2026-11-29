@@ -76,7 +76,7 @@ def restore_math_labels(ctx, source, output):
     return json.dumps(marks, ensure_ascii=True, separators=(',', ':'))
 
 
-def vector(panel):
+def vector(panel, *, canvas_width=1000, roles=None):
     height=panel.get('height',600)
     source=panel.get('program')
     if type(height) is not int or not 180<=height<=1800:
@@ -84,6 +84,8 @@ def vector(panel):
     if not isinstance(source,str) or not 1<=len(source)<=40000:
         raise ValueError('Supply a vector program of at most 40000 characters.')
     if 'views' in panel:
+        if roles is not None:
+            raise ValueError('Lay out separate vector blocks in the composition rather than nesting views.')
         views = panel['views']
         bounds = panel.get('viewBounds', [40, 0, 920, height])
         if (not isinstance(views,list) or not 2<=len(views)<=3 or
@@ -104,6 +106,9 @@ def vector(panel):
     if 'data' in panel:
         encoded=json.dumps(panel['data'],ensure_ascii=True,allow_nan=False,separators=(',',':'))
         source='const data=JSON.parse('+json.dumps(encoded)+');\n'+source
+    if roles is not None:
+        palette=json.dumps(roles,ensure_ascii=True,separators=(',',':'))
+        source=f'((w,h,colors)=>{{\n{source}\n}})({canvas_width},{height},{palette});'
     try:
         proc=subprocess.run([sys.executable,'-I',str(Path(__file__).resolve())],input=source,
                             capture_output=True,text=True,timeout=4)
@@ -111,15 +116,15 @@ def vector(panel):
         raise ValueError('Vector calculation timed out.') from exc
     if proc.returncode:
         raise ValueError('Vector calculation failed: '+proc.stderr.strip()[:400])
-    return marks_svg(json.loads(proc.stdout), height)
+    return marks_svg(json.loads(proc.stdout), height, canvas_width=canvas_width)
 
 
-def marks_svg(marks, canvas_height):
+def marks_svg(marks, canvas_height, *, canvas_width=1000):
     from math_labels import prepare_label, svg_math
     if not isinstance(marks,list) or not 1<=len(marks)<=16000:
         raise ValueError('Draw 1–16000 static vector marks.')
-    root=Element('svg',{'xmlns':'http://www.w3.org/2000/svg','viewBox':f'0 0 1000 {canvas_height}',
-                        'width':'1000','height':str(canvas_height),'font-family':'Arial, sans-serif'})
+    root=Element('svg',{'xmlns':'http://www.w3.org/2000/svg','viewBox':f'0 0 {canvas_width} {canvas_height}',
+                        'width':str(canvas_width),'height':str(canvas_height),'font-family':'Arial, sans-serif'})
     arrow_ids={}
     definitions=None
     parent = root
