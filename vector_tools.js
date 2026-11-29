@@ -65,7 +65,32 @@ const fig = (() => {
       });
       dataPath([...points.map(([x,y])=>[x,y]),...points.reverse().map(([x,,y])=>[x,y])],'none',fill,0);
     }
-    return {at,path:dataPath,curve,band,
+    function gap(from, to, label = '', color = ink) {
+      const point = p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite);
+      if (!point(from) || !point(to)) throw Error('Give gap two points in data coordinates.');
+      const [dx, dy] = from.map((n, i) => Math.abs(n - to[i]));
+      if (Math.min(dx, dy) > 1e-8) throw Error('A gap measures two positions that share x or y.');
+      const p = at(...from), q = at(...to);
+      const value = Math.max(dx, dy);
+      const vertical = dx < dy;
+      const side = vertical ? 0 : 1;
+      const middle = vertical ? left + width / 2 : top + height / 2;
+      const offset = (p[side] + q[side]) / 2 <= middle ? 14 : -14;
+      const [a, b] = [p, q].map(pair => pair.map((v, i) => v + (side === i ? offset : 0)));
+      if (Math.hypot(b[0] - a[0], b[1] - a[1]) >= .5) {
+        for (const [actual, lifted] of [[p, a], [q, b]]) {
+          draw('line', {x1:actual[0], y1:actual[1], x2:lifted[0], y2:lifted[1], stroke:color,
+                        'stroke-width':1.2, 'stroke-dasharray':'4 4'});
+          line(lifted.map((n, i) => n - (i === side ? 5 : 0)),
+               lifted.map((n, i) => n + (i === side ? 5 : 0)), color, 2);
+        }
+        line(a, b, color, 2);
+      }
+      const anchor = value ? a.map((n, i) => (n + b[i]) / 2) : p;
+      callout(anchor, `${label} ${+value.toPrecision(5)}`.trim(), color);
+      return value;
+    }
+    return {at,path:dataPath,curve,band,gap,
       line: (from,to,color,width) => line(at(...from),at(...to),color,width),
       arrow: (from,to,color) => arrow(at(...from),at(...to),color)};
   }

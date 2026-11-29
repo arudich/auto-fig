@@ -43,6 +43,17 @@ class VectorTests(unittest.TestCase):
         self.assertEqual(label.text, 'Selected Contour')
         self.assertTrue(float(label.get('y')) < 90 or float(label.get('y')) > 270)
 
+    def test_custom_axes_compute_a_gap_and_reuse_the_same_value_in_text(self):
+        panel = dict(kind='vector',height=300,program="""
+            const f=fig.axes([54,10,w-108,244],{x:[0,4],y:[0,8]});
+            const gap=f.gap([2,4],[2,7],'Margin',colors.teal.ink);
+            fig.text(w/2,280,'Remaining: '+gap);
+        """)
+        root=ElementTree.fromstring(figures.render(panel))
+        self.assertIn('Margin 3',' '.join(root.itertext()))
+        self.assertIn('Remaining: 3',' '.join(root.itertext()))
+        self.assertEqual(len(root.findall('{*}line[@stroke-dasharray="4 4"]')),2)
+
     def test_filled_geometry_protects_the_closing_edge_of_a_face(self):
         from vector_labels import shape_stroke
         outline = shape_stroke('polygon', {'points':'0,0 100,0 100,100'})
