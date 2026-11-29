@@ -84,6 +84,15 @@ class VectorTests(unittest.TestCase):
         self.assertEqual(labels.count('0'),2)
         self.assertNotIn('0.2',labels)
 
+    def test_short_axes_fit_an_explicit_gap_when_two_headings_share_the_top(self):
+        art=ElementTree.fromstring(figures.render(dict(kind='vector',height=240,program="""
+            fig.axes([20,20,720,135],{x:[0,4],xLabel:'Time',xLabelGap:55,
+                title:'Measurement',y:[-1,1],yLabel:'Distance'});
+        """)))
+        labels={mark.text:mark for mark in art.findall('{*}text')}
+        self.assertGreater(float(labels['Time'].get('y')),float(labels['Distance'].get('y')))
+        self.assertLess(float(labels['Time'].get('y')),155)
+
     def test_heatmap_uses_one_contiguous_raster_and_ascending_data_coordinates(self):
         import base64
         from io import BytesIO

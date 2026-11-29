@@ -51,7 +51,7 @@ def run(arm, workers, study=STUDY):
 
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('arm',choices=('baseline','reviewer-v2','reviewer-v3','reviewer-v4','reviewer-v5','reviewer-v6'))
+    parser.add_argument('arm',choices=('baseline','reviewer-v2','reviewer-v3','reviewer-v4','reviewer-v5','reviewer-v6','reviewer-v7','reviewer-v8'))
     parser.add_argument('--study',type=Path,default=STUDY)
     parser.add_argument('--workers',type=int,default=3)
     args=parser.parse_args()

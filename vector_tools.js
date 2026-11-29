@@ -152,8 +152,9 @@ const fig = (() => {
       throw Error('Give axes a rectangle at least 180 wide and 135 high.');
     if (!Number.isFinite(xLabelGap) || xLabelGap<0 || xLabelGap>55)
       throw Error('Use a nonnegative xLabelGap up to 55.');
-    xLabelGap=Math.max(20,xLabelGap);
     const inset=title && yLabel ? 26 : 0;
+    const extraGap=Math.max(0,height-79-inset-42);
+    xLabelGap=Math.min(Math.max(20,xLabelGap),20+extraGap);
     const w=width-75,h=height-79-inset-(xLabel ? xLabelGap-20 : 0);
     const horizontal=[left+56,top+32+inset,w,h];
     const f=frame(horizontal,x,y);
