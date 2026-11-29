@@ -32,7 +32,7 @@ def metadata(path, mtime, size):
     # Cache tiny index entries, never image bytes or full model responses.
     obj = read(path)
     if (not isinstance(obj, dict) or not isinstance(obj.get('commands'), list)
-            or not obj.get('model') or obj.get('mode') == 'offline'):
+            or not obj.get('model') or obj.get('mode') == 'offline' or obj.get('phase') == 'planning'):
         return None
     prompt = obj.get('prompt', obj.get('passage'))
     complete = (obj.get('totalMs') is not None and not obj.get('error') and not obj.get('exportError')

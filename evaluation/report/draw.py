@@ -18,6 +18,7 @@ from trial import measure
 
 MODEL='gpt-6.2-sol'
 REQUESTS={
+ 'explanation-brief': 'Draw a short editorial research decision figure for the project owner. Show clean, partial and missing outputs on the same two development prompts, then separate the conditional projection prototype on QR and gravity (different sample). Show how the two QR component lengths change, or how a single gravity angle cannot demonstrate a comparison. Give the next research choice. Use three legible groups. No claims of reader acceptance or measured speed advantages across unmatched tasks. Candidates are linked outside the figure.',
  'direction-audit': """Design a concise one-decision handoff. The reader wants to see how L-BFGS history turns the next search step. Show the two actual lower-panel crops stacked with generous width at their supplied aspect ratios in evidenceSlots keyed One Landscape and One per Stage. Label the first Revision 1 (both arrows share a landscape), the second Revision 2 (one landscape per stage). Do not draw substitutes. The upper calculation is identical. Make it immediately clear what the viewer is deciding and how to answer. Give just one compact line for the correctness check and one for the judge switching votes in reversed order. State what the human preference changes. Use the plate's outer headline once.""",
  'structural-review': """Create a compact reader-facing figure about whether a reviewer helps a drawer rethink a picture. Compare three matched pulse revisions in three rows: Luna advice to Luna, identical Luna advice to Sol, and Sol advice to Luna. First two changed only the subtitle; the third revised three existing body headings, ended partial and finished on offline replay. Never imply it changed geometry. Briefly show three L-BFGS draws yielded no image although the critic proposed tracing stored pairs into the search direction. Human acceptance applies only to the separate historical Sol figure. Close with the decision and next test. No embedded screenshots; candidates open separately. Keep labels readable.""",
  'repeat-repair': """Create a compact visual engineering checkpoint about catching a recurring title complaint. Show the rejected headline and the replacement as two prominent, readable lines. Compare correct headline decisions for generic and lesson-aware Luna reviewers on six selected cases. Label as a small calibration. Show what the export revealed about lost revision requests and what readers will now see when generation fails or stops early. Show the recurrence count and next test. Use the data supplied. Avoid small print and decorative cards. The corrected full figure is linked separately.""",
@@ -130,6 +131,8 @@ def replay_report(name,source_attempt,attempt):
 
 
 def data_for(name, study=None):
+    if name=='explanation-brief':
+        return json.loads((ENG/'explanation-brief/assessment.json').read_bytes())
     if name=='direction-audit':
         return json.loads((ENG/'direction-audit/assessment.json').read_bytes())
     if name=='structural-review':

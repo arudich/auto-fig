@@ -1,0 +1,70 @@
+{
+  "id": "backpressure",
+  "model": "gpt-6-luna",
+  "condition": "planned-data",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "queue",
+      "kind": "strips",
+      "headline": "A Full Queue Blocks the Producer Until the Consumer Frees a Slot",
+      "title": "Blocking Enqueue In a Two-Slot Queue",
+      "strips": [
+        {
+          "label": "Before: consumer has not made room",
+          "values": [
+            "A",
+            "B",
+            "[full]",
+            "C waits"
+          ],
+          "highlight": [
+            2,
+            3
+          ]
+        },
+        {
+          "label": "After: consumer takes A; C enters",
+          "values": [
+            "B",
+            "C",
+            "[full]",
+            "producer continues"
+          ],
+          "highlight": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "What happens when a bounded queue between two services fills?",
+  "instructionsSha256": "a347f0d81da647afc9e60394e040c3f05e0c8f85048c14a9d4ef03cb874f49ce",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "What happens when a bounded queue between two services fills?"
+  },
+  "timeoutSeconds": 100,
+  "reasoningEffort": "low",
+  "firstTextMs": 1126,
+  "firstRenderedPanelMs": 3097,
+  "panels": [
+    {
+      "id": "queue",
+      "kind": "strips",
+      "readyMs": 3097,
+      "renderMs": 16.91
+    }
+  ],
+  "error": "Invalid prompt: your prompt was flagged as potentially violating our usage policy. Please try again with a different prompt: https://platform.openai.com/docs/guides/reasoning#advice-on-prompting",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"queue\",\"kind\":\"strips\",\"headline\":\"A Full Queue Blocks the Producer Until the Consumer Frees a Slot\",\"title\":\"Blocking Enqueue In a Two-Slot Queue\",\"strips\":[{\"label\":\"Before: consumer has not made room\",\"values\":[\"A\",\"B\",\"[full]\",\"C waits\"],\"highlight\":[2,3]},{\"label\":\"After: consumer takes A; C enters\",\"values\":[\"B\",\"C\",\"[full]\",\"producer continues\"],\"highlight\":[1,2]}]} \n</|im_end|> \nNeed JSON malformed? headline/title allowed first; strips labels. User demands only complete JSON commands. It is complete though stray whitespace. But strips don't visually show producer consumer roles clearly. Better native links states? queue state strips aligns cells but slot capacity not explicitly two slots, values includes full token creating 4 positions; not ideal. Could use matrix 2x? Shows queue slots and states in columns? Matrix rows slots, cols Before/After, values A/B etc, path no. Better strips sequence rows can represent queue two slots then pending; row values before [\"A\",\"B\",\"C waits\"] after [\"B\",\"C\",\"producer continues\"] but capacity visually not encoded except label",
+  "status": "failed",
+  "elapsedMs": 5856,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": []
+  }
+}

@@ -2,7 +2,7 @@
 
 [![Progress and the slide-quality decision](progress.png)](progress.png)
 
-[One Landscape at full size](../engineering/direction-audit/directions-detail.png) · [One per Stage at full size](../engineering/direction-audit/pair-by-pair-detail.png) · [Report source](authors/direction-audit-2.json)
+[QR projection at full size](../engineering/explanation-brief/qr--luna--projection-probe.png) · [Gravity on one slope at full size](../engineering/explanation-brief/incline-components-probe--luna--projection-probe.png) · [Report source](authors/explanation-brief-1.json)
 
 <details><summary>Experiment plots and complete run atlas</summary>
 
@@ -207,8 +207,8 @@ Each keyed row links to its saved record and, when available, its exported figur
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
-| [R583](../engineering/direction-audit/directions.json) | lbfgs | luna · structural candidate | [PNG](../engineering/direction-audit/directions.png) | — |
-| [R584](../engineering/direction-audit/pair-by-pair.json) | lbfgs | luna · structural candidate | [PNG](../engineering/direction-audit/pair-by-pair.png) | — |
+| [R583](../engineering/direction-audit/directions.json) | lbfgs | luna · structural candidate | [PNG](../engineering/direction-audit/directions.png) · Reader declined | — |
+| [R584](../engineering/direction-audit/pair-by-pair.json) | lbfgs | luna · structural candidate | [PNG](../engineering/direction-audit/pair-by-pair.png) · Reader declined | — |
 | [R557](../engineering/structural-revision/lbfgs--luna--inspection.json) | lbfgs | luna · structural candidate | [PNG](../engineering/structural-revision/lbfgs--luna--inspection.png) | — |
 | [R514](../engineering/label-bounds/matched-filter--luna--parent.json) | matched-filter | luna · parent | [PNG](../engineering/label-bounds/matched-filter--luna--parent.png) · Reader declined | — |
 | [R535](../engineering/title-retry-recovery/matched-filter--luna--restored.json) | matched-filter | luna · restored review context | [PNG](../engineering/title-retry-recovery/matched-filter--luna--restored.png) | — |
@@ -216,14 +216,16 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R523](../engineering/window-product/matched-filter--library--initial-size.json) | matched-filter | luna · sheet | [PNG](../engineering/window-product/matched-filter--library--initial-size.png) | — |
 | [R524](../engineering/window-product/matched-filter--library--same-data.json) | matched-filter | luna · sheet | [PNG](../engineering/window-product/matched-filter--library--same-data.png) · Reader declined | — |
 | [R558](../engineering/structural-revision/pulse--luna--replay.json) | pulse | luna · structural sol-review | [PNG](../engineering/structural-revision/pulse--luna--replay.png) | — |
-| [R158](../engineering/sampling-cutoffs/queue-boundary--luna--current.json) | queue-boundary | luna · current | [PNG](../engineering/sampling-cutoffs/queue-boundary--luna--current.png) | Number-line projection, both limits, and selected class agree. Offline replay. Both limits are explicit; the interior case repeats one tick. |
+| [R605](../engineering/explanation-brief-replay/qr--luna--direct.json) | qr | luna · direct | — | — |
 
 ### Offline replays · page 8 of 9
 
-[![Offline replays · page 8 of 9](atlas/offline-replays-R160.png)](atlas/offline-replays-R160.png)
+[![Offline replays · page 8 of 9](atlas/offline-replays-R606.png)](atlas/offline-replays-R606.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R606](../engineering/explanation-brief-replay/qr--luna--planned.json) | qr | luna · planned | — | — |
+| [R158](../engineering/sampling-cutoffs/queue-boundary--luna--current.json) | queue-boundary | luna · current | [PNG](../engineering/sampling-cutoffs/queue-boundary--luna--current.png) | Number-line projection, both limits, and selected class agree. Offline replay. Both limits are explicit; the interior case repeats one tick. |
 | [R160](../engineering/sampling-labels/queue-boundary--luna--current.json) | queue-boundary | luna · current | [PNG](../engineering/sampling-labels/queue-boundary--luna--current.png) | Number-line projection, both limits, and selected class agree. Final offline typography labels each internal cutoff once. |
 | [R520](../engineering/queue-smoothing-replay/queue-spike--luna--shortlist.json) | queue-spike | luna · shortlist | [PNG](../engineering/queue-smoothing-replay/queue-spike--luna--shortlist.png) | — |
 | [R159](../engineering/sampling-cutoffs/queue-threshold--luna--current.json) | queue-threshold | luna · current | [PNG](../engineering/sampling-cutoffs/queue-threshold--luna--current.png) | Number-line projection, both limits, and selected class agree. Offline replay. Both limits are explicit; the interior case repeats one tick. |
@@ -232,15 +234,15 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R120](../engineering/window-replay/sampling-jitter--luna--payload.json) | sampling-jitter | luna · payload | [PNG](../engineering/window-replay/sampling-jitter--luna--payload.png) · Reader accepted | Same original Luna commands. Equal-scale detail windows expose both measured errors and their 15.9-fold ratio. |
 | [R168](authors/scale-transfer-2.json) | scale-transfer | 6.2-sol · attempt 2 | [PNG](authors/scale-transfer-2.png) | — |
 | [R109](../engineering/transfer-replays/shaft-encoder--luna--payload.json) | shaft-encoder | luna · payload | [PNG](../engineering/transfer-replays/shaft-encoder--luna--payload.png) | The original two cosine expressions agree at all six 10 Hz encoder ticks. The measured residual is at floating-point roundoff. Recovered offline. |
-| [R018](../engineering/replays/svd--luna--compact.json) | svd | luna · compact | [PNG](../engineering/replays/svd--luna--compact.png) | — |
-| [R019](../engineering/replays/svd--terra--computed.json) | svd | terra · computed | [PNG](../engineering/replays/svd--terra--computed.png) | — |
 
 ### Offline replays · page 9 of 9
 
-[![Offline replays · page 9 of 9](atlas/offline-replays-R043.png)](atlas/offline-replays-R043.png)
+[![Offline replays · page 9 of 9](atlas/offline-replays-R018.png)](atlas/offline-replays-R018.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R018](../engineering/replays/svd--luna--compact.json) | svd | luna · compact | [PNG](../engineering/replays/svd--luna--compact.png) | — |
+| [R019](../engineering/replays/svd--terra--computed.json) | svd | terra · computed | [PNG](../engineering/replays/svd--terra--computed.png) | — |
 | [R043](../engineering/round2-replays/trie--luna--native.json) | trie | luna · native | — | Replay still rejected: Invalid figure panel field: 'nodes' |
 | [R044](../engineering/round2-replays/trust-region--luna--native.json) | trust-region | luna · native | — | Replay still rejected: Vector calculation failed: TypeError: not a function |
 | [R110](../engineering/transfer-replays/union-find--luna--shortlist.json) | union-find | luna · shortlist | [PNG](../engineering/transfer-replays/union-find--luna--shortlist.png) | The longer heading now renders. Two after-state arrows point past the root into empty space even though the caption states the correct parents. |
@@ -392,6 +394,30 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R318](../engineering/drawer-memory/union-find--luna--roots.json) | union-find | luna · roots | [PNG](../engineering/drawer-memory/union-find--luna--roots.png) | — |
 | [R319](../engineering/drawer-memory/union-find--luna--seed.json) | union-find | luna · seed | — | — |
 | [R320](../engineering/drawer-memory/union-find--luna--source.json) | union-find | luna · source | [PNG](../engineering/drawer-memory/union-find--luna--source.png) | — |
+
+### Explanation-brief · page 1 of 1
+
+[![Explanation-brief · page 1 of 1](atlas/explanation-brief-R595.png)](atlas/explanation-brief-R595.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R595](../engineering/explanation-brief/backpressure--luna--direct.json) | backpressure | luna · direct | — | — |
+| [R597](../engineering/explanation-brief/backpressure--luna--planned.json) | backpressure | luna · planned | [PNG](../engineering/explanation-brief/backpressure--luna--planned.png) | — |
+| [R596](../engineering/explanation-brief/backpressure--luna--planned-data.json) | backpressure | luna · planned-data | [PNG](../engineering/explanation-brief/backpressure--luna--planned-data.png) | — |
+| [R599](../engineering/explanation-brief/incline-components-probe--luna--projection-probe.json) | incline-components-probe | luna · projection-probe | [PNG](../engineering/explanation-brief/incline-components-probe--luna--projection-probe.png) | — |
+| [R600](../engineering/explanation-brief/qr--luna--direct.json) | qr | luna · direct | — | — |
+| [R602](../engineering/explanation-brief/qr--luna--planned.json) | qr | luna · planned | — | — |
+| [R601](../engineering/explanation-brief/qr--luna--planned-data.json) | qr | luna · planned-data | [PNG](../engineering/explanation-brief/qr--luna--planned-data.png) | — |
+| [R603](../engineering/explanation-brief/qr--luna--projection-probe.json) | qr | luna · projection-probe | [PNG](../engineering/explanation-brief/qr--luna--projection-probe.png) | — |
+
+### Editorial planning · page 1 of 1
+
+[![Editorial planning · page 1 of 1](atlas/editorial-planning-R598.png)](atlas/editorial-planning-R598.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R598](../engineering/explanation-brief/backpressure--sol--brief.json) | backpressure | sol · editorial planning | — | — |
+| [R604](../engineering/explanation-brief/qr--sol--brief.json) | qr | sol · editorial planning | — | — |
 
 ### Focus-compiled · page 1 of 1
 
@@ -932,19 +958,20 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R396](authors/equal-rates-1.json) | equal-rates | 6.2-sol · attempt 1 | — | — |
 | [R397](authors/equal-rates-2.json) | equal-rates | 6.2-sol · attempt 2 | [PNG](authors/equal-rates-2.png) | — |
 | [R398](authors/equal-rates-3.json) | equal-rates | 6.2-sol · attempt 3 | [PNG](authors/equal-rates-3.png) | — |
+| [R607](authors/explanation-brief-1.json) | explanation-brief | 6.2-sol · attempt 1 | [PNG](authors/explanation-brief-1.png) | — |
 | [R209](authors/fft-finish-1.json) | fft-finish | 6.2-sol · attempt 1 | [PNG](authors/fft-finish-1.png) | — |
 | [R195](authors/fft-groups-1.json) | fft-groups | 6.2-sol · attempt 1 | [PNG](authors/fft-groups-1.png) | — |
 | [R202](authors/fft-pairs-1.json) | fft-pairs | 6.2-sol · attempt 1 | [PNG](authors/fft-pairs-1.png) | — |
 | [R187](authors/fft-reader-review-1.json) | fft-reader-review | 6.2-sol · attempt 1 | [PNG](authors/fft-reader-review-1.png) | — |
 | [R192](authors/fft-sum-1.json) | fft-sum | 6.2-sol · attempt 1 | [PNG](authors/fft-sum-1.png) | — |
-| [R121](authors/handoff-1.json) | handoff | 6.2-sol · attempt 1 | [PNG](authors/handoff-1.png) | — |
 
 ### Sol report generation · page 3 of 5
 
-[![Sol report generation · page 3 of 5](atlas/Sol-report-generation-R122.png)](atlas/Sol-report-generation-R122.png)
+[![Sol report generation · page 3 of 5](atlas/Sol-report-generation-R121.png)](atlas/Sol-report-generation-R121.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R121](authors/handoff-1.json) | handoff | 6.2-sol · attempt 1 | [PNG](authors/handoff-1.png) | — |
 | [R122](authors/handoff-2.json) | handoff | 6.2-sol · attempt 2 | [PNG](authors/handoff-2.png) | — |
 | [R454](authors/harness-transfer-1.json) | harness-transfer | 6.2-sol · attempt 1 | [PNG](authors/harness-transfer-1.png) | — |
 | [R455](authors/harness-transfer-2.json) | harness-transfer | 6.2-sol · attempt 2 | [PNG](authors/harness-transfer-2.png) | — |
@@ -954,14 +981,14 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R446](authors/lbfgs-reader-review-1.json) | lbfgs-reader-review | 6.2-sol · attempt 1 | [PNG](authors/lbfgs-reader-review-1.png) | — |
 | [R371](authors/network-refinement-1.json) | network-refinement | 6.2-sol · attempt 1 | [PNG](authors/network-refinement-1.png) | — |
 | [R142](authors/outcome-color-1.json) | outcome-color | 6.2-sol · attempt 1 | [PNG](authors/outcome-color-1.png) | — |
-| [R143](authors/outcome-color-2.json) | outcome-color | 6.2-sol · attempt 2 | [PNG](authors/outcome-color-2.png) | — |
 
 ### Sol report generation · page 4 of 5
 
-[![Sol report generation · page 4 of 5](atlas/Sol-report-generation-R471.png)](atlas/Sol-report-generation-R471.png)
+[![Sol report generation · page 4 of 5](atlas/Sol-report-generation-R143.png)](atlas/Sol-report-generation-R143.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R143](authors/outcome-color-2.json) | outcome-color | 6.2-sol · attempt 2 | [PNG](authors/outcome-color-2.png) | — |
 | [R471](authors/project-charter-1.json) | project-charter | 6.2-sol · attempt 1 | — | — |
 | [R322](authors/project-exports-1.json) | project-exports | 6.2-sol · attempt 1 | [PNG](authors/project-exports-1.png) | — |
 | [R323](authors/project-exports-2.json) | project-exports | 6.2-sol · attempt 2 | [PNG](authors/project-exports-2.png) | — |
@@ -971,14 +998,14 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R537](authors/repeat-repair-2.json) | repeat-repair | 6.2-sol · attempt 2 | [PNG](authors/repeat-repair-2.png) | — |
 | [R270](authors/review-studio-1.json) | review-studio | 6.2-sol · attempt 1 | — | — |
 | [R401](authors/revision-scope-1.json) | revision-scope | 6.2-sol · attempt 1 | [PNG](authors/revision-scope-1.png) | — |
-| [R157](authors/sampling-choice-1.json) | sampling-choice | 6.2-sol · attempt 1 | [PNG](authors/sampling-choice-1.png) | — |
 
 ### Sol report generation · page 5 of 5
 
-[![Sol report generation · page 5 of 5](atlas/Sol-report-generation-R167.png)](atlas/Sol-report-generation-R167.png)
+[![Sol report generation · page 5 of 5](atlas/Sol-report-generation-R157.png)](atlas/Sol-report-generation-R157.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R157](authors/sampling-choice-1.json) | sampling-choice | 6.2-sol · attempt 1 | [PNG](authors/sampling-choice-1.png) | — |
 | [R167](authors/scale-transfer-1.json) | scale-transfer | 6.2-sol · attempt 1 | — | — |
 | [R090](authors/selection-1.json) | selection | 6.2-sol · attempt 1 | [PNG](authors/selection-1.png) | — |
 | [R567](authors/structural-review-1.json) | structural-review | 6.2-sol · attempt 1 | [PNG](authors/structural-review-1.png) | — |

@@ -1,0 +1,21 @@
+{
+  "id": "backpressure",
+  "model": "gpt-6-luna",
+  "condition": "direct",
+  "commands": [],
+  "prompt": "What happens when a bounded queue between two services fills?",
+  "instructionsSha256": "bf63e64d293825689dc4da5e3a3294ee1da225bd054eff689435a2a59343a4d7",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "What happens when a bounded queue between two services fills?"
+  },
+  "timeoutSeconds": 100,
+  "reasoningEffort": "low",
+  "firstTextMs": 1300,
+  "error": "Vector calculation failed: SyntaxError: expecting ':'\n    at <input>:20",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"queue\",\"kind\":\"vector\",\"headline\":\"A Full Queue Blocks the Sender Until Space Opens\",\"title\":\"Bounded Queue Backpressure Between Two Services\",\"height\":620,\"program\":\"// Service A feeds a bounded FIFO queue; Service B drains it more slowly.\\nconst ink='#263746', blue='#355f97', pale='#d9e8fa', teal='#146c5a', green='#c4e8dd', red='#a12e36', blush='#f9d9d8', gray='#657786';\\nfunction txt(x,y,s,size=18,color=ink,anchor='middle',weight='normal'){draw('text',{x,y,'font-size':size,fill:color,'text-anchor':anchor,'font-weight':weight},s)}\\nfunction box(x,y,w,h,fill,stroke=ink,sw=2){draw('rect',{x,y,width:w,height:h,rx:12,fill,stroke,'stroke-width':sw})}\\nfunction arrow(x1,y1,x2,y2,color=blue,w=4){draw('line',{x1,y1,x2,y2,stroke:color,'stroke-width':w,'marker-end':'url(#arrow)'})}\\n// arrowheads drawn explicitly\\nfunction arr(x1,y1,x2,y2,color=blue,w=4){draw('line',{x1,y1,x2,y2,stroke:color,'stroke-width':w}); let a=Math.atan2(y2-y1,x2-x1), L=12; draw('polygon',{points:`${x2},${y2} ${x2-L*Math.cos(a-.45)},${y2-L*Math.sin(a-.45)} ${x2-L*Math.cos(a+.45)},${y2-L*Math.sin(a+.45)}`,fill:color})}\\n// Main pipeline\\nbox(55,170,175,105,pale,blue,3); txt(142,212,'Service A',24,blue,'middle','bold'); txt(142,245,'producer',17,gray);\\nbox(385,135,340,175,'#ffffff',ink,3); txt(555,112,'Bounded FIFO Queue · capacity 4',20,ink,'middle','bold');\\nbox(805,170,175,105,green,teal,3); txt(892,212,'Service B',24,teal,'middle','bold'); txt(892,245,'consumer',17,gray);\\narr(230,222,365,222,blue,4); txt(298,194,'enqueue',16,blue); arr(745,222,785,222,teal,4); txt(765,194,'dequeue',15,teal);\\n// full queue contents: oldest left, newest right\\nconst xs=[420,495,570,645]; const vals=['m₁','m₂','m₃','m₄'];\\nfor(let i=0;i<4;i++){box(xs[i],178,58,82,i===0?blush:pale,i===0?red:blue,2);txt(xs[i]+29,225,vals[i],22,i===0?red:blue,'middle','bold')}\\ntxt(420,286,'oldest',14,gray); txt(645,286,'newest',14,gray);\\n// Capacity-full annotation and blocked attempted item\\nbox(402,350,300,54,blush,red,2); txt(552,385,'Queue full: 4 / 4 slots occupied',19,red,'middle','bold');\\ncircle(0,0,0,'none');\\ndraw('circle',{cx:287,490,r:25,fill:blush,stroke:red,'stroke-width':3}); txt(287,497,'m₅',18,red,'middle','bold');\\narr(287,457,287,424,red,3); txt(287,535,'next item waits',17,red,'middle','bold');\\n// Backpressure arrow back to producer\\narr(385,375,145,375,red,3); txt(265,408,'no free slot → enqueue cannot complete',17,red,'middle');\\n// Recovery: consumer removes one, making a slot; same item can proceed\\n txt(72,585,'When Service B dequeues m₁, one slot opens; Service A can then enqueue m₅.',17,ink,'start');\\narr(805,276,705,276,teal,3); txt(755,303,'dequeue m₁',15,teal);\\n// small before/after queue states\\n txt(50,458,'RECOVERY',14,teal,'start','bold');\\n box(540,455,55,55,green,teal,2); txt(567,489,'free',16,teal,'middle','bold');\\n arr(610,482,675,482,blue,3); box(690,455,55,55,pale,blue,2); txt(717,489,'m₅',17,blue,'middle','bold');\\n txt(642,535,'slot released → waiting item admitted',15,gray);\\n\"}",
+  "status": "failed",
+  "elapsedMs": 21545
+}
