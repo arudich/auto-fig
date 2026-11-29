@@ -78,6 +78,14 @@ Sealed grader prediction versus the latest explicit choice on the original pair:
 |---|---|---|
 | [Revision 1](reader-rooms/images/c0454e385521e961771f66f515b53476c03a6bc4a04168dafb7635d8d54df9b8.png) | — | — |
 
+### QR From a Short Prompt
+
+[Original transcript and every selection](reader-rooms/projection-qr-71d7e0fe12.json)
+
+| Reviewed figure | Latest slide decision | Latest preference vs. parent |
+|---|---|---|
+| [Revision 1](reader-rooms/images/71d7e0fe12940582eae9c9f4e0360ae25514513575e1135a7f9a55d92a0c49ba.png) | revise | — |
+
 ### How Does a Matched Filter Find a Pulse in Noise?
 
 [Original transcript and every selection](reader-rooms/pulse-alignment.json)
