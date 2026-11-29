@@ -106,7 +106,8 @@ def records():
                    'complete' if complete is not None or d.get('status')=='complete' else 'unmeasured')
             if path.parent==OUT/'authors':
                 topic=d['purpose']
-                condition='attempt '+path.stem.rsplit('-',1)[-1]
+                suffix=path.stem.rsplit('-',1)[-1]
+                condition=('local data update '+suffix if d.get('mode')=='local' else 'attempt '+suffix)
             elif not engineering and topic=='prompt' and rel.parts[0]=='examples':
                 topic=rel.parts[1]
             review=reviews.get(path)
@@ -136,14 +137,22 @@ def records():
                 group='data-reporting replays' if d.get('mode')=='local' else 'data-reporting drafts'
                 if batch=='batch-2':
                     group='data-reporting second batch'
+                if batch.startswith('batch-2-refined'):
+                    group='data-reporting second batch '+batch.removeprefix('batch-2-refined-').replace('-',' ')
                 if batch.startswith('refined-'):
                     group='data-reporting '+batch.removeprefix('refined-').replace('-',' ')
             if rel.parts[:3]==('evaluation','data_reporting','refinement'):
                 group='data-reporting reviewer calibration' if 'reviewImage' in d else 'data-reporting library development'
                 if batch.startswith('library-iteration-'):
                     condition=batch.replace('-',' ')
+            if rel.parts[:3]==('evaluation','data_reporting','batch-2-refinement'):
+                group='data-reporting second batch review' if 'reviewImage' in d else 'data-reporting second batch library'
+                if batch in ('exact-command','compact-recode'):
+                    condition=path.parent.parent.name+' '+batch.replace('-',' ')
             if path.parent==OUT/'authors' and d.get('purpose')=='data-figure-refinement':
                 group='data-reporting study report'
+            if path.parent==OUT/'authors' and d.get('purpose')=='data-story-refinement':
+                group='data-reporting second batch study report'
             if path.parent==OUT/'authors' and d.get('purpose')=='reader-style-proposals':
                 group='reader style proposals'
             critic_note=(d.get('review') or {}).get('observation') if 'reviewImage' in d else None
@@ -153,13 +162,15 @@ def records():
                              image=image_path,
                              note=review['review'] if review else d.get('error') or d.get('exportError') or critic_note or layout_note,
                              readerSlideReady=reader_accepted,**reader_note))
-    for path in sorted(ENG.glob('*/renderer-batch.json')):
+    for path in sorted(ENG.glob('*/*renderer-batch.json')):
         batch=json.loads(path.read_text())
         count=batch['uniquePanels']
         rendered=batch['rendererOutcomes'].get('rendered',0)
-        group='data-reporting library development' if path.parent.name=='data-figure-refinement' else 'offline replays'
+        group={'data-figure-refinement':'data-reporting library development',
+               'data-story-refinement':'data-reporting second batch library'}.get(path.parent.name,'offline replays')
         rows.append(dict(path=str(path.relative_to(ROOT)),group=group,topic='Archived Vector Panels',
-                         model='local',arm='local SVG regression batch',status='complete',first=None,
+                         model='local',arm='final SVG regression batch' if path.name.startswith('final-')
+                         else 'local SVG regression batch',status='complete',first=None,
                          end=batch['wallSeconds'],scores=None,image=None,readerSlideReady=None,
                          note=f'{rendered} of {count} distinct first panels rendered. The batch file contains every result.'))
     for path in sorted((ENG/'composition').glob('*/checks.json')):

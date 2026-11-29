@@ -1,0 +1,182 @@
+{
+  "model": "gpt-6.2-sol",
+  "purpose": "data-story-refinement",
+  "instructionsSha256": "4732a5a3ece9ffdc2386f7dc331d07982bc9356bbd65041bb9a357bdb12e52b5",
+  "mode": "local",
+  "status": "complete",
+  "source": "data-story-refinement-2.json",
+  "prompt": {
+    "recent": [],
+    "scene": [
+      {
+        "op": "panel",
+        "id": "five-figure-reviews",
+        "kind": "vector",
+        "headline": "What Five Figure Reviews Improved",
+        "title": "",
+        "span": "full",
+        "height": 1100,
+        "program": "const ink='#172c3c', muted='#486073', rule='#d7e0e6', track='#e9eef2', blue='#355f97', teal='#146c5a', tealFill='#c4e8dd', blueFill='#d9e8fa'; const txt=(x,y,s,size=22,c=ink,anchor='start')=>fig.text(x,y,s,size,c,anchor); const bold=(x,y,s,size=27,c=ink,anchor='start')=>draw('text',{x,y:y+size*0.34,fill:c,'font-size':size,'font-weight':700,'text-anchor':anchor},s); const box=(x,y,width,height,fill,rx=0,stroke)=>fig.rect({x,y,width,height,fill,rx,...(stroke?{stroke}:{})}); const line=(x1,y1,x2,y2)=>fig.line([x1,y1],[x2,y2],rule,2); const num=n=>n.toLocaleString('en-US'); const ratio=(n,d)=>num(n)+' of '+num(d); const blocks=(x,y,n,d,width,c)=>{const gap=5,cell=(width-(d-1)*gap)/d; for(let i=0;i<d;i++)box(x+i*(cell+gap),y,cell,13,i<n?c:track,3);}; const r=data.reviewer, d=data.drawer, e=data.savedExports; bold(48,36,'Shorter Drawing Code',33); box(332,76,18,13,blue,3); txt(360,82,'Accepted Drawing',21,muted); box(548,76,18,13,teal,3); txt(576,82,'Shorter Rewrite',21,muted); txt(789,82,'Bytes',20,muted,'end'); txt(952,82,'Reduction',20,muted,'end'); const max=Math.max(...data.code.map(q=>Math.max(q.acceptedBytes,q.rewriteBytes))); data.code.forEach((q,i)=>{const y=132+i*61; bold(48,y,q.case,24); [[q.acceptedBytes,blue,-12],[q.rewriteBytes,teal,12]].forEach(([v,c,dy])=>{box(332,y+dy-6,370,12,track,4); box(332,y+dy-6,370*v/max,12,c,4); txt(789,y+dy,num(v),20,c,'end');}); bold(952,y,num(q.lessPercent)+'% less',23,teal,'end');}); bold(48,306,ratio(e.clearLabels,e.total)+' saved-command exports had clear labels.',23,teal); line(48,343,952,343); bold(48,385,'Reviewer Agreement',33); txt(48,432,'Written observations Sol recovered',23,muted); txt(654,432,'Reader-approved figures',23,muted); line(615,418,615,565); [['Before',r.before,blue],['After',r.after,teal]].forEach(([label,n,c],i)=>{const y=477+i*53; bold(48,y,label,21); blocks(152,y-6,n,r.writtenObservations,314,c); bold(580,y,ratio(n,r.writtenObservations),24,c,'end');}); bold(654,477,ratio(r.leaveAsDrawn,r.acceptedByReader),30); blocks(654,506,r.leaveAsDrawn,r.acceptedByReader,153,blue); txt(654,546,'Sol would leave as drawn.',22,muted); txt(48,593,'Sol’s review is advice; readers make the final call.',23); line(48,630,952,630); bold(48,672,'Fresh Sol Draws',33); box(48,710,550,208,'#f1f7f5',12); box(622,710,330,208,'#f2f5f8',12); bold(72,744,'Live First Drawings',24,teal); bold(646,744,'Offline Renderer Recovery',22,blue); bold(72,793,ratio(d.liveFirstPNG,d.firstAttempts),30,teal); txt(192,793,'first attempts produced a PNG',22); blocks(72,817,d.liveFirstPNG,d.firstAttempts,147,teal); bold(72,866,ratio(d.firstUsedNewHelpers,d.firstApplicable),30,teal); txt(192,853,'relevant first draws',22); txt(192,883,'used new helpers',22); blocks(72,890,d.firstUsedNewHelpers,d.firstApplicable,147,teal); bold(646,793,num(d.failedSwarmAttemptsRecoveredOffline),32,blue); txt(688,793,'failed swarm attempts',21); txt(646,836,'Recovered offline, not counted',20,muted); txt(646,866,'as live first drawings.',20,muted); bold(48,949,d.latencyFinding,23,muted); box(48,980,904,103,blueFill,12); bold(70,1010,'Decision',21,blue); txt(196,1010,data.decision,22); bold(70,1051,'Next Test',21,blue); txt(196,1051,data.nextTest,22);",
+        "data": {
+          "code": [
+            {
+              "case": "Census Pyramid",
+              "acceptedBytes": 2408,
+              "rewriteBytes": 875,
+              "lessPercent": 64
+            },
+            {
+              "case": "Survival Curve",
+              "acceptedBytes": 3592,
+              "rewriteBytes": 1788,
+              "lessPercent": 50
+            },
+            {
+              "case": "Transport Pulse",
+              "acceptedBytes": 3161,
+              "rewriteBytes": 1699,
+              "lessPercent": 46
+            }
+          ],
+          "savedExports": {
+            "clearLabels": 6,
+            "total": 6
+          },
+          "reviewer": {
+            "before": 3,
+            "after": 14,
+            "writtenObservations": 18,
+            "leaveAsDrawn": 2,
+            "acceptedByReader": 4
+          },
+          "drawer": {
+            "liveFirstPNG": 4,
+            "firstAttempts": 5,
+            "firstUsedNewHelpers": 3,
+            "firstApplicable": 3,
+            "failedSwarmAttemptsRecoveredOffline": 2,
+            "latencyFinding": "No Consistent Speedup"
+          },
+          "decision": "Keep the library changes. Use reviewer feedback as advice.",
+          "nextTest": "Check new data families with the same measurements."
+        }
+      }
+    ],
+    "text": "Revise the displayed evidence report as requested. Preserve its data and use one editVector command.",
+    "data": {
+      "code": [
+        {
+          "case": "Census Pyramid",
+          "acceptedBytes": 2408,
+          "rewriteBytes": 875,
+          "lessPercent": 64
+        },
+        {
+          "case": "Survival Curve",
+          "acceptedBytes": 3592,
+          "rewriteBytes": 1788,
+          "lessPercent": 50
+        },
+        {
+          "case": "Transport Pulse",
+          "acceptedBytes": 3161,
+          "rewriteBytes": 1699,
+          "lessPercent": 46
+        }
+      ],
+      "savedExports": {
+        "clearLabels": 6,
+        "total": 6
+      },
+      "reviewer": {
+        "before": 3,
+        "after": 14,
+        "writtenObservations": 18,
+        "leaveAsDrawn": 2,
+        "acceptedByReader": 4
+      },
+      "drawer": {
+        "liveFirstPNG": 4,
+        "firstAttempts": 5,
+        "firstUsedNewHelpers": 3,
+        "firstApplicable": 3,
+        "failedSwarmAttemptsRecoveredOffline": 3,
+        "latencyFinding": "No Consistent Speedup"
+      },
+      "decision": "Keep the library changes. Use reviewer feedback as advice.",
+      "nextTest": "Check new data families with the same measurements."
+    },
+    "review": "Keep the same figure and data. Separate the top legend and Bytes heading so each has its own space (use the shorter legend labels “Accepted” and “Recoded”). Change “saved-command exports” to “replays and recodes” to describe the three of each. In Live First Drawings, keep both indicator rows clear of their captions by putting each count and its short caption on a single line and leaving a gutter before the bars. Keep the rest of the report unchanged."
+  },
+  "commands": [
+    {
+      "op": "panel",
+      "id": "five-figure-reviews",
+      "kind": "vector",
+      "headline": "What Five Figure Reviews Improved",
+      "title": "",
+      "span": "full",
+      "height": 1100,
+      "program": "const ink='#172c3c', muted='#486073', rule='#d7e0e6', track='#e9eef2', blue='#355f97', teal='#146c5a', tealFill='#c4e8dd', blueFill='#d9e8fa'; const txt=(x,y,s,size=22,c=ink,anchor='start')=>fig.text(x,y,s,size,c,anchor); const bold=(x,y,s,size=27,c=ink,anchor='start')=>draw('text',{x,y:y+size*0.34,fill:c,'font-size':size,'font-weight':700,'text-anchor':anchor},s); const box=(x,y,width,height,fill,rx=0,stroke)=>fig.rect({x,y,width,height,fill,rx,...(stroke?{stroke}:{})}); const line=(x1,y1,x2,y2)=>fig.line([x1,y1],[x2,y2],rule,2); const num=n=>n.toLocaleString('en-US'); const ratio=(n,d)=>num(n)+' of '+num(d); const blocks=(x,y,n,d,width,c)=>{const gap=5,cell=(width-(d-1)*gap)/d; for(let i=0;i<d;i++)box(x+i*(cell+gap),y,cell,13,i<n?c:track,3);}; const r=data.reviewer, d=data.drawer, e=data.savedExports; bold(48,36,'Shorter Drawing Code',33); box(332,76,18,13,blue,3); txt(360,82,'Accepted',21,muted); box(480,76,18,13,teal,3); txt(508,82,'Recoded',21,muted); txt(789,82,'Bytes',20,muted,'end'); txt(952,82,'Reduction',20,muted,'end'); const max=Math.max(...data.code.map(q=>Math.max(q.acceptedBytes,q.rewriteBytes))); data.code.forEach((q,i)=>{const y=132+i*61; bold(48,y,q.case,24); [[q.acceptedBytes,blue,-12],[q.rewriteBytes,teal,12]].forEach(([v,c,dy])=>{box(332,y+dy-6,370,12,track,4); box(332,y+dy-6,370*v/max,12,c,4); txt(789,y+dy,num(v),20,c,'end');}); bold(952,y,num(q.lessPercent)+'% less',23,teal,'end');}); bold(48,306,ratio(e.clearLabels,e.total)+' replays and recodes had clear labels.',23,teal); line(48,343,952,343); bold(48,385,'Reviewer Agreement',33); txt(48,432,'Written observations Sol recovered',23,muted); txt(654,432,'Reader-approved figures',23,muted); line(615,418,615,565); [['Before',r.before,blue],['After',r.after,teal]].forEach(([label,n,c],i)=>{const y=477+i*53; bold(48,y,label,21); blocks(152,y-6,n,r.writtenObservations,314,c); bold(580,y,ratio(n,r.writtenObservations),24,c,'end');}); bold(654,477,ratio(r.leaveAsDrawn,r.acceptedByReader),30); blocks(654,506,r.leaveAsDrawn,r.acceptedByReader,153,blue); txt(654,546,'Sol would leave as drawn.',22,muted); txt(48,593,'Sol’s review is advice; readers make the final call.',23); line(48,630,952,630); bold(48,672,'Fresh Sol Draws',33); box(48,710,550,208,'#f1f7f5',12); box(622,710,330,208,'#f2f5f8',12); bold(72,744,'Live First Drawings',24,teal); bold(646,744,'Offline Renderer Recovery',22,blue); bold(72,793,ratio(d.liveFirstPNG,d.firstAttempts),30,teal); txt(174,793,'first attempts produced a PNG',19); blocks(474,787,d.liveFirstPNG,d.firstAttempts,100,teal); bold(72,866,ratio(d.firstUsedNewHelpers,d.firstApplicable),30,teal); txt(174,866,'relevant draws used new helpers',19); blocks(474,860,d.firstUsedNewHelpers,d.firstApplicable,100,teal); bold(646,793,num(d.failedSwarmAttemptsRecoveredOffline),32,blue); txt(688,793,'failed swarm attempts',21); txt(646,836,'Recovered offline, not counted',20,muted); txt(646,866,'as live first drawings.',20,muted); bold(48,949,d.latencyFinding,23,muted); box(48,980,904,103,blueFill,12); bold(70,1010,'Decision',21,blue); txt(196,1010,data.decision,22); bold(70,1051,'Next Test',21,blue); txt(196,1051,data.nextTest,22);",
+      "data": {
+        "code": [
+          {
+            "case": "Census Pyramid",
+            "acceptedBytes": 2408,
+            "rewriteBytes": 875,
+            "lessPercent": 64
+          },
+          {
+            "case": "Survival Curve",
+            "acceptedBytes": 3592,
+            "rewriteBytes": 1788,
+            "lessPercent": 50
+          },
+          {
+            "case": "Transport Pulse",
+            "acceptedBytes": 3161,
+            "rewriteBytes": 1699,
+            "lessPercent": 46
+          }
+        ],
+        "savedExports": {
+          "clearLabels": 6,
+          "total": 6
+        },
+        "reviewer": {
+          "before": 3,
+          "after": 14,
+          "writtenObservations": 18,
+          "leaveAsDrawn": 2,
+          "acceptedByReader": 4
+        },
+        "drawer": {
+          "liveFirstPNG": 4,
+          "firstAttempts": 5,
+          "firstUsedNewHelpers": 3,
+          "firstApplicable": 3,
+          "failedSwarmAttemptsRecoveredOffline": 3,
+          "latencyFinding": "No Consistent Speedup"
+        },
+        "decision": "Keep the library changes. Use reviewer feedback as advice.",
+        "nextTest": "Check new data families with the same measurements."
+      }
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "five-figure-reviews",
+        "labelCount": 44,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0,
+        "covered": [],
+        "strokeLabelRisks": [],
+        "croppedGeometryCount": 0,
+        "croppedGeometry": []
+      }
+    ]
+  }
+}

@@ -19,6 +19,8 @@ These ten cases test whether the drawer can make a standalone report from fixed 
 
 The five first Sol responses are in [runs/batch-2](runs/batch-2/). Review Studio starts the batch at [Case 6](http://127.0.0.1:8768/review.html?room=data-census-age-pyramid). The Census draft crowds the 29 and 30 age labels, and the reliability draft clips the start of a caption. Both initial PNGs preserve those issues for review.
 
+[Review-driven follow-up](batch-2-refinement/results.md) records the exact renderer repairs, compact recodes, reviewer calibration and fresh Sol draws for these five cases.
+
 ## First Batch
 
 | Case | Drawing task | Grading reference |
