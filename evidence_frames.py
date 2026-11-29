@@ -29,9 +29,21 @@ def text_width(label, size, weight=600):
 
 
 def wrap(label, size, width, weight):
-    label, has_math=prepare_label(label)
-    tokens=(re.split(r'\s+(?=(?:(?:[^$]*\$){2})*[^$]*$)',label.strip()) if has_math
-            else label.split())
+    label, has_math = prepare_label(label.strip())
+    if has_math:
+        tokens = []
+        start, in_math = 0, False
+        for match in re.finditer(r'(?<!\\)\$|\s+', label):
+            if match.group() == '$':
+                in_math = not in_math
+            elif not in_math:
+                if match.start() > start:
+                    tokens.append(label[start:match.start()])
+                start = match.end()
+        if start < len(label):
+            tokens.append(label[start:])
+    else:
+        tokens = label.split()
     lines, line = [], ''
     for word in tokens:
         following = (line+' '+word).strip()
@@ -201,6 +213,16 @@ def stroke_samples(points):
     return samples
 
 
+def arrow_segment(a, b, start_padding, end_padding):
+    distance = math.dist(a,b)
+    if distance == 0:
+        return a,b
+    start = min(start_padding,distance*.23)/distance
+    end = min(end_padding,distance*.33)/distance
+    return (tuple(u+(v-u)*start for u,v in zip(a,b)),
+            tuple(v+(u-v)*end for u,v in zip(a,b)))
+
+
 def place_label(anchor, width, bounds, obstacles, strokes, *, tight=False):
     x,y=anchor
     distances=(8,18,30,48,70) if tight else (13,25,38,54,76)
@@ -254,8 +276,11 @@ class Svg:
 
 
 def paint(svg, frame, width, height, domain, axis, equal):
-    left,top,right,bottom=(54,12,width-18,height-54) if any(axis) else (12,12,width-12,height-12)
     xmin,xmax,ymin,ymax=domain
+    ys = steps(ymin,ymax) if any(axis) else []
+    tick_width = max((text_width(f'{v:.5g}',13,500) for v in ys), default=0)
+    left = max(50,tick_width+(34 if axis[1] else 18)) if any(axis) else 12
+    top,right,bottom=(12,width-18,height-54) if any(axis) else (12,width-12,height-12)
     sx,sy=(right-left)/(xmax-xmin),(bottom-top)/(ymax-ymin)
     if equal:
         scale=min(sx,sy)
@@ -270,7 +295,7 @@ def paint(svg, frame, width, height, domain, axis, equal):
             x,_=xy((v,0))
             svg.line((x,top),(x,bottom))
             svg.text(x,bottom+16,f'{v:.5g}',13,MUTED,500)
-        for v in steps(ymin,ymax):
+        for v in ys:
             _,y=xy((0,v))
             svg.line((left,y),(right,y))
             svg.text(left-10,y,f'{v:.5g}',13,MUTED,500,'end')
@@ -286,6 +311,11 @@ def paint(svg, frame, width, height, domain, axis, equal):
     spots,strokes,labels=[],[],[]
     def visible(p):
         return left-1<=p[0]<=right+1 and top-1<=p[1]<=bottom+1
+    dot_radii = {xy(p): 10 if name in frame.focus else 6 for name,p in frame.points.items()}
+    for mark in frame.marks:
+        if mark.kind in ('point','points'):
+            for p in mark.points:
+                dot_radii.setdefault(xy(p),6)
     for mark in sorted(frame.marks,key=lambda m:m.kind!='area'):
         fill,color=frame_tone(mark.tone)
         points=[xy(p) for p in mark.points]
@@ -294,7 +324,15 @@ def paint(svg, frame, width, height, domain, axis, equal):
                 svg.dot((x,y),5.5,color,'#ffffff')
                 spots.append((x-8,y-8,x+8,y+8))
         elif mark.kind in ('line','guide','arrow','projection'):
-            svg.line(*points,color,width=2.4,arrow=mark.kind in ('arrow','projection'),dash=mark.kind=='guide')
+            arrow=mark.kind in ('arrow','projection')
+            if arrow:
+                a,b=points
+                start=dot_radii[a]+1 if a in dot_radii else 0
+                end=max(dot_radii.get(b,0),4 if mark.kind=='projection' else 0)
+                segment=arrow_segment(a,b,start,end+2 if end else 0)
+            else:
+                segment=points
+            svg.line(*segment,color,width=2.4,arrow=arrow,dash=mark.kind=='guide')
             if mark.kind=='projection':
                 svg.dot(points[-1],4,'#ffffff',color,2)
         elif mark.kind!='label':
@@ -358,13 +396,14 @@ def prepare_frames(panel):
     for start in range(0,len(frames),columns):
         count=max(map(len,notes[start:start+columns]))
         rows.append(heading_height+plot_height+(14+21*count if count else 10))
-    setup=wrap(words(panel.get('setup',''),160),19,WIDTH-2*PAD,600)
-    return columns,width,plot_height,heading_height,heads,notes,rows,setup
+    setup=wrap(words(panel.get('setup',''),480),19,WIDTH-2*PAD,600)
+    footer=wrap(words(panel.get('footer',''),480),17,WIDTH-2*PAD-24,600)
+    return columns,width,plot_height,heading_height,heads,notes,rows,setup,footer
 
 
 def frames_height(panel):
-    *_,rows,setup=prepare_frames(panel)
-    return sum(rows)+len(rows)*GUTTER+7+len(setup)*27
+    *_,rows,setup,footer=prepare_frames(panel)
+    return sum(rows)+len(rows)*GUTTER+7+len(setup)*27+(len(footer)*22+15 if footer else 0)
 
 
 def frames_svg(panel):
@@ -375,7 +414,7 @@ def frames_svg(panel):
     equal=panel.get('equal',not any(axis))
     if type(equal) is not bool:
         raise ValueError('Use true or false for equal scales.')
-    columns,width,plot_height,head_h,heads,notes,rows,setup=prepare_frames(panel)
+    columns,width,plot_height,head_h,heads,notes,rows,setup,footer=prepare_frames(panel)
     svg=Svg()
     for n,line in enumerate(setup):
         svg.text(WIDTH/2,14+n*27,line,19,MUTED)
@@ -394,4 +433,7 @@ def frames_svg(panel):
             svg.line((left+12,plot_top+plot_height),(left+width-12,plot_top+plot_height))
             for n,line in enumerate(notes[i]):
                 svg.text(left+16,plot_top+plot_height+14+n*21,line,17,MUTED,600,'start')
-    return marks_svg(svg.marks,sum(rows)+len(rows)*GUTTER+7+len(setup)*27)
+    footer_y=sum(rows)+len(rows)*GUTTER+7+len(setup)*27
+    for n,line in enumerate(footer):
+        svg.text(PAD+12,footer_y+6+n*22,line,17,MUTED,600,'start')
+    return marks_svg(svg.marks,footer_y+(len(footer)*22+15 if footer else 0))

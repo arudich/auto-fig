@@ -583,6 +583,10 @@ def unpack_computed_data(panel):
         if title and prepare_label(title)[1]:
             setup=' · '.join(s for s in (panel.get('setup',''),title) if s)
             panel=dict(panel,title='',setup=setup)
+        key=panel.get('key','')
+        if key and prepare_label(key)[1]:
+            footer=' · '.join(s for s in (panel.get('footer',''),key) if s)
+            panel=dict(panel,key='',footer=footer)
         return dict(panel,height=frames_height(panel),span='full',title=panel.get('title',''))
     if kind == 'state-rows':
         rows = panel.get('rows')

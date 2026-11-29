@@ -52,3 +52,27 @@ class EvidenceFramesTests(unittest.TestCase):
         ):
             with self.subTest(change=change),self.assertRaisesRegex(ValueError,pattern):
                 render(dict(command,**change))
+
+    def test_measured_setup_and_formula_key_share_the_normal_render_path(self):
+        words='Use the same initial state across the compared views. '
+        command=panel(points={'A':[0,0]}, setup=words*4+r'Then test $x^2 \leq 1$.',
+                      key=r'Compare the margin $\frac{1}{4}$ to the target.',
+                      frames=[{'note':r'A \$100 loss is weighted by $0.01 \times 100$ each time.'}])
+        result=next(events([json.dumps(command)]))
+        root=ElementTree.fromstring(result['svg'])
+        self.assertGreaterEqual(len(root.findall('{*}text')),2)
+        self.assertEqual(int(root.get('height')),result['command']['height'])
+        self.assertEqual(result['command']['key'],'')
+        self.assertTrue(any('Compare the margin' in (p.get('aria-label') or '') for p in root))
+        self.assertTrue(any('$100' in (p.get('aria-label') or '') for p in root.iter()))
+
+    def test_arrow_ends_short_of_named_point_and_rotated_axis_clears_tick(self):
+        root=ElementTree.fromstring(render(panel(x='Observation',y='Probability',limits=[0,1,0,.00005],
+            points={'A':[.1,.00001],'B':[.9,.00001]}, frames=[{'marks':[['arrow',['A','B']]]}])))
+        plot=root.find('{*}svg')
+        arrow=plot.find('{*}line[@marker-end]')
+        locations=[float(node.get('cx')) for node in plot.findall('{*}circle')]
+        self.assertGreater(float(arrow.get('x1')),min(locations)+6)
+        self.assertLess(float(arrow.get('x2')),max(locations)-7)
+        tick=next(node for node in plot.findall('{*}text') if node.text=='1e-05')
+        self.assertGreater(float(tick.get('x')),60)
