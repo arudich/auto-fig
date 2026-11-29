@@ -1,6 +1,6 @@
 # How L-BFGS Learns a Search Direction
 
-[Open the reference PNG](lbfgs.png). Parked at the reader’s request. This is a personally drawn, ungraded revision of the L-BFGS stretch case. The reader preferred the preceding drawing over its predecessor. The reference and its derivatives belong to the same exposed development family. A slide-ready decision on these exact pixels qualifies it as a golden example.
+[Open the reference PNG](lbfgs.png). The reader accepted these exact pixels as a golden example in T124 and noted that some steps were still hard to follow. Use it as an opt-in, extremely hard reference. This exposed family and its derivatives stay outside fresh transfer evaluation. [Approval and immutable PNG digest](reference.json).
 
 The opening traces two trial steps on the actual quadratic loss surface. Height is the scalar loss and the horizontal coordinates are the two parameters. The notation key groups slope vectors and parameter displacements. One scales the downhill gradient, and the other uses two earlier measurements of how the gradient changed. Both arrows show the full step before a line search. The remaining panels trace the latter arrow back to those measurements. The forward and return rows each use a common scale within their own units.
 

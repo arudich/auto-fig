@@ -1,6 +1,6 @@
 # Human Figure Reviews
 
-65 annotated conversation turns, 13 additional Studio follow-ups and 3 marked branch preferences. Each observation links an editorial interpretation to the original words or selection event. An approval applies to the version and scope the reader actually judged.
+66 annotated conversation turns, 13 additional Studio follow-ups and 3 marked branch preferences. Each observation links an editorial interpretation to the original words or selection event. An approval applies to the version and scope the reader actually judged.
 
 [Historical comparisons](comparisons.json) · [Human observations](observations.jsonl) · [Image provenance](evidence.json) · [Blind-review results](summary.json) · [Original conversation](transcripts/) · [Studio histories](studio/) · [Recording the next review](MAINTENANCE.md)
 
@@ -69,6 +69,14 @@ Sealed grader prediction versus the latest explicit choice on the original pair:
 | [Revision 2](reader-rooms/images/a153541e91ceff9a20a7c9006b2186d2b5388a7e7d85e17c6a3ca3210011c20c.png) | revise | current |
 
 Sealed grader prediction versus the latest explicit choice on the original pair: **abstain**.
+
+### L-BFGS Reference Candidate
+
+[Original transcript and every selection](reader-rooms/lbfgs-reference-c0454e385521.json)
+
+| Reviewed figure | Latest slide decision | Latest preference vs. parent |
+|---|---|---|
+| [Revision 1](reader-rooms/images/c0454e385521e961771f66f515b53476c03a6bc4a04168dafb7635d8d54df9b8.png) | — | — |
 
 ### How Does a Matched Filter Find a Pulse in Noise?
 
@@ -1087,5 +1095,18 @@ Okay, I'm reading it. One, measure how a move changes the gradient. The Hessian 
 <details><summary>Original words</summary>
 
 Okay. So, which step heads for the valley floor? Position x selects a point. Loss, f of x is a tight. The gradient gives one slope per parameter. In this valley, a step straight downhill can cross the floor. Okay. Yeah, it doesn't. It could look more topological. It just looks flat, which makes the image weird. But I get the point. Also, the things you're defining, like f of x, like being loss, those things should stand out from the text around them, you know, be bold or colorful, something to make them stand out. Okay. Store what one move taught us. One observation has two arrows. Record where the parameter moved and how the gradient changed. So position change, S. Subtract the two positions. Here S points one unit right. Gradient change, Y. Align both uphill gradients at the tail. The arrow between their tips is Y. Align them at the tail, and the arrow between their tips is Y. Okay, so if the gradients are opposite direction, that makes y bigger. Oh, okay. Yeah. Okay, okay. It's just the gradient change. All right, the figure kind of overcomplicated subtraction, made me think there was something harder going on. Okay, what the pair teaches: inverse Hessian estimate. H new y equals s, gradient change to position change. H estimates the inverse Hessian. It sends this measured y back to s. Okay. Split today's gradient. So we're learning a mapping between changes in gradient and change in position. So, but that doesn't mention loss at all yet. So the Hessian isn't related to loss? It's related to a change in position? That doesn't seem right to me, unless, like, in your setup position is loss. But those are not interchangeable terms and should not be used as such. Okay. Split today's gradient into a known part and a remainder. Today's downhill gradient B is negative gradient of f. The text for upside down triangle and f are overlapping. Asks for a step: how much of B can the newest pair explain? Okay, so we have B, measured part 2Y arrow 2S. 2Y arrows cover B's rightward reach. So 2Y arrows cover B's rightward reach. Since H is linear, doubling the gradient change doubles the measured move. Remaining gradient Q is B minus 2Y. So, yeah, I'm getting a little confused. Like, I guess 2Y and Q, B being related to 2Y and Q. What are Y and Q? I'm confused still. Like you're defining them. So are you saying measured part 2Y arrow 2S. 2Y arrows cover B's rightward reach. Where did Y come from? Y is the current gradient? I'm just, yeah, not following that part. Turn the remaining gradient into a step. Okay. The previous inverse Hessian estimate uses the older move, ask it for a step for the purple remainder Q. Estimate the missing step. Okay. Make it consistent. Slide the tip parallel to S until the step T is perpendicular to Y. Okay, so, okay, Q had to do with our current gradient. It was a piece of our current gradient. And R is the old estimate for how we should update that piece, update our position based on that piece of the current gradient. But it's not consistent. It's not consistent with Y. It has to be perpendicular to Y. Why does it have to be perpendicular to Y? I like that it's being made clear that it does, but I just don't understand why. Okay, add the measured step. P is T plus 2S. Each Y in the measured part contributes one S to the final step. Okay, add the measured step. P is T plus 2S. So T is an adjustment that we did to R, which comes from a piece of the gradient, and we've made an estimate of how to update our position, and... Each y in the measured part contributes one S to the final step, P. Yeah, okay. I didn't quite follow. Why must the green step be perpendicular to y? Oh, a symmetric inverse estimate ties the two directions together. Because Q has zero overlap with S, its step must have zero overlap with y. I'm still getting lost in all the variables. Like you added more explanation of what some of the variables are, but I could, like, use a key that groups them by purpose. Like some variables are related to your gradient estimate. Some variables are in parameter space. And it's, like, it's similar to if these variables had units, we'd want to, like, group together the ones that are in meters and group together the ones that are in seconds. Like group together the variables that are in gradient space or in parameter space and so on, and make a clear guide or key of some kind. Okay, now here you have matrix manipulation. y transpose H nu Q is equal to S transpose Q. So you're saying H nu y transpose is something called S transpose? S was mentioned earlier. Oh, S is the... Right. This is like S is the position change idea. Same construction in matrix form. Okay. This is kind of the best figure I've seen for BFGS, and I feel like there's more to explore here, but I want to table it for now. So incorporate the improvements that I gave you and then just put it aside and we will come back to it later.  The figure is much improved already compared to before.  And you can use this conversation as data
+
+</details>
+
+**T124** [lbfgs-approved-reference reviewed PNG snapshot](images/c0454e385521e961771f66f515b53476c03a6bc4a04168dafb7635d8d54df9b8.png)
+
+- Accept · acceptance — Reader explicitly accepts this exact drawing as a good reference.
+- Qualification · mechanism — Approval coexists with incomplete understanding.
+- Keep · experiment design — Keep the example in the opt-in stretch tier.
+- Keep · experiment design — The long-term target is an explanatory figure of this quality from a short question.
+
+<details><summary>Original words</summary>
+
+Although I do not understand every step, I think this is a very good figure, and you can mark this as ready for... You can mark this as a good example. Still, I think we should expect it to be an extremely hard one in training data, and I would be surprised if we ever reached this quality from a simple question about explaining LBFGS. But that is honestly what I am aiming for. So, now decide our next research direction. How can we continue to pursue an extreme level of polish, working from what we have?
 
 </details>
