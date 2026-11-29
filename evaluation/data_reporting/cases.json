@@ -157,8 +157,8 @@
     "prompt": "Explain what the 20-unit test says about survival through 500 hours. A unit removed while still operating stops contributing observations but is not counted as a failure. Use the supplied Kaplan–Meier estimate and its interval, and make that distinction visible in the test timeline.",
     "fields": {
       "events": "[hour, failures, right-censored units] at each event.",
-      "estimates": "[hour, survival probability after the event, 95% lower bound, 95% upper bound, units at risk just before the event]. At hour zero, before any events, all units are at risk. Estimates continue unchanged until the next event.",
-      "initialUnits": "Number of units at the start of the test."
+      "estimates": "[hour, survival probability after the event, 95% lower bound, 95% upper bound, units at risk just before the event]. The pointwise bounds use Greenwood's standard error on the log survival scale, with the upper bound limited to 1. At hour zero all items are at risk. Estimates hold until the next event.",
+      "initialUnits": "Number of items at the start of the reliability test. The published example does not specify the device type."
     },
     "split": "reporting-batch-2",
     "initialRun": "runs/batch-2/reliability-with-censoring-gpt-6.2-sol-text.json"

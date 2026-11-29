@@ -20,7 +20,11 @@ One chart or one custom program can be top-level kind:"frames" or "vector" with 
 
 With matched views, the heading reserves space above local h. Short bottom labels can grow the views together, keeping their coordinates and pushing later blocks down. Use fitLabels:false to keep an intentionally fixed viewport.
 
-fig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],title,xLabel,yLabel,xTicks,yTicks}) lays out the heading, grids, ticks and labels inside its rectangle. Use title to reserve a heading above the marks. It returns the same drawing helpers as fig.frame. A curve can return a scalar y or a parametric [x,y]. An omitted range uses the horizontal axis limits. Use f.band(a,b,lo,hi,fill) to shade between scalar functions or constant levels.
+fig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],title,xLabel,yLabel,xTicks,yTicks,xLabelGap:20}) lays out the heading, grids, ticks and labels inside its rectangle. Allow at least 180 units of width and 135 of height. Give charts with both a title and a y-axis label more height. Increase xLabelGap for more space between ticks and the axis title. On short charts, nearby y ticks keep their gridlines and share the available label space. It returns the same drawing helpers as fig.frame. A curve can return a scalar y or a parametric [x,y]. An omitted range uses the horizontal axis limits. Use f.band(a,b,lo,hi,fill) to shade between scalar functions or constant levels.
+
+Use f.step([[x,y],...],color,{where:"post",width:3}) and f.stepBand([[x,lower,upper],...],fill,{where:"post"}) for a held value or interval that changes at each event. For cell centers use where:"mid" to change halfway between centers. Use f.guide(a,b,color) in data coordinates or fig.guide(a,b,color) in canvas coordinates for a dashed reference with clearance for labels.
+
+Use fig.mirrorBars(rect,{rows,left,right,labels:["Left","Right"],rowLabel,valueLabel,focus:[]}) for two nonnegative series mirrored across a shared row-label lane. Pass the arrays as supplied. Numeric labels increase bottom to top. String labels, or order:"input", use the supplied order bottom to top. Focus and p.at(rowIndex,value,"left"|"right") use original row indices. The helper shares one magnitude scale and gives emphasized labels priority over nearby ticks.
 
 For a regular scalar grid, use fig.heatmap(rect,{columns,rows,values,divisor,range,palette,legend,title,xLabel,yLabel}). Columns and rows are ascending bin centers, values is row-major from the lowest y, and divisor defaults to 1. range is the numeric color interval. Optional x and y limits align the heatmap with another plot and crop partial edge bins. Palette defaults to magma. It renders one continuous grid plus the legend and returns the axes mapping p.at(x,y) for data-linked labels. Use fig.callout(p.at(x,y),label,color) for a peak or landmark.
 
@@ -28,7 +32,7 @@ For repeated 3D snapshots, p.scatter(points,{groups,palette}) plots fixed XYZ ro
 
 For a measured gap in a custom plot, f.gap([2,3],[2,5],"Margin",colors.teal.ink) shows and returns 2. It draws the ties, bracket and label from the same data points, which must share x or y.
 
-Use fig.textBox([left,top,width,height],text,{size:20,color,weight:700,align:"left"}) for a label or formula inside an allotted region. It wraps and fits at readable sizes and preserves explicit newlines. Other alignments: center, right.
+Use fig.textBox([left,top,width,height],text,{size:20,color,weight:700,align:"left"}) for a label or formula inside an allotted region. It wraps at readable sizes, preserves explicit newlines, and can use a nearby empty line below a tight box. Other alignments: center, right.
 
 Use fig.strip(rect, values, {columns,captions,brackets}) for ordered cells, such as an array range, candidate cards or state snapshots. The rectangle includes the caption and bracket space. A cell is a value, null for an empty slot, or [value,colors.role,"tint"|"solid"|"outline"]. A bracket is [firstIndex,lastIndex,label,colors.role]; ranges are inclusive and disjoint. Use columns to preserve cell width as a shorter row is centered. Optional palette maps states to colors, and previous outlines state changes and returns their count as strip.changes. strip.x(index) gives the center of a cell.
 

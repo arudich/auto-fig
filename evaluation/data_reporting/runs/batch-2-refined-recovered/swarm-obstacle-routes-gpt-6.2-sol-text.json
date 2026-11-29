@@ -1,0 +1,482 @@
+{
+  "topic": "swarm-obstacle-routes",
+  "model": "gpt-6.2-sol",
+  "mode": "local",
+  "condition": "exact model response replay",
+  "source": "evaluation/data_reporting/runs/batch-2-refined-first/swarm-obstacle-routes-gpt-6.2-sol-text.json",
+  "datasetSha256": "3c86a7bd8b6cab436465d3dea9295561c7b9de97026f72a0954966297944a7e6",
+  "rawSha256": "0f285b601872d80c4c351677ed2e83f2a71538ace699895400a06aa6ccc2f8e5",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "The Swarm Finds Clearance, Then Shortens the Route",
+      "height": 576,
+      "program": "const d=data.dataset, H=d.history, c=d.minimumClearance, first=H.findIndex(r=>r[1]>=c); const dark=colors.black.ink, muted=colors.neutral.ink, teal=colors.teal.ink, orange=colors.orange.ink; const num=(v,n)=>v.toFixed(n).replace('-','−'); const txt=(x,y,s,size,col=dark,a='start')=>fig.text(x,y,s,size,col,a); const box=(x,y,w,h,s,size,col=dark)=>fig.textBox([x,y,w,h],s,{size,color:col,weight:700}); const dash=(a,b,color,pattern)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:color,'stroke-width':1.2,'stroke-dasharray':pattern}); const dot=(p,r,fill)=>draw('circle',{cx:p[0],cy:p[1],r,fill}); txt(24,25,'One particle = one full route. It moves only the two waypoint heights on the dotted rails.',19); txt(24,51,'Each update keeps some momentum and pulls toward the particle’s own best route and the swarm’s best route.',17,muted); dot([32,83],8,colors.orange.fill); draw('circle',{cx:32,cy:83,r:11,fill:'none',stroke:orange,'stroke-dasharray':'3 3'}); txt(50,88,'Obstacle + required buffer',15); fig.line([296,83],[326,83],colors.neutral.ink,1); txt(334,88,'Current candidate',15); fig.line([520,83],[535,83],orange,3); fig.line([535,83],[550,83],teal,3); txt(558,88,'Best-so-far route',15); txt(975,88,'S = start   ·   G = goal',15,muted,'end'); d.snapshots.forEach((s,i)=>{const x=24+327*i, row=H[s.step], ok=row[1]>=c, ink=ok?teal:orange, k=298/8.6; const f=fig.frame([x,138,298,3.85*k],[-4.3,4.3],[-2.05,1.8]); box(x,106,298,27,`Step ${s.step}  ·  ${i===0?'Cuts through disks':s.step===first?'First feasible best':'Shorter, still feasible'}`,18,ink); d.waypointX.forEach(wx=>dash(f.at(wx,1.8),f.at(wx,-2.05),'#a8b1bb','2 4')); d.obstacles.forEach(([ox,oy,r])=>{const [cx,cy]=f.at(ox,oy); draw('circle',{cx,cy,r:r*k,fill:colors.orange.fill,stroke:orange,'stroke-width':1.1}); draw('circle',{cx,cy,r:(r+c)*k,fill:'none',stroke:orange,'stroke-width':1.3,'stroke-dasharray':'4 3'});}); const route=ys=>[d.start,...d.waypointX.map((wx,j)=>[wx,ys[j]]),d.goal].map(p=>f.at(...p)); s.candidates.forEach(ys=>draw('polyline',{points:route(ys).map(p=>p.join(',')).join(' '),fill:'none',stroke:muted,'stroke-opacity':0.24,'stroke-width':1.15})); const best=route(s.leader); fig.path(best,ink,'none',3.3); best.slice(1,-1).forEach(p=>dot(p,3.5,ink)); [0,3].forEach((j)=>{const p=best[j];dot(p,3.6,dark);txt(p[0],p[1]-9,j===0?'S':'G',13,dark,'middle');}); txt(x,295,`Best length  ${num(row[0],3)}  ·  Clearance  ${num(row[1],4)}`,15,ink); txt(x,319,`${row[2]} of ${s.candidates.length} current routes feasible`,15,muted); }); fig.line([24,338],[976,338],'#d7dee5',1); const f=fig.axes([24,347,952,193],{title:'Best-So-Far Clearance (Route Units)',x:[0,H.length-1],y:[-1,0.47],xTicks:[0,3,10,20,30,40],yTicks:[-1,-0.5,0],xLabel:'Optimization step',xLabelGap:17}); f.guide([0,c],[H.length-1,c],teal); f.step(H.slice(0,first+1).map((r,i)=>[i,r[1]]),orange,{where:'post',width:3}); f.step(H.slice(first).map((r,i)=>[i+first,r[1]]),teal,{where:'post',width:3}); const p=f.at(first,H[first][1]); dot(p,4.4,teal); fig.line([p[0]+4,p[1]-2],[p[0]+19,p[1]-14],teal,1); txt(p[0]+24,p[1]-16,`Step ${first}: first feasible best`,15,teal); const q=f.at(H.length-1,H.at(-1)[1]); dot(q,4.4,teal); txt(q[0]-10,q[1]-13,`Minimum clearance: ${num(c,2)}`,15,teal,'end'); txt(24,565,'Negative clearance means a route enters a disk. Once a route meets the buffer, shorter feasible routes take over.',17);",
+      "data": {
+        "dataset": {
+          "start": [
+            -4,
+            0
+          ],
+          "goal": [
+            4,
+            0
+          ],
+          "obstacles": [
+            [
+              -1.3,
+              0.25,
+              1.14
+            ],
+            [
+              1.35,
+              -0.15,
+              1.03
+            ]
+          ],
+          "waypointX": [
+            -2.0,
+            2.0
+          ],
+          "minimumClearance": 0.2,
+          "history": [
+            [
+              8.05033,
+              -0.84988,
+              0
+            ],
+            [
+              8.17005,
+              -0.55818,
+              0
+            ],
+            [
+              8.48307,
+              -0.07981,
+              0
+            ],
+            [
+              8.76825,
+              0.22018,
+              3
+            ],
+            [
+              8.76825,
+              0.22018,
+              14
+            ],
+            [
+              8.76825,
+              0.22018,
+              14
+            ],
+            [
+              8.76825,
+              0.22018,
+              8
+            ],
+            [
+              8.76825,
+              0.22018,
+              3
+            ],
+            [
+              8.76825,
+              0.22018,
+              7
+            ],
+            [
+              8.76825,
+              0.22018,
+              10
+            ],
+            [
+              8.76396,
+              0.21503,
+              11
+            ],
+            [
+              8.76396,
+              0.21503,
+              6
+            ],
+            [
+              8.76396,
+              0.21503,
+              6
+            ],
+            [
+              8.76396,
+              0.21503,
+              9
+            ],
+            [
+              8.76396,
+              0.21503,
+              7
+            ],
+            [
+              8.75921,
+              0.21087,
+              9
+            ],
+            [
+              8.75921,
+              0.21087,
+              7
+            ],
+            [
+              8.75921,
+              0.21087,
+              5
+            ],
+            [
+              8.75921,
+              0.21087,
+              7
+            ],
+            [
+              8.75921,
+              0.21087,
+              12
+            ],
+            [
+              8.75911,
+              0.21156,
+              10
+            ],
+            [
+              8.75911,
+              0.21156,
+              4
+            ],
+            [
+              8.75515,
+              0.20688,
+              7
+            ],
+            [
+              8.75363,
+              0.20428,
+              11
+            ],
+            [
+              8.75308,
+              0.20382,
+              11
+            ],
+            [
+              8.75308,
+              0.20382,
+              6
+            ],
+            [
+              8.75064,
+              0.20114,
+              5
+            ],
+            [
+              8.75006,
+              0.20038,
+              11
+            ],
+            [
+              8.74963,
+              0.20073,
+              9
+            ],
+            [
+              8.74963,
+              0.20073,
+              6
+            ],
+            [
+              8.74963,
+              0.20073,
+              9
+            ],
+            [
+              8.74905,
+              0.2007,
+              9
+            ],
+            [
+              8.74905,
+              0.2007,
+              7
+            ],
+            [
+              8.74905,
+              0.2007,
+              10
+            ],
+            [
+              8.74905,
+              0.2007,
+              7
+            ],
+            [
+              8.74905,
+              0.2007,
+              8
+            ],
+            [
+              8.74905,
+              0.2007,
+              7
+            ],
+            [
+              8.74905,
+              0.2007,
+              6
+            ],
+            [
+              8.74905,
+              0.2007,
+              10
+            ],
+            [
+              8.74781,
+              0.2003,
+              10
+            ],
+            [
+              8.74781,
+              0.2003,
+              6
+            ]
+          ],
+          "snapshots": [
+            {
+              "step": 0,
+              "candidates": [
+                [
+                  -0.24691,
+                  -0.13767
+                ],
+                [
+                  0.10395,
+                  -0.19875
+                ],
+                [
+                  0.01717,
+                  -0.16923
+                ],
+                [
+                  -0.06389,
+                  -0.17319
+                ],
+                [
+                  0.12259,
+                  -0.32289
+                ],
+                [
+                  -0.22979,
+                  -0.31449
+                ],
+                [
+                  -0.29777,
+                  -0.33641
+                ],
+                [
+                  0.18176,
+                  -0.23783
+                ],
+                [
+                  0.22423,
+                  -0.11064
+                ],
+                [
+                  -0.0762,
+                  -0.29377
+                ],
+                [
+                  -0.35593,
+                  -0.0714
+                ],
+                [
+                  -0.08695,
+                  -0.26307
+                ],
+                [
+                  0.05132,
+                  0.04494
+                ],
+                [
+                  -0.03324,
+                  0.2744
+                ]
+              ],
+              "leader": [
+                -0.29777,
+                -0.33641
+              ]
+            },
+            {
+              "step": 3,
+              "candidates": [
+                [
+                  -0.99258,
+                  -1.18147
+                ],
+                [
+                  -1.00274,
+                  -1.44899
+                ],
+                [
+                  -1.02444,
+                  -1.4348
+                ],
+                [
+                  -0.99052,
+                  -1.28294
+                ],
+                [
+                  -0.94808,
+                  -1.76222
+                ],
+                [
+                  -0.66291,
+                  -1.41593
+                ],
+                [
+                  -0.74999,
+                  -1.41136
+                ],
+                [
+                  -1.09725,
+                  -1.43913
+                ],
+                [
+                  -1.12781,
+                  -1.28661
+                ],
+                [
+                  -1.04129,
+                  -1.48196
+                ],
+                [
+                  -0.83013,
+                  -1.37313
+                ],
+                [
+                  -0.4468,
+                  -1.60908
+                ],
+                [
+                  -1.08937,
+                  -1.55019
+                ],
+                [
+                  -1.11817,
+                  -1.61061
+                ]
+              ],
+              "leader": [
+                -1.04129,
+                -1.48196
+              ]
+            },
+            {
+              "step": 40,
+              "candidates": [
+                [
+                  -1.04469,
+                  -1.44083
+                ],
+                [
+                  -1.03185,
+                  -1.45555
+                ],
+                [
+                  -1.03566,
+                  -1.45482
+                ],
+                [
+                  -1.03492,
+                  -1.46193
+                ],
+                [
+                  -1.07021,
+                  -1.45447
+                ],
+                [
+                  -1.04571,
+                  -1.44699
+                ],
+                [
+                  -1.03751,
+                  -1.4596
+                ],
+                [
+                  -1.04334,
+                  -1.44044
+                ],
+                [
+                  -1.0646,
+                  -1.44844
+                ],
+                [
+                  -1.0334,
+                  -1.45433
+                ],
+                [
+                  -1.04625,
+                  -1.45817
+                ],
+                [
+                  -1.03369,
+                  -1.45455
+                ],
+                [
+                  -1.0477,
+                  -1.45843
+                ],
+                [
+                  -1.03935,
+                  -1.45136
+                ]
+              ],
+              "leader": [
+                -1.03686,
+                -1.45494
+              ]
+            }
+          ]
+        }
+      },
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 35,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0,
+        "covered": [],
+        "strokeLabelRisks": [],
+        "croppedGeometryCount": 0,
+        "croppedGeometry": []
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 145,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 145,
+      "renderMs": 144.7
+    }
+  ],
+  "totalMs": 145,
+  "charsPerSecond": 24440,
+  "status": "complete"
+}

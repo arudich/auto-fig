@@ -92,6 +92,10 @@ DATA_REPORT_GUIDE = """Use the supplied dataset and field definitions as the sou
 
 DATA_PLOT_GUIDE = """Use fig.heatmap for regular grids with a labeled color scale. Give chart panels clear heading lanes with fig.axes title or fig.heatmap title. Place callouts beside the evidence with leaders clear of the letters. When the prompt asks to keep a gap or boundary visible, show it with spacing or contrast. Add a label only if it conveys a fact the marks do not already show. For matched 3D snapshots of changing assignments, use p.scatter(points,{groups:currentAssignments,palette}) and reuse those colors for the corresponding centers or trajectories. Preserve the camera and bounds so the reader can follow the same point across views."""
 
+DATA_READING_GUIDE = """For a two-sided comparison on shared rows, call fig.mirrorBars with the original row labels and both series. For sampled values held between events use f.step and f.stepBand. Use f.guide for dashed references, xLabelGap on axes for spacing, and textBox inside an allotted caption lane.
+
+Before showing outcomes of a transformation, give the common input and the meaning of its reference result in the opening visual. Where the main result depends on the subject or population, name what was measured, who was counted and any material scope the source leaves unspecified. Pair unfamiliar event marks with nearby keys. Give central uncertainty its visible scope and supplied method. Place shared settings with the key in the reader's first view of the comparison. Prefer operational units, give color to the evidence it identifies, and omit technical synonyms or raw lists when the picture already conveys their meaning."""
+
 
 def compact_turn(scene):
     if not scene:
@@ -115,7 +119,7 @@ def for_turn(prompt):
         return instructions()
     if isinstance(context,dict) and context.get('drawing_mode')=='compact':
         guide = compact_turn(context.get('scene'))
-        return guide+'\n\n'+DATA_REPORT_GUIDE+'\n'+DATA_PLOT_GUIDE if 'dataset' in context else guide
+        return '\n\n'.join((guide,DATA_REPORT_GUIDE,DATA_PLOT_GUIDE,DATA_READING_GUIDE)) if 'dataset' in context else guide
     if isinstance(context,dict) and context.get('scene'):
         if all(isinstance(p,dict) and p.get('kind')=='composition' for p in context['scene']):
             return '\n\n'.join((COMPOSITION_REVISION, plotting_standards(), composition_signature()))+'\n'
