@@ -2,7 +2,7 @@
 
 [![Progress and the slide-quality decision](progress.png)](progress.png)
 
-[Original QR Figure at full size](../engineering/explanation-brief/qr--luna--projection-probe.png) · [Revised QR Figure at full size](../engineering/qr-introduction/qr--local--reading-order.png) · [Report source](authors/reader-question-3.json)
+ · [Report source](authors/qr-factor-roles-1.json)
 
 <details><summary>Experiment plots and complete run atlas</summary>
 
@@ -227,20 +227,23 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R606](../engineering/explanation-brief-replay/qr--luna--planned.json) | qr | luna · planned | — | — |
 | [R617](../engineering/qr-introduction/qr--local--reading-order-draft.json) | qr | luna · projection-probe | [PNG](../engineering/qr-introduction/qr--local--reading-order-draft.png) | — |
 | [R618](../engineering/qr-introduction/qr--local--reading-order.json) | qr | luna · projection-probe | [PNG](../engineering/qr-introduction/qr--local--reading-order.png) · Reader declined | — |
+| [R630](../engineering/qr-factor-roles/qr--local--caption-draft.json) | qr | luna · retry from saved reader request | [PNG](../engineering/qr-factor-roles/qr--local--caption-draft.png) | — |
+| [R631](../engineering/qr-factor-roles/qr--local--factor-roles.json) | qr | luna · retry from saved reader request | [PNG](../engineering/qr-factor-roles/qr--local--factor-roles.png) | — |
+| [R632](../engineering/qr-factor-roles/qr--local--spacing-draft.json) | qr | luna · retry from saved reader request | [PNG](../engineering/qr-factor-roles/qr--local--spacing-draft.png) | — |
 | [R626](../engineering/qr-review-recovery/qr--local--layout-draft.json) | qr | luna · retry from saved reader request | [PNG](../engineering/qr-review-recovery/qr--local--layout-draft.png) | — |
-| [R627](../engineering/qr-review-recovery/qr--local--shared-plane.json) | qr | luna · retry from saved reader request | [PNG](../engineering/qr-review-recovery/qr--local--shared-plane.png) | — |
+| [R627](../engineering/qr-review-recovery/qr--local--shared-plane.json) | qr | luna · retry from saved reader request | [PNG](../engineering/qr-review-recovery/qr--local--shared-plane.png) · Reader declined | — |
 | [R158](../engineering/sampling-cutoffs/queue-boundary--luna--current.json) | queue-boundary | luna · current | [PNG](../engineering/sampling-cutoffs/queue-boundary--luna--current.png) | Number-line projection, both limits, and selected class agree. Offline replay. Both limits are explicit; the interior case repeats one tick. |
 | [R160](../engineering/sampling-labels/queue-boundary--luna--current.json) | queue-boundary | luna · current | [PNG](../engineering/sampling-labels/queue-boundary--luna--current.png) | Number-line projection, both limits, and selected class agree. Final offline typography labels each internal cutoff once. |
-| [R520](../engineering/queue-smoothing-replay/queue-spike--luna--shortlist.json) | queue-spike | luna · shortlist | [PNG](../engineering/queue-smoothing-replay/queue-spike--luna--shortlist.png) | — |
-| [R159](../engineering/sampling-cutoffs/queue-threshold--luna--current.json) | queue-threshold | luna · current | [PNG](../engineering/sampling-cutoffs/queue-threshold--luna--current.png) | Number-line projection, both limits, and selected class agree. Offline replay. Both limits are explicit; the interior case repeats one tick. |
-| [R161](../engineering/sampling-labels/queue-threshold--luna--current.json) | queue-threshold | luna · current | [PNG](../engineering/sampling-labels/queue-threshold--luna--current.png) | Number-line projection, both limits, and selected class agree. Final offline typography labels each internal cutoff once. |
 
 ### Offline replays · page 9 of 10
 
-[![Offline replays · page 9 of 10](atlas/offline-replays-R621.png)](atlas/offline-replays-R621.png)
+[![Offline replays · page 9 of 10](atlas/offline-replays-R520.png)](atlas/offline-replays-R520.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R520](../engineering/queue-smoothing-replay/queue-spike--luna--shortlist.json) | queue-spike | luna · shortlist | [PNG](../engineering/queue-smoothing-replay/queue-spike--luna--shortlist.png) | — |
+| [R159](../engineering/sampling-cutoffs/queue-threshold--luna--current.json) | queue-threshold | luna · current | [PNG](../engineering/sampling-cutoffs/queue-threshold--luna--current.png) | Number-line projection, both limits, and selected class agree. Offline replay. Both limits are explicit; the interior case repeats one tick. |
+| [R161](../engineering/sampling-labels/queue-threshold--luna--current.json) | queue-threshold | luna · current | [PNG](../engineering/sampling-labels/queue-threshold--luna--current.png) | Number-line projection, both limits, and selected class agree. Final offline typography labels each internal cutoff once. |
 | [R621](authors/reader-question-3.json) | reader-question | 6.2-sol · attempt 3 | [PNG](authors/reader-question-3.png) | — |
 | [R271](authors/review-studio-2.json) | review-studio | 6.2-sol · attempt 2 | [PNG](authors/review-studio-2.png) | — |
 | [R120](../engineering/window-replay/sampling-jitter--luna--payload.json) | sampling-jitter | luna · payload | [PNG](../engineering/window-replay/sampling-jitter--luna--payload.png) · Reader accepted | Same original Luna commands. Equal-scale detail windows expose both measured errors and their 15.9-fold ratio. |
@@ -248,16 +251,16 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R109](../engineering/transfer-replays/shaft-encoder--luna--payload.json) | shaft-encoder | luna · payload | [PNG](../engineering/transfer-replays/shaft-encoder--luna--payload.png) | The original two cosine expressions agree at all six 10 Hz encoder ticks. The measured residual is at floating-point roundoff. Recovered offline. |
 | [R018](../engineering/replays/svd--luna--compact.json) | svd | luna · compact | [PNG](../engineering/replays/svd--luna--compact.png) | — |
 | [R019](../engineering/replays/svd--terra--computed.json) | svd | terra · computed | [PNG](../engineering/replays/svd--terra--computed.png) | — |
-| [R043](../engineering/round2-replays/trie--luna--native.json) | trie | luna · native | — | Replay still rejected: Invalid figure panel field: 'nodes' |
-| [R044](../engineering/round2-replays/trust-region--luna--native.json) | trust-region | luna · native | — | Replay still rejected: Vector calculation failed: TypeError: not a function |
-| [R110](../engineering/transfer-replays/union-find--luna--shortlist.json) | union-find | luna · shortlist | [PNG](../engineering/transfer-replays/union-find--luna--shortlist.png) | The longer heading now renders. Two after-state arrows point past the root into empty space even though the caption states the correct parents. |
 
 ### Offline replays · page 10 of 10
 
-[![Offline replays · page 10 of 10](atlas/offline-replays-R483.png)](atlas/offline-replays-R483.png)
+[![Offline replays · page 10 of 10](atlas/offline-replays-R043.png)](atlas/offline-replays-R043.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R043](../engineering/round2-replays/trie--luna--native.json) | trie | luna · native | — | Replay still rejected: Invalid figure panel field: 'nodes' |
+| [R044](../engineering/round2-replays/trust-region--luna--native.json) | trust-region | luna · native | — | Replay still rejected: Vector calculation failed: TypeError: not a function |
+| [R110](../engineering/transfer-replays/union-find--luna--shortlist.json) | union-find | luna · shortlist | [PNG](../engineering/transfer-replays/union-find--luna--shortlist.png) | The longer heading now renders. Two after-state arrows point past the root into empty space even though the caption states the correct parents. |
 | [R483](../engineering/caption-recovery/voronoi-vertices--luna--candidate.json) | voronoi-vertices | luna · candidate | [PNG](../engineering/caption-recovery/voronoi-vertices--luna--candidate.png) | — |
 | [R045](../engineering/round2-replays/work-stealing--luna--fieldguide.json) | work-stealing | luna · fieldguide | [PNG](../engineering/round2-replays/work-stealing--luna--fieldguide.png) | The same five tasks make a four-slot versus three-slot schedule, visibly moving D to the idle worker. |
 
@@ -951,9 +954,9 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R417](../refinement/runs/red-black-tree--terra--luna/draw-1-attempt-1.json) | red-black-tree | terra · terra--luna draw-1-attempt-1 | [PNG](../refinement/runs/red-black-tree--terra--luna/draw-1-attempt-1.png) | The diagram’s NIL leaves are visibly misaligned/overlapping under D and E, making several paths hard to trace. More importantly, the claim that every path has 3 black nodes is correct only when counting A, C, G and the NIL leaf on the longest path (or A, D/E and NIL on the left), while other branches have fewer black internal nodes; the caption’s wording blurs this distinction. Replace the caption with “Every root-to-NIL path has 3 black nodes, counting NIL” and spread the overlapping NIL boxes under D and E so each child link ends at its own leaf. Preserve: Keep the two contrasting valid paths, the red/black coloring, and the three-step explanation leading to the height bound. |
 | [R418](../refinement/runs/red-black-tree--terra--luna/draw-2-attempt-1.json) | red-black-tree | terra · terra--luna draw-2-attempt-1 | [PNG](../refinement/runs/red-black-tree--terra--luna/draw-2-attempt-1.png) | The example does not actually show equal black counts: A→C→NIL contains only two black nodes (A and C), while A→B→D→NIL contains three (A, D, and NIL); the short path’s NIL is drawn gray, despite the caption saying every NIL is black. Make all NIL leaves visually black, and change the short-path example to one with three black nodes as stated, or correct the stated count and path so the two paths genuinely match. Preserve: Keep the labeled tree and the numbered explanation connecting equal black counts and separated red nodes to the height bound; these make the balancing argument easy to follow. |
 
-### Sol report generation · page 1 of 5
+### Sol report generation · page 1 of 6
 
-[![Sol report generation · page 1 of 5](atlas/Sol-report-generation-R185.png)](atlas/Sol-report-generation-R185.png)
+[![Sol report generation · page 1 of 6](atlas/Sol-report-generation-R185.png)](atlas/Sol-report-generation-R185.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
@@ -968,9 +971,9 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R088](authors/comparison-1.json) | comparison | 6.2-sol · attempt 1 | [PNG](authors/comparison-1.png) | — |
 | [R419](authors/critic-chains-1.json) | critic-chains | 6.2-sol · attempt 1 | [PNG](authors/critic-chains-1.png) | — |
 
-### Sol report generation · page 2 of 5
+### Sol report generation · page 2 of 6
 
-[![Sol report generation · page 2 of 5](atlas/Sol-report-generation-R585.png)](atlas/Sol-report-generation-R585.png)
+[![Sol report generation · page 2 of 6](atlas/Sol-report-generation-R585.png)](atlas/Sol-report-generation-R585.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
@@ -985,9 +988,9 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R202](authors/fft-pairs-1.json) | fft-pairs | 6.2-sol · attempt 1 | [PNG](authors/fft-pairs-1.png) | — |
 | [R187](authors/fft-reader-review-1.json) | fft-reader-review | 6.2-sol · attempt 1 | [PNG](authors/fft-reader-review-1.png) | — |
 
-### Sol report generation · page 3 of 5
+### Sol report generation · page 3 of 6
 
-[![Sol report generation · page 3 of 5](atlas/Sol-report-generation-R192.png)](atlas/Sol-report-generation-R192.png)
+[![Sol report generation · page 3 of 6](atlas/Sol-report-generation-R192.png)](atlas/Sol-report-generation-R192.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
@@ -1002,9 +1005,9 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R446](authors/lbfgs-reader-review-1.json) | lbfgs-reader-review | 6.2-sol · attempt 1 | [PNG](authors/lbfgs-reader-review-1.png) | — |
 | [R371](authors/network-refinement-1.json) | network-refinement | 6.2-sol · attempt 1 | [PNG](authors/network-refinement-1.png) | — |
 
-### Sol report generation · page 4 of 5
+### Sol report generation · page 4 of 6
 
-[![Sol report generation · page 4 of 5](atlas/Sol-report-generation-R142.png)](atlas/Sol-report-generation-R142.png)
+[![Sol report generation · page 4 of 6](atlas/Sol-report-generation-R142.png)](atlas/Sol-report-generation-R142.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
@@ -1014,17 +1017,18 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R322](authors/project-exports-1.json) | project-exports | 6.2-sol · attempt 1 | [PNG](authors/project-exports-1.png) | — |
 | [R323](authors/project-exports-2.json) | project-exports | 6.2-sol · attempt 2 | [PNG](authors/project-exports-2.png) | — |
 | [R525](authors/pulse-review-1.json) | pulse-review | 6.2-sol · attempt 1 | [PNG](authors/pulse-review-1.png) | — |
+| [R633](authors/qr-factor-roles-1.json) | qr-factor-roles | 6.2-sol · attempt 1 | [PNG](authors/qr-factor-roles-1.png) | — |
 | [R472](authors/reader-friction-1.json) | reader-friction | 6.2-sol · attempt 1 | [PNG](authors/reader-friction-1.png) | — |
 | [R619](authors/reader-question-1.json) | reader-question | 6.2-sol · attempt 1 | [PNG](authors/reader-question-1.png) | — |
 | [R620](authors/reader-question-2.json) | reader-question | 6.2-sol · attempt 2 | [PNG](authors/reader-question-2.png) | — |
-| [R536](authors/repeat-repair-1.json) | repeat-repair | 6.2-sol · attempt 1 | — | — |
 
-### Sol report generation · page 5 of 5
+### Sol report generation · page 5 of 6
 
-[![Sol report generation · page 5 of 5](atlas/Sol-report-generation-R537.png)](atlas/Sol-report-generation-R537.png)
+[![Sol report generation · page 5 of 6](atlas/Sol-report-generation-R536.png)](atlas/Sol-report-generation-R536.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R536](authors/repeat-repair-1.json) | repeat-repair | 6.2-sol · attempt 1 | — | — |
 | [R537](authors/repeat-repair-2.json) | repeat-repair | 6.2-sol · attempt 2 | [PNG](authors/repeat-repair-2.png) | — |
 | [R270](authors/review-studio-1.json) | review-studio | 6.2-sol · attempt 1 | — | — |
 | [R401](authors/revision-scope-1.json) | revision-scope | 6.2-sol · attempt 1 | [PNG](authors/revision-scope-1.png) | — |
@@ -1034,6 +1038,13 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R567](authors/structural-review-1.json) | structural-review | 6.2-sol · attempt 1 | [PNG](authors/structural-review-1.png) | — |
 | [R568](authors/structural-review-2.json) | structural-review | 6.2-sol · attempt 2 | [PNG](authors/structural-review-2.png) | — |
 | [R173](authors/threshold-legend-1.json) | threshold-legend | 6.2-sol · attempt 1 | [PNG](authors/threshold-legend-1.png) | — |
+
+### Sol report generation · page 6 of 6
+
+[![Sol report generation · page 6 of 6](atlas/Sol-report-generation-R372.png)](atlas/Sol-report-generation-R372.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
 | [R372](authors/whole-network-1.json) | whole-network | 6.2-sol · attempt 1 | [PNG](authors/whole-network-1.png) | — |
 
 ### Historical blind readers · page 1 of 3
@@ -1322,7 +1333,10 @@ Each keyed row links to its saved record and, when available, its exported figur
 |---|---|---|---|---|
 | [R449](../human/reader-rooms/turns/chain-lbfgs--luna--luna--verified/aaf7f9f9-9a5f-474b-be8a-38d7d40d46b1.json) | L-BFGS · Luna drawer / Luna critic · revised guidance | sol · reader request | [PNG](../human/reader-rooms/images/c7c230e4d10bce97f93c1ea526ddb8b5d37a9b24ab97abd45474627b75a713a8.png) · Reader declined | fix the overlaps between figures and also start over from scratch and make a better figure this is very confusing there is a lot of formulas without much visual aid to understand them the variables are not easily followed the bowl shaped cost function is not clear |
 | [R448](../human/reader-rooms/turns/chain-lbfgs--luna--luna--verified/92b134fb-be66-43d8-b9e0-5ac962faebd6.json) | L-BFGS · Luna drawer / Luna critic · revised guidance | terra · reader request | [PNG](../human/reader-rooms/images/82bc0765e2f2731c5ad29c92a49faa120415a31d3ed349b462edee916c4451dc.png) | Total failure to use feedback.  Try again.  I'm looking for a drastically improved figure. |
+| [R634](../human/reader-rooms/turns/projection-qr-71d7e0fe12/5d5a6a88-67da-4a58-9b85-9766b6f46aae.json) | QR From a Short Prompt | luna · reader request | — | express the relationship between the different lowercase and uppercase variables your first plot has a one and a two which i presume are columns of the matrix capital a but that relationship is not expressed · No new figure. Invalid prompt: your prompt was flagged as potentially violating our usage policy. Please try again with a different prompt: https://platform.openai.com/docs/guides/reasoning#advice-on-prompting |
 | [R629](../human/reader-rooms/turns/projection-qr-71d7e0fe12/7944d945-e449-48be-88fc-4505b71613a0.json) | QR From a Short Prompt | luna · reader request | — | since qr factorization is what this is called and not just qr the title should reflect that and not assume that everybody who reads the figure knew the prompt the figure is pretty effective at communicating the change of basis in qr factorization but it would do even better to illustrate the matrices and to draw more things sharing the same space so that we can see the transformed at work · The provider connection stalled. Auto Fig closed it. Your revision request is saved. |
+| [R635](../human/reader-rooms/turns/projection-qr-71d7e0fe12/e1f4b0c4-1b25-468b-9fb6-33f453bae61a.json) | QR From a Short Prompt | luna · reader request | [PNG](../human/reader-rooms/images/4d2995bfb8f3b4e811ac69584d762eb6d184e008175e47b25c2ffa8ca0b30e0b.png) · Reader declined | express the relationship between lowercase and uppercase letters here a one and a two are the columns of capital a but that relationship is not illustrated also talk about what role q and r individually serve r appears to be some sort of normalized version of the transpose of the columns of a but not even normalized it's unclear from the figure.  the second title says add the first column to the second that action has no clear purpose what is it illustrating are we learning about why q tons are is equal to a are we learning about what q and r are format we should be learning about the purpose of q and r and their individual geometric meaning and why they express it · Partial revision saved. Unknown figure panel. |
+| [R636](../human/reader-rooms/turns/projection-qr-71d7e0fe12/e21df1c2-edc2-4aa8-b7ea-ae47e8488737.json) | QR From a Short Prompt | luna · reader request | — | express the relationship between lowercase and uppercase letters here a one and a two are the columns of capital a but that relationship is not illustrated also talk about what role q and r individually serve r appears to be some sort of normalized version of the transpose of the columns of a but not even normalized it's unclear from the figure.  the second title says add the first column to the second that action has no clear purpose what is it illustrating are we learning about why q tons are is equal to a are we learning about what q and r are format we should be learning about the purpose of q and r and their individual geometric meaning and why they express it · No new figure. Invalid prompt: your prompt was flagged as potentially violating our usage policy. Please try again with a different prompt: https://platform.openai.com/docs/guides/reasoning#advice-on-prompting |
 
 ### Local png export · page 1 of 1
 

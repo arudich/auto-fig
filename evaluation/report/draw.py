@@ -18,6 +18,7 @@ from trial import measure
 
 MODEL='gpt-6.2-sol'
 REQUESTS={
+ 'qr-factor-roles': 'Make a compact visual checkpoint on preventing overlapping figure labels. The main comparison is the actual browser measurements in data.cases. Show the measured number of overlapping text pairs and clipped labels, using zero when there were none. QR and integrator windup are different topics. Use plain Title Case labels and very short lines. Keep vector text well within each column with generous vertical spacing. Include one short explanation of when a colliding panel is stopped. Lead the handoff with the reader decision in data.questionForReader and its consequence. The figures themselves are linked in the chat, so omit paths, identifiers and thumbnails. The reviewed output with overlap was a partial Luna revision; two other attempts were rejected by the provider. Treat these as separate outcomes. The edited QR illustration uses geometry to show why A equals Q times R.',
  'reader-question': "Make a compact checkpoint for the owner of Auto Fig. Use three clearly separated parts. First, show the visual reviewer result on two checked images: a direct reader question elicited the correct new sampling result (B at 0.25), but the focused review got C's changed parent wrong in path halving. Generic review correctly traced the full paths but omitted the explicit second replacement. Explain that data verifies the parent link. Second, say that the original QR received Needs revision and the local revision explains A, Q and R before its worked example, with the exact two PNGs in the linked review room. Third, show exactly the user decision and how it changes our calibration. Do not embed images. Keep statements short, legible, and phrased plainly. Use only supplied data. Do not characterize the revised QR as user approved or assign an overall grader win from these two figures.",
  'claim-evidence': "Generate a restrained research checkpoint. The reader just marked QR Needs Revision, matching the saved forecast. They did not supply a diagnosis. Show the main measured result as a two-column or paired comparison naming all four images. The numbers are named targets (2/4 in each arm), not slide acceptance. Show the SVD example quantitatively: the flawed sketch's input is 90 degrees and output about 61 degrees, while the computed control's output is 90 degrees. Both reviewers wrongly challenged the computed control, and the trace reviewer also blamed the valid sketch inputs. The two arms both missed the absent B-to-display state. Show the decision and the next test from data. Avoid long paragraphs and any user question. No screenshots are supplied. Respect Title Case, simple labels and generous margins. Keep to one compact panel.",
  'explanation-brief': 'Draw a short editorial research decision figure for the project owner. Show clean, partial and missing outputs on the same two development prompts, then separate the conditional projection prototype on QR and gravity (different sample). Show how the two QR component lengths change, or how a single gravity angle cannot demonstrate a comparison. Give the next research choice. Use three legible groups. No claims of reader acceptance or measured speed advantages across unmatched tasks. Candidates are linked outside the figure.',
@@ -133,6 +134,14 @@ def replay_report(name,source_attempt,attempt):
 
 
 def data_for(name, study=None):
+    if name=='qr-factor-roles':
+        saved=json.loads((ENG/'qr-factor-roles/assessment.json').read_bytes())
+        cases=[dict(name=c['name'],overlapPairs=sum(p['overlapCount'] for p in c['layout']['panels']),
+                    clippedLabels=sum(len(p['clipped']) for p in c['layout']['panels'])) for c in saved['cases']]
+        return dict(cases=cases, questionForReader=saved['questionForReader'],
+                    consequence=saved['consequence'], implementation=saved['implementation'],
+                    providerRejections=sum(a['state']=='failed' for a in saved['attempts']),
+                    partialFigures=sum(a['state']=='partial' for a in saved['attempts']))
     if name=='reader-question':
         from runpy import run_path
         return run_path(str(ROOT/'evaluation/feedback/reader-question/score.py'))['report_data']()

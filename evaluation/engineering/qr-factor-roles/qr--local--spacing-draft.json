@@ -1,0 +1,96 @@
+{
+  "mode": "offline",
+  "sourceBatch": "qr-review-recovery",
+  "source": "qr--luna--retry.json",
+  "condition": "factor roles editorial revision",
+  "originalQuestion": "Explain QR factorization geometrically.",
+  "basisRevision": "shared-plane-8eb77bb11e",
+  "parentSha256": "8eb77bb11e29aad11d8b53ecf54eadf511cc6c6199946c31e5b6711ccc9dc94d",
+  "readerRequest": "e1f4b0c4-1b25-468b-9fb6-33f453bae61a",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "factor-roles",
+      "kind": "vector",
+      "span": "full",
+      "height": 650,
+      "headline": "QR Factorization Rebuilds Columns",
+      "titleRole": "subtitle",
+      "title": "Perpendicular Directions and Their Weights",
+      "data": {
+        "A": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "Q": [
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "R": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "columns": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "directions": [
+          [
+            0.7071067811865475,
+            0.7071067811865475
+          ],
+          [
+            -0.7071067811865475,
+            0.7071067811865475
+          ]
+        ],
+        "secondParallel": [
+          1.0,
+          1.0
+        ]
+      },
+      "program": "const ink='#203448', teal='#146c5a', purple='#72548e', muted='#516575';\nconst blue='#355f97', amber='#9a551c', lineColor='#d2dde2';\nfunction text(x,y,label,size=19,color=ink,weight=550,anchor='start'){\n  draw('text',{x,y,'font-size':size,'font-weight':weight,fill:color,'text-anchor':anchor},label);\n}\nfunction line(a,b,color=lineColor,w=1.3){fig.line(a,b,color,w);}\nfunction heading(x,y,label){text(x,y,label,24,ink,720);}\n\nheading(20,42,'Track Both Columns on One Grid');\ntext(20,70,'The dotted axes follow the two new directions.',17,muted);\nconst origin=[235,407], scale=142;\nconst point=([x,y])=>[origin[0]+scale*x,origin[1]-scale*y];\nconst arrow=(u,v,color)=>fig.arrow(point(u),point(v),color);\nconst [a1,a2]=data.columns, [q1,q2]=data.directions, foot=data.secondParallel;\nfor(let x=-1;x<=1;x++) line(point([x,0]),point([x,2.15]));\nfor(let y=0;y<=2;y++) line(point([-1.2,y]),point([1.55,y]));\nfor(const v of [q1,q2]){\n  const end=point(v.map(t=>t*1.77));\n  draw('line',{x1:origin[0],y1:origin[1],x2:end[0],y2:end[1],stroke:'#a7b6bf','stroke-width':1.2,'stroke-dasharray':'5 5'});\n}\narrow([0,0],a1,blue);arrow([0,0],a2,amber);\narrow([0,0],q1,teal);arrow([0,0],q2,purple);\narrow(foot,a2,purple);\nfig.circle(...origin,3.7,ink);\nline(point([.07,.07]),point([0,.14]),muted);line(point([0,.14]),point([-.07,.07]),muted);\ntext(397,268,'a₁',23,blue,730);\ntext(189,130,'a₂',23,amber,730);\ntext(307,320,'q₁',22,teal,730);\ntext(92,320,'q₂',22,purple,730);\ntext(335,193,'√2 q₂',22,purple,720);\ntext(23,456,'a₁ is along q₁. Reaching a₂ also takes a move along q₂.',17,muted,600);\n\nline([507,21],[507,465]);\nheading(541,42,'Read the Three Matrices');\nfunction matrix(x,y,name,factor,arr,heads,headColors,cellColor,shadow){\n  text(x,y+14,name,28,ink,740);\n  if(factor)text(x+49,y+14,factor,21,ink,620);\n  const bx=x+129;\n  if(shadow)draw('rect',{x:bx+49,y:y-16,width:38,height:65,rx:4,fill:'#fcf1df'});\n  line([bx+8,y-17],[bx,y-17],ink,2);\n  line([bx,y-17],[bx,y+49],ink,2);\n  line([bx,y+49],[bx+8,y+49],ink,2);\n  line([bx+88,y-17],[bx+96,y-17],ink,2);\n  line([bx+96,y-17],[bx+96,y+49],ink,2);\n  line([bx+96,y+49],[bx+88,y+49],ink,2);\n  heads.forEach((h,i)=>text(bx+26+i*44,y-27,h,17,headColors[i],730,'middle'));\n  arr.forEach((row,j)=>row.forEach((v,i)=>text(bx+26+i*44,y+9+j*29,String(v).replace('-','−'),22,cellColor(j,i),660,'middle')));\n}\nconst orig=['a₁','a₂'],origColors=[blue,amber], basis=['q₁','q₂'],basisColors=[teal,purple];\nmatrix(543,103,'A =','',data.A,orig,origColors,(_j,i)=>origColors[i],true);\ntext(797,100,'Original',20,ink,700);text(797,125,'columns',20,ink,700);\nmatrix(543,222,'Q =','1/√2',data.Q,basis,basisColors,(_j,i)=>basisColors[i]);\ntext(797,204,'Perpendicular',20,ink,700);text(797,229,'unit directions',20,ink,700);\nmatrix(543,349,'R =','√2',data.R,orig,origColors,(j)=>basisColors[j],true);\ntext(797,342,'Amount along q₁',18,teal,700);text(797,379,'Amount along q₂',18,purple,700);\ntext(544,456,'Each column of R gives the weights for the same column of A.',17,muted,600);\n\nline([20,486],[984,486]);\nheading(20,531,'Rebuild Each Column by Adding Its Components');\ntext(28,579,'a₁  =',24,blue,720);text(103,579,'√2 q₁',24,teal,720);text(177,579,'+  0 q₂',24,purple,720);\ntext(29,612,'The first column needs no q₂ component.',16,muted);\ntext(381,579,'a₂  =',24,amber,720);text(458,579,'√2 q₁',24,teal,720);text(534,579,'+  √2 q₂',24,purple,720);\ntext(381,612,'The two weighted directions meet at the a₂ tip.',16,muted);\ndraw('rect',{x:765,y:544,width:211,height:67,rx:8,fill:'#eef4f4'});\ntext(871,584,'A = QR',29,ink,740,'middle');\n"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "factor-roles",
+        "labelCount": 49,
+        "clipped": [
+          "Each column of R gives the weights for the same column of A."
+        ],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "imageSha256": "0795d9849bb6ccdb27cfd63afa7da391d69df469c7a9e6e50cf5b8c9c57d5b2a",
+  "room": "projection-qr-71d7e0fe12",
+  "revision": "factor-roles-0795d9849b"
+}

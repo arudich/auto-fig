@@ -543,5 +543,26 @@
       "evaluation/engineering/qr-review-recovery/qr--luna--retry.json",
       "evaluation/engineering/qr-review-recovery/qr--local--shared-plane.png"
     ]
+  },
+  {
+    "id": "vector-label-guard",
+    "themes": [
+      "legibility",
+      "revision-depth"
+    ],
+    "layer": "Browser renderer",
+    "change": "Check vector text and math labels at the drawing boundary before applying each new panel. Give the retry the names of the overlapping or clipped labels. Allow projection panels accepted by the backend to reach the screen.",
+    "signal": "Obvious measured label collisions or clipping cannot replace the currently displayed scene.",
+    "sample": "The reader-rejected QR revision and a saved integrator-windup draft with collisions. A clean edited QR and a normal projection retry are controls.",
+    "result": "Rejected QR contained one overlap pair and two clipped labels. Integrator windup contained one overlap. The edited QR contained neither. The Chrome regression blocked the exact QR panel, carried the reason into the retry, and saved the projection.",
+    "decision": "Ship this guard for newly streamed vector panels. Treat two provider declines separately from the partial Luna drawing. Use the one-click reader grade for the QR revision.",
+    "sources": [
+      "evaluation/engineering/qr-factor-roles/assessment.json",
+      "evaluation/engineering/qr-factor-roles/qr--local--factor-roles.png",
+      "evaluation/report/authors/qr-factor-roles-1.png"
+    ],
+    "reviewedSources": [
+      "1df1e73d-7a8a-4e8b-b779-b8930b48735d"
+    ]
   }
 ]
