@@ -24,6 +24,18 @@ MATH_ESCAPE = re.compile(r'''\\(?:
     (?P<control>[A-Za-z]{2,})(?![A-Za-z])
 )''', re.X)
 PRELUDE = """
+// Older QuickJS builds lack the standard relative array index.
+if (!Array.prototype.at) Object.defineProperty(Array.prototype, 'at', {
+  configurable: true, writable: true,
+  value: function at(index) {
+    'use strict';
+    if (this == null) throw new TypeError('Array.prototype.at needs a receiver.');
+    const length = Math.min(Number.MAX_SAFE_INTEGER, Math.max(0, Math.trunc(+this.length) || 0));
+    const offset = Math.trunc(+index) || 0;
+    const position = offset < 0 ? length + offset : offset;
+    return position >= 0 && position < length ? this[position] : undefined;
+  }
+});
 const marks=[];
 function draw(tag,attrs,text=''){
   if(tag==='arrow'){

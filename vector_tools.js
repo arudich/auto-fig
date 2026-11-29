@@ -148,10 +148,11 @@ const fig = (() => {
   }
   // The rectangle includes room for axis labels. All returned plot helpers use data units.
   function axes([left,top,width,height], {x,y,xLabel='',yLabel='',xTicks,yTicks,title='',gridlines=true,xLabelGap=20}={}) {
-    if (width<180 || height<145 || ![left,top,width,height].every(Number.isFinite))
-      throw Error('Give axes a rectangle at least 180 wide and 145 high.');
-    if (!Number.isFinite(xLabelGap) || xLabelGap<20 || xLabelGap>55)
-      throw Error('Use an xLabelGap between 20 and 55.');
+    if (width<180 || height<135 || ![left,top,width,height].every(Number.isFinite))
+      throw Error('Give axes a rectangle at least 180 wide and 135 high.');
+    if (!Number.isFinite(xLabelGap) || xLabelGap<0 || xLabelGap>55)
+      throw Error('Use a nonnegative xLabelGap up to 55.');
+    xLabelGap=Math.max(20,xLabelGap);
     const inset=title && yLabel ? 26 : 0;
     const w=width-75,h=height-79-inset-(xLabel ? xLabelGap-20 : 0);
     const horizontal=[left+56,top+32+inset,w,h];
@@ -172,10 +173,17 @@ const fig = (() => {
       if(gridlines)line(p,f.at(tick,ymax),grid,1);
       text(p[0],bottom+15,number(tick),15,muted);
     }
-    for (const tick of ticks(yTicks,y,Math.max(2,Math.min(7,Math.floor(h/44))))) {
+    const verticalTicks=ticks(yTicks,y,Math.max(2,Math.min(7,Math.floor(h/44))));
+    const tickLabels=new Set();
+    // Keep the zero label first, then favor the ends when the axis is short.
+    for(const tick of [0,verticalTicks[0],verticalTicks[verticalTicks.length-1],...verticalTicks]) {
+      if(verticalTicks.includes(tick) && [...tickLabels].every(other=>Math.abs(tick-other)*h/(ymax-ymin)>=18))
+        tickLabels.add(tick);
+    }
+    for (const tick of verticalTicks) {
       const p=f.at(xmin,tick);
       if(gridlines)line(p,f.at(xmax,tick),grid,1);
-      text(p[0]-8,p[1],number(tick),15,muted,'end');
+      if(tickLabels.has(tick))text(p[0]-8,p[1],number(tick),15,muted,'end');
     }
     f.line([xmin,ymin],[xmax,ymin],muted,1.5);
     f.line([xmin,ymin],[xmin,ymax],muted,1.5);
@@ -186,10 +194,12 @@ const fig = (() => {
   }
   function mirrorBars([x,y,width,height], {
     rows, left, right, labels=['Left','Right'], rowLabel='', valueLabel='', focus=[],
+    order='numeric',
     palette=[{ink:'#285f89',fill:'#6797bb'},{ink:'#197064',fill:'#54a395'}]
   }) {
     if (![x,y,width,height].every(Number.isFinite) || width<340 || height<170 ||
         !Array.isArray(rows) || rows.length<2 || rows.length>240 ||
+        !['numeric','input'].includes(order) ||
         ![left,right].every(series=>Array.isArray(series) && series.length===rows.length &&
           series.every(v=>Number.isFinite(v) && v>=0)) ||
         !focus.every(i=>Number.isInteger(i) && i>=0 && i<rows.length))
@@ -198,7 +208,10 @@ const fig = (() => {
     const scaleMax = maximum*1.06;
     const center = x+width/2, leftZero=center-34, rightZero=center+34;
     const span = width/2-47, top=y+36, bottom=y+height-57, pitch=(bottom-top)/rows.length;
-    const rowY = i => bottom-(i+.5)*pitch;
+    const indices=rows.map((_,i)=>i);
+    if(order==='numeric' && rows.every(Number.isFinite))indices.sort((a,b)=>rows[a]-rows[b]);
+    const ranks=new Map(indices.map((i,rank)=>[i,rank]));
+    const rowY = i => bottom-(ranks.get(i)+.5)*pitch;
     const at = (i,value,side='right') =>
       [side==='left' ? leftZero-span*value/scaleMax : rightZero+span*value/scaleMax,rowY(i)];
     for (const [side,name,zero,tone,series] of [
@@ -220,11 +233,11 @@ const fig = (() => {
     }
     if(rowLabel)text(center,y+17,rowLabel,16,ink);
     const stride=stepsForRows(rows.length, pitch);
-    const wanted=[...new Set([...focus,...rows.map((_,i)=>i).filter(i=>i%stride===0)])];
+    const wanted=[...new Set([...focus,...indices.filter((_,i)=>i%stride===0)])];
     const placed=[];
     for (const i of wanted) {
-      if(placed.some(j=>Math.abs(i-j)*pitch<20) || (!focus.includes(i) &&
-          focus.some(j=>Math.abs(i-j)*pitch<22)))continue;
+      if(placed.some(j=>Math.abs(rowY(i)-rowY(j))<20) || (!focus.includes(i) &&
+          focus.some(j=>Math.abs(rowY(i)-rowY(j))<22)))continue;
       text(center,rowY(i),rows[i],focus.includes(i)?16:14,focus.includes(i)?ink:'#4f6472');
       placed.push(i);
     }

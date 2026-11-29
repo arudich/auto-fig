@@ -51,6 +51,39 @@ class VectorTests(unittest.TestCase):
         self.assertIn('29',labels)
         self.assertNotIn('30',labels)
 
+    def test_mirrored_numeric_rows_retain_indices_after_ordering(self):
+        art=ElementTree.fromstring(figures.render(dict(kind='vector',height=375,program="""
+            const c=fig.mirrorBars([150,20,700,324],{rows:[60,40,20],
+                left:[4,3,2],right:[8,7,6],focus:[0,2]});
+            fig.text(...c.at(0,4,'left'),'First input');
+        """)))
+        labels={label.text:label for label in art.findall('{*}text')}
+        self.assertLess(float(labels['60'].get('y')),float(labels['20'].get('y')))
+        self.assertEqual(labels['60'].get('y'),labels['First input'].get('y'))
+
+    def test_tight_axis_label_gap_uses_a_readable_minimum(self):
+        program="fig.axes([20,20,720,139],{x:[0,1],y:[0,1],xLabel:'Time',xLabelGap:%d});"
+        small=figures.render(dict(kind='vector',height=360,program=program%17))
+        default=figures.render(dict(kind='vector',height=360,program=program%20))
+        self.assertEqual(small,default)
+
+    def test_relative_array_index_inside_vector_programs(self):
+        art=ElementTree.fromstring(figures.render(dict(kind='vector',height=240,program="""
+            const rows=['First','Last'];
+            fig.text(80,50,rows.at(-1));
+            fig.text(80,100,rows.at(-3) ?? rows.at());
+        """)))
+        self.assertEqual([p.text for p in art.findall('{*}text')],['Last','First'])
+
+    def test_short_axes_keep_zero_without_printing_colliding_tick_labels(self):
+        art=ElementTree.fromstring(figures.render(dict(kind='vector',height=240,program="""
+            fig.axes([20,20,720,139],{x:[0,40],xTicks:[0,40],y:[-1,.4],yTicks:[-1,-.5,0,.2]});
+        """)))
+        labels=[mark.text for mark in art.findall('{*}text')]
+        self.assertIn('−1',labels)
+        self.assertEqual(labels.count('0'),2)
+        self.assertNotIn('0.2',labels)
+
     def test_heatmap_uses_one_contiguous_raster_and_ascending_data_coordinates(self):
         import base64
         from io import BytesIO
