@@ -97,6 +97,30 @@ class VectorTests(unittest.TestCase):
             self.assertEqual([(int(dot.get('cx')),int(dot.get('cy'))) for dot in view.findall('{*}circle')],
                              [(x,y),(x,y)])
 
+    def test_vector_views_use_shared_data_and_run_through_the_stream_and_revision(self):
+        import json
+        from app import events
+        panel = dict(op='panel', id='paired', kind='vector', title='Read Both States',
+                     height=240, views=[{'label':'Start','x':75},{'label':'Finish','x':85}],
+                     data={'value':'A'},program="fig.probe([view.x,h/2],data.value);")
+        first = next(events([json.dumps(panel)]))
+        root = ElementTree.fromstring(first['svg'])
+        self.assertEqual([label.text for label in root.findall('{*}text')], ['Start','Finish'])
+        panes = root.findall('{*}svg')
+        self.assertEqual([p.get('x') for p in panes], ['40','514'])
+        self.assertEqual([p.get('width') for p in panes], ['446','446'])
+        self.assertEqual([p.find('{*}circle').get('cx') for p in panes], ['75','85'])
+        edit = dict(op='editVector', id='paired', edits=[dict(find='data.value',put='data.value+"!"')])
+        changed = next(events([json.dumps(edit)], scene=[first['command']]))
+        self.assertEqual(changed['command']['views'],panel['views'])
+        self.assertEqual(changed['svg'].count('>A!</text>'),2)
+        for invalid in (
+            dict(panel,views=[]),dict(panel,views=[{'label':'Start'},{}]),
+            dict(panel,viewBounds=[40,0,920,281]),dict(panel,viewBounds=[-1,0,920,200]),
+        ):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                figures.render(invalid)
+
     def test_state_rows_reject_inconsistent_or_unreadable_data(self):
         for box, rows in [
             ([0,0,600,220], "[['Start',[1,2]], ['Update',[3]]]"),

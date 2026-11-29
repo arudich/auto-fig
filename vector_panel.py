@@ -84,6 +84,24 @@ def vector(panel):
         raise ValueError('Vector height must be 180–1800.')
     if not isinstance(source,str) or not 1<=len(source)<=40000:
         raise ValueError('Supply a vector program of at most 40000 characters.')
+    if 'views' in panel:
+        views = panel['views']
+        bounds = panel.get('viewBounds', [40, 0, 920, height])
+        if (not isinstance(views,list) or not 2<=len(views)<=3 or
+                not all(isinstance(v,dict) and isinstance(v.get('label'),str) and
+                        1<=len(v['label'].strip())<=52 for v in views)):
+            raise ValueError('Supply two or three views with short labels.')
+        if (not isinstance(bounds,list) or len(bounds)!=4 or
+                not all(type(v) in (int,float) and math.isfinite(v) for v in bounds)):
+            raise ValueError('Supply finite left, top, width and height for viewBounds.')
+        x,y,w,h = bounds
+        if x<0 or y<0 or w<=0 or h<=0 or x+w>1000 or y+h>height:
+            raise ValueError('Give the matched views enough space inside the panel.')
+        encoded = json.dumps(views,ensure_ascii=True,allow_nan=False,separators=(',',':'))
+        source = ('fig.compare('+json.dumps(bounds)+',JSON.parse('+json.dumps(encoded)+'),'
+                  '(view,w,h)=>{\n'+source+'\n});')
+    elif 'viewBounds' in panel:
+        raise ValueError('Supply views when setting viewBounds.')
     if 'data' in panel:
         encoded=json.dumps(panel['data'],ensure_ascii=True,allow_nan=False,separators=(',',':'))
         source='const data=JSON.parse('+json.dumps(encoded)+');\n'+source

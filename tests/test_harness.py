@@ -31,6 +31,14 @@ class HarnessTests(unittest.TestCase):
         self.assertNotIn('spatial-first',input_context([], [], 'Plot the experimental points against temperature.'))
         self.assertNotIn('spatial-first',input_context([], [{'id':'p'}], 'Change the points in the selection window.'))
 
+    def test_matched_layout_is_retrieved_for_explicit_first_turn_comparisons(self):
+        from harness import MATCHED_VIEW_GUIDE, for_turn, input_context
+        for text in ('Show the two frames side by side.', 'Compare the two runs on the same scale.'):
+            prompt=input_context([],[],text)
+            self.assertEqual(for_turn(prompt),instructions()+'\n\n'+MATCHED_VIEW_GUIDE)
+        self.assertNotIn(MATCHED_VIEW_GUIDE,for_turn(input_context([],[],'Draw two points.')))
+        self.assertNotIn(MATCHED_VIEW_GUIDE,for_turn(input_context([],[{'id':'p'}],'Put them side by side.')))
+
     def test_every_production_route_keeps_the_shared_editorial_brief_and_custom_drawing(self):
         import json
         from harness import ROOT, ROUTE_KINDS, for_turn
