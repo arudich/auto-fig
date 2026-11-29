@@ -1,0 +1,116 @@
+{
+  "id": "green-theorem",
+  "model": "gpt-6.2-sol",
+  "condition": "earlier",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "curl_tiles",
+      "kind": "vector",
+      "span": "full",
+      "headline": "From Local Curl to Boundary Circulation",
+      "title": "Follow the shared edge, then see what survives",
+      "height": 565,
+      "program": "const teal='#146c5a', red='#a12e36', ink='#213040', muted='#526477'; const text=(x,y,s,n=23,c=ink,w=400)=>draw('text',{x,y,fill:c,'font-size':n,'font-weight':w,'text-anchor':'middle'},s); const line=(x,y,u,v,c,w=3)=>draw('line',{x1:x,y1:y,x2:u,y2:v,stroke:c,'stroke-width':w,'stroke-linecap':'round'}); function arrow(x,y,u,v,c){line(x,y,u,v,c,3.5); const a=Math.atan2(v-y,u-x), L=12,B=6; const p=[u,v], q=[u-L*Math.cos(a)+B*Math.sin(a),v-L*Math.sin(a)-B*Math.cos(a)], r=[u-L*Math.cos(a)-B*Math.sin(a),v-L*Math.sin(a)+B*Math.cos(a)]; draw('polygon',{points:[p,q,r].map(t=>t.join(',')).join(' '),fill:c});} function tiles(x,split){const y=92,b=248,m=x+165,r=x+330; draw('rect',{x,y,width:330,height:156,fill:'#c4e8dd','fill-opacity':0.36,stroke:teal,'stroke-width':2}); for(const k of [x+82.5,x+247.5]){arrow(k+25,y,k-25,y,teal);arrow(k-25,b,k+25,b,teal);} arrow(x,142,x,197,teal);arrow(r,197,r,142,teal); if(split){line(m,y,m,b,red,2);arrow(m-8,197,m-8,142,red);arrow(m+8,142,m+8,197,red);text(m-35,177,'+I',23,red,650);text(m+35,177,'−I',23,red,650);text(x+66,177,'A',23,muted);text(r-66,177,'B',23,muted);}else{text(m,179,'A ∪ B',25,teal,650);}} text(231,49,'Add the two counterclockwise loops',24,ink,650);text(769,49,'Only the outside loop remains',24,ink,650);tiles(66,true);tiles(604,false);arrow(452,170,548,170,ink);text(231,284,'Same edge, opposite directions',20,muted);text(769,284,'The outer edges keep their directions',20,muted);text(500,328,'I = ∫ along the shared edge upward F · dr; downward gives −I.',21,red);line(65,356,935,356,'#d4dde5',1.5);draw('rect',{x:75,y:398,width:123,height:123,fill:'#c4e8dd','fill-opacity':0.36,stroke:teal,'stroke-width':2});arrow(157,398,116,398,teal);arrow(116,521,157,521,teal);arrow(75,441,75,480,teal);arrow(198,480,198,441,teal);text(136.5,455,'ΔA',24,teal,650);text(136.5,480,'tile area',16,muted);text(585,401,'On a tiny tile, curl is circulation per unit area:',23,ink,650);text(585,443,'tile circulation ≈ (∂Q/∂x − ∂P/∂y) ΔA',25,ink);text(585,476,'for a smooth planar field F = (P, Q)',20,muted);text(585,516,'Add the tiles and let their size go to zero:',21,muted);text(585,551,'∮∂R F · dr = ∬R (∂Q/∂x − ∂P/∂y) dA',27,teal,650);"
+    }
+  ],
+  "prompt": "Circulation around adjacent little tiles has opposite contributions on each shared edge. Adding them leaves only the outer boundary, suggesting the relation between local curl and boundary circulation.",
+  "instructionsSha256": "e3d2f722e5436d566205d38dc46b849929e1ba31088c989469b74530296a8d1a",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Circulation around adjacent little tiles has opposite contributions on each shared edge. Adding them leaves only the outer boundary, suggesting the relation between local curl and boundary circulation."
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 4028,
+  "firstRenderedPanelMs": 22873,
+  "panels": [
+    {
+      "id": "curl_tiles",
+      "kind": "vector",
+      "readyMs": 22873,
+      "renderMs": 137.76
+    }
+  ],
+  "usage": {
+    "input_tokens": 2763,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1085,
+    "output_tokens_details": {
+      "reasoning_tokens": 140
+    },
+    "total_tokens": 3848,
+    "attribution": {
+      "items": {
+        "msg_04db3661dffe0164016b0b86dbf12487d2aca91d80cf1bab87": {
+          "input_tokens": 49,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 49,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_04db3661dffe0164016b0b86df859087d2b3073fb497b534e9": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 945,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 945
+            }
+          ]
+        },
+        "rs_04db3661dffe0164016b0b86df859487d284fefe80e85ff160": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 140
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2712,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 22874,
+  "charsPerSecond": 127,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"curl_tiles\",\"kind\":\"vector\",\"span\":\"full\",\"headline\":\"From Local Curl to Boundary Circulation\",\"title\":\"Follow the shared edge, then see what survives\",\"height\":565,\"program\":\"const teal='#146c5a', red='#a12e36', ink='#213040', muted='#526477'; const text=(x,y,s,n=23,c=ink,w=400)=>draw('text',{x,y,fill:c,'font-size':n,'font-weight':w,'text-anchor':'middle'},s); const line=(x,y,u,v,c,w=3)=>draw('line',{x1:x,y1:y,x2:u,y2:v,stroke:c,'stroke-width':w,'stroke-linecap':'round'}); function arrow(x,y,u,v,c){line(x,y,u,v,c,3.5); const a=Math.atan2(v-y,u-x), L=12,B=6; const p=[u,v], q=[u-L*Math.cos(a)+B*Math.sin(a),v-L*Math.sin(a)-B*Math.cos(a)], r=[u-L*Math.cos(a)-B*Math.sin(a),v-L*Math.sin(a)+B*Math.cos(a)]; draw('polygon',{points:[p,q,r].map(t=>t.join(',')).join(' '),fill:c});} function tiles(x,split){const y=92,b=248,m=x+165,r=x+330; draw('rect',{x,y,width:330,height:156,fill:'#c4e8dd','fill-opacity':0.36,stroke:teal,'stroke-width':2}); for(const k of [x+82.5,x+247.5]){arrow(k+25,y,k-25,y,teal);arrow(k-25,b,k+25,b,teal);} arrow(x,142,x,197,teal);arrow(r,197,r,142,teal); if(split){line(m,y,m,b,red,2);arrow(m-8,197,m-8,142,red);arrow(m+8,142,m+8,197,red);text(m-35,177,'+I',23,red,650);text(m+35,177,'−I',23,red,650);text(x+66,177,'A',23,muted);text(r-66,177,'B',23,muted);}else{text(m,179,'A ∪ B',25,teal,650);}} text(231,49,'Add the two counterclockwise loops',24,ink,650);text(769,49,'Only the outside loop remains',24,ink,650);tiles(66,true);tiles(604,false);arrow(452,170,548,170,ink);text(231,284,'Same edge, opposite directions',20,muted);text(769,284,'The outer edges keep their directions',20,muted);text(500,328,'I = ∫ along the shared edge upward F · dr; downward gives −I.',21,red);line(65,356,935,356,'#d4dde5',1.5);draw('rect',{x:75,y:398,width:123,height:123,fill:'#c4e8dd','fill-opacity':0.36,stroke:teal,'stroke-width':2});arrow(157,398,116,398,teal);arrow(116,521,157,521,teal);arrow(75,441,75,480,teal);arrow(198,480,198,441,teal);text(136.5,455,'ΔA',24,teal,650);text(136.5,480,'tile area',16,muted);text(585,401,'On a tiny tile, curl is circulation per unit area:',23,ink,650);text(585,443,'tile circulation ≈ (∂Q/∂x − ∂P/∂y) ΔA',25,ink);text(585,476,'for a smooth planar field F = (P, Q)',20,muted);text(585,516,'Add the tiles and let their size go to zero:',21,muted);text(585,551,'∮∂R F · dr = ∬R (∂Q/∂x − ∂P/∂y) dA',27,teal,650);\"}",
+  "status": "complete",
+  "elapsedMs": 22874,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "curl_tiles",
+        "labelCount": 17,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

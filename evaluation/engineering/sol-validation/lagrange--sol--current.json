@@ -1,0 +1,122 @@
+{
+  "id": "lagrange",
+  "model": "gpt-6.2-sol",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "constrained-optimum",
+      "kind": "vector",
+      "headline": "Constrained Optima: The Objective Contour Shares a Tangent With the Feasible Curve",
+      "title": "A Regular Constrained Minimum",
+      "span": "full",
+      "height": 440,
+      "program": "const blue='#355f97',teal='#146c5a',ink='#202c38',muted='#526171',light='#bdcfe5'; const X=275,Y=245,S=90; const at=(x,y)=>[X+S*x,Y-S*y]; const text=(x,y,t,s=19,c=ink)=>fig.text(x,y,t,s,c,'start'); const curve=(fn,a,b,col,w)=>fig.path(Array.from({length:301},(_,i)=>fn(a+(b-a)*i/300)),col,'none',w); const p=at(0,1); for(const k of [0.5,2,1]){const r=Math.sqrt(k);curve(t=>at(r*Math.cos(t),r*Math.sin(t)),0,2*Math.PI,k===1?blue:light,k===1?4:2.5);const [lx,ly]=at(r*0.72,-r*Math.sqrt(1-0.72**2));draw('rect',{x:lx-15,y:ly-12,width:30,height:24,rx:5,fill:'white'});fig.text(lx,ly,String(k),17,blue);} draw('line',{x1:168,y1:p[1],x2:393,y2:p[1],stroke:muted,'stroke-width':2,'stroke-dasharray':'7 6'}); curve(x=>at(x,1+x*x/4),-2.22,2.22,teal,4); fig.path([[275,143],[287,143],[287,155]],muted,'none',1.5); fig.arrow(p,[275,69],ink); draw('circle',{cx:p[0],cy:p[1],r:5.5,fill:ink,stroke:'white','stroke-width':1.5}); text(111,37,'Feasible Curve',19,teal); fig.line([127,53],at(-1.85,1+1.85**2/4),teal,1.5); text(290,75,'Shared Normal',18); text(402,155,'Shared Tangent',17,muted); text(289,174,'Minimum',17); fig.line([75,410],[103,410],blue,4); text(113,410,'Objective Contours (Labeled by $f$)',18,blue); fig.line([555,39],[555,405],'#dce3e9',1.5); text(588,57,'Illustrative Example',23); text(588,92,'Objective: $f(x,y)=x^2+y^2$',19,blue); text(588,124,'Constraint: $g(x,y)=y-1-x^2/4=0$',19,teal); text(588,162,'The lowest contour that meets',19); text(588,188,'the feasible curve is $f=1$.',19); fig.line([588,219],[946,219],'#dce3e9',1.5); text(588,252,'Why the Tangents Match',23); text(588,287,'At an optimum, moving along the',19); text(588,313,'feasible tangent changes $f$ by zero',19); text(588,339,'to first order. Both gradients are',19); text(588,365,'normal to that tangent:',19); text(588,400,'$\\\\nabla f=\\\\lambda\\\\nabla g$   with   $\\\\nabla g\\\\ne 0$.',22);"
+    }
+  ],
+  "prompt": "Place contour lines beside a feasible curve. Show the geometric condition at a regular constrained optimum.",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Place contour lines beside a feasible curve. Show the geometric condition at a regular constrained optimum."
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 15822,
+  "firstRenderedPanelMs": 32391,
+  "panels": [
+    {
+      "id": "constrained-optimum",
+      "kind": "vector",
+      "readyMs": 32391,
+      "renderMs": 237.89
+    }
+  ],
+  "usage": {
+    "input_tokens": 6194,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1522,
+    "output_tokens_details": {
+      "reasoning_tokens": 698
+    },
+    "total_tokens": 7716,
+    "attribution": {
+      "items": {
+        "msg_0e780269115aa954016b0b86fda16887d2970242142528192c": {
+          "input_tokens": 35,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 35,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0e780269115aa954016b0b870cddb487d2ae2637272febcfe1": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 824,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 824
+            }
+          ]
+        },
+        "rs_0e780269115aa954016b0b870934d087d2a53d7cefab03a231": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        },
+        "rs_0e780269115aa954016b0b870cb4a887d29c114b8027c8e6ea": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 182
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6157,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 32393,
+  "charsPerSecond": 128,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"constrained-optimum\",\"kind\":\"vector\",\"headline\":\"Constrained Optima: The Objective Contour Shares a Tangent With the Feasible Curve\",\"title\":\"A Regular Constrained Minimum\",\"span\":\"full\",\"height\":440,\"program\":\"const blue='#355f97',teal='#146c5a',ink='#202c38',muted='#526171',light='#bdcfe5'; const X=275,Y=245,S=90; const at=(x,y)=>[X+S*x,Y-S*y]; const text=(x,y,t,s=19,c=ink)=>fig.text(x,y,t,s,c,'start'); const curve=(fn,a,b,col,w)=>fig.path(Array.from({length:301},(_,i)=>fn(a+(b-a)*i/300)),col,'none',w); const p=at(0,1); for(const k of [0.5,2,1]){const r=Math.sqrt(k);curve(t=>at(r*Math.cos(t),r*Math.sin(t)),0,2*Math.PI,k===1?blue:light,k===1?4:2.5);const [lx,ly]=at(r*0.72,-r*Math.sqrt(1-0.72**2));draw('rect',{x:lx-15,y:ly-12,width:30,height:24,rx:5,fill:'white'});fig.text(lx,ly,String(k),17,blue);} draw('line',{x1:168,y1:p[1],x2:393,y2:p[1],stroke:muted,'stroke-width':2,'stroke-dasharray':'7 6'}); curve(x=>at(x,1+x*x/4),-2.22,2.22,teal,4); fig.path([[275,143],[287,143],[287,155]],muted,'none',1.5); fig.arrow(p,[275,69],ink); draw('circle',{cx:p[0],cy:p[1],r:5.5,fill:ink,stroke:'white','stroke-width':1.5}); text(111,37,'Feasible Curve',19,teal); fig.line([127,53],at(-1.85,1+1.85**2/4),teal,1.5); text(290,75,'Shared Normal',18); text(402,155,'Shared Tangent',17,muted); text(289,174,'Minimum',17); fig.line([75,410],[103,410],blue,4); text(113,410,'Objective Contours (Labeled by $f$)',18,blue); fig.line([555,39],[555,405],'#dce3e9',1.5); text(588,57,'Illustrative Example',23); text(588,92,'Objective: $f(x,y)=x^2+y^2$',19,blue); text(588,124,'Constraint: $g(x,y)=y-1-x^2/4=0$',19,teal); text(588,162,'The lowest contour that meets',19); text(588,188,'the feasible curve is $f=1$.',19); fig.line([588,219],[946,219],'#dce3e9',1.5); text(588,252,'Why the Tangents Match',23); text(588,287,'At an optimum, moving along the',19); text(588,313,'feasible tangent changes $f$ by zero',19); text(588,339,'to first order. Both gradients are',19); text(588,365,'normal to that tangent:',19); text(588,400,'$\\\\\\\\nabla f=\\\\\\\\lambda\\\\\\\\nabla g$   with   $\\\\\\\\nabla g\\\\\\\\ne 0$.',22);\"}",
+  "status": "complete",
+  "elapsedMs": 32393,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "constrained-optimum",
+        "labelCount": 19,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

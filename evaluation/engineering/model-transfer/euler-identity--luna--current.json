@@ -1,0 +1,21 @@
+{
+  "id": "euler-identity",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [],
+  "prompt": "Start with z(0)=1 and z′=iz. Multiplying by i rotates a velocity vector a quarter-turn relative to position. The motion has unit speed on the unit circle. Explain why half a turn yields Euler’s identity.",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Start with z(0)=1 and z′=iz. Multiplying by i rotates a velocity vector a quarter-turn relative to position. The motion has unit speed on the unit circle. Explain why half a turn yields Euler’s identity."
+  },
+  "timeoutSeconds": 55,
+  "reasoningEffort": "low",
+  "firstTextMs": 4768,
+  "error": "Use Unicode for mathematical notation in the headline, title or key. Place typeset equations inside the drawing.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"euler\",\"kind\":\"vector\",\"headline\":\"Why Half a Turn Gives Euler’s Identity\",\"title\":\"For $z′=iz$, Velocity Stays Tangent to the Unit Circle\",\"height\":600,\"program\":\"const cx=470,cy=320,R=190; draw('circle',{cx,cy,r:R,fill:'none',stroke:'#355f97','stroke-width':3});\\n// Half-turn arc, from the start at 1 to the endpoint -1\\nconst pts=[]; for(let j=0;j<=80;j++){const a=-Math.PI*j/80; pts.push([cx+R*Math.cos(a),cy+R*Math.sin(a)]);} fig.path(pts,'#146c5a','none',5);\\n// Direction arrow on the arc\\nfig.arrow([cx+R*Math.cos(-Math.PI*.47),cy+R*Math.sin(-Math.PI*.47)],[cx+R*Math.cos(-Math.PI*.52),cy+R*Math.sin(-Math.PI*.52)],'#146c5a');\\n// axes\\nfig.line([cx-R-35,cy],[cx+R+40,cy],'#777',1.5); fig.line([cx,cy-R-35],[cx,cy+R+35],'#777',1.5);\\n// key points: t=0, pi/2, pi\\nconst p0=[cx+R,cy], pm=[cx,cy-R], pe=[cx-R,cy];\\nfor(const p of [p0,pm,pe]) fig.circle(p[0],p[1],6,'#355f97');\\nfig.text(cx+R+12,cy+25,'z(0)=1',19,'#222','start');\\nfig.text(cx+14,cy-R-12,'z(π/2)=i',19,'#222','start');\\nfig.text(cx-R-14,cy+28,'z(π)=−1',19,'#222','end');\\n// initial position and velocity vectors\\nfig.arrow([cx,cy],p0,'#355f97'); fig.text(cx+80,cy-15,'position  z=1',17,'#355f97','middle');\\nfig.arrow(p0,[p0[0],p0[1]-78],'#a12e36'); fig.text(p0[0]-8,p0[1]-91,'velocity  z′=i',17,'#a12e36','end');\\n// midpoint tangent velocity leftward\\nfig.arrow(pm,[pm[0]-78,pm[1]],'#a12e36'); fig.text(pm[0]-86,pm[1]+27,'z′=iz=−1',17,'#a12e36','end');\\nfig.text(cx,cy+42,'|z|=1 · speed |z′|=1 · angle advances at 1 rad/s',18,'#333','middle');\\nfig.text(750,145,'z′=iz turns z by 90°',20,'#222','middle');\\nfig.text(750,181,'so velocity is tangent, same length as z',17,'#444','middle');\\nfig.text(750,225,'A half-turn takes t=π',22,'#146c5a','middle');\\nfig.text(750,267,'z(t)=e^{it}=cos t+i sin t',20,'#222','middle');\\nfig.text(750,326,'At t=π:',19,'#444','middle');\\nfig.text(750,365,'e^{iπ}=z(π)=−1',24,'#355f97','middle');\\nfig.text(750,411,'therefore  e^{iπ}+1=0',24,'#146c5a','middle');\"}",
+  "status": "failed",
+  "elapsedMs": 19646
+}

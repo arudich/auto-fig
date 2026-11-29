@@ -1,0 +1,124 @@
+{
+  "id": "poisson-surface",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "projection",
+      "kind": "vector",
+      "headline": "Pressure Projection Couples a Global Solve to Local Corrections",
+      "title": "A Pressure Solve Removes Divergence from Provisional Velocity",
+      "height": 650,
+      "program": "const teal='#146c5a', pale='#c4e8dd', blue='#355f97', bluep='#d9e8fa', red='#a12e36', redp='#f9d9d8', ink='#263746', gray='#758394';\nfunction txt(x,y,s,size=18,color=ink,anchor='middle',weight='normal'){draw('text',{x,y,'font-size':size,fill:color,'text-anchor':anchor,'font-weight':weight},s)}\nfunction line(x1,y1,x2,y2,color=gray,w=2,dash=''){draw('line',{x1,y1,x2,y2,stroke:color,'stroke-width':w,'stroke-dasharray':dash})}\nfunction arrow(x1,y1,x2,y2,color,w=3){line(x1,y1,x2,y2,color,w);let a=Math.atan2(y2-y1,x2-x1),h=9;draw('polygon',{points:`${x2},${y2} ${x2-h*Math.cos(a-.45)},${y2-h*Math.sin(a-.45)} ${x2-h*Math.cos(a+.45)},${y2-h*Math.sin(a+.45)}`,fill:color})}\nfunction cell(cx,cy,label,fill){draw('rect',{x:cx-30,y:cy-28,width:60,height:56,rx:5,fill,stroke:'#b7c3ce','stroke-width':1.5});txt(cx,cy+6,label,17,ink,'middle','bold')}\nfunction arrowCell(x,y,dx,dy,color=blue){arrow(x,y,x+dx,y+dy,color,3)}\ntxt(28,55,'ONE CELL GRID · illustrative 3×3 patch',16,gray,'start','bold');\nconst gx=60,gy=95,sx=82,sy=82;\nfor(let r=0;r<3;r++)for(let c=0;c<3;c++)cell(gx+c*sx,gy+r*sy,`p${r+1}${c+1}`,bluep);\n// provisional velocity arrows on faces; visibly convergent into center\narrowCell(49,gy+sy,25,0,red);arrowCell(2*gx+sx+31,gy+sy,-25,0,red);\narrowCell(gx+sx,gy+sy-32,0,23,red);arrowCell(gx+sx,gy+2*sy+32,0,-23,red);\ntxt(60,374,'Provisional velocity u*',18,red,'start','bold');txt(60,401,'inflow to center ⇒ positive divergence',15,ink,'start');\n// global pressure coupling\nconst bx=370,by=124;txt(558,55,'GLOBAL PRESSURE SOLVE',17,blue,'middle','bold');\nfor(let r=0;r<3;r++)for(let c=0;c<3;c++)cell(bx+c*70,by+r*70,`p${r+1}${c+1}`,r===1&&c===1?redp:bluep);\nfor(let r=0;r<3;r++)for(let c=0;c<3;c++){let x=bx+c*70,y=by+r*70;if(c<2)line(x+30,y,x+40,y,blue,3);if(r<2)line(x,y+28,x,y+42,blue,3)}\ntxt(558,371,'∇²p = (ρ/Δt) ∇·u*',19,ink,'middle','bold');txt(558,400,'Poisson equation: neighboring-cell links',15,blue);\ntxt(558,425,'make one solve depend across the domain',15,blue);\n// connector\narrow(286,220,348,220,gray,2);txt(317,198,'divergence',14,gray);\n// local correction panel\nline(40,454,960,454,'#d6dee6',2);\ntxt(28,492,'LOCAL VELOCITY CORRECTION',17,teal,'start','bold');\n// face between two cells and pressure difference\ncell(330,565,'pL',bluep);cell(510,565,'pR',bluep);\narrow(362,565,478,565,blue,3);txt(420,536,'pressure gradient ∂p/∂x',15,blue);\narrow(330,625,394,625,red,3);arrow(510,625,446,625,teal,3);txt(420,657,'u = u* − (Δt/ρ) ∇p',19,ink,'middle','bold');\ntxt(710,552,'Each face uses only its adjacent',17,ink,'start');txt(710,578,'pressure values: Δp = pR − pL.',17,ink,'start');txt(710,614,'The solve is global; applying its',17,teal,'start','bold');txt(710,640,'gradient is local.',17,teal,'start','bold');"
+    }
+  ],
+  "prompt": "Pressure projection removes the divergent component of a provisional incompressible velocity field. A pressure solve couples distant cells, while the final correction uses local pressure differences.",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Pressure projection removes the divergent component of a provisional incompressible velocity field. A pressure solve couples distant cells, while the final correction uses local pressure differences."
+  },
+  "timeoutSeconds": 55,
+  "reasoningEffort": "low",
+  "firstTextMs": 888,
+  "firstRenderedPanelMs": 22017,
+  "panels": [
+    {
+      "id": "projection",
+      "kind": "vector",
+      "readyMs": 22017,
+      "renderMs": 138.27
+    }
+  ],
+  "usage": {
+    "input_tokens": 6207,
+    "input_tokens_details": {
+      "cached_tokens": 6016,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 2312,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 8519,
+    "attribution": {
+      "items": {
+        "msg_0de305a25a765006016b0b8617f1a887d298062572f53de274": {
+          "input_tokens": 48,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 48,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0de305a25a765006016b0b8618686487d2bce3feb63dac1f3c": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1174,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1174
+            }
+          ]
+        },
+        "msg_0de305a25a765006016b0b862d8a1c87d290f8a2beef8bbd9f": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1138,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1138
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6157,
+          "cached_tokens": 6016,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"projection\",\"kind\":\"vector\",\"headline\":\"Pressure Projection Couples a Global Solve to Local Corrections\",\"title\":\"A Pressure Solve Removes Divergence from Provisional Velocity\",\"height\":650,\"program\":\"const teal='#146c5a', pale='#c4e8dd', blue='#355f97', bluep='#d9e8fa', red='#a12e36', redp='#f9d9d8', ink='#263746', gray='#758394';\\nfunction txt(x,y,s,size=18,color=ink,anchor='middle',weight='normal'){draw('text',{x,y,'font-size':size,fill:color,'text-anchor':anchor,'font-weight':weight},s)}\\nfunction line(x1,y1,x2,y2,color=gray,w=2,dash=''){draw('line',{x1,y1,x2,y2,stroke:color,'stroke-width':w,'stroke-dasharray':dash})}\\nfunction arrow(x1,y1,x2,y2,color,w=3){line(x1,y1,x2,y2,color,w);let a=Math.atan2(y2-y1,x2-x1),h=9;draw('polygon',{points:`${x2},${y2} ${x2-h*Math.cos(a-.45)},${y2-h*Math.sin(a-.45)} ${x2-h*Math.cos(a+.45)},${y2-h*Math.sin(a+.45)}`,fill:color})}\\nfunction cell(cx,cy,label,fill){draw('rect',{x:cx-30,y:cy-28,width:60,height:56,rx:5,fill,stroke:'#b7c3ce','stroke-width':1.5});txt(cx,cy+6,label,17,ink,'middle','bold')}\\nfunction arrowCell(x,y,dx,dy,color=blue){arrow(x,y,x+dx,y+dy,color,3)}\\ntxt(28,55,'ONE CELL GRID · illustrative 3×3 patch',16,gray,'start','bold');\\nconst gx=60,gy=95,sx=82,sy=82;\\nfor(let r=0;r<3;r++)for(let c=0;c<3;c++)cell(gx+c*sx,gy+r*sy,`p${r+1}${c+1}`,bluep);\\n// provisional velocity arrows on faces; visibly convergent into center\\narrowCell(49,gy+sy,25,0,red);arrowCell(2*gx+sx+31,gy+sy,-25,0,red);\\narrowCell(gx+sx,gy+sy-32,0,23,red);arrowCell(gx+sx,gy+2*sy+32,0,-23,red);\\ntxt(60,374,'Provisional velocity u*',18,red,'start','bold');txt(60,401,'inflow to center ⇒ positive divergence',15,ink,'start');\\n// global pressure coupling\\nconst bx=370,by=124;txt(558,55,'GLOBAL PRESSURE SOLVE',17,blue,'middle','bold');\\nfor(let r=0;r<3;r++)for(let c=0;c<3;c++)cell(bx+c*70,by+r*70,`p${r+1}${c+1}`,r===1&&c===1?redp:bluep);\\nfor(let r=0;r<3;r++)for(let c=0;c<3;c++){let x=bx+c*70,y=by+r*70;if(c<2)line(x+30,y,x+40,y,blue,3);if(r<2)line(x,y+28,x,y+42,blue,3)}\\ntxt(558,371,'∇²p = (ρ/Δt) ∇·u*',19,ink,'middle','bold');txt(558,400,'Poisson equation: neighboring-cell links',15,blue);\\ntxt(558,425,'make one solve depend across the domain',15,blue);\\n// connector\\narrow(286,220,348,220,gray,2);txt(317,198,'divergence',14,gray);\\n// local correction panel\\nline(40,454,960,454,'#d6dee6',2);\\ntxt(28,492,'LOCAL VELOCITY CORRECTION',17,teal,'start','bold');\\n// face between two cells and pressure difference\\ncell(330,565,'pL',bluep);cell(510,565,'pR',bluep);\\narrow(362,565,478,565,blue,3);txt(420,536,'pressure gradient ∂p/∂x',15,blue);\\narrow(330,625,394,625,red,3);arrow(510,625,446,625,teal,3);txt(420,657,'u = u* − (Δt/ρ) ∇p',19,ink,'middle','bold');\\ntxt(710,552,'Each face uses only its adjacent',17,ink,'start');txt(710,578,'pressure values: Δp = pR − pL.',17,ink,'start');txt(710,614,'The solve is global; applying its',17,teal,'start','bold');txt(710,640,'gradient is local.',17,teal,'start','bold');\"}\"} \n Alice{\"op\":\"panel\",\"id\":\"projection\",\"kind\":\"vector\",\"headline\":\"Pressure Projection Couples a Global Solve to Local Corrections\",\"title\":\"A Pressure Solve Removes Divergence from Provisional Velocity\",\"height\":650,\"program\":\"const teal='#146c5a', pale='#c4e8dd', blue='#355f97', bluep='#d9e8fa', red='#a12e36', redp='#f9d9d8', ink='#263746', gray='#758394';\\nfunction txt(x,y,s,size=18,color=ink,anchor='middle',weight='normal'){draw('text',{x,y,'font-size':size,fill:color,'text-anchor':anchor,'font-weight':weight},s)}\\nfunction line(x1,y1,x2,y2,color=gray,w=2,dash=''){draw('line',{x1,y1,x2,y2,stroke:color,'stroke-width':w,'stroke-dasharray':dash})}\\nfunction arrow(x1,y1,x2,y2,color,w=3){line(x1,y1,x2,y2,color,w);let a=Math.atan2(y2-y1,x2-x1),h=9;draw('polygon',{points:`${x2},${y2} ${x2-h*Math.cos(a-.45)},${y2-h*Math.sin(a-.45)} ${x2-h*Math.cos(a+.45)},${y2-h*Math.sin(a+.45)}`,fill:color})}\\nfunction cell(cx,cy,label,fill){draw('rect',{x:cx-30,y:cy-28,width:60,height:56,rx:5,fill,stroke:'#b7c3ce','stroke-width':1.5});txt(cx,cy+6,label,17,ink,'middle','bold')}\\nfunction arrowCell(x,y,dx,dy,color=blue){arrow(x,y,x+dx,y+dy,color,3)}\\ntxt(28,55,'ONE CELL GRID · illustrative 3×3 patch',16,gray,'start','bold');\\nconst gx=60,gy=95,sx=82,sy=82;\\nfor(let r=0;r<3;r++)for(let c=0;c<3;c++)cell(gx+c*sx,gy+r*sy,`p${r+1}${c+1}`,bluep);\\narrowCell(49,gy+sy,25,0,red);arrowCell(2*gx+sx+31,gy+sy,-25,0,red);\\narrowCell(gx+sx,gy+sy-32,0,23,red);arrowCell(gx+sx,gy+2*sy+32,0,-23,red);\\ntxt(60,374,'Provisional velocity u*',18,red,'start','bold');txt(60,401,'inflow to center ⇒ positive divergence',15,ink,'start');\\nconst bx=370,by=124;txt(558,55,'GLOBAL PRESSURE SOLVE',17,blue,'middle','bold');\\nfor(let r=0;r<3;r++)for(let c=0;c<3;c++)cell(bx+c*70,by+r*70,`p${r+1}${c+1}`,r===1&&c===1?redp:bluep);\\nfor(let r=0;r<3;r++)for(let c=0;c<3;c++){let x=bx+c*70,y=by+r*70;if(c<2)line(x+30,y,x+40,y,blue,3);if(r<2)line(x,y+28,x,y+42,blue,3)}\\ntxt(558,371,'∇²p = (ρ/Δt) ∇·u*',19,ink,'middle','bold');txt(558,400,'Poisson equation: neighboring-cell links',15,blue);\\ntxt(558,425,'make one solve depend across the domain',15,blue);\\narrow(286,220,348,220,gray,2);txt(317,198,'divergence',14,gray);\\nline(40,454,960,454,'#d6dee6',2);\\ntxt(28,492,'LOCAL VELOCITY CORRECTION',17,teal,'start','bold');\\ncell(330,565,'pL',bluep);cell(510,565,'pR',bluep);\\narrow(362,565,478,565,blue,3);txt(420,536,'pressure gradient ∂p/∂x',15,blue);\\narrow(330,625,394,625,red,3);arrow(510,625,446,625,teal,3);txt(420,657,'u = u* − (Δt/ρ) ∇p',19,ink,'middle','bold');\\ntxt(710,552,'Each face uses only its adjacent',17,ink,'start');txt(710,578,'pressure values: Δp = pR − pL.',17,ink,'start');txt(710,614,'The solve is global; applying its',17,teal,'start','bold');txt(710,640,'gradient is local.',17,teal,'start','bold');\"}\"}",
+  "status": "failed",
+  "elapsedMs": 42391,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "projection",
+        "labelCount": 35,
+        "clipped": [
+          "u = u* − (Δt/ρ) ∇p"
+        ],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

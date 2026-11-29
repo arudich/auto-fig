@@ -1,0 +1,109 @@
+{
+  "id": "wavelets",
+  "model": "gpt-6-luna",
+  "condition": "earlier",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "wavelet",
+      "kind": "vector",
+      "title": "Short windows locate the burst; long windows resolve the slow cycle",
+      "headline": "Wavelets Trade Time Resolution for Frequency Resolution",
+      "height": 650,
+      "program": "draw('rect',{x:0,y:0,width:1000,height:650,fill:'#fff'}); draw('text',{x:58,y:48,'font-size':20,'font-weight':'bold',fill:'#355f97'},'Same signal: slow oscillation + brief high-frequency burst'); draw('line',{x1:70,y1:190,x2:930,y2:190,stroke:'#aaa','stroke-width':1}); draw('line',{x1:70,y1:390,x2:930,y2:390,stroke:'#aaa','stroke-width':1}); draw('line',{x1:70,y1:560,x2:930,y2:560,stroke:'#aaa','stroke-width':1}); draw('text',{x:70,y:115,'font-size':18,fill:'#333'},'Signal'); draw('text',{x:70,y:270,'font-size':18,fill:'#146c5a'},'Fine scale · short support'); draw('text',{x:70,y:450,'font-size':18,fill:'#355f97'},'Coarse scale · long support'); const x0=115,x1=920, ymid=155, amp=39; let pts=[]; for(let i=0;i<=400;i++){let x=x0+(x1-x0)*i/400,t=i/400; let y=ymid-amp*Math.sin(2*Math.PI*3*t); let burst=Math.exp(-Math.pow((t-.57)/.055,2))*20*Math.sin(2*Math.PI*42*t); y-=burst; pts.push(x+','+y)} draw('polyline',{points:pts.join(' '),fill:'none',stroke:'#333','stroke-width':2.4}); draw('rect',{x:515,y:90,width:110,height:108,fill:'#f9d9d8',opacity:.5,stroke:'#a12e36','stroke-width':2}); draw('text',{x:570,y:82,'font-size':16,'text-anchor':'middle',fill:'#a12e36'},'burst'); // fine localized response\nlet fine=[]; for(let i=0;i<=240;i++){let x=115+(805)*i/240,t=i/240; let env=Math.exp(-Math.pow((t-.57)/.075,2)); let y=320-58*env; fine.push(x+','+y)} draw('polyline',{points:fine.join(' '),fill:'none',stroke:'#146c5a','stroke-width':4}); draw('rect',{x:528,y:292,width:84,height:68,fill:'none',stroke:'#146c5a','stroke-width':2}); draw('text',{x:570,y:375,'font-size':15,'text-anchor':'middle',fill:'#146c5a'},'when?'); // coarse scale representation\nlet coarse=[]; for(let i=0;i<=240;i++){let x=115+805*i/240,t=i/240; let y=480-37*Math.sin(2*Math.PI*3*t); coarse.push(x+','+y)} draw('polyline',{points:coarse.join(' '),fill:'none',stroke:'#355f97','stroke-width':3}); draw('rect',{x:275,y:430,width:480,height:105,fill:'none',stroke:'#355f97','stroke-width':2}); draw('text',{x:515,y:550,'font-size':15,'text-anchor':'middle',fill:'#355f97'},'long support averages over many fast cycles; slow rhythm is visible'); draw('line',{x1:570,y1:203,x2:570,y2:282,stroke:'#a12e36','stroke-width':2}); draw('polygon',{points:'565,275 575,275 570,285',fill:'#a12e36'}); draw('text',{x:650,y:317,'font-size':15,fill:'#146c5a'},'brief, sharp response keeps event time'); draw('text',{x:115,y:615,'font-size':15,fill:'#555'},'Time →');"
+    }
+  ],
+  "prompt": "A short high-frequency burst interrupts a slow oscillation. A wavelet transform uses short supports at fine scales and longer ones at coarse scales, retaining when an event occurred.",
+  "instructionsSha256": "e3d2f722e5436d566205d38dc46b849929e1ba31088c989469b74530296a8d1a",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "A short high-frequency burst interrupts a slow oscillation. A wavelet transform uses short supports at fine scales and longer ones at coarse scales, retaining when an event occurred."
+  },
+  "timeoutSeconds": 55,
+  "reasoningEffort": "low",
+  "firstTextMs": 792,
+  "firstRenderedPanelMs": 17544,
+  "panels": [
+    {
+      "id": "wavelet",
+      "kind": "vector",
+      "readyMs": 17544,
+      "renderMs": 142.26
+    }
+  ],
+  "usage": {
+    "input_tokens": 2765,
+    "input_tokens_details": {
+      "cached_tokens": 2560,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 929,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3694,
+    "attribution": {
+      "items": {
+        "msg_02026eaffc75c122016b0b851e4b7c87d28693e7bf7216b7ce": {
+          "input_tokens": 51,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 51,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_02026eaffc75c122016b0b851eb6b487d2a70681629cc806f0": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 929,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 929
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2712,
+          "cached_tokens": 2560,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 17546,
+  "charsPerSecond": 159,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"wavelet\",\"kind\":\"vector\",\"title\":\"Short windows locate the burst; long windows resolve the slow cycle\",\"headline\":\"Wavelets Trade Time Resolution for Frequency Resolution\",\"height\":650,\"program\":\"draw('rect',{x:0,y:0,width:1000,height:650,fill:'#fff'}); draw('text',{x:58,y:48,'font-size':20,'font-weight':'bold',fill:'#355f97'},'Same signal: slow oscillation + brief high-frequency burst'); draw('line',{x1:70,y1:190,x2:930,y2:190,stroke:'#aaa','stroke-width':1}); draw('line',{x1:70,y1:390,x2:930,y2:390,stroke:'#aaa','stroke-width':1}); draw('line',{x1:70,y1:560,x2:930,y2:560,stroke:'#aaa','stroke-width':1}); draw('text',{x:70,y:115,'font-size':18,fill:'#333'},'Signal'); draw('text',{x:70,y:270,'font-size':18,fill:'#146c5a'},'Fine scale · short support'); draw('text',{x:70,y:450,'font-size':18,fill:'#355f97'},'Coarse scale · long support'); const x0=115,x1=920, ymid=155, amp=39; let pts=[]; for(let i=0;i<=400;i++){let x=x0+(x1-x0)*i/400,t=i/400; let y=ymid-amp*Math.sin(2*Math.PI*3*t); let burst=Math.exp(-Math.pow((t-.57)/.055,2))*20*Math.sin(2*Math.PI*42*t); y-=burst; pts.push(x+','+y)} draw('polyline',{points:pts.join(' '),fill:'none',stroke:'#333','stroke-width':2.4}); draw('rect',{x:515,y:90,width:110,height:108,fill:'#f9d9d8',opacity:.5,stroke:'#a12e36','stroke-width':2}); draw('text',{x:570,y:82,'font-size':16,'text-anchor':'middle',fill:'#a12e36'},'burst'); // fine localized response\\nlet fine=[]; for(let i=0;i<=240;i++){let x=115+(805)*i/240,t=i/240; let env=Math.exp(-Math.pow((t-.57)/.075,2)); let y=320-58*env; fine.push(x+','+y)} draw('polyline',{points:fine.join(' '),fill:'none',stroke:'#146c5a','stroke-width':4}); draw('rect',{x:528,y:292,width:84,height:68,fill:'none',stroke:'#146c5a','stroke-width':2}); draw('text',{x:570,y:375,'font-size':15,'text-anchor':'middle',fill:'#146c5a'},'when?'); // coarse scale representation\\nlet coarse=[]; for(let i=0;i<=240;i++){let x=115+805*i/240,t=i/240; let y=480-37*Math.sin(2*Math.PI*3*t); coarse.push(x+','+y)} draw('polyline',{points:coarse.join(' '),fill:'none',stroke:'#355f97','stroke-width':3}); draw('rect',{x:275,y:430,width:480,height:105,fill:'none',stroke:'#355f97','stroke-width':2}); draw('text',{x:515,y:550,'font-size':15,'text-anchor':'middle',fill:'#355f97'},'long support averages over many fast cycles; slow rhythm is visible'); draw('line',{x1:570,y1:203,x2:570,y2:282,stroke:'#a12e36','stroke-width':2}); draw('polygon',{points:'565,275 575,275 570,285',fill:'#a12e36'}); draw('text',{x:650,y:317,'font-size':15,fill:'#146c5a'},'brief, sharp response keeps event time'); draw('text',{x:115,y:615,'font-size':15,fill:'#555'},'Time →');\"}",
+  "status": "complete",
+  "elapsedMs": 17546,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "wavelet",
+        "labelCount": 9,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

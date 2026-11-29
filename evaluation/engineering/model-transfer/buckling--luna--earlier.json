@@ -1,0 +1,114 @@
+{
+  "id": "buckling",
+  "model": "gpt-6-luna",
+  "condition": "earlier",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "buckling",
+      "kind": "vector",
+      "title": "A Small Bend Can Grow Before the Material Yields",
+      "headline": "Why a slender column buckles below yield",
+      "height": 600,
+      "program": "// Two matched columns: same material, load, and end support; only slenderness differs.\ndraw('text',{x:250,y:52,'font-size':24,'font-weight':'bold','text-anchor':'middle'},'Short column');\ndraw('text',{x:750,y:52,'font-size':24,'font-weight':'bold','text-anchor':'middle'},'Slender column');\ndraw('text',{x:250,y:87,'font-size':18,'text-anchor':'middle'},'shorter, stiffer');\ndraw('text',{x:750,y:87,'font-size':18,'text-anchor':'middle'},'same material, much longer');\n// Axial load arrows\nfor (const x of [250,750]) { draw('line',{x1:x,y1:116,x2:x,y2:145,stroke:'#333','stroke-width':3}); draw('polygon',{points:`${x-8},140 ${x+8},140 ${x},152`,fill:'#333'}); draw('text',{x,y:108,'font-size':19,'text-anchor':'middle'},'P'); }\n// Column shapes and slight initial imperfection\n// short stays essentially straight\ndraw('line',{x1:250,y1:170,x2:250,y2:390,stroke:'#355f97','stroke-width':24,'stroke-linecap':'round'});\ndraw('line',{x1:750,y1:170,x2:750,y2:390,stroke:'#355f97','stroke-width':18,'stroke-linecap':'round'});\ndraw('path',{d:'M750 170 C730 230 770 320 750 390',fill:'none',stroke:'#a12e36','stroke-width':5});\ndraw('text',{x:785,y:270,'font-size':19,fill:'#a12e36'},'tiny sideways bend');\n// Supports\nfor(const x of [250,750]) { draw('line',{x1:x-55,y1:402,x2:x+55,y2:402,stroke:'#333','stroke-width':4}); draw('line',{x1:x-42,y1:402,x2:x-55,y2:417,stroke:'#777','stroke-width':2}); draw('line',{x1:x-14,y1:402,x2:x-27,y2:417,stroke:'#777','stroke-width':2}); draw('line',{x1:x+14,y1:402,x2:x+1,y2:417,stroke:'#777','stroke-width':2}); draw('line',{x1:x+42,y1:402,x2:x+29,y2:417,stroke:'#777','stroke-width':2}); }\n// Sideways deflection and moment on slender column\ndraw('line',{x1:750,y1:273,x2:815,y2:273,stroke:'#146c5a','stroke-width':3});\ndraw('line',{x1:750,y1:273,x2:750,y2:170,stroke:'#146c5a','stroke-width':3});\ndraw('text',{x:814,y:260,'font-size':20,fill:'#146c5a'},'e');\ndraw('text',{x:815,y:302,'font-size':18,fill:'#146c5a'},'moment ≈ P × e');\n// Material comparison\n draw('rect',{x:95,y:465,width:810,height:83,rx:12,fill:'#f2f4f6',stroke:'#c5cbd1'});\ndraw('text',{x:500,y:496,'font-size':21,'font-weight':'bold','text-anchor':'middle'},'Instability is a stiffness limit, not a strength limit');\ndraw('text',{x:500,y:528,'font-size':19,'text-anchor':'middle'},'Buckling can start while compressive stress is still below yield stress');\n// Equation and causal chain\ndraw('text',{x:500,y:577,'font-size':22,'font-weight':'bold','text-anchor':'middle',fill:'#146c5a'},'P₍cr₎ = π² E I / (K L)²   →   longer L means much lower buckling load');"
+    }
+  ],
+  "prompt": "Why can a slender column lose stability below the material yield stress?",
+  "instructionsSha256": "e3d2f722e5436d566205d38dc46b849929e1ba31088c989469b74530296a8d1a",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Why can a slender column lose stability below the material yield stress?"
+  },
+  "timeoutSeconds": 55,
+  "reasoningEffort": "low",
+  "firstTextMs": 1388,
+  "firstRenderedPanelMs": 18842,
+  "panels": [
+    {
+      "id": "buckling",
+      "kind": "vector",
+      "readyMs": 18842,
+      "renderMs": 140.75
+    }
+  ],
+  "usage": {
+    "input_tokens": 2744,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 969,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3713,
+    "attribution": {
+      "items": {
+        "msg_028d3b4c4f4b6544016b0b857cc5b087d2b8486048398b4b0a": {
+          "input_tokens": 30,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 30,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_028d3b4c4f4b6544016b0b857dbc9c87d2946547a76b70a080": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 969,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 969
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2712,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 18844,
+  "charsPerSecond": 159,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"buckling\",\"kind\":\"vector\",\"title\":\"A Small Bend Can Grow Before the Material Yields\",\"headline\":\"Why a slender column buckles below yield\",\"height\":600,\"program\":\"// Two matched columns: same material, load, and end support; only slenderness differs.\\ndraw('text',{x:250,y:52,'font-size':24,'font-weight':'bold','text-anchor':'middle'},'Short column');\\ndraw('text',{x:750,y:52,'font-size':24,'font-weight':'bold','text-anchor':'middle'},'Slender column');\\ndraw('text',{x:250,y:87,'font-size':18,'text-anchor':'middle'},'shorter, stiffer');\\ndraw('text',{x:750,y:87,'font-size':18,'text-anchor':'middle'},'same material, much longer');\\n// Axial load arrows\\nfor (const x of [250,750]) { draw('line',{x1:x,y1:116,x2:x,y2:145,stroke:'#333','stroke-width':3}); draw('polygon',{points:`${x-8},140 ${x+8},140 ${x},152`,fill:'#333'}); draw('text',{x,y:108,'font-size':19,'text-anchor':'middle'},'P'); }\\n// Column shapes and slight initial imperfection\\n// short stays essentially straight\\ndraw('line',{x1:250,y1:170,x2:250,y2:390,stroke:'#355f97','stroke-width':24,'stroke-linecap':'round'});\\ndraw('line',{x1:750,y1:170,x2:750,y2:390,stroke:'#355f97','stroke-width':18,'stroke-linecap':'round'});\\ndraw('path',{d:'M750 170 C730 230 770 320 750 390',fill:'none',stroke:'#a12e36','stroke-width':5});\\ndraw('text',{x:785,y:270,'font-size':19,fill:'#a12e36'},'tiny sideways bend');\\n// Supports\\nfor(const x of [250,750]) { draw('line',{x1:x-55,y1:402,x2:x+55,y2:402,stroke:'#333','stroke-width':4}); draw('line',{x1:x-42,y1:402,x2:x-55,y2:417,stroke:'#777','stroke-width':2}); draw('line',{x1:x-14,y1:402,x2:x-27,y2:417,stroke:'#777','stroke-width':2}); draw('line',{x1:x+14,y1:402,x2:x+1,y2:417,stroke:'#777','stroke-width':2}); draw('line',{x1:x+42,y1:402,x2:x+29,y2:417,stroke:'#777','stroke-width':2}); }\\n// Sideways deflection and moment on slender column\\ndraw('line',{x1:750,y1:273,x2:815,y2:273,stroke:'#146c5a','stroke-width':3});\\ndraw('line',{x1:750,y1:273,x2:750,y2:170,stroke:'#146c5a','stroke-width':3});\\ndraw('text',{x:814,y:260,'font-size':20,fill:'#146c5a'},'e');\\ndraw('text',{x:815,y:302,'font-size':18,fill:'#146c5a'},'moment ≈ P × e');\\n// Material comparison\\n draw('rect',{x:95,y:465,width:810,height:83,rx:12,fill:'#f2f4f6',stroke:'#c5cbd1'});\\ndraw('text',{x:500,y:496,'font-size':21,'font-weight':'bold','text-anchor':'middle'},'Instability is a stiffness limit, not a strength limit');\\ndraw('text',{x:500,y:528,'font-size':19,'text-anchor':'middle'},'Buckling can start while compressive stress is still below yield stress');\\n// Equation and causal chain\\ndraw('text',{x:500,y:577,'font-size':22,'font-weight':'bold','text-anchor':'middle',fill:'#146c5a'},'P₍cr₎ = π² E I / (K L)²   →   longer L means much lower buckling load');\"}",
+  "status": "complete",
+  "elapsedMs": 18844,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "buckling",
+        "labelCount": 12,
+        "clipped": [],
+        "overlaps": [
+          [
+            "tiny sideways bend",
+            "e"
+          ]
+        ],
+        "overlapCount": 1
+      }
+    ]
+  }
+}

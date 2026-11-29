@@ -1,0 +1,61 @@
+{
+  "id": "green-theorem",
+  "mode": "offline",
+  "source": "green-theorem--sol--current.json",
+  "sourceBatch": "sol-validation",
+  "replayAuthor": "local",
+  "replayLabel": "TeX Escape Repair",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "curl-cancellation",
+      "kind": "vector",
+      "span": "full",
+      "headline": "Green’s Theorem: Interior Edges Cancel, Leaving Boundary Circulation",
+      "title": "Two Counterclockwise Tile Loops Add Up to One Outer Loop",
+      "height": 485,
+      "program": "const blue='#355f97',teal='#146c5a',orange='#a15015',ink='#182635',gray='#536475',grid='#9aabba'; const text=(x,y,s,n=19,c=ink)=>fig.text(x,y,s,n,c); const line=(x,y,u,v,c,w=2)=>fig.line([x,y],[u,v],c,w); const arrow=(x,y,u,v,c)=>{line(x,y,u,v,c,3);const a=Math.atan2(v-y,u-x);draw('polygon',{points:[[u,v],[u-12*Math.cos(a-.46),v-12*Math.sin(a-.46)],[u-12*Math.cos(a+.46),v-12*Math.sin(a+.46)]].map(p=>p.join(',')).join(' '),fill:c});}; text(500,22,'Example: $\\\\mathbf F(x,y)=(0,x)$ on two unit squares. Horizontal edges contribute 0.',20); text(250,69,'1. Trace Each Tile Counterclockwise',22); text(750,69,'2. Keep Only the Outer Loop',22); line(500,52,500,381,'#dbe3eb',1); const y=102,h=164,w=164; for(const [x,right] of [[86,false],[586,true]]){const m=x+w,r=m+w,b=y+h; draw('rect',{x,y,width:w,height:h,fill:'#d9e8fa'});draw('rect',{x:m,y,width:w,height:h,fill:'#c4e8dd'});draw('rect',{x,y,width:2*w,height:h,fill:'none',stroke:right?teal:grid,'stroke-width':right?3:1.5}); if(right){draw('line',{x1:m,y1:y,x2:m,y2:b,stroke:grid,'stroke-dasharray':'5 6','stroke-width':1.5});arrow(r-92,y,r-234,y,teal);arrow(x+92,b,x+234,b,teal);arrow(x,y+43,x,b-43,teal);arrow(r,b-43,r,y+43,teal);text(m,185,'Shared Edge Cancels',20);text(m,214,'$(+1)+(-1)=0$',19,orange);}else{line(m,y,m,b,orange,2); for(const [l,c] of [[x,blue],[m,teal]]){arrow(l+105,y+9,l+57,y+9,c);arrow(l+57,b-9,l+105,b-9,c);}arrow(x+8,y+44,x+8,b-44,blue);arrow(r-8,b-44,r-8,y+44,teal);arrow(m-9,b-39,m-9,y+39,orange);arrow(m+9,y+39,m+9,b-39,orange);text(x+73,201,'Tile A',20,blue);text(m+91,201,'Tile B',20,teal);text(m-35,170,'+1',18,orange);text(m+35,170,'−1',18,orange);}text(x-20,184,'0',18,gray);text(r+23,184,'+2',18,right?teal:gray);for(const [i,p] of [x,m,r].entries())text(p,290,'$x='+i+'$',16,gray);} text(250,326,'Signed Edge Contribution: $\\\\int x\\\\,dy$',19);text(250,354,'Tile A: $0+1=1$     Tile B: $-1+2=1$',18);text(750,326,'Outer Circulation: $0+2=2$',19,teal);text(750,354,'Total Curl: $1\\\\cdot1+1\\\\cdot1=2$',18);text(750,378,'Curl is 1 everywhere; each tile has area 1.',16,gray);draw('rect',{x:68,y:402,width:864,height:64,rx:9,fill:'#f0f5fa'});text(500,424,'For any smooth planar field $\\\\mathbf F=(P,Q)$, the same cancellation gives',18);text(500,450,'$\\\\oint_{\\\\partial R}(P\\\\,dx+Q\\\\,dy)=\\\\iint_R(\\\\partial_x Q-\\\\partial_y P)\\\\,dA$',23);"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "curl-cancellation",
+        "labelCount": 26,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "recoveredCommands": [
+    "Example: $\\mathbf{F}(x,y)=(0,x)$ on two unit squares. Horizontal edges contribute 0.",
+    "$x=0$",
+    "$x=1$",
+    "$x=2$",
+    "$(+1)+(-1)=0$",
+    "$x=0$",
+    "$x=1$",
+    "$x=2$",
+    "Signed Edge Contribution: $\\int x\\,dy$",
+    "Tile A: $0+1=1$     Tile B: $-1+2=1$",
+    "Outer Circulation: $0+2=2$",
+    "Total Curl: $1\\cdot1+1\\cdot1=2$",
+    "For any smooth planar field $\\mathbf{F}=(P,Q)$, the same cancellation gives",
+    "$\\oint_{\\partial R}(P\\,dx+Q\\,dy)=\\iint_R(\\partial_x Q-\\partial_y P)\\,dA$"
+  ],
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 174,
+  "panels": [
+    {
+      "id": "curl-cancellation",
+      "kind": "vector",
+      "readyMs": 174,
+      "renderMs": 173.75
+    }
+  ],
+  "totalMs": 174,
+  "charsPerSecond": 14935,
+  "imageSha256": "e34f11311b2e2c7295a5d9db39bef365faf309bbdbec0086d8cc25c5abdd6a50"
+}

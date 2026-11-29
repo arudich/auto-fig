@@ -1,0 +1,118 @@
+{
+  "id": "prefix-scan",
+  "model": "gpt-6.2-sol",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "exclusive_scan",
+      "kind": "vector",
+      "span": "full",
+      "headline": "Exclusive Prefix Sum: Add Up the Tree, Pass Prefixes Down",
+      "title": "An Eight-Value Example Tracing the Leaf a[2] = 7",
+      "titleRole": "subtitle",
+      "height": 789,
+      "key": "Blue marks exactly where the highlighted 7 contributes to a sum.",
+      "program": "const a=[3,1,7,2,4,6,5,1], focus=2, ink='#182a3b', muted='#475569', blue='#355f97', pale='#d9e8fa', gray='#a4afbd'; const U=[],D=[]; for(let d=0;d<=3;d++){U[d]=[];D[d]=[];let w=8>>d;for(let j=0;j<(1<<d);j++){let start=j*w; U[d][j]=a.slice(start,start+w).reduce((s,v)=>s+v,0); D[d][j]=d===0?0:D[d-1][j>>1]+(j%2?U[d][j-1]:0);}} const x=(d,j)=>94+116*((j+.5)*(8>>d)-.5); function text(x,y,s,size=19,color=ink,anchor='start',bold=false){draw('text',{x,y,fill:color,'font-size':size,'text-anchor':anchor,'font-weight':bold?700:400},s);} function node(x,y,v,on){draw('rect',{x:x-27,y:y-17,width:54,height:34,rx:7,fill:on?pale:'#f6f8fa',stroke:on?blue:gray,'stroke-width':on?2.5:1.2});text(x,y+7,String(v),21,on?blue:ink,'middle',true);} function arrow(x1,y1,x2,y2,on){let c=on?blue:gray; const m=Math.hypot(x2-x1,y2-y1), ux=(x2-x1)/m,uy=(y2-y1)/m;draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':on?3:1.5}); draw('polygon',{points:[[x2,y2],[x2-8*ux+4*uy,y2-8*uy-4*ux],[x2-8*ux-4*uy,y2-8*uy+4*ux]].map(p=>p.join(',')).join(' '),fill:c});} const up=(d,j)=>j*(8>>d)<=focus&&focus<(j+1)*(8>>d); const down=(d,j)=>j*(8>>d)>focus; function tree(top,ascending){let on=ascending?up:down; for(let d=1;d<=3;d++){for(let j=0;j<(1<<d);j++){const px=x(d-1,j>>1),cx=x(d,j), py=top+75*(d-1),cy=top+75*d; if(ascending)arrow(cx,cy-17,px,py+17,on(d,j));else arrow(px,py+17,cx,cy-17,on(d,j));}} for(let d=0;d<=3;d++){for(let j=0;j<(1<<d);j++)node(x(d,j),top+75*d,(ascending?U:D)[d][j],on(d,j));}} text(35,29,'1  Up-Sweep: Sum Each Group',25,ink,'start',true);text(35,58,'Each parent adds its two children. Each leaf starts with its input value.',19,muted);tree(94,true); text(539,101,'Total of All Eight',18,muted); for(let j=0;j<8;j++)text(x(3,j),353,'a['+j+']',17,j===focus?blue:muted,'middle',j===focus); draw('line',{x1:35,y1:374,x2:965,y2:374,stroke:'#d7dee6','stroke-width':1});text(35,409,'2  Down-Sweep: Pass the Sum Before Each Group',25,ink,'start',true);text(35,438,'Left child gets the same prefix. Right child gets that prefix plus the left child’s up-sweep sum.',19,muted);tree(477,false);text(539,484,'Start at 0: Nothing precedes the whole array.',18,muted);text(626,511,'+ '+U[1][0],18,blue,'start',true);text(441,667,'+ '+U[3][2],18,blue,'start',true);for(let j=0;j<8;j++)text(x(3,j),736,'out['+j+']',17,down(3,j)?blue:muted,'middle',down(3,j));text(500,775,'The 7 first appears in out[3], not out[2]: each output sums only the inputs strictly to its left.',19,ink,'middle',true);"
+    }
+  ],
+  "prompt": "Compute an exclusive prefix sum on eight values. Make one leaf’s value traceable through the up-sweep and down-sweep.",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Compute an exclusive prefix sum on eight values. Make one leaf’s value traceable through the up-sweep and down-sweep."
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 9394,
+  "firstRenderedPanelMs": 31485,
+  "panels": [
+    {
+      "id": "exclusive_scan",
+      "kind": "vector",
+      "readyMs": 31485,
+      "renderMs": 139.25
+    }
+  ],
+  "usage": {
+    "input_tokens": 6202,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1502,
+    "output_tokens_details": {
+      "reasoning_tokens": 392
+    },
+    "total_tokens": 7704,
+    "attribution": {
+      "items": {
+        "msg_01b80e5fdcb85617016b0b856b64d887d295373cac36be9a70": {
+          "input_tokens": 43,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 43,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_01b80e5fdcb85617016b0b85742ebc87d281de4420c9b18718": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1110,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1110
+            }
+          ]
+        },
+        "rs_01b80e5fdcb85617016b0b857405d887d2bdcb608135f34065": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 392
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6157,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 31487,
+  "charsPerSecond": 126,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"exclusive_scan\",\"kind\":\"vector\",\"span\":\"full\",\"headline\":\"Exclusive Prefix Sum: Add Up the Tree, Pass Prefixes Down\",\"title\":\"An Eight-Value Example Tracing the Leaf a[2] = 7\",\"titleRole\":\"subtitle\",\"height\":789,\"key\":\"Blue marks exactly where the highlighted 7 contributes to a sum.\",\"program\":\"const a=[3,1,7,2,4,6,5,1], focus=2, ink='#182a3b', muted='#475569', blue='#355f97', pale='#d9e8fa', gray='#a4afbd'; const U=[],D=[]; for(let d=0;d<=3;d++){U[d]=[];D[d]=[];let w=8>>d;for(let j=0;j<(1<<d);j++){let start=j*w; U[d][j]=a.slice(start,start+w).reduce((s,v)=>s+v,0); D[d][j]=d===0?0:D[d-1][j>>1]+(j%2?U[d][j-1]:0);}} const x=(d,j)=>94+116*((j+.5)*(8>>d)-.5); function text(x,y,s,size=19,color=ink,anchor='start',bold=false){draw('text',{x,y,fill:color,'font-size':size,'text-anchor':anchor,'font-weight':bold?700:400},s);} function node(x,y,v,on){draw('rect',{x:x-27,y:y-17,width:54,height:34,rx:7,fill:on?pale:'#f6f8fa',stroke:on?blue:gray,'stroke-width':on?2.5:1.2});text(x,y+7,String(v),21,on?blue:ink,'middle',true);} function arrow(x1,y1,x2,y2,on){let c=on?blue:gray; const m=Math.hypot(x2-x1,y2-y1), ux=(x2-x1)/m,uy=(y2-y1)/m;draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':on?3:1.5}); draw('polygon',{points:[[x2,y2],[x2-8*ux+4*uy,y2-8*uy-4*ux],[x2-8*ux-4*uy,y2-8*uy+4*ux]].map(p=>p.join(',')).join(' '),fill:c});} const up=(d,j)=>j*(8>>d)<=focus&&focus<(j+1)*(8>>d); const down=(d,j)=>j*(8>>d)>focus; function tree(top,ascending){let on=ascending?up:down; for(let d=1;d<=3;d++){for(let j=0;j<(1<<d);j++){const px=x(d-1,j>>1),cx=x(d,j), py=top+75*(d-1),cy=top+75*d; if(ascending)arrow(cx,cy-17,px,py+17,on(d,j));else arrow(px,py+17,cx,cy-17,on(d,j));}} for(let d=0;d<=3;d++){for(let j=0;j<(1<<d);j++)node(x(d,j),top+75*d,(ascending?U:D)[d][j],on(d,j));}} text(35,29,'1  Up-Sweep: Sum Each Group',25,ink,'start',true);text(35,58,'Each parent adds its two children. Each leaf starts with its input value.',19,muted);tree(94,true); text(539,101,'Total of All Eight',18,muted); for(let j=0;j<8;j++)text(x(3,j),353,'a['+j+']',17,j===focus?blue:muted,'middle',j===focus); draw('line',{x1:35,y1:374,x2:965,y2:374,stroke:'#d7dee6','stroke-width':1});text(35,409,'2  Down-Sweep: Pass the Sum Before Each Group',25,ink,'start',true);text(35,438,'Left child gets the same prefix. Right child gets that prefix plus the left child’s up-sweep sum.',19,muted);tree(477,false);text(539,484,'Start at 0: Nothing precedes the whole array.',18,muted);text(626,511,'+ '+U[1][0],18,blue,'start',true);text(441,667,'+ '+U[3][2],18,blue,'start',true);for(let j=0;j<8;j++)text(x(3,j),736,'out['+j+']',17,down(3,j)?blue:muted,'middle',down(3,j));text(500,775,'The 7 first appears in out[3], not out[2]: each output sums only the inputs strictly to its left.',19,ink,'middle',true);\"}",
+  "status": "complete",
+  "elapsedMs": 31487,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "exclusive_scan",
+        "labelCount": 55,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

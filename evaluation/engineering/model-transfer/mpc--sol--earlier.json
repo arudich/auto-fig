@@ -1,0 +1,116 @@
+{
+  "id": "mpc",
+  "model": "gpt-6.2-sol",
+  "condition": "earlier",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "mpc",
+      "kind": "vector",
+      "headline": "Receding-Horizon Control",
+      "title": "Apply the first move, then plan again from the measured state",
+      "span": "full",
+      "height": 510,
+      "program": "const X=[230,405,580,755,930], Y=v=>268-32*v, ink='#203047', gray='#526172', blue='#355f97', teal='#146c5a', paleBlue='#d9e8fa', paleTeal='#c4e8dd'; const target=6, start=0, measured=3, N=3; const plan=x=>{const u=(target-x)/N;return {u,states:Array.from({length:N+1},(_,i)=>x+i*u)}};const old=plan(start), next=plan(measured);function text(x,y,s,o={}){draw('text',{x,y,fill:ink,'font-size':17,...o},s)} function line(x1,y1,x2,y2,stroke,o={}){draw('line',{x1,y1,x2,y2,stroke,'stroke-width':2,...o})} function dot(x,y,c,solid=false){draw('circle',{cx:x,cy:y,r:6,fill:solid?c:'#fff',stroke:c,'stroke-width':2.5})} function path(states,offset,c){draw('polyline',{points:states.map((v,j)=>X[j+offset]+','+Y(v)).join(' '),fill:'none',stroke:c,'stroke-width':2.5,'stroke-dasharray':'7 5'});states.forEach((v,j)=>{if(j)dot(X[j+offset],Y(v),c)})} text(28,30,'Illustrative model: x̂ next = x + u. Each solve spreads the move to 6 equally over 3 steps.',{fill:gray});text(28,81,'Target x = 6',{fill:gray});line(141,Y(6),950,Y(6),'#cbd3dd',{'stroke-dasharray':'3 5'}); X.forEach((x,i)=>{line(x,69,x,452,'#e2e7ed',{'stroke-width':1});text(x,301,['k','k+1','k+2','k+3','k+4'][i],{'text-anchor':'middle','font-weight':700})});path(old.states,0,blue);path(next.states,1,teal);dot(X[0],Y(start),ink,true);dot(X[1],Y(measured),teal,true);text(X[0]-14,Y(start)+5,'Measured x = 0',{'text-anchor':'end'});text(X[1]-15,Y(measured)-10,'Measured x = 3',{fill:teal,'text-anchor':'end','font-weight':700});text(X[1]+16,Y(old.states[1])+15,'Predicted x̂ = 2',{fill:blue});text(28,338,'Control to apply during each interval',{'font-weight':700}); const mid=i=>(X[i]+X[i+1])/2;function card(i,y,label,style){const applied=style==='applied', fresh=style==='fresh', dropped=style==='dropped';const c=fresh?teal:blue;draw('rect',{x:mid(i)-78,y:y-21,width:156,height:35,rx:7,fill:applied?blue:fresh?paleTeal:dropped?'#f5f7fa':paleBlue,stroke:dropped?'#97a5b6':'none','stroke-dasharray':dropped?'5 4':'none'});text(mid(i),y+2,label,{'text-anchor':'middle','font-weight':applied||fresh?700:400,fill:applied?'#fff':dropped?gray:c})} text(28,375,'Plan at k',{fill:blue,'font-weight':700});text(28,427,'Replan at k+1',{fill:teal,'font-weight':700});for(let i=0;i<N;i++){card(i,373,'+'+old.u+(i===0?'  APPLIED':'  not sent'),i===0?'applied':'dropped');card(i+1,425,'+'+next.u+(i===0?'  APPLY NEXT':''),'fresh')} text(28,484,'At k+1, use the measured 3, not the predicted 2. The old tail is replaced and the horizon moves one step forward.',{fill:gray});"
+    }
+  ],
+  "prompt": "Use two consecutive planning instants. Show which control from the first predicted sequence is actually applied and what changes after a new measurement.",
+  "instructionsSha256": "e3d2f722e5436d566205d38dc46b849929e1ba31088c989469b74530296a8d1a",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Use two consecutive planning instants. Show which control from the first predicted sequence is actually applied and what changes after a new measurement."
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 12437,
+  "firstRenderedPanelMs": 31815,
+  "panels": [
+    {
+      "id": "mpc",
+      "kind": "vector",
+      "readyMs": 31815,
+      "renderMs": 117.85
+    }
+  ],
+  "usage": {
+    "input_tokens": 2757,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1484,
+    "output_tokens_details": {
+      "reasoning_tokens": 499
+    },
+    "total_tokens": 4241,
+    "attribution": {
+      "items": {
+        "msg_0b49a9fcb7a9284d016b0b8542896087d2b9c684b1b698a0e7": {
+          "input_tokens": 43,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 43,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0b49a9fcb7a9284d016b0b854e052c87d29a59fcf90b55973a": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 985,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 985
+            }
+          ]
+        },
+        "rs_0b49a9fcb7a9284d016b0b854dd31c87d2aef6fbd6dff97b18": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 499
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2712,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 31817,
+  "charsPerSecond": 140,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"mpc\",\"kind\":\"vector\",\"headline\":\"Receding-Horizon Control\",\"title\":\"Apply the first move, then plan again from the measured state\",\"span\":\"full\",\"height\":510,\"program\":\"const X=[230,405,580,755,930], Y=v=>268-32*v, ink='#203047', gray='#526172', blue='#355f97', teal='#146c5a', paleBlue='#d9e8fa', paleTeal='#c4e8dd'; const target=6, start=0, measured=3, N=3; const plan=x=>{const u=(target-x)/N;return {u,states:Array.from({length:N+1},(_,i)=>x+i*u)}};const old=plan(start), next=plan(measured);function text(x,y,s,o={}){draw('text',{x,y,fill:ink,'font-size':17,...o},s)} function line(x1,y1,x2,y2,stroke,o={}){draw('line',{x1,y1,x2,y2,stroke,'stroke-width':2,...o})} function dot(x,y,c,solid=false){draw('circle',{cx:x,cy:y,r:6,fill:solid?c:'#fff',stroke:c,'stroke-width':2.5})} function path(states,offset,c){draw('polyline',{points:states.map((v,j)=>X[j+offset]+','+Y(v)).join(' '),fill:'none',stroke:c,'stroke-width':2.5,'stroke-dasharray':'7 5'});states.forEach((v,j)=>{if(j)dot(X[j+offset],Y(v),c)})} text(28,30,'Illustrative model: x̂ next = x + u. Each solve spreads the move to 6 equally over 3 steps.',{fill:gray});text(28,81,'Target x = 6',{fill:gray});line(141,Y(6),950,Y(6),'#cbd3dd',{'stroke-dasharray':'3 5'}); X.forEach((x,i)=>{line(x,69,x,452,'#e2e7ed',{'stroke-width':1});text(x,301,['k','k+1','k+2','k+3','k+4'][i],{'text-anchor':'middle','font-weight':700})});path(old.states,0,blue);path(next.states,1,teal);dot(X[0],Y(start),ink,true);dot(X[1],Y(measured),teal,true);text(X[0]-14,Y(start)+5,'Measured x = 0',{'text-anchor':'end'});text(X[1]-15,Y(measured)-10,'Measured x = 3',{fill:teal,'text-anchor':'end','font-weight':700});text(X[1]+16,Y(old.states[1])+15,'Predicted x̂ = 2',{fill:blue});text(28,338,'Control to apply during each interval',{'font-weight':700}); const mid=i=>(X[i]+X[i+1])/2;function card(i,y,label,style){const applied=style==='applied', fresh=style==='fresh', dropped=style==='dropped';const c=fresh?teal:blue;draw('rect',{x:mid(i)-78,y:y-21,width:156,height:35,rx:7,fill:applied?blue:fresh?paleTeal:dropped?'#f5f7fa':paleBlue,stroke:dropped?'#97a5b6':'none','stroke-dasharray':dropped?'5 4':'none'});text(mid(i),y+2,label,{'text-anchor':'middle','font-weight':applied||fresh?700:400,fill:applied?'#fff':dropped?gray:c})} text(28,375,'Plan at k',{fill:blue,'font-weight':700});text(28,427,'Replan at k+1',{fill:teal,'font-weight':700});for(let i=0;i<N;i++){card(i,373,'+'+old.u+(i===0?'  APPLIED':'  not sent'),i===0?'applied':'dropped');card(i+1,425,'+'+next.u+(i===0?'  APPLY NEXT':''),'fresh')} text(28,484,'At k+1, use the measured 3, not the predicted 2. The old tail is replaced and the horizon moves one step forward.',{fill:gray});\"}",
+  "status": "complete",
+  "elapsedMs": 31817,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "mpc",
+        "labelCount": 20,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

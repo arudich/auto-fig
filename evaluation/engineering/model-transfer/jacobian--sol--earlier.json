@@ -1,0 +1,117 @@
+{
+  "id": "jacobian",
+  "model": "gpt-6.2-sol",
+  "condition": "earlier",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "jacobian_square",
+      "kind": "vector",
+      "span": "full",
+      "headline": "A Square Through a Nonlinear Map",
+      "title": "Follow the same corner to see where the Jacobian prediction misses",
+      "titleRole": "task",
+      "height": 480,
+      "program": "const ink='#263442',muted='#5a6875',axis='#aab5bf',blue='#355f97',teal='#146c5a',purple='#70458b';const h=.4,s=215,p=[0,0],A=[180,251],B=[705,251];const F=([x,y])=>[x+y,y+x*x],L=([x,y])=>[x+y,y];const S=(o,[x,y])=>[o[0]+s*x,o[1]-s*y];const line=(a,b,c=ink,w=1.5,d)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':w,...(d?{'stroke-dasharray':d}:{})});const text=(x,y,v,c=ink,n=19,anchor='start',weight=400)=>draw('text',{x,y,fill:c,'font-size':n,'text-anchor':anchor,'font-weight':weight},v);const dot=(a,c,r=5)=>draw('circle',{cx:a[0],cy:a[1],r,fill:c,stroke:'white','stroke-width':1.5});const axes=(o,left,right,up,down,u,v)=>{const [x,y]=o;line([x-left,y],[x+right,y],axis);line([x,y+down],[x,y-up],axis);draw('path',{d:`M ${x+right-6} ${y-4} L ${x+right} ${y} L ${x+right-6} ${y+4} M ${x-4} ${y-up+6} L ${x} ${y-up} L ${x+4} ${y-up+6}`,fill:'none',stroke:axis,'stroke-width':1.5});text(x+right+7,y+5,u,muted,17);text(x+9,y-up+8,v,muted,17);};const legend=(x,y,c,label,d)=>{line([x,y-6],[x+30,y-6],c,3,d);text(x+41,y,label,c,18);};text(60,39,'Input: square centered at p = (0, 0)',ink,21,'start',650);text(546,39,'Output: both boundaries on the same axes',ink,21,'start',650);legend(551,75,teal,'True boundary');legend(745,75,blue,'Jacobian prediction','8 5');const C=[[-h,-h],[h,-h],[h,h],[-h,h]],pts=(o,f)=>C.map(q=>S(o,f(q)).join(',')).join(' ');draw('polygon',{points:pts(A,q=>q),fill:'#eee5f5'});axes(A,114,111,126,103,'x','y');draw('polygon',{points:pts(A,q=>q),fill:'none',stroke:purple,'stroke-width':2.5});dot(S(A,p),ink);text(160,272,'p',ink,17);const q=C[2],i=S(A,q);dot(i,purple,6);text(i[0]+9,i[1]-10,'(h, h)',purple,18);const by=368;line([A[0],by],[i[0],by],purple);for(const x of [A[0],i[0]])line([x,by-5],[x,by+5],purple);text((A[0]+i[0])/2,391,'h = 0.4',purple,17,'middle');line([323,242],[483,242],ink,2);draw('path',{d:'M 474 236 L 483 242 L 474 248',fill:'none',stroke:ink,'stroke-width':2});text(403,226,'F(x, y) = (x + y, y + x²)',ink,18,'middle');text(403,270,'Linearized: (x + y, y)',blue,17,'middle');const P=C.map(q=>S(B,F(q)));let path='M '+P[0].join(' ');for(let k=0;k<4;k++){const j=(k+1)%4,a=C[k],b=C[j],m=S(B,F([(a[0]+b[0])/2,(a[1]+b[1])/2]));const ctrl=m.map((v,t)=>2*v-(P[k][t]+P[j][t])/2);path+=' Q '+ctrl.join(' ')+' '+P[j].join(' ');}path+=' Z';draw('path',{d:path,fill:'#c4e8dd','fill-opacity':.62});axes(B,190,205,146,103,'u','v');draw('path',{d:path,fill:'none',stroke:teal,'stroke-width':3});draw('polygon',{points:pts(B,L),fill:'none',stroke:blue,'stroke-width':2.5,'stroke-dasharray':'8 5'});dot(S(B,p),ink);text(716,275,'F(p)',ink,17);const real=S(B,F(q)),pred=S(B,L(q)),bx=899;line(real,[bx+5,real[1]],teal,1.3);line(pred,[bx+5,pred[1]],blue,1.3);line([bx,real[1]],[bx,pred[1]],ink,1.7);dot(real,teal,6);dot(pred,blue,6);text(bx+12,(real[1]+pred[1])/2+6,'h² = 0.16',ink,17);line([60,411],[940,411],'#d4dce4');text(60,442,'The Jacobian drops x²: each true point is x² above its prediction.',ink,19);text(60,466,'The largest gap is h². Halving the square’s side cuts that gap to one quarter.',ink,19);"
+    }
+  ],
+  "prompt": "Map a small square near a point through a nonlinear transformation. Compare the true boundary and the parallelogram predicted by the Jacobian.",
+  "instructionsSha256": "e3d2f722e5436d566205d38dc46b849929e1ba31088c989469b74530296a8d1a",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Map a small square near a point through a nonlinear transformation. Compare the true boundary and the parallelogram predicted by the Jacobian."
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 6143,
+  "firstRenderedPanelMs": 32756,
+  "panels": [
+    {
+      "id": "jacobian_square",
+      "kind": "vector",
+      "readyMs": 32756,
+      "renderMs": 137.7
+    }
+  ],
+  "usage": {
+    "input_tokens": 2758,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1575,
+    "output_tokens_details": {
+      "reasoning_tokens": 201
+    },
+    "total_tokens": 4333,
+    "attribution": {
+      "items": {
+        "msg_0c9053acea71810f016b0b84fc4c8487d2baffbe3b96c2833b": {
+          "input_tokens": 44,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 44,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0c9053acea71810f016b0b850211d887d29aa530334f67623e": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1374,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1374
+            }
+          ]
+        },
+        "rs_0c9053acea71810f016b0b8502008c87d2955752a4b42c725c": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 201
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2712,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 32762,
+  "charsPerSecond": 124,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"jacobian_square\",\"kind\":\"vector\",\"span\":\"full\",\"headline\":\"A Square Through a Nonlinear Map\",\"title\":\"Follow the same corner to see where the Jacobian prediction misses\",\"titleRole\":\"task\",\"height\":480,\"program\":\"const ink='#263442',muted='#5a6875',axis='#aab5bf',blue='#355f97',teal='#146c5a',purple='#70458b';const h=.4,s=215,p=[0,0],A=[180,251],B=[705,251];const F=([x,y])=>[x+y,y+x*x],L=([x,y])=>[x+y,y];const S=(o,[x,y])=>[o[0]+s*x,o[1]-s*y];const line=(a,b,c=ink,w=1.5,d)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':w,...(d?{'stroke-dasharray':d}:{})});const text=(x,y,v,c=ink,n=19,anchor='start',weight=400)=>draw('text',{x,y,fill:c,'font-size':n,'text-anchor':anchor,'font-weight':weight},v);const dot=(a,c,r=5)=>draw('circle',{cx:a[0],cy:a[1],r,fill:c,stroke:'white','stroke-width':1.5});const axes=(o,left,right,up,down,u,v)=>{const [x,y]=o;line([x-left,y],[x+right,y],axis);line([x,y+down],[x,y-up],axis);draw('path',{d:`M ${x+right-6} ${y-4} L ${x+right} ${y} L ${x+right-6} ${y+4} M ${x-4} ${y-up+6} L ${x} ${y-up} L ${x+4} ${y-up+6}`,fill:'none',stroke:axis,'stroke-width':1.5});text(x+right+7,y+5,u,muted,17);text(x+9,y-up+8,v,muted,17);};const legend=(x,y,c,label,d)=>{line([x,y-6],[x+30,y-6],c,3,d);text(x+41,y,label,c,18);};text(60,39,'Input: square centered at p = (0, 0)',ink,21,'start',650);text(546,39,'Output: both boundaries on the same axes',ink,21,'start',650);legend(551,75,teal,'True boundary');legend(745,75,blue,'Jacobian prediction','8 5');const C=[[-h,-h],[h,-h],[h,h],[-h,h]],pts=(o,f)=>C.map(q=>S(o,f(q)).join(',')).join(' ');draw('polygon',{points:pts(A,q=>q),fill:'#eee5f5'});axes(A,114,111,126,103,'x','y');draw('polygon',{points:pts(A,q=>q),fill:'none',stroke:purple,'stroke-width':2.5});dot(S(A,p),ink);text(160,272,'p',ink,17);const q=C[2],i=S(A,q);dot(i,purple,6);text(i[0]+9,i[1]-10,'(h, h)',purple,18);const by=368;line([A[0],by],[i[0],by],purple);for(const x of [A[0],i[0]])line([x,by-5],[x,by+5],purple);text((A[0]+i[0])/2,391,'h = 0.4',purple,17,'middle');line([323,242],[483,242],ink,2);draw('path',{d:'M 474 236 L 483 242 L 474 248',fill:'none',stroke:ink,'stroke-width':2});text(403,226,'F(x, y) = (x + y, y + x²)',ink,18,'middle');text(403,270,'Linearized: (x + y, y)',blue,17,'middle');const P=C.map(q=>S(B,F(q)));let path='M '+P[0].join(' ');for(let k=0;k<4;k++){const j=(k+1)%4,a=C[k],b=C[j],m=S(B,F([(a[0]+b[0])/2,(a[1]+b[1])/2]));const ctrl=m.map((v,t)=>2*v-(P[k][t]+P[j][t])/2);path+=' Q '+ctrl.join(' ')+' '+P[j].join(' ');}path+=' Z';draw('path',{d:path,fill:'#c4e8dd','fill-opacity':.62});axes(B,190,205,146,103,'u','v');draw('path',{d:path,fill:'none',stroke:teal,'stroke-width':3});draw('polygon',{points:pts(B,L),fill:'none',stroke:blue,'stroke-width':2.5,'stroke-dasharray':'8 5'});dot(S(B,p),ink);text(716,275,'F(p)',ink,17);const real=S(B,F(q)),pred=S(B,L(q)),bx=899;line(real,[bx+5,real[1]],teal,1.3);line(pred,[bx+5,pred[1]],blue,1.3);line([bx,real[1]],[bx,pred[1]],ink,1.7);dot(real,teal,6);dot(pred,blue,6);text(bx+12,(real[1]+pred[1])/2+6,'h² = 0.16',ink,17);line([60,411],[940,411],'#d4dce4');text(60,442,'The Jacobian drops x²: each true point is x² above its prediction.',ink,19);text(60,466,'The largest gap is h². Halving the square’s side cuts that gap to one quarter.',ink,19);\"}",
+  "status": "complete",
+  "elapsedMs": 32762,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "jacobian_square",
+        "labelCount": 17,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

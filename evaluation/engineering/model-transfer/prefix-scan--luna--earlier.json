@@ -1,0 +1,132 @@
+{
+  "id": "prefix-scan",
+  "model": "gpt-6-luna",
+  "condition": "earlier",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "scan",
+      "kind": "vector",
+      "title": "Trace leaf 3 through an exclusive scan",
+      "headline": "Exclusive Prefix Sum · Eight Leaves",
+      "height": 900,
+      "program": "const vals=[3,1,4,2,5,2,1,3]; const n=8; const x0=100, dx=112; const levels=[vals.slice()]; let a=vals.slice(); while(a.length>1){let b=[]; for(let i=0;i<a.length;i+=2)b.push(a[i]+a[i+1]); levels.push(b); a=b;} const y0=760, dy=115; const xpos=(lev,i)=>x0+dx*(i*Math.pow(2,lev)+(Math.pow(2,lev)-1)/2); for(let lev=0;lev<levels.length;lev++){let y=y0-lev*dy; for(let i=0;i<levels[lev].length;i++){let xx=xpos(lev,i); let chosen=(lev===0&&i===3)||(lev===1&&i===1)||(lev===2&&i===0)||(lev===3&&i===0); draw('circle',{cx:xx,cy:y,r:27,fill:chosen?'#c4e8dd':'#f3f5f7',stroke:chosen?'#146c5a':'#64748b','stroke-width':chosen?3:1.5}); draw('text',{x:xx,y:y+7,'text-anchor':'middle','font-size':20,'font-weight':700,fill:'#172033'},String(levels[lev][i]));} } for(let lev=0;lev<3;lev++){for(let i=0;i<levels[lev+1].length;i++){let x=xpos(lev,i*2), x2=xpos(lev,i*2+1), xp=xpos(lev+1,i), y=y0-lev*dy-28, yp=y0-(lev+1)*dy+28; draw('line',{x1:x,y1:y,x2:xp,y2:yp,stroke:'#94a3b8','stroke-width':2}); draw('line',{x1:x2,y1:y,x2:xp,y2:yp,stroke:'#94a3b8','stroke-width':2});}} draw('text',{x:42,y:779,'font-size':20,'font-weight':700,fill:'#334155'},'Input'); draw('text',{x:42,y:434,'font-size':20,'font-weight':700,fill:'#334155'},'Up-sweep'); draw('text',{x:48,y:90,'font-size':20,'font-weight':700,fill:'#334155'},'Total'); draw('text',{x:100,y:40,'font-size':22,'font-weight':700,fill:'#146c5a'},'Leaf 3 contributes 2 to its pair, then 6 to the left subtree total.'); draw('text',{x:100,y:852,'font-size':18,fill:'#475569'},'Each parent stores the sum of its two children. Exclusive output at leaf 3 is 3 + 1 + 4 = 8.');"
+    },
+    {
+      "op": "panel",
+      "id": "down",
+      "kind": "vector",
+      "title": "Down-sweep distributes offsets",
+      "height": 900,
+      "program": "const vals=[3,1,4,2,5,2,1,3], n=8, x0=100,dx=112,y0=760,dy=115; const levels=[vals.slice()]; let a=vals.slice(); while(a.length>1){let b=[];for(let i=0;i<a.length;i+=2)b.push(a[i]+a[i+1]);levels.push(b);a=b;} const xpos=(lev,i)=>x0+dx*(i*Math.pow(2,lev)+(Math.pow(2,lev)-1)/2); const off=Array(15).fill(null); function set(idx,v){off[idx]=v;} set(14,0); for(let lev=3;lev>0;lev--){let start=(Math.pow(2,4-lev)-1); let count=levels[lev].length; for(let i=0;i<count;i++){let idx=start+i, left=idx*2+1,right=idx*2+2; let parent=off[idx]??0; set(left,parent); let childLev=lev-1; let childI=i*2; set(right,parent+levels[childLev][childI]);}} for(let i=0;i<8;i++){let xx=xpos(0,i);let v=off[7+i];draw('rect',{x:xx-35,y:690,width:70,height:55,rx:10,fill:i===3?'#c4e8dd':'#f3f5f7',stroke:i===3?'#146c5a':'#64748b','stroke-width':i===3?3:1.5});draw('text',{x:xx,y:724,'text-anchor':'middle','font-size':20,'font-weight':700,fill:'#172033'},String(v));draw('text',{x:xx,y:780,'text-anchor':'middle','font-size':15,fill:'#475569'},'leaf '+i);} draw('text',{x:100,y:80,'font-size':22,'font-weight':700,fill:'#146c5a'},'At leaf 3, the carried offset is 8: the sum of all earlier leaves.'); draw('text',{x:100,y:135,'font-size':19,fill:'#334155'},'Root starts with offset 0. A right child receives parent offset + left-subtree sum; a left child keeps parent offset.'); draw('text',{x:100,y:550,'font-size':20,'font-weight':700,fill:'#334155'},'Exclusive prefixes'); draw('line',{x1:100,y1:650,x2:884,y2:650,stroke:'#94a3b8','stroke-width':2});"
+    }
+  ],
+  "prompt": "Compute an exclusive prefix sum on eight values. Make one leaf’s value traceable through the up-sweep and down-sweep.",
+  "instructionsSha256": "e3d2f722e5436d566205d38dc46b849929e1ba31088c989469b74530296a8d1a",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Compute an exclusive prefix sum on eight values. Make one leaf’s value traceable through the up-sweep and down-sweep."
+  },
+  "timeoutSeconds": 55,
+  "reasoningEffort": "low",
+  "firstTextMs": 1641,
+  "firstRenderedPanelMs": 14043,
+  "panels": [
+    {
+      "id": "scan",
+      "kind": "vector",
+      "readyMs": 14043,
+      "renderMs": 138.91
+    },
+    {
+      "id": "down",
+      "kind": "vector",
+      "readyMs": 24932,
+      "renderMs": 130.3
+    }
+  ],
+  "usage": {
+    "input_tokens": 2757,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1293,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 4050,
+    "attribution": {
+      "items": {
+        "msg_0d1062bcfcc2d271016b0b85631c6087d2b5db9b003e1a8909": {
+          "input_tokens": 43,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 43,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0d1062bcfcc2d271016b0b8564521487d288256708ab777200": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1293,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1293
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2712,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 24933,
+  "charsPerSecond": 147,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"scan\",\"kind\":\"vector\",\"title\":\"Trace leaf 3 through an exclusive scan\",\"headline\":\"Exclusive Prefix Sum · Eight Leaves\",\"height\":900,\"program\":\"const vals=[3,1,4,2,5,2,1,3]; const n=8; const x0=100, dx=112; const levels=[vals.slice()]; let a=vals.slice(); while(a.length>1){let b=[]; for(let i=0;i<a.length;i+=2)b.push(a[i]+a[i+1]); levels.push(b); a=b;} const y0=760, dy=115; const xpos=(lev,i)=>x0+dx*(i*Math.pow(2,lev)+(Math.pow(2,lev)-1)/2); for(let lev=0;lev<levels.length;lev++){let y=y0-lev*dy; for(let i=0;i<levels[lev].length;i++){let xx=xpos(lev,i); let chosen=(lev===0&&i===3)||(lev===1&&i===1)||(lev===2&&i===0)||(lev===3&&i===0); draw('circle',{cx:xx,cy:y,r:27,fill:chosen?'#c4e8dd':'#f3f5f7',stroke:chosen?'#146c5a':'#64748b','stroke-width':chosen?3:1.5}); draw('text',{x:xx,y:y+7,'text-anchor':'middle','font-size':20,'font-weight':700,fill:'#172033'},String(levels[lev][i]));} } for(let lev=0;lev<3;lev++){for(let i=0;i<levels[lev+1].length;i++){let x=xpos(lev,i*2), x2=xpos(lev,i*2+1), xp=xpos(lev+1,i), y=y0-lev*dy-28, yp=y0-(lev+1)*dy+28; draw('line',{x1:x,y1:y,x2:xp,y2:yp,stroke:'#94a3b8','stroke-width':2}); draw('line',{x1:x2,y1:y,x2:xp,y2:yp,stroke:'#94a3b8','stroke-width':2});}} draw('text',{x:42,y:779,'font-size':20,'font-weight':700,fill:'#334155'},'Input'); draw('text',{x:42,y:434,'font-size':20,'font-weight':700,fill:'#334155'},'Up-sweep'); draw('text',{x:48,y:90,'font-size':20,'font-weight':700,fill:'#334155'},'Total'); draw('text',{x:100,y:40,'font-size':22,'font-weight':700,fill:'#146c5a'},'Leaf 3 contributes 2 to its pair, then 6 to the left subtree total.'); draw('text',{x:100,y:852,'font-size':18,fill:'#475569'},'Each parent stores the sum of its two children. Exclusive output at leaf 3 is 3 + 1 + 4 = 8.');\"}\n{\"op\":\"panel\",\"id\":\"down\",\"kind\":\"vector\",\"title\":\"Down-sweep distributes offsets\",\"height\":900,\"program\":\"const vals=[3,1,4,2,5,2,1,3], n=8, x0=100,dx=112,y0=760,dy=115; const levels=[vals.slice()]; let a=vals.slice(); while(a.length>1){let b=[];for(let i=0;i<a.length;i+=2)b.push(a[i]+a[i+1]);levels.push(b);a=b;} const xpos=(lev,i)=>x0+dx*(i*Math.pow(2,lev)+(Math.pow(2,lev)-1)/2); const off=Array(15).fill(null); function set(idx,v){off[idx]=v;} set(14,0); for(let lev=3;lev>0;lev--){let start=(Math.pow(2,4-lev)-1); let count=levels[lev].length; for(let i=0;i<count;i++){let idx=start+i, left=idx*2+1,right=idx*2+2; let parent=off[idx]??0; set(left,parent); let childLev=lev-1; let childI=i*2; set(right,parent+levels[childLev][childI]);}} for(let i=0;i<8;i++){let xx=xpos(0,i);let v=off[7+i];draw('rect',{x:xx-35,y:690,width:70,height:55,rx:10,fill:i===3?'#c4e8dd':'#f3f5f7',stroke:i===3?'#146c5a':'#64748b','stroke-width':i===3?3:1.5});draw('text',{x:xx,y:724,'text-anchor':'middle','font-size':20,'font-weight':700,fill:'#172033'},String(v));draw('text',{x:xx,y:780,'text-anchor':'middle','font-size':15,fill:'#475569'},'leaf '+i);} draw('text',{x:100,y:80,'font-size':22,'font-weight':700,fill:'#146c5a'},'At leaf 3, the carried offset is 8: the sum of all earlier leaves.'); draw('text',{x:100,y:135,'font-size':19,fill:'#334155'},'Root starts with offset 0. A right child receives parent offset + left-subtree sum; a left child keeps parent offset.'); draw('text',{x:100,y:550,'font-size':20,'font-weight':700,fill:'#334155'},'Exclusive prefixes'); draw('line',{x1:100,y1:650,x2:884,y2:650,stroke:'#94a3b8','stroke-width':2});\"}\n",
+  "status": "complete",
+  "elapsedMs": 24933,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "scan",
+        "labelCount": 20,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      },
+      {
+        "id": "down",
+        "labelCount": 19,
+        "clipped": [
+          "Root starts with offset 0. A right child receives parent offset + left-subtree sum; a left child keeps parent offset."
+        ],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

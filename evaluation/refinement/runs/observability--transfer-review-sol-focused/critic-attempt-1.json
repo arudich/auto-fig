@@ -1,0 +1,82 @@
+{
+  "phase": "critic",
+  "image": "evaluation/engineering/approved-image/observability--luna--approved-image.png",
+  "imageSha256": "4dd51f6f6dfba0bb9843dd3b7d1cd75325d685836e5b948e63bce87e18e2cb9a",
+  "sentPngSha256": "52d647e595e8b998cd34d4abce059bf78bab76ae6ce0d9fad051b0e33eed7718",
+  "model": "gpt-6.2-sol",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.",
+  "readerQuestion": "Do the vertical positions of the two plotted states agree with the signs of their printed second coordinates?",
+  "status": "complete",
+  "prompt": "{\"originalQuestion\": \"Can two different internal states produce exactly the same measurements?\", \"readerRequest\": \"Do the vertical positions of the two plotted states agree with the signs of their printed second coordinates?\"}",
+  "usage": {
+    "input_tokens": 6403,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 221,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6624,
+    "attribution": {
+      "items": {
+        "msg_0cad963756cf7cda016b0b865aacfc87d2b7c1851645a1998d": {
+          "input_tokens": 5896,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 44,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 5852,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0cad963756cf7cda016b0b865bc05487d2b4e348bc6ce43b28": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 221,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 221
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 505,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\n  \"decision\": \"revise\",\n  \"trace\": \"The headline answers the original question in general terms, without depending on the example values. The vertically aligned dots show that the states share x₁ = 2, and both colored curves lead to the same measurement, y = 2.\",\n  \"observation\": \"No. State A, labeled (2, 1), is correctly above the horizontal axis, but State B, labeled (2, −1), is also above it; the plot shows B lower than A without showing that its second coordinate is negative.\",\n  \"instruction\": \"Replot the two dots at equal distances on opposite sides of the x₁ axis, keeping their shared horizontal position and moving their labels and connector starts with them. Check that the dashed segment crosses the axis halfway between A above and B below.\",\n  \"preserve\": \"Keep the printed coordinates, the vertical alignment at x₁ = 2, and both connections to y = 2 so readers can still see why the sensor gives the same result.\"\n}",
+  "review": {
+    "decision": "revise",
+    "trace": "The headline answers the original question in general terms, without depending on the example values. The vertically aligned dots show that the states share x₁ = 2, and both colored curves lead to the same measurement, y = 2.",
+    "observation": "No. State A, labeled (2, 1), is correctly above the horizontal axis, but State B, labeled (2, −1), is also above it; the plot shows B lower than A without showing that its second coordinate is negative.",
+    "instruction": "Replot the two dots at equal distances on opposite sides of the x₁ axis, keeping their shared horizontal position and moving their labels and connector starts with them. Check that the dashed segment crosses the axis halfway between A above and B below.",
+    "preserve": "Keep the printed coordinates, the vertical alignment at x₁ = 2, and both connections to y = 2 so readers can still see why the sensor gives the same result."
+  },
+  "elapsedMs": 9850
+}

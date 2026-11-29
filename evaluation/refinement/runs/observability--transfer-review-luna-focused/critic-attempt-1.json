@@ -1,0 +1,82 @@
+{
+  "phase": "critic",
+  "image": "evaluation/engineering/approved-image/observability--luna--approved-image.png",
+  "imageSha256": "4dd51f6f6dfba0bb9843dd3b7d1cd75325d685836e5b948e63bce87e18e2cb9a",
+  "sentPngSha256": "52d647e595e8b998cd34d4abce059bf78bab76ae6ce0d9fad051b0e33eed7718",
+  "model": "gpt-6-luna",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.",
+  "readerQuestion": "Do the vertical positions of the two plotted states agree with the signs of their printed second coordinates?",
+  "status": "complete",
+  "prompt": "{\"originalQuestion\": \"Can two different internal states produce exactly the same measurements?\", \"readerRequest\": \"Do the vertical positions of the two plotted states agree with the signs of their printed second coordinates?\"}",
+  "usage": {
+    "input_tokens": 6403,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 253,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 6656,
+    "attribution": {
+      "items": {
+        "msg_07fc7047057bf71f016b0b8653bdc087d29b7eeb80cb002cb6": {
+          "input_tokens": 5896,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 44,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 5852,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_07fc7047057bf71f016b0b8654f2a087d283c4ef54dd25b9bf": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 253,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 253
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 505,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The plotted labels give State A = (2, 1) and State B = (2, −1), with both points at the same horizontal position and a dashed vertical gap; the shared measurement box says y = 2. The reader asks whether their vertical positions agree with the printed second-coordinate signs.\",\"observation\":\"They do not: positive x₂ for A should plot above zero and negative x₂ for B below it, but both dots are above the horizontal axis. This visible sign/position mismatch is the first problem for the reader, and the schematic positions cannot reliably illustrate the states’ second coordinates.\",\"instruction\":\"Keep the states and shared measurement, but redraw the coordinate plot to scale or clearly mark it as schematic: place A above and B below the x₁ axis, and label the axis origin and x₂=0 baseline. Check that each dot’s side of the baseline matches its printed second-coordinate sign.\",\"preserve\":\"Retain the original question’s core evidence: both states have x₁=2, while their differing x₂ values are ignored by H=[1 0], so both yield y=2; keep the example-specific headline appropriate to this specific finding.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The plotted labels give State A = (2, 1) and State B = (2, −1), with both points at the same horizontal position and a dashed vertical gap; the shared measurement box says y = 2. The reader asks whether their vertical positions agree with the printed second-coordinate signs.",
+    "observation": "They do not: positive x₂ for A should plot above zero and negative x₂ for B below it, but both dots are above the horizontal axis. This visible sign/position mismatch is the first problem for the reader, and the schematic positions cannot reliably illustrate the states’ second coordinates.",
+    "instruction": "Keep the states and shared measurement, but redraw the coordinate plot to scale or clearly mark it as schematic: place A above and B below the x₁ axis, and label the axis origin and x₂=0 baseline. Check that each dot’s side of the baseline matches its printed second-coordinate sign.",
+    "preserve": "Retain the original question’s core evidence: both states have x₁=2, while their differing x₂ values are ignored by H=[1 0], so both yield y=2; keep the example-specific headline appropriate to this specific finding."
+  },
+  "elapsedMs": 6737
+}

@@ -1,0 +1,157 @@
+{
+  "id": "null-space",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "torque",
+      "kind": "vector",
+      "headline": "Two Motor Commands, One Shared Torque",
+      "title": "Equal-Torque Commands Form A Line",
+      "height": 620,
+      "program": "const x0=130,y0=500,s=100; const X=(a)=>x0+a*s, Y=(b)=>y0-b*s; draw('line',{x1:X(0),y1:Y(0),x2:X(4.1),y2:Y(0),stroke:'#444','stroke-width':2}); draw('line',{x1:X(0),y1:Y(0),x2:X(0),y2:Y(4.1),stroke:'#444','stroke-width':2}); draw('text',{x:X(4.05),y:Y(0)+34,'font-size':20,'text-anchor':'end'},'Motor 1 command, $u_1$'); draw('text',{x:X(0)-18,y:Y(4.05),'font-size':20,'text-anchor':'end'},'Motor 2 command, $u_2$'); for(let i=0;i<=4;i++){draw('line',{x1:X(i),y1:Y(0)-5,x2:X(i),y2:Y(0)+5,stroke:'#777'});draw('text',{x:X(i),y:Y(0)+25,'font-size':15,'text-anchor':'middle'},String(i));draw('line',{x1:X(0)-5,y1:Y(i),x2:X(0)+5,y2:Y(i),stroke:'#777'});draw('text',{x:X(0)-15,y:Y(i)+5,'font-size':15,'text-anchor':'end'},String(i));} const pts=[[0.5,3.5],[1,3],[1.5,2.5],[2,2],[2.5,1.5],[3,1],[3.5,.5]]; draw('line',{x1:X(.25),y1:Y(3.75),x2:X(3.8),y2:Y(.2),stroke:'#146c5a','stroke-width':5}); draw('text',{x:X(2.8),y:Y(3.5)+2,'font-size':20,fill:'#146c5a'},'Same measured torque: $u_1+u_2=4$'); for(const [a,b] of pts){draw('circle',{cx:X(a),cy:Y(b),r:7,fill:'#146c5a'});} draw('circle',{cx:X(1),cy:Y(3),r:14,fill:'none',stroke:'#355f97','stroke-width':3}); draw('text',{x:X(1)+22,y:Y(3)-15,'font-size':17,fill:'#355f97'},'Example: (1, 3)'); draw('line',{x1:X(1),y1:Y(3),x2:X(2),y2:Y(2),stroke:'#a12e36','stroke-width':3}); draw('text',{x:X(2)+10,y:Y(2)-18,'font-size':17,fill:'#a12e36'},'raise $u_1$ by 1'); draw('text',{x:X(2)+10,y:Y(2)+7,'font-size':17,fill:'#a12e36'},'lower $u_2$ by 1'); draw('text',{x:535,y:120,'font-size':20,'font-weight':'bold'},'Shared output model'); draw('text',{x:535,y:160,'font-size':19},'$\\tau=u_1+u_2$'); draw('text',{x:535,y:205,'font-size':17},'Illustrative equal motor gains'); draw('text',{x:535,y:245,'font-size':17},'Torque held at 4 units'); draw('text',{x:535,y:310,'font-size':17},'Move along the line: commands change,'); draw('text',{x:535,y:338,'font-size':17},'but their sum—and output torque—does not.');"
+    },
+    {
+      "op": "panel",
+      "id": "torque",
+      "kind": "vector",
+      "headline": "Two Motor Commands, One Shared Torque",
+      "title": "Equal-Torque Commands Form A Line",
+      "height": 620,
+      "program": "const x0=130,y0=500,s=100; const X=(a)=>x0+a*s, Y=(b)=>y0-b*s; draw('line',{x1:X(0),y1:Y(0),x2:X(4.1),y2:Y(0),stroke:'#444','stroke-width':2}); draw('line',{x1:X(0),y1:Y(0),x2:X(0),y2:Y(4.1),stroke:'#444','stroke-width':2}); draw('text',{x:X(4.05),y:Y(0)+34,'font-size':20,'text-anchor':'end'},'Motor 1 command, $u_1$'); draw('text',{x:X(0)-18,y:Y(4.05),'font-size':20,'text-anchor':'end'},'Motor 2 command, $u_2$'); for(let i=0;i<=4;i++){draw('line',{x1:X(i),y1:Y(0)-5,x2:X(i),y2:Y(0)+5,stroke:'#777'});draw('text',{x:X(i),y:Y(0)+25,'font-size':15,'text-anchor':'middle'},String(i));draw('line',{x1:X(0)-5,y1:Y(i),x2:X(0)+5,y2:Y(i),stroke:'#777'});draw('text',{x:X(0)-15,y:Y(i)+5,'font-size':15,'text-anchor':'end'},String(i));} const pts=[[0.5,3.5],[1,3],[1.5,2.5],[2,2],[2.5,1.5],[3,1],[3.5,.5]]; draw('line',{x1:X(.25),y1:Y(3.75),x2:X(3.8),y2:Y(.2),stroke:'#146c5a','stroke-width':5}); draw('text',{x:X(2.8),y:Y(3.5)+2,'font-size':20,fill:'#146c5a'},'Same measured torque: $u_1+u_2=4$'); for(const [a,b] of pts){draw('circle',{cx:X(a),cy:Y(b),r:7,fill:'#146c5a'});} draw('circle',{cx:X(1),cy:Y(3),r:14,fill:'none',stroke:'#355f97','stroke-width':3}); draw('text',{x:X(1)+22,y:Y(3)-15,'font-size':17,fill:'#355f97'},'Example: (1, 3)'); draw('line',{x1:X(1),y1:Y(3),x2:X(2),y2:Y(2),stroke:'#a12e36','stroke-width':3}); draw('text',{x:X(2)+10,y:Y(2)-18,'font-size':17,fill:'#a12e36'},'raise $u_1$ by 1'); draw('text',{x:X(2)+10,y:Y(2)+7,'font-size':17,fill:'#a12e36'},'lower $u_2$ by 1'); draw('text',{x:535,y:120,'font-size':20,'font-weight':'bold'},'Shared output model'); draw('text',{x:535,y:160,'font-size':19},'$\\tau=u_1+u_2$'); draw('text',{x:535,y:205,'font-size':17},'Illustrative equal motor gains'); draw('text',{x:535,y:245,'font-size':17},'Torque held at 4 units'); draw('text',{x:535,y:310,'font-size':17},'Move along the line: commands change,'); draw('text',{x:535,y:338,'font-size':17},'but their sum—and output torque—does not.');"
+    }
+  ],
+  "prompt": "Two motors contribute to the same output torque. Increasing one command while decreasing the other can leave that torque unchanged. A whole family of commands gives the same measured output.",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Two motors contribute to the same output torque. Increasing one command while decreasing the other can leave that torque unchanged. A whole family of commands gives the same measured output."
+  },
+  "timeoutSeconds": 55,
+  "reasoningEffort": "low",
+  "firstTextMs": 2023,
+  "firstRenderedPanelMs": 18141,
+  "panels": [
+    {
+      "id": "torque",
+      "kind": "vector",
+      "readyMs": 18141,
+      "renderMs": 218.45
+    },
+    {
+      "id": "torque",
+      "kind": "vector",
+      "readyMs": 33934,
+      "renderMs": 0.04
+    }
+  ],
+  "usage": {
+    "input_tokens": 6209,
+    "input_tokens_details": {
+      "cached_tokens": 6016,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1777,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7986,
+    "attribution": {
+      "items": {
+        "msg_0adb0649e1352642016b0b85a8cb4487d282c737b60b042c93": {
+          "input_tokens": 50,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 50,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0adb0649e1352642016b0b85aa6d6887d284d1060939278439": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 888,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 888
+            }
+          ]
+        },
+        "msg_0adb0649e1352642016b0b85ba6ddc87d2aa5bab4dd4edb2cd": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 889,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 889
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6157,
+          "cached_tokens": 6016,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 33969,
+  "charsPerSecond": 132,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"torque\",\"kind\":\"vector\",\"headline\":\"Two Motor Commands, One Shared Torque\",\"title\":\"Equal-Torque Commands Form A Line\",\"height\":620,\"program\":\"const x0=130,y0=500,s=100; const X=(a)=>x0+a*s, Y=(b)=>y0-b*s; draw('line',{x1:X(0),y1:Y(0),x2:X(4.1),y2:Y(0),stroke:'#444','stroke-width':2}); draw('line',{x1:X(0),y1:Y(0),x2:X(0),y2:Y(4.1),stroke:'#444','stroke-width':2}); draw('text',{x:X(4.05),y:Y(0)+34,'font-size':20,'text-anchor':'end'},'Motor 1 command, $u_1$'); draw('text',{x:X(0)-18,y:Y(4.05),'font-size':20,'text-anchor':'end'},'Motor 2 command, $u_2$'); for(let i=0;i<=4;i++){draw('line',{x1:X(i),y1:Y(0)-5,x2:X(i),y2:Y(0)+5,stroke:'#777'});draw('text',{x:X(i),y:Y(0)+25,'font-size':15,'text-anchor':'middle'},String(i));draw('line',{x1:X(0)-5,y1:Y(i),x2:X(0)+5,y2:Y(i),stroke:'#777'});draw('text',{x:X(0)-15,y:Y(i)+5,'font-size':15,'text-anchor':'end'},String(i));} const pts=[[0.5,3.5],[1,3],[1.5,2.5],[2,2],[2.5,1.5],[3,1],[3.5,.5]]; draw('line',{x1:X(.25),y1:Y(3.75),x2:X(3.8),y2:Y(.2),stroke:'#146c5a','stroke-width':5}); draw('text',{x:X(2.8),y:Y(3.5)+2,'font-size':20,fill:'#146c5a'},'Same measured torque: $u_1+u_2=4$'); for(const [a,b] of pts){draw('circle',{cx:X(a),cy:Y(b),r:7,fill:'#146c5a'});} draw('circle',{cx:X(1),cy:Y(3),r:14,fill:'none',stroke:'#355f97','stroke-width':3}); draw('text',{x:X(1)+22,y:Y(3)-15,'font-size':17,fill:'#355f97'},'Example: (1, 3)'); draw('line',{x1:X(1),y1:Y(3),x2:X(2),y2:Y(2),stroke:'#a12e36','stroke-width':3}); draw('text',{x:X(2)+10,y:Y(2)-18,'font-size':17,fill:'#a12e36'},'raise $u_1$ by 1'); draw('text',{x:X(2)+10,y:Y(2)+7,'font-size':17,fill:'#a12e36'},'lower $u_2$ by 1'); draw('text',{x:535,y:120,'font-size':20,'font-weight':'bold'},'Shared output model'); draw('text',{x:535,y:160,'font-size':19},'$\\\\tau=u_1+u_2$'); draw('text',{x:535,y:205,'font-size':17},'Illustrative equal motor gains'); draw('text',{x:535,y:245,'font-size':17},'Torque held at 4 units'); draw('text',{x:535,y:310,'font-size':17},'Move along the line: commands change,'); draw('text',{x:535,y:338,'font-size':17},'but their sum—and output torque—does not.');\"}{\"op\":\"panel\",\"id\":\"torque\",\"kind\":\"vector\",\"headline\":\"Two Motor Commands, One Shared Torque\",\"title\":\"Equal-Torque Commands Form A Line\",\"height\":620,\"program\":\"const x0=130,y0=500,s=100; const X=(a)=>x0+a*s, Y=(b)=>y0-b*s; draw('line',{x1:X(0),y1:Y(0),x2:X(4.1),y2:Y(0),stroke:'#444','stroke-width':2}); draw('line',{x1:X(0),y1:Y(0),x2:X(0),y2:Y(4.1),stroke:'#444','stroke-width':2}); draw('text',{x:X(4.05),y:Y(0)+34,'font-size':20,'text-anchor':'end'},'Motor 1 command, $u_1$'); draw('text',{x:X(0)-18,y:Y(4.05),'font-size':20,'text-anchor':'end'},'Motor 2 command, $u_2$'); for(let i=0;i<=4;i++){draw('line',{x1:X(i),y1:Y(0)-5,x2:X(i),y2:Y(0)+5,stroke:'#777'});draw('text',{x:X(i),y:Y(0)+25,'font-size':15,'text-anchor':'middle'},String(i));draw('line',{x1:X(0)-5,y1:Y(i),x2:X(0)+5,y2:Y(i),stroke:'#777'});draw('text',{x:X(0)-15,y:Y(i)+5,'font-size':15,'text-anchor':'end'},String(i));} const pts=[[0.5,3.5],[1,3],[1.5,2.5],[2,2],[2.5,1.5],[3,1],[3.5,.5]]; draw('line',{x1:X(.25),y1:Y(3.75),x2:X(3.8),y2:Y(.2),stroke:'#146c5a','stroke-width':5}); draw('text',{x:X(2.8),y:Y(3.5)+2,'font-size':20,fill:'#146c5a'},'Same measured torque: $u_1+u_2=4$'); for(const [a,b] of pts){draw('circle',{cx:X(a),cy:Y(b),r:7,fill:'#146c5a'});} draw('circle',{cx:X(1),cy:Y(3),r:14,fill:'none',stroke:'#355f97','stroke-width':3}); draw('text',{x:X(1)+22,y:Y(3)-15,'font-size':17,fill:'#355f97'},'Example: (1, 3)'); draw('line',{x1:X(1),y1:Y(3),x2:X(2),y2:Y(2),stroke:'#a12e36','stroke-width':3}); draw('text',{x:X(2)+10,y:Y(2)-18,'font-size':17,fill:'#a12e36'},'raise $u_1$ by 1'); draw('text',{x:X(2)+10,y:Y(2)+7,'font-size':17,fill:'#a12e36'},'lower $u_2$ by 1'); draw('text',{x:535,y:120,'font-size':20,'font-weight':'bold'},'Shared output model'); draw('text',{x:535,y:160,'font-size':19},'$\\\\tau=u_1+u_2$'); draw('text',{x:535,y:205,'font-size':17},'Illustrative equal motor gains'); draw('text',{x:535,y:245,'font-size':17},'Torque held at 4 units'); draw('text',{x:535,y:310,'font-size':17},'Move along the line: commands change,'); draw('text',{x:535,y:338,'font-size':17},'but their sum—and output torque—does not.');\"}",
+  "status": "complete",
+  "elapsedMs": 33969,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "torque",
+        "labelCount": 22,
+        "clipped": [
+          "Motor 2 command, $u_2$"
+        ],
+        "overlaps": [
+          [
+            "Motor 1 command, $u_1$",
+            "2"
+          ],
+          [
+            "Motor 1 command, $u_1$",
+            "3"
+          ],
+          [
+            "Motor 1 command, $u_1$",
+            "4"
+          ],
+          [
+            "Same measured torque: $u_1+u_2=4$",
+            "$\tau=u_1+u_2$"
+          ]
+        ],
+        "overlapCount": 4
+      }
+    ]
+  }
+}

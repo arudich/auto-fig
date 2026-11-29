@@ -1,0 +1,128 @@
+{
+  "id": "jacobian",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "local-map",
+      "kind": "vector",
+      "headline": "A Nonlinear Map Curves a Square; Its Jacobian Predicts a Parallelogram",
+      "title": "True Image Versus Local Linear Prediction",
+      "height": 620,
+      "program": "const left=70, top=95, s=170, cx=210, cy=370, h=2; const ox=560, oy=370, scale=80; const F=(x,y)=>[x+0.35*x*y, y+0.25*x*x]; const p=[0.8,0.5], a=0.18; const J=[[1+0.35*p[1],0.35*p[0]],[0.5*p[0],1]]; const corners=[[-a,-a],[a,-a],[a,a],[-a,a],[-a,-a]]; const point=(u,v)=>[cx+u*scale,cy-v*scale]; const fpoint=(u,v)=>{let q=F(p[0]+u,p[1]+v);return [ox+(q[0]-F(p[0],p[1])[0])*scale,oy-(q[1]-F(p[0],p[1])[1])*scale]}; const lpoint=(u,v)=>[ox+(J[0][0]*u+J[0][1]*v)*scale,oy-(J[1][0]*u+J[1][1]*v)*scale]; draw('text',{x:cx,y:130,'font-size':22,'font-weight':'bold','text-anchor':'middle'},'Input neighborhood'); draw('text',{x:ox,y:130,'font-size':22,'font-weight':'bold','text-anchor':'middle'},'Displacements from F(p)'); draw('line',{x1:cx,y1:cy,x2:cx+scale,y2:cy,stroke:'#aaa','stroke-width':1}); draw('line',{x1:cx,y1:cy,x2:cx,y2:cy-scale,stroke:'#aaa','stroke-width':1}); draw('polygon',{points:corners.slice(0,4).map(q=>point(...q).join(',')).join(' '),fill:'#d9e8fa',stroke:'#355f97','stroke-width':3}); draw('circle',{cx,cy,r:6,fill:'#146c5a'}); draw('text',{x:cx,y:cy+34,'font-size':18,'text-anchor':'middle'},'p = (0.8, 0.5)'); draw('text',{x:cx+30,y:cy+135,'font-size':17,'text-anchor':'middle'},'side 0.36'); const samples=[]; for(let i=0;i<=32;i++)samples.push([-a+2*a*i/32,-a]);for(let i=1;i<=32;i++)samples.push([a,-a+2*a*i/32]);for(let i=1;i<=32;i++)samples.push([a-2*a*i/32,a]);for(let i=1;i<=32;i++)samples.push([-a,a-2*a*i/32]); const truePts=samples.map(q=>fpoint(...q)); draw('polygon',{points:truePts.map(q=>q.join(',')).join(' '),fill:'#f9d9d8',stroke:'#a12e36','stroke-width':4,opacity:0.82}); const pred=corners.slice(0,4).map(q=>lpoint(...q)); draw('polygon',{points:pred.map(q=>q.join(',')).join(' '),fill:'none',stroke:'#355f97','stroke-width':4,'stroke-dasharray':'9 6'}); draw('circle',{cx:ox,cy:oy,r:5,fill:'#146c5a'}); draw('text',{x:ox,y:oy+30,'font-size':16,'text-anchor':'middle'},'F(p)'); draw('line',{x1:ox-135,y1:535,x2:ox-85,y2:535,stroke:'#a12e36','stroke-width':4}); draw('text',{x:ox-75,y:541,'font-size':17},'exact curved boundary'); draw('line',{x1:ox+95,y1:535,x2:ox+145,y2:535,stroke:'#355f97','stroke-width':4,'stroke-dasharray':'8 5'}); draw('text',{x:ox+155,y:541,'font-size':17},'Jacobian prediction'); draw('text',{x:500,y:585,'font-size':19,'text-anchor':'middle'},'F(x,y) = (x + 0.35xy, y + 0.25x²)   ·   J(p) maps each small offset linearly');"
+    }
+  ],
+  "prompt": "Map a small square near a point through a nonlinear transformation. Compare the true boundary and the parallelogram predicted by the Jacobian.",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Map a small square near a point through a nonlinear transformation. Compare the true boundary and the parallelogram predicted by the Jacobian."
+  },
+  "timeoutSeconds": 55,
+  "reasoningEffort": "low",
+  "firstTextMs": 951,
+  "firstRenderedPanelMs": 19636,
+  "panels": [
+    {
+      "id": "local-map",
+      "kind": "vector",
+      "readyMs": 19636,
+      "renderMs": 136.39
+    }
+  ],
+  "usage": {
+    "input_tokens": 6203,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 2072,
+    "output_tokens_details": {
+      "reasoning_tokens": 115
+    },
+    "total_tokens": 8275,
+    "attribution": {
+      "items": {
+        "msg_079d8569286b7ba4016b0b85166f2487d2bcc79eec35425bcb": {
+          "input_tokens": 44,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 44,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_079d8569286b7ba4016b0b851703d887d2a4a44e7402fbcbfb": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1101,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1101
+            }
+          ]
+        },
+        "msg_079d8569286b7ba4016b0b852cec0887d2a70991c111324bcf": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 856,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 856
+            }
+          ]
+        },
+        "rs_079d8569286b7ba4016b0b852cd4c087d2bac3d42e0646f1df": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 115
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6157,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"local-map\",\"kind\":\"vector\",\"headline\":\"A Nonlinear Map Curves a Square; Its Jacobian Predicts a Parallelogram\",\"title\":\"True Image Versus Local Linear Prediction\",\"height\":620,\"program\":\"const left=70, top=95, s=170, cx=210, cy=370, h=2; const ox=560, oy=370, scale=80; const F=(x,y)=>[x+0.35*x*y, y+0.25*x*x]; const p=[0.8,0.5], a=0.18; const J=[[1+0.35*p[1],0.35*p[0]],[0.5*p[0],1]]; const corners=[[-a,-a],[a,-a],[a,a],[-a,a],[-a,-a]]; const point=(u,v)=>[cx+u*scale,cy-v*scale]; const fpoint=(u,v)=>{let q=F(p[0]+u,p[1]+v);return [ox+(q[0]-F(p[0],p[1])[0])*scale,oy-(q[1]-F(p[0],p[1])[1])*scale]}; const lpoint=(u,v)=>[ox+(J[0][0]*u+J[0][1]*v)*scale,oy-(J[1][0]*u+J[1][1]*v)*scale]; draw('text',{x:cx,y:130,'font-size':22,'font-weight':'bold','text-anchor':'middle'},'Input neighborhood'); draw('text',{x:ox,y:130,'font-size':22,'font-weight':'bold','text-anchor':'middle'},'Displacements from F(p)'); draw('line',{x1:cx,y1:cy,x2:cx+scale,y2:cy,stroke:'#aaa','stroke-width':1}); draw('line',{x1:cx,y1:cy,x2:cx,y2:cy-scale,stroke:'#aaa','stroke-width':1}); draw('polygon',{points:corners.slice(0,4).map(q=>point(...q).join(',')).join(' '),fill:'#d9e8fa',stroke:'#355f97','stroke-width':3}); draw('circle',{cx,cy,r:6,fill:'#146c5a'}); draw('text',{x:cx,y:cy+34,'font-size':18,'text-anchor':'middle'},'p = (0.8, 0.5)'); draw('text',{x:cx+30,y:cy+135,'font-size':17,'text-anchor':'middle'},'side 0.36'); const samples=[]; for(let i=0;i<=32;i++)samples.push([-a+2*a*i/32,-a]);for(let i=1;i<=32;i++)samples.push([a,-a+2*a*i/32]);for(let i=1;i<=32;i++)samples.push([a-2*a*i/32,a]);for(let i=1;i<=32;i++)samples.push([-a,a-2*a*i/32]); const truePts=samples.map(q=>fpoint(...q)); draw('polygon',{points:truePts.map(q=>q.join(',')).join(' '),fill:'#f9d9d8',stroke:'#a12e36','stroke-width':4,opacity:0.82}); const pred=corners.slice(0,4).map(q=>lpoint(...q)); draw('polygon',{points:pred.map(q=>q.join(',')).join(' '),fill:'none',stroke:'#355f97','stroke-width':4,'stroke-dasharray':'9 6'}); draw('circle',{cx:ox,cy:oy,r:5,fill:'#146c5a'}); draw('text',{x:ox,y:oy+30,'font-size':16,'text-anchor':'middle'},'F(p)'); draw('line',{x1:ox-135,y1:535,x2:ox-85,y2:535,stroke:'#a12e36','stroke-width':4}); draw('text',{x:ox-75,y:541,'font-size':17},'exact curved boundary'); draw('line',{x1:ox+95,y1:535,x2:ox+145,y2:535,stroke:'#355f97','stroke-width':4,'stroke-dasharray':'8 5'}); draw('text',{x:ox+155,y:541,'font-size':17},'Jacobian prediction'); draw('text',{x:500,y:585,'font-size':19,'text-anchor':'middle'},'F(x,y) = (x + 0.35xy, y + 0.25x²)   ·   J(p) maps each small offset linearly');\"}್ಳ\n{\"op\":\"panel\",\"id\":\"local-map\",\"kind\":\"linear-map\",\"title\":\"Compare the Exact Boundary With the Jacobian Prediction\",\"matrix\":[[1.175,0.28],[0.4,1]],\"basis\":\"coordinate\"} \n  (This separate panel clarifies the matrix transformation on unit vectors.) \n{\"op\":\"panel\",\"id\":\"local-map\",\"kind\":\"vector\",\"headline\":\"A Nonlinear Map Curves a Square; Its Jacobian Predicts a Parallelogram\",\"title\":\"True Image Versus Local Linear Prediction\",\"height\":620,\"program\":\"const cx=210,cy=370,scale=80,ox=560,oy=370,a=.18,p=[.8,.5];const F=(x,y)=>[x+.35*x*y,y+.25*x*x],J=[[1.175,.28],[.4,1]],base=F(...p);const ip=(u,v)=>[cx+u*scale,cy-v*scale],fp=(u,v)=>[ox+(F(p[0]+u,p[1]+v)[0]-base[0])*scale,oy-(F(p[0]+u,p[1]+v)[1]-base[1])*scale],lp=(u,v)=>[ox+(J[0][0]*u+J[0][1]*v)*scale,oy-(J[1][0]*u+J[1][1]*v)*scale];draw('text',{x:cx,y:130,'font-size':22,'font-weight':'bold','text-anchor':'middle'},'Input square');draw('text',{x:ox,y:130,'font-size':22,'font-weight':'bold','text-anchor':'middle'},'Image, centered at F(p)');draw('polygon',{points:[[-a,-a],[a,-a],[a,a],[-a,a]].map(q=>ip(...q).join(',')).join(' '),fill:'#d9e8fa',stroke:'#355f97','stroke-width':3});draw('circle',{cx,cy,r:6,fill:'#146c5a'});draw('text',{x:cx,y:cy+32,'font-size':17,'text-anchor':'middle'},'p = (0.8, 0.5)');const pts=[];for(let i=0;i<=40;i++)pts.push([-a+2*a*i/40,-a]);for(let i=1;i<=40;i++)pts.push([a,-a+2*a*i/40]);for(let i=1;i<=40;i++)pts.push([a-2*a*i/40,a]);for(let i=1;i<=40;i++)pts.push([-a,a-2*a*i/40]);draw('polygon',{points:pts.map(q=>fp(...q).join(',')).join(' '),fill:'#f9d9d8',stroke:'#a12e36','stroke-width':4,opacity:.78});draw('polygon',{points:[[-a,-a],[a,-a],[a,a],[-a,a]].map(q=>lp(...q).join(',')).join(' '),fill:'none',stroke:'#355f97','stroke-width':4,'stroke-dasharray':'9 6'});draw('circle',{cx:ox,cy:oy,r:5,fill:'#146c5a'});draw('text',{x:ox,y:oy+30,'font-size':17,'text-anchor':'middle'},'F(p)');draw('line',{x1:440,y1:530,x2:480,y2:530,stroke:'#a12e36','stroke-width':4});draw('text',{x:490,y:536,'font-size':17},'exact nonlinear image');draw('line',{x1:700,y1:530,x2:740,y2:530,stroke:'#355f97','stroke-width':4,'stroke-dasharray':'8 5'});draw('text',{x:750,y:536,'font-size':17},'Jacobian parallelogram');draw('text',{x:500,y:582,'font-size':18,'text-anchor':'middle'},'F(x,y) = (x + 0.35xy, y + 0.25x²)     J(p) = [[1.175, 0.28], [0.4, 1]]');\"}",
+  "status": "failed",
+  "elapsedMs": 38249,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "local-map",
+        "labelCount": 8,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

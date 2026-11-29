@@ -1,0 +1,59 @@
+{
+  "id": "mpc",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "mpc",
+      "kind": "vector",
+      "headline": "Receding-Horizon Control: Apply One Action, Then Replan",
+      "title": "Only the first planned control is applied before the next measurement",
+      "height": 620,
+      "program": "const x0=75, x1=925, y1=475; const scale=95; const px=x=>x0+x*scale, py=x=>y1-x*scale; draw('line',{x1:55,y1,x2:950,y2:y1,stroke:'#777','stroke-width':2}); draw('line',{x1:x0,y1:520,x2:x0,y2:65,stroke:'#777','stroke-width':2}); for(let i=0;i<=8;i++){let x=i*1.1; if(x<=9){draw('line',{x1:px(x),y1:y1-5,x2:px(x),y2:y1+5,stroke:'#aaa'});draw('text',{x:px(x),y:y1+28,'font-size':15,'text-anchor':'middle',fill:'#444'},String(x));}} for(let i=0;i<=4;i++){draw('line',{x1:x0-5,y1:py(i),x2:x0+5,y2:py(i),stroke:'#aaa'});draw('text',{x:x0-14,y:py(i)+5,'font-size':15,'text-anchor':'end',fill:'#444'},String(i));} draw('text',{x:500,y:556,'font-size':18,'text-anchor':'middle',fill:'#333'},'Time step'); draw('text',{x:24,y:280,'font-size':18,'text-anchor':'middle',fill:'#333',transform:'rotate(-90 24 280)'},'System state'); const truth=[[0,0.8],[1,1.45],[2,2.25],[3,3.1],[4,3.6]]; const predA=[[0,0.8],[1,1.6],[2,2.4],[3,3.2]]; const predB=[[1,1.45],[2,2.2],[3,2.85],[4,3.35]]; function path(a,color,width,dash){for(let i=0;i<a.length-1;i++)draw('line',{x1:px(a[i][0]),y1:py(a[i][1]),x2:px(a[i+1][0]),y2:py(a[i+1][1]),stroke:color,'stroke-width':width,'stroke-dasharray':dash||''});for(const p of a)draw('circle',{cx:px(p[0]),cy:py(p[1]),r:5,fill:color});} path(truth,'#333',4); path(predA,'#355f97',3,'8 6'); path(predB,'#146c5a',3,'8 6'); draw('circle',{cx:px(1),cy:py(1.45),r:11,fill:'none',stroke:'#146c5a','stroke-width':3}); draw('line',{x1:px(1),y1:95,x2:px(1),y2:490,stroke:'#777','stroke-width':1,'stroke-dasharray':'4 5'}); draw('line',{x1:px(2),y1:95,x2:px(2),y2:490,stroke:'#777','stroke-width':1,'stroke-dasharray':'4 5'}); draw('text',{x:px(0),y:67,'font-size':18,'text-anchor':'middle',fill:'#333'},'Plan 1'); draw('text',{x:px(1),y:67,'font-size':18,'text-anchor':'middle',fill:'#333'},'Measure again'); draw('text',{x:px(2),y:67,'font-size':18,'text-anchor':'middle',fill:'#333'},'Plan 2'); draw('text',{x:755,y:120,'font-size':18,fill:'#333'},'Solid: actual trajectory'); draw('line',{x1:755,y1:135,x2:800,y2:135,stroke:'#333','stroke-width':4}); draw('text',{x:755,y:170,'font-size':18,fill:'#355f97'},'Blue dashed: first prediction'); draw('text',{x:755,y:205,'font-size':18,fill:'#146c5a'},'Teal dashed: replanned prediction'); draw('path',{d:`M ${px(0)} ${py(0.8)} L ${px(1)} ${py(1.45)}`,stroke:'#f09b37','stroke-width':8,fill:'none'}); draw('text',{x:px(0.48),y:py(0.7)+30,'font-size':16,'text-anchor':'middle',fill:'#8a5100'},'Applied control u₀'); draw('text',{x:px(1)+18,y:py(1.45)-18,'font-size':16,fill:'#146c5a'},'new measured state'); draw('text',{x:px(1.5),y:py(2.6)-20,'font-size':16,'text-anchor':'middle',fill:'#355f97'},'Discarded future plan'); draw('text',{x:px(2.4),y:py(2.25)+35,'font-size':16,'text-anchor':'middle',fill:'#146c5a'},'New controls chosen from measurement');"
+    }
+  ],
+  "prompt": "Use two consecutive planning instants. Show which control from the first predicted sequence is actually applied and what changes after a new measurement.",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Use two consecutive planning instants. Show which control from the first predicted sequence is actually applied and what changes after a new measurement."
+  },
+  "timeoutSeconds": 55,
+  "reasoningEffort": "low",
+  "firstTextMs": 1043,
+  "firstRenderedPanelMs": 22502,
+  "panels": [
+    {
+      "id": "mpc",
+      "kind": "vector",
+      "readyMs": 22502,
+      "renderMs": 139.68
+    }
+  ],
+  "error": "The model returned an unsupported drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"mpc\",\"kind\":\"vector\",\"headline\":\"Receding-Horizon Control: Apply One Action, Then Replan\",\"title\":\"Only the first planned control is applied before the next measurement\",\"height\":620,\"program\":\"const x0=75, x1=925, y1=475; const scale=95; const px=x=>x0+x*scale, py=x=>y1-x*scale; draw('line',{x1:55,y1,x2:950,y2:y1,stroke:'#777','stroke-width':2}); draw('line',{x1:x0,y1:520,x2:x0,y2:65,stroke:'#777','stroke-width':2}); for(let i=0;i<=8;i++){let x=i*1.1; if(x<=9){draw('line',{x1:px(x),y1:y1-5,x2:px(x),y2:y1+5,stroke:'#aaa'});draw('text',{x:px(x),y:y1+28,'font-size':15,'text-anchor':'middle',fill:'#444'},String(x));}} for(let i=0;i<=4;i++){draw('line',{x1:x0-5,y1:py(i),x2:x0+5,y2:py(i),stroke:'#aaa'});draw('text',{x:x0-14,y:py(i)+5,'font-size':15,'text-anchor':'end',fill:'#444'},String(i));} draw('text',{x:500,y:556,'font-size':18,'text-anchor':'middle',fill:'#333'},'Time step'); draw('text',{x:24,y:280,'font-size':18,'text-anchor':'middle',fill:'#333',transform:'rotate(-90 24 280)'},'System state'); const truth=[[0,0.8],[1,1.45],[2,2.25],[3,3.1],[4,3.6]]; const predA=[[0,0.8],[1,1.6],[2,2.4],[3,3.2]]; const predB=[[1,1.45],[2,2.2],[3,2.85],[4,3.35]]; function path(a,color,width,dash){for(let i=0;i<a.length-1;i++)draw('line',{x1:px(a[i][0]),y1:py(a[i][1]),x2:px(a[i+1][0]),y2:py(a[i+1][1]),stroke:color,'stroke-width':width,'stroke-dasharray':dash||''});for(const p of a)draw('circle',{cx:px(p[0]),cy:py(p[1]),r:5,fill:color});} path(truth,'#333',4); path(predA,'#355f97',3,'8 6'); path(predB,'#146c5a',3,'8 6'); draw('circle',{cx:px(1),cy:py(1.45),r:11,fill:'none',stroke:'#146c5a','stroke-width':3}); draw('line',{x1:px(1),y1:95,x2:px(1),y2:490,stroke:'#777','stroke-width':1,'stroke-dasharray':'4 5'}); draw('line',{x1:px(2),y1:95,x2:px(2),y2:490,stroke:'#777','stroke-width':1,'stroke-dasharray':'4 5'}); draw('text',{x:px(0),y:67,'font-size':18,'text-anchor':'middle',fill:'#333'},'Plan 1'); draw('text',{x:px(1),y:67,'font-size':18,'text-anchor':'middle',fill:'#333'},'Measure again'); draw('text',{x:px(2),y:67,'font-size':18,'text-anchor':'middle',fill:'#333'},'Plan 2'); draw('text',{x:755,y:120,'font-size':18,fill:'#333'},'Solid: actual trajectory'); draw('line',{x1:755,y1:135,x2:800,y2:135,stroke:'#333','stroke-width':4}); draw('text',{x:755,y:170,'font-size':18,fill:'#355f97'},'Blue dashed: first prediction'); draw('text',{x:755,y:205,'font-size':18,fill:'#146c5a'},'Teal dashed: replanned prediction'); draw('path',{d:`M ${px(0)} ${py(0.8)} L ${px(1)} ${py(1.45)}`,stroke:'#f09b37','stroke-width':8,fill:'none'}); draw('text',{x:px(0.48),y:py(0.7)+30,'font-size':16,'text-anchor':'middle',fill:'#8a5100'},'Applied control u₀'); draw('text',{x:px(1)+18,y:py(1.45)-18,'font-size':16,fill:'#146c5a'},'new measured state'); draw('text',{x:px(1.5),y:py(2.6)-20,'font-size':16,'text-anchor':'middle',fill:'#355f97'},'Discarded future plan'); draw('text',{x:px(2.4),y:py(2.25)+35,'font-size':16,'text-anchor':'middle',fill:'#146c5a'},'New controls chosen from measurement');\"}\"}]}\"}",
+  "status": "failed",
+  "elapsedMs": 22503,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "mpc",
+        "labelCount": 26,
+        "clipped": [
+          "Teal dashed: replanned prediction"
+        ],
+        "overlaps": [
+          [
+            "6.6000000000000005",
+            "7.700000000000001"
+          ]
+        ],
+        "overlapCount": 1
+      }
+    ]
+  }
+}

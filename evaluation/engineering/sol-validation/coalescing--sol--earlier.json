@@ -1,0 +1,118 @@
+{
+  "id": "coalescing",
+  "model": "gpt-6.2-sol",
+  "condition": "earlier",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "gpu_coalescing",
+      "kind": "vector",
+      "headline": "GPU Memory Coalescing",
+      "title": "Count the aligned segments touched by the same four lanes",
+      "titleRole": "task",
+      "span": "full",
+      "height": 515,
+      "program": "const bytes=4, segment=16, lanes=4, x0=60, w=55, n=4, sw=w*segment/bytes; const ink='#182638', muted='#536174', teal='#146c5a', blue='#355f97'; function text(x,y,s,o={}){draw('text',{x,y,fill:ink,'font-size':18,...o},s);} function rect(x,y,width,height,o={}){draw('rect',{x,y,width,height,...o});} function line(x1,y1,x2,y2,o={}){draw('line',{x1,y1,x2,y2,...o});} text(x0,28,'Illustrative model: each lane reads one 4-byte word; each touched segment costs 16 bytes.',{fill:muted}); function row(y,name,stride){const a=Array.from({length:lanes},(_,i)=>i*stride); const touched=new Set(a.map(b=>Math.floor(b/segment))); text(x0,y,name+'  ·  '+stride+' B between lane addresses',{'font-size':22,'font-weight':700}); for(let s=0;s<n;s++){const x=x0+s*sw, hit=touched.has(s); rect(x,y+68,sw,44,{fill:hit?'#d9e8fa':'#f5f7fa'}); for(let j=0;j<segment/bytes;j++){const b=s*segment+j*bytes, xx=x+j*w, i=a.indexOf(b); if(i>=0)rect(xx+1,y+69,w-2,42,{fill:'#c4e8dd'}); if(j)line(xx,y+68,xx,y+112,{stroke:hit?'#a5bcda':'#d9dfe7'}); text(xx+w/2,y+96,''+b,{'text-anchor':'middle','font-size':16,fill:i>=0?teal:muted,'font-weight':i>=0?700:400});} rect(x,y+68,sw,44,{fill:'none',stroke:hit?blue:'#c4ccd7','stroke-width':hit?2:1}); draw('path',{d:`M ${x+2} ${y+119} v 6 h ${sw-4} v -6`,fill:'none',stroke:hit?blue:'#aab5c3','stroke-width':1.5}); text(x+sw/2,y+146,'bytes '+(s*segment)+'–'+((s+1)*segment-1),{'text-anchor':'middle','font-size':16,fill:hit?blue:muted});} a.forEach((b,i)=>{const cx=x0+(b/bytes+0.5)*w; text(cx,y+43,'Lane '+i,{'text-anchor':'middle','font-size':14,'font-weight':700,fill:teal}); line(cx,y+48,cx,y+63,{stroke:teal,'stroke-width':1.5}); draw('polygon',{points:`${cx-4},${y+61} ${cx+4},${y+61} ${cx},${y+68}`,fill:teal});}); const k=touched.size; text(x0,y+180,k+' '+(k===1?'segment':'segments')+' × '+segment+' B = '+(k*segment)+' B transferred',{'font-size':20,'font-weight':700,fill:blue}); text(x0+n*sw,y+180,(lanes*bytes)+' B useful',{'text-anchor':'end','font-size':20,'font-weight':700,fill:teal}); } row(70,'Contiguous',4); line(x0,273,x0+n*sw,273,{stroke:'#d9dfe7'}); row(310,'Strided',16);",
+      "key": "Teal = requested 4-byte word; blue outline = touched segment. Cell numbers are starting byte addresses."
+    }
+  ],
+  "prompt": "Neighboring GPU lanes can request words that lie in a few aligned memory segments. A strided layout may touch many segments for the same number of useful words.",
+  "instructionsSha256": "e3d2f722e5436d566205d38dc46b849929e1ba31088c989469b74530296a8d1a",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Neighboring GPU lanes can request words that lie in a few aligned memory segments. A strided layout may touch many segments for the same number of useful words."
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 4699,
+  "firstRenderedPanelMs": 22695,
+  "panels": [
+    {
+      "id": "gpu_coalescing",
+      "kind": "vector",
+      "readyMs": 22695,
+      "renderMs": 140.52
+    }
+  ],
+  "usage": {
+    "input_tokens": 2763,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1089,
+    "output_tokens_details": {
+      "reasoning_tokens": 190
+    },
+    "total_tokens": 3852,
+    "attribution": {
+      "items": {
+        "msg_045b11bcdf60cb94016b0b86f40ffc87d2915a7482a0f391e7": {
+          "input_tokens": 49,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 49,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_045b11bcdf60cb94016b0b86f869d487d28e0a2ca8ee034789": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 899,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 899
+            }
+          ]
+        },
+        "rs_045b11bcdf60cb94016b0b86f869d887d2acdddbce793c8250": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 190
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2712,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 22697,
+  "charsPerSecond": 135,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"gpu_coalescing\",\"kind\":\"vector\",\"headline\":\"GPU Memory Coalescing\",\"title\":\"Count the aligned segments touched by the same four lanes\",\"titleRole\":\"task\",\"span\":\"full\",\"height\":515,\"program\":\"const bytes=4, segment=16, lanes=4, x0=60, w=55, n=4, sw=w*segment/bytes; const ink='#182638', muted='#536174', teal='#146c5a', blue='#355f97'; function text(x,y,s,o={}){draw('text',{x,y,fill:ink,'font-size':18,...o},s);} function rect(x,y,width,height,o={}){draw('rect',{x,y,width,height,...o});} function line(x1,y1,x2,y2,o={}){draw('line',{x1,y1,x2,y2,...o});} text(x0,28,'Illustrative model: each lane reads one 4-byte word; each touched segment costs 16 bytes.',{fill:muted}); function row(y,name,stride){const a=Array.from({length:lanes},(_,i)=>i*stride); const touched=new Set(a.map(b=>Math.floor(b/segment))); text(x0,y,name+'  ·  '+stride+' B between lane addresses',{'font-size':22,'font-weight':700}); for(let s=0;s<n;s++){const x=x0+s*sw, hit=touched.has(s); rect(x,y+68,sw,44,{fill:hit?'#d9e8fa':'#f5f7fa'}); for(let j=0;j<segment/bytes;j++){const b=s*segment+j*bytes, xx=x+j*w, i=a.indexOf(b); if(i>=0)rect(xx+1,y+69,w-2,42,{fill:'#c4e8dd'}); if(j)line(xx,y+68,xx,y+112,{stroke:hit?'#a5bcda':'#d9dfe7'}); text(xx+w/2,y+96,''+b,{'text-anchor':'middle','font-size':16,fill:i>=0?teal:muted,'font-weight':i>=0?700:400});} rect(x,y+68,sw,44,{fill:'none',stroke:hit?blue:'#c4ccd7','stroke-width':hit?2:1}); draw('path',{d:`M ${x+2} ${y+119} v 6 h ${sw-4} v -6`,fill:'none',stroke:hit?blue:'#aab5c3','stroke-width':1.5}); text(x+sw/2,y+146,'bytes '+(s*segment)+'–'+((s+1)*segment-1),{'text-anchor':'middle','font-size':16,fill:hit?blue:muted});} a.forEach((b,i)=>{const cx=x0+(b/bytes+0.5)*w; text(cx,y+43,'Lane '+i,{'text-anchor':'middle','font-size':14,'font-weight':700,fill:teal}); line(cx,y+48,cx,y+63,{stroke:teal,'stroke-width':1.5}); draw('polygon',{points:`${cx-4},${y+61} ${cx+4},${y+61} ${cx},${y+68}`,fill:teal});}); const k=touched.size; text(x0,y+180,k+' '+(k===1?'segment':'segments')+' × '+segment+' B = '+(k*segment)+' B transferred',{'font-size':20,'font-weight':700,fill:blue}); text(x0+n*sw,y+180,(lanes*bytes)+' B useful',{'text-anchor':'end','font-size':20,'font-weight':700,fill:teal}); } row(70,'Contiguous',4); line(x0,273,x0+n*sw,273,{stroke:'#d9dfe7'}); row(310,'Strided',16);\",\"key\":\"Teal = requested 4-byte word; blue outline = touched segment. Cell numbers are starting byte addresses.\"}",
+  "status": "complete",
+  "elapsedMs": 22697,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "gpu_coalescing",
+        "labelCount": 55,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

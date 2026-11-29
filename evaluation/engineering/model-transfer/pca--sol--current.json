@@ -1,0 +1,121 @@
+{
+  "id": "pca",
+  "model": "gpt-6.2-sol",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "pca",
+      "kind": "vector",
+      "span": "full",
+      "headline": "One-Dimensional PCA Keeps Position Along the Direction of Greatest Variance",
+      "title": "Different Readings Can Have the Same Score",
+      "height": 485,
+      "program": "const ink='#243347',muted='#566577',blue='#355f97',pale='#d9e8fa',orange='#9b541e',gray='#a9b4c1'; const t=(x,y,s,z=19,c=ink,a='start',w=400)=>draw('text',{x,y,fill:c,'font-size':z,'text-anchor':a,'font-weight':w},s); const l=(x1,y1,x2,y2,c,w=2,d)=>draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,...(d?{'stroke-dasharray':d}:{})}); const dot=(x,y,r,c,stroke='none')=>draw('circle',{cx:x,cy:y,r,fill:c,stroke,'stroke-width':2}); const X=v=>500+68*v,Y=v=>177-57*v; const pts=[[5.5,.35],[4.3,-.7],[3.1,.65],[2,1.15],[2,-1.15],[.8,-.3]].flatMap(([x,y])=>[[-x,y],[x,y]]); const xs=[...new Set(pts.map(p=>p[0]))]; const ax=X(2),base=352; t(64,35,'Centered Readings Shown in the PCA Basis',22,ink,'start',650); t(64,60,'Illustrative 2D cloud; the mean is at 0.',17,muted); l(500,83,500,262,gray,1.4); t(511,94,'Second principal direction',16,muted); l(66,177,934,177,blue,2.5); fig.path([[934,177],[923,172],[923,182]],blue,blue,1); t(934,160,'First principal direction (PC1)',17,blue,'end',650); t(486,200,'0',16,muted,'end'); for(const [x,y] of pts){const hi=x===2; l(X(x),Y(y),X(x),177,hi?orange:gray,hi?2.5:1.4,'4 4');} for(const x of xs) dot(X(x),177,3.5,blue); for(const [x,y] of pts){const hi=x===2;dot(X(x),Y(y),hi?6:4.5,hi?orange:muted);} t(ax+12,Y(1.15)+5,'A',19,orange,'start',700); t(ax+12,Y(-1.15)+5,'B',19,orange,'start',700); t(ax+35,137,'Perpendicular offsets',17,orange); t(ax+35,158,'are discarded.',17,orange); l(ax,185,ax,base-9,blue,2,'5 5'); fig.path([[ax,base-5],[ax-5,base-15],[ax+5,base-15]],blue,blue,1); t(ax+14,276,'Same projection for A and B',17,blue); t(64,320,'Stored Values: One Signed Score per Reading',22,ink,'start',650); l(66,base,934,base,blue,2); for(const x of xs) dot(X(x),base,x===2?7:4,x===2?blue:pale,blue); l(500,base-5,500,base+5,blue,1.5); t(500,base+26,'0',16,muted,'middle'); t(ax,base+26,'A and B: +2',18,blue,'middle',700); l(64,404,936,404,'#d9e0e8',1); t(64,433,'The score tells you how far and in which direction from the mean along PC1.',20,ink); t(64,462,'With the mean and PC1, you can recover the projected point, not the original reading.',19,muted);"
+    }
+  ],
+  "prompt": "A cloud of sensor readings has one direction with much more variation than the others. PCA centers the readings, then chooses orthogonal directions of decreasing projected variance. What information survives a one-dimensional encoding?",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "A cloud of sensor readings has one direction with much more variation than the others. PCA centers the readings, then chooses orthogonal directions of decreasing projected variance. What information survives a one-dimensional encoding?"
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 10180,
+  "firstRenderedPanelMs": 28702,
+  "panels": [
+    {
+      "id": "pca",
+      "kind": "vector",
+      "readyMs": 28702,
+      "renderMs": 136.91
+    }
+  ],
+  "usage": {
+    "input_tokens": 6215,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1357,
+    "output_tokens_details": {
+      "reasoning_tokens": 428
+    },
+    "total_tokens": 7572,
+    "attribution": {
+      "items": {
+        "msg_05cd7663f6c0b15d016b0b84e7461087d2bcb86d0be8ec9ee3": {
+          "input_tokens": 56,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 56,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_05cd7663f6c0b15d016b0b84f1002887d2a4ba34401d1c03b9": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 929,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 929
+            }
+          ]
+        },
+        "rs_05cd7663f6c0b15d016b0b84f0d73c87d28047ddc3b9f08074": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 428
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6157,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 28703,
+  "charsPerSecond": 126,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"pca\",\"kind\":\"vector\",\"span\":\"full\",\"headline\":\"One-Dimensional PCA Keeps Position Along the Direction of Greatest Variance\",\"title\":\"Different Readings Can Have the Same Score\",\"height\":485,\"program\":\"const ink='#243347',muted='#566577',blue='#355f97',pale='#d9e8fa',orange='#9b541e',gray='#a9b4c1'; const t=(x,y,s,z=19,c=ink,a='start',w=400)=>draw('text',{x,y,fill:c,'font-size':z,'text-anchor':a,'font-weight':w},s); const l=(x1,y1,x2,y2,c,w=2,d)=>draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,...(d?{'stroke-dasharray':d}:{})}); const dot=(x,y,r,c,stroke='none')=>draw('circle',{cx:x,cy:y,r,fill:c,stroke,'stroke-width':2}); const X=v=>500+68*v,Y=v=>177-57*v; const pts=[[5.5,.35],[4.3,-.7],[3.1,.65],[2,1.15],[2,-1.15],[.8,-.3]].flatMap(([x,y])=>[[-x,y],[x,y]]); const xs=[...new Set(pts.map(p=>p[0]))]; const ax=X(2),base=352; t(64,35,'Centered Readings Shown in the PCA Basis',22,ink,'start',650); t(64,60,'Illustrative 2D cloud; the mean is at 0.',17,muted); l(500,83,500,262,gray,1.4); t(511,94,'Second principal direction',16,muted); l(66,177,934,177,blue,2.5); fig.path([[934,177],[923,172],[923,182]],blue,blue,1); t(934,160,'First principal direction (PC1)',17,blue,'end',650); t(486,200,'0',16,muted,'end'); for(const [x,y] of pts){const hi=x===2; l(X(x),Y(y),X(x),177,hi?orange:gray,hi?2.5:1.4,'4 4');} for(const x of xs) dot(X(x),177,3.5,blue); for(const [x,y] of pts){const hi=x===2;dot(X(x),Y(y),hi?6:4.5,hi?orange:muted);} t(ax+12,Y(1.15)+5,'A',19,orange,'start',700); t(ax+12,Y(-1.15)+5,'B',19,orange,'start',700); t(ax+35,137,'Perpendicular offsets',17,orange); t(ax+35,158,'are discarded.',17,orange); l(ax,185,ax,base-9,blue,2,'5 5'); fig.path([[ax,base-5],[ax-5,base-15],[ax+5,base-15]],blue,blue,1); t(ax+14,276,'Same projection for A and B',17,blue); t(64,320,'Stored Values: One Signed Score per Reading',22,ink,'start',650); l(66,base,934,base,blue,2); for(const x of xs) dot(X(x),base,x===2?7:4,x===2?blue:pale,blue); l(500,base-5,500,base+5,blue,1.5); t(500,base+26,'0',16,muted,'middle'); t(ax,base+26,'A and B: +2',18,blue,'middle',700); l(64,404,936,404,'#d9e0e8',1); t(64,433,'The score tells you how far and in which direction from the mean along PC1.',20,ink); t(64,462,'With the mean and PC1, you can recover the projected point, not the original reading.',19,muted);\"}",
+  "status": "complete",
+  "elapsedMs": 28703,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "pca",
+        "labelCount": 15,
+        "clipped": [],
+        "overlaps": [
+          [
+            "are discarded.",
+            "First principal direction (PC1)"
+          ]
+        ],
+        "overlapCount": 1
+      }
+    ]
+  }
+}

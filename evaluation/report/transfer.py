@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+from runpy import run_path
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -12,6 +13,11 @@ def read(path):
 
 def transfer_evidence(folder):
     plan = read(folder / 'plan.json')
+    if 'comparisons' in plan:
+        measured = run_path(str(folder / 'assess.py'))['compare']()
+        if measured != read(folder / 'assessment.json'):
+            raise ValueError('Cross-model assessment differs from the frozen results.')
+        return {k:v for k,v in measured.items() if k not in ('outcomes','validationOutcomes','criticDetails')}
     findings = read(folder / 'assessment.json')
     families = {case['family'] for case in plan['cases']}
     if len(families) < 2:

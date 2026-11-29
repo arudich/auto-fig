@@ -1,0 +1,141 @@
+{
+  "id": "inverse-kinematics",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "ik",
+      "kind": "vector",
+      "headline": "Inverse Kinematics: One Gripper Position, Two Elbow Configurations",
+      "title": "Two-link arms can reach the same endpoint by bending on either side of the shoulder–gripper line",
+      "height": 640,
+      "program": "const O=[220,390], G=[730,250], L=560, d=Math.hypot(G[0]-O[0],G[1]-O[1]), a=d/2, h=Math.sqrt(L*L-a*a), ux=(G[0]-O[0])/d, uy=(G[1]-O[1])/d, px=-uy, py=ux; const P1=[O[0]+a*ux+h*px,O[1]+a*uy+h*py], P2=[O[0]+a*ux-h*px,O[1]+a*uy-h*py];\n// workspace and shared target\n draw('circle',{cx:O[0],cy:O[1],r:7,fill:'#222'}); draw('text',{x:O[0],y:O[1]+34,'font-size':20,'font-weight':'bold','text-anchor':'middle'},'Shoulder');\n draw('line',{x1:O[0],y1:O[1],x2:G[0],y2:G[1],stroke:'#777','stroke-width':2,'stroke-dasharray':'7 7'}); draw('text',{x:475,y:290,'font-size':16,fill:'#555','text-anchor':'middle'},'same shoulder–gripper distance');\n for (const [P,color,label,dy] of [[P1,'#146c5a','Elbow-up',-18],[P2,'#355f97','Elbow-down',26]]) { draw('line',{x1:O[0],y1:O[1],x2:P[0],y2:P[1],stroke:color,'stroke-width':12,'stroke-linecap':'round'}); draw('line',{x1:P[0],y1:P[1],x2:G[0],y2:G[1],stroke:color,'stroke-width':12,'stroke-linecap':'round'}); draw('circle',{cx:P[0],cy:P[1],r:13,fill:'#fff',stroke:color,'stroke-width':5}); draw('text',{x:P[0]+10,y:P[1]+dy,'font-size':20,'font-weight':'bold',fill:color},label); }\n draw('circle',{cx:G[0],cy:G[1],r:18,fill:'#f9d9d8',stroke:'#a12e36','stroke-width':4}); draw('text',{x:G[0]+25,y:G[1]+6,'font-size':21,'font-weight':'bold',fill:'#a12e36'},'Gripper target');\n // dimensions and explanation\n draw('text',{x:490,y:100,'font-size':22,'font-weight':'bold','text-anchor':'middle'},'Both links have the same length'); draw('text',{x:490,y:132,'font-size':18,'text-anchor':'middle'},'Each elbow is an intersection of two circles:'); draw('text',{x:490,y:158,'font-size':18,'text-anchor':'middle'},'radius = link length around the shoulder and target.');\n draw('path',{d:`M ${O[0]} ${O[1]+65} A 120 120 0 0 1 ${P1[0]-20} ${P1[1]+30}`,fill:'none',stroke:'#146c5a','stroke-width':3}); draw('path',{d:`M ${O[0]} ${O[1]-65} A 120 120 0 0 0 ${P2[0]-20} ${P2[1]-30}`,fill:'none',stroke:'#355f97','stroke-width':3});\n draw('text',{x:490,y:570,'font-size':19,'text-anchor':'middle'},'The endpoint fixes reach, not which side the elbow takes.'); draw('text',{x:490,y:602,'font-size':17,'text-anchor':'middle',fill:'#555'},'With unequal links, the same two-circle intersection logic still gives up to two solutions.');"
+    },
+    {
+      "op": "panel",
+      "id": "ik",
+      "kind": "vector",
+      "headline": "Inverse Kinematics: One Gripper Position, Two Elbow Configurations",
+      "title": "Two-link arms can reach the same endpoint by bending on either side of the shoulder–gripper line",
+      "height": 640,
+      "program": "const O=[220,390], G=[730,250], L=560, d=Math.hypot(G[0]-O[0],G[1]-O[1]), a=d/2, h=Math.sqrt(L*L-a*a), ux=(G[0]-O[0])/d, uy=(G[1]-O[1])/d, px=-uy, py=ux; const P1=[O[0]+a*ux+h*px,O[1]+a*uy+h*py], P2=[O[0]+a*ux-h*px,O[1]+a*uy-h*py];\n draw('circle',{cx:O[0],cy:O[1],r:7,fill:'#222'}); draw('text',{x:O[0],y:O[1]+34,'font-size':20,'font-weight':'bold','text-anchor':'middle'},'Shoulder');\n draw('line',{x1:O[0],y1:O[1],x2:G[0],y2:G[1],stroke:'#777','stroke-width':2,'stroke-dasharray':'7 7'}); draw('text',{x:475,y:290,'font-size':16,fill:'#555','text-anchor':'middle'},'same shoulder–gripper distance');\n for (const [P,color,label,dy] of [[P1,'#146c5a','Elbow-up',-18],[P2,'#355f97','Elbow-down',26]]) { draw('line',{x1:O[0],y1:O[1],x2:P[0],y2:P[1],stroke:color,'stroke-width':12,'stroke-linecap':'round'}); draw('line',{x1:P[0],y1:P[1],x2:G[0],y2:G[1],stroke:color,'stroke-width':12,'stroke-linecap':'round'}); draw('circle',{cx:P[0],cy:P[1],r:13,fill:'#fff',stroke:color,'stroke-width':5}); draw('text',{x:P[0]+10,y:P[1]+dy,'font-size':20,'font-weight':'bold',fill:color},label); }\n draw('circle',{cx:G[0],cy:G[1],r:18,fill:'#f9d9d8',stroke:'#a12e36','stroke-width':4}); draw('text',{x:G[0]+25,y:G[1]+6,'font-size':21,'font-weight':'bold',fill:'#a12e36'},'Gripper target');\n draw('text',{x:490,y:100,'font-size':22,'font-weight':'bold','text-anchor':'middle'},'Both links have the same length'); draw('text',{x:490,y:132,'font-size':18,'text-anchor':'middle'},'Each elbow is an intersection of two circles:'); draw('text',{x:490,y:158,'font-size':18,'text-anchor':'middle'},'radius = link length around the shoulder and target.');\n draw('path',{d:`M ${O[0]} ${O[1]+65} A 120 120 0 0 1 ${P1[0]-20} ${P1[1]+30}`,fill:'none',stroke:'#146c5a','stroke-width':3}); draw('path',{d:`M ${O[0]} ${O[1]-65} A 120 120 0 0 0 ${P2[0]-20} ${P2[1]-30}`,fill:'none',stroke:'#355f97','stroke-width':3});\n draw('text',{x:490,y:570,'font-size':19,'text-anchor':'middle'},'The endpoint fixes reach, not which side the elbow takes.'); draw('text',{x:490,y:602,'font-size':17,'text-anchor':'middle',fill:'#555'},'With unequal links, the same two-circle intersection logic still gives up to two solutions.');"
+    }
+  ],
+  "prompt": "Why can the same gripper position have two different elbow configurations?",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Why can the same gripper position have two different elbow configurations?"
+  },
+  "timeoutSeconds": 55,
+  "reasoningEffort": "low",
+  "firstTextMs": 1320,
+  "firstRenderedPanelMs": 18338,
+  "panels": [
+    {
+      "id": "ik",
+      "kind": "vector",
+      "readyMs": 18338,
+      "renderMs": 138.3
+    },
+    {
+      "id": "ik",
+      "kind": "vector",
+      "readyMs": 35106,
+      "renderMs": 112.4
+    }
+  ],
+  "usage": {
+    "input_tokens": 6189,
+    "input_tokens_details": {
+      "cached_tokens": 6016,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1876,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 8065,
+    "attribution": {
+      "items": {
+        "msg_0fdec30e8dc458fe016b0b86072e8c87d2a7f8857990ba31e6": {
+          "input_tokens": 30,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 30,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0fdec30e8dc458fe016b0b86081e3487d2a653757144d06c80": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 943,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 943
+            }
+          ]
+        },
+        "msg_0fdec30e8dc458fe016b0b861929c487d295818c009d862c76": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 933,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 933
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6157,
+          "cached_tokens": 6016,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 35111,
+  "charsPerSecond": 147,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"ik\",\"kind\":\"vector\",\"headline\":\"Inverse Kinematics: One Gripper Position, Two Elbow Configurations\",\"title\":\"Two-link arms can reach the same endpoint by bending on either side of the shoulder–gripper line\",\"height\":640,\"program\":\"const O=[220,390], G=[730,250], L=560, d=Math.hypot(G[0]-O[0],G[1]-O[1]), a=d/2, h=Math.sqrt(L*L-a*a), ux=(G[0]-O[0])/d, uy=(G[1]-O[1])/d, px=-uy, py=ux; const P1=[O[0]+a*ux+h*px,O[1]+a*uy+h*py], P2=[O[0]+a*ux-h*px,O[1]+a*uy-h*py];\\n// workspace and shared target\\n draw('circle',{cx:O[0],cy:O[1],r:7,fill:'#222'}); draw('text',{x:O[0],y:O[1]+34,'font-size':20,'font-weight':'bold','text-anchor':'middle'},'Shoulder');\\n draw('line',{x1:O[0],y1:O[1],x2:G[0],y2:G[1],stroke:'#777','stroke-width':2,'stroke-dasharray':'7 7'}); draw('text',{x:475,y:290,'font-size':16,fill:'#555','text-anchor':'middle'},'same shoulder–gripper distance');\\n for (const [P,color,label,dy] of [[P1,'#146c5a','Elbow-up',-18],[P2,'#355f97','Elbow-down',26]]) { draw('line',{x1:O[0],y1:O[1],x2:P[0],y2:P[1],stroke:color,'stroke-width':12,'stroke-linecap':'round'}); draw('line',{x1:P[0],y1:P[1],x2:G[0],y2:G[1],stroke:color,'stroke-width':12,'stroke-linecap':'round'}); draw('circle',{cx:P[0],cy:P[1],r:13,fill:'#fff',stroke:color,'stroke-width':5}); draw('text',{x:P[0]+10,y:P[1]+dy,'font-size':20,'font-weight':'bold',fill:color},label); }\\n draw('circle',{cx:G[0],cy:G[1],r:18,fill:'#f9d9d8',stroke:'#a12e36','stroke-width':4}); draw('text',{x:G[0]+25,y:G[1]+6,'font-size':21,'font-weight':'bold',fill:'#a12e36'},'Gripper target');\\n // dimensions and explanation\\n draw('text',{x:490,y:100,'font-size':22,'font-weight':'bold','text-anchor':'middle'},'Both links have the same length'); draw('text',{x:490,y:132,'font-size':18,'text-anchor':'middle'},'Each elbow is an intersection of two circles:'); draw('text',{x:490,y:158,'font-size':18,'text-anchor':'middle'},'radius = link length around the shoulder and target.');\\n draw('path',{d:`M ${O[0]} ${O[1]+65} A 120 120 0 0 1 ${P1[0]-20} ${P1[1]+30}`,fill:'none',stroke:'#146c5a','stroke-width':3}); draw('path',{d:`M ${O[0]} ${O[1]-65} A 120 120 0 0 0 ${P2[0]-20} ${P2[1]-30}`,fill:'none',stroke:'#355f97','stroke-width':3});\\n draw('text',{x:490,y:570,'font-size':19,'text-anchor':'middle'},'The endpoint fixes reach, not which side the elbow takes.'); draw('text',{x:490,y:602,'font-size':17,'text-anchor':'middle',fill:'#555'},'With unequal links, the same two-circle intersection logic still gives up to two solutions.');\"}{\"op\":\"panel\",\"id\":\"ik\",\"kind\":\"vector\",\"headline\":\"Inverse Kinematics: One Gripper Position, Two Elbow Configurations\",\"title\":\"Two-link arms can reach the same endpoint by bending on either side of the shoulder–gripper line\",\"height\":640,\"program\":\"const O=[220,390], G=[730,250], L=560, d=Math.hypot(G[0]-O[0],G[1]-O[1]), a=d/2, h=Math.sqrt(L*L-a*a), ux=(G[0]-O[0])/d, uy=(G[1]-O[1])/d, px=-uy, py=ux; const P1=[O[0]+a*ux+h*px,O[1]+a*uy+h*py], P2=[O[0]+a*ux-h*px,O[1]+a*uy-h*py];\\n draw('circle',{cx:O[0],cy:O[1],r:7,fill:'#222'}); draw('text',{x:O[0],y:O[1]+34,'font-size':20,'font-weight':'bold','text-anchor':'middle'},'Shoulder');\\n draw('line',{x1:O[0],y1:O[1],x2:G[0],y2:G[1],stroke:'#777','stroke-width':2,'stroke-dasharray':'7 7'}); draw('text',{x:475,y:290,'font-size':16,fill:'#555','text-anchor':'middle'},'same shoulder–gripper distance');\\n for (const [P,color,label,dy] of [[P1,'#146c5a','Elbow-up',-18],[P2,'#355f97','Elbow-down',26]]) { draw('line',{x1:O[0],y1:O[1],x2:P[0],y2:P[1],stroke:color,'stroke-width':12,'stroke-linecap':'round'}); draw('line',{x1:P[0],y1:P[1],x2:G[0],y2:G[1],stroke:color,'stroke-width':12,'stroke-linecap':'round'}); draw('circle',{cx:P[0],cy:P[1],r:13,fill:'#fff',stroke:color,'stroke-width':5}); draw('text',{x:P[0]+10,y:P[1]+dy,'font-size':20,'font-weight':'bold',fill:color},label); }\\n draw('circle',{cx:G[0],cy:G[1],r:18,fill:'#f9d9d8',stroke:'#a12e36','stroke-width':4}); draw('text',{x:G[0]+25,y:G[1]+6,'font-size':21,'font-weight':'bold',fill:'#a12e36'},'Gripper target');\\n draw('text',{x:490,y:100,'font-size':22,'font-weight':'bold','text-anchor':'middle'},'Both links have the same length'); draw('text',{x:490,y:132,'font-size':18,'text-anchor':'middle'},'Each elbow is an intersection of two circles:'); draw('text',{x:490,y:158,'font-size':18,'text-anchor':'middle'},'radius = link length around the shoulder and target.');\\n draw('path',{d:`M ${O[0]} ${O[1]+65} A 120 120 0 0 1 ${P1[0]-20} ${P1[1]+30}`,fill:'none',stroke:'#146c5a','stroke-width':3}); draw('path',{d:`M ${O[0]} ${O[1]-65} A 120 120 0 0 0 ${P2[0]-20} ${P2[1]-30}`,fill:'none',stroke:'#355f97','stroke-width':3});\\n draw('text',{x:490,y:570,'font-size':19,'text-anchor':'middle'},'The endpoint fixes reach, not which side the elbow takes.'); draw('text',{x:490,y:602,'font-size':17,'text-anchor':'middle',fill:'#555'},'With unequal links, the same two-circle intersection logic still gives up to two solutions.');\"}",
+  "status": "complete",
+  "elapsedMs": 35111,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "ik",
+        "labelCount": 10,
+        "clipped": [
+          "Elbow-up",
+          "Elbow-down"
+        ],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "id": "wavelets",
+  "model": "gpt-6.2-sol",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "wavelet",
+      "kind": "vector",
+      "span": "full",
+      "headline": "How Wavelets Locate a Brief Burst in Time",
+      "title": "Short Wavelets Pinpoint the Burst; Long Wavelets Track the Slow Oscillation",
+      "titleRole": "subtitle",
+      "height": 660,
+      "program": "const ink='#213148',mut='#4a5b71',grid='#d7dfe9',blue='#355f97',teal='#146c5a'; const L=165,R=965,t0=3.6,X=t=>L+(R-L)*t/6; const text=(x,y,s,n=17,c=ink,a='start')=>fig.text(x,y,s,n,c,a); const line=(x,y,u,v,c=grid,w=1)=>fig.line([x,y],[u,v],c,w); const rect=(x,y,w,h,fill)=>draw('rect',{x,y,width:w,height:h,fill}); const curve=(a,b,n,y,fn,c,w=2)=>fig.path(Array.from({length:n+1},(_,i)=>{const t=a+(b-a)*i/n;return [X(t),y-fn(t)];}),c,'none',w); const pi=Math.PI,E=u=>Math.abs(u)<=.5?.5+.5*Math.cos(2*pi*u):0; const slow=t=>Math.cos(2*pi*t); const burst=t=>1.5*E((t-t0)/.64)*Math.cos(20*pi*(t-t0)); const sig=t=>slow(t)+burst(t); const bracket=(a,b,y,label,c)=>{line(X(a),y,X(b),y,c,1.5);for(const t of [a,b])line(X(t),y-4,X(t),y+4,c,1.5);text((X(a)+X(b))/2,y+17,label,16,c,'middle');}; rect(X(t0-.32),40,X(.64)-L,106,'#e9f0fa'); text(L,22,'Illustrative Signal · 1 Hz Oscillation + 10 Hz Burst',20); text(148,94,'Signal',18,ink,'end'); line(L,97,R,97); curve(0,6,1200,97,t=>22*sig(t),ink,2.3); bracket(t0-.32,t0+.32,150,'0.64 s Burst',blue); text(L,199,'Slide Each Wavelet Along the Signal',20); text(R,199,'Both Probes Shown at 3.6 s',16,mut,'end'); draw('line',{x1:X(t0),y1:178,x2:X(t0),y2:386,stroke:'#8797ac','stroke-width':1.2,'stroke-dasharray':'4 5'}); for(const [s,y,c,label] of [[.3,243,blue,'Fine Scale'],[3,322,teal,'Coarse Scale']]){text(148,y,label,18,c,'end');line(L,y,R,y);const a=t0-s/2,b=t0+s/2;rect(X(a),y-23,X(b)-X(a),46,s<1?'#e9f0fa':'#e4f2ee');curve(a,b,270,y,t=>23*E((t-t0)/s)*Math.cos(6*pi*(t-t0)/s),c,2.5);bracket(a,b,y+26,s+' s Support',c);} text(L,396,'Wavelet Map: Match Strength at Each Time and Scale',20); const Y=420,H=162,N=192,M=45,fmax=14,fmin=.72,F=q=>fmax*Math.pow(fmin/fmax,q),yp=f=>Y+H*Math.log(f/fmax)/Math.log(fmin/fmax); const color=v=>{const p=Math.min(1,Math.max(0,v/1.25));return 'rgb('+[245-212*p,248-160*p,252-115*p].map(Math.round).join(',')+')';}; for(let j=0;j<M;j++){const s=3/F((j+.5)/M); const taps=Array.from({length:96},(_,k)=>{const u=(k+.5)/96-.5;return [s*u,E(u)*Math.cos(6*pi*u),E(u)*Math.sin(6*pi*u)];});for(let i=0;i<N;i++){const t=6*(i+.5)/N;let a=0,b=0;for(const [dt,wr,wi] of taps){const z=sig(t+dt);a+=z*wr;b+=z*wi;}rect(L+i*(R-L)/N,Y+j*H/M,(R-L)/N+.15,H/M+.15,color(4*Math.hypot(a,b)/96));}} for(const [f,c,label] of [[10,blue,'Fine · 10 Hz'],[1,teal,'Coarse · 1 Hz']]){const y=yp(f);text(148,y,label,17,c,'end');line(L-8,y,L,y,c,2);} const yb=yp(10); draw('circle',{cx:X(t0),cy:yb,r:8,fill:'none',stroke:'#ffffff','stroke-width':1.7}); draw('circle',{cx:X(t0),cy:yb,r:10,fill:'none',stroke:'#213148','stroke-width':1.2}); text(X(t0)+17,yb,'Burst near 3.6 s',16,ink); line(L,Y+H,R,Y+H,'#8594a8'); for(let t=0;t<=6;t++){line(X(t),Y+H,X(t),Y+H+6,'#8594a8');text(X(t),Y+H+19,String(t),15,mut,'middle');} text((L+R)/2,635,'Time (s)',17,ink,'middle'); text(706,635,'Weaker Match',15,mut); for(let i=0;i<40;i++)rect(809+i*1.5,628,1.7,13,color(1.25*i/39)); text(879,635,'Stronger Match',15,mut);"
+    }
+  ],
+  "prompt": "A short high-frequency burst interrupts a slow oscillation. A wavelet transform uses short supports at fine scales and longer ones at coarse scales, retaining when an event occurred.",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "A short high-frequency burst interrupts a slow oscillation. A wavelet transform uses short supports at fine scales and longer ones at coarse scales, retaining when an event occurred."
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 6516,
+  "firstRenderedPanelMs": 33252,
+  "panels": [
+    {
+      "id": "wavelet",
+      "kind": "vector",
+      "readyMs": 33252,
+      "renderMs": 635.66
+    }
+  ],
+  "usage": {
+    "input_tokens": 6210,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1586,
+    "output_tokens_details": {
+      "reasoning_tokens": 242
+    },
+    "total_tokens": 7796,
+    "attribution": {
+      "items": {
+        "msg_00aa89b5b2adb892016b0b851f563887d29254a1e572fb8e66": {
+          "input_tokens": 51,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 51,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_00aa89b5b2adb892016b0b8525821487d295c37e1939fb8847": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1344,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1344
+            }
+          ]
+        },
+        "rs_00aa89b5b2adb892016b0b8525736887d29b664e38620fce80": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 242
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6157,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 33254,
+  "charsPerSecond": 120,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"wavelet\",\"kind\":\"vector\",\"span\":\"full\",\"headline\":\"How Wavelets Locate a Brief Burst in Time\",\"title\":\"Short Wavelets Pinpoint the Burst; Long Wavelets Track the Slow Oscillation\",\"titleRole\":\"subtitle\",\"height\":660,\"program\":\"const ink='#213148',mut='#4a5b71',grid='#d7dfe9',blue='#355f97',teal='#146c5a'; const L=165,R=965,t0=3.6,X=t=>L+(R-L)*t/6; const text=(x,y,s,n=17,c=ink,a='start')=>fig.text(x,y,s,n,c,a); const line=(x,y,u,v,c=grid,w=1)=>fig.line([x,y],[u,v],c,w); const rect=(x,y,w,h,fill)=>draw('rect',{x,y,width:w,height:h,fill}); const curve=(a,b,n,y,fn,c,w=2)=>fig.path(Array.from({length:n+1},(_,i)=>{const t=a+(b-a)*i/n;return [X(t),y-fn(t)];}),c,'none',w); const pi=Math.PI,E=u=>Math.abs(u)<=.5?.5+.5*Math.cos(2*pi*u):0; const slow=t=>Math.cos(2*pi*t); const burst=t=>1.5*E((t-t0)/.64)*Math.cos(20*pi*(t-t0)); const sig=t=>slow(t)+burst(t); const bracket=(a,b,y,label,c)=>{line(X(a),y,X(b),y,c,1.5);for(const t of [a,b])line(X(t),y-4,X(t),y+4,c,1.5);text((X(a)+X(b))/2,y+17,label,16,c,'middle');}; rect(X(t0-.32),40,X(.64)-L,106,'#e9f0fa'); text(L,22,'Illustrative Signal · 1 Hz Oscillation + 10 Hz Burst',20); text(148,94,'Signal',18,ink,'end'); line(L,97,R,97); curve(0,6,1200,97,t=>22*sig(t),ink,2.3); bracket(t0-.32,t0+.32,150,'0.64 s Burst',blue); text(L,199,'Slide Each Wavelet Along the Signal',20); text(R,199,'Both Probes Shown at 3.6 s',16,mut,'end'); draw('line',{x1:X(t0),y1:178,x2:X(t0),y2:386,stroke:'#8797ac','stroke-width':1.2,'stroke-dasharray':'4 5'}); for(const [s,y,c,label] of [[.3,243,blue,'Fine Scale'],[3,322,teal,'Coarse Scale']]){text(148,y,label,18,c,'end');line(L,y,R,y);const a=t0-s/2,b=t0+s/2;rect(X(a),y-23,X(b)-X(a),46,s<1?'#e9f0fa':'#e4f2ee');curve(a,b,270,y,t=>23*E((t-t0)/s)*Math.cos(6*pi*(t-t0)/s),c,2.5);bracket(a,b,y+26,s+' s Support',c);} text(L,396,'Wavelet Map: Match Strength at Each Time and Scale',20); const Y=420,H=162,N=192,M=45,fmax=14,fmin=.72,F=q=>fmax*Math.pow(fmin/fmax,q),yp=f=>Y+H*Math.log(f/fmax)/Math.log(fmin/fmax); const color=v=>{const p=Math.min(1,Math.max(0,v/1.25));return 'rgb('+[245-212*p,248-160*p,252-115*p].map(Math.round).join(',')+')';}; for(let j=0;j<M;j++){const s=3/F((j+.5)/M); const taps=Array.from({length:96},(_,k)=>{const u=(k+.5)/96-.5;return [s*u,E(u)*Math.cos(6*pi*u),E(u)*Math.sin(6*pi*u)];});for(let i=0;i<N;i++){const t=6*(i+.5)/N;let a=0,b=0;for(const [dt,wr,wi] of taps){const z=sig(t+dt);a+=z*wr;b+=z*wi;}rect(L+i*(R-L)/N,Y+j*H/M,(R-L)/N+.15,H/M+.15,color(4*Math.hypot(a,b)/96));}} for(const [f,c,label] of [[10,blue,'Fine · 10 Hz'],[1,teal,'Coarse · 1 Hz']]){const y=yp(f);text(148,y,label,17,c,'end');line(L-8,y,L,y,c,2);} const yb=yp(10); draw('circle',{cx:X(t0),cy:yb,r:8,fill:'none',stroke:'#ffffff','stroke-width':1.7}); draw('circle',{cx:X(t0),cy:yb,r:10,fill:'none',stroke:'#213148','stroke-width':1.2}); text(X(t0)+17,yb,'Burst near 3.6 s',16,ink); line(L,Y+H,R,Y+H,'#8594a8'); for(let t=0;t<=6;t++){line(X(t),Y+H,X(t),Y+H+6,'#8594a8');text(X(t),Y+H+19,String(t),15,mut,'middle');} text((L+R)/2,635,'Time (s)',17,ink,'middle'); text(706,635,'Weaker Match',15,mut); for(let i=0;i<40;i++)rect(809+i*1.5,628,1.7,13,color(1.25*i/39)); text(879,635,'Stronger Match',15,mut);\"}",
+  "status": "complete",
+  "elapsedMs": 33254,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "wavelet",
+        "labelCount": 23,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "id": "prefix-scan",
+  "model": "gpt-6.2-sol",
+  "condition": "earlier",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "prefix-sum",
+      "kind": "vector",
+      "span": "full",
+      "headline": "Exclusive Prefix Sum",
+      "title": "Follow the third input, 5, through both sweeps",
+      "height": 785,
+      "program": "const a=[3,1,5,2,4,1,6,2], k=2, sums=[a], pre=[]; for(let l=1;l<=3;l++) sums[l]=Array.from({length:8>>l},(_,j)=>sums[l-1][2*j]+sums[l-1][2*j+1]); pre[3]=[0]; for(let l=3;l>0;l--) pre[l-1]=pre[l].flatMap((p,j)=>[p,p+sums[l-1][2*j]]); const ink='#1e293b', muted='#475569', gray='#94a3b8', teal='#146c5a', tint='#c4e8dd'; const x=(l,j)=>85+118*((j+.5)*(1<<l)-.5), uy=l=>112+66*l, dy=l=>678-80*l; const has=(l,j)=>(k>>l)===j, carries=(l,j)=>j*(1<<l)>k; function text(x,y,s,n=18,c=ink,anchor='start',bold=false){draw('text',{x,y,fill:c,'font-size':n,'text-anchor':anchor,'font-weight':bold?700:400},s)} function arrow(x1,y1,x2,y2,c=gray,heavy=false,dash=false){const t=Math.atan2(y2-y1,x2-x1), b=8; draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':heavy?3:1.6,...(dash?{'stroke-dasharray':'5 5'}:{})}); draw('polygon',{points:[[x2,y2],[x2-b*Math.cos(t-.47),y2-b*Math.sin(t-.47)],[x2-b*Math.cos(t+.47),y2-b*Math.sin(t+.47)]].map(p=>p.join(',')).join(' '),fill:c})} function box(cx,cy,v,hot,leaf=false){const w=leaf?62:50; draw('rect',{x:cx-w/2,y:cy-18,width:w,height:36,rx:7,fill:hot?tint:'#f8fafc',stroke:hot?teal:gray,'stroke-width':hot?2.5:1.2});text(cx,cy+6,String(v),21,hot?teal:ink,'middle',true)} text(45,33,'1   UP-SWEEP',20,ink,'start',true);text(45,59,'Add the two child sums. Teal marks sums that include the tracked 5.',18,muted); for(let l=0;l<3;l++)for(let j=0;j<sums[l].length;j++){const h=has(l,j);arrow(x(l,j),uy(l)+18,x(l+1,j>>1),uy(l+1)-19,h?teal:gray,h)} for(let l=0;l<=3;l++)for(let j=0;j<sums[l].length;j++)box(x(l,j),uy(l),sums[l][j],has(l,j),l===0); for(let j=0;j<8;j++)text(x(0,j),87,'a['+j+']',15,j===k?teal:muted,'middle',j===k); arrow(x(3,0),330,x(3,0),418,gray,false,true);text(521,366,'Start the root prefix at 0, not 24.',18,ink,'start',true);text(45,374,'2   DOWN-SWEEP',20,ink,'start',true);text(45,401,'Left gets p. Right gets p + left sum.',18,muted);text(544,401,'p = sum before this subtree',18,muted); for(let l=3;l>0;l--)for(let j=0;j<pre[l].length;j++)for(let side=0;side<2;side++){const child=2*j+side, h=carries(l-1,child), x1=x(l,j),x2=x(l-1,child),y1=dy(l),y2=dy(l-1);arrow(x1,y1+18,x2,y2-19,h?teal:gray,h);if(side){const add=sums[l-1][2*j], enters=has(l-1,2*j);text((x1+x2)/2+10,(y1+y2)/2-5,'+'+add,16,enters?teal:muted,'start',enters)}} for(let l=3;l>=0;l--)for(let j=0;j<pre[l].length;j++)box(x(l,j),dy(l),pre[l][j],carries(l,j),l===0); for(let j=0;j<8;j++)text(x(0,j),721,'out['+j+']',15,j>k?teal:muted,'middle',j>k);draw('path',{d:'M 293 732 v 8 H 349 v -8',fill:'none',stroke:gray,'stroke-width':1.5});draw('path',{d:'M 411 732 v 8 H 939 v -8',fill:'none',stroke:teal,'stroke-width':2});text(321,763,'5 excluded',16,muted,'middle');text(675,763,'5 included: changing it to 6 adds 1 to each of these outputs.',17,teal,'middle',true);"
+    }
+  ],
+  "prompt": "Compute an exclusive prefix sum on eight values. Make one leaf’s value traceable through the up-sweep and down-sweep.",
+  "instructionsSha256": "e3d2f722e5436d566205d38dc46b849929e1ba31088c989469b74530296a8d1a",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Compute an exclusive prefix sum on eight values. Make one leaf’s value traceable through the up-sweep and down-sweep."
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 10935,
+  "firstRenderedPanelMs": 35799,
+  "panels": [
+    {
+      "id": "prefix-sum",
+      "kind": "vector",
+      "readyMs": 35799,
+      "renderMs": 141.78
+    }
+  ],
+  "usage": {
+    "input_tokens": 2757,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1731,
+    "output_tokens_details": {
+      "reasoning_tokens": 487
+    },
+    "total_tokens": 4488,
+    "attribution": {
+      "items": {
+        "msg_0393563e8209389f016b0b8557ac6887d29b3f25ad3f3fbd33": {
+          "input_tokens": 43,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 43,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0393563e8209389f016b0b85623cd487d29f1a2546a3c2cdb6": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1244,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1244
+            }
+          ]
+        },
+        "rs_0393563e8209389f016b0b856213b887d2b7ca5c51782dc58e": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 487
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2712,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 35800,
+  "charsPerSecond": 119,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"prefix-sum\",\"kind\":\"vector\",\"span\":\"full\",\"headline\":\"Exclusive Prefix Sum\",\"title\":\"Follow the third input, 5, through both sweeps\",\"height\":785,\"program\":\"const a=[3,1,5,2,4,1,6,2], k=2, sums=[a], pre=[]; for(let l=1;l<=3;l++) sums[l]=Array.from({length:8>>l},(_,j)=>sums[l-1][2*j]+sums[l-1][2*j+1]); pre[3]=[0]; for(let l=3;l>0;l--) pre[l-1]=pre[l].flatMap((p,j)=>[p,p+sums[l-1][2*j]]); const ink='#1e293b', muted='#475569', gray='#94a3b8', teal='#146c5a', tint='#c4e8dd'; const x=(l,j)=>85+118*((j+.5)*(1<<l)-.5), uy=l=>112+66*l, dy=l=>678-80*l; const has=(l,j)=>(k>>l)===j, carries=(l,j)=>j*(1<<l)>k; function text(x,y,s,n=18,c=ink,anchor='start',bold=false){draw('text',{x,y,fill:c,'font-size':n,'text-anchor':anchor,'font-weight':bold?700:400},s)} function arrow(x1,y1,x2,y2,c=gray,heavy=false,dash=false){const t=Math.atan2(y2-y1,x2-x1), b=8; draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':heavy?3:1.6,...(dash?{'stroke-dasharray':'5 5'}:{})}); draw('polygon',{points:[[x2,y2],[x2-b*Math.cos(t-.47),y2-b*Math.sin(t-.47)],[x2-b*Math.cos(t+.47),y2-b*Math.sin(t+.47)]].map(p=>p.join(',')).join(' '),fill:c})} function box(cx,cy,v,hot,leaf=false){const w=leaf?62:50; draw('rect',{x:cx-w/2,y:cy-18,width:w,height:36,rx:7,fill:hot?tint:'#f8fafc',stroke:hot?teal:gray,'stroke-width':hot?2.5:1.2});text(cx,cy+6,String(v),21,hot?teal:ink,'middle',true)} text(45,33,'1   UP-SWEEP',20,ink,'start',true);text(45,59,'Add the two child sums. Teal marks sums that include the tracked 5.',18,muted); for(let l=0;l<3;l++)for(let j=0;j<sums[l].length;j++){const h=has(l,j);arrow(x(l,j),uy(l)+18,x(l+1,j>>1),uy(l+1)-19,h?teal:gray,h)} for(let l=0;l<=3;l++)for(let j=0;j<sums[l].length;j++)box(x(l,j),uy(l),sums[l][j],has(l,j),l===0); for(let j=0;j<8;j++)text(x(0,j),87,'a['+j+']',15,j===k?teal:muted,'middle',j===k); arrow(x(3,0),330,x(3,0),418,gray,false,true);text(521,366,'Start the root prefix at 0, not 24.',18,ink,'start',true);text(45,374,'2   DOWN-SWEEP',20,ink,'start',true);text(45,401,'Left gets p. Right gets p + left sum.',18,muted);text(544,401,'p = sum before this subtree',18,muted); for(let l=3;l>0;l--)for(let j=0;j<pre[l].length;j++)for(let side=0;side<2;side++){const child=2*j+side, h=carries(l-1,child), x1=x(l,j),x2=x(l-1,child),y1=dy(l),y2=dy(l-1);arrow(x1,y1+18,x2,y2-19,h?teal:gray,h);if(side){const add=sums[l-1][2*j], enters=has(l-1,2*j);text((x1+x2)/2+10,(y1+y2)/2-5,'+'+add,16,enters?teal:muted,'start',enters)}} for(let l=3;l>=0;l--)for(let j=0;j<pre[l].length;j++)box(x(l,j),dy(l),pre[l][j],carries(l,j),l===0); for(let j=0;j<8;j++)text(x(0,j),721,'out['+j+']',15,j>k?teal:muted,'middle',j>k);draw('path',{d:'M 293 732 v 8 H 349 v -8',fill:'none',stroke:gray,'stroke-width':1.5});draw('path',{d:'M 411 732 v 8 H 939 v -8',fill:'none',stroke:teal,'stroke-width':2});text(321,763,'5 excluded',16,muted,'middle');text(675,763,'5 included: changing it to 6 adds 1 to each of these outputs.',17,teal,'middle',true);\"}",
+  "status": "complete",
+  "elapsedMs": 35800,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "prefix-sum",
+        "labelCount": 61,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

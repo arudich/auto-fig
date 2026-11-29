@@ -1,0 +1,117 @@
+{
+  "id": "phase-delay",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "group-delay",
+      "kind": "vector",
+      "headline": "Group Delay Shifts A Narrowband Packet’s Envelope",
+      "title": "The Phase Slope Sets The Delay",
+      "height": 600,
+      "program": "const x0=95, x1=900, mid=300, scale=92, sigma=1.45, w0=11, tau=1.1; const env=(t,c)=>Math.exp(-Math.pow((t-c)/sigma,2)/2); const wave=(t,c,phase)=>mid-scale*env(t,c)*Math.cos(w0*(t-c)+phase); const X=t=>x0+(t+3.4)/8.2*(x1-x0); draw('line',{x1:x0,y1:mid,x2:x1,y2:mid,stroke:'#777','stroke-width':1}); for(let t=-3.4;t<=4.81;t+=0.1){ } let pts=[]; for(let i=0;i<=900;i++){let t=-3.4+i*8.2/900;pts.push([X(t),wave(t,0,0)]);} fig.path(pts,'#355f97','none',2.5); let envp=[], envm=[]; for(let i=0;i<=180;i++){let t=-3.4+i*8.2/180;envp.push([X(t),mid-scale*env(t,0)]);envm.push([X(t),mid+scale*env(t,0)]);} fig.path(envp,'#355f97','none',1.5); fig.path(envm,'#355f97','none',1.5); fig.text(95,80,'INPUT · envelope centered at t = 0',18,'#355f97','start'); const y2=500; draw('line',{x1:x0,y1:y2,x2:x1,y2:y2,stroke:'#777','stroke-width':1}); let out=[]; for(let i=0;i<=900;i++){let t=-3.4+i*8.2/900;out.push([X(t),y2-scale*env(t,tau)*Math.cos(w0*(t-tau)+0.35)]);} fig.path(out,'#146c5a','none',2.5); let op=[],om=[]; for(let i=0;i<=180;i++){let t=-3.4+i*8.2/180;op.push([X(t),y2-scale*env(t,tau)]);om.push([X(t),y2+scale*env(t,tau)]);} fig.path(op,'#146c5a','none',1.5); fig.path(om,'#146c5a','none',1.5); fig.text(95,378,'OUTPUT · same envelope, shifted right',18,'#146c5a','start'); const xc=X(0), xo=X(tau); draw('line',{x1:xc,y1:170,x2:xo,y2:170,stroke:'#333','stroke-width':2}); draw('line',{x1:xc,y1:160,x2:xc,y2:180,stroke:'#333','stroke-width':2}); draw('line',{x1:xo,y1:160,x2:xo,y2:180,stroke:'#333','stroke-width':2}); fig.text((xc+xo)/2,150,'τg = −dφ/dω',20,'#333'); fig.text(500,570,'Near carrier ω₀:  φ(ω) ≈ φ(ω₀) − τg(ω−ω₀)',19,'#333'); fig.text(500,598,'Phase slope delays the envelope; φ(ω₀) changes carrier phase.',16,'#555');"
+    }
+  ],
+  "prompt": "What is group delay for a narrowband wave packet?",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "What is group delay for a narrowband wave packet?"
+  },
+  "timeoutSeconds": 55,
+  "reasoningEffort": "low",
+  "firstTextMs": 4377,
+  "firstRenderedPanelMs": 18962,
+  "panels": [
+    {
+      "id": "group-delay",
+      "kind": "vector",
+      "readyMs": 18962,
+      "renderMs": 141.57
+    }
+  ],
+  "usage": {
+    "input_tokens": 6187,
+    "input_tokens_details": {
+      "cached_tokens": 6016,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 987,
+    "output_tokens_details": {
+      "reasoning_tokens": 178
+    },
+    "total_tokens": 7174,
+    "attribution": {
+      "items": {
+        "msg_0cf4c2cbe14b404d016b0b85f33b6487d2b505967b657eb9ad": {
+          "input_tokens": 28,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 28,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0cf4c2cbe14b404d016b0b85f713ec87d2a962dcab7b0fb70f": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 809,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 809
+            }
+          ]
+        },
+        "rs_0cf4c2cbe14b404d016b0b85f6f82c87d295acefa81157a1d3": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 178
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6157,
+          "cached_tokens": 6016,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 18963,
+  "charsPerSecond": 131,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"group-delay\",\"kind\":\"vector\",\"headline\":\"Group Delay Shifts A Narrowband Packet’s Envelope\",\"title\":\"The Phase Slope Sets The Delay\",\"height\":600,\"program\":\"const x0=95, x1=900, mid=300, scale=92, sigma=1.45, w0=11, tau=1.1; const env=(t,c)=>Math.exp(-Math.pow((t-c)/sigma,2)/2); const wave=(t,c,phase)=>mid-scale*env(t,c)*Math.cos(w0*(t-c)+phase); const X=t=>x0+(t+3.4)/8.2*(x1-x0); draw('line',{x1:x0,y1:mid,x2:x1,y2:mid,stroke:'#777','stroke-width':1}); for(let t=-3.4;t<=4.81;t+=0.1){ } let pts=[]; for(let i=0;i<=900;i++){let t=-3.4+i*8.2/900;pts.push([X(t),wave(t,0,0)]);} fig.path(pts,'#355f97','none',2.5); let envp=[], envm=[]; for(let i=0;i<=180;i++){let t=-3.4+i*8.2/180;envp.push([X(t),mid-scale*env(t,0)]);envm.push([X(t),mid+scale*env(t,0)]);} fig.path(envp,'#355f97','none',1.5); fig.path(envm,'#355f97','none',1.5); fig.text(95,80,'INPUT · envelope centered at t = 0',18,'#355f97','start'); const y2=500; draw('line',{x1:x0,y1:y2,x2:x1,y2:y2,stroke:'#777','stroke-width':1}); let out=[]; for(let i=0;i<=900;i++){let t=-3.4+i*8.2/900;out.push([X(t),y2-scale*env(t,tau)*Math.cos(w0*(t-tau)+0.35)]);} fig.path(out,'#146c5a','none',2.5); let op=[],om=[]; for(let i=0;i<=180;i++){let t=-3.4+i*8.2/180;op.push([X(t),y2-scale*env(t,tau)]);om.push([X(t),y2+scale*env(t,tau)]);} fig.path(op,'#146c5a','none',1.5); fig.path(om,'#146c5a','none',1.5); fig.text(95,378,'OUTPUT · same envelope, shifted right',18,'#146c5a','start'); const xc=X(0), xo=X(tau); draw('line',{x1:xc,y1:170,x2:xo,y2:170,stroke:'#333','stroke-width':2}); draw('line',{x1:xc,y1:160,x2:xc,y2:180,stroke:'#333','stroke-width':2}); draw('line',{x1:xo,y1:160,x2:xo,y2:180,stroke:'#333','stroke-width':2}); fig.text((xc+xo)/2,150,'τg = −dφ/dω',20,'#333'); fig.text(500,570,'Near carrier ω₀:  φ(ω) ≈ φ(ω₀) − τg(ω−ω₀)',19,'#333'); fig.text(500,598,'Phase slope delays the envelope; φ(ω₀) changes carrier phase.',16,'#555');\"}",
+  "status": "complete",
+  "elapsedMs": 18963,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "group-delay",
+        "labelCount": 5,
+        "clipped": [
+          "Phase slope delays the envelope; φ(ω₀) changes carrier phase."
+        ],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

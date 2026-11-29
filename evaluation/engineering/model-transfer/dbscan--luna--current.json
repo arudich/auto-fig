@@ -1,0 +1,53 @@
+{
+  "id": "dbscan",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "density",
+      "kind": "vector",
+      "headline": "DBSCAN: Radius Connects Dense Neighbors Into Clusters",
+      "title": "How ε-neighborhoods Turn Points Into Clusters",
+      "key": "Illustrative assumptions: ε = 0.8 units; minimum points = 4, including the point itself. Core points are teal; the isolated speck is noise.",
+      "height": 600,
+      "program": "const f=fig.frame([90,70,820,450],[0,10],[0,5.5]); const P=[[2.0,2.5],[2.7,3.4],[3.7,3.8],[4.7,3.7],[5.6,3.2],[6.1,2.3],[5.8,1.4],[4.9,0.9],[3.9,0.8],[2.9,1.2],[2.2,1.8],[7.6,4.5]]; const eps=0.8, min=4; let counts=P.map((p,i)=>P.reduce((s,q)=>s+((Math.hypot(p[0]-q[0],p[1]-q[1])<=eps+1e-9)?1:0),0)); let core=counts.map(n=>n>=min); let cluster=P.map((p,i)=>i<11); const pt=p=>f.at(p[0],p[1]); // faint radius rings make the local test visible\nfor(let i=0;i<11;i++){let c=pt(P[i]);draw('circle',{cx:c[0],cy:c[1],r:eps*82,fill:'none',stroke:'#9bb6a8','stroke-width':1,opacity:.38});}\n// crescent neighborhood links between core points within epsilon\nfor(let i=0;i<11;i++)for(let j=i+1;j<11;j++)if(Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1])<=eps+1e-9){let a=pt(P[i]),b=pt(P[j]);draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#84b7a6','stroke-width':2});}\n// illustrative point locations and labels\nfor(let i=0;i<P.length;i++){let c=pt(P[i]);draw('circle',{cx:c[0],cy:c[1],r:i===11?7:8,fill:i===11?'#f0a15a':'#146c5a',stroke:'#ffffff','stroke-width':2});}\nlet speck=pt(P[11]);draw('text',{x:speck[0]+15,y:speck[1]-10,'font-size':20,'font-weight':700,fill:'#8a4b17'},'isolated speck');let lab=pt([4.2,4.65]);draw('text',{x:lab[0],y:lab[1],'font-size':20,'font-weight':700,fill:'#146c5a','text-anchor':'middle'},'one connected crescent cluster');let a=pt([2.0,2.5]);draw('line',{x1:a[0],y1:a[1],x2:a[0]+eps*82,y2:a[1],stroke:'#355f97','stroke-width':3});draw('text',{x:a[0]+eps*41,y:a[1]+25,'font-size':16,fill:'#355f97','text-anchor':'middle'},'ε radius');draw('text',{x:500,y:555,'font-size':17,fill:'#4c5961','text-anchor':'middle'},'A point is core when its ε-circle contains at least 4 points; overlapping neighborhoods link the arc.');"
+    }
+  ],
+  "prompt": "Use a crescent of points and one isolated speck to explain density-based clustering. I want to see what the neighborhood radius does.",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Use a crescent of points and one isolated speck to explain density-based clustering. I want to see what the neighborhood radius does."
+  },
+  "timeoutSeconds": 55,
+  "reasoningEffort": "low",
+  "firstTextMs": 1027,
+  "firstRenderedPanelMs": 16118,
+  "panels": [
+    {
+      "id": "density",
+      "kind": "vector",
+      "readyMs": 16118,
+      "renderMs": 135.07
+    }
+  ],
+  "error": "Invalid prompt: your prompt was flagged as potentially violating our usage policy. Please try again with a different prompt: https://platform.openai.com/docs/guides/reasoning#advice-on-prompting",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"density\",\"kind\":\"vector\",\"headline\":\"DBSCAN: Radius Connects Dense Neighbors Into Clusters\",\"title\":\"How ε-neighborhoods Turn Points Into Clusters\",\"key\":\"Illustrative assumptions: ε = 0.8 units; minimum points = 4, including the point itself. Core points are teal; the isolated speck is noise.\",\"height\":600,\"program\":\"const f=fig.frame([90,70,820,450],[0,10],[0,5.5]); const P=[[2.0,2.5],[2.7,3.4],[3.7,3.8],[4.7,3.7],[5.6,3.2],[6.1,2.3],[5.8,1.4],[4.9,0.9],[3.9,0.8],[2.9,1.2],[2.2,1.8],[7.6,4.5]]; const eps=0.8, min=4; let counts=P.map((p,i)=>P.reduce((s,q)=>s+((Math.hypot(p[0]-q[0],p[1]-q[1])<=eps+1e-9)?1:0),0)); let core=counts.map(n=>n>=min); let cluster=P.map((p,i)=>i<11); const pt=p=>f.at(p[0],p[1]); // faint radius rings make the local test visible\\nfor(let i=0;i<11;i++){let c=pt(P[i]);draw('circle',{cx:c[0],cy:c[1],r:eps*82,fill:'none',stroke:'#9bb6a8','stroke-width':1,opacity:.38});}\\n// crescent neighborhood links between core points within epsilon\\nfor(let i=0;i<11;i++)for(let j=i+1;j<11;j++)if(Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1])<=eps+1e-9){let a=pt(P[i]),b=pt(P[j]);draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#84b7a6','stroke-width':2});}\\n// illustrative point locations and labels\\nfor(let i=0;i<P.length;i++){let c=pt(P[i]);draw('circle',{cx:c[0],cy:c[1],r:i===11?7:8,fill:i===11?'#f0a15a':'#146c5a',stroke:'#ffffff','stroke-width':2});}\\nlet speck=pt(P[11]);draw('text',{x:speck[0]+15,y:speck[1]-10,'font-size':20,'font-weight':700,fill:'#8a4b17'},'isolated speck');let lab=pt([4.2,4.65]);draw('text',{x:lab[0],y:lab[1],'font-size':20,'font-weight':700,fill:'#146c5a','text-anchor':'middle'},'one connected crescent cluster');let a=pt([2.0,2.5]);draw('line',{x1:a[0],y1:a[1],x2:a[0]+eps*82,y2:a[1],stroke:'#355f97','stroke-width':3});draw('text',{x:a[0]+eps*41,y:a[1]+25,'font-size':16,fill:'#355f97','text-anchor':'middle'},'ε radius');draw('text',{x:500,y:555,'font-size':17,fill:'#4c5961','text-anchor':'middle'},'A point is core when its ε-circle contains at least 4 points; overlapping neighborhoods link the arc.');\"}} \nregarding why if minimum 4 all crescent points core? Counts may be 3 at ends, not all. Our illustration labels all links, says one connected cluster but points can border. Need core status visually perhaps core points all? Coordinates spacing radius 0.8: end point neighborhoods maybe 3. Need minimum 3 including self. Set min 3 and likely counts >=3? endpoint at [2,2.5] neighbors [2.7,3.4] dist .99 no, [2.2,1.8] .5, perhaps only 2; not core but border point. Key says min4 false. simplify min2 all points core? isolated",
+  "status": "failed",
+  "elapsedMs": 18653,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "density",
+        "labelCount": 4,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

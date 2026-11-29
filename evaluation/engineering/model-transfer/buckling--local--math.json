@@ -1,0 +1,47 @@
+{
+  "id": "buckling",
+  "mode": "offline",
+  "source": "buckling--sol--current.json",
+  "sourceBatch": "model-transfer",
+  "replayAuthor": "local",
+  "replayLabel": "TeX Escape Repair",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "buckling",
+      "kind": "vector",
+      "span": "full",
+      "headline": "A Slender Column Can Buckle Before the Material Yields",
+      "title": "A Small Bow Gives the Compressive Load a Lever Arm",
+      "height": 630,
+      "program": "const ink='#243446',gray='#596878',pale='#b9c5d0',blue='#355f97',red='#a12e36'; const t=(x,y,s,n=20,c=ink,a='start',w=400)=>draw('text',{x,y,fill:c,'font-size':n,'text-anchor':a,'font-weight':w},s); const l=(x,y,X,Y,c=ink,w=2,d)=>draw('line',{x1:x,y1:y,x2:X,y2:Y,stroke:c,'stroke-width':w,...(d?{'stroke-dasharray':d}:{})}); const a=(x,y,X,Y,c=ink)=>{l(x,y,X,Y,c,2.5);const q=Math.atan2(Y-y,X-x);draw('polygon',{points:[[X,Y],[X-10*Math.cos(q-.45),Y-10*Math.sin(q-.45)],[X-10*Math.cos(q+.45),Y-10*Math.sin(q+.45)]].map(p=>p.join(',')).join(' '),fill:c});}; const cx=168,top=78,bot=338,mid=(top+bot)/2,amp=100; l(cx,40,cx,376,gray,2,'6 5'); const pts=Array.from({length:81},(_,j)=>[cx+amp*Math.sin(Math.PI*j/80),top+(bot-top)*j/80]);fig.path(pts,blue,'none',9); for(const y of [top,bot])draw('circle',{cx,cy:y,r:6,fill:'white',stroke:ink,'stroke-width':2.5});a(cx,24,cx,66);a(cx,392,cx,350);t(187,44,'$P$',22);t(187,388,'$P$',22);l(65,top,65,bot,pale,2);l(56,top,74,top,gray);l(56,bot,74,bot,gray);t(51,mid+6,'$L$',22,ink,'end');a(cx+2,mid,cx+amp-4,mid,red);a(cx+amp-4,mid,cx+2,mid,red);t(cx+amp/2,mid-12,'$\\delta$',23,red,'middle');t(288,mid+6,'Midspan',18,blue);l(288,mid+14,272,mid+14,blue,1.5);t(91,421,'Dashed: Line Of Action',17,gray);t(90,444,'Pinned Ends; Bow Exaggerated',17,gray);l(407,34,407,448,pale,1);t(445,62,'What Happens To A Small Bow?',24,ink,'start',700);t(445,106,'Compression increases the bow.',21,red,'start',700);t(445,135,'The offset $\\delta$ gives the load a bending moment $P\\delta$.',19);t(445,184,'Elastic bending resists the bow.',21,blue,'start',700);t(445,213,'For the first buckling shape, the midspan restoring',19);t(445,240,'moment is $EI(\\pi/L)^2\\delta$.',21);t(445,268,'$E$: elastic modulus; $I$: cross-section’s bending inertia.',17,gray);l(445,290,950,290,pale,1);t(445,324,'The Straight Shape Loses Stability At',20,ink,'start',700);t(445,356,'$P_{\\mathrm{cr}}=\\pi^2 EI/L^2$',26,ink);t(445,388,'Above this load, a small bow grows instead of dying out.',18);t(445,419,'Doubling $L$ cuts the buckling load to one-quarter;',18);t(445,443,'it does not change the material’s yield stress.',18);l(45,468,955,468,pale,1);t(50,492,'Illustrative Steel Column',19,ink,'start',700);t(290,492,'$E=200$ GPa; slenderness $L/\\sqrt{I/A}=120$; $A$ = cross-sectional area',17,gray);const X=s=>74+3.02*s, yy=570, cr=Math.PI**2*200000/120**2, yieldS=250;l(X(0),yy,X(280),yy,gray,2);l(X(cr),yy,X(yieldS),yy,red,5);for(const [s,c] of [[0,gray],[cr,red],[yieldS,ink]])l(X(s),yy-8,X(s),yy+8,c,2);t(X(0),597,'0',16,gray,'middle');t(X(cr),549,'Buckling: 137 MPa',20,red,'middle',700);t(X(yieldS),549,'Yield: 250 MPa',20,ink,'middle',700);t(X(cr),601,'$\\sigma_{\\mathrm{cr}}=P_{\\mathrm{cr}}/A$',19,red,'middle');t(X(280),601,'Nominal Compressive Stress $P/A$',17,gray,'end');"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "buckling",
+        "labelCount": 26,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "recoveredCommands": [
+    "$P$",
+    "$P$",
+    "$L$",
+    "$\\delta$",
+    "The offset $\\delta$ gives the load a bending moment $P\\delta$.",
+    "moment is $EI(\\pi/L)^2\\delta$.",
+    "$E$: elastic modulus; $I$: cross-section’s bending inertia.",
+    "$P_{\\mathrm{cr}}=\\pi^2 EI/L^2$",
+    "Doubling $L$ cuts the buckling load to one-quarter;",
+    "$E=200$ GPa; slenderness $L/\\sqrt{I/A}=120$; $A$ = cross-sectional area",
+    "$sigma_{\\mathrm{cr}}=P_{\\mathrm{cr}}/A$",
+    "Nominal Compressive Stress $P/A$"
+  ],
+  "imageSha256": "6d2c32a1532fdd125526f92886b80bdce557e2f659c9f82a520ce7999d6b940e"
+}

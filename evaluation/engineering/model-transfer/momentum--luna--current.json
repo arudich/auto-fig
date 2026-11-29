@@ -1,0 +1,120 @@
+{
+  "id": "momentum",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "valley",
+      "kind": "vector",
+      "headline": "Momentum Tames Zigzagging In A Narrow Valley",
+      "title": "Steepest Descent Alternates; Momentum Reuses Velocity",
+      "height": 700,
+      "program": "const W=1000,H=700; const x0=500,y0=350,sx=170,sy=170; const map=(x,y)=>[x0+sx*x,y0-sy*y];\ndraw('text',{x:500,y:38,'font-size':20,'font-weight':'bold','text-anchor':'middle',fill:'#333'},'Illustrative loss:  f(x,y) = 20x² + y²  ·  same start and step size');\n// axes\ndraw('line',{x1:115,y1:y0,x2:885,y2:y0,stroke:'#999','stroke-width':1}); draw('line',{x1:x0,y1:75,x2:x0,y2:620,stroke:'#999','stroke-width':1});\ndraw('text',{x:890,y:y0+5,'font-size':16,fill:'#555'},'x'); draw('text',{x:x0+8,y:83,'font-size':16,fill:'#555'},'y');\n// contours f = 20x²+y²\nfor(const f of [0.25,0.5,1,2,4,8,16]){let pts=[];for(let i=0;i<=240;i++){let t=2*Math.PI*i/240;pts.push(map(Math.sqrt(f/20)*Math.cos(t),Math.sqrt(f)*Math.sin(t)));}draw('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#d7dce2','stroke-width':1.3});}\nfunction run(momentum){let x=1,y=1,vx=0,vy=0,out=[[x,y]];for(let i=0;i<8;i++){if(momentum){vx=.7*vx-.04*40*x;vy=.7*vy-.04*2*y;x+=vx;y+=vy;}else{x-=.04*40*x;y-=.04*2*y;}out.push([x,y]);}return out;}\nconst gd=run(false), mom=run(true);\nfunction trail(a,color,width){let p=a.map(q=>map(q[0],q[1]));draw('polyline',{points:p.map(q=>q.join(',')).join(' '),fill:'none',stroke:color,'stroke-width':width,'stroke-linejoin':'round','stroke-linecap':'round'});p.forEach((q,i)=>draw('circle',{cx:q[0],cy:q[1],r:i===0?6:4,fill:color}));}\ntrail(gd,'#a12e36',3);trail(mom,'#146c5a',3.5);\nlet start=map(1,1);draw('circle',{cx:start[0],cy:start[1],r:10,fill:'#fff',stroke:'#333','stroke-width':2});draw('text',{x:start[0]+15,y:start[1]-9,'font-size':15,fill:'#333'},'shared start');\n// directional explanatory callouts\nconst bx=660, by=125;draw('rect',{x:bx-15,y:by-31,width:300,height:175,rx:10,fill:'#fff',stroke:'#c8cdd2','stroke-width':1.5});\ndraw('text',{x:bx,y:by,'font-size':17,'font-weight':'bold',fill:'#333'},'Why the paths differ');\ndraw('line',{x1:bx,y1:by+25,x2:bx+43,y2:by+25,stroke:'#a12e36','stroke-width':3});draw('text',{x:bx+55,y:by+31,'font-size':15,fill:'#333'},'Steepest descent: x-step flips');draw('text',{x:bx+55,y:by+50,'font-size':15,fill:'#333'},'across the steep valley walls.');\ndraw('line',{x1:bx,y1:by+82,x2:bx+43,y2:by+82,stroke:'#146c5a','stroke-width':3});draw('text',{x:bx+55,y:by+88,'font-size':15,fill:'#333'},'Momentum:  vₜ = 0.7vₜ₋₁ − 0.04∇f');draw('text',{x:bx+55,y:by+111,'font-size':15,fill:'#333'},'Opposing x-components partly cancel;');draw('text',{x:bx+55,y:by+132,'font-size':15,fill:'#333'},'steady y-motion builds.');\ndraw('text',{x:500,y:655,'font-size':15,fill:'#555','text-anchor':'middle'},'Dots mark successive updates · η = 0.04 · momentum coefficient = 0.7');"
+    }
+  ],
+  "prompt": "A narrow valley causes the steepest-descent direction to alternate across the valley. Momentum carries some previous velocity, so alternating components can cancel while persistent components accumulate.",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "A narrow valley causes the steepest-descent direction to alternate across the valley. Momentum carries some previous velocity, so alternating components can cancel while persistent components accumulate."
+  },
+  "timeoutSeconds": 55,
+  "reasoningEffort": "low",
+  "firstTextMs": 5322,
+  "firstRenderedPanelMs": 25367,
+  "panels": [
+    {
+      "id": "valley",
+      "kind": "vector",
+      "readyMs": 25367,
+      "renderMs": 123.92
+    }
+  ],
+  "usage": {
+    "input_tokens": 6208,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1350,
+    "output_tokens_details": {
+      "reasoning_tokens": 235
+    },
+    "total_tokens": 7558,
+    "attribution": {
+      "items": {
+        "msg_02bea6b86b66ac98016b0b85d8abd087d283295c9478ac04fd": {
+          "input_tokens": 49,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 49,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_02bea6b86b66ac98016b0b85dd92f087d2b4e9b18f835f5fe9": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1115,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1115
+            }
+          ]
+        },
+        "rs_02bea6b86b66ac98016b0b85dd6dfc87d28a29d747707b50f5": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 235
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6157,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 25368,
+  "charsPerSecond": 142,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"valley\",\"kind\":\"vector\",\"headline\":\"Momentum Tames Zigzagging In A Narrow Valley\",\"title\":\"Steepest Descent Alternates; Momentum Reuses Velocity\",\"height\":700,\"program\":\"const W=1000,H=700; const x0=500,y0=350,sx=170,sy=170; const map=(x,y)=>[x0+sx*x,y0-sy*y];\\ndraw('text',{x:500,y:38,'font-size':20,'font-weight':'bold','text-anchor':'middle',fill:'#333'},'Illustrative loss:  f(x,y) = 20x² + y²  ·  same start and step size');\\n// axes\\ndraw('line',{x1:115,y1:y0,x2:885,y2:y0,stroke:'#999','stroke-width':1}); draw('line',{x1:x0,y1:75,x2:x0,y2:620,stroke:'#999','stroke-width':1});\\ndraw('text',{x:890,y:y0+5,'font-size':16,fill:'#555'},'x'); draw('text',{x:x0+8,y:83,'font-size':16,fill:'#555'},'y');\\n// contours f = 20x²+y²\\nfor(const f of [0.25,0.5,1,2,4,8,16]){let pts=[];for(let i=0;i<=240;i++){let t=2*Math.PI*i/240;pts.push(map(Math.sqrt(f/20)*Math.cos(t),Math.sqrt(f)*Math.sin(t)));}draw('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#d7dce2','stroke-width':1.3});}\\nfunction run(momentum){let x=1,y=1,vx=0,vy=0,out=[[x,y]];for(let i=0;i<8;i++){if(momentum){vx=.7*vx-.04*40*x;vy=.7*vy-.04*2*y;x+=vx;y+=vy;}else{x-=.04*40*x;y-=.04*2*y;}out.push([x,y]);}return out;}\\nconst gd=run(false), mom=run(true);\\nfunction trail(a,color,width){let p=a.map(q=>map(q[0],q[1]));draw('polyline',{points:p.map(q=>q.join(',')).join(' '),fill:'none',stroke:color,'stroke-width':width,'stroke-linejoin':'round','stroke-linecap':'round'});p.forEach((q,i)=>draw('circle',{cx:q[0],cy:q[1],r:i===0?6:4,fill:color}));}\\ntrail(gd,'#a12e36',3);trail(mom,'#146c5a',3.5);\\nlet start=map(1,1);draw('circle',{cx:start[0],cy:start[1],r:10,fill:'#fff',stroke:'#333','stroke-width':2});draw('text',{x:start[0]+15,y:start[1]-9,'font-size':15,fill:'#333'},'shared start');\\n// directional explanatory callouts\\nconst bx=660, by=125;draw('rect',{x:bx-15,y:by-31,width:300,height:175,rx:10,fill:'#fff',stroke:'#c8cdd2','stroke-width':1.5});\\ndraw('text',{x:bx,y:by,'font-size':17,'font-weight':'bold',fill:'#333'},'Why the paths differ');\\ndraw('line',{x1:bx,y1:by+25,x2:bx+43,y2:by+25,stroke:'#a12e36','stroke-width':3});draw('text',{x:bx+55,y:by+31,'font-size':15,fill:'#333'},'Steepest descent: x-step flips');draw('text',{x:bx+55,y:by+50,'font-size':15,fill:'#333'},'across the steep valley walls.');\\ndraw('line',{x1:bx,y1:by+82,x2:bx+43,y2:by+82,stroke:'#146c5a','stroke-width':3});draw('text',{x:bx+55,y:by+88,'font-size':15,fill:'#333'},'Momentum:  vₜ = 0.7vₜ₋₁ − 0.04∇f');draw('text',{x:bx+55,y:by+111,'font-size':15,fill:'#333'},'Opposing x-components partly cancel;');draw('text',{x:bx+55,y:by+132,'font-size':15,fill:'#333'},'steady y-motion builds.');\\ndraw('text',{x:500,y:655,'font-size':15,fill:'#555','text-anchor':'middle'},'Dots mark successive updates · η = 0.04 · momentum coefficient = 0.7');\"}",
+  "status": "complete",
+  "elapsedMs": 25368,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "valley",
+        "labelCount": 11,
+        "clipped": [],
+        "overlaps": [
+          [
+            "shared start",
+            "across the steep valley walls."
+          ]
+        ],
+        "overlapCount": 1
+      }
+    ]
+  }
+}

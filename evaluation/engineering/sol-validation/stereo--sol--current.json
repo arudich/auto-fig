@@ -1,0 +1,117 @@
+{
+  "id": "stereo",
+  "model": "gpt-6.2-sol",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "stereo",
+      "kind": "vector",
+      "span": "full",
+      "headline": "Stereo Depth: Nearer Points Have Larger Disparity",
+      "title": "Rectified Cameras Match Points on the Same Row; Depth Comes From the Horizontal Shift",
+      "titleRole": "subtitle",
+      "height": 655,
+      "program": "const ink='#18283b',muted='#526276',grid='#bac5d1',blue='#355f97',teal='#146c5a'; const f=800,B=0.12, cy=474, cx=248, cam={L:124,R:372}, ox=785, scale=3.5; const pts=[{name:'Near',z:2,c:teal},{name:'Far',z:4,c:blue}].map(p=>({...p,y:cy-97*p.z,d:f*B/p.z})); const tx=(x,y,s,n=17,c=ink,a='middle',b=false)=>draw('text',{x,y,fill:c,'font-size':n,'text-anchor':a,'font-weight':b?700:400},s); const ln=(x,y,u,v,c=grid,w=1,d)=>draw('line',{x1:x,y1:y,x2:u,y2:v,stroke:c,'stroke-width':w,...(d?{'stroke-dasharray':d}:{})}); const dot=(x,y,c,r=6)=>draw('circle',{cx:x,cy:y,r,fill:c,stroke:'#fff','stroke-width':1.5}); const dim=(x,u,y,c)=>{ln(x,y,u,y,c,2);for(const q of [x,u])ln(q,y-6,q,y+6,c,2);}; const vert=(x,y,v,c)=>{ln(x,y,x,v,c,1.5);for(const q of [y,v])ln(x-5,q,x+5,q,c,1.5);}; const rect=(x,y,w,h,fill,stroke)=>draw('rect',{x,y,width:w,height:h,rx:6,fill,stroke}); tx(37,32,'Viewing Rays From Above',22,ink,'start',true); tx(37,56,'Schematic · Same Camera Pair for Both Points',15,muted,'start'); tx(561,32,'What the Cameras See',22,ink,'start',true); tx(561,56,'Image Coordinates Relative to Each Camera’s Center',15,muted,'start'); ln(522,20,522,546,'#dbe2ea'); for(const x of Object.values(cam)){ln(x,cy,x,78,grid,1.3,'5 5');} for(const p of [...pts].reverse()) for(const x of Object.values(cam))ln(x,cy,cx,p.y,p.c,2); const py=cy-52; for(const x of Object.values(cam)){ln(x-44,py,x+44,py,muted,2);for(const p of pts)dot(x+(cx-x)*52/(cy-p.y),py,p.c,4.5);} tx(36,py+5,'Image Planes',14,muted,'start'); ln(34,py+10,78,py+10,grid); for(const [key,x] of Object.entries(cam)){rect(x-15,cy-8,30,19,'#e8edf3',muted);dot(x,cy,ink,4);tx(x,cy+34,key==='L'?'Left Camera':'Right Camera',15,ink);} for(const p of pts){dot(cx,p.y,p.c,7);tx(cx,p.y-14,p.name,17,p.c,'middle',true);} for(const [i,p] of pts.entries()){const x=416+65*i;vert(x,p.y,cy,p.c);const mid=(p.y+cy)/2;draw('rect',{x:x-13,y:mid-43,width:26,height:86,fill:'#fff'});draw('text',{x,y:mid,transform:'rotate(-90 '+x+' '+mid+')','text-anchor':'middle','dominant-baseline':'central',fill:p.c,'font-size':16},'Z = '+p.z+' m');} dim(cam.L,cam.R,533,muted);rect(174,515,148,32,'#fff','none'); tx(248,539,'Baseline B = '+B+' m',16,ink); const rows=[{name:'Left Image',y:122,sign:1,s:'L'},{name:'Right Image',y:228,sign:-1,s:'R'}]; for(const {name,y,sign,s} of rows){tx(574,y-33,name,17,ink,'start',true);rect(573,y-22,385,44,'#f4f7fa','#d6dfe8');ln(587,y,944,y,grid,1.4);ln(ox,y-16,ox,y+16,muted,1.4);tx(ox,y+37,'0',13,muted);tx(943,y-7,'Same Row',13,muted,'end');for(const p of pts){const x=ox+sign*scale*p.d/2;dot(x,y,p.c);tx(x,y+37,(sign>0?'+':'−')+p.d/2,14,p.c);}} tx(574,314,'Disparity: Horizontal Separation on One Pixel Scale',17,ink,'start',true); tx(574,339,'$d = x_L - x_R$',18,ink,'start'); tx(ox,367,'0',13,muted); ln(ox,374,ox,506,grid,1.3,'4 4'); for(const [i,p] of pts.entries()){const y=404+i*79, l=ox-scale*p.d/2,r=ox+scale*p.d/2;tx(574,y+5,p.name,17,p.c,'start',true);dim(l,r,y,p.c);dot(l,y,p.c,5);dot(r,y,p.c,5);tx(l,y-11,'$x_R$',15,p.c);tx(r,y-11,'$x_L$',15,p.c);tx(ox,y+27,p.d+' px',17,p.c,'middle',true);} rect(36,570,928,63,'#f4f7fa','#d6dfe8');tx(59,608,'$Z = fB/d$',23,ink,'start',true);tx(230,607,'Fixed Focal Length f = '+f+' px and Baseline B = '+B+' m: Double the Depth, Halve the Disparity',17,ink,'start');"
+    }
+  ],
+  "prompt": "Two rectified cameras see a point in the same image row. A nearer point shifts farther between images. Depth varies inversely with disparity for fixed focal length and baseline.",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Two rectified cameras see a point in the same image row. A nearer point shifts farther between images. Depth varies inversely with disparity for fixed focal length and baseline."
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 12005,
+  "firstRenderedPanelMs": 40694,
+  "panels": [
+    {
+      "id": "stereo",
+      "kind": "vector",
+      "readyMs": 40694,
+      "renderMs": 211.52
+    }
+  ],
+  "usage": {
+    "input_tokens": 6210,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1901,
+    "output_tokens_details": {
+      "reasoning_tokens": 464
+    },
+    "total_tokens": 8111,
+    "attribution": {
+      "items": {
+        "msg_057151421b9fbb76016b0b86dc8f5c87d28dde4b389796e1d3": {
+          "input_tokens": 51,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 51,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_057151421b9fbb76016b0b86e7919487d289d09d1b4d121bc9": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1437,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1437
+            }
+          ]
+        },
+        "rs_057151421b9fbb76016b0b86e7689c87d2a8ea28dc1c4df54e": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 464
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6157,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 40695,
+  "charsPerSecond": 124,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"stereo\",\"kind\":\"vector\",\"span\":\"full\",\"headline\":\"Stereo Depth: Nearer Points Have Larger Disparity\",\"title\":\"Rectified Cameras Match Points on the Same Row; Depth Comes From the Horizontal Shift\",\"titleRole\":\"subtitle\",\"height\":655,\"program\":\"const ink='#18283b',muted='#526276',grid='#bac5d1',blue='#355f97',teal='#146c5a'; const f=800,B=0.12, cy=474, cx=248, cam={L:124,R:372}, ox=785, scale=3.5; const pts=[{name:'Near',z:2,c:teal},{name:'Far',z:4,c:blue}].map(p=>({...p,y:cy-97*p.z,d:f*B/p.z})); const tx=(x,y,s,n=17,c=ink,a='middle',b=false)=>draw('text',{x,y,fill:c,'font-size':n,'text-anchor':a,'font-weight':b?700:400},s); const ln=(x,y,u,v,c=grid,w=1,d)=>draw('line',{x1:x,y1:y,x2:u,y2:v,stroke:c,'stroke-width':w,...(d?{'stroke-dasharray':d}:{})}); const dot=(x,y,c,r=6)=>draw('circle',{cx:x,cy:y,r,fill:c,stroke:'#fff','stroke-width':1.5}); const dim=(x,u,y,c)=>{ln(x,y,u,y,c,2);for(const q of [x,u])ln(q,y-6,q,y+6,c,2);}; const vert=(x,y,v,c)=>{ln(x,y,x,v,c,1.5);for(const q of [y,v])ln(x-5,q,x+5,q,c,1.5);}; const rect=(x,y,w,h,fill,stroke)=>draw('rect',{x,y,width:w,height:h,rx:6,fill,stroke}); tx(37,32,'Viewing Rays From Above',22,ink,'start',true); tx(37,56,'Schematic · Same Camera Pair for Both Points',15,muted,'start'); tx(561,32,'What the Cameras See',22,ink,'start',true); tx(561,56,'Image Coordinates Relative to Each Camera’s Center',15,muted,'start'); ln(522,20,522,546,'#dbe2ea'); for(const x of Object.values(cam)){ln(x,cy,x,78,grid,1.3,'5 5');} for(const p of [...pts].reverse()) for(const x of Object.values(cam))ln(x,cy,cx,p.y,p.c,2); const py=cy-52; for(const x of Object.values(cam)){ln(x-44,py,x+44,py,muted,2);for(const p of pts)dot(x+(cx-x)*52/(cy-p.y),py,p.c,4.5);} tx(36,py+5,'Image Planes',14,muted,'start'); ln(34,py+10,78,py+10,grid); for(const [key,x] of Object.entries(cam)){rect(x-15,cy-8,30,19,'#e8edf3',muted);dot(x,cy,ink,4);tx(x,cy+34,key==='L'?'Left Camera':'Right Camera',15,ink);} for(const p of pts){dot(cx,p.y,p.c,7);tx(cx,p.y-14,p.name,17,p.c,'middle',true);} for(const [i,p] of pts.entries()){const x=416+65*i;vert(x,p.y,cy,p.c);const mid=(p.y+cy)/2;draw('rect',{x:x-13,y:mid-43,width:26,height:86,fill:'#fff'});draw('text',{x,y:mid,transform:'rotate(-90 '+x+' '+mid+')','text-anchor':'middle','dominant-baseline':'central',fill:p.c,'font-size':16},'Z = '+p.z+' m');} dim(cam.L,cam.R,533,muted);rect(174,515,148,32,'#fff','none'); tx(248,539,'Baseline B = '+B+' m',16,ink); const rows=[{name:'Left Image',y:122,sign:1,s:'L'},{name:'Right Image',y:228,sign:-1,s:'R'}]; for(const {name,y,sign,s} of rows){tx(574,y-33,name,17,ink,'start',true);rect(573,y-22,385,44,'#f4f7fa','#d6dfe8');ln(587,y,944,y,grid,1.4);ln(ox,y-16,ox,y+16,muted,1.4);tx(ox,y+37,'0',13,muted);tx(943,y-7,'Same Row',13,muted,'end');for(const p of pts){const x=ox+sign*scale*p.d/2;dot(x,y,p.c);tx(x,y+37,(sign>0?'+':'−')+p.d/2,14,p.c);}} tx(574,314,'Disparity: Horizontal Separation on One Pixel Scale',17,ink,'start',true); tx(574,339,'$d = x_L - x_R$',18,ink,'start'); tx(ox,367,'0',13,muted); ln(ox,374,ox,506,grid,1.3,'4 4'); for(const [i,p] of pts.entries()){const y=404+i*79, l=ox-scale*p.d/2,r=ox+scale*p.d/2;tx(574,y+5,p.name,17,p.c,'start',true);dim(l,r,y,p.c);dot(l,y,p.c,5);dot(r,y,p.c,5);tx(l,y-11,'$x_R$',15,p.c);tx(r,y-11,'$x_L$',15,p.c);tx(ox,y+27,p.d+' px',17,p.c,'middle',true);} rect(36,570,928,63,'#f4f7fa','#d6dfe8');tx(59,608,'$Z = fB/d$',23,ink,'start',true);tx(230,607,'Fixed Focal Length f = '+f+' px and Baseline B = '+B+' m: Double the Depth, Halve the Disparity',17,ink,'start');\"}",
+  "status": "complete",
+  "elapsedMs": 40695,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "stereo",
+        "labelCount": 35,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

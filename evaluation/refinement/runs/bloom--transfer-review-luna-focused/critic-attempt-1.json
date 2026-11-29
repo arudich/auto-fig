@@ -1,0 +1,82 @@
+{
+  "phase": "critic",
+  "image": "evaluation/human/reader-rooms/images/d1adc08a77e4b3bb5a8d7ddfe7b40e5b7525a9f6183a35e37927b20de9005d18.png",
+  "imageSha256": "d1adc08a77e4b3bb5a8d7ddfe7b40e5b7525a9f6183a35e37927b20de9005d18",
+  "sentPngSha256": "5eb61e62fdd2609dd59834f1ce4789e4ba9a861215ae4a961315d35eaa3263c3",
+  "model": "gpt-6-luna",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.",
+  "readerQuestion": "For each location read by the absent key, which insertion first turns that bit on in the picture?",
+  "status": "complete",
+  "prompt": "{\"originalQuestion\": \"Insert two keys into a small Bloom filter. Show one absent key that passes the membership test anyway.\", \"readerRequest\": \"For each location read by the absent key, which insertion first turns that bit on in the picture?\"}",
+  "usage": {
+    "input_tokens": 5423,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 267,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5690,
+    "attribution": {
+      "items": {
+        "msg_0dc7aed16771ccce016b0b864c6e1887d29c6f9336fa566242": {
+          "input_tokens": 4916,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 54,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 4862,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0dc7aed16771ccce016b0b864d95d487d2ac410775cb4da19c": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 267,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 267
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 505,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The table shows maple setting bits 0 and 5, then cedar setting bits 2 and 7; birch reads bits 0 and 7, both shown as 1. The bottom note says one queried bit came from each insertion, but the query boxes are detached from the bit columns and do not show which insertion first set each bit.\",\"observation\":\"For this reader’s specific question, the first unsupported inference is assigning the on-bits to the insertions: color suggests bit 0 is maple’s and bit 7 cedar’s, but there is no explicit visual link from each insertion to those queried locations. The headline accurately states the general idea and is not limited to this example’s result.\",\"instruction\":\"Connect each birch query box directly to its bit column, and add a small, explicit source label at each queried bit—“maple first set” at 0 and “cedar first set” at 7—using the matching insertion colors. Check that a reader can identify each bit’s first setter by following the marks alone.\",\"preserve\":\"Keep the empty, maple, and cedar bit rows; the absent birch query and its read locations; and the conclusion that both queried bits are set, so the filter reports possibly present.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The table shows maple setting bits 0 and 5, then cedar setting bits 2 and 7; birch reads bits 0 and 7, both shown as 1. The bottom note says one queried bit came from each insertion, but the query boxes are detached from the bit columns and do not show which insertion first set each bit.",
+    "observation": "For this reader’s specific question, the first unsupported inference is assigning the on-bits to the insertions: color suggests bit 0 is maple’s and bit 7 cedar’s, but there is no explicit visual link from each insertion to those queried locations. The headline accurately states the general idea and is not limited to this example’s result.",
+    "instruction": "Connect each birch query box directly to its bit column, and add a small, explicit source label at each queried bit—“maple first set” at 0 and “cedar first set” at 7—using the matching insertion colors. Check that a reader can identify each bit’s first setter by following the marks alone.",
+    "preserve": "Keep the empty, maple, and cedar bit rows; the absent birch query and its read locations; and the conclusion that both queried bits are set, so the filter reports possibly present."
+  },
+  "elapsedMs": 6963
+}

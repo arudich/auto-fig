@@ -1,0 +1,115 @@
+{
+  "id": "proximal",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "soft-threshold",
+      "kind": "vector",
+      "headline": "Soft Thresholding Shrinks Large Values And Zeros Small Ones",
+      "title": "Absolute-Value Penalty · λ = 1",
+      "height": 600,
+      "program": "const L=145,R=850,T=85,B=485; const X=x=>L+(x+3)/6*(R-L), Y=y=>B-(y+2)/4*(B-T); draw('line',{x1:X(-3),y1:Y(0),x2:X(3),y2:Y(0),stroke:'#555','stroke-width':2}); draw('line',{x1:X(0),y1:Y(-2),x2:X(0),y2:Y(2),stroke:'#555','stroke-width':2}); draw('text',{x:X(2.85),y:Y(0)-10,'font-size':17,fill:'#333'},'input x'); draw('text',{x:X(0)+12,y:Y(1.9),'font-size':17,fill:'#333'},'output S₁(x)'); for(let x=-3;x<=3.01;x+=0.5){draw('line',{x1:X(x),y1:Y(0)-4,x2:X(x),y2:Y(0)+4,stroke:'#777'}); draw('text',{x:X(x),y:Y(0)+23,'font-size':13,fill:'#555','text-anchor':'middle'},String(x));} for(let y=-2;y<=2;y+=1){draw('line',{x1:X(0)-4,y1:Y(y),x2:X(0)+4,y2:Y(y),stroke:'#777'}); if(y!==0)draw('text',{x:X(0)-12,y:Y(y)+5,'font-size':13,fill:'#555','text-anchor':'end'},String(y));} const pts=[]; for(let x=-3;x<=3.001;x+=0.03){const y=Math.sign(x)*Math.max(Math.abs(x)-1,0);pts.push([X(x),Y(y)]);} fig.path(pts,'#146c5a','none',5); fig.path([[X(-3),Y(-3)],[X(3),Y(3)]],'#999','none',2); draw('text',{x:X(2.4),y:Y(2.4)-12,'font-size':16,fill:'#777'},'identity: output = input'); for(const x of [-1,1]){draw('line',{x1:X(x),y1:Y(-0.12),x2:X(x),y2:Y(0.12),stroke:'#a12e36','stroke-width':2,'stroke-dasharray':'5 4'}); draw('text',{x:X(x),y:Y(0)-13,'font-size':15,fill:'#a12e36','text-anchor':'middle'},x===-1?'−λ':'λ');} draw('circle',{cx:X(-0.4),cy:Y(0),r:7,fill:'#355f97'}); draw('circle',{cx:X(2.5),cy:Y(1.5),r:7,fill:'#355f97'}); draw('line',{x1:X(-0.4),y1:Y(-0.4),x2:X(-0.4),y2:Y(0),stroke:'#355f97','stroke-width':2}); draw('line',{x1:X(2.5),y1:Y(2.5),x2:X(2.5),y2:Y(1.5),stroke:'#355f97','stroke-width':2}); draw('text',{x:X(-1.65),y:Y(-0.55),'font-size':17,fill:'#355f97'},'−0.4 → 0  (inside dead zone)'); draw('text',{x:X(1.55),y:Y(1.05),'font-size':17,fill:'#355f97'},'2.5 → 1.5  (subtract λ)'); draw('text',{x:X(0),y:Y(-1.45),'font-size':17,fill:'#146c5a','text-anchor':'middle'},'Zero throughout −λ ≤ x ≤ λ');"
+    }
+  ],
+  "prompt": "Show soft thresholding for the absolute-value penalty, including what happens to a small negative input and a large positive one.",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Show soft thresholding for the absolute-value penalty, including what happens to a small negative input and a large positive one."
+  },
+  "timeoutSeconds": 55,
+  "reasoningEffort": "low",
+  "firstTextMs": 3569,
+  "firstRenderedPanelMs": 20048,
+  "panels": [
+    {
+      "id": "soft-threshold",
+      "kind": "vector",
+      "readyMs": 20048,
+      "renderMs": 137.95
+    }
+  ],
+  "usage": {
+    "input_tokens": 6200,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1054,
+    "output_tokens_details": {
+      "reasoning_tokens": 140
+    },
+    "total_tokens": 7254,
+    "attribution": {
+      "items": {
+        "msg_0ba45c62d683032b016b0b85ddd1e487d290f2fe157f825b8a": {
+          "input_tokens": 41,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 41,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0ba45c62d683032b016b0b85e0fd6487d29620f17c39bf8f98": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 914,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 914
+            }
+          ]
+        },
+        "rs_0ba45c62d683032b016b0b85e0e64087d29f182f9c313d1b08": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 140
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6157,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 20049,
+  "charsPerSecond": 127,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"soft-threshold\",\"kind\":\"vector\",\"headline\":\"Soft Thresholding Shrinks Large Values And Zeros Small Ones\",\"title\":\"Absolute-Value Penalty · λ = 1\",\"height\":600,\"program\":\"const L=145,R=850,T=85,B=485; const X=x=>L+(x+3)/6*(R-L), Y=y=>B-(y+2)/4*(B-T); draw('line',{x1:X(-3),y1:Y(0),x2:X(3),y2:Y(0),stroke:'#555','stroke-width':2}); draw('line',{x1:X(0),y1:Y(-2),x2:X(0),y2:Y(2),stroke:'#555','stroke-width':2}); draw('text',{x:X(2.85),y:Y(0)-10,'font-size':17,fill:'#333'},'input x'); draw('text',{x:X(0)+12,y:Y(1.9),'font-size':17,fill:'#333'},'output S₁(x)'); for(let x=-3;x<=3.01;x+=0.5){draw('line',{x1:X(x),y1:Y(0)-4,x2:X(x),y2:Y(0)+4,stroke:'#777'}); draw('text',{x:X(x),y:Y(0)+23,'font-size':13,fill:'#555','text-anchor':'middle'},String(x));} for(let y=-2;y<=2;y+=1){draw('line',{x1:X(0)-4,y1:Y(y),x2:X(0)+4,y2:Y(y),stroke:'#777'}); if(y!==0)draw('text',{x:X(0)-12,y:Y(y)+5,'font-size':13,fill:'#555','text-anchor':'end'},String(y));} const pts=[]; for(let x=-3;x<=3.001;x+=0.03){const y=Math.sign(x)*Math.max(Math.abs(x)-1,0);pts.push([X(x),Y(y)]);} fig.path(pts,'#146c5a','none',5); fig.path([[X(-3),Y(-3)],[X(3),Y(3)]],'#999','none',2); draw('text',{x:X(2.4),y:Y(2.4)-12,'font-size':16,fill:'#777'},'identity: output = input'); for(const x of [-1,1]){draw('line',{x1:X(x),y1:Y(-0.12),x2:X(x),y2:Y(0.12),stroke:'#a12e36','stroke-width':2,'stroke-dasharray':'5 4'}); draw('text',{x:X(x),y:Y(0)-13,'font-size':15,fill:'#a12e36','text-anchor':'middle'},x===-1?'−λ':'λ');} draw('circle',{cx:X(-0.4),cy:Y(0),r:7,fill:'#355f97'}); draw('circle',{cx:X(2.5),cy:Y(1.5),r:7,fill:'#355f97'}); draw('line',{x1:X(-0.4),y1:Y(-0.4),x2:X(-0.4),y2:Y(0),stroke:'#355f97','stroke-width':2}); draw('line',{x1:X(2.5),y1:Y(2.5),x2:X(2.5),y2:Y(1.5),stroke:'#355f97','stroke-width':2}); draw('text',{x:X(-1.65),y:Y(-0.55),'font-size':17,fill:'#355f97'},'−0.4 → 0  (inside dead zone)'); draw('text',{x:X(1.55),y:Y(1.05),'font-size':17,fill:'#355f97'},'2.5 → 1.5  (subtract λ)'); draw('text',{x:X(0),y:Y(-1.45),'font-size':17,fill:'#146c5a','text-anchor':'middle'},'Zero throughout −λ ≤ x ≤ λ');\"}",
+  "status": "complete",
+  "elapsedMs": 20049,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "soft-threshold",
+        "labelCount": 25,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

@@ -17,6 +17,7 @@ from providers import stream_http
 from trial import measure
 
 MODEL='gpt-6.2-sol'
+CROSS_MODEL_REPORT = """Draw a compact evidence report on whether Auto Fig's drawer and reviewer improvements transfer beyond Luna. Lead with the six-topic crossed comparison: strict passes, legibility and first panel time for Luna and Sol given the same earlier and current contracts. Give the four independent Sol validation results with readable labels. Compare the two models' recovery of the important mark in the fixed-pixel review probe. Report the development-bank coverage and how many of the 27 new Luna draws completed. Explain the common math-rendering fix and the next action briefly. Use large text, Title Case headings, generous margins, and actual data. Exact specimens are linked separately. Scope conclusions to the measured sample; no inference about model training."""
 REQUESTS={
  'state-batches': "Make a compact visual evidence report on speeding up Auto Fig experiments. Lead with the collection time and the sum of request times for the same six Luna draws, clearly labeled so the sum is not a separate serial measurement. Give the six outcomes across the three named tasks in an intelligible matrix with first panel timing. Show that the optional structured command had zero uptake. Distinguish the data-only diagnostic: both requests returned payloads quickly, neither rendered live, one rendered with header wrapping in an exact offline replay, one had invalid data. End with the candidate's status and the next general experiment. Use a short Title Case headline, margin and readable body labels. Avoid long prose, tiny text and claims of a quality improvement. The actual PNGs open separately.",
  'approved-image': "Create a compact visual handoff for an Auto Fig experiment. The goal is to see whether an approved picture helps Luna explain unfamiliar mechanisms. Show measured first-panel seconds and clipped text labels with and without the image, keyed by the two named topics. Keep the arithmetic and stream defects legible in short separate notes. State that each condition completed one of two streams. State the decision to keep the image experimental, and the next specific reader choice between two same-data Bloom-filter layouts. Give each choice a clear name and describe the reader question in plain language. The actual candidate figures open separately. Use a clear hierarchy, Title Case, few words and generous margins. Do not infer a general quality result from two topics.",
@@ -67,7 +68,8 @@ def draw(name,data,attempt,feedback=''):
     file=dest/(name+'-'+str(attempt)+'.json')
     if file.exists():
         raise ValueError('This report attempt already exists. Use its saved commands or choose a new attempt.')
-    task=REQUESTS[name]+''' Return exactly one complete vector panel using the standard Auto Fig drawing API.
+    brief = CROSS_MODEL_REPORT if name == 'harness-transfer' and data.get('crossModel') else REQUESTS[name]
+    task=brief+''' Return exactly one complete vector panel using the standard Auto Fig drawing API.
 The local renderer binds the supplied JSON object as the JavaScript variable data. Read numbers and labels directly from data. Do not emit a copy, hardcode observed values, or declare data. Use fig.text or other supported marks. The outer plate supplies headline and title. All graphic design and drawing code are yours.'''
     context=json.loads(input_context([],[],task))
     # The report author explicitly requests a vector template even when its subject

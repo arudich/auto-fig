@@ -1,0 +1,110 @@
+{
+  "id": "jacobian",
+  "model": "gpt-6-luna",
+  "condition": "earlier",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "jacobian",
+      "kind": "vector",
+      "headline": "A Jacobian Maps a Tiny Square to a Parallelogram",
+      "title": "The linear prediction can miss a curved boundary",
+      "height": 650,
+      "key": "Illustrative map: F(x,y)=(x,y+0.8x²), near p=(1,1). The Jacobian prediction uses only the local derivative.",
+      "program": "const ox=85, oy=525, s=105; function X(x){return ox+s*x} function Y(y){return oy-s*y} function line(x1,y1,x2,y2,color,w=2,dash=''){draw('line',{x1:X(x1),y1:Y(y1),x2:X(x2),y2:Y(y2),stroke:color,'stroke-width':w,'stroke-dasharray':dash})} function txt(x,y,t,size=17,color='#263238',anchor='middle'){draw('text',{x:X(x),y:Y(y),'font-size':size,fill:color,'text-anchor':anchor},t)} const blue='#355f97', red='#a12e36', teal='#146c5a', gray='#82909a'; // axes\nline(0,0,4.3,0,gray,1); line(0,0,0,4.5,gray,1); txt(4.2,-.18,'x',16,gray); txt(-.15,4.35,'y',16,gray);\n// F(x,y)=(x,y+.8x^2), square centered p=(1,1), halfwidth .35. true mapped edges sampled.\nconst p={x:1,y:1}, h=.35; const corners=[[p.x-h,p.y-h],[p.x+h,p.y-h],[p.x+h,p.y+h],[p.x-h,p.y+h]]; const F=([x,y])=>[x,y+.8*x*x];\n// mapped true boundary red curved paths\nfor(let e=0;e<4;e++){let a=corners[e],b=corners[(e+1)%4],pts=[]; for(let i=0;i<=40;i++){let t=i/40;let q=F([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])]);pts.push(X(q[0])+','+Y(q[1]))} draw('polyline',{points:pts.join(' '),fill:'none',stroke:red,'stroke-width':4});}\n// Jacobian at p: [[1,0],[1.6,1]], mapped corners F(p)+J delta\nconst fp=F([1,1]); const pred=corners.map(([x,y])=>{let dx=x-1,dy=y-1;return [fp[0]+dx,fp[1]+1.6*dx+dy]});\nfor(let e=0;e<4;e++){let a=pred[e],b=pred[(e+1)%4];line(a[0],a[1],b[0],b[1],blue,3,'8 6')}\n// input square inset lower-left as clear reference\nlet ix=2.35, iy=.55, q=.32; draw('rect',{x:X(ix-q),y:Y(iy+q),width:2*q*s,height:2*q*s,fill:'#c4e8dd',stroke:teal,'stroke-width':3}); draw('circle',{cx:X(ix),cy:Y(iy),r:5,fill:teal}); txt(ix,iy+.58,'input square',16,teal);\n// point and labels\n draw('circle',{cx:X(fp[0]),cy:Y(fp[1]),r:7,fill:'#263238'}); txt(fp[0]-.03,fp[1]+.2,'F(p)',16,'#263238','end');\n// leader labels in open right area\n draw('line',{x1:X(1.7),y1:Y(2.9),x2:X(2.35),y2:Y(3.45),stroke:red,'stroke-width':2}); draw('text',{x:X(2.4),y:Y(3.48),'font-size':17,fill:red},'true image: curved edge');\n draw('line',{x1:X(1.05),y1:Y(3.22),x2:X(.45),y2:Y(3.65),stroke:blue,'stroke-width':2,'stroke-dasharray':'7 5'}); draw('text',{x:X(.4),y:Y(3.72),'font-size':17,fill:blue,'text-anchor':'start'},'Jacobian: straight edges');"
+    }
+  ],
+  "prompt": "Map a small square near a point through a nonlinear transformation. Compare the true boundary and the parallelogram predicted by the Jacobian.",
+  "instructionsSha256": "e3d2f722e5436d566205d38dc46b849929e1ba31088c989469b74530296a8d1a",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Map a small square near a point through a nonlinear transformation. Compare the true boundary and the parallelogram predicted by the Jacobian."
+  },
+  "timeoutSeconds": 55,
+  "reasoningEffort": "low",
+  "firstTextMs": 1003,
+  "firstRenderedPanelMs": 19440,
+  "panels": [
+    {
+      "id": "jacobian",
+      "kind": "vector",
+      "readyMs": 19440,
+      "renderMs": 137.69
+    }
+  ],
+  "usage": {
+    "input_tokens": 2758,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1022,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3780,
+    "attribution": {
+      "items": {
+        "msg_03c5b3d21cd39ba2016b0b8501dff487d29bd7f5562755e5fb": {
+          "input_tokens": 44,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 44,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_03c5b3d21cd39ba2016b0b8502777c87d2956370e050e848a9": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1022,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1022
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2712,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 19441,
+  "charsPerSecond": 136,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"jacobian\",\"kind\":\"vector\",\"headline\":\"A Jacobian Maps a Tiny Square to a Parallelogram\",\"title\":\"The linear prediction can miss a curved boundary\",\"height\":650,\"key\":\"Illustrative map: F(x,y)=(x,y+0.8x²), near p=(1,1). The Jacobian prediction uses only the local derivative.\",\"program\":\"const ox=85, oy=525, s=105; function X(x){return ox+s*x} function Y(y){return oy-s*y} function line(x1,y1,x2,y2,color,w=2,dash=''){draw('line',{x1:X(x1),y1:Y(y1),x2:X(x2),y2:Y(y2),stroke:color,'stroke-width':w,'stroke-dasharray':dash})} function txt(x,y,t,size=17,color='#263238',anchor='middle'){draw('text',{x:X(x),y:Y(y),'font-size':size,fill:color,'text-anchor':anchor},t)} const blue='#355f97', red='#a12e36', teal='#146c5a', gray='#82909a'; // axes\\nline(0,0,4.3,0,gray,1); line(0,0,0,4.5,gray,1); txt(4.2,-.18,'x',16,gray); txt(-.15,4.35,'y',16,gray);\\n// F(x,y)=(x,y+.8x^2), square centered p=(1,1), halfwidth .35. true mapped edges sampled.\\nconst p={x:1,y:1}, h=.35; const corners=[[p.x-h,p.y-h],[p.x+h,p.y-h],[p.x+h,p.y+h],[p.x-h,p.y+h]]; const F=([x,y])=>[x,y+.8*x*x];\\n// mapped true boundary red curved paths\\nfor(let e=0;e<4;e++){let a=corners[e],b=corners[(e+1)%4],pts=[]; for(let i=0;i<=40;i++){let t=i/40;let q=F([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])]);pts.push(X(q[0])+','+Y(q[1]))} draw('polyline',{points:pts.join(' '),fill:'none',stroke:red,'stroke-width':4});}\\n// Jacobian at p: [[1,0],[1.6,1]], mapped corners F(p)+J delta\\nconst fp=F([1,1]); const pred=corners.map(([x,y])=>{let dx=x-1,dy=y-1;return [fp[0]+dx,fp[1]+1.6*dx+dy]});\\nfor(let e=0;e<4;e++){let a=pred[e],b=pred[(e+1)%4];line(a[0],a[1],b[0],b[1],blue,3,'8 6')}\\n// input square inset lower-left as clear reference\\nlet ix=2.35, iy=.55, q=.32; draw('rect',{x:X(ix-q),y:Y(iy+q),width:2*q*s,height:2*q*s,fill:'#c4e8dd',stroke:teal,'stroke-width':3}); draw('circle',{cx:X(ix),cy:Y(iy),r:5,fill:teal}); txt(ix,iy+.58,'input square',16,teal);\\n// point and labels\\n draw('circle',{cx:X(fp[0]),cy:Y(fp[1]),r:7,fill:'#263238'}); txt(fp[0]-.03,fp[1]+.2,'F(p)',16,'#263238','end');\\n// leader labels in open right area\\n draw('line',{x1:X(1.7),y1:Y(2.9),x2:X(2.35),y2:Y(3.45),stroke:red,'stroke-width':2}); draw('text',{x:X(2.4),y:Y(3.48),'font-size':17,fill:red},'true image: curved edge');\\n draw('line',{x1:X(1.05),y1:Y(3.22),x2:X(.45),y2:Y(3.65),stroke:blue,'stroke-width':2,'stroke-dasharray':'7 5'}); draw('text',{x:X(.4),y:Y(3.72),'font-size':17,fill:blue,'text-anchor':'start'},'Jacobian: straight edges');\"}",
+  "status": "complete",
+  "elapsedMs": 19441,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "jacobian",
+        "labelCount": 6,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

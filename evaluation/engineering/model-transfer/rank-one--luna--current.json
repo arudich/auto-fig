@@ -1,0 +1,124 @@
+{
+  "id": "rank-one",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "outer",
+      "kind": "vector",
+      "headline": "An Outer Product Is One Separable Image Pattern",
+      "title": "Pixel Values Factor Into One Row Pattern × One Column Pattern",
+      "key": "Example: a 4 × 5 image where each pixel is row weight × column weight.",
+      "width": 1000,
+      "height": 670,
+      "program": "const rows=[0.35,0.75,1.1,0.55], cols=[0.25,0.5,0.8,1.0,0.6]; const x0=110,y0=160,cw=72,ch=72; const vals=rows.map(r=>cols.map(c=>r*c)); const max=1.1; draw('text',{x:500,y:55,'font-size':27,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'Iᵢⱼ = aᵢ bⱼ  →  one rank‑1 image'); draw('text',{x:65,y:125,'font-size':18,'text-anchor':'middle',fill:'#222'},'row'); draw('text',{x:470,y:125,'font-size':18,'text-anchor':'middle',fill:'#222'},'column pattern bⱼ'); cols.forEach((v,j)=>{draw('rect',{x:x0+j*cw,y:135,width:cw-4,height:24,rx:4,fill:'#d9e8fa',stroke:'#355f97'}); draw('text',{x:x0+j*cw+(cw-4)/2,y:153,'font-size':14,'text-anchor':'middle',fill:'#222'},String(v));}); rows.forEach((v,i)=>{draw('rect',{x:25,y:y0+i*ch,width:64,height:ch-4,rx:4,fill:'#c4e8dd',stroke:'#146c5a'}); draw('text',{x:57,y:y0+i*ch+ch/2+5,'font-size':17,'text-anchor':'middle',fill:'#222'},String(v)); vals[i].forEach((z,j)=>{const q=Math.round(245-150*z/max); draw('rect',{x:x0+j*cw,y:y0+i*ch,width:cw-4,height:ch-4,fill:`rgb(${q},${q+4},${Math.min(255,q+15)})`,stroke:'#fff','stroke-width':2}); draw('text',{x:x0+j*cw+(cw-4)/2,y:y0+i*ch+ch/2+5,'font-size':17,'text-anchor':'middle',fill:'#222'},z.toFixed(2));});}); draw('text',{x:500,y:485,'font-size':19,'text-anchor':'middle',fill:'#222'},'Every row is the same column pattern, scaled by its row weight.'); draw('text',{x:500,y:545,'font-size':18,'text-anchor':'middle',fill:'#222'},'Example pixel: 0.75 × 0.80 = 0.60'); draw('text',{x:500,y:595,'font-size':17,'text-anchor':'middle',fill:'#555'},'Thus one outer product can encode a smooth bright-to-dim pattern,'); draw('text',{x:500,y:622,'font-size':17,'text-anchor':'middle',fill:'#555'},'but not an arbitrary image with independently varying rows and columns.');"
+    }
+  ],
+  "prompt": "What can one outer product represent in an image?",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "What can one outer product represent in an image?"
+  },
+  "timeoutSeconds": 55,
+  "reasoningEffort": "low",
+  "firstTextMs": 921,
+  "firstRenderedPanelMs": 14272,
+  "panels": [
+    {
+      "id": "outer",
+      "kind": "vector",
+      "readyMs": 14272,
+      "renderMs": 140.51
+    }
+  ],
+  "usage": {
+    "input_tokens": 6186,
+    "input_tokens_details": {
+      "cached_tokens": 6016,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1479,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7665,
+    "attribution": {
+      "items": {
+        "msg_0899708a3bb75e2c016b0b85aeb7d887d29cfed46fbd89fcd0": {
+          "input_tokens": 27,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 27,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0899708a3bb75e2c016b0b85af2fa087d2a346315a0264dc5c": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 740,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 740
+            }
+          ]
+        },
+        "msg_0899708a3bb75e2c016b0b85bc817087d290961067d4cb3875": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 739,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 739
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6157,
+          "cached_tokens": 6016,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The model did not finish a valid drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"outer\",\"kind\":\"vector\",\"headline\":\"An Outer Product Is One Separable Image Pattern\",\"title\":\"Pixel Values Factor Into One Row Pattern × One Column Pattern\",\"key\":\"Example: a 4 × 5 image where each pixel is row weight × column weight.\",\"width\":1000,\"height\":670,\"program\":\"const rows=[0.35,0.75,1.1,0.55], cols=[0.25,0.5,0.8,1.0,0.6]; const x0=110,y0=160,cw=72,ch=72; const vals=rows.map(r=>cols.map(c=>r*c)); const max=1.1; draw('text',{x:500,y:55,'font-size':27,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'Iᵢⱼ = aᵢ bⱼ  →  one rank‑1 image'); draw('text',{x:65,y:125,'font-size':18,'text-anchor':'middle',fill:'#222'},'row'); draw('text',{x:470,y:125,'font-size':18,'text-anchor':'middle',fill:'#222'},'column pattern bⱼ'); cols.forEach((v,j)=>{draw('rect',{x:x0+j*cw,y:135,width:cw-4,height:24,rx:4,fill:'#d9e8fa',stroke:'#355f97'}); draw('text',{x:x0+j*cw+(cw-4)/2,y:153,'font-size':14,'text-anchor':'middle',fill:'#222'},String(v));}); rows.forEach((v,i)=>{draw('rect',{x:25,y:y0+i*ch,width:64,height:ch-4,rx:4,fill:'#c4e8dd',stroke:'#146c5a'}); draw('text',{x:57,y:y0+i*ch+ch/2+5,'font-size':17,'text-anchor':'middle',fill:'#222'},String(v)); vals[i].forEach((z,j)=>{const q=Math.round(245-150*z/max); draw('rect',{x:x0+j*cw,y:y0+i*ch,width:cw-4,height:ch-4,fill:`rgb(${q},${q+4},${Math.min(255,q+15)})`,stroke:'#fff','stroke-width':2}); draw('text',{x:x0+j*cw+(cw-4)/2,y:y0+i*ch+ch/2+5,'font-size':17,'text-anchor':'middle',fill:'#222'},z.toFixed(2));});}); draw('text',{x:500,y:485,'font-size':19,'text-anchor':'middle',fill:'#222'},'Every row is the same column pattern, scaled by its row weight.'); draw('text',{x:500,y:545,'font-size':18,'text-anchor':'middle',fill:'#222'},'Example pixel: 0.75 × 0.80 = 0.60'); draw('text',{x:500,y:595,'font-size':17,'text-anchor':'middle',fill:'#555'},'Thus one outer product can encode a smooth bright-to-dim pattern,'); draw('text',{x:500,y:622,'font-size':17,'text-anchor':'middle',fill:'#555'},'but not an arbitrary image with independently varying rows and columns.');\"} –{\"op\":\"panel\",\"id\":\"outer\",\"kind\":\"vector\",\"headline\":\"An Outer Product Is One Separable Image Pattern\",\"title\":\"Pixel Values Factor Into One Row Pattern × One Column Pattern\",\"key\":\"Illustrative 4 × 5 image: each pixel is row weight × column weight.\",\"width\":1000,\"height\":670,\"program\":\"const rows=[0.35,0.75,1.1,0.55], cols=[0.25,0.5,0.8,1.0,0.6]; const x0=110,y0=160,cw=72,ch=72; const vals=rows.map(r=>cols.map(c=>r*c)); const max=1.1; draw('text',{x:500,y:55,'font-size':27,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'Iᵢⱼ = aᵢ bⱼ  →  one rank‑1 image'); draw('text',{x:57,y:145,'font-size':16,'text-anchor':'middle',fill:'#222'},'row weight aᵢ'); draw('text',{x:470,y:125,'font-size':18,'text-anchor':'middle',fill:'#222'},'column pattern bⱼ'); cols.forEach((v,j)=>{draw('rect',{x:x0+j*cw,y:135,width:cw-4,height:24,rx:4,fill:'#d9e8fa',stroke:'#355f97'}); draw('text',{x:x0+j*cw+(cw-4)/2,y:153,'font-size':14,'text-anchor':'middle',fill:'#222'},String(v));}); rows.forEach((v,i)=>{draw('rect',{x:25,y:y0+i*ch,width:64,height:ch-4,rx:4,fill:'#c4e8dd',stroke:'#146c5a'}); draw('text',{x:57,y:y0+i*ch+ch/2+5,'font-size':17,'text-anchor':'middle',fill:'#222'},String(v)); vals[i].forEach((z,j)=>{const q=Math.round(245-150*z/max); draw('rect',{x:x0+j*cw,y:y0+i*ch,width:cw-4,height:ch-4,fill:`rgb(${q},${q+4},${Math.min(255,q+15)})`,stroke:'#fff','stroke-width':2}); draw('text',{x:x0+j*cw+(cw-4)/2,y:y0+i*ch+ch/2+5,'font-size':17,'text-anchor':'middle',fill:'#222'},z.toFixed(2));});}); draw('text',{x:500,y:485,'font-size':19,'text-anchor':'middle',fill:'#222'},'Every row repeats the same column pattern, scaled by its row weight.'); draw('text',{x:500,y:545,'font-size':18,'text-anchor':'middle',fill:'#222'},'Example pixel: 0.75 × 0.80 = 0.60'); draw('text',{x:500,y:595,'font-size':17,'text-anchor':'middle',fill:'#555'},'One outer product makes a structured, separable image pattern;'); draw('text',{x:500,y:622,'font-size':17,'text-anchor':'middle',fill:'#555'},'it cannot vary each row’s pattern independently.');\"}",
+  "status": "failed",
+  "elapsedMs": 27481,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "outer",
+        "labelCount": 36,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

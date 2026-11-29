@@ -1,0 +1,127 @@
+{
+  "id": "mpc",
+  "model": "gpt-6-luna",
+  "condition": "earlier",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "replan",
+      "kind": "vector",
+      "headline": "Model Predictive Control: Apply One, Then Replan",
+      "title": "At each instant, apply the first control and plan again",
+      "key": "Illustrative scalar example: xₖ₊₁ = xₖ + uₖ; goal x = 0. Each plan predicts two steps, but only its first control is applied.",
+      "height": 600,
+      "program": "const x0=420, x1=330, x2=240, x2new=300; const y0=180,y1=180,y2=180; const blue='#355f97', orange='#e58b2a', teal='#146c5a', gray='#65717c';\ndraw('text',{x:170,y:58,'font-size':22,'font-weight':'bold'},'Planning instant 0');\ndraw('text',{x:650,y:58,'font-size':22,'font-weight':'bold'},'New measurement · instant 1');\ndraw('line',{x1:90,y1:440,x2:930,y2:440,stroke:'#9aa4ad','stroke-width':2});\nfor(const [x,label] of [[x0,'goal: 0'],[x1,'−1'],[x2,'−2'],[x2new,'−1.3']]) { draw('line',{x1:x,y1:430,x2:x,y2:450,stroke:gray,'stroke-width':2}); draw('text',{x:x,y:477,'font-size':17,'text-anchor':'middle'},label); }\ndraw('text',{x:510,y:520,'font-size':16,'text-anchor':'middle'},'state x (illustrative units)');\n// first predicted sequence\nfor(const [a,b,l] of [[x1,x2,'u₁|₀ = −1'],[x2,x0,'u₂|₀ = +2']]) { draw('line',{x1:a,y1:y0,x2:b,y2:y0,stroke:blue,'stroke-width':4,'stroke-dasharray':'8 6'}); draw('text',{x:(a+b)/2,y:145,'font-size':16,'text-anchor':'middle',fill:blue},l); }\ndraw('circle',{cx:x1,cy:y0,r:9,fill:blue}); draw('text',{x:x1,y:112,'font-size':16,'text-anchor':'middle'},'measured x₀ = −1');\ndraw('rect',{x:260,y:205,width:140,height:49,rx:8,fill:'#f9d9d8',stroke:'#a12e36','stroke-width':2}); draw('text',{x:330,y:236,'font-size':17,'font-weight':'bold','text-anchor':'middle',fill:'#a12e36'},'apply only u₁|₀');\n// actual transition to new measured state\n draw('line',{x1:x1,y1:270,x2:x2new,y2:270,stroke:teal,'stroke-width':5}); draw('polygon',{points:`${x2new},270 ${x2new-12},263 ${x2new-12},277`,fill:teal});\ndraw('text',{x:315,y:302,'font-size':16,'text-anchor':'middle',fill:teal},'plant evolves; new measurement is −1.3');\ndraw('circle',{cx:x2new,cy:y1,r:10,fill:teal});\n// replan, new predictions\nfor(const [a,b,l] of [[x2new,x0,'u₁|₁ = +1.3'],[x0,470,'u₂|₁ = 0']]) { draw('line',{x1:a,y1:y1,x2:b,y2:y1,stroke:orange,'stroke-width':4,'stroke-dasharray':'8 6'}); draw('text',{x:(a+b)/2,y:145,'font-size':16,'text-anchor':'middle',fill:orange},l); }\ndraw('text',{x:x2new,y:112,'font-size':16,'text-anchor':'middle'},'replan from −1.3');\ndraw('text',{x:470,y:145,'font-size':16,'text-anchor':'middle',fill:orange},'toward goal');\ndraw('rect',{x:650,y:205,width:210,height:49,rx:8,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':2}); draw('text',{x:755,y:236,'font-size':17,'font-weight':'bold','text-anchor':'middle',fill:teal},'apply new first control');\ndraw('text',{x:500,y:365,'font-size':17,'text-anchor':'middle'},'The old second control (+2) is discarded; the updated plan starts from the measured state.');"
+    }
+  ],
+  "prompt": "Use two consecutive planning instants. Show which control from the first predicted sequence is actually applied and what changes after a new measurement.",
+  "instructionsSha256": "e3d2f722e5436d566205d38dc46b849929e1ba31088c989469b74530296a8d1a",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Use two consecutive planning instants. Show which control from the first predicted sequence is actually applied and what changes after a new measurement."
+  },
+  "timeoutSeconds": 55,
+  "reasoningEffort": "low",
+  "firstTextMs": 954,
+  "firstRenderedPanelMs": 20498,
+  "panels": [
+    {
+      "id": "replan",
+      "kind": "vector",
+      "readyMs": 20498,
+      "renderMs": 137.87
+    }
+  ],
+  "usage": {
+    "input_tokens": 2757,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1085,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3842,
+    "attribution": {
+      "items": {
+        "msg_032e4643b8b487bb016b0b855580b887d2bd90b52d96890853": {
+          "input_tokens": 43,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 43,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_032e4643b8b487bb016b0b855610c487d29af201c54492195c": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1085,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1085
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2712,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 20499,
+  "charsPerSecond": 148,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"replan\",\"kind\":\"vector\",\"headline\":\"Model Predictive Control: Apply One, Then Replan\",\"title\":\"At each instant, apply the first control and plan again\",\"key\":\"Illustrative scalar example: xₖ₊₁ = xₖ + uₖ; goal x = 0. Each plan predicts two steps, but only its first control is applied.\",\"height\":600,\"program\":\"const x0=420, x1=330, x2=240, x2new=300; const y0=180,y1=180,y2=180; const blue='#355f97', orange='#e58b2a', teal='#146c5a', gray='#65717c';\\ndraw('text',{x:170,y:58,'font-size':22,'font-weight':'bold'},'Planning instant 0');\\ndraw('text',{x:650,y:58,'font-size':22,'font-weight':'bold'},'New measurement · instant 1');\\ndraw('line',{x1:90,y1:440,x2:930,y2:440,stroke:'#9aa4ad','stroke-width':2});\\nfor(const [x,label] of [[x0,'goal: 0'],[x1,'−1'],[x2,'−2'],[x2new,'−1.3']]) { draw('line',{x1:x,y1:430,x2:x,y2:450,stroke:gray,'stroke-width':2}); draw('text',{x:x,y:477,'font-size':17,'text-anchor':'middle'},label); }\\ndraw('text',{x:510,y:520,'font-size':16,'text-anchor':'middle'},'state x (illustrative units)');\\n// first predicted sequence\\nfor(const [a,b,l] of [[x1,x2,'u₁|₀ = −1'],[x2,x0,'u₂|₀ = +2']]) { draw('line',{x1:a,y1:y0,x2:b,y2:y0,stroke:blue,'stroke-width':4,'stroke-dasharray':'8 6'}); draw('text',{x:(a+b)/2,y:145,'font-size':16,'text-anchor':'middle',fill:blue},l); }\\ndraw('circle',{cx:x1,cy:y0,r:9,fill:blue}); draw('text',{x:x1,y:112,'font-size':16,'text-anchor':'middle'},'measured x₀ = −1');\\ndraw('rect',{x:260,y:205,width:140,height:49,rx:8,fill:'#f9d9d8',stroke:'#a12e36','stroke-width':2}); draw('text',{x:330,y:236,'font-size':17,'font-weight':'bold','text-anchor':'middle',fill:'#a12e36'},'apply only u₁|₀');\\n// actual transition to new measured state\\n draw('line',{x1:x1,y1:270,x2:x2new,y2:270,stroke:teal,'stroke-width':5}); draw('polygon',{points:`${x2new},270 ${x2new-12},263 ${x2new-12},277`,fill:teal});\\ndraw('text',{x:315,y:302,'font-size':16,'text-anchor':'middle',fill:teal},'plant evolves; new measurement is −1.3');\\ndraw('circle',{cx:x2new,cy:y1,r:10,fill:teal});\\n// replan, new predictions\\nfor(const [a,b,l] of [[x2new,x0,'u₁|₁ = +1.3'],[x0,470,'u₂|₁ = 0']]) { draw('line',{x1:a,y1:y1,x2:b,y2:y1,stroke:orange,'stroke-width':4,'stroke-dasharray':'8 6'}); draw('text',{x:(a+b)/2,y:145,'font-size':16,'text-anchor':'middle',fill:orange},l); }\\ndraw('text',{x:x2new,y:112,'font-size':16,'text-anchor':'middle'},'replan from −1.3');\\ndraw('text',{x:470,y:145,'font-size':16,'text-anchor':'middle',fill:orange},'toward goal');\\ndraw('rect',{x:650,y:205,width:210,height:49,rx:8,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':2}); draw('text',{x:755,y:236,'font-size':17,'font-weight':'bold','text-anchor':'middle',fill:teal},'apply new first control');\\ndraw('text',{x:500,y:365,'font-size':17,'text-anchor':'middle'},'The old second control (+2) is discarded; the updated plan starts from the measured state.');\"}",
+  "status": "complete",
+  "elapsedMs": 20499,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "replan",
+        "labelCount": 18,
+        "clipped": [],
+        "overlaps": [
+          [
+            "replan from −1.3",
+            "measured x₀ = −1"
+          ],
+          [
+            "u₁|₀ = −1",
+            "u₂|₀ = +2"
+          ],
+          [
+            "u₂|₀ = +2",
+            "u₁|₁ = +1.3"
+          ],
+          [
+            "u₂|₁ = 0",
+            "toward goal"
+          ]
+        ],
+        "overlapCount": 4
+      }
+    ]
+  }
+}

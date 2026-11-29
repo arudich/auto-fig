@@ -1,0 +1,101 @@
+{
+  "id": "pca",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "pca",
+      "kind": "linear-map",
+      "headline": "1D PCA Keeps the Largest-Variance Projection",
+      "title": "Center first; encode each reading by its coordinate on PC1",
+      "matrix": [
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "basis": "principal"
+    },
+    {
+      "op": "panel",
+      "id": "encoding",
+      "kind": "vector",
+      "title": "What the One-Number Code Retains—and Loses",
+      "height": 500,
+      "program": "const ox=170, oy=220, sx=105, sy=105; const X=v=>ox+sx*v[0], Y=v=>oy-sy*v[1]; draw('line',{x1:35,y1:oy,x2:690,y2:oy,stroke:'#aaa','stroke-width':2}); draw('line',{x1:ox,y1:440,x2:ox,y2:35,stroke:'#aaa','stroke-width':2}); draw('text',{x:695,y:oy+6,'font-size':16,fill:'#444'},'PC1 score'); draw('text',{x:ox+8,y:32,'font-size':16,fill:'#444'},'PC2'); draw('line',{x1:X([-2.8,0]),y1:Y([0,-2.8]),x2:X([2.8,0]),y2:Y([0,2.8]),stroke:'#355f97','stroke-width':4}); const pts=[[-2.1,-.35],[-1.3,.45],[-.6,-.25],[.25,.35],[1.1,-.4],[1.9,.25]]; for (const p of pts){draw('line',{x1:X(p),y1:Y(p),x2:X([p[0],0]),y2:Y([p[0],0]),stroke:'#aaa','stroke-width':2,'stroke-dasharray':'5 5'});draw('circle',{cx:X(p),cy:Y(p),r:7,fill:'#146c5a'});draw('circle',{cx:X([p[0],0]),cy:oy,r:5,fill:'#355f97'});} draw('text',{x:430,y:88,'font-size':19,fill:'#146c5a'},'Reading = score × PC1 + discarded residual'); draw('text',{x:430,y:121,'font-size':17,fill:'#444'},'One number keeps position along PC1'); draw('text',{x:430,y:151,'font-size':17,fill:'#444'},'It loses the PC2 offset; reconstruction sets it to 0'); draw('text',{x:170,y:475,'font-size':16,fill:'#555','text-anchor':'middle'},'Illustrative centered readings: broad spread along PC1, smaller spread along PC2');"
+    },
+    {
+      "op": "panel",
+      "id": "meaning",
+      "kind": "vector",
+      "title": "A Score Is Not The Original Reading",
+      "height": 390,
+      "program": "draw('rect',{x:45,y:70,width:280,height:190,rx:14,fill:'#d9e8fa',stroke:'#355f97','stroke-width':2}); draw('text',{x:185,y:115,'font-size':22,'font-weight':'bold','text-anchor':'middle',fill:'#355f97'},'1D code'); draw('text',{x:185,y:160,'font-size':20,'text-anchor':'middle'},'score z = PC1ᵀ(x − μ)'); draw('text',{x:185,y:205,'font-size':17,'text-anchor':'middle'},'retains location along PC1'); draw('arrow',{x1:325,y1:165,x2:440,y2:165,stroke:'#555','stroke-width':3}); draw('rect',{x:450,y:70,width:500,height:190,rx:14,fill:'#f4f4f4',stroke:'#888','stroke-width':2}); draw('text',{x:700,y:115,'font-size':22,'font-weight':'bold','text-anchor':'middle'},'Approximate reconstruction'); draw('text',{x:700,y:160,'font-size':20,'text-anchor':'middle'},'x̂ = μ + z · PC1'); draw('text',{x:700,y:205,'font-size':17,'text-anchor':'middle'},'missing PC2 coordinate is set to zero'); draw('text',{x:500,y:315,'font-size':18,fill:'#444'},'The code can recover the dominant-direction component, not the discarded offset.'); draw('text',{x:500,y:346,'font-size':17,fill:'#444'},'If centered PC2 variance is 1, that is the per-reading squared error here.');"
+    }
+  ],
+  "prompt": "A cloud of sensor readings has one direction with much more variation than the others. PCA centers the readings, then chooses orthogonal directions of decreasing projected variance. What information survives a one-dimensional encoding?",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "A cloud of sensor readings has one direction with much more variation than the others. PCA centers the readings, then chooses orthogonal directions of decreasing projected variance. What information survives a one-dimensional encoding?"
+  },
+  "timeoutSeconds": 55,
+  "reasoningEffort": "low",
+  "firstTextMs": 1991,
+  "firstRenderedPanelMs": 2695,
+  "panels": [
+    {
+      "id": "pca",
+      "kind": "linear-map",
+      "readyMs": 2695,
+      "renderMs": 137.37
+    },
+    {
+      "id": "encoding",
+      "kind": "vector",
+      "readyMs": 12478,
+      "renderMs": 142.91
+    },
+    {
+      "id": "meaning",
+      "kind": "vector",
+      "readyMs": 19771,
+      "renderMs": 141.15
+    }
+  ],
+  "error": "The model returned an unsupported drawing command.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"pca\",\"kind\":\"linear-map\",\"headline\":\"1D PCA Keeps the Largest-Variance Projection\",\"title\":\"Center first; encode each reading by its coordinate on PC1\",\"matrix\":[[3,0],[0,1]],\"basis\":\"principal\"} \n{\"op\":\"panel\",\"id\":\"encoding\",\"kind\":\"vector\",\"title\":\"What the One-Number Code Retains—and Loses\",\"height\":500,\"program\":\"const ox=170, oy=220, sx=105, sy=105; const X=v=>ox+sx*v[0], Y=v=>oy-sy*v[1]; draw('line',{x1:35,y1:oy,x2:690,y2:oy,stroke:'#aaa','stroke-width':2}); draw('line',{x1:ox,y1:440,x2:ox,y2:35,stroke:'#aaa','stroke-width':2}); draw('text',{x:695,y:oy+6,'font-size':16,fill:'#444'},'PC1 score'); draw('text',{x:ox+8,y:32,'font-size':16,fill:'#444'},'PC2'); draw('line',{x1:X([-2.8,0]),y1:Y([0,-2.8]),x2:X([2.8,0]),y2:Y([0,2.8]),stroke:'#355f97','stroke-width':4}); const pts=[[-2.1,-.35],[-1.3,.45],[-.6,-.25],[.25,.35],[1.1,-.4],[1.9,.25]]; for (const p of pts){draw('line',{x1:X(p),y1:Y(p),x2:X([p[0],0]),y2:Y([p[0],0]),stroke:'#aaa','stroke-width':2,'stroke-dasharray':'5 5'});draw('circle',{cx:X(p),cy:Y(p),r:7,fill:'#146c5a'});draw('circle',{cx:X([p[0],0]),cy:oy,r:5,fill:'#355f97'});} draw('text',{x:430,y:88,'font-size':19,fill:'#146c5a'},'Reading = score × PC1 + discarded residual'); draw('text',{x:430,y:121,'font-size':17,fill:'#444'},'One number keeps position along PC1'); draw('text',{x:430,y:151,'font-size':17,fill:'#444'},'It loses the PC2 offset; reconstruction sets it to 0'); draw('text',{x:170,y:475,'font-size':16,fill:'#555','text-anchor':'middle'},'Illustrative centered readings: broad spread along PC1, smaller spread along PC2');\"} \n{\"op\":\"panel\",\"id\":\"meaning\",\"kind\":\"vector\",\"title\":\"A Score Is Not The Original Reading\",\"height\":390,\"program\":\"draw('rect',{x:45,y:70,width:280,height:190,rx:14,fill:'#d9e8fa',stroke:'#355f97','stroke-width':2}); draw('text',{x:185,y:115,'font-size':22,'font-weight':'bold','text-anchor':'middle',fill:'#355f97'},'1D code'); draw('text',{x:185,y:160,'font-size':20,'text-anchor':'middle'},'score z = PC1ᵀ(x − μ)'); draw('text',{x:185,y:205,'font-size':17,'text-anchor':'middle'},'retains location along PC1'); draw('arrow',{x1:325,y1:165,x2:440,y2:165,stroke:'#555','stroke-width':3}); draw('rect',{x:450,y:70,width:500,height:190,rx:14,fill:'#f4f4f4',stroke:'#888','stroke-width':2}); draw('text',{x:700,y:115,'font-size':22,'font-weight':'bold','text-anchor':'middle'},'Approximate reconstruction'); draw('text',{x:700,y:160,'font-size':20,'text-anchor':'middle'},'x̂ = μ + z · PC1'); draw('text',{x:700,y:205,'font-size':17,'text-anchor':'middle'},'missing PC2 coordinate is set to zero'); draw('text',{x:500,y:315,'font-size':18,fill:'#444'},'The code can recover the dominant-direction component, not the discarded offset.'); draw('text',{x:500,y:346,'font-size':17,fill:'#444'},'If centered PC2 variance is 1, that is the per-reading squared error here.');\"} \n \n16",
+  "status": "failed",
+  "elapsedMs": 19772,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "encoding",
+        "labelCount": 6,
+        "clipped": [
+          "Illustrative centered readings: broad spread along PC1, smaller spread along PC2"
+        ],
+        "overlaps": [],
+        "overlapCount": 0
+      },
+      {
+        "id": "meaning",
+        "labelCount": 8,
+        "clipped": [
+          "The code can recover the dominant-direction component, not the discarded offset.",
+          "If centered PC2 variance is 1, that is the per-reading squared error here."
+        ],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

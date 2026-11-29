@@ -1,0 +1,116 @@
+{
+  "id": "pca",
+  "model": "gpt-6.2-sol",
+  "condition": "earlier",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "pca_projection",
+      "kind": "vector",
+      "headline": "What One-Dimensional PCA Keeps",
+      "title": "Two readings with different offsets can have the same score",
+      "span": "full",
+      "height": 550,
+      "program": "const ink='#243346',gray='#576579',blue='#355f97',lightBlue='#d9e8fa',red='#a12e36',teal='#146c5a'; const P=(s,t=0)=>[392+70*(.8*s+.6*t),268+70*(-.6*s+.8*t)]; const line=(a,b,c,w=2,d)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':w,...(d?{'stroke-dasharray':d}:{})}); const dot=(a,r,fill,stroke=fill)=>draw('circle',{cx:a[0],cy:a[1],r,fill,stroke,'stroke-width':2}); const text=(x,y,s,c=ink,n=22,b=400)=>draw('text',{x,y,fill:c,'font-size':n,'font-weight':b},s); const arrow=(a,b,c)=>{line(a,b,c,2.5,'5 4'); const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l; draw('polygon',{points:[b,[b[0]-10*ux+5*uy,b[1]-10*uy-5*ux],[b[0]-10*ux-5*uy,b[1]-10*uy+5*ux]].map(p=>p.join(',')).join(' '),fill:c});}; text(45,48,'Illustrative centered sensor readings',gray,20); line(P(-4.8),P(4.8),lightBlue,14); line(P(-4.8),P(4.8),blue,2); text(583,56,'PC1',blue,24,700); const samples=[[-4,0],[-3.2,.31],[-3.2,-.31],[-2,.75],[-2,-.75],[-1.1,.36],[-1.1,-.36],[0,.3],[0,-.3],[1,.36],[1,-.36],[2,.75],[2,-.75],[3.1,.28],[3.1,-.28],[4,0]]; for(const [s,t] of samples) if(s!==2){if(t!==0)line(P(s,t),P(s), '#aebac9',1.4,'3 4');dot(P(s,t),4.5,gray);} for(const s of [-4,0,4]){line(P(s,-.10),P(s,.10),blue,2);const [x,y]=P(s,.31);text(x+4,y+17,s===0?'0 · mean':s===4?'+4':'−4',blue,18);} const foot=P(2), A=P(2,-.75), B=P(2,.75); arrow(A,P(2,-.10),red);arrow(B,P(2,.10),red);dot(A,7,red);dot(B,7,red);dot(foot,8,teal,'#ffffff');text(A[0]-29,A[1]-10,'A',red,22,700);text(B[0]+13,B[1]+9,'B',red,22,700);text(foot[0]+16,foot[1]-10,'+2',teal,21,700); draw('rect',{x:677,y:128,width:285,height:203,rx:12,fill:'#f3f6fa'});text(697,166,'Kept: signed PC1 score',teal,21,700);text(697,199,'A → +2     B → +2',teal,22);text(697,252,'Lost: perpendicular offset',red,20,700);text(697,285,'A and B become identical',ink,19);text(697,309,'in the encoding.',ink,19); line([45,467],[955,467],'#d3dce6',1); text(45,502,'PC1 keeps the most variance any one-dimensional linear projection can keep.',ink,21);text(45,532,'With the original mean and PC1 direction, you can reconstruct the projected point, not the offset.',gray,18);"
+    }
+  ],
+  "prompt": "A cloud of sensor readings has one direction with much more variation than the others. PCA centers the readings, then chooses orthogonal directions of decreasing projected variance. What information survives a one-dimensional encoding?",
+  "instructionsSha256": "e3d2f722e5436d566205d38dc46b849929e1ba31088c989469b74530296a8d1a",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "A cloud of sensor readings has one direction with much more variation than the others. PCA centers the readings, then chooses orthogonal directions of decreasing projected variance. What information survives a one-dimensional encoding?"
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 5567,
+  "firstRenderedPanelMs": 25317,
+  "panels": [
+    {
+      "id": "pca_projection",
+      "kind": "vector",
+      "readyMs": 25317,
+      "renderMs": 139.11
+    }
+  ],
+  "usage": {
+    "input_tokens": 2770,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1196,
+    "output_tokens_details": {
+      "reasoning_tokens": 203
+    },
+    "total_tokens": 3966,
+    "attribution": {
+      "items": {
+        "msg_0dafcfb603336c13016b0b84e75ccc87d2a71272135aa3e058": {
+          "input_tokens": 56,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 56,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0dafcfb603336c13016b0b84ec6c2487d28f98dd366f17270f": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 993,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 993
+            }
+          ]
+        },
+        "rs_0dafcfb603336c13016b0b84ec5c1487d28fb62cf8ff91563c": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 203
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2712,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 25369,
+  "charsPerSecond": 118,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"pca_projection\",\"kind\":\"vector\",\"headline\":\"What One-Dimensional PCA Keeps\",\"title\":\"Two readings with different offsets can have the same score\",\"span\":\"full\",\"height\":550,\"program\":\"const ink='#243346',gray='#576579',blue='#355f97',lightBlue='#d9e8fa',red='#a12e36',teal='#146c5a'; const P=(s,t=0)=>[392+70*(.8*s+.6*t),268+70*(-.6*s+.8*t)]; const line=(a,b,c,w=2,d)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':w,...(d?{'stroke-dasharray':d}:{})}); const dot=(a,r,fill,stroke=fill)=>draw('circle',{cx:a[0],cy:a[1],r,fill,stroke,'stroke-width':2}); const text=(x,y,s,c=ink,n=22,b=400)=>draw('text',{x,y,fill:c,'font-size':n,'font-weight':b},s); const arrow=(a,b,c)=>{line(a,b,c,2.5,'5 4'); const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l; draw('polygon',{points:[b,[b[0]-10*ux+5*uy,b[1]-10*uy-5*ux],[b[0]-10*ux-5*uy,b[1]-10*uy+5*ux]].map(p=>p.join(',')).join(' '),fill:c});}; text(45,48,'Illustrative centered sensor readings',gray,20); line(P(-4.8),P(4.8),lightBlue,14); line(P(-4.8),P(4.8),blue,2); text(583,56,'PC1',blue,24,700); const samples=[[-4,0],[-3.2,.31],[-3.2,-.31],[-2,.75],[-2,-.75],[-1.1,.36],[-1.1,-.36],[0,.3],[0,-.3],[1,.36],[1,-.36],[2,.75],[2,-.75],[3.1,.28],[3.1,-.28],[4,0]]; for(const [s,t] of samples) if(s!==2){if(t!==0)line(P(s,t),P(s), '#aebac9',1.4,'3 4');dot(P(s,t),4.5,gray);} for(const s of [-4,0,4]){line(P(s,-.10),P(s,.10),blue,2);const [x,y]=P(s,.31);text(x+4,y+17,s===0?'0 · mean':s===4?'+4':'−4',blue,18);} const foot=P(2), A=P(2,-.75), B=P(2,.75); arrow(A,P(2,-.10),red);arrow(B,P(2,.10),red);dot(A,7,red);dot(B,7,red);dot(foot,8,teal,'#ffffff');text(A[0]-29,A[1]-10,'A',red,22,700);text(B[0]+13,B[1]+9,'B',red,22,700);text(foot[0]+16,foot[1]-10,'+2',teal,21,700); draw('rect',{x:677,y:128,width:285,height:203,rx:12,fill:'#f3f6fa'});text(697,166,'Kept: signed PC1 score',teal,21,700);text(697,199,'A → +2     B → +2',teal,22);text(697,252,'Lost: perpendicular offset',red,20,700);text(697,285,'A and B become identical',ink,19);text(697,309,'in the encoding.',ink,19); line([45,467],[955,467],'#d3dce6',1); text(45,502,'PC1 keeps the most variance any one-dimensional linear projection can keep.',ink,21);text(45,532,'With the original mean and PC1 direction, you can reconstruct the projected point, not the offset.',gray,18);\"}",
+  "status": "complete",
+  "elapsedMs": 25369,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "pca_projection",
+        "labelCount": 15,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

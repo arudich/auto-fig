@@ -1,0 +1,53 @@
+{
+  "id": "quat-double-cover",
+  "mode": "offline",
+  "sourceBatch": "model-transfer",
+  "source": "quat-double-cover--luna--current.json",
+  "replayAuthor": "local",
+  "replayLabel": "Portable Math Caption",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "rotation",
+      "kind": "vector",
+      "headline": "Quaternions Double-Cover 3D Rotations",
+      "title": "Why q And −q Rotate Every Vector Identically",
+      "height": 700,
+      "program": "const cx=500, cy=340, R=235; const q=[Math.cos(Math.PI/6),0,0,Math.sin(Math.PI/6)], qm=q.map(x=>-x); const v=[0,1,0]; function mul(a,b){const [w,x,y,z]=a,[W,X,Y,Z]=b;return [w*W-x*X-y*Y-z*Z,w*X+x*W+y*Z-z*Y,w*Y-x*Z+y*W+z*X,w*Z+x*Y-y*X+z*W]} function conj(a){return [a[0],-a[1],-a[2],-a[3]]} function rot(a){return mul(mul(a,[0,...v]),conj(a)).slice(1)} const out=rot(q), outm=rot(qm); function pt(a){return [cx+R*a[0],cy-R*a[1]]} draw('circle',{cx,cy,r:R,fill:'#f8fafc',stroke:'#9aa8b5','stroke-width':2}); draw('line',{x1:cx-R-35,y1:cy,x2:cx+R+35,y2:cy,stroke:'#aeb8c2','stroke-width':2});draw('line',{x1:cx,y1:cy-R-35,x2:cx,y2:cy+R+35,stroke:'#aeb8c2','stroke-width':2}); draw('text',{x:cx+R+38,y:cy+6,'font-size':18,fill:'#52616d'},'x');draw('text',{x:cx+8,y:cy-R-37,'font-size':18,fill:'#52616d'},'y'); const p0=pt(v), p1=pt(out); draw('arrow',{x1:p0[0],y1:p0[1],x2:p1[0],y2:p1[1],stroke:'#355f97','stroke-width':7,'marker-end':'url(#arrow)'}); draw('circle',{cx:p0[0],cy:p0[1],r:8,fill:'#355f97'}); draw('circle',{cx:p1[0],cy:p1[1],r:10,fill:'#146c5a'}); draw('text',{x:300,y:620,'font-size':21,fill:'#355f97'},'Same input vector v'); draw('text',{x:500,y:190,'font-size':24,fill:'#146c5a'},'Same rotated vector'); draw('text',{x:500,y:54,'font-size':25,'font-weight':'bold','text-anchor':'middle',fill:'#243746'},'q = (cos 30°, 0, 0, sin 30°)'); draw('text',{x:500,y:88,'font-size':22,'text-anchor':'middle',fill:'#52616d'},'−q = (−cos 30°, 0, 0, −sin 30°)'); draw('rect',{x:245,y:650,width:510,height:42,rx:12,fill:'#d9e8fa'});draw('text',{x:500,y:678,'font-size':20,'text-anchor':'middle',fill:'#243746'},'q v q⁻¹ = (−q) v (−q)⁻¹'); draw('text',{x:500,y:125,'font-size':18,'text-anchor':'middle',fill:'#52616d'},'Both encode a 60° turn about z; q and −q are antipodes on the 4D unit sphere.')"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "rotation",
+        "labelCount": 8,
+        "clipped": [],
+        "overlaps": [
+          [
+            "q = (cos 30°, 0, 0, sin 30°)",
+            "y"
+          ],
+          [
+            "−q = (−cos 30°, 0, 0, −sin 30°)",
+            "y"
+          ]
+        ],
+        "overlapCount": 2
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 120,
+  "panels": [
+    {
+      "id": "rotation",
+      "kind": "vector",
+      "readyMs": 120,
+      "renderMs": 119.54
+    }
+  ],
+  "totalMs": 120,
+  "charsPerSecond": 16563,
+  "imageSha256": "c7cdda49374d2a3d0b3548e9042d14fb72a6053ced8d4bfb9f46c5104085db55"
+}

@@ -1,0 +1,117 @@
+{
+  "id": "coalescing",
+  "model": "gpt-6.2-sol",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "coalescing",
+      "kind": "vector",
+      "span": "full",
+      "headline": "GPU Memory Coalescing Depends on Which Segments the Lanes Touch",
+      "title": "Same Eight Lanes, Same 32 B of Useful Data, Different Stride",
+      "titleRole": "subtitle",
+      "height": 490,
+      "program": "const ink='#172935',muted='#475864',blue='#355f97',pale='#d9e8fa',edge='#9aa8b2',x0=170,w=24,wordsPerSeg=8,wordBytes=4,lanes=8; const tx=(x,y,s,z=17,c=ink,a='start',b=400)=>draw('text',{x,y,fill:c,'font-size':z,'font-weight':b,'text-anchor':a},s); const box=(x,y,width,height,fill,stroke='none',sw=1)=>draw('rect',{x,y,width,height,fill,stroke,'stroke-width':sw}); tx(24,25,'Illustrative Setup: One 4 B Word per Lane · Aligned 32 B Segments (8 Words Each)',18,muted); function view(y,stride,title){const addr=Array.from({length:lanes},(_,i)=>i*stride); const touched=new Set(addr.map(j=>Math.floor(j/wordsPerSeg))); tx(24,y,title,22,ink,'start',700); tx(24,y+36,'GPU Lane',16,muted); tx(24,y+109,'Memory Word',16,muted); for(let g=0;g<4;g++){const x=x0+g*wordsPerSeg*w; box(x,y+82,wordsPerSeg*w,39,touched.has(g)?pale:'#f3f5f6');} addr.forEach((j,i)=>{const sx=x0+42+98*i, ex=x0+w*(j+0.5); fig.path([[sx,y+41],[ex,y+82]],blue,'none',1.8); draw('circle',{cx:sx,cy:y+32,r:12,fill:'white',stroke:blue,'stroke-width':1.5}); tx(sx,y+37,String(i),14,blue,'middle',700);}); for(let j=0;j<32;j++){const x=x0+w*j;if(addr.includes(j))box(x+1,y+83,w-2,37,blue);if(j%8)fig.line([x,y+82],[x,y+121],edge,0.7);tx(x+w/2,y+107,String(j),13,addr.includes(j)?'white':muted,'middle',addr.includes(j)?700:400);} for(let g=0;g<4;g++){const x=x0+g*wordsPerSeg*w;box(x,y+82,wordsPerSeg*w,39,'none',touched.has(g)?blue:edge,touched.has(g)?2:1);tx(x+wordsPerSeg*w/2,y+143,'Segment '+g+(touched.has(g)?' · Touched':' · Untouched'),15,touched.has(g)?blue:muted,'middle',touched.has(g)?700:400);} tx(x0,y+175,touched.size+' '+(touched.size===1?'Segment':'Segments')+' Touched',20,ink,'start',700);tx(x0+282,y+175,(touched.size*wordsPerSeg*wordBytes)+' B of Segment Capacity for '+(lanes*wordBytes)+' B Requested',18,muted); } view(62,1,'Contiguous: Lane i Reads Word i'); fig.line([24,258],[960,258],'#d4dce1',1); view(289,4,'Strided: Lane i Reads Word 4i');"
+    }
+  ],
+  "prompt": "Neighboring GPU lanes can request words that lie in a few aligned memory segments. A strided layout may touch many segments for the same number of useful words.",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Neighboring GPU lanes can request words that lie in a few aligned memory segments. A strided layout may touch many segments for the same number of useful words."
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 5776,
+  "firstRenderedPanelMs": 21914,
+  "panels": [
+    {
+      "id": "coalescing",
+      "kind": "vector",
+      "readyMs": 21914,
+      "renderMs": 141.89
+    }
+  ],
+  "usage": {
+    "input_tokens": 6208,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1027,
+    "output_tokens_details": {
+      "reasoning_tokens": 211
+    },
+    "total_tokens": 7235,
+    "attribution": {
+      "items": {
+        "msg_089a56c52e40a466016b0b86f7273c87d29091e83515ab6e68": {
+          "input_tokens": 49,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 49,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_089a56c52e40a466016b0b86fc801c87d28d37be51d68a93b7": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 816,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 816
+            }
+          ]
+        },
+        "rs_089a56c52e40a466016b0b86fc6c9087d2a4cdea602152e0c8": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 211
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6157,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 21916,
+  "charsPerSecond": 136,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"coalescing\",\"kind\":\"vector\",\"span\":\"full\",\"headline\":\"GPU Memory Coalescing Depends on Which Segments the Lanes Touch\",\"title\":\"Same Eight Lanes, Same 32 B of Useful Data, Different Stride\",\"titleRole\":\"subtitle\",\"height\":490,\"program\":\"const ink='#172935',muted='#475864',blue='#355f97',pale='#d9e8fa',edge='#9aa8b2',x0=170,w=24,wordsPerSeg=8,wordBytes=4,lanes=8; const tx=(x,y,s,z=17,c=ink,a='start',b=400)=>draw('text',{x,y,fill:c,'font-size':z,'font-weight':b,'text-anchor':a},s); const box=(x,y,width,height,fill,stroke='none',sw=1)=>draw('rect',{x,y,width,height,fill,stroke,'stroke-width':sw}); tx(24,25,'Illustrative Setup: One 4 B Word per Lane · Aligned 32 B Segments (8 Words Each)',18,muted); function view(y,stride,title){const addr=Array.from({length:lanes},(_,i)=>i*stride); const touched=new Set(addr.map(j=>Math.floor(j/wordsPerSeg))); tx(24,y,title,22,ink,'start',700); tx(24,y+36,'GPU Lane',16,muted); tx(24,y+109,'Memory Word',16,muted); for(let g=0;g<4;g++){const x=x0+g*wordsPerSeg*w; box(x,y+82,wordsPerSeg*w,39,touched.has(g)?pale:'#f3f5f6');} addr.forEach((j,i)=>{const sx=x0+42+98*i, ex=x0+w*(j+0.5); fig.path([[sx,y+41],[ex,y+82]],blue,'none',1.8); draw('circle',{cx:sx,cy:y+32,r:12,fill:'white',stroke:blue,'stroke-width':1.5}); tx(sx,y+37,String(i),14,blue,'middle',700);}); for(let j=0;j<32;j++){const x=x0+w*j;if(addr.includes(j))box(x+1,y+83,w-2,37,blue);if(j%8)fig.line([x,y+82],[x,y+121],edge,0.7);tx(x+w/2,y+107,String(j),13,addr.includes(j)?'white':muted,'middle',addr.includes(j)?700:400);} for(let g=0;g<4;g++){const x=x0+g*wordsPerSeg*w;box(x,y+82,wordsPerSeg*w,39,'none',touched.has(g)?blue:edge,touched.has(g)?2:1);tx(x+wordsPerSeg*w/2,y+143,'Segment '+g+(touched.has(g)?' · Touched':' · Untouched'),15,touched.has(g)?blue:muted,'middle',touched.has(g)?700:400);} tx(x0,y+175,touched.size+' '+(touched.size===1?'Segment':'Segments')+' Touched',20,ink,'start',700);tx(x0+282,y+175,(touched.size*wordsPerSeg*wordBytes)+' B of Segment Capacity for '+(lanes*wordBytes)+' B Requested',18,muted); } view(62,1,'Contiguous: Lane i Reads Word i'); fig.line([24,258],[960,258],'#d4dce1',1); view(289,4,'Strided: Lane i Reads Word 4i');\"}",
+  "status": "complete",
+  "elapsedMs": 21916,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "coalescing",
+        "labelCount": 99,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

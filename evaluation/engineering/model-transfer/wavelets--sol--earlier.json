@@ -1,0 +1,118 @@
+{
+  "id": "wavelets",
+  "model": "gpt-6.2-sol",
+  "condition": "earlier",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "wavelet-burst",
+      "kind": "vector",
+      "headline": "How Wavelets Pinpoint a Burst",
+      "title": "Why does the fine-scale response rise only near the burst?",
+      "titleRole": "task",
+      "span": "full",
+      "height": 642,
+      "key": "Illustrative signal: 1 Hz oscillation with an 8 Hz burst. Response is the local match strength, measured with two phases so it doesn’t depend on phase alignment.",
+      "program": "const ink='#192c39', muted='#526471', grid='#cbd6de', red='#a12e36', blue='#355f97', teal='#146c5a'; const X=t=>197+94*t, T=5, F=.5, C=4, B=.7, tau=2*Math.PI; const hann=(u,d)=>Math.abs(u)<d/2 ? .5+.5*Math.cos(tau*u/d):0; const slow=t=>.55*Math.sin(tau*t), burst=t=>.94*hann(t-T,B)*Math.sin(tau*8*(t-T)), signal=t=>slow(t)+burst(t); function line(x1,y1,x2,y2,stroke,w=1,dash){const a={x1,y1,x2,y2,stroke,'stroke-width':w};if(dash)a['stroke-dasharray']=dash;draw('line',a);} function text(x,y,s,color=ink,size=17,anchor='start',bold=false){draw('text',{x,y,fill:color,'font-size':size,'text-anchor':anchor,'font-weight':bold?650:400},s);} function curve(a,b,n,fn,color,w){let d='';for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;d+=(i?'L':'M')+X(t).toFixed(2)+','+fn(t).toFixed(2);}draw('path',{d,fill:'none',stroke:color,'stroke-width':w,'stroke-linejoin':'round','stroke-linecap':'round'});} function support(t,d,y,fill,color){const l=X(t-d/2),r=X(t+d/2);draw('rect',{x:l,y:y-26,width:r-l,height:52,rx:3,fill});line(l,y+36,r,y+36,color,1.4);line(l,y+31,l,y+41,color,1.4);line(r,y+31,r,y+41,color,1.4);} function probe(t,d,f,y,color){line(X(t-d/2),y,X(t+d/2),y,color,1);curve(t-d/2,t+d/2,240,s=>y-22*hann(s-t,d)*Math.sin(tau*f*(s-t)),color,2.2);} const bandL=X(T-B/2),bandR=X(T+B/2);draw('rect',{x:bandL,y:48,width:bandR-bandL,height:530,fill:'#f9d9d8',opacity:.48});line(X(T),48,X(T),588,red,1.2,'4 5'); text(X(T),31,'Burst centered at 5 s',red,18,'middle',true);text(24,106,'Input signal',ink,20,'start',true);line(X(0),103,X(8),103,grid);curve(0,8,1400,t=>103-29*signal(t),ink,2.35);curve(T-B/2,T+B/2,230,t=>103-29*signal(t),red,2.65);line(24,157,949,157,grid);text(24,199,'Fine scale',blue,20,'start',true);text(24,224,'8 Hz probe',muted);support(2.5,F,218,'#d9e8fa',blue);support(T,F,218,'#d9e8fa',blue);probe(2.5,F,8,218,blue);probe(T,F,8,218,blue);text(X(2.5),185,'Away from burst',blue,16,'middle');text(X(T),185,'Over burst',blue,16,'middle');text(X(2.5),280,'Weak match',blue,17,'middle');text(X(T),280,'Strong match',blue,17,'middle',true);text(X(T+F/2)+15,260,'0.5 s support',blue,16);text(24,325,'Coarse scale',teal,20,'start',true);text(24,350,'1 Hz probe',muted);support(T,C,339,'#c4e8dd',teal);probe(T,C,1,339,teal);text(X(T),400,'4 s support',teal,16,'middle');text(24,430,'Slide each probe along the same signal',ink,17,'start',true);line(24,443,949,443,grid);function match(t,d,f){let a=0,b=0,w=0;for(let j=0;j<160;j++){const u=d*((j+.5)/160-.5),h=hann(u,d),v=h*signal(t+u);a+=v*Math.cos(tau*f*u);b+=v*Math.sin(tau*f*u);w+=h;}return 2*Math.hypot(a,b)/w;} function response(d,f,y,color){line(X(0),y,X(8),y,grid);curve(0,8,700,t=>y-51*match(t,d,f),color,2.7);}text(24,482,'Fine response',blue,18,'start',true);text(24,552,'Coarse response',teal,18,'start',true);response(F,8,510,blue);response(C,1,575,teal);for(const t of [2.5,T])draw('circle',{cx:X(t),cy:510-51*match(t,F,8),r:4.2,fill:blue,stroke:'#fff','stroke-width':1.4});text(X(T)+63,474,'Peak locates the burst',blue,17);text(X(7.95),532,'Slow oscillation persists',teal,16,'end');line(X(0),590,X(8),590,muted);for(let t=0;t<=8;t++){line(X(t),590,X(t),596,muted);text(X(t),616,String(t),muted,15,'middle');}text(24,616,'Time (s)',ink,17,'start',true);"
+    }
+  ],
+  "prompt": "A short high-frequency burst interrupts a slow oscillation. A wavelet transform uses short supports at fine scales and longer ones at coarse scales, retaining when an event occurred.",
+  "instructionsSha256": "e3d2f722e5436d566205d38dc46b849929e1ba31088c989469b74530296a8d1a",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "A short high-frequency burst interrupts a slow oscillation. A wavelet transform uses short supports at fine scales and longer ones at coarse scales, retaining when an event occurred."
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 9033,
+  "firstRenderedPanelMs": 37524,
+  "panels": [
+    {
+      "id": "wavelet-burst",
+      "kind": "vector",
+      "readyMs": 37524,
+      "renderMs": 248.56
+    }
+  ],
+  "usage": {
+    "input_tokens": 2765,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1797,
+    "output_tokens_details": {
+      "reasoning_tokens": 380
+    },
+    "total_tokens": 4562,
+    "attribution": {
+      "items": {
+        "msg_0c1193facf6baf5e016b0b85310bfc87d296c318def90c4213": {
+          "input_tokens": 51,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 51,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0c1193facf6baf5e016b0b8539b17887d280e0eab6f22f8667": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1417,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1417
+            }
+          ]
+        },
+        "rs_0c1193facf6baf5e016b0b8539b17c87d29ccc729859b841b5": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 380
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2712,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 37526,
+  "charsPerSecond": 127,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"wavelet-burst\",\"kind\":\"vector\",\"headline\":\"How Wavelets Pinpoint a Burst\",\"title\":\"Why does the fine-scale response rise only near the burst?\",\"titleRole\":\"task\",\"span\":\"full\",\"height\":642,\"key\":\"Illustrative signal: 1 Hz oscillation with an 8 Hz burst. Response is the local match strength, measured with two phases so it doesn’t depend on phase alignment.\",\"program\":\"const ink='#192c39', muted='#526471', grid='#cbd6de', red='#a12e36', blue='#355f97', teal='#146c5a'; const X=t=>197+94*t, T=5, F=.5, C=4, B=.7, tau=2*Math.PI; const hann=(u,d)=>Math.abs(u)<d/2 ? .5+.5*Math.cos(tau*u/d):0; const slow=t=>.55*Math.sin(tau*t), burst=t=>.94*hann(t-T,B)*Math.sin(tau*8*(t-T)), signal=t=>slow(t)+burst(t); function line(x1,y1,x2,y2,stroke,w=1,dash){const a={x1,y1,x2,y2,stroke,'stroke-width':w};if(dash)a['stroke-dasharray']=dash;draw('line',a);} function text(x,y,s,color=ink,size=17,anchor='start',bold=false){draw('text',{x,y,fill:color,'font-size':size,'text-anchor':anchor,'font-weight':bold?650:400},s);} function curve(a,b,n,fn,color,w){let d='';for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;d+=(i?'L':'M')+X(t).toFixed(2)+','+fn(t).toFixed(2);}draw('path',{d,fill:'none',stroke:color,'stroke-width':w,'stroke-linejoin':'round','stroke-linecap':'round'});} function support(t,d,y,fill,color){const l=X(t-d/2),r=X(t+d/2);draw('rect',{x:l,y:y-26,width:r-l,height:52,rx:3,fill});line(l,y+36,r,y+36,color,1.4);line(l,y+31,l,y+41,color,1.4);line(r,y+31,r,y+41,color,1.4);} function probe(t,d,f,y,color){line(X(t-d/2),y,X(t+d/2),y,color,1);curve(t-d/2,t+d/2,240,s=>y-22*hann(s-t,d)*Math.sin(tau*f*(s-t)),color,2.2);} const bandL=X(T-B/2),bandR=X(T+B/2);draw('rect',{x:bandL,y:48,width:bandR-bandL,height:530,fill:'#f9d9d8',opacity:.48});line(X(T),48,X(T),588,red,1.2,'4 5'); text(X(T),31,'Burst centered at 5 s',red,18,'middle',true);text(24,106,'Input signal',ink,20,'start',true);line(X(0),103,X(8),103,grid);curve(0,8,1400,t=>103-29*signal(t),ink,2.35);curve(T-B/2,T+B/2,230,t=>103-29*signal(t),red,2.65);line(24,157,949,157,grid);text(24,199,'Fine scale',blue,20,'start',true);text(24,224,'8 Hz probe',muted);support(2.5,F,218,'#d9e8fa',blue);support(T,F,218,'#d9e8fa',blue);probe(2.5,F,8,218,blue);probe(T,F,8,218,blue);text(X(2.5),185,'Away from burst',blue,16,'middle');text(X(T),185,'Over burst',blue,16,'middle');text(X(2.5),280,'Weak match',blue,17,'middle');text(X(T),280,'Strong match',blue,17,'middle',true);text(X(T+F/2)+15,260,'0.5 s support',blue,16);text(24,325,'Coarse scale',teal,20,'start',true);text(24,350,'1 Hz probe',muted);support(T,C,339,'#c4e8dd',teal);probe(T,C,1,339,teal);text(X(T),400,'4 s support',teal,16,'middle');text(24,430,'Slide each probe along the same signal',ink,17,'start',true);line(24,443,949,443,grid);function match(t,d,f){let a=0,b=0,w=0;for(let j=0;j<160;j++){const u=d*((j+.5)/160-.5),h=hann(u,d),v=h*signal(t+u);a+=v*Math.cos(tau*f*u);b+=v*Math.sin(tau*f*u);w+=h;}return 2*Math.hypot(a,b)/w;} function response(d,f,y,color){line(X(0),y,X(8),y,grid);curve(0,8,700,t=>y-51*match(t,d,f),color,2.7);}text(24,482,'Fine response',blue,18,'start',true);text(24,552,'Coarse response',teal,18,'start',true);response(F,8,510,blue);response(C,1,575,teal);for(const t of [2.5,T])draw('circle',{cx:X(t),cy:510-51*match(t,F,8),r:4.2,fill:blue,stroke:'#fff','stroke-width':1.4});text(X(T)+63,474,'Peak locates the burst',blue,17);text(X(7.95),532,'Slow oscillation persists',teal,16,'end');line(X(0),590,X(8),590,muted);for(let t=0;t<=8;t++){line(X(t),590,X(t),596,muted);text(X(t),616,String(t),muted,15,'middle');}text(24,616,'Time (s)',ink,17,'start',true);\"}",
+  "status": "complete",
+  "elapsedMs": 37526,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "wavelet-burst",
+        "labelCount": 27,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

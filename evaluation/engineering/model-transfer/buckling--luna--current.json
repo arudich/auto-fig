@@ -1,0 +1,141 @@
+{
+  "id": "buckling",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "column",
+      "kind": "vector",
+      "headline": "A Slender Column Can Buckle Before Its Material Yields",
+      "title": "A Small Sideways Bend Grows Under Compression",
+      "height": 600,
+      "program": "// Matched columns: the same axial load, but a tiny sideways imperfection grows in the slender one.\nconst x1=270, x2=710, top=125, base=480, w=12;\ndraw('text',{x:490,y:48,'font-size':22,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'Same material · same compressive load P');\n// supports\nfor (const x of [x1,x2]) { draw('line',{x1:x-95,y1:base+12,x2:x+95,y2:base+12,stroke:'#555','stroke-width':3}); draw('line',{x1:x-70,y1:top-25,x2:x+70,y2:top-25,stroke:'#555','stroke-width':3}); }\n// squat reference\nconst yM=top+175;\ndraw('rect',{x:x1-w,y:top,width:2*w,height:base-top,fill:'#d9e8fa',stroke:'#355f97','stroke-width':2});\ndraw('text',{x:x1,y:base+52,'font-size':20,'text-anchor':'middle',fill:'#222'},'Short column');\ndraw('text',{x:x1,y:base+78,'font-size':16,'text-anchor':'middle',fill:'#355f97'},'stays nearly straight');\n// slender column as bowed centerline and thick outline\nconst pts=[]; for(let i=0;i<=80;i++){const t=i/80; pts.push([x2+58*Math.sin(Math.PI*t),top+(base-top)*t]);}\nconst left=pts.map(p=>[p[0]-w,p[1]]), right=pts.slice().reverse().map(p=>[p[0]+w,p[1]]); const poly=left.concat(right).map(p=>p.join(',')).join(' ');\ndraw('polygon',{points:poly,fill:'#f9d9d8',stroke:'#a12e36','stroke-width':2});\ndraw('text',{x:x2+92,y:290,'font-size':18,fill:'#a12e36'},'sideways deflection grows');\ndraw('line',{x1:x2+84,y1:300,x2:x2+58,y2:300,stroke:'#a12e36','stroke-width':2});\ndraw('text',{x:x2,y:base+52,'font-size':20,'text-anchor':'middle',fill:'#222'},'Slender column');\ndraw('text',{x:x2,y:base+78,'font-size':16,'text-anchor':'middle',fill:'#a12e36'},'buckles at Pcr, before yield');\n// compressive loads, same arrows\nfor(const x of [x1,x2]){draw('line',{x1:x,y1:70,x2:x,y2:112,stroke:'#222','stroke-width':3});draw('polygon',{points:`${x-8},105 ${x},120 ${x+8},105`,fill:'#222'});draw('text',{x:x+15,y:88,'font-size':18,fill:'#222'},'P');}\n// bending cue\n draw('text',{x:490,y:548,'font-size':18,'text-anchor':'middle',fill:'#222'},'Compression amplifies a small bend; no material crushing is needed.');"
+    },
+    {
+      "op": "panel",
+      "id": "mechanism",
+      "kind": "vector",
+      "title": "Buckling Load Falls With Length",
+      "height": 420,
+      "program": "// Euler's ideal pinned-column threshold, normalized by the yield load.\nconst L0=1, Pcr=(L)=>Math.PI*Math.PI/(L*L); // use EI=1; show a dimensionless comparison\nconst x0=145,y0=325,W=700,H=235;\ndraw('line',{x1:x0,y1:y0,x2:x0+W,y2:y0,stroke:'#555','stroke-width':2});draw('line',{x1:x0,y1:y0,x2:x0,y2:y0-H,stroke:'#555','stroke-width':2});\ndraw('text',{x:x0+W/2,y:385,'font-size':17,'text-anchor':'middle',fill:'#222'},'Slenderness L / r  →');\ndraw('text',{x:42,y:205,'font-size':17,'text-anchor':'middle',fill:'#222',transform:'rotate(-90 42 205)'},'Critical stress / yield stress');\n// ratio sigma_cr/sigma_y = pi^2 E/(sigma_y (L/r)^2); illustrative E/sigma_y=1000\nconst xs=[2,20], vals=[];for(let i=0;i<=200;i++){const s=2+18*i/200; vals.push([x0+(s-2)/18*W,y0-Math.min(1.15,Math.PI*Math.PI*1000/(s*s))/1.15*H]);}\ndraw('path',{d:'M'+vals.map(p=>p.join(' ')).join(' L'),fill:'none',stroke:'#355f97','stroke-width':4});\nconst yYield=y0-H/1.15;draw('line',{x1:x0,y1:yYield,x2:x0+W,y2:yYield,stroke:'#a12e36','stroke-width':2,'stroke-dasharray':'8 6'});draw('text',{x:x0+W-5,y:yYield-10,'font-size':15,'text-anchor':'end',fill:'#a12e36'},'yield stress');\nfor(const s of [4,10,20]){const ratio=Math.PI*Math.PI*1000/(s*s);const px=x0+(s-2)/18*W,py=y0-Math.min(1.15,ratio)/1.15*H;draw('circle',{cx:px,cy:py,r:5,fill:'#355f97'});draw('text',{x:px,y:y0+24,'font-size':15,'text-anchor':'middle',fill:'#222'},String(s));}\ndraw('text',{x:500,y:85,'font-size':18,'text-anchor':'middle','font-weight':'bold',fill:'#222'},'Euler:  σcr = π²E / (L/r)²  (ideal pinned ends)');\ndraw('text',{x:500,y:112,'font-size':15,'text-anchor':'middle',fill:'#555'},'Illustration assumes E/σy = 1000; real imperfections lower the threshold.');"
+    }
+  ],
+  "prompt": "Why can a slender column lose stability below the material yield stress?",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Why can a slender column lose stability below the material yield stress?"
+  },
+  "timeoutSeconds": 55,
+  "reasoningEffort": "low",
+  "firstTextMs": 1136,
+  "firstRenderedPanelMs": 15371,
+  "panels": [
+    {
+      "id": "column",
+      "kind": "vector",
+      "readyMs": 15371,
+      "renderMs": 110.95
+    },
+    {
+      "id": "mechanism",
+      "kind": "vector",
+      "readyMs": 27790,
+      "renderMs": 141.49
+    }
+  ],
+  "usage": {
+    "input_tokens": 6189,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1479,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7668,
+    "attribution": {
+      "items": {
+        "msg_0c5c3b0f10c263be016b0b858c006c87d28d452a3c45ac2969": {
+          "input_tokens": 30,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 30,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0c5c3b0f10c263be016b0b858ca1d887d2a836f0a4197174d4": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1479,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1479
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6157,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 27791,
+  "charsPerSecond": 154,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"column\",\"kind\":\"vector\",\"headline\":\"A Slender Column Can Buckle Before Its Material Yields\",\"title\":\"A Small Sideways Bend Grows Under Compression\",\"height\":600,\"program\":\"// Matched columns: the same axial load, but a tiny sideways imperfection grows in the slender one.\\nconst x1=270, x2=710, top=125, base=480, w=12;\\ndraw('text',{x:490,y:48,'font-size':22,'font-weight':'bold','text-anchor':'middle',fill:'#222'},'Same material · same compressive load P');\\n// supports\\nfor (const x of [x1,x2]) { draw('line',{x1:x-95,y1:base+12,x2:x+95,y2:base+12,stroke:'#555','stroke-width':3}); draw('line',{x1:x-70,y1:top-25,x2:x+70,y2:top-25,stroke:'#555','stroke-width':3}); }\\n// squat reference\\nconst yM=top+175;\\ndraw('rect',{x:x1-w,y:top,width:2*w,height:base-top,fill:'#d9e8fa',stroke:'#355f97','stroke-width':2});\\ndraw('text',{x:x1,y:base+52,'font-size':20,'text-anchor':'middle',fill:'#222'},'Short column');\\ndraw('text',{x:x1,y:base+78,'font-size':16,'text-anchor':'middle',fill:'#355f97'},'stays nearly straight');\\n// slender column as bowed centerline and thick outline\\nconst pts=[]; for(let i=0;i<=80;i++){const t=i/80; pts.push([x2+58*Math.sin(Math.PI*t),top+(base-top)*t]);}\\nconst left=pts.map(p=>[p[0]-w,p[1]]), right=pts.slice().reverse().map(p=>[p[0]+w,p[1]]); const poly=left.concat(right).map(p=>p.join(',')).join(' ');\\ndraw('polygon',{points:poly,fill:'#f9d9d8',stroke:'#a12e36','stroke-width':2});\\ndraw('text',{x:x2+92,y:290,'font-size':18,fill:'#a12e36'},'sideways deflection grows');\\ndraw('line',{x1:x2+84,y1:300,x2:x2+58,y2:300,stroke:'#a12e36','stroke-width':2});\\ndraw('text',{x:x2,y:base+52,'font-size':20,'text-anchor':'middle',fill:'#222'},'Slender column');\\ndraw('text',{x:x2,y:base+78,'font-size':16,'text-anchor':'middle',fill:'#a12e36'},'buckles at Pcr, before yield');\\n// compressive loads, same arrows\\nfor(const x of [x1,x2]){draw('line',{x1:x,y1:70,x2:x,y2:112,stroke:'#222','stroke-width':3});draw('polygon',{points:`${x-8},105 ${x},120 ${x+8},105`,fill:'#222'});draw('text',{x:x+15,y:88,'font-size':18,fill:'#222'},'P');}\\n// bending cue\\n draw('text',{x:490,y:548,'font-size':18,'text-anchor':'middle',fill:'#222'},'Compression amplifies a small bend; no material crushing is needed.');\"}\n{\"op\":\"panel\",\"id\":\"mechanism\",\"kind\":\"vector\",\"title\":\"Buckling Load Falls With Length\",\"height\":420,\"program\":\"// Euler's ideal pinned-column threshold, normalized by the yield load.\\nconst L0=1, Pcr=(L)=>Math.PI*Math.PI/(L*L); // use EI=1; show a dimensionless comparison\\nconst x0=145,y0=325,W=700,H=235;\\ndraw('line',{x1:x0,y1:y0,x2:x0+W,y2:y0,stroke:'#555','stroke-width':2});draw('line',{x1:x0,y1:y0,x2:x0,y2:y0-H,stroke:'#555','stroke-width':2});\\ndraw('text',{x:x0+W/2,y:385,'font-size':17,'text-anchor':'middle',fill:'#222'},'Slenderness L / r  →');\\ndraw('text',{x:42,y:205,'font-size':17,'text-anchor':'middle',fill:'#222',transform:'rotate(-90 42 205)'},'Critical stress / yield stress');\\n// ratio sigma_cr/sigma_y = pi^2 E/(sigma_y (L/r)^2); illustrative E/sigma_y=1000\\nconst xs=[2,20], vals=[];for(let i=0;i<=200;i++){const s=2+18*i/200; vals.push([x0+(s-2)/18*W,y0-Math.min(1.15,Math.PI*Math.PI*1000/(s*s))/1.15*H]);}\\ndraw('path',{d:'M'+vals.map(p=>p.join(' ')).join(' L'),fill:'none',stroke:'#355f97','stroke-width':4});\\nconst yYield=y0-H/1.15;draw('line',{x1:x0,y1:yYield,x2:x0+W,y2:yYield,stroke:'#a12e36','stroke-width':2,'stroke-dasharray':'8 6'});draw('text',{x:x0+W-5,y:yYield-10,'font-size':15,'text-anchor':'end',fill:'#a12e36'},'yield stress');\\nfor(const s of [4,10,20]){const ratio=Math.PI*Math.PI*1000/(s*s);const px=x0+(s-2)/18*W,py=y0-Math.min(1.15,ratio)/1.15*H;draw('circle',{cx:px,cy:py,r:5,fill:'#355f97'});draw('text',{x:px,y:y0+24,'font-size':15,'text-anchor':'middle',fill:'#222'},String(s));}\\ndraw('text',{x:500,y:85,'font-size':18,'text-anchor':'middle','font-weight':'bold',fill:'#222'},'Euler:  σcr = π²E / (L/r)²  (ideal pinned ends)');\\ndraw('text',{x:500,y:112,'font-size':15,'text-anchor':'middle',fill:'#555'},'Illustration assumes E/σy = 1000; real imperfections lower the threshold.');\"}\n",
+  "status": "complete",
+  "elapsedMs": 27791,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "column",
+        "labelCount": 9,
+        "clipped": [
+          "sideways deflection grows"
+        ],
+        "overlaps": [
+          [
+            "stays nearly straight",
+            "Compression amplifies a small bend; no material crushing is needed."
+          ],
+          [
+            "Compression amplifies a small bend; no material crushing is needed.",
+            "buckles at Pcr, before yield"
+          ]
+        ],
+        "overlapCount": 2
+      },
+      {
+        "id": "mechanism",
+        "labelCount": 8,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

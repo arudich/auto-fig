@@ -1,0 +1,116 @@
+{
+  "id": "lagrange",
+  "model": "gpt-6.2-sol",
+  "condition": "earlier",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "tangency",
+      "kind": "vector",
+      "headline": "Tangency at a Constrained Optimum",
+      "title": "The feasible curve touches the highest contour it can reach",
+      "span": "full",
+      "height": 488,
+      "program": "const blue='#355f97',teal='#146c5a',ink='#222c36',gray='#526171'; const X=x=>350+105*x,Y=y=>207-105*y; const line=(x1,y1,x2,y2,stroke,w=2)=>draw('line',{x1,y1,x2,y2,stroke,'stroke-width':w}); const text=(x,y,s,fill=ink,n=22,b=false)=>draw('text',{x,y,fill,'font-size':n,'font-weight':b?700:400},s); text(55,44,'Objective contours: f(x, y) = y',blue,23,true); for(const c of [1,0,-1,-2]){line(55,Y(c),555,Y(c),c===0?blue:'#9bb4d5',c===0?3.5:1.6); text(566,Y(c)+7,'f = '+String(c).replace('-','−'),blue,20,c===0);} const a=Math.sqrt(2.08); draw('path',{d:`M ${X(-a)} ${Y(-a*a)} Q ${X(0)} ${Y(a*a)} ${X(a)} ${Y(-a*a)}`,fill:'none',stroke:teal,'stroke-width':4.5}); const px=X(0),py=Y(0); line(px,py,px,134,ink,2.7); draw('polygon',{points:`${px},125 ${px-7},139 ${px+7},139`,fill:ink}); draw('circle',{cx:px,cy:py,r:6.5,fill:ink,stroke:'white','stroke-width':2}); text(px+13,156,'Shared normal',ink,20,true); text(px+13,193,'p* = (0, 0)',ink,20,true); draw('circle',{cx:X(1),cy:Y(-1),r:5,fill:'white',stroke:teal,'stroke-width':2.7}); line(X(1)+6,Y(-1)-6,476,282,gray,1.2); text(484,282,'Crosses here',gray,18); line(X(-a),Y(-a*a),179,442,teal,1.5); text(55,468,'Feasible curve: g(x, y) = y + x² = 0',teal,22,true); line(642,60,642,428,'#d9e0e8',1.5); text(669,100,'At the maximum',ink,25,true); text(669,144,'The contour and feasible curve',ink,19); text(669,171,'share a tangent at p*.',ink,19); text(669,220,'Both gradients are perpendicular',ink,19); text(669,247,'to that tangent.',ink,19); text(669,300,'∇f(p*) = λ ∇g(p*)',ink,27,true); text(669,341,'Regularity: ∇g(p*) ≠ 0.',gray,19); text(669,392,'Tangency is necessary,',gray,19); text(669,419,'not sufficient, for an optimum.',gray,19);"
+    }
+  ],
+  "prompt": "Place contour lines beside a feasible curve. Show the geometric condition at a regular constrained optimum.",
+  "instructionsSha256": "e3d2f722e5436d566205d38dc46b849929e1ba31088c989469b74530296a8d1a",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Place contour lines beside a feasible curve. Show the geometric condition at a regular constrained optimum."
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 6751,
+  "firstRenderedPanelMs": 21763,
+  "panels": [
+    {
+      "id": "tangency",
+      "kind": "vector",
+      "readyMs": 21763,
+      "renderMs": 138.73
+    }
+  ],
+  "usage": {
+    "input_tokens": 2749,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1022,
+    "output_tokens_details": {
+      "reasoning_tokens": 266
+    },
+    "total_tokens": 3771,
+    "attribution": {
+      "items": {
+        "msg_0328bcedd2b63899016b0b8705dbc487d2a4dac30663d6c7bd": {
+          "input_tokens": 35,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 35,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0328bcedd2b63899016b0b870c28f887d2be93cdb81bae1aa7": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 756,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 756
+            }
+          ]
+        },
+        "rs_0328bcedd2b63899016b0b870c1a2487d2af0b78433108e013": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 266
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2712,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 21764,
+  "charsPerSecond": 126,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"tangency\",\"kind\":\"vector\",\"headline\":\"Tangency at a Constrained Optimum\",\"title\":\"The feasible curve touches the highest contour it can reach\",\"span\":\"full\",\"height\":488,\"program\":\"const blue='#355f97',teal='#146c5a',ink='#222c36',gray='#526171'; const X=x=>350+105*x,Y=y=>207-105*y; const line=(x1,y1,x2,y2,stroke,w=2)=>draw('line',{x1,y1,x2,y2,stroke,'stroke-width':w}); const text=(x,y,s,fill=ink,n=22,b=false)=>draw('text',{x,y,fill,'font-size':n,'font-weight':b?700:400},s); text(55,44,'Objective contours: f(x, y) = y',blue,23,true); for(const c of [1,0,-1,-2]){line(55,Y(c),555,Y(c),c===0?blue:'#9bb4d5',c===0?3.5:1.6); text(566,Y(c)+7,'f = '+String(c).replace('-','−'),blue,20,c===0);} const a=Math.sqrt(2.08); draw('path',{d:`M ${X(-a)} ${Y(-a*a)} Q ${X(0)} ${Y(a*a)} ${X(a)} ${Y(-a*a)}`,fill:'none',stroke:teal,'stroke-width':4.5}); const px=X(0),py=Y(0); line(px,py,px,134,ink,2.7); draw('polygon',{points:`${px},125 ${px-7},139 ${px+7},139`,fill:ink}); draw('circle',{cx:px,cy:py,r:6.5,fill:ink,stroke:'white','stroke-width':2}); text(px+13,156,'Shared normal',ink,20,true); text(px+13,193,'p* = (0, 0)',ink,20,true); draw('circle',{cx:X(1),cy:Y(-1),r:5,fill:'white',stroke:teal,'stroke-width':2.7}); line(X(1)+6,Y(-1)-6,476,282,gray,1.2); text(484,282,'Crosses here',gray,18); line(X(-a),Y(-a*a),179,442,teal,1.5); text(55,468,'Feasible curve: g(x, y) = y + x² = 0',teal,22,true); line(642,60,642,428,'#d9e0e8',1.5); text(669,100,'At the maximum',ink,25,true); text(669,144,'The contour and feasible curve',ink,19); text(669,171,'share a tangent at p*.',ink,19); text(669,220,'Both gradients are perpendicular',ink,19); text(669,247,'to that tangent.',ink,19); text(669,300,'∇f(p*) = λ ∇g(p*)',ink,27,true); text(669,341,'Regularity: ∇g(p*) ≠ 0.',gray,19); text(669,392,'Tangency is necessary,',gray,19); text(669,419,'not sufficient, for an optimum.',gray,19);\"}",
+  "status": "complete",
+  "elapsedMs": 21764,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "tangency",
+        "labelCount": 18,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

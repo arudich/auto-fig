@@ -1,0 +1,48 @@
+{
+  "id": "jacobian",
+  "mode": "offline",
+  "source": "jacobian--sol--current.json",
+  "sourceBatch": "model-transfer",
+  "replayAuthor": "local",
+  "replayLabel": "TeX Escape Repair",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "jacobian-square",
+      "kind": "vector",
+      "span": "full",
+      "headline": "The Jacobian Turns a Small Square Into a Parallelogram",
+      "title": "Overlay the True Boundary and the Jacobian Prediction",
+      "height": 485,
+      "program": "const ink='#263342', gray='#a3afbc', blue='#355f97', teal='#146c5a', purple='#784b89'; const h=0.25, s=430, y0=244; const F=([x,y])=>[x+y/2,y+2*x*x], L=([x,y])=>[x+y/2,y]; const at=(cx,[x,y])=>[cx+s*x,y0-s*y]; const A=q=>at(239,q), B=q=>at(725,q); const txt=(x,y,t,size=18,color=ink,anchor='start',weight=400)=>draw('text',{x,y,fill:color,'font-size':size,'text-anchor':anchor,'font-weight':weight},t); const line=(a,b,color,width=1,dash)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:color,'stroke-width':width,...(dash?{'stroke-dasharray':dash}:{})}); const path=(pts,color,width,fill='none',dash)=>draw('path',{d:'M'+pts.map(p=>p.join(',')).join(' L')+' Z',stroke:color,'stroke-width':width,fill,'stroke-linejoin':'round',...(dash?{'stroke-dasharray':dash}:{})}); const dot=(p,color,r=4)=>draw('circle',{cx:p[0],cy:p[1],r,fill:color,stroke:'#fff','stroke-width':1.5}); const corners=[[-h,-h],[h,-h],[h,h],[-h,h]]; const edge=corners.flatMap((a,i)=>{const b=corners[(i+1)%4];return Array.from({length:81},(_,j)=>{const t=j/81;return [a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])];});}); txt(239,29,'Input Square',23,ink,'middle',700); txt(239,57,'$p=(0,0),\\quad |x|,|y|\\leq 0.25$',18,ink,'middle'); txt(725,29,'Mapped Boundaries',23,ink,'middle',700); txt(725,57,'$F(x,y)=(x+y/2,\\ y+2x^2)$',18,ink,'middle'); path(corners.map(A),ink,2,'#edf0f4'); path(edge.map(q=>B(F(q))),'none',0,'#e1f3ec'); for(const [M,lo,hi,ax,ay] of [[A,-0.41,0.41,'$x$','$y$'],[B,-0.47,0.49,'$u$','$v$']]){line(M([lo,0]),M([hi,0]),gray);line(M([0,-0.30]),M([0,0.40]),gray);const r=M([hi,0]),t=M([0,0.40]);txt(r[0]+8,r[1]+5,ax,16);txt(t[0]+9,t[1]+11,ay,16);} path(edge.map(q=>B(F(q))),teal,3); path(corners.map(q=>B(L(q))),blue,3,'none','8 6'); fig.arrow([428,211],[502,211],ink); txt(465,195,'Map the Edge',15,ink,'middle'); const q=[h,0], a=A(q), b=B(L(q)), c=B(F(q)); dot(A([0,0]),ink); dot(B([0,0]),ink); txt(226,270,'$p$',17,ink,'end'); txt(712,270,'$F(p)$',17,ink,'end'); dot(a,purple,5); txt(a[0]-12,a[1]+26,'$q=(0.25,0)$',17,purple,'end'); line(b,c,purple,2.5); dot(b,blue,5); dot(c,teal,5); const ym=(b[1]+c[1])/2; line([b[0]+6,ym],[893,ym],purple,1,'3 4'); txt(901,ym+6,'$0.125$',17,purple); line([79,386],[119,386],teal,3); txt(131,392,'True Boundary: $F(x,y)$',18,teal); line([411,386],[451,386],blue,3,'8 6'); txt(463,392,'Jacobian Prediction: $L(x,y)=F(p)+DF(p)(x,y)^T=(x+y/2,y)$',18,blue); line([79,424],[119,424],purple,2.5); txt(131,430,'At the marked edge midpoint $q$, the true image is $2(0.25)^2=0.125$ higher.',18,purple); txt(131,461,'Halve the square’s side length and the largest gap between corresponding points drops by a factor of four.',17,ink);"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "jacobian-square",
+        "labelCount": 17,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "recoveredCommands": [
+    "$p=(0,0),\\quad |x|,|y|\\leq 0.25$",
+    "$F(x,y)=(x+y/2, y+2x^2)$",
+    "$x$",
+    "$y$",
+    "$u$",
+    "$v$",
+    "$p$",
+    "$F(p)$",
+    "$q=(0.25,0)$",
+    "$0.125$",
+    "True Boundary: $F(x,y)$",
+    "Jacobian Prediction: $L(x,y)=F(p)+DF(p)(x,y)^T=(x+y/2,y)$",
+    "At the marked edge midpoint $q$, the true image is $2(0.25)^2=0.125$ higher."
+  ],
+  "imageSha256": "04c4d4fd33e033e8b6ebbcf34f5d9177258584fae0da0bc4752533075188f2ba"
+}

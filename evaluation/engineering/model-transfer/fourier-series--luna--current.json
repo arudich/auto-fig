@@ -1,0 +1,115 @@
+{
+  "id": "fourier-series",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "gibbs",
+      "kind": "vector",
+      "headline": "Square-Wave Fourier Sums: More Harmonics Narrow, But Don’t Remove, the Overshoot",
+      "title": "Compare 1, 3, And 9 Odd Harmonics Near A Jump",
+      "height": 760,
+      "program": "const W=1000; const colors=['#355f97','#146c5a','#a12e36']; const labels=['1 harmonic','3 harmonics','9 harmonics'];\nfunction sum(x,N){let s=0;for(let j=0;j<N;j++){let n=2*j+1;s+=Math.sin(n*x)/n;}return 4*s/Math.PI;}\nfunction txt(x,y,t,size=16,color='#222',anchor='middle'){draw('text',{x,y,fill:color,'font-size':size,'text-anchor':anchor,'font-family':'sans-serif'},t)}\nfunction line(x1,y1,x2,y2,c='#888',w=1,dash=''){draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,'stroke-dasharray':dash})}\nfunction panel(x,y,w,h,xmin,xmax,ymin,ymax,zoom){const X=v=>x+(v-xmin)/(xmax-xmin)*w, Y=v=>y+h-(v-ymin)/(ymax-ymin)*h;\nfor(let k=Math.ceil(ymin);k<=ymax;k++){line(x,Y(k),x+w,Y(k),'#e2e5e9',1);txt(x-10,Y(k)+5,String(k),13,'#555','end')}\nline(x,Y(0),x+w,Y(0),'#9aa2aa',1);line(X(0),y,X(0),y+h,'#777',1,'5 4');\nfor(let q=0;q<=4;q++){let v=xmin+(xmax-xmin)*q/4;line(X(v),y+h,X(v),y+h+5,'#555');txt(X(v),y+h+21,zoom?v.toFixed(2):v.toFixed(1),12,'#555')}\nfor(let a=0;a<3;a++){let N=[1,3,9][a],pts=[];for(let i=0;i<=700;i++){let v=xmin+(xmax-xmin)*i/700;pts.push([X(v),Y(sum(v,N))])}draw('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:colors[a],'stroke-width':a===2?3:2})}\n// Ideal square wave reference, drawn as steps; its jump is at x=0.\nlet seg=[[-Math.PI,-1],[0,-1],[0,1],[Math.PI,1]];draw('polyline',{points:seg.map(p=>`${X(p[0])},${Y(p[1])}`).join(' '),fill:'none',stroke:'#222','stroke-width':2,'stroke-dasharray':'7 5'});\n}\ntxt(285,45,'One period: the partial sums approach the square wave',20,'#222');panel(90,75,810,235,-Math.PI,Math.PI,-1.7,1.7,false);\ntxt(500,354,'Zoom at the jump x = 0',20,'#222');panel(255,385,560,260,-0.65,0.65,-1.25,1.25,true);\n// compact legend\nlet lx=290;for(let i=0;i<3;i++){line(lx,696,lx+32,696,colors[i],3);txt(lx+42,701,labels[i],15,'#222','start');lx+=175}line(820,696,852,696,'#222',2,'7 5');txt(862,701,'ideal wave',15,'#222','start');\ntxt(535,738,'The peak overshoot stays near 18% of the jump; its width shrinks as harmonics are added.',16,'#333');"
+    }
+  ],
+  "prompt": "Build a square wave from one, three, and nine nonzero Fourier harmonics. Zoom near a jump so I can compare what gets narrower and what persists.",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Build a square wave from one, three, and nine nonzero Fourier harmonics. Zoom near a jump so I can compare what gets narrower and what persists."
+  },
+  "timeoutSeconds": 55,
+  "reasoningEffort": "low",
+  "firstTextMs": 9520,
+  "firstRenderedPanelMs": 25622,
+  "panels": [
+    {
+      "id": "gibbs",
+      "kind": "vector",
+      "readyMs": 25622,
+      "renderMs": 126.89
+    }
+  ],
+  "usage": {
+    "input_tokens": 6208,
+    "input_tokens_details": {
+      "cached_tokens": 6016,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1313,
+    "output_tokens_details": {
+      "reasoning_tokens": 416
+    },
+    "total_tokens": 7521,
+    "attribution": {
+      "items": {
+        "msg_085f1b245a561ff5016b0b85d3d8e087d2a736a7bdd6d4eebe": {
+          "input_tokens": 49,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 49,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_085f1b245a561ff5016b0b85dce1f887d284d5d7364d58b6dd": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 897,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 897
+            }
+          ]
+        },
+        "rs_085f1b245a561ff5016b0b85dcbd3887d299ae497b98830cde": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 416
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6157,
+          "cached_tokens": 6016,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 25624,
+  "charsPerSecond": 140,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"gibbs\",\"kind\":\"vector\",\"headline\":\"Square-Wave Fourier Sums: More Harmonics Narrow, But Don’t Remove, the Overshoot\",\"title\":\"Compare 1, 3, And 9 Odd Harmonics Near A Jump\",\"height\":760,\"program\":\"const W=1000; const colors=['#355f97','#146c5a','#a12e36']; const labels=['1 harmonic','3 harmonics','9 harmonics'];\\nfunction sum(x,N){let s=0;for(let j=0;j<N;j++){let n=2*j+1;s+=Math.sin(n*x)/n;}return 4*s/Math.PI;}\\nfunction txt(x,y,t,size=16,color='#222',anchor='middle'){draw('text',{x,y,fill:color,'font-size':size,'text-anchor':anchor,'font-family':'sans-serif'},t)}\\nfunction line(x1,y1,x2,y2,c='#888',w=1,dash=''){draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,'stroke-dasharray':dash})}\\nfunction panel(x,y,w,h,xmin,xmax,ymin,ymax,zoom){const X=v=>x+(v-xmin)/(xmax-xmin)*w, Y=v=>y+h-(v-ymin)/(ymax-ymin)*h;\\nfor(let k=Math.ceil(ymin);k<=ymax;k++){line(x,Y(k),x+w,Y(k),'#e2e5e9',1);txt(x-10,Y(k)+5,String(k),13,'#555','end')}\\nline(x,Y(0),x+w,Y(0),'#9aa2aa',1);line(X(0),y,X(0),y+h,'#777',1,'5 4');\\nfor(let q=0;q<=4;q++){let v=xmin+(xmax-xmin)*q/4;line(X(v),y+h,X(v),y+h+5,'#555');txt(X(v),y+h+21,zoom?v.toFixed(2):v.toFixed(1),12,'#555')}\\nfor(let a=0;a<3;a++){let N=[1,3,9][a],pts=[];for(let i=0;i<=700;i++){let v=xmin+(xmax-xmin)*i/700;pts.push([X(v),Y(sum(v,N))])}draw('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:colors[a],'stroke-width':a===2?3:2})}\\n// Ideal square wave reference, drawn as steps; its jump is at x=0.\\nlet seg=[[-Math.PI,-1],[0,-1],[0,1],[Math.PI,1]];draw('polyline',{points:seg.map(p=>`${X(p[0])},${Y(p[1])}`).join(' '),fill:'none',stroke:'#222','stroke-width':2,'stroke-dasharray':'7 5'});\\n}\\ntxt(285,45,'One period: the partial sums approach the square wave',20,'#222');panel(90,75,810,235,-Math.PI,Math.PI,-1.7,1.7,false);\\ntxt(500,354,'Zoom at the jump x = 0',20,'#222');panel(255,385,560,260,-0.65,0.65,-1.25,1.25,true);\\n// compact legend\\nlet lx=290;for(let i=0;i<3;i++){line(lx,696,lx+32,696,colors[i],3);txt(lx+42,701,labels[i],15,'#222','start');lx+=175}line(820,696,852,696,'#222',2,'7 5');txt(862,701,'ideal wave',15,'#222','start');\\ntxt(535,738,'The peak overshoot stays near 18% of the jump; its width shrinks as harmonics are added.',16,'#333');\"}",
+  "status": "complete",
+  "elapsedMs": 25624,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "gibbs",
+        "labelCount": 23,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "id": "wavelets",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "wavelet",
+      "kind": "vector",
+      "headline": "Wavelets Keep High-Frequency Events in Time",
+      "title": "Short Windows Resolve Fast Changes; Long Windows Resolve Slow Cycles",
+      "key": "Illustrative signal and wavelet supports; window widths show the time–frequency tradeoff.",
+      "width": 1000,
+      "height": 600,
+      "program": "const x0=100,x1=900,y0=270, sx=(x1-x0)/10; const X=t=>x0+t*sx, Y=v=>y0-v*75; draw('line',{x1:x0,y1:y0,x2:x1,y2:y0,stroke:'#777','stroke-width':1.5}); for(let t=0;t<=10;t+=1){draw('line',{x1:X(t),y1:y0-5,x2:X(t),y2:y0+5,stroke:'#777'}); if(t%2===0)draw('text',{x:X(t),y:y0+28,'font-size':15,fill:'#555','text-anchor':'middle'},String(t));} draw('text',{x:500,y:330,'font-size':16,fill:'#555','text-anchor':'middle'},'time'); const sig=t=>0.48*Math.sin(2*Math.PI*t/4)+ (t>=4.35&&t<=5.15 ? 0.42*Math.sin(2*Math.PI*7*(t-4.35)) : 0); let pts=[];for(let i=0;i<=600;i++){let t=10*i/600;pts.push([X(t),Y(sig(t))]);} fig.path(pts,'#355f97','none',3); draw('text',{x:155,y:78,'font-size':19,'font-weight':'bold',fill:'#355f97'},'Slow oscillation'); draw('text',{x:500,y:78,'font-size':19,'font-weight':'bold',fill:'#a12e36','text-anchor':'middle'},'brief fast burst'); draw('line',{x1:X(4.35),y1:95,x2:X(4.35),y2:255,stroke:'#a12e36','stroke-width':1.5,'stroke-dasharray':'5 4'}); draw('line',{x1:X(5.15),y1:95,x2:X(5.15),y2:255,stroke:'#a12e36','stroke-width':1.5,'stroke-dasharray':'5 4'}); draw('text',{x:500,y:370,'font-size':18,'font-weight':'bold','text-anchor':'middle',fill:'#146c5a'},'Fine scale · short support'); draw('rect',{x:X(4.15),y:385,width:X(5.35)-X(4.15),height:24,rx:8,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':2}); draw('line',{x1:X(4.15),y1:380,x2:X(4.15),y2:416,stroke:'#146c5a','stroke-width':2}); draw('line',{x1:X(5.35),y1:380,x2:X(5.35),y2:416,stroke:'#146c5a','stroke-width':2}); draw('text',{x:500,y:450,'font-size':16,'text-anchor':'middle',fill:'#146c5a'},'localizes the burst'); draw('text',{x:500,y:500,'font-size':18,'font-weight':'bold','text-anchor':'middle',fill:'#355f97'},'Coarse scale · long support'); draw('rect',{x:X(1.2),y:515,width:X(8.8)-X(1.2),height:24,rx:8,fill:'#d9e8fa',stroke:'#355f97','stroke-width':2}); draw('line',{x1:X(1.2),y1:510,x2:X(1.2),y2:546,stroke:'#355f97','stroke-width':2}); draw('line',{x1:X(8.8),y1:510,x2:X(8.8),y2:546,stroke:'#355f97','stroke-width':2}); draw('text',{x:500,y:578,'font-size':16,'text-anchor':'middle',fill:'#355f97'},'captures the slow cycle over a longer span');"
+    }
+  ],
+  "prompt": "A short high-frequency burst interrupts a slow oscillation. A wavelet transform uses short supports at fine scales and longer ones at coarse scales, retaining when an event occurred.",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "A short high-frequency burst interrupts a slow oscillation. A wavelet transform uses short supports at fine scales and longer ones at coarse scales, retaining when an event occurred."
+  },
+  "timeoutSeconds": 55,
+  "reasoningEffort": "low",
+  "firstTextMs": 1579,
+  "firstRenderedPanelMs": 18906,
+  "panels": [
+    {
+      "id": "wavelet",
+      "kind": "vector",
+      "readyMs": 18906,
+      "renderMs": 139.54
+    }
+  ],
+  "usage": {
+    "input_tokens": 6210,
+    "input_tokens_details": {
+      "cached_tokens": 6016,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 961,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 7171,
+    "attribution": {
+      "items": {
+        "msg_0c25515833a40f6d016b0b85269bc487d29cb4221fad70cec8": {
+          "input_tokens": 51,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 51,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0c25515833a40f6d016b0b8527cac887d28c73d8861255e93d": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 961,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 961
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6157,
+          "cached_tokens": 6016,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 18907,
+  "charsPerSecond": 142,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"wavelet\",\"kind\":\"vector\",\"headline\":\"Wavelets Keep High-Frequency Events in Time\",\"title\":\"Short Windows Resolve Fast Changes; Long Windows Resolve Slow Cycles\",\"key\":\"Illustrative signal and wavelet supports; window widths show the time–frequency tradeoff.\",\"width\":1000,\"height\":600,\"program\":\"const x0=100,x1=900,y0=270, sx=(x1-x0)/10; const X=t=>x0+t*sx, Y=v=>y0-v*75; draw('line',{x1:x0,y1:y0,x2:x1,y2:y0,stroke:'#777','stroke-width':1.5}); for(let t=0;t<=10;t+=1){draw('line',{x1:X(t),y1:y0-5,x2:X(t),y2:y0+5,stroke:'#777'}); if(t%2===0)draw('text',{x:X(t),y:y0+28,'font-size':15,fill:'#555','text-anchor':'middle'},String(t));} draw('text',{x:500,y:330,'font-size':16,fill:'#555','text-anchor':'middle'},'time'); const sig=t=>0.48*Math.sin(2*Math.PI*t/4)+ (t>=4.35&&t<=5.15 ? 0.42*Math.sin(2*Math.PI*7*(t-4.35)) : 0); let pts=[];for(let i=0;i<=600;i++){let t=10*i/600;pts.push([X(t),Y(sig(t))]);} fig.path(pts,'#355f97','none',3); draw('text',{x:155,y:78,'font-size':19,'font-weight':'bold',fill:'#355f97'},'Slow oscillation'); draw('text',{x:500,y:78,'font-size':19,'font-weight':'bold',fill:'#a12e36','text-anchor':'middle'},'brief fast burst'); draw('line',{x1:X(4.35),y1:95,x2:X(4.35),y2:255,stroke:'#a12e36','stroke-width':1.5,'stroke-dasharray':'5 4'}); draw('line',{x1:X(5.15),y1:95,x2:X(5.15),y2:255,stroke:'#a12e36','stroke-width':1.5,'stroke-dasharray':'5 4'}); draw('text',{x:500,y:370,'font-size':18,'font-weight':'bold','text-anchor':'middle',fill:'#146c5a'},'Fine scale · short support'); draw('rect',{x:X(4.15),y:385,width:X(5.35)-X(4.15),height:24,rx:8,fill:'#c4e8dd',stroke:'#146c5a','stroke-width':2}); draw('line',{x1:X(4.15),y1:380,x2:X(4.15),y2:416,stroke:'#146c5a','stroke-width':2}); draw('line',{x1:X(5.35),y1:380,x2:X(5.35),y2:416,stroke:'#146c5a','stroke-width':2}); draw('text',{x:500,y:450,'font-size':16,'text-anchor':'middle',fill:'#146c5a'},'localizes the burst'); draw('text',{x:500,y:500,'font-size':18,'font-weight':'bold','text-anchor':'middle',fill:'#355f97'},'Coarse scale · long support'); draw('rect',{x:X(1.2),y:515,width:X(8.8)-X(1.2),height:24,rx:8,fill:'#d9e8fa',stroke:'#355f97','stroke-width':2}); draw('line',{x1:X(1.2),y1:510,x2:X(1.2),y2:546,stroke:'#355f97','stroke-width':2}); draw('line',{x1:X(8.8),y1:510,x2:X(8.8),y2:546,stroke:'#355f97','stroke-width':2}); draw('text',{x:500,y:578,'font-size':16,'text-anchor':'middle',fill:'#355f97'},'captures the slow cycle over a longer span');\"}",
+  "status": "complete",
+  "elapsedMs": 18907,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "wavelet",
+        "labelCount": 13,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

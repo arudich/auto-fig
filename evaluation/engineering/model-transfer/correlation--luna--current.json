@@ -1,0 +1,213 @@
+{
+  "id": "correlation",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "scatter",
+      "kind": "vector",
+      "headline": "Near-Zero Correlation Can Hide a Strong Nonlinear Relationship",
+      "title": "Compare Two Scatterplots",
+      "height": 600,
+      "program": "const pts=[[[-3,-2],[-2,1],[-1,-1],[0,2],[1,0],[2,-2],[3,1]], [[-3,9],[-2,4],[-1,1],[0,0],[1,1],[2,4],[3,9]]]; const colors=['#355f97','#146c5a']; const boxes=[[90,120,340,340],[570,120,340,340]]; for(let p=0;p<2;p++){const [x,y,w,h]=boxes[p]; draw('line',{x1:x,y1:y+h/2,x2:x+w,y2:y+h/2,stroke:'#777','stroke-width':1});draw('line',{x1:x+w/2,y1:y,x2:x+w/2,y2:y+h,stroke:'#777','stroke-width':1}); draw('text',{x:x+w/2,y:y-26,'font-size':20,'font-weight':'bold','text-anchor':'middle'},p===0?'Independent':'Quadratic pattern'); draw('text',{x:x+w/2,y:y+h+32,'font-size':16,'text-anchor':'middle'},'x'); draw('text',{x:x-22,y:y+h/2,'font-size':16,'text-anchor':'middle'},'y'); for(const [a,b] of pts[p]){const sx=x+(a+4)/8*w, sy=y+h-(b+1)/11*h;draw('circle',{cx:sx,cy:sy,r:7,fill:colors[p]});} } draw('text',{x:500,y:540,'font-size':17,'text-anchor':'middle'},'Illustrative points; both have Pearson r near 0.');"
+    },
+    {
+      "op": "panel",
+      "id": "data",
+      "kind": "plot",
+      "title": "The Relationship Changes, but Linear Correlation Does Not",
+      "x": "x",
+      "y": "y",
+      "series": [
+        {
+          "label": "Independent · illustrative",
+          "points": [
+            [
+              -3,
+              -2
+            ],
+            [
+              -2,
+              1
+            ],
+            [
+              -1,
+              -1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              -2
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "tone": "blue"
+        },
+        {
+          "label": "Nonlinear · y = x²",
+          "points": [
+            [
+              -3,
+              9
+            ],
+            [
+              -2,
+              4
+            ],
+            [
+              -1,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              9
+            ]
+          ],
+          "tone": "teal"
+        }
+      ],
+      "key": "Both examples are constructed to have near-zero linear correlation; the curved pattern is still strongly predictable."
+    },
+    {
+      "op": "delete",
+      "id": "data"
+    },
+    {
+      "op": "panel",
+      "id": "scatter",
+      "kind": "vector",
+      "headline": "Near-Zero Correlation Can Hide a Strong Nonlinear Relationship",
+      "title": "Independent Scatter Versus a Clear Curve",
+      "height": 560,
+      "program": "const panels=[{x:90,title:'Independent (illustrative)',points:[[-3,-2],[-2,1],[-1,-1],[0,2],[1,0],[2,-2],[3,1]], color:'#355f97'},{x:550,title:'Nonlinear: y = x²',points:[[-3,9],[-2,4],[-1,1],[0,0],[1,1],[2,4],[3,9]],color:'#146c5a'}]; for(const p of panels){const x=p.x,y=125,w=350,h=330; draw('text',{x:x+w/2,y:88,'font-size':21,'font-weight':'bold','text-anchor':'middle'},p.title); draw('line',{x1:x,y1:y+h,x2:x+w,y2:y+h,stroke:'#555','stroke-width':2});draw('line',{x1:x,y1:y,x2:x,y2:y+h,stroke:'#555','stroke-width':2});draw('text',{x:x+w/2,y:y+h+29,'font-size':17,'text-anchor':'middle'},'x');draw('text',{x:x-24,y:y+h/2,'font-size':17,'text-anchor':'middle'},'y'); const X=v=>x+(v+3.5)/7*w; const Y=v=>y+h-(v+2)/12*h; if(p.title.includes('Nonlinear')){let d='';for(let i=0;i<=160;i++){const a=-3.4+6.8*i/160,b=a*a;d+=(i?'L':'M')+X(a)+','+Y(b);}draw('path',{d,fill:'none',stroke:'#146c5a','stroke-width':2,opacity:.55});} for(const [a,b] of p.points)draw('circle',{cx:X(a),cy:Y(b),r:7,fill:p.color});} draw('text',{x:500,y:525,'font-size':18,'text-anchor':'middle'},'Pearson r ≈ 0 in both: independence has no pattern; the quadratic is perfectly predictable from x.');"
+    },
+    {
+      "op": "noop"
+    },
+    {
+      "op": "panel",
+      "id": "scatter",
+      "kind": "vector",
+      "headline": "Near-Zero Correlation Hides Nonlinear Structure",
+      "title": "Independent Data Versus a Quadratic Pattern",
+      "height": 600,
+      "program": "const panels=[{x:95,title:'Independent example',points:[[-3,-2],[-2,1],[-1,-1],[0,2],[1,0],[2,-2],[3,1]],color:'#355f97',xmin:-3.5,xmax:3.5,ymin:-3,ymax:3},{x:555,title:'Nonlinear example · y = x²',points:[[-3,9],[-2,4],[-1,1],[0,0],[1,1],[2,4],[3,9]],color:'#146c5a',xmin:-3.5,xmax:3.5,ymin:-1,ymax:10}]; for(const p of panels){const x=p.x,y=135,w=340,h=330; draw('text',{x:x+w/2,y:96,'font-size':21,'font-weight':'bold','text-anchor':'middle'},p.title); const X=v=>x+(v-p.xmin)/(p.xmax-p.xmin)*w, Y=v=>y+h-(v-p.ymin)/(p.ymax-p.ymin)*h; draw('line',{x1:x,y1:Y(0),x2:x+w,y2:Y(0),stroke:'#777','stroke-width':1}); draw('line',{x1:X(0),y1:y,x2:X(0),y2:y+h,stroke:'#777','stroke-width':1}); draw('text',{x:x+w/2,y:y+h+30,'font-size':17,'text-anchor':'middle'},'x'); draw('text',{x:x-22,y:y+h/2,'font-size':17,'text-anchor':'middle'},'y'); if(p.title.includes('quadratic')){let d='';for(let i=0;i<=160;i++){const a=-3.3+6.6*i/160;d+=(i?'L':'M')+X(a)+','+Y(a*a);}draw('path',{d,fill:'none',stroke:'#146c5a','stroke-width':2,opacity:.5});} for(const [a,b] of p.points)draw('circle',{cx:X(a),cy:Y(b),r:7,fill:p.color});} draw('text',{x:500,y:545,'font-size':18,'text-anchor':'middle'},'Illustrative data: Pearson r = 0 in both; zero linear correlation does not imply independence.');"
+    },
+    {
+      "op": "noop"
+    },
+    {
+      "op": "panel",
+      "id": "scatter",
+      "kind": "vector",
+      "headline": "Near-Zero Correlation Does Not Mean No Relationship",
+      "title": "Independent Scatter And A Nonlinear Pattern",
+      "height": 600,
+      "program": "const panels=[{x:90,title:'Independent example',points:[[-3,-2],[-2,1],[-1,-1],[0,2],[1,0],[2,-2],[3,1]],color:'#355f97',yrange:[-3,3]},{x:550,title:'Nonlinear example · y = x²',points:[[-3,9],[-2,4],[-1,1],[0,0],[1,1],[2,4],[3,9]],color:'#146c5a',yrange:[-1,10]}]; for(const p of panels){const x=p.x,y=125,w=350,h=340; draw('text',{x:x+w/2,y:88,'font-size':21,'font-weight':'bold','text-anchor':'middle'},p.title); const X=v=>x+(v+3.5)/7*w,Y=v=>y+h-(v-p.yrange[0])/(p.yrange[1]-p.yrange[0])*h; draw('line',{x1:x,y1:Y(0),x2:x+w,y2:Y(0),stroke:'#777','stroke-width':1}); draw('line',{x1:X(0),y1:y,x2:X(0),y2:y+h,stroke:'#777','stroke-width':1}); for(const [a,b] of p.points)draw('circle',{cx:X(a),cy:Y(b),r:7,fill:p.color}); draw('text',{x:x+w/2,y:y+h+30,'font-size':17,'text-anchor':'middle'},'x'); draw('text',{x:x-23,y:y+h/2,'font-size':17,'text-anchor':'middle'},'y'); if(p.title.includes('quadratic')){let d='';for(let i=0;i<=160;i++){const a=-3.3+6.6*i/160;d+=(i?'L':'M')+X(a)+','+Y(a*a);}draw('path',{d,fill:'none',stroke:'#146c5a','stroke-width':2,opacity:.55});}} draw('text',{x:500,y:540,'font-size':18,'text-anchor':'middle'},'Illustrative points · Pearson r = 0 for both examples');"
+    },
+    {
+      "op": "noop"
+    },
+    {
+      "op": "panel",
+      "id": "scatter",
+      "kind": "vector",
+      "headline": "Near-Zero Correlation Can Hide a Strong Nonlinear Relationship",
+      "title": "Independent Data Versus a Quadratic Pattern",
+      "height": 600,
+      "program": "const panels=[{x:90,title:'Independent example',points:[[-3,-2],[-2,1],[-1,-1],[0,2],[1,0],[2,-2],[3,1]],color:'#355f97',yrange:[-3,3]},{x:550,title:'Nonlinear example · y = x²',points:[[-3,9],[-2,4],[-1,1],[0,0],[1,1],[2,4],[3,9]],color:'#146c5a',yrange:[-1,10]}]; for(const p of panels){const x=p.x,y=125,w=350,h=340; draw('text',{x:x+w/2,y:88,'font-size':21,'font-weight':'bold','text-anchor':'middle'},p.title); const X=v=>x+(v+3.5)/7*w,Y=v=>y+h-(v-p.yrange[0])/(p.yrange[1]-p.yrange[0])*h; draw('line',{x1:x,y1:Y(0),x2:x+w,y2:Y(0),stroke:'#777','stroke-width':1}); draw('line',{x1:X(0),y1:y,x2:X(0),y2:y+h,stroke:'#777','stroke-width':1}); for(const [a,b] of p.points)draw('circle',{cx:X(a),cy:Y(b),r:7,fill:p.color}); draw('text',{x:x+w/2,y:y+h+30,'font-size':17,'text-anchor':'middle'},'x'); draw('text',{x:x-23,y:y+h/2,'font-size':17,'text-anchor':'middle'},'y'); if(p.title.includes('quadratic')){let d='';for(let i=0;i<=160;i++){const a=-3.3+6.6*i/160;d+=(i?'L':'M')+X(a)+','+Y(a*a);}draw('path',{d,fill:'none',stroke:'#146c5a','stroke-width':2,opacity:.55});}} draw('text',{x:500,y:540,'font-size':18,'text-anchor':'middle'},'Illustrative points · Pearson r = 0 in both examples');"
+    },
+    {
+      "op": "noop"
+    }
+  ],
+  "prompt": "Give me two scatterplots with near-zero correlation: one independent example and one with an obvious nonlinear relationship.",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Give me two scatterplots with near-zero correlation: one independent example and one with an obvious nonlinear relationship."
+  },
+  "timeoutSeconds": 55,
+  "reasoningEffort": "low",
+  "firstTextMs": 860,
+  "firstRenderedPanelMs": 8495,
+  "panels": [
+    {
+      "id": "scatter",
+      "kind": "vector",
+      "readyMs": 8495,
+      "renderMs": 138.87
+    },
+    {
+      "id": "data",
+      "kind": "plot",
+      "readyMs": 11131,
+      "renderMs": 57.48
+    },
+    {
+      "id": "scatter",
+      "kind": "vector",
+      "readyMs": 20516,
+      "renderMs": 116.79
+    },
+    {
+      "id": "scatter",
+      "kind": "vector",
+      "readyMs": 30686,
+      "renderMs": 136.02
+    },
+    {
+      "id": "scatter",
+      "kind": "vector",
+      "readyMs": 40277,
+      "renderMs": 106.54
+    },
+    {
+      "id": "scatter",
+      "kind": "vector",
+      "readyMs": 50081,
+      "renderMs": 123.12
+    }
+  ],
+  "error": "Inference exceeded 55 seconds.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"scatter\",\"kind\":\"vector\",\"headline\":\"Near-Zero Correlation Can Hide a Strong Nonlinear Relationship\",\"title\":\"Compare Two Scatterplots\",\"height\":600,\"program\":\"const pts=[[[-3,-2],[-2,1],[-1,-1],[0,2],[1,0],[2,-2],[3,1]], [[-3,9],[-2,4],[-1,1],[0,0],[1,1],[2,4],[3,9]]]; const colors=['#355f97','#146c5a']; const boxes=[[90,120,340,340],[570,120,340,340]]; for(let p=0;p<2;p++){const [x,y,w,h]=boxes[p]; draw('line',{x1:x,y1:y+h/2,x2:x+w,y2:y+h/2,stroke:'#777','stroke-width':1});draw('line',{x1:x+w/2,y1:y,x2:x+w/2,y2:y+h,stroke:'#777','stroke-width':1}); draw('text',{x:x+w/2,y:y-26,'font-size':20,'font-weight':'bold','text-anchor':'middle'},p===0?'Independent':'Quadratic pattern'); draw('text',{x:x+w/2,y:y+h+32,'font-size':16,'text-anchor':'middle'},'x'); draw('text',{x:x-22,y:y+h/2,'font-size':16,'text-anchor':'middle'},'y'); for(const [a,b] of pts[p]){const sx=x+(a+4)/8*w, sy=y+h-(b+1)/11*h;draw('circle',{cx:sx,cy:sy,r:7,fill:colors[p]});} } draw('text',{x:500,y:540,'font-size':17,'text-anchor':'middle'},'Illustrative points; both have Pearson r near 0.');\"} \n{\"op\":\"panel\",\"id\":\"data\",\"kind\":\"plot\",\"title\":\"The Relationship Changes, but Linear Correlation Does Not\",\"x\":\"x\",\"y\":\"y\",\"series\":[{\"label\":\"Independent · illustrative\",\"points\":[[-3,-2],[-2,1],[-1,-1],[0,2],[1,0],[2,-2],[3,1]],\"tone\":\"blue\"},{\"label\":\"Nonlinear · y = x²\",\"points\":[[-3,9],[-2,4],[-1,1],[0,0],[1,1],[2,4],[3,9]],\"tone\":\"teal\"}],\"key\":\"Both examples are constructed to have near-zero linear correlation; the curved pattern is still strongly predictable.\"} \n{\"op\":\"delete\",\"id\":\"data\"} \n{\"op\":\"panel\",\"id\":\"scatter\",\"kind\":\"vector\",\"headline\":\"Near-Zero Correlation Can Hide a Strong Nonlinear Relationship\",\"title\":\"Independent Scatter Versus a Clear Curve\",\"height\":560,\"program\":\"const panels=[{x:90,title:'Independent (illustrative)',points:[[-3,-2],[-2,1],[-1,-1],[0,2],[1,0],[2,-2],[3,1]], color:'#355f97'},{x:550,title:'Nonlinear: y = x²',points:[[-3,9],[-2,4],[-1,1],[0,0],[1,1],[2,4],[3,9]],color:'#146c5a'}]; for(const p of panels){const x=p.x,y=125,w=350,h=330; draw('text',{x:x+w/2,y:88,'font-size':21,'font-weight':'bold','text-anchor':'middle'},p.title); draw('line',{x1:x,y1:y+h,x2:x+w,y2:y+h,stroke:'#555','stroke-width':2});draw('line',{x1:x,y1:y,x2:x,y2:y+h,stroke:'#555','stroke-width':2});draw('text',{x:x+w/2,y:y+h+29,'font-size':17,'text-anchor':'middle'},'x');draw('text',{x:x-24,y:y+h/2,'font-size':17,'text-anchor':'middle'},'y'); const X=v=>x+(v+3.5)/7*w; const Y=v=>y+h-(v+2)/12*h; if(p.title.includes('Nonlinear')){let d='';for(let i=0;i<=160;i++){const a=-3.4+6.8*i/160,b=a*a;d+=(i?'L':'M')+X(a)+','+Y(b);}draw('path',{d,fill:'none',stroke:'#146c5a','stroke-width':2,opacity:.55});} for(const [a,b] of p.points)draw('circle',{cx:X(a),cy:Y(b),r:7,fill:p.color});} draw('text',{x:500,y:525,'font-size':18,'text-anchor':'middle'},'Pearson r ≈ 0 in both: independence has no pattern; the quadratic is perfectly predictable from x.');\"} \n{\"op\":\"noop\"} \n{\"op\":\"panel\",\"id\":\"scatter\",\"kind\":\"vector\",\"headline\":\"Near-Zero Correlation Hides Nonlinear Structure\",\"title\":\"Independent Data Versus a Quadratic Pattern\",\"height\":600,\"program\":\"const panels=[{x:95,title:'Independent example',points:[[-3,-2],[-2,1],[-1,-1],[0,2],[1,0],[2,-2],[3,1]],color:'#355f97',xmin:-3.5,xmax:3.5,ymin:-3,ymax:3},{x:555,title:'Nonlinear example · y = x²',points:[[-3,9],[-2,4],[-1,1],[0,0],[1,1],[2,4],[3,9]],color:'#146c5a',xmin:-3.5,xmax:3.5,ymin:-1,ymax:10}]; for(const p of panels){const x=p.x,y=135,w=340,h=330; draw('text',{x:x+w/2,y:96,'font-size':21,'font-weight':'bold','text-anchor':'middle'},p.title); const X=v=>x+(v-p.xmin)/(p.xmax-p.xmin)*w, Y=v=>y+h-(v-p.ymin)/(p.ymax-p.ymin)*h; draw('line',{x1:x,y1:Y(0),x2:x+w,y2:Y(0),stroke:'#777','stroke-width':1}); draw('line',{x1:X(0),y1:y,x2:X(0),y2:y+h,stroke:'#777','stroke-width':1}); draw('text',{x:x+w/2,y:y+h+30,'font-size':17,'text-anchor':'middle'},'x'); draw('text',{x:x-22,y:y+h/2,'font-size':17,'text-anchor':'middle'},'y'); if(p.title.includes('quadratic')){let d='';for(let i=0;i<=160;i++){const a=-3.3+6.6*i/160;d+=(i?'L':'M')+X(a)+','+Y(a*a);}draw('path',{d,fill:'none',stroke:'#146c5a','stroke-width':2,opacity:.5});} for(const [a,b] of p.points)draw('circle',{cx:X(a),cy:Y(b),r:7,fill:p.color});} draw('text',{x:500,y:545,'font-size':18,'text-anchor':'middle'},'Illustrative data: Pearson r = 0 in both; zero linear correlation does not imply independence.');\"} \n{\"op\":\"noop\"} \n{\"op\":\"panel\",\"id\":\"scatter\",\"kind\":\"vector\",\"headline\":\"Near-Zero Correlation Does Not Mean No Relationship\",\"title\":\"Independent Scatter And A Nonlinear Pattern\",\"height\":600,\"program\":\"const panels=[{x:90,title:'Independent example',points:[[-3,-2],[-2,1],[-1,-1],[0,2],[1,0],[2,-2],[3,1]],color:'#355f97',yrange:[-3,3]},{x:550,title:'Nonlinear example · y = x²',points:[[-3,9],[-2,4],[-1,1],[0,0],[1,1],[2,4],[3,9]],color:'#146c5a',yrange:[-1,10]}]; for(const p of panels){const x=p.x,y=125,w=350,h=340; draw('text',{x:x+w/2,y:88,'font-size':21,'font-weight':'bold','text-anchor':'middle'},p.title); const X=v=>x+(v+3.5)/7*w,Y=v=>y+h-(v-p.yrange[0])/(p.yrange[1]-p.yrange[0])*h; draw('line',{x1:x,y1:Y(0),x2:x+w,y2:Y(0),stroke:'#777','stroke-width':1}); draw('line',{x1:X(0),y1:y,x2:X(0),y2:y+h,stroke:'#777','stroke-width':1}); for(const [a,b] of p.points)draw('circle',{cx:X(a),cy:Y(b),r:7,fill:p.color}); draw('text',{x:x+w/2,y:y+h+30,'font-size':17,'text-anchor':'middle'},'x'); draw('text',{x:x-23,y:y+h/2,'font-size':17,'text-anchor':'middle'},'y'); if(p.title.includes('quadratic')){let d='';for(let i=0;i<=160;i++){const a=-3.3+6.6*i/160;d+=(i?'L':'M')+X(a)+','+Y(a*a);}draw('path',{d,fill:'none',stroke:'#146c5a','stroke-width':2,opacity:.55});}} draw('text',{x:500,y:540,'font-size':18,'text-anchor':'middle'},'Illustrative points · Pearson r = 0 for both examples');\"} \n{\"op\":\"noop\"} \n{\"op\":\"panel\",\"id\":\"scatter\",\"kind\":\"vector\",\"headline\":\"Near-Zero Correlation Can Hide a Strong Nonlinear Relationship\",\"title\":\"Independent Data Versus a Quadratic Pattern\",\"height\":600,\"program\":\"const panels=[{x:90,title:'Independent example',points:[[-3,-2],[-2,1],[-1,-1],[0,2],[1,0],[2,-2],[3,1]],color:'#355f97',yrange:[-3,3]},{x:550,title:'Nonlinear example · y = x²',points:[[-3,9],[-2,4],[-1,1],[0,0],[1,1],[2,4],[3,9]],color:'#146c5a',yrange:[-1,10]}]; for(const p of panels){const x=p.x,y=125,w=350,h=340; draw('text',{x:x+w/2,y:88,'font-size':21,'font-weight':'bold','text-anchor':'middle'},p.title); const X=v=>x+(v+3.5)/7*w,Y=v=>y+h-(v-p.yrange[0])/(p.yrange[1]-p.yrange[0])*h; draw('line',{x1:x,y1:Y(0),x2:x+w,y2:Y(0),stroke:'#777','stroke-width':1}); draw('line',{x1:X(0),y1:y,x2:X(0),y2:y+h,stroke:'#777','stroke-width':1}); for(const [a,b] of p.points)draw('circle',{cx:X(a),cy:Y(b),r:7,fill:p.color}); draw('text',{x:x+w/2,y:y+h+30,'font-size':17,'text-anchor':'middle'},'x'); draw('text',{x:x-23,y:y+h/2,'font-size':17,'text-anchor':'middle'},'y'); if(p.title.includes('quadratic')){let d='';for(let i=0;i<=160;i++){const a=-3.3+6.6*i/160;d+=(i?'L':'M')+X(a)+','+Y(a*a);}draw('path',{d,fill:'none',stroke:'#146c5a','stroke-width':2,opacity:.55});}} draw('text',{x:500,y:540,'font-size':18,'text-anchor':'middle'},'Illustrative points · Pearson r = 0 in both examples');\"} \n{\"op\":\"noop\"} \n{\"op\":\"panel\",\"id\":\"scatter\",\"kind\":\"vector\",\"headline\":\"Near-Zero Correlation Can Hide a Strong Nonlinear Relationship\",\"title\":\"Independent Scatter Versus A Quadratic Pattern\",\"height\":600,\"program\":\"const panels=[{x:100,title:'Independent example',pts:[[-3,-2],[-2,1],[-1,-1],[0,2],[1,0],[2,-2],[3,1]],color:'#355f97',yr:[-3,3]},{x:550,title:'Nonlinear example · y = x²',pts:[[-3,9],[-2,4],[-1,1],[0,0],[1,1],[2,4],[3,9]],color:'#146c5a',yr:[-1,10]}]; for(const p of panels){const x=p.x,y=135,w=330,h=320; const X=v=>x+(v+3.5)/7*w,Y=v=>y+h-(v-p.yr[0])/(p.yr[1]-p.yr[0])*h; draw('text',{x:x+w/2,y:95,'font-size':21,'font-weight':'bold','text-anchor':'middle'},p.title);draw('line',{x1:x,y1:Y(0),x",
+  "status": "failed",
+  "elapsedMs": 55007,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "scatter",
+        "labelCount": 7,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

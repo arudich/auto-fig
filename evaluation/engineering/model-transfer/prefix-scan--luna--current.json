@@ -1,0 +1,153 @@
+{
+  "id": "prefix-scan",
+  "model": "gpt-6-luna",
+  "condition": "current",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "scan",
+      "kind": "vector",
+      "headline": "Exclusive Prefix Sum: Up-Sweep Totals Become Down-Sweep Offsets",
+      "title": "Trace the value at index 5 through an eight-value Blelloch scan",
+      "height": 760,
+      "program": "const xs=[165,500,835]; const ys=[155,275,395,515]; const leafY=635; const pos=(col,level,index)=>[xs[col]+(index+0.5)*90/(2**level),ys[level]]; // custom layout uses per-level interval centers\nfunction p(col,l,i){let span=360/(2**l);return [xs[col]-180+(i+0.5)*span,ys[l]]}\nfunction edge(a,b,c){fig.line(a,b,c,2)}\nfunction node(x,y,label,highlight=false){draw('circle',{cx:x,cy:y,r:23,fill:highlight?'#c4e8dd':'#f2f4f6',stroke:highlight?'#146c5a':'#667085','stroke-width':2});fig.text(x,y+1,String(label),17,highlight?'#146c5a':'#202938')}\nconst input=[3,1,7,0,4,1,6,3];\nfig.text(xs[0],48,'Input',22,'#202938');fig.text(xs[1],48,'Up-Sweep · Combine',22,'#202938');fig.text(xs[2],48,'Down-Sweep · Prefixes',22,'#202938');\n// input leaves, aligned to 8 slots; highlight index 5\nfor(let i=0;i<8;i++){let x=xs[0]-180+(i+.5)*45; draw('rect',{x:x-20,y:leafY-20,width:40,height:40,rx:6,fill:i===5?'#c4e8dd':'#f2f4f6',stroke:i===5?'#146c5a':'#667085','stroke-width':2});fig.text(x,leafY+1,String(input[i]),17,i===5?'#146c5a':'#202938');fig.text(x,leafY+49,String(i),13,'#667085')}\n// up sweep full binary tree; leaves then sums\nlet sums={};for(let i=0;i<8;i++)sums[`0-${i}`]=input[i];\nfor(let l=1;l<=3;l++){let n=8/(2**l);for(let i=0;i<n;i++)sums[`${l}-${i}`]=sums[`${l-1}-${2*i}`]+sums[`${l-1}-${2*i+1}`]}\nfor(let l=1;l<=3;l++)for(let i=0;i<8/(2**l);i++){let a=p(1,l-1,2*i),b=p(1,l-1,2*i+1),q=p(1,l,i);edge(q,a,'#98a2b3');edge(q,b,'#98a2b3');node(q[0],q[1],sums[`${l}-${i}`],(l===1&&i===2)||(l===2&&i===1));}\n// depict leaf-level values under up tree\nfor(let i=0;i<8;i++){let x=xs[1]-180+(i+.5)*45;fig.text(x,leafY,String(input[i]),15,i===5?'#146c5a':'#667085')}\n// Down sweep incoming prefix values at tree nodes. Root starts at zero; children receive prefix, prefix+left total.\nlet pref={\"3-0\":0};for(let l=3;l>=1;l--){for(let i=0;i<8/(2**l);i++){let q=p(2,l,i),left=p(2,l-1,2*i),right=p(2,l-1,2*i+1),v=pref[`${l}-${i}`],lt=sums[`${l-1}-${2*i}`];edge(q,left,'#98a2b3');edge(q,right,'#98a2b3');pref[`${l-1}-${2*i}`]=v;pref[`${l-1}-${2*i+1}`]=v+lt;}}\nfor(let l=1;l<=3;l++)for(let i=0;i<8/(2**l);i++){let q=p(2,l,i);node(q[0],q[1],pref[`${l}-${i}`],l===2&&i===1)}\nfor(let i=0;i<8;i++){let x=xs[2]-180+(i+.5)*45;draw('rect',{x:x-20,y:leafY-20,width:40,height:40,rx:6,fill:i===5?'#c4e8dd':'#f2f4f6',stroke:i===5?'#146c5a':'#667085','stroke-width':2});fig.text(x,leafY+1,String(pref[`0-${i}`]),16,i===5?'#146c5a':'#202938');fig.text(x,leafY+49,String(i),13,'#667085')}\nfig.text(500,715,'Exclusive means output[i] = sum of inputs before i; the root total (25) is not an output.',17,'#344054');fig.text(836,690,'Index 5: 1 joins 4 → 5, then 4+5 → 9; its prefix is 11+4 = 15.',15,'#146c5a');"
+    }
+  ],
+  "prompt": "Compute an exclusive prefix sum on eight values. Make one leaf’s value traceable through the up-sweep and down-sweep.",
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Compute an exclusive prefix sum on eight values. Make one leaf’s value traceable through the up-sweep and down-sweep."
+  },
+  "timeoutSeconds": 55,
+  "reasoningEffort": "low",
+  "firstTextMs": 8258,
+  "firstRenderedPanelMs": 30312,
+  "panels": [
+    {
+      "id": "scan",
+      "kind": "vector",
+      "readyMs": 30312,
+      "renderMs": 140.94
+    }
+  ],
+  "usage": {
+    "input_tokens": 6202,
+    "input_tokens_details": {
+      "cached_tokens": 6016,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1618,
+    "output_tokens_details": {
+      "reasoning_tokens": 391
+    },
+    "total_tokens": 7820,
+    "attribution": {
+      "items": {
+        "msg_0db8137587fc7c2e016b0b8557384087d2992f5c90a5615f3b": {
+          "input_tokens": 43,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 43,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0db8137587fc7c2e016b0b855f10c887d2a97abf2081140677": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1227,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1227
+            }
+          ]
+        },
+        "rs_0db8137587fc7c2e016b0b855ef50487d2a0209e2dfc72fe62": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 391
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6157,
+          "cached_tokens": 6016,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 30313,
+  "charsPerSecond": 132,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"scan\",\"kind\":\"vector\",\"headline\":\"Exclusive Prefix Sum: Up-Sweep Totals Become Down-Sweep Offsets\",\"title\":\"Trace the value at index 5 through an eight-value Blelloch scan\",\"height\":760,\"program\":\"const xs=[165,500,835]; const ys=[155,275,395,515]; const leafY=635; const pos=(col,level,index)=>[xs[col]+(index+0.5)*90/(2**level),ys[level]]; // custom layout uses per-level interval centers\\nfunction p(col,l,i){let span=360/(2**l);return [xs[col]-180+(i+0.5)*span,ys[l]]}\\nfunction edge(a,b,c){fig.line(a,b,c,2)}\\nfunction node(x,y,label,highlight=false){draw('circle',{cx:x,cy:y,r:23,fill:highlight?'#c4e8dd':'#f2f4f6',stroke:highlight?'#146c5a':'#667085','stroke-width':2});fig.text(x,y+1,String(label),17,highlight?'#146c5a':'#202938')}\\nconst input=[3,1,7,0,4,1,6,3];\\nfig.text(xs[0],48,'Input',22,'#202938');fig.text(xs[1],48,'Up-Sweep · Combine',22,'#202938');fig.text(xs[2],48,'Down-Sweep · Prefixes',22,'#202938');\\n// input leaves, aligned to 8 slots; highlight index 5\\nfor(let i=0;i<8;i++){let x=xs[0]-180+(i+.5)*45; draw('rect',{x:x-20,y:leafY-20,width:40,height:40,rx:6,fill:i===5?'#c4e8dd':'#f2f4f6',stroke:i===5?'#146c5a':'#667085','stroke-width':2});fig.text(x,leafY+1,String(input[i]),17,i===5?'#146c5a':'#202938');fig.text(x,leafY+49,String(i),13,'#667085')}\\n// up sweep full binary tree; leaves then sums\\nlet sums={};for(let i=0;i<8;i++)sums[`0-${i}`]=input[i];\\nfor(let l=1;l<=3;l++){let n=8/(2**l);for(let i=0;i<n;i++)sums[`${l}-${i}`]=sums[`${l-1}-${2*i}`]+sums[`${l-1}-${2*i+1}`]}\\nfor(let l=1;l<=3;l++)for(let i=0;i<8/(2**l);i++){let a=p(1,l-1,2*i),b=p(1,l-1,2*i+1),q=p(1,l,i);edge(q,a,'#98a2b3');edge(q,b,'#98a2b3');node(q[0],q[1],sums[`${l}-${i}`],(l===1&&i===2)||(l===2&&i===1));}\\n// depict leaf-level values under up tree\\nfor(let i=0;i<8;i++){let x=xs[1]-180+(i+.5)*45;fig.text(x,leafY,String(input[i]),15,i===5?'#146c5a':'#667085')}\\n// Down sweep incoming prefix values at tree nodes. Root starts at zero; children receive prefix, prefix+left total.\\nlet pref={\\\"3-0\\\":0};for(let l=3;l>=1;l--){for(let i=0;i<8/(2**l);i++){let q=p(2,l,i),left=p(2,l-1,2*i),right=p(2,l-1,2*i+1),v=pref[`${l}-${i}`],lt=sums[`${l-1}-${2*i}`];edge(q,left,'#98a2b3');edge(q,right,'#98a2b3');pref[`${l-1}-${2*i}`]=v;pref[`${l-1}-${2*i+1}`]=v+lt;}}\\nfor(let l=1;l<=3;l++)for(let i=0;i<8/(2**l);i++){let q=p(2,l,i);node(q[0],q[1],pref[`${l}-${i}`],l===2&&i===1)}\\nfor(let i=0;i<8;i++){let x=xs[2]-180+(i+.5)*45;draw('rect',{x:x-20,y:leafY-20,width:40,height:40,rx:6,fill:i===5?'#c4e8dd':'#f2f4f6',stroke:i===5?'#146c5a':'#667085','stroke-width':2});fig.text(x,leafY+1,String(pref[`0-${i}`]),16,i===5?'#146c5a':'#202938');fig.text(x,leafY+49,String(i),13,'#667085')}\\nfig.text(500,715,'Exclusive means output[i] = sum of inputs before i; the root total (25) is not an output.',17,'#344054');fig.text(836,690,'Index 5: 1 joins 4 → 5, then 4+5 → 9; its prefix is 11+4 = 15.',15,'#146c5a');\"}",
+  "status": "complete",
+  "elapsedMs": 30313,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "scan",
+        "labelCount": 59,
+        "clipped": [
+          "11",
+          "16",
+          "22",
+          "Index 5: 1 joins 4 → 5, then 4+5 → 9; its prefix is 11+4 = 15."
+        ],
+        "overlaps": [
+          [
+            "Index 5: 1 joins 4 → 5, then 4+5 → 9; its prefix is 11+4 = 15.",
+            "0"
+          ],
+          [
+            "Index 5: 1 joins 4 → 5, then 4+5 → 9; its prefix is 11+4 = 15.",
+            "1"
+          ],
+          [
+            "Index 5: 1 joins 4 → 5, then 4+5 → 9; its prefix is 11+4 = 15.",
+            "2"
+          ],
+          [
+            "Index 5: 1 joins 4 → 5, then 4+5 → 9; its prefix is 11+4 = 15.",
+            "3"
+          ],
+          [
+            "Index 5: 1 joins 4 → 5, then 4+5 → 9; its prefix is 11+4 = 15.",
+            "4"
+          ],
+          [
+            "Index 5: 1 joins 4 → 5, then 4+5 → 9; its prefix is 11+4 = 15.",
+            "5"
+          ],
+          [
+            "Index 5: 1 joins 4 → 5, then 4+5 → 9; its prefix is 11+4 = 15.",
+            "6"
+          ],
+          [
+            "Index 5: 1 joins 4 → 5, then 4+5 → 9; its prefix is 11+4 = 15.",
+            "7"
+          ]
+        ],
+        "overlapCount": 8
+      }
+    ]
+  }
+}

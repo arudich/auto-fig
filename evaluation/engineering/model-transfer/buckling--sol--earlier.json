@@ -1,0 +1,138 @@
+{
+  "id": "buckling",
+  "model": "gpt-6.2-sol",
+  "condition": "earlier",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "buckling",
+      "kind": "vector",
+      "span": "full",
+      "headline": "Why Slender Columns Buckle Before Yielding",
+      "title": "A small sideways bow gives the compressive load leverage",
+      "height": 580,
+      "program": "const ink='#202a35',gray='#5d6976',blue='#355f97',red='#a12e36',teal='#146c5a'; const line=(x1,y1,x2,y2,c=ink,w=2,extra={})=>draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,...extra}); const txt=(x,y,s,c=ink,z=22,b=400,a='start')=>draw('text',{x,y,fill:c,'font-size':z,'font-weight':b,'text-anchor':a},s); const arrow=(x1,y1,x2,y2,c)=>{line(x1,y1,x2,y2,c,3);const a=Math.atan2(y2-y1,x2-x1);draw('polygon',{points:[[x2,y2],[x2-12*Math.cos(a-.45),y2-12*Math.sin(a-.45)],[x2-12*Math.cos(a+.45),y2-12*Math.sin(a+.45)]].map(p=>p.join(',')).join(' '),fill:c});}; const x=173,y=115,h=292,d=114,m=y+h/2; line(x,55,x,465,gray,2,{'stroke-dasharray':'7 7'}); const path=Array.from({length:97},(_,i)=>{const t=i/96;return (i?'L':'M')+(x+d*Math.sin(Math.PI*t))+','+(y+h*t);}).join(' '); draw('path',{d:path,fill:'none',stroke:blue,'stroke-width':12,'stroke-linecap':'round'}); for(const yy of [y,y+h]) draw('circle',{cx:x,cy:yy,r:8,fill:'#fff',stroke:ink,'stroke-width':2}); arrow(x,49,x,102,red);arrow(x,473,x,420,red);txt(x+21,78,'P',red,24,700);txt(x+21,465,'P',red,24,700); line(x,m-10,x,m+10,gray,2);arrow(x+5,m,x+d-8,m,ink);draw('circle',{cx:x+d,cy:m,r:5,fill:ink});txt(x+d/2,m-14,'δ',ink,25,700,'middle');txt(57,301,'Load line',gray,18);line(142,294,164,275,gray,1.5);txt(230,389,'Bowed column',blue,19,600);txt(393,104,'At the middle of the bow',ink,26,700);txt(393,152,'P × δ  bends it farther',red,28,700);txt(393,183,'The load acts along the dashed line, a',gray,22);txt(393,212,'distance δ from the middle of the column.',gray,22);txt(393,267,'Elastic bending resists the bow',blue,25,700);txt(393,300,'A bigger bow increases both the load’s bending',gray,22);txt(393,329,'moment and the column’s elastic resistance.',gray,22);txt(393,384,'The critical load is where the two balance.',ink,23,600);txt(173,502,'Pin-ended column · bow exaggerated',gray,18,400,'middle'); for(const q of [{x:391,w:263,c:teal,f:'#c4e8dd',a:'Below the critical load',b:'A small bow tends to shrink.'},{x:672,w:292,c:red,f:'#f9d9d8',a:'Above the critical load',b:'A small bow tends to grow.'}]){draw('rect',{x:q.x,y:419,width:q.w,height:89,rx:9,fill:q.f});txt(q.x+15,451,q.a,q.c,21,700);txt(q.x+15,482,q.b,q.c,18);} txt(500,556,'Buckling is a loss of stability. The material does not have to yield.',ink,24,700,'middle');"
+    },
+    {
+      "op": "panel",
+      "id": "slenderness",
+      "kind": "vector",
+      "span": "full",
+      "title": "Double the length and the elastic buckling stress falls to one quarter",
+      "height": 360,
+      "program": "const ink='#202a35',gray='#5d6976',blue='#355f97',red='#a12e36',teal='#146c5a'; const E=200000,r=10,yieldStress=250,applied=100; const X=s=>242+2.58*s;const txt=(x,y,s,c=ink,z=22,b=400,a='start')=>draw('text',{x,y,fill:c,'font-size':z,'font-weight':b,'text-anchor':a},s);const line=(x1,y1,x2,y2,c,w=2,d)=>draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,...(d?{'stroke-dasharray':d}:{})}); txt(37,35,'Euler buckling stress:  σcr = π²E / (L/r)²',ink,27,700);txt(37,69,'Illustrative pin-ended steel columns · same cross-section (radius of gyration r = 10 mm), E = 200 GPa',gray,19); const rows=[1000,2000].map((L,i)=>({L,y:155+84*i,s:Math.PI**2*E/(L/r)**2})); for(const {L,y,s} of rows){const stable=applied<s;txt(37,y-5,'L = '+L/1000+' m',ink,25,700);txt(37,y+24,stable?'Stable at 100 MPa':'Buckles before 100 MPa',stable?teal:red,18,600);draw('rect',{x:X(0),y:y-21,width:X(yieldStress)-X(0),height:24,rx:3,fill:'#edf0f4'});draw('rect',{x:X(0),y:y-21,width:X(s)-X(0),height:24,rx:3,fill:'#d9e8fa'});line(X(s),y-25,X(s),y+7,blue,4);txt(X(s)-5,y+30,s.toFixed(1)+' MPa',blue,20,700,'end');} for(const q of [{s:applied,label:'Applied: 100 MPa',c:ink},{s:yieldStress,label:'Yield: 250 MPa',c:red}]){line(X(q.s),112,X(q.s),275,q.c,2,'6 5');txt(X(q.s),104,q.label,q.c,19,700,'middle');} txt(37,321,'At the same 100 MPa, only the longer column has crossed its buckling threshold.',ink,22,700);"
+    }
+  ],
+  "prompt": "Why can a slender column lose stability below the material yield stress?",
+  "instructionsSha256": "e3d2f722e5436d566205d38dc46b849929e1ba31088c989469b74530296a8d1a",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Why can a slender column lose stability below the material yield stress?"
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 5180,
+  "firstRenderedPanelMs": 23605,
+  "panels": [
+    {
+      "id": "buckling",
+      "kind": "vector",
+      "readyMs": 23605,
+      "renderMs": 146.49
+    },
+    {
+      "id": "slenderness",
+      "kind": "vector",
+      "readyMs": 35674,
+      "renderMs": 115.12
+    }
+  ],
+  "usage": {
+    "input_tokens": 2744,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1730,
+    "output_tokens_details": {
+      "reasoning_tokens": 173
+    },
+    "total_tokens": 4474,
+    "attribution": {
+      "items": {
+        "msg_0453ac3a26fd5fb0016b0b8576b8f487d28a021e17fa6d9ef0": {
+          "input_tokens": 30,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 30,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0453ac3a26fd5fb0016b0b857b8a0487d294eab4cc87067640": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1557,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1557
+            }
+          ]
+        },
+        "rs_0453ac3a26fd5fb0016b0b857b79d487d2a6569e4c4e646ade": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 173
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 2712,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 35675,
+  "charsPerSecond": 133,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"buckling\",\"kind\":\"vector\",\"span\":\"full\",\"headline\":\"Why Slender Columns Buckle Before Yielding\",\"title\":\"A small sideways bow gives the compressive load leverage\",\"height\":580,\"program\":\"const ink='#202a35',gray='#5d6976',blue='#355f97',red='#a12e36',teal='#146c5a'; const line=(x1,y1,x2,y2,c=ink,w=2,extra={})=>draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,...extra}); const txt=(x,y,s,c=ink,z=22,b=400,a='start')=>draw('text',{x,y,fill:c,'font-size':z,'font-weight':b,'text-anchor':a},s); const arrow=(x1,y1,x2,y2,c)=>{line(x1,y1,x2,y2,c,3);const a=Math.atan2(y2-y1,x2-x1);draw('polygon',{points:[[x2,y2],[x2-12*Math.cos(a-.45),y2-12*Math.sin(a-.45)],[x2-12*Math.cos(a+.45),y2-12*Math.sin(a+.45)]].map(p=>p.join(',')).join(' '),fill:c});}; const x=173,y=115,h=292,d=114,m=y+h/2; line(x,55,x,465,gray,2,{'stroke-dasharray':'7 7'}); const path=Array.from({length:97},(_,i)=>{const t=i/96;return (i?'L':'M')+(x+d*Math.sin(Math.PI*t))+','+(y+h*t);}).join(' '); draw('path',{d:path,fill:'none',stroke:blue,'stroke-width':12,'stroke-linecap':'round'}); for(const yy of [y,y+h]) draw('circle',{cx:x,cy:yy,r:8,fill:'#fff',stroke:ink,'stroke-width':2}); arrow(x,49,x,102,red);arrow(x,473,x,420,red);txt(x+21,78,'P',red,24,700);txt(x+21,465,'P',red,24,700); line(x,m-10,x,m+10,gray,2);arrow(x+5,m,x+d-8,m,ink);draw('circle',{cx:x+d,cy:m,r:5,fill:ink});txt(x+d/2,m-14,'δ',ink,25,700,'middle');txt(57,301,'Load line',gray,18);line(142,294,164,275,gray,1.5);txt(230,389,'Bowed column',blue,19,600);txt(393,104,'At the middle of the bow',ink,26,700);txt(393,152,'P × δ  bends it farther',red,28,700);txt(393,183,'The load acts along the dashed line, a',gray,22);txt(393,212,'distance δ from the middle of the column.',gray,22);txt(393,267,'Elastic bending resists the bow',blue,25,700);txt(393,300,'A bigger bow increases both the load’s bending',gray,22);txt(393,329,'moment and the column’s elastic resistance.',gray,22);txt(393,384,'The critical load is where the two balance.',ink,23,600);txt(173,502,'Pin-ended column · bow exaggerated',gray,18,400,'middle'); for(const q of [{x:391,w:263,c:teal,f:'#c4e8dd',a:'Below the critical load',b:'A small bow tends to shrink.'},{x:672,w:292,c:red,f:'#f9d9d8',a:'Above the critical load',b:'A small bow tends to grow.'}]){draw('rect',{x:q.x,y:419,width:q.w,height:89,rx:9,fill:q.f});txt(q.x+15,451,q.a,q.c,21,700);txt(q.x+15,482,q.b,q.c,18);} txt(500,556,'Buckling is a loss of stability. The material does not have to yield.',ink,24,700,'middle');\"}\n{\"op\":\"panel\",\"id\":\"slenderness\",\"kind\":\"vector\",\"span\":\"full\",\"title\":\"Double the length and the elastic buckling stress falls to one quarter\",\"height\":360,\"program\":\"const ink='#202a35',gray='#5d6976',blue='#355f97',red='#a12e36',teal='#146c5a'; const E=200000,r=10,yieldStress=250,applied=100; const X=s=>242+2.58*s;const txt=(x,y,s,c=ink,z=22,b=400,a='start')=>draw('text',{x,y,fill:c,'font-size':z,'font-weight':b,'text-anchor':a},s);const line=(x1,y1,x2,y2,c,w=2,d)=>draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,...(d?{'stroke-dasharray':d}:{})}); txt(37,35,'Euler buckling stress:  σcr = π²E / (L/r)²',ink,27,700);txt(37,69,'Illustrative pin-ended steel columns · same cross-section (radius of gyration r = 10 mm), E = 200 GPa',gray,19); const rows=[1000,2000].map((L,i)=>({L,y:155+84*i,s:Math.PI**2*E/(L/r)**2})); for(const {L,y,s} of rows){const stable=applied<s;txt(37,y-5,'L = '+L/1000+' m',ink,25,700);txt(37,y+24,stable?'Stable at 100 MPa':'Buckles before 100 MPa',stable?teal:red,18,600);draw('rect',{x:X(0),y:y-21,width:X(yieldStress)-X(0),height:24,rx:3,fill:'#edf0f4'});draw('rect',{x:X(0),y:y-21,width:X(s)-X(0),height:24,rx:3,fill:'#d9e8fa'});line(X(s),y-25,X(s),y+7,blue,4);txt(X(s)-5,y+30,s.toFixed(1)+' MPa',blue,20,700,'end');} for(const q of [{s:applied,label:'Applied: 100 MPa',c:ink},{s:yieldStress,label:'Yield: 250 MPa',c:red}]){line(X(q.s),112,X(q.s),275,q.c,2,'6 5');txt(X(q.s),104,q.label,q.c,19,700,'middle');} txt(37,321,'At the same 100 MPa, only the longer column has crossed its buckling threshold.',ink,22,700);\"}",
+  "status": "complete",
+  "elapsedMs": 35675,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "buckling",
+        "labelCount": 19,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      },
+      {
+        "id": "slenderness",
+        "labelCount": 11,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}
