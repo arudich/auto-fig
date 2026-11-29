@@ -1,0 +1,54 @@
+{
+  "id": "p-norm-unit-balls-diamond-disc-square",
+  "model": "local",
+  "mode": "local",
+  "condition": "original",
+  "sourceBytes": 2771,
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "One Point, Three Unit Balls",
+      "height": 565,
+      "program": "const ink=colors.black.ink, gray=colors.neutral.ink, l1=colors.orange.ink, l2=colors.blue.ink, li=colors.teal.ink, p=colors.purple.ink; const A=(x,y)=>[275+190*x,270-190*y]; const seg=(a,b,c,width=1.5)=>fig.line(A(...a),A(...b),c,width); const dot=(x,y,r,c)=>{const q=A(x,y);fig.circle(q[0],q[1],r,c);}; const poly=(pts,c,fill)=>{const q=pts.map(v=>A(...v));fig.path([...q,q[0]],c,fill,2.6);}; const bold=(x,y,s,c=ink)=>draw('text',{x,y,fill:c,'font-size':16,'font-weight':700},s); const dash=(a,b,c)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':1.5,'stroke-dasharray':'5 5'}); bold(85,39,'Shared Axes'); poly([[-1,-1],[1,-1],[1,1],[-1,1]],li,colors.teal.fill); draw('circle',{cx:275,cy:270,r:190,fill:colors.blue.fill,stroke:l2,'stroke-width':2.6}); poly([[1,0],[0,1],[-1,0],[0,-1]],l1,colors.orange.fill); seg([-1.15,0],[1.15,0],gray); seg([0,-1.15],[0,1.15],gray); fig.text(501,276,'$x$',17,gray); fig.text(282,52,'$y$',17,gray); fig.text(261,288,'$0$',13,gray,'end'); dash(A(0,0),A(1,1),gray); dot(.5,.5,4,l1); dot(1,1,4,li); for(const q of [[1,0],[-1,0],[0,1],[0,-1]])dot(...q,4.8,ink); fig.text(465,292,'$1$',14,ink,'middle'); fig.text(85,292,'$-1$',14,ink,'middle'); fig.text(262,74,'$1$',14,ink,'end'); fig.text(263,479,'$-1$',14,ink,'end'); dot(.7,.7,5.5,p); fig.line(A(.7,.7),[437,149],p,1.4); fig.text(443,154,'$P$',18,p); bold(548,39,'Distance From the Origin'); fig.text(548,68,'A point is inside when its distance is less than $1$.',17,ink); const card=(y,c,fill,norm,result,eq)=>{draw('rect',{x:548,y,width:400,height:67,rx:9,fill});draw('rect',{x:548,y,width:4,height:67,rx:2,fill:c});fig.text(564,y+23,norm,18,c);bold(842,y+23,result,c);fig.text(564,y+50,eq,19,ink);}; card(87,l1,colors.orange.fill,'$L_1$','Outside','$0.7+0.7=1.4>1$'); card(163,l2,colors.blue.fill,'$L_2$','Inside','$\\\\sqrt{0.7^2+0.7^2}\\\\approx0.990<1$'); card(239,li,colors.teal.fill,'$L_\\\\infty$','Inside','$\\\\max(0.7,0.7)=0.7<1$'); bold(548,347,'A Close Look Along the Diagonal'); fig.text(548,373,'On $(t,t)$, $P$ stops just short of the circle.',16,ink); const T=t=>568+(t-.694)*360/.02; const z=1/Math.sqrt(2); fig.line([568,411],[928,411],gray,1.5); fig.line([568,411],[T(z),411],l2,4); for(const [t,c] of [[.7,p],[z,l2]]){fig.line([T(t),399],[T(t),422],c,2);fig.circle(T(t),411,4.6,c);} fig.text(T(.7),446,'$P$: $t=0.700$',16,p,'middle'); fig.text(T(z),446,'$L_2$: $t\\\\approx0.707$',16,l2,'middle'); draw('rect',{x:85,y:500,width:863,height:52,rx:9,fill:colors.neutral.fill}); bold(103,531,'Shared Axis Points'); fig.text(281,531,'At $(\\\\pm1,0)$ and $(0,\\\\pm1)$, only one coordinate is nonzero. All three norms give $1$.',16,ink);",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 26,
+        "clipped": [
+          "At $(\\pm1,0)$ and $(0,\\pm1)$, only one coordinate is nonzero. All three norms give $1$."
+        ],
+        "overlaps": [
+          [
+            "At $(\\pm1,0)$ and $(0,\\pm1)$, only one coordinate is nonzero. All three norms give $1$.",
+            "Shared Axis Points"
+          ],
+          [
+            "$\\max(0.7,0.7)=0.7<1$",
+            "$1$"
+          ]
+        ],
+        "overlapCount": 2
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 239,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 239,
+      "renderMs": 238.51
+    }
+  ],
+  "totalMs": 239,
+  "charsPerSecond": 11615,
+  "status": "complete"
+}

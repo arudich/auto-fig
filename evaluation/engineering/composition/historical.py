@@ -17,24 +17,24 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 
 
-def select(atlas, all_kinds=False):
+def select(atlas, all_kinds=False, all_models=False, all_panels=False):
     seen = {}
     for row in json.loads(atlas.read_bytes()):
-        if row['model'] != 'sol' or row['group'] in ('offline replays','Sol report generation'):
+        if (not all_models and row['model'] != 'sol') or row['group'] in ('offline replays','Sol report generation'):
             continue
         file = ROOT / row['path']
         record = json.loads(file.read_bytes())
-        if (not isinstance(record,dict) or record.get('model') != 'gpt-6.2-sol' or
-                record.get('mode') in ('local','offline')):
+        if (not isinstance(record,dict) or record.get('mode') in ('local','offline') or
+                (not all_models and record.get('model') != 'gpt-6.2-sol')):
             continue
-        panel = next((panel for panel in record.get('commands', []) if panel.get('op') == 'panel'
-                      and (all_kinds or panel.get('kind') in ('vector', 'frames'))), None)
-        if panel is None:
-            continue
-        key = sha256(json.dumps(panel,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
-        if key not in seen:
-            seen[key]=dict(panel=panel,sources=[])
-        seen[key]['sources'].append(row['path'])
+        panels = [panel for panel in record.get('commands', []) if panel.get('op') == 'panel'
+                  and (all_kinds or panel.get('kind') in ('vector', 'frames'))]
+        for panel in panels if all_panels else panels[:1]:
+            key = sha256(json.dumps(panel,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
+            if key not in seen:
+                seen[key] = dict(panel=panel,sources=[])
+            if row['path'] not in seen[key]['sources']:
+                seen[key]['sources'].append(row['path'])
     return seen
 
 
@@ -63,8 +63,8 @@ def batch(location, cases, workers):
         return dict(pool.map(replay,cases.items(),chunksize=6))
 
 
-def run(atlas, previous, workers, all_kinds=False):
-    cases = select(atlas, all_kinds)
+def run(atlas, previous, workers, all_kinds=False, all_models=False, all_panels=False):
+    cases = select(atlas, all_kinds, all_models, all_panels)
     files=subprocess.check_output(['git','ls-tree','--name-only',previous],cwd=ROOT,text=True).splitlines()
     files=[file for file in files if Path(file).suffix in ('.py','.md','.js','.json')]
     with TemporaryDirectory(prefix='autofig-layout-baseline-') as path:
@@ -83,6 +83,7 @@ def run(atlas, previous, workers, all_kinds=False):
     return dict(atlasSha256=sha256(atlas.read_bytes()).hexdigest(),baseline=previous,
                 candidate=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
                 uniquePanels=len(entries),kinds=Counter(row['kind'] for row in entries),
+                allModels=all_models, allPanels=all_panels,
                 transitions=Counter(row['transition'] for row in entries),
                 medianRenderMs={state:round(median(row[state]['renderMs'] for row in entries
                                                    if row[state]['status']=='complete'),3)
@@ -96,5 +97,8 @@ if __name__=='__main__':
     parser.add_argument('--atlas',type=Path,default=ROOT/'evaluation/report/observations.json')
     parser.add_argument('--workers',type=int,default=4)
     parser.add_argument('--all-kinds', action='store_true', help='Include every archived first panel format.')
+    parser.add_argument('--all-models', action='store_true', help='Include saved panels from every earlier model.')
+    parser.add_argument('--all-panels', action='store_true', help='Check every saved panel in each response.')
     args=parser.parse_args()
-    print(json.dumps(run(args.atlas, args.baseline, args.workers, args.all_kinds), ensure_ascii=False, indent=2))
+    print(json.dumps(run(args.atlas, args.baseline, args.workers, args.all_kinds, args.all_models, args.all_panels),
+                     ensure_ascii=False, indent=2))

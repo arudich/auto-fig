@@ -75,8 +75,24 @@ def reference(arm, case=None):
     raise ValueError('Unknown reference.')
 
 
+def planned_calls(plan):
+    arms = [arm['id'] for arm in plan['arms']]
+    cases = plan['cases']
+    identifiers = [case['id'] for case in cases]
+    if len(set(arms)) != len(arms) or len(set(identifiers)) != len(identifiers):
+        raise ValueError('Use distinct case and arm identifiers.')
+    if any(sorted(case['order']) != sorted(arms) for case in cases):
+        raise ValueError('Run each arm exactly once within each case.')
+    calls = len(cases) * len(arms)
+    cap = plan['budget']['solCalls']
+    if type(cap) is not int or not 0 < calls <= cap:
+        raise ValueError(f'The comparison needs {calls} Sol calls. Its limit is {cap!r}.')
+    return calls
+
+
 def freeze(name):
     plan=read(HERE/(name+'.json'))
+    calls = planned_calls(plan)
     folder=HERE/name
     (folder/'contracts').mkdir(parents=True,exist_ok=True)
     arms={}
@@ -88,19 +104,16 @@ def freeze(name):
             (folder/'contracts'/(digest+'.txt')).write_text(text)
             contracts[arm['id']]=digest
         arms[case['id']]=contracts
-    seen=set()
-    for case in plan['cases']:
-        if case['id'] in seen or set(case['order'])!=set(arms[case['id']]):
-            raise ValueError('Each case needs a unique identifier and all the trial arms.')
-        seen.add(case['id'])
     with (folder/'frozen.json').open('x') as file:
-        json.dump(dict(plan=plan,contracts=arms,rendererSha256=renderer_digest()),file,ensure_ascii=False,indent=2)
+        json.dump(dict(plan=plan,contracts=arms,plannedCalls=calls,rendererSha256=renderer_digest()),
+                  file,ensure_ascii=False,indent=2)
         file.write('\n')
 
 
 def live(name, workers):
     folder=HERE/name
     frozen=read(folder/'frozen.json')
+    planned_calls(frozen['plan'])
     verify_renderer(frozen)
     for digest in all_digests(frozen):
         text=(folder/'contracts'/(digest+'.txt')).read_text()
@@ -118,6 +131,7 @@ def live(name, workers):
 def run_case(name,key):
     folder=HERE/name
     frozen=read(folder/'frozen.json')
+    planned_calls(frozen['plan'])
     case=next(c for c in frozen['plan']['cases'] if c['id']==key)
     for arm in case['order']:
         renderer=verify_renderer(frozen)

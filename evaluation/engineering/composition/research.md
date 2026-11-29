@@ -44,6 +44,19 @@ Use the following advancement decisions:
 
 One wave can justify adding a useful operation or disclosing a limit. It is a small sample of possible figures. Keep paired differences and denominators with the study, separate figures that never displayed, and use server first-panel timing only on pairs that produced panels in both arms. Report browser label defects independently of rubric grades. Attribute authored-source savings from fixed local controls to those controls and live token savings to the paired sessions.
 
+## Reproduce a Comparison
+
+Create a named plan alongside `measurements-vector.json` with the objective, arms, fixed checks, case order and permitted calls. Use the existing split assignments for bank topics and record earlier exposure. Hold the effective model and effort constant across arms. The first command below saves the instructions and renderer fingerprint. The second consumes the declared live comparison allowance.
+
+```sh
+.venv/bin/python evaluation/engineering/composition/study.py my-study freeze
+.venv/bin/python evaluation/engineering/composition/study.py my-study live --workers 3
+```
+
+Export blind PNGs with `assess.py my-study mask` and record the scores by the concealed filename. Save the grading key and reasons with the resulting `assessment.json`. Use `study.py my-study replay my-study-replay` after a renderer change. Each replay preserves its original response hash. Run `replay_audit.py` to verify original bytes and report replay outcomes even when a new visual grade is pending. Run `stress.py <new-folder> --extended` to save checked composition inputs and SVG hashes. Run `historical.py <baseline> --atlas <prior-index> --all-kinds --all-models --all-panels` to verify older figure formats without another model call. Use `harness.py --layout command.json` to inspect one layout’s computed bounds and `layout_audit.py` to check the requested arrangements across saved responses.
+
+Use the outcomes to choose a single next intervention. Record how many usable figures each arm produced per 100,000 reported tokens and its first-panel latency on matched successes. Preview the actual PNGs at slide scale. Record a model’s image-only preference, a mechanical check, and the reader’s selection as different evidence. Rebuild the run atlas after collecting all outcomes, including the unavailable and intermediate figures.
+
 ## Current Study Sequence
 
 1. Shared outcomes and two same-evidence controls.
