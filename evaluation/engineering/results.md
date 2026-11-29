@@ -2,7 +2,7 @@
 
 ## Matched Views Fit Their Own Labels
 
-The Compact edit-distance response supplied a 194-unit comparison block. The matched-view helper reserved 36 units for headings and clipped the lower labels in both 158-unit view bodies. The renderer now measures bottom labels, grows both bodies together, and reflows the result block below them. On the same response bytes the comparison grew from 194 to 228 units. The browser audit went from 14 clipped labels to zero, with zero label overlaps. The original draw and its reader grades stay in the review history. [Exact response replay](composition/matched-view-recovery/edit-distance-adjacent-transposition--sol--native.json) · [Repaired PNG](composition/matched-view-recovery/edit-distance-adjacent-transposition--sol--native.png)
+The Compact edit-distance response supplied a 194-unit comparison block. The matched-view helper reserved 36 units for headings and clipped the lower labels in both 158-unit view bodies. The renderer now measures bottom labels, grows both bodies together, and reflows the result block below them. On the same response bytes the comparison grew from 194 to 228 units. The browser audit went from 14 clipped labels to zero, with zero label overlaps. The reader preferred the repaired image and marked the exact replay slide-ready. [Reader decision](../human/reader-rooms/compact-edit-distance.json) · [Exact response replay](composition/matched-view-recovery/edit-distance-adjacent-transposition--sol--native.json) · [Repaired PNG](composition/matched-view-recovery/edit-distance-adjacent-transposition--sol--native.png)
 
 ## Compact Recoding of Reader-Reviewed Figures
 
