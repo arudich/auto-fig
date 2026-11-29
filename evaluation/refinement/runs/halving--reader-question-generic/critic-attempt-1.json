@@ -1,0 +1,82 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "image": "evaluation/refinement/runs/halving--reader-question-generic/input.png",
+  "imageSha256": "78148b232f497be8b7a6075fc5162af53434edcbd886393a158c651405ec2f7a",
+  "sourceSha256": "fb195d187ebd7d1c647ff2ec451e985ef1131bd818f6af7daaee4bad0c2c9411",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.",
+  "prompt": "{\"originalQuestion\": \"Read this as a standalone explanation. Judge the explanation visible in the image.\", \"readerRequest\": \"\"}",
+  "readerQuestion": "",
+  "status": "complete",
+  "usage": {
+    "input_tokens": 4678,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 284,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 4962,
+    "attribution": {
+      "items": {
+        "msg_012ad4fa77e386dd016b0b704db12887d2a4ea8e7a69e8d14c": {
+          "input_tokens": 4171,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 29,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 4142,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_012ad4fa77e386dd016b0b704e8bec87d2981e876873fc78e4": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 284,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 284
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 505,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The figure appears to explain path halving during a lookup from E: the left diagram follows E→D→C→B→A→R, while the right shows E→C→A→R after some parent links are rewritten. The arrows and labels make the two paths and stated counts visible, but the original question asks only for a standalone explanation, so the reader has to infer what path halving does.\",\"observation\":\"The right panel shows E→C and labels the rewrite “parents E, C,” but does not show the before-and-after parent links or state the rule that caused this change. The first unsupported inference is that the reader will know why E’s parent changes from D to C—and why this is path halving rather than simply a shorter lookup; the title names the topic but does not explain it.\",\"instruction\":\"Add a clear before/after cue at the rewritten links: show E’s parent changing D→C and identify the rule (each visited node points to its grandparent). Keep the existing path diagrams and counts, and check that a first-time reader can identify both the changed link and the rule from the revised image alone.\",\"preserve\":\"Keep the two path diagrams, node labels, directional arrows, and 5-versus-3 link counts; these provide the concrete example and evidence for the lookup getting shorter.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The figure appears to explain path halving during a lookup from E: the left diagram follows E→D→C→B→A→R, while the right shows E→C→A→R after some parent links are rewritten. The arrows and labels make the two paths and stated counts visible, but the original question asks only for a standalone explanation, so the reader has to infer what path halving does.",
+    "observation": "The right panel shows E→C and labels the rewrite “parents E, C,” but does not show the before-and-after parent links or state the rule that caused this change. The first unsupported inference is that the reader will know why E’s parent changes from D to C—and why this is path halving rather than simply a shorter lookup; the title names the topic but does not explain it.",
+    "instruction": "Add a clear before/after cue at the rewritten links: show E’s parent changing D→C and identify the rule (each visited node points to its grandparent). Keep the existing path diagrams and counts, and check that a first-time reader can identify both the changed link and the rule from the revised image alone.",
+    "preserve": "Keep the two path diagrams, node labels, directional arrows, and 5-versus-3 link counts; these provide the concrete example and evidence for the lookup getting shorter."
+  },
+  "elapsedMs": 6599
+}

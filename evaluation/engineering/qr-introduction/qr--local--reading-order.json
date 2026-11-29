@@ -1,0 +1,76 @@
+{
+  "mode": "offline",
+  "sourceBatch": "explanation-brief",
+  "source": "qr--luna--projection-probe.json",
+  "condition": "reading-order revision",
+  "parentSha256": "71d7e0fe12940582eae9c9f4e0360ae25514513575e1135a7f9a55d92a0c49ba",
+  "commands": [
+    {
+      "op": "panel",
+      "kind": "vector",
+      "id": "qr-intro",
+      "height": 464,
+      "span": "full",
+      "title": "QR Describes Columns in Perpendicular Directions",
+      "headline": "QR Describes Columns in Perpendicular Directions",
+      "data": {
+        "a1": [
+          1,
+          1
+        ],
+        "a2": [
+          0,
+          2
+        ],
+        "q1": [
+          0.7071067811865475,
+          0.7071067811865475
+        ],
+        "q2": [
+          -0.7071067811865475,
+          0.7071067811865475
+        ],
+        "coefficient1": 1.414213562373095,
+        "coefficient2": 1.414213562373095
+      },
+      "program": "const ink='#223244', teal='#146c5a', violet='#72548e', muted='#526677';\nconst text=(x,y,label,size=21,color=ink,weight=550)=>{\n  draw('text',{x,y,'font-size':size,'font-weight':weight,fill:color},label);\n};\nconst section=(x,s)=>text(x,55,s,24,ink,720);\nconst note=(x,y,s)=>text(x,y,s,18,muted,550);\nconst line=(x,y,x2,y2,stroke='#cad7da',width=1.2)=>{\n  fig.line([x,y],[x2,y2],stroke,width);\n};\nsection(20,'A Stores Columns');\nsection(358,'Q Stores Unit Directions');\nsection(696,'R Stores Coordinates');\nnote(20,89,'Draw the two columns as arrows.');\nnote(358,89,'Start along the first column.');\nnote(358,114,'Use the perpendicular for the second.');\nnote(696,89,'Read each column in those');\nnote(696,114,'same two directions.');\n\nconst origin1=[109,330],origin2=[457,330],origin3=[781,330];\nfunction arrow(from, v, scale, color){\n  const to=[from[0]+scale*v[0],from[1]-scale*v[1]];\n  fig.arrow(from,to,color);\n  return to;\n}\nconst dot=(origin)=>fig.circle(origin[0],origin[1],4,ink);\nconst b=data.a2, a=data.a1, u=data.q1, v=data.q2;\narrow(origin1,a,69,ink);arrow(origin1,b,69,ink);dot(origin1);\ntext(176,259,'a₁',22,ink,730);text(77,186,'a₂',22,ink,730);\narrow(origin2,u,96,teal);arrow(origin2,v,96,violet);dot(origin2);\ntext(530,257,'q₁',23,teal,740);text(364,257,'q₂',23,violet,740);\nline(463,324,457,318,muted);line(457,318,451,324,muted);\nconst foot=arrow(origin3,u,69*data.coefficient1,teal);\narrow(foot,v,69*data.coefficient2,violet);\narrow(origin3,b,69,ink);dot(origin3);\ntext(747,185,'a₂',22,ink,730);\ntext(826,319,'√2 q₁',20,teal,700);text(848,224,'√2 q₂',20,violet,700);\n\nline(16,365,984,365);\ntext(20,404,'$A=QR$',36,ink,700);\nnote(189,400,'Multiply each unit direction by its coordinate and add the arrows.');\nnote(189,430,'For a₂, the second column of R stores the two marked lengths: √2 along q₁ and √2 along q₂.');\n"
+    },
+    {
+      "op": "panel",
+      "id": "qr-column-addition",
+      "kind": "projection",
+      "title": "Add the First Column to the Second",
+      "key": "Only the coordinate along q₁ changes. Both unit directions stay fixed.",
+      "cases": [
+        {
+          "label": "Original a₂=(0,2)",
+          "axis": [
+            1,
+            1
+          ],
+          "vector": [
+            0,
+            2
+          ]
+        },
+        {
+          "label": "After adding a₁: a₂′=(1,3)",
+          "axis": [
+            1,
+            1
+          ],
+          "vector": [
+            1,
+            3
+          ]
+        }
+      ],
+      "along": "Along q₁  ·  r₁₂",
+      "across": "Along q₂  ·  r₂₂",
+      "unit": ""
+    }
+  ],
+  "editorialChange": "Introduce A, Q, and R on the example before comparing the two second columns.",
+  "originalQuestion": "Explain QR factorization geometrically.",
+  "imageSha256": "7d608906f790bb12eb8b22c53f674c224035d9fc72fd60c9ee17b6e89830f983"
+}

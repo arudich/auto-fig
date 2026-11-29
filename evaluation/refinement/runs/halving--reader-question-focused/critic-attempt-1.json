@@ -1,0 +1,82 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "image": "evaluation/refinement/runs/halving--reader-question-focused/input.png",
+  "imageSha256": "78148b232f497be8b7a6075fc5162af53434edcbd886393a158c651405ec2f7a",
+  "sourceSha256": "fb195d187ebd7d1c647ff2ec451e985ef1131bd818f6af7daaee4bad0c2c9411",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.",
+  "prompt": "{\"originalQuestion\": \"Read this as a standalone explanation. Judge the explanation visible in the image.\", \"readerRequest\": \"For the next lookup from E, which two parent links have changed, and where does the lookup end?\"}",
+  "readerQuestion": "For the next lookup from E, which two parent links have changed, and where does the lookup end?",
+  "status": "complete",
+  "usage": {
+    "input_tokens": 4699,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 324,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5023,
+    "attribution": {
+      "items": {
+        "msg_0203828ef4090801016b0b7054aa0487d296fa346e179d31d3": {
+          "input_tokens": 4192,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 50,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 4142,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0203828ef4090801016b0b70562fc487d29b97b80131ff8770": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 324,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 324
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 505,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The left diagram traces E→D→C→B→A→R, so the original lookup ends at representative R after five parent links. The right diagram shows E→C→B→A→R, ending at R after three links, but the changed links are not explicitly identified.\",\"observation\":\"Comparing the diagrams, E’s parent changes from D to C and B’s parent changes from A to A? No: B still points to A in both diagrams, while D’s link to C is unchanged; the actual changed link is E→D becoming E→C, and C’s parent changes from B to B? The right diagram still has C→B. Thus only E’s parent visibly changes, despite the caption claiming “Rewritten parents E, C”; the second rewritten parent is not supported by the arrows. This leaves the reader unable to identify the requested two changed links, and the headline “Path Halving” does not teach the general idea independently of this example.\",\"instruction\":\"Make the right-hand diagram show the actual two rewrites with an explicit before/after comparison: mark E→C and the second changed parent edge in a distinct, keyed style, and ensure that edge differs from the left diagram. Add a clear end marker at R; verify that tracing the marked arrows from E reaches R in three links.\",\"preserve\":\"Keep the E lookup, the before/after parent-link diagrams, and the representative R as the endpoint; retain the five-link versus three-link comparison if its arrows and labels are made consistent.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The left diagram traces E→D→C→B→A→R, so the original lookup ends at representative R after five parent links. The right diagram shows E→C→B→A→R, ending at R after three links, but the changed links are not explicitly identified.",
+    "observation": "Comparing the diagrams, E’s parent changes from D to C and B’s parent changes from A to A? No: B still points to A in both diagrams, while D’s link to C is unchanged; the actual changed link is E→D becoming E→C, and C’s parent changes from B to B? The right diagram still has C→B. Thus only E’s parent visibly changes, despite the caption claiming “Rewritten parents E, C”; the second rewritten parent is not supported by the arrows. This leaves the reader unable to identify the requested two changed links, and the headline “Path Halving” does not teach the general idea independently of this example.",
+    "instruction": "Make the right-hand diagram show the actual two rewrites with an explicit before/after comparison: mark E→C and the second changed parent edge in a distinct, keyed style, and ensure that edge differs from the left diagram. Add a clear end marker at R; verify that tracing the marked arrows from E reaches R in three links.",
+    "preserve": "Keep the E lookup, the before/after parent-link diagrams, and the representative R as the endpoint; retain the five-link versus three-link comparison if its arrows and labels are made consistent."
+  },
+  "elapsedMs": 8361
+}

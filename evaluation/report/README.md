@@ -2,7 +2,7 @@
 
 [![Progress and the slide-quality decision](progress.png)](progress.png)
 
- · [Report source](authors/claim-evidence-1.json)
+[Original QR Figure at full size](../engineering/explanation-brief/qr--luna--projection-probe.png) · [Revised QR Figure at full size](../engineering/qr-introduction/qr--local--reading-order.png) · [Report source](authors/reader-question-3.json)
 
 <details><summary>Experiment plots and complete run atlas</summary>
 
@@ -225,22 +225,25 @@ Each keyed row links to its saved record and, when available, its exported figur
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
 | [R606](../engineering/explanation-brief-replay/qr--luna--planned.json) | qr | luna · planned | — | — |
+| [R617](../engineering/qr-introduction/qr--local--reading-order-draft.json) | qr | luna · projection-probe | [PNG](../engineering/qr-introduction/qr--local--reading-order-draft.png) | — |
+| [R618](../engineering/qr-introduction/qr--local--reading-order.json) | qr | luna · projection-probe | [PNG](../engineering/qr-introduction/qr--local--reading-order.png) | — |
 | [R158](../engineering/sampling-cutoffs/queue-boundary--luna--current.json) | queue-boundary | luna · current | [PNG](../engineering/sampling-cutoffs/queue-boundary--luna--current.png) | Number-line projection, both limits, and selected class agree. Offline replay. Both limits are explicit; the interior case repeats one tick. |
 | [R160](../engineering/sampling-labels/queue-boundary--luna--current.json) | queue-boundary | luna · current | [PNG](../engineering/sampling-labels/queue-boundary--luna--current.png) | Number-line projection, both limits, and selected class agree. Final offline typography labels each internal cutoff once. |
 | [R520](../engineering/queue-smoothing-replay/queue-spike--luna--shortlist.json) | queue-spike | luna · shortlist | [PNG](../engineering/queue-smoothing-replay/queue-spike--luna--shortlist.png) | — |
 | [R159](../engineering/sampling-cutoffs/queue-threshold--luna--current.json) | queue-threshold | luna · current | [PNG](../engineering/sampling-cutoffs/queue-threshold--luna--current.png) | Number-line projection, both limits, and selected class agree. Offline replay. Both limits are explicit; the interior case repeats one tick. |
 | [R161](../engineering/sampling-labels/queue-threshold--luna--current.json) | queue-threshold | luna · current | [PNG](../engineering/sampling-labels/queue-threshold--luna--current.png) | Number-line projection, both limits, and selected class agree. Final offline typography labels each internal cutoff once. |
+| [R621](authors/reader-question-3.json) | reader-question | 6.2-sol · attempt 3 | [PNG](authors/reader-question-3.png) | — |
 | [R271](authors/review-studio-2.json) | review-studio | 6.2-sol · attempt 2 | [PNG](authors/review-studio-2.png) | — |
-| [R120](../engineering/window-replay/sampling-jitter--luna--payload.json) | sampling-jitter | luna · payload | [PNG](../engineering/window-replay/sampling-jitter--luna--payload.png) · Reader accepted | Same original Luna commands. Equal-scale detail windows expose both measured errors and their 15.9-fold ratio. |
-| [R168](authors/scale-transfer-2.json) | scale-transfer | 6.2-sol · attempt 2 | [PNG](authors/scale-transfer-2.png) | — |
-| [R109](../engineering/transfer-replays/shaft-encoder--luna--payload.json) | shaft-encoder | luna · payload | [PNG](../engineering/transfer-replays/shaft-encoder--luna--payload.png) | The original two cosine expressions agree at all six 10 Hz encoder ticks. The measured residual is at floating-point roundoff. Recovered offline. |
 
 ### Offline replays · page 9 of 9
 
-[![Offline replays · page 9 of 9](atlas/offline-replays-R018.png)](atlas/offline-replays-R018.png)
+[![Offline replays · page 9 of 9](atlas/offline-replays-R120.png)](atlas/offline-replays-R120.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R120](../engineering/window-replay/sampling-jitter--luna--payload.json) | sampling-jitter | luna · payload | [PNG](../engineering/window-replay/sampling-jitter--luna--payload.png) · Reader accepted | Same original Luna commands. Equal-scale detail windows expose both measured errors and their 15.9-fold ratio. |
+| [R168](authors/scale-transfer-2.json) | scale-transfer | 6.2-sol · attempt 2 | [PNG](authors/scale-transfer-2.png) | — |
+| [R109](../engineering/transfer-replays/shaft-encoder--luna--payload.json) | shaft-encoder | luna · payload | [PNG](../engineering/transfer-replays/shaft-encoder--luna--payload.png) | The original two cosine expressions agree at all six 10 Hz encoder ticks. The measured residual is at floating-point roundoff. Recovered offline. |
 | [R018](../engineering/replays/svd--luna--compact.json) | svd | luna · compact | [PNG](../engineering/replays/svd--luna--compact.png) | — |
 | [R019](../engineering/replays/svd--terra--computed.json) | svd | terra · computed | [PNG](../engineering/replays/svd--terra--computed.png) | — |
 | [R043](../engineering/round2-replays/trie--luna--native.json) | trie | luna · native | — | Replay still rejected: Invalid figure panel field: 'nodes' |
@@ -995,16 +998,18 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R323](authors/project-exports-2.json) | project-exports | 6.2-sol · attempt 2 | [PNG](authors/project-exports-2.png) | — |
 | [R525](authors/pulse-review-1.json) | pulse-review | 6.2-sol · attempt 1 | [PNG](authors/pulse-review-1.png) | — |
 | [R472](authors/reader-friction-1.json) | reader-friction | 6.2-sol · attempt 1 | [PNG](authors/reader-friction-1.png) | — |
+| [R619](authors/reader-question-1.json) | reader-question | 6.2-sol · attempt 1 | [PNG](authors/reader-question-1.png) | — |
+| [R620](authors/reader-question-2.json) | reader-question | 6.2-sol · attempt 2 | [PNG](authors/reader-question-2.png) | — |
 | [R536](authors/repeat-repair-1.json) | repeat-repair | 6.2-sol · attempt 1 | — | — |
-| [R537](authors/repeat-repair-2.json) | repeat-repair | 6.2-sol · attempt 2 | [PNG](authors/repeat-repair-2.png) | — |
-| [R270](authors/review-studio-1.json) | review-studio | 6.2-sol · attempt 1 | — | — |
 
 ### Sol report generation · page 5 of 5
 
-[![Sol report generation · page 5 of 5](atlas/Sol-report-generation-R401.png)](atlas/Sol-report-generation-R401.png)
+[![Sol report generation · page 5 of 5](atlas/Sol-report-generation-R537.png)](atlas/Sol-report-generation-R537.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R537](authors/repeat-repair-2.json) | repeat-repair | 6.2-sol · attempt 2 | [PNG](authors/repeat-repair-2.png) | — |
+| [R270](authors/review-studio-1.json) | review-studio | 6.2-sol · attempt 1 | — | — |
 | [R401](authors/revision-scope-1.json) | revision-scope | 6.2-sol · attempt 1 | [PNG](authors/revision-scope-1.png) | — |
 | [R157](authors/sampling-choice-1.json) | sampling-choice | 6.2-sol · attempt 1 | [PNG](authors/sampling-choice-1.png) | — |
 | [R167](authors/scale-transfer-1.json) | scale-transfer | 6.2-sol · attempt 1 | — | — |
@@ -1382,10 +1387,12 @@ Each keyed row links to its saved record and, when available, its exported figur
 
 ### Chain critiques · page 5 of 9
 
-[![Chain critiques · page 5 of 9](atlas/chain-critiques-R423.png)](atlas/chain-critiques-R423.png)
+[![Chain critiques · page 5 of 9](atlas/chain-critiques-R622.png)](atlas/chain-critiques-R622.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R622](../refinement/runs/halving--reader-question-focused/critic-attempt-1.json) | halving | luna · reader-question-focused critic-attempt-1 | [PNG](../refinement/runs/halving--reader-question-focused/input.png) | Comparing the diagrams, E’s parent changes from D to C and B’s parent changes from A to A? No: B still points to A in both diagrams, while D’s link to C is unchanged; the actual changed link is E→D becoming E→C, and C’s parent changes from B to B? The right diagram still has C→B. Thus only E’s parent visibly changes, despite the caption claiming “Rewritten parents E, C”; the second rewritten parent is not supported by the arrows. This leaves the reader unable to identify the requested two changed links, and the headline “Path Halving” does not teach the general idea independently of this example. |
+| [R623](../refinement/runs/halving--reader-question-generic/critic-attempt-1.json) | halving | luna · reader-question-generic critic-attempt-1 | [PNG](../refinement/runs/halving--reader-question-generic/input.png) | The right panel shows E→C and labels the rewrite “parents E, C,” but does not show the before-and-after parent links or state the rule that caused this change. The first unsupported inference is that the reader will know why E’s parent changes from D to C—and why this is path halving rather than simply a shorter lookup; the title names the topic but does not explain it. |
 | [R423](../refinement/runs/lbfgs--luna--luna/critic-1-attempt-1.json) | lbfgs | luna · luna--luna critic-1-attempt-1 | [PNG](../engineering/chain-seeds/lbfgs--luna--current.png) | The arithmetic in “Apply the Stored Curvature” does not follow the listed pairs; the unexplained value (−1.8, 1.8) appears after subtracting the newer Δg. |
 | [R427](../refinement/runs/lbfgs--luna--luna--verified/critic-1-attempt-1.json) | lbfgs | luna · luna--luna--verified critic-1-attempt-1 | [PNG](../engineering/chain-seeds/lbfgs--luna--current.png) | The worked calculation omits the coefficients for the pair updates: for example, it shows “Subtract Along Δg” but not the factor multiplying Δx. Without those factors, a reader cannot verify how the stored pairs turn (3, 18) into the displayed vectors or connect the arithmetic to the two-loop recursion. |
 | [R428](../refinement/runs/lbfgs--luna--luna--verified/critic-2-attempt-1.json) | lbfgs | luna · luna--luna--verified critic-2-attempt-1 | [PNG](../refinement/runs/lbfgs--luna--luna--verified/draw-1-attempt-1.png) | The two recursion formulas at the bottom are rendered as raw LaTeX text and overlap, so the reader cannot check how α and β are calculated. This blocks verification of the worked example even though the visible vector updates are consistent with the stated operations. |
@@ -1394,15 +1401,15 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R578](../refinement/runs/lbfgs--structural-prior/critic-attempt-1.json) | lbfgs | luna · structural-prior critic-attempt-1 | [PNG](../human/reader-rooms/images/8306f52481c8378abe6a17e94245383079e6ed47c4309c6a317d0895593dbfcd.png) | The central relationship is not actually demonstrated: the table gives pairs and the arithmetic, but never connects their dot products or scaling to curvature, nor explains why these operations represent the two-loop recursion. Worse, the displayed calculation is inconsistent: subtracting along newer Δg=(−1,0) from (3,18) gives (3,18), not (0,18); later steps therefore do not follow from the stated inputs, so the reader cannot trust the claimed direction. |
 | [R434](../refinement/runs/lbfgs--terra--luna/critic-1-attempt-1.json) | lbfgs | luna · terra--luna critic-1-attempt-1 | [PNG](../engineering/chain-seeds/lbfgs--terra--current.png) | That first arithmetic step conflicts with the visible newer gradient change Δg = (−1, 0): subtracting any scalar multiple of it leaves the second component at 18 and cannot change the first component from 3 to 0. |
 | [R435](../refinement/runs/lbfgs--terra--luna/critic-2-attempt-1.json) | lbfgs | luna · terra--luna critic-2-attempt-1 | [PNG](../refinement/runs/lbfgs--terra--luna/draw-1-attempt-1.png) | The example’s stated loss is ½(x₁²+9x₂²), whose gradient is (x₁,9x₂), but the stored gradient change for the older pair s=(−1,−1) is shown as y=(−1,−9). For this quadratic that step gives y=(−1,−9), so the pair is consistent; however, the plotted arrows are explicitly equal length, obscuring that the actual L-BFGS direction has a different scale from steepest descent. |
-| [R431](../refinement/runs/lbfgs--luna--terra/critic-1-attempt-1.json) | lbfgs | terra · luna--terra critic-1-attempt-1 | [PNG](../engineering/chain-seeds/lbfgs--luna--current.png) | In “Apply the Stored Curvature,” the subtraction and addition weights are not shown, so the reader cannot reproduce the two-loop recursion from the stored pairs. |
-| [R432](../refinement/runs/lbfgs--luna--terra/critic-2-attempt-1.json) | lbfgs | terra · luna--terra critic-2-attempt-1 | [PNG](../refinement/runs/lbfgs--luna--terra/draw-1-attempt-1.png) | The displayed α and β values and vector updates are consistent with the stored pairs and unit scaling. |
 
 ### Chain critiques · page 6 of 9
 
-[![Chain critiques · page 6 of 9](atlas/chain-critiques-R457.png)](atlas/chain-critiques-R457.png)
+[![Chain critiques · page 6 of 9](atlas/chain-critiques-R431.png)](atlas/chain-critiques-R431.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R431](../refinement/runs/lbfgs--luna--terra/critic-1-attempt-1.json) | lbfgs | terra · luna--terra critic-1-attempt-1 | [PNG](../engineering/chain-seeds/lbfgs--luna--current.png) | In “Apply the Stored Curvature,” the subtraction and addition weights are not shown, so the reader cannot reproduce the two-loop recursion from the stored pairs. |
+| [R432](../refinement/runs/lbfgs--luna--terra/critic-2-attempt-1.json) | lbfgs | terra · luna--terra critic-2-attempt-1 | [PNG](../refinement/runs/lbfgs--luna--terra/draw-1-attempt-1.png) | The displayed α and β values and vector updates are consistent with the stored pairs and unit scaling. |
 | [R457](../refinement/runs/pooled-yields--fixed-image-prior/critic-attempt-1.json) | pooled-yields | luna · fixed-image-prior critic-attempt-1 | [PNG](../engineering/generalization-check/pooled-yields--luna--prior.png) | The bottom comparison is mathematically wrong and appears to use a different dataset: it labels Easy · A as 10/220 → 9/121, while the counts shown imply A 39/110 = 35.5% and B 82/110 = 74.5%. |
 | [R458](../refinement/runs/pooled-yields--fixed-image-shared/critic-attempt-1.json) | pooled-yields | luna · fixed-image-shared critic-attempt-1 | [PNG](../engineering/generalization-check/pooled-yields--luna--prior.png) | The prominent headline instead says “Parts processed · Easy · A: 4.55% → 7.44%,” and the bottom labels those figures “Parts processed” and “Parts passed.” But 10/220 = 4.55% and 9/121 = 7.44% are Easy A’s share of all processed and all passed parts—not Easy A’s yield, which is 9/10 = 90%. That misleading headline can make the reader mistake changing category shares for yield. |
 | [R579](../refinement/runs/pulse--structural-candidate/critic-attempt-1.json) | pulse | luna · structural-candidate critic-attempt-1 | [PNG](../human/reader-rooms/images/f5eb750599e69b988f09d33b294a58912f104b7181a77172c74415fa2d5f1c8f.png) | The subtitle is a run-on set of instructions, not a concise statement of the idea, as the reader notes. More importantly, the central relationship is hard to discover: the panels make the reader compare two detailed stacks before seeing the score curve, and the top chart’s colored windows do not clearly link their spans to the lower panels’ sample positions; no arithmetic error is verifiable from the rendered values alone. |
@@ -1411,15 +1418,15 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R582](../refinement/runs/pulse--structural-sol-review/critic-attempt-1.json) | pulse | sol · structural-sol-review critic-attempt-1 | [PNG](../human/reader-rooms/images/f5eb750599e69b988f09d33b294a58912f104b7181a77172c74415fa2d5f1c8f.png) | The headline works with any example data, but the oversized subtitle reads as a second set of instructions. It tells readers to pick the largest sum before the plots show why that sum marks the best alignment. |
 | [R546](../refinement/runs/pulse-library--title-scope-generic/critic-attempt-1.json) | pulse-library | luna · title-scope-generic critic-attempt-1 | — | “Matched Filtering Finds the Pulse at Sample 54” reports a specific result but does not explain how matched filtering locates a pulse in noise, as requested. |
 | [R547](../refinement/runs/pulse-library--title-scope-lesson/critic-attempt-1.json) | pulse-library | luna · title-scope-lesson critic-attempt-1 | — | The request asks how matched filtering locates a pulse in noise, but the headline reports the example-specific result, “Sample 54,” rather than the transferable mechanism. |
-| [R548](../refinement/runs/pulse-paraphrase--title-scope-generic/critic-attempt-1.json) | pulse-paraphrase | luna · title-scope-generic critic-attempt-1 | — | The headline answers how the filter locates the pulse by identifying its window at sample 54. |
-| [R549](../refinement/runs/pulse-paraphrase--title-scope-lesson/critic-attempt-1.json) | pulse-paraphrase | luna · title-scope-lesson critic-attempt-1 | — | The request asks how matched filtering locates a pulse, but the headline reports the example-specific result that the window starts at sample 54. |
 
 ### Chain critiques · page 7 of 9
 
-[![Chain critiques · page 7 of 9](atlas/chain-critiques-R530.png)](atlas/chain-critiques-R530.png)
+[![Chain critiques · page 7 of 9](atlas/chain-critiques-R548.png)](atlas/chain-critiques-R548.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R548](../refinement/runs/pulse-paraphrase--title-scope-generic/critic-attempt-1.json) | pulse-paraphrase | luna · title-scope-generic critic-attempt-1 | — | The headline answers how the filter locates the pulse by identifying its window at sample 54. |
+| [R549](../refinement/runs/pulse-paraphrase--title-scope-lesson/critic-attempt-1.json) | pulse-paraphrase | luna · title-scope-lesson critic-attempt-1 | — | The request asks how matched filtering locates a pulse, but the headline reports the example-specific result that the window starts at sample 54. |
 | [R530](../refinement/runs/pulse-v1--single-read-ordinary/critic-attempt-1.json) | pulse-v1 | luna · single-read-ordinary critic-attempt-1 | [PNG](../engineering/native-sheet/matched-filter--luna--parent.png) | The figure states the claim, “The Best Alignment Produces the Largest Correlation,” and makes the mechanism and evidence traceable: it gives template h = [1, 2, 1], shows the overlap at start index 3 as 1.1×1 + 2.2×2 + 0.9×1 = 6.4, and compares scores across starts 0–5 (−0.1, 1.1, 4.5, 6.4, 3.9, 0.8), with start 3 highlighted as the peak. The formula, alignment, and score comparison are clear enough to use as a slide. |
 | [R531](../refinement/runs/pulse-v1--single-read-trace/critic-attempt-1.json) | pulse-v1 | luna · single-read-trace critic-attempt-1 | [PNG](../engineering/native-sheet/matched-filter--luna--parent.png) | The figure claims that sliding a known pulse template across a noisy signal and keeping the largest correlation locates the pulse. The visible signal marks at indices 3, 4, and 5 are 1.1, 2.2, and 0.9; matching them with the displayed template [1, 2, 1] gives 1.1×1 + 2.2×2 + 0.9×1 = 6.4. The score chart shows 6.4 at start 3, larger than the other displayed scores (−0.1, 1.1, 4.5, 3.9, 0.8), so the stated best fit is directly supported without inventing a value or step. |
 | [R532](../refinement/runs/pulse-v2--single-read-ordinary/critic-attempt-1.json) | pulse-v2 | luna · single-read-ordinary critic-attempt-1 | [PNG](../engineering/native-sheet/matched-filter--luna--sheet.png) | The claim is that sliding a known pulse template across noisy signal x[n] and scoring each overlap locates the pulse: the lower plot marks “best match: start s = 54,” and its green score curve has a sharp peak there. But the upper plot highlights the pulse around samples 54–68, while the lower plot’s x-axis is “candidate start s (samples)” and its peak is at 54; the figure does not define the template’s sample support or clearly relate the marked start to the highlighted pulse. The score formula is shown, but this alignment ambiguity makes the evidence harder to interpret confidently as a slide. |
@@ -1428,32 +1435,34 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R438](../refinement/runs/red-black-tree--luna--luna--verified/critic-1-attempt-1.json) | red-black-tree | luna · luna--luna--verified critic-1-attempt-1 | [PNG](../engineering/chain-seeds/red-black-tree--luna--current.png) | The diagram’s routes all have the same depth, so it does not illustrate the claimed worst case: a shortest route with only black nodes versus a longest route alternating black and red. That contrast is the concrete reason the red–red rule limits path length. |
 | [R439](../refinement/runs/red-black-tree--luna--luna--verified/critic-2-attempt-1.json) | red-black-tree | luna · luna--luna--verified critic-2-attempt-1 | [PNG](../refinement/runs/red-black-tree--luna--luna--verified/draw-1-attempt-1.png) | The route labels say “SHORT · 3 BLACK” and “LONG · 3 BLACK,” but the example paths below give 3 nodes versus 4 nodes. That mismatch obscures the key distinction between equal black height and total path length, which is central to explaining why the tree stays balanced. |
 | [R444](../refinement/runs/red-black-tree--terra--luna/critic-1-attempt-1.json) | red-black-tree | luna · terra--luna critic-1-attempt-1 | [PNG](../engineering/chain-seeds/red-black-tree--terra--current.png) | The diagram’s NIL leaves are visibly misaligned/overlapping under D and E, making several paths hard to trace. More importantly, the claim that every path has 3 black nodes is correct only when counting A, C, G and the NIL leaf on the longest path (or A, D/E and NIL on the left), while other branches have fewer black internal nodes; the caption’s wording blurs this distinction. |
-| [R445](../refinement/runs/red-black-tree--terra--luna/critic-2-attempt-1.json) | red-black-tree | luna · terra--luna critic-2-attempt-1 | [PNG](../refinement/runs/red-black-tree--terra--luna/draw-1-attempt-1.png) | The example does not actually show equal black counts: A→C→NIL contains only two black nodes (A and C), while A→B→D→NIL contains three (A, D, and NIL); the short path’s NIL is drawn gray, despite the caption saying every NIL is black. |
-| [R441](../refinement/runs/red-black-tree--luna--terra/critic-1-attempt-1.json) | red-black-tree | terra · luna--terra critic-1-attempt-1 | [PNG](../engineering/chain-seeds/red-black-tree--luna--current.png) | The figure explains why the color rules limit path lengths, but not how those rules are maintained when nodes are inserted or deleted. |
 
 ### Chain critiques · page 8 of 9
 
-[![Chain critiques · page 8 of 9](atlas/chain-critiques-R442.png)](atlas/chain-critiques-R442.png)
+[![Chain critiques · page 8 of 9](atlas/chain-critiques-R445.png)](atlas/chain-critiques-R445.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R445](../refinement/runs/red-black-tree--terra--luna/critic-2-attempt-1.json) | red-black-tree | luna · terra--luna critic-2-attempt-1 | [PNG](../refinement/runs/red-black-tree--terra--luna/draw-1-attempt-1.png) | The example does not actually show equal black counts: A→C→NIL contains only two black nodes (A and C), while A→B→D→NIL contains three (A, D, and NIL); the short path’s NIL is drawn gray, despite the caption saying every NIL is black. |
+| [R441](../refinement/runs/red-black-tree--luna--terra/critic-1-attempt-1.json) | red-black-tree | terra · luna--terra critic-1-attempt-1 | [PNG](../engineering/chain-seeds/red-black-tree--luna--current.png) | The figure explains why the color rules limit path lengths, but not how those rules are maintained when nodes are inserted or deleted. |
 | [R442](../refinement/runs/red-black-tree--luna--terra/critic-2-attempt-1.json) | red-black-tree | terra · luna--terra critic-2-attempt-1 | [PNG](../refinement/runs/red-black-tree--luna--terra/draw-1-attempt-1.png) | The figure states both balancing constraints and explains that recoloring and rotations restore them after updates. |
+| [R624](../refinement/runs/sampling--reader-question-focused/critic-attempt-1.json) | sampling | luna · reader-question-focused critic-attempt-1 | [PNG](../refinement/runs/sampling--reader-question-focused/input.png) | The displayed intervals and probabilities agree: 10% + 20% + 70% = 100%, and 0.25 lies between 0.1 and 0.3. But the headline and marker answer only the example 0.63 question, so the reader must mentally relocate the draw and work out the new outcome. |
+| [R625](../refinement/runs/sampling--reader-question-generic/critic-attempt-1.json) | sampling | luna · reader-question-generic critic-attempt-1 | [PNG](../refinement/runs/sampling--reader-question-generic/input.png) | The figure’s visible logic is coherent, but its headline, “Inverse Transform Sampling,” names a general method while the question and answer concern one specific draw; it does not explain how the method works beyond this example. No technical error is apparent: the intervals have lengths 0.1, 0.2, and 0.7, and 0.63 lies in C’s interval [0.3, 1]. |
 | [R459](../refinement/runs/sliding-or-tipping--fixed-image-prior/critic-attempt-1.json) | sliding-or-tipping | luna · fixed-image-prior critic-attempt-1 | [PNG](../engineering/generalization-check/sliding-or-tipping--luna--prior.png) | In the 0.5 m panel, the upward normal-force arrow is visibly left of the crate’s center, although a rightward push requires the floor’s resultant normal to shift right to balance its clockwise torque. |
 | [R460](../refinement/runs/sliding-or-tipping--fixed-image-shared/critic-attempt-1.json) | sliding-or-tipping | luna · fixed-image-shared critic-attempt-1 | [PNG](../engineering/generalization-check/sliding-or-tipping--luna--prior.png) | The first major gap is that the diagrams do not clearly show the torque lever arms or the far base edge about which tipping begins; the vertical dimension marks push height, but the torque rule is left to a small footer note. Also, the 0.5 m panel’s upward normal-force arrow appears to float inside the crate rather than act at the floor, obscuring the support force. The thresholds themselves check out: sliding is 40 N in both cases, while tipping is 60 N at 0.5 m and 30 N at 1.0 m. |
 | [R550](../refinement/runs/specific-outcome--title-scope-generic/critic-attempt-1.json) | specific-outcome | luna · title-scope-generic critic-attempt-1 | — | “Matched Filtering Finds the Pulse at Sample 54” directly answers the request with the sample location for this recorded signal. |
 | [R551](../refinement/runs/specific-outcome--title-scope-lesson/critic-attempt-1.json) | specific-outcome | luna · title-scope-lesson critic-attempt-1 | — | The request asks for the pulse location in this particular signal, and the headline directly reports the result: sample 54. |
 | [R613](../refinement/runs/svd-computed--claim-evidence-ordinary/critic-attempt-1.json) | svd-computed | luna · claim-evidence-ordinary critic-attempt-1 | [PNG](../refinement/runs/svd-computed--claim-evidence-ordinary/input.png) | The headline names SVD but does not explain its central relationship; the subhead promises tracking directions, while the diagram’s separate panels do not show that the final vectors are A applied to the original inputs. More importantly, A = [[3,1],[0,2]] has singular values about 3.26 and 1.84, but its left singular vectors are not the pictured final directions: multiplying the pictured vectors (approximately (0.447,0.894) and (-0.894,0.447)) by A yields directions about (0.83,0.56) and (-0.45,0.89), not the displayed pair. Thus the claimed U orientation is unsupported by these marks. |
+
+### Chain critiques · page 9 of 9
+
+[![Chain critiques · page 9 of 9](atlas/chain-critiques-R614.png)](atlas/chain-critiques-R614.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
 | [R614](../refinement/runs/svd-computed--claim-evidence-trace/critic-attempt-1.json) | svd-computed | luna · claim-evidence-trace critic-attempt-1 | [PNG](../refinement/runs/svd-computed--claim-evidence-trace/input.png) | The first unsupported step is the U panel: it shows rotated arrows and an ellipse, but no visible U axes or mapping that establishes these are the images of the stretched arrows. More importantly, for the displayed A = [[3,1],[0,2]], the singular values are about 3.26 and 1.84, but the final images of the right singular directions should be perpendicular; the drawn blue and green output arrows are not perpendicular, visibly contradicting the opening claim and the caption. |
 | [R615](../refinement/runs/svd-sketch--claim-evidence-ordinary/critic-attempt-1.json) | svd-sketch | luna · claim-evidence-ordinary critic-attempt-1 | [PNG](../refinement/runs/svd-sketch--claim-evidence-ordinary/input.png) | The marked output vectors are not perpendicular: visually their dot product is positive, and for A=[[2,1],[0,1]] the displayed input directions are not right singular vectors, so their images are not generally orthogonal or the ellipse’s principal axes. Thus the central claim and the labeled ellipse-axis lengths are unsupported by these marks; the headline promises a general idea, not an example-specific answer. |
 | [R616](../refinement/runs/svd-sketch--claim-evidence-trace/critic-attempt-1.json) | svd-sketch | luna · claim-evidence-trace critic-attempt-1 | [PNG](../refinement/runs/svd-sketch--claim-evidence-trace/input.png) | The vectors on the left are visibly not perpendicular: v1 points roughly right and slightly up, while v2 points up and left, with an angle substantially less than 90°. That is the first broken link: despite the caption’s assertion, these are not perpendicular input directions, so the drawing cannot demonstrate that the mapped directions remain perpendicular; the plotted output vectors likewise do not appear perpendicular. The stated singular values are plausible for this matrix, but the marked directions do not substantiate them as their lengths. |
 | [R552](../refinement/runs/tree-lesson--title-scope-generic/critic-attempt-1.json) | tree-lesson | luna · title-scope-generic critic-attempt-1 | — | “Spatial Bounds Let a Search Skip Entire Branches” clearly explains how a search tree prunes a spatial query. |
-
-### Chain critiques · page 9 of 9
-
-[![Chain critiques · page 9 of 9](atlas/chain-critiques-R553.png)](atlas/chain-critiques-R553.png)
-
-| Run | Topic | Model · condition | Figure | Review |
-|---|---|---|---|---|
 | [R553](../refinement/runs/tree-lesson--title-scope-lesson/critic-attempt-1.json) | tree-lesson | luna · title-scope-lesson critic-attempt-1 | — | The headline names the spatial-search mechanism—using bounds to skip whole branches—and remains true if the example changes. |
 | [R554](../refinement/runs/tree-result--title-scope-generic/critic-attempt-1.json) | tree-result | luna · title-scope-generic critic-attempt-1 | — | “The Search Returns the Green Triangle” describes a result but does not explain how a search tree prunes a spatial query. |
 | [R555](../refinement/runs/tree-result--title-scope-lesson/critic-attempt-1.json) | tree-result | luna · title-scope-lesson critic-attempt-1 | — | “The Search Returns the Green Triangle” reports a particular result instead of explaining the transferable mechanism of pruning a spatial query. |

@@ -1,0 +1,186 @@
+{
+  "model": "gpt-6.2-sol",
+  "purpose": "reader-question",
+  "prompt": {
+    "recent": [],
+    "scene": [],
+    "text": "Make a compact checkpoint for the owner of Auto Fig. Use three clearly separated parts. First, show the visual reviewer result on two checked images: a direct reader question elicited the correct new sampling result (B at 0.25), but the focused review got C's changed parent wrong in path halving. Generic review correctly traced the full paths but omitted the explicit second replacement. Explain that data verifies the parent link. Second, say that the original QR received Needs revision and the local revision explains A, Q and R before its worked example, with the exact two PNGs in the linked review room. Third, show exactly the user decision and how it changes our calibration. Do not embed images. Keep statements short, legible, and phrased plainly. Use only supplied data. Do not characterize the revised QR as user approved or assign an overall grader win from these two figures. Return exactly one complete vector panel using the standard Auto Fig drawing API.\nThe local renderer binds the supplied JSON object as the JavaScript variable data. Read numbers and labels directly from data. Do not emit a copy, hardcode observed values, or declare data. Use fig.text or other supported marks. The outer plate supplies headline and title. All graphic design and drawing code are yours.",
+    "data": {
+      "cases": [
+        {
+          "topic": "Path Halving",
+          "question": "For the next lookup from E, which two parent links have changed, and where does the lookup end?",
+          "generic": {
+            "targetMet": false,
+            "materialError": false,
+            "finding": "Read both full paths correctly but explicitly named only the change at E.",
+            "status": "complete",
+            "elapsedMs": 6599
+          },
+          "focused": {
+            "targetMet": false,
+            "materialError": true,
+            "finding": "Said C still points to B. The right diagram shows C pointing to A.",
+            "status": "complete",
+            "elapsedMs": 8361
+          }
+        },
+        {
+          "topic": "Inverse Transform Sampling",
+          "question": "If the uniform draw moved from 0.63 to 0.25, which outcome would the figure select and what on the number line decides?",
+          "generic": {
+            "targetMet": false,
+            "materialError": false,
+            "finding": "Read the marked 0.63 and its outcome C. The counterfactual was absent from this request.",
+            "status": "complete",
+            "elapsedMs": 6302
+          },
+          "focused": {
+            "targetMet": true,
+            "materialError": false,
+            "finding": "Predicted B at 0.25 by reading the boundaries at 0.1 and 0.3.",
+            "status": "complete",
+            "elapsedMs": 5971
+          }
+        }
+      ],
+      "decision": "Use reader questions to aim advisory reviews, withhold automatic decisions. Focus elicited the correct sampling answer and introduced a wrong path reading. Checking parent pointers directly from the figure data settles the latter.",
+      "scope": "This tests whether a reviewer can answer a specific question about a completed figure. The generic arm rarely volunteers answers to unasked counterfactuals. It does not measure overall quality or slide-readiness prediction.",
+      "qr": {
+        "room": "projection-qr-71d7e0fe12",
+        "parent": "initial",
+        "revision": "reading-order-7d608906f7",
+        "prompt": "Explain QR factorization geometrically.",
+        "priorReaderDecision": "revise",
+        "question": "Would you use the revised figure on its own to introduce what Q and R store?",
+        "action": "Mark the revised figure Slide-ready or Needs revision.",
+        "ready": "Use the revised layout as a positive example for introducing abstract symbols before the worked example.",
+        "revise": "Keep the geometry and change the opening explanation before using it as a positive example.",
+        "origin": "Local editorial revision. The worked vectors and renderer are carried forward from the Luna figure.",
+        "sealedAt": "2026-11-29T00:24:47.976133+00:00",
+        "engineeringPrediction": "The new opening is clearer; slide readiness awaits the reader.",
+        "images": [
+          {
+            "key": "Original QR Figure",
+            "path": "evaluation/engineering/explanation-brief/qr--luna--projection-probe.png",
+            "sha256": "71d7e0fe12940582eae9c9f4e0360ae25514513575e1135a7f9a55d92a0c49ba"
+          },
+          {
+            "key": "Revised QR Figure",
+            "path": "evaluation/engineering/qr-introduction/qr--local--reading-order.png",
+            "sha256": "7d608906f790bb12eb8b22c53f674c224035d9fc72fd60c9ee17b6e89830f983"
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "key": "Original QR Figure",
+          "path": "evaluation/engineering/explanation-brief/qr--luna--projection-probe.png",
+          "sha256": "71d7e0fe12940582eae9c9f4e0360ae25514513575e1135a7f9a55d92a0c49ba"
+        },
+        {
+          "key": "Revised QR Figure",
+          "path": "evaluation/engineering/qr-introduction/qr--local--reading-order.png",
+          "sha256": "7d608906f790bb12eb8b22c53f674c224035d9fc72fd60c9ee17b6e89830f983"
+        }
+      ]
+    },
+    "review": "The prior output omitted the reader decision. Make the decision the headline and put the reader question and both choices at the top in large type. Use data.qr.question verbatim. Show Slide-ready then its consequence, and Needs revision then its consequence. Place the short reviewer results below. The chat reply has all links. Do not print file paths, room IDs, or the acronym QR without identifying the figure."
+  },
+  "instructionsSha256": "8a6f2d076d500201738ef32bc5f12f55a6fa998ff00244338a4c8c42e6a9acb0",
+  "source": "reader-question-2.json",
+  "mode": "offline",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "auto-fig-checkpoint",
+      "kind": "vector",
+      "span": "full",
+      "headline": "Use Reader Questions to Aim Advisory Reviews, Withhold Automatic Decisions",
+      "title": "Auto Fig Owner Checkpoint",
+      "height": 724,
+      "program": "const q=data.qr, ink='#182633', muted='#485969', blue='#355f97', teal='#146c5a', red='#a12e36', rule='#d5dde5'; const box=(x,y,w,h,fill,stroke)=>draw('rect',{x,y,width:w,height:h,rx:9,fill,stroke}); const t=(x,y,s,n=18,c=ink,b=false)=>draw('text',{x,y,fill:c,'font-size':n,'font-weight':b?700:400},s); const lines=(x,y,s,max,n=18,c=ink,step=23)=>{let row=''; for(const word of s.split(' ')){if(row && row.length+word.length+1>max){t(x,y,row,n,c);y+=step;row=word;}else row+=(row?' ':'')+word;} if(row)t(x,y,row,n,c);}; const heading=(y,s)=>t(28,y,s,21,blue,true); const divider=y=>fig.line([28,y],[972,y],rule,1); const choices={'ready':'Slide-ready','revise':'Needs revision'}; heading(30,'QR Factorization Figure · Reader Decision'); t(28,69,q.question,25,ink,true); ['ready','revise'].forEach((k,i)=>{const x=28+480*i;box(x,87,464,107,'#f5f8fb',rule);t(x+16,117,choices[k],23,ink,true);lines(x+16,143,q[k],49,18,muted,21);}); t(28,225,'Original: '+choices[q.priorReaderDecision]+'. The local revision explains A, Q and R before the worked example.',19); t(28,252,'PNG pair in the linked review room: '+q.images.map(im=>im.key).join(' and ')+'.',18,muted); divider(272); heading(303,'Visual Reviewer Results · '+data.cases.length+' Checked Images'); const [path,sampling]=data.cases; const cols=[{x:28,c:sampling},{x:508,c:path}]; cols.forEach(({x,c})=>{box(x,319,464,185,'#ffffff',rule);t(x+16,347,c.topic,22,ink,true);t(x+16,375,'Focused Review',17,c.focused.materialError?red:teal,true);lines(x+16,397,c.focused.finding,49,18,ink,21);t(x+16,447,'Generic Review',17,blue,true);lines(x+16,469,c===path?c.generic.finding:c.generic.finding.replace('The counterfactual was absent from this request.','It wasn’t asked about the new draw.'),49,18,ink,21);}); t(28,532,'Check the parent link in the figure data to verify where it points.',18,muted,true); divider(551); heading(582,'Decision and Calibration'); lines(28,608,data.decision,100,19,ink,23); t(28,700,data.scope.split('. ').slice(-1)[0].replace('It does not measure','These checks do not measure'),18,muted);",
+      "data": {
+        "cases": [
+          {
+            "topic": "Path Halving",
+            "question": "For the next lookup from E, which two parent links have changed, and where does the lookup end?",
+            "generic": {
+              "targetMet": false,
+              "materialError": false,
+              "finding": "Read both full paths correctly but explicitly named only the change at E.",
+              "status": "complete",
+              "elapsedMs": 6599
+            },
+            "focused": {
+              "targetMet": false,
+              "materialError": true,
+              "finding": "Said C still points to B. The right diagram shows C pointing to A.",
+              "status": "complete",
+              "elapsedMs": 8361
+            }
+          },
+          {
+            "topic": "Inverse Transform Sampling",
+            "question": "If the uniform draw moved from 0.63 to 0.25, which outcome would the figure select and what on the number line decides?",
+            "generic": {
+              "targetMet": false,
+              "materialError": false,
+              "finding": "Read the marked 0.63 and its outcome C. The counterfactual was absent from this request.",
+              "status": "complete",
+              "elapsedMs": 6302
+            },
+            "focused": {
+              "targetMet": true,
+              "materialError": false,
+              "finding": "Predicted B at 0.25 by reading the boundaries at 0.1 and 0.3.",
+              "status": "complete",
+              "elapsedMs": 5971
+            }
+          }
+        ],
+        "decision": "Use reader questions to aim advisory reviews, withhold automatic decisions. Focus elicited the correct sampling answer and introduced a wrong path reading. Checking parent pointers directly from the figure data settles the latter.",
+        "scope": "This tests whether a reviewer can answer a specific question about a completed figure. The generic arm rarely volunteers answers to unasked counterfactuals. It does not measure overall quality or slide-readiness prediction.",
+        "qr": {
+          "room": "projection-qr-71d7e0fe12",
+          "parent": "initial",
+          "revision": "reading-order-7d608906f7",
+          "prompt": "Explain QR factorization geometrically.",
+          "priorReaderDecision": "revise",
+          "question": "Would you use the revised figure on its own to introduce what Q and R store?",
+          "action": "Mark the revised figure Slide-ready or Needs revision.",
+          "ready": "Use the revised layout as a positive example for introducing abstract symbols before the worked example.",
+          "revise": "Keep the geometry and change the opening explanation before using it as a positive example.",
+          "origin": "Local editorial revision. The worked vectors and renderer are carried forward from the Luna figure.",
+          "sealedAt": "2026-11-29T00:24:47.976133+00:00",
+          "engineeringPrediction": "The new opening is clearer; slide readiness awaits the reader.",
+          "images": [
+            {
+              "key": "Original QR Figure",
+              "path": "evaluation/engineering/explanation-brief/qr--luna--projection-probe.png",
+              "sha256": "71d7e0fe12940582eae9c9f4e0360ae25514513575e1135a7f9a55d92a0c49ba"
+            },
+            {
+              "key": "Revised QR Figure",
+              "path": "evaluation/engineering/qr-introduction/qr--local--reading-order.png",
+              "sha256": "7d608906f790bb12eb8b22c53f674c224035d9fc72fd60c9ee17b6e89830f983"
+            }
+          ]
+        },
+        "candidates": [
+          {
+            "key": "Original QR Figure",
+            "path": "evaluation/engineering/explanation-brief/qr--luna--projection-probe.png",
+            "sha256": "71d7e0fe12940582eae9c9f4e0360ae25514513575e1135a7f9a55d92a0c49ba"
+          },
+          {
+            "key": "Revised QR Figure",
+            "path": "evaluation/engineering/qr-introduction/qr--local--reading-order.png",
+            "sha256": "7d608906f790bb12eb8b22c53f674c224035d9fc72fd60c9ee17b6e89830f983"
+          }
+        ]
+      }
+    }
+  ],
+  "layoutChange": "Moved the scope line below the final paragraph."
+}

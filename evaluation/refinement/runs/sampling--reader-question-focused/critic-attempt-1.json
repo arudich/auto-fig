@@ -1,0 +1,82 @@
+{
+  "phase": "critic",
+  "model": "gpt-6-luna",
+  "image": "evaluation/refinement/runs/sampling--reader-question-focused/input.png",
+  "imageSha256": "f002747f8c4578f5e5660b7b77f933619762c65c23d203176f30d4244528c5e4",
+  "sourceSha256": "145a9c74f60c5dcf1b0a7e999bf471e57bb3b189a350469d1a48cceaed233662",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.",
+  "prompt": "{\"originalQuestion\": \"Read this as a standalone explanation. Judge the explanation visible in the image.\", \"readerRequest\": \"If the uniform draw moved from 0.63 to 0.25, which outcome would the figure select and what on the number line decides?\"}",
+  "readerQuestion": "If the uniform draw moved from 0.63 to 0.25, which outcome would the figure select and what on the number line decides?",
+  "status": "complete",
+  "usage": {
+    "input_tokens": 4438,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 261,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 4699,
+    "attribution": {
+      "items": {
+        "msg_0a0b23f187a8fe07016b0b705c805487d2a7544f0499c8bd68": {
+          "input_tokens": 3931,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 59,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 3872,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0a0b23f187a8fe07016b0b705d541887d2b5d415772b0c6582": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 261,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 261
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 505,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\"decision\":\"revise\",\"trace\":\"The number line runs from 0 to 1, with outcome intervals A from 0–0.1, B from 0.1–0.3, and C from 0.3–1; the 0.63 marker falls in C. Moving the draw to 0.25 puts it in B’s interval.\",\"observation\":\"The displayed intervals and probabilities agree: 10% + 20% + 70% = 100%, and 0.25 lies between 0.1 and 0.3. But the headline and marker answer only the example 0.63 question, so the reader must mentally relocate the draw and work out the new outcome.\",\"instruction\":\"Show a second, clearly distinct marker at 0.25 on the same number line, with a guide to B’s interval and a concise “0.25 → B” label; verify the marker is visibly between 0.1 and 0.3. This directly answers the reader’s requested change while preserving the original example.\",\"preserve\":\"Keep the 0–1 scale, interval boundaries, outcome labels and chances, and the 0.63 example; they provide the evidence needed to compare the two draws.\"}",
+  "review": {
+    "decision": "revise",
+    "trace": "The number line runs from 0 to 1, with outcome intervals A from 0–0.1, B from 0.1–0.3, and C from 0.3–1; the 0.63 marker falls in C. Moving the draw to 0.25 puts it in B’s interval.",
+    "observation": "The displayed intervals and probabilities agree: 10% + 20% + 70% = 100%, and 0.25 lies between 0.1 and 0.3. But the headline and marker answer only the example 0.63 question, so the reader must mentally relocate the draw and work out the new outcome.",
+    "instruction": "Show a second, clearly distinct marker at 0.25 on the same number line, with a guide to B’s interval and a concise “0.25 → B” label; verify the marker is visibly between 0.1 and 0.3. This directly answers the reader’s requested change while preserving the original example.",
+    "preserve": "Keep the 0–1 scale, interval boundaries, outcome labels and chances, and the 0.63 example; they provide the evidence needed to compare the two draws."
+  },
+  "elapsedMs": 5971
+}
