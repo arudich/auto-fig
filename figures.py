@@ -547,10 +547,11 @@ def _plain_caption_atom(match):
         return body
     # Adjacent letters retain their product notation. Only normalize expressions
     # whose grouping is preserved by ordinary text and Unicode digit subscripts.
-    atom = r'[A-Za-z](?:_(?:[0-9]|\{[0-9]+\}))?'
-    if re.fullmatch(rf'(?:{atom})+(?:\s*=\s*(?:{atom})+)?', body):
+    atom = r'[A-Za-z](?:_(?:[0-9]|\{[0-9]+\}))?′?'
+    product = rf'[-−]?(?:{atom})+'
+    if re.fullmatch(rf'{product}(?:\s*=\s*{product})?', body):
         return re.sub(r'_([0-9]|\{[0-9]+\})',
-                      lambda m: m[1].strip('{}').translate(_SUBSCRIPT_DIGITS), body)
+                      lambda m: m[1].strip('{}').translate(_SUBSCRIPT_DIGITS), body).replace('-', '−')
     return match[0]
 
 

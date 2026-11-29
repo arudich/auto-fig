@@ -14,7 +14,12 @@ BRACED_SCRIPT = re.compile(r'[_^]\{')
 DELIMITERS = re.compile(r'\\\((.*?)\\\)|\\\[(.*?)\\\]|\$\$(.*?)\$\$', re.S)
 DOLLAR = re.compile(r'(?<!\\)\$')
 MONEY = re.compile(r'\d[\d,]*(?:\.\d+)?(?:\b|$)')
+UNBRACED_FONT = re.compile(r'\\(mathbf|mathrm|mathit|mathsf|mathtt|mathcal|mathbb|mathfrak)\s+([A-Za-z0-9]|\\[A-Za-z]+)')
 ERROR = 'Use balanced $...$ for a body equation, or write the label in Unicode.'
+
+
+def _math(fragment):
+    return UNBRACED_FONT.sub(lambda m: '\\' + m[1] + '{' + m[2] + '}', fragment)
 
 
 def _plain(fragment):
@@ -47,7 +52,7 @@ def prepare_label(value):
     # same parser as explicitly delimited equations, including syntax errors.
     if ('$' not in value and not re.search(r'\s', value) and not WINDOWS_PATH.search(value)
             and (BRACED_SCRIPT.search(value) or re.search(r'\\[A-Za-z]+\{', value))):
-        return '$' + value + '$', True
+        return '$' + _math(value) + '$', True
     marks = list(DOLLAR.finditer(value))
     if marks and all(MONEY.match(value, m.end()) for m in marks):
         return _plain(value).replace(r'\$', '$'), False
@@ -57,7 +62,7 @@ def prepare_label(value):
     has_math = False
     for index, mark in enumerate(marks):
         segment = value[cursor:mark.start()]
-        parts.append(segment if in_math else _plain(segment))
+        parts.append(_math(segment) if in_math else _plain(segment))
         # A currency amount followed by prose can share a label with an equation.
         amount = MONEY.match(value, mark.end())
         if (not in_math and amount and (index + 1 == len(marks) or

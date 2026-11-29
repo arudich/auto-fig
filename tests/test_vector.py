@@ -94,10 +94,17 @@ class VectorTests(unittest.TestCase):
           fig.text(50,90,'$\sqrt{4}$');
           fig.text(50,120,'$\pi$');
           fig.text(50,150,'$\\pi$');
+          fig.text(50,180,'$\mathbf F(x,y)=(0,x)$');
           fig.text(150,50,'ordinary text');
         """
         root = ElementTree.fromstring(figures.render(dict(kind='vector', title='Formula', program=program)))
         self.assertEqual([node.get('aria-label') for node in root[:-1]],
                          [r'$P_{\mathrm{cr}}=\pi^2 EI/L^2$', r'At $|x|\leq 1$, use $\frac{1}{2}$.',
-                          r'$\sqrt{4}$',r'$\pi$',r'$\pi$'])
+                          r'$\sqrt{4}$',r'$\pi$',r'$\pi$',r'$\mathbf{F}(x,y)=(0,x)$'])
         self.assertEqual(root[-1].text, 'ordinary text')
+
+    def test_compact_signed_and_primed_caption_math_stays_readable(self):
+        from figures import canonical_panel_captions
+        panel = dict(title="Compare $q$ and $-q$", key="For $z′=iz$, velocity is tangent.")
+        self.assertEqual(canonical_panel_captions(panel),
+                         dict(title="Compare q and −q", key="For z′=iz, velocity is tangent."))
