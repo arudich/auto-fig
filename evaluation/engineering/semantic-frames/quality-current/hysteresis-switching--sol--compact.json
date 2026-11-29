@@ -1,0 +1,281 @@
+{
+  "id": "hysteresis-switching",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "mode": "offline",
+  "sourceBatch": "semantic-frames/fresh-transfer",
+  "source": "hysteresis-switching--sol--compact.json",
+  "instructionsSha256": "0bda08f345345985a396642f0ee923ebb71e98975d892f377fc4269cb122b234",
+  "rawSha256": "d1c21698c99943c2cb9af5189f87e2f1473fe8e2b4f7c8778ddd10f4a3bc2749",
+  "originalStatus": "complete",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "Hysteresis Reduces Cooling Fan Chatter",
+      "title": "Same Illustrative Temperatures, Different Switching Rules",
+      "key": "Orange dot: fan ON · Blue dot: fan OFF · Dashed line: switching threshold",
+      "layout": "stack",
+      "x": "Sample Number",
+      "y": "Temperature (°C)",
+      "limits": [
+        0.5,
+        9.5,
+        47,
+        53.5
+      ],
+      "points": {
+        "s1": [
+          1,
+          49
+        ],
+        "s2": [
+          2,
+          50.5
+        ],
+        "s3": [
+          3,
+          49.5
+        ],
+        "s4": [
+          4,
+          50.5
+        ],
+        "s5": [
+          5,
+          49.5
+        ],
+        "s6": [
+          6,
+          52
+        ],
+        "s7": [
+          7,
+          50.5
+        ],
+        "s8": [
+          8,
+          49.5
+        ],
+        "s9": [
+          9,
+          48
+        ]
+      },
+      "base": [
+        [
+          "path",
+          [
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5",
+            "s6",
+            "s7",
+            "s8",
+            "s9"
+          ],
+          "",
+          "neutral"
+        ]
+      ],
+      "setup": "The fan starts OFF in both cases. Each dot shows the fan state after that sample is read.",
+      "frames": [
+        {
+          "label": "Single Threshold · 6 State Changes",
+          "marks": [
+            [
+              "guide",
+              [
+                [
+                  0.6,
+                  50
+                ],
+                [
+                  9.4,
+                  50
+                ]
+              ],
+              "50 °C",
+              "neutral"
+            ],
+            [
+              "point",
+              "s1",
+              "",
+              "blue"
+            ],
+            [
+              "point",
+              "s2",
+              "",
+              "orange"
+            ],
+            [
+              "point",
+              "s3",
+              "",
+              "blue"
+            ],
+            [
+              "point",
+              "s4",
+              "",
+              "orange"
+            ],
+            [
+              "point",
+              "s5",
+              "",
+              "blue"
+            ],
+            [
+              "point",
+              "s6",
+              "",
+              "orange"
+            ],
+            [
+              "point",
+              "s7",
+              "",
+              "orange"
+            ],
+            [
+              "point",
+              "s8",
+              "",
+              "blue"
+            ],
+            [
+              "point",
+              "s9",
+              "",
+              "blue"
+            ]
+          ],
+          "note": "ON at $T\\ge50\\,\\mathrm{°C}$; OFF below. Small crossings repeatedly flip the fan."
+        },
+        {
+          "label": "Separate Thresholds · 2 State Changes",
+          "marks": [
+            [
+              "guide",
+              [
+                [
+                  0.6,
+                  52
+                ],
+                [
+                  9.4,
+                  52
+                ]
+              ],
+              "Switch on: 52 °C",
+              "neutral"
+            ],
+            [
+              "guide",
+              [
+                [
+                  0.6,
+                  48
+                ],
+                [
+                  9.4,
+                  48
+                ]
+              ],
+              "Switch off: 48 °C",
+              "neutral"
+            ],
+            [
+              "point",
+              "s1",
+              "",
+              "blue"
+            ],
+            [
+              "point",
+              "s2",
+              "50.5 °C: stays OFF",
+              "blue"
+            ],
+            [
+              "point",
+              "s3",
+              "",
+              "blue"
+            ],
+            [
+              "point",
+              "s4",
+              "",
+              "blue"
+            ],
+            [
+              "point",
+              "s5",
+              "",
+              "blue"
+            ],
+            [
+              "point",
+              "s6",
+              "Turns ON",
+              "orange"
+            ],
+            [
+              "point",
+              "s7",
+              "50.5 °C: stays ON",
+              "orange"
+            ],
+            [
+              "point",
+              "s8",
+              "",
+              "orange"
+            ],
+            [
+              "point",
+              "s9",
+              "Turns OFF",
+              "blue"
+            ]
+          ],
+          "note": "Switch ON at or above 52 °C and OFF at or below 48 °C. Between them, keep the previous state."
+        }
+      ],
+      "height": 926,
+      "span": "full"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 48,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 80,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 80,
+      "renderMs": 6.02
+    }
+  ],
+  "totalMs": 80,
+  "charsPerSecond": 26830,
+  "status": "complete"
+}

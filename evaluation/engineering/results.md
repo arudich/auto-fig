@@ -10,6 +10,14 @@ The renderer now computes named curves and their probes from one equation, place
 
 Offer the compact reference on request. Keep the full Sol default while the live quality gap remains. The next comparison for promotion measures the repaired path on reserved topics and checks first-image clarity as well as completion.
 
+### What the first figures lost
+
+The seven compact live attempts yielded three clear figures, two with readability friction, one missing its main evidence, and one with no figure. The full reference yielded five clear and two harder-to-read figures. The compact feedback-delay plots omitted both trajectories because the renderer ignored a view field. The compact tipping figure was blocked by caption unit notation. Correctly colored fan states and clear convex-envelope callouts required two smaller renderer fixes.
+
+All seven exact compact responses display the central evidence on the same current renderer. Six passed the engineering check. Tipping still clips a supporting torque formula. In the full convex-envelope figure, the underlying curve equals the chord plus a nonnegative quartic. The earlier fidelity deduction mistook crowding at the chord for a geometry error. The strict result remains a miss for legibility. Hysteresis and sweep-line figures show why equally passing mechanics can still differ in reading effort.
+
+Including all seven attempted draws in each arm, the estimated Standard API cost per clear live figure was 2.73¢ for compact and 3.75¢ for full. Prioritize the compact API for development and carry first-figure failure severity into fresh testing. [Case-by-case severity and first-figure hashes](semantic-frames/quality-current/severity.json)
+
 ## Which Drawing Operations Helped Luna?
 
 Luna’s strongest gains came when one short command delegated both the calculation and the picture to the renderer. A density shaded to a cutoff and the height of its integral stayed mathematically consistent. A two-by-two matrix determined every direction and length in a four-stage SVD. Providing lower-level drawing helpers alone produced almost no change in median latency on the four matched tasks.

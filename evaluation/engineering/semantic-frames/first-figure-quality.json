@@ -1,0 +1,56 @@
+{
+  "stages": ["fresh-transfer", "final-fresh"],
+  "replay": "quality-current",
+  "rendererRevision": "a94ee47",
+  "cases": {
+    "hysteresis-switching": {
+      "readerQuestion": "Why can the same temperature leave the fan in two different states?",
+      "full": ["clear", "A single temperature trace lines up with two state rows. The repeated reading is highlighted in both."],
+      "compact": ["harder", "Both state annotations are correct, but uniform blue dots contradict the key. Readers have to use the text to compare the two readings."],
+      "replay": ["clear", "The correct dot colors restore the state comparison. The full figure's aligned state rows still make it easier to follow at a glance."],
+      "cause": "A shared point's default color covered the explicitly colored marks."
+    },
+    "seam-carving-adjacency": {
+      "readerQuestion": "Why do the row minima fail to form a valid seam, and which connected seam costs the least?",
+      "full": ["clear", "The invalid jump, the valid seam, and the minimum cost are visible on matched grids."],
+      "compact": ["clear", "Matched grids show an invalid three-column jump and a connected seam costing six."],
+      "replay": ["clear", "The same gap and minimum remain visible."],
+      "cause": "Both contracts produced usable custom drawings."
+    },
+    "convex-envelope": {
+      "readerQuestion": "Why can a mixture cost less at the same overall composition?",
+      "full": ["harder", "Crowded labels obscure the comparison near the chord. The exact source curve equals the chord plus a nonnegative quartic, so the earlier fidelity downgrade was mistaken."],
+      "compact": ["harder", "The overlap partly hides the endpoint's value and units. The savings are visible between both costs at the fixed composition."],
+      "replay": ["clear", "A leader separates the mixture label from the endpoint label while preserving the costs and geometry."],
+      "cause": "A long annotation ran out of local positions and covered part of another label."
+    },
+    "interval-invariance": {
+      "readerQuestion": "Why is one contracting system unsafe under the same disturbance budget?",
+      "full": ["clear", "The enlarged reachable interval passes the safety bound for only one choice."],
+      "compact": ["clear", "Both bands show all possible next states for each initial state. Only the higher gain exceeds the common bounds."],
+      "replay": ["clear", "Both bands and the violation remain visible."],
+      "cause": "Both figures show the mechanism with different representations."
+    },
+    "feedback-delay-stability": {
+      "readerQuestion": "Why does subtracting the previous sample produce a lasting oscillation?",
+      "full": ["harder", "Both trajectories and the explanation are visible. The last line is clipped."],
+      "compact": ["blocked", "Only the starting points appear. The oscillation and cancellation are missing from the plots."],
+      "replay": ["clear", "The same response now draws both trajectories, including the opposite-sign update and repeating pair."],
+      "cause": "The renderer ignored the view-local add field even though it contained the complete trajectories."
+    },
+    "pivot-tipping": {
+      "readerQuestion": "Why does the same gravity force change from restoring to tipping?",
+      "full": ["clear", "The fixed pivot, falling line of force, and signed moment arms explain both torque directions."],
+      "compact": ["absent", "No first figure reached the canvas."],
+      "replay": ["harder", "The center of mass, gravity, signed arms and directions are visible. The torque formula still clips at the bottom of the local view."],
+      "cause": "Valid TeX unit notation in the outer caption rejected the whole panel. Normalizing the units restored the image."
+    },
+    "sweep-active-order": {
+      "readerQuestion": "How does a crossing swap two adjacent segments while preserving the rest of the order?",
+      "full": ["clear", "One view carries all three segments through before, at, and after the crossing. The neighboring-order states read directly below."],
+      "compact": ["clear", "Matched before and after views show the correct crossing and changing order. Reading the order takes more caption scanning than in the full figure."],
+      "replay": ["clear", "The exact local comparison remains correct and visible."],
+      "cause": "The difference is in presentation. Each figure contains the required mechanics."
+    }
+  }
+}

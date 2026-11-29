@@ -1,0 +1,175 @@
+{
+  "id": "interval-invariance",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "mode": "offline",
+  "sourceBatch": "semantic-frames/fresh-transfer",
+  "source": "interval-invariance--sol--compact.json",
+  "instructionsSha256": "0bda08f345345985a396642f0ee923ebb71e98975d892f377fc4269cb122b234",
+  "rawSha256": "e724cc160ea7f35b1fbdf05165f5f3a068352ab3d8fa552c89f8ca5421f8f380",
+  "originalStatus": "complete",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "Two Stable Gains, Only One Safe Interval",
+      "layout": "row",
+      "setup": "Illustrative, dimensionless example: $x_{\\mathrm{next}}=ax+w$. Both views use the same safe set $x\\in[-1,1]$ and disturbance budget $|w|\\le 0.35$ at every step. Only $a$ changes.",
+      "key": "Shading: possible next states. Dashed lines: safety limits.",
+      "x": "Current state $x$",
+      "y": "Next state $x_{\\mathrm{next}}$",
+      "limits": [
+        -1.25,
+        1.45,
+        -1.45,
+        1.45
+      ],
+      "functions": {
+        "upperA": "0.5*x+0.35",
+        "lowerA": "0.5*x-0.35",
+        "upperB": "0.9*x+0.35",
+        "lowerB": "0.9*x-0.35"
+      },
+      "base": [
+        [
+          "guide",
+          [
+            [
+              -1.25,
+              1
+            ],
+            [
+              1.45,
+              1
+            ]
+          ],
+          "$+1$ limit",
+          "neutral"
+        ],
+        [
+          "guide",
+          [
+            [
+              -1.25,
+              -1
+            ],
+            [
+              1.45,
+              -1
+            ]
+          ],
+          "$-1$ limit",
+          "neutral"
+        ]
+      ],
+      "frames": [
+        {
+          "label": "$a=0.50$ · Safe",
+          "marks": [
+            [
+              "area",
+              [
+                [
+                  "lowerA",
+                  -1
+                ],
+                [
+                  "lowerA",
+                  1
+                ],
+                [
+                  "upperA",
+                  1
+                ],
+                [
+                  "upperA",
+                  -1
+                ]
+              ],
+              "",
+              "teal"
+            ],
+            [
+              "value",
+              [
+                "upperA",
+                1
+              ],
+              "Max: ",
+              "teal"
+            ]
+          ],
+          "note": "Next-state interval $[-0.85,0.85]$ lies inside $[-1,1]$."
+        },
+        {
+          "label": "$a=0.90$ · Unsafe",
+          "marks": [
+            [
+              "area",
+              [
+                [
+                  "lowerB",
+                  -1
+                ],
+                [
+                  "lowerB",
+                  1
+                ],
+                [
+                  "upperB",
+                  1
+                ],
+                [
+                  "upperB",
+                  -1
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "value",
+              [
+                "upperB",
+                1
+              ],
+              "Max: ",
+              "red"
+            ]
+          ],
+          "note": "Next-state interval $[-1.25,1.25]$ crosses both limits. At $x=1$, $w=0.35$ gives $x_{\\mathrm{next}}=1.25$."
+        }
+      ],
+      "footer": "Both gains satisfy nominal stability ($|a|<1$). Remaining safe from every $x\\in[-1,1]$ under every allowed disturbance requires $\\max|x_{\\mathrm{next}}|=|a|+0.35\\le1$. When this holds for one step, it holds at every step.",
+      "height": 555,
+      "span": "full",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 37,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 451,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 451,
+      "renderMs": 15.1
+    }
+  ],
+  "totalMs": 451,
+  "charsPerSecond": 3734,
+  "status": "complete"
+}
