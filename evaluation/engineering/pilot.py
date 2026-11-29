@@ -38,7 +38,8 @@ def deadline(seconds):
         signal.signal(signal.SIGALRM, previous)
 
 
-def run(row, model, condition, folder, timeout, contract_override=None, *, example_png=None, panel_kind=None):
+def run(row, model, condition, folder, timeout, contract_override=None, *, example_png=None,
+        panel_kind=None, capture_first=False):
     name = f"{row['id']}--{model}--{condition}"
     report_path = folder / (name+'.json')
     context = input_context([], [], row['prompt'])
@@ -95,11 +96,27 @@ def run(row, model, condition, folder, timeout, contract_override=None, *, examp
     report['rawOutput'] = ''.join(raw)
     report['status'] = report.get('status') or ('failed' if 'error' in report else 'complete')
     report['elapsedMs'] = round((time.perf_counter()-started)*1000)
-    if any(c['op']=='panel' for c in report['commands']):
+    panels = [c for c in report['commands'] if c['op']=='panel']
+    if panels:
+        image_path = folder/(name+'.png')
         try:
-            export(report, folder/(name+'.png'), layout=report.setdefault('layout',{}))
+            export(report, image_path, layout=report.setdefault('layout',{}))
         except Exception as exc:
             report['exportError']=str(exc)
+        if capture_first:
+            first = dict(id=panels[0]['id'], layout={})
+            report['firstFigure'] = first
+            try:
+                if (image_path.is_file() and not report.get('exportError') and len(panels)==1
+                        and all(c['op'] in ('panel','noop') for c in report['commands'])):
+                    first_path = image_path
+                    first['layout'] = report['layout']
+                else:
+                    first_path = folder/(name+'-first.png')
+                    export(report, first_path, first=True, layout=first['layout'])
+                first.update(path=first_path.name, sha256=hashlib.sha256(first_path.read_bytes()).hexdigest())
+            except Exception as exc:
+                first['error'] = str(exc)
     temporary = report_path.with_suffix('.tmp')
     temporary.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
     temporary.replace(report_path)

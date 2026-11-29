@@ -1,0 +1,27 @@
+{
+  "question": "Does one self-contained opening plate arrive more reliably with its key visual evidence intact?",
+  "stage": "development",
+  "model": "luna",
+  "workers": 4,
+  "timeoutSeconds": 55,
+  "maxCalls": 16,
+  "captureFirst": true,
+  "topics": ["jacobian", "mpc", "rank-one", "cfl", "prefix-scan", "buckling", "windowing", "voronoi"],
+  "arms": {
+    "current": "",
+    "single-plate": "For this blank-canvas first draft, return exactly one complete panel command, then end the response. Put the central worked example and its decisive evidence together in that panel. If two views depend on each other, draw both inside the same plate with a shared example and clear reading order. Use extra room inside the plate when the subject needs it. Choose any suitable renderer, including vector. Return the JSON object directly, with no Markdown, later replacements, or supplementary commands."
+  },
+  "criteria": {
+    "jacobian": "Same mapped square and anchor. A traceable corresponding point or edge makes true versus linear difference visible.",
+    "mpc": "Both planning instants, the actually applied first control, and a replan anchored to the measured state.",
+    "rank-one": "A concrete outer product with two factors and an actual resulting pattern that shows separability.",
+    "cfl": "Compare spatial resolution at fixed wave speed and show the resulting explicit time step limit.",
+    "prefix-scan": "Correct eight-value exclusive scan and one leaf trace through both sweeps.",
+    "buckling": "Lateral deformation tied to compressive instability. The figure supports a buckling threshold below yield.",
+    "windowing": "Same input and shared spectral scale. Tapering reduces sidelobes and widens the main lobe.",
+    "voronoi": "The boundary passes through the midpoint and is perpendicular to the line between the stations; equivalent distances visible."
+  },
+  "measurement": "Grade the exact first plate masked for faithfulness, visible evidence, and legibility. A first-figure pass requires both full faithfulness and visible evidence, usable labels, and no browser label-guard collision. Stream completion and first panel timing are separate. Preserve the original outcome for every failed or partial attempt.",
+  "gate": "Advance only if the candidate improves the number of usable first figures, does not lower stream completion, and increases median first-panel time by at most 10% on paired rendered topics. If it improves completion or speed alone, retain it as an experimental option, with no default change.",
+  "budget": "Sixteen fresh Luna draws with no retries, four workers, unchanged renderer within the pair, and one Sol visual report. All cases are exposed development material. Leave validation and test closed unless a candidate earns promotion."
+}

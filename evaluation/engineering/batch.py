@@ -141,7 +141,8 @@ def main():
         cell = schedule['cells'][args.worker]
         contract = cell.get('contract') or schedule['instructions'][cell['instructionsSha256']]
         run(cell['row'], cell['model'], cell['condition'], folder, cell['timeout'],
-            contract_override=contract, panel_kind=cell.get('payloadKind'))
+            contract_override=contract, panel_kind=cell.get('payloadKind'),
+            capture_first=schedule['plan'].get('captureFirst', False))
         return
     plan = json.loads((folder / 'plan.json').read_bytes())
     if not 1 <= plan['workers'] <= 4 or plan['timeoutSeconds'] < 1:
