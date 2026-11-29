@@ -1,0 +1,135 @@
+{
+  "id": "toposort",
+  "model": "gpt-6.2-sol",
+  "condition": "baseline",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "build-graph",
+      "kind": "vector",
+      "span": "full",
+      "headline": "Build Graphs: A Dependency Cycle Can Leave No Task Ready",
+      "title": "The Same Build After Core and Test Finish",
+      "titleRole": "subtitle",
+      "key": "An arrow points from a prerequisite to the task that needs it. A task is ready when all its prerequisites are done.",
+      "height": 410,
+      "program": "const ink='#243247', muted='#526174', gray='#a0aaba', blue='#355f97', teal='#146c5a', red='#a12e36'; const names=['Core','Test','App','Bundle']; const xy=[[79,151],[222,88],[222,215],[399,151]]; const base=[[0,1],[0,2],[1,3],[2,3]]; const done=[0,1]; function text(x,y,s,size,color=ink,weight=400){draw('text',{x,y,'text-anchor':'middle','font-size':size,fill:color,'font-weight':weight},s)} function box(x,y,w,h,fill,stroke){draw('rect',{x,y,width:w,height:h,rx:9,fill,stroke,'stroke-width':1.6})} function arrow(p,c,w){fig.path(p,c,'none',w); const [x,y]=p[p.length-1], [u,v]=p[p.length-2], d=Math.hypot(x-u,y-v), a=(x-u)/d,b=(y-v)/d; draw('polygon',{points:[[x,y],[x-10*a+4.5*b,y-10*b-4.5*a],[x-10*a-4.5*b,y-10*b+4.5*a]].map(q=>q.join(',')).join(' '),fill:c})} draw('line',{x1:500,y1:19,x2:500,y2:394,stroke:'#d6dde6','stroke-width':1.5}); for(const cyclic of [false,true]){const dx=cyclic?500:0; const edges=cyclic?[...base,[3,2]]:base; const left=(i,built)=>edges.filter(([a,b])=>b===i&&!built.includes(a)).length; const built=[...done]; while(true){const i=names.findIndex((_,j)=>!built.includes(j)&&left(j,built)===0); if(i<0)break; built.push(i)} const ready=names.filter((_,i)=>!done.includes(i)&&left(i,done)===0); text(dx+250,32,cyclic?'With a Cycle: Bundle Must Come Before App':'Without a Cycle',21,ink,700); const paths=[[[136,139],[165,99]],[[136,163],[165,204]],[[279,99],[332,139]],[[279,204],[332,163]],[[399,179],[399,278],[222,278],[222,243]]]; edges.forEach(([a,b],i)=>{const inCycle=cyclic&&(i===3||i===4);arrow(paths[i].map(([x,y])=>[x+dx,y]),inCycle?red:done.includes(a)?gray:blue,inCycle?3.2:2.3)}); names.forEach((s,i)=>{const [x,y]=xy[i], X=x+dx, w=i===3?134:114, n=left(i,done), finished=done.includes(i), blocked=cyclic&&!finished; const color=finished?muted:blocked?red:n===0?teal:blue; const fill=finished?'#f1f4f8':blocked?'#f9d9d8':n===0?'#c4e8dd':'#d9e8fa';box(X-w/2,y-28,w,56,fill,color);text(X,y-4,s,19,ink,700);text(X,y+17,finished?(i===0?'Done · Shared':'Done'):n+' left · '+(n===0?'Ready':'Waiting'),15,color,600)}); if(cyclic)text(dx+329,302,'Added Prerequisite',16,red,600); const color=ready.length?teal:red; text(dx+250,335,ready.length?'Ready Now: '+ready.join(', '):'Ready Now: None',22,color,700); text(dx+250,372,cyclic?'Build Stalls: App and Bundle Wait for Each Other':'Valid Build Order: '+built.map(i=>names[i]).join(' → '),18,ink,600); }"
+    }
+  ],
+  "prompt": "Use a build graph with a shared dependency. Contrast a valid build order with the moment a dependency cycle leaves no ready task.",
+  "instructionsSha256": "1985221f1117564d00232225a5a7ce8c8f427f5b878f09744844c90f9701dc69",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Use a build graph with a shared dependency. Contrast a valid build order with the moment a dependency cycle leaves no ready task."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 7832,
+  "firstRenderedPanelMs": 26866,
+  "panels": [
+    {
+      "id": "build-graph",
+      "kind": "vector",
+      "readyMs": 26866,
+      "renderMs": 144.84
+    }
+  ],
+  "usage": {
+    "input_tokens": 6224,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1285,
+    "output_tokens_details": {
+      "reasoning_tokens": 303
+    },
+    "total_tokens": 7509,
+    "attribution": {
+      "items": {
+        "msg_00f130a7ac3cd622016b0b93cf194487d28396a48c8db40195": {
+          "input_tokens": 42,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 42,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_00f130a7ac3cd622016b0b93d68f1c87d29d867cf975ac0b41": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 982,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 982
+            }
+          ]
+        },
+        "rs_00f130a7ac3cd622016b0b93d68f2087d2bba73185ff613a3a": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 303
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6180,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 26867,
+  "charsPerSecond": 144,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"build-graph\",\"kind\":\"vector\",\"span\":\"full\",\"headline\":\"Build Graphs: A Dependency Cycle Can Leave No Task Ready\",\"title\":\"The Same Build After Core and Test Finish\",\"titleRole\":\"subtitle\",\"key\":\"An arrow points from a prerequisite to the task that needs it. A task is ready when all its prerequisites are done.\",\"height\":410,\"program\":\"const ink='#243247', muted='#526174', gray='#a0aaba', blue='#355f97', teal='#146c5a', red='#a12e36'; const names=['Core','Test','App','Bundle']; const xy=[[79,151],[222,88],[222,215],[399,151]]; const base=[[0,1],[0,2],[1,3],[2,3]]; const done=[0,1]; function text(x,y,s,size,color=ink,weight=400){draw('text',{x,y,'text-anchor':'middle','font-size':size,fill:color,'font-weight':weight},s)} function box(x,y,w,h,fill,stroke){draw('rect',{x,y,width:w,height:h,rx:9,fill,stroke,'stroke-width':1.6})} function arrow(p,c,w){fig.path(p,c,'none',w); const [x,y]=p[p.length-1], [u,v]=p[p.length-2], d=Math.hypot(x-u,y-v), a=(x-u)/d,b=(y-v)/d; draw('polygon',{points:[[x,y],[x-10*a+4.5*b,y-10*b-4.5*a],[x-10*a-4.5*b,y-10*b+4.5*a]].map(q=>q.join(',')).join(' '),fill:c})} draw('line',{x1:500,y1:19,x2:500,y2:394,stroke:'#d6dde6','stroke-width':1.5}); for(const cyclic of [false,true]){const dx=cyclic?500:0; const edges=cyclic?[...base,[3,2]]:base; const left=(i,built)=>edges.filter(([a,b])=>b===i&&!built.includes(a)).length; const built=[...done]; while(true){const i=names.findIndex((_,j)=>!built.includes(j)&&left(j,built)===0); if(i<0)break; built.push(i)} const ready=names.filter((_,i)=>!done.includes(i)&&left(i,done)===0); text(dx+250,32,cyclic?'With a Cycle: Bundle Must Come Before App':'Without a Cycle',21,ink,700); const paths=[[[136,139],[165,99]],[[136,163],[165,204]],[[279,99],[332,139]],[[279,204],[332,163]],[[399,179],[399,278],[222,278],[222,243]]]; edges.forEach(([a,b],i)=>{const inCycle=cyclic&&(i===3||i===4);arrow(paths[i].map(([x,y])=>[x+dx,y]),inCycle?red:done.includes(a)?gray:blue,inCycle?3.2:2.3)}); names.forEach((s,i)=>{const [x,y]=xy[i], X=x+dx, w=i===3?134:114, n=left(i,done), finished=done.includes(i), blocked=cyclic&&!finished; const color=finished?muted:blocked?red:n===0?teal:blue; const fill=finished?'#f1f4f8':blocked?'#f9d9d8':n===0?'#c4e8dd':'#d9e8fa';box(X-w/2,y-28,w,56,fill,color);text(X,y-4,s,19,ink,700);text(X,y+17,finished?(i===0?'Done · Shared':'Done'):n+' left · '+(n===0?'Ready':'Waiting'),15,color,600)}); if(cyclic)text(dx+329,302,'Added Prerequisite',16,red,600); const color=ready.length?teal:red; text(dx+250,335,ready.length?'Ready Now: '+ready.join(', '):'Ready Now: None',22,color,700); text(dx+250,372,cyclic?'Build Stalls: App and Bundle Wait for Each Other':'Valid Build Order: '+built.map(i=>names[i]).join(' → '),18,ink,600); }\"}",
+  "status": "complete",
+  "elapsedMs": 26867,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "build-graph",
+        "labelCount": 23,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "build-graph",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "build-graph",
+          "labelCount": 23,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "toposort--sol--baseline.png",
+    "sha256": "b25ce646950ad59f974a187f60da5c46faa6d8b4f850314da9edc07e48ddcda8"
+  }
+}

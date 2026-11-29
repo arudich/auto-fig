@@ -1,0 +1,80 @@
+{
+  "phase": "critic",
+  "model": "gpt-6.2-sol",
+  "image": "evaluation/engineering/fft-pair-rule/fft--luna--current.png",
+  "imageSha256": "1bff9a3dd7beb2e329add9c2d02871a6aa40f21c02ae7a8f24b8e97d8ceb74c5",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nWork as an editor who can rebuild the illustration. Silently trace the main claim from the visible input to the deciding relation to its consequence. Find the earliest step that would force a reader to guess. Compare a local edit with a revised composition. If the missing step cannot be made visible in the current layout, propose a replacement for the main view. Say which existing marks to keep or remove, what each new view or mark would encode, and how the eye could follow one shared datum or comparison to the consequence. Prefer shared positions, alignment, a direct mark, or a matched counterexample when it would do the work of prose. Preserve the original question, supplied values and working evidence. Verify that any proposed comparison demonstrates the same claim. End the instruction with one observable check on the revised figure. When the trace already works, keep the existing design or fix a specific local defect.",
+  "prompt": "{\"originalQuestion\": \"Show how the FFT reuses two smaller sums for two frequency outputs.\", \"readerRequest\": \"\"}",
+  "usage": {
+    "input_tokens": 9064,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 439,
+    "output_tokens_details": {
+      "reasoning_tokens": 126
+    },
+    "total_tokens": 9503,
+    "attribution": {
+      "items": {
+        "msg_0d719912a7584695016b0b93eb243487d284b13663a0689290": {
+          "input_tokens": 8490,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 28,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 8462,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0d719912a7584695016b0b93eefed087d28eb845eb3540b48d": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 313,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 313
+            }
+          ]
+        },
+        "rs_0d719912a7584695016b0b93eefed087d2a9569f68cce9006a": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 126
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 572,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\n  \"decision\": \"revise\",\n  \"trace\": \"The figure answers how an 8-point FFT computes bins 1 and 5 from the same even- and odd-position sums, a concrete case of the original question. The blue and orange panels compute those sums once, the two vector diagrams show them added and subtracted, and the lower phase arrows show why only the odd contribution reverses.\",\n  \"observation\": \"The headline matches the original question and stays true if the sample values change. The first leap comes at the four-slot pairing: the half-turn-per-step note does not yet show why it preserves even-position weights and reverses odd-position weights, so the reader encounters the minus sign before seeing what justifies it.\",\n  \"instruction\": \"Replace the separate reuse and phase-comparison sections with one aligned panel beneath the sum boxes: place the existing \\(n=2\\) and \\(n=1\\) arrow pairs in even and odd rows under columns for bins 1 and 5, and route the shared blue and orange totals into the equations at the foot of those columns. Check that the reader can trace the blue total unchanged into both outputs and see the orange total flip only for bin 5 without reading a paragraph.\",\n  \"preserve\": \"Keep the general headline, all eight sample values, the even/odd colors and computed totals, and the two output vectors and values. Keep the other bin pairings and spectrum as context rather than as evidence for the sign change.\"\n}",
+  "status": "failed",
+  "error": "Invalid \\escape: line 5 column 141 (char 852)",
+  "elapsedMs": 10653
+}

@@ -1,0 +1,144 @@
+{
+  "id": "phase-portrait",
+  "model": "gpt-6.2-sol",
+  "condition": "linked-views",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "spring-cycle",
+      "kind": "vector",
+      "headline": "Undamped Spring: One Cycle Traces a Closed Loop",
+      "title": "Match the Same Instant in Both Views",
+      "span": "full",
+      "key": "A is the amplitude, T is the period, and ω = 2π/T. The spring starts at +A and is released from rest.",
+      "height": 435,
+      "program": "const ink='#263747',muted='#566575',axis='#8292a3',grid='#dce4eb',blue='#355f97',teal='#146c5a',red='#a12e36',purple='#724697'; const L=fig.frame([126,112,228,196],[-1,1],[-1,1]),R=fig.frame([540,112,398,196],[0,1],[-1,1]); const at=u=>[Math.cos(2*Math.PI*u),-Math.sin(2*Math.PI*u)]; const txt=(x,y,s,n=17,c=ink,a='middle')=>fig.text(x,y,s,n,c,a); const line=(a,b,c=axis,w=1.4)=>fig.line(a,b,c,w); const arrow=(a,b,c=axis)=>{line(a,b,c,1.7);const t=Math.atan2(b[1]-a[1],b[0]-a[0]);draw('polygon',{points:[b,[b[0]-9*Math.cos(t-.45),b[1]-9*Math.sin(t-.45)],[b[0]-9*Math.cos(t+.45),b[1]-9*Math.sin(t+.45)]].map(p=>p.join(',')).join(' '),fill:c});}; const dash=(a,b)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:grid,'stroke-width':1.5,'stroke-dasharray':'4 5'}); const point=(p,c)=>draw('circle',{cx:p[0],cy:p[1],r:6.5,fill:c,stroke:'white','stroke-width':2}); const tag=(x,y,s,c)=>{draw('rect',{x:x-16,y:y-12,width:32,height:24,rx:7,fill:'white',stroke:c,'stroke-width':1.5});txt(x,y,s,14,c);}; txt(240,30,'Phase Portrait',23);txt(739,30,'Position Over One Cycle',23); line([482,60],[482,357],grid); arrow([86,210],[398,210]);arrow([240,332],[240,63]);txt(255,68,'Velocity $v$',16,muted,'start');txt(400,234,'Position $x$',16,muted);txt(252,225,'0',14,muted); for(const y of [1,0,-1]){const p=R.at(0,y);if(y!==0)dash(p,R.at(1,y));txt(524,p[1],y===1?'+A':y===-1?'−A':'0',15,muted,'end');} txt(540,66,'Position $x$',16,muted,'start'); for(const u of [0,.25,.5,.75,1])dash(R.at(u,1),[R.at(u,0)[0],337]);arrow([540,210],[962,210]);arrow([540,327],[540,83]);txt(963,359,'$t$',17,muted); const tlabels=['0','T/4','T/2','3T/4','T'];tlabels.forEach((s,i)=>{const x=R.at(i/4,0)[0];line([x,332],[x,338]);txt(x,357,s,16,muted);}); L.curve(at,0,1,blue);R.curve(u=>[u,at(u)[0]],0,1,blue); for(const u of [.125,.375,.625,.875]){const p=L.at(...at(u));const a=L.at(...at(u-.0001)),b=L.at(...at(u+.0001));const t=Math.atan2(b[1]-a[1],b[0]-a[0]);draw('polygon',{points:[[p[0]+8*Math.cos(t),p[1]+8*Math.sin(t)],[p[0]-6*Math.cos(t)+5*Math.sin(t),p[1]-6*Math.sin(t)-5*Math.cos(t)],[p[0]-6*Math.cos(t)-5*Math.sin(t),p[1]-6*Math.sin(t)+5*Math.cos(t)]].map(q=>q.join(',')).join(' '),fill:blue});} const states=[['1',blue,0,[375,185],[553,91]],['2',teal,.25,[264,328],[661,230]],['3',red,.5,[104,185],[739,285]],['4',purple,.75,[214,92],[817,230]],['1',blue,1,null,[929,91]]]; for(const [id,c,u,l,r] of states){const q=at(u);if(l){point(L.at(...q),c);tag(...l,id,c);}point(R.at(u,q[0]),c);tag(...r,id,c);} txt(109,232,'−A',16,muted);txt(355,233,'+A',16,muted);txt(264,105,'+$Aω$',16,muted,'start');txt(218,307,'−$Aω$',16,muted,'end');line([44,379],[956,379],grid);txt(46,403,'1 & 3: Turning points at $x=±A$, where $v=0$.',17,ink,'start');txt(516,403,'2 & 4: Maximum speed $|v|=Aω$ at $x=0$.',17,ink,'start');"
+    }
+  ],
+  "prompt": "Draw the phase portrait of an undamped spring next to one motion cycle. Match the two turning points and maximum speed.",
+  "instructionsSha256": "edcebcd9d3a1f7dcddce8ed40f65d60461c3e6c0c9101639be12125b2056f72b",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Draw the phase portrait of an undamped spring next to one motion cycle. Match the two turning points and maximum speed."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 6204,
+  "firstRenderedPanelMs": 30750,
+  "panels": [
+    {
+      "id": "spring-cycle",
+      "kind": "vector",
+      "readyMs": 30750,
+      "renderMs": 223.94
+    }
+  ],
+  "usage": {
+    "input_tokens": 6394,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1456,
+    "output_tokens_details": {
+      "reasoning_tokens": 166
+    },
+    "total_tokens": 7850,
+    "attribution": {
+      "items": {
+        "msg_03d2e8b35767b8b0016b0b93c97f8887d2856e885003464654": {
+          "input_tokens": 41,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 41,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_03d2e8b35767b8b0016b0b93cf502487d28e531aa36b3b1286": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1290,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1290
+            }
+          ]
+        },
+        "rs_03d2e8b35767b8b0016b0b93cf3fe887d2907dd9ccd0cb4467": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 166
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6351,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 30751,
+  "charsPerSecond": 126,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"spring-cycle\",\"kind\":\"vector\",\"headline\":\"Undamped Spring: One Cycle Traces a Closed Loop\",\"title\":\"Match the Same Instant in Both Views\",\"span\":\"full\",\"key\":\"A is the amplitude, T is the period, and ω = 2π/T. The spring starts at +A and is released from rest.\",\"height\":435,\"program\":\"const ink='#263747',muted='#566575',axis='#8292a3',grid='#dce4eb',blue='#355f97',teal='#146c5a',red='#a12e36',purple='#724697'; const L=fig.frame([126,112,228,196],[-1,1],[-1,1]),R=fig.frame([540,112,398,196],[0,1],[-1,1]); const at=u=>[Math.cos(2*Math.PI*u),-Math.sin(2*Math.PI*u)]; const txt=(x,y,s,n=17,c=ink,a='middle')=>fig.text(x,y,s,n,c,a); const line=(a,b,c=axis,w=1.4)=>fig.line(a,b,c,w); const arrow=(a,b,c=axis)=>{line(a,b,c,1.7);const t=Math.atan2(b[1]-a[1],b[0]-a[0]);draw('polygon',{points:[b,[b[0]-9*Math.cos(t-.45),b[1]-9*Math.sin(t-.45)],[b[0]-9*Math.cos(t+.45),b[1]-9*Math.sin(t+.45)]].map(p=>p.join(',')).join(' '),fill:c});}; const dash=(a,b)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:grid,'stroke-width':1.5,'stroke-dasharray':'4 5'}); const point=(p,c)=>draw('circle',{cx:p[0],cy:p[1],r:6.5,fill:c,stroke:'white','stroke-width':2}); const tag=(x,y,s,c)=>{draw('rect',{x:x-16,y:y-12,width:32,height:24,rx:7,fill:'white',stroke:c,'stroke-width':1.5});txt(x,y,s,14,c);}; txt(240,30,'Phase Portrait',23);txt(739,30,'Position Over One Cycle',23); line([482,60],[482,357],grid); arrow([86,210],[398,210]);arrow([240,332],[240,63]);txt(255,68,'Velocity $v$',16,muted,'start');txt(400,234,'Position $x$',16,muted);txt(252,225,'0',14,muted); for(const y of [1,0,-1]){const p=R.at(0,y);if(y!==0)dash(p,R.at(1,y));txt(524,p[1],y===1?'+A':y===-1?'−A':'0',15,muted,'end');} txt(540,66,'Position $x$',16,muted,'start'); for(const u of [0,.25,.5,.75,1])dash(R.at(u,1),[R.at(u,0)[0],337]);arrow([540,210],[962,210]);arrow([540,327],[540,83]);txt(963,359,'$t$',17,muted); const tlabels=['0','T/4','T/2','3T/4','T'];tlabels.forEach((s,i)=>{const x=R.at(i/4,0)[0];line([x,332],[x,338]);txt(x,357,s,16,muted);}); L.curve(at,0,1,blue);R.curve(u=>[u,at(u)[0]],0,1,blue); for(const u of [.125,.375,.625,.875]){const p=L.at(...at(u));const a=L.at(...at(u-.0001)),b=L.at(...at(u+.0001));const t=Math.atan2(b[1]-a[1],b[0]-a[0]);draw('polygon',{points:[[p[0]+8*Math.cos(t),p[1]+8*Math.sin(t)],[p[0]-6*Math.cos(t)+5*Math.sin(t),p[1]-6*Math.sin(t)-5*Math.cos(t)],[p[0]-6*Math.cos(t)-5*Math.sin(t),p[1]-6*Math.sin(t)+5*Math.cos(t)]].map(q=>q.join(',')).join(' '),fill:blue});} const states=[['1',blue,0,[375,185],[553,91]],['2',teal,.25,[264,328],[661,230]],['3',red,.5,[104,185],[739,285]],['4',purple,.75,[214,92],[817,230]],['1',blue,1,null,[929,91]]]; for(const [id,c,u,l,r] of states){const q=at(u);if(l){point(L.at(...q),c);tag(...l,id,c);}point(R.at(u,q[0]),c);tag(...r,id,c);} txt(109,232,'−A',16,muted);txt(355,233,'+A',16,muted);txt(264,105,'+$Aω$',16,muted,'start');txt(218,307,'−$Aω$',16,muted,'end');line([44,379],[956,379],grid);txt(46,403,'1 & 3: Turning points at $x=±A$, where $v=0$.',17,ink,'start');txt(516,403,'2 & 4: Maximum speed $|v|=Aω$ at $x=0$.',17,ink,'start');\"}",
+  "status": "complete",
+  "elapsedMs": 30751,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "spring-cycle",
+        "labelCount": 30,
+        "clipped": [],
+        "overlaps": [
+          [
+            "+A",
+            "Position $x$"
+          ]
+        ],
+        "overlapCount": 1
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "spring-cycle",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "spring-cycle",
+          "labelCount": 30,
+          "clipped": [],
+          "overlaps": [
+            [
+              "+A",
+              "Position $x$"
+            ]
+          ],
+          "overlapCount": 1
+        }
+      ]
+    },
+    "path": "phase-portrait--sol--linked-views.png",
+    "sha256": "336a50d3d15c825a8ef551fd7adf50a8cf40ea37bb3564b2103fd530a210d155"
+  }
+}

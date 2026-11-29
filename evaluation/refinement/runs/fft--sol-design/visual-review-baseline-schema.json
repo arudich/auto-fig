@@ -1,0 +1,129 @@
+{
+  "phase": "critic",
+  "model": "gpt-6.2-sol",
+  "image": "evaluation/engineering/fft-pair-rule/fft--luna--current.png",
+  "imageSha256": "1bff9a3dd7beb2e329add9c2d02871a6aa40f21c02ae7a8f24b8e97d8ceb74c5",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.",
+  "prompt": "{\"originalQuestion\": \"Show how the FFT reuses two smaller sums for two frequency outputs.\", \"readerRequest\": \"\"}",
+  "responseFormat": {
+    "type": "json_schema",
+    "name": "visual_edit_review",
+    "strict": true,
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "trace",
+        "observation",
+        "instruction",
+        "preserve"
+      ],
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "revise",
+            "finish"
+          ]
+        },
+        "trace": {
+          "type": "string"
+        },
+        "observation": {
+          "type": "string"
+        },
+        "instruction": {
+          "type": "string"
+        },
+        "preserve": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "usage": {
+    "input_tokens": 9077,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 412,
+    "output_tokens_details": {
+      "reasoning_tokens": 112
+    },
+    "total_tokens": 9489,
+    "attribution": {
+      "items": {
+        "msg_0fe42a223c8789ef016b0b9467455087d2bea55e263a88b6e7": {
+          "input_tokens": 8490,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 28,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 8462,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0fe42a223c8789ef016b0b946c87a087d2a8c5867a5a0b22f9": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 300,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 300
+            }
+          ]
+        },
+        "rs_0fe42a223c8789ef016b0b946c30a087d2b69ad3d2270f10ee": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 112
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 505,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        },
+        "text.format": {
+          "input_tokens": 80,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\n  \"decision\": \"revise\",\n  \"trace\": \"The figure answers the original question: how can the FFT compute two frequency outputs from the same two smaller sums? The general headline still fits if the sample values change, and the blue even sum and orange weighted odd sum reappear in both output equations; the phase arrows below show why only the odd sum changes sign.\",\n  \"observation\": \"In “Use Both Sums Twice,” the two vector diagrams are drawn separately, so a first-time reader must match the colors and symbols to infer that both outputs use the same computed totals. The example checks out: the sums are 2 + 2i and 2√2i, so the issue is how reuse is shown, not the arithmetic.\",\n  \"instruction\": \"In “Use Both Sums Twice,” place one blue E₁ node and one orange T₁ node between the sum cards and the output diagrams, and branch each node to both outputs. Check that the eye can trace an unchanged blue path to both outputs and an orange path marked + at X[1] and − at X[5].\",\n  \"preserve\": \"Keep the general headline, eight sample values, even/odd split, and phase comparison that explains why moving from bin 1 to bin 5 reverses only the odd weights. Retain the two vector results as evidence of what addition and subtraction produce.\"\n}",
+  "review": {
+    "decision": "revise",
+    "trace": "The figure answers the original question: how can the FFT compute two frequency outputs from the same two smaller sums? The general headline still fits if the sample values change, and the blue even sum and orange weighted odd sum reappear in both output equations; the phase arrows below show why only the odd sum changes sign.",
+    "observation": "In “Use Both Sums Twice,” the two vector diagrams are drawn separately, so a first-time reader must match the colors and symbols to infer that both outputs use the same computed totals. The example checks out: the sums are 2 + 2i and 2√2i, so the issue is how reuse is shown, not the arithmetic.",
+    "instruction": "In “Use Both Sums Twice,” place one blue E₁ node and one orange T₁ node between the sum cards and the output diagrams, and branch each node to both outputs. Check that the eye can trace an unchanged blue path to both outputs and an orange path marked + at X[1] and − at X[5].",
+    "preserve": "Keep the general headline, eight sample values, even/odd split, and phase comparison that explains why moving from bin 1 to bin 5 reverses only the odd weights. Retain the two vector results as evidence of what addition and subtraction produce."
+  },
+  "status": "complete",
+  "elapsedMs": 11559
+}

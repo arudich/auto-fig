@@ -1,0 +1,86 @@
+{
+  "phase": "critic",
+  "model": "gpt-6.2-sol",
+  "image": "evaluation/engineering/fft-pair-rule/fft--luna--current.png",
+  "imageSha256": "1bff9a3dd7beb2e329add9c2d02871a6aa40f21c02ae7a8f24b8e97d8ceb74c5",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.",
+  "prompt": "{\"originalQuestion\": \"Show how the FFT reuses two smaller sums for two frequency outputs.\", \"readerRequest\": \"\"}",
+  "usage": {
+    "input_tokens": 8997,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 420,
+    "output_tokens_details": {
+      "reasoning_tokens": 161
+    },
+    "total_tokens": 9417,
+    "attribution": {
+      "items": {
+        "msg_0ee695cca200b56a016b0b93f5a61887d2b0f31604aa0ea95b": {
+          "input_tokens": 8490,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 28,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 8462,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0ee695cca200b56a016b0b93fa583087d28cd1e42e6f732499": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 259,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 259
+            }
+          ]
+        },
+        "rs_0ee695cca200b56a016b0b93fa397887d2959923fc6304f3f1": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 161
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 505,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\n  \"decision\": \"revise\",\n  \"trace\": \"The figure asks how bins 1 and 5 can share the even- and odd-position sums, a concrete instance of the original FFT question. The blue and orange totals recur in both output equations, and the phase-clock rows show why: the extra rotation leaves even weights unchanged and reverses odd weights.\",\n  \"observation\": \"The headline states the general reuse idea and still fits if the sample values change. The first visual gap is at “Use Both Sums Twice”: the separate output diagrams show addition and subtraction correctly, but the reader has to match the repeated colors and symbols to see that each sum is computed only once and feeds both outputs.\",\n  \"instruction\": \"Replace the two separate output-vector diagrams with one butterfly directly below the sum panels: branch each computed total to both output nodes, with the odd branch added at X[1] and subtracted at X[5]. Check that a reader can trace either total from its single source to both outputs without reading the caption.\",\n  \"preserve\": \"Keep the eight sample values, the computed totals and outputs, the blue/orange distinction, and the phase-clock comparison that explains why only the odd sum changes sign.\"\n}",
+  "review": {
+    "decision": "revise",
+    "trace": "The figure asks how bins 1 and 5 can share the even- and odd-position sums, a concrete instance of the original FFT question. The blue and orange totals recur in both output equations, and the phase-clock rows show why: the extra rotation leaves even weights unchanged and reverses odd weights.",
+    "observation": "The headline states the general reuse idea and still fits if the sample values change. The first visual gap is at “Use Both Sums Twice”: the separate output diagrams show addition and subtraction correctly, but the reader has to match the repeated colors and symbols to see that each sum is computed only once and feeds both outputs.",
+    "instruction": "Replace the two separate output-vector diagrams with one butterfly directly below the sum panels: branch each computed total to both output nodes, with the odd branch added at X[1] and subtracted at X[5]. Check that a reader can trace either total from its single source to both outputs without reading the caption.",
+    "preserve": "Keep the eight sample values, the computed totals and outputs, the blue/orange distinction, and the phase-clock comparison that explains why only the odd sum changes sign."
+  },
+  "status": "complete",
+  "elapsedMs": 10295
+}

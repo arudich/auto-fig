@@ -1,0 +1,156 @@
+{
+  "default": "One Sol draw. Visual review and headline checks are on demand.",
+  "live": [
+    {
+      "topic": "toposort",
+      "arm": "linked-views",
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "finding": "The same completed prerequisite feeds both states. The added dependency creates a cycle, no task is ready, and both unfinished nodes visibly have one unmet prerequisite.",
+      "firstSeconds": 28.1,
+      "status": "complete",
+      "outputTokens": 1339,
+      "usesHelpers": false,
+      "collisions": 0,
+      "error": null
+    },
+    {
+      "topic": "phase-portrait",
+      "arm": "baseline",
+      "scores": [
+        2,
+        2,
+        1
+      ],
+      "finding": "The named turning points and both peak speeds match the two time series and the clockwise phase loop. The velocity axis runs through the peak labels, obscuring both signs.",
+      "firstSeconds": 22.0,
+      "status": "complete",
+      "outputTokens": 1034,
+      "usesHelpers": false,
+      "collisions": 0,
+      "error": null
+    },
+    {
+      "topic": "phase-portrait",
+      "arm": "linked-views",
+      "scores": [
+        2,
+        2,
+        1
+      ],
+      "finding": "The same numbered instants match the time series and phase loop. The +A value and Position x axis label overlap. The −Aω label lands on the phase curve.",
+      "firstSeconds": 30.8,
+      "status": "complete",
+      "outputTokens": 1456,
+      "usesHelpers": false,
+      "collisions": 1,
+      "error": null
+    },
+    {
+      "topic": "toposort",
+      "arm": "baseline",
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "finding": "A fixed build graph and added edge show the change from one ready task to none. Same positions make the affected prerequisites easy to follow.",
+      "firstSeconds": 26.9,
+      "status": "complete",
+      "outputTokens": 1285,
+      "usesHelpers": false,
+      "collisions": 0,
+      "error": null
+    }
+  ],
+  "replays": [
+    {
+      "topic": "phase-portrait",
+      "before": 2002,
+      "after": 1940,
+      "lessPercent": 3,
+      "image": "evaluation/engineering/sol-linked-views/phase-portrait--local--linked-render.png"
+    },
+    {
+      "topic": "toposort",
+      "before": 2452,
+      "after": 2123,
+      "lessPercent": 13,
+      "image": "evaluation/engineering/sol-linked-views/toposort--local--linked-render.png"
+    }
+  ],
+  "critics": [
+    {
+      "topic": "sampling-jitter",
+      "arm": "baseline",
+      "status": "complete",
+      "instruction": "Change the headline to “The same timing error causes a larger amplitude error on a steeper slope,” and add a right-angle guide between each blue dot and orange diamond in the signal panel. Check that the two horizontal legs are visibly equal (+0.02 s) while the vertical legs show a barely visible drop at the peak and a much larger drop on the descent.",
+      "error": null
+    },
+    {
+      "topic": "sampling-jitter",
+      "arm": "candidate",
+      "status": "complete",
+      "instruction": "Replace the headline with “The same timing error causes a larger amplitude error where the signal is steeper.” Keep the layout and check that the two equal horizontal offsets above align by nominal sample time with two visibly unequal error marks below.",
+      "error": null
+    },
+    {
+      "topic": "fft",
+      "arm": "baseline",
+      "status": "complete",
+      "instruction": "Replace the two separate output-vector diagrams with one butterfly directly below the sum panels: branch each computed total to both output nodes, with the odd branch added at X[1] and subtracted at X[5]. Check that a reader can trace either total from its single source to both outputs without reading the caption.",
+      "error": null
+    },
+    {
+      "topic": "fft",
+      "arm": "candidate",
+      "status": "failed",
+      "instruction": null,
+      "error": "Invalid \\escape: line 5 column 141 (char 852)"
+    }
+  ],
+  "schemaSmoke": "complete",
+  "helperCard": [
+    {
+      "arm": "full-catalog",
+      "firstSeconds": 18.7,
+      "status": "complete",
+      "outputTokens": 845,
+      "usesHelpers": false,
+      "collisions": 0,
+      "error": null
+    },
+    {
+      "arm": "helper-card",
+      "firstSeconds": 17.9,
+      "status": "complete",
+      "outputTokens": 842,
+      "usesHelpers": false,
+      "collisions": 0,
+      "error": null
+    }
+  ],
+  "helperCardResult": "Both inverse-kinematics draws used overlaid arms and circle intersections. Neither used the new helpers. The example is unproven.",
+  "liveResult": "Both arms showed the requested evidence twice. The linked-views arm was slower on both topics, used neither helper and introduced an overlapping spring label.",
+  "replayResult": "The probe moved the phase labels away from the axis. Paired viewports reused the graph layout. Both local replays passed the label check.",
+  "reviewerResult": "The original timing reviewer proposed a visible geometry change. The ambitious brief asked for a title edit. Its FFT answer failed JSON parsing, and the structured-output smoke test returned a valid review.",
+  "decision": "Keep the helpers and structured reviewer outputs. Keep the existing drawing and review briefs.",
+  "nextExperiment": "Test shorter helper examples across different unseen figure types before adopting them.",
+  "candidates": [
+    {
+      "key": "Spring Before",
+      "path": "evaluation/engineering/sol-linked-views/phase-portrait--sol--baseline.png"
+    },
+    {
+      "key": "Spring With Point Probes",
+      "path": "evaluation/engineering/sol-linked-views/phase-portrait--local--linked-render.png"
+    },
+    {
+      "key": "Build Graph With Matched Views",
+      "path": "evaluation/engineering/sol-linked-views/toposort--local--linked-render.png"
+    }
+  ]
+}

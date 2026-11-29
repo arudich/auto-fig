@@ -1,0 +1,134 @@
+{
+  "id": "inverse-kinematics",
+  "model": "gpt-6.2-sol",
+  "condition": "full-catalog",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "elbow-configurations",
+      "kind": "vector",
+      "headline": "Why One Gripper Position Can Have Two Elbow Configurations",
+      "title": "A Planar Two-Link Arm With a Fixed Shoulder and Gripper Target",
+      "titleRole": "subtitle",
+      "span": "full",
+      "height": 560,
+      "program": "const S=[320,255],G=[680,255],r1=235,r2=215,d=G[0]-S[0];const a=(d*d+r1*r1-r2*r2)/(2*d),h=Math.sqrt(r1*r1-a*a),U=[S[0]+a,S[1]-h],D=[S[0]+a,S[1]+h];const blue='#355f97',teal='#146c5a',ink='#233347',gray='#697789';const t=(x,y,text,size=20,fill=ink)=>draw('text',{x,y,'text-anchor':'middle','font-size':size,fill},text);const dot=(p,r,fill)=>draw('circle',{cx:p[0],cy:p[1],r,fill,stroke:'#fff','stroke-width':2});for(const [p,r] of [[S,r1],[G,r2]])draw('circle',{cx:p[0],cy:p[1],r,fill:'none',stroke:'#8c9bae','stroke-width':2,'stroke-dasharray':'6 6'});draw('line',{x1:S[0],y1:S[1],x2:G[0],y2:G[1],stroke:'#a5afbb','stroke-width':2,'stroke-dasharray':'5 6'});for(const [E,c] of [[U,blue],[D,teal]]){draw('polyline',{points:[S,E,G].map(p=>p.join(',')).join(' '),fill:'none',stroke:c,'stroke-width':9,'stroke-linecap':'round','stroke-linejoin':'round'});dot(E,9,c);}dot(S,10,ink);dot(G,10,ink);t(U[0],U[1]-20,'Elbow Up',23,blue);t(D[0],D[1]+33,'Elbow Down',23,teal);t(S[0],S[1]+36,'Shoulder',21);t(G[0],G[1]+36,'Gripper Target',21);t(416,218,'Link 1',18,blue);t(599,218,'Link 2',18,blue);t(500,474,'Each dashed circle shows where the elbow can be while keeping one link at its fixed length.',19,gray);t(500,508,'At either intersection, both links fit. The joint angles change, but the gripper stays put.',21);t(500,538,'This fixes the gripper’s position, not its orientation.',18,gray);"
+    }
+  ],
+  "prompt": "Why can the same gripper position have two different elbow configurations?",
+  "instructionsSha256": "8656b771567f8a78a8a36ba9a8f09cd056377d57747c290e5bb0e4e8c6f0043d",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Why can the same gripper position have two different elbow configurations?"
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 6953,
+  "firstRenderedPanelMs": 18712,
+  "panels": [
+    {
+      "id": "elbow-configurations",
+      "kind": "vector",
+      "readyMs": 18712,
+      "renderMs": 141.28
+    }
+  ],
+  "usage": {
+    "input_tokens": 6341,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 845,
+    "output_tokens_details": {
+      "reasoning_tokens": 225
+    },
+    "total_tokens": 7186,
+    "attribution": {
+      "items": {
+        "msg_0e7e2ede1c63dacb016b0b9517940087d293ce4c0f82bae3ac": {
+          "input_tokens": 30,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 30,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0e7e2ede1c63dacb016b0b951e1fc887d29a53d26775622f35": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 620,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 620
+            }
+          ]
+        },
+        "rs_0e7e2ede1c63dacb016b0b951e1fcc87d2972da0bd1f73e589": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 225
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6309,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 18713,
+  "charsPerSecond": 140,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"elbow-configurations\",\"kind\":\"vector\",\"headline\":\"Why One Gripper Position Can Have Two Elbow Configurations\",\"title\":\"A Planar Two-Link Arm With a Fixed Shoulder and Gripper Target\",\"titleRole\":\"subtitle\",\"span\":\"full\",\"height\":560,\"program\":\"const S=[320,255],G=[680,255],r1=235,r2=215,d=G[0]-S[0];const a=(d*d+r1*r1-r2*r2)/(2*d),h=Math.sqrt(r1*r1-a*a),U=[S[0]+a,S[1]-h],D=[S[0]+a,S[1]+h];const blue='#355f97',teal='#146c5a',ink='#233347',gray='#697789';const t=(x,y,text,size=20,fill=ink)=>draw('text',{x,y,'text-anchor':'middle','font-size':size,fill},text);const dot=(p,r,fill)=>draw('circle',{cx:p[0],cy:p[1],r,fill,stroke:'#fff','stroke-width':2});for(const [p,r] of [[S,r1],[G,r2]])draw('circle',{cx:p[0],cy:p[1],r,fill:'none',stroke:'#8c9bae','stroke-width':2,'stroke-dasharray':'6 6'});draw('line',{x1:S[0],y1:S[1],x2:G[0],y2:G[1],stroke:'#a5afbb','stroke-width':2,'stroke-dasharray':'5 6'});for(const [E,c] of [[U,blue],[D,teal]]){draw('polyline',{points:[S,E,G].map(p=>p.join(',')).join(' '),fill:'none',stroke:c,'stroke-width':9,'stroke-linecap':'round','stroke-linejoin':'round'});dot(E,9,c);}dot(S,10,ink);dot(G,10,ink);t(U[0],U[1]-20,'Elbow Up',23,blue);t(D[0],D[1]+33,'Elbow Down',23,teal);t(S[0],S[1]+36,'Shoulder',21);t(G[0],G[1]+36,'Gripper Target',21);t(416,218,'Link 1',18,blue);t(599,218,'Link 2',18,blue);t(500,474,'Each dashed circle shows where the elbow can be while keeping one link at its fixed length.',19,gray);t(500,508,'At either intersection, both links fit. The joint angles change, but the gripper stays put.',21);t(500,538,'This fixes the gripper’s position, not its orientation.',18,gray);\"}",
+  "status": "complete",
+  "elapsedMs": 18713,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "elbow-configurations",
+        "labelCount": 9,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "elbow-configurations",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "elbow-configurations",
+          "labelCount": 9,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "inverse-kinematics--sol--full-catalog.png",
+    "sha256": "64ac922ad725ef7772c6d351ea71fda58e67dae23c0f2fe902d1b18956dfa412"
+  }
+}

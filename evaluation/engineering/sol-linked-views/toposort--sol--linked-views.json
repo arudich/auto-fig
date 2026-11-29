@@ -1,0 +1,135 @@
+{
+  "id": "toposort",
+  "model": "gpt-6.2-sol",
+  "condition": "linked-views",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "build-cycle",
+      "kind": "vector",
+      "headline": "Build Graphs: A Dependency Cycle Can Leave No Task Ready",
+      "title": "After the Shared Dependency Finishes, What Can Run Next?",
+      "titleRole": "subtitle",
+      "span": "full",
+      "key": "Arrows point from a prerequisite to the task that needs it. A task is ready when all its prerequisites are done.",
+      "height": 436,
+      "program": "const ink='#233247', muted='#536477', teal='#146c5a', red='#a12e36', blue='#355f97'; const tasks=['Core','App','Tests']; const base=[['Core','App'],['Core','Tests'],['App','Tests']]; const pos={Core:[225,109],App:[103,239],Tests:[347,239]}; function box(x,y,w,h,fill,stroke){draw('rect',{x,y,width:w,height:h,rx:10,fill,stroke,'stroke-width':1.5});} function txt(x,y,s,size,color=ink,bold=false,a='middle'){draw('text',{x,y,fill:color,'font-size':size,'font-weight':bold?700:400,'text-anchor':a,'dominant-baseline':'middle'},s);} function path(d,c){draw('path',{d,fill:'none',stroke:c,'stroke-width':3,'stroke-linecap':'round'});} function head(x,y,dx,dy,c){const k=Math.hypot(dx,dy),u=dx/k,v=dy/k;draw('polygon',{points:[[x,y],[x-10*u+5*v,y-10*v-5*u],[x-10*u-5*v,y-10*v+5*u]].map(p=>p.join(',')).join(' '),fill:c});} function panel(o,cycle){const edges=cycle?[...base,['Tests','App']]:base;const unmet=(t,done)=>edges.filter(([p,q])=>q===t&&!done.includes(p)).length;const ready=done=>tasks.filter(t=>!done.includes(t)&&unmet(t,done)===0);const done=ready([]).slice(0,1);const next=ready(done);const order=[...done];for(let r=ready(order);r.length;r=ready(order))order.push(r[0]);box(o,10,464,412,'#ffffff','#d8e0e8');txt(o+232,39,cycle?'With a Dependency Cycle':'Without a Dependency Cycle',23,ink,true);path(`M ${o+190} 140 L ${o+124} 208`,blue);head(o+124,208,-66,68,blue);path(`M ${o+260} 140 L ${o+326} 208`,blue);head(o+326,208,66,68,blue);path(`M ${o+174} 239 H ${o+276}`,cycle?red:muted);head(o+276,239,1,0,cycle?red:muted);if(cycle){path(`M ${o+347} 270 V 287 Q ${o+347} 308 ${o+326} 308 H ${o+124} Q ${o+103} 308 ${o+103} 287 V 270`,red);head(o+103,270,0,-1,red);txt(o+225,329,'New dependency: App needs Tests',17,red,true);}for(const t of tasks){const [x,y]=pos[t],n=unmet(t,done),isDone=done.includes(t),isReady=next.includes(t);const fg=isDone?blue:isReady?teal:cycle?red:muted;const fill=isDone?'#d9e8fa':isReady?'#c4e8dd':cycle?'#f9d9d8':'#f4f6f8';box(o+x-71,y-31,142,62,fill,fg);txt(o+x,y-10,t,22,fg,true);txt(o+x,y+13,isDone?'Done · Shared':n===0?'0 unmet · Ready':`${n} unmet · Waiting`,15,fg);}const accent=cycle?red:teal;box(o+19,351,426,56,cycle?'#f9d9d8':'#c4e8dd',accent);txt(o+35,369,`Ready now: ${next.join(', ')||'none'}`,18,accent,true,'start');txt(o+35,391,cycle?`${order.join(', ')} built; App and Tests wait on each other.`:`Valid build order: ${order.join(' → ')}`,17,ink,false,'start');}panel(24,false);panel(512,true);"
+    }
+  ],
+  "prompt": "Use a build graph with a shared dependency. Contrast a valid build order with the moment a dependency cycle leaves no ready task.",
+  "instructionsSha256": "edcebcd9d3a1f7dcddce8ed40f65d60461c3e6c0c9101639be12125b2056f72b",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Use a build graph with a shared dependency. Contrast a valid build order with the moment a dependency cycle leaves no ready task."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 8089,
+  "firstRenderedPanelMs": 28058,
+  "panels": [
+    {
+      "id": "build-cycle",
+      "kind": "vector",
+      "readyMs": 28058,
+      "renderMs": 140.6
+    }
+  ],
+  "usage": {
+    "input_tokens": 6395,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1339,
+    "output_tokens_details": {
+      "reasoning_tokens": 324
+    },
+    "total_tokens": 7734,
+    "attribution": {
+      "items": {
+        "msg_0844bfeb776d05f3016b0b93b245d487d2a7a9b81d66c8088a": {
+          "input_tokens": 42,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 42,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0844bfeb776d05f3016b0b93b9fa1487d2b75ad9fb42cfc428": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1015,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1015
+            }
+          ]
+        },
+        "rs_0844bfeb776d05f3016b0b93b9fa1887d2a9d1ddcdd447e3cb": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 324
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6351,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 28177,
+  "charsPerSecond": 140,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"build-cycle\",\"kind\":\"vector\",\"headline\":\"Build Graphs: A Dependency Cycle Can Leave No Task Ready\",\"title\":\"After the Shared Dependency Finishes, What Can Run Next?\",\"titleRole\":\"subtitle\",\"span\":\"full\",\"key\":\"Arrows point from a prerequisite to the task that needs it. A task is ready when all its prerequisites are done.\",\"height\":436,\"program\":\"const ink='#233247', muted='#536477', teal='#146c5a', red='#a12e36', blue='#355f97'; const tasks=['Core','App','Tests']; const base=[['Core','App'],['Core','Tests'],['App','Tests']]; const pos={Core:[225,109],App:[103,239],Tests:[347,239]}; function box(x,y,w,h,fill,stroke){draw('rect',{x,y,width:w,height:h,rx:10,fill,stroke,'stroke-width':1.5});} function txt(x,y,s,size,color=ink,bold=false,a='middle'){draw('text',{x,y,fill:color,'font-size':size,'font-weight':bold?700:400,'text-anchor':a,'dominant-baseline':'middle'},s);} function path(d,c){draw('path',{d,fill:'none',stroke:c,'stroke-width':3,'stroke-linecap':'round'});} function head(x,y,dx,dy,c){const k=Math.hypot(dx,dy),u=dx/k,v=dy/k;draw('polygon',{points:[[x,y],[x-10*u+5*v,y-10*v-5*u],[x-10*u-5*v,y-10*v+5*u]].map(p=>p.join(',')).join(' '),fill:c});} function panel(o,cycle){const edges=cycle?[...base,['Tests','App']]:base;const unmet=(t,done)=>edges.filter(([p,q])=>q===t&&!done.includes(p)).length;const ready=done=>tasks.filter(t=>!done.includes(t)&&unmet(t,done)===0);const done=ready([]).slice(0,1);const next=ready(done);const order=[...done];for(let r=ready(order);r.length;r=ready(order))order.push(r[0]);box(o,10,464,412,'#ffffff','#d8e0e8');txt(o+232,39,cycle?'With a Dependency Cycle':'Without a Dependency Cycle',23,ink,true);path(`M ${o+190} 140 L ${o+124} 208`,blue);head(o+124,208,-66,68,blue);path(`M ${o+260} 140 L ${o+326} 208`,blue);head(o+326,208,66,68,blue);path(`M ${o+174} 239 H ${o+276}`,cycle?red:muted);head(o+276,239,1,0,cycle?red:muted);if(cycle){path(`M ${o+347} 270 V 287 Q ${o+347} 308 ${o+326} 308 H ${o+124} Q ${o+103} 308 ${o+103} 287 V 270`,red);head(o+103,270,0,-1,red);txt(o+225,329,'New dependency: App needs Tests',17,red,true);}for(const t of tasks){const [x,y]=pos[t],n=unmet(t,done),isDone=done.includes(t),isReady=next.includes(t);const fg=isDone?blue:isReady?teal:cycle?red:muted;const fill=isDone?'#d9e8fa':isReady?'#c4e8dd':cycle?'#f9d9d8':'#f4f6f8';box(o+x-71,y-31,142,62,fill,fg);txt(o+x,y-10,t,22,fg,true);txt(o+x,y+13,isDone?'Done · Shared':n===0?'0 unmet · Ready':`${n} unmet · Waiting`,15,fg);}const accent=cycle?red:teal;box(o+19,351,426,56,cycle?'#f9d9d8':'#c4e8dd',accent);txt(o+35,369,`Ready now: ${next.join(', ')||'none'}`,18,accent,true,'start');txt(o+35,391,cycle?`${order.join(', ')} built; App and Tests wait on each other.`:`Valid build order: ${order.join(' → ')}`,17,ink,false,'start');}panel(24,false);panel(512,true);\"}",
+  "status": "complete",
+  "elapsedMs": 28177,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "build-cycle",
+        "labelCount": 19,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "build-cycle",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "build-cycle",
+          "labelCount": 19,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "toposort--sol--linked-views.png",
+    "sha256": "83e51e10e625141cebc4c6069b0b03817dd47bea5ae70c73385af7cb47a8c975"
+  }
+}

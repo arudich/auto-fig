@@ -1,0 +1,134 @@
+{
+  "id": "phase-portrait",
+  "model": "gpt-6.2-sol",
+  "condition": "baseline",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "spring-cycle",
+      "kind": "vector",
+      "span": "full",
+      "headline": "Undamped Spring: One Cycle, One Closed Loop",
+      "title": "Match the Turning Points and Peak Speeds Across Both Views",
+      "titleRole": "subtitle",
+      "height": 478,
+      "program": "const ink='#243247',axis='#64748b',grid='#cbd5e1',turn='#355f97',fast='#146c5a'; const T=2*Math.PI; const state=q=>[Math.cos(q),-Math.sin(q)]; const tx=q=>94+406*q/T; const motion=(q,i)=>[tx(q),[139,305][i]-55*state(q)[i]]; const phase=q=>{const [x,v]=state(q);return [764+126*x,222-108*v]}; const txt=(x,y,s,size=18,c=ink,a='middle')=>fig.text(x,y,s,size,c,a); const ln=(a,b,c=axis,w=1.4)=>fig.line(a,b,c,w); const dot=(p,c)=>draw('circle',{cx:p[0],cy:p[1],r:6,fill:c,stroke:'#ffffff','stroke-width':2}); const sample=f=>Array.from({length:513},(_,i)=>f(T*i/512)); const labels=['A','B','C','D','A']; const times=['0','T/4','T/2','3T/4','T']; txt(292,24,'One Motion Cycle',23); txt(764,24,'Phase Portrait',23); ln([546,51],[546,407],'#e2e8f0'); txt(94,57,'Position x',18,ink,'start'); txt(94,222,'Velocity v',18,ink,'start'); for(let j=0;j<=4;j++){const x=tx(j*T/4);draw('line',{x1:x,x2:x,y1:77,y2:369,stroke:grid,'stroke-width':1,'stroke-dasharray':'4 5'});txt(x,381,labels[j],19,j%2?fast:turn);txt(x,406,times[j],16,ink);} txt(522,406,'t',17); for(let i=0;i<2;i++){const y=[139,305][i];ln([86,y],[508,y]);txt(76,y,'0',15,axis,'end');txt(76,y-55,i?' +ωA':'+A',16,axis,'end');txt(76,y+55,i?'−ωA':'−A',16,axis,'end');fig.path(sample(q=>motion(q,i)),i?fast:turn,'none',3);for(let j=0;j<=4;j++)dot(motion(j*T/4,i),j%2?fast:turn);} fig.arrow([593,222],[964,222],axis);fig.arrow([764,368],[764,76],axis);txt(976,222,'x',18);txt(764,64,'v',18); fig.path(sample(phase),ink,'none',3); for(let j=0;j<4;j++){const q=(j+0.5)*T/4;fig.arrow(phase(q-0.095),phase(q+0.095),ink);} for(let j=0;j<4;j++)dot(phase(j*T/4),j%2?fast:turn); txt(764,92,'D  ·  +ωA',18,fast);txt(764,350,'B  ·  −ωA',18,fast); txt(901,244,'A  ·  +A',17,turn,'start');txt(627,244,'C  ·  −A',17,turn,'end'); txt(764,381,'A and C: turning points (v = 0)',18,turn);txt(764,406,'B and D: maximum speed (x = 0)',18,fast);ln([47,429],[953,429],'#e2e8f0');txt(500,452,'Start at x = +A from rest. A is the amplitude, T is the period, and ω = 2π/T.',18);"
+    }
+  ],
+  "prompt": "Draw the phase portrait of an undamped spring next to one motion cycle. Match the two turning points and maximum speed.",
+  "instructionsSha256": "1985221f1117564d00232225a5a7ce8c8f427f5b878f09744844c90f9701dc69",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Draw the phase portrait of an undamped spring next to one motion cycle. Match the two turning points and maximum speed."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 3958,
+  "firstRenderedPanelMs": 21959,
+  "panels": [
+    {
+      "id": "spring-cycle",
+      "kind": "vector",
+      "readyMs": 21959,
+      "renderMs": 145.6
+    }
+  ],
+  "usage": {
+    "input_tokens": 6223,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1034,
+    "output_tokens_details": {
+      "reasoning_tokens": 128
+    },
+    "total_tokens": 7257,
+    "attribution": {
+      "items": {
+        "msg_042de589f6dcb500016b0b93b2dc6487d2abd815c6a9481310": {
+          "input_tokens": 41,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 41,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_042de589f6dcb500016b0b93b66c6c87d2a8a1d20459f18433": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 906,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 906
+            }
+          ]
+        },
+        "rs_042de589f6dcb500016b0b93b643b487d2909b8ce66747f5d4": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 128
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6180,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 21960,
+  "charsPerSecond": 124,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"spring-cycle\",\"kind\":\"vector\",\"span\":\"full\",\"headline\":\"Undamped Spring: One Cycle, One Closed Loop\",\"title\":\"Match the Turning Points and Peak Speeds Across Both Views\",\"titleRole\":\"subtitle\",\"height\":478,\"program\":\"const ink='#243247',axis='#64748b',grid='#cbd5e1',turn='#355f97',fast='#146c5a'; const T=2*Math.PI; const state=q=>[Math.cos(q),-Math.sin(q)]; const tx=q=>94+406*q/T; const motion=(q,i)=>[tx(q),[139,305][i]-55*state(q)[i]]; const phase=q=>{const [x,v]=state(q);return [764+126*x,222-108*v]}; const txt=(x,y,s,size=18,c=ink,a='middle')=>fig.text(x,y,s,size,c,a); const ln=(a,b,c=axis,w=1.4)=>fig.line(a,b,c,w); const dot=(p,c)=>draw('circle',{cx:p[0],cy:p[1],r:6,fill:c,stroke:'#ffffff','stroke-width':2}); const sample=f=>Array.from({length:513},(_,i)=>f(T*i/512)); const labels=['A','B','C','D','A']; const times=['0','T/4','T/2','3T/4','T']; txt(292,24,'One Motion Cycle',23); txt(764,24,'Phase Portrait',23); ln([546,51],[546,407],'#e2e8f0'); txt(94,57,'Position x',18,ink,'start'); txt(94,222,'Velocity v',18,ink,'start'); for(let j=0;j<=4;j++){const x=tx(j*T/4);draw('line',{x1:x,x2:x,y1:77,y2:369,stroke:grid,'stroke-width':1,'stroke-dasharray':'4 5'});txt(x,381,labels[j],19,j%2?fast:turn);txt(x,406,times[j],16,ink);} txt(522,406,'t',17); for(let i=0;i<2;i++){const y=[139,305][i];ln([86,y],[508,y]);txt(76,y,'0',15,axis,'end');txt(76,y-55,i?' +ωA':'+A',16,axis,'end');txt(76,y+55,i?'−ωA':'−A',16,axis,'end');fig.path(sample(q=>motion(q,i)),i?fast:turn,'none',3);for(let j=0;j<=4;j++)dot(motion(j*T/4,i),j%2?fast:turn);} fig.arrow([593,222],[964,222],axis);fig.arrow([764,368],[764,76],axis);txt(976,222,'x',18);txt(764,64,'v',18); fig.path(sample(phase),ink,'none',3); for(let j=0;j<4;j++){const q=(j+0.5)*T/4;fig.arrow(phase(q-0.095),phase(q+0.095),ink);} for(let j=0;j<4;j++)dot(phase(j*T/4),j%2?fast:turn); txt(764,92,'D  ·  +ωA',18,fast);txt(764,350,'B  ·  −ωA',18,fast); txt(901,244,'A  ·  +A',17,turn,'start');txt(627,244,'C  ·  −A',17,turn,'end'); txt(764,381,'A and C: turning points (v = 0)',18,turn);txt(764,406,'B and D: maximum speed (x = 0)',18,fast);ln([47,429],[953,429],'#e2e8f0');txt(500,452,'Start at x = +A from rest. A is the amplitude, T is the period, and ω = 2π/T.',18);\"}",
+  "status": "complete",
+  "elapsedMs": 21960,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "spring-cycle",
+        "labelCount": 30,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "spring-cycle",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "spring-cycle",
+          "labelCount": 30,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "phase-portrait--sol--baseline.png",
+    "sha256": "c779ece929459cc12e49af91fa6714c740e26ee5a0fc9e78f5de80e6be98ba20"
+  }
+}

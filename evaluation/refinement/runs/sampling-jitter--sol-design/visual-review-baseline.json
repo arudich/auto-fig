@@ -1,0 +1,80 @@
+{
+  "phase": "critic",
+  "model": "gpt-6.2-sol",
+  "image": "evaluation/engineering/payload/sampling-jitter--luna--payload.png",
+  "imageSha256": "1c066e9b0064ad3ebbe666fba26b79ba8d39bf2b30c34e01fc812ac8c6051eb1",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.",
+  "prompt": "{\"originalQuestion\": \"Explain how the same timing error changes the measured amplitude at two points of a signal.\", \"readerRequest\": \"\"}",
+  "usage": {
+    "input_tokens": 5310,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 278,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5588,
+    "attribution": {
+      "items": {
+        "msg_025cdcbfc1fc753d016b0b93e94af487d2a4defeeeb8bb1e9f": {
+          "input_tokens": 4803,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 31,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 4772,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_025cdcbfc1fc753d016b0b93ebffa487d28f5f267a619d3c61": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 278,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 278
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 505,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "raw": "{\n  \"decision\": \"revise\",\n  \"trace\": \"The figure asks, “How much does sampling 0.02 s late change the amplitude near a peak versus on a steep descent?” That’s a concrete version of the original question: each orange diamond sits the same distance to the right of its blue dot, but the lower panel shows a much larger amplitude drop at 0.25 s than at 0 s.\",\n  \"observation\": \"The headline is general, but it names the wrong quantity: the timing error stays fixed at +0.02 s; the amplitude error depends on the slope. The lower panel correctly shows errors of about −0.008 and −0.125, but the reader has to match those differences back to the two slopes above.\",\n  \"instruction\": \"Change the headline to “The same timing error causes a larger amplitude error on a steeper slope,” and add a right-angle guide between each blue dot and orange diamond in the signal panel. Check that the two horizontal legs are visibly equal (+0.02 s) while the vertical legs show a barely visible drop at the peak and a much larger drop on the descent.\",\n  \"preserve\": \"Keep the waveform, both nominal and delayed sample pairs, and the magnified difference panel, which makes the small but nonzero peak error visible.\"\n}",
+  "review": {
+    "decision": "revise",
+    "trace": "The figure asks, “How much does sampling 0.02 s late change the amplitude near a peak versus on a steep descent?” That’s a concrete version of the original question: each orange diamond sits the same distance to the right of its blue dot, but the lower panel shows a much larger amplitude drop at 0.25 s than at 0 s.",
+    "observation": "The headline is general, but it names the wrong quantity: the timing error stays fixed at +0.02 s; the amplitude error depends on the slope. The lower panel correctly shows errors of about −0.008 and −0.125, but the reader has to match those differences back to the two slopes above.",
+    "instruction": "Change the headline to “The same timing error causes a larger amplitude error on a steeper slope,” and add a right-angle guide between each blue dot and orange diamond in the signal panel. Check that the two horizontal legs are visibly equal (+0.02 s) while the vertical legs show a barely visible drop at the peak and a much larger drop on the descent.",
+    "preserve": "Keep the waveform, both nominal and delayed sample pairs, and the magnified difference panel, which makes the small but nonzero peak error visible."
+  },
+  "status": "complete",
+  "elapsedMs": 8607
+}

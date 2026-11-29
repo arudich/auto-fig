@@ -1,0 +1,31 @@
+{
+  "question": "Can Sol draw a visible correspondence between two views with less code? Can its visual reviewer repair a missing correspondence without changing a working explanation?",
+  "drawerArms": ["baseline", "linked-views"],
+  "drawerCases": [
+    {
+      "id": "phase-portrait",
+      "check": "Find both turning points and a maximum-speed crossing in both views. The phase direction and timing use the same oscillation."
+    },
+    {
+      "id": "toposort",
+      "check": "Find the shared prerequisite in the graph and the build state. The cyclic example reaches a state with no ready task while unfinished tasks remain."
+    }
+  ],
+  "reviewCases": [
+    {
+      "id": "sampling-jitter",
+      "image": "evaluation/engineering/payload/sampling-jitter--luna--payload.png",
+      "question": "Explain how the same timing error changes the measured amplitude at two points of a signal.",
+      "check": "Identify any missing visible relation between the timing shift and amplitude difference. Preserve the signal and numerical example. Propose an observable repair."
+    },
+    {
+      "id": "fft",
+      "image": "evaluation/engineering/fft-pair-rule/fft--luna--current.png",
+      "question": "Show how the FFT reuses two smaller sums for two frequency outputs.",
+      "check": "Recognize the existing evidence and preserve both sums, the paired output and the phase explanation. A local readability edit may be appropriate."
+    }
+  ],
+  "method": "Fresh validation drawer prompts. One Sol attempt per arm and prompt, same renderer and provider default effort. Reverse arm order on the second topic. Judge fidelity, decisive visual evidence and legibility from masked PNGs before comparing timings, total output and helper use. At most four draw calls. Each reviewer arm sees the exact same existing PNG twice across the study, with one call per arm and case, reader answers withheld. Compare intervention specificity and preservation with the saved human observations after all calls. A reviewer answer is qualitative design evidence, not a grade or a redraw.",
+  "gate": "Keep the optional primitives if they meet geometry and layout checks and save repeated authoring. Promote the drawer wording if it gains a strict pass without losing one. Keep the more ambitious Sol review brief only if it produces a concrete, checkable edit on the weak image and preserves the effective mechanism on the stronger image. Treat any latency difference as descriptive.",
+  "budget": "Eight comparison requests and one Sol-authored report. No live retries."
+}
