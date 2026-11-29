@@ -1,0 +1,46 @@
+{
+  "id": "checkerboard-red-black-relaxation",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "sourceBatch": "composition/spatial-extension",
+  "source": "checkerboard-red-black-relaxation--sol--compact.json",
+  "originalStatus": "complete",
+  "rawSha256": "ecc1a5a05bcd852e81f561f39789d0624f9a283fa8eae9f4f0820604240f3886",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Why Red–Black Sweeps Work In Place",
+      "height": 492,
+      "program": "const ink='#182334', muted='#526174', faint='#cbd4df', red='#a52638', black='#243449', white='#ffffff';\nfunction text(x,y,s,n=16,c=ink,a='start',b=false){draw('text',{x,y,fill:c,'font-size':n,'font-family':'system-ui, sans-serif','font-weight':b?700:400,'text-anchor':a},s);}\nfunction box(x,y,width,height,fill,stroke){draw('rect',{x,y,width,height,rx:14,fill,stroke});}\nfunction node(x,y,isRed,label,mode){const c=isRed?red:black; if(mode==='dim'){draw('circle',{cx:x,cy:y,r:7,fill:isRed?'#f0cbd0':'#c7cfd9'});return;} const solid=mode==='write'; if(solid)draw('rect',{x:x-24,y:y-14,width:48,height:28,rx:8,fill:c}); else draw('rect',{x:x-22,y:y-13,width:44,height:26,rx:8,fill:isRed?'#fff0f1':'#eef2f7',stroke:c,'stroke-width':1.4}); text(x,y+4.3,label,12,solid?white:c,'middle',true);}\nfunction arrow(x,y,X,Y,c,from,to){const d=Math.hypot(X-x,Y-y),u=(X-x)/d,v=(Y-y)/d;const a=x+from*u,b=y+from*v,e=X-to*u,f=Y-to*v;fig.line([a,b],[e,f],c,1.8);fig.path([[e,f],[e-7*u-3.5*v,f-7*v+3.5*u],[e-7*u+3.5*v,f-7*v-3.5*u],[e,f]],c,c,1);}\nfunction sweep(x,stage,heading,sub,center){box(x,42,470,268,'#fbfcfe','#d9e1eb');const active=stage===1?red:black;draw('circle',{cx:x+27,cy:69,r:13,fill:active});text(x+27,74,String(stage),14,white,'middle',true);text(x+50,76,heading,20,active,'start',true);text(x+20,102,sub,15,muted);const X=i=>x+106+i*86,Y=j=>145+j*61;for(let j=0;j<3;j++)fig.line([X(0),Y(j)],[X(3),Y(j)],faint,1);for(let i=0;i<4;i++)fig.line([X(i),Y(0)],[X(i),Y(2)],faint,1);for(let j=0;j<3;j++)for(let i=0;i<4;i++){const d=Math.abs(i-center)+Math.abs(j-1),isRed=(i+j)%2===0;if(d===1)arrow(X(i),Y(j),X(center),Y(1),active,j===1?25:16,j===1?27:18);else if(d>1)node(X(i),Y(j),isRed,'','dim');}for(let j=0;j<3;j++)for(let i=0;i<4;i++){const d=Math.abs(i-center)+Math.abs(j-1),isRed=(i+j)%2===0;if(d<=1)node(X(i),Y(j),isRed,d===0?'write':stage===1?'old':'new',d===0?'write':'read');}text(x+450,294,stage===1?'Black stays fixed.':'Red stays fixed.',14,muted,'end',true);}\ntext(20,23,'Every horizontal or vertical step lands on the opposite color.',17,ink,'start',true);text(980,23,'Arrows point from read to write',14,muted,'end');\nsweep(20,1,'Update Red','Before the first pass: read four old black values.',1);sweep(510,2,'Update Black','Now read four newly updated red values.',2);\ntext(500,337,'Within each pass, no point reads a value another point in that pass is writing.',16,ink,'middle',true);\nbox(20,358,960,118,'#fff7f5','#eccbc6');const a=[77,445],b=[147,388];fig.line([77,388],[147,388],faint,1);fig.line([77,445],[147,445],faint,1);fig.line([77,388],[77,445],faint,1);fig.line([147,388],[147,445],faint,1);node(77,388,false,'','dim');node(147,445,false,'','dim');arrow(b[0],b[1],a[0],a[1],red,25,25);node(b[0],b[1],true,'write','write');node(a[0],a[1],true,'write','write');text(201,391,'A Diagonal Term Breaks the Split',20,red,'start',true);text(201,420,'A diagonal step lands on the same color, so one red update reads another red value.',16,ink);text(201,446,'An in-place red pass is no longer order-independent: it may read old or new red values.',16,muted);",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 26,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 113,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 113,
+      "renderMs": 113.05
+    }
+  ],
+  "totalMs": 113,
+  "charsPerSecond": 28486,
+  "status": "complete"
+}

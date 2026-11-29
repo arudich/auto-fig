@@ -1,0 +1,123 @@
+{
+  "plan": {
+    "question": "Can a shorter library reference preserve visual storytelling while making it easier to choose the necessary drawing operations?",
+    "method": "Use the same renderer and Sol settings in both arms. Both references ask for a figure plan before drawing. The shorter reference keeps the same block vocabulary, data binding, visual roles, and custom fallback. The account is the same. Counterbalance arm order within the named sample. One attempt per cell. Score the prompt's visible central mechanism separately from typography and claim an effect on reference brevity only within this sample.",
+    "success": "Keep a concise reference as a candidate if it preserves the section plan and worked evidence on heterogeneous cases. Require an independent holdout before promoting a default. Count all failures.",
+    "budget": {
+      "solCalls": 16,
+      "retries": 0
+    },
+    "arms": [
+      {
+        "id": "catalog",
+        "reference": "current"
+      },
+      {
+        "id": "brief",
+        "reference": "concise"
+      }
+    ],
+    "cases": [
+      {
+        "id": "parallel-prefix-products",
+        "title": "Parallel Prefix Products",
+        "family": "parallel scan and dependency depth",
+        "exposure": "New prompt family",
+        "order": [
+          "brief",
+          "catalog"
+        ],
+        "prompt": "Explain the inclusive parallel prefix product of [2,3,5,7,11,13,17,19]. In round k every position multiplies its old value by the old value 2^k slots to the left if that slot exists. Show why this doubles the length covered by each partial product and why reading newly written values in the same round would break the result. Choose what to write out in full so the labels stay readable.",
+        "check": "An output's doubling depends on two disjoint old intervals in a round. Show the same input positions across snapshots, a concrete dependence, and log-depth for eight positions."
+      },
+      {
+        "id": "saddle-isoline-pairing",
+        "title": "Saddle Isoline Pairing",
+        "family": "interpolation and contour geometry",
+        "exposure": "New prompt family",
+        "order": [
+          "catalog",
+          "brief"
+        ],
+        "prompt": "Why can two squares with the same signs at corresponding corners need opposite contour connections? Assume bilinear interpolation and zero contour. Take bottom-left, bottom-right, top-right, top-left values (3,−1,2,−4) and then (1,−3,1,−4). Find the interior saddle and show the two ways of joining the four boundary crossings. Make the role of the magnitude of the corner data clear.",
+        "check": "At each boundary use linear crossing positions. Positive saddle in the first patch connects the two positive regions, negative saddle in the second connects the two negative regions. Show visibly opposite zero-curve connectivity."
+      },
+      {
+        "id": "causal-clock-update",
+        "title": "Causal Clock Update",
+        "family": "distributed event ordering",
+        "exposure": "New prompt family",
+        "order": [
+          "catalog",
+          "brief"
+        ],
+        "prompt": "Explain how Lamport clocks preserve message causality without proving causal dependence from clock order. Use three processes starting at 0. A performs a local event, then sends to B. Before receiving, B performs one local event. C performs two local events independently. On receipt stamp B with max(sender time, B's prior time)+1. Give one concrete pair of events with unequal timestamps and no causal dependence.",
+        "check": "A sends at 2 and B receives at 3. Without a message to or from C, at least one pair with unequal clock values illustrates the failed converse. Use geometry to distinguish message arrows from comparisons."
+      },
+      {
+        "id": "adaptive-quadrature-diagnosis",
+        "title": "Adaptive Simpson Refinement",
+        "family": "numerical integration and multiscale curves",
+        "exposure": "New prompt family",
+        "order": [
+          "brief",
+          "catalog"
+        ],
+        "prompt": "Show why adaptive Simpson integration spends more evaluations around a narrow smooth peak than on a flat shoulder. Use exp(-200(x−0.375)^2) on [0,1]. On each interval compare one Simpson estimate with two half-interval estimates, reusing the coarse endpoints and midpoint. Show one actual coarse/refined measurement and how the discrepancy tells the sampler where to work next. Avoid implying that a sampled error always detects an arbitrarily narrow missed peak.",
+        "check": "Show true curve and samples in the same physical positions. Mark reused nodes and new quarter nodes and identify the region with high error. Keep any numeric tolerance and subsequent claim consistent."
+      },
+      {
+        "id": "fixed-association-throughput",
+        "title": "Cache Associativity",
+        "family": "hardware mapping and state change",
+        "exposure": "Related cache access, new associativity problem",
+        "order": [
+          "brief",
+          "catalog"
+        ],
+        "prompt": "Explain conflicting lines in direct-mapped caches versus two-way set-associative caches, at the same total of four line slots. The trace of block numbers is 0,4,0,4. Start cold, use modulo set count, and show the contents after each read. What changes when the number of ways changes while the number of physical line slots stays fixed?",
+        "check": "Same four physical line slots. Blocks 0 and 4 map to one set in both organizations. Direct mapping alternates eviction and gives four misses, two-way placement preserves both after warmup and gives two hits."
+      },
+      {
+        "id": "coalition-marginal-value",
+        "title": "Shapley Contributions",
+        "family": "combinatorics and attribution",
+        "exposure": "New prompt family",
+        "order": [
+          "catalog",
+          "brief"
+        ],
+        "prompt": "Draw what a Shapley value averages. Three workers A, B, C have solo contributions 2, 0, 1; completing a coalition containing both A and B adds a shared bonus of 6, independent of C. Explain how the bonus is distributed across different arrival orders and recover each person's final share. You can use symmetry instead of listing every permutation.",
+        "check": "Bonus goes to the second of A and B in a particular order and they are second equally often. Shares are A=5, B=3, C=1 and total 9. Link the specific order dependency to the averaged attribution."
+      },
+      {
+        "id": "reciprocal-rate-mixture",
+        "title": "Average Speed Over Equal Distances",
+        "family": "rates and geometry",
+        "exposure": "New prompt family",
+        "order": [
+          "catalog",
+          "brief"
+        ],
+        "prompt": "Use two 60 km road segments at constant speeds 30 km/h and 60 km/h to explain why overall speed is 40 km/h. Make clear how the slower segment receives more weight in a time-average and how the overall speed could be read from a distance-time plot. Include a compact contrast with averaging the two speed readings.",
+        "check": "Two segments cover equal distance in two hours and one hour. The three-hour trajectory's secant gives 40 rather than 45. Axis choice and weighting cue must make the relationship visual."
+      },
+      {
+        "id": "polarization-phasor-cancellation",
+        "title": "Two Waves Interfere at One Point",
+        "family": "phasors and oscillations",
+        "exposure": "Related Fourier notation, new wave question",
+        "order": [
+          "brief",
+          "catalog"
+        ],
+        "prompt": "Show how two equal-amplitude sinusoidal displacements at one point interfere as their phase offset changes. Compare offsets 0, π/2, and π. Identify the resulting amplitudes and demonstrate with vector addition or a shared time plot why the 90-degree case is between perfect reinforcement and cancellation. Use the same x(t)=cos(ωt) reference in all three examples.",
+        "check": "Hold reference amplitude and phase constant, display where phase offset is applied, and make amplitudes 2, √2 and 0 visually readable. Keep phase of the sum consistent with the chosen wave convention."
+      }
+    ]
+  },
+  "contracts": {
+    "catalog": "2330debd633178d2d50f264edbf53a07dbc5ef0a04211df314b41065af01ed84",
+    "brief": "de0f6cb106175f7d0be817a0f29f7e4f26c00986bf302e0d631122fe088ccfc9"
+  }
+}

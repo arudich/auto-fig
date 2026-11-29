@@ -1,0 +1,321 @@
+{
+  "id": "coalition-marginal-value",
+  "model": "gpt-6.2-sol",
+  "condition": "catalog",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Shapley Values Average Marginal Gains",
+      "title": "Illustrative example · All contributions are in points.",
+      "rows": [
+        [
+          "rule"
+        ],
+        [
+          "orders"
+        ],
+        [
+          "shares"
+        ]
+      ],
+      "roles": {
+        "solo": [
+          "blue",
+          "Fixed Solo Contribution"
+        ],
+        "bonus": [
+          "orange",
+          "Shared A–B Bonus"
+        ],
+        "share": [
+          "teal",
+          "Final Shapley Share"
+        ]
+      },
+      "blocks": {
+        "rule": {
+          "kind": "steps",
+          "items": [
+            [
+              "Fixed in Every Order",
+              "$A$ adds 2, $B$ adds 0, and $C$ adds 1 from their solo contributions.",
+              "@solo"
+            ],
+            [
+              "Depends on Arrival Order",
+              "Credit the 6-point bonus to whichever of $A$ and $B$ arrives second: that arrival first puts both in the coalition. $C$ can arrive anywhere.",
+              "@bonus"
+            ]
+          ]
+        },
+        "orders": {
+          "kind": "matrix",
+          "title": "Group the Six Equally Likely Orders by Who Completes the Pair",
+          "cols": [
+            "Relative Order",
+            "Probability",
+            "Bonus to A",
+            "Bonus to B",
+            "Bonus to C"
+          ],
+          "values": [
+            [
+              "A before B",
+              "$3/6$",
+              [
+                "0",
+                "@bonus"
+              ],
+              [
+                "6",
+                "@bonus"
+              ],
+              [
+                "0",
+                "@bonus"
+              ]
+            ],
+            [
+              "B before A",
+              "$3/6$",
+              [
+                "6",
+                "@bonus"
+              ],
+              [
+                "0",
+                "@bonus"
+              ],
+              [
+                "0",
+                "@bonus"
+              ]
+            ],
+            [
+              "Average bonus",
+              "",
+              [
+                "3",
+                "@bonus"
+              ],
+              [
+                "3",
+                "@bonus"
+              ],
+              [
+                "0",
+                "@bonus"
+              ]
+            ]
+          ]
+        },
+        "shares": {
+          "kind": "matrix",
+          "title": "Average Marginal Gain = Solo Contribution + Average Bonus",
+          "cols": [
+            "Worker",
+            "Solo Contribution",
+            "Average Bonus",
+            "Shapley Share"
+          ],
+          "values": [
+            [
+              "A",
+              [
+                "2",
+                "@solo"
+              ],
+              [
+                "3",
+                "@bonus"
+              ],
+              [
+                "5",
+                "@share"
+              ]
+            ],
+            [
+              "B",
+              [
+                "0",
+                "@solo"
+              ],
+              [
+                "3",
+                "@bonus"
+              ],
+              [
+                "3",
+                "@share"
+              ]
+            ],
+            [
+              "C",
+              [
+                "1",
+                "@solo"
+              ],
+              [
+                "0",
+                "@bonus"
+              ],
+              [
+                "1",
+                "@share"
+              ]
+            ]
+          ]
+        }
+      },
+      "height": 659,
+      "span": "full",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "rule",
+              "x": 24,
+              "width": 952,
+              "height": 157
+            }
+          ]
+        },
+        {
+          "top": 215,
+          "blocks": [
+            {
+              "id": "orders",
+              "x": 24,
+              "width": 952,
+              "height": 197
+            }
+          ]
+        },
+        {
+          "top": 437,
+          "blocks": [
+            {
+              "id": "shares",
+              "x": 24,
+              "width": 952,
+              "height": 197
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "Draw what a Shapley value averages. Three workers A, B, C have solo contributions 2, 0, 1; completing a coalition containing both A and B adds a shared bonus of 6, independent of C. Explain how the bonus is distributed across different arrival orders and recover each person's final share. You can use symmetry instead of listing every permutation.",
+  "instructionsSha256": "2330debd633178d2d50f264edbf53a07dbc5ef0a04211df314b41065af01ed84",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Draw what a Shapley value averages. Three workers A, B, C have solo contributions 2, 0, 1; completing a coalition containing both A and B adds a shared bonus of 6, independent of C. Explain how the bonus is distributed across different arrival orders and recover each person's final share. You can use symmetry instead of listing every permutation."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 1230,
+  "firstRenderedPanelMs": 11288,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 11288,
+      "renderMs": 2.98
+    }
+  ],
+  "usage": {
+    "input_tokens": 1360,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 502,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1862,
+    "attribution": {
+      "items": {
+        "msg_061c64aa49f9072f016b0c3a7a22b087d2aa60ce285d7f89fb": {
+          "input_tokens": 92,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 92,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_061c64aa49f9072f016b0c3a7b03dc87d29272ef0762b47274": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 502,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 502
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1266,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 11289,
+  "charsPerSecond": 169,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"Shapley Values Average Marginal Gains\",\n  \"title\": \"Illustrative example · All contributions are in points.\",\n  \"rows\": [[\"rule\"], [\"orders\"], [\"shares\"]],\n  \"roles\": {\n    \"solo\": [\"blue\", \"Fixed Solo Contribution\"],\n    \"bonus\": [\"orange\", \"Shared A–B Bonus\"],\n    \"share\": [\"teal\", \"Final Shapley Share\"]\n  },\n  \"blocks\": {\n    \"rule\": {\n      \"kind\": \"steps\",\n      \"items\": [\n        [\"Fixed in Every Order\", \"$A$ adds 2, $B$ adds 0, and $C$ adds 1 from their solo contributions.\", \"@solo\"],\n        [\"Depends on Arrival Order\", \"Credit the 6-point bonus to whichever of $A$ and $B$ arrives second: that arrival first puts both in the coalition. $C$ can arrive anywhere.\", \"@bonus\"]\n      ]\n    },\n    \"orders\": {\n      \"kind\": \"matrix\",\n      \"title\": \"Group the Six Equally Likely Orders by Who Completes the Pair\",\n      \"cols\": [\"Relative Order\", \"Probability\", \"Bonus to A\", \"Bonus to B\", \"Bonus to C\"],\n      \"values\": [\n        [\"A before B\", \"$3/6$\", [\"0\", \"@bonus\"], [\"6\", \"@bonus\"], [\"0\", \"@bonus\"]],\n        [\"B before A\", \"$3/6$\", [\"6\", \"@bonus\"], [\"0\", \"@bonus\"], [\"0\", \"@bonus\"]],\n        [\"Average bonus\", \"\", [\"3\", \"@bonus\"], [\"3\", \"@bonus\"], [\"0\", \"@bonus\"]]\n      ]\n    },\n    \"shares\": {\n      \"kind\": \"matrix\",\n      \"title\": \"Average Marginal Gain = Solo Contribution + Average Bonus\",\n      \"cols\": [\"Worker\", \"Solo Contribution\", \"Average Bonus\", \"Shapley Share\"],\n      \"values\": [\n        [\"A\", [\"2\", \"@solo\"], [\"3\", \"@bonus\"], [\"5\", \"@share\"]],\n        [\"B\", [\"0\", \"@solo\"], [\"3\", \"@bonus\"], [\"3\", \"@share\"]],\n        [\"C\", [\"1\", \"@solo\"], [\"0\", \"@bonus\"], [\"1\", \"@share\"]]\n      ]\n    }\n  }\n}",
+  "status": "complete",
+  "elapsedMs": 11289,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 48,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 48,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "coalition-marginal-value--sol--catalog.png",
+    "sha256": "83722829fbe5bb9b6b0ba75eb0ffd1bfa589942505e9e18306e1d6542994b99d"
+  }
+}

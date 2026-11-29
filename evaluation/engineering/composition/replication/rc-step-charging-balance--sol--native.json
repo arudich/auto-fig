@@ -1,0 +1,234 @@
+{
+  "id": "rc-step-charging-balance",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Why Capacitor Charging Slows",
+      "roles": {
+        "headroom": [
+          "orange",
+          "Resistor Voltage Drop"
+        ],
+        "current": [
+          "teal",
+          "Charging Current"
+        ],
+        "capacitor": [
+          "blue",
+          "Capacitor Voltage"
+        ]
+      },
+      "data": {
+        "source": 10,
+        "resistance": 2000,
+        "capacitance": 0.0005
+      },
+      "rows": [
+        [
+          "circuits"
+        ],
+        [
+          "rule"
+        ],
+        [
+          "curve"
+        ]
+      ],
+      "blocks": {
+        "circuits": {
+          "kind": "vector",
+          "height": 202,
+          "data": {
+            "$ref": ""
+          },
+          "program": "const b=colors.black.ink,o=colors.headroom.ink,g=colors.current.ink,c=colors.capacitor.ink; const {source:E,resistance:R,capacitance:C}=data; const tau=R*C; function circuit(k,t,label){const X=x=>(k*500+x)*w/1000; const line=(x,y,u,v,col=b,d=2)=>fig.line([X(x),y],[X(u),v],col,d); const text=(x,y,s,n,col=b,a='start')=>fig.text(X(x),y,s,n,col,a); const vr=E*Math.exp(-t/tau),vc=E-vr; const f=n=>t===0?String(n):n.toFixed(2); text(250,24,label,19,b,'middle'); line(78,108,78,78); line(78,78,120,78); line(121,78,154,78); fig.circle(X(120),78,3,b); fig.circle(X(154),78,3,b); line(154,78,183,78); fig.path([[183,78],[191,70],[203,86],[215,70],[227,86],[239,70],[251,86],[263,70],[275,78]].map(([x,y])=>[X(x),y]),b,'none',2); line(275,78,363,78); line(363,78,363,118); line(344,118,382,118,c,3); line(344,132,382,132,c,3); line(363,132,363,175); line(363,175,78,175); line(78,175,78,150); draw('circle',{cx:X(78),cy:129,r:21,fill:'none',stroke:b,'stroke-width':2}); text(78,124,'+',16,b,'middle'); text(78,143,'−',16,b,'middle'); text(50,135,E+' V',16,b,'end'); text(229,106,R/1000+' kΩ',15,b,'middle'); text(229,130,'Drop: '+f(vr)+' V',17,o,'middle'); fig.arrow([X(160),53],[X(204),53],g); text(217,58,f(1000*vr/R)+' mA',17,g); text(395,114,C*1e6+' μF',15); text(395,140,f(vc)+' V',17,c); } circuit(0,0,'1 · Just After Closing, t = 0⁺'); circuit(1,tau,'2 · One Time Constant Later, t = 1 s'); fig.line([w/2,38],[w/2,177],colors.neutral.fill,1);"
+        },
+        "rule": {
+          "kind": "steps",
+          "style": "results",
+          "items": [
+            [
+              "The Remaining Voltage Sets the Slope",
+              "$V_R=10\\,\\mathrm{V}-V_C,\\qquad I=V_R/R,\\qquad \\frac{dV_C}{dt}=I/C=\\frac{10\\,\\mathrm{V}-V_C}{RC}$",
+              "@headroom",
+              "As the capacitor voltage rises, the resistor drop shrinks. That lowers the current and flattens the curve. Because the gap closes at a rate proportional to the gap itself, it decays exponentially."
+            ]
+          ]
+        },
+        "curve": {
+          "kind": "vector",
+          "height": 310,
+          "data": {
+            "$ref": ""
+          },
+          "program": "const b=colors.black.ink,c=colors.capacitor.ink,o=colors.headroom.ink,n=colors.neutral.ink; const {source:E,resistance:R,capacitance:C}=data; const tau=R*C, v=t=>E*(1-Math.exp(-t/tau)),m=t=>(E-v(t))/tau; const p=fig.frame([84,56,w-126,194],[0,5],[0,11]); const text=(x,y,s,z=15,col=b,a='start')=>fig.text(x,y,s,z,col,a); const dash=(a,b,col,width)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:col,'stroke-width':width,'stroke-dasharray':'5 5'}); text(84,30,'Capacitor Voltage (V)',17,c); p.line([0,0],[5,0],b); p.line([0,0],[0,11],b); const y0=p.at(0,0)[1],yt=p.at(0,E)[1]; dash(p.at(0,E),p.at(5,E),n,1.2); text(w-43,yt-8,'10 V source',15,n,'end'); for(const [val,label] of [[0,'0'],[v(tau),'6.32'],[E,'10']]){const q=p.at(0,val); fig.line([q[0]-5,q[1]],q,b,1); text(q[0]-10,q[1]+5,label,14,b,'end');} dash(p.at(0,v(tau)),p.at(tau,v(tau)),c,1.1); dash(p.at(tau,0),p.at(tau,v(tau)),c,1.1); const q=p.at(tau,0); text(q[0],y0+24,'1 s = τ',15,b,'middle'); for(const t of [2,3,4,5]){const a=p.at(t,0); fig.line(a,[a[0],a[1]+5],b,1); text(a[0],y0+24,String(t),14,b,'middle');} text(w-42,298,'Time (s)',15,b,'end'); fig.path(Array.from({length:151},(_,i)=>p.at(i/30,v(i/30))),c,'none',3.5); for(const [t,lo,hi] of [[0,0,0.54],[tau,0.87,1.66]]){const tangent=x=>p.at(x,v(t)+m(t)*(x-t)); dash(tangent(lo),tangent(hi),o,2.5); const a=p.at(t,v(t)); fig.circle(a[0],a[1],4.5,c);} const a=p.at(0.54,5.4); text(a[0]-6,a[1]-9,'10 V/s',16,o,'end'); const d=p.at(1.66,v(tau)+m(tau)*0.66); text(d[0]+9,d[1]-5,'3.68 V/s',16,o);"
+        }
+      },
+      "height": 784,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "circuits",
+              "x": 24,
+              "width": 952,
+              "height": 202
+            }
+          ]
+        },
+        {
+          "top": 260,
+          "blocks": [
+            {
+              "id": "rule",
+              "x": 24,
+              "width": 952,
+              "height": 164
+            }
+          ]
+        },
+        {
+          "top": 449,
+          "blocks": [
+            {
+              "id": "curve",
+              "x": 24,
+              "width": 952,
+              "height": 310
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "Explain why the voltage across a charging capacitor approaches the source exponentially. Use a 10 V step, a 2 kΩ series resistor and a 500 μF capacitor starting uncharged. Show the same circuit immediately after the switch and after one time constant, and connect the resistor’s voltage drop and charging current to the slope of the capacitor-voltage curve.",
+  "instructionsSha256": "81f89149199fbff4c721fd79ebd659f060bc95797146770fbbda4e9bdccf27b7",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain why the voltage across a charging capacitor approaches the source exponentially. Use a 10 V step, a 2 kΩ series resistor and a 500 μF capacitor starting uncharged. Show the same circuit immediately after the switch and after one time constant, and connect the resistor’s voltage drop and charging current to the slope of the capacitor-voltage curve."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "a92d35849021814548fe929d39a06337463cc52242cddca4e62080323ea10793",
+  "firstTextMs": 17271,
+  "firstRenderedPanelMs": 48902,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 48902,
+      "renderMs": 246.71
+    }
+  ],
+  "usage": {
+    "input_tokens": 1274,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 2356,
+    "output_tokens_details": {
+      "reasoning_tokens": 707
+    },
+    "total_tokens": 3630,
+    "attribution": {
+      "items": {
+        "msg_0fe1796181073a02016b0c4435624887d2947fcf35ad014874": {
+          "input_tokens": 89,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 89,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0fe1796181073a02016b0c444630a087d2bcaa9e6674f4fe42": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1649,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1649
+            }
+          ]
+        },
+        "rs_0fe1796181073a02016b0c44426a2087d2b71bc45342f1330e": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        },
+        "rs_0fe1796181073a02016b0c44461fe087d28b4732a4f7e24832": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 191
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1183,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 48963,
+  "charsPerSecond": 130,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"Why Capacitor Charging Slows\",\n  \"roles\": {\n    \"headroom\": [\"orange\", \"Resistor Voltage Drop\"],\n    \"current\": [\"teal\", \"Charging Current\"],\n    \"capacitor\": [\"blue\", \"Capacitor Voltage\"]\n  },\n  \"data\": {\n    \"source\": 10,\n    \"resistance\": 2000,\n    \"capacitance\": 0.0005\n  },\n  \"rows\": [[\"circuits\"], [\"rule\"], [\"curve\"]],\n  \"blocks\": {\n    \"circuits\": {\n      \"kind\": \"vector\",\n      \"height\": 202,\n      \"data\": {\"$ref\": \"\"},\n      \"program\": \"const b=colors.black.ink,o=colors.headroom.ink,g=colors.current.ink,c=colors.capacitor.ink; const {source:E,resistance:R,capacitance:C}=data; const tau=R*C; function circuit(k,t,label){const X=x=>(k*500+x)*w/1000; const line=(x,y,u,v,col=b,d=2)=>fig.line([X(x),y],[X(u),v],col,d); const text=(x,y,s,n,col=b,a='start')=>fig.text(X(x),y,s,n,col,a); const vr=E*Math.exp(-t/tau),vc=E-vr; const f=n=>t===0?String(n):n.toFixed(2); text(250,24,label,19,b,'middle'); line(78,108,78,78); line(78,78,120,78); line(121,78,154,78); fig.circle(X(120),78,3,b); fig.circle(X(154),78,3,b); line(154,78,183,78); fig.path([[183,78],[191,70],[203,86],[215,70],[227,86],[239,70],[251,86],[263,70],[275,78]].map(([x,y])=>[X(x),y]),b,'none',2); line(275,78,363,78); line(363,78,363,118); line(344,118,382,118,c,3); line(344,132,382,132,c,3); line(363,132,363,175); line(363,175,78,175); line(78,175,78,150); draw('circle',{cx:X(78),cy:129,r:21,fill:'none',stroke:b,'stroke-width':2}); text(78,124,'+',16,b,'middle'); text(78,143,'−',16,b,'middle'); text(50,135,E+' V',16,b,'end'); text(229,106,R/1000+' kΩ',15,b,'middle'); text(229,130,'Drop: '+f(vr)+' V',17,o,'middle'); fig.arrow([X(160),53],[X(204),53],g); text(217,58,f(1000*vr/R)+' mA',17,g); text(395,114,C*1e6+' μF',15); text(395,140,f(vc)+' V',17,c); } circuit(0,0,'1 · Just After Closing, t = 0⁺'); circuit(1,tau,'2 · One Time Constant Later, t = 1 s'); fig.line([w/2,38],[w/2,177],colors.neutral.fill,1);\"\n    },\n    \"rule\": {\n      \"kind\": \"steps\",\n      \"style\": \"results\",\n      \"items\": [\n        [\n          \"The Remaining Voltage Sets the Slope\",\n          \"$V_R=10\\\\,\\\\mathrm{V}-V_C,\\\\qquad I=V_R/R,\\\\qquad \\\\frac{dV_C}{dt}=I/C=\\\\frac{10\\\\,\\\\mathrm{V}-V_C}{RC}$\",\n          \"@headroom\",\n          \"As the capacitor voltage rises, the resistor drop shrinks. That lowers the current and flattens the curve. Because the gap closes at a rate proportional to the gap itself, it decays exponentially.\"\n        ]\n      ]\n    },\n    \"curve\": {\n      \"kind\": \"vector\",\n      \"height\": 310,\n      \"data\": {\"$ref\": \"\"},\n      \"program\": \"const b=colors.black.ink,c=colors.capacitor.ink,o=colors.headroom.ink,n=colors.neutral.ink; const {source:E,resistance:R,capacitance:C}=data; const tau=R*C, v=t=>E*(1-Math.exp(-t/tau)),m=t=>(E-v(t))/tau; const p=fig.frame([84,56,w-126,194],[0,5],[0,11]); const text=(x,y,s,z=15,col=b,a='start')=>fig.text(x,y,s,z,col,a); const dash=(a,b,col,width)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:col,'stroke-width':width,'stroke-dasharray':'5 5'}); text(84,30,'Capacitor Voltage (V)',17,c); p.line([0,0],[5,0],b); p.line([0,0],[0,11],b); const y0=p.at(0,0)[1],yt=p.at(0,E)[1]; dash(p.at(0,E),p.at(5,E),n,1.2); text(w-43,yt-8,'10 V source',15,n,'end'); for(const [val,label] of [[0,'0'],[v(tau),'6.32'],[E,'10']]){const q=p.at(0,val); fig.line([q[0]-5,q[1]],q,b,1); text(q[0]-10,q[1]+5,label,14,b,'end');} dash(p.at(0,v(tau)),p.at(tau,v(tau)),c,1.1); dash(p.at(tau,0),p.at(tau,v(tau)),c,1.1); const q=p.at(tau,0); text(q[0],y0+24,'1 s = τ',15,b,'middle'); for(const t of [2,3,4,5]){const a=p.at(t,0); fig.line(a,[a[0],a[1]+5],b,1); text(a[0],y0+24,String(t),14,b,'middle');} text(w-42,298,'Time (s)',15,b,'end'); fig.path(Array.from({length:151},(_,i)=>p.at(i/30,v(i/30))),c,'none',3.5); for(const [t,lo,hi] of [[0,0,0.54],[tau,0.87,1.66]]){const tangent=x=>p.at(x,v(t)+m(t)*(x-t)); dash(tangent(lo),tangent(hi),o,2.5); const a=p.at(t,v(t)); fig.circle(a[0],a[1],4.5,c);} const a=p.at(0.54,5.4); text(a[0]-6,a[1]-9,'10 V/s',16,o,'end'); const d=p.at(1.66,v(tau)+m(tau)*0.66); text(d[0]+9,d[1]-5,'3.68 V/s',16,o);\"\n    }\n  }\n}",
+  "status": "complete",
+  "elapsedMs": 48964,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 39,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 39,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "rc-step-charging-balance--sol--native.png",
+    "sha256": "a9e1674d58039fa773c1f573b4efbb1c055e147ca145c4c65500bfbae7fd8a3c"
+  }
+}

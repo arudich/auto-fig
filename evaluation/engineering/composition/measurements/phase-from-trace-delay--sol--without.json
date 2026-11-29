@@ -1,0 +1,208 @@
+{
+  "id": "phase-from-trace-delay",
+  "model": "gpt-6.2-sol",
+  "condition": "without",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "From Time Delay to Phase Lag",
+      "roles": {
+        "reference": [
+          "blue",
+          "Reference"
+        ],
+        "response": [
+          "orange",
+          "Response"
+        ]
+      },
+      "rows": [
+        [
+          "traces"
+        ],
+        [
+          "conversion"
+        ]
+      ],
+      "blocks": {
+        "traces": {
+          "kind": "vector",
+          "height": 330,
+          "program": "const r=colors.reference.ink,s=colors.response.ink,n=colors.neutral.ink; const f=fig.frame([76,59,856,147],[-0.7,9.2],[-1.15,1.15]); const X=t=>f.at(t,0)[0],Y=a=>f.at(0,a)[1]; fig.text(76,28,'Match Upward Zero Crossings',23,n,'start'); fig.line([625,22],[659,22],r,4); fig.text(669,28,'Reference',18,r,'start'); fig.line([787,22],[821,22],s,4); fig.text(831,28,'Response',18,s,'start'); for(const a of [-1,0,1]){fig.line([76,Y(a)],[932,Y(a)],a===0?'#a5afbc':'#e1e6ec',a===0?1.5:1);fig.text(62,Y(a)+5,a===-1?'−1':String(a),15,n,'end');} for(const [t,y,c] of [[0,303,r],[1.5,259,s],[8,303,r]]){draw('line',{x1:X(t),x2:X(t),y1:Y(0),y2:211,stroke:c,'stroke-width':1.2,'stroke-dasharray':'4 5',opacity:0.6});draw('line',{x1:X(t),x2:X(t),y1:239,y2:y,stroke:c,'stroke-width':1.2,'stroke-dasharray':'4 5',opacity:0.6});} f.curve(t=>Math.sin(2*Math.PI*t/8),-0.7,9.2,r); f.curve(t=>Math.sin(2*Math.PI*(t-1.5)/8),-0.7,9.2,s); for(const [t,c] of [[0,r],[1.5,s],[8,r]]){draw('circle',{cx:X(t),cy:Y(0),r:5.5,fill:c,stroke:'white','stroke-width':2});} fig.line([76,211],[932,211],n,1); for(const t of [0,1.5,4,8]){fig.line([X(t),211],[X(t),217],n,1);fig.text(X(t),234,String(t),16,n,'middle');} fig.text(932,234,'Time (ms)',17,n,'end'); const span=(a,b,y,c,label)=>{fig.line([X(a),y],[X(b),y],c,2);for(const t of [a,b])fig.line([X(t),y-5],[X(t),y+5],c,2);fig.text((X(a)+X(b))/2,y+22,label,18,c,'middle');}; span(0,1.5,259,s,'1.5 ms delay');span(0,8,303,r,'8 ms per cycle');"
+        },
+        "conversion": {
+          "kind": "steps",
+          "style": "results",
+          "items": [
+            [
+              "Fraction of a Cycle",
+              "$\\dfrac{1.5\\,\\mathrm{ms}}{8\\,\\mathrm{ms}}=\\dfrac{3}{16}$",
+              "@reference",
+              "The response crosses upward at $1.5\\,\\mathrm{ms}$ after the reference crosses at $0$. The reference crosses upward again at $8\\,\\mathrm{ms}$."
+            ],
+            [
+              "Phase Lag",
+              "$\\dfrac{3}{16}\\times 360^\\circ=67.5^\\circ$",
+              "@response",
+              "The response arrives later, so its signed phase relative to the reference is $-67.5^\\circ$ ($-3\\pi/8$ radians)."
+            ]
+          ]
+        }
+      },
+      "height": 596,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "traces",
+              "x": 24,
+              "y": 33,
+              "width": 952,
+              "height": 330
+            }
+          ]
+        },
+        {
+          "top": 388,
+          "blocks": [
+            {
+              "id": "conversion",
+              "x": 24,
+              "y": 388,
+              "width": 952,
+              "height": 183
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "Explain how to turn a measurable delay between two periodic sensor traces into a phase lag. The reference is sin(2πt/8) and the response is sin(2π(t−1.5)/8), with t in milliseconds. Make it clear which pair of recurring events lets the reader measure the delay, and how that delay compares with one cycle and determines the angle. Keep the calculation tied to the actual traces.",
+  "instructionsSha256": "29b55acb25457bf84898c415061e6bb131edb76aa488b0f1d0d42f2c7fc15d69",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain how to turn a measurable delay between two periodic sensor traces into a phase lag. The reference is sin(2πt/8) and the response is sin(2π(t−1.5)/8), with t in milliseconds. Make it clear which pair of recurring events lets the reader measure the delay, and how that delay compares with one cycle and determines the angle. Keep the calculation tied to the actual traces."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "bac1e9f2e9b55ca4bed39fcfba32894af6c8b41c98574688e77193ef889995b0",
+  "firstTextMs": 14576,
+  "firstRenderedPanelMs": 31631,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 31631,
+      "renderMs": 127.52
+    }
+  ],
+  "usage": {
+    "input_tokens": 1577,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1518,
+    "output_tokens_details": {
+      "reasoning_tokens": 562
+    },
+    "total_tokens": 3095,
+    "attribution": {
+      "items": {
+        "msg_06e1fe54bec2ca7f016b0c4f04e0d087d28a0dc2bc52d0ed5c": {
+          "input_tokens": 103,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 103,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_06e1fe54bec2ca7f016b0c4f129e9c87d28a0e0a01dc1d703d": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 956,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 956
+            }
+          ]
+        },
+        "rs_06e1fe54bec2ca7f016b0c4f116d0c87d2b62cf96928a05f7b": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        },
+        "rs_06e1fe54bec2ca7f016b0c4f128c1087d2a3c9cd9138d7dc92": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 46
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1472,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 31632,
+  "charsPerSecond": 145,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"From Time Delay to Phase Lag\",\n  \"roles\": {\n    \"reference\": [\"blue\", \"Reference\"],\n    \"response\": [\"orange\", \"Response\"]\n  },\n  \"rows\": [[\"traces\"], [\"conversion\"]],\n  \"blocks\": {\n    \"traces\": {\n      \"kind\": \"vector\",\n      \"height\": 330,\n      \"program\": \"const r=colors.reference.ink,s=colors.response.ink,n=colors.neutral.ink; const f=fig.frame([76,59,856,147],[-0.7,9.2],[-1.15,1.15]); const X=t=>f.at(t,0)[0],Y=a=>f.at(0,a)[1]; fig.text(76,28,'Match Upward Zero Crossings',23,n,'start'); fig.line([625,22],[659,22],r,4); fig.text(669,28,'Reference',18,r,'start'); fig.line([787,22],[821,22],s,4); fig.text(831,28,'Response',18,s,'start'); for(const a of [-1,0,1]){fig.line([76,Y(a)],[932,Y(a)],a===0?'#a5afbc':'#e1e6ec',a===0?1.5:1);fig.text(62,Y(a)+5,a===-1?'−1':String(a),15,n,'end');} for(const [t,y,c] of [[0,303,r],[1.5,259,s],[8,303,r]]){draw('line',{x1:X(t),x2:X(t),y1:Y(0),y2:211,stroke:c,'stroke-width':1.2,'stroke-dasharray':'4 5',opacity:0.6});draw('line',{x1:X(t),x2:X(t),y1:239,y2:y,stroke:c,'stroke-width':1.2,'stroke-dasharray':'4 5',opacity:0.6});} f.curve(t=>Math.sin(2*Math.PI*t/8),-0.7,9.2,r); f.curve(t=>Math.sin(2*Math.PI*(t-1.5)/8),-0.7,9.2,s); for(const [t,c] of [[0,r],[1.5,s],[8,r]]){draw('circle',{cx:X(t),cy:Y(0),r:5.5,fill:c,stroke:'white','stroke-width':2});} fig.line([76,211],[932,211],n,1); for(const t of [0,1.5,4,8]){fig.line([X(t),211],[X(t),217],n,1);fig.text(X(t),234,String(t),16,n,'middle');} fig.text(932,234,'Time (ms)',17,n,'end'); const span=(a,b,y,c,label)=>{fig.line([X(a),y],[X(b),y],c,2);for(const t of [a,b])fig.line([X(t),y-5],[X(t),y+5],c,2);fig.text((X(a)+X(b))/2,y+22,label,18,c,'middle');}; span(0,1.5,259,s,'1.5 ms delay');span(0,8,303,r,'8 ms per cycle');\"\n    },\n    \"conversion\": {\n      \"kind\": \"steps\",\n      \"style\": \"results\",\n      \"items\": [\n        [\n          \"Fraction of a Cycle\",\n          \"$\\\\dfrac{1.5\\\\,\\\\mathrm{ms}}{8\\\\,\\\\mathrm{ms}}=\\\\dfrac{3}{16}$\",\n          \"@reference\",\n          \"The response crosses upward at $1.5\\\\,\\\\mathrm{ms}$ after the reference crosses at $0$. The reference crosses upward again at $8\\\\,\\\\mathrm{ms}$.\"\n        ],\n        [\n          \"Phase Lag\",\n          \"$\\\\dfrac{3}{16}\\\\times 360^\\\\circ=67.5^\\\\circ$\",\n          \"@response\",\n          \"The response arrives later, so its signed phase relative to the reference is $-67.5^\\\\circ$ ($-3\\\\pi/8$ radians).\"\n        ]\n      ]\n    }\n  }\n}",
+  "status": "complete",
+  "elapsedMs": 31632,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 25,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 25,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "phase-from-trace-delay--sol--without.png",
+    "sha256": "f308076472bc776c91840eb74dcea8a4d11c91673adb1ff6eb9f9c718111c43f"
+  }
+}

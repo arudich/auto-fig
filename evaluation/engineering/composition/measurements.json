@@ -1,0 +1,63 @@
+{
+  "question": "Does a computed bracket help Sol connect an observed distance to the conclusion, without repeating calculations or hand placing labels?",
+  "method": "Use the same current compact reference, Sol, and renderer with one documented operation added in the offered arm. Use four different mechanisms with a natural same-axis measurement and two controls without one. Alternate arm order. Blind the authoring condition during visual engineering review. Record visual evidence, label fit, source bytes, usage, and matched first server panel time.",
+  "success": "Report actual gap use on four opportunities and inappropriate use on two controls. Verify whether the quantity is legibly connected to both visible endpoints and to the conclusion. A small wave informs API ergonomics and local improvements.",
+  "budget": {"solCalls": 12, "retries": 0},
+  "arms": [{"id":"without","reference":"active without gap"},{"id":"gap","reference":"active compact"}],
+  "cases": [
+    {
+      "id": "pump-head-operating-point",
+      "title": "The Pump’s Excess Head Changes Sign",
+      "family": "hydraulic stability from measured operating curves",
+      "exposure": "New worked example",
+      "order": ["gap","without"],
+      "prompt": "Draw how a pump and a pipe select a stable flow rate. At flow Q the pump supplies head 12−Q² and the pipe requires head 2+Q², in consistent normalized units. At Q=2 and Q=2.5, show the evidence on the curves for which way the flow will adjust under the law that excess head increases flow. Indicate the operating point.",
+      "check": "At Q=2, heads are 8 and 6, excess +2 and flow increases. At Q=2.5, heads are 5.75 and 8.25, excess −2.5 and flow decreases. Equal head at Q=√5 with head 7. The signed differences should be visibly tied to the curve points."
+    },
+    {
+      "id": "deadline-slack-propagation",
+      "title": "A Late Merge Can Use Up Its Slack",
+      "family": "scheduling dependencies and time slack",
+      "exposure": "New schedule",
+      "order": ["without","gap"],
+      "prompt": "Teach schedule slack with one worked example. Two independent tasks start at time zero, A takes 3 hours, B takes 5. Task C waits for both and takes 2, with a deadline at hour 9. Show what happens to C and its remaining margin when B takes 8 hours instead of 5. The reader should be able to tell what controls C’s start and why the new finish misses the deadline.",
+      "check": "C starts at the later finish. Baseline C runs 5–7 and has 2 hours slack. New C runs 8–10 and is one hour late. The same deadline and dependency must be visible."
+    },
+    {
+      "id": "phase-from-trace-delay",
+      "title": "The Time Shift Gives the Phase Lag",
+      "family": "periodic signals in time and phase",
+      "exposure": "New conversion example",
+      "order": ["gap","without"],
+      "prompt": "Explain how to turn a measurable delay between two periodic sensor traces into a phase lag. The reference is sin(2πt/8) and the response is sin(2π(t−1.5)/8), with t in milliseconds. Make it clear which pair of recurring events lets the reader measure the delay, and how that delay compares with one cycle and determines the angle. Keep the calculation tied to the actual traces.",
+      "check": "Two corresponding rising crossings, peaks, or other equal-phase landmarks differ by 1.5 ms. The period is 8 ms and phase lag 67.5°. Do not measure between opposite zero crossings."
+    },
+    {
+      "id": "sensor-saturation-clips-error",
+      "title": "Saturation Makes Two Inputs Indistinguishable",
+      "family": "clipping and quantification of lost signal",
+      "exposure": "New visual sensor example",
+      "order": ["without","gap"],
+      "prompt": "Draw why saturating a linear sensor destroys information even if we know its calibration. The ideal reading is y=x; the sensor is limited to 0–5 V. Use inputs 3, 6, and 8 V. Show the lost amount on the transfer characteristic and how two different inputs end up as the same display value. The viewer should be able to confirm each reading from the figure.",
+      "check": "Readouts 3, 5 and 5 V. Loss 0, 1 and 3 V. For the saturated cases, show the same displayed height and the different distance to the ideal values."
+    },
+    {
+      "id": "consistent-cut-causal-arrow",
+      "title": "A Snapshot Must Include the Causes It Observes",
+      "family": "distributed snapshots and causal history",
+      "exposure": "New non-measurement control",
+      "order": ["gap","without"],
+      "prompt": "Draw two cuts through the same two-process message history. The first cut includes receiving M on process B but excludes its earlier send on A. The second includes the send but stops before the receive. Explain why one cut is inconsistent and how the other records M in flight. A reader should learn the rule from the relationship between the arrows and the local states.",
+      "check": "Receiving without the send violates causal closure. A cut including the send but excluding the receive can be consistent, with M as channel state. Local event order and endpoints must be unambiguous."
+    },
+    {
+      "id": "rotation-then-shear-order",
+      "title": "Rotation and Shear Depend on Their Order",
+      "family": "noncommuting linear maps and geometric images",
+      "exposure": "New geometry control",
+      "order": ["without","gap"],
+      "prompt": "Explain visually why rotating then shearing a unit square gives a different result than shearing then rotating. Use a 90° counterclockwise rotation and the shear (x,y)→(x+y,y). Carry one marked corner or edge all the way from the original into both outcomes so a reader can tell what actually changed.",
+      "check": "For the corner (1,1), rotate then shear gives (0,1), shear then rotate gives (−1,2). Preserve correspondence and reading direction. A scalar distance is unnecessary."
+    }
+  ]
+}

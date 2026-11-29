@@ -1,0 +1,324 @@
+{
+  "id": "boruvka-components-round",
+  "model": "gpt-6.2-sol",
+  "condition": "graph",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Compare Only Edges That Leave the Component",
+      "rows": [
+        [
+          "choices"
+        ],
+        [
+          "forest"
+        ],
+        [
+          "lesson"
+        ]
+      ],
+      "roles": {
+        "chosen": [
+          "blue",
+          "Chosen Edge"
+        ],
+        "kept": [
+          "teal",
+          "Already in the Forest"
+        ],
+        "skip": [
+          "neutral",
+          "Not a Candidate"
+        ]
+      },
+      "blocks": {
+        "choices": {
+          "kind": "matrix",
+          "title": "Find Each Component’s Lightest Outgoing Edge",
+          "rows": [
+            "$\\{A,B\\}$",
+            "$\\{C,D\\}$"
+          ],
+          "cols": [
+            "Already Inside",
+            "Outgoing",
+            "Outgoing",
+            "Outgoing",
+            "Outgoing"
+          ],
+          "values": [
+            [
+              [
+                "$AB=1$",
+                "@skip"
+              ],
+              [
+                "$BC=3$",
+                "@chosen"
+              ],
+              "$AC=4$",
+              "$BD=5$",
+              "$AD=6$"
+            ],
+            [
+              [
+                "$CD=2$",
+                "@skip"
+              ],
+              [
+                "$BC=3$",
+                "@chosen"
+              ],
+              "$AC=4$",
+              "$BD=5$",
+              "$AD=6$"
+            ]
+          ]
+        },
+        "forest": {
+          "kind": "graph",
+          "directed": false,
+          "nodes": {
+            "A": [
+              0,
+              0,
+              "black"
+            ],
+            "B": [
+              1,
+              0,
+              "black"
+            ],
+            "C": [
+              2,
+              0,
+              "black"
+            ],
+            "D": [
+              3,
+              0,
+              "black"
+            ]
+          },
+          "links": [
+            [
+              "A",
+              "B",
+              "$1$",
+              "@kept"
+            ],
+            [
+              "C",
+              "D",
+              "$2$",
+              "@kept"
+            ]
+          ],
+          "views": [
+            {
+              "label": "Before: Two Components"
+            },
+            {
+              "label": "After: One Component",
+              "links": [
+                [
+                  "A",
+                  "B",
+                  "$1$",
+                  "@kept"
+                ],
+                [
+                  "B",
+                  "C",
+                  "$3$",
+                  "@chosen"
+                ],
+                [
+                  "C",
+                  "D",
+                  "$2$",
+                  "@kept"
+                ]
+              ]
+            }
+          ]
+        },
+        "lesson": {
+          "kind": "steps",
+          "style": "results",
+          "items": [
+            [
+              "Both Choose the Same Edge",
+              "$BC=3$",
+              "@chosen",
+              "Add it once. It joins the two components into one tree."
+            ],
+            [
+              "Why Internal Edges Don’t Count",
+              "Only outgoing edges can merge components.",
+              "neutral",
+              "$AB$ and $CD$ are lighter than $BC$, but their endpoints are already connected."
+            ]
+          ]
+        }
+      },
+      "height": 769,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "choices",
+              "x": 24,
+              "width": 952,
+              "height": 159
+            }
+          ]
+        },
+        {
+          "top": 217,
+          "blocks": [
+            {
+              "id": "forest",
+              "x": 24,
+              "width": 952,
+              "height": 325
+            }
+          ]
+        },
+        {
+          "top": 567,
+          "blocks": [
+            {
+              "id": "lesson",
+              "x": 24,
+              "width": 952,
+              "height": 177
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "Show one round of Borůvka’s minimum-spanning-tree algorithm on this undirected graph. Edges and weights are AB=1, CD=2, AC=4, BC=3, AD=6, BD=5. Start with components {A,B} and {C,D} after their within-component links were chosen. Show what both components choose in the next round, what the forest becomes, and why comparing only edges leaving a component matters.",
+  "instructionsSha256": "44f242a8a7eb112114efce12a80a8e624d74e22f280c61b8cdcf67336977cfb5",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Show one round of Borůvka’s minimum-spanning-tree algorithm on this undirected graph. Edges and weights are AB=1, CD=2, AC=4, BC=3, AD=6, BD=5. Start with components {A,B} and {C,D} after their within-component links were chosen. Show what both components choose in the next round, what the forest becomes, and why comparing only edges leaving a component matters."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "996dcb83c9c6ea8eb7c3cf709f6df0b9c81b943741993fc1494923dcf2c8a607",
+  "firstTextMs": 5049,
+  "firstRenderedPanelMs": 14020,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 14020,
+      "renderMs": 9.23
+    }
+  ],
+  "usage": {
+    "input_tokens": 1384,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 634,
+    "output_tokens_details": {
+      "reasoning_tokens": 100
+    },
+    "total_tokens": 2018,
+    "attribution": {
+      "items": {
+        "msg_043fe2dc895ad6c9016b0c46c9997c87d2bdedb8ba03af8969": {
+          "input_tokens": 111,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 111,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_043fe2dc895ad6c9016b0c46ce358887d2a79173278d77b100": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 534,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 534
+            }
+          ]
+        },
+        "rs_043fe2dc895ad6c9016b0c46ce1f7487d2b600b8c467c6f862": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 100
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1271,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 14021,
+  "charsPerSecond": 185,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"Compare Only Edges That Leave the Component\",\n  \"rows\": [[\"choices\"], [\"forest\"], [\"lesson\"]],\n  \"roles\": {\n    \"chosen\": [\"blue\", \"Chosen Edge\"],\n    \"kept\": [\"teal\", \"Already in the Forest\"],\n    \"skip\": [\"neutral\", \"Not a Candidate\"]\n  },\n  \"blocks\": {\n    \"choices\": {\n      \"kind\": \"matrix\",\n      \"title\": \"Find Each Component’s Lightest Outgoing Edge\",\n      \"rows\": [\"$\\\\{A,B\\\\}$\", \"$\\\\{C,D\\\\}$\"],\n      \"cols\": [\"Already Inside\", \"Outgoing\", \"Outgoing\", \"Outgoing\", \"Outgoing\"],\n      \"values\": [\n        [[\"$AB=1$\", \"@skip\"], [\"$BC=3$\", \"@chosen\"], \"$AC=4$\", \"$BD=5$\", \"$AD=6$\"],\n        [[\"$CD=2$\", \"@skip\"], [\"$BC=3$\", \"@chosen\"], \"$AC=4$\", \"$BD=5$\", \"$AD=6$\"]\n      ]\n    },\n    \"forest\": {\n      \"kind\": \"graph\",\n      \"directed\": false,\n      \"nodes\": {\n        \"A\": [0, 0, \"black\"],\n        \"B\": [1, 0, \"black\"],\n        \"C\": [2, 0, \"black\"],\n        \"D\": [3, 0, \"black\"]\n      },\n      \"links\": [[\"A\", \"B\", \"$1$\", \"@kept\"], [\"C\", \"D\", \"$2$\", \"@kept\"]],\n      \"views\": [\n        {\"label\": \"Before: Two Components\"},\n        {\"label\": \"After: One Component\", \"links\": [[\"A\", \"B\", \"$1$\", \"@kept\"], [\"B\", \"C\", \"$3$\", \"@chosen\"], [\"C\", \"D\", \"$2$\", \"@kept\"]]}\n      ]\n    },\n    \"lesson\": {\n      \"kind\": \"steps\",\n      \"style\": \"results\",\n      \"items\": [\n        [\"Both Choose the Same Edge\", \"$BC=3$\", \"@chosen\", \"Add it once. It joins the two components into one tree.\"],\n        [\"Why Internal Edges Don’t Count\", \"Only outgoing edges can merge components.\", \"neutral\", \"$AB$ and $CD$ are lighter than $BC$, but their endpoints are already connected.\"]\n      ]\n    }\n  }\n}",
+  "status": "complete",
+  "elapsedMs": 14021,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 45,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 45,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "boruvka-components-round--sol--graph.png",
+    "sha256": "4e49fe8239305cc63cf7cdd6903f05d613e56477953aa3e2e8596e3e8b11350c"
+  }
+}

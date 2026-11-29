@@ -1,0 +1,50 @@
+{
+  "id": "diagonal-cell-coverage",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "mode": "offline",
+  "sourceBatch": "semantic-frames/shared-tracks-transfer",
+  "source": "diagonal-cell-coverage--sol--compact.json",
+  "instructionsSha256": "ce9f70e16e8540fddbdfc732319b9b098585a8deb8b55c90cbb855fc25625c25",
+  "rawSha256": "ce6c455bc174e4e4f3a09a1d57592bea289cb38b3ea5f4e801b5098bb148407c",
+  "originalStatus": "failed",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Midpoint Sampling Misses Two Crossed Cells",
+      "title": "Worked example: segment from (0, 0.35) to (6, 2.75) on a unit-square grid",
+      "key": "Blue dots: midpoint samples. Blue cells: crossed and sampled. Orange cells: crossed but missed.",
+      "height": 600,
+      "program": "const s=120, left=185, bottom=410; const X=x=>left+s*x, Y=y=>bottom-s*y; const f=x=>0.35+0.4*x; const ink='#172435', blue='#1d5c9e', orange='#9a4209', grid='#99a7b4'; const cols=Array.from({length:6},(_,c)=>{const mid=Math.floor(f(c+0.5)); const rows=[0,1,2].filter(r=>Math.max(r,f(c))<Math.min(r+1,f(c+1))); return {c,mid,rows};}); for(const {c,mid,rows} of cols){for(const r of rows){draw('rect',{x:X(c),y:Y(r+1),width:s,height:s,fill:r===mid?'#dceeff':'#ffd8ae'});}} for(let c=0;c<=6;c++){fig.line([X(c),Y(0)],[X(c),Y(3)],grid,1.2);fig.text(X(c),432,String(c),15,ink);} for(let r=0;r<=3;r++){fig.line([X(0),Y(r)],[X(6),Y(r)],grid,1.2);fig.text(169,Y(r)+5,String(r),15,ink,'end');} fig.text(169,30,'$y$ (grid units)',15,ink,'end'); fig.text(925,432,'$x$ (grid units)',15,ink,'start'); for(let r=0;r<3;r++)fig.text(144,Y(r+0.5)+5,'Row '+r,16,ink,'end'); fig.line([X(0),Y(f(0))],[X(6),Y(f(6))],ink,4); for(const {c,mid,rows} of cols){const x=c+0.5; fig.circle(X(x),Y(f(x)),8,'#ffffff');fig.circle(X(x),Y(f(x)),5.5,blue);for(const r of rows.filter(r=>r!==mid))fig.text(X(x),Y(r+0.5)+6,'Missed',18,orange);} const tracks=[['Column $c$',467,({c})=>String(c)],['Midpoint row',500,({mid})=>String(mid)],['All crossed rows',533,({rows})=>rows.join(', ')]]; for(const [label,y,value] of tracks){fig.line([20,y-22],[X(6),y-22],'#d9e0e7',1);fig.text(169,y,label,17,ink,'end');for(const col of cols){const color=y===500?blue:y===533&&col.rows.length>1?orange:ink;fig.text(X(col.c+0.5),y,value(col),18,color);}} fig.text(500,576,'Only cells containing a positive-length piece of the segment count; touching a corner or endpoint alone does not.',16,ink);"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 40,
+        "clipped": [
+          "$x$ (grid units)"
+        ],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 118,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 118,
+      "renderMs": 117.29
+    }
+  ],
+  "totalMs": 118,
+  "charsPerSecond": 16892,
+  "status": "complete"
+}

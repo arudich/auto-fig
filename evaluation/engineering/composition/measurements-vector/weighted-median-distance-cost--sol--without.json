@@ -1,0 +1,268 @@
+{
+  "id": "weighted-median-distance-cost",
+  "model": "gpt-6.2-sol",
+  "condition": "without",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Why the Weighted Median Wins",
+      "rows": [
+        [
+          "cost"
+        ],
+        [
+          "distances"
+        ],
+        [
+          "balance"
+        ]
+      ],
+      "roles": {
+        "best": [
+          "teal",
+          "Minimum at 3"
+        ],
+        "move": [
+          "purple",
+          "Move From 3 to 5"
+        ]
+      },
+      "blocks": {
+        "cost": {
+          "kind": "vector",
+          "height": 305,
+          "program": "const teal=colors.best.ink, purple=colors.move.ink, ink=colors.neutral.ink; const f=fig.axes([78,32,w-136,208],{x:[-1.5,9.5],y:[6,25],xTicks:[0,3,5,8],yTicks:[8,12,18,24],xLabel:'Facility position',yLabel:'Total weighted distance'}); const p=(x,y)=>f.at(x,y); fig.path([p(-1.5,20),p(0,14),p(3,8)],teal,'none',4); fig.path([p(3,8),p(5,12),p(8,18),p(9.5,24)],ink,'none',4); fig.line(p(3,8),p(5,12),purple,6); for(const [x,y,c] of [[0,14,teal],[3,8,teal],[5,12,purple],[8,18,ink]]){const a=p(x,y); fig.circle(a[0],a[1],5,c);} const a=p(3,8), b=p(5,12), l=p(1.15,15.5), r=p(6.65,20.5); fig.text(l[0],l[1],'−2 per unit',17,teal,'middle'); fig.text(r[0],r[1],'+2 per unit',17,ink,'middle'); fig.text(a[0],a[1]-19,'Minimum: 8',18,teal,'middle'); fig.text(b[0]+13,b[1]+22,'At 5: 12',18,purple,'start');"
+        },
+        "distances": {
+          "kind": "matrix",
+          "title": "What Changes When the Facility Moves Right?",
+          "cols": [
+            "At 0 · weight 1",
+            "At 3 · weight 2",
+            "At 8 · weight 1",
+            "Total"
+          ],
+          "rows": [
+            "Facility at 3",
+            "Facility at 5",
+            "Change"
+          ],
+          "values": [
+            [
+              "$1\\times3=3$",
+              "$2\\times0=0$",
+              "$1\\times5=5$",
+              [
+                8,
+                "@best"
+              ]
+            ],
+            [
+              "$1\\times5=5$",
+              "$2\\times2=4$",
+              "$1\\times3=3$",
+              [
+                12,
+                "@move"
+              ]
+            ],
+            [
+              "$+2$",
+              "$+4$",
+              "$-2$",
+              [
+                "$+4$",
+                "@move"
+              ]
+            ]
+          ]
+        },
+        "balance": {
+          "kind": "steps",
+          "style": "compare",
+          "title": "The Slope Comes From the Weight on Each Side",
+          "items": [
+            [
+              "Just Left of 3",
+              "$1-3=-2$",
+              "@best",
+              "Moving right adds 1 per unit to demand on the left but saves 3 per unit on the right. The cost falls."
+            ],
+            [
+              "Just Right of 3",
+              "$3-1=+2$",
+              "@move",
+              "The weight 2 at 3 is now on the left. Moving right adds 3 per unit and saves only 1, so two units add 4."
+            ],
+            [
+              "At the Weighted Median",
+              "$1\\leq 4/2$ on each side",
+              "@best",
+              "Neither side holds more than half the weight. Moving away in either direction makes the weight you move away from outweigh the weight you approach. Farther out, that imbalance only grows."
+            ]
+          ]
+        }
+      },
+      "height": 941,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "cost",
+              "x": 24,
+              "y": 33,
+              "width": 952,
+              "height": 305
+            }
+          ]
+        },
+        {
+          "top": 363,
+          "blocks": [
+            {
+              "id": "distances",
+              "x": 24,
+              "y": 363,
+              "width": 952,
+              "height": 197
+            }
+          ]
+        },
+        {
+          "top": 585,
+          "blocks": [
+            {
+              "id": "balance",
+              "x": 24,
+              "y": 585,
+              "width": 952,
+              "height": 331
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "Explain why a weighted median is a good place to put a facility on a line. Demand is at x=0,3,8 with weights 1,2,1. Explain how moving the facility from x=3 to x=5 changes the three weighted distances and why it raises the total. Also give a visual reason why the minimum is at 3, so the picture teaches more than these numbers.",
+  "instructionsSha256": "18ae3754222c66fe3f3d550da5eb810d9a2be7c32414e6426c1788299462933c",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain why a weighted median is a good place to put a facility on a line. Demand is at x=0,3,8 with weights 1,2,1. Explain how moving the facility from x=3 to x=5 changes the three weighted distances and why it raises the total. Also give a visual reason why the minimum is at 3, so the picture teaches more than these numbers."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "b80bcc9df09b150f15987e4594de75585e1db2b2434709ddbf6a708e2a37e3b2",
+  "firstTextMs": 7247,
+  "firstRenderedPanelMs": 23776,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 23776,
+      "renderMs": 112.77
+    }
+  ],
+  "usage": {
+    "input_tokens": 1598,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1129,
+    "output_tokens_details": {
+      "reasoning_tokens": 253
+    },
+    "total_tokens": 2727,
+    "attribution": {
+      "items": {
+        "msg_0a89a2a3e9c475f4016b0c50a3e6c487d2b4b1300480e62f90": {
+          "input_tokens": 100,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 100,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0a89a2a3e9c475f4016b0c50aac99c87d2b42d8d8974121941": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 876,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 876
+            }
+          ]
+        },
+        "rs_0a89a2a3e9c475f4016b0c50aac9a087d28b3b75bcbb55e96d": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 253
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1496,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 23778,
+  "charsPerSecond": 144,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"Why the Weighted Median Wins\",\n  \"rows\": [[\"cost\"], [\"distances\"], [\"balance\"]],\n  \"roles\": {\n    \"best\": [\"teal\", \"Minimum at 3\"],\n    \"move\": [\"purple\", \"Move From 3 to 5\"]\n  },\n  \"blocks\": {\n    \"cost\": {\n      \"kind\": \"vector\",\n      \"height\": 305,\n      \"program\": \"const teal=colors.best.ink, purple=colors.move.ink, ink=colors.neutral.ink; const f=fig.axes([78,32,w-136,208],{x:[-1.5,9.5],y:[6,25],xTicks:[0,3,5,8],yTicks:[8,12,18,24],xLabel:'Facility position',yLabel:'Total weighted distance'}); const p=(x,y)=>f.at(x,y); fig.path([p(-1.5,20),p(0,14),p(3,8)],teal,'none',4); fig.path([p(3,8),p(5,12),p(8,18),p(9.5,24)],ink,'none',4); fig.line(p(3,8),p(5,12),purple,6); for(const [x,y,c] of [[0,14,teal],[3,8,teal],[5,12,purple],[8,18,ink]]){const a=p(x,y); fig.circle(a[0],a[1],5,c);} const a=p(3,8), b=p(5,12), l=p(1.15,15.5), r=p(6.65,20.5); fig.text(l[0],l[1],'−2 per unit',17,teal,'middle'); fig.text(r[0],r[1],'+2 per unit',17,ink,'middle'); fig.text(a[0],a[1]-19,'Minimum: 8',18,teal,'middle'); fig.text(b[0]+13,b[1]+22,'At 5: 12',18,purple,'start');\"\n    },\n    \"distances\": {\n      \"kind\": \"matrix\",\n      \"title\": \"What Changes When the Facility Moves Right?\",\n      \"cols\": [\"At 0 · weight 1\", \"At 3 · weight 2\", \"At 8 · weight 1\", \"Total\"],\n      \"rows\": [\"Facility at 3\", \"Facility at 5\", \"Change\"],\n      \"values\": [\n        [\"$1\\\\times3=3$\", \"$2\\\\times0=0$\", \"$1\\\\times5=5$\", [8, \"@best\"]],\n        [\"$1\\\\times5=5$\", \"$2\\\\times2=4$\", \"$1\\\\times3=3$\", [12, \"@move\"]],\n        [\"$+2$\", \"$+4$\", \"$-2$\", [\"$+4$\", \"@move\"]]\n      ]\n    },\n    \"balance\": {\n      \"kind\": \"steps\",\n      \"style\": \"compare\",\n      \"title\": \"The Slope Comes From the Weight on Each Side\",\n      \"items\": [\n        [\"Just Left of 3\", \"$1-3=-2$\", \"@best\", \"Moving right adds 1 per unit to demand on the left but saves 3 per unit on the right. The cost falls.\"],\n        [\"Just Right of 3\", \"$3-1=+2$\", \"@move\", \"The weight 2 at 3 is now on the left. Moving right adds 3 per unit and saves only 1, so two units add 4.\"],\n        [\"At the Weighted Median\", \"$1\\\\leq 4/2$ on each side\", \"@best\", \"Neither side holds more than half the weight. Moving away in either direction makes the weight you move away from outweigh the weight you approach. Farther out, that imbalance only grows.\"]\n      ]\n    }\n  }\n}",
+  "status": "complete",
+  "elapsedMs": 23778,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 60,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 60,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "weighted-median-distance-cost--sol--without.png",
+    "sha256": "5309006b0b430fab56340bbf0f3433686c644b077c9456e0a98063e81091bceb"
+  }
+}

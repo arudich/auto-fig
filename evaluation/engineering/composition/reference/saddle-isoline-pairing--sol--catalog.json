@@ -1,0 +1,133 @@
+{
+  "id": "saddle-isoline-pairing",
+  "model": "gpt-6.2-sol",
+  "condition": "catalog",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Same Corner Signs, Opposite Zero-Contour Connections",
+      "title": "Two illustrative bilinear fields on the unit square",
+      "key": "Blue: zero contour · Purple: interior saddle · Teal: positive corner · Orange: negative corner",
+      "height": 600,
+      "program": "const blue='#1765ad', purple='#773c9e', teal='#08776c', orange='#b65416', ink='#172638', gray='#768596'; fig.text(500,30,'$f(x,y)=a+(b-a)x+(d-a)y+Dxy$, where $D=a-b+c-d$',21,ink); fig.text(500,62,'$S=((a-d)/D,(a-b)/D)$ from $f_x=f_y=0$; its value is $f(S)=(ac-bd)/D$.',19,ink); const sets=[{name:'A',x0:110,v:[3,-1,2,-4],cross:['3/4','1/3','2/3','3/7'],s:'$S=(7/10,2/5)$; $f(S)=(6-4)/10=1/5$',pair:'Bottom ↔ right; left ↔ top'},{name:'B',x0:610,v:[1,-3,1,-4],cross:['1/4','3/4','4/5','1/5'],s:'$S=(5/9,4/9)$; $f(S)=(1-12)/9=-11/9$',pair:'Bottom ↔ left; right ↔ top'}]; for(const p of sets){const [a,b,c,d]=p.v,D=a-b+c-d,L=275,Y=432,X=p.x0; const q=(x,y)=>[X+L*x,Y-L*y]; const corners=[q(0,0),q(1,0),q(1,1),q(0,1)]; const sx=(a-d)/D,sy=(a-b)/D,fs=(a*c-b*d)/D; const xb=a/(a-b),yr=b/(b-c),xt=d/(d-c),yl=a/(a-d); const zero=x=>-(a+(b-a)*x)/(d-a+D*x); fig.text(X+L/2,109,p.name+'   |   '+(fs>0?'Positive Saddle':'Negative Saddle'),22,ink); fig.path([...corners,corners[0]],gray,'none',1.6); for(const [lo,hi] of (fs>0?[[0,xt],[xb,1]]:[[0,xb],[xt,1]])){const pts=Array.from({length:161},(_,i)=>{const x=lo+(hi-lo)*i/160;return q(x,zero(x));}); fig.path(pts,blue,'none',3.5);} [[xb,0],[1,yr],[xt,1],[0,yl]].forEach(([x,y])=>{const [px,py]=q(x,y);fig.circle(px,py,4.5,blue);}); const [px,py]=q(sx,sy); fig.circle(px,py,5.5,purple); fig.text(px-10,py-10,'$S$',18,purple,'end'); corners.forEach(([x,y],i)=>{const v=p.v[i],col=v>0?teal:orange;fig.circle(x,y,5,col);fig.text(x,y+(i<2?23:-13),v>0?'+'+v:'−'+Math.abs(v),19,col);}); const [bb,rr,tt,ll]=p.cross; fig.text(q(xb,0)[0],Y+23,'$x='+bb+'$',15,blue); fig.text(X+L+10,q(1,yr)[1]+5,'$y='+rr+'$',15,blue,'start'); fig.text(q(xt,1)[0],Y-L-13,'$x='+tt+'$',15,blue); fig.text(X-10,q(0,yl)[1]+5,'$y='+ll+'$',15,blue,'end'); fig.text(X+L/2,492,p.s,19,purple); fig.text(X+L/2,525,p.pair,20,blue); } fig.text(500,564,'The corner signs fix which edges are crossed. The magnitudes change $ac-bd$,',18,ink); fig.text(500,588,'so zero lies below the saddle in A and above it in B, reversing the pairing.',18,ink);"
+    }
+  ],
+  "prompt": "Why can two squares with the same signs at corresponding corners need opposite contour connections? Assume bilinear interpolation and zero contour. Take bottom-left, bottom-right, top-right, top-left values (3,−1,2,−4) and then (1,−3,1,−4). Find the interior saddle and show the two ways of joining the four boundary crossings. Make the role of the magnitude of the corner data clear.",
+  "instructionsSha256": "2330debd633178d2d50f264edbf53a07dbc5ef0a04211df314b41065af01ed84",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Why can two squares with the same signs at corresponding corners need opposite contour connections? Assume bilinear interpolation and zero contour. Take bottom-left, bottom-right, top-right, top-left values (3,−1,2,−4) and then (1,−3,1,−4). Find the interior saddle and show the two ways of joining the four boundary crossings. Make the role of the magnitude of the corner data clear."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 12872,
+  "firstRenderedPanelMs": 31609,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 31609,
+      "renderMs": 272.83
+    }
+  ],
+  "usage": {
+    "input_tokens": 1374,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1512,
+    "output_tokens_details": {
+      "reasoning_tokens": 498
+    },
+    "total_tokens": 2886,
+    "attribution": {
+      "items": {
+        "msg_081b4c092ef459b4016b0c3a49968887d29317582a21f9eac9": {
+          "input_tokens": 106,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 106,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_081b4c092ef459b4016b0c3a55e31887d2a5b0f81bf81d6dee": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1014,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1014
+            }
+          ]
+        },
+        "rs_081b4c092ef459b4016b0c3a55e31887d289d0bcf1d676ff9e": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 498
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1266,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 31610,
+  "charsPerSecond": 127,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Same Corner Signs, Opposite Zero-Contour Connections\",\n  \"title\": \"Two illustrative bilinear fields on the unit square\",\n  \"key\": \"Blue: zero contour · Purple: interior saddle · Teal: positive corner · Orange: negative corner\",\n  \"height\": 600,\n  \"program\": \"const blue='#1765ad', purple='#773c9e', teal='#08776c', orange='#b65416', ink='#172638', gray='#768596'; fig.text(500,30,'$f(x,y)=a+(b-a)x+(d-a)y+Dxy$, where $D=a-b+c-d$',21,ink); fig.text(500,62,'$S=((a-d)/D,(a-b)/D)$ from $f_x=f_y=0$; its value is $f(S)=(ac-bd)/D$.',19,ink); const sets=[{name:'A',x0:110,v:[3,-1,2,-4],cross:['3/4','1/3','2/3','3/7'],s:'$S=(7/10,2/5)$; $f(S)=(6-4)/10=1/5$',pair:'Bottom ↔ right; left ↔ top'},{name:'B',x0:610,v:[1,-3,1,-4],cross:['1/4','3/4','4/5','1/5'],s:'$S=(5/9,4/9)$; $f(S)=(1-12)/9=-11/9$',pair:'Bottom ↔ left; right ↔ top'}]; for(const p of sets){const [a,b,c,d]=p.v,D=a-b+c-d,L=275,Y=432,X=p.x0; const q=(x,y)=>[X+L*x,Y-L*y]; const corners=[q(0,0),q(1,0),q(1,1),q(0,1)]; const sx=(a-d)/D,sy=(a-b)/D,fs=(a*c-b*d)/D; const xb=a/(a-b),yr=b/(b-c),xt=d/(d-c),yl=a/(a-d); const zero=x=>-(a+(b-a)*x)/(d-a+D*x); fig.text(X+L/2,109,p.name+'   |   '+(fs>0?'Positive Saddle':'Negative Saddle'),22,ink); fig.path([...corners,corners[0]],gray,'none',1.6); for(const [lo,hi] of (fs>0?[[0,xt],[xb,1]]:[[0,xb],[xt,1]])){const pts=Array.from({length:161},(_,i)=>{const x=lo+(hi-lo)*i/160;return q(x,zero(x));}); fig.path(pts,blue,'none',3.5);} [[xb,0],[1,yr],[xt,1],[0,yl]].forEach(([x,y])=>{const [px,py]=q(x,y);fig.circle(px,py,4.5,blue);}); const [px,py]=q(sx,sy); fig.circle(px,py,5.5,purple); fig.text(px-10,py-10,'$S$',18,purple,'end'); corners.forEach(([x,y],i)=>{const v=p.v[i],col=v>0?teal:orange;fig.circle(x,y,5,col);fig.text(x,y+(i<2?23:-13),v>0?'+'+v:'−'+Math.abs(v),19,col);}); const [bb,rr,tt,ll]=p.cross; fig.text(q(xb,0)[0],Y+23,'$x='+bb+'$',15,blue); fig.text(X+L+10,q(1,yr)[1]+5,'$y='+rr+'$',15,blue,'start'); fig.text(q(xt,1)[0],Y-L-13,'$x='+tt+'$',15,blue); fig.text(X-10,q(0,yl)[1]+5,'$y='+ll+'$',15,blue,'end'); fig.text(X+L/2,492,p.s,19,purple); fig.text(X+L/2,525,p.pair,20,blue); } fig.text(500,564,'The corner signs fix which edges are crossed. The magnitudes change $ac-bd$,',18,ink); fig.text(500,588,'so zero lies below the saddle in A and above it in B, reversing the pairing.',18,ink);\"\n}",
+  "status": "complete",
+  "elapsedMs": 31610,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 28,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 28,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "saddle-isoline-pairing--sol--catalog.png",
+    "sha256": "f3bf5851a74a8340b6cdc803fa0c55b31cf6bb148779d2a5c5884d94da40a974"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "id": "persistent-tree-path-copy-witness",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "without",
+  "sourceBatch": "composition/measurements-vector",
+  "source": "persistent-tree-path-copy-witness--sol--without.json",
+  "originalStatus": "complete",
+  "rawSha256": "cb4979d7c184bc74c0a59c2a61e00bd3f51be26d0d7f1d42d9f01bd405d61760",
+  "rendererSha256": "3f8b31167b08672b508c14da48ebe02930f91d081866f24315168474d4736d80",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Copy the Path, Share the Rest",
+      "rows": [
+        [
+          "trees"
+        ],
+        [
+          "summary"
+        ]
+      ],
+      "roles": {
+        "original": [
+          "orange",
+          "Original Path"
+        ],
+        "fresh": [
+          "blue",
+          "Newly Allocated"
+        ],
+        "shared": [
+          "teal",
+          "Same Node in Both Versions"
+        ]
+      },
+      "blocks": {
+        "trees": {
+          "kind": "vector",
+          "height": 350,
+          "program": "const old=colors.original, fresh=colors.fresh, shared=colors.shared, ink=colors.black.ink, muted=colors.neutral.ink; const pos={8:[0,85],4:[-106,148],12:[106,148],2:[-159,211],6:[-53,211],10:[53,211],14:[159,211],9:[25,274]}; const edges=[[8,4],[8,12],[4,2],[4,6],[12,10],[12,14],[10,9]]; const sharedKeys=[4,2,6,14]; fig.line([w/2,14],[w/2,300],colors.neutral.fill,2); for(const [i,cx] of [w/4,3*w/4].entries()){const tone=i?fresh:old; fig.text(cx,28,i?'New Version':'Old Version',23,ink,'middle'); const pt=k=>[cx+pos[k][0],pos[k][1]]; for(const [a,b] of edges){const p=pt(a),q=pt(b),d=Math.hypot(q[0]-p[0],q[1]-p[1]),ux=(q[0]-p[0])/d,uy=(q[1]-p[1])/d; const s=[p[0]+21*ux,p[1]+21*uy],t=[q[0]-21*ux,q[1]-21*uy]; const onPath=!sharedKeys.includes(b); if(!i&&b===9){draw('line',{x1:s[0],y1:s[1],x2:t[0],y2:t[1],stroke:muted,'stroke-width':1.5,'stroke-dasharray':'4 4'});}else{fig.line(s,t,onPath?tone.ink:shared.ink,onPath?3:1.8);} if(onPath){const label=b===12?'R':'L'; fig.text((s[0]+t[0])/2+(b===12?0:-15),(s[1]+t[1])/2+(b===12?-9:3),label,13,!i&&b===9?muted:tone.ink,'middle');}} for(const k of [8,4,12,2,6,10,14,9]){const [x,y]=pt(k),c=sharedKeys.includes(k)?shared:tone; if(!i&&k===9){draw('rect',{x:x-28,y:y-13,width:56,height:26,rx:7,fill:'none',stroke:muted,'stroke-width':1.5,'stroke-dasharray':'4 4'}); fig.text(x,y+5,'empty',13,muted,'middle');}else{draw('circle',{cx:x,cy:y,r:20,fill:c.fill,stroke:c.ink,'stroke-width':2}); fig.text(x,y+6,String(k)+(i&&k!==9&&!sharedKeys.includes(k)?'′':''),17,c.ink,'middle');}}} const legend=[[w*.15,old,'Original Path'],[w*.39,fresh,'Newly Allocated'],[w*.64,shared,'Same Node in Both Versions']]; for(const [x,c,label] of legend){draw('circle',{cx:x,cy:328,r:7,fill:c.fill,stroke:c.ink,'stroke-width':2}); fig.text(x+14,333,label,15,c.ink,'start');}"
+        },
+        "summary": {
+          "kind": "steps",
+          "style": "sequence",
+          "items": [
+            [
+              "Follow the Search Path",
+              "$R \\to L \\to L$",
+              "@original",
+              "From 8, go right to 12, left to 10, then left to the empty slot."
+            ],
+            [
+              "Allocate Four Nodes",
+              "$8′,\\ 12′,\\ 10′,\\ 9$",
+              "@fresh",
+              "The primes mark new nodes with the same keys. The new leaf 9 is the left child of 10′."
+            ],
+            [
+              "Reuse Four Nodes",
+              "$4,\\ 2,\\ 6,\\ 14$",
+              "@shared",
+              "Both versions point to the same subtree rooted at 4 and to the same leaf 14."
+            ],
+            [
+              "Keep the Old Root",
+              "9 Is Absent",
+              "@original",
+              "No existing node or child pointer changed. A reader holding the original root 8 still reaches the empty slot under the original 10."
+            ]
+          ]
+        }
+      },
+      "height": 822,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "trees",
+              "x": 24,
+              "y": 33,
+              "width": 952,
+              "height": 350
+            }
+          ]
+        },
+        {
+          "top": 408,
+          "blocks": [
+            {
+              "id": "summary",
+              "x": 24,
+              "y": 408,
+              "width": 952,
+              "height": 389
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 53,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0,
+        "strokeLabelRisks": [],
+        "croppedGeometryCount": 0,
+        "croppedGeometry": []
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 159,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 159,
+      "renderMs": 120.59
+    }
+  ],
+  "totalMs": 159,
+  "charsPerSecond": 18440,
+  "status": "complete"
+}

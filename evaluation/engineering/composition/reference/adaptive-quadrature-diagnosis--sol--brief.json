@@ -1,0 +1,89 @@
+{
+  "id": "adaptive-quadrature-diagnosis",
+  "model": "gpt-6.2-sol",
+  "condition": "brief",
+  "commands": [],
+  "prompt": "Show why adaptive Simpson integration spends more evaluations around a narrow smooth peak than on a flat shoulder. Use exp(-200(x−0.375)^2) on [0,1]. On each interval compare one Simpson estimate with two half-interval estimates, reusing the coarse endpoints and midpoint. Show one actual coarse/refined measurement and how the discrepancy tells the sampler where to work next. Avoid implying that a sampled error always detects an arbitrarily narrow missed peak.",
+  "instructionsSha256": "de0f6cb106175f7d0be817a0f29f7e4f26c00986bf302e0d631122fe088ccfc9",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Show why adaptive Simpson integration spends more evaluations around a narrow smooth peak than on a flat shoulder. Use exp(-200(x−0.375)^2) on [0,1]. On each interval compare one Simpson estimate with two half-interval estimates, reusing the coarse endpoints and midpoint. Show one actual coarse/refined measurement and how the discrepancy tells the sampler where to work next. Avoid implying that a sampled error always detects an arbitrarily narrow missed peak."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 26559,
+  "usage": {
+    "input_tokens": 760,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 2287,
+    "output_tokens_details": {
+      "reasoning_tokens": 1016
+    },
+    "total_tokens": 3047,
+    "attribution": {
+      "items": {
+        "msg_031ba2536dbb6f0f016b0c3a495a0887d2bbcc81fbd8bc912c": {
+          "input_tokens": 110,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 110,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_031ba2536dbb6f0f016b0c3a6399e087d2aa39cf90ceb6404a": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1271,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1271
+            }
+          ]
+        },
+        "rs_031ba2536dbb6f0f016b0c3a5602d487d283ec6aad57c801bb": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        },
+        "rs_031ba2536dbb6f0f016b0c3a63850487d28f7207fcc0c7df75": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 500
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 648,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "Expected a list with 1–8 entries.",
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"Adaptive Simpson Integration: A Larger Discrepancy Sends More Samples to the Peak\",\n  \"composition\": {\n    \"rows\": [[\"plot\"], [\"rule\"], [\"measurement\"], [\"limit\"]]\n  },\n  \"roles\": {\n    \"reuse\": [\"blue\", \"Reused endpoint or midpoint\"],\n    \"new\": [\"orange\", \"New quarter-point evaluation\"],\n    \"split\": \"purple\",\n    \"accept\": \"teal\"\n  },\n  \"data\": {\n    \"peak\": \"[0.25, 0.50]\",\n    \"shoulder\": \"[0.50, 1.00]\"\n  },\n  \"blocks\": {\n    \"plot\": {\n      \"kind\": \"vector\",\n      \"title\": \"The Same Test Samples a Peak and a Flat Shoulder\",\n      \"height\": 288,\n      \"data\": {\n        \"center\": 0.375,\n        \"rate\": 200\n      },\n      \"program\": \"const L=130,R=w-32,T=55,B=170; const X=x=>L+x*(R-L), Y=y=>B-y*(B-T); const f=x=>Math.exp(-data.rate*(x-data.center)**2); const blue='#245a9b', orange='#ba531a', purple='#6d418c', teal='#16756c', ink='#202b36', gray='#69737e'; draw('rect',{x:X(.25),y:T,width:X(.5)-X(.25),height:B-T,fill:'#f1eaf7'}); draw('rect',{x:X(.5),y:T,width:X(1)-X(.5),height:B-T,fill:'#e8f4f1'}); fig.text(X(.375),23,'Peak interval',15,purple,'middle'); fig.text(X(.75),23,'Right shoulder',15,teal,'middle'); fig.text(L,42,'f(x) = exp(−200(x − 0.375)²)',14,ink,'start'); fig.line([L,T],[L,B],gray,1); fig.line([L,B],[R,B],gray,1); for(const y of [0,1]) fig.text(L-9,Y(y)+4,String(y),12,gray,'end'); const pts=[]; for(let i=0;i<=400;i++){const x=i/400;pts.push([X(x),Y(f(x))]);} fig.path(pts,ink,'none',2.5); for(const x of [0,.25,.375,.5,.75,1]){fig.line([X(x),B],[X(x),B+5],gray,1);fig.text(X(x),B+19,String(x),12,gray,'middle');} fig.text(R+15,B+19,'x',13,ink,'start'); const reused=[.25,.375,.5,.75,1], added=[.3125,.4375,.625,.875]; for(const [xs,c,y] of [[reused,blue,211],[added,orange,238]]){fig.line([X(.25),y],[R,y],'#d4d9de',1);for(const x of xs){fig.circle(X(x),Y(f(x)),4.4,c);fig.circle(X(x),y,4.4,c);}} fig.text(L-12,215,'Coarse: reuse',13,blue,'end'); fig.text(L-12,242,'Refine: add',13,orange,'end'); fig.text(L-12,269,'Next: add',13,purple,'end'); fig.line([X(.25),265],[X(.5),265],purple,1.4); for(const x of [.28125,.34375,.40625,.46875]) draw('circle',{cx:X(x),cy:265,r:4.4,fill:'white',stroke:purple,'stroke-width':2}); fig.text(X(.75),270,'No more samples here',13,teal,'middle');\"\n    },\n    \"rule\": {\n      \"kind\": \"steps\",\n      \"title\": \"Compare One Simpson Estimate With Two\",\n      \"items\": [\n        [\"One interval → two halves\", \"Compute $S$ from the two endpoints and midpoint. Keep all three values, add the two quarter points, and sum the two half-interval Simpson estimates to get $R$.\", \"@new\"],\n        [\"Use the discrepancy to decide\", \"Split if $|R-S|/15$ exceeds the local tolerance. Start with $4\\\\times10^{-4}$ on $[0,1]$ and halve the budget for each child.\", \"@split\"]\n      ]\n    },\n    \"measurement\": {\n      \"kind\": \"matrix\",\n      \"title\": \"Measured Discrepancies: Split at the Peak, Stop on the Shoulder\",\n      \"cols\": [\"Coarse $S$\", \"Refined $R$\", \"$|R-S|$\", \"$|R-S|/15$\", \"Local Tolerance → Decision\"],\n      \"rows\": [{\"$ref\": \"peak\"}, {\"$ref\": \"shoulder\"}],\n      \"values\": [\n        [\"0.17032808\", \"0.11980293\", \"0.05052515\", [\"0.00336834\", \"@split\"], [\"0.000100 → Split\", \"@split\"]],\n        [\"0.00366141\", \"0.00183133\", \"0.00183008\", [\"0.00012201\", \"@accept\"], [\"0.000200 → Accept\", \"@accept\"]]\n      ]\n    },\n    \"limit\": {\n      \"kind\": \"steps\",\n      \"title\": \"What the Discrepancy Can Miss\",\n      \"items\": [\n        [\"A small discrepancy is not a guarantee\", \"An arbitrarily narrow peak between sample points can leave both estimates nearly unchanged. The test sends more samples to this peak because the sampled values reveal it.\", \"neutral\"]\n      ]\n    }\n  }\n}",
+  "status": "failed",
+  "elapsedMs": 46845
+}

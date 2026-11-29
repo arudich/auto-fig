@@ -1,0 +1,423 @@
+{
+  "id": "cyclic-remainder-witness",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "One Flipped Bit Leaves a Nonzero Remainder",
+      "rows": [
+        [
+          "setup"
+        ],
+        [
+          "divide"
+        ],
+        [
+          "send"
+        ],
+        [
+          "receive"
+        ],
+        [
+          "verdict"
+        ]
+      ],
+      "roles": {
+        "generator": [
+          "purple",
+          "Aligned Generator"
+        ],
+        "remainder": [
+          "teal",
+          "Remainder Bits"
+        ],
+        "flip": [
+          "red",
+          "Flipped Bit"
+        ]
+      },
+      "data": {
+        "powers": [
+          "$x^6$",
+          "$x^5$",
+          "$x^4$",
+          "$x^3$",
+          "$x^2$",
+          "$x^1$",
+          "$x^0$"
+        ],
+        "alignedGenerator": [
+          [
+            1,
+            "@generator"
+          ],
+          0,
+          [
+            1,
+            "@generator"
+          ],
+          [
+            1,
+            "@generator"
+          ],
+          0,
+          0,
+          0
+        ]
+      },
+      "blocks": {
+        "setup": {
+          "kind": "steps",
+          "style": "compare",
+          "items": [
+            [
+              "Message",
+              "$1011 \\leftrightarrow x^3+x+1$"
+            ],
+            [
+              "Generator",
+              "$1011 \\leftrightarrow G(x)=x^3+x+1$",
+              "@generator"
+            ]
+          ]
+        },
+        "divide": {
+          "kind": "matrix",
+          "title": "1 · Append Three Zeros, Then Divide by XOR",
+          "cols": {
+            "$ref": "powers"
+          },
+          "rows": [
+            "Padded message",
+            "⊕ Generator shifted by 3",
+            "Remainder"
+          ],
+          "values": [
+            [
+              1,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            {
+              "$ref": "alignedGenerator"
+            },
+            [
+              0,
+              0,
+              0,
+              0,
+              [
+                0,
+                "@remainder"
+              ],
+              [
+                0,
+                "@remainder"
+              ],
+              [
+                0,
+                "@remainder"
+              ]
+            ]
+          ]
+        },
+        "send": {
+          "kind": "steps",
+          "style": "sequence",
+          "numbered": true,
+          "items": [
+            [
+              "Insert the Remainder",
+              "$1011$ with remainder $000$ gives $1011000$.",
+              "@remainder"
+            ],
+            [
+              "Flip the Second Bit From the Right",
+              "$1011000 \\rightarrow 1011010$ adds $x^1$ modulo 2.",
+              "@flip"
+            ]
+          ]
+        },
+        "receive": {
+          "kind": "matrix",
+          "title": "Receiver · Divide Both Words by the Same Generator",
+          "cols": {
+            "$ref": "powers"
+          },
+          "rows": [
+            "Unchanged word",
+            "⊕ Shifted generator",
+            "Remainder",
+            "Word with one flip",
+            "⊕ Shifted generator",
+            "Remainder"
+          ],
+          "values": [
+            [
+              1,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            {
+              "$ref": "alignedGenerator"
+            },
+            [
+              0,
+              0,
+              0,
+              0,
+              [
+                0,
+                "@remainder"
+              ],
+              [
+                0,
+                "@remainder"
+              ],
+              [
+                0,
+                "@remainder"
+              ]
+            ],
+            [
+              1,
+              0,
+              1,
+              1,
+              0,
+              [
+                1,
+                "@flip"
+              ],
+              0
+            ],
+            {
+              "$ref": "alignedGenerator"
+            },
+            [
+              0,
+              0,
+              0,
+              0,
+              [
+                0,
+                "@remainder"
+              ],
+              [
+                1,
+                "@flip"
+              ],
+              [
+                0,
+                "@remainder"
+              ]
+            ]
+          ]
+        },
+        "verdict": {
+          "kind": "steps",
+          "style": "results",
+          "items": [
+            [
+              "Unchanged",
+              "$000 \\leftrightarrow 0$: check passes.",
+              "@remainder"
+            ],
+            [
+              "One Bit Flipped",
+              "$010 \\leftrightarrow x$: error detected. Its degree is below 3, so division stops.",
+              "@flip"
+            ]
+          ]
+        }
+      },
+      "height": 1011,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "setup",
+              "x": 24,
+              "width": 952,
+              "height": 89
+            }
+          ]
+        },
+        {
+          "top": 147,
+          "blocks": [
+            {
+              "id": "divide",
+              "x": 24,
+              "width": 952,
+              "height": 199
+            }
+          ]
+        },
+        {
+          "top": 371,
+          "blocks": [
+            {
+              "id": "send",
+              "x": 24,
+              "width": 952,
+              "height": 88
+            }
+          ]
+        },
+        {
+          "top": 484,
+          "blocks": [
+            {
+              "id": "receive",
+              "x": 24,
+              "width": 952,
+              "height": 313
+            }
+          ]
+        },
+        {
+          "top": 822,
+          "blocks": [
+            {
+              "id": "verdict",
+              "x": 24,
+              "width": 952,
+              "height": 164
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "Show how a remainder check detects a single flipped bit under modulo-2 polynomial division. Use message bits 1011 and generator bits 1011 (x³+x+1). Append three zeros, divide using XOR, insert the remainder, then flip the second bit from the right in transmission and compare the receiver’s two remainders. Keep the polynomial-to-bit correspondence visible.",
+  "instructionsSha256": "0b4b2270f3ee7ad63d59dbccb048f1457a415dd464d6785a5712f97184fdfebe",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Show how a remainder check detects a single flipped bit under modulo-2 polynomial division. Use message bits 1011 and generator bits 1011 (x³+x+1). Append three zeros, divide using XOR, insert the remainder, then flip the second bit from the right in transmission and compare the receiver’s two remainders. Keep the polynomial-to-bit correspondence visible."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 6620,
+  "firstRenderedPanelMs": 21336,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 21336,
+      "renderMs": 4.43
+    }
+  ],
+  "usage": {
+    "input_tokens": 1080,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 994,
+    "output_tokens_details": {
+      "reasoning_tokens": 182
+    },
+    "total_tokens": 2074,
+    "attribution": {
+      "items": {
+        "msg_08af43934d81b02e016b0c3fcfae1487d29cc8644f2155a505": {
+          "input_tokens": 93,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 93,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_08af43934d81b02e016b0c3fd5e82c87d29e8aa04085375ef6": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 812,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 812
+            }
+          ]
+        },
+        "rs_08af43934d81b02e016b0c3fd5e83087d2b7609bd7bc912cdb": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 182
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 985,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 21337,
+  "charsPerSecond": 163,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"One Flipped Bit Leaves a Nonzero Remainder\",\n  \"rows\": [[\"setup\"], [\"divide\"], [\"send\"], [\"receive\"], [\"verdict\"]],\n  \"roles\": {\n    \"generator\": [\"purple\", \"Aligned Generator\"],\n    \"remainder\": [\"teal\", \"Remainder Bits\"],\n    \"flip\": [\"red\", \"Flipped Bit\"]\n  },\n  \"data\": {\n    \"powers\": [\"$x^6$\", \"$x^5$\", \"$x^4$\", \"$x^3$\", \"$x^2$\", \"$x^1$\", \"$x^0$\"],\n    \"alignedGenerator\": [[1, \"@generator\"], 0, [1, \"@generator\"], [1, \"@generator\"], 0, 0, 0]\n  },\n  \"blocks\": {\n    \"setup\": {\n      \"kind\": \"steps\",\n      \"style\": \"compare\",\n      \"items\": [\n        [\"Message\", \"$1011 \\\\leftrightarrow x^3+x+1$\"],\n        [\"Generator\", \"$1011 \\\\leftrightarrow G(x)=x^3+x+1$\", \"@generator\"]\n      ]\n    },\n    \"divide\": {\n      \"kind\": \"matrix\",\n      \"title\": \"1 · Append Three Zeros, Then Divide by XOR\",\n      \"cols\": {\"$ref\": \"powers\"},\n      \"rows\": [\"Padded message\", \"⊕ Generator shifted by 3\", \"Remainder\"],\n      \"values\": [\n        [1, 0, 1, 1, 0, 0, 0],\n        {\"$ref\": \"alignedGenerator\"},\n        [0, 0, 0, 0, [0, \"@remainder\"], [0, \"@remainder\"], [0, \"@remainder\"]]\n      ]\n    },\n    \"send\": {\n      \"kind\": \"steps\",\n      \"style\": \"sequence\",\n      \"numbered\": true,\n      \"items\": [\n        [\"Insert the Remainder\", \"$1011$ with remainder $000$ gives $1011000$.\", \"@remainder\"],\n        [\"Flip the Second Bit From the Right\", \"$1011000 \\\\rightarrow 1011010$ adds $x^1$ modulo 2.\", \"@flip\"]\n      ]\n    },\n    \"receive\": {\n      \"kind\": \"matrix\",\n      \"title\": \"Receiver · Divide Both Words by the Same Generator\",\n      \"cols\": {\"$ref\": \"powers\"},\n      \"rows\": [\"Unchanged word\", \"⊕ Shifted generator\", \"Remainder\", \"Word with one flip\", \"⊕ Shifted generator\", \"Remainder\"],\n      \"values\": [\n        [1, 0, 1, 1, 0, 0, 0],\n        {\"$ref\": \"alignedGenerator\"},\n        [0, 0, 0, 0, [0, \"@remainder\"], [0, \"@remainder\"], [0, \"@remainder\"]],\n        [1, 0, 1, 1, 0, [1, \"@flip\"], 0],\n        {\"$ref\": \"alignedGenerator\"},\n        [0, 0, 0, 0, [0, \"@remainder\"], [1, \"@flip\"], [0, \"@remainder\"]]\n      ]\n    },\n    \"verdict\": {\n      \"kind\": \"steps\",\n      \"style\": \"results\",\n      \"items\": [\n        [\"Unchanged\", \"$000 \\\\leftrightarrow 0$: check passes.\", \"@remainder\"],\n        [\"One Bit Flipped\", \"$010 \\\\leftrightarrow x$: error detected. Its degree is below 3, so division stops.\", \"@flip\"]\n      ]\n    }\n  }\n}",
+  "status": "complete",
+  "elapsedMs": 21337,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 105,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 105,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "cyclic-remainder-witness--sol--native.png",
+    "sha256": "a8da7663f629be64c07e3f6ffc3b21368f803ba6b27bf477a1ad473b0d42323d"
+  }
+}

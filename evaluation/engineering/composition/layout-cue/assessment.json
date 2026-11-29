@@ -1,0 +1,773 @@
+{
+  "study": "layout-cue",
+  "archive": "layout-cue",
+  "arms": {
+    "plan-first": {
+      "attempts": 8,
+      "statuses": {
+        "complete": 8
+      },
+      "kinds": {
+        "vector": 4,
+        "composition": 4
+      },
+      "displayable": 7,
+      "strict": 4,
+      "usageRecorded": 8,
+      "medians": {
+        "bytes": 2073.5,
+        "inputTokens": 1438.5,
+        "outputTokens": 981.0,
+        "totalTokens": 2424.5,
+        "reasoningTokens": 247.5,
+        "nonReasoningTokens": 769.5,
+        "cachedTokens": 0.0,
+        "firstTextSeconds": 8.3605,
+        "firstSeconds": 21.623,
+        "textToPanelSeconds": 14.2285,
+        "renderMs": 147.845
+      }
+    },
+    "uncued": {
+      "attempts": 8,
+      "statuses": {
+        "complete": 7,
+        "missing": 1
+      },
+      "kinds": {
+        "vector": 6,
+        "composition": 1,
+        "frames": 1
+      },
+      "displayable": 7,
+      "strict": 4,
+      "usageRecorded": 8,
+      "medians": {
+        "bytes": 1918.5,
+        "inputTokens": 1378.5,
+        "outputTokens": 893.5,
+        "totalTokens": 2281.0,
+        "reasoningTokens": 203.0,
+        "nonReasoningTokens": 748.5,
+        "cachedTokens": 0.0,
+        "firstTextSeconds": 6.289,
+        "firstSeconds": 20.97,
+        "textToPanelSeconds": 13.133,
+        "renderMs": 181.15
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "copy-on-write",
+      "title": "Copy-on-Write Page Mapping",
+      "family": "operating systems and memory",
+      "arm": "plan-first",
+      "kind": "vector",
+      "blocks": [],
+      "rowLayout": null,
+      "roles": 0,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "notes": "Three repeated layouts separate the remap from the store. Color correctly carries old and new frames and the untouched reader.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": true,
+      "bytes": 1680,
+      "inputTokens": 1426,
+      "outputTokens": 824,
+      "totalTokens": 2250,
+      "cachedTokens": 0,
+      "reasoningTokens": 210,
+      "nonReasoningTokens": 614,
+      "firstTextSeconds": 6.264,
+      "firstSeconds": 17.762,
+      "textToPanelSeconds": 11.498,
+      "renderMs": 139.51,
+      "image": "evaluation/engineering/composition/layout-cue/copy-on-write--sol--plan-first.png"
+    },
+    {
+      "id": "copy-on-write",
+      "title": "Copy-on-Write Page Mapping",
+      "family": "operating systems and memory",
+      "arm": "uncued",
+      "kind": "vector",
+      "blocks": [],
+      "rowLayout": null,
+      "roles": 0,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        1
+      ],
+      "notes": "Both frames and mappings are correctly distinguished. The cropped captions remove the bridge from initial sharing to copy-before-write.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": false,
+      "bytes": 1571,
+      "inputTokens": 1366,
+      "outputTokens": 669,
+      "totalTokens": 2035,
+      "cachedTokens": 0,
+      "reasoningTokens": 120,
+      "nonReasoningTokens": 549,
+      "firstTextSeconds": 4.021,
+      "firstSeconds": 14.473,
+      "textToPanelSeconds": 10.452,
+      "renderMs": 139.43,
+      "image": "evaluation/engineering/composition/layout-cue/copy-on-write--sol--uncued.png"
+    },
+    {
+      "id": "stress-transform",
+      "title": "Rotated Plane Stress",
+      "family": "mechanics and coordinate rotation",
+      "arm": "uncued",
+      "kind": "vector",
+      "blocks": [],
+      "rowLayout": null,
+      "roles": 0,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "notes": "The rotated face, decomposition and circle make the sign and half-normal magnitude traceable. The axis convention is explicit.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": true,
+      "bytes": 2651,
+      "inputTokens": 1364,
+      "outputTokens": 1384,
+      "totalTokens": 2748,
+      "cachedTokens": 0,
+      "reasoningTokens": 249,
+      "nonReasoningTokens": 1135,
+      "firstTextSeconds": 7.551,
+      "firstSeconds": 29.057,
+      "textToPanelSeconds": 21.506,
+      "renderMs": 235.74,
+      "image": "evaluation/engineering/composition/layout-cue/stress-transform--sol--uncued.png"
+    },
+    {
+      "id": "stress-transform",
+      "title": "Rotated Plane Stress",
+      "family": "mechanics and coordinate rotation",
+      "arm": "plan-first",
+      "kind": "composition",
+      "blocks": [
+        "vector",
+        "vector"
+      ],
+      "rowLayout": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "element",
+              "x": 24,
+              "width": 952,
+              "height": 260
+            }
+          ]
+        },
+        {
+          "top": 318,
+          "blocks": [
+            {
+              "id": "circle",
+              "x": 24,
+              "width": 952,
+              "height": 315
+            }
+          ]
+        }
+      ],
+      "roles": 2,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        1
+      ],
+      "notes": "The rotated traction and Mohr’s circle use the stated sign, but multiple labels are visibly clipped within custom blocks.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": false,
+      "bytes": 3789,
+      "inputTokens": 1424,
+      "outputTokens": 2240,
+      "totalTokens": 3664,
+      "cachedTokens": 0,
+      "reasoningTokens": 776,
+      "nonReasoningTokens": 1464,
+      "firstTextSeconds": 20.261,
+      "firstSeconds": 46.495,
+      "textToPanelSeconds": 26.234,
+      "renderMs": 309.67,
+      "image": "evaluation/engineering/composition/layout-cue/stress-transform--sol--plan-first.png"
+    },
+    {
+      "id": "windowing",
+      "title": "Window Shape and Spectral Leakage",
+      "family": "signal processing",
+      "arm": "plan-first",
+      "kind": "vector",
+      "blocks": [],
+      "rowLayout": null,
+      "roles": 0,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "notes": "The shared width and overlay make the wider principal lobe and suppressed sidelobes directly comparable. The 45 Hz witness is clearly labeled.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": true,
+      "bytes": 3310,
+      "inputTokens": 1425,
+      "outputTokens": 1753,
+      "totalTokens": 3178,
+      "cachedTokens": 0,
+      "reasoningTokens": 408,
+      "nonReasoningTokens": 1345,
+      "firstTextSeconds": 13.155,
+      "firstSeconds": 36.5,
+      "textToPanelSeconds": 23.345,
+      "renderMs": 251.47,
+      "image": "evaluation/engineering/composition/layout-cue/windowing--sol--plan-first.png"
+    },
+    {
+      "id": "windowing",
+      "title": "Window Shape and Spectral Leakage",
+      "family": "signal processing",
+      "arm": "uncued",
+      "kind": "composition",
+      "blocks": [
+        "frames",
+        "frames"
+      ],
+      "rowLayout": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "windows",
+              "x": 24,
+              "width": 952,
+              "height": 431
+            }
+          ]
+        },
+        {
+          "top": 489,
+          "blocks": [
+            {
+              "id": "spectra",
+              "x": 24,
+              "width": 952,
+              "height": 455
+            }
+          ]
+        }
+      ],
+      "roles": 2,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "notes": "Identical limits let the reader compare bandwidth and first sidelobe levels. Time-domain window and frequency-domain panels use the same two colors.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": true,
+      "bytes": 2793,
+      "inputTokens": 1365,
+      "outputTokens": 1794,
+      "totalTokens": 3159,
+      "cachedTokens": 0,
+      "reasoningTokens": 834,
+      "nonReasoningTokens": 960,
+      "firstTextSeconds": 19.514,
+      "firstSeconds": 36.908,
+      "textToPanelSeconds": 17.394,
+      "renderMs": 38.17,
+      "image": "evaluation/engineering/composition/layout-cue/windowing--sol--uncued.png"
+    },
+    {
+      "id": "toposort",
+      "title": "Topological Order and a Cycle",
+      "family": "graph algorithms",
+      "arm": "uncued",
+      "kind": "vector",
+      "blocks": [],
+      "rowLayout": null,
+      "roles": 0,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "notes": "Named tasks and matched graph geometry situate the comparison after the same completed work. Shows the valid order and what remains blocked.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": true,
+      "bytes": 1633,
+      "inputTokens": 1358,
+      "outputTokens": 876,
+      "totalTokens": 2234,
+      "cachedTokens": 0,
+      "reasoningTokens": 290,
+      "nonReasoningTokens": 586,
+      "firstTextSeconds": 10.498,
+      "firstSeconds": 20.97,
+      "textToPanelSeconds": 10.472,
+      "renderMs": 141.01,
+      "image": "evaluation/engineering/composition/layout-cue/toposort--sol--uncued.png"
+    },
+    {
+      "id": "toposort",
+      "title": "Topological Order and a Cycle",
+      "family": "graph algorithms",
+      "arm": "plan-first",
+      "kind": "vector",
+      "blocks": [],
+      "rowLayout": null,
+      "roles": 0,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "notes": "The same shared build graph is visible before and after one back edge. Acyclic choices and stalled initial state are explicit.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": true,
+      "bytes": 1910,
+      "inputTokens": 1418,
+      "outputTokens": 1010,
+      "totalTokens": 2428,
+      "cachedTokens": 0,
+      "reasoningTokens": 256,
+      "nonReasoningTokens": 754,
+      "firstTextSeconds": 8.573,
+      "firstSeconds": 21.665,
+      "textToPanelSeconds": 13.092,
+      "renderMs": 139.81,
+      "image": "evaluation/engineering/composition/layout-cue/toposort--sol--plan-first.png"
+    },
+    {
+      "id": "min-plus-transitive-update",
+      "title": "Floyd–Warshall Through One Vertex",
+      "family": "dynamic programming and matrix data flow",
+      "arm": "plan-first",
+      "kind": "composition",
+      "blocks": [
+        "matrix",
+        "steps",
+        "steps"
+      ],
+      "rowLayout": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "distances",
+              "x": 24,
+              "width": 952,
+              "height": 187
+            }
+          ]
+        },
+        {
+          "top": 245,
+          "blocks": [
+            {
+              "id": "toC",
+              "x": 24,
+              "width": 463,
+              "height": 221
+            },
+            {
+              "id": "toD",
+              "x": 513,
+              "width": 463,
+              "height": 221
+            }
+          ]
+        }
+      ],
+      "roles": 3,
+      "status": "complete",
+      "scores": [
+        2,
+        1,
+        2
+      ],
+      "notes": "Shows both candidate costs, one update and one unchanged value. The route through B never appears as a graph, so the reader reconstructs the two path alternatives from entries.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": false,
+      "bytes": 1148,
+      "inputTokens": 1477,
+      "outputTokens": 647,
+      "totalTokens": 2124,
+      "cachedTokens": 0,
+      "reasoningTokens": 239,
+      "nonReasoningTokens": 408,
+      "firstTextSeconds": 8.148,
+      "firstSeconds": 14.383,
+      "textToPanelSeconds": 6.235,
+      "renderMs": 1.57,
+      "image": "evaluation/engineering/composition/layout-cue/min-plus-transitive-update--sol--plan-first.png"
+    },
+    {
+      "id": "min-plus-transitive-update",
+      "title": "Floyd–Warshall Through One Vertex",
+      "family": "dynamic programming and matrix data flow",
+      "arm": "uncued",
+      "kind": "vector",
+      "blocks": [],
+      "rowLayout": null,
+      "roles": 0,
+      "status": "complete",
+      "scores": [
+        2,
+        1,
+        2
+      ],
+      "notes": "The shared B column and B row are labeled distinctly and the two minima are correct. The directed path alternatives are absent from the visual.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": false,
+      "bytes": 2205,
+      "inputTokens": 1417,
+      "outputTokens": 911,
+      "totalTokens": 2328,
+      "cachedTokens": 0,
+      "reasoningTokens": 0,
+      "nonReasoningTokens": 911,
+      "firstTextSeconds": 1.214,
+      "firstSeconds": 19.425,
+      "textToPanelSeconds": 18.211,
+      "renderMs": 181.15,
+      "image": "evaluation/engineering/composition/layout-cue/min-plus-transitive-update--sol--uncued.png"
+    },
+    {
+      "id": "inverse-area-differential",
+      "title": "Change of Variables Rescales Area",
+      "family": "calculus and spatial transformation",
+      "arm": "uncued",
+      "kind": "vector",
+      "blocks": [],
+      "rowLayout": null,
+      "roles": 0,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "notes": "The side colors and paired arc lengths connect the rectangle to each radius. A concise ratio formula supports the visual result.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": true,
+      "bytes": 2025,
+      "inputTokens": 1393,
+      "outputTokens": 1258,
+      "totalTokens": 2651,
+      "cachedTokens": 0,
+      "reasoningTokens": 452,
+      "nonReasoningTokens": 806,
+      "firstTextSeconds": 13.687,
+      "firstSeconds": 26.51,
+      "textToPanelSeconds": 12.823,
+      "renderMs": 253.25,
+      "image": "evaluation/engineering/composition/layout-cue/inverse-area-differential--sol--uncued.png"
+    },
+    {
+      "id": "inverse-area-differential",
+      "title": "Change of Variables Rescales Area",
+      "family": "calculus and spatial transformation",
+      "arm": "plan-first",
+      "kind": "vector",
+      "blocks": [],
+      "rowLayout": null,
+      "roles": 0,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "notes": "Numbered sections carry the same increments from the coordinate rectangle to both radii, showing the angular side growing in a common geometry.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": true,
+      "bytes": 2606,
+      "inputTokens": 1453,
+      "outputTokens": 1453,
+      "totalTokens": 2906,
+      "cachedTokens": 0,
+      "reasoningTokens": 424,
+      "nonReasoningTokens": 1029,
+      "firstTextSeconds": 12.961,
+      "firstSeconds": 30.183,
+      "textToPanelSeconds": 17.222,
+      "renderMs": 207.93,
+      "image": "evaluation/engineering/composition/layout-cue/inverse-area-differential--sol--plan-first.png"
+    },
+    {
+      "id": "motor-back-emf-operating-point",
+      "title": "Back EMF Limits DC Motor Current",
+      "family": "electromechanical feedback",
+      "arm": "plan-first",
+      "kind": "composition",
+      "blocks": [
+        "vector",
+        "steps"
+      ],
+      "rowLayout": [
+        {
+          "top": 8,
+          "blocks": [
+            {
+              "id": "voltage",
+              "x": 24,
+              "width": 952,
+              "height": 290
+            }
+          ]
+        },
+        {
+          "top": 323,
+          "blocks": [
+            {
+              "id": "torque",
+              "x": 24,
+              "width": 952,
+              "height": 180
+            }
+          ]
+        }
+      ],
+      "roles": 5,
+      "status": "complete",
+      "scores": [
+        2,
+        1,
+        2
+      ],
+      "notes": "Shows the same drops plus current and torque in explanatory cards. No circuit view locates either drop.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": false,
+      "bytes": 2237,
+      "inputTokens": 1469,
+      "outputTokens": 952,
+      "totalTokens": 2421,
+      "cachedTokens": 0,
+      "reasoningTokens": 167,
+      "nonReasoningTokens": 785,
+      "firstTextSeconds": 6.216,
+      "firstSeconds": 21.581,
+      "textToPanelSeconds": 15.365,
+      "renderMs": 155.88,
+      "image": "evaluation/engineering/composition/layout-cue/motor-back-emf-operating-point--sol--plan-first.png"
+    },
+    {
+      "id": "motor-back-emf-operating-point",
+      "title": "Back EMF Limits DC Motor Current",
+      "family": "electromechanical feedback",
+      "arm": "uncued",
+      "kind": "vector",
+      "blocks": [],
+      "rowLayout": null,
+      "roles": 0,
+      "status": "complete",
+      "scores": [
+        2,
+        1,
+        2
+      ],
+      "notes": "Shows paired voltage drops at fixed supply and corresponding torque and current. A physical path would show how the drops share one current.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": false,
+      "bytes": 1812,
+      "inputTokens": 1409,
+      "outputTokens": 777,
+      "totalTokens": 2186,
+      "cachedTokens": 0,
+      "reasoningTokens": 86,
+      "nonReasoningTokens": 691,
+      "firstTextSeconds": 3.792,
+      "firstSeconds": 16.925,
+      "textToPanelSeconds": 13.133,
+      "renderMs": 191.36,
+      "image": "evaluation/engineering/composition/layout-cue/motor-back-emf-operating-point--sol--uncued.png"
+    },
+    {
+      "id": "monotone-stack-witness",
+      "title": "Monotone Stack Finds the Next Greater Value",
+      "family": "algorithmic state transitions",
+      "arm": "uncued",
+      "kind": "frames",
+      "blocks": [],
+      "rowLayout": null,
+      "roles": 0,
+      "status": "missing",
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "notes": "No image.",
+      "defects": 0,
+      "error": "Use at most four distinct states in one track.",
+      "displayable": false,
+      "strict": false,
+      "bytes": 1545,
+      "inputTokens": 1391,
+      "outputTokens": 701,
+      "totalTokens": 2092,
+      "cachedTokens": 0,
+      "reasoningTokens": 157,
+      "nonReasoningTokens": 544,
+      "firstTextSeconds": 5.027,
+      "firstSeconds": null,
+      "textToPanelSeconds": null,
+      "renderMs": null,
+      "image": null
+    },
+    {
+      "id": "monotone-stack-witness",
+      "title": "Monotone Stack Finds the Next Greater Value",
+      "family": "algorithmic state transitions",
+      "arm": "plan-first",
+      "kind": "composition",
+      "blocks": [
+        "matrix",
+        "steps"
+      ],
+      "rowLayout": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "scan",
+              "x": 24,
+              "width": 952,
+              "height": 262
+            }
+          ]
+        },
+        {
+          "top": 320,
+          "blocks": [
+            {
+              "id": "why",
+              "x": 24,
+              "width": 952,
+              "height": 294
+            }
+          ]
+        }
+      ],
+      "roles": 2,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        1
+      ],
+      "notes": "Retains each incoming index, the old stack and all assignments; the final assignment expression spills over the previous cell.",
+      "defects": 1,
+      "error": null,
+      "displayable": false,
+      "strict": false,
+      "bytes": 1758,
+      "inputTokens": 1451,
+      "outputTokens": 582,
+      "totalTokens": 2033,
+      "cachedTokens": 0,
+      "reasoningTokens": 0,
+      "nonReasoningTokens": 582,
+      "firstTextSeconds": 1.384,
+      "firstSeconds": 12.982,
+      "textToPanelSeconds": 11.598,
+      "renderMs": 2.31,
+      "image": "evaluation/engineering/composition/layout-cue/monotone-stack-witness--sol--plan-first.png"
+    }
+  ],
+  "comparison": {
+    "baseline": "uncued",
+    "candidate": "plan-first",
+    "metrics": {
+      "bytes": {
+        "count": 8,
+        "medianDifference": 351.0,
+        "medianRelative": 0.1774
+      },
+      "inputTokens": {
+        "count": 8,
+        "medianDifference": 60.0,
+        "medianRelative": 0.0435
+      },
+      "outputTokens": {
+        "count": 8,
+        "medianDifference": 144.5,
+        "medianRelative": 0.154
+      },
+      "totalTokens": {
+        "count": 8,
+        "medianDifference": 204.5,
+        "medianRelative": 0.0915
+      },
+      "nonReasoningTokens": {
+        "count": 8,
+        "medianDifference": 131.0,
+        "medianRelative": 0.2064
+      },
+      "firstSeconds": {
+        "count": 7,
+        "medianDifference": 3.289,
+        "medianRelative": 0.1386
+      },
+      "textToPanelSeconds": {
+        "count": 7,
+        "medianDifference": 2.62,
+        "medianRelative": 0.2198
+      },
+      "renderMs": {
+        "count": 7,
+        "medianDifference": -1.2,
+        "medianRelative": -0.0085
+      }
+    }
+  }
+}

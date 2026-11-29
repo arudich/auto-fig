@@ -1,0 +1,46 @@
+{
+  "id": "givens-column-update",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "prior",
+  "sourceBatch": "composition/architecture",
+  "source": "givens-column-update--sol--prior.json",
+  "originalStatus": "failed",
+  "rawSha256": "c3c41aaf0e41ccfcb4930180dcf7f86f1c0b2edef942fa8721d828f9d1100ef4",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "A Givens Row Rotation Zeros One Entry and Updates Both Columns",
+      "title": "",
+      "height": 442,
+      "program": "const ink='#202936', muted='#536174', blue='#1761A4', orange='#A84B13', teal='#087565';\nfig.text(500,32,'Illustrative matrix $A$ · Entries are unitless',17,muted);\nfig.text(500,64,'Mix rows 1 and 2 with $R=\\\\frac{1}{5}\\\\begin{pmatrix}3&4\\\\\\\\-4&3\\\\end{pmatrix}$',21,ink);\nfig.text(302,116,'Before: $A$',21,ink); fig.text(707,116,'After: $GA$',21,ink);\nconst ys=[174,221,268];\nfor(const [i,y] of ys.entries()) fig.text(161,y,'Row '+(i+1),16,i===2?teal:muted,'end');\nfunction matrix(cx,vals){\n  draw('rect',{x:cx-82,y:139,width:164,height:95,rx:7,fill:'#EDF4FB'});\n  draw('rect',{x:cx-82,y:242,width:164,height:43,rx:7,fill:'#E9F6F2'});\n  fig.path([[cx-78,141],[cx-88,141],[cx-88,285],[cx-78,285]],ink,'none',2);\n  fig.path([[cx+78,141],[cx+88,141],[cx+88,285],[cx+78,285]],ink,'none',2);\n  vals.forEach((row,i)=>row.forEach((v,j)=>fig.text(cx+(j===0?-38:38),ys[i],v,24,i===2?teal:(j===0?blue:orange))));\n}\nmatrix(302,[['$3$','$1$'],['$4$','$2$'],['$0$','$3$']]);\nmatrix(707,[['$5$','$11/5$'],['$\\\\mathbf{0}$','$2/5$'],['$0$','$3$']]);\nfig.text(504,165,'Same rotation',17,ink); fig.text(504,188,'on both columns',17,ink);\nfig.arrow([414,207],[594,207],ink);\nfig.arrow([414,261],[594,261],teal); fig.text(504,248,'Unchanged',16,teal);\nfig.text(817,222,'Zeroed entry',17,blue,'start');\nfig.line([44,309],[956,309],'#D3DCE6',1);\nfig.text(53,347,'Column 1: $\\\\;(3,4)\\\\;\\\\mapsto\\\\;((9+16)/5,\\\\,(-12+12)/5)=(5,0)$',19,blue,'start');\nfig.text(53,382,'Column 2: $\\\\;(1,2)\\\\;\\\\mapsto\\\\;((3+8)/5,\\\\,(-4+6)/5)=(11/5,2/5)$',19,orange,'start');\nfig.text(53,418,'Row 3 stays fixed: $G=\\\\operatorname{diag}(R,1)$ multiplies it by $1$ without mixing it with either row.',18,teal,'start');"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 26,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 194,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 194,
+      "renderMs": 194.18
+    }
+  ],
+  "totalMs": 194,
+  "charsPerSecond": 9829,
+  "status": "complete"
+}

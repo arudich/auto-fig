@@ -1,0 +1,273 @@
+{
+  "id": "rotation-then-shear-order",
+  "model": "gpt-6.2-sol",
+  "condition": "gap",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Rotation and Shear Change With Order",
+      "height": 577,
+      "data": {
+        "paths": [
+          {
+            "label": "Rotate, Then Shear",
+            "stages": [
+              [
+                "Unit Square",
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ],
+              [
+                "Rotate 90° Counterclockwise",
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    -1,
+                    1
+                  ],
+                  [
+                    -1,
+                    0
+                  ]
+                ]
+              ],
+              [
+                "Shear $(x,y)\\to(x+y,y)$",
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    -1,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "label": "Shear, Then Rotate",
+            "stages": [
+              [
+                "Unit Square",
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              ],
+              [
+                "Shear $(x,y)\\to(x+y,y)$",
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ]
+              ],
+              [
+                "Rotate 90° Counterclockwise",
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    -1,
+                    2
+                  ],
+                  [
+                    -1,
+                    1
+                  ]
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "program": "const ink=colors.neutral.ink, blue=colors.blue.ink, orange=colors.orange.ink; const grid='#e2e8f0', axis='#94a3b8'; function text(x,y,s,size,c=ink,a='middle'){fig.text(x,y,s,size,c,a);} for(let r=0;r<2;r++){const y=21+252*r; const path=data.paths[r]; draw('rect',{x:14,y:y-14,width:972,height:237,rx:15,fill:'#f8fafc',stroke:'#e2e8f0'}); draw('text',{x:36,y:y+10,fill:ink,'font-size':20,'font-weight':700},path.label); for(let i=0;i<3;i++){const cx=174+326*i; const X=x=>cx-23+50*x, Y=v=>y+175-50*v; const p=(x,v)=>[X(x),Y(v)]; const [label,poly]=path.stages[i]; text(cx,y+38,label,16); for(const v of [1,2]){fig.line(p(-1.36,v),p(2.32,v),grid,1);text(X(-1.54),Y(v)+4,String(v),11);} for(const x of [-1,1,2]){fig.line(p(x,-.28),p(x,2.31),grid,1);text(X(x),Y(-.32)+10,String(x).replace('-','−'),11);} fig.arrow(p(-1.36,0),p(2.42,0),axis); fig.arrow(p(0,-.28),p(0,2.37),axis); text(X(2.56),Y(0)+4,'$x$',12); text(X(0)+11,Y(2.35)+3,'$y$',12); const shape=poly.map(([x,v])=>p(x,v)); fig.path([...shape,shape[0]],blue,colors.blue.fill,2.2); const [px,py]=poly[2]; const [sx,sy]=p(px,py); draw('circle',{cx:sx,cy:sy,r:6,fill:orange,stroke:'#ffffff','stroke-width':1.7}); text(sx+9,sy-9,'$P$',15,orange,'start'); text(cx,y+213,`$P\\\\mapsto(${px},${py})$`.replace('mapsto','mapsto'),16,orange); if(i<2)fig.arrow([cx+130,y+123],[cx+193,y+123],axis); }} text(500,535,'The same corner lands at $(0,1)$ when you rotate first, but at $(-1,2)$ when you shear first.',19); text(500,562,'The shear slides points horizontally; rotating afterward turns that slide upward.',16);",
+      "title": ""
+    }
+  ],
+  "prompt": "Explain visually why rotating then shearing a unit square gives a different result than shearing then rotating. Use a 90° counterclockwise rotation and the shear (x,y)→(x+y,y). Carry one marked corner or edge all the way from the original into both outcomes so a reader can tell what actually changed.",
+  "instructionsSha256": "18ae3754222c66fe3f3d550da5eb810d9a2be7c32414e6426c1788299462933c",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain visually why rotating then shearing a unit square gives a different result than shearing then rotating. Use a 90° counterclockwise rotation and the shear (x,y)→(x+y,y). Carry one marked corner or edge all the way from the original into both outcomes so a reader can tell what actually changed."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "bac1e9f2e9b55ca4bed39fcfba32894af6c8b41c98574688e77193ef889995b0",
+  "firstTextMs": 9672,
+  "firstRenderedPanelMs": 27837,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 27837,
+      "renderMs": 170.93
+    }
+  ],
+  "usage": {
+    "input_tokens": 1581,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1316,
+    "output_tokens_details": {
+      "reasoning_tokens": 410
+    },
+    "total_tokens": 2897,
+    "attribution": {
+      "items": {
+        "msg_04a4aece7cb555af016b0c4f541a7087d2b4fb346741d9756a": {
+          "input_tokens": 83,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 83,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_04a4aece7cb555af016b0c4f5d6ad087d28a7267c4063375f5": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 906,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 906
+            }
+          ]
+        },
+        "rs_04a4aece7cb555af016b0c4f5d6ad087d2a61c199589d36765": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 410
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1496,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 27838,
+  "charsPerSecond": 126,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Rotation and Shear Change With Order\",\n  \"height\": 577,\n  \"data\": {\n    \"paths\": [\n      {\n        \"label\": \"Rotate, Then Shear\",\n        \"stages\": [\n          [\"Unit Square\", [[0,0],[1,0],[1,1],[0,1]]],\n          [\"Rotate 90° Counterclockwise\", [[0,0],[0,1],[-1,1],[-1,0]]],\n          [\"Shear $(x,y)\\\\to(x+y,y)$\", [[0,0],[1,1],[0,1],[-1,0]]]\n        ]\n      },\n      {\n        \"label\": \"Shear, Then Rotate\",\n        \"stages\": [\n          [\"Unit Square\", [[0,0],[1,0],[1,1],[0,1]]],\n          [\"Shear $(x,y)\\\\to(x+y,y)$\", [[0,0],[1,0],[2,1],[1,1]]],\n          [\"Rotate 90° Counterclockwise\", [[0,0],[0,1],[-1,2],[-1,1]]]\n        ]\n      }\n    ]\n  },\n  \"program\": \"const ink=colors.neutral.ink, blue=colors.blue.ink, orange=colors.orange.ink; const grid='#e2e8f0', axis='#94a3b8'; function text(x,y,s,size,c=ink,a='middle'){fig.text(x,y,s,size,c,a);} for(let r=0;r<2;r++){const y=21+252*r; const path=data.paths[r]; draw('rect',{x:14,y:y-14,width:972,height:237,rx:15,fill:'#f8fafc',stroke:'#e2e8f0'}); draw('text',{x:36,y:y+10,fill:ink,'font-size':20,'font-weight':700},path.label); for(let i=0;i<3;i++){const cx=174+326*i; const X=x=>cx-23+50*x, Y=v=>y+175-50*v; const p=(x,v)=>[X(x),Y(v)]; const [label,poly]=path.stages[i]; text(cx,y+38,label,16); for(const v of [1,2]){fig.line(p(-1.36,v),p(2.32,v),grid,1);text(X(-1.54),Y(v)+4,String(v),11);} for(const x of [-1,1,2]){fig.line(p(x,-.28),p(x,2.31),grid,1);text(X(x),Y(-.32)+10,String(x).replace('-','−'),11);} fig.arrow(p(-1.36,0),p(2.42,0),axis); fig.arrow(p(0,-.28),p(0,2.37),axis); text(X(2.56),Y(0)+4,'$x$',12); text(X(0)+11,Y(2.35)+3,'$y$',12); const shape=poly.map(([x,v])=>p(x,v)); fig.path([...shape,shape[0]],blue,colors.blue.fill,2.2); const [px,py]=poly[2]; const [sx,sy]=p(px,py); draw('circle',{cx:sx,cy:sy,r:6,fill:orange,stroke:'#ffffff','stroke-width':1.7}); text(sx+9,sy-9,'$P$',15,orange,'start'); text(cx,y+213,`$P\\\\\\\\mapsto(${px},${py})$`.replace('mapsto','mapsto'),16,orange); if(i<2)fig.arrow([cx+130,y+123],[cx+193,y+123],axis); }} text(500,535,'The same corner lands at $(0,1)$ when you rotate first, but at $(-1,2)$ when you shear first.',19); text(500,562,'The shear slides points horizontally; rotating afterward turns that slide upward.',16);\"\n}",
+  "status": "complete",
+  "elapsedMs": 27838,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 64,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 64,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "rotation-then-shear-order--sol--gap.png",
+    "sha256": "8a7abf780431b833b8f2258b5159ee9916055b31793be6f7beeab934f84d9235"
+  }
+}

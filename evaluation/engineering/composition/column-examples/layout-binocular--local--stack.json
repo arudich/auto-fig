@@ -1,0 +1,266 @@
+{
+  "id": "layout-binocular",
+  "model": "local",
+  "mode": "local",
+  "condition": "stack",
+  "sourceBytes": 1212,
+  "commands": [
+    {
+      "kind": "composition",
+      "rows": [
+        [
+          "main",
+          [
+            "input",
+            "result"
+          ]
+        ]
+      ],
+      "roles": {
+        "near": [
+          "orange",
+          "Near Point"
+        ],
+        "far": [
+          "blue",
+          "Far Point"
+        ]
+      },
+      "blocks": {
+        "main": {
+          "kind": "frames",
+          "title": "Project Each Point Into Both Cameras",
+          "x": "Horizontal Position",
+          "y": "Depth",
+          "equal": false,
+          "limits": [
+            -1.5,
+            1.5,
+            -0.2,
+            5.0
+          ],
+          "points": {
+            "Left Camera": [
+              -1,
+              0
+            ],
+            "Right Camera": [
+              1,
+              0
+            ],
+            "Near": [
+              0,
+              2,
+              "@near"
+            ],
+            "Far": [
+              0,
+              4,
+              "@far"
+            ]
+          },
+          "base": [
+            [
+              "line",
+              [
+                "Left Camera",
+                "Near"
+              ],
+              "",
+              "@near"
+            ],
+            [
+              "line",
+              [
+                "Right Camera",
+                "Near"
+              ],
+              "",
+              "@near"
+            ],
+            [
+              "line",
+              [
+                "Left Camera",
+                "Far"
+              ],
+              "",
+              "@far"
+            ],
+            [
+              "line",
+              [
+                "Right Camera",
+                "Far"
+              ],
+              "",
+              "@far"
+            ],
+            [
+              "guide",
+              [
+                [
+                  -1.36,
+                  1
+                ],
+                [
+                  1.36,
+                  1
+                ]
+              ],
+              "Projection Distance 1"
+            ],
+            [
+              "points",
+              [
+                [
+                  -0.75,
+                  1
+                ],
+                [
+                  0.75,
+                  1
+                ]
+              ],
+              "",
+              "@far"
+            ],
+            [
+              "points",
+              [
+                [
+                  -0.5,
+                  1
+                ],
+                [
+                  0.5,
+                  1
+                ]
+              ],
+              "",
+              "@near"
+            ]
+          ],
+          "frames": [
+            {}
+          ]
+        },
+        "input": {
+          "kind": "matrix",
+          "title": "Compare Offsets From Each Camera",
+          "cols": [
+            "Left",
+            "Right",
+            "Disparity"
+          ],
+          "rows": [
+            "Near",
+            "Far"
+          ],
+          "values": [
+            [
+              [
+                0.5,
+                "@near"
+              ],
+              [
+                -0.5,
+                "@near"
+              ],
+              [
+                1,
+                "@near"
+              ]
+            ],
+            [
+              [
+                0.25,
+                "@far"
+              ],
+              [
+                -0.25,
+                "@far"
+              ],
+              [
+                0.5,
+                "@far"
+              ]
+            ]
+          ]
+        },
+        "result": {
+          "kind": "steps",
+          "style": "results",
+          "title": "Read Depth From the Shift",
+          "items": [
+            [
+              "Double the Depth",
+              "Half the Shift",
+              "@far",
+              "Camera separation and projection distance are fixed."
+            ]
+          ]
+        }
+      },
+      "op": "panel",
+      "id": "main",
+      "headline": "Nearer Points Shift Farther Between Cameras",
+      "height": 507,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "main",
+              "x": 24,
+              "y": 33,
+              "width": 463,
+              "height": 449
+            },
+            {
+              "id": "input",
+              "x": 513,
+              "y": 33,
+              "width": 463,
+              "height": 187
+            },
+            {
+              "id": "result",
+              "x": 513,
+              "y": 245,
+              "width": 463,
+              "height": 184
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 38,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 3,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 3,
+      "renderMs": 2.83
+    }
+  ],
+  "totalMs": 3,
+  "charsPerSecond": 370354,
+  "status": "complete"
+}

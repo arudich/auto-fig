@@ -1,0 +1,133 @@
+{
+  "id": "consistent-cut-causal-arrow",
+  "model": "gpt-6.2-sol",
+  "condition": "gap",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "A Cut Cannot Include a Receive Without Its Send",
+      "height": 400,
+      "program": "const blue=colors.blue.ink, red=colors.red.ink, teal=colors.teal.ink, ink='#172538', muted='#526174'; const txt=(x,y,s,size,c=ink,a='start',bold=false)=>draw('text',{x,y,fill:c,'font-size':size,'font-weight':bold?700:400,'text-anchor':a},s); function panel(o,bad){const c=bad?red:teal, a=bad?111:220, b=bad?366:268, yA=141,yB=235; draw('rect',{x:o+1,y:5,width:472,height:327,rx:13,fill:'#fff',stroke:'#d8e0ea'}); txt(o+22,36,bad?'Inconsistent Cut':'Consistent Cut',23,c,'start',true); draw('rect',{x:o+22,y:52,width:16,height:12,rx:2,fill:'#e5edf7'}); txt(o+45,63,'Included past',15,muted); draw('line',{x1:o+167,x2:o+191,y1:58,y2:58,stroke:c,'stroke-width':2.5,'stroke-dasharray':'5 4'}); txt(o+198,63,'Cut',15,muted); txt(o+340,63,'Time',15,muted); fig.arrow([o+379,58],[o+438,58],muted); const l=64, r=439, s=157, t=325; fig.path([[o+l,120],[o+a,120],[o+a,yA],[o+b,yB],[o+b,256],[o+l,256],[o+l,120]],'none','#e5edf7',0); for(const [name,y] of [['A',yA],['B',yB]]){txt(o+28,y+6,name,20,ink,'start',true); fig.arrow([o+l,y],[o+r,y],muted);} draw('polyline',{points:(o+a)+',120 '+(o+a)+','+yA+' '+(o+b)+','+yB+' '+(o+b)+',256',fill:'none',stroke:c,'stroke-width':2.5,'stroke-dasharray':'6 5'}); fig.arrow([o+s,yA],[o+t,yB],blue); fig.circle(o+s,yA,5,blue); fig.circle(o+t,yB,5,blue); txt(o+s,111,'Send M',16,blue,'middle',true); txt(o+t,262,'Receive M',16,blue,'middle',true); txt(o+245,180,'M',17,blue,'start',true); for(const [x,y] of [[a,yA],[b,yB]]) draw('circle',{cx:o+x,cy:y,r:4.5,fill:'#fff',stroke:c,'stroke-width':2}); txt(o+23,292,'A:',16,ink,'start',true); txt(o+46,292,bad?'before send':'after send',16); txt(o+237,292,'B:',16,ink,'start',true); txt(o+260,292,bad?'after receive':'before receive',16); txt(o+23,317,bad?'M is received with no included send.':'The A → B channel state contains M.',17,c,'start',true); } panel(13,true); panel(512,false); draw('rect',{x:14,y:347,width:971,height:43,rx:9,fill:'#eef3f9'}); txt(32,374,'Follow M:',17,ink,'start',true); txt(121,374,'An included receive requires its send. An included send without its receive leaves M in flight.',17);",
+      "title": ""
+    }
+  ],
+  "prompt": "Draw two cuts through the same two-process message history. The first cut includes receiving M on process B but excludes its earlier send on A. The second includes the send but stops before the receive. Explain why one cut is inconsistent and how the other records M in flight. A reader should learn the rule from the relationship between the arrows and the local states.",
+  "instructionsSha256": "18ae3754222c66fe3f3d550da5eb810d9a2be7c32414e6426c1788299462933c",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Draw two cuts through the same two-process message history. The first cut includes receiving M on process B but excludes its earlier send on A. The second includes the send but stops before the receive. Explain why one cut is inconsistent and how the other records M in flight. A reader should learn the rule from the relationship between the arrows and the local states."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "bac1e9f2e9b55ca4bed39fcfba32894af6c8b41c98574688e77193ef889995b0",
+  "firstTextMs": 7560,
+  "firstRenderedPanelMs": 24023,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 24023,
+      "renderMs": 141.05
+    }
+  ],
+  "usage": {
+    "input_tokens": 1586,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1035,
+    "output_tokens_details": {
+      "reasoning_tokens": 166
+    },
+    "total_tokens": 2621,
+    "attribution": {
+      "items": {
+        "msg_016801a0f7269ccd016b0c4f275b4487d2ad422b9c3232d4fe": {
+          "input_tokens": 88,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 88,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_016801a0f7269ccd016b0c4f2ce97487d2b23158ccbb44dd42": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 869,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 869
+            }
+          ]
+        },
+        "rs_016801a0f7269ccd016b0c4f2cd64487d289725bf935c2c3ae": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 166
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1496,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 24024,
+  "charsPerSecond": 136,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"A Cut Cannot Include a Receive Without Its Send\",\n  \"height\": 400,\n  \"program\": \"const blue=colors.blue.ink, red=colors.red.ink, teal=colors.teal.ink, ink='#172538', muted='#526174'; const txt=(x,y,s,size,c=ink,a='start',bold=false)=>draw('text',{x,y,fill:c,'font-size':size,'font-weight':bold?700:400,'text-anchor':a},s); function panel(o,bad){const c=bad?red:teal, a=bad?111:220, b=bad?366:268, yA=141,yB=235; draw('rect',{x:o+1,y:5,width:472,height:327,rx:13,fill:'#fff',stroke:'#d8e0ea'}); txt(o+22,36,bad?'Inconsistent Cut':'Consistent Cut',23,c,'start',true); draw('rect',{x:o+22,y:52,width:16,height:12,rx:2,fill:'#e5edf7'}); txt(o+45,63,'Included past',15,muted); draw('line',{x1:o+167,x2:o+191,y1:58,y2:58,stroke:c,'stroke-width':2.5,'stroke-dasharray':'5 4'}); txt(o+198,63,'Cut',15,muted); txt(o+340,63,'Time',15,muted); fig.arrow([o+379,58],[o+438,58],muted); const l=64, r=439, s=157, t=325; fig.path([[o+l,120],[o+a,120],[o+a,yA],[o+b,yB],[o+b,256],[o+l,256],[o+l,120]],'none','#e5edf7',0); for(const [name,y] of [['A',yA],['B',yB]]){txt(o+28,y+6,name,20,ink,'start',true); fig.arrow([o+l,y],[o+r,y],muted);} draw('polyline',{points:(o+a)+',120 '+(o+a)+','+yA+' '+(o+b)+','+yB+' '+(o+b)+',256',fill:'none',stroke:c,'stroke-width':2.5,'stroke-dasharray':'6 5'}); fig.arrow([o+s,yA],[o+t,yB],blue); fig.circle(o+s,yA,5,blue); fig.circle(o+t,yB,5,blue); txt(o+s,111,'Send M',16,blue,'middle',true); txt(o+t,262,'Receive M',16,blue,'middle',true); txt(o+245,180,'M',17,blue,'start',true); for(const [x,y] of [[a,yA],[b,yB]]) draw('circle',{cx:o+x,cy:y,r:4.5,fill:'#fff',stroke:c,'stroke-width':2}); txt(o+23,292,'A:',16,ink,'start',true); txt(o+46,292,bad?'before send':'after send',16); txt(o+237,292,'B:',16,ink,'start',true); txt(o+260,292,bad?'after receive':'before receive',16); txt(o+23,317,bad?'M is received with no included send.':'The A → B channel state contains M.',17,c,'start',true); } panel(13,true); panel(512,false); draw('rect',{x:14,y:347,width:971,height:43,rx:9,fill:'#eef3f9'}); txt(32,374,'Follow M:',17,ink,'start',true); txt(121,374,'An included receive requires its send. An included send without its receive leaves M in flight.',17);\"\n}",
+  "status": "complete",
+  "elapsedMs": 24024,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 30,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 30,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "consistent-cut-causal-arrow--sol--gap.png",
+    "sha256": "061f5e0d65fa97a51bd10cbf429af1e4e51178a574ca24642e9b74d606e4c0e4"
+  }
+}

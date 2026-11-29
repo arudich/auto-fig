@@ -1,0 +1,83 @@
+{
+  "id": "linear-stability-two-integration-rules",
+  "model": "gpt-6.2-sol",
+  "condition": "app",
+  "commands": [],
+  "prompt": "Compare explicit Euler and backward Euler for y′=−4y, y(0)=1, at a time step of 0.6. Show why the continuous solution decays but one discretization alternates with growing amplitude. Connect the update algebra to concrete sample values over the same time axis and show where the stability decision comes from.",
+  "instructionsSha256": "7dc90f187deab94ff6331655d17a3a0d878c41909de33f00a46248a7c369280c",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Compare explicit Euler and backward Euler for y′=−4y, y(0)=1, at a time step of 0.6. Show why the continuous solution decays but one discretization alternates with growing amplitude. Connect the update algebra to concrete sample values over the same time axis and show where the stability decision comes from."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 5960,
+  "usage": {
+    "input_tokens": 7465,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1517,
+    "output_tokens_details": {
+      "reasoning_tokens": 195
+    },
+    "total_tokens": 8982,
+    "attribution": {
+      "items": {
+        "msg_0fc748f85c3990fc016b0c4005a7ec87d281a7701717ca7de7": {
+          "input_tokens": 86,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 86,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0fc748f85c3990fc016b0c400b3b4887d28ed6b841c055bb82": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1322,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1322
+            }
+          ]
+        },
+        "rs_0fc748f85c3990fc016b0c400b262887d2850c1e3a519673f0": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 195
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 7377,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "The matrix label '$y_{n+1}=y_n-4hy_{n+1}\\\\;\\\\Rightarrow\\\\;y_{n+1}=y_n/(1+4h)$' is too wide. Use a wider block or a shorter label.",
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"euler\",\"kind\":\"composition\",\"headline\":\"Euler Stability: Why Explicit Euler Grows at a Step of 0.6\",\"title\":\"Same Equation, Same Starting Value, Same Time Grid\",\"titleRole\":\"subtitle\",\"span\":\"full\",\"roles\":{\"exact\":[\"blue\",\"Continuous Solution\"],\"explicit\":[\"red\",\"Explicit Euler\"],\"backward\":[\"teal\",\"Backward Euler\"]},\"rows\":[[\"trajectory\"],[\"samples\"],[\"updates\"],[\"stability\"]],\"data\":{\"explicit\":[[0,1],[0.6,-1.4],[1.2,1.96],[1.8,-2.744],[2.4,3.8416]],\"backward\":[[0,1],[0.6,0.29411764705882354],[1.2,0.08650519031141869],[1.8,0.0254427030327702],[2.4,0.007483147950814286]]},\"blocks\":{\"trajectory\":{\"kind\":\"frames\",\"setup\":\"$y'=-4y,\\\\quad y(0)=1,\\\\quad t_n=0.6n$. The exact solution $y(t)=e^{-4t}$ stays positive and decays to zero.\",\"x\":\"Time t\",\"y\":\"Solution Value\",\"limits\":[-0.1,2.55,-3.15,4.3],\"base\":[[\"guide\",[[0,0],[2.4,0]],\"\",\"neutral\"],[\"curve\",[\"exp(-4*x)\",[0,2.4]],\"\",\"@exact\"],[\"path\",{\"$ref\":\"backward\"},\"\",\"@backward\"],[\"points\",{\"$ref\":\"backward\"},\"\",\"@backward\"],[\"path\",{\"$ref\":\"explicit\"},\"\",\"@explicit\"],[\"points\",{\"$ref\":\"explicit\"},\"\",\"@explicit\"]],\"frames\":[{}],\"footer\":\"Dots are Euler iterates. Connecting segments only guide the eye.\"},\"samples\":{\"kind\":\"matrix\",\"title\":\"Values at the Same Times (Rounded to Four Decimal Places)\",\"cols\":[\"$t_n$\",\"0\",\"0.6\",\"1.2\",\"1.8\",\"2.4\"],\"rows\":[\"Continuous Solution\",\"Explicit Euler\",\"Backward Euler\"],\"values\":[[[\"$e^{-4t_n}$\",\"@exact\"],[1,\"@exact\"],[0.0907,\"@exact\"],[0.0082,\"@exact\"],[0.0007,\"@exact\"],[0.0001,\"@exact\"]],[[\"$(-1.4)^n$\",\"@explicit\"],[1,\"@explicit\"],[-1.4,\"@explicit\"],[1.96,\"@explicit\"],[-2.744,\"@explicit\"],[3.8416,\"@explicit\"]],[[\"$(5/17)^n$\",\"@backward\"],[1,\"@backward\"],[0.2941,\"@backward\"],[0.0865,\"@backward\"],[0.0254,\"@backward\"],[0.0075,\"@backward\"]]]},\"updates\":{\"kind\":\"matrix\",\"title\":\"The Slope Evaluation Point Determines the Step Multiplier R\",\"cols\":[\"Slope Used\",\"Update With Step Size $h$\",\"Multiplier at $h=0.6$\"],\"rows\":[\"Explicit Euler\",\"Backward Euler\"],\"values\":[[[\"Old: $-4y_n$\",\"@explicit\"],[\"$y_{n+1}=y_n-4hy_n=(1-4h)y_n$\",\"@explicit\"],[\"$R=1-2.4=-1.4$\",\"@explicit\"]],[[\"New: $-4y_{n+1}$\",\"@backward\"],[\"$y_{n+1}=y_n-4hy_{n+1}\\\\;\\\\Rightarrow\\\\;y_{n+1}=y_n/(1+4h)$\",\"@backward\"],[\"$R=1/3.4=5/17$\",\"@backward\"]]]},\"stability\":{\"kind\":\"vector\",\"title\":\"The Sign Controls Alternation; the Magnitude Controls Decay\",\"height\":245,\"program\":\"const r=colors.explicit.ink,b=colors.backward.ink,k='#283442',m='#5d6875'; const x=q=>100+(q+1.6)*285, y=93; fig.text(500,22,'After n steps: yₙ = Rⁿy₀. Decay requires |R| < 1.',22,k); fig.rect({x:x(-1),y:y-12,width:x(1)-x(-1),height:24,fill:'#e4edf0',rx:4}); fig.line([x(-1.6),y],[x(1.32),y],m,2); for(const q of [-1,0,1]){fig.line([x(q),y-13],[x(q),y+13],m,2);fig.text(x(q),y+30,q===-1?'−1':String(q),17,k);} fig.text(x(1.32)+20,y,'R',19,k); fig.text((x(-1)+x(1))/2,56,'Decay Region: −1 < R < 1',18,k); const re=1-4*0.6, rb=1/(1+4*0.6); for(const [q,c] of [[re,r],[rb,b]]){fig.circle(x(q),y,7,c);fig.line([x(q),y+9],[x(q),143],c,2);} fig.text(x(re)+14,159,'Explicit: −1.4',20,r); fig.text(x(re)+14,185,'Flips; grows by ×1.4',18,r); fig.text(x(rb)+33,159,'Backward: 5/17',20,b); fig.text(x(rb)+33,185,'Keeps sign; shrinks by ×5/17',18,b); fig.text(500,226,'Explicit: −1 < 1 − 4h < 1 iff 0 < h < 0.5.  Backward: 0 < 1/(1 + 4h) < 1 for every h > 0.',18,k);\"}}}",
+  "status": "failed",
+  "elapsedMs": 31830
+}

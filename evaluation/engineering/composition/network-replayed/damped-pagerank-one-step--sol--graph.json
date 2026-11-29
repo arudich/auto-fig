@@ -1,0 +1,47 @@
+{
+  "id": "damped-pagerank-one-step",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "graph",
+  "sourceBatch": "composition/network-extension",
+  "source": "damped-pagerank-one-step--sol--graph.json",
+  "originalStatus": "complete",
+  "rawSha256": "814736fbcf05cfb218086ef1065e4e8439a7b96cfaf546747dfbb2c75099d0a2",
+  "rendererSha256": "761332032bac7f04880c887e999e8451ad96c09432d90f6d601ebab0ab41dcb8",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "C Gains an Extra Incoming Link",
+      "height": 550,
+      "program": "const blue=colors.blue.ink, teal=colors.teal.ink, ink=colors.black.ink, gray=colors.neutral.ink; const t=(x,y,s,z=18,c=ink,a='middle')=>fig.text(x,y,s,z,c,a); const box=(x,y,width,height,fill,stroke)=>draw('rect',{x,y,width,height,rx:12,fill,stroke,'stroke-width':1.5}); t(500,31,'Start evenly: each page holds $1/3 = 8/24$.',23); t(55,75,'FOLLOW LINKS · 75%',17,blue,'start'); t(945,75,'Each page sends $6/24$, split evenly across its outgoing links.',17,gray,'end'); for(const [x,name] of [[195,'C'],[500,'A'],[827,'B']]){box(x-29,98,58,38,colors.blue.fill,blue);t(x,124,name,22,blue);} fig.arrow([195,137],[195,202],blue); fig.arrow([489,137],[489,202],blue); fig.arrow([522,137],[745,202],blue); fig.arrow([827,137],[827,202],blue); t(195,223,'$6/24$',19,blue); t(489,223,'$3/24$',19,blue); t(745,223,'$3/24$',19,blue); t(827,223,'$6/24$',19,blue); fig.arrow([195,229],[195,258],blue); fig.arrow([489,229],[489,258],blue); fig.arrow([745,229],[745,258],blue); fig.arrow([827,229],[827,258],blue); for(const [x,name,total] of [[195,'A','$8/24$'],[489,'B','$5/24$'],[786,'C','$11/24$']]){box(x-107,263,214,68,name==='C'?colors.blue.fill:'white',name==='C'?blue:gray);t(x,289,'Page '+name,18);t(x,316,total,25,name==='C'?blue:ink);fig.arrow([x,406],[x,339],teal);t(x+14,370,'$+2/24$',18,teal,'start');} fig.line([195,406],[786,406],teal,2); t(490,437,'TELEPORT · 25%',17,teal); t(490,462,'Pool $6/24$ from the three starting pages and inject $2/24$ into each destination.',17,gray); fig.line([95,489],[905,489],gray,1); t(500,523,'A sends the same amount to B and C. Only C also gets B’s $6/24$.',21);",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 22,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 146,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 146,
+      "renderMs": 146.22
+    }
+  ],
+  "totalMs": 146,
+  "charsPerSecond": 11889,
+  "status": "complete"
+}

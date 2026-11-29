@@ -1,0 +1,310 @@
+{
+  "id": "phase-run-length-frequency",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "First Differences Cancel DC and Double Alternation",
+      "rows": [
+        [
+          "rule"
+        ],
+        [
+          "constant"
+        ],
+        [
+          "alternating"
+        ],
+        [
+          "outcomes"
+        ]
+      ],
+      "roles": {
+        "pair": [
+          "blue",
+          "Neighbor Pair for the First Output"
+        ]
+      },
+      "blocks": {
+        "rule": {
+          "kind": "steps",
+          "items": [
+            [
+              "Neighbor Pair",
+              "$y[n]=x[n]-x[n-1]$",
+              "blue",
+              "Subtract the previous input from the current one and place the result at the current index. Continue each input pattern back to $n=-1$ so the first output is defined at $n=0$."
+            ]
+          ]
+        },
+        "constant": {
+          "kind": "matrix",
+          "title": "Constant Input",
+          "cols": [
+            "$n=-1$",
+            "$n=0$",
+            "$n=1$",
+            "$n=2$",
+            "$n=3$"
+          ],
+          "rows": [
+            "Input $x[n]$",
+            "Output $y[n]$"
+          ],
+          "values": [
+            [
+              [
+                2,
+                "@pair"
+              ],
+              [
+                2,
+                "@pair"
+              ],
+              2,
+              2,
+              2
+            ],
+            [
+              null,
+              [
+                "$2-2=0$",
+                "@pair"
+              ],
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "alternating": {
+          "kind": "matrix",
+          "title": "Alternating Input",
+          "cols": [
+            "$n=-1$",
+            "$n=0$",
+            "$n=1$",
+            "$n=2$",
+            "$n=3$"
+          ],
+          "rows": [
+            "Input $x[n]$",
+            "Output $y[n]$"
+          ],
+          "values": [
+            [
+              [
+                -2,
+                "@pair"
+              ],
+              [
+                2,
+                "@pair"
+              ],
+              -2,
+              2,
+              -2
+            ],
+            [
+              null,
+              [
+                "$2-(-2)=4$",
+                "@pair"
+              ],
+              -4,
+              4,
+              -4
+            ]
+          ]
+        },
+        "outcomes": {
+          "kind": "steps",
+          "style": "compare",
+          "items": [
+            [
+              "Equal Neighbors",
+              "Zero DC response",
+              "neutral",
+              "$x[n-1]=x[n]$, so $y[n]=0$."
+            ],
+            [
+              "Opposite Neighbors",
+              "Twice the input magnitude",
+              "teal",
+              "$x[n-1]=-x[n]$, so $y[n]=2x[n]$ and the output still alternates."
+            ]
+          ]
+        }
+      },
+      "height": 722,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "rule",
+              "x": 24,
+              "width": 952,
+              "height": 135
+            }
+          ]
+        },
+        {
+          "top": 193,
+          "blocks": [
+            {
+              "id": "constant",
+              "x": 24,
+              "width": 952,
+              "height": 161
+            }
+          ]
+        },
+        {
+          "top": 379,
+          "blocks": [
+            {
+              "id": "alternating",
+              "x": 24,
+              "width": 952,
+              "height": 161
+            }
+          ]
+        },
+        {
+          "top": 565,
+          "blocks": [
+            {
+              "id": "outcomes",
+              "x": 24,
+              "width": 952,
+              "height": 132
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "Explain the first-difference filter y[n] = x[n] − x[n−1]. Compare a constant sequence with an alternating equal-amplitude sequence, and connect the visible neighboring samples to zero DC response and a doubled alternating magnitude. Keep input and output time indices aligned, including the convention chosen for the first sample.",
+  "instructionsSha256": "81f89149199fbff4c721fd79ebd659f060bc95797146770fbbda4e9bdccf27b7",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain the first-difference filter y[n] = x[n] − x[n−1]. Compare a constant sequence with an alternating equal-amplitude sequence, and connect the visible neighboring samples to zero DC response and a doubled alternating magnitude. Keep input and output time indices aligned, including the convention chosen for the first sample."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "a92d35849021814548fe929d39a06337463cc52242cddca4e62080323ea10793",
+  "firstTextMs": 5828,
+  "firstRenderedPanelMs": 15692,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 15692,
+      "renderMs": 2.2
+    }
+  ],
+  "usage": {
+    "input_tokens": 1266,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 725,
+    "output_tokens_details": {
+      "reasoning_tokens": 190
+    },
+    "total_tokens": 1991,
+    "attribution": {
+      "items": {
+        "msg_0d0b1acf36d138f7016b0c4490e09087d2bf73dd4826f2ba36": {
+          "input_tokens": 81,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 81,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0d0b1acf36d138f7016b0c4496593c87d2b0e180a1e03f4105": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 535,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 535
+            }
+          ]
+        },
+        "rs_0d0b1acf36d138f7016b0c449647cc87d29414b060cf0cc958": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 190
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1183,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 15693,
+  "charsPerSecond": 158,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"First Differences Cancel DC and Double Alternation\",\n  \"rows\": [[\"rule\"], [\"constant\"], [\"alternating\"], [\"outcomes\"]],\n  \"roles\": {\n    \"pair\": [\"blue\", \"Neighbor Pair for the First Output\"]\n  },\n  \"blocks\": {\n    \"rule\": {\n      \"kind\": \"steps\",\n      \"items\": [\n        [\"Neighbor Pair\", \"$y[n]=x[n]-x[n-1]$\", \"blue\", \"Subtract the previous input from the current one and place the result at the current index. Continue each input pattern back to $n=-1$ so the first output is defined at $n=0$.\"]\n      ]\n    },\n    \"constant\": {\n      \"kind\": \"matrix\",\n      \"title\": \"Constant Input\",\n      \"cols\": [\"$n=-1$\", \"$n=0$\", \"$n=1$\", \"$n=2$\", \"$n=3$\"],\n      \"rows\": [\"Input $x[n]$\", \"Output $y[n]$\"],\n      \"values\": [\n        [[2, \"@pair\"], [2, \"@pair\"], 2, 2, 2],\n        [null, [\"$2-2=0$\", \"@pair\"], 0, 0, 0]\n      ]\n    },\n    \"alternating\": {\n      \"kind\": \"matrix\",\n      \"title\": \"Alternating Input\",\n      \"cols\": [\"$n=-1$\", \"$n=0$\", \"$n=1$\", \"$n=2$\", \"$n=3$\"],\n      \"rows\": [\"Input $x[n]$\", \"Output $y[n]$\"],\n      \"values\": [\n        [[-2, \"@pair\"], [2, \"@pair\"], -2, 2, -2],\n        [null, [\"$2-(-2)=4$\", \"@pair\"], -4, 4, -4]\n      ]\n    },\n    \"outcomes\": {\n      \"kind\": \"steps\",\n      \"style\": \"compare\",\n      \"items\": [\n        [\"Equal Neighbors\", \"Zero DC response\", \"neutral\", \"$x[n-1]=x[n]$, so $y[n]=0$.\"],\n        [\"Opposite Neighbors\", \"Twice the input magnitude\", \"teal\", \"$x[n-1]=-x[n]$, so $y[n]=2x[n]$ and the output still alternates.\"]\n      ]\n    }\n  }\n}",
+  "status": "complete",
+  "elapsedMs": 15693,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 46,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 46,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "phase-run-length-frequency--sol--native.png",
+    "sha256": "5544a0c27a2b1299d72cd29367ce863d3ef62837b6a28e6f3c5a309b9374284a"
+  }
+}

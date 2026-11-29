@@ -1,0 +1,287 @@
+{
+  "id": "polarization-phasor-cancellation",
+  "model": "gpt-6.2-sol",
+  "condition": "catalog",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "How Phase Offset Changes the Resultant Amplitude",
+      "layout": "row",
+      "setup": "The reference stays fixed at $x(t)=\\cos(\\omega t)$. The second displacement is $y(t)=\\cos(\\omega t+\\phi)$. Both have unit amplitude; only the phase offset $\\phi$ changes.",
+      "key": "",
+      "x": "Time phase $\\omega t$ (rad)",
+      "y": "Displacement (in units of the input amplitude)",
+      "limits": [
+        -3.2,
+        3.2,
+        -2.35,
+        2.55
+      ],
+      "functions": {
+        "reference": "cos(x)",
+        "reinforced": "2*cos(x)",
+        "quadrature": "-sin(x)",
+        "partial": "cos(x)-sin(x)",
+        "opposite": "-cos(x)",
+        "cancelled": "0"
+      },
+      "base": [
+        [
+          "curve",
+          [
+            "reference",
+            [
+              -3.14159,
+              3.14159
+            ]
+          ],
+          "",
+          "blue"
+        ]
+      ],
+      "frames": [
+        {
+          "label": "$\\phi=0$ · Reinforcement",
+          "note": "The two inputs coincide (blue).",
+          "marks": [
+            [
+              "curve",
+              [
+                "reinforced",
+                [
+                  -3.14159,
+                  3.14159
+                ]
+              ],
+              "",
+              "purple"
+            ],
+            [
+              "point",
+              [
+                "reinforced",
+                0
+              ],
+              "Amplitude $2$",
+              "purple"
+            ]
+          ]
+        },
+        {
+          "label": "$\\phi=\\pi/2$ · Partial Reinforcement",
+          "marks": [
+            [
+              "curve",
+              [
+                "quadrature",
+                [
+                  -3.14159,
+                  3.14159
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "curve",
+              [
+                "partial",
+                [
+                  -3.14159,
+                  3.14159
+                ]
+              ],
+              "",
+              "purple"
+            ],
+            [
+              "guide",
+              [
+                [
+                  -0.785398,
+                  0
+                ],
+                [
+                  "partial",
+                  -0.785398
+                ]
+              ],
+              "",
+              "neutral"
+            ],
+            [
+              "point",
+              [
+                "partial",
+                -0.785398
+              ],
+              "Amplitude $\\sqrt{2}\\approx1.41$",
+              "purple"
+            ]
+          ]
+        },
+        {
+          "label": "$\\phi=\\pi$ · Cancellation",
+          "note": "The inputs are equal and opposite at every instant.",
+          "marks": [
+            [
+              "curve",
+              [
+                "opposite",
+                [
+                  -3.14159,
+                  3.14159
+                ]
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "curve",
+              [
+                "cancelled",
+                [
+                  -3.14159,
+                  3.14159
+                ]
+              ],
+              "",
+              "purple"
+            ],
+            [
+              "point",
+              [
+                "cancelled",
+                0
+              ],
+              "Amplitude $0$",
+              "purple"
+            ]
+          ]
+        }
+      ],
+      "footer": "At $90^\\circ$, the sum peaks between the two input peaks. There, each input contributes $1/\\sqrt{2}$, so the sum reaches $\\sqrt{2}$ rather than $2$. · Blue: reference $x$ · Orange: shifted displacement $y$ · Purple: sum $x+y$",
+      "height": 540,
+      "span": "full",
+      "title": ""
+    }
+  ],
+  "prompt": "Show how two equal-amplitude sinusoidal displacements at one point interfere as their phase offset changes. Compare offsets 0, π/2, and π. Identify the resulting amplitudes and demonstrate with vector addition or a shared time plot why the 90-degree case is between perfect reinforcement and cancellation. Use the same x(t)=cos(ωt) reference in all three examples.",
+  "instructionsSha256": "2330debd633178d2d50f264edbf53a07dbc5ef0a04211df314b41065af01ed84",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Show how two equal-amplitude sinusoidal displacements at one point interfere as their phase offset changes. Compare offsets 0, π/2, and π. Identify the resulting amplitudes and demonstrate with vector addition or a shared time plot why the 90-degree case is between perfect reinforcement and cancellation. Use the same x(t)=cos(ωt) reference in all three examples."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 8552,
+  "firstRenderedPanelMs": 20407,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 20407,
+      "renderMs": 32.79
+    }
+  ],
+  "usage": {
+    "input_tokens": 1362,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 944,
+    "output_tokens_details": {
+      "reasoning_tokens": 285
+    },
+    "total_tokens": 2306,
+    "attribution": {
+      "items": {
+        "msg_001fc7dacd39191f016b0c3aaede4c87d2935a217c70fd423e": {
+          "input_tokens": 94,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 94,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_001fc7dacd39191f016b0c3ab7021487d2b1e250af27ccd662": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 659,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 659
+            }
+          ]
+        },
+        "rs_001fc7dacd39191f016b0c3ab6f08887d2bf95b30e64a0ab70": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 285
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1266,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 20408,
+  "charsPerSecond": 170,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"frames\",\n  \"headline\": \"How Phase Offset Changes the Resultant Amplitude\",\n  \"layout\": \"row\",\n  \"setup\": \"The reference stays fixed at $x(t)=\\\\cos(\\\\omega t)$. The second displacement is $y(t)=\\\\cos(\\\\omega t+\\\\phi)$. Both have unit amplitude; only the phase offset $\\\\phi$ changes.\",\n  \"key\": \"Blue: reference $x$ · Orange: shifted displacement $y$ · Purple: sum $x+y$\",\n  \"x\": \"Time phase $\\\\omega t$ (rad)\",\n  \"y\": \"Displacement (in units of the input amplitude)\",\n  \"limits\": [-3.2, 3.2, -2.35, 2.55],\n  \"functions\": {\n    \"reference\": \"cos(x)\",\n    \"reinforced\": \"2*cos(x)\",\n    \"quadrature\": \"-sin(x)\",\n    \"partial\": \"cos(x)-sin(x)\",\n    \"opposite\": \"-cos(x)\",\n    \"cancelled\": \"0\"\n  },\n  \"base\": [\n    [\"curve\", [\"reference\", [-3.14159, 3.14159]], \"\", \"blue\"]\n  ],\n  \"frames\": [\n    {\n      \"label\": \"$\\\\phi=0$ · Reinforcement\",\n      \"note\": \"The two inputs coincide (blue).\",\n      \"marks\": [\n        [\"curve\", [\"reinforced\", [-3.14159, 3.14159]], \"\", \"purple\"],\n        [\"point\", [\"reinforced\", 0], \"Amplitude $2$\", \"purple\"]\n      ]\n    },\n    {\n      \"label\": \"$\\\\phi=\\\\pi/2$ · Partial Reinforcement\",\n      \"marks\": [\n        [\"curve\", [\"quadrature\", [-3.14159, 3.14159]], \"\", \"orange\"],\n        [\"curve\", [\"partial\", [-3.14159, 3.14159]], \"\", \"purple\"],\n        [\"guide\", [[-0.785398, 0], [\"partial\", -0.785398]], \"\", \"neutral\"],\n        [\"point\", [\"partial\", -0.785398], \"Amplitude $\\\\sqrt{2}\\\\approx1.41$\", \"purple\"]\n      ]\n    },\n    {\n      \"label\": \"$\\\\phi=\\\\pi$ · Cancellation\",\n      \"note\": \"The inputs are equal and opposite at every instant.\",\n      \"marks\": [\n        [\"curve\", [\"opposite\", [-3.14159, 3.14159]], \"\", \"orange\"],\n        [\"curve\", [\"cancelled\", [-3.14159, 3.14159]], \"\", \"purple\"],\n        [\"point\", [\"cancelled\", 0], \"Amplitude $0$\", \"purple\"]\n      ]\n    }\n  ],\n  \"footer\": \"At $90^\\\\circ$, the sum peaks between the two input peaks. There, each input contributes $1/\\\\sqrt{2}$, so the sum reaches $\\\\sqrt{2}$ rather than $2$.\"\n}",
+  "status": "complete",
+  "elapsedMs": 20408,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 53,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 53,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "polarization-phasor-cancellation--sol--catalog.png",
+    "sha256": "d1d3584cd5a0d7ce96563d3fbd2fe26369851ba1bdf0f7695649cc04f235d16d"
+  }
+}

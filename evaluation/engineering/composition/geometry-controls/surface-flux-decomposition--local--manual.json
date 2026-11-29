@@ -1,0 +1,105 @@
+{
+  "id": "surface-flux-decomposition",
+  "condition": "manual",
+  "model": "local",
+  "mode": "local",
+  "sourceBytes": 1779,
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Only the Normal Component Contributes to Flux",
+      "rows": [
+        "direction",
+        "outcomes"
+      ],
+      "roles": {
+        "field": [
+          "blue",
+          "Field"
+        ],
+        "flux": [
+          "teal",
+          "Across the Surface"
+        ]
+      },
+      "blocks": {
+        "direction": {
+          "kind": "vector",
+          "title": "Resolve the Field at the Surface",
+          "height": 356,
+          "program": "\nfunction makeProjection([left,top,w,h],[lo,hi]){\n const a=35*Math.PI/180,e=26*Math.PI/180;\n const p=([x,y,z])=>[y*Math.cos(a)-x*Math.sin(a),\n   (x*Math.cos(a)+y*Math.sin(a))*Math.sin(e)-z*Math.cos(e)];\n const bounds=[lo[0],hi[0]].flatMap(x=>[lo[1],hi[1]].flatMap(y=>[lo[2],hi[2]].map(z=>p([x,y,z]))));\n const xs=bounds.map(v=>v[0]),ys=bounds.map(v=>v[1]);\n const aX=Math.min(...xs),bX=Math.max(...xs),aY=Math.min(...ys),bY=Math.max(...ys);\n const s=Math.min(w/(bX-aX),h/(bY-aY));\n function at(v){const [x,y]=p(v);return [left+w/2+s*(x-(aX+bX)/2),top+h/2+s*(y-(aY+bY)/2)];}\n return {at,line:(a,b,c,s)=>fig.line(at(a),at(b),c,s),arrow:(a,b,c)=>fig.arrow(at(a),at(b),c),\n  path:(v,c,f,w)=>fig.path(v.map(at),c,f,w),label:(v,t,c)=>fig.callout(at(v),t,c)};\n}\n\nconst p=makeProjection([34,42,w-68,h-78],[[-1,-1,0],[2,2,3]]) ;\nconst wind=colors.field.ink,normal=colors.flux.ink,plane=colors.neutral.ink;\np.path([[-1,-1,0],[1,-1,0],[1,1,0],[-1,1,0]],plane,'#e6ecee',2);\np.arrow([0,0,0],[2,1,3],wind);\np.arrow([0,0,0],[2,1,0],colors.neutral.ink);\np.arrow([2,1,0],[2,1,3],normal);\np.arrow([-.76,-.76,0],[-.76,-.76,1.35],plane);\np.label([-.76,-.76,1.35],'Surface Normal',plane);\np.label([1.5,.75,2.25],'Field (2, 1, 3)',wind);\np.label([2,1,1.7],'Normal Component 3',normal);\np.label([1,1,0],'Area 4',plane);\n"
+        },
+        "outcomes": {
+          "kind": "steps",
+          "style": "results",
+          "items": [
+            [
+              "Along the Surface",
+              "0",
+              "neutral"
+            ],
+            [
+              "Across the Surface",
+              "3 × 4 = 12",
+              "@flux"
+            ]
+          ]
+        }
+      },
+      "height": 579,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "direction",
+              "x": 24,
+              "width": 952,
+              "height": 400
+            }
+          ]
+        },
+        {
+          "top": 458,
+          "blocks": [
+            {
+              "id": "outcomes",
+              "x": 24,
+              "width": 952,
+              "height": 96
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 11,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 119,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 119,
+      "renderMs": 109.63
+    }
+  ],
+  "totalMs": 119,
+  "charsPerSecond": 14981,
+  "status": "complete"
+}

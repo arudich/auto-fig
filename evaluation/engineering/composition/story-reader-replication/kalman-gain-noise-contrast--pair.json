@@ -1,0 +1,105 @@
+{
+  "model": "gpt-6.2-sol",
+  "order": [
+    "app",
+    "native"
+  ],
+  "rubricSha256": "fea8153fdf78ff44ad5d026e7efc7d2bc2743bb05e5febaf3d559592779f2bd5",
+  "imageSha256": [
+    "8b77fbc8e988aa84fd126da61b1e20025787659651a55e0c5c38d482cefa3119",
+    "f0855fe3e24dfee8492282545abbd6ac5ca1b9c93e5b5a3fcfdb1b5b316bd66d"
+  ],
+  "status": "complete",
+  "usage": {
+    "input_tokens": 9201,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 572,
+    "output_tokens_details": {
+      "reasoning_tokens": 178
+    },
+    "total_tokens": 9773,
+    "attribution": {
+      "items": {
+        "msg_05dd2536447ce811016b0c4e1befc887d2a85703d5ab309cf1": {
+          "input_tokens": 8920,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 5,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 5041,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 3872,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_05dd2536447ce811016b0c4e210ba487d2889f81adc9f50571": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 394,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 394
+            }
+          ]
+        },
+        "rs_05dd2536447ce811016b0c4e20e2e487d28bf2de00f7cd2bad": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 178
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 279,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "review": {
+    "traceA": "The title identifies a scalar Kalman update with the same prediction (0) and measurement (3) at two noise levels. The labeled arrows show that measurement variances of 1 and 16 move the estimate 80% and 20% of the gap, respectively. The noisier case ends closer to the prediction (0.6 vs. 2.4) and retains more state variance (3.2 vs. 0.8).",
+    "traceB": "The title says a noisier measurement pulls less. From the shared guides at 0 and 3, the shorter purple arrow leads to a mean of 0.6 rather than 2.4, and the aligned variance column shows 3.2 rather than 0.8. The noisier reading shifts the estimate less and leaves it more uncertain.",
+    "choice": "A",
+    "reason": "A labels each arrow with the fraction of the gap it covers and gives the equations linking measurement variance to both the shift and the remaining state variance. B makes the results easy to compare, but leaves R undefined and does not show how the gain determines the state variance.",
+    "readinessA": "revise",
+    "readinessB": "revise",
+    "sharedObstacle": "The lower row labels name the readings or noise levels, not the updated estimates. In both figures, the reader has to look to the footer to confirm that the capped bars show one standard deviation of the state estimate on either side of its mean, not the spread of the measurement noise.",
+    "repair": "Label the two lower rows as updates in both figures. In A, mask the dashed prediction guide behind the mean and shift labels it crosses. In B, define R as measurement variance beside the gain formula and add the updated state variance equation, (1 − K) × 4."
+  },
+  "elapsedMs": 13345,
+  "raw": "{\n  \"traceA\": \"The title identifies a scalar Kalman update with the same prediction (0) and measurement (3) at two noise levels. The labeled arrows show that measurement variances of 1 and 16 move the estimate 80% and 20% of the gap, respectively. The noisier case ends closer to the prediction (0.6 vs. 2.4) and retains more state variance (3.2 vs. 0.8).\",\n  \"traceB\": \"The title says a noisier measurement pulls less. From the shared guides at 0 and 3, the shorter purple arrow leads to a mean of 0.6 rather than 2.4, and the aligned variance column shows 3.2 rather than 0.8. The noisier reading shifts the estimate less and leaves it more uncertain.\",\n  \"choice\": \"A\",\n  \"reason\": \"A labels each arrow with the fraction of the gap it covers and gives the equations linking measurement variance to both the shift and the remaining state variance. B makes the results easy to compare, but leaves R undefined and does not show how the gain determines the state variance.\",\n  \"readinessA\": \"revise\",\n  \"readinessB\": \"revise\",\n  \"sharedObstacle\": \"The lower row labels name the readings or noise levels, not the updated estimates. In both figures, the reader has to look to the footer to confirm that the capped bars show one standard deviation of the state estimate on either side of its mean, not the spread of the measurement noise.\",\n  \"repair\": \"Label the two lower rows as updates in both figures. In A, mask the dashed prediction guide behind the mean and shift labels it crosses. In B, define R as measurement variance beside the gain formula and add the updated state variance equation, (1 − K) × 4.\"\n}"
+}

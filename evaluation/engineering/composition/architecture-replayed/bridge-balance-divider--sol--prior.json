@@ -1,0 +1,56 @@
+{
+  "id": "bridge-balance-divider",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "prior",
+  "sourceBatch": "composition/architecture",
+  "source": "bridge-balance-divider--sol--prior.json",
+  "originalStatus": "complete",
+  "rawSha256": "a5a47de304bc963949740dd269668339a5b94658129c3bb918de8f3a2aa5d504",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Wheatstone Bridge: Zero Voltage at Equal Divider Ratios",
+      "title": "Worked example · 9 V supply and ideal voltmeter",
+      "height": 500,
+      "views": [
+        {
+          "label": "Balanced",
+          "rightBottom": 6
+        },
+        {
+          "label": "Only the Lower-Right Resistor Changes",
+          "rightBottom": 9
+        }
+      ],
+      "program": "const ink='#182633', blue='#176486', orange='#b44918', muted='#526473'; const rb=view.rightBottom, changed=rb!==6, right=changed?orange:blue; const l=w*0.23, r=w*0.77, c=w/2, top=78, mid=239, bot=383; const il=9/(2+4), ir=9/(3+rb), vl=il*4, vr=ir*rb, dv=vl-vr; const tx=(x,y,s,n=18,k=ink)=>fig.text(x,y,s,n,k); const ln=(x1,y1,x2,y2,k=ink)=>fig.line([x1,y1],[x2,y2],k,2); function resistor(x,y,k){const p=[[x,y-25]]; for(let i=0;i<8;i++)p.push([x+(i%2?8:-8),y-19+i*38/7]); p.push([x,y+25]); fig.path(p,k,'none',2.5);} function branch(x,a,b,k,side){ln(x,top,x,139); resistor(x,164,ink); ln(x,189,x,mid); ln(x,mid,x,293); resistor(x,318,k); ln(x,343,x,bot); tx(x+side*40,170,'$'+a+'\\\\,\\\\Omega$',17); tx(x+side*40,324,'$'+b+'\\\\,\\\\Omega$',17,k);} tx(c,29,view.label,19); tx(c,63,'$+9\\\\,\\\\mathrm{V}$',18); ln(l,top,r,top); ln(l,bot,r,bot); tx(c,406,'$0\\\\,\\\\mathrm{V}$',18); branch(l,2,4,ink,-1); branch(r,3,rb,right,1); fig.arrow([l+17,92],[l+17,125],blue); tx(l+71,113,'$'+il.toFixed(2)+'\\\\,\\\\mathrm{A}$',16,blue); fig.arrow([r-17,92],[r-17,125],right); tx(r-71,113,'$'+ir.toFixed(2)+'\\\\,\\\\mathrm{A}$',16,right); ln(l,mid,c-23,mid); ln(c+23,mid,r,mid); draw('circle',{cx:c,cy:mid,r:23,fill:'white',stroke:ink,'stroke-width':2}); tx(c,mid+6,'V',20); tx(c-35,mid-10,'+',16); tx(c+35,mid-10,'−',16); fig.circle(l,mid,5,blue); fig.circle(r,mid,5,right); tx(l,mid-15,'$'+vl+'\\\\,\\\\mathrm{V}$',18,blue); tx(r,mid-15,'$'+vr+'\\\\,\\\\mathrm{V}$',18,right); tx(c,mid+49,'Ideal meter: no current through it',15,muted); const reading=dv===0?'0':'-0.75'; tx(c,443,'$V_{L}-V_{R}='+reading+'\\\\,\\\\mathrm{V}$',23,right); tx(c,476,'Midpoint fractions of 9 V: $\\\\frac{4}{2+4}'+(changed?'\\\\ne':'=')+'\\\\frac{'+rb+'}{3+'+rb+'}$',17);"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 36,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 172,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 172,
+      "renderMs": 172.22
+    }
+  ],
+  "totalMs": 172,
+  "charsPerSecond": 12225,
+  "status": "complete"
+}

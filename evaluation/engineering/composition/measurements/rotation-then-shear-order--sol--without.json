@@ -1,0 +1,225 @@
+{
+  "id": "rotation-then-shear-order",
+  "model": "gpt-6.2-sol",
+  "condition": "without",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Order Changes Where the Corner Lands",
+      "roles": {
+        "corner": [
+          "orange",
+          "Marked Corner P"
+        ],
+        "square": [
+          "blue",
+          "Transformed Square"
+        ]
+      },
+      "rows": [
+        [
+          "rules"
+        ],
+        [
+          "diagram"
+        ],
+        [
+          "takeaway"
+        ]
+      ],
+      "blocks": {
+        "rules": {
+          "kind": "steps",
+          "style": "compare",
+          "items": [
+            [
+              "Rotate 90° Counterclockwise",
+              "$R(x,y)=(-y,x)$"
+            ],
+            [
+              "Shear Horizontally",
+              "$S(x,y)=(x+y,y)$"
+            ]
+          ]
+        },
+        "diagram": {
+          "kind": "vector",
+          "height": 510,
+          "program": "const ink=colors.black.ink, blue=colors.square.ink, fill=colors.square.fill, orange=colors.corner.ink, muted=colors.neutral.ink; const O=[[0,0],[1,0],[1,1],[0,1]], R=([x,y])=>[-y,x], S=([x,y])=>[x+y,y]; const rows=[{name:'Rotate, Then Shear', shapes:[O,O.map(R),O.map(R).map(S)], actions:['Rotate','Shear'], shift:'1 unit right'},{name:'Shear, Then Rotate', shapes:[O,O.map(S),O.map(S).map(R)], actions:['Shear','Rotate'],shift:'1 unit up'}]; const xs=[w*.164,w*.5,w*.836], u=Math.min(44,w*.045); rows.forEach((row,i)=>{const y=18+i*250; if(i) fig.line([w*.035,y-17],[w*.965,y-17],'#dbe2e8',1); fig.text(w*.035,y+11,row.name,22,ink,'start'); row.shapes.forEach((v,j)=>{const c=xs[j], top=y+49; const f=fig.frame([c-2.5*u,top,5*u,3*u],[-2.5,2.5],[-.5,2.5]); const p=(x,y)=>f.at(x,y); for(let k=-2;k<=2;k++) fig.line(p(k,-.5),p(k,2.5),'#e4eaf0',1); for(let k=0;k<=2;k++) fig.line(p(-2.5,k),p(2.5,k),'#e4eaf0',1); fig.arrow(p(-2.5,0),p(2.5,0),muted); fig.arrow(p(0,-.5),p(0,2.5),muted); const ax=p(2.5,0), ay=p(0,2.5); fig.text(ax[0]+5,ax[1]+5,'x',13,muted,'start'); fig.text(ay[0]+8,ay[1]+4,'y',13,muted,'start'); draw('polygon',{points:v.map(a=>p(...a).join(',')).join(' '),fill:fill,'fill-opacity':.65,stroke:blue,'stroke-width':2.6,'stroke-linejoin':'round'}); const q=v[2], a=p(...q); if(j===2){const b=p(-1,1); fig.arrow(b,a,orange); draw('circle',{cx:b[0],cy:b[1],r:4.4,fill:'white',stroke:orange,'stroke-width':2}); const tx=i===0?(a[0]+b[0])/2:b[0]-12; const ty=i===0?b[1]-13:(a[1]+b[1])/2+5; fig.text(tx,ty,row.shift,14,orange,i===0?'middle':'end');} draw('circle',{cx:a[0],cy:a[1],r:5.8,fill:orange,stroke:'white','stroke-width':1.6}); const coords=q.join(', ').replace(/-/g,'−'); fig.text(c,top+3*u+25,'P  ('+coords+')',18,orange,'middle'); if(j<2){const m=(c+xs[j+1])/2, yy=top+1.5*u; fig.text(m,yy-12,row.actions[j],15,ink,'middle'); fig.arrow([m-23,yy],[m+23,yy],muted);}});});"
+        },
+        "takeaway": {
+          "kind": "steps",
+          "style": "results",
+          "items": [
+            [
+              "Same Corner, Different Landing",
+              "$S(R(P))=(0,1)\\;\\ne\\;R(S(P))=(-1,2)$",
+              "@corner",
+              "The open dot marks where rotation alone puts P. Shear after rotating and the shift stays horizontal. Shear first and the rotation turns that rightward shift upward."
+            ]
+          ]
+        }
+      },
+      "height": 847,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "rules",
+              "x": 24,
+              "y": 33,
+              "width": 952,
+              "height": 88
+            }
+          ]
+        },
+        {
+          "top": 146,
+          "blocks": [
+            {
+              "id": "diagram",
+              "x": 24,
+              "y": 146,
+              "width": 952,
+              "height": 510
+            }
+          ]
+        },
+        {
+          "top": 681,
+          "blocks": [
+            {
+              "id": "takeaway",
+              "x": 24,
+              "y": 681,
+              "width": 952,
+              "height": 141
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "Explain visually why rotating then shearing a unit square gives a different result than shearing then rotating. Use a 90° counterclockwise rotation and the shear (x,y)→(x+y,y). Carry one marked corner or edge all the way from the original into both outcomes so a reader can tell what actually changed.",
+  "instructionsSha256": "29b55acb25457bf84898c415061e6bb131edb76aa488b0f1d0d42f2c7fc15d69",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain visually why rotating then shearing a unit square gives a different result than shearing then rotating. Use a 90° counterclockwise rotation and the shear (x,y)→(x+y,y). Carry one marked corner or edge all the way from the original into both outcomes so a reader can tell what actually changed."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "bac1e9f2e9b55ca4bed39fcfba32894af6c8b41c98574688e77193ef889995b0",
+  "firstTextMs": 13489,
+  "firstRenderedPanelMs": 34858,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 34858,
+      "renderMs": 133.98
+    }
+  ],
+  "usage": {
+    "input_tokens": 1557,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1600,
+    "output_tokens_details": {
+      "reasoning_tokens": 516
+    },
+    "total_tokens": 3157,
+    "attribution": {
+      "items": {
+        "msg_092e76434939d9ab016b0c4f30ef7c87d2aa2268aebc7f411d": {
+          "input_tokens": 83,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 83,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_092e76434939d9ab016b0c4f3db40487d2a3046bb3d94cd9aa": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1084,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1084
+            }
+          ]
+        },
+        "rs_092e76434939d9ab016b0c4f3da34887d297e5ef9cf2210591": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1472,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 34860,
+  "charsPerSecond": 133,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"Order Changes Where the Corner Lands\",\n  \"roles\": {\n    \"corner\": [\"orange\", \"Marked Corner P\"],\n    \"square\": [\"blue\", \"Transformed Square\"]\n  },\n  \"rows\": [[\"rules\"], [\"diagram\"], [\"takeaway\"]],\n  \"blocks\": {\n    \"rules\": {\n      \"kind\": \"steps\",\n      \"style\": \"compare\",\n      \"items\": [\n        [\"Rotate 90° Counterclockwise\", \"$R(x,y)=(-y,x)$\"],\n        [\"Shear Horizontally\", \"$S(x,y)=(x+y,y)$\"]\n      ]\n    },\n    \"diagram\": {\n      \"kind\": \"vector\",\n      \"height\": 510,\n      \"program\": \"const ink=colors.black.ink, blue=colors.square.ink, fill=colors.square.fill, orange=colors.corner.ink, muted=colors.neutral.ink; const O=[[0,0],[1,0],[1,1],[0,1]], R=([x,y])=>[-y,x], S=([x,y])=>[x+y,y]; const rows=[{name:'Rotate, Then Shear', shapes:[O,O.map(R),O.map(R).map(S)], actions:['Rotate','Shear'], shift:'1 unit right'},{name:'Shear, Then Rotate', shapes:[O,O.map(S),O.map(S).map(R)], actions:['Shear','Rotate'],shift:'1 unit up'}]; const xs=[w*.164,w*.5,w*.836], u=Math.min(44,w*.045); rows.forEach((row,i)=>{const y=18+i*250; if(i) fig.line([w*.035,y-17],[w*.965,y-17],'#dbe2e8',1); fig.text(w*.035,y+11,row.name,22,ink,'start'); row.shapes.forEach((v,j)=>{const c=xs[j], top=y+49; const f=fig.frame([c-2.5*u,top,5*u,3*u],[-2.5,2.5],[-.5,2.5]); const p=(x,y)=>f.at(x,y); for(let k=-2;k<=2;k++) fig.line(p(k,-.5),p(k,2.5),'#e4eaf0',1); for(let k=0;k<=2;k++) fig.line(p(-2.5,k),p(2.5,k),'#e4eaf0',1); fig.arrow(p(-2.5,0),p(2.5,0),muted); fig.arrow(p(0,-.5),p(0,2.5),muted); const ax=p(2.5,0), ay=p(0,2.5); fig.text(ax[0]+5,ax[1]+5,'x',13,muted,'start'); fig.text(ay[0]+8,ay[1]+4,'y',13,muted,'start'); draw('polygon',{points:v.map(a=>p(...a).join(',')).join(' '),fill:fill,'fill-opacity':.65,stroke:blue,'stroke-width':2.6,'stroke-linejoin':'round'}); const q=v[2], a=p(...q); if(j===2){const b=p(-1,1); fig.arrow(b,a,orange); draw('circle',{cx:b[0],cy:b[1],r:4.4,fill:'white',stroke:orange,'stroke-width':2}); const tx=i===0?(a[0]+b[0])/2:b[0]-12; const ty=i===0?b[1]-13:(a[1]+b[1])/2+5; fig.text(tx,ty,row.shift,14,orange,i===0?'middle':'end');} draw('circle',{cx:a[0],cy:a[1],r:5.8,fill:orange,stroke:'white','stroke-width':1.6}); const coords=q.join(', ').replace(/-/g,'−'); fig.text(c,top+3*u+25,'P  ('+coords+')',18,orange,'middle'); if(j<2){const m=(c+xs[j+1])/2, yy=top+1.5*u; fig.text(m,yy-12,row.actions[j],15,ink,'middle'); fig.arrow([m-23,yy],[m+23,yy],muted);}});});\"\n    },\n    \"takeaway\": {\n      \"kind\": \"steps\",\n      \"style\": \"results\",\n      \"items\": [\n        [\"Same Corner, Different Landing\", \"$S(R(P))=(0,1)\\\\;\\\\ne\\\\;R(S(P))=(-1,2)$\", \"@corner\", \"The open dot marks where rotation alone puts P. Shear after rotating and the shift stays horizontal. Shear first and the rotation turns that rightward shift upward.\"]\n      ]\n    }\n  }\n}",
+  "status": "complete",
+  "elapsedMs": 34860,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 36,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 36,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "rotation-then-shear-order--sol--without.png",
+    "sha256": "ae1ec0ce6f76543b32678ae06898ae0a8f644d9f887e9126bca80a9f7312f2e8"
+  }
+}

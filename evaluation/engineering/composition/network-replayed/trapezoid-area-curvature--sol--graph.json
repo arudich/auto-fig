@@ -1,0 +1,69 @@
+{
+  "id": "trapezoid-area-curvature",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "graph",
+  "sourceBatch": "composition/network-extension",
+  "source": "trapezoid-area-curvature--sol--graph.json",
+  "originalStatus": "failed",
+  "rawSha256": "14a8f95df9b84b07a9979ca0900828ae7b5644a893249662f077cb5ff3d5bc96",
+  "rendererSha256": "761332032bac7f04880c887e999e8451ad96c09432d90f6d601ebab0ab41dcb8",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "The Chord Explains the Trapezoid Error",
+      "height": 488,
+      "data": {
+        "plots": [
+          {
+            "left": 82,
+            "title": "Convex",
+            "tone": "blue",
+            "formula": "$f(x)=x^2$",
+            "exact": "$\\int_0^1 x^2\\,dx=\\frac{1}{3}$",
+            "position": "Chord above curve",
+            "result": "Overestimate by $\\frac{1}{6}$"
+          },
+          {
+            "left": 582,
+            "title": "Concave",
+            "tone": "teal",
+            "formula": "$g(x)=2x-x^2$",
+            "exact": "$\\int_0^1 (2x-x^2)\\,dx=\\frac{2}{3}$",
+            "position": "Chord below curve",
+            "result": "Underestimate by $\\frac{1}{6}$"
+          }
+        ]
+      },
+      "program": "const ink=colors.black.ink, muted=colors.neutral.ink, gap=colors.orange; fig.line([147,25],[183,25],ink,3); fig.text(194,30,'Shared chord $y=x$',17,ink,'start'); draw('rect',{x:475,y:17,width:18,height:15,rx:2,fill:gap.fill,stroke:gap.ink}); fig.text(503,30,'Area between chord and curve',17,ink,'start'); fig.text(500,59,'Same endpoints: $(0,0)$ and $(1,1)$. Area under the chord: $\\frac{1}{2}$.',17,muted,'middle'); fig.line([500,85],[500,455],colors.neutral.fill,1.5); data.plots.forEach((d,i)=>{const c=colors[d.tone], L=d.left, W=333, T=132, H=220, M=L+W/2; const p=fig.frame([L,T,W,H],[0,1,0,1]); const f=x=>i===0?x*x:2*x-x*x; const trace=Array.from({length:101},(_,j)=>p.at(j/100,f(j/100))); const A=p.at(0,0), B=p.at(1,1), C=p.at(1,0); draw('text',{x:M,y:92,'text-anchor':'middle','font-size':22,'font-weight':700,fill:ink},d.title); fig.text(M,116,d.formula,17,c.ink,'middle'); fig.path([...trace,C,A],'none',c.fill,0); fig.path([...trace,A],'none',gap.fill,0); p.line([0,1],[1,1],colors.neutral.fill,1); p.line([1,0],[1,1],colors.neutral.fill,1); p.line([0,0],[1,0],muted,1.5); p.line([0,0],[0,1],muted,1.5); p.line([1,-0.018],[1,0.018],muted,1.5); p.line([-0.012,1],[0.012,1],muted,1.5); fig.path(trace,c.ink,'none',3.5); fig.line(A,B,ink,2.6); p.line([0.5,0.5],[0.5,f(0.5)],gap.ink,2); fig.circle(A[0],A[1],4,ink); fig.circle(B[0],B[1],4,ink); fig.text(L-12,T+5,'$1$',15,muted,'end'); fig.text(L-10,T+H+20,'$0$',15,muted,'end'); fig.text(L+W,T+H+20,'$1$',15,muted,'middle'); fig.text(L+W+23,T+H+5,'$x$',16,muted,'middle'); fig.text(L-22,T+28,'$y$',16,muted,'middle'); fig.text(M,403,d.exact,21,c.ink,'middle'); fig.text(M,431,d.position,16,ink,'middle'); fig.text(M,455,d.result,18,gap.ink,'middle');});",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 23,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 157,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 157,
+      "renderMs": 157.32
+    }
+  ],
+  "totalMs": 157,
+  "charsPerSecond": 14710,
+  "status": "complete"
+}

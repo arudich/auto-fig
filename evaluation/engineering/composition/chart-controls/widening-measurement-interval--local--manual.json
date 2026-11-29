@@ -1,0 +1,71 @@
+{
+  "id": "widening-measurement-interval",
+  "model": "local",
+  "mode": "local",
+  "condition": "manual",
+  "sourceBytes": 1352,
+  "commands": [
+    {
+      "kind": "vector",
+      "height": 420,
+      "program": "\nconst f=fig.frame([86,52,865,301],data.x,data.y);\nconst [xmin,xmax]=data.x,[ymin,ymax]=data.y;\nconst neutral='#4f6472',grid='#dce5ec';\nfor(const tick of data.xTicks){\n const p=f.at(tick,ymin);fig.line(p,f.at(tick,ymax),grid,1);\n fig.text(p[0],368,tick,15,neutral);\n}\nfor(const tick of data.yTicks){\n const p=f.at(xmin,tick);fig.line(p,f.at(xmax,tick),grid,1);\n fig.text(p[0]-8,p[1],tick,15,neutral,'end');\n}\nf.line([xmin,ymin],[xmax,ymin],neutral,1.5);f.line([xmin,ymin],[xmin,ymax],neutral,1.5);\nfig.text(86,35,data.yLabel,17,'#263445','start'); fig.text(518.5,388,data.xLabel,17,'#263445');\n\nconst center=x=>3+.42*x, a=x=>center(x)+.5+.18*x, b=x=>center(x)-.5-.18*x;\n\nconst curve=Array.from({length:513},(_,i)=>data.x[0]+(data.x[1]-data.x[0])*i/512);\nf.path([...curve.map(x=>[x,Math.max(a(x),b(x))]),...curve.slice().reverse().map(x=>[x,Math.min(a(x),b(x))])],\n       'none',colors.orange.fill,0);\n\nf.curve(center,0,10,colors.blue.ink);\nfig.callout(f.at(7,center(7)),'Same Predicted Trend',colors.blue.ink);\nfig.callout(f.at(9,a(9)),'Wider Interval',colors.orange.ink);\n",
+      "data": {
+        "x": [
+          0,
+          10
+        ],
+        "y": [
+          0,
+          10
+        ],
+        "xTicks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "yTicks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "xLabel": "Time (s)",
+        "yLabel": "Predicted Distance (m)"
+      },
+      "op": "panel",
+      "id": "main",
+      "headline": "The Prediction Interval Widens With Time",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 16,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 120,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 120,
+      "renderMs": 119.82
+    }
+  ],
+  "totalMs": 120,
+  "charsPerSecond": 11278,
+  "status": "complete"
+}

@@ -1,0 +1,134 @@
+{
+  "id": "boundary-admission-rules",
+  "model": "gpt-6.2-sol",
+  "condition": "full",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "rate-limit",
+      "kind": "vector",
+      "span": "full",
+      "headline": "Fixed-Window Rate Limits Can Admit a Burst Across a Boundary",
+      "title": "Same Arrivals, Same Limit: Two Accepted Requests per Four Ticks",
+      "titleRole": "subtitle",
+      "height": 485,
+      "program": "const first=3,last=9,W=4,cap=2,ticks=Array.from({length:12},(_,i)=>i+1),arr=ticks.filter(t=>t>=first&&t<=last),start=t=>1+W*Math.floor((t-1)/W);const run=lo=>{const accepted=[],prior={};for(const t of arr){prior[t]=accepted.filter(a=>a>=lo(t));if(prior[t].length<cap)accepted.push(t);}return {accepted,prior};};const fixed=run(start),sliding=run(t=>t-W+1);const ink='#182935',muted='#52616c',line='#a6b2bc',blue='#355f97',pale='#d9e8fa',yes='#146c5a',yesBG='#c4e8dd',no='#a12e36',noBG='#f9d9d8';const s=59,x=t=>207+s*(t-1),left=t=>x(t)-s/2;const text=(xx,y,str,n=18,c=ink,a='middle',bold=false)=>draw('text',{x:xx,y,'font-size':n,fill:c,'text-anchor':a,'font-weight':bold?700:400},str);const rect=(xx,y,w,h,fill,stroke='none',rx=0)=>draw('rect',{x:xx,y,width:w,height:h,fill,stroke,rx});const ln=(x1,y1,x2,y2,c=line,width=1,dash)=>draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':width,...(dash?{'stroke-dasharray':dash}:{})});const dot=(xx,y,r,c)=>draw('circle',{cx:xx,cy:y,r,fill:c});const decision=(xx,y,ok)=>{rect(xx-16,y-15,32,30,ok?yesBG:noBG,ok?yes:no,6);text(xx,y+6,ok?'✓':'×',21,ok?yes:no,'middle',true);};decision(210,21,true);text(234,27,'Accepted',17,ink,'start');decision(349,21,false);text(373,27,'Rejected',17,ink,'start');dot(494,21,4,ink);text(507,27,'Request Arrives',17,ink,'start');text(20,65,'Tick',18,ink,'start',true);text(20,102,'Arrivals',18,ink,'start');for(const t of ticks){text(x(t),65,String(t),18);if(arr.includes(t))dot(x(t),96,5,ink);}text(20,145,'Fixed Window',19,ink,'start',true);text(20,170,'Budget Resets',16,muted,'start');for(const a of [1,5,9]){rect(left(a)+2,114,W*s-4,64,a===5?'#ebf2fa':'#f3f5f7',line,5);text((x(a)+x(a+3))/2,135,a+'–'+(a+3),16,muted);}for(const t of arr)decision(x(t),156,fixed.accepted.includes(t));ln(left(5),77,left(5),181,blue,2,'4 4');const b1=left(3)+4,b2=left(7)-4;draw('path',{d:'M '+b1+' 184 V 193 H '+b2+' V 184',stroke:blue,'stroke-width':2,fill:'none'});text((b1+b2)/2,215,'Ticks 3–6: Four Accepted in Four Ticks',18,blue,'middle',true);text(20,255,'Sliding Window',19,ink,'start',true);ln(left(1),250,left(13),250,'#dce2e7');for(const t of arr)decision(x(t),250,sliding.accepted.includes(t));ln(20,281,946,281,'#dce2e7');text(20,310,'What the Sliding Window Counts',20,ink,'start',true);text(20,335,'At tick $t$, look back from $t-3$ through $t$, inclusive. Reject if two are already accepted.',17,muted,'start');for(const [i,t] of [5,7].entries()){const y=352+i*52;const prior=sliding.prior[t];text(20,y+26,'At Tick '+t,18,ink,'start',true);rect(left(t-3)+2,y,W*s-4,41,'#f4f7fa',blue,5);for(let k=t-3;k<=t;k++){if(k===t){decision(x(k),y+20,sliding.accepted.includes(t));}else if(prior.includes(k)){decision(x(k),y+20,true);}else if(arr.includes(k)){decision(x(k),y+20,false);}else{text(x(k),y+26,'—',17,muted);}}text(left(t+1)+10,y+26,prior.length+' Already Accepted → '+(sliding.accepted.includes(t)?'Accept':'Reject'),16,ink,'start');}text(20,472,'By tick 7, tick 3 has aged out. The rejections at ticks 5 and 6 never used the budget.',17,muted,'start');"
+    }
+  ],
+  "prompt": "Explain why a fixed-window request limit can admit a burst across a boundary that a sliding window prevents. Requests arrive at ticks 3, 4, 5, 6, 7, 8 and 9. Both policies allow two accepted requests per four ticks. Fixed windows are ticks 1–4, 5–8, and 9–12. For the sliding window, count accepted requests in the inclusive range from the current tick minus 3 through the current tick. Rejected requests do not consume the budget.",
+  "instructionsSha256": "273d9bc8a31177966aeeb1e37217233caae651894d6136c11972ba24bba7bd2a",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain why a fixed-window request limit can admit a burst across a boundary that a sliding window prevents. Requests arrive at ticks 3, 4, 5, 6, 7, 8 and 9. Both policies allow two accepted requests per four ticks. Fixed windows are ticks 1–4, 5–8, and 9–12. For the sliding window, count accepted requests in the inclusive range from the current tick minus 3 through the current tick. Rejected requests do not consume the budget."
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 3785,
+  "firstRenderedPanelMs": 28337,
+  "panels": [
+    {
+      "id": "rate-limit",
+      "kind": "vector",
+      "readyMs": 28337,
+      "renderMs": 149.83
+    }
+  ],
+  "usage": {
+    "input_tokens": 6522,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1344,
+    "output_tokens_details": {
+      "reasoning_tokens": 101
+    },
+    "total_tokens": 7866,
+    "attribution": {
+      "items": {
+        "msg_0a771fcdf88015ab016b0c32d7483c87d28fdbca95c8afac94": {
+          "input_tokens": 125,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 125,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0a771fcdf88015ab016b0c32daa9f087d2ac677d7e50bc6d9d": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1243,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1243
+            }
+          ]
+        },
+        "rs_0a771fcdf88015ab016b0c32daa9f487d2bac480f8f5dfa5fd": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 101
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6395,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 28338,
+  "charsPerSecond": 134,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"rate-limit\",\"kind\":\"vector\",\"span\":\"full\",\"headline\":\"Fixed-Window Rate Limits Can Admit a Burst Across a Boundary\",\"title\":\"Same Arrivals, Same Limit: Two Accepted Requests per Four Ticks\",\"titleRole\":\"subtitle\",\"height\":485,\"program\":\"const first=3,last=9,W=4,cap=2,ticks=Array.from({length:12},(_,i)=>i+1),arr=ticks.filter(t=>t>=first&&t<=last),start=t=>1+W*Math.floor((t-1)/W);const run=lo=>{const accepted=[],prior={};for(const t of arr){prior[t]=accepted.filter(a=>a>=lo(t));if(prior[t].length<cap)accepted.push(t);}return {accepted,prior};};const fixed=run(start),sliding=run(t=>t-W+1);const ink='#182935',muted='#52616c',line='#a6b2bc',blue='#355f97',pale='#d9e8fa',yes='#146c5a',yesBG='#c4e8dd',no='#a12e36',noBG='#f9d9d8';const s=59,x=t=>207+s*(t-1),left=t=>x(t)-s/2;const text=(xx,y,str,n=18,c=ink,a='middle',bold=false)=>draw('text',{x:xx,y,'font-size':n,fill:c,'text-anchor':a,'font-weight':bold?700:400},str);const rect=(xx,y,w,h,fill,stroke='none',rx=0)=>draw('rect',{x:xx,y,width:w,height:h,fill,stroke,rx});const ln=(x1,y1,x2,y2,c=line,width=1,dash)=>draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':width,...(dash?{'stroke-dasharray':dash}:{})});const dot=(xx,y,r,c)=>draw('circle',{cx:xx,cy:y,r,fill:c});const decision=(xx,y,ok)=>{rect(xx-16,y-15,32,30,ok?yesBG:noBG,ok?yes:no,6);text(xx,y+6,ok?'✓':'×',21,ok?yes:no,'middle',true);};decision(210,21,true);text(234,27,'Accepted',17,ink,'start');decision(349,21,false);text(373,27,'Rejected',17,ink,'start');dot(494,21,4,ink);text(507,27,'Request Arrives',17,ink,'start');text(20,65,'Tick',18,ink,'start',true);text(20,102,'Arrivals',18,ink,'start');for(const t of ticks){text(x(t),65,String(t),18);if(arr.includes(t))dot(x(t),96,5,ink);}text(20,145,'Fixed Window',19,ink,'start',true);text(20,170,'Budget Resets',16,muted,'start');for(const a of [1,5,9]){rect(left(a)+2,114,W*s-4,64,a===5?'#ebf2fa':'#f3f5f7',line,5);text((x(a)+x(a+3))/2,135,a+'–'+(a+3),16,muted);}for(const t of arr)decision(x(t),156,fixed.accepted.includes(t));ln(left(5),77,left(5),181,blue,2,'4 4');const b1=left(3)+4,b2=left(7)-4;draw('path',{d:'M '+b1+' 184 V 193 H '+b2+' V 184',stroke:blue,'stroke-width':2,fill:'none'});text((b1+b2)/2,215,'Ticks 3–6: Four Accepted in Four Ticks',18,blue,'middle',true);text(20,255,'Sliding Window',19,ink,'start',true);ln(left(1),250,left(13),250,'#dce2e7');for(const t of arr)decision(x(t),250,sliding.accepted.includes(t));ln(20,281,946,281,'#dce2e7');text(20,310,'What the Sliding Window Counts',20,ink,'start',true);text(20,335,'At tick $t$, look back from $t-3$ through $t$, inclusive. Reject if two are already accepted.',17,muted,'start');for(const [i,t] of [5,7].entries()){const y=352+i*52;const prior=sliding.prior[t];text(20,y+26,'At Tick '+t,18,ink,'start',true);rect(left(t-3)+2,y,W*s-4,41,'#f4f7fa',blue,5);for(let k=t-3;k<=t;k++){if(k===t){decision(x(k),y+20,sliding.accepted.includes(t));}else if(prior.includes(k)){decision(x(k),y+20,true);}else if(arr.includes(k)){decision(x(k),y+20,false);}else{text(x(k),y+26,'—',17,muted);}}text(left(t+1)+10,y+26,prior.length+' Already Accepted → '+(sliding.accepted.includes(t)?'Accept':'Reject'),16,ink,'start');}text(20,472,'By tick 7, tick 3 has aged out. The rejections at ticks 5 and 6 never used the budget.',17,muted,'start');\"}",
+  "status": "complete",
+  "elapsedMs": 28338,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "rate-limit",
+        "labelCount": 55,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "rate-limit",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "rate-limit",
+          "labelCount": 55,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "boundary-admission-rules--sol--full.png",
+    "sha256": "d1414bf7ebf4d053daccbc50c55d7d5b170f99b75ec1258bd33fa674d831f366"
+  }
+}

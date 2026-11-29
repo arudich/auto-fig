@@ -1,0 +1,46 @@
+{
+  "id": "orbital-handoff-progression",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "sourceBatch": "composition/production-comparison",
+  "source": "orbital-handoff-progression--sol--native.json",
+  "originalStatus": "complete",
+  "rawSha256": "c06709574dcf1b2d55fa218f8a8f3c43bd94bb6555390f3f2ee4c59c144752f4",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "The Second Burn Makes It a Circle",
+      "height": 555,
+      "program": "const blue=colors.blue.ink, purple=colors.purple.ink, teal=colors.teal.ink, red=colors.red.ink, ink=colors.black.ink, gray=colors.neutral.ink; const cx=318, cy=278, s=104, ex=cx-s/2, rx=1.5*s, ry=Math.sqrt(2)*s, A=[cx+s,cy], B=[cx-2*s,cy]; const txt=(x,y,t,z=16,c=ink)=>fig.text(x,y,t,z,c,'start'); const path=(d,c,width,dash)=>draw('path',{d,fill:'none',stroke:c,'stroke-width':width,'stroke-dasharray':dash||'none','stroke-linecap':'round'}); const dot=(x,y,r,c)=>draw('circle',{cx:x,cy:y,r,fill:c}); const key=(x,y,label,c,dash)=>{path(`M ${x} ${y-5} h 24`,c,3,dash);txt(x+33,y,label,15);}; const craft=(x,y,angle,c)=>draw('path',{d:'M 12 0 L -8 -7 L -4 0 L -8 7 Z',transform:`translate(${x} ${y}) rotate(${angle})`,fill:c,stroke:'#ffffff','stroke-width':2,'stroke-linejoin':'round'}); const tag=(x,y,t)=>{dot(x,y,12,red);fig.text(x,y+5,t,14,'#ffffff','middle');}; key(48,37,'Inner circle · $r=1$',blue);key(210,37,'Transfer ellipse',purple);key(374,37,'Outer circle · $r=2$',teal); draw('circle',{cx,cy,r:2*s,fill:'none',stroke:teal,'stroke-width':2}); draw('circle',{cx,cy,r:s,fill:'none',stroke:blue,'stroke-width':2}); path(`M ${A[0]} ${cy} A ${rx} ${ry} 0 0 0 ${B[0]} ${cy}`,purple,3.5); path(`M ${B[0]} ${cy} A ${rx} ${ry} 0 0 0 ${A[0]} ${cy}`,purple,2.5,'7 7'); dot(cx,cy,7,ink);fig.text(cx,cy+27,'Central body',14,gray,'middle'); craft(cx,cy+s,0,blue);craft(ex,cy-ry,180,purple); const a=Math.PI/5; craft(cx+2*s*Math.cos(a),cy+2*s*Math.sin(a),a*180/Math.PI-90,teal); dot(...A,4,red);dot(...B,4,red);fig.arrow(A,[A[0],cy-66],red);fig.arrow(B,[B[0],cy+66],red);tag(A[0]+22,cy+19,'A');tag(B[0]-22,cy-19,'B'); key(90,518,'Path if Burn B is skipped',purple,'7 7'); txt(349,518,'▶  Same craft at three times',13,gray); fig.line([574,66],[574,503],'#d8dde5',1); txt(608,79,'Counterclockwise motion · $\\\\mu=1$',16,gray); tag(619,120,'A'); txt(643,126,'Burn 1: Enter the ellipse',22); txt(608,157,'At $r=1$, thrust forward (up here).'); txt(608,182,'Speed rises from $1.000$ to $1.155$.'); txt(608,207,'The opposite end now reaches $r=2$.'); tag(619,254,'B'); txt(643,260,'Burn 2: Circularize',22); txt(608,291,'At $r=2$, thrust forward (down here).'); txt(608,316,'Speed rises from $0.577$ to $0.707$,'); txt(608,340,'the circular speed at $r=2$.'); fig.line([608,372],[950,372],'#d8dde5',1); txt(608,407,'Without Burn 2',22,purple); txt(608,438,'The craft reaches $r=2$ but is too slow'); txt(608,463,'to stay there. It follows the dashed'); txt(608,488,'ellipse back to $r=1$.');",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 23,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 226,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 226,
+      "renderMs": 225.86
+    }
+  ],
+  "totalMs": 226,
+  "charsPerSecond": 11624,
+  "status": "complete"
+}

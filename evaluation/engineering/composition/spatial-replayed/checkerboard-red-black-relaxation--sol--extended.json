@@ -1,0 +1,46 @@
+{
+  "id": "checkerboard-red-black-relaxation",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "extended",
+  "sourceBatch": "composition/spatial-extension",
+  "source": "checkerboard-red-black-relaxation--sol--extended.json",
+  "originalStatus": "complete",
+  "rawSha256": "583aaf3d688e0ae83f6291efe5967af6c27ac1f14693f5be66d58e5030ab4c13",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Why Red–Black Sweeps Work In Place",
+      "height": 584,
+      "program": "const red=colors.red.ink, black=colors.black.ink, violet=colors.purple.ink, ink='#182332', muted='#4b596a', grid='#dbe2eb'; const txt=(x,y,s,n=17,c=ink,b=false,a='start')=>draw('text',{x,y,fill:c,'font-size':n,'font-weight':b?700:400,'font-family':'system-ui, sans-serif','text-anchor':a},s); const card=(x,y,ww,hh,fill)=>draw('rect',{x,y,width:ww,height:hh,rx:16,fill,stroke:'#dbe2eb','stroke-width':1.3}); const dot=(x,y,r,fill,stroke='none',sw=0)=>draw('circle',{cx:x,cy:y,r,fill,stroke,'stroke-width':sw}); const arrow=(a,b,c,gap=22)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1]), ux=(b[0]-a[0])/d,uy=(b[1]-a[1])/d;const p=[a[0]+15*ux,a[1]+15*uy],q=[b[0]-gap*ux,b[1]-gap*uy],r=[q[0]-9*ux,q[1]-9*uy];fig.line(p,r,c,2.7);fig.path([q,[r[0]-4.5*uy,r[1]+4.5*ux],[r[0]+4.5*uy,r[1]-4.5*ux],q],c,c,1);}; const patch=(left,top,ci,mode)=>{const p=(i,j)=>[left+76*i,top+54*j]; for(let j=0;j<3;j++)fig.line(p(0,j),p(3,j),grid,1.3);for(let i=0;i<4;i++)fig.line(p(i,0),p(i,2),grid,1.3);const dest=p(ci,1), src=mode==='diag'?[[2,0]]:[[ci-1,1],[ci+1,1],[ci,0],[ci,2]];for(const [i,j] of src)arrow(p(i,j),dest,mode==='diag'?violet:muted);dot(dest[0],dest[1],18,'none',mode==='diag'?violet:((ci+1)%2===0?red:black),2);if(mode==='diag'){const [x,y]=p(2,0);dot(x,y,17,'none',violet,2);}for(let j=0;j<3;j++)for(let i=0;i<4;i++){const [x,y]=p(i,j),label=j===1?(i===1?'A':i===2?'B':''):'';const used=(i===ci&&j===1)||src.some(([u,v])=>i===u&&j===v);const c=(i+j)%2===0?red:black;dot(x,y,used||label?11:7,c);if(label)txt(x,y+4.5,label,12,'#fff',true,'middle');}}; txt(24,27,'Each of the four axial neighbors has the opposite color.',22,ink,true);txt(24,53,'Arrows run from values read to the point overwritten.',16,muted); card(24,76,464,272,'#fbfcfe');card(512,76,464,272,'#fbfcfe');txt(48,110,'1  Update Red',23,red,true);txt(48,135,'Before any writes',16,muted);txt(536,110,'2  Update Black',23,black,true);txt(536,135,'After all red writes',16,muted);patch(142,164,1,'axial');patch(630,164,2,'axial');txt(256,310,'A reads four old black values.',18,ink,true,'middle');txt(744,310,'B reads four new red values, including A.',18,ink,true,'middle');txt(500,377,'Within either color, no update reads another point of that color. Order does not matter.',17,ink,true,'middle');card(24,402,952,158,'#faf8fe');patch(75,427,1,'diag');txt(376,443,'A Diagonal Breaks the Separation',22,violet,true);txt(376,477,'A diagonal step stays on the same color.',18,ink);txt(376,509,'With a nonzero diagonal term, red A reads another red point.',17,ink);txt(376,535,'Now that read can see an old or a new value, depending on update order.',16,muted);",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 19,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 113,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 113,
+      "renderMs": 112.85
+    }
+  ],
+  "totalMs": 113,
+  "charsPerSecond": 24368,
+  "status": "complete"
+}

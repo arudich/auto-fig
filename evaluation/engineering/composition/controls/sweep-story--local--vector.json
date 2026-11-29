@@ -1,0 +1,43 @@
+{
+  "id": "sweep-story",
+  "model": "local",
+  "mode": "local",
+  "condition": "vector",
+  "sourceBytes": 1776,
+  "commands": [
+    {
+      "kind": "vector",
+      "height": 657,
+      "program": "\nconst ink='#243347',n='#5e7476',color={A:'#355f97',B:'#99511b',C:'#146c5a'},fill={A:'#d9e8fa',B:'#ffe2c4',C:'#c4e8dd'};\nconst t=(x,y,s,f=19,c=ink,a='start')=>fig.text(x,y,s,f,c,a);\nfor(const [i,key] of ['A','B','C'].entries()){\n const x=29+i*165;fig.rect({x,y:13,width:17,height:17,fill:fill[key],rx:4});t(x+24,22,'Segment '+key,17,color[key]);\n}\nt(28,63,'Watch the Neighbors Meet',23);\nconst q=fig.frame([82,102,816,236],[0,4],[0,4]);\nfor(let i=0;i<5;i++){q.line([i,0],[i,4],'#dce5ec',1);q.line([0,i],[4,i],'#dce5ec',1);\n t(q.at(i,0)[0],356,String(i),16,n,'middle');t(62,q.at(0,i)[1],String(i),16,n,'end');}\nt(36,81,'Height',17,n);t(490,385,'Sweep Position',17,n,'middle');\nfor(const [[p,r],key] of [[[[.1,1],[3.9,3]],'A'],[[[.1,3],[3.9,1]],'B'],[[[.1,3.6],[3.9,3.6]],'C']]){\n q.line(p,r,color[key],3.5);t(921,q.at(...r)[1],key,19,color[key]);}\nq.line([2,0],[2,4],n,2);fig.circle(...q.at(2,2),7,n);t(q.at(2,0)[0]+12,110,'Sweep',17,n);\nt(28,432,'Read the Active Order',23);t(526,432,'Update the Neighbor Pair',23);\nt(216,472,'Before',17,n,'middle');t(369,472,'After',17,n,'middle');\nfor(const [i,[label,states]] of [['Highest',['C','C']],['Middle',['B','A']],['Lowest',['A','B']]].entries()){\n const y=511+47*i;t(28,y,label,19);\n states.forEach((key,j)=>{const x=153+153*j;fig.rect({x,y:y-19,width:125,height:38,fill:fill[key],rx:4});t(x+62,y,key,19,color[key],'middle');});\n}\nfor(const [i,[label,v]] of [['At the Crossing','A and B have the same height'],['After the Crossing','Their order swaps']].entries()){\n const y=466+81*i;fig.rect({x:526,y,width:440,height:68,fill:'#f0f4f3',rx:5});t(541,y+22,label,20);t(541,y+48,v,18);}\n",
+      "op": "panel",
+      "id": "main",
+      "headline": "Crossing Segments Swap Their Active Order",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 37,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 114,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 114,
+      "renderMs": 113.82
+    }
+  ],
+  "totalMs": 114,
+  "charsPerSecond": 15599,
+  "status": "complete"
+}

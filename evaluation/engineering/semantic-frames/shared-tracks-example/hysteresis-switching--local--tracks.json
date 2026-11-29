@@ -1,0 +1,267 @@
+{
+  "id": "hysteresis-switching",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "replayLabel": "Local Native Conversion",
+  "sourceBatch": "semantic-frames/fresh-transfer",
+  "source": "hysteresis-switching--sol--full.json",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "Hysteresis Keeps the Fan From Chattering",
+      "setup": "One temperature sequence. Both controllers start OFF.",
+      "limits": [
+        0.5,
+        9.5,
+        46.1,
+        53
+      ],
+      "x": "Sample Number",
+      "y": "Temperature (°C)",
+      "points": {
+        "Sample1": [
+          1,
+          47,
+          "black"
+        ],
+        "Sample2": [
+          2,
+          49,
+          "purple"
+        ],
+        "Sample3": [
+          3,
+          51,
+          "black"
+        ],
+        "Sample4": [
+          4,
+          49,
+          "black"
+        ],
+        "Sample5": [
+          5,
+          52,
+          "black"
+        ],
+        "Sample6": [
+          6,
+          49,
+          "purple"
+        ],
+        "Sample7": [
+          7,
+          51,
+          "black"
+        ],
+        "Sample8": [
+          8,
+          47,
+          "black"
+        ],
+        "Sample9": [
+          9,
+          49,
+          "black"
+        ]
+      },
+      "base": [
+        [
+          "area",
+          [
+            [
+              0.5,
+              48
+            ],
+            [
+              9.5,
+              48
+            ],
+            [
+              9.5,
+              52
+            ],
+            [
+              0.5,
+              52
+            ]
+          ],
+          "",
+          "teal"
+        ],
+        [
+          "path",
+          [
+            "Sample1",
+            "Sample2",
+            "Sample3",
+            "Sample4",
+            "Sample5",
+            "Sample6",
+            "Sample7",
+            "Sample8",
+            "Sample9"
+          ],
+          null,
+          "black"
+        ],
+        [
+          "guide",
+          [
+            [
+              0.5,
+              52
+            ],
+            [
+              9.5,
+              52
+            ]
+          ],
+          "52 °C · Switch ON",
+          "teal"
+        ],
+        [
+          "guide",
+          [
+            [
+              0.5,
+              50
+            ],
+            [
+              9.5,
+              50
+            ]
+          ],
+          "50 °C · Single Cutoff",
+          "blue"
+        ],
+        [
+          "guide",
+          [
+            [
+              0.5,
+              48
+            ],
+            [
+              9.5,
+              48
+            ]
+          ],
+          "48 °C · Switch OFF",
+          "teal"
+        ]
+      ],
+      "frames": [
+        {
+          "tracks": [
+            {
+              "label": "Single Cutoff",
+              "at": [
+                "Sample1",
+                "Sample2",
+                "Sample3",
+                "Sample4",
+                "Sample5",
+                "Sample6",
+                "Sample7",
+                "Sample8",
+                "Sample9"
+              ],
+              "states": [
+                "OFF",
+                "OFF",
+                "ON",
+                "OFF",
+                "ON",
+                "OFF",
+                "ON",
+                "OFF",
+                "OFF"
+              ],
+              "colors": {
+                "ON": "blue",
+                "OFF": "neutral"
+              }
+            },
+            {
+              "label": "With Hysteresis",
+              "at": [
+                "Sample1",
+                "Sample2",
+                "Sample3",
+                "Sample4",
+                "Sample5",
+                "Sample6",
+                "Sample7",
+                "Sample8",
+                "Sample9"
+              ],
+              "states": [
+                "OFF",
+                "OFF",
+                "OFF",
+                "OFF",
+                "ON",
+                "ON",
+                "ON",
+                "OFF",
+                "OFF"
+              ],
+              "colors": {
+                "ON": "teal",
+                "OFF": "neutral"
+              }
+            }
+          ],
+          "focus": [
+            "Sample2",
+            "Sample6"
+          ],
+          "unlabeled": [
+            "Sample1",
+            "Sample2",
+            "Sample3",
+            "Sample4",
+            "Sample5",
+            "Sample6",
+            "Sample7",
+            "Sample8",
+            "Sample9"
+          ]
+        }
+      ],
+      "footer": "Same 49 °C reading, different results. Step 2 stays OFF. Step 6 stays ON after the rise to 52 °C.",
+      "height": 532,
+      "span": "full",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 40,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "originalBytes": 2529,
+  "nativeBytes": 1550,
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 24,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 24,
+      "renderMs": 8.47
+    }
+  ],
+  "totalMs": 24,
+  "charsPerSecond": 65070
+}

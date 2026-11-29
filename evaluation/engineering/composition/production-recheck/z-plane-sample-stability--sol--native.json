@@ -1,0 +1,269 @@
+{
+  "id": "z-plane-sample-stability",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "sourceBatch": "composition/production-comparison",
+  "source": "z-plane-sample-stability--sol--native.json",
+  "originalStatus": "failed",
+  "rawSha256": "82b0d372f9a51f68ba80b3642b3fb68ae0c5525dea36ee167d92e8e98c853964",
+  "rendererSha256": "a92d35849021814548fe929d39a06337463cc52242cddca4e62080323ea10793",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Pole Radius Sets Decay or Growth",
+      "rows": [
+        [
+          "plane",
+          "rule"
+        ],
+        [
+          "samples"
+        ]
+      ],
+      "roles": {
+        "inside": [
+          "blue",
+          "Inside the Unit Circle"
+        ],
+        "outside": [
+          "orange",
+          "Outside the Unit Circle"
+        ]
+      },
+      "data": {
+        "radii": [
+          0.8,
+          1.1
+        ]
+      },
+      "blocks": {
+        "plane": {
+          "kind": "frames",
+          "title": "Complex Plane",
+          "x": "Real",
+          "y": "Imaginary",
+          "equal": true,
+          "limits": [
+            -1.2,
+            1.55,
+            -1.15,
+            1.3
+          ],
+          "points": {
+            "": [
+              0.565685,
+              0.565685,
+              "@inside"
+            ],
+            " ": [
+              0.777817,
+              0.777817,
+              "@outside"
+            ]
+          },
+          "base": [
+            [
+              "ellipse",
+              [
+                0,
+                0,
+                1,
+                1,
+                0
+              ],
+              "Unit circle",
+              "neutral"
+            ],
+            [
+              "line",
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.92,
+                  0.92
+                ]
+              ],
+              null,
+              "neutral"
+            ],
+            [
+              "label",
+              [
+                0.39,
+                0.13
+              ],
+              "45°",
+              "neutral"
+            ],
+            [
+              "point",
+              [
+                0.565685,
+                0.565685
+              ],
+              null,
+              "@inside"
+            ],
+            [
+              "point",
+              [
+                0.777817,
+                0.777817
+              ],
+              null,
+              "@outside"
+            ],
+            [
+              "line",
+              [
+                [
+                  0.565685,
+                  0.565685
+                ],
+                [
+                  0.72,
+                  0.4
+                ]
+              ],
+              null,
+              "@inside"
+            ],
+            [
+              "label",
+              [
+                1.02,
+                0.37
+              ],
+              "$r=0.8$",
+              "@inside"
+            ],
+            [
+              "line",
+              [
+                [
+                  0.777817,
+                  0.777817
+                ],
+                [
+                  0.91,
+                  1.0
+                ]
+              ],
+              null,
+              "@outside"
+            ],
+            [
+              "label",
+              [
+                1.15,
+                1.09
+              ],
+              "$r=1.1$",
+              "@outside"
+            ]
+          ],
+          "frames": [
+            {}
+          ]
+        },
+        "rule": {
+          "kind": "steps",
+          "style": "results",
+          "items": [
+            [
+              "Same Rotation",
+              "$p=r e^{i\\pi/4}$. Each power turns another $45^\\circ$, so the real-part pattern repeats every 8 samples apart from its scale."
+            ],
+            [
+              "Different Scale",
+              "$y[n]=\\operatorname{Re}(p^n)=r^n\\cos(n\\pi/4)$. The radius multiplies the amplitude envelope at every step."
+            ],
+            [
+              "Inside: Decay",
+              "$0.8^n\\to0$, so every real sample tends to zero.",
+              "@inside"
+            ],
+            [
+              "Outside: Growth",
+              "$1.1^n$ grows without bound. The samples still oscillate and cross zero, but their peaks grow.",
+              "@outside"
+            ]
+          ]
+        },
+        "samples": {
+          "kind": "vector",
+          "title": "Real Output Samples",
+          "height": 305,
+          "data": {
+            "$ref": "radii"
+          },
+          "program": "const rs=data; const ink=colors.black.ink, gray=colors.neutral.ink, tones=[colors.inside.ink,colors.outside.ink]; const gap=28, outer=16, pane=(w-2*outer-gap)/2; const dash=(pts,c,opacity)=>draw('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:c,'stroke-width':1.6,'stroke-dasharray':'5 5',opacity}); fig.text(w/2,17,'Same sample and amplitude scales  ·  dashed curves: amplitude envelopes',13,gray,'middle'); rs.forEach((r,j)=>{const l=outer+j*(pane+gap),c=tones[j],f=fig.frame([l+34,58,pane-46,199],[0,16],[-5,5]); fig.text(l+pane/2,41,j===0?'r = 0.8  ·  Decay':'r = 1.1  ·  Growth',17,c,'middle'); [-5,-2.5,0,2.5,5].forEach(v=>{draw('line',{x1:f.at(0,v)[0],y1:f.at(0,v)[1],x2:f.at(16,v)[0],y2:f.at(16,v)[1],stroke:gray,'stroke-width':v===0?1.3:1,opacity:v===0?.65:.2}); fig.text(l+29,f.at(0,v)[1]+4,String(v).replace('-','−'),11,gray,'end');}); [0,4,8,12,16].forEach(n=>{const a=f.at(n,-5); fig.line(a,[a[0],a[1]+4],gray,1); fig.text(a[0],a[1]+17,''+n,11,gray,'middle');}); fig.text(l+pane/2,295,'Sample n',13,ink,'middle'); [1,-1].forEach(s=>dash(Array.from({length:97},(_,i)=>f.at(i/6,s*r**(i/6))),c,.62)); for(let n=0;n<=16;n++){const v=n%4===2?0:r**n*Math.cos(n*Math.PI/4),q=f.at(n,v); fig.line(f.at(n,0),q,c,1.45); draw('circle',{cx:q[0],cy:q[1],r:n%8===0?4.4:3.25,fill:c,stroke:'white','stroke-width':.9});} });"
+        }
+      },
+      "height": 1028,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "plane",
+              "x": 24,
+              "width": 463,
+              "height": 421
+            },
+            {
+              "id": "rule",
+              "x": 513,
+              "width": 463,
+              "height": 596
+            }
+          ]
+        },
+        {
+          "top": 654,
+          "blocks": [
+            {
+              "id": "samples",
+              "x": 24,
+              "width": 952,
+              "height": 349
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 61,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 299,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 299,
+      "renderMs": 139.01
+    }
+  ],
+  "totalMs": 299,
+  "charsPerSecond": 11218,
+  "status": "complete"
+}

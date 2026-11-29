@@ -1,0 +1,49 @@
+{
+  "id": "cyclic-remainder-witness",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "app",
+  "sourceBatch": "composition/production-comparison",
+  "source": "cyclic-remainder-witness--sol--app.json",
+  "originalStatus": "complete",
+  "rawSha256": "5ff5cd92909c23f3cba806c63eac37ae91fb8b9596750a37b019851f1587f032",
+  "rendererSha256": "a92d35849021814548fe929d39a06337463cc52242cddca4e62080323ea10793",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "crc",
+      "kind": "vector",
+      "headline": "How a CRC Remainder Detects a Single Flipped Bit",
+      "title": "Modulo-2 Division With Message 1011 and Generator 1011",
+      "titleRole": "subtitle",
+      "span": "full",
+      "height": 704,
+      "program": "const ink='#233143',muted='#53647a',rule='#bcc7d4',blue='#355f97',blueFill='#d9e8fa',teal='#146c5a',tealFill='#c4e8dd',red='#a12e36',redFill='#f9d9d8'; const g=0b1011,m=0b1011,p=m<<3; function divide(n){let r=n,steps=[];for(let i=6;i>=3;i--)if(r&(1<<i)){const mask=g<<(i-3);r^=mask;steps.push({mask,r});}return {r,steps};} const s=divide(p),sent=p^s.r,flip=1,changed=sent^(1<<flip); const pow=['1','x','x²','x³','x⁴','x⁵','x⁶']; const bits=(n,k)=>n.toString(2).padStart(k,'0'); const poly=n=>pow.slice().reverse().filter((_,i)=>n&(1<<(6-i))).join(' + ')||'0'; function text(x,y,v,size=18,color=ink,anchor='start',bold=false){draw('text',{x,y,fill:color,'font-size':size,'text-anchor':anchor,'font-weight':bold?700:400,'dominant-baseline':'middle'},v);} function rect(x,y,width,height,fill,stroke='none',rx=8){draw('rect',{x,y,width,height,fill,stroke,rx});} function line(x,y,X,Y,stroke=rule,dash=''){draw('line',{x1:x,y1:y,x2:X,y2:Y,stroke,'stroke-width':1.5,'stroke-dasharray':dash});} function powers(x,y,d){for(let i=0;i<7;i++)text(x+i*d,y,pow[6-i],16,muted,'middle');} function row(n,x,y,d,{tail='',tailInk=ink,flipped=false}={}){if(tail)rect(x+3.55*d,y-16,2.9*d,32,tail);if(flipped)rect(x+(6-flip)*d-14,y-16,28,32,redFill,red,5);[...bits(n,7)].forEach((b,i)=>text(x+i*d,y,b,23,flipped&&i===6-flip?red:i>=4&&tail?tailInk:ink,'middle',true));} text(32,29,'1  Build the Codeword',24,ink,'start',true); text(32,66,'Message M:  '+bits(m,4)+'  ↔  '+poly(m),19); text(503,66,'Generator G:  '+bits(g,4)+'  ↔  '+poly(g),19); text(32,97,'Each bit is the coefficient of the power above it. Appending three zeros multiplies M by x³.',17,muted); const x=283,d=50; powers(x,132,d); text(32,167,'Append Three Zeros',18); row(p,x,167,d,{tail:blueFill,tailInk:blue}); text(641,167,'x³M = '+poly(p),18); text(32,207,'XOR With Shifted G',18); row(s.steps[0].mask,x,207,d); text(641,207,'x³G = '+poly(s.steps[0].mask),18); line(259,228,607,228); text(32,251,'Division Result',18); row(s.r,x,251,d,{tail:blueFill,tailInk:blue}); text(641,251,'Remainder R = '+bits(s.r,3),18,blue,'start',true); text(32,297,'Insert R Into the Last 3 Bits',18); row(sent,x,297,d,{tail:blueFill,tailInk:blue}); text(641,297,'Send '+bits(sent,7)+'  (x³M ⊕ R)',18,ink,'start',true); line(x+3.5*d,147,x+3.5*d,313,rule,'4 4'); line(32,329,968,329); text(32,358,'2  Divide Both Received Words by the Same Generator',24,ink,'start',true); function receive(left,n,bad){const yy=divide(n),X=left+183,D=37,c=bad?red:teal,fill=bad?redFill:tealFill;rect(left,384,457,251,'#ffffff',rule,12);text(left+17,409,bad?'Second Bit From the Right Flips':'No Bit Flips',19,ink,'start',true);powers(X,444,D);text(left+17,476,'Received',17);row(n,X,476,D,{flipped:bad});text(left+17,514,'XOR With x³G',17);row(yy.steps[0].mask,X,514,D);line(X-16,534,X+6*D+16,534);text(left+17,557,'Remainder',17,c,'start',true);row(yy.r,X,557,D,{tail:fill,tailInk:c});text(left+17,605,bits(yy.r,3)+'  →  '+(bad?'Error detected ('+poly(yy.r)+')':'Passes the remainder check'),19,c,'start',true);} receive(32,sent,false);receive(511,changed,true);text(32,669,'The same XOR cancels the original codeword in both cases; only the flipped x coefficient survives.',18,ink);"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "crc",
+        "labelCount": 115,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 109,
+  "panels": [
+    {
+      "id": "crc",
+      "kind": "vector",
+      "readyMs": 109,
+      "renderMs": 109.27
+    }
+  ],
+  "totalMs": 109,
+  "charsPerSecond": 31307,
+  "status": "complete"
+}

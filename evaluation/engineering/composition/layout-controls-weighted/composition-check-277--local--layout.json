@@ -1,0 +1,144 @@
+{
+  "id": "composition-check-277",
+  "mode": "local",
+  "model": "local",
+  "condition": "layout",
+  "status": "complete",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "composition-check-277",
+      "kind": "composition",
+      "headline": "Check Shared Inputs and Their Changing Outcomes",
+      "rows": [
+        [
+          "first"
+        ],
+        [
+          "second"
+        ]
+      ],
+      "numbered": false,
+      "roles": {
+        "input": [
+          "blue",
+          "Original Value"
+        ],
+        "result": [
+          "teal",
+          "New Value"
+        ]
+      },
+      "data": {
+        "measurements": [
+          2
+        ]
+      },
+      "blocks": {
+        "first": {
+          "kind": "vector",
+          "title": "Plot the Same Rule in Data Units",
+          "height": 220,
+          "program": "\n                const a=fig.axes([10,4,w-20,h-8],{\n                    x:[0,3],y:[0,9],xLabel:'Elapsed Time',yLabel:'Distance',\n                    xTicks:[0,1,2,3],yTicks:[0,3,6,9]\n                });\n                a.curve(x=>x*x,0,3,colors.result.ink);\n                fig.circle(...a.at(2,4),6,colors.input.ink);\n                fig.callout(a.at(2,4),'Observed Value',colors.input.ink);\n                "
+        },
+        "second": {
+          "kind": "vector",
+          "title": "Label the Signal Near Its Witness",
+          "height": 170,
+          "data": {
+            "$ref": "measurements"
+          },
+          "program": "\n                const p=[38,h-51];\n                fig.line([18,h/2],[w-18,h/2],colors.neutral.ink,3);\n                fig.circle(...p,8,colors.input.ink);\n                fig.callout(p,'Initial Reading '+data[0],colors.input.ink);\n                fig.callout([w/2,h/2],'Shared Reference',colors.result.ink);\n                "
+        }
+      },
+      "height": 561,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "first",
+              "x": 24,
+              "y": 33,
+              "width": 952,
+              "height": 264
+            }
+          ]
+        },
+        {
+          "top": 322,
+          "blocks": [
+            {
+              "id": "second",
+              "x": 24,
+              "y": 322,
+              "width": 952,
+              "height": 214
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceSpec": {
+    "op": "panel",
+    "id": "composition-check-277",
+    "kind": "composition",
+    "headline": "Check Shared Inputs and Their Changing Outcomes",
+    "rows": [
+      [
+        "first"
+      ],
+      [
+        "second"
+      ]
+    ],
+    "numbered": false,
+    "roles": {
+      "input": [
+        "blue",
+        "Original Value"
+      ],
+      "result": [
+        "teal",
+        "New Value"
+      ]
+    },
+    "data": {
+      "measurements": [
+        2
+      ]
+    },
+    "blocks": {
+      "first": {
+        "kind": "vector",
+        "title": "Plot the Same Rule in Data Units",
+        "height": 220,
+        "program": "\n                const a=fig.axes([10,4,w-20,h-8],{\n                    x:[0,3],y:[0,9],xLabel:'Elapsed Time',yLabel:'Distance',\n                    xTicks:[0,1,2,3],yTicks:[0,3,6,9]\n                });\n                a.curve(x=>x*x,0,3,colors.result.ink);\n                fig.circle(...a.at(2,4),6,colors.input.ink);\n                fig.callout(a.at(2,4),'Observed Value',colors.input.ink);\n                "
+      },
+      "second": {
+        "kind": "vector",
+        "title": "Label the Signal Near Its Witness",
+        "height": 170,
+        "data": {
+          "$ref": "measurements"
+        },
+        "program": "\n                const p=[38,h-51];\n                fig.line([18,h/2],[w-18,h/2],colors.neutral.ink,3);\n                fig.circle(...p,8,colors.input.ink);\n                fig.callout(p,'Initial Reading '+data[0],colors.input.ink);\n                fig.callout([w/2,h/2],'Shared Reference',colors.result.ink);\n                "
+      }
+    }
+  },
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "composition-check-277",
+        "labelCount": 17,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

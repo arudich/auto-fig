@@ -1,0 +1,129 @@
+{
+  "id": "reachability-garbage-cycle",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "without",
+  "sourceBatch": "composition/network-extension",
+  "source": "reachability-garbage-cycle--sol--without.json",
+  "originalStatus": "complete",
+  "rawSha256": "06de7df8ee715f459d27cd44288ee63e80787178eaa94ba0f83c71142027b970",
+  "rendererSha256": "761332032bac7f04880c887e999e8451ad96c09432d90f6d601ebab0ab41dcb8",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Reachability Reclaims Unreachable Cycles",
+      "rows": [
+        [
+          "heap"
+        ],
+        [
+          "marking"
+        ]
+      ],
+      "roles": {
+        "live": "teal",
+        "cycle": "purple"
+      },
+      "blocks": {
+        "heap": {
+          "kind": "vector",
+          "height": 225,
+          "views": [
+            {
+              "label": "Naive Reference Counting",
+              "rule": "count"
+            },
+            {
+              "label": "Reachability Marking",
+              "rule": "mark"
+            }
+          ],
+          "program": "const count=view.rule==='count', ink=colors.neutral.ink, live=colors.live, cycle=colors.cycle; const r=.17*w,a=.48*w,b=.82*w, top=49, bottom=132; function node(x,y,name,role,status){draw('circle',{cx:x,cy:y,r:22,fill:role.fill,stroke:role.ink,'stroke-width':1.5}); fig.text(x,y+6,name,19,role.ink,'middle'); fig.text(x,y+43,status,14,role.ink,'middle');} function pair(y,role){fig.arrow([a+23,y-8],[b-23,y-8],role.ink); fig.arrow([b-23,y+8],[a+23,y+8],role.ink);} draw('rect',{x:r-36,y:top-17,width:72,height:34,rx:8,fill:colors.neutral.fill,stroke:ink}); fig.text(r,top+5,'Root',15,ink,'middle'); fig.arrow([r+37,top],[a-23,top],ink); pair(top,live); pair(bottom,cycle); node(a,top,'A',live,count?'Count: 2':'Marked'); node(b,top,'B',live,count?'Count: 1':'Marked'); node(a,bottom,'X',cycle,count?'Count: 1':'Unmarked'); node(b,bottom,'Y',cycle,count?'Count: 1':'Unmarked'); fig.text(w/2,208,count?'X ↔ Y stays: neither count is zero.':'X ↔ Y is swept: neither was reached.',16,cycle.ink,'middle');"
+        },
+        "marking": {
+          "kind": "steps",
+          "title": "How Marking Stops",
+          "numbered": true,
+          "style": "sequence",
+          "items": [
+            [
+              "Seed From the Root",
+              "Marked: $\\{A\\}$",
+              "@live",
+              "The root points to A. Queue A for scanning."
+            ],
+            [
+              "Scan A",
+              "Marked: $\\{A,B\\}$",
+              "@live",
+              "A points to B. Mark B and queue it for scanning."
+            ],
+            [
+              "Scan B and Stop",
+              "Marked: $\\{A,B\\}$",
+              "@live",
+              "B points back to A, which is already marked. Nothing is added, the queue is empty, and X and Y remain unmarked."
+            ]
+          ]
+        }
+      },
+      "height": 524,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 8,
+          "blocks": [
+            {
+              "id": "heap",
+              "x": 24,
+              "width": 952,
+              "height": 225
+            }
+          ]
+        },
+        {
+          "top": 258,
+          "blocks": [
+            {
+              "id": "marking",
+              "x": 24,
+              "width": 952,
+              "height": 241
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 38,
+        "clipped": [
+          "X ↔ Y stays: neither count is zero.",
+          "X ↔ Y is swept: neither was reached."
+        ],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 134,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 134,
+      "renderMs": 112.81
+    }
+  ],
+  "totalMs": 134,
+  "charsPerSecond": 15047,
+  "status": "complete"
+}

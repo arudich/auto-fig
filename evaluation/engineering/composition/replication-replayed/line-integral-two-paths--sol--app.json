@@ -1,0 +1,105 @@
+{
+  "id": "line-integral-two-paths",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "app",
+  "sourceBatch": "composition/replication",
+  "source": "line-integral-two-paths--sol--app.json",
+  "originalStatus": "complete",
+  "rawSha256": "cbb6dbc1fe4860cd5c6e1b70cf8befc08126e6f39162a875489af39c3d166121",
+  "rendererSha256": "07b5e39738b900493c47694bc39c5d6e42a10d518934fa6c31a1fae202d8a496",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "work",
+      "kind": "composition",
+      "headline": "Work in F(x,y) = (2x, 2y) Depends Only on the Endpoints",
+      "title": "Two Routes From (0, 0) to (2, 1)",
+      "titleRole": "subtitle",
+      "span": "full",
+      "rows": [
+        [
+          "routes"
+        ],
+        [
+          "rule"
+        ]
+      ],
+      "blocks": {
+        "routes": {
+          "kind": "vector",
+          "height": 450,
+          "program": "const blue=colors.blue.ink, orange=colors.orange.ink, teal=colors.teal.ink, ink='#20262d', muted='#52616e', grid='#c0c9d1'; const A=[0,0],C=[2,0],B=[2,1],phi=([x,y])=>x*x+y*y; const at=([x,y])=>[95+141*x,380-141*y]; const T=(x,y,s,n=18,c=ink,a='start',bold=false,halo=false)=>draw('text',{x,y,fill:c,'font-size':n,'text-anchor':a,'font-weight':bold?700:400,...(halo?{stroke:'#ffffff','stroke-width':6,'paint-order':'stroke'}:{})},s); const L=(a,b,c,width)=>fig.line(a,b,c,width); const arrow=(a,b,c,width=5)=>{L(a,b,c,width);const q=Math.atan2(b[1]-a[1],b[0]-a[0]),d=12;draw('polygon',{points:[b,[b[0]-d*Math.cos(q)+6*Math.sin(q),b[1]-d*Math.sin(q)-6*Math.cos(q)],[b[0]-d*Math.cos(q)-6*Math.sin(q),b[1]-d*Math.sin(q)+6*Math.cos(q)]].map(p=>p.join(',')).join(' '),fill:c});}; T(48,32,'Paths on the Potential Contours',24,ink,'start',true); T(540,32,'Work on a Common Scale',24,ink,'start',true); T(540,62,'Moving from one potential value to another',18,muted); L(at([-.12,0]),at([2.66,0]),grid,1.5); L(at([0,-.11]),at([0,2.34]),grid,1.5); T(478,386,'x',17,muted); T(89,57,'y',17,muted,'end'); for(const v of [1,2,3,4,5]){const r=Math.sqrt(v);fig.path(Array.from({length:91},(_,i)=>at([r*Math.cos(i*Math.PI/180),r*Math.sin(i*Math.PI/180)])),v>=4?'#8998a6':grid,'none',v>=4?1.8:1.1);const [x,y]=at([r*Math.cos(1.15),r*Math.sin(1.15)]);T(x,y+5,v===5?'φ = 5':String(v),16,muted,'middle',false,true);} L(at(A),at(B),blue,5); L(at(A),at(C),orange,5); L(at(C),at(B),teal,5); arrow(at([.81,.405]),at([1.14,.57]),blue); arrow(at([.8,0]),at([1.17,0]),orange); arrow(at([2,.33]),at([2,.65]),teal); for(const [p,c] of [[A,ink],[C,orange],[B,ink]]){const [x,y]=at(p);draw('circle',{cx:x,cy:y,r:6,fill:c,stroke:'#ffffff','stroke-width':2});} T(95,417,'(0, 0) · φ = 0',18,ink,'middle',true); T(377,417,'(2, 0) · φ = 4',18,ink,'middle',true); T(390,221,'(2, 1) · φ = 5',18,ink,'start',true,true); const s=v=>557+76*v; for(const v of [phi(A),phi(C),phi(B)]){L([s(v),112],[s(v),356],grid,1);T(s(v),104,String(v),18,ink,'middle',true);} T(557,148,'Straight Path',20,blue,'start',true); arrow([s(phi(A)),179],[s(phi(B)),179],blue,8); T(s(2.5),211,'5 − 0 = 5 total',20,blue,'middle',true); T(557,275,'Along x, Then Along y',20,ink,'start',true); arrow([s(phi(A)),305],[s(phi(C)),305],orange,8); arrow([s(phi(C)),305],[s(phi(B)),305],teal,8); T(s(2),338,'x leg: 4 − 0 = 4',18,orange,'middle',true); T(s(4.5),338,'y leg',17,teal,'middle',true); T(s(4.5),359,'5 − 4 = 1',17,teal,'middle',true); T(s(2.5),411,'4 + 1 = 5 total',20,ink,'middle',true);"
+        },
+        "rule": {
+          "kind": "steps",
+          "style": "sequence",
+          "items": [
+            [
+              "Why Work Tracks Potential",
+              "$\\mathbf F\\cdot d\\mathbf r = 2x\\,dx + 2y\\,dy = d(x^2+y^2) = d\\phi$",
+              "neutral",
+              "Each small bit of work is exactly the change in potential."
+            ],
+            [
+              "Why the Turn Doesn’t Change the Total",
+              "$[\\phi(2,0)-\\phi(0,0)]+[\\phi(2,1)-\\phi(2,0)]=\\phi(2,1)-\\phi(0,0)=5$",
+              "neutral",
+              "The potential at the turn cancels, leaving the same endpoint difference as on the straight path."
+            ]
+          ]
+        }
+      },
+      "height": 757,
+      "layoutSummary": [
+        {
+          "top": 8,
+          "blocks": [
+            {
+              "id": "routes",
+              "x": 24,
+              "width": 952,
+              "height": 450
+            }
+          ]
+        },
+        {
+          "top": 483,
+          "blocks": [
+            {
+              "id": "rule",
+              "x": 24,
+              "width": 952,
+              "height": 249
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "work",
+        "labelCount": 30,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 153,
+  "panels": [
+    {
+      "id": "work",
+      "kind": "composition",
+      "readyMs": 153,
+      "renderMs": 118.68
+    }
+  ],
+  "totalMs": 153,
+  "charsPerSecond": 21391,
+  "status": "complete"
+}

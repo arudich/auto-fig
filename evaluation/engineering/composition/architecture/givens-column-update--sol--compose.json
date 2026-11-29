@@ -1,0 +1,83 @@
+{
+  "id": "givens-column-update",
+  "model": "gpt-6.2-sol",
+  "condition": "compose",
+  "commands": [],
+  "prompt": "Explain what a Givens row rotation does to an entire matrix when it zeros one entry. Use A = [[3,1],[4,2],[0,3]] and rotate the first two rows to zero the 4. Make it clear what happens to both columns and why the third row is unaffected.",
+  "instructionsSha256": "97ad304979e1c4b1e2a4a8692c0b83ae39fbfe6f83f9088efb1284b360ef9103",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain what a Givens row rotation does to an entire matrix when it zeros one entry. Use A = [[3,1],[4,2],[0,3]] and rotate the first two rows to zero the 4. Make it clear what happens to both columns and why the third row is unaffected."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 5277,
+  "usage": {
+    "input_tokens": 1318,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 889,
+    "output_tokens_details": {
+      "reasoning_tokens": 113
+    },
+    "total_tokens": 2207,
+    "attribution": {
+      "items": {
+        "msg_0717db4eca25cec4016b0c37898b4887d286f52d7f8ec89b53": {
+          "input_tokens": 80,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 80,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0717db4eca25cec4016b0c378dfad887d291e34803af2d6998": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 776,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 776
+            }
+          ]
+        },
+        "rs_0717db4eca25cec4016b0c378dfadc87d2b363a0885d9c4f9b": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 113
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1236,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "Expected a list with 2–6 entries.",
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"A Givens Row Rotation Acts on Both Columns\",\n  \"title\": \"Worked Example: Zeroing the 4 in Row 2, Column 1\",\n  \"rows\": [[\"input\", \"rotation\", \"output\"], [\"first\", \"second\", \"fixed\"]],\n  \"roles\": {\n    \"first\": [\"blue\", \"Column 1 in the rotated rows\"],\n    \"second\": [\"teal\", \"Column 2 in the rotated rows\"],\n    \"fixed\": [\"purple\", \"Unchanged third row\"]\n  },\n  \"blocks\": {\n    \"input\": {\n      \"kind\": \"matrix\",\n      \"title\": \"Before: $A$\",\n      \"cols\": [\"Col. 1\", \"Col. 2\"],\n      \"rows\": [\"Row 1\", \"Row 2\", \"Row 3\"],\n      \"values\": [\n        [[3, \"@first\"], [1, \"@second\"]],\n        [[4, \"@first\"], [2, \"@second\"]],\n        [[0, \"@fixed\"], [3, \"@fixed\"]]\n      ]\n    },\n    \"rotation\": {\n      \"kind\": \"steps\",\n      \"title\": \"Rotate Rows 1 and 2\",\n      \"items\": [\n        [\"Choose from column 1\", \"$r=\\\\sqrt{3^2+4^2}=5,\\\\quad c=3/5,\\\\quad s=4/5$\", \"@first\"],\n        [\"Apply to every column\", \"$G=\\\\begin{bmatrix}c&s&0\\\\\\\\-s&c&0\\\\\\\\0&0&1\\\\end{bmatrix},\\\\qquad A\\\\mapsto GA$\"]\n      ]\n    },\n    \"output\": {\n      \"kind\": \"matrix\",\n      \"title\": \"After: $GA$\",\n      \"cols\": [\"Col. 1\", \"Col. 2\"],\n      \"rows\": [\"Row 1\", \"Row 2\", \"Row 3\"],\n      \"values\": [\n        [[5, \"@first\"], [\"$11/5$\", \"@second\"]],\n        [[0, \"@first\"], [\"$2/5$\", \"@second\"]],\n        [[0, \"@fixed\"], [3, \"@fixed\"]]\n      ]\n    },\n    \"first\": {\n      \"kind\": \"steps\",\n      \"title\": \"Column 1: The 4 Becomes 0\",\n      \"items\": [\n        [\"Top two entries\", \"$\\\\binom{3}{4}\\\\mapsto\\\\frac15\\\\binom{3\\\\cdot3+4\\\\cdot4}{-4\\\\cdot3+3\\\\cdot4}=\\\\binom{5}{0}$\", \"@first\"]\n      ]\n    },\n    \"second\": {\n      \"kind\": \"steps\",\n      \"title\": \"Column 2: Same Rotation\",\n      \"items\": [\n        [\"Top two entries\", \"$\\\\binom{1}{2}\\\\mapsto\\\\frac15\\\\binom{3\\\\cdot1+4\\\\cdot2}{-4\\\\cdot1+3\\\\cdot2}=\\\\binom{11/5}{2/5}$\", \"@second\"]\n      ]\n    },\n    \"fixed\": {\n      \"kind\": \"steps\",\n      \"title\": \"Row 3: No Mixing\",\n      \"items\": [\n        [\"Why it stays fixed\", \"The last row of $G$ is $(0,0,1)$, so it copies row 3 of $A$: $(0,3)\\\\mapsto(0,3)$.\", \"@fixed\"]\n      ]\n    }\n  }\n}",
+  "status": "failed",
+  "elapsedMs": 19384
+}

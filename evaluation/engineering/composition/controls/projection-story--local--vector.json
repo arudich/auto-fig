@@ -1,0 +1,43 @@
+{
+  "id": "projection-story",
+  "model": "local",
+  "mode": "local",
+  "condition": "vector",
+  "sourceBytes": 1602,
+  "commands": [
+    {
+      "kind": "vector",
+      "height": 515,
+      "program": "\nconst ink='#243347',b='#355f97',g='#146c5a',o='#99511b',n='#5e7476';\nconst t=(x,y,s,f=19,c=ink,a='start')=>fig.text(x,y,s,f,c,a);\nt(28,59,'1  Project onto the Model',23);t(523,59,'2  Read the Three Vectors',23);\nfor(const [i,[name,c]] of [['Measured',b],['Fitted',g],['Residual',o]].entries()){\n fig.line([28+155*i,21],[51+155*i,21],c,3);t(57+155*i,21,name,17,c);\n}\nconst q=fig.frame([77,91,280,280],[-.3,3.5],[-.3,3.5]);\nq.line([0,0],[3.3,3.3],n,2);q.arrow([0,0],[1,3],b);q.arrow([0,0],[2,2],g);q.arrow([2,2],[1,3],o);\nq.path([[1.84,1.84],[1.68,2],[1.84,2.16]],n,'none',2);\nt(178,97,'Measured',19,b);t(279,194,'Fit',19,g);t(145,183,'Residual',19,o);t(102,306,'Model span',17,n);\nt(729,114,'First',17,n,'middle'); t(876,114,'Second',17,n,'middle');\nfor(const [i,[name,color,fill,coords]] of [['Measured',b,'#d9e8fa',[1,3]],['Fitted',g,'#c4e8dd',[2,2]],['Residual',o,'#ffe2c4',[-1,1]]].entries()){\n const y=157+i*61;t(523,y,name,19,color);\n coords.forEach((v,j)=>{const x=664+j*147;fig.rect({x,y:y-23,width:130,height:46,fill,rx:4});t(x+65,y,String(v),18,color,'middle');});\n}\nt(28,394,'3  Check the Right Angle',23);\nfor(const [i,[title,content,fill]] of [['Model Direction','a = (1, 1)','#f0f4f3'],['Residual','r = (−1, 1)','#ffe2c4'],['Dot Product','a · r = 0','#f0f4f3']].entries()){\n const x=28+i*320;fig.rect({x,y:422,width:292,height:72,fill,rx:6});t(x+14,445,title,19);t(x+14,475,content,18);\n if(i<2)fig.arrow([x+299,457],[x+315,457],n);\n}\n",
+      "op": "panel",
+      "id": "main",
+      "headline": "The Residual Is Perpendicular to the Model Span",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 27,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 114,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 114,
+      "renderMs": 113.76
+    }
+  ],
+  "totalMs": 114,
+  "charsPerSecond": 14051,
+  "status": "complete"
+}

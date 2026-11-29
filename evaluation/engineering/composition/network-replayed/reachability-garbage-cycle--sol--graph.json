@@ -1,0 +1,187 @@
+{
+  "id": "reachability-garbage-cycle",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "graph",
+  "sourceBatch": "composition/network-extension",
+  "source": "reachability-garbage-cycle--sol--graph.json",
+  "originalStatus": "complete",
+  "rawSha256": "52d587eea19ab0a26050c904b5b34eccbfc813ac830cfd15ff59ba174c59d31a",
+  "rendererSha256": "761332032bac7f04880c887e999e8451ad96c09432d90f6d601ebab0ab41dcb8",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Reachability Reclaims Unreachable Cycles",
+      "rows": [
+        [
+          "heap"
+        ],
+        [
+          "rules"
+        ],
+        [
+          "outcomes"
+        ]
+      ],
+      "blocks": {
+        "heap": {
+          "kind": "vector",
+          "title": "One Heap, Two Cycles",
+          "height": 125,
+          "program": "const a=w*.28,b=w*.43,x=w*.70,y=w*.86,r=w*.10,cy=49; const blue=colors.blue.ink, orange=colors.orange.ink, neutral=colors.neutral.ink; function pair(l,k,c){fig.arrow([l+19,cy-8],[k-19,cy-8],c);fig.arrow([k-19,cy+8],[l+19,cy+8],c);} fig.arrow([r+24,cy],[a-21,cy],blue);pair(a,b,blue);pair(x,y,orange);fig.text(r,cy+5,'Root',15,neutral,'middle');for(const [p,label,tone] of [[a,'A','blue'],[b,'B','blue'],[x,'X','orange'],[y,'Y','orange']]){draw('circle',{cx:p,cy:cy,r:19,fill:colors[tone].fill,stroke:colors[tone].ink,'stroke-width':2});fig.text(p,cy+6,label,17,colors[tone].ink,'middle');}fig.text((a+b)/2,102,'Reachable from the root',14,blue,'middle');fig.text((x+y)/2,102,'No path from the root',14,orange,'middle');"
+        },
+        "rules": {
+          "kind": "matrix",
+          "cols": [
+            "A",
+            "B",
+            "X",
+            "Y"
+          ],
+          "rows": [
+            "Naive Ref Count · Incoming Pointers",
+            "Mark 0 · Follow Root",
+            "Mark 1 · Scan A",
+            "Mark 2 · Scan B, Then Stop"
+          ],
+          "values": [
+            [
+              [
+                2,
+                "blue"
+              ],
+              [
+                1,
+                "blue"
+              ],
+              [
+                1,
+                "orange"
+              ],
+              [
+                1,
+                "orange"
+              ]
+            ],
+            [
+              [
+                "Newly marked",
+                "blue"
+              ],
+              "Unmarked",
+              "Unmarked",
+              "Unmarked"
+            ],
+            [
+              [
+                "Marked",
+                "blue"
+              ],
+              [
+                "Newly marked",
+                "blue"
+              ],
+              "Unmarked",
+              "Unmarked"
+            ],
+            [
+              [
+                "Marked",
+                "blue"
+              ],
+              [
+                "Marked",
+                "blue"
+              ],
+              "Unmarked",
+              "Unmarked"
+            ]
+          ]
+        },
+        "outcomes": {
+          "kind": "steps",
+          "style": "compare",
+          "items": [
+            [
+              "Naive Reference Counting",
+              "Keeps X and Y",
+              "orange",
+              "No path from the root, but each object has one incoming pointer from the other. Neither count is zero."
+            ],
+            [
+              "Reachability + Sweep",
+              "Reclaims X and Y",
+              "blue",
+              "Scanning B finds only the already marked A. Nothing new is marked, so marking stops. X and Y have no path from the root and remain unmarked."
+            ]
+          ]
+        }
+      },
+      "height": 636,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 8,
+          "blocks": [
+            {
+              "id": "heap",
+              "x": 24,
+              "width": 952,
+              "height": 169
+            }
+          ]
+        },
+        {
+          "top": 202,
+          "blocks": [
+            {
+              "id": "rules",
+              "x": 24,
+              "width": 952,
+              "height": 211
+            }
+          ]
+        },
+        {
+          "top": 438,
+          "blocks": [
+            {
+              "id": "outcomes",
+              "x": 24,
+              "width": 952,
+              "height": 173
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 44,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 141,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 141,
+      "renderMs": 125.09
+    }
+  ],
+  "totalMs": 141,
+  "charsPerSecond": 14648,
+  "status": "complete"
+}

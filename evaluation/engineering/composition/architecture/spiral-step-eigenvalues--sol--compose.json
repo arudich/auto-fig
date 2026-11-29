@@ -1,0 +1,305 @@
+{
+  "id": "spiral-step-eigenvalues",
+  "model": "gpt-6.2-sol",
+  "condition": "compose",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "Same 60° Rotation, Different Amplitude",
+      "setup": "Start at $x[0]=(1,0)$. Writing $z_n=x_1[n]+i x_2[n]$, each step multiplies $z_n$ by $\\rho e^{i\\pi/3}$: the phase adds $60^\\circ$ and the radius is multiplied by $\\rho$.",
+      "layout": "row",
+      "equal": true,
+      "limits": [
+        -1.3,
+        1.38,
+        -1.16,
+        1.16
+      ],
+      "x": "$x_1[n]$",
+      "y": "$x_2[n]$",
+      "points": {
+        "0": [
+          1,
+          0,
+          "neutral"
+        ],
+        "1": [
+          0.5,
+          0.8660254,
+          "neutral"
+        ],
+        "2": [
+          -0.5,
+          0.8660254,
+          "neutral"
+        ],
+        "3": [
+          -1,
+          0,
+          "neutral"
+        ],
+        "4": [
+          -0.5,
+          -0.8660254,
+          "neutral"
+        ],
+        "5": [
+          0.5,
+          -0.8660254,
+          "neutral"
+        ],
+        "6": [
+          1,
+          0,
+          "neutral"
+        ]
+      },
+      "base": [
+        [
+          "guide",
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0.56,
+              0.96994845
+            ]
+          ],
+          "",
+          "neutral"
+        ],
+        [
+          "guide",
+          [
+            [
+              0,
+              0
+            ],
+            [
+              -0.56,
+              0.96994845
+            ]
+          ],
+          "",
+          "neutral"
+        ]
+      ],
+      "frames": [
+        {
+          "label": "$x[n+1]=R x[n]$",
+          "hide": [
+            "6"
+          ],
+          "focus": [
+            "0",
+            "1",
+            "2"
+          ],
+          "marks": [
+            [
+              "ellipse",
+              [
+                0,
+                0,
+                1,
+                1
+              ],
+              "",
+              "blue"
+            ],
+            [
+              "path",
+              [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "0"
+              ],
+              "",
+              "blue"
+            ]
+          ],
+          "note": "$\\rho=1$: radii at $n=0,1,2$ are $1,1,1$. Step $6$ returns to $(1,0)$."
+        },
+        {
+          "label": "$x[n+1]=0.8R x[n]$",
+          "move": {
+            "1": [
+              0.4,
+              0.69282032
+            ],
+            "2": [
+              -0.32,
+              0.55425626
+            ],
+            "3": [
+              -0.512,
+              0
+            ],
+            "4": [
+              -0.2048,
+              -0.35472401
+            ],
+            "5": [
+              0.16384,
+              -0.2837792
+            ],
+            "6": [
+              0.262144,
+              0
+            ]
+          },
+          "focus": [
+            "0",
+            "1",
+            "2"
+          ],
+          "marks": [
+            [
+              "path",
+              [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6"
+              ],
+              "",
+              "orange"
+            ]
+          ],
+          "note": "$\\rho=0.8$: radii at $n=0,1,2$ are $1,0.8,0.64$. At step $6$, the direction repeats but the radius is $0.8^6\\approx0.262$."
+        }
+      ],
+      "footer": "The numbered points are steps $n$. The first three lie at $0^\\circ,60^\\circ,120^\\circ$ in both plots; their distances from the origin follow $|z_n|=\\rho^n$.",
+      "height": 554,
+      "span": "full",
+      "title": ""
+    }
+  ],
+  "prompt": "Compare x[n+1]=R x[n] with x[n+1]=0.8 R x[n] for a 60 degree planar rotation and initial vector (1,0). Explain how the same rotation angle can give a constant-amplitude orbit or a decaying spiral. Relate the first few points to the magnitude and phase of each multiplier.",
+  "instructionsSha256": "97ad304979e1c4b1e2a4a8692c0b83ae39fbfe6f83f9088efb1284b360ef9103",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Compare x[n+1]=R x[n] with x[n+1]=0.8 R x[n] for a 60 degree planar rotation and initial vector (1,0). Explain how the same rotation angle can give a constant-amplitude orbit or a decaying spiral. Relate the first few points to the magnitude and phase of each multiplier."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 8701,
+  "firstRenderedPanelMs": 22020,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 22020,
+      "renderMs": 15.64
+    }
+  ],
+  "usage": {
+    "input_tokens": 1327,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1028,
+    "output_tokens_details": {
+      "reasoning_tokens": 236
+    },
+    "total_tokens": 2355,
+    "attribution": {
+      "items": {
+        "msg_0c87a78e336c8912016b0c37c8510487d2a372cb69748e425a": {
+          "input_tokens": 89,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 89,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0c87a78e336c8912016b0c37d0995c87d29cdc9f8a23b7664e": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 792,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 792
+            }
+          ]
+        },
+        "rs_0c87a78e336c8912016b0c37d0995c87d28704684a2eda17e1": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 236
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1236,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 22021,
+  "charsPerSecond": 140,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"frames\",\n  \"headline\": \"Same 60° Rotation, Different Amplitude\",\n  \"setup\": \"Start at $x[0]=(1,0)$. Writing $z_n=x_1[n]+i x_2[n]$, each step multiplies $z_n$ by $\\\\rho e^{i\\\\pi/3}$: the phase adds $60^\\\\circ$ and the radius is multiplied by $\\\\rho$.\",\n  \"layout\": \"row\",\n  \"equal\": true,\n  \"limits\": [-1.3, 1.38, -1.16, 1.16],\n  \"x\": \"$x_1[n]$\",\n  \"y\": \"$x_2[n]$\",\n  \"points\": {\n    \"0\": [1, 0, \"neutral\"],\n    \"1\": [0.5, 0.8660254, \"neutral\"],\n    \"2\": [-0.5, 0.8660254, \"neutral\"],\n    \"3\": [-1, 0, \"neutral\"],\n    \"4\": [-0.5, -0.8660254, \"neutral\"],\n    \"5\": [0.5, -0.8660254, \"neutral\"],\n    \"6\": [1, 0, \"neutral\"]\n  },\n  \"base\": [\n    [\"guide\", [[0, 0], [0.56, 0.96994845]], \"\", \"neutral\"],\n    [\"guide\", [[0, 0], [-0.56, 0.96994845]], \"\", \"neutral\"]\n  ],\n  \"frames\": [\n    {\n      \"label\": \"$x[n+1]=R x[n]$\",\n      \"hide\": [\"6\"],\n      \"focus\": [\"0\", \"1\", \"2\"],\n      \"marks\": [\n        [\"ellipse\", [0, 0, 1, 1], \"\", \"blue\"],\n        [\"path\", [\"0\", \"1\", \"2\", \"3\", \"4\", \"5\", \"0\"], \"\", \"blue\"]\n      ],\n      \"note\": \"$\\\\rho=1$: radii at $n=0,1,2$ are $1,1,1$. Step $6$ returns to $(1,0)$.\"\n    },\n    {\n      \"label\": \"$x[n+1]=0.8R x[n]$\",\n      \"move\": {\n        \"1\": [0.4, 0.69282032],\n        \"2\": [-0.32, 0.55425626],\n        \"3\": [-0.512, 0],\n        \"4\": [-0.2048, -0.35472401],\n        \"5\": [0.16384, -0.2837792],\n        \"6\": [0.262144, 0]\n      },\n      \"focus\": [\"0\", \"1\", \"2\"],\n      \"marks\": [\n        [\"path\", [\"0\", \"1\", \"2\", \"3\", \"4\", \"5\", \"6\"], \"\", \"orange\"]\n      ],\n      \"note\": \"$\\\\rho=0.8$: radii at $n=0,1,2$ are $1,0.8,0.64$. At step $6$, the direction repeats but the radius is $0.8^6\\\\approx0.262$.\"\n    }\n  ],\n  \"footer\": \"The numbered points are steps $n$. The first three lie at $0^\\\\circ,60^\\\\circ,120^\\\\circ$ in both plots; their distances from the origin follow $|z_n|=\\\\rho^n$.\"\n}",
+  "status": "complete",
+  "elapsedMs": 22021,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 48,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 48,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "spiral-step-eigenvalues--sol--compose.png",
+    "sha256": "c69c270d51da896948395cd70a811d6fd9632b8f9c190500cd7f96413a5180f7"
+  }
+}

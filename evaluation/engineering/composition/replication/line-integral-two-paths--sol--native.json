@@ -1,0 +1,237 @@
+{
+  "id": "line-integral-two-paths",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Different Paths, Same Work",
+      "rows": [
+        [
+          "contours"
+        ],
+        [
+          "work"
+        ],
+        [
+          "why"
+        ]
+      ],
+      "roles": {
+        "straight": [
+          "blue",
+          "Straight Path"
+        ],
+        "horizontal": [
+          "teal",
+          "Horizontal Leg"
+        ],
+        "vertical": [
+          "orange",
+          "Vertical Leg"
+        ]
+      },
+      "blocks": {
+        "contours": {
+          "kind": "vector",
+          "title": "Contours of $\\phi(x,y)=x^2+y^2$",
+          "height": 290,
+          "program": "const s=Math.min(113,(w/2-22)/3.25), y0=239; const ink=colors.black.ink, axis='#65758a', contour='#9aaabd'; const blue=colors.straight.ink, teal=colors.horizontal.ink, orange=colors.vertical.ink; for(let i=0;i<2;i++){ const mid=w*(i===0?0.25:0.75), x0=mid-1.16*s; const p=(x,y)=>[x0+s*x,y0-s*y]; const txt=(x,y,t,n,c,a)=>fig.text(...p(x,y),t,n,c,a); const seg=(a,b,c,k)=>fig.line(p(...a),p(...b),c,k); const arrow=(a,b,c)=>fig.arrow(p(...a),p(...b),c); fig.text(mid,23,i===0?'Straight Path':'X Then Y',17,ink,'middle'); seg([-.19,0],[2.70,0],axis,1); seg([0,-.14],[0,1.68],axis,1); txt(2.73,-.04,'x',14,axis,'start'); txt(0,1.75,'y',14,axis,'middle'); for(const x of [1,2])seg([x,-.034],[x,.034],axis,1); seg([-.034,1],[.034,1],axis,1); txt(-.085,1,'1',12,axis,'end'); txt(1,-.20,'1',12,axis,'middle'); if(i===0)txt(2,-.20,'2',12,axis,'middle'); for(const v of [1,4,5]){const r=Math.sqrt(v), end=Math.asin(Math.min(1,1.47/r)), pts=[]; for(let j=0;j<=64;j++){const t=end*j/64;pts.push(p(r*Math.cos(t),r*Math.sin(t)));} fig.path(pts,contour,'none',1.5); txt(r*Math.cos(end),r*Math.sin(end)+.105,String(v),13,axis,'middle');} if(i===0){seg([0,0],[2,1],blue,4);arrow([.94,.47],[1.28,.64],blue);txt(1.03,.74,'+5',15,blue,'middle');}else{seg([0,0],[2,0],teal,4);seg([2,0],[2,1],orange,4);arrow([.79,0],[1.18,0],teal);arrow([2,.33],[2,.62],orange);txt(.98,.18,'+4',15,teal,'middle');txt(2.12,.48,'+1',15,orange,'start');fig.circle(...p(2,0),4,ink);txt(2,-.22,'(2, 0)',14,ink,'middle');} fig.circle(...p(0,0),4,ink);fig.circle(...p(2,1),4,ink);txt(-.09,-.22,'(0, 0)',14,ink,'start');txt(2.12,1.06,'(2, 1)',14,ink,'start'); } fig.line([w/2,39],[w/2,272],'#dce3eb',1);"
+        },
+        "work": {
+          "kind": "steps",
+          "style": "compare",
+          "items": [
+            [
+              "Straight Path",
+              "$W=5-0=5$",
+              "@straight",
+              "The potential rises from $0$ at $(0,0)$ to $5$ at $(2,1)$."
+            ],
+            [
+              "X Then Y",
+              "$W=4+1=5$",
+              "black",
+              "Along $x$: $0\\to4$ gives $+4$. Along $y$: $4\\to5$ gives $+1$."
+            ]
+          ]
+        },
+        "why": {
+          "kind": "steps",
+          "style": "results",
+          "items": [
+            [
+              "Work Is the Change in Potential",
+              "$\\int_C \\mathbf F\\cdot d\\mathbf r=\\phi(2,1)-\\phi(0,0)=5$",
+              "neutral",
+              "Because $\\mathbf F=(2x,2y)=\\nabla\\phi$, the work on each leg is its change in $\\phi$. The intermediate value $4$ cancels when the legs are added."
+            ]
+          ]
+        }
+      },
+      "height": 740,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "contours",
+              "x": 24,
+              "width": 952,
+              "height": 334
+            }
+          ]
+        },
+        {
+          "top": 392,
+          "blocks": [
+            {
+              "id": "work",
+              "x": 24,
+              "width": 952,
+              "height": 134
+            }
+          ]
+        },
+        {
+          "top": 551,
+          "blocks": [
+            {
+              "id": "why",
+              "x": 24,
+              "width": 952,
+              "height": 164
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "Show why the field F(x,y)=(2x,2y) does the same work along different paths between (0,0) and (2,1). Use a straight path, and a path that first runs along x and then along y. Relate visible changes in the potential x²+y² to the contributions along the two legs and the total. Keep contour geometry useful, and show the actual endpoints and totals.",
+  "instructionsSha256": "81f89149199fbff4c721fd79ebd659f060bc95797146770fbbda4e9bdccf27b7",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Show why the field F(x,y)=(2x,2y) does the same work along different paths between (0,0) and (2,1). Use a straight path, and a path that first runs along x and then along y. Relate visible changes in the potential x²+y² to the contributions along the two legs and the total. Keep contour geometry useful, and show the actual endpoints and totals."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "a92d35849021814548fe929d39a06337463cc52242cddca4e62080323ea10793",
+  "firstTextMs": 21454,
+  "firstRenderedPanelMs": 42684,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 42684,
+      "renderMs": 118.12
+    }
+  ],
+  "usage": {
+    "input_tokens": 1289,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 2048,
+    "output_tokens_details": {
+      "reasoning_tokens": 905
+    },
+    "total_tokens": 3337,
+    "attribution": {
+      "items": {
+        "msg_07d2b2a11bf7aaba016b0c446994bc87d2ba19f27d1d540e92": {
+          "input_tokens": 104,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 104,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_07d2b2a11bf7aaba016b0c447ea72887d2b605c4e048f4fe42": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1143,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1143
+            }
+          ]
+        },
+        "rs_07d2b2a11bf7aaba016b0c4474e2dc87d2959520e6c8fbb9e9": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        },
+        "rs_07d2b2a11bf7aaba016b0c447e602887d299ea6cc1f5837c6d": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 389
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1183,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 42686,
+  "charsPerSecond": 139,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"Different Paths, Same Work\",\n  \"rows\": [[\"contours\"], [\"work\"], [\"why\"]],\n  \"roles\": {\n    \"straight\": [\"blue\", \"Straight Path\"],\n    \"horizontal\": [\"teal\", \"Horizontal Leg\"],\n    \"vertical\": [\"orange\", \"Vertical Leg\"]\n  },\n  \"blocks\": {\n    \"contours\": {\n      \"kind\": \"vector\",\n      \"title\": \"Contours of $\\\\phi(x,y)=x^2+y^2$\",\n      \"height\": 290,\n      \"program\": \"const s=Math.min(113,(w/2-22)/3.25), y0=239; const ink=colors.black.ink, axis='#65758a', contour='#9aaabd'; const blue=colors.straight.ink, teal=colors.horizontal.ink, orange=colors.vertical.ink; for(let i=0;i<2;i++){ const mid=w*(i===0?0.25:0.75), x0=mid-1.16*s; const p=(x,y)=>[x0+s*x,y0-s*y]; const txt=(x,y,t,n,c,a)=>fig.text(...p(x,y),t,n,c,a); const seg=(a,b,c,k)=>fig.line(p(...a),p(...b),c,k); const arrow=(a,b,c)=>fig.arrow(p(...a),p(...b),c); fig.text(mid,23,i===0?'Straight Path':'X Then Y',17,ink,'middle'); seg([-.19,0],[2.70,0],axis,1); seg([0,-.14],[0,1.68],axis,1); txt(2.73,-.04,'x',14,axis,'start'); txt(0,1.75,'y',14,axis,'middle'); for(const x of [1,2])seg([x,-.034],[x,.034],axis,1); seg([-.034,1],[.034,1],axis,1); txt(-.085,1,'1',12,axis,'end'); txt(1,-.20,'1',12,axis,'middle'); if(i===0)txt(2,-.20,'2',12,axis,'middle'); for(const v of [1,4,5]){const r=Math.sqrt(v), end=Math.asin(Math.min(1,1.47/r)), pts=[]; for(let j=0;j<=64;j++){const t=end*j/64;pts.push(p(r*Math.cos(t),r*Math.sin(t)));} fig.path(pts,contour,'none',1.5); txt(r*Math.cos(end),r*Math.sin(end)+.105,String(v),13,axis,'middle');} if(i===0){seg([0,0],[2,1],blue,4);arrow([.94,.47],[1.28,.64],blue);txt(1.03,.74,'+5',15,blue,'middle');}else{seg([0,0],[2,0],teal,4);seg([2,0],[2,1],orange,4);arrow([.79,0],[1.18,0],teal);arrow([2,.33],[2,.62],orange);txt(.98,.18,'+4',15,teal,'middle');txt(2.12,.48,'+1',15,orange,'start');fig.circle(...p(2,0),4,ink);txt(2,-.22,'(2, 0)',14,ink,'middle');} fig.circle(...p(0,0),4,ink);fig.circle(...p(2,1),4,ink);txt(-.09,-.22,'(0, 0)',14,ink,'start');txt(2.12,1.06,'(2, 1)',14,ink,'start'); } fig.line([w/2,39],[w/2,272],'#dce3eb',1);\"\n    },\n    \"work\": {\n      \"kind\": \"steps\",\n      \"style\": \"compare\",\n      \"items\": [\n        [\n          \"Straight Path\",\n          \"$W=5-0=5$\",\n          \"@straight\",\n          \"The potential rises from $0$ at $(0,0)$ to $5$ at $(2,1)$.\"\n        ],\n        [\n          \"X Then Y\",\n          \"$W=4+1=5$\",\n          \"black\",\n          \"Along $x$: $0\\\\to4$ gives $+4$. Along $y$: $4\\\\to5$ gives $+1$.\"\n        ]\n      ]\n    },\n    \"why\": {\n      \"kind\": \"steps\",\n      \"style\": \"results\",\n      \"items\": [\n        [\n          \"Work Is the Change in Potential\",\n          \"$\\\\int_C \\\\mathbf F\\\\cdot d\\\\mathbf r=\\\\phi(2,1)-\\\\phi(0,0)=5$\",\n          \"neutral\",\n          \"Because $\\\\mathbf F=(2x,2y)=\\\\nabla\\\\phi$, the work on each leg is its change in $\\\\phi$. The intermediate value $4$ cancels when the legs are added.\"\n        ]\n      ]\n    }\n  }\n}",
+  "status": "complete",
+  "elapsedMs": 42686,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 41,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 41,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "line-integral-two-paths--sol--native.png",
+    "sha256": "2285bde870b05c71b48de5a48cc8c1b5564f0d3b51f5d142f3157986ad713b59"
+  }
+}

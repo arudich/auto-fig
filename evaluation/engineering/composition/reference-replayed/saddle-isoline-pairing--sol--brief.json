@@ -1,0 +1,74 @@
+{
+  "id": "saddle-isoline-pairing",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "brief",
+  "sourceBatch": "composition/reference",
+  "source": "saddle-isoline-pairing--sol--brief.json",
+  "originalStatus": "failed",
+  "rawSha256": "9dc6c6555ca6c7c81d1ee1effbebbb7522c7541c7f8ce0869501192fef7adb75",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Bilinear Zero Contours: Corner Magnitudes Decide the Connection",
+      "height": 535,
+      "data": {
+        "cases": [
+          {
+            "title": "A  ·  Positive Saddle",
+            "corners": [
+              3,
+              -1,
+              2,
+              -4
+            ],
+            "saddle": "$(x_s,y_s)=(7/10,\\,2/5)$",
+            "value": "$f_s=(6-4)/10=+1/5$",
+            "pairs": "B ↔ R   and   T ↔ L"
+          },
+          {
+            "title": "B  ·  Negative Saddle",
+            "corners": [
+              1,
+              -3,
+              1,
+              -4
+            ],
+            "saddle": "$(x_s,y_s)=(5/9,\\,4/9)$",
+            "value": "$f_s=(1-12)/9=-11/9$",
+            "pairs": "B ↔ L   and   T ↔ R"
+          }
+        ]
+      },
+      "program": "const ink=colors.black.ink, muted=colors.neutral.ink, blue=colors.blue.ink, purple=colors.purple.ink, pos=colors.teal.ink, neg=colors.orange.ink; fig.text(w/2,23,'Same corner signs (+, −, +, −) in bottom-left, bottom-right, top-right, top-left order.',17,ink,'middle'); for(let i=0;i<2;i++){const v=data.cases[i], [a,r,t,l]=v.corners, b=r-a, c=l-a, d=a-r+t-l, xs=-c/d, ys=-b/d; const S=225, cx=w*(i===0?0.25:0.75), X=cx-S/2, Y=92; const P=(x,y)=>[X+S*x,Y+S*(1-y)]; fig.text(cx,61,v.title,21,ink,'middle'); draw('rect',{x:X,y:Y,width:S,height:S,fill:'none',stroke:muted,'stroke-width':1.4}); const B=[-a/b,0], R=[1,-r/(t-r)], T=[-l/(t-l),1], L=[0,-a/c]; const pairs=i===0?[[B,R],[L,T]]:[[L,B],[T,R]]; for(const [u,z] of pairs){const pts=[]; for(let j=0;j<=100;j++){const x=u[0]+(z[0]-u[0])*j/100; pts.push(P(x,-(a+b*x)/(c+d*x)));} fig.path(pts,blue,'none',3.5);} const [sx,sy]=P(xs,ys); fig.circle(sx,sy,5,purple); fig.text(sx+9,sy-9,'S',15,purple,'start'); for(const [name,q,dx,dy,anchor] of [['B',B,0,21,'middle'],['R',R,13,5,'start'],['T',T,0,-11,'middle'],['L',L,-13,5,'end']]){const [x,y]=P(...q); fig.circle(x,y,4,blue); fig.text(x+dx,y+dy,name,15,blue,anchor);} for(const [j,q,dx,dy,anchor] of [[0,[0,0],-12,16,'end'],[1,[1,0],12,16,'start'],[2,[1,1],12,-7,'start'],[3,[0,1],-12,-7,'end']]){const [x,y]=P(...q), n=v.corners[j]; fig.circle(x,y,3,n>0?pos:neg); fig.text(x+dx,y+dy,n>0?'+'+n:'−'+Math.abs(n),18,n>0?pos:neg,anchor);} fig.text(cx,366,v.saddle+'    '+v.value,17,purple,'middle'); fig.text(cx,396,v.pairs,19,blue,'middle');} fig.line([42,419],[w-42,419],muted,1); fig.text(w/2,448,'For $f(x,y)=a+bx+cy+dxy$ on the unit square, the saddle is $S=(-c/d,-b/d)$.',17,ink,'middle'); fig.text(w/2,476,'$f_s=(f_{BL}f_{TR}-f_{BR}f_{TL})/d$: the diagonal products depend on magnitudes, not just signs.',17,ink,'middle'); fig.text(w/2,506,'The zero contour leaves a passage between the two corners whose sign matches the saddle.',17,ink,'middle');",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 28,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 168,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 168,
+      "renderMs": 167.73
+    }
+  ],
+  "totalMs": 168,
+  "charsPerSecond": 14913,
+  "status": "complete"
+}

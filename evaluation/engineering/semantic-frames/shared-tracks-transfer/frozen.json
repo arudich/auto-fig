@@ -1,0 +1,34 @@
+[
+  {
+    "row": {
+      "id": "boundary-admission-rules",
+      "title": "Rate Limit At a Window Boundary",
+      "order": [
+        "compact",
+        "full"
+      ],
+      "prompt": "Explain why a fixed-window request limit can admit a burst across a boundary that a sliding window prevents. Requests arrive at ticks 3, 4, 5, 6, 7, 8 and 9. Both policies allow two accepted requests per four ticks. Fixed windows are ticks 1–4, 5–8, and 9–12. For the sliding window, count accepted requests in the inclusive range from the current tick minus 3 through the current tick. Rejected requests do not consume the budget.",
+      "check": "Use one request sequence. The two rules agree at 3 and 4. The fixed window admits 5 and 6, the sliding window rejects both, and their later decisions match the specified rolling count. Make the boundary and reason for the different decision immediately traceable."
+    },
+    "contracts": {
+      "full": "273d9bc8a31177966aeeb1e37217233caae651894d6136c11972ba24bba7bd2a",
+      "compact": "ce9f70e16e8540fddbdfc732319b9b098585a8deb8b55c90cbb855fc25625c25"
+    }
+  },
+  {
+    "row": {
+      "id": "diagonal-cell-coverage",
+      "title": "Grid Cells Crossed by a Segment",
+      "order": [
+        "full",
+        "compact"
+      ],
+      "prompt": "Use the segment from (0, 0.35) to (6, 2.75) on a unit-square grid to explain why one midpoint sample per column can miss cells actually crossed by a segment. Compare the midpoint sample's row with all rows the segment crosses in each column. Ignore contact at a corner or endpoint alone. Give the reader a way to see which cells the midpoint rule misses.",
+      "check": "The line crosses y=1 in column [1,2] and y=2 in column [4,5]. The midpoint alone shows row 0 in the first of those columns and row 2 in the second. The shared geometry must make both missing cells apparent."
+    },
+    "contracts": {
+      "full": "273d9bc8a31177966aeeb1e37217233caae651894d6136c11972ba24bba7bd2a",
+      "compact": "ce9f70e16e8540fddbdfc732319b9b098585a8deb8b55c90cbb855fc25625c25"
+    }
+  }
+]

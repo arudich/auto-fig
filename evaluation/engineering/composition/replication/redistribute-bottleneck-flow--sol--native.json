@@ -1,0 +1,227 @@
+{
+  "id": "redistribute-bottleneck-flow",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Reverse Edges Undo Earlier Flow",
+      "rows": [
+        [
+          "network"
+        ],
+        [
+          "update"
+        ]
+      ],
+      "roles": {
+        "carried": [
+          "blue",
+          "Carries 1 Unit"
+        ],
+        "augment": [
+          "teal",
+          "Forward Residual Edge"
+        ],
+        "undo": [
+          "orange",
+          "Reverse Residual Edge"
+        ]
+      },
+      "blocks": {
+        "network": {
+          "kind": "vector",
+          "title": "Original Edges Have Unit Capacity",
+          "height": 235,
+          "views": [
+            {
+              "label": "1 · Send the First Unit",
+              "stage": 0
+            },
+            {
+              "label": "2 · Find the Residual Path",
+              "stage": 1
+            },
+            {
+              "label": "3 · Read the Final Flow",
+              "stage": 2
+            }
+          ],
+          "program": "const k=view.stage, ink=colors.black.ink, blue=colors.carried.ink, teal=colors.augment.ink, orange=colors.undo.ink, gray=colors.neutral.ink; const P={s:[w*.13,96],a:[w*.50,36],b:[w*.50,156],t:[w*.87,96]}; function edge(u,v,c,weight,dash){const [x,y]=P[u],[X,Y]=P[v],L=Math.hypot(X-x,Y-y),dx=(X-x)/L,dy=(Y-y)/L,A=[x+18*dx,y+18*dy],B=[X-19*dx,Y-19*dy]; draw('line',{x1:A[0],y1:A[1],x2:B[0]-5*dx,y2:B[1]-5*dy,stroke:c,'stroke-width':weight,'stroke-linecap':'round','stroke-dasharray':dash?'5 5':undefined}); const Q=[B[0]-10*dx,B[1]-10*dy]; fig.path([B,[Q[0]-4.5*dy,Q[1]+4.5*dx],[Q[0]+4.5*dy,Q[1]-4.5*dx],B],c,c,1); } if(k===1){edge('s','b',teal,3);edge('b','a',orange,3,true);edge('a','t',teal,3);} else {const active=k===0?['sa','ab','bt']:['sa','sb','at','bt']; for(const uv of ['sa','sb','ab','at','bt']){const on=active.includes(uv);edge(uv[0],uv[1],on?blue:gray,on?3:1.2);}} for(const [name,[x,y]] of Object.entries(P)){draw('circle',{cx:x,cy:y,r:15,fill:'white',stroke:ink,'stroke-width':1.4});fig.text(x,y+5,name,15,ink,'middle');} fig.text(w*.50+12,101,k===0?'1 unit':k===1?'undo 1':'0 units',13,k===0?blue:orange,'start'); const routes=['s → a → b → t','s → b → a → t','s → a → t  +  s → b → t']; const notes=['First unit of flow','Only the augmenting path is shown','Two units of flow']; fig.text(w*.5,200,routes[k],16,ink,'middle');fig.text(w*.5,222,notes[k],13,gray,'middle');"
+        },
+        "update": {
+          "kind": "steps",
+          "style": "results",
+          "items": [
+            [
+              "What $b\\to a$ Means",
+              "$f(a\\to b):\\;1\\to 0$",
+              "@undo",
+              "The reverse residual edge cancels the earlier unit on $a\\to b$; it does not send flow on a new original edge. The same augmentation adds one unit on each of $s\\to b$ and $a\\to t$."
+            ]
+          ]
+        }
+      },
+      "height": 509,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "network",
+              "x": 24,
+              "width": 952,
+              "height": 279
+            }
+          ]
+        },
+        {
+          "top": 337,
+          "blocks": [
+            {
+              "id": "update",
+              "x": 24,
+              "width": 952,
+              "height": 147
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "Illustrate why a max-flow algorithm sometimes needs a reverse residual edge. Use nodes s,a,b,t and five unit-capacity directed edges s→a, s→b, a→b, a→t, b→t. First send one unit along s→a→b→t. Show the remaining augmenting path and the resulting flow of two units, with special attention to the meaning of using b→a.",
+  "instructionsSha256": "81f89149199fbff4c721fd79ebd659f060bc95797146770fbbda4e9bdccf27b7",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Illustrate why a max-flow algorithm sometimes needs a reverse residual edge. Use nodes s,a,b,t and five unit-capacity directed edges s→a, s→b, a→b, a→t, b→t. First send one unit along s→a→b→t. Show the remaining augmenting path and the resulting flow of two units, with special attention to the meaning of using b→a."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "a92d35849021814548fe929d39a06337463cc52242cddca4e62080323ea10793",
+  "firstTextMs": 9783,
+  "firstRenderedPanelMs": 24980,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 24980,
+      "renderMs": 127.07
+    }
+  ],
+  "usage": {
+    "input_tokens": 1288,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1170,
+    "output_tokens_details": {
+      "reasoning_tokens": 278
+    },
+    "total_tokens": 2458,
+    "attribution": {
+      "items": {
+        "msg_0aba4a6c96deba74016b0c444f9bcc87d28971ac2b0d891427": {
+          "input_tokens": 103,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 103,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0aba4a6c96deba74016b0c445903f887d289a6ff799eea2e90": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 892,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 892
+            }
+          ]
+        },
+        "rs_0aba4a6c96deba74016b0c445903f887d2a178aa0e87e43dda": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 278
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1183,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 24982,
+  "charsPerSecond": 158,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"Reverse Edges Undo Earlier Flow\",\n  \"rows\": [[\"network\"], [\"update\"]],\n  \"roles\": {\n    \"carried\": [\"blue\", \"Carries 1 Unit\"],\n    \"augment\": [\"teal\", \"Forward Residual Edge\"],\n    \"undo\": [\"orange\", \"Reverse Residual Edge\"]\n  },\n  \"blocks\": {\n    \"network\": {\n      \"kind\": \"vector\",\n      \"title\": \"Original Edges Have Unit Capacity\",\n      \"height\": 235,\n      \"views\": [\n        {\"label\": \"1 · Send the First Unit\", \"stage\": 0},\n        {\"label\": \"2 · Find the Residual Path\", \"stage\": 1},\n        {\"label\": \"3 · Read the Final Flow\", \"stage\": 2}\n      ],\n      \"program\": \"const k=view.stage, ink=colors.black.ink, blue=colors.carried.ink, teal=colors.augment.ink, orange=colors.undo.ink, gray=colors.neutral.ink; const P={s:[w*.13,96],a:[w*.50,36],b:[w*.50,156],t:[w*.87,96]}; function edge(u,v,c,weight,dash){const [x,y]=P[u],[X,Y]=P[v],L=Math.hypot(X-x,Y-y),dx=(X-x)/L,dy=(Y-y)/L,A=[x+18*dx,y+18*dy],B=[X-19*dx,Y-19*dy]; draw('line',{x1:A[0],y1:A[1],x2:B[0]-5*dx,y2:B[1]-5*dy,stroke:c,'stroke-width':weight,'stroke-linecap':'round','stroke-dasharray':dash?'5 5':undefined}); const Q=[B[0]-10*dx,B[1]-10*dy]; fig.path([B,[Q[0]-4.5*dy,Q[1]+4.5*dx],[Q[0]+4.5*dy,Q[1]-4.5*dx],B],c,c,1); } if(k===1){edge('s','b',teal,3);edge('b','a',orange,3,true);edge('a','t',teal,3);} else {const active=k===0?['sa','ab','bt']:['sa','sb','at','bt']; for(const uv of ['sa','sb','ab','at','bt']){const on=active.includes(uv);edge(uv[0],uv[1],on?blue:gray,on?3:1.2);}} for(const [name,[x,y]] of Object.entries(P)){draw('circle',{cx:x,cy:y,r:15,fill:'white',stroke:ink,'stroke-width':1.4});fig.text(x,y+5,name,15,ink,'middle');} fig.text(w*.50+12,101,k===0?'1 unit':k===1?'undo 1':'0 units',13,k===0?blue:orange,'start'); const routes=['s → a → b → t','s → b → a → t','s → a → t  +  s → b → t']; const notes=['First unit of flow','Only the augmenting path is shown','Two units of flow']; fig.text(w*.5,200,routes[k],16,ink,'middle');fig.text(w*.5,222,notes[k],13,gray,'middle');\"\n    },\n    \"update\": {\n      \"kind\": \"steps\",\n      \"style\": \"results\",\n      \"items\": [\n        [\"What $b\\\\to a$ Means\", \"$f(a\\\\to b):\\\\;1\\\\to 0$\", \"@undo\", \"The reverse residual edge cancels the earlier unit on $a\\\\to b$; it does not send flow on a new original edge. The same augmentation adds one unit on each of $s\\\\to b$ and $a\\\\to t$.\"]\n      ]\n    }\n  }\n}",
+  "status": "complete",
+  "elapsedMs": 24982,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 32,
+        "clipped": [
+          "s → a → b → t",
+          "First unit of flow",
+          "s → b → a → t",
+          "Only the augmenting path is shown",
+          "s → a → t  +  s → b → t",
+          "Two units of flow"
+        ],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 32,
+          "clipped": [
+            "s → a → b → t",
+            "First unit of flow",
+            "s → b → a → t",
+            "Only the augmenting path is shown",
+            "s → a → t  +  s → b → t",
+            "Two units of flow"
+          ],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "redistribute-bottleneck-flow--sol--native.png",
+    "sha256": "73b4e9427ae2ebcf13a2b359db69520789ff2d88d4d2f3ac52513c40ef7938fc"
+  }
+}

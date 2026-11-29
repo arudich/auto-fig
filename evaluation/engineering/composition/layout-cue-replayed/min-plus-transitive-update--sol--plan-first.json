@@ -1,0 +1,173 @@
+{
+  "id": "min-plus-transitive-update",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "plan-first",
+  "sourceBatch": "composition/layout-cue",
+  "source": "min-plus-transitive-update--sol--plan-first.json",
+  "originalStatus": "complete",
+  "rawSha256": "35027303522fb1a049bb365f9cd2a1b17792c1df29b70037468b42779343ebe0",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Floyd–Warshall Through B: A → C Shortens, A → D Stays Fixed",
+      "rows": [
+        [
+          "distances"
+        ],
+        [
+          "toC",
+          "toD"
+        ]
+      ],
+      "roles": {
+        "in": [
+          "blue",
+          "Shared input: A → B"
+        ],
+        "c": [
+          "teal",
+          "Column C"
+        ],
+        "d": [
+          "orange",
+          "Column D"
+        ]
+      },
+      "blocks": {
+        "distances": {
+          "kind": "matrix",
+          "title": "Distances Before the Update · Rows Are Sources, Columns Are Destinations",
+          "rows": [
+            "A",
+            "B"
+          ],
+          "cols": [
+            "B",
+            "C",
+            "D"
+          ],
+          "values": [
+            [
+              [
+                2,
+                "@in"
+              ],
+              [
+                8,
+                "@c"
+              ],
+              [
+                5,
+                "@d"
+              ]
+            ],
+            [
+              0,
+              [
+                3,
+                "@c"
+              ],
+              [
+                4,
+                "@d"
+              ]
+            ]
+          ]
+        },
+        "toC": {
+          "kind": "steps",
+          "title": "Update Cell (A, C)",
+          "style": "compare",
+          "items": [
+            [
+              "Via B: (A, B) + (B, C)",
+              "$2+3=5$"
+            ],
+            [
+              "Keep the smaller distance",
+              "$\\min(8,5)=5$ · drops from 8 to 5",
+              "@c"
+            ]
+          ]
+        },
+        "toD": {
+          "kind": "steps",
+          "title": "Update Cell (A, D)",
+          "style": "compare",
+          "items": [
+            [
+              "Via B: (A, B) + (B, D)",
+              "$2+4=6$"
+            ],
+            [
+              "Keep the smaller distance",
+              "$\\min(5,6)=5$ · stays at 5",
+              "@d"
+            ]
+          ]
+        }
+      },
+      "height": 491,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "distances",
+              "x": 24,
+              "width": 952,
+              "height": 187
+            }
+          ]
+        },
+        {
+          "top": 245,
+          "blocks": [
+            {
+              "id": "toC",
+              "x": 24,
+              "width": 463,
+              "height": 221
+            },
+            {
+              "id": "toD",
+              "x": 513,
+              "width": 463,
+              "height": 221
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 26,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 72,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 72,
+      "renderMs": 1.37
+    }
+  ],
+  "totalMs": 72,
+  "charsPerSecond": 15707,
+  "status": "complete"
+}

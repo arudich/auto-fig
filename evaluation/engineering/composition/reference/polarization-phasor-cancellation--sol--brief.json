@@ -1,0 +1,83 @@
+{
+  "id": "polarization-phasor-cancellation",
+  "model": "gpt-6.2-sol",
+  "condition": "brief",
+  "commands": [],
+  "prompt": "Show how two equal-amplitude sinusoidal displacements at one point interfere as their phase offset changes. Compare offsets 0, π/2, and π. Identify the resulting amplitudes and demonstrate with vector addition or a shared time plot why the 90-degree case is between perfect reinforcement and cancellation. Use the same x(t)=cos(ωt) reference in all three examples.",
+  "instructionsSha256": "de0f6cb106175f7d0be817a0f29f7e4f26c00986bf302e0d631122fe088ccfc9",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Show how two equal-amplitude sinusoidal displacements at one point interfere as their phase offset changes. Compare offsets 0, π/2, and π. Identify the resulting amplitudes and demonstrate with vector addition or a shared time plot why the 90-degree case is between perfect reinforcement and cancellation. Use the same x(t)=cos(ωt) reference in all three examples."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 8748,
+  "usage": {
+    "input_tokens": 744,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1280,
+    "output_tokens_details": {
+      "reasoning_tokens": 378
+    },
+    "total_tokens": 2024,
+    "attribution": {
+      "items": {
+        "msg_0703caf4a639fd83016b0c3a94328887d282a3eff3fdaf1678": {
+          "input_tokens": 94,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 94,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0703caf4a639fd83016b0c3a9c98d087d2801613e852933e91": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 902,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 902
+            }
+          ]
+        },
+        "rs_0703caf4a639fd83016b0c3a9c87c887d2af98690ae0b86a85": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 378
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 648,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "Vector calculation failed: ReferenceError: 'colors' is not defined\n    at <anonymous> (<input>:2)\n    at <eval> (<input>:3)",
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Sinusoidal Interference: A 90° Offset Gives Partial Reinforcement\",\n  \"height\": 420,\n  \"data\": {\n    \"offsets\": [0, 1.5707963267948966, 3.141592653589793],\n    \"phaseLabels\": [\"0\", \"π/2\", \"π\"],\n    \"amplitudeLabels\": [\"Amplitude = 2\", \"Amplitude = √2 ≈ 1.41\", \"Amplitude = 0\"],\n    \"notes\": [\"Inputs coincide at every instant.\", \"The inputs peak at different times.\", \"Inputs are equal and opposite.\"]\n  },\n  \"program\": \"const blue=colors.blue.ink, orange=colors.orange.ink, purple=colors.purple.ink, ink='#202630', muted='#515b68', grid='#d9dfe7', axis='#a3adba'; const mid='middle'; function dashed(a,b,c,width){draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':width,'stroke-dasharray':'6 4'});} fig.line([62,27],[98,27],blue,3); fig.text(109,32,'Reference: x(t) = cos(ωt)',17,ink,'start'); dashed([377,27],[413,27],orange,2.5); fig.text(424,32,'Shifted: y(t) = cos(ωt + φ)',17,ink,'start'); fig.line([733,27],[769,27],purple,3.6); fig.text(780,32,'Sum: x(t) + y(t)',17,ink,'start'); fig.text(60,67,'Displacement (each input has amplitude 1)',15,muted,'start'); const pw=274, cy=214, sy=49; for(let i=0;i<3;i++){const left=60+315*i, cx=left+pw/2, phi=data.offsets[i]; const X=t=>left+pw*(t+Math.PI)/(2*Math.PI), Y=v=>cy-sy*v; fig.text(cx,96,'Phase offset φ = '+data.phaseLabels[i],19,ink,mid); for(let v=-2;v<=2;v++){fig.line([left,Y(v)],[left+pw,Y(v)],v===0?axis:grid,v===0?1.2:1); if(i===0)fig.text(left-9,Y(v)+5,String(v).replace('-','−'),13,muted,'end');} for(const t of [-Math.PI,0,Math.PI]){fig.line([X(t),Y(2)],[X(t),Y(-2)],t===0?axis:grid,1); fig.text(X(t),334,t===0?'0':t<0?'−π':'π',14,muted,mid);} function wave(f,c,width,dash){let d=''; for(let k=0;k<=240;k++){const t=-Math.PI+2*Math.PI*k/240; d+=(k?' L':'M')+X(t).toFixed(2)+' '+Y(f(t)).toFixed(2);} const a={d,fill:'none',stroke:c,'stroke-width':width,'stroke-linecap':'round','stroke-linejoin':'round'}; if(dash)a['stroke-dasharray']='6 4';draw('path',a);} wave(Math.cos,blue,3,false); wave(t=>Math.cos(t+phi),orange,2.1,true); wave(t=>i===2?0:Math.cos(t)+Math.cos(t+phi),purple,3.6,false); if(i<2){const t=-phi/2; fig.circle(X(t),Y(2*Math.cos(phi/2)),4.4,purple);} fig.text(cx,379,data.amplitudeLabels[i],19,purple,mid); fig.text(cx,404,data.notes[i],15,muted,mid); } fig.text(512,354,'Time phase ωt',14,muted,mid);\"\n}",
+  "status": "failed",
+  "elapsedMs": 26603
+}

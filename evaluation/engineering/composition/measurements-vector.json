@@ -1,0 +1,63 @@
+{
+  "question": "Will Sol use a measured annotation more often when it lives in the coordinate API Sol already uses?",
+  "method": "Every figure in the six-topic typed-gap ablation used custom vector drawing. Compare the same compact contract and same renderer, with or without one example of the equivalent frame.gap call. Use four new measurement mechanisms and two controls. Alternate order and review exact figures with the authoring condition masked.",
+  "success": "Look for correct operation selection and a visible, aligned measurement. Track syntax, outcomes, browser layout, tokens, bytes and first-panel time. Keep uptake and quality decisions local to the result.",
+  "budget": {"solCalls":12,"retries":0},
+  "arms": [{"id":"without","reference":"active without vector gap"},{"id":"gap","reference":"active compact"}],
+  "cases": [
+    {
+      "id":"queue-counts-to-backlog",
+      "title":"Backlog Is the Gap Between Arrivals and Completions",
+      "family":"queue state, flow rates and cumulative counts",
+      "exposure":"New numerical example",
+      "order":["gap","without"],
+      "prompt":"Show how to read the size and fate of a waiting queue from cumulative counts. Arrivals are A(t)=3t from t=0 to 4 and stay at 12 thereafter. Completions are D(t)=2t until t=6 and then stay at 12. Treat unfinished work as backlog. Explain what the backlog is at t=2 and t=4 and why it then drains. Make it possible to recover the two values directly from the traces and see when the queue empties.",
+      "check":"Counts 6 and 4 at t=2 give 2 unfinished. Counts 12 and 8 at t=4 give 4 unfinished. Arrivals flatten from t=4 and completions catch up at t=6. The compared y values must be at the same t."
+    },
+    {
+      "id":"translation-deadband-width",
+      "title":"Small Commands Are Absorbed by the Deadband",
+      "family":"controller deadband and piecewise response",
+      "exposure":"New controller example",
+      "order":["without","gap"],
+      "prompt":"Explain the deadband of a positioning controller. Its response is y=x+2 for x<−2 mm, y=0 between −2 and 2 mm inclusive, and y=x−2 for x>2 mm. Show the interval of commands swallowed by the rule, how far an input of 3 mm lies beyond it, and the positive and negative motion directions outside it. Keep the width of the quiet zone and the remaining command tied to the plotted evidence.",
+      "check":"Draw the horizontal zero-response segment from −2 to 2, width 4 mm, and outside responses pointed in both directions. x=3 is 1 mm beyond the boundary and gives y=1 mm."
+    },
+    {
+      "id":"step-response-settling-samples",
+      "title":"Overshoot and Settling Measure Different Features",
+      "family":"control performance from recorded samples",
+      "exposure":"New test record",
+      "order":["gap","without"],
+      "prompt":"Teach the difference between overshoot and settling time using a controller’s recorded step response. The target is 5 V and the settling band is ±0.25 V. At times 0,1,2,3,4,5,6 seconds the observed voltages are 0,3,7,5.7,4.7,5.2,4.9. Use sample times to determine settling in this record. Make it viscerally clear which geometric measurement gives each result and why the first entry into the band would only count if later samples stay there.",
+      "check":"Peak 7 at t=2 gives 2 V overshoot. Band [4.75,5.25], 4.7 at t=4 is still outside. t=5 is earliest recorded sample whose subsequent samples stay in the band."
+    },
+    {
+      "id":"weighted-median-distance-cost",
+      "title":"A Weighted Median Minimizes Distance Cost",
+      "family":"absolute-distance objectives and subgradients",
+      "exposure":"New weighted points",
+      "order":["without","gap"],
+      "prompt":"Explain why a weighted median is a good place to put a facility on a line. Demand is at x=0,3,8 with weights 1,2,1. Explain how moving the facility from x=3 to x=5 changes the three weighted distances and why it raises the total. Also give a visual reason why the minimum is at 3, so the picture teaches more than these numbers.",
+      "check":"At x=3, costs 3,0,5 total 8. At x=5, costs 5,4,3 total 12. On either side of 3, moving inward reduces the weighted distance, and the two outer unit weights balance between 0 and 8."
+    },
+    {
+      "id":"persistent-tree-path-copy-witness",
+      "title":"A Persistent Tree Copies Only the Search Path",
+      "family":"structural sharing with persistent dictionaries",
+      "exposure":"New non-measurement control",
+      "order":["gap","without"],
+      "prompt":"Draw a persistent binary search tree where we insert key 9 into this old structure: root 8, left child 4 with leaves 2 and 6, and right child 12 with leaves 10 and 14. Explain which new nodes the insertion creates, which existing nodes remain shared by both versions, and why a reader still sees the old value of the tree after the edit.",
+      "check":"Path copies are 8,12,10 with new 9 under copied 10. Subtree rooted at 4 and the leaf 14 are shared. Old path remains unmodified and has no 9."
+    },
+    {
+      "id":"p-norm-unit-balls-diamond-disc-square",
+      "title":"Three Norms Select Three Unit Balls",
+      "family":"convex geometry of real vector spaces",
+      "exposure":"New non-measurement control",
+      "order":["without","gap"],
+      "prompt":"Show how the unit ball changes between L1, L2, and L∞ in two dimensions. Use the same axes and a shared point (0.7,0.7). Make the metric idea matter: draw or mark why the point is outside one ball but inside the other two, and why all three boundaries meet at the axis points.",
+      "check":"Norms 1.4, 0.7√2≈0.99, and 0.7. Unit sets diamond, disc, and axis-aligned square. All share (±1,0),(0,±1) boundary positions. The center-to-point path is diagonal."
+    }
+  ]
+}

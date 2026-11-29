@@ -1,0 +1,358 @@
+{
+  "id": "chordal-fill-single-elimination",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Eliminating A Connects B and C",
+      "rows": [
+        [
+          "graphs"
+        ],
+        [
+          "before",
+          "after"
+        ],
+        [
+          "lesson"
+        ]
+      ],
+      "roles": {
+        "neighbor": [
+          "blue",
+          "A’s Neighbors"
+        ],
+        "fill": [
+          "orange",
+          "New B–C Coupling"
+        ],
+        "pivot": [
+          "purple",
+          "Eliminated Pivot"
+        ]
+      },
+      "blocks": {
+        "graphs": {
+          "kind": "vector",
+          "height": 178,
+          "views": [
+            {
+              "label": "Before Eliminating A",
+              "eliminated": false
+            },
+            {
+              "label": "After Eliminating A",
+              "eliminated": true
+            }
+          ],
+          "program": "const cx=w/2, dx=Math.min(w*0.25,100), A=[cx-dx,44], B=[cx+dx,44], C=[cx-dx,130], D=[cx+dx,130]; const gray=colors.neutral.ink; fig.line(B,D,gray,2.5); if(view.eliminated){fig.line(B,C,colors.fill.ink,4);}else{fig.line(A,B,colors.neighbor.ink,3);fig.line(A,C,colors.neighbor.ink,3);} for(const [p,label,role,ghost] of [[A,'A₁','pivot',view.eliminated],[B,'B₂','neighbor',false],[C,'C₃','neighbor',false],[D,'D₄','neutral',false]]){const [x,y]=p; const c=colors[role]; draw('circle',{cx:x,cy:y,r:20,fill:ghost?'none':c.fill,stroke:ghost?gray:c.ink,'stroke-width':2,'stroke-dasharray':ghost?'4 4':'none'}); fig.text(x,y+6,label,17,ghost?gray:c.ink,'middle');} if(view.eliminated){fig.text(cx,161,'A₁ removed; indices stay fixed',13,gray,'middle');}else{fig.text(cx,161,'A₁ has exactly two neighbors',13,gray,'middle');}"
+        },
+        "before": {
+          "kind": "matrix",
+          "title": "Original Matrix",
+          "rows": [
+            "A₁",
+            "B₂",
+            "C₃",
+            "D₄"
+          ],
+          "cols": [
+            "A₁",
+            "B₂",
+            "C₃",
+            "D₄"
+          ],
+          "values": [
+            [
+              [
+                4,
+                "@pivot"
+              ],
+              [
+                "−1",
+                "@neighbor"
+              ],
+              [
+                "−1",
+                "@neighbor"
+              ],
+              0
+            ],
+            [
+              [
+                "−1",
+                "@neighbor"
+              ],
+              4,
+              [
+                0,
+                "@fill"
+              ],
+              "−1"
+            ],
+            [
+              [
+                "−1",
+                "@neighbor"
+              ],
+              [
+                0,
+                "@fill"
+              ],
+              4,
+              0
+            ],
+            [
+              0,
+              "−1",
+              0,
+              4
+            ]
+          ]
+        },
+        "after": {
+          "kind": "matrix",
+          "title": "Schur Complement in the Same Slots",
+          "rows": [
+            "A₁",
+            "B₂",
+            "C₃",
+            "D₄"
+          ],
+          "cols": [
+            "A₁",
+            "B₂",
+            "C₃",
+            "D₄"
+          ],
+          "values": [
+            [
+              "—",
+              "—",
+              "—",
+              "—"
+            ],
+            [
+              "—",
+              "$15/4$",
+              [
+                "$-1/4$",
+                "@fill"
+              ],
+              "−1"
+            ],
+            [
+              "—",
+              [
+                "$-1/4$",
+                "@fill"
+              ],
+              "$15/4$",
+              0
+            ],
+            [
+              "—",
+              "−1",
+              0,
+              4
+            ]
+          ]
+        },
+        "lesson": {
+          "kind": "steps",
+          "style": "results",
+          "items": [
+            [
+              "B–C Is the New Edge",
+              "$S_{BC}=0-\\frac{(-1)(-1)}{4}=-\\frac14$",
+              "@fill",
+              "Both B and C touch A, so the update fills both symmetric B–C slots."
+            ],
+            [
+              "D Gets No Fill",
+              "$S_{Dj}=M_{Dj}-\\frac{0\\cdot M_{Aj}}{4}=M_{Dj}$",
+              "neutral",
+              "D does not touch A. Its B edge stays, and its C entry stays zero."
+            ],
+            [
+              "The Pivot Is Valid",
+              "$4>\\max_i\\sum_{j\\ne i}|M_{ij}|=2$",
+              "@pivot",
+              "The original matrix is symmetric and strictly diagonally dominant with positive diagonal, so it is positive definite."
+            ]
+          ]
+        }
+      },
+      "height": 928,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "graphs",
+              "x": 24,
+              "width": 952,
+              "height": 178
+            }
+          ]
+        },
+        {
+          "top": 236,
+          "blocks": [
+            {
+              "id": "before",
+              "x": 24,
+              "width": 463,
+              "height": 263
+            },
+            {
+              "id": "after",
+              "x": 513,
+              "width": 463,
+              "height": 263
+            }
+          ]
+        },
+        {
+          "top": 524,
+          "blocks": [
+            {
+              "id": "lesson",
+              "x": 24,
+              "width": 952,
+              "height": 379
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "Explain sparse elimination fill with variables A, B, C, D. A is connected only to B and C, B is connected to D, and B and C do not initially connect. Use a symmetric positive-definite matrix with diagonal 4 and nonzero off-diagonals −1 for precisely those three edges. Eliminate A first. Show the same index positions in the graph and matrix, which new coupling appears, and why D gets no fill from this elimination.",
+  "instructionsSha256": "81f89149199fbff4c721fd79ebd659f060bc95797146770fbbda4e9bdccf27b7",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain sparse elimination fill with variables A, B, C, D. A is connected only to B and C, B is connected to D, and B and C do not initially connect. Use a symmetric positive-definite matrix with diagonal 4 and nonzero off-diagonals −1 for precisely those three edges. Eliminate A first. Show the same index positions in the graph and matrix, which new coupling appears, and why D gets no fill from this elimination."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "a92d35849021814548fe929d39a06337463cc52242cddca4e62080323ea10793",
+  "firstTextMs": 8230,
+  "firstRenderedPanelMs": 25765,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 25765,
+      "renderMs": 116.55
+    }
+  ],
+  "usage": {
+    "input_tokens": 1297,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1207,
+    "output_tokens_details": {
+      "reasoning_tokens": 219
+    },
+    "total_tokens": 2504,
+    "attribution": {
+      "items": {
+        "msg_085ca17c88e5bda9016b0c4456af9087d2b5a3022c35fb493e": {
+          "input_tokens": 112,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 112,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_085ca17c88e5bda9016b0c445e535887d2b37d6990c45cb692": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 988,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 988
+            }
+          ]
+        },
+        "rs_085ca17c88e5bda9016b0c445e3d6087d2b9b2bc330461261c": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 219
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1183,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 28233,
+  "charsPerSecond": 138,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"Eliminating A Connects B and C\",\n  \"rows\": [[\"graphs\"], [\"before\", \"after\"], [\"lesson\"]],\n  \"roles\": {\n    \"neighbor\": [\"blue\", \"A’s Neighbors\"],\n    \"fill\": [\"orange\", \"New B–C Coupling\"],\n    \"pivot\": [\"purple\", \"Eliminated Pivot\"]\n  },\n  \"blocks\": {\n    \"graphs\": {\n      \"kind\": \"vector\",\n      \"height\": 178,\n      \"views\": [\n        {\"label\": \"Before Eliminating A\", \"eliminated\": false},\n        {\"label\": \"After Eliminating A\", \"eliminated\": true}\n      ],\n      \"program\": \"const cx=w/2, dx=Math.min(w*0.25,100), A=[cx-dx,44], B=[cx+dx,44], C=[cx-dx,130], D=[cx+dx,130]; const gray=colors.neutral.ink; fig.line(B,D,gray,2.5); if(view.eliminated){fig.line(B,C,colors.fill.ink,4);}else{fig.line(A,B,colors.neighbor.ink,3);fig.line(A,C,colors.neighbor.ink,3);} for(const [p,label,role,ghost] of [[A,'A₁','pivot',view.eliminated],[B,'B₂','neighbor',false],[C,'C₃','neighbor',false],[D,'D₄','neutral',false]]){const [x,y]=p; const c=colors[role]; draw('circle',{cx:x,cy:y,r:20,fill:ghost?'none':c.fill,stroke:ghost?gray:c.ink,'stroke-width':2,'stroke-dasharray':ghost?'4 4':'none'}); fig.text(x,y+6,label,17,ghost?gray:c.ink,'middle');} if(view.eliminated){fig.text(cx,161,'A₁ removed; indices stay fixed',13,gray,'middle');}else{fig.text(cx,161,'A₁ has exactly two neighbors',13,gray,'middle');}\"\n    },\n    \"before\": {\n      \"kind\": \"matrix\",\n      \"title\": \"Original Matrix\",\n      \"rows\": [\"A₁\", \"B₂\", \"C₃\", \"D₄\"],\n      \"cols\": [\"A₁\", \"B₂\", \"C₃\", \"D₄\"],\n      \"values\": [\n        [[4, \"@pivot\"], [\"−1\", \"@neighbor\"], [\"−1\", \"@neighbor\"], 0],\n        [[\"−1\", \"@neighbor\"], 4, [0, \"@fill\"], \"−1\"],\n        [[\"−1\", \"@neighbor\"], [0, \"@fill\"], 4, 0],\n        [0, \"−1\", 0, 4]\n      ]\n    },\n    \"after\": {\n      \"kind\": \"matrix\",\n      \"title\": \"Schur Complement in the Same Slots\",\n      \"rows\": [\"A₁\", \"B₂\", \"C₃\", \"D₄\"],\n      \"cols\": [\"A₁\", \"B₂\", \"C₃\", \"D₄\"],\n      \"values\": [\n        [\"—\", \"—\", \"—\", \"—\"],\n        [\"—\", \"$15/4$\", [\"$-1/4$\", \"@fill\"], \"−1\"],\n        [\"—\", [\"$-1/4$\", \"@fill\"], \"$15/4$\", 0],\n        [\"—\", \"−1\", 0, 4]\n      ]\n    },\n    \"lesson\": {\n      \"kind\": \"steps\",\n      \"style\": \"results\",\n      \"items\": [\n        [\"B–C Is the New Edge\", \"$S_{BC}=0-\\\\frac{(-1)(-1)}{4}=-\\\\frac14$\", \"@fill\", \"Both B and C touch A, so the update fills both symmetric B–C slots.\"],\n        [\"D Gets No Fill\", \"$S_{Dj}=M_{Dj}-\\\\frac{0\\\\cdot M_{Aj}}{4}=M_{Dj}$\", \"neutral\", \"D does not touch A. Its B edge stays, and its C entry stays zero.\"],\n        [\"The Pivot Is Valid\", \"$4>\\\\max_i\\\\sum_{j\\\\ne i}|M_{ij}|=2$\", \"@pivot\", \"The original matrix is symmetric and strictly diagonally dominant with positive diagonal, so it is positive definite.\"]\n      ]\n    }\n  }\n}",
+  "status": "complete",
+  "elapsedMs": 28233,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 79,
+        "clipped": [
+          "A₁ has exactly two neighbors",
+          "A₁ removed; indices stay fixed"
+        ],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 79,
+          "clipped": [
+            "A₁ has exactly two neighbors",
+            "A₁ removed; indices stay fixed"
+          ],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "chordal-fill-single-elimination--sol--native.png",
+    "sha256": "86274c1701c3aaeea308ba3aeea65ae89161736984f03e2e006b3ce72402cf60"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "id": "two-cells-one-flux-face",
+  "model": "gpt-6.2-sol",
+  "condition": "extended",
+  "commands": [],
+  "prompt": "Illustrate why a conservative finite-volume scheme cancels flux at an interior face when combining neighboring cells. Use two 3D cubical cells with common face. Give an example of 3 units per second crossing that face from left cell to right, and external inflow 5 and outflow 2. Draw the flux arrows and the exact signed contribution to each cell and the combined volume.",
+  "instructionsSha256": "25158ebeea2174709fea77b59691f9e5f0a7605ac3ed353520b1dd1f216727b4",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Illustrate why a conservative finite-volume scheme cancels flux at an interior face when combining neighboring cells. Use two 3D cubical cells with common face. Give an example of 3 units per second crossing that face from left cell to right, and external inflow 5 and outflow 2. Draw the flux arrows and the exact signed contribution to each cell and the combined volume."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 9396,
+  "usage": {
+    "input_tokens": 1233,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1286,
+    "output_tokens_details": {
+      "reasoning_tokens": 348
+    },
+    "total_tokens": 2519,
+    "attribution": {
+      "items": {
+        "msg_0a24a2bb00c967a1016b0c424398b087d2802ca46f1ba93cc8": {
+          "input_tokens": 96,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 96,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0a24a2bb00c967a1016b0c424c8fc487d29a0f0b0b65776f56": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 938,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 938
+            }
+          ]
+        },
+        "rs_0a24a2bb00c967a1016b0c424c7e3087d28e7bb11b81ebc9ea": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 348
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1135,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "Unsupported vector element or attribute on polygon.",
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Interior Flux Cancels\",\n  \"height\": 568,\n  \"program\": \"const blue = colors.blue.ink, orange = colors.orange.ink, teal = colors.teal.ink, ink = '#172839', edge = '#526678', muted = '#526678'; const A=[215,145], B=[465,145], C=[715,145], D=[215,395], E=[465,395], F=[715,395]; const back=([x,y])=>[x+80,y-65]; const face=(pts,fill)=>fig.path([...pts,pts[0]],edge,fill,1.6); face([A,B,E,D],'#f5faff'); face([B,C,F,E],'#f2faf8'); face([C,back(C),back(F),F],'#d8eee9'); face([A,B,back(B),back(A)],'#e3effb'); face([B,C,back(C),back(B)],'#e0f2ed'); draw('polygon',{points:[B,back(B),back(E),E].map(q=>q.join(',')).join(' '),fill:orange,'fill-opacity':0.09}); const dash=(a,b)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:orange,'stroke-width':1.8,'stroke-dasharray':'5 5','stroke-opacity':0.65}); dash(back(B),back(E)); dash(E,back(E)); fig.line(B,E,orange,2.5); fig.line(B,back(B),orange,2.5); const bold=(x,y,s,size,c)=>draw('text',{x,y,fill:c,'font-size':size,'font-weight':700,'text-anchor':'middle'},s); bold(505,43,'Shared Face',19,orange); fig.line([505,54],[505,109],orange,1.5); fig.text(40,104,'Rates in units/s',16,muted,'start'); const flux=(x1,x2,x,label,c)=>{fig.line([x1,235],[x2-15,235],'#ffffff',9); fig.line([x1,235],[x2-15,235],c,4); draw('polygon',{points:`${x2},235 ${x2-16},226 ${x2-16},244`,fill:c,stroke:'#ffffff','stroke-width':1.4,'paint-order':'stroke'}); draw('rect',{x:x-23,y:182,width:46,height:34,rx:9,fill:'#ffffff',stroke:c,'stroke-width':1}); bold(x,206,label,23,c);}; flux(122,303,255,'5',blue); flux(421,586,505,'3',orange); flux(690,891,755,'2',blue); bold(340,301,'Left Cell',21,ink); bold(590,301,'Right Cell',21,ink); fig.text(310,342,'$+5$',25,blue,'middle'); fig.text(370,342,'$-3$',25,orange,'middle'); fig.text(560,342,'$+3$',25,orange,'middle'); fig.text(620,342,'$-2$',25,blue,'middle'); fig.text(340,376,'Net: $+2$ units/s',18,ink,'middle'); fig.text(590,376,'Net: $+1$ units/s',18,ink,'middle'); fig.path([[215,409],[215,425],[795,425],[795,409]],teal,'none',2); fig.line([505,425],[505,445],teal,2); draw('rect',{x:215,y:445,width:580,height:103,rx:14,fill:'#eff8f6',stroke:teal,'stroke-width':1.5}); bold(505,474,'Combined Volume',20,teal); fig.text(505,507,'$+5 + (-3 + 3) - 2 = +3$ units/s',24,ink,'middle'); fig.text(505,533,'What leaves the left cell enters the right cell.',16,muted,'middle');\"\n}",
+  "status": "failed",
+  "elapsedMs": 26688
+}

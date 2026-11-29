@@ -1,0 +1,487 @@
+{
+  "id": "linear-stability-two-integration-rules",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "One Step Size, Two Stability Outcomes",
+      "roles": {
+        "exact": [
+          "black",
+          "Exact solution"
+        ],
+        "explicit": [
+          "orange",
+          "Explicit Euler"
+        ],
+        "backward": [
+          "blue",
+          "Backward Euler"
+        ]
+      },
+      "rows": [
+        [
+          "plot"
+        ],
+        [
+          "samples"
+        ],
+        [
+          "exactRule",
+          "explicitRule",
+          "backwardRule"
+        ]
+      ],
+      "blocks": {
+        "plot": {
+          "kind": "frames",
+          "title": "$y'=-4y$, $y(0)=1$, step size $h=0.6$",
+          "limits": [
+            -0.08,
+            2.5,
+            -3.2,
+            4.25
+          ],
+          "x": "$t$",
+          "y": "$y$",
+          "base": [
+            [
+              "guide",
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2.4,
+                  0
+                ]
+              ],
+              "",
+              "neutral"
+            ],
+            [
+              "path",
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0.6,
+                  -1.4
+                ],
+                [
+                  1.2,
+                  1.96
+                ],
+                [
+                  1.8,
+                  -2.744
+                ],
+                [
+                  2.4,
+                  3.8416
+                ]
+              ],
+              "",
+              "@explicit"
+            ],
+            [
+              "path",
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0.6,
+                  0.294118
+                ],
+                [
+                  1.2,
+                  0.086505
+                ],
+                [
+                  1.8,
+                  0.025443
+                ],
+                [
+                  2.4,
+                  0.007483
+                ]
+              ],
+              "",
+              "@backward"
+            ],
+            [
+              "curve",
+              [
+                "exp(-4*x)",
+                [
+                  0,
+                  2.4
+                ]
+              ],
+              "",
+              "@exact"
+            ],
+            [
+              "points",
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0.6,
+                  -1.4
+                ],
+                [
+                  1.2,
+                  1.96
+                ],
+                [
+                  1.8,
+                  -2.744
+                ],
+                [
+                  2.4,
+                  3.8416
+                ]
+              ],
+              "",
+              "@explicit"
+            ],
+            [
+              "points",
+              [
+                [
+                  0.6,
+                  0.294118
+                ],
+                [
+                  1.2,
+                  0.086505
+                ],
+                [
+                  1.8,
+                  0.025443
+                ],
+                [
+                  2.4,
+                  0.007483
+                ]
+              ],
+              "",
+              "@backward"
+            ]
+          ],
+          "frames": [
+            {}
+          ]
+        },
+        "samples": {
+          "kind": "matrix",
+          "title": "Samples on the Same Time Grid",
+          "cols": [
+            "$t=0$",
+            "$0.6$",
+            "$1.2$",
+            "$1.8$",
+            "$2.4$"
+          ],
+          "rows": [
+            "Exact",
+            "Explicit Euler",
+            "Backward Euler"
+          ],
+          "values": [
+            [
+              [
+                1,
+                "@exact"
+              ],
+              [
+                "0.09072",
+                "@exact"
+              ],
+              [
+                "0.008230",
+                "@exact"
+              ],
+              [
+                "0.0007466",
+                "@exact"
+              ],
+              [
+                "0.00006773",
+                "@exact"
+              ]
+            ],
+            [
+              [
+                1,
+                "@explicit"
+              ],
+              [
+                "−1.4",
+                "@explicit"
+              ],
+              [
+                "1.96",
+                "@explicit"
+              ],
+              [
+                "−2.744",
+                "@explicit"
+              ],
+              [
+                "3.8416",
+                "@explicit"
+              ]
+            ],
+            [
+              [
+                1,
+                "@backward"
+              ],
+              [
+                "0.2941",
+                "@backward"
+              ],
+              [
+                "0.08651",
+                "@backward"
+              ],
+              [
+                "0.02544",
+                "@backward"
+              ],
+              [
+                "0.007483",
+                "@backward"
+              ]
+            ]
+          ]
+        },
+        "exactRule": {
+          "kind": "steps",
+          "title": "Exact Solution",
+          "items": [
+            [
+              "Continuous decay",
+              "$y(t)=e^{-4t}$ stays positive and tends to zero.",
+              "@exact"
+            ],
+            [
+              "Stability test",
+              "For $y_{n+1}=R y_n$, the magnitude shrinks exactly when $|R|<1$."
+            ]
+          ]
+        },
+        "explicitRule": {
+          "kind": "steps",
+          "title": "Explicit Euler",
+          "items": [
+            [
+              "Use the old slope",
+              "$y_{n+1}=y_n-4hy_n=(1-4h)y_n$.",
+              "@explicit"
+            ],
+            [
+              "Flips and grows",
+              "$R=-1.4$: the sign flips and the magnitude grows by $1.4$ each step. $|1-4h|<1$ requires $0<h<0.5$.",
+              "@explicit"
+            ]
+          ]
+        },
+        "backwardRule": {
+          "kind": "steps",
+          "title": "Backward Euler",
+          "items": [
+            [
+              "Use the new slope",
+              "$y_{n+1}=y_n-4hy_{n+1}$, so $y_{n+1}=y_n/(1+4h)$.",
+              "@backward"
+            ],
+            [
+              "Stays positive and shrinks",
+              "$R=1/3.4\\approx0.2941$. For every $h>0$, $0<R<1$.",
+              "@backward"
+            ]
+          ]
+        }
+      },
+      "height": 1029,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "plot",
+              "x": 24,
+              "width": 952,
+              "height": 421
+            }
+          ]
+        },
+        {
+          "top": 479,
+          "blocks": [
+            {
+              "id": "samples",
+              "x": 24,
+              "width": 952,
+              "height": 197
+            }
+          ]
+        },
+        {
+          "top": 701,
+          "blocks": [
+            {
+              "id": "exactRule",
+              "x": 24,
+              "width": 285,
+              "height": 300
+            },
+            {
+              "id": "explicitRule",
+              "x": 335,
+              "width": 331,
+              "height": 303
+            },
+            {
+              "id": "backwardRule",
+              "x": 692,
+              "width": 284,
+              "height": 299
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "Compare explicit Euler and backward Euler for y′=−4y, y(0)=1, at a time step of 0.6. Show why the continuous solution decays but one discretization alternates with growing amplitude. Connect the update algebra to concrete sample values over the same time axis and show where the stability decision comes from.",
+  "instructionsSha256": "0b4b2270f3ee7ad63d59dbccb048f1457a415dd464d6785a5712f97184fdfebe",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Compare explicit Euler and backward Euler for y′=−4y, y(0)=1, at a time step of 0.6. Show why the continuous solution decays but one discretization alternates with growing amplitude. Connect the update algebra to concrete sample values over the same time axis and show where the stability decision comes from."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 6628,
+  "firstRenderedPanelMs": 26042,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 26042,
+      "renderMs": 9.21
+    }
+  ],
+  "usage": {
+    "input_tokens": 1073,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1207,
+    "output_tokens_details": {
+      "reasoning_tokens": 197
+    },
+    "total_tokens": 2280,
+    "attribution": {
+      "items": {
+        "msg_0917e0bbd60eca79016b0c4025867087d28b5d5ed8e313379f": {
+          "input_tokens": 86,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 86,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0917e0bbd60eca79016b0c402bba6487d2b8d9fd6e585a0fcf": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1010,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1010
+            }
+          ]
+        },
+        "rs_0917e0bbd60eca79016b0c402bba6887d2ba396cb2a4524567": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 197
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 985,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 26043,
+  "charsPerSecond": 138,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"One Step Size, Two Stability Outcomes\",\n  \"roles\": {\n    \"exact\": [\"black\", \"Exact solution\"],\n    \"explicit\": [\"orange\", \"Explicit Euler\"],\n    \"backward\": [\"blue\", \"Backward Euler\"]\n  },\n  \"rows\": [[\"plot\"], [\"samples\"], [\"exactRule\", \"explicitRule\", \"backwardRule\"]],\n  \"blocks\": {\n    \"plot\": {\n      \"kind\": \"frames\",\n      \"title\": \"$y'=-4y$, $y(0)=1$, step size $h=0.6$\",\n      \"limits\": [-0.08, 2.5, -3.2, 4.25],\n      \"x\": \"$t$\",\n      \"y\": \"$y$\",\n      \"base\": [\n        [\"guide\", [[0, 0], [2.4, 0]], \"\", \"neutral\"],\n        [\"path\", [[0, 1], [0.6, -1.4], [1.2, 1.96], [1.8, -2.744], [2.4, 3.8416]], \"\", \"@explicit\"],\n        [\"path\", [[0, 1], [0.6, 0.294118], [1.2, 0.086505], [1.8, 0.025443], [2.4, 0.007483]], \"\", \"@backward\"],\n        [\"curve\", [\"exp(-4*x)\", [0, 2.4]], \"\", \"@exact\"],\n        [\"points\", [[0, 1], [0.6, -1.4], [1.2, 1.96], [1.8, -2.744], [2.4, 3.8416]], \"\", \"@explicit\"],\n        [\"points\", [[0.6, 0.294118], [1.2, 0.086505], [1.8, 0.025443], [2.4, 0.007483]], \"\", \"@backward\"]\n      ],\n      \"frames\": [{}]\n    },\n    \"samples\": {\n      \"kind\": \"matrix\",\n      \"title\": \"Samples on the Same Time Grid\",\n      \"cols\": [\"$t=0$\", \"$0.6$\", \"$1.2$\", \"$1.8$\", \"$2.4$\"],\n      \"rows\": [\"Exact\", \"Explicit Euler\", \"Backward Euler\"],\n      \"values\": [\n        [[1, \"@exact\"], [\"0.09072\", \"@exact\"], [\"0.008230\", \"@exact\"], [\"0.0007466\", \"@exact\"], [\"0.00006773\", \"@exact\"]],\n        [[1, \"@explicit\"], [\"−1.4\", \"@explicit\"], [\"1.96\", \"@explicit\"], [\"−2.744\", \"@explicit\"], [\"3.8416\", \"@explicit\"]],\n        [[1, \"@backward\"], [\"0.2941\", \"@backward\"], [\"0.08651\", \"@backward\"], [\"0.02544\", \"@backward\"], [\"0.007483\", \"@backward\"]]\n      ]\n    },\n    \"exactRule\": {\n      \"kind\": \"steps\",\n      \"title\": \"Exact Solution\",\n      \"items\": [\n        [\"Continuous decay\", \"$y(t)=e^{-4t}$ stays positive and tends to zero.\", \"@exact\"],\n        [\"Stability test\", \"For $y_{n+1}=R y_n$, the magnitude shrinks exactly when $|R|<1$.\"]\n      ]\n    },\n    \"explicitRule\": {\n      \"kind\": \"steps\",\n      \"title\": \"Explicit Euler\",\n      \"items\": [\n        [\"Use the old slope\", \"$y_{n+1}=y_n-4hy_n=(1-4h)y_n$.\", \"@explicit\"],\n        [\"Flips and grows\", \"$R=-1.4$: the sign flips and the magnitude grows by $1.4$ each step. $|1-4h|<1$ requires $0<h<0.5$.\", \"@explicit\"]\n      ]\n    },\n    \"backwardRule\": {\n      \"kind\": \"steps\",\n      \"title\": \"Backward Euler\",\n      \"items\": [\n        [\"Use the new slope\", \"$y_{n+1}=y_n-4hy_{n+1}$, so $y_{n+1}=y_n/(1+4h)$.\", \"@backward\"],\n        [\"Stays positive and shrinks\", \"$R=1/3.4\\\\approx0.2941$. For every $h>0$, $0<R<1$.\", \"@backward\"]\n      ]\n    }\n  }\n}",
+  "status": "complete",
+  "elapsedMs": 26043,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 64,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 64,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "linear-stability-two-integration-rules--sol--native.png",
+    "sha256": "c40c89b03f4b5896e9275d7c1227e2a1803ebd5437c2713b2695bcc230f663f1"
+  }
+}

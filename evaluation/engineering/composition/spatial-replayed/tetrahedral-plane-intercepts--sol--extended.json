@@ -1,0 +1,46 @@
+{
+  "id": "tetrahedral-plane-intercepts",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "extended",
+  "sourceBatch": "composition/spatial-extension",
+  "source": "tetrahedral-plane-intercepts--sol--extended.json",
+  "originalStatus": "complete",
+  "rawSha256": "8bfea27a202e3d17b5d42f6ad3264133fe76bd18f7eb36df5be6ce74340aac9e",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Half the Height, One Quarter the Area",
+      "height": 555,
+      "program": "const blue=colors.blue.ink, orange=colors.orange.ink, ink='#172536', muted='#526477'; const text=(x,y,s,n=17,c=ink,a='start')=>fig.text(x,y,s,n,c,a); const bold=(x,y,s)=>draw('text',{x,y,fill:ink,'font-size':19,'font-weight':700},s); const rect=(x,y,width,height,fill)=>draw('rect',{x,y,width,height,rx:14,fill}); const dash=(a,b,c)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':1.5,'stroke-dasharray':'5 5'}); rect(20,12,527,382,'#f5f8fc'); rect(565,12,415,382,'#f8fafc'); bold(43,44,'The First-Octant Tetrahedron'); text(43,73,'$x/2+y/3+z/4=1$',18); bold(588,44,'The Two Triangles, Viewed From Above'); text(588,73,'Both legs scale by $\\frac12$.',17,muted); const p=fig.space3d([103,95,355,237],[[0,0,0],[2,3,4]]); const O=[0,0,0], X=[2,0,0], Y=[0,3,0], T=[0,0,4], M=[0,0,2], U=[1,0,2], V=[0,1.5,2]; const poly=(pts,stroke,fill,width)=>fig.path([...pts,pts[0]].map(q=>p.at(q)),stroke,fill,width); p.faces([{points:[O,X,T],fill:'#e4ebf4',stroke:'#a8b8ca'},{points:[O,Y,T],fill:'#ecf0f6',stroke:'#a8b8ca'},{points:[X,Y,T],fill:'#d9e4f0',stroke:'#a8b8ca'}]); poly([O,X,Y],blue,'#b9d9fa',2.4); poly([M,U,V],orange,'#ffd4a6',2.8); for(const q of [X,Y])p.line(q,T,'#62758b',1.55); dash(p.at(O),p.at(T),'#62758b'); const at=(q,dx,dy,s,c=ink,a='start')=>{const r=p.at(q);text(r[0]+dx,r[1]+dy,s,16,c,a);}; for(const [q,c] of [[O,blue],[X,blue],[Y,blue],[M,orange],[U,orange],[V,orange],[T,ink]]){const r=p.at(q);fig.circle(r[0],r[1],3.3,c);} const center=p.at(O); for(const [q,s] of [[X,'$x=2$'],[Y,'$y=3$']]){const r=p.at(q),left=r[0]<center[0];at(q,left?-10:10,13,s,blue,left?'end':'start');} at(T,0,-13,'$z=4$',ink,'middle'); at(M,-12,-5,'$z=2$',orange,'end'); at(O,0,21,'$O$',blue,'middle'); fig.line([62,367],[90,367],blue,3); text(99,373,'Base at $z=0$',17,blue); fig.line([273,367],[301,367],orange,3); text(310,373,'Slice at $z=2$',17,orange); const B=[628,333], C=[780,333], D=[628,105], E=[704,333], F=[628,219]; fig.path([B,C,D,B],blue,'#dcecff',2.4); fig.path([B,E,F,B],orange,'#ffd4a6',2.8); fig.path([[628,319],[642,319],[642,333]],ink,'none',1.3); text(613,180,'$3$',17,blue,'end'); text(639,274,'$1.5$',16,orange); text(668,354,'$1$',16,orange,'middle'); text(753,354,'$2$',17,blue,'middle'); text(814,146,'Base Area',16,blue); text(814,175,'$\\frac12(2)(3)=3$',19,blue); text(814,237,'Halfway Area',16,orange); text(814,266,'$\\frac12(1)(1.5)=\\frac34$',18,orange); text(814,309,'$\\frac{3/4}{3}=\\frac14$',22,orange); rect(20,412,960,125,'#eef3f8'); bold(43,443,'Stack the Horizontal Slices'); text(43,475,'At height $z$, each leg is $1-z/4$ times its base length.',17,muted); text(43,511,'$A(z)=3(1-z/4)^2$',22,blue); fig.arrow([348,503],[407,503],muted); text(432,511,'$V=\\int_0^4 A(z)\\,dz=\\frac13(3)(4)=4$ cubic units',23,ink);",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 24,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 186,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 186,
+      "renderMs": 186.39
+    }
+  ],
+  "totalMs": 186,
+  "charsPerSecond": 15625,
+  "status": "complete"
+}

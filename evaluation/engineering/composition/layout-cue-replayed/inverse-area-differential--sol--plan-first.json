@@ -1,0 +1,46 @@
+{
+  "id": "inverse-area-differential",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "plan-first",
+  "sourceBatch": "composition/layout-cue",
+  "source": "inverse-area-differential--sol--plan-first.json",
+  "originalStatus": "complete",
+  "rawSha256": "20f02fdbf9c933cda4e1747d0f5e61b85103cdfa93dbcffce8af535e77d732f9",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Polar Area: The Angular Side Grows With Radius",
+      "height": 490,
+      "program": "const blue='#235da8', orange='#a85010', ink='#172435', gray='#566577', faint='#aeb9c6', fill='#e5effa';\nfig.text(50,40,'1  •  Start With One Coordinate Rectangle',20,ink,'start');\nfig.text(450,40,'2  •  Map It at Two Radii',20,ink,'start');\nfig.text(450,73,'Same illustrative increments: $\\\\Delta r=0.25$, $\\\\Delta\\\\theta=0.35\\\\,\\\\mathrm{rad}$',17,gray,'start');\nconst L=115,R=272,T=144,B=263;\ndraw('rect',{x:L,y:T,width:R-L,height:B-T,fill:fill,stroke:faint,'stroke-width':1.5});\nfig.arrow([82,282],[308,282],gray); fig.arrow([94,296],[94,119],gray);\nfig.text(321,288,'$r$',18,ink); fig.text(94,108,'$\\\\theta$',18,ink);\nfig.line([L,B],[R,B],blue,5); fig.line([L,T],[L,B],orange,5);\nfig.text(194,313,'$\\\\Delta r=0.25$',17,blue); fig.text(105,204,'$\\\\Delta\\\\theta$',17,orange,'end');\nfig.text(194,200,'$\\\\Delta r\\\\,\\\\Delta\\\\theta$',19,ink);\nfig.text(194,225,'coordinate area',15,gray);\nfig.arrow([336,206],[419,206],gray);\nconst O=[484,288], s=128, a=0.35, dr=0.25;\nfunction p(r,t){return [O[0]+s*r*Math.cos(t),O[1]-s*r*Math.sin(t)];}\nfunction arc(r){return Array.from({length:33},(_,i)=>p(r,a*i/32));}\nfig.line(O,p(3.52,0),faint,1.5); fig.line(O,p(3.52,a),faint,1.5);\nfig.path(arc(0.42),orange,'none',1.5); fig.text(549,280,'$\\\\Delta\\\\theta$',15,orange);\nfor(const r of [1,3]){const inner=arc(r),outer=arc(r+dr);fig.path([...inner,...outer.slice().reverse(),inner[0]],gray,fill,1.5);fig.path(inner,orange,'none',4);fig.line(p(r,0),p(r+dr,0),blue,5);const x=p(r+dr/2,0)[0];fig.line([x,295],[x,309],blue,1.4);fig.text(x,330,'$\\\\Delta r=0.25$',17,blue);}\nfig.circle(O[0],O[1],3,ink); fig.text(O[0],312,'$0$',16,gray);\nfig.text(603,163,'$r=1$',19,ink); fig.text(603,188,'Arc $r\\\\Delta\\\\theta=0.35$',17,orange);\nfig.line([603,198],p(1,0.29),orange,1.4);\nfig.text(842,106,'$r=3$',19,ink); fig.text(842,131,'Arc $r\\\\Delta\\\\theta=1.05$',17,orange);\nfig.line([842,141],p(3,0.29),orange,1.4);\nfig.line([50,356],[950,356],faint,1);\nfig.text(50,387,'3  •  Take the Area Ratio',20,ink,'start');\nfig.text(500,423,'$\\\\frac{\\\\text{sector patch area}}{\\\\Delta r\\\\,\\\\Delta\\\\theta}=\\\\frac{\\\\frac12[(r+\\\\Delta r)^2-r^2]\\\\,\\\\Delta\\\\theta}{\\\\Delta r\\\\,\\\\Delta\\\\theta}=r+\\\\frac{\\\\Delta r}{2}\\\\;\\\\longrightarrow\\\\;r$',22,ink);\nfig.text(500,468,'As both increments shrink, the ratio tends to $1$ at $r=1$ and $3$ at $r=3$:  $dA=r\\\\,dr\\\\,d\\\\theta$.',18,ink);",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 20,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 242,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 242,
+      "renderMs": 241.53
+    }
+  ],
+  "totalMs": 242,
+  "charsPerSecond": 10763,
+  "status": "complete"
+}

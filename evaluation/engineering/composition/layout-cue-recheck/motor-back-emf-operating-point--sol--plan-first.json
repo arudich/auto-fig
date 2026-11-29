@@ -1,0 +1,109 @@
+{
+  "id": "motor-back-emf-operating-point",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "plan-first",
+  "sourceBatch": "composition/layout-cue",
+  "source": "motor-back-emf-operating-point--sol--plan-first.json",
+  "originalStatus": "complete",
+  "rawSha256": "ceeee9fa8485b98afbcf2e6d5b360de69a937bf4930355e8de1d397704d72904",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "DC Motor Current Falls as Speed Rises",
+      "rows": [
+        [
+          "voltage"
+        ],
+        [
+          "torque"
+        ]
+      ],
+      "roles": {
+        "supply": "neutral",
+        "resistive": "blue",
+        "backEmf": "orange",
+        "current": "teal",
+        "torque": "purple"
+      },
+      "blocks": {
+        "voltage": {
+          "kind": "vector",
+          "height": 290,
+          "program": "const x=w*0.20, L=w*0.57, right=w*0.80, H=38; const b=colors.resistive, e=colors.backEmf, c=colors.current, s=colors.supply; fig.text(w/2,25,'Fixed supply: $V=12\\\\,\\\\mathrm{V}$     •     Fixed winding resistance: $R=2\\\\,\\\\Omega$',19,s.ink); fig.text(w/2,56,'$12\\\\,\\\\mathrm{V}=IR+V_{\\\\mathrm{back}}$, with $V_{\\\\mathrm{back}}=0.04\\\\,\\\\omega$ in volts',19,s.ink); const row=(y,name,speed,vr,vb,i)=>{fig.text(x-16,y+14,name,18,s.ink,'end'); fig.text(x-16,y+36,speed,16,s.ink,'end'); draw('rect',{x:x,y:y,width:L*vr/12,height:H,fill:b.fill,stroke:b.ink}); fig.text(x+L*vr/24,y+25,'$IR='+vr+'\\\\,\\\\mathrm{V}$',18,b.ink); if(vb){draw('rect',{x:x+L*vr/12,y:y,width:L*vb/12,height:H,fill:e.fill,stroke:e.ink}); fig.text(x+L*(vr+vb/2)/12,y+25,'$V_{\\\\mathrm{back}}='+vb+'\\\\,\\\\mathrm{V}$',18,e.ink);} else {fig.text(x+L,y+61,'$V_{\\\\mathrm{back}}=0\\\\,\\\\mathrm{V}$',17,e.ink,'end');} fig.text(right,y+25,'$I='+i+'\\\\,\\\\mathrm{A}$',20,c.ink,'start');}; row(85,'Standstill','$0\\\\,\\\\mathrm{rad/s}$',12,0,6); row(174,'Spinning','$200\\\\,\\\\mathrm{rad/s}$',4,8,2); fig.text(w/2,250,'Back EMF opposes the supply, leaving less voltage across the winding resistance.',18,s.ink); fig.text(w/2,276,'Illustrative motor model; winding inductance is neglected.',15,s.ink);"
+        },
+        "torque": {
+          "kind": "steps",
+          "title": "The Same Winding Current Produces Torque",
+          "style": "sequence",
+          "items": [
+            [
+              "One Current Path",
+              "The current $I=({V-V_{\\mathrm{back}}})/R$ that causes the $IR$ drop also flows through the conductors in the motor’s magnetic field.",
+              "@current"
+            ],
+            [
+              "Torque Follows Current",
+              "The magnetic forces on those conductors turn the rotor. At fixed field, $\\tau=k_t I$, so $2\\,\\mathrm{A}$ produces one-third the torque of $6\\,\\mathrm{A}$.",
+              "@torque"
+            ]
+          ]
+        }
+      },
+      "height": 528,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 8,
+          "blocks": [
+            {
+              "id": "voltage",
+              "x": 24,
+              "width": 952,
+              "height": 290
+            }
+          ]
+        },
+        {
+          "top": 323,
+          "blocks": [
+            {
+              "id": "torque",
+              "x": 24,
+              "width": 952,
+              "height": 180
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 23,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 349,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 349,
+      "renderMs": 169.0
+    }
+  ],
+  "totalMs": 349,
+  "charsPerSecond": 6393,
+  "status": "complete"
+}

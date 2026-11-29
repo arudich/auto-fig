@@ -1,0 +1,67 @@
+{
+  "id": "log-transform-power-law",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "graph",
+  "sourceBatch": "composition/network-extension",
+  "source": "log-transform-power-law--sol--graph.json",
+  "originalStatus": "failed",
+  "rawSha256": "f78a2971e2889df4562c590e70eb309003f6a1a0c1e22c5b2cda7e035215b7f2",
+  "rendererSha256": "761332032bac7f04880c887e999e8451ad96c09432d90f6d601ebab0ab41dcb8",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Equal Ratios Become Equal Steps",
+      "height": 574,
+      "data": {
+        "samples": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            16
+          ],
+          [
+            4,
+            128
+          ],
+          [
+            8,
+            1024
+          ]
+        ]
+      },
+      "program": "const blue=colors.blue.ink, teal=colors.teal.ink, purple=colors.purple.ink, ink='#182438', muted='#4d5d70', grid='#dce4ec', axis='#778599'; const t=(x,y,s,z=16,c=ink,a='start')=>fig.text(x,y,s,z,c,a); const ln=(a,b,c=grid,w=1)=>fig.line(a,b,c,w); const dot=(p,c)=>{fig.circle(p[0],p[1],6,'#fff');fig.circle(p[0],p[1],4,c);}; const pts=data.samples; const log=pts.map(([x,y])=>[Math.log2(x),Math.log2(y)]); const A=fig.frame([78,145,374,241],[0,9],[0,1100]); const B=fig.frame([574,145,374,241],[0,3.4],[0,11]); t(32,35,'Follow the same four points: each time $x$ doubles, $y$ is multiplied by 8.',20); ln([32,58],[968,58]); t(32,90,'Linear Axes',23); t(528,90,'Log–Log Axes',23); t(78,125,'$y$',17); t(574,125,'$v=\\\\log_2 y$',17); for(const q of [0,256,512,768,1024]){const p=A.at(0,q);ln(p,A.at(9,q));t(66,p[1]+5,String(q),13,muted,'end');} for(const q of [0,1,4,7,10]){const p=B.at(0,q);ln(p,B.at(3.4,q));t(562,p[1]+5,String(q),13,q===1?purple:muted,'end');} for(const [F,xmax,ymax] of [[A,9,1100],[B,3.4,11]]){ln(F.at(0,0),F.at(xmax,0),axis,1.5);ln(F.at(0,0),F.at(0,ymax),axis,1.5);} for(const [x,y] of pts){const p=A.at(x,0);ln(A.at(x,y),p,grid,1.2);ln(p,[p[0],p[1]+5],axis);t(p[0],408,String(x),15,ink,'middle');} for(const [u,v] of log){const p=B.at(u,0);ln(B.at(u,v),p,grid,1.2);ln(p,[p[0],p[1]+5],axis);t(p[0],408,String(u),15,ink,'middle');} A.curve(x=>2*x*x*x,0,8,blue); ln(B.at(0,1),B.at(3.18,10.54),blue,2.5); const a=B.at(1,4), b=B.at(2,4), c=B.at(2,7); ln(a,b,teal,2);ln(b,c,teal,2);t((a[0]+b[0])/2,b[1]+21,'$\\\\Delta u=1$',15,teal,'middle');t(c[0]+12,(b[1]+c[1])/2+5,'$\\\\Delta v=3$',15,teal); pts.forEach(([x,y])=>dot(A.at(x,y),blue)); log.forEach(([u,v],i)=>dot(B.at(u,v),i===0?purple:blue)); t(452,434,'$x$',17,ink,'end'); t(948,434,'$u=\\\\log_2 x$',17,ink,'end'); t(32,461,'Doubling gives unequal $x$ gaps: $1, 2, 4$.',16,muted); t(528,461,'Every doubling gives the same step: $(+1,+3)$.',16,muted); draw('rect',{x:32,y:485,width:936,height:72,rx:10,fill:'#f0f5fa'}); t(51,528,'$v=1+3u$',24,ink); t(244,527,'Slope $=3/1=3$: the exponent',17,teal); t(555,527,'Intercept $=1$: the scale factor is $2^1=2$',17,purple);",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 32,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 180,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 180,
+      "renderMs": 180.2
+    }
+  ],
+  "totalMs": 180,
+  "charsPerSecond": 13026,
+  "status": "complete"
+}

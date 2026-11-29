@@ -1,0 +1,47 @@
+{
+  "id": "boruvka-components-round",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "without",
+  "sourceBatch": "composition/network-extension",
+  "source": "boruvka-components-round--sol--without.json",
+  "originalStatus": "complete",
+  "rawSha256": "88d04e79f73a4f3eb98176e0549f8fcd11a7db91fa8a3ed3c3e969293b41907d",
+  "rendererSha256": "761332032bac7f04880c887e999e8451ad96c09432d90f6d601ebab0ab41dcb8",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Both Components Choose the Same Bridge",
+      "height": 425,
+      "program": "const blue=colors.blue.ink, teal=colors.teal.ink, orange=colors.orange.ink, ink='#182433', muted='#526174', gray='#A1ACB8'; const text=(x,y,s,size=17,c=ink,a='middle',bold=false)=>draw('text',{x,y,fill:c,'font-size':size,'text-anchor':a,'font-weight':bold?700:400},s); const box=(x,y,width,height,fill,stroke)=>draw('rect',{x,y,width,height,rx:19,fill,stroke,'stroke-width':1.5}); function graph(x,merged){const A=[x+65,103],B=[x+65,227],C=[x+355,103],D=[x+355,227]; if(merged){box(x+17,70,388,190,colors.teal.fill,teal);}else{box(x+17,70,96,190,colors.blue.fill,blue);box(x+307,70,96,190,colors.teal.fill,teal);} function edge(p,q,c,width,dash){draw('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:c,'stroke-width':width,'stroke-linecap':'round','stroke-dasharray':dash||'none'});} function weight(px,py,n,c){draw('rect',{x:px-13,y:py-12,width:26,height:24,rx:7,fill:'#fff'});text(px,py+6,n,17,c,'middle',true);} if(!merged){edge(A,C,gray,1.7,'5 5');edge(A,D,gray,1.7,'5 5');edge(B,D,gray,1.7,'5 5');} edge(A,B,merged?teal:blue,4);edge(C,D,teal,4);edge(B,C,orange,4.5);weight(x+65,165,'1',merged?teal:blue);weight(x+355,165,'2',teal);if(!merged){weight(x+210,103,'4',muted);weight(x+145,137,'6',muted);weight(x+210,227,'5',muted);} weight(x+145,193,'3',orange);for(const [p,name,c] of [[A,'A',merged?teal:blue],[B,'B',merged?teal:blue],[C,'C',teal],[D,'D',teal]]){draw('circle',{cx:p[0],cy:p[1],r:16,fill:'#fff',stroke:c,'stroke-width':2.5});text(p[0],p[1]+6,name,17,ink,'middle',true);}} text(250,34,'1 · Compare Outgoing Edges',23,ink,'middle',true);text(750,34,'2 · Add the Shared Choice Once',23,ink,'middle',true);graph(40,false);graph(540,true);fig.arrow([473,165],[527,165],orange);text(250,286,'Across the cut: BC = 3, AC = 4, BD = 5, AD = 6',16,muted);text(250,316,'{A, B} chooses BC = 3',19,orange,'middle',true);text(250,343,'{C, D} chooses BC = 3',19,orange,'middle',true);text(750,286,'One component: {A, B, C, D}',20,teal,'middle',true);text(750,316,'Tree edges: AB, BC, CD',18,ink);text(750,343,'Total weight: 1 + 3 + 2 = 6',17,muted);box(57,369,886,45,'#F2F5F8','none');text(500,397,'Why only outgoing edges? AB and CD are cheaper, but neither can merge the two components.',17,ink,'middle',true);",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 26,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 109,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 109,
+      "renderMs": 109.41
+    }
+  ],
+  "totalMs": 109,
+  "charsPerSecond": 21542,
+  "status": "complete"
+}

@@ -1,0 +1,220 @@
+{
+  "id": "coalition-marginal-value",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "brief",
+  "sourceBatch": "composition/reference",
+  "source": "coalition-marginal-value--sol--brief.json",
+  "originalStatus": "failed",
+  "rawSha256": "94cb2756515c337a9964850cc3bbffffa3150a2989a93c1d440603258e480ee4",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Shapley Values Average What Each Worker Adds on Arrival",
+      "data": {
+        "solo": [
+          2,
+          0,
+          1
+        ],
+        "bonus": 6,
+        "none": 0,
+        "halfBonus": 3
+      },
+      "roles": {
+        "A": "blue",
+        "B": "teal",
+        "C": "purple"
+      },
+      "blocks": {
+        "orders": {
+          "kind": "matrix",
+          "title": "The Later of A and B Adds the Entire Bonus of 6, Wherever C Arrives",
+          "rows": [
+            "A before B · 3 of 6 orders",
+            "B before A · 3 of 6 orders"
+          ],
+          "cols": [
+            "A’s added bonus",
+            "B’s added bonus",
+            "C’s added bonus"
+          ],
+          "values": [
+            [
+              [
+                {
+                  "$ref": "none"
+                },
+                "@A"
+              ],
+              [
+                {
+                  "$ref": "bonus"
+                },
+                "@B"
+              ],
+              [
+                {
+                  "$ref": "none"
+                },
+                "@C"
+              ]
+            ],
+            [
+              [
+                {
+                  "$ref": "bonus"
+                },
+                "@A"
+              ],
+              [
+                {
+                  "$ref": "none"
+                },
+                "@B"
+              ],
+              [
+                {
+                  "$ref": "none"
+                },
+                "@C"
+              ]
+            ]
+          ]
+        },
+        "shares": {
+          "kind": "matrix",
+          "title": "Average the Two Equally Likely Bonus Outcomes, Then Add the Solo Contribution",
+          "rows": [
+            "Solo contribution in every order",
+            "Average added bonus",
+            "Shapley value"
+          ],
+          "cols": [
+            "A",
+            "B",
+            "C"
+          ],
+          "values": [
+            [
+              [
+                {
+                  "$ref": "solo.0"
+                },
+                "@A"
+              ],
+              [
+                {
+                  "$ref": "solo.1"
+                },
+                "@B"
+              ],
+              [
+                {
+                  "$ref": "solo.2"
+                },
+                "@C"
+              ]
+            ],
+            [
+              [
+                {
+                  "$ref": "halfBonus"
+                },
+                "@A"
+              ],
+              [
+                {
+                  "$ref": "halfBonus"
+                },
+                "@B"
+              ],
+              [
+                {
+                  "$ref": "none"
+                },
+                "@C"
+              ]
+            ],
+            [
+              [
+                "$2+3=5$",
+                "@A"
+              ],
+              [
+                "$0+3=3$",
+                "@B"
+              ],
+              [
+                "$1+0=1$",
+                "@C"
+              ]
+            ]
+          ]
+        }
+      },
+      "rows": [
+        [
+          "orders"
+        ],
+        [
+          "shares"
+        ]
+      ],
+      "height": 462,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 8,
+          "blocks": [
+            {
+              "id": "orders",
+              "x": 24,
+              "width": 952,
+              "height": 159
+            }
+          ]
+        },
+        {
+          "top": 192,
+          "blocks": [
+            {
+              "id": "shares",
+              "x": 24,
+              "width": 952,
+              "height": 245
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 30,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 20,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 20,
+      "renderMs": 1.27
+    }
+  ],
+  "totalMs": 20,
+  "charsPerSecond": 70704,
+  "status": "complete"
+}

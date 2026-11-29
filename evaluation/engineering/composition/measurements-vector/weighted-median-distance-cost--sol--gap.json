@@ -1,0 +1,84 @@
+{
+  "id": "weighted-median-distance-cost",
+  "model": "gpt-6.2-sol",
+  "condition": "gap",
+  "commands": [],
+  "prompt": "Explain why a weighted median is a good place to put a facility on a line. Demand is at x=0,3,8 with weights 1,2,1. Explain how moving the facility from x=3 to x=5 changes the three weighted distances and why it raises the total. Also give a visual reason why the minimum is at 3, so the picture teaches more than these numbers.",
+  "instructionsSha256": "d03ad504e91e0ecb434e8790ed4a7f27cba01ff0e36146d25b4ad5b7476c5ffb",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain why a weighted median is a good place to put a facility on a line. Demand is at x=0,3,8 with weights 1,2,1. Explain how moving the facility from x=3 to x=5 changes the three weighted distances and why it raises the total. Also give a visual reason why the minimum is at 3, so the picture teaches more than these numbers."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "b80bcc9df09b150f15987e4594de75585e1db2b2434709ddbf6a708e2a37e3b2",
+  "firstTextMs": 10796,
+  "usage": {
+    "input_tokens": 1654,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1369,
+    "output_tokens_details": {
+      "reasoning_tokens": 378
+    },
+    "total_tokens": 3023,
+    "attribution": {
+      "items": {
+        "msg_019a9894459e8026016b0c50bc71a887d2880fb0b2b955b820": {
+          "input_tokens": 100,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 100,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_019a9894459e8026016b0c50c6cca887d29fc8618eba13673a": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 991,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 991
+            }
+          ]
+        },
+        "rs_019a9894459e8026016b0c50c6ccac87d2b1be82749c9faa68": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 378
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1552,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "Use labels of at most 240 characters.",
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"Why the Weighted Median Wins\",\n  \"roles\": {\n    \"median\": [\"teal\", \"Weighted Median\"],\n    \"move\": [\"orange\", \"Move to 5\"]\n  },\n  \"rows\": [[\"picture\"], [\"distances\"], [\"rule\"]],\n  \"blocks\": {\n    \"picture\": {\n      \"kind\": \"vector\",\n      \"height\": 350,\n      \"program\": \"const teal=colors.median.ink, orange=colors.move.ink, gray=colors.neutral.ink, ink=colors.black.ink; const f=fig.frame([62,90,w-104,180],[-1,9],[7,23]); const p=(x,y)=>f.at(x,y); const X=x=>p(x,7)[0]; fig.text(62,20,'Demand weight (one dot per unit)',15,gray,'start'); for(const [x,n] of [[0,1],[3,2],[8,1]]){for(let i=0;i<n;i++) fig.circle(X(x),53-i*13,4.5,x===3?teal:ink); fig.text(X(x),74,String(x),15,x===3?teal:ink,'middle');} fig.text(62,100,'Total weighted distance',16,ink,'start'); for(const y of [8,12,18]){fig.line(p(-1,y),p(9,y),colors.neutral.fill,1); fig.text(52,p(-1,y)[1]+5,String(y),14,gray,'end');} fig.line([62,270],[w-42,270],gray,1); for(const x of [0,3,5,8]){fig.line([X(x),270],[X(x),276],gray,1); fig.text(X(x),294,String(x),16,x===3?teal:x===5?orange:ink,'middle');} fig.text(w/2,333,'Facility position',17,ink,'middle'); fig.path([p(-1,18),p(0,14),p(3,8),p(8,18),p(9,22)],ink,'none',3); fig.line(p(3,8),p(5,12),orange,4); for(const [x,y,c] of [[3,8,teal],[5,12,orange]]){const [a,b]=p(x,y); fig.circle(a,b,6,c);} fig.text(X(3)-12,p(3,8)[1]-19,'Minimum: 8',17,teal,'end'); fig.text(X(5)+12,p(5,12)[1]+22,'At 5: 12',17,orange,'start'); fig.text(X(1.4),155,'More weight to the right',16,ink,'middle'); fig.text(X(1.4),177,'Cost falls →',16,ink,'middle'); fig.text(X(6.15),124,'More weight to the left',16,ink,'middle'); fig.text(X(6.15),146,'Cost rises →',16,ink,'middle');\"\n    },\n    \"distances\": {\n      \"kind\": \"matrix\",\n      \"title\": \"Move Two Units Right\",\n      \"cols\": [\"Demand at 0 · Weight 1\", \"Demand at 3 · Weight 2\", \"Demand at 8 · Weight 1\", \"Total\"],\n      \"rows\": [\"Facility at 3\", \"Facility at 5\", \"Change\"],\n      \"values\": [\n        [\"$1\\\\times3=3$\", \"$2\\\\times0=0$\", \"$1\\\\times5=5$\", [8, \"@median\"]],\n        [\"$1\\\\times5=5$\", \"$2\\\\times2=4$\", \"$1\\\\times3=3$\", [12, \"@move\"]],\n        [\"$+2$\", \"$+4$\", \"$-2$\", [\"$+4$\", \"@move\"]]\n      ]\n    },\n    \"rule\": {\n      \"kind\": \"steps\",\n      \"style\": \"results\",\n      \"items\": [\n        [\"Read the Slope\", \"Rightward slope = weight on the left − weight on the right\", \"@median\", \"Each unit to the right adds a unit of distance per unit of weight on the left and saves one per unit of weight on the right. At $3$, the middle weight switches sides, so the cost turns from falling to rising. That’s the weighted-median rule: neither side of the median holds more than half the total weight.\"]\n      ]\n    }\n  }\n}",
+  "status": "failed",
+  "elapsedMs": 28767
+}

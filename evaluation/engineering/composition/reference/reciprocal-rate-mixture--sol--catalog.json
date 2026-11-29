@@ -1,0 +1,210 @@
+{
+  "id": "reciprocal-rate-mixture",
+  "model": "gpt-6.2-sol",
+  "condition": "catalog",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Equal Distances Give the Slower Speed More Weight",
+      "rows": [
+        [
+          "trip"
+        ],
+        [
+          "timeAverage",
+          "readingAverage"
+        ]
+      ],
+      "roles": {
+        "slow": "blue",
+        "fast": "orange",
+        "overall": "teal"
+      },
+      "blocks": {
+        "trip": {
+          "kind": "vector",
+          "title": "Illustrative Trip: Two 60 km Road Segments",
+          "height": 395,
+          "program": "const slow=colors.slow.ink, fast=colors.fast.ink, overall=colors.overall.ink, ink='#24313d', grid='#cbd5df'; const X=t=>140+220*t, Y=d=>285-2*d; for(const d of [0,60,120]){fig.line([X(0),Y(d)],[X(3),Y(d)],grid,1); fig.text(126,Y(d)+6,String(d),17,ink,'end');} for(const t of [0,2,3]){fig.line([X(t),Y(0)],[X(t),Y(t===2?60:t===3?120:0)],grid,1); fig.text(X(t),309,String(t),17,ink);} fig.line([140,285],[832,285],ink,1.5); fig.line([140,285],[140,35],ink,1.5); fig.text(140,25,'Distance traveled (km)',18,ink,'start'); fig.text(840,309,'Time (h)',18,ink,'start'); draw('line',{x1:X(0),y1:Y(0),x2:X(3),y2:Y(120),stroke:overall,'stroke-width':3,'stroke-dasharray':'9 6'}); fig.line([X(0),Y(0)],[X(2),Y(60)],slow,5); fig.line([X(2),Y(60)],[X(3),Y(120)],fast,5); fig.circle(X(0),Y(0),5,ink); fig.circle(X(2),Y(60),5,ink); fig.circle(X(3),Y(120),5,ink); fig.text(388,246,'$30$ km/h',19,slow); fig.text(727,150,'$60$ km/h',19,fast); fig.text(435,108,'Start-to-finish slope: $120/3=40$ km/h',19,overall); fig.line([477,116],[477,147],overall,1.5); fig.text(815,29,'$(3\\u00a0\\u2009\\mathrm{h},\\u00a0120\\u00a0\\u2009\\mathrm{km})$',17,ink,'start'); draw('rect',{x:X(0),y:332,width:X(2)-X(0),height:32,fill:colors.slow.fill}); draw('rect',{x:X(2),y:332,width:X(3)-X(2),height:32,fill:colors.fast.fill}); fig.line([X(0),332],[X(2),332],slow,3); fig.line([X(2),332],[X(3),332],fast,3); fig.text(126,354,'Time shares',17,ink,'end'); fig.text(X(1),354,'$60/30=2$ h  •  $2/3$ of trip time',17,slow); fig.text(X(2.5),354,'$60/60=1$ h  •  $1/3$',17,fast); fig.text(470,387,'The same 60 km takes twice as long at 30 km/h, so that speed gets twice the weight.',17,ink);"
+        },
+        "timeAverage": {
+          "kind": "steps",
+          "title": "Weight by Time",
+          "items": [
+            [
+              "Overall speed",
+              "$(2/3)(30)+(1/3)(60)=40$ km/h",
+              "@overall"
+            ]
+          ]
+        },
+        "readingAverage": {
+          "kind": "steps",
+          "title": "Weight the Readings Equally",
+          "items": [
+            [
+              "Not the trip speed",
+              "$(30+60)/2=45$ km/h (would apply for equal times)",
+              "neutral"
+            ]
+          ]
+        }
+      },
+      "height": 644,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 0,
+          "blocks": [
+            {
+              "id": "trip",
+              "x": 24,
+              "width": 952,
+              "height": 439
+            }
+          ]
+        },
+        {
+          "top": 464,
+          "blocks": [
+            {
+              "id": "timeAverage",
+              "x": 24,
+              "width": 463,
+              "height": 131
+            },
+            {
+              "id": "readingAverage",
+              "x": 513,
+              "width": 463,
+              "height": 155
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "Use two 60 km road segments at constant speeds 30 km/h and 60 km/h to explain why overall speed is 40 km/h. Make clear how the slower segment receives more weight in a time-average and how the overall speed could be read from a distance-time plot. Include a compact contrast with averaging the two speed readings.",
+  "instructionsSha256": "2330debd633178d2d50f264edbf53a07dbc5ef0a04211df314b41065af01ed84",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Use two 60 km road segments at constant speeds 30 km/h and 60 km/h to explain why overall speed is 40 km/h. Make clear how the slower segment receives more weight in a time-average and how the overall speed could be read from a distance-time plot. Include a compact contrast with averaging the two speed readings."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 8243,
+  "firstRenderedPanelMs": 26530,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 26530,
+      "renderMs": 143.83
+    }
+  ],
+  "usage": {
+    "input_tokens": 1353,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1270,
+    "output_tokens_details": {
+      "reasoning_tokens": 301
+    },
+    "total_tokens": 2623,
+    "attribution": {
+      "items": {
+        "msg_07e6cfc2603d0c86016b0c3a83ac5887d2a202a0c529b0e881": {
+          "input_tokens": 85,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 85,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_07e6cfc2603d0c86016b0c3a8b84f487d2968bfd2fbd10143b": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 969,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 969
+            }
+          ]
+        },
+        "rs_07e6cfc2603d0c86016b0c3a8b84f887d2991b006f48e63fcd": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 301
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1266,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 26531,
+  "charsPerSecond": 136,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"Equal Distances Give the Slower Speed More Weight\",\n  \"rows\": [[\"trip\"], [\"timeAverage\", \"readingAverage\"]],\n  \"roles\": {\n    \"slow\": \"blue\",\n    \"fast\": \"orange\",\n    \"overall\": \"teal\"\n  },\n  \"blocks\": {\n    \"trip\": {\n      \"kind\": \"vector\",\n      \"title\": \"Illustrative Trip: Two 60 km Road Segments\",\n      \"height\": 395,\n      \"program\": \"const slow=colors.slow.ink, fast=colors.fast.ink, overall=colors.overall.ink, ink='#24313d', grid='#cbd5df'; const X=t=>140+220*t, Y=d=>285-2*d; for(const d of [0,60,120]){fig.line([X(0),Y(d)],[X(3),Y(d)],grid,1); fig.text(126,Y(d)+6,String(d),17,ink,'end');} for(const t of [0,2,3]){fig.line([X(t),Y(0)],[X(t),Y(t===2?60:t===3?120:0)],grid,1); fig.text(X(t),309,String(t),17,ink);} fig.line([140,285],[832,285],ink,1.5); fig.line([140,285],[140,35],ink,1.5); fig.text(140,25,'Distance traveled (km)',18,ink,'start'); fig.text(840,309,'Time (h)',18,ink,'start'); draw('line',{x1:X(0),y1:Y(0),x2:X(3),y2:Y(120),stroke:overall,'stroke-width':3,'stroke-dasharray':'9 6'}); fig.line([X(0),Y(0)],[X(2),Y(60)],slow,5); fig.line([X(2),Y(60)],[X(3),Y(120)],fast,5); fig.circle(X(0),Y(0),5,ink); fig.circle(X(2),Y(60),5,ink); fig.circle(X(3),Y(120),5,ink); fig.text(388,246,'$30$ km/h',19,slow); fig.text(727,150,'$60$ km/h',19,fast); fig.text(435,108,'Start-to-finish slope: $120/3=40$ km/h',19,overall); fig.line([477,116],[477,147],overall,1.5); fig.text(815,29,'$(3\\\\u00a0\\\\u2009\\\\mathrm{h},\\\\u00a0120\\\\u00a0\\\\u2009\\\\mathrm{km})$',17,ink,'start'); draw('rect',{x:X(0),y:332,width:X(2)-X(0),height:32,fill:colors.slow.fill}); draw('rect',{x:X(2),y:332,width:X(3)-X(2),height:32,fill:colors.fast.fill}); fig.line([X(0),332],[X(2),332],slow,3); fig.line([X(2),332],[X(3),332],fast,3); fig.text(126,354,'Time shares',17,ink,'end'); fig.text(X(1),354,'$60/30=2$ h  •  $2/3$ of trip time',17,slow); fig.text(X(2.5),354,'$60/60=1$ h  •  $1/3$',17,fast); fig.text(470,387,'The same 60 km takes twice as long at 30 km/h, so that speed gets twice the weight.',17,ink);\"\n    },\n    \"timeAverage\": {\n      \"kind\": \"steps\",\n      \"title\": \"Weight by Time\",\n      \"items\": [\n        [\"Overall speed\", \"$(2/3)(30)+(1/3)(60)=40$ km/h\", \"@overall\"]\n      ]\n    },\n    \"readingAverage\": {\n      \"kind\": \"steps\",\n      \"title\": \"Weight the Readings Equally\",\n      \"items\": [\n        [\"Not the trip speed\", \"$(30+60)/2=45$ km/h (would apply for equal times)\", \"neutral\"]\n      ]\n    }\n  }\n}",
+  "status": "complete",
+  "elapsedMs": 26531,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 24,
+        "clipped": [
+          "Illustrative Trip: Two 60 km Road Segments"
+        ],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 24,
+          "clipped": [
+            "Illustrative Trip: Two 60 km Road Segments"
+          ],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "reciprocal-rate-mixture--sol--catalog.png",
+    "sha256": "2fe45044dfa1414448ea6d9249e039d1469c7fcfcd4d40497e0df20e3bfc7382"
+  }
+}

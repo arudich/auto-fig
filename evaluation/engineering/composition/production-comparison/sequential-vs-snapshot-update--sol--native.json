@@ -1,0 +1,316 @@
+{
+  "id": "sequential-vs-snapshot-update",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Which Stored Value Does the Update Read?",
+      "roles": {
+        "old": [
+          "blue",
+          "Start-of-Sweep Value"
+        ],
+        "fresh": [
+          "orange",
+          "Freshly Computed Value"
+        ]
+      },
+      "rows": [
+        [
+          "rules"
+        ],
+        [
+          "jacobi",
+          "seidel"
+        ],
+        [
+          "results"
+        ]
+      ],
+      "blocks": {
+        "rules": {
+          "kind": "steps",
+          "style": "compare",
+          "items": [
+            [
+              "Starting Store",
+              "$(x_0,y_0)=(0,0)$",
+              "@old"
+            ],
+            [
+              "From $4x+y=8$",
+              "$x_{\\mathrm{new}}=(8-y_{\\mathrm{read}})/4$"
+            ],
+            [
+              "From $x+3y=6$",
+              "$y_{\\mathrm{new}}=(6-x_{\\mathrm{read}})/3$"
+            ]
+          ]
+        },
+        "jacobi": {
+          "kind": "flow",
+          "title": "Jacobi · Read the Old Store",
+          "direction": "auto",
+          "stages": [
+            [
+              "jy",
+              "jx"
+            ],
+            [
+              "joutx",
+              "jouty"
+            ]
+          ],
+          "nodes": {
+            "jy": [
+              "Stored $y_0=0$",
+              "@old"
+            ],
+            "jx": [
+              "Stored $x_0=0$",
+              "@old"
+            ],
+            "joutx": [
+              "$x_1=(8-0)/4=2$",
+              "@fresh"
+            ],
+            "jouty": [
+              "$y_1=(6-0)/3=2$",
+              "@fresh"
+            ]
+          },
+          "links": [
+            [
+              "jy",
+              "joutx",
+              "reads $y_0$",
+              "@old"
+            ],
+            [
+              "jx",
+              "jouty",
+              "reads $x_0$",
+              "@old"
+            ]
+          ]
+        },
+        "seidel": {
+          "kind": "flow",
+          "title": "Gauss–Seidel · Use the Fresh Value",
+          "direction": "auto",
+          "stages": [
+            [
+              "sy"
+            ],
+            [
+              "sx"
+            ],
+            [
+              "souty"
+            ]
+          ],
+          "nodes": {
+            "sy": [
+              "Stored $y_0=0$",
+              "@old"
+            ],
+            "sx": [
+              "Store $x_1=(8-0)/4=2$",
+              "@fresh"
+            ],
+            "souty": [
+              "$y_1=(6-2)/3=4/3$",
+              "@fresh"
+            ]
+          },
+          "links": [
+            [
+              "sy",
+              "sx",
+              "reads $y_0$",
+              "@old"
+            ],
+            [
+              "sx",
+              "souty",
+              "reads $x_1$",
+              "@fresh"
+            ]
+          ]
+        },
+        "results": {
+          "kind": "steps",
+          "title": "After One Complete Sweep",
+          "style": "results",
+          "items": [
+            [
+              "Jacobi: $(2,2)$",
+              "Both updates read old values, so neither waits for the other."
+            ],
+            [
+              "Gauss–Seidel: $(2,4/3)$",
+              "The $y$ update waits for $x_1$. Reading $2$ instead of $0$ makes $y_1$ smaller by $2/3$."
+            ]
+          ]
+        }
+      },
+      "height": 827,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "rules",
+              "x": 24,
+              "width": 952,
+              "height": 91
+            }
+          ]
+        },
+        {
+          "top": 149,
+          "blocks": [
+            {
+              "id": "jacobi",
+              "x": 24,
+              "width": 463,
+              "height": 289
+            },
+            {
+              "id": "seidel",
+              "x": 513,
+              "width": 463,
+              "height": 409
+            }
+          ]
+        },
+        {
+          "top": 583,
+          "blocks": [
+            {
+              "id": "results",
+              "x": 24,
+              "width": 952,
+              "height": 219
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "Explain why a Jacobi iteration can update two unknowns simultaneously while Gauss–Seidel uses the fresh first value in the second update. Use the equations 4x+y=8 and x+3y=6, starting at x=y=0. Compare the first complete sweep of each method. Show which specific stored value is read at each place and its effect on the result.",
+  "instructionsSha256": "0b4b2270f3ee7ad63d59dbccb048f1457a415dd464d6785a5712f97184fdfebe",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain why a Jacobi iteration can update two unknowns simultaneously while Gauss–Seidel uses the fresh first value in the second update. Use the equations 4x+y=8 and x+3y=6, starting at x=y=0. Compare the first complete sweep of each method. Show which specific stored value is read at each place and its effect on the result."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 1379,
+  "firstRenderedPanelMs": 15177,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 15177,
+      "renderMs": 2.43
+    }
+  ],
+  "usage": {
+    "input_tokens": 1082,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 682,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1764,
+    "attribution": {
+      "items": {
+        "msg_0bb0cb71f7b1b154016b0c3fcfaae887d2a889061372203750": {
+          "input_tokens": 95,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 95,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0bb0cb71f7b1b154016b0c3fd0a8e887d28476fa55b3390395": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 682,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 682
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 985,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 15178,
+  "charsPerSecond": 139,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"Which Stored Value Does the Update Read?\",\n  \"roles\": {\n    \"old\": [\"blue\", \"Start-of-Sweep Value\"],\n    \"fresh\": [\"orange\", \"Freshly Computed Value\"]\n  },\n  \"rows\": [[\"rules\"], [\"jacobi\", \"seidel\"], [\"results\"]],\n  \"blocks\": {\n    \"rules\": {\n      \"kind\": \"steps\",\n      \"style\": \"compare\",\n      \"items\": [\n        [\"Starting Store\", \"$(x_0,y_0)=(0,0)$\", \"@old\"],\n        [\"From $4x+y=8$\", \"$x_{\\\\mathrm{new}}=(8-y_{\\\\mathrm{read}})/4$\"],\n        [\"From $x+3y=6$\", \"$y_{\\\\mathrm{new}}=(6-x_{\\\\mathrm{read}})/3$\"]\n      ]\n    },\n    \"jacobi\": {\n      \"kind\": \"flow\",\n      \"title\": \"Jacobi · Read the Old Store\",\n      \"direction\": \"auto\",\n      \"stages\": [[\"jy\", \"jx\"], [\"joutx\", \"jouty\"]],\n      \"nodes\": {\n        \"jy\": [\"Stored $y_0=0$\", \"@old\"],\n        \"jx\": [\"Stored $x_0=0$\", \"@old\"],\n        \"joutx\": [\"$x_1=(8-0)/4=2$\", \"@fresh\"],\n        \"jouty\": [\"$y_1=(6-0)/3=2$\", \"@fresh\"]\n      },\n      \"links\": [\n        [\"jy\", \"joutx\", \"reads $y_0$\", \"@old\"],\n        [\"jx\", \"jouty\", \"reads $x_0$\", \"@old\"]\n      ]\n    },\n    \"seidel\": {\n      \"kind\": \"flow\",\n      \"title\": \"Gauss–Seidel · Use the Fresh Value\",\n      \"direction\": \"auto\",\n      \"stages\": [[\"sy\"], [\"sx\"], [\"souty\"]],\n      \"nodes\": {\n        \"sy\": [\"Stored $y_0=0$\", \"@old\"],\n        \"sx\": [\"Store $x_1=(8-0)/4=2$\", \"@fresh\"],\n        \"souty\": [\"$y_1=(6-2)/3=4/3$\", \"@fresh\"]\n      },\n      \"links\": [\n        [\"sy\", \"sx\", \"reads $y_0$\", \"@old\"],\n        [\"sx\", \"souty\", \"reads $x_1$\", \"@fresh\"]\n      ]\n    },\n    \"results\": {\n      \"kind\": \"steps\",\n      \"title\": \"After One Complete Sweep\",\n      \"style\": \"results\",\n      \"items\": [\n        [\"Jacobi: $(2,2)$\", \"Both updates read old values, so neither waits for the other.\"],\n        [\"Gauss–Seidel: $(2,4/3)$\", \"The $y$ update waits for $x_1$. Reading $2$ instead of $0$ makes $y_1$ smaller by $2/3$.\"]\n      ]\n    }\n  }\n}",
+  "status": "complete",
+  "elapsedMs": 15178,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 31,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 31,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "sequential-vs-snapshot-update--sol--native.png",
+    "sha256": "46a3ba7c395200fec59aa66c8ea6df8e32abc0f6896983070f885c7ed02e8ffe"
+  }
+}

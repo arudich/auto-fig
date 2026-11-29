@@ -1,0 +1,177 @@
+{
+  "id": "weighted-median-distance-cost",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "gap",
+  "sourceBatch": "composition/measurements-vector",
+  "source": "weighted-median-distance-cost--sol--gap.json",
+  "originalStatus": "failed",
+  "rawSha256": "09b7ecc065a22572c5d5b5aa502bae0b5d912c4cd287a6b0fe8328eb49eea818",
+  "rendererSha256": "426569a9d4d3cea6d4a12cb1bcecabf23a7ad05d35377049adae702fe14b5373",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Why the Weighted Median Wins",
+      "roles": {
+        "median": [
+          "teal",
+          "Weighted Median"
+        ],
+        "move": [
+          "orange",
+          "Move to 5"
+        ]
+      },
+      "rows": [
+        [
+          "picture"
+        ],
+        [
+          "distances"
+        ],
+        [
+          "rule"
+        ]
+      ],
+      "blocks": {
+        "picture": {
+          "kind": "vector",
+          "height": 350,
+          "program": "const teal=colors.median.ink, orange=colors.move.ink, gray=colors.neutral.ink, ink=colors.black.ink; const f=fig.frame([62,90,w-104,180],[-1,9],[7,23]); const p=(x,y)=>f.at(x,y); const X=x=>p(x,7)[0]; fig.text(62,20,'Demand weight (one dot per unit)',15,gray,'start'); for(const [x,n] of [[0,1],[3,2],[8,1]]){for(let i=0;i<n;i++) fig.circle(X(x),53-i*13,4.5,x===3?teal:ink); fig.text(X(x),74,String(x),15,x===3?teal:ink,'middle');} fig.text(62,100,'Total weighted distance',16,ink,'start'); for(const y of [8,12,18]){fig.line(p(-1,y),p(9,y),colors.neutral.fill,1); fig.text(52,p(-1,y)[1]+5,String(y),14,gray,'end');} fig.line([62,270],[w-42,270],gray,1); for(const x of [0,3,5,8]){fig.line([X(x),270],[X(x),276],gray,1); fig.text(X(x),294,String(x),16,x===3?teal:x===5?orange:ink,'middle');} fig.text(w/2,333,'Facility position',17,ink,'middle'); fig.path([p(-1,18),p(0,14),p(3,8),p(8,18),p(9,22)],ink,'none',3); fig.line(p(3,8),p(5,12),orange,4); for(const [x,y,c] of [[3,8,teal],[5,12,orange]]){const [a,b]=p(x,y); fig.circle(a,b,6,c);} fig.text(X(3)-12,p(3,8)[1]-19,'Minimum: 8',17,teal,'end'); fig.text(X(5)+12,p(5,12)[1]+22,'At 5: 12',17,orange,'start'); fig.text(X(1.4),155,'More weight to the right',16,ink,'middle'); fig.text(X(1.4),177,'Cost falls →',16,ink,'middle'); fig.text(X(6.15),124,'More weight to the left',16,ink,'middle'); fig.text(X(6.15),146,'Cost rises →',16,ink,'middle');"
+        },
+        "distances": {
+          "kind": "matrix",
+          "title": "Move Two Units Right",
+          "cols": [
+            "Demand at 0 · Weight 1",
+            "Demand at 3 · Weight 2",
+            "Demand at 8 · Weight 1",
+            "Total"
+          ],
+          "rows": [
+            "Facility at 3",
+            "Facility at 5",
+            "Change"
+          ],
+          "values": [
+            [
+              "$1\\times3=3$",
+              "$2\\times0=0$",
+              "$1\\times5=5$",
+              [
+                8,
+                "@median"
+              ]
+            ],
+            [
+              "$1\\times5=5$",
+              "$2\\times2=4$",
+              "$1\\times3=3$",
+              [
+                12,
+                "@move"
+              ]
+            ],
+            [
+              "$+2$",
+              "$+4$",
+              "$-2$",
+              [
+                "$+4$",
+                "@move"
+              ]
+            ]
+          ]
+        },
+        "rule": {
+          "kind": "steps",
+          "style": "results",
+          "items": [
+            [
+              "Read the Slope",
+              "Rightward slope = weight on the left − weight on the right",
+              "@median",
+              "Each unit to the right adds a unit of distance per unit of weight on the left and saves one per unit of weight on the right. At $3$, the middle weight switches sides, so the cost turns from falling to rising. That’s the weighted-median rule: neither side of the median holds more than half the total weight."
+            ]
+          ]
+        }
+      },
+      "height": 852,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "picture",
+              "x": 24,
+              "y": 33,
+              "width": 952,
+              "height": 350
+            }
+          ]
+        },
+        {
+          "top": 408,
+          "blocks": [
+            {
+              "id": "distances",
+              "x": 24,
+              "y": 408,
+              "width": 952,
+              "height": 218
+            }
+          ]
+        },
+        {
+          "top": 651,
+          "blocks": [
+            {
+              "id": "rule",
+              "x": 24,
+              "y": 651,
+              "width": 952,
+              "height": 176
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 50,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0,
+        "strokeLabelRisks": [
+          {
+            "text": "Minimum: 8",
+            "primitive": "polyline"
+          }
+        ],
+        "croppedGeometryCount": 0,
+        "croppedGeometry": []
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 220,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 220,
+      "renderMs": 115.17
+    }
+  ],
+  "totalMs": 221,
+  "charsPerSecond": 12450,
+  "status": "complete"
+}

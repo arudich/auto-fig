@@ -1,0 +1,198 @@
+{
+  "id": "deadline-slack-propagation",
+  "model": "gpt-6.2-sol",
+  "condition": "gap",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "The Later Finish Controls C’s Start",
+      "rows": [
+        [
+          "rule"
+        ],
+        [
+          "timeline"
+        ]
+      ],
+      "blocks": {
+        "rule": {
+          "kind": "steps",
+          "style": "results",
+          "items": [
+            [
+              "C Waits for Both",
+              "$\\text{C start}=\\max(\\text{A finish},\\text{B finish})$",
+              "orange",
+              "A and B start together at hour 0. C takes 2 hours, and its deadline is hour 9. Margin is the deadline minus C’s finish."
+            ]
+          ]
+        },
+        "timeline": {
+          "kind": "vector",
+          "height": 457,
+          "data": [
+            {
+              "title": "Original Schedule",
+              "b": 5,
+              "margin": "Margin: +2 h of slack"
+            },
+            {
+              "title": "B Takes 8 Hours",
+              "b": 8,
+              "margin": "Margin: −1 h (late)"
+            }
+          ],
+          "program": "const x=t=>42+t*(w-108)/10; const axis=colors.neutral.ink, ink=colors.black.ink; const a=colors.blue, b=colors.orange, c=colors.teal, deadline=colors.red; function text(px,y,s,size,color,anchor='start',weight=400){draw('text',{x:px,y,fill:color,'font-size':size,'font-weight':weight,'text-anchor':anchor},s);} function dash(x1,y1,x2,y2,color){draw('line',{x1,y1,x2,y2,stroke:color,'stroke-width':1.5,'stroke-dasharray':'4 4'});} function bar(start,end,y,label,tone){draw('rect',{x:x(start),y:y-11,width:x(end)-x(start),height:22,rx:4,fill:tone.fill,stroke:tone.ink,'stroke-width':1.4});text((x(start)+x(end))/2,y+5,label,14,tone.ink,'middle',700);} data.forEach((d,i)=>{const y=i*228, f=d.b+2, late=f>9, marginColor=late?deadline.ink:c.ink; const ya=y+58,yb=y+92,yc=y+126,br=y+154,ax=y+187; text(x(0),y+22,d.title,19,ink,'start',700); text(x(9),y+41,'Deadline',13,deadline.ink,'middle',700); for(let t=0;t<=10;t++){fig.line([x(t),y+46],[x(t),ax],axis,0.35);} dash(x(9),y+46,x(9),ax,deadline.ink); dash(x(3),ya,x(d.b),ya,axis); dash(x(d.b),ya,x(d.b),yb,axis); bar(0,3,ya,'A',a); bar(0,d.b,yb,'B',b); text(x(d.b)-8,yb-16,'B finishes last',13,b.ink,'end',700); fig.circle(x(d.b),yb,3.5,b.ink); fig.arrow([x(d.b),yb+5],[x(d.b),yc-1],b.ink); bar(d.b,f,yc,'C',c); const lo=x(Math.min(f,9)), hi=x(Math.max(f,9)); fig.line([x(f),yc+11],[x(f),br+5],marginColor,1); fig.line([lo,br],[hi,br],marginColor,2); fig.line([lo,br-4],[lo,br+5],marginColor,2); fig.line([hi,br-4],[hi,br+5],marginColor,2); text(hi,br+21,d.margin,14,marginColor,'end',700); fig.line([x(0),ax],[x(10),ax],axis,1); for(let t=0;t<=10;t++){fig.line([x(t),ax],[x(t),ax+5],axis,1); text(x(t),ax+20,String(t),13,t===9?deadline.ink:axis,'middle',t===9?700:400);} text(x(10)+15,ax+20,'Hour',12,axis);});"
+        }
+      },
+      "height": 656,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 8,
+          "blocks": [
+            {
+              "id": "rule",
+              "x": 24,
+              "y": 8,
+              "width": 952,
+              "height": 141
+            }
+          ]
+        },
+        {
+          "top": 174,
+          "blocks": [
+            {
+              "id": "timeline",
+              "x": 24,
+              "y": 174,
+              "width": 952,
+              "height": 457
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "Teach schedule slack with one worked example. Two independent tasks start at time zero, A takes 3 hours, B takes 5. Task C waits for both and takes 2, with a deadline at hour 9. Show what happens to C and its remaining margin when B takes 8 hours instead of 5. The reader should be able to tell what controls C’s start and why the new finish misses the deadline.",
+  "instructionsSha256": "18ae3754222c66fe3f3d550da5eb810d9a2be7c32414e6426c1788299462933c",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Teach schedule slack with one worked example. Two independent tasks start at time zero, A takes 3 hours, B takes 5. Task C waits for both and takes 2, with a deadline at hour 9. Show what happens to C and its remaining margin when B takes 8 hours instead of 5. The reader should be able to tell what controls C’s start and why the new finish misses the deadline."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "bac1e9f2e9b55ca4bed39fcfba32894af6c8b41c98574688e77193ef889995b0",
+  "firstTextMs": 11613,
+  "firstRenderedPanelMs": 29316,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 29316,
+      "renderMs": 130.18
+    }
+  ],
+  "usage": {
+    "input_tokens": 1601,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1395,
+    "output_tokens_details": {
+      "reasoning_tokens": 442
+    },
+    "total_tokens": 2996,
+    "attribution": {
+      "items": {
+        "msg_079f78cbb916178d016b0c4f07595487d282ffa59952e00b82": {
+          "input_tokens": 103,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 103,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_079f78cbb916178d016b0c4f129f6c87d2ade98f892a1381fd": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 953,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 953
+            }
+          ]
+        },
+        "rs_079f78cbb916178d016b0c4f128e7087d2a46ef8b055df1c1a": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 442
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1496,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 29318,
+  "charsPerSecond": 142,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"The Later Finish Controls C’s Start\",\n  \"rows\": [[\"rule\"], [\"timeline\"]],\n  \"blocks\": {\n    \"rule\": {\n      \"kind\": \"steps\",\n      \"style\": \"results\",\n      \"items\": [\n        [\"C Waits for Both\", \"$\\\\text{C start}=\\\\max(\\\\text{A finish},\\\\text{B finish})$\", \"orange\", \"A and B start together at hour 0. C takes 2 hours, and its deadline is hour 9. Margin is the deadline minus C’s finish.\"]\n      ]\n    },\n    \"timeline\": {\n      \"kind\": \"vector\",\n      \"height\": 457,\n      \"data\": [\n        {\"title\": \"Original Schedule\", \"b\": 5, \"margin\": \"Margin: +2 h of slack\"},\n        {\"title\": \"B Takes 8 Hours\", \"b\": 8, \"margin\": \"Margin: −1 h (late)\"}\n      ],\n      \"program\": \"const x=t=>42+t*(w-108)/10; const axis=colors.neutral.ink, ink=colors.black.ink; const a=colors.blue, b=colors.orange, c=colors.teal, deadline=colors.red; function text(px,y,s,size,color,anchor='start',weight=400){draw('text',{x:px,y,fill:color,'font-size':size,'font-weight':weight,'text-anchor':anchor},s);} function dash(x1,y1,x2,y2,color){draw('line',{x1,y1,x2,y2,stroke:color,'stroke-width':1.5,'stroke-dasharray':'4 4'});} function bar(start,end,y,label,tone){draw('rect',{x:x(start),y:y-11,width:x(end)-x(start),height:22,rx:4,fill:tone.fill,stroke:tone.ink,'stroke-width':1.4});text((x(start)+x(end))/2,y+5,label,14,tone.ink,'middle',700);} data.forEach((d,i)=>{const y=i*228, f=d.b+2, late=f>9, marginColor=late?deadline.ink:c.ink; const ya=y+58,yb=y+92,yc=y+126,br=y+154,ax=y+187; text(x(0),y+22,d.title,19,ink,'start',700); text(x(9),y+41,'Deadline',13,deadline.ink,'middle',700); for(let t=0;t<=10;t++){fig.line([x(t),y+46],[x(t),ax],axis,0.35);} dash(x(9),y+46,x(9),ax,deadline.ink); dash(x(3),ya,x(d.b),ya,axis); dash(x(d.b),ya,x(d.b),yb,axis); bar(0,3,ya,'A',a); bar(0,d.b,yb,'B',b); text(x(d.b)-8,yb-16,'B finishes last',13,b.ink,'end',700); fig.circle(x(d.b),yb,3.5,b.ink); fig.arrow([x(d.b),yb+5],[x(d.b),yc-1],b.ink); bar(d.b,f,yc,'C',c); const lo=x(Math.min(f,9)), hi=x(Math.max(f,9)); fig.line([x(f),yc+11],[x(f),br+5],marginColor,1); fig.line([lo,br],[hi,br],marginColor,2); fig.line([lo,br-4],[lo,br+5],marginColor,2); fig.line([hi,br-4],[hi,br+5],marginColor,2); text(hi,br+21,d.margin,14,marginColor,'end',700); fig.line([x(0),ax],[x(10),ax],axis,1); for(let t=0;t<=10;t++){fig.line([x(t),ax],[x(t),ax+5],axis,1); text(x(t),ax+20,String(t),13,t===9?deadline.ink:axis,'middle',t===9?700:400);} text(x(10)+15,ax+20,'Hour',12,axis);});\"\n    }\n  }\n}",
+  "status": "complete",
+  "elapsedMs": 29318,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 42,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 42,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "deadline-slack-propagation--sol--gap.png",
+    "sha256": "72f8fe4dca9d030ae92dcb4f57739044a0a4dcf4fcb9817c10cd22d5e3b41f03"
+  }
+}

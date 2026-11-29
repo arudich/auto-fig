@@ -1,0 +1,126 @@
+{
+  "id": "screw-pitch-force-distance",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "sourceBatch": "composition/production-comparison",
+  "source": "screw-pitch-force-distance--sol--native.json",
+  "originalStatus": "failed",
+  "rawSha256": "c96da19adeaf5e08460e314fdd1dea67c233cb3488a4bdee39e731f3cbac120e",
+  "rendererSha256": "a92d35849021814548fe929d39a06337463cc52242cddca4e62080323ea10793",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Finer Pitch Gives More Force",
+      "rows": [
+        [
+          "screws"
+        ],
+        [
+          "balance"
+        ],
+        [
+          "assumptions"
+        ]
+      ],
+      "blocks": {
+        "screws": {
+          "kind": "vector",
+          "height": 322,
+          "program": "const s=w/1000; draw('g',{}); const gray=colors.neutral.ink; fig.text(w/2,27,'One full turn at the same torque: $0.5\\,\\mathrm{N\\cdot m}$',21,gray,'middle'); function screw(cx,rise,pitch,force,tone,label){const ink=colors[tone].ink, rx=77*s, ry=14, top=100, base=216, bottom=235, edge=cx+rx, dx=edge+35*s; fig.text(cx,65,label,23,ink,'middle'); draw('ellipse',{cx:cx,cy:top,rx:rx,ry:ry,fill:'none',stroke:gray,'stroke-opacity':0.3}); draw('ellipse',{cx:cx,cy:bottom,rx:rx,ry:ry,fill:'none',stroke:gray,'stroke-opacity':0.3}); for(const x of [cx-rx,edge]) draw('line',{x1:x,y1:top,x2:x,y2:bottom,stroke:gray,'stroke-opacity':0.3}); const pts=(a,b)=>Array.from({length:65},(_,i)=>{const t=a+(b-a)*i/64;return [cx+rx*Math.cos(t),base-rise*t/(2*Math.PI)+ry*Math.sin(t)];}); const back=pts(Math.PI,2*Math.PI); draw('polyline',{points:back.map(p=>p.join(',')).join(' '),fill:'none',stroke:ink,'stroke-width':3,'stroke-dasharray':'5 4'}); fig.path(pts(0,Math.PI),ink,'none',3.5); for(const y of [base,base-rise]){fig.circle(edge,y,4,ink);fig.line([edge+7*s,y],[dx+5*s,y],ink,1.2);} fig.arrow([dx,base],[dx,base-rise],ink); fig.text(dx+12*s,base-rise/2+5,pitch+' rise',17,ink,'start'); fig.text(cx,292,force,25,ink,'middle');} screw(w*0.225,24,'1 mm','3.14 kN axial force','blue','Fine Pitch'); screw(w*0.685,96,'4 mm','0.785 kN axial force','teal','Coarse Pitch');"
+        },
+        "balance": {
+          "kind": "steps",
+          "style": "compare",
+          "items": [
+            [
+              "Same Work per Turn",
+              "$W_{\\rm in}=\\tau(2\\pi)=3.14\\,\\mathrm{J}$ for either screw.",
+              "neutral"
+            ],
+            [
+              "One-Quarter the Rise, Four Times the Force",
+              "$W_{\\rm out}=F\\,\\Delta z=W_{\\rm in}$. The same work is delivered over a shorter axial distance.",
+              "blue"
+            ]
+          ]
+        },
+        "assumptions": {
+          "kind": "steps",
+          "items": [
+            [
+              "Ideal Assumptions",
+              "Single-start threads (rise per turn equals pitch), steady motion, constant torque and axial load, and no friction or other losses.",
+              "neutral"
+            ]
+          ]
+        }
+      },
+      "height": 648,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 8,
+          "blocks": [
+            {
+              "id": "screws",
+              "x": 24,
+              "width": 952,
+              "height": 322
+            }
+          ]
+        },
+        {
+          "top": 355,
+          "blocks": [
+            {
+              "id": "balance",
+              "x": 24,
+              "width": 952,
+              "height": 135
+            }
+          ]
+        },
+        {
+          "top": 515,
+          "blocks": [
+            {
+              "id": "assumptions",
+              "x": 24,
+              "width": 952,
+              "height": 108
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 16,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 260,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 260,
+      "renderMs": 157.89
+    }
+  ],
+  "totalMs": 260,
+  "charsPerSecond": 8641,
+  "status": "complete"
+}

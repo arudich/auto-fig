@@ -1,0 +1,141 @@
+{
+  "id": "sensor-saturation-clips-error",
+  "model": "gpt-6.2-sol",
+  "condition": "gap",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Saturation Erases Input Differences",
+      "height": 540,
+      "data": {
+        "ceiling": 5,
+        "inputs": [
+          3,
+          6,
+          8
+        ]
+      },
+      "program": "const blue=colors.blue.ink, orange=colors.orange.ink, ink=colors.black.ink, gray=colors.neutral.ink;\nconst cap=data.ceiling, xs=data.inputs, ys=xs.map(x=>Math.min(cap,Math.max(0,x)));\nconst f=fig.axes([78,88,540,349],{x:[0,9],y:[0,9],xLabel:'Input $x$ (V)',yLabel:'Reading $y$ (V)',xTicks:[0,3,5,6,8],yTicks:[0,3,5,6,8]});\nconst dash=(a,b,c,width,pattern,opacity=1)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':width,'stroke-dasharray':pattern,opacity});\nconst dot=(p,r,fill,stroke)=>draw('circle',{cx:p[0],cy:p[1],r,fill,stroke,'stroke-width':2});\nfig.line([79,33],[112,33],blue,4); fig.text(122,39,'Sensor: $y=\\\\min(5,\\\\max(0,x))$',17,ink,'start');\ndash([79,61],[112,61],gray,2,'6 5'); fig.text(122,67,'Ideal: $y=x$',17,ink,'start');\nfig.line([377,33],[404,33],orange,3); fig.text(415,39,'Lost: $x-y$',17,ink,'start');\nxs.forEach((x,i)=>{const y=ys[i];dash(f.at(x,0),f.at(x,y),blue,1.5,'4 5',0.55);if(i<2)dash(f.at(0,y),f.at(x,y),blue,1.5,'4 5',0.55);});\ndash(f.at(0,0),f.at(9,9),gray,2,'7 6');\nfig.path([f.at(0,0),f.at(cap,cap),f.at(9,cap)],blue,'none',4);\nxs.forEach((x,i)=>{const y=ys[i], a=f.at(x,y), b=f.at(x,x); if(x>y){fig.line(a,b,orange,2.5);fig.line([a[0]-6,a[1]],[a[0]+6,a[1]],orange,2.5);fig.line([b[0]-6,b[1]],[b[0]+6,b[1]],orange,2.5);dot(b,4.5,'white',gray);fig.text(a[0]+12,(a[1]+b[1])/2+5,`${x-y} V`,16,orange,'start');} dot(a,5.5,blue,'white');});\nconst knee=f.at(cap,cap);fig.text(knee[0]-9,knee[1]-12,'5 V ceiling',15,blue,'end');\nfig.line([654,87],[654,451],colors.neutral.fill,2);\nfig.text(680,107,'What the Display Shows',20,ink,'start');\nfig.text(689,153,'INPUT',14,gray,'start');fig.text(877,153,'DISPLAY',14,gray,'start');\nconst row=[192,265,331];\nxs.forEach((x,i)=>fig.text(690,row[i]+6,`${x} V`,22,ink,'start'));\nfig.arrow([752,row[0]],[867,row[0]],blue);\nconst mid=(row[1]+row[2])/2;\nfig.path([[752,row[1]],[789,row[1]],[824,mid]],blue,'none',2);fig.path([[752,row[2]],[789,row[2]],[824,mid]],blue,'none',2);dot([824,mid],3.5,blue,blue);fig.arrow([824,mid],[867,mid],blue);\n[[row[0],ys[0]],[mid,ys[1]]].forEach(([y,v])=>{draw('rect',{x:878,y:y-20,width:78,height:40,rx:8,fill:colors.blue.fill});fig.text(917,y+7,`${v} V`,23,blue,'middle');});\nfig.line([681,377],[956,377],colors.neutral.fill,2);\nfig.text(682,408,'Same display, different inputs.',17,ink,'start');\nfig.text(682,433,'Calibration can’t tell them apart.',17,ink,'start');",
+      "title": ""
+    }
+  ],
+  "prompt": "Draw why saturating a linear sensor destroys information even if we know its calibration. The ideal reading is y=x; the sensor is limited to 0–5 V. Use inputs 3, 6, and 8 V. Show the lost amount on the transfer characteristic and how two different inputs end up as the same display value. The viewer should be able to confirm each reading from the figure.",
+  "instructionsSha256": "18ae3754222c66fe3f3d550da5eb810d9a2be7c32414e6426c1788299462933c",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Draw why saturating a linear sensor destroys information even if we know its calibration. The ideal reading is y=x; the sensor is limited to 0–5 V. Use inputs 3, 6, and 8 V. Show the lost amount on the transfer characteristic and how two different inputs end up as the same display value. The viewer should be able to confirm each reading from the figure."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "bac1e9f2e9b55ca4bed39fcfba32894af6c8b41c98574688e77193ef889995b0",
+  "firstTextMs": 3661,
+  "firstRenderedPanelMs": 25774,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 25774,
+      "renderMs": 155.42
+    }
+  ],
+  "usage": {
+    "input_tokens": 1596,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1228,
+    "output_tokens_details": {
+      "reasoning_tokens": 118
+    },
+    "total_tokens": 2824,
+    "attribution": {
+      "items": {
+        "msg_0c26ce1206f673d3016b0c4f42075c87d2826accde284c7be6": {
+          "input_tokens": 98,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 98,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0c26ce1206f673d3016b0c4f455e7c87d2a0917ce4e0903d9a": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1110,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1110
+            }
+          ]
+        },
+        "rs_0c26ce1206f673d3016b0c4f45357887d292d42709d5973e51": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 118
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1496,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 25775,
+  "charsPerSecond": 118,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Saturation Erases Input Differences\",\n  \"height\": 540,\n  \"data\": {\n    \"ceiling\": 5,\n    \"inputs\": [3, 6, 8]\n  },\n  \"program\": \"const blue=colors.blue.ink, orange=colors.orange.ink, ink=colors.black.ink, gray=colors.neutral.ink;\\nconst cap=data.ceiling, xs=data.inputs, ys=xs.map(x=>Math.min(cap,Math.max(0,x)));\\nconst f=fig.axes([78,88,540,349],{x:[0,9],y:[0,9],xLabel:'Input $x$ (V)',yLabel:'Reading $y$ (V)',xTicks:[0,3,5,6,8],yTicks:[0,3,5,6,8]});\\nconst dash=(a,b,c,width,pattern,opacity=1)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':width,'stroke-dasharray':pattern,opacity});\\nconst dot=(p,r,fill,stroke)=>draw('circle',{cx:p[0],cy:p[1],r,fill,stroke,'stroke-width':2});\\nfig.line([79,33],[112,33],blue,4); fig.text(122,39,'Sensor: $y=\\\\\\\\min(5,\\\\\\\\max(0,x))$',17,ink,'start');\\ndash([79,61],[112,61],gray,2,'6 5'); fig.text(122,67,'Ideal: $y=x$',17,ink,'start');\\nfig.line([377,33],[404,33],orange,3); fig.text(415,39,'Lost: $x-y$',17,ink,'start');\\nxs.forEach((x,i)=>{const y=ys[i];dash(f.at(x,0),f.at(x,y),blue,1.5,'4 5',0.55);if(i<2)dash(f.at(0,y),f.at(x,y),blue,1.5,'4 5',0.55);});\\ndash(f.at(0,0),f.at(9,9),gray,2,'7 6');\\nfig.path([f.at(0,0),f.at(cap,cap),f.at(9,cap)],blue,'none',4);\\nxs.forEach((x,i)=>{const y=ys[i], a=f.at(x,y), b=f.at(x,x); if(x>y){fig.line(a,b,orange,2.5);fig.line([a[0]-6,a[1]],[a[0]+6,a[1]],orange,2.5);fig.line([b[0]-6,b[1]],[b[0]+6,b[1]],orange,2.5);dot(b,4.5,'white',gray);fig.text(a[0]+12,(a[1]+b[1])/2+5,`${x-y} V`,16,orange,'start');} dot(a,5.5,blue,'white');});\\nconst knee=f.at(cap,cap);fig.text(knee[0]-9,knee[1]-12,'5 V ceiling',15,blue,'end');\\nfig.line([654,87],[654,451],colors.neutral.fill,2);\\nfig.text(680,107,'What the Display Shows',20,ink,'start');\\nfig.text(689,153,'INPUT',14,gray,'start');fig.text(877,153,'DISPLAY',14,gray,'start');\\nconst row=[192,265,331];\\nxs.forEach((x,i)=>fig.text(690,row[i]+6,`${x} V`,22,ink,'start'));\\nfig.arrow([752,row[0]],[867,row[0]],blue);\\nconst mid=(row[1]+row[2])/2;\\nfig.path([[752,row[1]],[789,row[1]],[824,mid]],blue,'none',2);fig.path([[752,row[2]],[789,row[2]],[824,mid]],blue,'none',2);dot([824,mid],3.5,blue,blue);fig.arrow([824,mid],[867,mid],blue);\\n[[row[0],ys[0]],[mid,ys[1]]].forEach(([y,v])=>{draw('rect',{x:878,y:y-20,width:78,height:40,rx:8,fill:colors.blue.fill});fig.text(917,y+7,`${v} V`,23,blue,'middle');});\\nfig.line([681,377],[956,377],colors.neutral.fill,2);\\nfig.text(682,408,'Same display, different inputs.',17,ink,'start');\\nfig.text(682,433,'Calibration can’t tell them apart.',17,ink,'start');\"\n}",
+  "status": "complete",
+  "elapsedMs": 25775,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 28,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 28,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "sensor-saturation-clips-error--sol--gap.png",
+    "sha256": "9bdfe9f0ced488f751ea69ba84a29a41e0f3bc490105a28c7a6e52ca769c42d0"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "friction-cone-grip",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "app",
+  "sourceBatch": "composition/production-comparison",
+  "source": "friction-cone-grip--sol--app.json",
+  "originalStatus": "complete",
+  "rawSha256": "3b1fad7416afba8ba4149bbe0d141b165c1c7576aa9beac963c9fc179da31b8a",
+  "rendererSha256": "a92d35849021814548fe929d39a06337463cc52242cddca4e62080323ea10793",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "friction-cone",
+      "kind": "vector",
+      "headline": "The Friction Cone Shows Whether Static Friction Can Hold",
+      "title": "A Small Block Pressed Against a Vertical Wall",
+      "titleRole": "subtitle",
+      "span": "full",
+      "height": 590,
+      "program": "const N=10, mu=0.5, cap=mu*N, demands=[4,7]; const ink='#202b36', muted='#52606d', blue=colors.blue.ink, teal=colors.teal.ink, red=colors.red.ink; const txt=(x,y,s,size=18,c=ink,a='start',bold=false)=>draw('text',{x,y,fill:c,'font-size':size,'text-anchor':a,'font-weight':bold?700:400},s); const line=(a,b,c=ink,sw=2,dash)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':sw,'stroke-dasharray':dash||'none'}); const dot=(x,y,r,fill,stroke=fill)=>draw('circle',{cx:x,cy:y,r,fill,stroke,'stroke-width':2.5}); const arrow=(a,b,c=ink,dash)=>{const t=Math.atan2(b[1]-a[1],b[0]-a[0]);line(a,b,c,2.5,dash);fig.path([[b[0]-9*Math.cos(t-.48),b[1]-9*Math.sin(t-.48)],b,[b[0]-9*Math.cos(t+.48),b[1]-9*Math.sin(t+.48)]],c,'none',2.5);}; line([495,25],[495,523],'#d6dde4',1); txt(32,31,'Forces on the Block',23,ink,'start',true); demands.forEach((D,i)=>{const y=148+i*236, holds=D<=cap, f=holds?D:cap, outcome=holds?teal:red; txt(32,y-82,D+' N Demand · '+(holds?'Holds':'Slips Down'),22,outcome,'start',true); fig.rect({x:98,y:y-63,width:22,height:130,fill:'#e8edf2'}); for(let j=-50;j<=60;j+=13)line([99,y+j],[119,y+j-10],'#9daab7',1); line([120,y-63],[120,y+67],ink,3); txt(88,y+62,'Wall',16,muted,'end'); fig.rect({x:120,y:y-30,width:118,height:60,rx:3,fill:'#f5f7fa',stroke:'#667786'}); arrow([120,y],[120,y-12*f],holds?teal:muted,holds?null:'5 4'); txt(132,y-12*f+2,holds?'Friction: '+f+' N':'Static limit: '+f+' N',18,holds?teal:muted); arrow([120,y],[240,y],blue); txt(177,y-10,'N = '+N+' N',17,blue,'middle'); arrow([365,y],[253,y],ink); txt(310,y-11,'Press: '+N+' N',17,ink,'middle'); arrow([190,y+8],[190,y+8+12*D],red); txt(205,y+20+12*D,'Downward load: '+D+' N',17,red); dot(120,y,4,ink); txt(32,y+139,holds?'Upward friction balances the downward load.':'Static friction cannot hold; sliding friction is not given.',17,ink);}); txt(527,31,'Static Friction Cone',23,ink,'start',true); txt(527,61,'|f| ≤ μN     •     μ = '+mu+'     •     At N = '+N+' N, limit = '+cap+' N',18,muted); const p=(n,f)=>[565+29*n,318-29*f]; fig.path([p(0,0),p(12,mu*12),p(12,-mu*12)],'none',colors.teal.fill,0); line(p(0,0),p(12,mu*12),teal,2);line(p(0,0),p(12,-mu*12),teal,2); arrow(p(0,7.6),p(0,-6.6),muted); arrow(p(0,0),p(13.5,0),muted); txt(578,94,'Upward friction, f (N)',17,ink); txt(745,360,'Normal force, N (N)',17,ink,'middle'); const X=p(N,0)[0]; line(p(N,0),p(N,7),blue,1.5,'5 5'); txt(X,340,String(N),16,blue,'middle',true); txt(550,337,'0',15,muted,'end'); [4,5,7].forEach(f=>{const yy=p(N,f)[1];line([565,yy],[X,yy],'#9daab7',1,'3 5');txt(554,yy+5,String(f),16,muted,'end');}); const y4=p(N,4)[1], y5=p(N,cap)[1], y7=p(N,7)[1]; dot(X,y7,6,'white',red); txt(X+13,y7+5,'7 N needed',17,red); dot(X,y5,4.5,muted); txt(X+13,y5+5,'5 N limit',17,muted); dot(X,y4,6,teal); txt(X+13,y4+5,'4 N actual',17,teal); txt(774,282,'Allowed Static Forces',17,teal,'middle',true); txt(711,467,'f = −μN',17,teal); txt(527,514,'The 7 N point is what it would take to hold,',17,ink); txt(527,537,'not a force the wall exerts.',17,ink); line([32,551],[968,551],'#d6dde4',1); txt(32,577,'Downward load means the total vertical force other than wall friction, including weight.',17,muted);"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "friction-cone",
+        "labelCount": 32,
+        "clipped": [],
+        "overlaps": [
+          [
+            "Upward friction balances the downward load.",
+            "7 N Demand · Slips Down"
+          ]
+        ],
+        "overlapCount": 1
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 149,
+  "panels": [
+    {
+      "id": "friction-cone",
+      "kind": "vector",
+      "readyMs": 149,
+      "renderMs": 148.97
+    }
+  ],
+  "totalMs": 149,
+  "charsPerSecond": 22925,
+  "status": "complete"
+}

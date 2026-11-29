@@ -1,0 +1,260 @@
+{
+  "id": "givens-column-update",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "compose",
+  "sourceBatch": "composition/architecture",
+  "source": "givens-column-update--sol--compose.json",
+  "originalStatus": "failed",
+  "rawSha256": "a8ab8703c1a84454beeff2400dbc292287f4b8067b6df721f64675c10b548130",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "A Givens Row Rotation Acts on Both Columns",
+      "title": "Worked Example: Zeroing the 4 in Row 2, Column 1",
+      "rows": [
+        [
+          "input",
+          "rotation",
+          "output"
+        ],
+        [
+          "first",
+          "second",
+          "fixed"
+        ]
+      ],
+      "roles": {
+        "first": [
+          "blue",
+          "Column 1 in the rotated rows"
+        ],
+        "second": [
+          "teal",
+          "Column 2 in the rotated rows"
+        ],
+        "fixed": [
+          "purple",
+          "Unchanged third row"
+        ]
+      },
+      "blocks": {
+        "input": {
+          "kind": "matrix",
+          "title": "Before: $A$",
+          "cols": [
+            "Col. 1",
+            "Col. 2"
+          ],
+          "rows": [
+            "Row 1",
+            "Row 2",
+            "Row 3"
+          ],
+          "values": [
+            [
+              [
+                3,
+                "@first"
+              ],
+              [
+                1,
+                "@second"
+              ]
+            ],
+            [
+              [
+                4,
+                "@first"
+              ],
+              [
+                2,
+                "@second"
+              ]
+            ],
+            [
+              [
+                0,
+                "@fixed"
+              ],
+              [
+                3,
+                "@fixed"
+              ]
+            ]
+          ]
+        },
+        "rotation": {
+          "kind": "steps",
+          "title": "Rotate Rows 1 and 2",
+          "items": [
+            [
+              "Choose from column 1",
+              "$r=\\sqrt{3^2+4^2}=5,\\quad c=3/5,\\quad s=4/5$",
+              "@first"
+            ],
+            [
+              "Apply to every column",
+              "$G=\\begin{bmatrix}c&s&0\\\\-s&c&0\\\\0&0&1\\end{bmatrix},\\qquad A\\mapsto GA$"
+            ]
+          ]
+        },
+        "output": {
+          "kind": "matrix",
+          "title": "After: $GA$",
+          "cols": [
+            "Col. 1",
+            "Col. 2"
+          ],
+          "rows": [
+            "Row 1",
+            "Row 2",
+            "Row 3"
+          ],
+          "values": [
+            [
+              [
+                5,
+                "@first"
+              ],
+              [
+                "$11/5$",
+                "@second"
+              ]
+            ],
+            [
+              [
+                0,
+                "@first"
+              ],
+              [
+                "$2/5$",
+                "@second"
+              ]
+            ],
+            [
+              [
+                0,
+                "@fixed"
+              ],
+              [
+                3,
+                "@fixed"
+              ]
+            ]
+          ]
+        },
+        "first": {
+          "kind": "steps",
+          "title": "Column 1: The 4 Becomes 0",
+          "items": [
+            [
+              "Top two entries",
+              "$\\binom{3}{4}\\mapsto\\frac15\\binom{3\\cdot3+4\\cdot4}{-4\\cdot3+3\\cdot4}=\\binom{5}{0}$",
+              "@first"
+            ]
+          ]
+        },
+        "second": {
+          "kind": "steps",
+          "title": "Column 2: Same Rotation",
+          "items": [
+            [
+              "Top two entries",
+              "$\\binom{1}{2}\\mapsto\\frac15\\binom{3\\cdot1+4\\cdot2}{-4\\cdot1+3\\cdot2}=\\binom{11/5}{2/5}$",
+              "@second"
+            ]
+          ]
+        },
+        "fixed": {
+          "kind": "steps",
+          "title": "Row 3: No Mixing",
+          "items": [
+            [
+              "Why it stays fixed",
+              "The last row of $G$ is $(0,0,1)$, so it copies row 3 of $A$: $(0,3)\\mapsto(0,3)$.",
+              "@fixed"
+            ]
+          ]
+        }
+      },
+      "height": 565,
+      "span": "full",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "input",
+              "x": 24,
+              "width": 265,
+              "height": 197
+            },
+            {
+              "id": "rotation",
+              "x": 315,
+              "width": 371,
+              "height": 274
+            },
+            {
+              "id": "output",
+              "x": 712,
+              "width": 264,
+              "height": 197
+            }
+          ]
+        },
+        {
+          "top": 332,
+          "blocks": [
+            {
+              "id": "first",
+              "x": 24,
+              "width": 300,
+              "height": 167
+            },
+            {
+              "id": "second",
+              "x": 350,
+              "width": 300,
+              "height": 168
+            },
+            {
+              "id": "fixed",
+              "x": 676,
+              "width": 300,
+              "height": 208
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 45,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 159,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 159,
+      "renderMs": 2.57
+    }
+  ],
+  "totalMs": 159,
+  "charsPerSecond": 13380,
+  "status": "complete"
+}

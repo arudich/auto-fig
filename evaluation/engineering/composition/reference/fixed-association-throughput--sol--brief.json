@@ -1,0 +1,455 @@
+{
+  "id": "fixed-association-throughput",
+  "model": "gpt-6.2-sol",
+  "condition": "brief",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Cache Conflicts: Two Ways Let Colliding Blocks Share a Set",
+      "roles": {
+        "block0": [
+          "blue",
+          "Block 0"
+        ],
+        "block4": [
+          "purple",
+          "Block 4"
+        ],
+        "miss": "red",
+        "hit": "teal"
+      },
+      "data": {
+        "reads": [
+          "Cold start",
+          "Read 1: 0",
+          "Read 2: 4",
+          "Read 3: 0",
+          "Read 4: 4"
+        ],
+        "empty": "—",
+        "zero": [
+          0,
+          "@block0"
+        ],
+        "four": [
+          4,
+          "@block4"
+        ],
+        "miss": [
+          "Miss",
+          "@miss"
+        ],
+        "hit": [
+          "Hit",
+          "@hit"
+        ]
+      },
+      "rows": [
+        [
+          "setup"
+        ],
+        [
+          "direct",
+          "twoWay"
+        ],
+        [
+          "result"
+        ]
+      ],
+      "blocks": {
+        "setup": {
+          "kind": "steps",
+          "title": "Same Four Physical Line Slots, Same Reads",
+          "items": [
+            [
+              "Start cold",
+              "Read blocks $0, 4, 0, 4$ in order. A dash marks an empty slot.",
+              "neutral"
+            ],
+            [
+              "Index by set count",
+              "Set index = block number modulo number of sets. Both blocks map to set 0 in both caches.",
+              "neutral"
+            ]
+          ]
+        },
+        "direct": {
+          "kind": "matrix",
+          "title": "Direct-Mapped: 4 Sets × 1 Way",
+          "cols": [
+            "Set 0",
+            "Set 1",
+            "Set 2",
+            "Set 3",
+            "Read Result"
+          ],
+          "rows": {
+            "$ref": "reads"
+          },
+          "values": [
+            [
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              "—"
+            ],
+            [
+              {
+                "$ref": "zero"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "miss"
+              }
+            ],
+            [
+              {
+                "$ref": "four"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "miss"
+              }
+            ],
+            [
+              {
+                "$ref": "zero"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "miss"
+              }
+            ],
+            [
+              {
+                "$ref": "four"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "miss"
+              }
+            ]
+          ]
+        },
+        "twoWay": {
+          "kind": "matrix",
+          "title": "Two-Way Set-Associative: 2 Sets × 2 Ways",
+          "cols": [
+            "Set 0, Way 0",
+            "Set 0, Way 1",
+            "Set 1, Way 0",
+            "Set 1, Way 1",
+            "Read Result"
+          ],
+          "rows": {
+            "$ref": "reads"
+          },
+          "values": [
+            [
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              "—"
+            ],
+            [
+              {
+                "$ref": "zero"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "miss"
+              }
+            ],
+            [
+              {
+                "$ref": "zero"
+              },
+              {
+                "$ref": "four"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "miss"
+              }
+            ],
+            [
+              {
+                "$ref": "zero"
+              },
+              {
+                "$ref": "four"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "hit"
+              }
+            ],
+            [
+              {
+                "$ref": "zero"
+              },
+              {
+                "$ref": "four"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "hit"
+              }
+            ]
+          ]
+        },
+        "result": {
+          "kind": "steps",
+          "title": "More Ways Mean Fewer Sets, Not More Slots",
+          "items": [
+            [
+              "Direct-mapped: 0 of 4 hits",
+              "Set 0 has one slot, so each read after the first evicts the other block, even though the other sets are empty.",
+              "@miss"
+            ],
+            [
+              "Two-way: 2 of 4 hits",
+              "Set 0 has two slots, so both blocks stay resident after their first reads. The last two reads hit.",
+              "@hit"
+            ]
+          ]
+        }
+      },
+      "height": 780,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "setup",
+              "x": 24,
+              "width": 952,
+              "height": 175
+            }
+          ]
+        },
+        {
+          "top": 233,
+          "blocks": [
+            {
+              "id": "direct",
+              "x": 24,
+              "width": 463,
+              "height": 322
+            },
+            {
+              "id": "twoWay",
+              "x": 513,
+              "width": 463,
+              "height": 322
+            }
+          ]
+        },
+        {
+          "top": 580,
+          "blocks": [
+            {
+              "id": "result",
+              "x": 24,
+              "width": 952,
+              "height": 175
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "Explain conflicting lines in direct-mapped caches versus two-way set-associative caches, at the same total of four line slots. The trace of block numbers is 0,4,0,4. Start cold, use modulo set count, and show the contents after each read. What changes when the number of ways changes while the number of physical line slots stays fixed?",
+  "instructionsSha256": "de0f6cb106175f7d0be817a0f29f7e4f26c00986bf302e0d631122fe088ccfc9",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain conflicting lines in direct-mapped caches versus two-way set-associative caches, at the same total of four line slots. The trace of block numbers is 0,4,0,4. Start cold, use modulo set count, and show the contents after each read. What changes when the number of ways changes while the number of physical line slots stays fixed?"
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 2997,
+  "firstRenderedPanelMs": 22180,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 22180,
+      "renderMs": 4.87
+    }
+  ],
+  "usage": {
+    "input_tokens": 742,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1052,
+    "output_tokens_details": {
+      "reasoning_tokens": 81
+    },
+    "total_tokens": 1794,
+    "attribution": {
+      "items": {
+        "msg_0157849c59cc059b016b0c3a6f88e887d2a96b5b6be5eb9d24": {
+          "input_tokens": 92,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 92,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0157849c59cc059b016b0c3a722f8c87d293056dad789b70db": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 971,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 971
+            }
+          ]
+        },
+        "rs_0157849c59cc059b016b0c3a721eac87d297d79d0af14594bb": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 81
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 648,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 22181,
+  "charsPerSecond": 149,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"Cache Conflicts: Two Ways Let Colliding Blocks Share a Set\",\n  \"roles\": {\n    \"block0\": [\"blue\", \"Block 0\"],\n    \"block4\": [\"purple\", \"Block 4\"],\n    \"miss\": \"red\",\n    \"hit\": \"teal\"\n  },\n  \"data\": {\n    \"reads\": [\"Cold start\", \"Read 1: 0\", \"Read 2: 4\", \"Read 3: 0\", \"Read 4: 4\"],\n    \"empty\": \"—\",\n    \"zero\": [0, \"@block0\"],\n    \"four\": [4, \"@block4\"],\n    \"miss\": [\"Miss\", \"@miss\"],\n    \"hit\": [\"Hit\", \"@hit\"]\n  },\n  \"rows\": [[\"setup\"], [\"direct\", \"twoWay\"], [\"result\"]],\n  \"blocks\": {\n    \"setup\": {\n      \"kind\": \"steps\",\n      \"title\": \"Same Four Physical Line Slots, Same Reads\",\n      \"items\": [\n        [\"Start cold\", \"Read blocks $0, 4, 0, 4$ in order. A dash marks an empty slot.\", \"neutral\"],\n        [\"Index by set count\", \"Set index = block number modulo number of sets. Both blocks map to set 0 in both caches.\", \"neutral\"]\n      ]\n    },\n    \"direct\": {\n      \"kind\": \"matrix\",\n      \"title\": \"Direct-Mapped: 4 Sets × 1 Way\",\n      \"cols\": [\"Set 0\", \"Set 1\", \"Set 2\", \"Set 3\", \"Read Result\"],\n      \"rows\": {\"$ref\": \"reads\"},\n      \"values\": [\n        [{\"$ref\": \"empty\"}, {\"$ref\": \"empty\"}, {\"$ref\": \"empty\"}, {\"$ref\": \"empty\"}, \"—\"],\n        [{\"$ref\": \"zero\"}, {\"$ref\": \"empty\"}, {\"$ref\": \"empty\"}, {\"$ref\": \"empty\"}, {\"$ref\": \"miss\"}],\n        [{\"$ref\": \"four\"}, {\"$ref\": \"empty\"}, {\"$ref\": \"empty\"}, {\"$ref\": \"empty\"}, {\"$ref\": \"miss\"}],\n        [{\"$ref\": \"zero\"}, {\"$ref\": \"empty\"}, {\"$ref\": \"empty\"}, {\"$ref\": \"empty\"}, {\"$ref\": \"miss\"}],\n        [{\"$ref\": \"four\"}, {\"$ref\": \"empty\"}, {\"$ref\": \"empty\"}, {\"$ref\": \"empty\"}, {\"$ref\": \"miss\"}]\n      ]\n    },\n    \"twoWay\": {\n      \"kind\": \"matrix\",\n      \"title\": \"Two-Way Set-Associative: 2 Sets × 2 Ways\",\n      \"cols\": [\"Set 0, Way 0\", \"Set 0, Way 1\", \"Set 1, Way 0\", \"Set 1, Way 1\", \"Read Result\"],\n      \"rows\": {\"$ref\": \"reads\"},\n      \"values\": [\n        [{\"$ref\": \"empty\"}, {\"$ref\": \"empty\"}, {\"$ref\": \"empty\"}, {\"$ref\": \"empty\"}, \"—\"],\n        [{\"$ref\": \"zero\"}, {\"$ref\": \"empty\"}, {\"$ref\": \"empty\"}, {\"$ref\": \"empty\"}, {\"$ref\": \"miss\"}],\n        [{\"$ref\": \"zero\"}, {\"$ref\": \"four\"}, {\"$ref\": \"empty\"}, {\"$ref\": \"empty\"}, {\"$ref\": \"miss\"}],\n        [{\"$ref\": \"zero\"}, {\"$ref\": \"four\"}, {\"$ref\": \"empty\"}, {\"$ref\": \"empty\"}, {\"$ref\": \"hit\"}],\n        [{\"$ref\": \"zero\"}, {\"$ref\": \"four\"}, {\"$ref\": \"empty\"}, {\"$ref\": \"empty\"}, {\"$ref\": \"hit\"}]\n      ]\n    },\n    \"result\": {\n      \"kind\": \"steps\",\n      \"title\": \"More Ways Mean Fewer Sets, Not More Slots\",\n      \"items\": [\n        [\"Direct-mapped: 0 of 4 hits\", \"Set 0 has one slot, so each read after the first evicts the other block, even though the other sets are empty.\", \"@miss\"],\n        [\"Two-way: 2 of 4 hits\", \"Set 0 has two slots, so both blocks stay resident after their first reads. The last two reads hit.\", \"@hit\"]\n      ]\n    }\n  }\n}",
+  "status": "complete",
+  "elapsedMs": 22181,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 98,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 98,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "fixed-association-throughput--sol--brief.png",
+    "sha256": "5e14dd0f57293683775bf01b7cb28d46632c2db81ceb60b2d024f5dfef98bf1d"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "motor-back-emf-operating-point",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "uncued",
+  "sourceBatch": "composition/layout-cue",
+  "source": "motor-back-emf-operating-point--sol--uncued.json",
+  "originalStatus": "complete",
+  "rawSha256": "251a11d37c473a8416648379c39f9ba6c3c2c30e74965740c5b70771796158b7",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "DC Motor Speed Reduces Current and Torque",
+      "key": "Blue: winding resistance drop · Orange: opposing back EMF",
+      "height": 466,
+      "program": "const blue='#1d5c9b',orange='#a64a09',ink='#172637',muted='#526273'; const x=218,L=528; fig.text(500,28,'Worked example: $V=12$ V and $R=2$ Ω in both cases',20,ink); fig.text(500,59,'$12=IR+V_{\\\\mathrm{back}}$, with $V_{\\\\mathrm{back}}=0.04\\\\,\\\\omega$ in volts',19,ink); fig.line([x,102],[x+L,102],muted,1); for(const v of [0,4,8,12]){const px=x+L*v/12;fig.line([px,97],[px,107],muted,1);fig.text(px,89,''+v,15,muted);} fig.text(x+L+18,89,'V',15,muted,'start'); function row(y,name,speed,back){const drop=12-back,I=drop/2,w=L*drop/12;fig.text(32,y+3,name,22,ink,'start');fig.text(32,y+31,'$\\\\omega='+speed+'$ rad/s',17,muted,'start');draw('rect',{x:x,y:y-23,width:w,height:58,fill:blue});fig.text(x+w/2,y+12,'$IR='+drop+'$ V',20,'#ffffff');if(back){draw('rect',{x:x+w,y:y-23,width:L-w,height:58,fill:orange});fig.text(x+w+(L-w)/2,y+12,'$V_{\\\\mathrm{back}}='+back+'$ V',19,'#ffffff');}else{fig.text(x+L,y+59,'$V_{\\\\mathrm{back}}=0$ V',17,orange,'end');}fig.text(775,y+3,'$I='+drop+'/2='+I+'$ A',20,ink,'start');fig.text(775,y+31,'$\\\\tau='+I+'k_t$',18,ink,'start');} row(150,'Standstill',0,0);fig.line([32,232],[968,232],'#d4dbe1',1);row(282,'Spinning',200,8);fig.line([32,344],[968,344],'#d4dbe1',1);fig.text(32,377,'The same winding current that causes the $IR$ drop also produces torque: $\\\\tau=k_t I$.',19,ink,'start');fig.text(32,408,'At 200 rad/s, back EMF leaves only 4 V across the winding resistance, so current and torque fall to one-third.',17,ink,'start');fig.text(32,439,'Both cases use the steady-current model, after any inductive transient.',16,muted,'start');",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 22,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 176,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 176,
+      "renderMs": 175.78
+    }
+  ],
+  "totalMs": 176,
+  "charsPerSecond": 10294,
+  "status": "complete"
+}

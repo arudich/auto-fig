@@ -1,0 +1,100 @@
+{
+  "plan": {
+    "question": "Does offering a compact native blocking and role system help Sol express heterogeneous visual explanations with less work?",
+    "method": "One attempt per arm, one matched prompt, provider-default effort, the same runtime renderer. Compare exact supplied instructions, choice of operation, observed first-figure effects, and cost. Compare presentation separately from factual fidelity. Subject families overlapping the existing bank are tagged.",
+    "success": "Engineering adoption is supported when a typed layout can render usable multi-block evidence with a common role across sections. This batch is developmental and cannot promote a global default.",
+    "budget": {
+      "solCalls": 12,
+      "retries": 0
+    },
+    "arms": [
+      {
+        "id": "prior",
+        "reference": "archived compact",
+        "revision": "1b95db1"
+      },
+      {
+        "id": "compose",
+        "reference": "current"
+      }
+    ],
+    "cases": [
+      {
+        "id": "givens-column-update",
+        "title": "Givens Row Rotation",
+        "family": "numerical linear algebra",
+        "exposure": "Related QR work",
+        "order": [
+          "compose",
+          "prior"
+        ],
+        "prompt": "Explain what a Givens row rotation does to an entire matrix when it zeros one entry. Use A = [[3,1],[4,2],[0,3]] and rotate the first two rows to zero the 4. Make it clear what happens to both columns and why the third row is unaffected.",
+        "check": "Show an active two-row rotation, [3,4] becoming [5,0], and the same rotation sending [1,2] to [2.2,0.4]. Preserve the untouched third row."
+      },
+      {
+        "id": "domain-stencil-halos",
+        "title": "Stencil Halo Dependencies",
+        "family": "parallel numerical software",
+        "exposure": "New prompt family",
+        "order": [
+          "prior",
+          "compose"
+        ],
+        "prompt": "Explain why a one-dimensional three-point stencil on two tiles needs a halo. Take eight positions indexed 0–7, tile boundary between 3 and 4. For each interior output j the stencil reads positions j−1, j, j+1. Show the data needed for output j=3 and j=4, what each tile sends, and an interior example that needs no exchange.",
+        "check": "The two boundary reads go in opposite directions and the interior example stays local. Identify input and output roles consistently."
+      },
+      {
+        "id": "bridge-balance-divider",
+        "title": "Bridge Balance",
+        "family": "circuit geometry and voltage",
+        "exposure": "New prompt family",
+        "order": [
+          "compose",
+          "prior"
+        ],
+        "prompt": "Show why a Wheatstone bridge can read zero voltage between its midpoints even though both branches carry current. A 9 V supply spans two series branches; their top and bottom resistors are (2 Ω, 4 Ω) on the left and (3 Ω, 6 Ω) on the right. Compare that case with changing only the right bottom resistor to 9 Ω, using an ideal voltmeter between the midpoints.",
+        "check": "Keep circuit topology and supply across states. Midpoints are 6 V when balanced. Right midpoint alone rises to 6.75 V when unbalanced. The meter compares those exact points."
+      },
+      {
+        "id": "marked-poisson-thinning",
+        "title": "Poisson Thinning",
+        "family": "probability and marked events",
+        "exposure": "Related arrival process prompt",
+        "order": [
+          "prior",
+          "compose"
+        ],
+        "prompt": "Explain why independent red/blue labeling splits a Poisson stream into two independent Poisson streams. A source rate is 8 per second and each event is independently marked red with probability 1/4. Use a short worked sequence and explain why the resulting rates are 2 and 6 even though the combined rate stays 8.",
+        "check": "Each original event goes into exactly one substream at the same time. Rates, probability and independence assumption are identified."
+      },
+      {
+        "id": "separable-kernel-work",
+        "title": "Separable Filtering",
+        "family": "signal processing and data movement",
+        "exposure": "Related window-product work",
+        "order": [
+          "compose",
+          "prior"
+        ],
+        "prompt": "Show how a 3×3 kernel formed from vertical weights [1,2,1] and horizontal weights [1,0,−1] can be applied in two one-dimensional passes. Use [[1,2,3],[4,5,7],[8,9,10]] as one input patch. Use the same direct coefficient convention without flipping. Show the intermediate values and how they lead to the exact same center output as the full 3×3 sum.",
+        "check": "The per-row horizontal values are −2, −3, −2 and the center result is −10. The visible grouping explains reuse rather than just displaying two answers."
+      },
+      {
+        "id": "spiral-step-eigenvalues",
+        "title": "Rotation and Decay",
+        "family": "dynamical systems and geometry",
+        "exposure": "New prompt family",
+        "order": [
+          "prior",
+          "compose"
+        ],
+        "prompt": "Compare x[n+1]=R x[n] with x[n+1]=0.8 R x[n] for a 60 degree planar rotation and initial vector (1,0). Explain how the same rotation angle can give a constant-amplitude orbit or a decaying spiral. Relate the first few points to the magnitude and phase of each multiplier.",
+        "check": "Each step turns the same 60 degrees. The undamped radius remains one and the decaying radius is 0.8^n. Mark the same specimen steps in both views or connect them directly to their magnitudes."
+      }
+    ]
+  },
+  "contracts": {
+    "prior": "5b4ebc2978cee2dd69f89b34e53780257e893897b5e98e06aecd67da593f3ba6",
+    "compose": "97ad304979e1c4b1e2a4a8692c0b83ae39fbfe6f83f9088efb1284b360ef9103"
+  }
+}

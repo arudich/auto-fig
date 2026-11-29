@@ -1,0 +1,105 @@
+{
+  "id": "signed-tetrahedral-volume",
+  "condition": "manual",
+  "model": "local",
+  "mode": "local",
+  "sourceBytes": 1808,
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Signed Volume Changes Across an Oriented Base",
+      "rows": [
+        "direction",
+        "outcomes"
+      ],
+      "roles": {
+        "positive": [
+          "teal",
+          "Positive"
+        ],
+        "negative": [
+          "purple",
+          "Negative"
+        ]
+      },
+      "blocks": {
+        "direction": {
+          "kind": "vector",
+          "title": "Keep the Same Triangle and Change Height",
+          "height": 402,
+          "program": "\nfunction makeProjection([left,top,w,h],[lo,hi]){\n const a=35*Math.PI/180,e=26*Math.PI/180;\n const p=([x,y,z])=>[y*Math.cos(a)-x*Math.sin(a),\n   (x*Math.cos(a)+y*Math.sin(a))*Math.sin(e)-z*Math.cos(e)];\n const bounds=[lo[0],hi[0]].flatMap(x=>[lo[1],hi[1]].flatMap(y=>[lo[2],hi[2]].map(z=>p([x,y,z]))));\n const xs=bounds.map(v=>v[0]),ys=bounds.map(v=>v[1]);\n const aX=Math.min(...xs),bX=Math.max(...xs),aY=Math.min(...ys),bY=Math.max(...ys);\n const s=Math.min(w/(bX-aX),h/(bY-aY));\n function at(v){const [x,y]=p(v);return [left+w/2+s*(x-(aX+bX)/2),top+h/2+s*(y-(aY+bY)/2)];}\n return {at,line:(a,b,c,s)=>fig.line(at(a),at(b),c,s),arrow:(a,b,c)=>fig.arrow(at(a),at(b),c),\n  path:(v,c,f,w)=>fig.path(v.map(at),c,f,w),label:(v,t,c)=>fig.callout(at(v),t,c)};\n}\n\nconst p=makeProjection([38,30,w-76,h-60],[[-1.2,-1, -1.25],[1.4,1.25,1.25]]);\nconst o=[0,0,0],a=[1.2,0,0],b=[0,1.2,0],top=[.15,.15,1],bottom=[.15,.15,-1];\nconst back=colors.negative.ink,front=colors.positive.ink,base=colors.neutral.ink;\np.path([a,b,bottom],back,colors.negative.fill,2);\np.line(o,bottom,back,2);\np.path([o,a,b],base,'#f0f4f3',2);\np.path([a,b,top],front,colors.positive.fill,2);\np.line(o,top,front,2);\np.label(top,'Above the Oriented Base',front);\np.label(bottom,'Below the Oriented Base',back);\np.label([.68,.43,0],'Base Area 0.72',base);\n"
+        },
+        "outcomes": {
+          "kind": "steps",
+          "style": "results",
+          "items": [
+            [
+              "Signed Height +1",
+              "+0.24",
+              "@positive"
+            ],
+            [
+              "Signed Height −1",
+              "−0.24",
+              "@negative"
+            ]
+          ]
+        }
+      },
+      "height": 625,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "direction",
+              "x": 24,
+              "width": 952,
+              "height": 446
+            }
+          ]
+        },
+        {
+          "top": 504,
+          "blocks": [
+            {
+              "id": "outcomes",
+              "x": 24,
+              "width": 952,
+              "height": 96
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 12,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 114,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 114,
+      "renderMs": 111.3
+    }
+  ],
+  "totalMs": 114,
+  "charsPerSecond": 15869,
+  "status": "complete"
+}

@@ -1,0 +1,139 @@
+{
+  "id": "damped-pagerank-one-step",
+  "model": "gpt-6.2-sol",
+  "condition": "graph",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "C Gains an Extra Incoming Link",
+      "height": 550,
+      "program": "const blue=colors.blue.ink, teal=colors.teal.ink, ink=colors.black.ink, gray=colors.neutral.ink; const t=(x,y,s,z=18,c=ink,a='middle')=>fig.text(x,y,s,z,c,a); const box=(x,y,width,height,fill,stroke)=>draw('rect',{x,y,width,height,rx:12,fill,stroke,'stroke-width':1.5}); t(500,31,'Start evenly: each page holds $1/3 = 8/24$.',23); t(55,75,'FOLLOW LINKS · 75%',17,blue,'start'); t(945,75,'Each page sends $6/24$, split evenly across its outgoing links.',17,gray,'end'); for(const [x,name] of [[195,'C'],[500,'A'],[827,'B']]){box(x-29,98,58,38,colors.blue.fill,blue);t(x,124,name,22,blue);} fig.arrow([195,137],[195,202],blue); fig.arrow([489,137],[489,202],blue); fig.arrow([522,137],[745,202],blue); fig.arrow([827,137],[827,202],blue); t(195,223,'$6/24$',19,blue); t(489,223,'$3/24$',19,blue); t(745,223,'$3/24$',19,blue); t(827,223,'$6/24$',19,blue); fig.arrow([195,229],[195,258],blue); fig.arrow([489,229],[489,258],blue); fig.arrow([745,229],[745,258],blue); fig.arrow([827,229],[827,258],blue); for(const [x,name,total] of [[195,'A','$8/24$'],[489,'B','$5/24$'],[786,'C','$11/24$']]){box(x-107,263,214,68,name==='C'?colors.blue.fill:'white',name==='C'?blue:gray);t(x,289,'Page '+name,18);t(x,316,total,25,name==='C'?blue:ink);fig.arrow([x,406],[x,339],teal);t(x+14,370,'$+2/24$',18,teal,'start');} fig.line([195,406],[786,406],teal,2); t(490,437,'TELEPORT · 25%',17,teal); t(490,462,'Pool $6/24$ from the three starting pages and inject $2/24$ into each destination.',17,gray); fig.line([95,489],[905,489],gray,1); t(500,523,'A sends the same amount to B and C. Only C also gets B’s $6/24$.',21);",
+      "title": ""
+    }
+  ],
+  "prompt": "Draw one probability update of a tiny PageRank model. Start evenly among three pages. Links are A→B, A→C, B→C, C→A. With probability 0.75 follow an outgoing link uniformly, else teleport uniformly. Make it visually clear why C gets more than B after this one update. Keep the link paths and the uniform injection separate but tied to the same destinations.",
+  "instructionsSha256": "44f242a8a7eb112114efce12a80a8e624d74e22f280c61b8cdcf67336977cfb5",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Draw one probability update of a tiny PageRank model. Start evenly among three pages. Links are A→B, A→C, B→C, C→A. With probability 0.75 follow an outgoing link uniformly, else teleport uniformly. Make it visually clear why C gets more than B after this one update. Keep the link paths and the uniform injection separate but tied to the same destinations."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "996dcb83c9c6ea8eb7c3cf709f6df0b9c81b943741993fc1494923dcf2c8a607",
+  "firstTextMs": 14806,
+  "firstRenderedPanelMs": 27543,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 27543,
+      "renderMs": 238.49
+    }
+  ],
+  "usage": {
+    "input_tokens": 1372,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1302,
+    "output_tokens_details": {
+      "reasoning_tokens": 630
+    },
+    "total_tokens": 2674,
+    "attribution": {
+      "items": {
+        "msg_031eec8792fb08ea016b0c46c9946c87d2bf364d20ddcd18e6": {
+          "input_tokens": 99,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 99,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_031eec8792fb08ea016b0c46d7fbc887d2acaf9293b7bdbbf6": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 672,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 672
+            }
+          ]
+        },
+        "rs_031eec8792fb08ea016b0c46d6164c87d2be4974217d55b619": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        },
+        "rs_031eec8792fb08ea016b0c46d7fbcc87d2863cff96edb3f00e": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 114
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1271,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 27544,
+  "charsPerSecond": 137,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"C Gains an Extra Incoming Link\",\n  \"height\": 550,\n  \"program\": \"const blue=colors.blue.ink, teal=colors.teal.ink, ink=colors.black.ink, gray=colors.neutral.ink; const t=(x,y,s,z=18,c=ink,a='middle')=>fig.text(x,y,s,z,c,a); const box=(x,y,width,height,fill,stroke)=>draw('rect',{x,y,width,height,rx:12,fill,stroke,'stroke-width':1.5}); t(500,31,'Start evenly: each page holds $1/3 = 8/24$.',23); t(55,75,'FOLLOW LINKS · 75%',17,blue,'start'); t(945,75,'Each page sends $6/24$, split evenly across its outgoing links.',17,gray,'end'); for(const [x,name] of [[195,'C'],[500,'A'],[827,'B']]){box(x-29,98,58,38,colors.blue.fill,blue);t(x,124,name,22,blue);} fig.arrow([195,137],[195,202],blue); fig.arrow([489,137],[489,202],blue); fig.arrow([522,137],[745,202],blue); fig.arrow([827,137],[827,202],blue); t(195,223,'$6/24$',19,blue); t(489,223,'$3/24$',19,blue); t(745,223,'$3/24$',19,blue); t(827,223,'$6/24$',19,blue); fig.arrow([195,229],[195,258],blue); fig.arrow([489,229],[489,258],blue); fig.arrow([745,229],[745,258],blue); fig.arrow([827,229],[827,258],blue); for(const [x,name,total] of [[195,'A','$8/24$'],[489,'B','$5/24$'],[786,'C','$11/24$']]){box(x-107,263,214,68,name==='C'?colors.blue.fill:'white',name==='C'?blue:gray);t(x,289,'Page '+name,18);t(x,316,total,25,name==='C'?blue:ink);fig.arrow([x,406],[x,339],teal);t(x+14,370,'$+2/24$',18,teal,'start');} fig.line([195,406],[786,406],teal,2); t(490,437,'TELEPORT · 25%',17,teal); t(490,462,'Pool $6/24$ from the three starting pages and inject $2/24$ into each destination.',17,gray); fig.line([95,489],[905,489],gray,1); t(500,523,'A sends the same amount to B and C. Only C also gets B’s $6/24$.',21);\"\n}",
+  "status": "complete",
+  "elapsedMs": 27544,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 22,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 22,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "damped-pagerank-one-step--sol--graph.png",
+    "sha256": "93200e7aa84f872fe7a79dfaf0d58ed9dea7c431dff4b51f42826b525afb41bf"
+  }
+}

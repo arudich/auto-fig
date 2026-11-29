@@ -1,0 +1,83 @@
+{
+  "id": "screw-pitch-force-distance",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "commands": [],
+  "prompt": "Explain why one full turn of a fine-pitch screw produces more ideal axial force for the same applied torque than a coarse screw. Compare 1 mm and 4 mm pitches at 0.5 N·m torque. Show a screw or helix and relate one turn, linear rise, and the work balance. State ideal assumptions and avoid turning the whole figure into a derivation.",
+  "instructionsSha256": "0b4b2270f3ee7ad63d59dbccb048f1457a415dd464d6785a5712f97184fdfebe",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain why one full turn of a fine-pitch screw produces more ideal axial force for the same applied torque than a coarse screw. Compare 1 mm and 4 mm pitches at 0.5 N·m torque. Show a screw or helix and relate one turn, linear rise, and the work balance. State ideal assumptions and avoid turning the whole figure into a derivation."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 10434,
+  "usage": {
+    "input_tokens": 1082,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1114,
+    "output_tokens_details": {
+      "reasoning_tokens": 339
+    },
+    "total_tokens": 2196,
+    "attribution": {
+      "items": {
+        "msg_0fb3453d13af52af016b0c3ff3a74087d2b3a33cad84d815f3": {
+          "input_tokens": 95,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 95,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0fb3453d13af52af016b0c3ffdbcd487d2b66054ce36031057": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 775,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 775
+            }
+          ]
+        },
+        "rs_0fb3453d13af52af016b0c3ffdbcd887d2b835a2923d817a17": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 339
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 985,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "Unsupported vector element or attribute on g.",
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"Finer Pitch Gives More Force\",\n  \"rows\": [[\"screws\"], [\"balance\"], [\"assumptions\"]],\n  \"blocks\": {\n    \"screws\": {\n      \"kind\": \"vector\",\n      \"height\": 322,\n      \"program\": \"const s=w/1000; draw('g',{}); const gray=colors.neutral.ink; fig.text(w/2,27,'One full turn at the same torque: $0.5\\\\,\\\\mathrm{N\\\\cdot m}$',21,gray,'middle'); function screw(cx,rise,pitch,force,tone,label){const ink=colors[tone].ink, rx=77*s, ry=14, top=100, base=216, bottom=235, edge=cx+rx, dx=edge+35*s; fig.text(cx,65,label,23,ink,'middle'); draw('ellipse',{cx:cx,cy:top,rx:rx,ry:ry,fill:'none',stroke:gray,'stroke-opacity':0.3}); draw('ellipse',{cx:cx,cy:bottom,rx:rx,ry:ry,fill:'none',stroke:gray,'stroke-opacity':0.3}); for(const x of [cx-rx,edge]) draw('line',{x1:x,y1:top,x2:x,y2:bottom,stroke:gray,'stroke-opacity':0.3}); const pts=(a,b)=>Array.from({length:65},(_,i)=>{const t=a+(b-a)*i/64;return [cx+rx*Math.cos(t),base-rise*t/(2*Math.PI)+ry*Math.sin(t)];}); const back=pts(Math.PI,2*Math.PI); draw('polyline',{points:back.map(p=>p.join(',')).join(' '),fill:'none',stroke:ink,'stroke-width':3,'stroke-dasharray':'5 4'}); fig.path(pts(0,Math.PI),ink,'none',3.5); for(const y of [base,base-rise]){fig.circle(edge,y,4,ink);fig.line([edge+7*s,y],[dx+5*s,y],ink,1.2);} fig.arrow([dx,base],[dx,base-rise],ink); fig.text(dx+12*s,base-rise/2+5,pitch+' rise',17,ink,'start'); fig.text(cx,292,force,25,ink,'middle');} screw(w*0.225,24,'1 mm','3.14 kN axial force','blue','Fine Pitch'); screw(w*0.685,96,'4 mm','0.785 kN axial force','teal','Coarse Pitch');\"\n    },\n    \"balance\": {\n      \"kind\": \"steps\",\n      \"style\": \"compare\",\n      \"items\": [\n        [\"Same Work per Turn\", \"$W_{\\\\rm in}=\\\\tau(2\\\\pi)=3.14\\\\,\\\\mathrm{J}$ for either screw.\", \"neutral\"],\n        [\"One-Quarter the Rise, Four Times the Force\", \"$W_{\\\\rm out}=F\\\\,\\\\Delta z=W_{\\\\rm in}$. The same work is delivered over a shorter axial distance.\", \"blue\"]\n      ]\n    },\n    \"assumptions\": {\n      \"kind\": \"steps\",\n      \"items\": [\n        [\"Ideal Assumptions\", \"Single-start threads (rise per turn equals pitch), steady motion, constant torque and axial load, and no friction or other losses.\", \"neutral\"]\n      ]\n    }\n  }\n}",
+  "status": "failed",
+  "elapsedMs": 23529
+}

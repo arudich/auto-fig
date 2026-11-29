@@ -1,0 +1,208 @@
+{
+  "id": "adaptive-quadrature-diagnosis",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "brief",
+  "sourceBatch": "composition/reference",
+  "source": "adaptive-quadrature-diagnosis--sol--brief.json",
+  "originalStatus": "failed",
+  "rawSha256": "0f2129c28f34cbf86ff4632c5c9e8579f8cdc16f520de2374c1b8f8d35e16a57",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Adaptive Simpson Integration: A Larger Discrepancy Sends More Samples to the Peak",
+      "roles": {
+        "reuse": [
+          "blue",
+          "Reused endpoint or midpoint"
+        ],
+        "new": [
+          "orange",
+          "New quarter-point evaluation"
+        ],
+        "split": "purple",
+        "accept": "teal"
+      },
+      "data": {
+        "peak": "[0.25, 0.50]",
+        "shoulder": "[0.50, 1.00]"
+      },
+      "blocks": {
+        "plot": {
+          "kind": "vector",
+          "title": "The Same Test Samples a Peak and a Flat Shoulder",
+          "height": 288,
+          "data": {
+            "center": 0.375,
+            "rate": 200
+          },
+          "program": "const L=130,R=w-32,T=55,B=170; const X=x=>L+x*(R-L), Y=y=>B-y*(B-T); const f=x=>Math.exp(-data.rate*(x-data.center)**2); const blue='#245a9b', orange='#ba531a', purple='#6d418c', teal='#16756c', ink='#202b36', gray='#69737e'; draw('rect',{x:X(.25),y:T,width:X(.5)-X(.25),height:B-T,fill:'#f1eaf7'}); draw('rect',{x:X(.5),y:T,width:X(1)-X(.5),height:B-T,fill:'#e8f4f1'}); fig.text(X(.375),23,'Peak interval',15,purple,'middle'); fig.text(X(.75),23,'Right shoulder',15,teal,'middle'); fig.text(L,42,'f(x) = exp(−200(x − 0.375)²)',14,ink,'start'); fig.line([L,T],[L,B],gray,1); fig.line([L,B],[R,B],gray,1); for(const y of [0,1]) fig.text(L-9,Y(y)+4,String(y),12,gray,'end'); const pts=[]; for(let i=0;i<=400;i++){const x=i/400;pts.push([X(x),Y(f(x))]);} fig.path(pts,ink,'none',2.5); for(const x of [0,.25,.375,.5,.75,1]){fig.line([X(x),B],[X(x),B+5],gray,1);fig.text(X(x),B+19,String(x),12,gray,'middle');} fig.text(R+15,B+19,'x',13,ink,'start'); const reused=[.25,.375,.5,.75,1], added=[.3125,.4375,.625,.875]; for(const [xs,c,y] of [[reused,blue,211],[added,orange,238]]){fig.line([X(.25),y],[R,y],'#d4d9de',1);for(const x of xs){fig.circle(X(x),Y(f(x)),4.4,c);fig.circle(X(x),y,4.4,c);}} fig.text(L-12,215,'Coarse: reuse',13,blue,'end'); fig.text(L-12,242,'Refine: add',13,orange,'end'); fig.text(L-12,269,'Next: add',13,purple,'end'); fig.line([X(.25),265],[X(.5),265],purple,1.4); for(const x of [.28125,.34375,.40625,.46875]) draw('circle',{cx:X(x),cy:265,r:4.4,fill:'white',stroke:purple,'stroke-width':2}); fig.text(X(.75),270,'No more samples here',13,teal,'middle');"
+        },
+        "rule": {
+          "kind": "steps",
+          "title": "Compare One Simpson Estimate With Two",
+          "items": [
+            [
+              "One interval → two halves",
+              "Compute $S$ from the two endpoints and midpoint. Keep all three values, add the two quarter points, and sum the two half-interval Simpson estimates to get $R$.",
+              "@new"
+            ],
+            [
+              "Use the discrepancy to decide",
+              "Split if $|R-S|/15$ exceeds the local tolerance. Start with $4\\times10^{-4}$ on $[0,1]$ and halve the budget for each child.",
+              "@split"
+            ]
+          ]
+        },
+        "measurement": {
+          "kind": "matrix",
+          "title": "Measured Discrepancies: Split at the Peak, Stop on the Shoulder",
+          "cols": [
+            "Coarse $S$",
+            "Refined $R$",
+            "$|R-S|$",
+            "$|R-S|/15$",
+            "Local Tolerance → Decision"
+          ],
+          "rows": [
+            {
+              "$ref": "peak"
+            },
+            {
+              "$ref": "shoulder"
+            }
+          ],
+          "values": [
+            [
+              "0.17032808",
+              "0.11980293",
+              "0.05052515",
+              [
+                "0.00336834",
+                "@split"
+              ],
+              [
+                "0.000100 → Split",
+                "@split"
+              ]
+            ],
+            [
+              "0.00366141",
+              "0.00183133",
+              "0.00183008",
+              [
+                "0.00012201",
+                "@accept"
+              ],
+              [
+                "0.000200 → Accept",
+                "@accept"
+              ]
+            ]
+          ]
+        },
+        "limit": {
+          "kind": "steps",
+          "title": "What the Discrepancy Can Miss",
+          "items": [
+            [
+              "A small discrepancy is not a guarantee",
+              "An arbitrarily narrow peak between sample points can leave both estimates nearly unchanged. The test sends more samples to this peak because the sampled values reveal it.",
+              "neutral"
+            ]
+          ]
+        }
+      },
+      "rows": [
+        [
+          "plot"
+        ],
+        [
+          "rule"
+        ],
+        [
+          "measurement"
+        ],
+        [
+          "limit"
+        ]
+      ],
+      "height": 1068,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "plot",
+              "x": 24,
+              "width": 952,
+              "height": 332
+            }
+          ]
+        },
+        {
+          "top": 390,
+          "blocks": [
+            {
+              "id": "rule",
+              "x": 24,
+              "width": 952,
+              "height": 204
+            }
+          ]
+        },
+        {
+          "top": 619,
+          "blocks": [
+            {
+              "id": "measurement",
+              "x": 24,
+              "width": 952,
+              "height": 224
+            }
+          ]
+        },
+        {
+          "top": 868,
+          "blocks": [
+            {
+              "id": "limit",
+              "x": 24,
+              "width": 952,
+              "height": 175
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 55,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 331,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 331,
+      "renderMs": 114.04
+    }
+  ],
+  "totalMs": 331,
+  "charsPerSecond": 11209,
+  "status": "complete"
+}

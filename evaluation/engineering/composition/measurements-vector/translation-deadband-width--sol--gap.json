@@ -1,0 +1,139 @@
+{
+  "id": "translation-deadband-width",
+  "model": "gpt-6.2-sol",
+  "condition": "gap",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Only the Command Beyond the Deadband Moves",
+      "height": 475,
+      "program": "const teal=colors.teal.ink, blue=colors.blue.ink, purple=colors.purple.ink, gray=colors.neutral.ink; const f=fig.axes([110,38,770,355],{x:[-5,5],y:[-3.5,3.5],xLabel:'Command x (mm)',yLabel:'Motion y (mm)',xTicks:[-4,-2,0,2,3,4],yTicks:[-3,-2,-1,0,1,2,3]}); const dash=(a,b,c)=>{const [x1,y1]=f.at(...a),[x2,y2]=f.at(...b);draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':1.5,'stroke-dasharray':'5 5',opacity:0.75});}; const label=(x,y,s,size,c,anchor='middle')=>{const [a,b]=f.at(x,y);fig.text(a,b,s,size,c,anchor);}; const dot=(x,y,r,c)=>{const [a,b]=f.at(x,y);fig.circle(a,b,r,c);}; const dim=(a,b,y,c)=>{f.line([a,y],[b,y],c,2); for(const x of [a,b])f.line([x,y-.10],[x,y+.10],c,2);}; dash([0,1],[3,1],blue); dash([-2,0],[-2,-1.42],teal); dash([2,0],[2,-1.42],teal); dash([3,1],[3,-1.42],blue); f.line([-5,-3],[-2,0],purple,4); f.line([-2,0],[2,0],teal,6); f.line([2,0],[5,3],blue,4); dot(-2,0,5,teal); dot(2,0,5,teal); dot(3,1,7,blue); label(0,0.26,'No motion',21,teal); label(3.64,2.97,'Positive motion',19,blue); label(-3.54,-2.91,'Negative motion',19,purple); label(3.23,0.77,'1 mm output',19,blue,'start'); dim(-2,2,-1.42,teal); dim(2,3,-1.42,blue); label(0,-1.92,'4 mm quiet zone',22,teal); label(0,-2.37,'From −2 to +2 mm, inclusive',17,gray); label(2.5,-1.92,'1 mm',21,blue); label(2.5,-2.37,'beyond',17,blue);",
+      "title": ""
+    }
+  ],
+  "prompt": "Explain the deadband of a positioning controller. Its response is y=x+2 for x<−2 mm, y=0 between −2 and 2 mm inclusive, and y=x−2 for x>2 mm. Show the interval of commands swallowed by the rule, how far an input of 3 mm lies beyond it, and the positive and negative motion directions outside it. Keep the width of the quiet zone and the remaining command tied to the plotted evidence.",
+  "instructionsSha256": "d03ad504e91e0ecb434e8790ed4a7f27cba01ff0e36146d25b4ad5b7476c5ffb",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain the deadband of a positioning controller. Its response is y=x+2 for x<−2 mm, y=0 between −2 and 2 mm inclusive, and y=x−2 for x>2 mm. Show the interval of commands swallowed by the rule, how far an input of 3 mm lies beyond it, and the positive and negative motion directions outside it. Keep the width of the quiet zone and the remaining command tied to the plotted evidence."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "b80bcc9df09b150f15987e4594de75585e1db2b2434709ddbf6a708e2a37e3b2",
+  "firstTextMs": 18458,
+  "firstRenderedPanelMs": 28045,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 28045,
+      "renderMs": 140.62
+    }
+  ],
+  "usage": {
+    "input_tokens": 1666,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1330,
+    "output_tokens_details": {
+      "reasoning_tokens": 672
+    },
+    "total_tokens": 2996,
+    "attribution": {
+      "items": {
+        "msg_0478ac4b2b2188a4016b0c509b3d4087d2be358c4a374d14e5": {
+          "input_tokens": 112,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 112,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0478ac4b2b2188a4016b0c50ad5e6c87d29cc14aeb1abfb0f7": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 658,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 658
+            }
+          ]
+        },
+        "rs_0478ac4b2b2188a4016b0c50a99c3087d2b5725fe03219793e": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        },
+        "rs_0478ac4b2b2188a4016b0c50ad49b887d2b0b315671348752f": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 156
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1552,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 28046,
+  "charsPerSecond": 153,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Only the Command Beyond the Deadband Moves\",\n  \"height\": 475,\n  \"program\": \"const teal=colors.teal.ink, blue=colors.blue.ink, purple=colors.purple.ink, gray=colors.neutral.ink; const f=fig.axes([110,38,770,355],{x:[-5,5],y:[-3.5,3.5],xLabel:'Command x (mm)',yLabel:'Motion y (mm)',xTicks:[-4,-2,0,2,3,4],yTicks:[-3,-2,-1,0,1,2,3]}); const dash=(a,b,c)=>{const [x1,y1]=f.at(...a),[x2,y2]=f.at(...b);draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':1.5,'stroke-dasharray':'5 5',opacity:0.75});}; const label=(x,y,s,size,c,anchor='middle')=>{const [a,b]=f.at(x,y);fig.text(a,b,s,size,c,anchor);}; const dot=(x,y,r,c)=>{const [a,b]=f.at(x,y);fig.circle(a,b,r,c);}; const dim=(a,b,y,c)=>{f.line([a,y],[b,y],c,2); for(const x of [a,b])f.line([x,y-.10],[x,y+.10],c,2);}; dash([0,1],[3,1],blue); dash([-2,0],[-2,-1.42],teal); dash([2,0],[2,-1.42],teal); dash([3,1],[3,-1.42],blue); f.line([-5,-3],[-2,0],purple,4); f.line([-2,0],[2,0],teal,6); f.line([2,0],[5,3],blue,4); dot(-2,0,5,teal); dot(2,0,5,teal); dot(3,1,7,blue); label(0,0.26,'No motion',21,teal); label(3.64,2.97,'Positive motion',19,blue); label(-3.54,-2.91,'Negative motion',19,purple); label(3.23,0.77,'1 mm output',19,blue,'start'); dim(-2,2,-1.42,teal); dim(2,3,-1.42,blue); label(0,-1.92,'4 mm quiet zone',22,teal); label(0,-2.37,'From −2 to +2 mm, inclusive',17,gray); label(2.5,-1.92,'1 mm',21,blue); label(2.5,-2.37,'beyond',17,blue);\"\n}",
+  "status": "complete",
+  "elapsedMs": 28046,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 23,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 23,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "translation-deadband-width--sol--gap.png",
+    "sha256": "c5eacfd58767f22436ca3deb8350d40792fe8680609c043e21a6792e8843c847"
+  }
+}

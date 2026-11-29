@@ -1,0 +1,51 @@
+{
+  "id": "harris-window-shift",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "app",
+  "sourceBatch": "composition/replication",
+  "source": "harris-window-shift--sol--app.json",
+  "originalStatus": "complete",
+  "rawSha256": "1914d9446aefa7220f1514f8000cbc79d6b1f8dc22d7e6d3bc8743e98509601b",
+  "rendererSha256": "6257b8cea0c68234c0972c2ffe3c33bd1b3ac82afa0d1de381e66018324344c0",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "harris-shifts",
+      "kind": "vector",
+      "headline": "Harris Corner Detection: What Changes When the Window Shifts?",
+      "title": "Compare Each Shift With the Same Starting Window",
+      "span": "full",
+      "height": 672,
+      "program": "const ink='#202832', muted='#505b67', blue='#355f97', teal='#146c5a'; const X=[335,585,835], S=21; const txt=(x,y,s,size=18,c=ink,a='middle')=>fig.text(x,y,s,size,c,a); const rect=(x,y,width,height,fill,stroke,sw=1)=>draw('rect',{x,y,width,height,fill,stroke,'stroke-width':sw}); const lit=(k,x,y)=>k===0||(x<3&&(k===1||y<3)); const rows=[{y:55,dx:0,dy:0,color:ink},{y:194,dx:1,dy:0,color:blue},{y:333,dx:0,dy:1,color:teal}]; ['Flat','Vertical Edge','Right-Angle Corner'].forEach((name,k)=>txt(X[k],25,name,22)); txt(32,90,'Starting Window',19,ink,'start'); txt(32,115,'Same size in all cases',15,muted,'start'); fig.arrow([33,213],[60,213],blue); txt(73,213,'Shift Right',19,blue,'start'); txt(32,241,'1 pixel from start',15,muted,'start'); fig.arrow([43,338],[43,365],teal); txt(73,351,'Shift Down',19,teal,'start'); txt(32,380,'1 pixel from start',15,muted,'start'); for(const r of rows){ for(let k=0;k<3;k++){ const bx=X[k]-2.5*S; const changed=[]; for(let j=0;j<5;j++){for(let i=0;i<5;i++){const v=lit(k,i+r.dx,j+r.dy); rect(bx+i*S,r.y+j*S,S,S,v?'#f1f3f5':'#404951','#87919b',0.65); if(v!==lit(k,i,j))changed.push([i,j]);}} rect(bx,r.y,5*S,5*S,'none','#39434d'); for(const [i,j] of changed){const x=bx+i*S,y=r.y+j*S; rect(x+1.5,y+1.5,S-3,S-3,'none','#fff',3.5); rect(x+1.5,y+1.5,S-3,S-3,'none',r.color,1.8); draw('circle',{cx:x+S/2,cy:y+S/2,r:3.8,fill:'#fff',stroke:r.color,'stroke-width':1.7});} if(r.dx||r.dy)txt(X[k],r.y+119,changed.length?`${changed.length} pixels changed`:'No change',17,changed.length?r.color:muted); }} fig.line([32,480],[968,480],'#c9d0d7',1); txt(32,504,'Read the Two Eigenvalues of the Structure Tensor',21,ink,'start'); txt(32,529,'Each measures sensitivity to a tiny shift: λ₁ in the most sensitive direction, λ₂ in the least sensitive.',17,muted,'start'); const results=[['λ₁ small · λ₂ small','No intensity change to pick up.'],['λ₁ large · λ₂ small','Across the edge changes; along it doesn’t.'],['λ₁ large · λ₂ large','No direction avoids crossing both arms’ gradients.']]; results.forEach(([a,b],k)=>{txt(X[k],562,a,19); txt(X[k],586,k===2?'A shift crosses at least one arm.':b,14,muted);}); txt(32,626,'The marked pixels show where the windows differ. Harris scores that difference by summing squared intensity changes.',16,ink,'start'); txt(32,651,'The structure tensor uses local intensity gradients to approximate that score for tiny shifts in any direction.',16,muted,'start');"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "harris-shifts",
+        "labelCount": 25,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0,
+        "strokeLabelRisks": [],
+        "croppedGeometryCount": 0,
+        "croppedGeometry": []
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 119,
+  "panels": [
+    {
+      "id": "harris-shifts",
+      "kind": "vector",
+      "readyMs": 119,
+      "renderMs": 119.36
+    }
+  ],
+  "totalMs": 119,
+  "charsPerSecond": 22160,
+  "status": "complete"
+}

@@ -1,0 +1,148 @@
+{
+  "id": "deadline-slack-propagation",
+  "model": "gpt-6.2-sol",
+  "condition": "without",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "A 3-Hour Delay Uses Up 2 Hours of Slack",
+      "height": 610,
+      "data": {
+        "deadline": 9,
+        "a": 3,
+        "c": 2,
+        "cases": [
+          {
+            "title": "Original Schedule",
+            "b": 5
+          },
+          {
+            "title": "With B Delayed",
+            "b": 8
+          }
+        ]
+      },
+      "program": "const x = t => 130 + 75*t; const ink = colors.black.ink, muted = colors.neutral.ink, blue = colors.blue, teal = colors.teal, orange = colors.orange, red = colors.red; const text = (x,y,label,size,fill,anchor='start',weight=400) => draw('text',{x,y,fill,'font-size':size,'text-anchor':anchor,'font-weight':weight},label); text(42,31,'A and B start together. C waits for both, so the later finish sets its start.',21,ink); data.cases.forEach((s,i) => { const y = 78 + i*249, start = Math.max(data.a,s.b), finish = start + data.c, margin = data.deadline - finish, outcome = margin >= 0 ? teal : red; text(42,y,s.title,24,ink,'start',700); text(x(data.deadline),y,'Deadline · hour 9',17,red.ink,'middle',700); for(let t=0;t<=10;t++){ fig.line([x(t),y+16],[x(t),y+190],'#e1e5ea',1); text(x(t),y+212,String(t),16,muted,'middle'); } fig.line([x(0),y+190],[x(10),y+190],muted,1.4); text(x(10)+32,y+212,'Hour',16,muted); draw('line',{x1:x(data.deadline),x2:x(data.deadline),y1:y+12,y2:y+190,stroke:red.ink,'stroke-width':2,'stroke-dasharray':'5 5'}); const bar = (task,from,to,dy,palette,label) => { const cy=y+dy; text(103,cy+6,task,19,ink,'end',700); draw('rect',{x:x(from),y:cy-13,width:x(to)-x(from),height:26,rx:4,fill:palette.fill,stroke:palette.ink,'stroke-width':1.5}); text(x(from)+12,cy+6,label,16,palette.ink,'start',700); }; bar('A',0,data.a,37,colors.neutral,'3 h'); bar('B',0,s.b,80,orange,s.b+' h · controls C’s start'); bar('C',start,finish,124,blue,'2 h'); fig.circle(x(s.b),y+80,4,orange.ink); fig.arrow([x(s.b),y+85],[x(start),y+110],orange.ink); const by=y+151, l=x(Math.min(finish,data.deadline)), r=x(Math.max(finish,data.deadline)); fig.line([x(finish),y+138],[x(finish),by],outcome.ink,1.5); fig.line([l,by],[r,by],outcome.ink,2); [l,r].forEach(p=>fig.line([p,by-5],[p,by+5],outcome.ink,2)); text((l+r)/2,by+24,margin>=0?'+2 h slack':'−1 h slack · 1 h late',17,outcome.ink,'middle',700); }); fig.line([42,559],[955,559],'#e1e5ea',1); text(42,590,'B still controls C: the 3-hour delay moves C’s finish from hour 7 to hour 10.',21,ink,'start',700);",
+      "title": ""
+    }
+  ],
+  "prompt": "Teach schedule slack with one worked example. Two independent tasks start at time zero, A takes 3 hours, B takes 5. Task C waits for both and takes 2, with a deadline at hour 9. Show what happens to C and its remaining margin when B takes 8 hours instead of 5. The reader should be able to tell what controls C’s start and why the new finish misses the deadline.",
+  "instructionsSha256": "29b55acb25457bf84898c415061e6bb131edb76aa488b0f1d0d42f2c7fc15d69",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Teach schedule slack with one worked example. Two independent tasks start at time zero, A takes 3 hours, B takes 5. Task C waits for both and takes 2, with a deadline at hour 9. Show what happens to C and its remaining margin when B takes 8 hours instead of 5. The reader should be able to tell what controls C’s start and why the new finish misses the deadline."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "bac1e9f2e9b55ca4bed39fcfba32894af6c8b41c98574688e77193ef889995b0",
+  "firstTextMs": 10607,
+  "firstRenderedPanelMs": 26853,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 26853,
+      "renderMs": 138.09
+    }
+  ],
+  "usage": {
+    "input_tokens": 1577,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1287,
+    "output_tokens_details": {
+      "reasoning_tokens": 399
+    },
+    "total_tokens": 2864,
+    "attribution": {
+      "items": {
+        "msg_006b465195af42a2016b0c4eebd38c87d2b0504a19cf3221ff": {
+          "input_tokens": 103,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 103,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_006b465195af42a2016b0c4ef5d32c87d28a091be72f0277ea": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 888,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 888
+            }
+          ]
+        },
+        "rs_006b465195af42a2016b0c4ef5d33087d2a07bc468ff1a5f9b": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 399
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1472,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 26854,
+  "charsPerSecond": 146,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"A 3-Hour Delay Uses Up 2 Hours of Slack\",\n  \"height\": 610,\n  \"data\": {\n    \"deadline\": 9,\n    \"a\": 3,\n    \"c\": 2,\n    \"cases\": [\n      {\"title\": \"Original Schedule\", \"b\": 5},\n      {\"title\": \"With B Delayed\", \"b\": 8}\n    ]\n  },\n  \"program\": \"const x = t => 130 + 75*t; const ink = colors.black.ink, muted = colors.neutral.ink, blue = colors.blue, teal = colors.teal, orange = colors.orange, red = colors.red; const text = (x,y,label,size,fill,anchor='start',weight=400) => draw('text',{x,y,fill,'font-size':size,'text-anchor':anchor,'font-weight':weight},label); text(42,31,'A and B start together. C waits for both, so the later finish sets its start.',21,ink); data.cases.forEach((s,i) => { const y = 78 + i*249, start = Math.max(data.a,s.b), finish = start + data.c, margin = data.deadline - finish, outcome = margin >= 0 ? teal : red; text(42,y,s.title,24,ink,'start',700); text(x(data.deadline),y,'Deadline · hour 9',17,red.ink,'middle',700); for(let t=0;t<=10;t++){ fig.line([x(t),y+16],[x(t),y+190],'#e1e5ea',1); text(x(t),y+212,String(t),16,muted,'middle'); } fig.line([x(0),y+190],[x(10),y+190],muted,1.4); text(x(10)+32,y+212,'Hour',16,muted); draw('line',{x1:x(data.deadline),x2:x(data.deadline),y1:y+12,y2:y+190,stroke:red.ink,'stroke-width':2,'stroke-dasharray':'5 5'}); const bar = (task,from,to,dy,palette,label) => { const cy=y+dy; text(103,cy+6,task,19,ink,'end',700); draw('rect',{x:x(from),y:cy-13,width:x(to)-x(from),height:26,rx:4,fill:palette.fill,stroke:palette.ink,'stroke-width':1.5}); text(x(from)+12,cy+6,label,16,palette.ink,'start',700); }; bar('A',0,data.a,37,colors.neutral,'3 h'); bar('B',0,s.b,80,orange,s.b+' h · controls C’s start'); bar('C',start,finish,124,blue,'2 h'); fig.circle(x(s.b),y+80,4,orange.ink); fig.arrow([x(s.b),y+85],[x(start),y+110],orange.ink); const by=y+151, l=x(Math.min(finish,data.deadline)), r=x(Math.max(finish,data.deadline)); fig.line([x(finish),y+138],[x(finish),by],outcome.ink,1.5); fig.line([l,by],[r,by],outcome.ink,2); [l,r].forEach(p=>fig.line([p,by-5],[p,by+5],outcome.ink,2)); text((l+r)/2,by+24,margin>=0?'+2 h slack':'−1 h slack · 1 h late',17,outcome.ink,'middle',700); }); fig.line([42,559],[955,559],'#e1e5ea',1); text(42,590,'B still controls C: the 3-hour delay moves C’s finish from hour 7 to hour 10.',21,ink,'start',700);\"\n}",
+  "status": "complete",
+  "elapsedMs": 26854,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 44,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 44,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "deadline-slack-propagation--sol--without.png",
+    "sha256": "2c09e026328f6905109cd0b6c067bf33a1cb352262fd9dd04f440754c026d27f"
+  }
+}

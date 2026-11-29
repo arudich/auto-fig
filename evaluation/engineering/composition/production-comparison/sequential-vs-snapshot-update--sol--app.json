@@ -1,0 +1,134 @@
+{
+  "id": "sequential-vs-snapshot-update",
+  "model": "gpt-6.2-sol",
+  "condition": "app",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "span": "full",
+      "headline": "Jacobi Reads Old Values; Gauss–Seidel Reads Fresh Values as They Become Available",
+      "title": "The First Sweep of 4x + y = 8 and x + 3y = 6, Starting at x = y = 0",
+      "titleRole": "subtitle",
+      "height": 463,
+      "program": "const ink='#202a36', gray='#525e6b', line='#cbd2d9', old='#355f97', oldFill='#d9e8fa', fresh='#146c5a', freshFill='#c4e8dd'; const x0=0,y0=0,x1=(8-y0)/4,yJ=(6-x0)/3,yG=(6-x1)/3; const exact=v=>Number.isInteger(v)?String(v):`${Math.round(v*3)}/3`; const text=(x,y,s,n=19,c=ink)=>fig.text(x,y,s,n,c); const box=(x,y,w,h,fill,stroke)=>fig.rect({x,y,width:w,height:h,fill,stroke,rx:9}); const arrow=(a,b,c)=>fig.arrow(a,b,c); function stored(x,y,s,c,fill){box(x-91,y,182,38,fill,c);text(x,y+19,s,18,c);} function update(x,y,slot,formula,c){box(x-101,y,202,62,'#ffffff',c);text(x,y+16,slot,16,c);text(x,y+42,formula,20);} fig.line([500,12],[500,393],line,1); for(const [dx,name,note,result] of [[0,'Jacobi','Both Updates Can Run at Once',yJ],[500,'Gauss–Seidel','The y Update Waits for the New x',yG]]){text(dx+250,22,name,27);text(dx+250,52,note,18,gray);text(dx+250,83,'Stored at the Start',16,gray);stored(dx+132,100,'old y = '+y0,old,oldFill);stored(dx+368,100,'old x = '+x0,old,oldFill);arrow([dx+132,138],[dx+132,176],old);update(dx+132,176,'Read old y = '+y0,`x = (8 − ${y0})/4 = ${x1}`,old);box(dx+56,347,388,44,'#f4f6f8',line);text(dx+250,369,`After One Sweep: (x, y) = (${x1}, ${exact(result)})`,20);} arrow([368,138],[368,176],old);update(368,176,'Read old x = '+x0,`y = (6 − ${x0})/3 = ${exact(yJ)}`,old);text(250,270,'Neither update reads the other’s new value.',17,gray);text(868,155,'Not Read This Sweep',15,gray);arrow([632,238],[632,258],fresh);stored(632,258,'new x = '+x1,fresh,freshFill);arrow([723,277],[765,277],fresh);update(868,246,'Read new x = '+x1,`y = (6 − ${x1})/3 = ${exact(yG)}`,fresh);text(500,422,'Both methods read old y = 0, so both get x = 2.',18,gray);text(500,448,'Reading x = 2 instead of x = 0 lowers the new y by 2/3.',19,ink);"
+    }
+  ],
+  "prompt": "Explain why a Jacobi iteration can update two unknowns simultaneously while Gauss–Seidel uses the fresh first value in the second update. Use the equations 4x+y=8 and x+3y=6, starting at x=y=0. Compare the first complete sweep of each method. Show which specific stored value is read at each place and its effect on the result.",
+  "instructionsSha256": "7dc90f187deab94ff6331655d17a3a0d878c41909de33f00a46248a7c369280c",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain why a Jacobi iteration can update two unknowns simultaneously while Gauss–Seidel uses the fresh first value in the second update. Use the equations 4x+y=8 and x+3y=6, starting at x=y=0. Compare the first complete sweep of each method. Show which specific stored value is read at each place and its effect on the result."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 4262,
+  "firstRenderedPanelMs": 19173,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 19173,
+      "renderMs": 140.64
+    }
+  ],
+  "usage": {
+    "input_tokens": 7474,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 905,
+    "output_tokens_details": {
+      "reasoning_tokens": 108
+    },
+    "total_tokens": 8379,
+    "attribution": {
+      "items": {
+        "msg_08d7abcc7f6282ed016b0c3fdf877c87d2bdad5ac8db144841": {
+          "input_tokens": 95,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 95,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_08d7abcc7f6282ed016b0c3fe2d28087d2a2979c6aea9c33e8": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 797,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 797
+            }
+          ]
+        },
+        "rs_08d7abcc7f6282ed016b0c3fe2d28487d2963eb05cbcd32339": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 108
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 7377,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 19174,
+  "charsPerSecond": 137,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"span\":\"full\",\"headline\":\"Jacobi Reads Old Values; Gauss–Seidel Reads Fresh Values as They Become Available\",\"title\":\"The First Sweep of 4x + y = 8 and x + 3y = 6, Starting at x = y = 0\",\"titleRole\":\"subtitle\",\"height\":463,\"program\":\"const ink='#202a36', gray='#525e6b', line='#cbd2d9', old='#355f97', oldFill='#d9e8fa', fresh='#146c5a', freshFill='#c4e8dd'; const x0=0,y0=0,x1=(8-y0)/4,yJ=(6-x0)/3,yG=(6-x1)/3; const exact=v=>Number.isInteger(v)?String(v):`${Math.round(v*3)}/3`; const text=(x,y,s,n=19,c=ink)=>fig.text(x,y,s,n,c); const box=(x,y,w,h,fill,stroke)=>fig.rect({x,y,width:w,height:h,fill,stroke,rx:9}); const arrow=(a,b,c)=>fig.arrow(a,b,c); function stored(x,y,s,c,fill){box(x-91,y,182,38,fill,c);text(x,y+19,s,18,c);} function update(x,y,slot,formula,c){box(x-101,y,202,62,'#ffffff',c);text(x,y+16,slot,16,c);text(x,y+42,formula,20);} fig.line([500,12],[500,393],line,1); for(const [dx,name,note,result] of [[0,'Jacobi','Both Updates Can Run at Once',yJ],[500,'Gauss–Seidel','The y Update Waits for the New x',yG]]){text(dx+250,22,name,27);text(dx+250,52,note,18,gray);text(dx+250,83,'Stored at the Start',16,gray);stored(dx+132,100,'old y = '+y0,old,oldFill);stored(dx+368,100,'old x = '+x0,old,oldFill);arrow([dx+132,138],[dx+132,176],old);update(dx+132,176,'Read old y = '+y0,`x = (8 − ${y0})/4 = ${x1}`,old);box(dx+56,347,388,44,'#f4f6f8',line);text(dx+250,369,`After One Sweep: (x, y) = (${x1}, ${exact(result)})`,20);} arrow([368,138],[368,176],old);update(368,176,'Read old x = '+x0,`y = (6 − ${x0})/3 = ${exact(yJ)}`,old);text(250,270,'Neither update reads the other’s new value.',17,gray);text(868,155,'Not Read This Sweep',15,gray);arrow([632,238],[632,258],fresh);stored(632,258,'new x = '+x1,fresh,freshFill);arrow([723,277],[765,277],fresh);update(868,246,'Read new x = '+x1,`y = (6 − ${x1})/3 = ${exact(yG)}`,fresh);text(500,422,'Both methods read old y = 0, so both get x = 2.',18,gray);text(500,448,'Reading x = 2 instead of x = 0 lowers the new y by 2/3.',19,ink);\"}",
+  "status": "complete",
+  "elapsedMs": 19174,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 25,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 25,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "sequential-vs-snapshot-update--sol--app.png",
+    "sha256": "918909dd30c9ea4695d6a63483851d1a9905a6f41f147e39c1793fa767edb8b1"
+  }
+}

@@ -1,0 +1,357 @@
+[
+  {
+    "id": "shared-read-edit",
+    "parent": "shared-read-edit--local--seed.json",
+    "context": {
+      "recent": [],
+      "scene": [
+        {
+          "op": "panel",
+          "id": "main",
+          "kind": "composition",
+          "headline": "A Measured Delay Uses Part of the Budget",
+          "rows": [
+            [
+              "reading",
+              "outcomes"
+            ]
+          ],
+          "roles": {
+            "measurement": [
+              "blue",
+              "Observed Delay"
+            ],
+            "budget": [
+              "teal",
+              "Delay Budget"
+            ]
+          },
+          "data": {
+            "reading": 4,
+            "budget": 6
+          },
+          "blocks": {
+            "reading": {
+              "kind": "frames",
+              "title": "Locate the Reading",
+              "equal": false,
+              "y": "Delay (ms)",
+              "limits": [
+                0,
+                4,
+                0,
+                8
+              ],
+              "points": {
+                "Observed": [
+                  2,
+                  {
+                    "$ref": "reading"
+                  },
+                  "@measurement"
+                ]
+              },
+              "base": [
+                [
+                  "guide",
+                  [
+                    [
+                      0,
+                      {
+                        "$ref": "budget"
+                      }
+                    ],
+                    [
+                      4,
+                      {
+                        "$ref": "budget"
+                      }
+                    ]
+                  ],
+                  "Budget",
+                  "@budget"
+                ]
+              ],
+              "frames": [
+                {
+                  "focus": [
+                    "Observed"
+                  ]
+                }
+              ]
+            },
+            "outcomes": {
+              "kind": "matrix",
+              "title": "Read the Same Two Values",
+              "cols": [
+                "Delay (ms)"
+              ],
+              "rows": [
+                "Observed",
+                "Limit"
+              ],
+              "values": [
+                [
+                  [
+                    {
+                      "$ref": "reading"
+                    },
+                    "@measurement"
+                  ]
+                ],
+                [
+                  [
+                    {
+                      "$ref": "budget"
+                    },
+                    "@budget"
+                  ]
+                ]
+              ]
+            }
+          },
+          "height": 479,
+          "span": "full",
+          "title": "",
+          "layoutSummary": [
+            {
+              "top": 33,
+              "blocks": [
+                {
+                  "id": "reading",
+                  "x": 24,
+                  "width": 463,
+                  "height": 421
+                },
+                {
+                  "id": "outcomes",
+                  "x": 513,
+                  "width": 463,
+                  "height": 159
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Change the measured delay from 4 ms to 5.5 ms in the plot and table. Make its highlight purple everywhere. Leave the 6 ms budget and all labels and layout as they are.",
+      "originalObjective": "Show where the measured delay lies against a fixed 6 ms budget."
+    },
+    "instructionsSha256": "18a768d1770b083ad37f1dd86b9aec8d879aaac5c4a5912253e12dac19f98317",
+    "expectedChange": "Change the measured delay from 4 ms to 5.5 ms in the plot and table. Make its highlight purple everywhere. Leave the 6 ms budget and all labels and layout as they are.",
+    "origin": "local controlled specimen"
+  },
+  {
+    "id": "insert-aligned-outcomes",
+    "parent": "insert-aligned-outcomes--local--seed.json",
+    "context": {
+      "recent": [],
+      "scene": [
+        {
+          "op": "panel",
+          "id": "main",
+          "kind": "composition",
+          "headline": "Which Stored Value Does the Update Read?",
+          "roles": {
+            "old": [
+              "blue",
+              "Start-of-Sweep Value"
+            ],
+            "fresh": [
+              "orange",
+              "Freshly Computed Value"
+            ]
+          },
+          "rows": [
+            [
+              "rules"
+            ],
+            [
+              "jacobi",
+              "seidel"
+            ],
+            [
+              "results"
+            ]
+          ],
+          "blocks": {
+            "rules": {
+              "kind": "steps",
+              "style": "compare",
+              "items": [
+                [
+                  "Starting Store",
+                  "$(x_0,y_0)=(0,0)$",
+                  "@old"
+                ],
+                [
+                  "From $4x+y=8$",
+                  "$x_{\\mathrm{new}}=(8-y_{\\mathrm{read}})/4$"
+                ],
+                [
+                  "From $x+3y=6$",
+                  "$y_{\\mathrm{new}}=(6-x_{\\mathrm{read}})/3$"
+                ]
+              ]
+            },
+            "jacobi": {
+              "kind": "flow",
+              "title": "Jacobi · Read the Old Store",
+              "direction": "auto",
+              "stages": [
+                [
+                  "jy",
+                  "jx"
+                ],
+                [
+                  "joutx",
+                  "jouty"
+                ]
+              ],
+              "nodes": {
+                "jy": [
+                  "Stored $y_0=0$",
+                  "@old"
+                ],
+                "jx": [
+                  "Stored $x_0=0$",
+                  "@old"
+                ],
+                "joutx": [
+                  "$x_1=(8-0)/4=2$",
+                  "@fresh"
+                ],
+                "jouty": [
+                  "$y_1=(6-0)/3=2$",
+                  "@fresh"
+                ]
+              },
+              "links": [
+                [
+                  "jy",
+                  "joutx",
+                  "reads $y_0$",
+                  "@old"
+                ],
+                [
+                  "jx",
+                  "jouty",
+                  "reads $x_0$",
+                  "@old"
+                ]
+              ]
+            },
+            "seidel": {
+              "kind": "flow",
+              "title": "Gauss–Seidel · Use the Fresh Value",
+              "direction": "auto",
+              "stages": [
+                [
+                  "sy"
+                ],
+                [
+                  "sx"
+                ],
+                [
+                  "souty"
+                ]
+              ],
+              "nodes": {
+                "sy": [
+                  "Stored $y_0=0$",
+                  "@old"
+                ],
+                "sx": [
+                  "Store $x_1=(8-0)/4=2$",
+                  "@fresh"
+                ],
+                "souty": [
+                  "$y_1=(6-2)/3=4/3$",
+                  "@fresh"
+                ]
+              },
+              "links": [
+                [
+                  "sy",
+                  "sx",
+                  "reads $y_0$",
+                  "@old"
+                ],
+                [
+                  "sx",
+                  "souty",
+                  "reads $x_1$",
+                  "@fresh"
+                ]
+              ]
+            },
+            "results": {
+              "kind": "steps",
+              "title": "After One Complete Sweep",
+              "style": "results",
+              "items": [
+                [
+                  "Jacobi: $(2,2)$",
+                  "Both updates read old values, so neither waits for the other."
+                ],
+                [
+                  "Gauss–Seidel: $(2,4/3)$",
+                  "The $y$ update waits for $x_1$. Reading $2$ instead of $0$ makes $y_1$ smaller by $2/3$."
+                ]
+              ]
+            }
+          },
+          "height": 768,
+          "span": "full",
+          "title": "",
+          "layoutSummary": [
+            {
+              "top": 33,
+              "blocks": [
+                {
+                  "id": "rules",
+                  "x": 24,
+                  "width": 952,
+                  "height": 91
+                }
+              ]
+            },
+            {
+              "top": 149,
+              "blocks": [
+                {
+                  "id": "jacobi",
+                  "x": 24,
+                  "width": 463,
+                  "height": 282
+                },
+                {
+                  "id": "seidel",
+                  "x": 513,
+                  "width": 463,
+                  "height": 409
+                }
+              ]
+            },
+            {
+              "top": 583,
+              "blocks": [
+                {
+                  "id": "results",
+                  "x": 24,
+                  "width": 952,
+                  "height": 160
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Keep both of the flow diagrams. Immediately before them, add a small visual comparison of the starting point (0, 0) and the two outcomes (2, 2) and (2, 4/3) on one set of x and y axes. Use consistent labels, and keep the equations and all data unchanged.",
+      "originalObjective": "Compare which stored value Jacobi and Gauss–Seidel read from the same start."
+    },
+    "instructionsSha256": "18a768d1770b083ad37f1dd86b9aec8d879aaac5c4a5912253e12dac19f98317",
+    "expectedChange": "Keep both of the flow diagrams. Immediately before them, add a small visual comparison of the starting point (0, 0) and the two outcomes (2, 2) and (2, 4/3) on one set of x and y axes. Use consistent labels, and keep the equations and all data unchanged.",
+    "origin": "composition/production-recheck"
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "id": "kalman-gain-noise-contrast",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "app",
+  "sourceBatch": "composition/replication",
+  "source": "kalman-gain-noise-contrast--sol--app.json",
+  "originalStatus": "complete",
+  "rawSha256": "dbc7f8186a0240065724a40af6a8b189010747472ab3980cf06fde1660af402b",
+  "rendererSha256": "6257b8cea0c68234c0972c2ffe3c33bd1b3ac82afa0d1de381e66018324344c0",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "kalman",
+      "kind": "vector",
+      "headline": "A Scalar Kalman Update Moves Less Toward a Noisier Measurement",
+      "title": "Same Prediction and Measurement, Two Noise Levels",
+      "titleRole": "subtitle",
+      "key": "Dots mark means. Capped bars show ±1 standard deviation (√variance) on the position scale. Variance is in squared position units.",
+      "span": "full",
+      "height": 520,
+      "data": {
+        "predictedMean": 0,
+        "predictedVariance": 4,
+        "measurement": 3,
+        "measurementVariances": [
+          1,
+          16
+        ]
+      },
+      "program": "const m=data.predictedMean,P=data.predictedVariance,z=data.measurement,gap=z-m; const X=v=>420+96*v; const ink='#253449',muted='#506176',grid='#aeb9c7'; const blue=colors.blue.ink,teal=colors.teal.ink,purple=colors.purple.ink; const t=(x,y,s,n=17,c=ink,a='middle')=>fig.text(x,y,s,n,c,a); const line=(x1,y1,x2,y2,c,w=1)=>fig.line([x1,y1],[x2,y2],c,w); const fmt=v=>String(Number(v.toFixed(2))); for(const [v,label,c] of [[m,'Prediction: 0',blue],[z,'Measurement: 3',muted]]){draw('line',{x1:X(v),y1:51,x2:X(v),y2:412,stroke:grid,'stroke-width':1.5,'stroke-dasharray':'5 5'});t(X(v),35,label,19,c);} const spread=(y,mean,V,c,fill)=>{const s=Math.sqrt(V),a=X(mean-s),b=X(mean+s),q=X(mean);draw('rect',{x:a,y:y-7,width:b-a,height:14,rx:4,fill});line(a,y,b,y,c,2);line(a,y-10,a,y+10,c,2);line(b,y-10,b,y+10,c,2);draw('circle',{cx:q,cy:y,r:6,fill:c,stroke:'white','stroke-width':1.5});t(q,y+25,'Mean '+fmt(mean),17,c);t(782,y-10,'Variance: '+fmt(V)+' units²',17,c,'start');t(782,y+14,'Std. dev.: '+fmt(s)+' units',16,muted,'start');}; t(25,112,'Predicted Position',19,blue,'start');spread(112,m,P,blue,colors.blue.fill); data.measurementVariances.forEach((R,i)=>{const K=P/(P+R),d=K*gap,V=(1-K)*P,y=231+i*119,c=i===0?teal:purple,fill=i===0?colors.teal.fill:colors.purple.fill; t(25,y-11,i===0?'Less Measurement Noise':'More Measurement Noise',18,c,'start');t(25,y+14,'Measurement variance: '+R+' units²',15,muted,'start');fig.arrow([X(m),y-45],[X(m+d),y-45],c);t((X(m)+X(m+d))/2,y-65,'Move +'+fmt(d)+' units ('+Math.round(100*K)+'% of gap)',17,c);spread(y,m+d,V,c,fill);}); const ay=412; line(X(-2),ay,X(4),ay,muted,1.5);for(let v=-2;v<=4;v++){line(X(v),ay-5,X(v),ay+5,muted);t(X(v),ay+20,String(v).replace('-','−'),15,muted);}t((X(-2)+X(4))/2,ay+43,'Position (units)',17);line(25,475,975,475,'#dce3eb');t(500,497,'Gain K = 4 / (4 + measurement variance)     •     Mean shift = K × 3     •     Posterior variance = (1 − K) × 4',17);"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "kalman",
+        "labelCount": 27,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0,
+        "strokeLabelRisks": [],
+        "croppedGeometryCount": 0,
+        "croppedGeometry": []
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 112,
+  "panels": [
+    {
+      "id": "kalman",
+      "kind": "vector",
+      "readyMs": 112,
+      "renderMs": 112.22
+    }
+  ],
+  "totalMs": 112,
+  "charsPerSecond": 21404,
+  "status": "complete"
+}

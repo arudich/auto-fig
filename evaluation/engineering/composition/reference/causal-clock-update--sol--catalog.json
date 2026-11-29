@@ -1,0 +1,132 @@
+{
+  "id": "causal-clock-update",
+  "model": "gpt-6.2-sol",
+  "condition": "catalog",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Lamport Clocks Preserve Causality, but Clock Order Does Not Prove It",
+      "title": "",
+      "height": 445,
+      "program": "const ink='#172033', gray='#536176', rail='#8B98AA', teal='#087F83', purple='#7541A5';\nfig.text(500,27,'Illustrative trace · Labels give logical clock values (ticks), not elapsed time',17,gray);\nfig.text(130,57,'Start',16,gray);\nfig.text(945,57,'Process order →',16,gray,'end');\nfor(const [name,y] of [['A',110],['B',222],['C',330]]){fig.text(53,y+6,name,24,ink);fig.arrow([130,y],[945,y],rail);fig.circle(130,y,5,ink);fig.text(130,y+27,'0',17,ink);}\nfig.arrow([490,115],[715,216],teal);\nfig.text(620,151,'Message carries $2$',17,teal,'start');\nfor(const [x,y,r] of [[720,222,3],[590,330,2]]){draw('circle',{cx:x,cy:y,r:13,fill:'none',stroke:purple,'stroke-width':2});fig.circle(x,y,6,r===3?teal:ink);}\nfor(const [x,y,c] of [[285,110,ink],[485,110,teal],[365,222,ink],[305,330,ink]])fig.circle(x,y,6,c);\nfig.text(285,88,'Local · $1$',18,ink);\nfig.text(485,88,'Send · $2$',18,teal);\nfig.text(365,199,'Local · $1$',18,ink);\nfig.text(742,228,'Receive · $3$',18,teal,'start');\nfig.text(720,263,'$\\\\max(2,1)+1=3$',20,teal);\nfig.text(305,307,'First local · $1$',18,ink);\nfig.text(590,307,'Second local · $2$',18,purple);\nfig.line([75,369],[945,369],'#CCD3DE',1);\nfig.text(78,398,'Causal chain:',18,teal,'start');\nfig.text(225,398,'Each causal step increases the clock, including send $2$ → receive $3$.',18,ink,'start');\nfig.text(78,426,'Circled pair:',18,purple,'start');\nfig.text(225,426,'C’s second event has $2<3$, but neither event causally precedes the other.',18,ink,'start');"
+    }
+  ],
+  "prompt": "Explain how Lamport clocks preserve message causality without proving causal dependence from clock order. Use three processes starting at 0. A performs a local event, then sends to B. Before receiving, B performs one local event. C performs two local events independently. On receipt stamp B with max(sender time, B's prior time)+1. Give one concrete pair of events with unequal timestamps and no causal dependence.",
+  "instructionsSha256": "2330debd633178d2d50f264edbf53a07dbc5ef0a04211df314b41065af01ed84",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain how Lamport clocks preserve message causality without proving causal dependence from clock order. Use three processes starting at 0. A performs a local event, then sends to B. Before receiving, B performs one local event. C performs two local events independently. On receipt stamp B with max(sender time, B's prior time)+1. Give one concrete pair of events with unequal timestamps and no causal dependence."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 3957,
+  "firstRenderedPanelMs": 16209,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 16209,
+      "renderMs": 231.93
+    }
+  ],
+  "usage": {
+    "input_tokens": 1367,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 723,
+    "output_tokens_details": {
+      "reasoning_tokens": 84
+    },
+    "total_tokens": 2090,
+    "attribution": {
+      "items": {
+        "msg_0bf7fbe8befbbeb9016b0c3a4964d087d2b5bbb4740f88b8f0": {
+          "input_tokens": 99,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 99,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0bf7fbe8befbbeb9016b0c3a4cff9087d2a3c12bccca4ec7d5": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 639,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 639
+            }
+          ]
+        },
+        "rs_0bf7fbe8befbbeb9016b0c3a4ced1c87d2ae68a646948d5798": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 84
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1266,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 16210,
+  "charsPerSecond": 138,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Lamport Clocks Preserve Causality, but Clock Order Does Not Prove It\",\n  \"title\": \"\",\n  \"height\": 445,\n  \"program\": \"const ink='#172033', gray='#536176', rail='#8B98AA', teal='#087F83', purple='#7541A5';\\nfig.text(500,27,'Illustrative trace · Labels give logical clock values (ticks), not elapsed time',17,gray);\\nfig.text(130,57,'Start',16,gray);\\nfig.text(945,57,'Process order →',16,gray,'end');\\nfor(const [name,y] of [['A',110],['B',222],['C',330]]){fig.text(53,y+6,name,24,ink);fig.arrow([130,y],[945,y],rail);fig.circle(130,y,5,ink);fig.text(130,y+27,'0',17,ink);}\\nfig.arrow([490,115],[715,216],teal);\\nfig.text(620,151,'Message carries $2$',17,teal,'start');\\nfor(const [x,y,r] of [[720,222,3],[590,330,2]]){draw('circle',{cx:x,cy:y,r:13,fill:'none',stroke:purple,'stroke-width':2});fig.circle(x,y,6,r===3?teal:ink);}\\nfor(const [x,y,c] of [[285,110,ink],[485,110,teal],[365,222,ink],[305,330,ink]])fig.circle(x,y,6,c);\\nfig.text(285,88,'Local · $1$',18,ink);\\nfig.text(485,88,'Send · $2$',18,teal);\\nfig.text(365,199,'Local · $1$',18,ink);\\nfig.text(742,228,'Receive · $3$',18,teal,'start');\\nfig.text(720,263,'$\\\\\\\\max(2,1)+1=3$',20,teal);\\nfig.text(305,307,'First local · $1$',18,ink);\\nfig.text(590,307,'Second local · $2$',18,purple);\\nfig.line([75,369],[945,369],'#CCD3DE',1);\\nfig.text(78,398,'Causal chain:',18,teal,'start');\\nfig.text(225,398,'Each causal step increases the clock, including send $2$ → receive $3$.',18,ink,'start');\\nfig.text(78,426,'Circled pair:',18,purple,'start');\\nfig.text(225,426,'C’s second event has $2<3$, but neither event causally precedes the other.',18,ink,'start');\"\n}",
+  "status": "complete",
+  "elapsedMs": 16210,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 21,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 21,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "causal-clock-update--sol--catalog.png",
+    "sha256": "9672158a072ac06338bb0538485046fc6417ef303a4babbd4842a6b27493c867"
+  }
+}

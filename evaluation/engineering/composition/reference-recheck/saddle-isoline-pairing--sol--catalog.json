@@ -1,0 +1,47 @@
+{
+  "id": "saddle-isoline-pairing",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "catalog",
+  "sourceBatch": "composition/reference",
+  "source": "saddle-isoline-pairing--sol--catalog.json",
+  "originalStatus": "complete",
+  "rawSha256": "1abba9956723290741847981e7e1ad76e3e57204d549f59bec5187a63d1e5b02",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Same Corner Signs, Opposite Zero-Contour Connections",
+      "title": "Two illustrative bilinear fields on the unit square",
+      "key": "Blue: zero contour · Purple: interior saddle · Teal: positive corner · Orange: negative corner",
+      "height": 600,
+      "program": "const blue='#1765ad', purple='#773c9e', teal='#08776c', orange='#b65416', ink='#172638', gray='#768596'; fig.text(500,30,'$f(x,y)=a+(b-a)x+(d-a)y+Dxy$, where $D=a-b+c-d$',21,ink); fig.text(500,62,'$S=((a-d)/D,(a-b)/D)$ from $f_x=f_y=0$; its value is $f(S)=(ac-bd)/D$.',19,ink); const sets=[{name:'A',x0:110,v:[3,-1,2,-4],cross:['3/4','1/3','2/3','3/7'],s:'$S=(7/10,2/5)$; $f(S)=(6-4)/10=1/5$',pair:'Bottom ↔ right; left ↔ top'},{name:'B',x0:610,v:[1,-3,1,-4],cross:['1/4','3/4','4/5','1/5'],s:'$S=(5/9,4/9)$; $f(S)=(1-12)/9=-11/9$',pair:'Bottom ↔ left; right ↔ top'}]; for(const p of sets){const [a,b,c,d]=p.v,D=a-b+c-d,L=275,Y=432,X=p.x0; const q=(x,y)=>[X+L*x,Y-L*y]; const corners=[q(0,0),q(1,0),q(1,1),q(0,1)]; const sx=(a-d)/D,sy=(a-b)/D,fs=(a*c-b*d)/D; const xb=a/(a-b),yr=b/(b-c),xt=d/(d-c),yl=a/(a-d); const zero=x=>-(a+(b-a)*x)/(d-a+D*x); fig.text(X+L/2,109,p.name+'   |   '+(fs>0?'Positive Saddle':'Negative Saddle'),22,ink); fig.path([...corners,corners[0]],gray,'none',1.6); for(const [lo,hi] of (fs>0?[[0,xt],[xb,1]]:[[0,xb],[xt,1]])){const pts=Array.from({length:161},(_,i)=>{const x=lo+(hi-lo)*i/160;return q(x,zero(x));}); fig.path(pts,blue,'none',3.5);} [[xb,0],[1,yr],[xt,1],[0,yl]].forEach(([x,y])=>{const [px,py]=q(x,y);fig.circle(px,py,4.5,blue);}); const [px,py]=q(sx,sy); fig.circle(px,py,5.5,purple); fig.text(px-10,py-10,'$S$',18,purple,'end'); corners.forEach(([x,y],i)=>{const v=p.v[i],col=v>0?teal:orange;fig.circle(x,y,5,col);fig.text(x,y+(i<2?23:-13),v>0?'+'+v:'−'+Math.abs(v),19,col);}); const [bb,rr,tt,ll]=p.cross; fig.text(q(xb,0)[0],Y+23,'$x='+bb+'$',15,blue); fig.text(X+L+10,q(1,yr)[1]+5,'$y='+rr+'$',15,blue,'start'); fig.text(q(xt,1)[0],Y-L-13,'$x='+tt+'$',15,blue); fig.text(X-10,q(0,yl)[1]+5,'$y='+ll+'$',15,blue,'end'); fig.text(X+L/2,492,p.s,19,purple); fig.text(X+L/2,525,p.pair,20,blue); } fig.text(500,564,'The corner signs fix which edges are crossed. The magnitudes change $ac-bd$,',18,ink); fig.text(500,588,'so zero lies below the saddle in A and above it in B, reversing the pairing.',18,ink);"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 28,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 215,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 215,
+      "renderMs": 214.51
+    }
+  ],
+  "totalMs": 215,
+  "charsPerSecond": 11074,
+  "status": "complete"
+}

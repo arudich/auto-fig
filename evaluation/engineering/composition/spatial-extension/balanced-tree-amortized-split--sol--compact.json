@@ -1,0 +1,136 @@
+{
+  "id": "balanced-tree-amortized-split",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "A Root Split Preserves Order and Balance",
+      "height": 620,
+      "program": "const blue=colors.blue, orange=colors.orange, teal=colors.teal, gray=colors.neutral, ink=colors.black.ink; const X=[335,510,685,860], R=597.5, L=422.5, H=772.5; function text(x,y,s,n,c=ink,a='start'){fig.text(x,y,s,n,c,a);} function bold(x,y,s){draw('text',{x,y,fill:ink,'font-size':22,'font-weight':700},s);} function box(x,y,keys,tones=[]){const d=43;keys.forEach((k,i)=>{const p=tones[i]||blue;const a=x+(i-(keys.length-1)/2)*d;draw('rect',{x:a-d/2,y:y-16,width:d,height:32,rx:4,fill:p.fill,stroke:p.ink,'stroke-width':1.3});text(a,y+6,String(k),18,p.ink,'middle');});} function edge(x,y,a,b,p=gray){fig.line([x,y+16],[a,b-16],p.ink,p===teal?3:1.5);} function stage(y,title,lines){bold(25,y,title);lines.forEach((s,i)=>text(25,y+29+22*i,s,16));} const ranges=['Below 10','Between 10 and 20','Between 20 and 30','Above 30']; function leaves(y,insert=false){X.forEach((x,i)=>{box(x,y,insert&&i===2?[22,25]:[[5],[15],[22],[35]][i],insert&&i===2?[blue,teal]:[]);text(x,y+38,ranges[i],15,gray.ink,'middle');});} function split(y,insert=false){const m=y+51,b=y+104;edge(R,y,L,m);edge(R,y,H,m,insert?teal:gray);edge(L-10,m,X[0],b);edge(L+10,m,X[1],b);edge(H-10,m,X[2],b,insert?teal:gray);edge(H+10,m,X[3],b);box(R,y,[20],[orange]);box(L,m,[10]);box(H,m,[30],insert?[teal]:[]);leaves(b,insert);} function rule(y){draw('line',{x1:25,y1:y,x2:975,y2:y,stroke:gray.ink,'stroke-opacity':0.25,'stroke-width':1});} stage(50,'1  Full Root',['Minimum degree 2','allows 3 keys per node.']); X.forEach((x,i)=>edge(R+(i-1.5)*39,45,x,116));box(R,45,[10,20,30],[blue,orange,blue]);leaves(116);rule(177);stage(226,'2  Split the Root',['Promote 20 to a new root.','10 keeps the left two ranges;','30 keeps the right two.']);split(220);rule(387);stage(436,'3  Insert 25',['Go right of 20, then','left of 30. Place 25','after 22 in that leaf.']);split(430,true);rule(591);text(500,613,'The leaf ranges stay in order, and the new root adds one level above every leaf.',17,ink,'middle');",
+      "title": ""
+    }
+  ],
+  "prompt": "Explain how a B-tree split keeps keys sorted and the leaves at the same depth. Use a full root containing [10,20,30] with four child ranges in a minimum-degree-2 B-tree. Split the root before inserting 25. Show where the middle key goes, which child ranges follow each side, and where 25 then belongs.",
+  "instructionsSha256": "0b4b2270f3ee7ad63d59dbccb048f1457a415dd464d6785a5712f97184fdfebe",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain how a B-tree split keeps keys sorted and the leaves at the same depth. Use a full root containing [10,20,30] with four child ranges in a minimum-degree-2 B-tree. Split the root before inserting 25. Show where the middle key goes, which child ranges follow each side, and where 25 then belongs."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 7494,
+  "firstRenderedPanelMs": 22117,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 22117,
+      "renderMs": 123.88
+    }
+  ],
+  "usage": {
+    "input_tokens": 1075,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1051,
+    "output_tokens_details": {
+      "reasoning_tokens": 264
+    },
+    "total_tokens": 2126,
+    "attribution": {
+      "items": {
+        "msg_0ac1b3d0e628ab4b016b0c42a9181087d28082fdd3f5702471": {
+          "input_tokens": 88,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 88,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0ac1b3d0e628ab4b016b0c42b03da087d28e4de3c86f2cc360": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 787,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 787
+            }
+          ]
+        },
+        "rs_0ac1b3d0e628ab4b016b0c42b02e7887d2bc268d53619374cb": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 264
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 985,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 22118,
+  "charsPerSecond": 144,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"A Root Split Preserves Order and Balance\",\n  \"height\": 620,\n  \"program\": \"const blue=colors.blue, orange=colors.orange, teal=colors.teal, gray=colors.neutral, ink=colors.black.ink; const X=[335,510,685,860], R=597.5, L=422.5, H=772.5; function text(x,y,s,n,c=ink,a='start'){fig.text(x,y,s,n,c,a);} function bold(x,y,s){draw('text',{x,y,fill:ink,'font-size':22,'font-weight':700},s);} function box(x,y,keys,tones=[]){const d=43;keys.forEach((k,i)=>{const p=tones[i]||blue;const a=x+(i-(keys.length-1)/2)*d;draw('rect',{x:a-d/2,y:y-16,width:d,height:32,rx:4,fill:p.fill,stroke:p.ink,'stroke-width':1.3});text(a,y+6,String(k),18,p.ink,'middle');});} function edge(x,y,a,b,p=gray){fig.line([x,y+16],[a,b-16],p.ink,p===teal?3:1.5);} function stage(y,title,lines){bold(25,y,title);lines.forEach((s,i)=>text(25,y+29+22*i,s,16));} const ranges=['Below 10','Between 10 and 20','Between 20 and 30','Above 30']; function leaves(y,insert=false){X.forEach((x,i)=>{box(x,y,insert&&i===2?[22,25]:[[5],[15],[22],[35]][i],insert&&i===2?[blue,teal]:[]);text(x,y+38,ranges[i],15,gray.ink,'middle');});} function split(y,insert=false){const m=y+51,b=y+104;edge(R,y,L,m);edge(R,y,H,m,insert?teal:gray);edge(L-10,m,X[0],b);edge(L+10,m,X[1],b);edge(H-10,m,X[2],b,insert?teal:gray);edge(H+10,m,X[3],b);box(R,y,[20],[orange]);box(L,m,[10]);box(H,m,[30],insert?[teal]:[]);leaves(b,insert);} function rule(y){draw('line',{x1:25,y1:y,x2:975,y2:y,stroke:gray.ink,'stroke-opacity':0.25,'stroke-width':1});} stage(50,'1  Full Root',['Minimum degree 2','allows 3 keys per node.']); X.forEach((x,i)=>edge(R+(i-1.5)*39,45,x,116));box(R,45,[10,20,30],[blue,orange,blue]);leaves(116);rule(177);stage(226,'2  Split the Root',['Promote 20 to a new root.','10 keeps the left two ranges;','30 keeps the right two.']);split(220);rule(387);stage(436,'3  Insert 25',['Go right of 20, then','left of 30. Place 25','after 22 in that leaf.']);split(430,true);rule(591);text(500,613,'The leaf ranges stay in order, and the new root adds one level above every leaf.',17,ink,'middle');\"\n}",
+  "status": "complete",
+  "elapsedMs": 22118,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 46,
+        "clipped": [
+          "The leaf ranges stay in order, and the new root adds one level above every leaf."
+        ],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 46,
+          "clipped": [
+            "The leaf ranges stay in order, and the new root adds one level above every leaf."
+          ],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "balanced-tree-amortized-split--sol--compact.png",
+    "sha256": "e6d2aa86a10cfc587a83752935e47422d3d4db7c75ff6253b5f541463356f35a"
+  }
+}

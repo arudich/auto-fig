@@ -1,0 +1,358 @@
+{
+  "id": "separable-kernel-work",
+  "model": "gpt-6.2-sol",
+  "condition": "compose",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Two 1D Passes Match the Full 3×3 Kernel Sum",
+      "title": "One illustrative input patch; coefficients are applied as written, without flipping.",
+      "rows": [
+        [
+          "patch",
+          "kernel"
+        ],
+        [
+          "horizontal",
+          "vertical"
+        ],
+        [
+          "direct"
+        ]
+      ],
+      "roles": {
+        "input": [
+          "blue",
+          "Input samples"
+        ],
+        "horizontal": [
+          "teal",
+          "Horizontal pass"
+        ],
+        "vertical": [
+          "purple",
+          "Vertical weights"
+        ],
+        "output": [
+          "orange",
+          "Center output"
+        ]
+      },
+      "blocks": {
+        "patch": {
+          "kind": "matrix",
+          "title": "Illustrative Input Patch",
+          "rows": [
+            "Top",
+            "Middle",
+            "Bottom"
+          ],
+          "cols": [
+            "Left",
+            "Center",
+            "Right"
+          ],
+          "values": [
+            [
+              [
+                1,
+                "@input"
+              ],
+              [
+                2,
+                "@input"
+              ],
+              [
+                3,
+                "@input"
+              ]
+            ],
+            [
+              [
+                4,
+                "@input"
+              ],
+              [
+                5,
+                "@input"
+              ],
+              [
+                7,
+                "@input"
+              ]
+            ],
+            [
+              [
+                8,
+                "@input"
+              ],
+              [
+                9,
+                "@input"
+              ],
+              [
+                10,
+                "@input"
+              ]
+            ]
+          ]
+        },
+        "kernel": {
+          "kind": "matrix",
+          "title": "Kernel: $[1,2,1]^\\mathsf{T}[1,0,-1]$",
+          "rows": [
+            "Top",
+            "Middle",
+            "Bottom"
+          ],
+          "cols": [
+            "Left",
+            "Center",
+            "Right"
+          ],
+          "values": [
+            [
+              1,
+              0,
+              -1
+            ],
+            [
+              2,
+              0,
+              -2
+            ],
+            [
+              1,
+              0,
+              -1
+            ]
+          ]
+        },
+        "horizontal": {
+          "kind": "steps",
+          "title": "1. Apply $[1,0,-1]$ Across Each Row",
+          "items": [
+            [
+              "Top",
+              "$1(1)+0(2)-1(3)=-2$",
+              "@horizontal"
+            ],
+            [
+              "Middle",
+              "$1(4)+0(5)-1(7)=-3$",
+              "@horizontal"
+            ],
+            [
+              "Bottom",
+              "$1(8)+0(9)-1(10)=-2$",
+              "@horizontal"
+            ]
+          ]
+        },
+        "vertical": {
+          "kind": "steps",
+          "title": "2. Apply $[1,2,1]^\\mathsf{T}$ Down the Intermediate Column",
+          "items": [
+            [
+              "Intermediate column (top to bottom)",
+              "$[-2,-3,-2]^\\mathsf{T}$",
+              "@horizontal"
+            ],
+            [
+              "Vertical weighted sum",
+              "$1(-2)+2(-3)+1(-2)$",
+              "@vertical"
+            ],
+            [
+              "Center output",
+              "$-10$",
+              "@output"
+            ]
+          ]
+        },
+        "direct": {
+          "kind": "steps",
+          "title": "Check: Multiply All Nine Entries and Sum",
+          "items": [
+            [
+              "Products grouped by row",
+              "$(1+0-3)+(8+0-14)+(8+0-10)$"
+            ],
+            [
+              "Same center output",
+              "$-2-6-2=-10$",
+              "@output"
+            ]
+          ]
+        }
+      },
+      "height": 766,
+      "span": "full",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "patch",
+              "x": 24,
+              "width": 463,
+              "height": 198
+            },
+            {
+              "id": "kernel",
+              "x": 513,
+              "width": 463,
+              "height": 198
+            }
+          ]
+        },
+        {
+          "top": 256,
+          "blocks": [
+            {
+              "id": "horizontal",
+              "x": 24,
+              "width": 463,
+              "height": 332
+            },
+            {
+              "id": "vertical",
+              "x": 513,
+              "width": 463,
+              "height": 332
+            }
+          ]
+        },
+        {
+          "top": 613,
+          "blocks": [
+            {
+              "id": "direct",
+              "x": 24,
+              "width": 952,
+              "height": 128
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "Show how a 3×3 kernel formed from vertical weights [1,2,1] and horizontal weights [1,0,−1] can be applied in two one-dimensional passes. Use [[1,2,3],[4,5,7],[8,9,10]] as one input patch. Use the same direct coefficient convention without flipping. Show the intermediate values and how they lead to the exact same center output as the full 3×3 sum.",
+  "instructionsSha256": "97ad304979e1c4b1e2a4a8692c0b83ae39fbfe6f83f9088efb1284b360ef9103",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Show how a 3×3 kernel formed from vertical weights [1,2,1] and horizontal weights [1,0,−1] can be applied in two one-dimensional passes. Use [[1,2,3],[4,5,7],[8,9,10]] as one input patch. Use the same direct coefficient convention without flipping. Show the intermediate values and how they lead to the exact same center output as the full 3×3 sum."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 4035,
+  "firstRenderedPanelMs": 15841,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 15841,
+      "renderMs": 42.39
+    }
+  ],
+  "usage": {
+    "input_tokens": 1351,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 717,
+    "output_tokens_details": {
+      "reasoning_tokens": 57
+    },
+    "total_tokens": 2068,
+    "attribution": {
+      "items": {
+        "msg_03d1d462f4d52817016b0c37ae67fc87d286007b045c1630d7": {
+          "input_tokens": 113,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 113,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_03d1d462f4d52817016b0c37b0c8ac87d299f6795b94e0b8c3": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 660,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 660
+            }
+          ]
+        },
+        "rs_03d1d462f4d52817016b0c37b0c8b087d2b5f96aa83cc0cf41": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 57
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1236,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 15842,
+  "charsPerSecond": 169,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"Two 1D Passes Match the Full 3×3 Kernel Sum\",\n  \"title\": \"One illustrative input patch; coefficients are applied as written, without flipping.\",\n  \"rows\": [[\"patch\", \"kernel\"], [\"horizontal\", \"vertical\"], [\"direct\"]],\n  \"roles\": {\n    \"input\": [\"blue\", \"Input samples\"],\n    \"horizontal\": [\"teal\", \"Horizontal pass\"],\n    \"vertical\": [\"purple\", \"Vertical weights\"],\n    \"output\": [\"orange\", \"Center output\"]\n  },\n  \"blocks\": {\n    \"patch\": {\n      \"kind\": \"matrix\",\n      \"title\": \"Illustrative Input Patch\",\n      \"rows\": [\"Top\", \"Middle\", \"Bottom\"],\n      \"cols\": [\"Left\", \"Center\", \"Right\"],\n      \"values\": [[[1, \"@input\"], [2, \"@input\"], [3, \"@input\"]], [[4, \"@input\"], [5, \"@input\"], [7, \"@input\"]], [[8, \"@input\"], [9, \"@input\"], [10, \"@input\"]]]\n    },\n    \"kernel\": {\n      \"kind\": \"matrix\",\n      \"title\": \"Kernel: $[1,2,1]^\\\\mathsf{T}[1,0,-1]$\",\n      \"rows\": [\"Top\", \"Middle\", \"Bottom\"],\n      \"cols\": [\"Left\", \"Center\", \"Right\"],\n      \"values\": [[1, 0, -1], [2, 0, -2], [1, 0, -1]]\n    },\n    \"horizontal\": {\n      \"kind\": \"steps\",\n      \"title\": \"1. Apply $[1,0,-1]$ Across Each Row\",\n      \"items\": [\n        [\"Top\", \"$1(1)+0(2)-1(3)=-2$\", \"@horizontal\"],\n        [\"Middle\", \"$1(4)+0(5)-1(7)=-3$\", \"@horizontal\"],\n        [\"Bottom\", \"$1(8)+0(9)-1(10)=-2$\", \"@horizontal\"]\n      ]\n    },\n    \"vertical\": {\n      \"kind\": \"steps\",\n      \"title\": \"2. Apply $[1,2,1]^\\\\mathsf{T}$ Down the Intermediate Column\",\n      \"items\": [\n        [\"Intermediate column (top to bottom)\", \"$[-2,-3,-2]^\\\\mathsf{T}$\", \"@horizontal\"],\n        [\"Vertical weighted sum\", \"$1(-2)+2(-3)+1(-2)$\", \"@vertical\"],\n        [\"Center output\", \"$-10$\", \"@output\"]\n      ]\n    },\n    \"direct\": {\n      \"kind\": \"steps\",\n      \"title\": \"Check: Multiply All Nine Entries and Sum\",\n      \"items\": [\n        [\"Products grouped by row\", \"$(1+0-3)+(8+0-14)+(8+0-10)$\"],\n        [\"Same center output\", \"$-2-6-2=-10$\", \"@output\"]\n      ]\n    }\n  }\n}",
+  "status": "complete",
+  "elapsedMs": 15842,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 57,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 57,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "separable-kernel-work--sol--compose.png",
+    "sha256": "a8cac236c1a21d108425ad8cc8970a3567c2f52fe621ad5d8293df0c4ca13dd2"
+  }
+}

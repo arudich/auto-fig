@@ -1,0 +1,123 @@
+{
+  "plan": {
+    "question": "Does choosing the reader’s sequence before drawing improve the visible story, with the same block library and model?",
+    "method": "The only instruction difference is the upfront layout sentence group. Each arm gets all component signatures and the same runtime. Evaluate four already exposed bank prompts and four newly specified prompts. Grade evidence, legibility and reading order without the arm identity. Record operation selection, source and total tokens, all errors and figure timings.",
+    "success": "Measure whether more readers can trace a decisive relationship directly through the blocks, with fixed mathematics and comparable costs. A mixed small batch guides diagnostics and is insufficient for default promotion.",
+    "budget": {
+      "solCalls": 16,
+      "retries": 0
+    },
+    "arms": [
+      {
+        "id": "uncued",
+        "reference": "current without layout cue"
+      },
+      {
+        "id": "plan-first",
+        "reference": "current"
+      }
+    ],
+    "cases": [
+      {
+        "id": "copy-on-write",
+        "title": "Copy-on-Write Page Mapping",
+        "family": "operating systems and memory",
+        "exposure": "Previously attempted exact bank prompt",
+        "prompt": "Two processes initially map a page to the same physical frame. After one writes, the system gives the writer a private copy; the other still sees the original contents.",
+        "check": "Show both virtual mappings before and after with consistent page identity. Writer moves to a new frame on first write and changes its copy only. Reader remains mapped to the old frame.",
+        "order": [
+          "plan-first",
+          "uncued"
+        ]
+      },
+      {
+        "id": "stress-transform",
+        "title": "Rotated Plane Stress",
+        "family": "mechanics and coordinate rotation",
+        "exposure": "Previously attempted exact bank prompt",
+        "prompt": "Rotate a tiny planar material element through 45 degrees in uniaxial tension. Link the changing normal and shear tractions to Mohr’s circle.",
+        "check": "The same uniaxial load resolves on a 45 degree face into equal magnitudes of normal and shear stress. Link stress arrow placement to face orientation and show the signs consistently.",
+        "order": [
+          "uncued",
+          "plan-first"
+        ]
+      },
+      {
+        "id": "windowing",
+        "title": "Window Shape and Spectral Leakage",
+        "family": "signal processing",
+        "exposure": "Previously attempted exact bank prompt",
+        "prompt": "Taking a finite segment of a sinusoid multiplies it by a window. A tapered window reduces distant spectral sidelobes but broadens the main lobe.",
+        "check": "Keep the carrier and record fixed. Connect a tapered signal envelope to smaller sidelobes and possible main-lobe widening using frequency scales that support comparison.",
+        "order": [
+          "plan-first",
+          "uncued"
+        ]
+      },
+      {
+        "id": "toposort",
+        "title": "Topological Order and a Cycle",
+        "family": "graph algorithms",
+        "exposure": "Previously attempted exact bank prompt",
+        "prompt": "Use a build graph with a shared dependency. Contrast a valid build order with the moment a dependency cycle leaves no ready task.",
+        "check": "Show a shared dependency completing before consumers. Give one concrete acyclic order and one cycle that leaves unresolved incoming dependencies. Distinguish processed and still blocked nodes.",
+        "order": [
+          "uncued",
+          "plan-first"
+        ]
+      },
+      {
+        "id": "min-plus-transitive-update",
+        "title": "Floyd–Warshall Through One Vertex",
+        "family": "dynamic programming and matrix data flow",
+        "exposure": "New update example in a related topic",
+        "prompt": "Explain one Floyd–Warshall update through vertex B. Direct edges A→B = 2, B→C = 3, A→C = 8, B→D = 4, A→D = 5. All weights are directed. Show why routing through B lowers A→C but leaves A→D unchanged. Make it visually clear which row and column entries determine the two updated cells.",
+        "check": "Same B acts as intermediary in both cases. A→C changes 8→5 and A→D stays 5 because routing via B gives 6. Source and destination identities agree in graph and matrix.",
+        "order": [
+          "plan-first",
+          "uncued"
+        ]
+      },
+      {
+        "id": "inverse-area-differential",
+        "title": "Change of Variables Rescales Area",
+        "family": "calculus and spatial transformation",
+        "exposure": "New geometric task related to Jacobian",
+        "prompt": "Explain the factor r in the polar area element by matching one small rectangle in (r,θ) coordinates to its sector patch in the plane. Show the same increments at two different radii, such as r=1 and r=3. Give the limiting area ratio and identify which side grows.",
+        "check": "Equal dr, dθ across two radii. The arc length is r dθ, radial side stays dr, local area at r=3 is three times the one at r=1 in the limit. Draw patch geometry and reader-visible correspondences.",
+        "order": [
+          "uncued",
+          "plan-first"
+        ]
+      },
+      {
+        "id": "motor-back-emf-operating-point",
+        "title": "Back EMF Limits DC Motor Current",
+        "family": "electromechanical feedback",
+        "exposure": "New prompt family",
+        "prompt": "Explain why a simple DC motor draws high current at standstill and less current while spinning at the same applied voltage. Assume V=12 V, R=2 Ω, and V_back=0.04 ω where angular speed is in rad/s. Compare 0 and 200 rad/s. Show where the voltage drops are in both cases and how the same current produces torque.",
+        "check": "Place back EMF opposing the supply in the same circuit for both speeds. At 0 rad/s use 6 A, at 200 rad/s back EMF 8 V and current 2 A. Torque is proportional to current for a fixed motor constant.",
+        "order": [
+          "plan-first",
+          "uncued"
+        ]
+      },
+      {
+        "id": "monotone-stack-witness",
+        "title": "Monotone Stack Finds the Next Greater Value",
+        "family": "algorithmic state transitions",
+        "exposure": "New prompt family",
+        "prompt": "Using [5,2,4,3,6], show how scanning left to right with a decreasing stack assigns the next greater value to each index. Explain why the arrival of 6 can resolve several waiting values at once and why an item popped earlier gets a different next greater value.",
+        "check": "2 resolves at 4 while 3,4,5 resolve at 6. Preserve identities and reading direction, show the stack before 4 and 6, and keep 6 unresolved on end of scan.",
+        "order": [
+          "uncued",
+          "plan-first"
+        ]
+      }
+    ]
+  },
+  "contracts": {
+    "uncued": "2045864578b183d9ccefb4ed256f5cbfc63dc52399de304d2563c2ed6755f8e9",
+    "plan-first": "b10e55e6e2a17ea056bc5e676dee26316a155bac10105909c59a817c4e1c8616"
+  }
+}

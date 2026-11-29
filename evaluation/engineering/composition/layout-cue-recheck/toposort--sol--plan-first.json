@@ -1,0 +1,59 @@
+{
+  "id": "toposort",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "plan-first",
+  "sourceBatch": "composition/layout-cue",
+  "source": "toposort--sol--plan-first.json",
+  "originalStatus": "complete",
+  "rawSha256": "4c9bafaafb0fa96461dc0251031c8b02da25771e8b946fd33580e6730713e332",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "A Dependency Cycle Leaves No Task Ready",
+      "title": "Illustrative build graph. Arrows point from prerequisite to dependent.",
+      "height": 460,
+      "views": [
+        {
+          "label": "Acyclic: Build Can Proceed",
+          "cyclic": false
+        },
+        {
+          "label": "Cyclic: Build Stalls",
+          "cyclic": true
+        }
+      ],
+      "program": "const blue='#245c9c', teal='#007b70', red='#b72f42', ink='#263445', gray='#728095', pale='#dce4ed'; const X=f=>w*f; const p={S:[X(.50),63],A:[X(.28),143],B:[X(.72),143],T:[X(.50),215]}; const r=17; function edge(a,b,tone=gray){const [x,y]=a,[u,v]=b,d=Math.hypot(u-x,v-y),dx=(u-x)/d,dy=(v-y)/d;fig.arrow([x+r*dx,y+r*dy],[u-(r+3)*dx,v-(r+3)*dy],tone);} for(const [a,b] of [['S','A'],['S','B'],['A','T'],['B','T']])edge(p[a],p[b]); if(view.cyclic){const x=X(.11);fig.path([[p.A[0]-r,143],[x,143],[x,63],[p.S[0]-r-3,63]],red,'none',2);fig.arrow([x,63],[p.S[0]-r-3,63],red);fig.text(X(.08),31,'Added: A → S',14,red,'start');} for(const n of ['S','A','B','T']){fig.circle(...p[n],r,n==='S'?blue:ink);fig.text(p[n][0],p[n][1]+5,n,15,'#ffffff');} fig.text(X(.50),31,'Shared dependency',14,blue); fig.line([X(.08),250],[X(.92),250],pale,1); fig.text(X(.08),274,'Last task built',14,ink,'start');fig.text(X(.57),274,'Ready next',14,ink,'start'); function row(i,built,ready,tone){const y=300+i*28;fig.text(X(.08),y,built,15,built==='S'?blue:ink,'start');fig.text(X(.57),y,ready,15,tone,'start');} if(!view.cyclic){row(0,'None','S',blue);row(1,'S','A, B',teal);row(2,'A','B',teal);row(3,'B','T',teal);row(4,'T','None · all built',ink);fig.text(X(.08),440,'One valid order: S → A → B → T',15,ink,'start');}else{row(0,'None','None · 4 unbuilt',red);fig.text(X(.08),346,'S waits for A; A waits for S.',15,red,'start');fig.text(X(.08),374,'B waits for S; T waits for A and B.',15,ink,'start');fig.text(X(.08),440,'No task can start.',15,red,'start');}"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 33,
+        "clipped": [
+          "One valid order: S → A → B → T",
+          "No task can start."
+        ],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 117,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 117,
+      "renderMs": 117.18
+    }
+  ],
+  "totalMs": 117,
+  "charsPerSecond": 16209,
+  "status": "complete"
+}

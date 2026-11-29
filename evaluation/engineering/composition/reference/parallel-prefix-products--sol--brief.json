@@ -1,0 +1,89 @@
+{
+  "id": "parallel-prefix-products",
+  "model": "gpt-6.2-sol",
+  "condition": "brief",
+  "commands": [],
+  "prompt": "Explain the inclusive parallel prefix product of [2,3,5,7,11,13,17,19]. In round k every position multiplies its old value by the old value 2^k slots to the left if that slot exists. Show why this doubles the length covered by each partial product and why reading newly written values in the same round would break the result. Choose what to write out in full so the labels stay readable.",
+  "instructionsSha256": "de0f6cb106175f7d0be817a0f29f7e4f26c00986bf302e0d631122fe088ccfc9",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain the inclusive parallel prefix product of [2,3,5,7,11,13,17,19]. In round k every position multiplies its old value by the old value 2^k slots to the left if that slot exists. Show why this doubles the length covered by each partial product and why reading newly written values in the same round would break the result. Choose what to write out in full so the labels stay readable."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 6764,
+  "usage": {
+    "input_tokens": 902,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 953,
+    "output_tokens_details": {
+      "reasoning_tokens": 268
+    },
+    "total_tokens": 1855,
+    "attribution": {
+      "items": {
+        "msg_099685a44042de7d016b0c3a49632087d29485661adb54e313": {
+          "input_tokens": 107,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 107,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_099685a44042de7d016b0c3a4fc6b887d284034ec8d0b80d60": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 685,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 685
+            }
+          ]
+        },
+        "rs_099685a44042de7d016b0c3a4fac7887d28867ec3c254f6b7d": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 268
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 648,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      },
+      "server_instructions": {
+        "input_tokens": 145,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+      }
+    }
+  },
+  "error": "Expected a list with 1–8 entries.",
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"Inclusive Parallel Prefix Product: Each Snapshot Round Doubles the Coverage\",\n  \"composition\": {\n    \"rows\": [[\"rounds\"], [\"coverage\", \"hazard\"]]\n  },\n  \"roles\": {\n    \"last\": [\"teal\", \"Rightmost partial product\"],\n    \"wrong\": [\"red\", \"Incorrect same-round read\"]\n  },\n  \"blocks\": {\n    \"rounds\": {\n      \"kind\": \"matrix\",\n      \"title\": \"Start With One Factor per Slot; Read Only From the Previous Row\",\n      \"cols\": [\"Slot 0\", \"Slot 1\", \"Slot 2\", \"Slot 3\", \"Slot 4\", \"Slot 5\", \"Slot 6\", \"Slot 7\"],\n      \"rows\": [\"Input\", \"$k=0$: offset 1\", \"$k=1$: offset 2\", \"$k=2$: offset 4\"],\n      \"values\": [\n        [2, 3, 5, 7, 11, 13, 17, [19, \"@last\"]],\n        [2, 6, 15, 35, 77, 143, 221, [323, \"@last\"]],\n        [2, 6, 30, 210, 1155, 5005, 17017, [46189, \"@last\"]],\n        [2, 6, 30, 210, 2310, 30030, 510510, [9699690, \"@last\"]]\n      ]\n    },\n    \"coverage\": {\n      \"kind\": \"steps\",\n      \"title\": \"Why the Coverage Doubles\",\n      \"items\": [\n        [\"Join neighboring blocks\", \"At offset $d=2^k$, the old product at slot $i$ covers up to $d$ factors ending at $i$. Its left partner ends at $i-d$, just before that block starts. The blocks touch without overlapping, so their product covers up to $2d$ factors.\", \"@last\"],\n        [\"Stop at the left edge\", \"A missing partner means the slot already reaches slot 0. At slot 7, coverage grows from $1$ to $2$ to $4$ to $8$ factors. The final row gives the product from slot 0 through each slot, inclusive.\", \"@last\"]\n      ]\n    },\n    \"hazard\": {\n      \"kind\": \"steps\",\n      \"title\": \"Why Same-Round Reads Break the Result\",\n      \"items\": [\n        [\"Correct snapshot read at slot 2\", \"In round $k=0$, slot 2 uses the old value at slot 1: $5\\\\times 3=15$.\", \"blue\"],\n        [\"Wrong left-to-right overwrite\", \"If slot 1 has already been overwritten with $2\\\\times 3=6$, slot 2 gets $5\\\\times 6=30$. The extra factor $2$ arrived a round early. In the next round, slot 2 multiplies by slot 0 and gets $60$ instead of $30$, counting the $2$ twice.\", \"@wrong\"]\n      ]\n    }\n  }\n}",
+  "status": "failed",
+  "elapsedMs": 20068
+}

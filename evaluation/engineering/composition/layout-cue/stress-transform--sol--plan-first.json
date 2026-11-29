@@ -1,0 +1,192 @@
+{
+  "id": "stress-transform",
+  "model": "gpt-6.2-sol",
+  "condition": "plan-first",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "A 45° Element Rotation Sweeps 90° on Mohr’s Circle",
+      "title": "Worked example: illustrative uniaxial tension of 100 MPa along x",
+      "rows": [
+        [
+          "element"
+        ],
+        [
+          "circle"
+        ]
+      ],
+      "roles": {
+        "normal": [
+          "blue",
+          "Normal traction"
+        ],
+        "shear": [
+          "orange",
+          "Shear traction"
+        ]
+      },
+      "blocks": {
+        "element": {
+          "kind": "vector",
+          "height": 260,
+          "program": "const s=w/1000, P=(x,y)=>[s*x,132+s*(y-132)], N=colors.normal.ink, S=colors.shear.ink, K='#202938', G='#667085', L='#aab4c2'; const text=(x,y,t,z=18,c=K,a='middle')=>fig.text(...P(x,y),t,z,c,a), line=(a,b,c=L,z=1.5)=>fig.line(P(...a),P(...b),c,z), arr=(a,b,c)=>fig.arrow(P(...a),P(...b),c), path=(p,c,f='none',z=2)=>fig.path(p.map(q=>P(...q)),c,f,z); text(200,25,'Original Element: $\\\\theta=0°$',20); text(635,25,'Rotated Element: $\\\\theta=45°$',20); path([[151,81],[249,81],[249,179],[151,179],[151,81]],K,'#f1f5f9'); arr([249,130],[376.28,130],N); arr([151,130],[23.72,130],N); text(312,113,'$100$ MPa',17,N); text(200,205,'No shear; top and bottom faces are traction-free.',16); text(390,149,'$+x$',16,G,'start'); const d=49*Math.SQRT2, a=[620+d/2,130-d/2], b=[a[0]+45,a[1]-45], c=[a[0]+90,a[1]]; path([[620,130-d],[620+d,130],[620,130+d],[620-d,130],[620,130-d]],K,'#f1f5f9'); line([620,130],[620+d,130],L); line([620,130],a,L); const arc=Array.from({length:19},(_,i)=>[620+27*Math.cos(i*Math.PI/72),130-27*Math.sin(i*Math.PI/72)]); path(arc,G,'none',1.4); text(655,120,'$45°$',13,G); arr([620,130],[584,94],G); text(575,89,\"$+y'$\",14,G); arr(a,c,K); arr(a,b,N); arr(b,c,S); text(665,54,'$\\\\sigma_n=50$ MPa',17,N); text(800,69,'$\\\\tau=-50$ MPa',17,S,'start'); text(800,102,'$|\\\\mathbf{t}|=70.7$ MPa',16,K,'start'); text(728,198,\"Traction on the $+x'$ face still points along $+x$.\",17); text(500,242,'The applied stress stays fixed. Rotating the face changes how its traction splits into normal and tangential components.',17);"
+        },
+        "circle": {
+          "kind": "vector",
+          "height": 315,
+          "program": "const s=w/1000, P=(x,y)=>[s*x,145+s*(y-145)], N=colors.normal.ink, S=colors.shear.ink, K='#202938', G='#667085', L='#c2cad5'; const text=(x,y,t,z=18,c=K,a='middle')=>fig.text(...P(x,y),t,z,c,a), line=(a,b,c=L,z=1.5)=>fig.line(P(...a),P(...b),c,z), arr=(a,b,c)=>fig.arrow(P(...a),P(...b),c), dot=(x,y,r,c)=>fig.circle(...P(x,y),r,c); const cx=295, cy=143, r=100; text(25,26,'Mohr’s Circle',21,K,'start'); arr([170,cy],[488,cy],G); arr([195,273],[195,32],G); text(499,148,'$\\\\sigma_n$ (MPa)',17,K,'start'); text(211,38,'$\\\\tau$ (MPa)',17,K,'start'); fig.path(Array.from({length:121},(_,i)=>P(cx+r*Math.cos(i*Math.PI/60),cy+r*Math.sin(i*Math.PI/60))),G,'none',2); line([cx,cy],[cx,cy+r],L); fig.path(Array.from({length:25},(_,i)=>P(cx+44*Math.cos(i*Math.PI/48),cy+44*Math.sin(i*Math.PI/48))),K,'none',1.7); arr([cx+7,cy+43.4],[cx,cy+44],K); text(354,192,'$2\\\\theta=90°$',16); dot(cx,cy,3,G); text(cx,129,'$(50,0)$',15,G); text(183,133,'$0$',15,G,'end'); dot(cx+r,cy,6,N); text(411,109,'$\\\\theta=0°$',16,N,'start'); text(411,130,'$(100,0)$',16,N,'start'); dot(cx,cy+r,6,S); text(cx+15,270,'$\\\\theta=45°$: $(50,-50)$',17,S,'start'); text(618,78,'Follow the same face on the circle',19,K,'start'); text(618,114,'$\\\\sigma_n=50+50\\\\cos(2\\\\theta)$ MPa',18,N,'start'); text(618,145,'$\\\\tau=-50\\\\sin(2\\\\theta)$ MPa',18,S,'start'); text(618,186,\"Here $\\\\tau$ is positive along $+y'$ on the $+x'$ face.\",16,G,'start'); text(618,213,'With positive shear plotted up, the point moves clockwise.',16,G,'start'); text(618,250,'At 45°, the normal stress is half the applied stress,',16,K,'start'); text(618,274,'and the shear magnitude reaches its maximum: 50 MPa.',16,K,'start');"
+        }
+      },
+      "height": 658,
+      "span": "full",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "element",
+              "x": 24,
+              "width": 952,
+              "height": 260
+            }
+          ]
+        },
+        {
+          "top": 318,
+          "blocks": [
+            {
+              "id": "circle",
+              "x": 24,
+              "width": 952,
+              "height": 315
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "Rotate a tiny planar material element through 45 degrees in uniaxial tension. Link the changing normal and shear tractions to Mohr’s circle.",
+  "instructionsSha256": "b10e55e6e2a17ea056bc5e676dee26316a155bac10105909c59a817c4e1c8616",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Rotate a tiny planar material element through 45 degrees in uniaxial tension. Link the changing normal and shear tractions to Mohr’s circle."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 20261,
+  "firstRenderedPanelMs": 46495,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 46495,
+      "renderMs": 309.67
+    }
+  ],
+  "usage": {
+    "input_tokens": 1424,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 2240,
+    "output_tokens_details": {
+      "reasoning_tokens": 776
+    },
+    "total_tokens": 3664,
+    "attribution": {
+      "items": {
+        "msg_0a180ed95064e2e7016b0c3d1a77fc87d2905304de31a99bf3": {
+          "input_tokens": 48,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 48,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0a180ed95064e2e7016b0c3d2dd48c87d281536c32c80b00b5": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1464,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1464
+            }
+          ]
+        },
+        "rs_0a180ed95064e2e7016b0c3d27e53c87d2a5744fc75ec34f60": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        },
+        "rs_0a180ed95064e2e7016b0c3d2dd49087d2b0fab2f123dd6ff9": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 260
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1374,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 46496,
+  "charsPerSecond": 144,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"A 45° Element Rotation Sweeps 90° on Mohr’s Circle\",\n  \"title\": \"Worked example: illustrative uniaxial tension of 100 MPa along $x$\",\n  \"rows\": [[\"element\"], [\"circle\"]],\n  \"roles\": {\n    \"normal\": [\"blue\", \"Normal traction\"],\n    \"shear\": [\"orange\", \"Shear traction\"]\n  },\n  \"blocks\": {\n    \"element\": {\n      \"kind\": \"vector\",\n      \"height\": 260,\n      \"program\": \"const s=w/1000, P=(x,y)=>[s*x,132+s*(y-132)], N=colors.normal.ink, S=colors.shear.ink, K='#202938', G='#667085', L='#aab4c2'; const text=(x,y,t,z=18,c=K,a='middle')=>fig.text(...P(x,y),t,z,c,a), line=(a,b,c=L,z=1.5)=>fig.line(P(...a),P(...b),c,z), arr=(a,b,c)=>fig.arrow(P(...a),P(...b),c), path=(p,c,f='none',z=2)=>fig.path(p.map(q=>P(...q)),c,f,z); text(200,25,'Original Element: $\\\\\\\\theta=0°$',20); text(635,25,'Rotated Element: $\\\\\\\\theta=45°$',20); path([[151,81],[249,81],[249,179],[151,179],[151,81]],K,'#f1f5f9'); arr([249,130],[376.28,130],N); arr([151,130],[23.72,130],N); text(312,113,'$100$ MPa',17,N); text(200,205,'No shear; top and bottom faces are traction-free.',16); text(390,149,'$+x$',16,G,'start'); const d=49*Math.SQRT2, a=[620+d/2,130-d/2], b=[a[0]+45,a[1]-45], c=[a[0]+90,a[1]]; path([[620,130-d],[620+d,130],[620,130+d],[620-d,130],[620,130-d]],K,'#f1f5f9'); line([620,130],[620+d,130],L); line([620,130],a,L); const arc=Array.from({length:19},(_,i)=>[620+27*Math.cos(i*Math.PI/72),130-27*Math.sin(i*Math.PI/72)]); path(arc,G,'none',1.4); text(655,120,'$45°$',13,G); arr([620,130],[584,94],G); text(575,89,\\\"$+y'$\\\",14,G); arr(a,c,K); arr(a,b,N); arr(b,c,S); text(665,54,'$\\\\\\\\sigma_n=50$ MPa',17,N); text(800,69,'$\\\\\\\\tau=-50$ MPa',17,S,'start'); text(800,102,'$|\\\\\\\\mathbf{t}|=70.7$ MPa',16,K,'start'); text(728,198,\\\"Traction on the $+x'$ face still points along $+x$.\\\",17); text(500,242,'The applied stress stays fixed. Rotating the face changes how its traction splits into normal and tangential components.',17);\"\n    },\n    \"circle\": {\n      \"kind\": \"vector\",\n      \"height\": 315,\n      \"program\": \"const s=w/1000, P=(x,y)=>[s*x,145+s*(y-145)], N=colors.normal.ink, S=colors.shear.ink, K='#202938', G='#667085', L='#c2cad5'; const text=(x,y,t,z=18,c=K,a='middle')=>fig.text(...P(x,y),t,z,c,a), line=(a,b,c=L,z=1.5)=>fig.line(P(...a),P(...b),c,z), arr=(a,b,c)=>fig.arrow(P(...a),P(...b),c), dot=(x,y,r,c)=>fig.circle(...P(x,y),r,c); const cx=295, cy=143, r=100; text(25,26,'Mohr’s Circle',21,K,'start'); arr([170,cy],[488,cy],G); arr([195,273],[195,32],G); text(499,148,'$\\\\\\\\sigma_n$ (MPa)',17,K,'start'); text(211,38,'$\\\\\\\\tau$ (MPa)',17,K,'start'); fig.path(Array.from({length:121},(_,i)=>P(cx+r*Math.cos(i*Math.PI/60),cy+r*Math.sin(i*Math.PI/60))),G,'none',2); line([cx,cy],[cx,cy+r],L); fig.path(Array.from({length:25},(_,i)=>P(cx+44*Math.cos(i*Math.PI/48),cy+44*Math.sin(i*Math.PI/48))),K,'none',1.7); arr([cx+7,cy+43.4],[cx,cy+44],K); text(354,192,'$2\\\\\\\\theta=90°$',16); dot(cx,cy,3,G); text(cx,129,'$(50,0)$',15,G); text(183,133,'$0$',15,G,'end'); dot(cx+r,cy,6,N); text(411,109,'$\\\\\\\\theta=0°$',16,N,'start'); text(411,130,'$(100,0)$',16,N,'start'); dot(cx,cy+r,6,S); text(cx+15,270,'$\\\\\\\\theta=45°$: $(50,-50)$',17,S,'start'); text(618,78,'Follow the same face on the circle',19,K,'start'); text(618,114,'$\\\\\\\\sigma_n=50+50\\\\\\\\cos(2\\\\\\\\theta)$ MPa',18,N,'start'); text(618,145,'$\\\\\\\\tau=-50\\\\\\\\sin(2\\\\\\\\theta)$ MPa',18,S,'start'); text(618,186,\\\"Here $\\\\\\\\tau$ is positive along $+y'$ on the $+x'$ face.\\\",16,G,'start'); text(618,213,'With positive shear plotted up, the point moves clockwise.',16,G,'start'); text(618,250,'At 45°, the normal stress is half the applied stress,',16,K,'start'); text(618,274,'and the shear magnitude reaches its maximum: 50 MPa.',16,K,'start');\"\n    }\n  }\n}",
+  "status": "complete",
+  "elapsedMs": 46496,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 30,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 30,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "stress-transform--sol--plan-first.png",
+    "sha256": "a917c9ec100208be135958505742ad875caae6d20e2badea9835c48bbe9e1a3a"
+  }
+}

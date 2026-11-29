@@ -1,0 +1,207 @@
+{
+  "id": "parallel-prefix-products",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "catalog",
+  "sourceBatch": "composition/reference",
+  "source": "parallel-prefix-products--sol--catalog.json",
+  "originalStatus": "complete",
+  "rawSha256": "c1faf4c57eba81785f79b4873b652eae9cddc1bf155ea306cc81396ab5486ef3",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Parallel Prefix Products Double Their Coverage",
+      "rows": [
+        [
+          "input"
+        ],
+        [
+          "coverage"
+        ],
+        [
+          "result"
+        ],
+        [
+          "overwrite"
+        ]
+      ],
+      "roles": {
+        "left": [
+          "orange",
+          "Old block from the left"
+        ],
+        "right": [
+          "blue",
+          "Old block at the current slot"
+        ],
+        "mixed": [
+          "red",
+          "New value read too soon"
+        ]
+      },
+      "blocks": {
+        "input": {
+          "kind": "matrix",
+          "title": "Worked Example",
+          "cols": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "rows": [
+            "Input by slot"
+          ],
+          "values": [
+            [
+              2,
+              3,
+              5,
+              7,
+              11,
+              13,
+              17,
+              19
+            ]
+          ]
+        },
+        "coverage": {
+          "kind": "vector",
+          "title": "Follow the Product Ending at Slot 8",
+          "height": 310,
+          "program": "const x0=0.19*w, dx=0.066*w, end=x0+8*dx; const c='#202833'; const L=colors.left,R=colors.right; fig.text(x0-13,25,'Input slot',15,c,'end'); for(let j=0;j<8;j++){fig.text(x0+(j+0.5)*dx,25,String(j+1),16,c);fig.line([x0+j*dx,36],[x0+j*dx,237],'#e3e7eb',1);} fig.line([end,36],[end,237],'#e3e7eb',1); fig.text(end+16,25,'New value at slot 8',15,c,'start'); function block(a,b,y,label,role){const x=x0+(a-1)*dx;const bw=(b-a+1)*dx;draw('rect',{x:x+1,y:y-17,width:bw-2,height:34,rx:4,fill:role.fill,stroke:role.ink});fig.text(x+bw/2,y+6,label,17,role.ink);} const rows=[[65,7,7,8,'$17$','$19$','$323$'],[135,5,6,7,'$143$','$323$','$46{,}189$'],[205,1,4,5,'$210$','$46{,}189$','$9{,}699{,}690$']]; rows.forEach(([y,a,b,d,left,right,result],k)=>{fig.text(x0-13,y-1,'Round '+k,17,c,'end');fig.text(x0-13,y+18,'Offset '+(2**k),14,c,'end');block(a,b,y,left,L);block(d,8,y,right,R);fig.text(end+16,y+6,result,18,c,'start');fig.text(end+16,y+25,(2**(k+1))+' factors',14,c,'start');}); fig.text(10,266,'The offset equals the old block length: the two blocks touch but do not overlap.',17,c,'start'); fig.text(10,293,'Round $k$ joins two blocks of up to $2^k$ factors, covering $2^{k+1}$ unless clipped at slot 1.',17,c,'start');"
+        },
+        "result": {
+          "kind": "matrix",
+          "title": "After Round 2, Each Slot Contains the Product From Slot 1 Through Itself",
+          "cols": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "rows": [
+            "Inclusive product"
+          ],
+          "values": [
+            [
+              2,
+              6,
+              30,
+              210,
+              2310,
+              30030,
+              510510,
+              9699690
+            ]
+          ]
+        },
+        "overwrite": {
+          "kind": "steps",
+          "title": "Why Every Read Must Use the Old Row",
+          "items": [
+            [
+              "Round 0, using old values",
+              "Slot 3 reads the old slot 2: $5\\times3=15$. It covers slots 2–3.",
+              "@left"
+            ],
+            [
+              "Round 0, overwriting left to right",
+              "Slot 2 has already become $3\\times2=6$. Slot 3 reads that new value and gets $5\\times6=30$, pulling in slot 1 a round early.",
+              "@mixed"
+            ],
+            [
+              "The error carries forward",
+              "In round 1, slot 3 still multiplies by slot 1. That counts the factor $2$ twice: $30\\times2=60$ instead of $15\\times2=30$.",
+              "@mixed"
+            ]
+          ]
+        }
+      },
+      "height": 1006,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "input",
+              "x": 24,
+              "width": 952,
+              "height": 121
+            }
+          ]
+        },
+        {
+          "top": 179,
+          "blocks": [
+            {
+              "id": "coverage",
+              "x": 24,
+              "width": 952,
+              "height": 354
+            }
+          ]
+        },
+        {
+          "top": 558,
+          "blocks": [
+            {
+              "id": "result",
+              "x": 24,
+              "width": 952,
+              "height": 149
+            }
+          ]
+        },
+        {
+          "top": 732,
+          "blocks": [
+            {
+              "id": "overwrite",
+              "x": 24,
+              "width": 952,
+              "height": 249
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 91,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 259,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 259,
+      "renderMs": 140.8
+    }
+  ],
+  "totalMs": 259,
+  "charsPerSecond": 11022,
+  "status": "complete"
+}

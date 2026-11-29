@@ -1,0 +1,105 @@
+{
+  "id": "surface-flux-decomposition",
+  "condition": "space3d",
+  "model": "local",
+  "mode": "local",
+  "sourceBytes": 1008,
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Only the Normal Component Contributes to Flux",
+      "rows": [
+        "direction",
+        "outcomes"
+      ],
+      "roles": {
+        "field": [
+          "blue",
+          "Field"
+        ],
+        "flux": [
+          "teal",
+          "Across the Surface"
+        ]
+      },
+      "blocks": {
+        "direction": {
+          "kind": "vector",
+          "title": "Resolve the Field at the Surface",
+          "height": 356,
+          "program": "\nconst p=fig.space3d([34,42,w-68,h-78],[[-1,-1,0],[2,2,3]]) ;\nconst wind=colors.field.ink,normal=colors.flux.ink,plane=colors.neutral.ink;\np.path([[-1,-1,0],[1,-1,0],[1,1,0],[-1,1,0]],plane,'#e6ecee',2);\np.arrow([0,0,0],[2,1,3],wind);\np.arrow([0,0,0],[2,1,0],colors.neutral.ink);\np.arrow([2,1,0],[2,1,3],normal);\np.arrow([-.76,-.76,0],[-.76,-.76,1.35],plane);\np.label([-.76,-.76,1.35],'Surface Normal',plane);\np.label([1.5,.75,2.25],'Field (2, 1, 3)',wind);\np.label([2,1,1.7],'Normal Component 3',normal);\np.label([1,1,0],'Area 4',plane);\n"
+        },
+        "outcomes": {
+          "kind": "steps",
+          "style": "results",
+          "items": [
+            [
+              "Along the Surface",
+              "0",
+              "neutral"
+            ],
+            [
+              "Across the Surface",
+              "3 × 4 = 12",
+              "@flux"
+            ]
+          ]
+        }
+      },
+      "height": 579,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "direction",
+              "x": 24,
+              "width": 952,
+              "height": 400
+            }
+          ]
+        },
+        {
+          "top": 458,
+          "blocks": [
+            {
+              "id": "outcomes",
+              "x": 24,
+              "width": 952,
+              "height": 96
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 11,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 110,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 110,
+      "renderMs": 109.34
+    }
+  ],
+  "totalMs": 110,
+  "charsPerSecond": 9193,
+  "status": "complete"
+}

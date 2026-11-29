@@ -1,0 +1,56 @@
+{
+  "id": "rotated-cylinder-projection",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "extended",
+  "sourceBatch": "composition/spatial-extension",
+  "source": "rotated-cylinder-projection--sol--extended.json",
+  "originalStatus": "complete",
+  "rawSha256": "7bd8617bf6942ae2400c8e1cd03b724f58965dcb116412ed917ce8e9c2a0246c",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Why a Tilted Circle Looks Like an Ellipse",
+      "height": 510,
+      "roles": {
+        "along": [
+          "blue",
+          "Diameter Along the Tilt Axis"
+        ],
+        "across": [
+          "orange",
+          "Diameter Across the Tilt Axis"
+        ]
+      },
+      "program": "const B=colors.blue.ink,O=colors.orange.ink,K='#182638',M='#526477',G='#aab8c6'; const txt=(x,y,s,n=16,c=K,a='start')=>fig.text(x,y,s,n,c,a); const head=(x,y,s)=>draw('text',{x,y,fill:K,'font-size':23,'font-weight':700},s); const dash=(a,b,c,w=1.4)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':w,'stroke-dasharray':'4 5'}); const dot=(a,c)=>fig.circle(a[0],a[1],4,c); head(25,33,'Tilted Disk in 3D'); txt(25,59,'Radius $4$ · Tilted $60°$ about a line parallel to $x$',15,M); head(536,33,'Straight-Down View'); txt(536,59,'Orthographic image on the $XY$ plane',15,M); fig.line([512,19],[512,397],'#e2e8ef',1); const p=fig.space3d([28,75,453,289],[[-5,-5,0],[5,5,8]]); const C=[0,0,4], A=[-4,0,4], D=[4,0,4], E=[0,-2,4-2*Math.sqrt(3)], F=[0,2,4+2*Math.sqrt(3)]; const flat=([x,y])=>[x,y,0]; const rim=Array.from({length:97},(_,i)=>{const t=i*Math.PI/48;return [4*Math.cos(t),2*Math.sin(t),4+2*Math.sqrt(3)*Math.sin(t)];}); p.path([[-5,-5,0],[5,-5,0],[5,5,0],[-5,5,0],[-5,-5,0]],'#c5d1de','#f1f5f9'); p.path(rim.map(flat),'#899aab','#e1eaf2'); p.line(flat(A),flat(D),B,2.5); p.line(flat(E),flat(F),O,2.5); for(const [q,c] of [[A,B],[D,B],[E,O],[F,O]]){dash(p.at(q),p.at(flat(q)),c);dot(p.at(flat(q)),c);} p.path(rim,'#344b64','#fff'); p.line(A,D,B,3.5); p.line(E,F,O,3.5); for(const [q,c] of [[A,B],[D,B],[E,O],[F,O]])dot(p.at(q),c); dot(p.at(C),K); txt(25,392,'Dashed lines drop parallel to $z$: $(x,y,z)\\\\mapsto(x,y)$.',15,M); const cx=727,cy=211,s=35,rx=4*s,ry=2*s; draw('ellipse',{cx,cy,rx,ry,fill:'#f1f5f9',stroke:'#344b64','stroke-width':2}); fig.arrow([559,cy],[886,cy],G); fig.arrow([cx,303],[cx,101],G); txt(891,cy+5,'$x$',16,M); txt(cx+10,105,'$y$',16,M); const L=[cx-rx,cy],R=[cx+rx,cy],T=[cx,cy-ry],U=[cx,cy+ry]; fig.line(L,R,B,3.5); fig.line(T,U,O,3.5); for(const [q,c] of [[L,B],[R,B],[T,O],[U,O]])dot(q,c); dot([cx,cy],K); const dy=329, dx=922; for(const x of [L[0],R[0]]){dash([x,cy+7],[x,dy],B,1);fig.line([x,dy-5],[x,dy+5],B,1.8);} fig.line([L[0],dy],[R[0],dy],B,1.8); txt(cx,354,'$8$',19,B,'middle'); for(const y of [T[1],U[1]]){dash([cx+7,y],[dx,y],O,1);fig.line([dx-5,y],[dx+5,y],O,1.8);} fig.line([dx,T[1]],[dx,U[1]],O,1.8); txt(dx+14,cy+6,'$4$',19,O); draw('rect',{x:25,y:414,width:950,height:77,rx:12,fill:'#f4f7fb'}); fig.line([510,428],[510,477],'#dbe4ed',1); draw('text',{x:45,y:441,fill:B,'font-size':16,'font-weight':700},'Along the Tilt Axis'); txt(45,469,'Already horizontal: $2(4)=8$.',18,K); draw('text',{x:533,y:441,fill:O,'font-size':16,'font-weight':700},'Across the Tilt Axis'); txt(533,469,'Keep only the horizontal part: $2(4)\\\\cos 60°=4$.',18,K);",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 13,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 152,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 152,
+      "renderMs": 152.05
+    }
+  ],
+  "totalMs": 152,
+  "charsPerSecond": 19009,
+  "status": "complete"
+}

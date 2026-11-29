@@ -1,0 +1,218 @@
+{
+  "id": "reachability-garbage-cycle",
+  "model": "gpt-6.2-sol",
+  "condition": "without",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Reachability Reclaims Unreachable Cycles",
+      "rows": [
+        [
+          "heap"
+        ],
+        [
+          "marking"
+        ]
+      ],
+      "roles": {
+        "live": "teal",
+        "cycle": "purple"
+      },
+      "blocks": {
+        "heap": {
+          "kind": "vector",
+          "height": 225,
+          "views": [
+            {
+              "label": "Naive Reference Counting",
+              "rule": "count"
+            },
+            {
+              "label": "Reachability Marking",
+              "rule": "mark"
+            }
+          ],
+          "program": "const count=view.rule==='count', ink=colors.neutral.ink, live=colors.live, cycle=colors.cycle; const r=.17*w,a=.48*w,b=.82*w, top=49, bottom=132; function node(x,y,name,role,status){draw('circle',{cx:x,cy:y,r:22,fill:role.fill,stroke:role.ink,'stroke-width':1.5}); fig.text(x,y+6,name,19,role.ink,'middle'); fig.text(x,y+43,status,14,role.ink,'middle');} function pair(y,role){fig.arrow([a+23,y-8],[b-23,y-8],role.ink); fig.arrow([b-23,y+8],[a+23,y+8],role.ink);} draw('rect',{x:r-36,y:top-17,width:72,height:34,rx:8,fill:colors.neutral.fill,stroke:ink}); fig.text(r,top+5,'Root',15,ink,'middle'); fig.arrow([r+37,top],[a-23,top],ink); pair(top,live); pair(bottom,cycle); node(a,top,'A',live,count?'Count: 2':'Marked'); node(b,top,'B',live,count?'Count: 1':'Marked'); node(a,bottom,'X',cycle,count?'Count: 1':'Unmarked'); node(b,bottom,'Y',cycle,count?'Count: 1':'Unmarked'); fig.text(w/2,208,count?'X ↔ Y stays: neither count is zero.':'X ↔ Y is swept: neither was reached.',16,cycle.ink,'middle');"
+        },
+        "marking": {
+          "kind": "steps",
+          "title": "How Marking Stops",
+          "numbered": true,
+          "style": "sequence",
+          "items": [
+            [
+              "Seed From the Root",
+              "Marked: $\\{A\\}$",
+              "@live",
+              "The root points to A. Queue A for scanning."
+            ],
+            [
+              "Scan A",
+              "Marked: $\\{A,B\\}$",
+              "@live",
+              "A points to B. Mark B and queue it for scanning."
+            ],
+            [
+              "Scan B and Stop",
+              "Marked: $\\{A,B\\}$",
+              "@live",
+              "B points back to A, which is already marked. Nothing is added, the queue is empty, and X and Y remain unmarked."
+            ]
+          ]
+        }
+      },
+      "height": 524,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 8,
+          "blocks": [
+            {
+              "id": "heap",
+              "x": 24,
+              "width": 952,
+              "height": 225
+            }
+          ]
+        },
+        {
+          "top": 258,
+          "blocks": [
+            {
+              "id": "marking",
+              "x": 24,
+              "width": 952,
+              "height": 241
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "Explain why garbage collection by reachability can reclaim a cycle that naive reference counting retains. There is one root pointing to A; A points to B; B points back to A. Separate objects X and Y point to each other and have no path from the root. Show the same heap to explain both rules, including the iteration when marking stops.",
+  "instructionsSha256": "81f89149199fbff4c721fd79ebd659f060bc95797146770fbbda4e9bdccf27b7",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain why garbage collection by reachability can reclaim a cycle that naive reference counting retains. There is one root pointing to A; A points to B; B points back to A. Separate objects X and Y point to each other and have no path from the root. Show the same heap to explain both rules, including the iteration when marking stops."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "996dcb83c9c6ea8eb7c3cf709f6df0b9c81b943741993fc1494923dcf2c8a607",
+  "firstTextMs": 13755,
+  "firstRenderedPanelMs": 23425,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 23425,
+      "renderMs": 117.54
+    }
+  ],
+  "usage": {
+    "input_tokens": 1271,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1092,
+    "output_tokens_details": {
+      "reasoning_tokens": 423
+    },
+    "total_tokens": 2363,
+    "attribution": {
+      "items": {
+        "msg_05e6de369c81cf16016b0c46c992e887d2a785d2ba7fa449c9": {
+          "input_tokens": 86,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 86,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_05e6de369c81cf16016b0c46d6ef4087d28779478a1fdb9076": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 669,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 669
+            }
+          ]
+        },
+        "rs_05e6de369c81cf16016b0c46d6ef4087d2816e9fb89fc2b5a6": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 423
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1183,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 23638,
+  "charsPerSecond": 203,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"Reachability Reclaims Unreachable Cycles\",\n  \"rows\": [[\"heap\"], [\"marking\"]],\n  \"roles\": {\n    \"live\": \"teal\",\n    \"cycle\": \"purple\"\n  },\n  \"blocks\": {\n    \"heap\": {\n      \"kind\": \"vector\",\n      \"height\": 225,\n      \"views\": [\n        {\"label\": \"Naive Reference Counting\", \"rule\": \"count\"},\n        {\"label\": \"Reachability Marking\", \"rule\": \"mark\"}\n      ],\n      \"program\": \"const count=view.rule==='count', ink=colors.neutral.ink, live=colors.live, cycle=colors.cycle; const r=.17*w,a=.48*w,b=.82*w, top=49, bottom=132; function node(x,y,name,role,status){draw('circle',{cx:x,cy:y,r:22,fill:role.fill,stroke:role.ink,'stroke-width':1.5}); fig.text(x,y+6,name,19,role.ink,'middle'); fig.text(x,y+43,status,14,role.ink,'middle');} function pair(y,role){fig.arrow([a+23,y-8],[b-23,y-8],role.ink); fig.arrow([b-23,y+8],[a+23,y+8],role.ink);} draw('rect',{x:r-36,y:top-17,width:72,height:34,rx:8,fill:colors.neutral.fill,stroke:ink}); fig.text(r,top+5,'Root',15,ink,'middle'); fig.arrow([r+37,top],[a-23,top],ink); pair(top,live); pair(bottom,cycle); node(a,top,'A',live,count?'Count: 2':'Marked'); node(b,top,'B',live,count?'Count: 1':'Marked'); node(a,bottom,'X',cycle,count?'Count: 1':'Unmarked'); node(b,bottom,'Y',cycle,count?'Count: 1':'Unmarked'); fig.text(w/2,208,count?'X ↔ Y stays: neither count is zero.':'X ↔ Y is swept: neither was reached.',16,cycle.ink,'middle');\"\n    },\n    \"marking\": {\n      \"kind\": \"steps\",\n      \"title\": \"How Marking Stops\",\n      \"numbered\": true,\n      \"style\": \"sequence\",\n      \"items\": [\n        [\"Seed From the Root\", \"Marked: $\\\\{A\\\\}$\", \"@live\", \"The root points to A. Queue A for scanning.\"],\n        [\"Scan A\", \"Marked: $\\\\{A,B\\\\}$\", \"@live\", \"A points to B. Mark B and queue it for scanning.\"],\n        [\"Scan B and Stop\", \"Marked: $\\\\{A,B\\\\}$\", \"@live\", \"B points back to A, which is already marked. Nothing is added, the queue is empty, and X and Y remain unmarked.\"]\n      ]\n    }\n  }\n}",
+  "status": "complete",
+  "elapsedMs": 23638,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 38,
+        "clipped": [
+          "X ↔ Y stays: neither count is zero.",
+          "X ↔ Y is swept: neither was reached."
+        ],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 38,
+          "clipped": [
+            "X ↔ Y stays: neither count is zero.",
+            "X ↔ Y is swept: neither was reached."
+          ],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "reachability-garbage-cycle--sol--without.png",
+    "sha256": "a973cf6303450e38074499898ad0841586d0bb01b14ddf2e8a8914294724235a"
+  }
+}

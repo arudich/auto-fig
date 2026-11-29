@@ -1,0 +1,132 @@
+{
+  "id": "toposort",
+  "model": "gpt-6.2-sol",
+  "condition": "uncued",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "A Dependency Cycle Stops the Build",
+      "title": "",
+      "height": 474,
+      "program": "const ink='#182633', gray='#52616d', edge='#667786', done='#12645d', ready='#185da2', red='#b32239'; function node(x,y,label,fill,stroke){draw('rect',{x:x-85,y:y-19,width:170,height:38,rx:7,fill,stroke,'stroke-width':2});fig.text(x,y+5,label,15,stroke);} fig.text(500,24,'Illustrative build · Arrows point from prerequisite to dependent task',16,gray); fig.line([500,49],[500,426],'#d6dfe5',1); function panel(dx,cycle){const X=x=>x+dx; const arrow=(x1,y1,x2,y2,c=edge)=>fig.arrow([X(x1),y1],[X(x2),y2],c); fig.text(X(240),63,cycle?'One Dependency Added':'Original Build Graph',22,ink); fig.text(X(240),91,'Same completed tasks: S → B',16,done); arrow(215,139,144,193); arrow(265,139,336,193); arrow(144,231,215,285,cycle?red:edge); arrow(336,231,265,285); if(cycle){fig.path([[X(155),304],[X(20),304],[X(20),212]],red,'none',2);arrow(20,212,37,212,red);fig.text(X(83),332,'Added: T → A',15,red);} node(X(240),120,'S · Generate header','#e3f3ef',done); node(X(122),212,'A · Compile parser',cycle?'#fdecef':'#e9f3fd',cycle?red:ready); node(X(358),212,'B · Compile lexer','#e3f3ef',done); node(X(240),304,'T · Link program','#f3f5f7',gray); fig.text(X(240),371,cycle?'Ready: 0 tasks':'Ready: 1 task (A)',21,cycle?red:ready); fig.text(X(240),403,cycle?'Stalled: A waits for T, and T waits for A.':'Valid build order: S → B → A → T',17,ink);} panel(10,false);panel(510,true); fig.text(500,453,'A task is ready only when all its prerequisites are complete.',16,gray);"
+    }
+  ],
+  "prompt": "Use a build graph with a shared dependency. Contrast a valid build order with the moment a dependency cycle leaves no ready task.",
+  "instructionsSha256": "2045864578b183d9ccefb4ed256f5cbfc63dc52399de304d2563c2ed6755f8e9",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Use a build graph with a shared dependency. Contrast a valid build order with the moment a dependency cycle leaves no ready task."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 10498,
+  "firstRenderedPanelMs": 20970,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 20970,
+      "renderMs": 141.01
+    }
+  ],
+  "usage": {
+    "input_tokens": 1358,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 876,
+    "output_tokens_details": {
+      "reasoning_tokens": 290
+    },
+    "total_tokens": 2234,
+    "attribution": {
+      "items": {
+        "msg_0e39f6189741cf6c016b0c3cfcd03487d2b48e6898e6f8b14d": {
+          "input_tokens": 42,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 42,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0e39f6189741cf6c016b0c3d06e0bc87d281abac02a3ad36c4": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 586,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 586
+            }
+          ]
+        },
+        "rs_0e39f6189741cf6c016b0c3d06e0c087d2a728ee2bec2fbf06": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 290
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1314,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 21203,
+  "charsPerSecond": 151,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"A Dependency Cycle Stops the Build\",\n  \"title\": \"\",\n  \"height\": 474,\n  \"program\": \"const ink='#182633', gray='#52616d', edge='#667786', done='#12645d', ready='#185da2', red='#b32239'; function node(x,y,label,fill,stroke){draw('rect',{x:x-85,y:y-19,width:170,height:38,rx:7,fill,stroke,'stroke-width':2});fig.text(x,y+5,label,15,stroke);} fig.text(500,24,'Illustrative build · Arrows point from prerequisite to dependent task',16,gray); fig.line([500,49],[500,426],'#d6dfe5',1); function panel(dx,cycle){const X=x=>x+dx; const arrow=(x1,y1,x2,y2,c=edge)=>fig.arrow([X(x1),y1],[X(x2),y2],c); fig.text(X(240),63,cycle?'One Dependency Added':'Original Build Graph',22,ink); fig.text(X(240),91,'Same completed tasks: S → B',16,done); arrow(215,139,144,193); arrow(265,139,336,193); arrow(144,231,215,285,cycle?red:edge); arrow(336,231,265,285); if(cycle){fig.path([[X(155),304],[X(20),304],[X(20),212]],red,'none',2);arrow(20,212,37,212,red);fig.text(X(83),332,'Added: T → A',15,red);} node(X(240),120,'S · Generate header','#e3f3ef',done); node(X(122),212,'A · Compile parser',cycle?'#fdecef':'#e9f3fd',cycle?red:ready); node(X(358),212,'B · Compile lexer','#e3f3ef',done); node(X(240),304,'T · Link program','#f3f5f7',gray); fig.text(X(240),371,cycle?'Ready: 0 tasks':'Ready: 1 task (A)',21,cycle?red:ready); fig.text(X(240),403,cycle?'Stalled: A waits for T, and T waits for A.':'Valid build order: S → B → A → T',17,ink);} panel(10,false);panel(510,true); fig.text(500,453,'A task is ready only when all its prerequisites are complete.',16,gray);\"\n}",
+  "status": "complete",
+  "elapsedMs": 21203,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 19,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 19,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "toposort--sol--uncued.png",
+    "sha256": "0a8413d57c96ca14702e9d6f024ee0aa886e0483d6092cc5c76b4e767a88c6b7"
+  }
+}

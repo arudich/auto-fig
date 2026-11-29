@@ -1,0 +1,47 @@
+{
+  "id": "domain-stencil-halos",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "compose",
+  "sourceBatch": "composition/architecture",
+  "source": "domain-stencil-halos--sol--compose.json",
+  "originalStatus": "complete",
+  "rawSha256": "a0bfe4ecb6bbb5f7feae8ae47fe995aaf967bcb7b66b59115d9281ba6d23872f",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "A Three-Point Stencil Needs a Halo at the Tile Boundary",
+      "key": "Blue: Tile A · Orange: Tile B · Heavy outline: read from a halo",
+      "height": 450,
+      "program": "const blue='#185a9d',orange='#a54812',paleBlue='#e9f3fd',paleOrange='#fff0e5',ink='#182536',gray='#596779'; const x=i=>260+88*i; const edge=(x(3)+x(4))/2; const owner=i=>i<4?blue:orange; const fill=i=>i<4?paleBlue:paleOrange; const rect=(cx,cy,ww,hh,f,s,sw)=>draw('rect',{x:cx-ww/2,y:cy-hh/2,width:ww,height:hh,rx:5,fill:f,stroke:s,'stroke-width':sw}); fig.text(25,30,'Input position $i$',18,ink,'start'); fig.text((x(0)+x(3))/2,30,'Tile A owns 0–3',20,blue); fig.text((x(4)+x(7))/2,30,'Tile B owns 4–7',20,orange); for(let i=0;i<8;i++){rect(x(i),67,76,34,fill(i),owner(i),1);fig.text(x(i),73,String(i),19,owner(i));} for(let y=47;y<302;y+=12) fig.line([edge,y],[edge,y+6],gray,1.5); fig.text(25,112,'Each output reads $j-1, j, j+1$',17,gray,'start'); const rows=[{j:3,y:150,tile:'A',remote:4},{j:4,y:214,tile:'B',remote:3},{j:2,y:278,tile:'A',remote:-1}]; for(const r of rows){fig.text(25,r.y+5,'Tile '+r.tile+' · $j='+r.j+'$',19,owner(r.j),'start'); for(let i=r.j-1;i<=r.j+1;i++){const halo=i===r.remote;rect(x(i),r.y,76,34,fill(i),owner(i),halo?3.5:1);fig.text(x(i),r.y+6,'$u_'+i+'$',19,owner(i));if(halo)fig.text(x(i),r.y+37,'halo copy',14,owner(i));} if(r.remote<0)fig.text(x(4)-30,r.y+5,'All three reads are local',17,gray,'start');} fig.line([25,318],[956,318],'#c8d1dc',1); fig.text(25,348,'Exchange before computing boundary outputs',20,ink,'start'); fig.text(edge-88,382,'A sends $u_3$',18,blue,'end'); fig.arrow([edge-64,376],[edge+64,376],blue); fig.text(edge+88,382,'B stores $u_3$ in its left halo',18,blue,'start'); fig.text(edge+88,419,'B sends $u_4$',18,orange,'start'); fig.arrow([edge+64,413],[edge-64,413],orange); fig.text(edge-88,419,'A stores $u_4$ in its right halo',18,orange,'end');",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 32,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 158,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 158,
+      "renderMs": 157.94
+    }
+  ],
+  "totalMs": 158,
+  "charsPerSecond": 12318,
+  "status": "complete"
+}

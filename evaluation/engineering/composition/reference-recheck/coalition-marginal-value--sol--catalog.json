@@ -1,0 +1,241 @@
+{
+  "id": "coalition-marginal-value",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "catalog",
+  "sourceBatch": "composition/reference",
+  "source": "coalition-marginal-value--sol--catalog.json",
+  "originalStatus": "complete",
+  "rawSha256": "91faec9e2d2e0d2950826c29e43a550c36b193d8443300aa2b05d2853ffa26a7",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Shapley Values Average Marginal Gains",
+      "title": "Illustrative example · All contributions are in points.",
+      "rows": [
+        [
+          "rule"
+        ],
+        [
+          "orders"
+        ],
+        [
+          "shares"
+        ]
+      ],
+      "roles": {
+        "solo": [
+          "blue",
+          "Fixed Solo Contribution"
+        ],
+        "bonus": [
+          "orange",
+          "Shared A–B Bonus"
+        ],
+        "share": [
+          "teal",
+          "Final Shapley Share"
+        ]
+      },
+      "blocks": {
+        "rule": {
+          "kind": "steps",
+          "items": [
+            [
+              "Fixed in Every Order",
+              "$A$ adds 2, $B$ adds 0, and $C$ adds 1 from their solo contributions.",
+              "@solo"
+            ],
+            [
+              "Depends on Arrival Order",
+              "Credit the 6-point bonus to whichever of $A$ and $B$ arrives second: that arrival first puts both in the coalition. $C$ can arrive anywhere.",
+              "@bonus"
+            ]
+          ]
+        },
+        "orders": {
+          "kind": "matrix",
+          "title": "Group the Six Equally Likely Orders by Who Completes the Pair",
+          "cols": [
+            "Relative Order",
+            "Probability",
+            "Bonus to A",
+            "Bonus to B",
+            "Bonus to C"
+          ],
+          "values": [
+            [
+              "A before B",
+              "$3/6$",
+              [
+                "0",
+                "@bonus"
+              ],
+              [
+                "6",
+                "@bonus"
+              ],
+              [
+                "0",
+                "@bonus"
+              ]
+            ],
+            [
+              "B before A",
+              "$3/6$",
+              [
+                "6",
+                "@bonus"
+              ],
+              [
+                "0",
+                "@bonus"
+              ],
+              [
+                "0",
+                "@bonus"
+              ]
+            ],
+            [
+              "Average bonus",
+              "",
+              [
+                "3",
+                "@bonus"
+              ],
+              [
+                "3",
+                "@bonus"
+              ],
+              [
+                "0",
+                "@bonus"
+              ]
+            ]
+          ]
+        },
+        "shares": {
+          "kind": "matrix",
+          "title": "Average Marginal Gain = Solo Contribution + Average Bonus",
+          "cols": [
+            "Worker",
+            "Solo Contribution",
+            "Average Bonus",
+            "Shapley Share"
+          ],
+          "values": [
+            [
+              "A",
+              [
+                "2",
+                "@solo"
+              ],
+              [
+                "3",
+                "@bonus"
+              ],
+              [
+                "5",
+                "@share"
+              ]
+            ],
+            [
+              "B",
+              [
+                "0",
+                "@solo"
+              ],
+              [
+                "3",
+                "@bonus"
+              ],
+              [
+                "3",
+                "@share"
+              ]
+            ],
+            [
+              "C",
+              [
+                "1",
+                "@solo"
+              ],
+              [
+                "0",
+                "@bonus"
+              ],
+              [
+                "1",
+                "@share"
+              ]
+            ]
+          ]
+        }
+      },
+      "height": 659,
+      "span": "full",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "rule",
+              "x": 24,
+              "width": 952,
+              "height": 157
+            }
+          ]
+        },
+        {
+          "top": 215,
+          "blocks": [
+            {
+              "id": "orders",
+              "x": 24,
+              "width": 952,
+              "height": 197
+            }
+          ]
+        },
+        {
+          "top": 437,
+          "blocks": [
+            {
+              "id": "shares",
+              "x": 24,
+              "width": 952,
+              "height": 197
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 48,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 122,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 122,
+      "renderMs": 2.24
+    }
+  ],
+  "totalMs": 122,
+  "charsPerSecond": 13963,
+  "status": "complete"
+}

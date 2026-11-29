@@ -1,0 +1,134 @@
+{
+  "id": "orbital-handoff-progression",
+  "model": "gpt-6.2-sol",
+  "condition": "app",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "hohmann",
+      "kind": "vector",
+      "headline": "Hohmann Transfer: The First Burn Raises the Orbit, the Second Makes It Circular",
+      "title": "From Radius 1 to Radius 2 Around the Same Central Body",
+      "titleRole": "subtitle",
+      "span": "full",
+      "height": 520,
+      "program": "const blue='#355f97', orange='#a4521d', teal='#146c5a', purple='#69468b', ink='#233348', gray='#596777'; const cx=263,cy=251,s=97,r1=1,r2=2,a=(r1+r2)/2,b=Math.sqrt(r1*r2),ex=cx-(r2-r1)*s/2; const A=[cx+s,cy],B=[cx-2*s,cy]; const t=(x,y,label,size=18,fill=ink,weight=400)=>draw('text',{x,y,fill,'font-size':size,'font-weight':weight},label); const ln=(x1,y1,x2,y2,c,width=2)=>draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':width}); const dot=(x,y,r,fill,stroke=fill)=>draw('circle',{cx:x,cy:y,r,fill,stroke,'stroke-width':2}); const ring=(r,c)=>draw('circle',{cx,cy,r:r*s,fill:'none',stroke:c,'stroke-width':3}); const craft=(x,y,angle)=>draw('path',{d:'M 13 0 L -9 -7 L -6 0 L -9 7 Z',transform:'translate('+x+' '+y+') rotate('+angle+')',fill:'white',stroke:ink,'stroke-width':2,'stroke-linejoin':'round'}); const flag=(x,y,label)=>{dot(x,y,12,'white',purple);draw('text',{x,y:y+5,fill:purple,'text-anchor':'middle','font-size':14,'font-weight':700},label);}; ring(r2,teal);ring(r1,blue);const arc='M '+A[0]+' '+cy+' A '+a*s+' '+b*s+' 0 0 0 '+B[0]+' '+cy;draw('path',{d:arc,fill:'none',stroke:orange,'stroke-width':4});draw('path',{d:'M '+B[0]+' '+cy+' A '+a*s+' '+b*s+' 0 0 0 '+A[0]+' '+cy,fill:'none',stroke:orange,'stroke-width':3,'stroke-dasharray':'8 7'});ln(B[0],cy,A[0],cy,'#9aa6b2',1.4);dot(cx,cy,6,ink);t(cx-51,cy-16,'Central Body',16,gray);t(149,cy+24,'r = 2',16,gray);t(293,cy+24,'r = 1',16,gray);dot(A[0],cy,5,'white',purple);dot(B[0],cy,5,'white',purple);fig.arrow([A[0],cy-5],[A[0],cy-65],purple);fig.arrow([B[0],cy+5],[B[0],cy+65],purple);flag(A[0]+23,cy-49,'1');flag(B[0]-23,cy+49,'2');const orbitCraft=(r,q)=>craft(cx+r*s*Math.cos(q),cy-r*s*Math.sin(q),-q*180/Math.PI-90);orbitCraft(r1,-0.91);craft(ex,cy-b*s,180);orbitCraft(r2,2.28);const q=4.27;craft(ex+a*s*Math.cos(q),cy-b*s*Math.sin(q),Math.atan2(-b*Math.cos(q),-a*Math.sin(q))*180/Math.PI);ln(31,475,58,475,blue,3);t(65,481,'Inner Circle',15);ln(166,475,193,475,orange,4);t(200,481,'Transfer Ellipse',15);ln(345,475,372,475,teal,3);t(379,481,'Outer Circle',15);craft(43,503,0);t(65,508,'Same Craft at Different Times',15,gray);ln(505,44,505,459,'#d6dfe8',1);const mu=1,vc=r=>Math.sqrt(mu/r),vt=r=>Math.sqrt(mu*(2/r-1/a)),f=v=>v.toFixed(3);t(535,60,'Tangential Speed in Normalized Units (μ = GM = 1)',17,gray);flag(547,105,'1');t(569,112,'Speed Up at the Inner Circle',23,ink,700);t(569,141,f(vc(r1))+' → '+f(vt(r1))+'    (Δv = +'+f(vt(r1)-vc(r1))+')',20,purple);t(569,167,'Burn along the motion, toward the top of the page.',16);t(569,191,'This raises the farthest point to radius 2.',17);flag(547,239,'2');t(569,246,'Speed Up Again at Radius 2',23,ink,700);t(569,275,f(vt(r2))+' → '+f(vc(r2))+'    (Δv = +'+f(vc(r2)-vt(r2))+')',20,purple);t(569,301,'Burn along the motion, toward the bottom of the page.',16);t(569,325,'This matches the speed needed for the outer circle.',17);draw('rect',{x:525,y:356,width:444,height:136,rx:10,fill:'#fff7ed',stroke:'#e9c8aa'});t(548,386,'Without Burn 2',22,orange,700);t(548,414,'The craft reaches radius 2 with no radial motion,',17);t(548,438,'but it is too slow to stay on the circle. Radius 2',17);t(548,462,'is a turning point: it falls back along the dashed arc.',17);"
+    }
+  ],
+  "prompt": "Explain the two impulses of a Hohmann transfer from a circular orbit of radius 1 to a larger circular orbit of radius 2 around the same central body. Show the same craft on the inner circle, transfer ellipse and outer circle. Make it clear where and in what direction the impulses act and why leaving out the second burn does not stay in the larger circle. Use normalized units if helpful.",
+  "instructionsSha256": "7dc90f187deab94ff6331655d17a3a0d878c41909de33f00a46248a7c369280c",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain the two impulses of a Hohmann transfer from a circular orbit of radius 1 to a larger circular orbit of radius 2 around the same central body. Show the same craft on the inner circle, transfer ellipse and outer circle. Make it clear where and in what direction the impulses act and why leaving out the second burn does not stay in the larger circle. Use normalized units if helpful."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 5363,
+  "firstRenderedPanelMs": 32271,
+  "panels": [
+    {
+      "id": "hohmann",
+      "kind": "vector",
+      "readyMs": 32271,
+      "renderMs": 133.9
+    }
+  ],
+  "usage": {
+    "input_tokens": 7476,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1528,
+    "output_tokens_details": {
+      "reasoning_tokens": 170
+    },
+    "total_tokens": 9004,
+    "attribution": {
+      "items": {
+        "msg_0d2b5f07d8671024016b0c3ffa3b0887d28dd0ea15ba0c3c19": {
+          "input_tokens": 97,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 97,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0d2b5f07d8671024016b0c3fff3a9c87d29a551fb4140c5c03": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1358,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1358
+            }
+          ]
+        },
+        "rs_0d2b5f07d8671024016b0c3fff294487d29dff6ac35b8faf46": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 170
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 7377,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 32358,
+  "charsPerSecond": 128,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"hohmann\",\"kind\":\"vector\",\"headline\":\"Hohmann Transfer: The First Burn Raises the Orbit, the Second Makes It Circular\",\"title\":\"From Radius 1 to Radius 2 Around the Same Central Body\",\"titleRole\":\"subtitle\",\"span\":\"full\",\"height\":520,\"program\":\"const blue='#355f97', orange='#a4521d', teal='#146c5a', purple='#69468b', ink='#233348', gray='#596777'; const cx=263,cy=251,s=97,r1=1,r2=2,a=(r1+r2)/2,b=Math.sqrt(r1*r2),ex=cx-(r2-r1)*s/2; const A=[cx+s,cy],B=[cx-2*s,cy]; const t=(x,y,label,size=18,fill=ink,weight=400)=>draw('text',{x,y,fill,'font-size':size,'font-weight':weight},label); const ln=(x1,y1,x2,y2,c,width=2)=>draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':width}); const dot=(x,y,r,fill,stroke=fill)=>draw('circle',{cx:x,cy:y,r,fill,stroke,'stroke-width':2}); const ring=(r,c)=>draw('circle',{cx,cy,r:r*s,fill:'none',stroke:c,'stroke-width':3}); const craft=(x,y,angle)=>draw('path',{d:'M 13 0 L -9 -7 L -6 0 L -9 7 Z',transform:'translate('+x+' '+y+') rotate('+angle+')',fill:'white',stroke:ink,'stroke-width':2,'stroke-linejoin':'round'}); const flag=(x,y,label)=>{dot(x,y,12,'white',purple);draw('text',{x,y:y+5,fill:purple,'text-anchor':'middle','font-size':14,'font-weight':700},label);}; ring(r2,teal);ring(r1,blue);const arc='M '+A[0]+' '+cy+' A '+a*s+' '+b*s+' 0 0 0 '+B[0]+' '+cy;draw('path',{d:arc,fill:'none',stroke:orange,'stroke-width':4});draw('path',{d:'M '+B[0]+' '+cy+' A '+a*s+' '+b*s+' 0 0 0 '+A[0]+' '+cy,fill:'none',stroke:orange,'stroke-width':3,'stroke-dasharray':'8 7'});ln(B[0],cy,A[0],cy,'#9aa6b2',1.4);dot(cx,cy,6,ink);t(cx-51,cy-16,'Central Body',16,gray);t(149,cy+24,'r = 2',16,gray);t(293,cy+24,'r = 1',16,gray);dot(A[0],cy,5,'white',purple);dot(B[0],cy,5,'white',purple);fig.arrow([A[0],cy-5],[A[0],cy-65],purple);fig.arrow([B[0],cy+5],[B[0],cy+65],purple);flag(A[0]+23,cy-49,'1');flag(B[0]-23,cy+49,'2');const orbitCraft=(r,q)=>craft(cx+r*s*Math.cos(q),cy-r*s*Math.sin(q),-q*180/Math.PI-90);orbitCraft(r1,-0.91);craft(ex,cy-b*s,180);orbitCraft(r2,2.28);const q=4.27;craft(ex+a*s*Math.cos(q),cy-b*s*Math.sin(q),Math.atan2(-b*Math.cos(q),-a*Math.sin(q))*180/Math.PI);ln(31,475,58,475,blue,3);t(65,481,'Inner Circle',15);ln(166,475,193,475,orange,4);t(200,481,'Transfer Ellipse',15);ln(345,475,372,475,teal,3);t(379,481,'Outer Circle',15);craft(43,503,0);t(65,508,'Same Craft at Different Times',15,gray);ln(505,44,505,459,'#d6dfe8',1);const mu=1,vc=r=>Math.sqrt(mu/r),vt=r=>Math.sqrt(mu*(2/r-1/a)),f=v=>v.toFixed(3);t(535,60,'Tangential Speed in Normalized Units (μ = GM = 1)',17,gray);flag(547,105,'1');t(569,112,'Speed Up at the Inner Circle',23,ink,700);t(569,141,f(vc(r1))+' → '+f(vt(r1))+'    (Δv = +'+f(vt(r1)-vc(r1))+')',20,purple);t(569,167,'Burn along the motion, toward the top of the page.',16);t(569,191,'This raises the farthest point to radius 2.',17);flag(547,239,'2');t(569,246,'Speed Up Again at Radius 2',23,ink,700);t(569,275,f(vt(r2))+' → '+f(vc(r2))+'    (Δv = +'+f(vc(r2)-vt(r2))+')',20,purple);t(569,301,'Burn along the motion, toward the bottom of the page.',16);t(569,325,'This matches the speed needed for the outer circle.',17);draw('rect',{x:525,y:356,width:444,height:136,rx:10,fill:'#fff7ed',stroke:'#e9c8aa'});t(548,386,'Without Burn 2',22,orange,700);t(548,414,'The craft reaches radius 2 with no radial motion,',17);t(548,438,'but it is too slow to stay on the circle. Radius 2',17);t(548,462,'is a turning point: it falls back along the dashed arc.',17);\"}",
+  "status": "complete",
+  "elapsedMs": 32358,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "hohmann",
+        "labelCount": 24,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "hohmann",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "hohmann",
+          "labelCount": 24,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "orbital-handoff-progression--sol--app.png",
+    "sha256": "6e2ad52047f90fbd5af9ba3cafe3479c8358b485be4689b78d3ac2eb141d4480"
+  }
+}

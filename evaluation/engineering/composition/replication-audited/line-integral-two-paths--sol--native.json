@@ -1,0 +1,157 @@
+{
+  "id": "line-integral-two-paths",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "sourceBatch": "composition/replication",
+  "source": "line-integral-two-paths--sol--native.json",
+  "originalStatus": "complete",
+  "rawSha256": "3afdbd37909dd285e2ecac0d789dda6645e656d4b445b57da45c6a24f911280b",
+  "rendererSha256": "6257b8cea0c68234c0972c2ffe3c33bd1b3ac82afa0d1de381e66018324344c0",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Different Paths, Same Work",
+      "rows": [
+        [
+          "contours"
+        ],
+        [
+          "work"
+        ],
+        [
+          "why"
+        ]
+      ],
+      "roles": {
+        "straight": [
+          "blue",
+          "Straight Path"
+        ],
+        "horizontal": [
+          "teal",
+          "Horizontal Leg"
+        ],
+        "vertical": [
+          "orange",
+          "Vertical Leg"
+        ]
+      },
+      "blocks": {
+        "contours": {
+          "kind": "vector",
+          "title": "Contours of $\\phi(x,y)=x^2+y^2$",
+          "height": 290,
+          "program": "const s=Math.min(113,(w/2-22)/3.25), y0=239; const ink=colors.black.ink, axis='#65758a', contour='#9aaabd'; const blue=colors.straight.ink, teal=colors.horizontal.ink, orange=colors.vertical.ink; for(let i=0;i<2;i++){ const mid=w*(i===0?0.25:0.75), x0=mid-1.16*s; const p=(x,y)=>[x0+s*x,y0-s*y]; const txt=(x,y,t,n,c,a)=>fig.text(...p(x,y),t,n,c,a); const seg=(a,b,c,k)=>fig.line(p(...a),p(...b),c,k); const arrow=(a,b,c)=>fig.arrow(p(...a),p(...b),c); fig.text(mid,23,i===0?'Straight Path':'X Then Y',17,ink,'middle'); seg([-.19,0],[2.70,0],axis,1); seg([0,-.14],[0,1.68],axis,1); txt(2.73,-.04,'x',14,axis,'start'); txt(0,1.75,'y',14,axis,'middle'); for(const x of [1,2])seg([x,-.034],[x,.034],axis,1); seg([-.034,1],[.034,1],axis,1); txt(-.085,1,'1',12,axis,'end'); txt(1,-.20,'1',12,axis,'middle'); if(i===0)txt(2,-.20,'2',12,axis,'middle'); for(const v of [1,4,5]){const r=Math.sqrt(v), end=Math.asin(Math.min(1,1.47/r)), pts=[]; for(let j=0;j<=64;j++){const t=end*j/64;pts.push(p(r*Math.cos(t),r*Math.sin(t)));} fig.path(pts,contour,'none',1.5); txt(r*Math.cos(end),r*Math.sin(end)+.105,String(v),13,axis,'middle');} if(i===0){seg([0,0],[2,1],blue,4);arrow([.94,.47],[1.28,.64],blue);txt(1.03,.74,'+5',15,blue,'middle');}else{seg([0,0],[2,0],teal,4);seg([2,0],[2,1],orange,4);arrow([.79,0],[1.18,0],teal);arrow([2,.33],[2,.62],orange);txt(.98,.18,'+4',15,teal,'middle');txt(2.12,.48,'+1',15,orange,'start');fig.circle(...p(2,0),4,ink);txt(2,-.22,'(2, 0)',14,ink,'middle');} fig.circle(...p(0,0),4,ink);fig.circle(...p(2,1),4,ink);txt(-.09,-.22,'(0, 0)',14,ink,'start');txt(2.12,1.06,'(2, 1)',14,ink,'start'); } fig.line([w/2,39],[w/2,272],'#dce3eb',1);"
+        },
+        "work": {
+          "kind": "steps",
+          "style": "compare",
+          "items": [
+            [
+              "Straight Path",
+              "$W=5-0=5$",
+              "@straight",
+              "The potential rises from $0$ at $(0,0)$ to $5$ at $(2,1)$."
+            ],
+            [
+              "X Then Y",
+              "$W=4+1=5$",
+              "black",
+              "Along $x$: $0\\to4$ gives $+4$. Along $y$: $4\\to5$ gives $+1$."
+            ]
+          ]
+        },
+        "why": {
+          "kind": "steps",
+          "style": "results",
+          "items": [
+            [
+              "Work Is the Change in Potential",
+              "$\\int_C \\mathbf F\\cdot d\\mathbf r=\\phi(2,1)-\\phi(0,0)=5$",
+              "neutral",
+              "Because $\\mathbf F=(2x,2y)=\\nabla\\phi$, the work on each leg is its change in $\\phi$. The intermediate value $4$ cancels when the legs are added."
+            ]
+          ]
+        }
+      },
+      "height": 740,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "contours",
+              "x": 24,
+              "width": 952,
+              "height": 334
+            }
+          ]
+        },
+        {
+          "top": 392,
+          "blocks": [
+            {
+              "id": "work",
+              "x": 24,
+              "width": 952,
+              "height": 134
+            }
+          ]
+        },
+        {
+          "top": 551,
+          "blocks": [
+            {
+              "id": "why",
+              "x": 24,
+              "width": 952,
+              "height": 164
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 41,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0,
+        "strokeLabelRisks": [
+          {
+            "text": "+4",
+            "primitive": "polyline"
+          },
+          {
+            "text": "+1",
+            "primitive": "polyline"
+          }
+        ],
+        "croppedGeometryCount": 0,
+        "croppedGeometry": []
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 447,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 447,
+      "renderMs": 119.8
+    }
+  ],
+  "totalMs": 448,
+  "charsPerSecond": 6602,
+  "status": "complete"
+}

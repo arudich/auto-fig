@@ -144,7 +144,7 @@ def measure(stage):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage',choices=['development','validation','validation-2','ablation','integration','fresh-transfer','state-tracks','final-fresh'])
+    parser.add_argument('stage',choices=['development','validation','validation-2','ablation','integration','fresh-transfer','state-tracks','final-fresh','shared-tracks-transfer'])
     parser.add_argument('action',choices=['prepare','measure'])
     args=parser.parse_args()
     if args.action=='prepare':

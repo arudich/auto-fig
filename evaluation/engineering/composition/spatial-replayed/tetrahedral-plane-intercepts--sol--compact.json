@@ -1,0 +1,118 @@
+{
+  "id": "tetrahedral-plane-intercepts",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "sourceBatch": "composition/spatial-extension",
+  "source": "tetrahedral-plane-intercepts--sol--compact.json",
+  "originalStatus": "complete",
+  "rawSha256": "dec07c7050758a315dbed19e301e3f051739438e558f5a721bcbbd7b8eee84d3",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Half the Height, One Quarter the Area",
+      "rows": [
+        [
+          "geometry"
+        ],
+        [
+          "calculation"
+        ]
+      ],
+      "roles": {
+        "base": [
+          "blue",
+          "Base at z = 0"
+        ],
+        "slice": [
+          "teal",
+          "Slice at z = 2"
+        ]
+      },
+      "blocks": {
+        "geometry": {
+          "kind": "vector",
+          "height": 488,
+          "program": "const blue=colors.base||colors.blue, teal=colors.slice||colors.teal, ink='#182638', muted='#516176', faint='#c1ccd8'; const X=[104,420],Y=[528,420],O=[270,347],C=[270,87]; const mid=(a,b)=>a.map((v,i)=>(v+b[i])/2); const U=mid(C,X),V=mid(C,Y),M=mid(C,O); const text=(x,y,s,n=17,c=ink,a='start',bold=false)=>draw('text',{x,y,fill:c,'font-size':n,'text-anchor':a,'font-weight':bold?700:400},s); const dashed=(a,b,c=faint)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':1.4,'stroke-dasharray':'5 5'}); const poly=(p,fill,opacity=1)=>draw('polygon',{points:p.map(q=>q.join(',')).join(' '),fill,'fill-opacity':opacity}); const edge=(a,b,c=muted,n=1.6)=>fig.line(a,b,c,n); const dot=(p,c=ink)=>fig.circle(p[0],p[1],3.5,c);\ntext(45,30,'The First-Octant Tetrahedron',22,ink,'start',true); text(45,56,'x/2 + y/3 + z/4 = 1',18,muted); edge([573,18],[573,467],'#dde5ec',1);\nedge([66,C[1]],[66,O[1]],faint,1.4); for(const [p,s] of [[C,'4'],[M,'2'],[O,'0']]) {dashed([66,p[1]],[p[0],p[1]]);edge([61,p[1]],[71,p[1]],muted,1.4);text(54,p[1]+5,s,16,muted,'end');} text(66,73,'z',17,muted,'middle',true);\npoly([C,X,Y],'#edf1f6',0.58); poly([C,O,Y],'#dce5ee',0.24); poly([O,X,Y],blue.fill); poly([M,U,V],teal.fill); dashed(C,M,muted); dashed(M,O,muted); dashed(O,X,blue.ink); dashed(O,Y,blue.ink); edge(C,X);edge(C,Y);edge(X,Y,blue.ink,2.7); for(const [a,b] of [[M,U],[U,V],[V,M]])edge(a,b,teal.ink,2.6); for(const p of [M,U,V])dot(p,teal.ink); for(const p of [O,X,Y])dot(p,blue.ink);dot(C); text(281,91,'(0, 0, 4)',17);text(270,337,'(0, 0, 0)',16,muted,'middle');text(104,448,'(2, 0, 0)',17,ink,'middle');text(528,448,'(0, 3, 0)',17,ink,'middle');text(316,404,'Triangular base',17,blue.ink,'middle',true); edge([369,262],[405,280],teal.ink,1.5);text(411,288,'Half-height slice',16,teal.ink,'start',true);\ntext(614,30,'Compare the Triangles from Above',21,ink,'start',true);text(614,56,'At z = 2, both legs are half as long.',17,muted);const A=[680,394],B=[860,394],D=[680,124],E=mid(A,B),F=mid(A,D),G=mid(B,D);poly([A,B,D],blue.fill);poly([A,E,F],teal.fill);for(const [a,b] of [[A,B],[B,D],[D,A]])edge(a,b,blue.ink,2.4);edge(F,G,blue.ink,1.4);edge(G,E,blue.ink,1.4);for(const [a,b] of [[A,E],[A,F],[F,E]])edge(a,b,teal.ink,2.7); for(const [p,s] of [[A,'0'],[E,'1'],[B,'2']]){edge(p,[p[0],p[1]+6],muted,1.2);text(p[0],421,s,16,muted,'middle');} for(const [p,s] of [[F,'1.5'],[D,'3']]){edge([p[0]-6,p[1]],p,muted,1.2);text(p[0]-12,p[1]+5,s,16,muted,'end');} text(882,400,'x',17,muted,'middle',true);text(680,107,'y',17,muted,'middle',true);text(710,372,'¼',26,teal.ink,'middle',true);text(780,458,'½ × ½ = ¼ of the base area',19,teal.ink,'middle',true);"
+        },
+        "calculation": {
+          "kind": "steps",
+          "style": "sequence",
+          "items": [
+            [
+              "Base Area",
+              "$A(0)=\\frac12(2)(3)=3$",
+              "@base"
+            ],
+            [
+              "Area at Height $z$",
+              "$A(z)=3(1-z/4)^2$, so $A(2)=\\frac34$",
+              "@slice"
+            ],
+            [
+              "Total Volume",
+              "$V=\\int_0^4 A(z)\\,dz=\\frac{3\\cdot4}{3}=4$ cubic units",
+              "black"
+            ]
+          ]
+        }
+      },
+      "height": 699,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "geometry",
+              "x": 24,
+              "width": 952,
+              "height": 488
+            }
+          ]
+        },
+        {
+          "top": 546,
+          "blocks": [
+            {
+              "id": "calculation",
+              "x": 24,
+              "width": 952,
+              "height": 128
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 33,
+        "clipped": [
+          "Compare the Triangles from Above"
+        ],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 191,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 191,
+      "renderMs": 124.38
+    }
+  ],
+  "totalMs": 191,
+  "charsPerSecond": 17602,
+  "status": "complete"
+}

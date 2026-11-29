@@ -1,0 +1,338 @@
+{
+  "id": "cyclic-remainder-witness",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "sourceBatch": "composition/production-comparison",
+  "source": "cyclic-remainder-witness--sol--native.json",
+  "originalStatus": "complete",
+  "rawSha256": "92424a3318290b0da9a0f770429c711a784c283e7e693111acf20177bdb7e287",
+  "rendererSha256": "a92d35849021814548fe929d39a06337463cc52242cddca4e62080323ea10793",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "One Flipped Bit Leaves a Nonzero Remainder",
+      "rows": [
+        [
+          "setup"
+        ],
+        [
+          "divide"
+        ],
+        [
+          "send"
+        ],
+        [
+          "receive"
+        ],
+        [
+          "verdict"
+        ]
+      ],
+      "roles": {
+        "generator": [
+          "purple",
+          "Aligned Generator"
+        ],
+        "remainder": [
+          "teal",
+          "Remainder Bits"
+        ],
+        "flip": [
+          "red",
+          "Flipped Bit"
+        ]
+      },
+      "data": {
+        "powers": [
+          "$x^6$",
+          "$x^5$",
+          "$x^4$",
+          "$x^3$",
+          "$x^2$",
+          "$x^1$",
+          "$x^0$"
+        ],
+        "alignedGenerator": [
+          [
+            1,
+            "@generator"
+          ],
+          0,
+          [
+            1,
+            "@generator"
+          ],
+          [
+            1,
+            "@generator"
+          ],
+          0,
+          0,
+          0
+        ]
+      },
+      "blocks": {
+        "setup": {
+          "kind": "steps",
+          "style": "compare",
+          "items": [
+            [
+              "Message",
+              "$1011 \\leftrightarrow x^3+x+1$"
+            ],
+            [
+              "Generator",
+              "$1011 \\leftrightarrow G(x)=x^3+x+1$",
+              "@generator"
+            ]
+          ]
+        },
+        "divide": {
+          "kind": "matrix",
+          "title": "1 · Append Three Zeros, Then Divide by XOR",
+          "cols": {
+            "$ref": "powers"
+          },
+          "rows": [
+            "Padded message",
+            "⊕ Generator shifted by 3",
+            "Remainder"
+          ],
+          "values": [
+            [
+              1,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            {
+              "$ref": "alignedGenerator"
+            },
+            [
+              0,
+              0,
+              0,
+              0,
+              [
+                0,
+                "@remainder"
+              ],
+              [
+                0,
+                "@remainder"
+              ],
+              [
+                0,
+                "@remainder"
+              ]
+            ]
+          ]
+        },
+        "send": {
+          "kind": "steps",
+          "style": "sequence",
+          "numbered": true,
+          "items": [
+            [
+              "Insert the Remainder",
+              "$1011$ with remainder $000$ gives $1011000$.",
+              "@remainder"
+            ],
+            [
+              "Flip the Second Bit From the Right",
+              "$1011000 \\rightarrow 1011010$ adds $x^1$ modulo 2.",
+              "@flip"
+            ]
+          ]
+        },
+        "receive": {
+          "kind": "matrix",
+          "title": "Receiver · Divide Both Words by the Same Generator",
+          "cols": {
+            "$ref": "powers"
+          },
+          "rows": [
+            "Unchanged word",
+            "⊕ Shifted generator",
+            "Remainder",
+            "Word with one flip",
+            "⊕ Shifted generator",
+            "Remainder"
+          ],
+          "values": [
+            [
+              1,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            {
+              "$ref": "alignedGenerator"
+            },
+            [
+              0,
+              0,
+              0,
+              0,
+              [
+                0,
+                "@remainder"
+              ],
+              [
+                0,
+                "@remainder"
+              ],
+              [
+                0,
+                "@remainder"
+              ]
+            ],
+            [
+              1,
+              0,
+              1,
+              1,
+              0,
+              [
+                1,
+                "@flip"
+              ],
+              0
+            ],
+            {
+              "$ref": "alignedGenerator"
+            },
+            [
+              0,
+              0,
+              0,
+              0,
+              [
+                0,
+                "@remainder"
+              ],
+              [
+                1,
+                "@flip"
+              ],
+              [
+                0,
+                "@remainder"
+              ]
+            ]
+          ]
+        },
+        "verdict": {
+          "kind": "steps",
+          "style": "results",
+          "items": [
+            [
+              "Unchanged",
+              "$000 \\leftrightarrow 0$: check passes.",
+              "@remainder"
+            ],
+            [
+              "One Bit Flipped",
+              "$010 \\leftrightarrow x$: error detected. Its degree is below 3, so division stops.",
+              "@flip"
+            ]
+          ]
+        }
+      },
+      "height": 958,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "setup",
+              "x": 24,
+              "width": 952,
+              "height": 89
+            }
+          ]
+        },
+        {
+          "top": 147,
+          "blocks": [
+            {
+              "id": "divide",
+              "x": 24,
+              "width": 952,
+              "height": 199
+            }
+          ]
+        },
+        {
+          "top": 371,
+          "blocks": [
+            {
+              "id": "send",
+              "x": 24,
+              "width": 952,
+              "height": 88
+            }
+          ]
+        },
+        {
+          "top": 484,
+          "blocks": [
+            {
+              "id": "receive",
+              "x": 24,
+              "width": 952,
+              "height": 313
+            }
+          ]
+        },
+        {
+          "top": 822,
+          "blocks": [
+            {
+              "id": "verdict",
+              "x": 24,
+              "width": 952,
+              "height": 111
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 104,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 225,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 225,
+      "renderMs": 5.17
+    }
+  ],
+  "totalMs": 225,
+  "charsPerSecond": 10665,
+  "status": "complete"
+}

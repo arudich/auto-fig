@@ -1,0 +1,59 @@
+{
+  "id": "queue-counts-to-backlog",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "without",
+  "sourceBatch": "composition/measurements-vector",
+  "source": "queue-counts-to-backlog--sol--without.json",
+  "originalStatus": "complete",
+  "rawSha256": "022dd5e2f601d51887a5784595e54e70fcb0915261f2b9f56e8f076f16d9599d",
+  "rendererSha256": "426569a9d4d3cea6d4a12cb1bcecabf23a7ad05d35377049adae702fe14b5373",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "The Gap Is the Backlog",
+      "height": 510,
+      "program": "const blue=colors.blue.ink, teal=colors.teal.ink, purple=colors.purple.ink, ink=colors.black.ink;\nfig.line([88,28],[118,28],blue,4); fig.text(130,28,'Arrivals $A(t)$',19,blue,'start');\nfig.line([316,28],[346,28],teal,4); fig.text(358,28,'Completions $D(t)$',19,teal,'start');\nfig.text(920,28,'Backlog $B(t)=A(t)-D(t)$',19,purple,'end');\nconst f=fig.axes([88,72,832,306],{x:[0,8],y:[0,14],xLabel:'Time $t$',yLabel:'Cumulative jobs',xTicks:[0,2,4,6,8],yTicks:[0,4,6,8,12]});\nconst A=t=>Math.min(3*t,12), D=t=>Math.min(2*t,12);\nf.band(A,D,0,6,colors.purple.fill);\nfor(const t of [2,4,6]){const [x,y]=f.at(t,D(t)); const [,bottom]=f.at(t,0); draw('line',{x1:x,y1:y,x2:x,y2:bottom,stroke:purple,'stroke-opacity':0.35,'stroke-width':1.5,'stroke-dasharray':'4 5'});}\nf.path([[0,0],[4,12],[8,12]],blue,'none',4);\nf.path([[0,0],[6,12]],teal,'none',4);\nconst [sx,sy]=f.at(6,12), [ex,ey]=f.at(8,12); draw('line',{x1:sx,y1:sy,x2:ex,y2:ey,stroke:teal,'stroke-width':4,'stroke-dasharray':'8 7'});\nfor(const [t,label] of [[2,'$6-4=2$'],[4,'$12-8=4$']]){const hi=f.at(t,A(t)), lo=f.at(t,D(t)); const x=hi[0], y=(hi[1]+lo[1])/2; fig.line(hi,lo,purple,3); for(const p of [hi,lo]){fig.line([x-6,p[1]],[x+6,p[1]],purple,3);} draw('rect',{x:x+12,y:y-15,width:110,height:30,rx:7,fill:'white',stroke:colors.purple.fill}); fig.text(x+67,y,label,17,purple,'middle');}\nfig.circle(sx,sy,6,purple); fig.line([sx+4,sy+5],[sx+18,sy+23],purple,1.5); fig.text(sx+23,sy+30,'Empty at $t=6$',17,purple,'start'); fig.text(sx+23,sy+53,'Both totals are 12.',15,ink,'start');\ndraw('rect',{x:88,y:440,width:832,height:53,rx:10,fill:colors.purple.fill});\nfig.text(108,466,'Why it drains',18,purple,'start'); fig.text(254,466,'After $t=4$, arrivals stop; completions clear 2 jobs per time unit until $t=6$.',17,ink,'start');",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 21,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0,
+        "strokeLabelRisks": [
+          {
+            "text": "$6-4=2$",
+            "primitive": "polyline"
+          },
+          {
+            "text": "$12-8=4$",
+            "primitive": "polyline"
+          }
+        ],
+        "croppedGeometryCount": 0,
+        "croppedGeometry": []
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 157,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 157,
+      "renderMs": 156.91
+    }
+  ],
+  "totalMs": 157,
+  "charsPerSecond": 12265,
+  "status": "complete"
+}

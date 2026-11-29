@@ -1,0 +1,278 @@
+{
+  "id": "composition-check-200",
+  "mode": "local",
+  "model": "local",
+  "condition": "layout",
+  "status": "complete",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "composition-check-200",
+      "kind": "composition",
+      "headline": "Check Shared Inputs and Their Changing Outcomes",
+      "rows": [
+        [
+          "first",
+          "second"
+        ]
+      ],
+      "numbered": false,
+      "roles": {
+        "input": [
+          "blue",
+          "Original Value"
+        ],
+        "result": [
+          "teal",
+          "New Value"
+        ]
+      },
+      "data": {
+        "measurements": [
+          2
+        ]
+      },
+      "blocks": {
+        "first": {
+          "kind": "vector",
+          "title": "Label the Signal Near Its Witness",
+          "height": 170,
+          "data": {
+            "$ref": "measurements"
+          },
+          "program": "\n                const p=[38,50];\n                fig.line([18,h/2],[w-18,h/2],colors.neutral.ink,3);\n                fig.circle(...p,8,colors.input.ink);\n                fig.callout(p,'Initial Reading '+data[0],colors.input.ink);\n                fig.callout([w/2,h/2],'Shared Reference',colors.result.ink);\n                "
+        },
+        "second": {
+          "kind": "graph",
+          "title": "Trace the Same Nodes Across a Link Update",
+          "height": 330,
+          "nodes": {
+            "A": [
+              0,
+              1,
+              "@input"
+            ],
+            "B": [
+              2,
+              1,
+              "@result"
+            ],
+            "C": [
+              0,
+              0,
+              "neutral"
+            ],
+            "D": [
+              2,
+              0,
+              "neutral"
+            ]
+          },
+          "views": [
+            {
+              "label": "Before",
+              "links": [
+                [
+                  "A",
+                  "B",
+                  "Request",
+                  "@input"
+                ],
+                [
+                  "B",
+                  "A",
+                  "Reply",
+                  "@result"
+                ],
+                [
+                  "A",
+                  "C",
+                  "Old path"
+                ],
+                [
+                  "C",
+                  "D",
+                  "Forward"
+                ]
+              ]
+            },
+            {
+              "label": "After",
+              "hide": [
+                "C"
+              ],
+              "links": [
+                [
+                  "A",
+                  "B",
+                  "Request",
+                  "@input"
+                ],
+                [
+                  "B",
+                  "D",
+                  "New path",
+                  "@result"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "height": 671,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "first",
+              "x": 24,
+              "width": 952,
+              "height": 214
+            }
+          ]
+        },
+        {
+          "top": 272,
+          "blocks": [
+            {
+              "id": "second",
+              "x": 24,
+              "width": 952,
+              "height": 374
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceSpec": {
+    "op": "panel",
+    "id": "composition-check-200",
+    "kind": "composition",
+    "headline": "Check Shared Inputs and Their Changing Outcomes",
+    "rows": [
+      [
+        "first",
+        "second"
+      ]
+    ],
+    "numbered": false,
+    "roles": {
+      "input": [
+        "blue",
+        "Original Value"
+      ],
+      "result": [
+        "teal",
+        "New Value"
+      ]
+    },
+    "data": {
+      "measurements": [
+        2
+      ]
+    },
+    "blocks": {
+      "first": {
+        "kind": "vector",
+        "title": "Label the Signal Near Its Witness",
+        "height": 170,
+        "data": {
+          "$ref": "measurements"
+        },
+        "program": "\n                const p=[38,50];\n                fig.line([18,h/2],[w-18,h/2],colors.neutral.ink,3);\n                fig.circle(...p,8,colors.input.ink);\n                fig.callout(p,'Initial Reading '+data[0],colors.input.ink);\n                fig.callout([w/2,h/2],'Shared Reference',colors.result.ink);\n                "
+      },
+      "second": {
+        "kind": "graph",
+        "title": "Trace the Same Nodes Across a Link Update",
+        "height": 330,
+        "nodes": {
+          "A": [
+            0,
+            1,
+            "@input"
+          ],
+          "B": [
+            2,
+            1,
+            "@result"
+          ],
+          "C": [
+            0,
+            0,
+            "neutral"
+          ],
+          "D": [
+            2,
+            0,
+            "neutral"
+          ]
+        },
+        "views": [
+          {
+            "label": "Before",
+            "links": [
+              [
+                "A",
+                "B",
+                "Request",
+                "@input"
+              ],
+              [
+                "B",
+                "A",
+                "Reply",
+                "@result"
+              ],
+              [
+                "A",
+                "C",
+                "Old path"
+              ],
+              [
+                "C",
+                "D",
+                "Forward"
+              ]
+            ]
+          },
+          {
+            "label": "After",
+            "hide": [
+              "C"
+            ],
+            "links": [
+              [
+                "A",
+                "B",
+                "Request",
+                "@input"
+              ],
+              [
+                "B",
+                "D",
+                "New path",
+                "@result"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "composition-check-200",
+        "labelCount": 21,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

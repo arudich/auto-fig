@@ -1,0 +1,83 @@
+{
+  "id": "coalition-marginal-value",
+  "model": "gpt-6.2-sol",
+  "condition": "brief",
+  "commands": [],
+  "prompt": "Draw what a Shapley value averages. Three workers A, B, C have solo contributions 2, 0, 1; completing a coalition containing both A and B adds a shared bonus of 6, independent of C. Explain how the bonus is distributed across different arrival orders and recover each person's final share. You can use symmetry instead of listing every permutation.",
+  "instructionsSha256": "de0f6cb106175f7d0be817a0f29f7e4f26c00986bf302e0d631122fe088ccfc9",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Draw what a Shapley value averages. Three workers A, B, C have solo contributions 2, 0, 1; completing a coalition containing both A and B adds a shared bonus of 6, independent of C. Explain how the bonus is distributed across different arrival orders and recover each person's final share. You can use symmetry instead of listing every permutation."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 6036,
+  "usage": {
+    "input_tokens": 742,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 628,
+    "output_tokens_details": {
+      "reasoning_tokens": 142
+    },
+    "total_tokens": 1370,
+    "attribution": {
+      "items": {
+        "msg_0320169f0b49df42016b0c3a86193c87d287601d208ad8c43c": {
+          "input_tokens": 92,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 92,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0320169f0b49df42016b0c3a8bd61c87d29d0a3c57523de79e": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 486,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 486
+            }
+          ]
+        },
+        "rs_0320169f0b49df42016b0c3a8bc09c87d28f83b7a2f796b289": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 142
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 648,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "Expected a list with 1–8 entries.",
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"Shapley Values Average What Each Worker Adds on Arrival\",\n  \"data\": {\n    \"solo\": [2, 0, 1],\n    \"bonus\": 6,\n    \"none\": 0,\n    \"halfBonus\": 3\n  },\n  \"roles\": {\n    \"A\": \"blue\",\n    \"B\": \"teal\",\n    \"C\": \"purple\"\n  },\n  \"composition\": {\n    \"rows\": [[\"orders\"], [\"shares\"]]\n  },\n  \"blocks\": {\n    \"orders\": {\n      \"kind\": \"matrix\",\n      \"title\": \"The Later of A and B Adds the Entire Bonus of 6, Wherever C Arrives\",\n      \"rows\": [\"A before B · 3 of 6 orders\", \"B before A · 3 of 6 orders\"],\n      \"cols\": [\"A’s added bonus\", \"B’s added bonus\", \"C’s added bonus\"],\n      \"values\": [\n        [[{\"$ref\": \"none\"}, \"@A\"], [{\"$ref\": \"bonus\"}, \"@B\"], [{\"$ref\": \"none\"}, \"@C\"]],\n        [[{\"$ref\": \"bonus\"}, \"@A\"], [{\"$ref\": \"none\"}, \"@B\"], [{\"$ref\": \"none\"}, \"@C\"]]\n      ]\n    },\n    \"shares\": {\n      \"kind\": \"matrix\",\n      \"title\": \"Average the Two Equally Likely Bonus Outcomes, Then Add the Solo Contribution\",\n      \"rows\": [\"Solo contribution in every order\", \"Average added bonus\", \"Shapley value\"],\n      \"cols\": [\"A\", \"B\", \"C\"],\n      \"values\": [\n        [[{\"$ref\": \"solo.0\"}, \"@A\"], [{\"$ref\": \"solo.1\"}, \"@B\"], [{\"$ref\": \"solo.2\"}, \"@C\"]],\n        [[{\"$ref\": \"halfBonus\"}, \"@A\"], [{\"$ref\": \"halfBonus\"}, \"@B\"], [{\"$ref\": \"none\"}, \"@C\"]],\n        [[\"$2+3=5$\", \"@A\"], [\"$0+3=3$\", \"@B\"], [\"$1+0=1$\", \"@C\"]]\n      ]\n    }\n  }\n}",
+  "status": "failed",
+  "elapsedMs": 13754
+}

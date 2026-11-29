@@ -1,0 +1,83 @@
+{
+  "id": "diagonal-cell-coverage",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "commands": [],
+  "prompt": "Use the segment from (0, 0.35) to (6, 2.75) on a unit-square grid to explain why one midpoint sample per column can miss cells actually crossed by a segment. Compare the midpoint sample's row with all rows the segment crosses in each column. Ignore contact at a corner or endpoint alone. Give the reader a way to see which cells the midpoint rule misses.",
+  "instructionsSha256": "ce9f70e16e8540fddbdfc732319b9b098585a8deb8b55c90cbb855fc25625c25",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Use the segment from (0, 0.35) to (6, 2.75) on a unit-square grid to explain why one midpoint sample per column can miss cells actually crossed by a segment. Compare the midpoint sample's row with all rows the segment crosses in each column. Ignore contact at a corner or endpoint alone. Give the reader a way to see which cells the midpoint rule misses."
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 11076,
+  "usage": {
+    "input_tokens": 953,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1130,
+    "output_tokens_details": {
+      "reasoning_tokens": 372
+    },
+    "total_tokens": 2083,
+    "attribution": {
+      "items": {
+        "msg_08553ec163581912016b0c32df5cc887d29c4e9008ae9cf221": {
+          "input_tokens": 99,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 99,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_08553ec163581912016b0c32ea127887d2b89bb65e8795408b": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 758,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 758
+            }
+          ]
+        },
+        "rs_08553ec163581912016b0c32e9fd5887d28552ebccae2dca7d": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 372
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 852,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "Use Unicode for mathematical notation in the headline, title or key. Place typeset equations inside the drawing.",
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Midpoint Sampling Misses Two Crossed Cells\",\n  \"title\": \"Worked example: segment from $(0, 0.35)$ to $(6, 2.75)$ on a unit-square grid\",\n  \"key\": \"Blue dots: midpoint samples. Blue cells: crossed and sampled. Orange cells: crossed but missed.\",\n  \"height\": 600,\n  \"program\": \"const s=120, left=185, bottom=410; const X=x=>left+s*x, Y=y=>bottom-s*y; const f=x=>0.35+0.4*x; const ink='#172435', blue='#1d5c9e', orange='#9a4209', grid='#99a7b4'; const cols=Array.from({length:6},(_,c)=>{const mid=Math.floor(f(c+0.5)); const rows=[0,1,2].filter(r=>Math.max(r,f(c))<Math.min(r+1,f(c+1))); return {c,mid,rows};}); for(const {c,mid,rows} of cols){for(const r of rows){draw('rect',{x:X(c),y:Y(r+1),width:s,height:s,fill:r===mid?'#dceeff':'#ffd8ae'});}} for(let c=0;c<=6;c++){fig.line([X(c),Y(0)],[X(c),Y(3)],grid,1.2);fig.text(X(c),432,String(c),15,ink);} for(let r=0;r<=3;r++){fig.line([X(0),Y(r)],[X(6),Y(r)],grid,1.2);fig.text(169,Y(r)+5,String(r),15,ink,'end');} fig.text(169,30,'$y$ (grid units)',15,ink,'end'); fig.text(925,432,'$x$ (grid units)',15,ink,'start'); for(let r=0;r<3;r++)fig.text(144,Y(r+0.5)+5,'Row '+r,16,ink,'end'); fig.line([X(0),Y(f(0))],[X(6),Y(f(6))],ink,4); for(const {c,mid,rows} of cols){const x=c+0.5; fig.circle(X(x),Y(f(x)),8,'#ffffff');fig.circle(X(x),Y(f(x)),5.5,blue);for(const r of rows.filter(r=>r!==mid))fig.text(X(x),Y(r+0.5)+6,'Missed',18,orange);} const tracks=[['Column $c$',467,({c})=>String(c)],['Midpoint row',500,({mid})=>String(mid)],['All crossed rows',533,({rows})=>rows.join(', ')]]; for(const [label,y,value] of tracks){fig.line([20,y-22],[X(6),y-22],'#d9e0e7',1);fig.text(169,y,label,17,ink,'end');for(const col of cols){const color=y===500?blue:y===533&&col.rows.length>1?orange:ink;fig.text(X(col.c+0.5),y,value(col),18,color);}} fig.text(500,576,'Only cells containing a positive-length piece of the segment count; touching a corner or endpoint alone does not.',16,ink);\"\n}",
+  "status": "failed",
+  "elapsedMs": 23679
+}

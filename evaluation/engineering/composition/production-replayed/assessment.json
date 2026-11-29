@@ -1,0 +1,940 @@
+{
+  "study": "production-comparison",
+  "archive": "production-replayed",
+  "arms": {
+    "native": {
+      "attempts": 8,
+      "statuses": {
+        "complete": 8
+      },
+      "kinds": {
+        "composition": 6,
+        "vector": 2
+      },
+      "displayable": 8,
+      "strict": 5,
+      "usageRecorded": 0,
+      "medians": {
+        "bytes": null,
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reasoningTokens": null,
+        "nonReasoningTokens": null,
+        "cachedTokens": null,
+        "firstTextSeconds": null,
+        "firstSeconds": null,
+        "textToPanelSeconds": null,
+        "renderMs": 121.32
+      }
+    },
+    "app": {
+      "attempts": 8,
+      "statuses": {
+        "complete": 8
+      },
+      "kinds": {
+        "vector": 7,
+        "composition": 1
+      },
+      "displayable": 6,
+      "strict": 6,
+      "usageRecorded": 0,
+      "medians": {
+        "bytes": null,
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reasoningTokens": null,
+        "nonReasoningTokens": null,
+        "cachedTokens": null,
+        "firstTextSeconds": null,
+        "firstSeconds": null,
+        "textToPanelSeconds": null,
+        "renderMs": 118.86
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "sequential-vs-snapshot-update",
+      "title": "Jacobi and Gauss–Seidel Iteration",
+      "family": "numerical solver and data dependencies",
+      "arm": "native",
+      "kind": "composition",
+      "blocks": [
+        "steps",
+        "flow",
+        "flow",
+        "steps"
+      ],
+      "rowLayout": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "rules",
+              "x": 24,
+              "width": 952,
+              "height": 91
+            }
+          ]
+        },
+        {
+          "top": 149,
+          "blocks": [
+            {
+              "id": "jacobi",
+              "x": 24,
+              "width": 463,
+              "height": 289
+            },
+            {
+              "id": "seidel",
+              "x": 513,
+              "width": 463,
+              "height": 409
+            }
+          ]
+        },
+        {
+          "top": 583,
+          "blocks": [
+            {
+              "id": "results",
+              "x": 24,
+              "width": 952,
+              "height": 219
+            }
+          ]
+        }
+      ],
+      "roles": 2,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        1
+      ],
+      "notes": "The native flow correctly distinguishes old reads and a dependency on the new value. The bottom results enlarge paragraphs and downplay the two outcome pairs.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": false,
+      "bytes": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "cachedTokens": null,
+      "reasoningTokens": null,
+      "nonReasoningTokens": null,
+      "firstTextSeconds": null,
+      "firstSeconds": null,
+      "textToPanelSeconds": null,
+      "renderMs": 2.44,
+      "image": "evaluation/engineering/composition/production-replayed/sequential-vs-snapshot-update--sol--native.png"
+    },
+    {
+      "id": "sequential-vs-snapshot-update",
+      "title": "Jacobi and Gauss–Seidel Iteration",
+      "family": "numerical solver and data dependencies",
+      "arm": "app",
+      "kind": "vector",
+      "blocks": [],
+      "rowLayout": null,
+      "roles": 0,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "notes": "Keeps the shared old values fixed and distinguishes the concurrent and dependent branches. The two final pairs are comparably weighted.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": true,
+      "bytes": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "cachedTokens": null,
+      "reasoningTokens": null,
+      "nonReasoningTokens": null,
+      "firstTextSeconds": null,
+      "firstSeconds": null,
+      "textToPanelSeconds": null,
+      "renderMs": 113.39,
+      "image": "evaluation/engineering/composition/production-replayed/sequential-vs-snapshot-update--sol--app.png"
+    },
+    {
+      "id": "z-plane-sample-stability",
+      "title": "Discrete-Time Pole and Stability",
+      "family": "complex geometry and time response",
+      "arm": "app",
+      "kind": "vector",
+      "blocks": [],
+      "rowLayout": null,
+      "roles": 0,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "notes": "Projects the same power onto the real axis and tracks it onto matched samples. The envelopes distinguish growth and decay clearly.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": true,
+      "bytes": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "cachedTokens": null,
+      "reasoningTokens": null,
+      "nonReasoningTokens": null,
+      "firstTextSeconds": null,
+      "firstSeconds": null,
+      "textToPanelSeconds": null,
+      "renderMs": 113.01,
+      "image": "evaluation/engineering/composition/production-replayed/z-plane-sample-stability--sol--app.png"
+    },
+    {
+      "id": "z-plane-sample-stability",
+      "title": "Discrete-Time Pole and Stability",
+      "family": "complex geometry and time response",
+      "arm": "native",
+      "kind": "composition",
+      "blocks": [
+        "frames",
+        "steps",
+        "vector"
+      ],
+      "rowLayout": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "plane",
+              "x": 24,
+              "width": 463,
+              "height": 421
+            },
+            {
+              "id": "rule",
+              "x": 513,
+              "width": 463,
+              "height": 833
+            }
+          ]
+        },
+        {
+          "top": 891,
+          "blocks": [
+            {
+              "id": "samples",
+              "x": 24,
+              "width": 952,
+              "height": 349
+            }
+          ]
+        }
+      ],
+      "roles": 2,
+      "status": "complete",
+      "scores": [
+        2,
+        1,
+        1
+      ],
+      "notes": "The radii, phase and envelopes are correct. The transition from powers to time samples is mostly prose, with small separated plots.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": false,
+      "bytes": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "cachedTokens": null,
+      "reasoningTokens": null,
+      "nonReasoningTokens": null,
+      "firstTextSeconds": null,
+      "firstSeconds": null,
+      "textToPanelSeconds": null,
+      "renderMs": 124.19,
+      "image": "evaluation/engineering/composition/production-replayed/z-plane-sample-stability--sol--native.png"
+    },
+    {
+      "id": "ridge-acts-on-svd-directions",
+      "title": "Ridge Regularization Shrinks Weak Directions",
+      "family": "linear algebra and inverse problems",
+      "arm": "app",
+      "kind": "vector",
+      "blocks": [],
+      "rowLayout": null,
+      "roles": 0,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "notes": "The paired weights and errors show 16/17 versus 1/17 and what weak-direction noise does.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": true,
+      "bytes": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "cachedTokens": null,
+      "reasoningTokens": null,
+      "nonReasoningTokens": null,
+      "firstTextSeconds": null,
+      "firstSeconds": null,
+      "textToPanelSeconds": null,
+      "renderMs": 124.33,
+      "image": "evaluation/engineering/composition/production-replayed/ridge-acts-on-svd-directions--sol--app.png"
+    },
+    {
+      "id": "ridge-acts-on-svd-directions",
+      "title": "Ridge Regularization Shrinks Weak Directions",
+      "family": "linear algebra and inverse problems",
+      "arm": "native",
+      "kind": "composition",
+      "blocks": [
+        "matrix",
+        "vector"
+      ],
+      "rowLayout": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "coefficients",
+              "x": 24,
+              "width": 952,
+              "height": 346
+            }
+          ]
+        },
+        {
+          "top": 404,
+          "blocks": [
+            {
+              "id": "noise",
+              "x": 24,
+              "width": 952,
+              "height": 230
+            }
+          ]
+        }
+      ],
+      "roles": 3,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "notes": "The coefficient table and shared color-coded bar comparison connect gains, recovered coefficients and transmitted noise.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": true,
+      "bytes": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "cachedTokens": null,
+      "reasoningTokens": null,
+      "nonReasoningTokens": null,
+      "firstTextSeconds": null,
+      "firstSeconds": null,
+      "textToPanelSeconds": null,
+      "renderMs": 136.16,
+      "image": "evaluation/engineering/composition/production-replayed/ridge-acts-on-svd-directions--sol--native.png"
+    },
+    {
+      "id": "cyclic-remainder-witness",
+      "title": "A Polynomial Remainder Detects a Bit Flip",
+      "family": "finite fields and data transformation",
+      "arm": "native",
+      "kind": "composition",
+      "blocks": [
+        "steps",
+        "matrix",
+        "steps",
+        "matrix",
+        "steps"
+      ],
+      "rowLayout": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "setup",
+              "x": 24,
+              "width": 952,
+              "height": 89
+            }
+          ]
+        },
+        {
+          "top": 147,
+          "blocks": [
+            {
+              "id": "divide",
+              "x": 24,
+              "width": 952,
+              "height": 199
+            }
+          ]
+        },
+        {
+          "top": 371,
+          "blocks": [
+            {
+              "id": "send",
+              "x": 24,
+              "width": 952,
+              "height": 88
+            }
+          ]
+        },
+        {
+          "top": 484,
+          "blocks": [
+            {
+              "id": "receive",
+              "x": 24,
+              "width": 952,
+              "height": 313
+            }
+          ]
+        },
+        {
+          "top": 822,
+          "blocks": [
+            {
+              "id": "verdict",
+              "x": 24,
+              "width": 952,
+              "height": 164
+            }
+          ]
+        }
+      ],
+      "roles": 3,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "notes": "Aligned powers and highlighted remainder slots preserve the same bit through the example. The 000 and 010 check outcomes are clear.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": true,
+      "bytes": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "cachedTokens": null,
+      "reasoningTokens": null,
+      "nonReasoningTokens": null,
+      "firstTextSeconds": null,
+      "firstSeconds": null,
+      "textToPanelSeconds": null,
+      "renderMs": 4.32,
+      "image": "evaluation/engineering/composition/production-replayed/cyclic-remainder-witness--sol--native.png"
+    },
+    {
+      "id": "cyclic-remainder-witness",
+      "title": "A Polynomial Remainder Detects a Bit Flip",
+      "family": "finite fields and data transformation",
+      "arm": "app",
+      "kind": "vector",
+      "blocks": [],
+      "rowLayout": null,
+      "roles": 0,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "notes": "Correct bit and polynomial correspondence. The identical receiver operation visibly cancels every coefficient except the flipped bit.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": true,
+      "bytes": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "cachedTokens": null,
+      "reasoningTokens": null,
+      "nonReasoningTokens": null,
+      "firstTextSeconds": null,
+      "firstSeconds": null,
+      "textToPanelSeconds": null,
+      "renderMs": 108.46,
+      "image": "evaluation/engineering/composition/production-replayed/cyclic-remainder-witness--sol--app.png"
+    },
+    {
+      "id": "screw-pitch-force-distance",
+      "title": "A Screw Trades Travel for Force",
+      "family": "mechanical geometry and work",
+      "arm": "native",
+      "kind": "composition",
+      "blocks": [
+        "vector",
+        "steps",
+        "steps"
+      ],
+      "rowLayout": [
+        {
+          "top": 8,
+          "blocks": [
+            {
+              "id": "screws",
+              "x": 24,
+              "width": 952,
+              "height": 322
+            }
+          ]
+        },
+        {
+          "top": 355,
+          "blocks": [
+            {
+              "id": "balance",
+              "x": 24,
+              "width": 952,
+              "height": 135
+            }
+          ]
+        },
+        {
+          "top": 515,
+          "blocks": [
+            {
+              "id": "assumptions",
+              "x": 24,
+              "width": 952,
+              "height": 108
+            }
+          ]
+        }
+      ],
+      "roles": 0,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "notes": "Same-height helix diagrams give a direct pitch contrast. Both result values and the ideal work relationship are legible.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": true,
+      "bytes": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "cachedTokens": null,
+      "reasoningTokens": null,
+      "nonReasoningTokens": null,
+      "firstTextSeconds": null,
+      "firstSeconds": null,
+      "textToPanelSeconds": null,
+      "renderMs": 118.45,
+      "image": "evaluation/engineering/composition/production-replayed/screw-pitch-force-distance--sol--native.png"
+    },
+    {
+      "id": "screw-pitch-force-distance",
+      "title": "A Screw Trades Travel for Force",
+      "family": "mechanical geometry and work",
+      "arm": "app",
+      "kind": "vector",
+      "blocks": [],
+      "rowLayout": null,
+      "roles": 0,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "notes": "Compares both threads at the same physical setup and displays the one-turn rise, equal work and reciprocal force.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": true,
+      "bytes": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "cachedTokens": null,
+      "reasoningTokens": null,
+      "nonReasoningTokens": null,
+      "firstTextSeconds": null,
+      "firstSeconds": null,
+      "textToPanelSeconds": null,
+      "renderMs": 111.25,
+      "image": "evaluation/engineering/composition/production-replayed/screw-pitch-force-distance--sol--app.png"
+    },
+    {
+      "id": "orbital-handoff-progression",
+      "title": "Hohmann Transfer Uses Two Tangential Burns",
+      "family": "orbital geometry and mechanics",
+      "arm": "app",
+      "kind": "vector",
+      "blocks": [],
+      "rowLayout": null,
+      "roles": 0,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "notes": "Burn positions, direction and velocity changes follow the same orbit geometry. The dashed continuation shows why a second burn matters.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": true,
+      "bytes": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "cachedTokens": null,
+      "reasoningTokens": null,
+      "nonReasoningTokens": null,
+      "firstTextSeconds": null,
+      "firstSeconds": null,
+      "textToPanelSeconds": null,
+      "renderMs": 158.32,
+      "image": "evaluation/engineering/composition/production-replayed/orbital-handoff-progression--sol--app.png"
+    },
+    {
+      "id": "orbital-handoff-progression",
+      "title": "Hohmann Transfer Uses Two Tangential Burns",
+      "family": "orbital geometry and mechanics",
+      "arm": "native",
+      "kind": "vector",
+      "blocks": [],
+      "rowLayout": null,
+      "roles": 0,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        1
+      ],
+      "notes": "The trajectories and two tangential burns are correct. The headline omits the subject and the orbit key is crowded.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": false,
+      "bytes": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "cachedTokens": null,
+      "reasoningTokens": null,
+      "nonReasoningTokens": null,
+      "firstTextSeconds": null,
+      "firstSeconds": null,
+      "textToPanelSeconds": null,
+      "renderMs": 225.86,
+      "image": "evaluation/engineering/composition/production-replayed/orbital-handoff-progression--sol--native.png"
+    },
+    {
+      "id": "linear-stability-two-integration-rules",
+      "title": "Two Time Steppers on a Stable Decay",
+      "family": "numerical analysis and differential dynamics",
+      "arm": "app",
+      "kind": "composition",
+      "blocks": [
+        "frames",
+        "matrix",
+        "matrix",
+        "vector"
+      ],
+      "rowLayout": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "trajectory",
+              "x": 24,
+              "width": 952,
+              "height": 468
+            }
+          ]
+        },
+        {
+          "top": 526,
+          "blocks": [
+            {
+              "id": "samples",
+              "x": 24,
+              "width": 952,
+              "height": 202
+            }
+          ]
+        },
+        {
+          "top": 753,
+          "blocks": [
+            {
+              "id": "updates",
+              "x": 24,
+              "width": 952,
+              "height": 192
+            }
+          ]
+        },
+        {
+          "top": 970,
+          "blocks": [
+            {
+              "id": "stability",
+              "x": 24,
+              "width": 952,
+              "height": 289
+            }
+          ]
+        }
+      ],
+      "roles": 3,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        1
+      ],
+      "notes": "The multiplier number line and recurrence give useful evidence. The last axis label falls outside its custom block.",
+      "defects": 1,
+      "error": null,
+      "displayable": false,
+      "strict": false,
+      "bytes": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "cachedTokens": null,
+      "reasoningTokens": null,
+      "nonReasoningTokens": null,
+      "firstTextSeconds": null,
+      "firstSeconds": null,
+      "textToPanelSeconds": null,
+      "renderMs": 132.25,
+      "image": "evaluation/engineering/composition/production-replayed/linear-stability-two-integration-rules--sol--app.png"
+    },
+    {
+      "id": "linear-stability-two-integration-rules",
+      "title": "Two Time Steppers on a Stable Decay",
+      "family": "numerical analysis and differential dynamics",
+      "arm": "native",
+      "kind": "composition",
+      "blocks": [
+        "frames",
+        "matrix",
+        "steps",
+        "steps",
+        "steps"
+      ],
+      "rowLayout": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "plot",
+              "x": 24,
+              "width": 952,
+              "height": 421
+            }
+          ]
+        },
+        {
+          "top": 479,
+          "blocks": [
+            {
+              "id": "samples",
+              "x": 24,
+              "width": 952,
+              "height": 197
+            }
+          ]
+        },
+        {
+          "top": 701,
+          "blocks": [
+            {
+              "id": "exactRule",
+              "x": 24,
+              "width": 285,
+              "height": 300
+            },
+            {
+              "id": "explicitRule",
+              "x": 335,
+              "width": 331,
+              "height": 303
+            },
+            {
+              "id": "backwardRule",
+              "x": 692,
+              "width": 284,
+              "height": 299
+            }
+          ]
+        }
+      ],
+      "roles": 3,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "notes": "Shared samples show simultaneous sign flips and growth versus two decays. The formulas give the correct multipliers.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": true,
+      "bytes": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "cachedTokens": null,
+      "reasoningTokens": null,
+      "nonReasoningTokens": null,
+      "firstTextSeconds": null,
+      "firstSeconds": null,
+      "textToPanelSeconds": null,
+      "renderMs": 8.16,
+      "image": "evaluation/engineering/composition/production-replayed/linear-stability-two-integration-rules--sol--native.png"
+    },
+    {
+      "id": "friction-cone-grip",
+      "title": "A Contact Holds Inside Its Friction Cone",
+      "family": "contact mechanics and constrained force geometry",
+      "arm": "native",
+      "kind": "vector",
+      "blocks": [],
+      "rowLayout": null,
+      "roles": 0,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "notes": "The force diagram introduces the contact and load directions. Inside and outside points on the same cone communicate 4 N versus 7 N immediately.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": true,
+      "bytes": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "cachedTokens": null,
+      "reasoningTokens": null,
+      "nonReasoningTokens": null,
+      "firstTextSeconds": null,
+      "firstSeconds": null,
+      "textToPanelSeconds": null,
+      "renderMs": 678.32,
+      "image": "evaluation/engineering/composition/production-replayed/friction-cone-grip--sol--native.png"
+    },
+    {
+      "id": "friction-cone-grip",
+      "title": "A Contact Holds Inside Its Friction Cone",
+      "family": "contact mechanics and constrained force geometry",
+      "arm": "app",
+      "kind": "vector",
+      "blocks": [],
+      "rowLayout": null,
+      "roles": 0,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        1
+      ],
+      "notes": "Both force scenarios match the plotted 5 N limit. The first caption collides with the second heading and one axis intersects the bottom explanation.",
+      "defects": 1,
+      "error": null,
+      "displayable": false,
+      "strict": false,
+      "bytes": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "cachedTokens": null,
+      "reasoningTokens": null,
+      "nonReasoningTokens": null,
+      "firstTextSeconds": null,
+      "firstSeconds": null,
+      "textToPanelSeconds": null,
+      "renderMs": 661.28,
+      "image": "evaluation/engineering/composition/production-replayed/friction-cone-grip--sol--app.png"
+    }
+  ],
+  "comparison": {
+    "baseline": "app",
+    "candidate": "native",
+    "metrics": {
+      "bytes": {
+        "count": 0,
+        "medianDifference": null,
+        "medianRelative": null
+      },
+      "inputTokens": {
+        "count": 0,
+        "medianDifference": null,
+        "medianRelative": null
+      },
+      "outputTokens": {
+        "count": 0,
+        "medianDifference": null,
+        "medianRelative": null
+      },
+      "totalTokens": {
+        "count": 0,
+        "medianDifference": null,
+        "medianRelative": null
+      },
+      "nonReasoningTokens": {
+        "count": 0,
+        "medianDifference": null,
+        "medianRelative": null
+      },
+      "firstSeconds": {
+        "count": 0,
+        "medianDifference": null,
+        "medianRelative": null
+      },
+      "textToPanelSeconds": {
+        "count": 0,
+        "medianDifference": null,
+        "medianRelative": null
+      },
+      "renderMs": {
+        "count": 8,
+        "medianDifference": 9.19,
+        "medianRelative": 0.0452
+      }
+    }
+  }
+}

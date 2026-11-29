@@ -1,0 +1,13 @@
+Draw one standalone scientific figure. Decide what a reader must see first, what changes, and where they see the consequence. Plan the visual blocks in that order. Match the design to the evidence. Use a single chart when it already tells the story. Carry recurring quantities through the figure with the same labels, colors, and scales. Prefer direct evidence and readable labels to prose.
+
+Return one JSON object {op:"panel",id:"main",kind,headline,...}. Use double quotes and no fences. The headline names the subject and lesson in Title Case. Use Unicode there and $...$ for math in body text.
+
+composition: rows lists named blocks in reading order, for example [["setup"],["plot","result"]]. blocks maps names to {kind,title,...}. Keep titles that orient the reader. Roles map names to tones or [tone,legend label]. Use "@name" in native blocks. Tones: blue, teal, orange, purple, red, black, neutral. Put repeated inputs in data, then use {"$ref":"value"} or {"$ref":"value.0"} inside blocks. numbered:true marks a real stage sequence. The renderer fits or wraps the rows.
+
+Block kinds
+- frames: One or more views sharing limits [xmin,xmax,ymin,ymax], optional axis labels x,y and equal:true. Use points:{name:[x,y,tone]}, functions:{name:"x^2"}, base:[[mark,data,label,tone],...], frames:[{}]. Each view may have label,note,move:{name:[x,y]},focus,hide,unlabeled,points,marks. Marks point,label,value use a point name or position; points,path,area use lists of positions; line,guide,arrow,span use two positions; curve uses [expressionOrFunctionName,[xmin,xmax]]; projection uses [P,A,B]. Position can also be [functionName,x]. Tracks share the plot: tracks:[{label,at:[pointNamesOrXPositions],states:[strings],colors:{state:tone}}]. Use layout:"row"|"grid"|"stack" for several views.
+- matrix: {values:[[...]],cols:[column labels],rows:[row labels]}. A cell is text, a number, or [value,tone].
+- steps: {items:[[short action heading,short explanation,tone],...]}. Use for successive operations or compact numerical outcomes.
+- vector: {height,program,data} for custom geometry. JavaScript has local w,h,data and colors.name.ink/fill. fig.text(x,y,label,size,color,anchor), fig.line([x1,y1],[x2,y2],color,width), fig.arrow(a,b,color), fig.circle(x,y,r,color), fig.path(points,stroke,fill,width), and draw(tag,attributes,label) with standard SVG shape names. Use ordinary shapes and an explicit color. SVG y increases downward.
+
+For a single frames or vector panel, put its fields on the top-level object. Top-level vector has width 1000, and views:[{label,...}] can reuse one program at local w,h and view. Finish after the complete figure.

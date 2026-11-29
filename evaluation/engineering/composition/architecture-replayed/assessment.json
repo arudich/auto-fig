@@ -1,0 +1,647 @@
+{
+  "study": "architecture",
+  "archive": "architecture-replayed",
+  "arms": {
+    "compose": {
+      "attempts": 6,
+      "statuses": {
+        "complete": 6
+      },
+      "kinds": {
+        "composition": 3,
+        "vector": 2,
+        "frames": 1
+      },
+      "displayable": 6,
+      "strict": 4,
+      "usageRecorded": 0,
+      "medians": {
+        "bytes": null,
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reasoningTokens": null,
+        "nonReasoningTokens": null,
+        "cachedTokens": null,
+        "firstTextSeconds": null,
+        "firstSeconds": null,
+        "textToPanelSeconds": null,
+        "renderMs": 63.595
+      }
+    },
+    "prior": {
+      "attempts": 6,
+      "statuses": {
+        "complete": 6
+      },
+      "kinds": {
+        "vector": 5,
+        "frames": 1
+      },
+      "displayable": 6,
+      "strict": 4,
+      "usageRecorded": 0,
+      "medians": {
+        "bytes": null,
+        "inputTokens": null,
+        "outputTokens": null,
+        "totalTokens": null,
+        "reasoningTokens": null,
+        "nonReasoningTokens": null,
+        "cachedTokens": null,
+        "firstTextSeconds": null,
+        "firstSeconds": null,
+        "textToPanelSeconds": null,
+        "renderMs": 167.065
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "givens-column-update",
+      "title": "Givens Row Rotation",
+      "family": "numerical linear algebra",
+      "arm": "compose",
+      "kind": "composition",
+      "blocks": [
+        "matrix",
+        "steps",
+        "matrix",
+        "steps",
+        "steps",
+        "steps"
+      ],
+      "rowLayout": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "input",
+              "x": 24,
+              "width": 265,
+              "height": 197
+            },
+            {
+              "id": "rotation",
+              "x": 315,
+              "width": 371,
+              "height": 274
+            },
+            {
+              "id": "output",
+              "x": 712,
+              "width": 264,
+              "height": 197
+            }
+          ]
+        },
+        {
+          "top": 332,
+          "blocks": [
+            {
+              "id": "first",
+              "x": 24,
+              "width": 300,
+              "height": 167
+            },
+            {
+              "id": "second",
+              "x": 350,
+              "width": 300,
+              "height": 168
+            },
+            {
+              "id": "fixed",
+              "x": 676,
+              "width": 300,
+              "height": 208
+            }
+          ]
+        }
+      ],
+      "roles": 3,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "notes": "The operation sits between legible before and after matrices. The lower row expands the two column computations and the fixed row.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": true,
+      "bytes": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "cachedTokens": null,
+      "reasoningTokens": null,
+      "nonReasoningTokens": null,
+      "firstTextSeconds": null,
+      "firstSeconds": null,
+      "textToPanelSeconds": null,
+      "renderMs": 2.57,
+      "image": "evaluation/engineering/composition/architecture-replayed/givens-column-update--sol--compose.png"
+    },
+    {
+      "id": "givens-column-update",
+      "title": "Givens Row Rotation",
+      "family": "numerical linear algebra",
+      "arm": "prior",
+      "kind": "vector",
+      "blocks": [],
+      "rowLayout": null,
+      "roles": 0,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "notes": "Before and after matrices use one color per column and identify the untouched row. The two small products support the exact result.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": true,
+      "bytes": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "cachedTokens": null,
+      "reasoningTokens": null,
+      "nonReasoningTokens": null,
+      "firstTextSeconds": null,
+      "firstSeconds": null,
+      "textToPanelSeconds": null,
+      "renderMs": 194.18,
+      "image": "evaluation/engineering/composition/architecture-replayed/givens-column-update--sol--prior.png"
+    },
+    {
+      "id": "domain-stencil-halos",
+      "title": "Stencil Halo Dependencies",
+      "family": "parallel numerical software",
+      "arm": "prior",
+      "kind": "vector",
+      "blocks": [],
+      "rowLayout": null,
+      "roles": 0,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "notes": "Halo movement appears between owned inputs and output reads. The local stencil remains contained. Transfer color follows the sending tile.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": true,
+      "bytes": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "cachedTokens": null,
+      "reasoningTokens": null,
+      "nonReasoningTokens": null,
+      "firstTextSeconds": null,
+      "firstSeconds": null,
+      "textToPanelSeconds": null,
+      "renderMs": 163.77,
+      "image": "evaluation/engineering/composition/architecture-replayed/domain-stencil-halos--sol--prior.png"
+    },
+    {
+      "id": "domain-stencil-halos",
+      "title": "Stencil Halo Dependencies",
+      "family": "parallel numerical software",
+      "arm": "compose",
+      "kind": "vector",
+      "blocks": [],
+      "rowLayout": null,
+      "roles": 0,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "notes": "Opposite-direction transfers, highlighted borrowed values and a local row all line up with the tile boundary.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": true,
+      "bytes": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "cachedTokens": null,
+      "reasoningTokens": null,
+      "nonReasoningTokens": null,
+      "firstTextSeconds": null,
+      "firstSeconds": null,
+      "textToPanelSeconds": null,
+      "renderMs": 157.94,
+      "image": "evaluation/engineering/composition/architecture-replayed/domain-stencil-halos--sol--compose.png"
+    },
+    {
+      "id": "bridge-balance-divider",
+      "title": "Bridge Balance",
+      "family": "circuit geometry and voltage",
+      "arm": "compose",
+      "kind": "vector",
+      "blocks": [],
+      "rowLayout": null,
+      "roles": 0,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        1
+      ],
+      "notes": "The meter connects the exact midpoints in both states. Voltage labels sit across the branch wires and the headline wraps awkwardly.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": false,
+      "bytes": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "cachedTokens": null,
+      "reasoningTokens": null,
+      "nonReasoningTokens": null,
+      "firstTextSeconds": null,
+      "firstSeconds": null,
+      "textToPanelSeconds": null,
+      "renderMs": 219.3,
+      "image": "evaluation/engineering/composition/architecture-replayed/bridge-balance-divider--sol--compose.png"
+    },
+    {
+      "id": "bridge-balance-divider",
+      "title": "Bridge Balance",
+      "family": "circuit geometry and voltage",
+      "arm": "prior",
+      "kind": "vector",
+      "blocks": [],
+      "rowLayout": null,
+      "roles": 0,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        1
+      ],
+      "notes": "Correct current and voltage contrast. The meter caption and midpoint labels run into the circuit rails and the duplicated section headings slow the entry.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": false,
+      "bytes": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "cachedTokens": null,
+      "reasoningTokens": null,
+      "nonReasoningTokens": null,
+      "firstTextSeconds": null,
+      "firstSeconds": null,
+      "textToPanelSeconds": null,
+      "renderMs": 172.22,
+      "image": "evaluation/engineering/composition/architecture-replayed/bridge-balance-divider--sol--prior.png"
+    },
+    {
+      "id": "marked-poisson-thinning",
+      "title": "Poisson Thinning",
+      "family": "probability and marked events",
+      "arm": "prior",
+      "kind": "vector",
+      "blocks": [],
+      "rowLayout": null,
+      "roles": 0,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "notes": "Aligned tracks route each source dot to exactly one destination at the same horizontal position. Probability factorization is legible.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": true,
+      "bytes": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "cachedTokens": null,
+      "reasoningTokens": null,
+      "nonReasoningTokens": null,
+      "firstTextSeconds": null,
+      "firstSeconds": null,
+      "textToPanelSeconds": null,
+      "renderMs": 154.86,
+      "image": "evaluation/engineering/composition/architecture-replayed/marked-poisson-thinning--sol--prior.png"
+    },
+    {
+      "id": "marked-poisson-thinning",
+      "title": "Poisson Thinning",
+      "family": "probability and marked events",
+      "arm": "compose",
+      "kind": "composition",
+      "blocks": [
+        "vector",
+        "matrix",
+        "steps"
+      ],
+      "rowLayout": [
+        {
+          "top": 0,
+          "blocks": [
+            {
+              "id": "sequence",
+              "x": 24,
+              "width": 952,
+              "height": 155
+            }
+          ]
+        },
+        {
+          "top": 180,
+          "blocks": [
+            {
+              "id": "rates",
+              "x": 24,
+              "width": 952,
+              "height": 160
+            }
+          ]
+        },
+        {
+          "top": 365,
+          "blocks": [
+            {
+              "id": "proof",
+              "x": 24,
+              "width": 952,
+              "height": 408
+            }
+          ]
+        }
+      ],
+      "roles": 3,
+      "status": "complete",
+      "scores": [
+        2,
+        1,
+        1
+      ],
+      "notes": "Rate arithmetic is correct. One colored line requires the reader to imagine the branch streams, and the justifying cards are dense with text.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": false,
+      "bytes": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "cachedTokens": null,
+      "reasoningTokens": null,
+      "nonReasoningTokens": null,
+      "firstTextSeconds": null,
+      "firstSeconds": null,
+      "textToPanelSeconds": null,
+      "renderMs": 108.06,
+      "image": "evaluation/engineering/composition/architecture-replayed/marked-poisson-thinning--sol--compose.png"
+    },
+    {
+      "id": "separable-kernel-work",
+      "title": "Separable Filtering",
+      "family": "signal processing and data movement",
+      "arm": "compose",
+      "kind": "composition",
+      "blocks": [
+        "matrix",
+        "matrix",
+        "steps",
+        "steps",
+        "steps"
+      ],
+      "rowLayout": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "patch",
+              "x": 24,
+              "width": 463,
+              "height": 197
+            },
+            {
+              "id": "kernel",
+              "x": 513,
+              "width": 463,
+              "height": 197
+            }
+          ]
+        },
+        {
+          "top": 255,
+          "blocks": [
+            {
+              "id": "horizontal",
+              "x": 24,
+              "width": 463,
+              "height": 341
+            },
+            {
+              "id": "vertical",
+              "x": 513,
+              "width": 463,
+              "height": 341
+            }
+          ]
+        },
+        {
+          "top": 621,
+          "blocks": [
+            {
+              "id": "direct",
+              "x": 24,
+              "width": 952,
+              "height": 131
+            }
+          ]
+        }
+      ],
+      "roles": 4,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "notes": "Row-wise products and the vertical sum clearly share their intermediate values. A tall layout leaves extra reading distance between the two matched computations.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": true,
+      "bytes": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "cachedTokens": null,
+      "reasoningTokens": null,
+      "nonReasoningTokens": null,
+      "firstTextSeconds": null,
+      "firstSeconds": null,
+      "textToPanelSeconds": null,
+      "renderMs": 2.97,
+      "image": "evaluation/engineering/composition/architecture-replayed/separable-kernel-work--sol--compose.png"
+    },
+    {
+      "id": "separable-kernel-work",
+      "title": "Separable Filtering",
+      "family": "signal processing and data movement",
+      "arm": "prior",
+      "kind": "vector",
+      "blocks": [],
+      "rowLayout": null,
+      "roles": 0,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        1
+      ],
+      "notes": "The side-by-side arithmetic is strong and −10 repeats. The direct-kernel matrix and sum overlap in the lower panel.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": false,
+      "bytes": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "cachedTokens": null,
+      "reasoningTokens": null,
+      "nonReasoningTokens": null,
+      "firstTextSeconds": null,
+      "firstSeconds": null,
+      "textToPanelSeconds": null,
+      "renderMs": 170.36,
+      "image": "evaluation/engineering/composition/architecture-replayed/separable-kernel-work--sol--prior.png"
+    },
+    {
+      "id": "spiral-step-eigenvalues",
+      "title": "Rotation and Decay",
+      "family": "dynamical systems and geometry",
+      "arm": "prior",
+      "kind": "frames",
+      "blocks": [],
+      "rowLayout": null,
+      "roles": 0,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "notes": "Matched axes, equal-angle dashed rays and numbered recurrence points expose the phase invariant.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": true,
+      "bytes": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "cachedTokens": null,
+      "reasoningTokens": null,
+      "nonReasoningTokens": null,
+      "firstTextSeconds": null,
+      "firstSeconds": null,
+      "textToPanelSeconds": null,
+      "renderMs": 31.65,
+      "image": "evaluation/engineering/composition/architecture-replayed/spiral-step-eigenvalues--sol--prior.png"
+    },
+    {
+      "id": "spiral-step-eigenvalues",
+      "title": "Rotation and Decay",
+      "family": "dynamical systems and geometry",
+      "arm": "compose",
+      "kind": "frames",
+      "blocks": [],
+      "rowLayout": null,
+      "roles": 0,
+      "status": "complete",
+      "scores": [
+        2,
+        2,
+        2
+      ],
+      "notes": "Matched axes and aligned numbered observations show the radius contrast without changing angle.",
+      "defects": 0,
+      "error": null,
+      "displayable": true,
+      "strict": true,
+      "bytes": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "cachedTokens": null,
+      "reasoningTokens": null,
+      "nonReasoningTokens": null,
+      "firstTextSeconds": null,
+      "firstSeconds": null,
+      "textToPanelSeconds": null,
+      "renderMs": 19.13,
+      "image": "evaluation/engineering/composition/architecture-replayed/spiral-step-eigenvalues--sol--compose.png"
+    }
+  ],
+  "comparison": {
+    "baseline": "prior",
+    "candidate": "compose",
+    "metrics": {
+      "bytes": {
+        "count": 0,
+        "medianDifference": null,
+        "medianRelative": null
+      },
+      "inputTokens": {
+        "count": 0,
+        "medianDifference": null,
+        "medianRelative": null
+      },
+      "outputTokens": {
+        "count": 0,
+        "medianDifference": null,
+        "medianRelative": null
+      },
+      "totalTokens": {
+        "count": 0,
+        "medianDifference": null,
+        "medianRelative": null
+      },
+      "nonReasoningTokens": {
+        "count": 0,
+        "medianDifference": null,
+        "medianRelative": null
+      },
+      "firstSeconds": {
+        "count": 0,
+        "medianDifference": null,
+        "medianRelative": null
+      },
+      "textToPanelSeconds": {
+        "count": 0,
+        "medianDifference": null,
+        "medianRelative": null
+      },
+      "renderMs": {
+        "count": 6,
+        "medianDifference": -29.66,
+        "medianRelative": -0.3489
+      }
+    }
+  }
+}

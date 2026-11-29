@@ -1,0 +1,47 @@
+{
+  "id": "marked-poisson-thinning",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "prior",
+  "sourceBatch": "composition/architecture",
+  "source": "marked-poisson-thinning--sol--prior.json",
+  "originalStatus": "complete",
+  "rawSha256": "ecf5cdb62a6ce983d9792f600850148fb8495ef5d2881ffc4c592c274ef5b356",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Independent Labels Split a Poisson Stream",
+      "title": "",
+      "key": "Red: probability ¼ per event · Blue: probability ¾ per event",
+      "height": 500,
+      "program": "const red='#b83240',blue='#205eb0',ink='#172334',muted='#526273',grid='#d5dee8'; const times=[0.07,0.18,0.29,0.46,0.59,0.67,0.82,0.94], reds=[1,5]; const x=t=>220+550*t; fig.text(30,29,'Illustrative 1-second sequence: labels change the track, not the event times.',20,ink,'start'); const rows=[[85,'Source','8 events/s',ink],[148,'Red','2 events/s',red],[211,'Blue','6 events/s',blue]]; for(const [y,name,rate,c] of rows){fig.text(30,y+6,name,20,c,'start');fig.line([220,y],[770,y],grid,2);fig.text(805,y+6,rate,19,c,'start');} for(const t of [0,0.5,1]){fig.line([x(t),224],[x(t),231],muted,1);fig.text(x(t),251,t+' s',15,muted);} times.forEach((t,i)=>{const r=reds.includes(i),y=r?148:211,c=r?red:blue;fig.line([x(t),85],[x(t),y],grid,1);fig.circle(x(t),85,6,ink);fig.circle(x(t),y,7,c);}); fig.text(30,282,'Each event goes to exactly one track. The combined count is unchanged in every interval.',18,ink,'start'); fig.text(30,310,'Mean rates: $8 × ¼ = 2$ red/s and $8 × ¾ = 6$ blue/s; together, $2 + 6 = 8$ events/s.',18,ink,'start'); fig.line([30,333],[970,333],grid,1); fig.text(30,361,'Why the output streams are independent',21,ink,'start'); fig.text(30,391,'In any $t$ seconds, to get $r$ red and $b$ blue, first get $r+b$ arrivals, then choose which are red:',18,ink,'start'); fig.text(500,426,'$P(R=r,B=b)=e^{-8t}\\\\frac{(8t)^{r+b}}{(r+b)!}\\\\binom{r+b}{r}(¼)^r(¾)^b = \\\\left[e^{-2t}\\\\frac{(2t)^r}{r!}\\\\right]\\\\left[e^{-6t}\\\\frac{(6t)^b}{b!}\\\\right]$',20,ink); fig.text(30,469,'The two Poisson probabilities multiply. Counts in disjoint intervals remain independent,',18,muted,'start'); fig.text(30,491,'so this factorization gives independent streams, not just independent counts in one interval.',18,muted,'start');"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 17,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 155,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 155,
+      "renderMs": 154.86
+    }
+  ],
+  "totalMs": 155,
+  "charsPerSecond": 12756,
+  "status": "complete"
+}

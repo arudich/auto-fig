@@ -1,0 +1,208 @@
+{
+  "id": "spiral-step-eigenvalues",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "prior",
+  "sourceBatch": "composition/architecture",
+  "source": "spiral-step-eigenvalues--sol--prior.json",
+  "originalStatus": "complete",
+  "rawSha256": "9178f90060d2564a723625ed2f473558bdf0a2aacb5894fa719785c12a79b23b",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "Rotation Multipliers: Constant Radius vs. Decaying Spiral",
+      "layout": "row",
+      "equal": true,
+      "limits": [
+        -1.25,
+        1.3,
+        -1.15,
+        1.15
+      ],
+      "x": "$x_1$ (unitless)",
+      "y": "$x_2$ (unitless)",
+      "setup": "Worked example: $R$ rotates counterclockwise by $60^\\circ$ and $x[0]=(1,0)$. With $z=x_1+ix_2$, each update multiplies $z$ by the complex multiplier shown above its plot.",
+      "key": "Dashed rays mark the first two phases; the gray circle marks unit radius. Segments connect successive samples.",
+      "points": {
+        "n=0": [
+          1,
+          0,
+          "blue"
+        ],
+        "n=1": [
+          0.5,
+          0.8660254038,
+          "blue"
+        ],
+        "n=2": [
+          -0.5,
+          0.8660254038,
+          "blue"
+        ],
+        "D": [
+          -1,
+          0,
+          "blue"
+        ],
+        "E": [
+          -0.5,
+          -0.8660254038,
+          "blue"
+        ],
+        "F": [
+          0.5,
+          -0.8660254038,
+          "blue"
+        ],
+        "G": [
+          1,
+          0,
+          "blue"
+        ]
+      },
+      "base": [
+        [
+          "ellipse",
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          "",
+          "neutral"
+        ],
+        [
+          "guide",
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0.55,
+              0.9526279442
+            ]
+          ],
+          "$60^\\circ$",
+          "neutral"
+        ],
+        [
+          "guide",
+          [
+            [
+              0,
+              0
+            ],
+            [
+              -0.55,
+              0.9526279442
+            ]
+          ],
+          "$120^\\circ$",
+          "neutral"
+        ],
+        [
+          "path",
+          [
+            "n=0",
+            "n=1",
+            "n=2",
+            "D",
+            "E",
+            "F",
+            "G"
+          ],
+          "",
+          "blue"
+        ]
+      ],
+      "frames": [
+        {
+          "label": "$x[n+1]=Rx[n]$ · Multiplier $1e^{i60^\\circ}$",
+          "unlabeled": [
+            "D",
+            "E",
+            "F",
+            "G"
+          ],
+          "note": "Radii at $n=0,1,2$: $1,1,1$. Step 6 returns to $(1,0)$."
+        },
+        {
+          "label": "$x[n+1]=0.8Rx[n]$ · Multiplier $0.8e^{i60^\\circ}$",
+          "move": {
+            "n=1": [
+              0.4,
+              0.692820323
+            ],
+            "n=2": [
+              -0.32,
+              0.5542562584
+            ],
+            "D": [
+              -0.512,
+              0
+            ],
+            "E": [
+              -0.2048,
+              -0.3547240054
+            ],
+            "F": [
+              0.16384,
+              -0.2837792044
+            ],
+            "G": [
+              0.262144,
+              0
+            ]
+          },
+          "unlabeled": [
+            "D",
+            "E",
+            "F",
+            "G"
+          ],
+          "marks": [
+            [
+              "label",
+              "G",
+              "$n=6$"
+            ]
+          ],
+          "note": "Radii at $n=0,1,2$: $1,0.8,0.64$. Step 6 is at $(0.262144,0)$."
+        }
+      ],
+      "footer": "The multiplier’s phase adds $60^\\circ$ each step in both orbits, so corresponding samples lie on the same ray. Its magnitude sets the radius: $1^n$ stays fixed while $0.8^n$ shrinks toward zero.",
+      "height": 533,
+      "span": "full",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 45,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 391,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 391,
+      "renderMs": 31.65
+    }
+  ],
+  "totalMs": 391,
+  "charsPerSecond": 5146,
+  "status": "complete"
+}

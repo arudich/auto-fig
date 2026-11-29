@@ -1,0 +1,132 @@
+{
+  "id": "stress-transform",
+  "model": "gpt-6.2-sol",
+  "condition": "uncued",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "A 45° Element Rotation Sweeps 90° on Mohr’s Circle",
+      "title": "",
+      "height": 500,
+      "program": "const ink='#243247', muted='#536276', light='#a7b4c4', blue='#1765a3', orange='#a64a13', teal='#16796d'; const T=(x,y,s,z=18,c=ink,a='middle')=>fig.text(x,y,s,z,c,a); const L=(a,b,c=light,w=1.5)=>fig.line(a,b,c,w); const A=(a,b,c)=>fig.arrow(a,b,c); const P=(x,y,r,c)=>fig.circle(x,y,r,c);\nT(30,32,'Illustrative plane stress: $\\\\sigma_{xx}=100$ MPa, $\\\\sigma_{yy}=\\\\tau_{xy}=0$. The applied stress stays fixed.',20,ink,'start');\nT(128,91,'$\\\\theta=0^\\\\circ$',23); T(395,91,'$\\\\theta=45^\\\\circ$ CCW',23); T(779,91,'Mohr’s Circle',23); L([559,70],[559,450],'#d6dee7');\nconst square=(cx,cy,d,theta)=>{const n=[Math.cos(theta),-Math.sin(theta)],m=[-Math.sin(theta),-Math.cos(theta)]; const q=(a,b)=>[cx+d*(a*n[0]+b*m[0]),cy+d*(a*n[1]+b*m[1])]; const v=[q(-1,-1),q(1,-1),q(1,1),q(-1,1)]; fig.path([...v,v[0]],ink,'#f1f5f9',2); L(v[1],v[2],blue,4); return q(1,0);};\nconst p=square(120,260,43,0), q=square(386,260,43,Math.PI/4); A(p,[p[0]+73,p[1]],blue); P(p[0],p[1],3,ink); T(201,245,'100 MPa',17,blue); T(128,335,'$(\\\\sigma_n,\\\\tau_{nt})=(100,0)$ MPa',18);\nconst u=[q[0]+36,q[1]-36], v=[q[0]+72,q[1]]; A(q,v,ink); A(q,u,blue); A(u,v,orange); P(q[0],q[1],3,ink); T(432,185,'$\\\\sigma_n=50$ MPa',16,blue); T(547,199,'$\\\\tau_{nt}=-50$ MPa',16,orange,'end'); T(395,335,'$(\\\\sigma_n,\\\\tau_{nt})=(50,-50)$ MPa',18);\nA([55,402],[89,402],ink); T(97,408,'$+x$',16,ink,'start'); T(159,408,'Black arrow: total face traction, parallel to $x$.',16,muted,'start'); T(55,442,'Blue edge: $+n$ face; positive shear points 90° CCW from $n$.',16,muted,'start');\nconst cx=775,cy=255,r=133; A([603,cy],[960,cy],muted); A([642,414],[642,108],muted); draw('circle',{cx:cx,cy:cy,r:r,fill:'none',stroke:teal,'stroke-width':2.5}); T(651,116,'$\\\\tau_{nt}$ (MPa)',16,ink,'start'); T(967,280,'$\\\\sigma_n$',16); T(967,299,'(MPa)',14); L([cx,cy],[cx,cy+r],light); L([636,cy+r],[cx,cy+r],light); P(cx,cy,3,muted); T(633,277,'0',15); T(cx,245,'50',15); T(612,cy+r+5,'−50',15); P(cx+r,cy,6,blue); T(917,231,'$(100,0)$',17,blue); P(cx,cy+r,6,orange); T(cx,414,'$(50,-50)$',17,orange);\nconst ar=82; const arc=Array.from({length:16},(_,i)=>{const a=i*Math.PI/30;return [cx+ar*Math.cos(a),cy+ar*Math.sin(a)];}); fig.path(arc,teal,'none',2); A(arc[13],arc[15],teal); T(870,352,'$2\\\\theta=90^\\\\circ$',17,teal); T(779,450,'Fixed center and radius: 50 MPa each.',16,muted);\nT(500,483,'At 45°, the normal traction halves and the shear magnitude reaches its maximum.',18,ink);"
+    }
+  ],
+  "prompt": "Rotate a tiny planar material element through 45 degrees in uniaxial tension. Link the changing normal and shear tractions to Mohr’s circle.",
+  "instructionsSha256": "2045864578b183d9ccefb4ed256f5cbfc63dc52399de304d2563c2ed6755f8e9",
+  "bankStage": "validation",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Rotate a tiny planar material element through 45 degrees in uniaxial tension. Link the changing normal and shear tractions to Mohr’s circle."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 7551,
+  "firstRenderedPanelMs": 29057,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 29057,
+      "renderMs": 235.74
+    }
+  ],
+  "usage": {
+    "input_tokens": 1364,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1384,
+    "output_tokens_details": {
+      "reasoning_tokens": 249
+    },
+    "total_tokens": 2748,
+    "attribution": {
+      "items": {
+        "msg_06e893f8d9fb56b4016b0c3cfcbb6c87d29bae8c14402257e5": {
+          "input_tokens": 48,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 48,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_06e893f8d9fb56b4016b0c3d03ef0c87d2968789dd11af1525": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1135,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1135
+            }
+          ]
+        },
+        "rs_06e893f8d9fb56b4016b0c3d03dd9487d2a4107f9d6135ec8e": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 249
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1314,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 29058,
+  "charsPerSecond": 123,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"A 45° Element Rotation Sweeps 90° on Mohr’s Circle\",\n  \"title\": \"\",\n  \"height\": 500,\n  \"program\": \"const ink='#243247', muted='#536276', light='#a7b4c4', blue='#1765a3', orange='#a64a13', teal='#16796d'; const T=(x,y,s,z=18,c=ink,a='middle')=>fig.text(x,y,s,z,c,a); const L=(a,b,c=light,w=1.5)=>fig.line(a,b,c,w); const A=(a,b,c)=>fig.arrow(a,b,c); const P=(x,y,r,c)=>fig.circle(x,y,r,c);\\nT(30,32,'Illustrative plane stress: $\\\\\\\\sigma_{xx}=100$ MPa, $\\\\\\\\sigma_{yy}=\\\\\\\\tau_{xy}=0$. The applied stress stays fixed.',20,ink,'start');\\nT(128,91,'$\\\\\\\\theta=0^\\\\\\\\circ$',23); T(395,91,'$\\\\\\\\theta=45^\\\\\\\\circ$ CCW',23); T(779,91,'Mohr’s Circle',23); L([559,70],[559,450],'#d6dee7');\\nconst square=(cx,cy,d,theta)=>{const n=[Math.cos(theta),-Math.sin(theta)],m=[-Math.sin(theta),-Math.cos(theta)]; const q=(a,b)=>[cx+d*(a*n[0]+b*m[0]),cy+d*(a*n[1]+b*m[1])]; const v=[q(-1,-1),q(1,-1),q(1,1),q(-1,1)]; fig.path([...v,v[0]],ink,'#f1f5f9',2); L(v[1],v[2],blue,4); return q(1,0);};\\nconst p=square(120,260,43,0), q=square(386,260,43,Math.PI/4); A(p,[p[0]+73,p[1]],blue); P(p[0],p[1],3,ink); T(201,245,'100 MPa',17,blue); T(128,335,'$(\\\\\\\\sigma_n,\\\\\\\\tau_{nt})=(100,0)$ MPa',18);\\nconst u=[q[0]+36,q[1]-36], v=[q[0]+72,q[1]]; A(q,v,ink); A(q,u,blue); A(u,v,orange); P(q[0],q[1],3,ink); T(432,185,'$\\\\\\\\sigma_n=50$ MPa',16,blue); T(547,199,'$\\\\\\\\tau_{nt}=-50$ MPa',16,orange,'end'); T(395,335,'$(\\\\\\\\sigma_n,\\\\\\\\tau_{nt})=(50,-50)$ MPa',18);\\nA([55,402],[89,402],ink); T(97,408,'$+x$',16,ink,'start'); T(159,408,'Black arrow: total face traction, parallel to $x$.',16,muted,'start'); T(55,442,'Blue edge: $+n$ face; positive shear points 90° CCW from $n$.',16,muted,'start');\\nconst cx=775,cy=255,r=133; A([603,cy],[960,cy],muted); A([642,414],[642,108],muted); draw('circle',{cx:cx,cy:cy,r:r,fill:'none',stroke:teal,'stroke-width':2.5}); T(651,116,'$\\\\\\\\tau_{nt}$ (MPa)',16,ink,'start'); T(967,280,'$\\\\\\\\sigma_n$',16); T(967,299,'(MPa)',14); L([cx,cy],[cx,cy+r],light); L([636,cy+r],[cx,cy+r],light); P(cx,cy,3,muted); T(633,277,'0',15); T(cx,245,'50',15); T(612,cy+r+5,'−50',15); P(cx+r,cy,6,blue); T(917,231,'$(100,0)$',17,blue); P(cx,cy+r,6,orange); T(cx,414,'$(50,-50)$',17,orange);\\nconst ar=82; const arc=Array.from({length:16},(_,i)=>{const a=i*Math.PI/30;return [cx+ar*Math.cos(a),cy+ar*Math.sin(a)];}); fig.path(arc,teal,'none',2); A(arc[13],arc[15],teal); T(870,352,'$2\\\\\\\\theta=90^\\\\\\\\circ$',17,teal); T(779,450,'Fixed center and radius: 50 MPa each.',16,muted);\\nT(500,483,'At 45°, the normal traction halves and the shear magnitude reaches its maximum.',18,ink);\"\n}",
+  "status": "complete",
+  "elapsedMs": 29058,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 23,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 23,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "stress-transform--sol--uncued.png",
+    "sha256": "f22913651c40791cf39938fead51d68ac1f34225c66a9de62d05575a8399d95e"
+  }
+}

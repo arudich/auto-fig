@@ -1,0 +1,47 @@
+{
+  "id": "copy-on-write",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "plan-first",
+  "sourceBatch": "composition/layout-cue",
+  "source": "copy-on-write--sol--plan-first.json",
+  "originalStatus": "complete",
+  "rawSha256": "71c958ccc628ea60d1afd97bf9795e2b824f826541e30e2a66342fb171ca31c9",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Copy-on-Write Keeps the Original Page Unchanged",
+      "title": "Worked example: Process A stores 9 at byte offset 0. Byte values and frame IDs are illustrative.",
+      "key": "Blue: original frame · Orange: A’s private frame · Downward arrows: page mappings",
+      "height": 300,
+      "program": "const blue='#2161A6', orange='#AD4B0D', ink='#192533', muted='#4C5B6A'; function box(x,y,w,h,fill,stroke){draw('rect',{x,y,width:w,height:h,rx:7,fill,stroke,'stroke-width':1.5});} function process(x,label){box(x-60,77,120,36,'#F4F6F8','#A8B2BE');fig.text(x,101,label,16,ink);} function frame(x,label,value,color,fill){box(x-60,189,120,67,fill,color);fig.text(x,213,label,16,color);fig.text(x,239,'Byte 0 = '+value,17,color);} const stages=[['1  ·  Share','Both mappings are read-only.'],['2  ·  Copy and Remap','A’s store faults; the OS copies F1.'],['3  ·  Retry the Store','A writes 9 to its private frame.']]; stages.forEach(([heading,sub],i)=>{const x=333*i, a=x+81, b=x+252;fig.text(x+166,29,heading,21,ink);fig.text(x+166,54,sub,15,muted);process(a,'Process A');process(b,'Process B');frame(b,'Frame F1',7,blue,'#EAF3FC');fig.arrow([b,115],[b,185],blue);if(i===0){fig.arrow([a,115],[b-38,185],blue);fig.text(x+166,283,'Both read 7 from F1.',16,ink);}else{frame(a,'Frame F2',i===1?7:9,orange,'#FFF0E5');fig.arrow([a,115],[a,185],orange);if(i===1){fig.arrow([b-63,223],[a+63,223],orange);fig.text(x+166,208,'copy',12,orange);fig.text(x+166,283,'A now maps to writable F2.',16,ink);}else{fig.text(x+166,283,'A reads 9; B still reads 7.',16,ink);}}});[333,666].forEach(x=>fig.line([x,14],[x,285],'#D9DFE6',1));"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 26,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 109,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 109,
+      "renderMs": 108.96
+    }
+  ],
+  "totalMs": 109,
+  "charsPerSecond": 15320,
+  "status": "complete"
+}

@@ -1,0 +1,90 @@
+{
+  "id": "barycentric-outside-triangle",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "commands": [],
+  "prompt": "Teach barycentric coordinates from triangle A=(0,0), B=(4,0), C=(0,2). Compare P=(1,0.5) and Q=(3,1). Show how coordinates can be read from the edge-relative distances or signed subareas, and why the same affine rule gives one negative weight for Q. Use matched geometric cues in both examples.",
+  "instructionsSha256": "81f89149199fbff4c721fd79ebd659f060bc95797146770fbbda4e9bdccf27b7",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Teach barycentric coordinates from triangle A=(0,0), B=(4,0), C=(0,2). Compare P=(1,0.5) and Q=(3,1). Show how coordinates can be read from the edge-relative distances or signed subareas, and why the same affine rule gives one negative weight for Q. Use matched geometric cues in both examples."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "a92d35849021814548fe929d39a06337463cc52242cddca4e62080323ea10793",
+  "firstTextMs": 16814,
+  "usage": {
+    "input_tokens": 1279,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1753,
+    "output_tokens_details": {
+      "reasoning_tokens": 589
+    },
+    "total_tokens": 3032,
+    "attribution": {
+      "items": {
+        "msg_0be37d5d5733d108016b0c44981c0c87d2b575d16bca0a7824": {
+          "input_tokens": 94,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 94,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0be37d5d5733d108016b0c44a81e6887d29a69a42fd6f545ca": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1164,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1164
+            }
+          ]
+        },
+        "rs_0be37d5d5733d108016b0c44a62fa487d287680122ccc1fa1f": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        },
+        "rs_0be37d5d5733d108016b0c44a81e6c87d2a0c24a861e0e62e2": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 73
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1183,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "\n(\\tfrac12,\\,\\tfrac14,\\,\\tfrac14)\n ^\nParseFatalException: Unknown symbol: \\tfrac, found '\\'  (at char 1), (line:1, col:2)",
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Barycentric Weights Read the Edges\",\n  \"height\": 505,\n  \"data\": {\n    \"A\": [0, 0],\n    \"B\": [4, 0],\n    \"C\": [0, 2],\n    \"cases\": [\n      {\"name\": \"P\", \"point\": [1, 0.5], \"tone\": \"blue\", \"area\": \"+2\", \"weights\": \"(\\\\tfrac12,\\\\,\\\\tfrac14,\\\\,\\\\tfrac14)\", \"side\": \"Same side of BC as A\"},\n      {\"name\": \"Q\", \"point\": [3, 1], \"tone\": \"orange\", \"area\": \"-1\", \"weights\": \"(-\\\\tfrac14,\\\\,\\\\tfrac34,\\\\,\\\\tfrac12)\", \"side\": \"Opposite side of BC from A\"}\n    ]\n  },\n  \"program\": \"const ink=colors.black.ink,purple=colors.purple.ink,muted='#526173',border='#dce4ed'; const rect=(x,y,width,height,fill,stroke,rx=12)=>draw('rect',{x,y,width,height,rx,fill,stroke}); const text=(x,y,s,size=16,color=ink,anchor='start')=>fig.text(x,y,s,size,color,anchor); text(500,27,'Track the signed height to $BC$: it is positive on the side containing $A$.',19,ink,'middle'); data.cases.forEach((v,i)=>{const l=20+490*i,c=colors[v.tone],at=([x,y])=>[l+76+76*x,259-76*y]; rect(l,49,470,321,'#f8fafc',border); text(l+20,78,`$${v.name}=(${v.point.join(',')})$`,21); const [A,B,C,X]=[data.A,data.B,data.C,v.point].map(at); const [x,y]=v.point,k=(4-x-2*y)/5,F=at([x+k,y+2*k]); fig.arrow(at([0,0]),at([4.71,0]),muted); fig.arrow(at([0,0]),at([0,2.24]),muted); text(l+438,264,'$x$',14,muted); text(l+82,96,'$y$',14,muted); fig.path([A,B,C,A],muted,'#ffffff',1.6); fig.path([X,B,C,X],c.ink,c.fill,1.5); fig.line(B,C,purple,3); fig.line(X,F,c.ink,3); const s=Math.sign(k),u=[2/Math.sqrt(5),1/Math.sqrt(5)],n=[-s/Math.sqrt(5),2*s/Math.sqrt(5)],d=7; const U=[F[0]+d*u[0],F[1]+d*u[1]],N=[F[0]+d*n[0],F[1]+d*n[1]]; fig.path([U,[U[0]+d*n[0],U[1]+d*n[1]],N],c.ink,'none',1.3); [A,B,C].forEach(p=>fig.circle(...p,3.6,ink)); fig.circle(...X,5,c.ink); text(A[0]-10,A[1]+20,'$A$',17,ink,'end'); text(B[0]+1,B[1]+21,'$B$',17,ink,'middle'); text(C[0]-10,C[1]+3,'$C$',17,ink,'end'); text(X[0]+(i?12:-11),X[1]-7,`$${v.name}$`,19,c.ink,i?'start':'end'); const L=at([1.9,1.05]); text(L[0]+8,L[1]-8,'$BC$',15,purple); fig.line([l+20,291],[l+450,291],border,1); text(l+20,314,v.side,16,c.ink); text(l+20,343,`Signed area $[${v.name}BC]=${v.area}$`,16); text(l+450,343,`$(${v.weights.slice(1,-1)})$`,20,c.ink,'end'); }); rect(20,385,960,105,'#f4f2fa',border); text(40,411,'One Rule for Both Points',18,purple); text(40,439,'$w_A=\\\\frac{\\\\text{signed height from }X\\\\text{ to }BC}{\\\\text{height from }A\\\\text{ to }BC}=\\\\frac{[XBC]}{[ABC]}=1-\\\\frac{x}{4}-\\\\frac{y}{2}$',19); text(958,439,'$[ABC]=4$',17,purple,'end'); text(40,472,'$w_B=x/4$ from $AC$;  $w_C=y/2$ from $AB$.',17); text(958,472,'$X=w_A A+w_B B+w_C C,\\\\quad w_A+w_B+w_C=1$',17,ink,'end');\"\n}",
+  "status": "failed",
+  "elapsedMs": 36867
+}

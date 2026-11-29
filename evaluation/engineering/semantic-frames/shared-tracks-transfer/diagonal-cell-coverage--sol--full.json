@@ -1,0 +1,134 @@
+{
+  "id": "diagonal-cell-coverage",
+  "model": "gpt-6.2-sol",
+  "condition": "full",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "midpoint_grid",
+      "kind": "vector",
+      "span": "full",
+      "headline": "One Midpoint Sample per Column Can Miss Crossed Cells",
+      "title": "The Segment Enters 8 Cells, but the Midpoint Rule Finds Only 6",
+      "titleRole": "subtitle",
+      "height": 582,
+      "program": "const L=220,T=64,S=118,B=T+3*S; const X=x=>L+S*x,Y=y=>B-S*y; const ink='#202b37',muted='#506174',grid='#8291a0',blue='#355f97',red='#a12e36'; const txt=(x,y,s,n=19,c=ink,a='middle',w=500)=>draw('text',{x,y,fill:c,'font-size':n,'text-anchor':a,'font-weight':w},s); const line=(x1,y1,x2,y2,stroke,width)=>draw('line',{x1,y1,x2,y2,stroke,'stroke-width':width,'stroke-linecap':'round'}); const rect=(x,y,width,height,fill,stroke='none')=>draw('rect',{x,y,width,height,fill,stroke}); const dot=(x,y,r,fill,stroke)=>draw('circle',{cx:x,cy:y,r,fill,stroke,'stroke-width':2}); const y40=x=>35+40*x; const cols=Array.from({length:6},(_,c)=>{const a=y40(c),b=y40(c+1),mid=y40(c+.5),row=Math.floor(mid/100);return {c,mid,row,hits:[0,1,2].filter(r=>Math.max(a,100*r)<Math.min(b,100*(r+1)))};}); line(220,25,251,25,ink,4);txt(260,31,'Segment',18,ink,'start');dot(374,25,6,blue,'white');txt(387,31,'Midpoint sample',18,ink,'start');rect(561,15,22,20,'#f9d9d8',red);txt(592,31,'Crossed but missed',18,ink,'start');rect(L,T,6*S,3*S,'#fafbfd');for(const {c,row,hits} of cols)for(const r of hits)rect(X(c),Y(r+1),S,S,r===row?'#d9e8fa':'#f9d9d8');for(let c=0;c<=6;c++)line(X(c),T,X(c),B,grid,1);for(let r=0;r<=3;r++)line(L,Y(r),X(6),Y(r),grid,1);for(let r=0;r<3;r++)txt(L-17,Y(r+.5)+6,'Row '+r,19,muted,'end');line(X(0),Y(.35),X(6),Y(2.75),ink,4);for(const {c,row,hits} of cols)for(const r of hits)if(r!==row){const a=Math.max(c,(100*r-35)/40),b=Math.min(c+1,(100*(r+1)-35)/40);line(X(a),Y(y40(a)/100),X(b),Y(y40(b)/100),red,6);rect(X(c)+2,Y(r+1)+2,S-4,S-4,'none',red);txt(X(c+.5),Y(r+.62),'Missed',19,red,'middle',700);}dot(X(0),Y(.35),4,ink,'white');dot(X(6),Y(2.75),4,ink,'white');txt(L-15,Y(.35)+6,'(0, 0.35)',17,ink,'end');txt(X(6)-12,Y(2.75)-10,'(6, 2.75)',17,ink,'end');for(const {c,mid} of cols)dot(X(c+.5),Y(mid/100),7,blue,'white');txt(L-17,448,'Column',18,muted,'end',700);txt(L-17,480,'Midpoint Row',18,blue,'end',700);txt(L-17,512,'All Crossed Rows',18,ink,'end',700);line(L,457,X(6),457,'#ccd5df',1);for(const {c,row,hits} of cols){const x=X(c+.5);txt(x,448,String(c),19,muted,'middle',700);txt(x,480,String(row),21,blue,'middle',700);if(hits.length===1)txt(x,512,String(row),21);else{txt(x,512,',',21);hits.forEach((r,i)=>txt(x+(i===0?-15:15),512,String(r),21,r===row?ink:red,'middle',r===row?500:700));}}txt(L,545,'A midpoint sees only its own row, even when the segment crosses into another row.',17,ink,'start');txt(L,568,'Only cells containing a nonzero length of the segment count.',17,muted,'start');"
+    }
+  ],
+  "prompt": "Use the segment from (0, 0.35) to (6, 2.75) on a unit-square grid to explain why one midpoint sample per column can miss cells actually crossed by a segment. Compare the midpoint sample's row with all rows the segment crosses in each column. Ignore contact at a corner or endpoint alone. Give the reader a way to see which cells the midpoint rule misses.",
+  "instructionsSha256": "273d9bc8a31177966aeeb1e37217233caae651894d6136c11972ba24bba7bd2a",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Use the segment from (0, 0.35) to (6, 2.75) on a unit-square grid to explain why one midpoint sample per column can miss cells actually crossed by a segment. Compare the midpoint sample's row with all rows the segment crosses in each column. Ignore contact at a corner or endpoint alone. Give the reader a way to see which cells the midpoint rule misses."
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 7028,
+  "firstRenderedPanelMs": 28488,
+  "panels": [
+    {
+      "id": "midpoint_grid",
+      "kind": "vector",
+      "readyMs": 28488,
+      "renderMs": 138.33
+    }
+  ],
+  "usage": {
+    "input_tokens": 6496,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1367,
+    "output_tokens_details": {
+      "reasoning_tokens": 261
+    },
+    "total_tokens": 7863,
+    "attribution": {
+      "items": {
+        "msg_0b4a53906bcf8c6b016b0c32c2358087d2b072815c9521a65e": {
+          "input_tokens": 99,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 99,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0b4a53906bcf8c6b016b0c32c8e05887d28402724b790137d4": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1106,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1106
+            }
+          ]
+        },
+        "rs_0b4a53906bcf8c6b016b0c32c8c9ec87d2a8b9bed4cf6e8124": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 261
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 6395,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 28490,
+  "charsPerSecond": 128,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"midpoint_grid\",\"kind\":\"vector\",\"span\":\"full\",\"headline\":\"One Midpoint Sample per Column Can Miss Crossed Cells\",\"title\":\"The Segment Enters 8 Cells, but the Midpoint Rule Finds Only 6\",\"titleRole\":\"subtitle\",\"height\":582,\"program\":\"const L=220,T=64,S=118,B=T+3*S; const X=x=>L+S*x,Y=y=>B-S*y; const ink='#202b37',muted='#506174',grid='#8291a0',blue='#355f97',red='#a12e36'; const txt=(x,y,s,n=19,c=ink,a='middle',w=500)=>draw('text',{x,y,fill:c,'font-size':n,'text-anchor':a,'font-weight':w},s); const line=(x1,y1,x2,y2,stroke,width)=>draw('line',{x1,y1,x2,y2,stroke,'stroke-width':width,'stroke-linecap':'round'}); const rect=(x,y,width,height,fill,stroke='none')=>draw('rect',{x,y,width,height,fill,stroke}); const dot=(x,y,r,fill,stroke)=>draw('circle',{cx:x,cy:y,r,fill,stroke,'stroke-width':2}); const y40=x=>35+40*x; const cols=Array.from({length:6},(_,c)=>{const a=y40(c),b=y40(c+1),mid=y40(c+.5),row=Math.floor(mid/100);return {c,mid,row,hits:[0,1,2].filter(r=>Math.max(a,100*r)<Math.min(b,100*(r+1)))};}); line(220,25,251,25,ink,4);txt(260,31,'Segment',18,ink,'start');dot(374,25,6,blue,'white');txt(387,31,'Midpoint sample',18,ink,'start');rect(561,15,22,20,'#f9d9d8',red);txt(592,31,'Crossed but missed',18,ink,'start');rect(L,T,6*S,3*S,'#fafbfd');for(const {c,row,hits} of cols)for(const r of hits)rect(X(c),Y(r+1),S,S,r===row?'#d9e8fa':'#f9d9d8');for(let c=0;c<=6;c++)line(X(c),T,X(c),B,grid,1);for(let r=0;r<=3;r++)line(L,Y(r),X(6),Y(r),grid,1);for(let r=0;r<3;r++)txt(L-17,Y(r+.5)+6,'Row '+r,19,muted,'end');line(X(0),Y(.35),X(6),Y(2.75),ink,4);for(const {c,row,hits} of cols)for(const r of hits)if(r!==row){const a=Math.max(c,(100*r-35)/40),b=Math.min(c+1,(100*(r+1)-35)/40);line(X(a),Y(y40(a)/100),X(b),Y(y40(b)/100),red,6);rect(X(c)+2,Y(r+1)+2,S-4,S-4,'none',red);txt(X(c+.5),Y(r+.62),'Missed',19,red,'middle',700);}dot(X(0),Y(.35),4,ink,'white');dot(X(6),Y(2.75),4,ink,'white');txt(L-15,Y(.35)+6,'(0, 0.35)',17,ink,'end');txt(X(6)-12,Y(2.75)-10,'(6, 2.75)',17,ink,'end');for(const {c,mid} of cols)dot(X(c+.5),Y(mid/100),7,blue,'white');txt(L-17,448,'Column',18,muted,'end',700);txt(L-17,480,'Midpoint Row',18,blue,'end',700);txt(L-17,512,'All Crossed Rows',18,ink,'end',700);line(L,457,X(6),457,'#ccd5df',1);for(const {c,row,hits} of cols){const x=X(c+.5);txt(x,448,String(c),19,muted,'middle',700);txt(x,480,String(row),21,blue,'middle',700);if(hits.length===1)txt(x,512,String(row),21);else{txt(x,512,',',21);hits.forEach((r,i)=>txt(x+(i===0?-15:15),512,String(r),21,r===row?ink:red,'middle',r===row?500:700));}}txt(L,545,'A midpoint sees only its own row, even when the segment crosses into another row.',17,ink,'start');txt(L,568,'Only cells containing a nonzero length of the segment count.',17,muted,'start');\"}",
+  "status": "complete",
+  "elapsedMs": 28490,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "midpoint_grid",
+        "labelCount": 37,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "midpoint_grid",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "midpoint_grid",
+          "labelCount": 37,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "diagonal-cell-coverage--sol--full.png",
+    "sha256": "13dd910c4ee0fc8cb95211b0a7b730cf04215e00b31879d94fce541a42223907"
+  }
+}

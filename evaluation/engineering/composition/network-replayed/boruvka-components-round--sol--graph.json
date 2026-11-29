@@ -1,0 +1,238 @@
+{
+  "id": "boruvka-components-round",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "graph",
+  "sourceBatch": "composition/network-extension",
+  "source": "boruvka-components-round--sol--graph.json",
+  "originalStatus": "complete",
+  "rawSha256": "422213ff5546871cd51a698903a04118532e9da508a658f16cc3904aef7f3fa9",
+  "rendererSha256": "761332032bac7f04880c887e999e8451ad96c09432d90f6d601ebab0ab41dcb8",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Compare Only Edges That Leave the Component",
+      "rows": [
+        [
+          "choices"
+        ],
+        [
+          "forest"
+        ],
+        [
+          "lesson"
+        ]
+      ],
+      "roles": {
+        "chosen": [
+          "blue",
+          "Chosen Edge"
+        ],
+        "kept": [
+          "teal",
+          "Already in the Forest"
+        ],
+        "skip": [
+          "neutral",
+          "Not a Candidate"
+        ]
+      },
+      "blocks": {
+        "choices": {
+          "kind": "matrix",
+          "title": "Find Each Component’s Lightest Outgoing Edge",
+          "rows": [
+            "$\\{A,B\\}$",
+            "$\\{C,D\\}$"
+          ],
+          "cols": [
+            "Already Inside",
+            "Outgoing",
+            "Outgoing",
+            "Outgoing",
+            "Outgoing"
+          ],
+          "values": [
+            [
+              [
+                "$AB=1$",
+                "@skip"
+              ],
+              [
+                "$BC=3$",
+                "@chosen"
+              ],
+              "$AC=4$",
+              "$BD=5$",
+              "$AD=6$"
+            ],
+            [
+              [
+                "$CD=2$",
+                "@skip"
+              ],
+              [
+                "$BC=3$",
+                "@chosen"
+              ],
+              "$AC=4$",
+              "$BD=5$",
+              "$AD=6$"
+            ]
+          ]
+        },
+        "forest": {
+          "kind": "graph",
+          "directed": false,
+          "nodes": {
+            "A": [
+              0,
+              0,
+              "black"
+            ],
+            "B": [
+              1,
+              0,
+              "black"
+            ],
+            "C": [
+              2,
+              0,
+              "black"
+            ],
+            "D": [
+              3,
+              0,
+              "black"
+            ]
+          },
+          "links": [
+            [
+              "A",
+              "B",
+              "$1$",
+              "@kept"
+            ],
+            [
+              "C",
+              "D",
+              "$2$",
+              "@kept"
+            ]
+          ],
+          "views": [
+            {
+              "label": "Before: Two Components"
+            },
+            {
+              "label": "After: One Component",
+              "links": [
+                [
+                  "A",
+                  "B",
+                  "$1$",
+                  "@kept"
+                ],
+                [
+                  "B",
+                  "C",
+                  "$3$",
+                  "@chosen"
+                ],
+                [
+                  "C",
+                  "D",
+                  "$2$",
+                  "@kept"
+                ]
+              ]
+            }
+          ]
+        },
+        "lesson": {
+          "kind": "steps",
+          "style": "results",
+          "items": [
+            [
+              "Both Choose the Same Edge",
+              "$BC=3$",
+              "@chosen",
+              "Add it once. It joins the two components into one tree."
+            ],
+            [
+              "Why Internal Edges Don’t Count",
+              "Only outgoing edges can merge components.",
+              "neutral",
+              "$AB$ and $CD$ are lighter than $BC$, but their endpoints are already connected."
+            ]
+          ]
+        }
+      },
+      "height": 769,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "choices",
+              "x": 24,
+              "width": 952,
+              "height": 159
+            }
+          ]
+        },
+        {
+          "top": 217,
+          "blocks": [
+            {
+              "id": "forest",
+              "x": 24,
+              "width": 952,
+              "height": 325
+            }
+          ]
+        },
+        {
+          "top": 567,
+          "blocks": [
+            {
+              "id": "lesson",
+              "x": 24,
+              "width": 952,
+              "height": 177
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 45,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 160,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 160,
+      "renderMs": 9.41
+    }
+  ],
+  "totalMs": 160,
+  "charsPerSecond": 10362,
+  "status": "complete"
+}

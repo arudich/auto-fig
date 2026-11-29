@@ -1,0 +1,161 @@
+{
+  "id": "shared-read-edit",
+  "mode": "local",
+  "model": "local",
+  "condition": "seed",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "A Measured Delay Uses Part of the Budget",
+      "rows": [
+        [
+          "reading",
+          "outcomes"
+        ]
+      ],
+      "roles": {
+        "measurement": [
+          "blue",
+          "Observed Delay"
+        ],
+        "budget": [
+          "teal",
+          "Delay Budget"
+        ]
+      },
+      "data": {
+        "reading": 4,
+        "budget": 6
+      },
+      "blocks": {
+        "reading": {
+          "kind": "frames",
+          "title": "Locate the Reading",
+          "equal": false,
+          "y": "Delay (ms)",
+          "limits": [
+            0,
+            4,
+            0,
+            8
+          ],
+          "points": {
+            "Observed": [
+              2,
+              {
+                "$ref": "reading"
+              },
+              "@measurement"
+            ]
+          },
+          "base": [
+            [
+              "guide",
+              [
+                [
+                  0,
+                  {
+                    "$ref": "budget"
+                  }
+                ],
+                [
+                  4,
+                  {
+                    "$ref": "budget"
+                  }
+                ]
+              ],
+              "Budget",
+              "@budget"
+            ]
+          ],
+          "frames": [
+            {
+              "focus": [
+                "Observed"
+              ]
+            }
+          ]
+        },
+        "outcomes": {
+          "kind": "matrix",
+          "title": "Read the Same Two Values",
+          "cols": [
+            "Delay (ms)"
+          ],
+          "rows": [
+            "Observed",
+            "Limit"
+          ],
+          "values": [
+            [
+              [
+                {
+                  "$ref": "reading"
+                },
+                "@measurement"
+              ]
+            ],
+            [
+              [
+                {
+                  "$ref": "budget"
+                },
+                "@budget"
+              ]
+            ]
+          ]
+        }
+      },
+      "height": 479,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "reading",
+              "x": 24,
+              "width": 463,
+              "height": 421
+            },
+            {
+              "id": "outcomes",
+              "x": 513,
+              "width": 463,
+              "height": 159
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 17,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 15,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 15,
+      "renderMs": 6.51
+    }
+  ],
+  "totalMs": 15,
+  "charsPerSecond": 54293,
+  "status": "complete"
+}

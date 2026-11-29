@@ -1,0 +1,289 @@
+{
+  "id": "chordal-fill-single-elimination",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "sourceBatch": "composition/replication",
+  "source": "chordal-fill-single-elimination--sol--native.json",
+  "originalStatus": "complete",
+  "rawSha256": "a6cf0f4974cdea9bc7ec634df9f78873271901b8dc8154ebd6b0f62eb0a327be",
+  "rendererSha256": "6257b8cea0c68234c0972c2ffe3c33bd1b3ac82afa0d1de381e66018324344c0",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Eliminating A Connects B and C",
+      "rows": [
+        [
+          "graphs"
+        ],
+        [
+          "before",
+          "after"
+        ],
+        [
+          "lesson"
+        ]
+      ],
+      "roles": {
+        "neighbor": [
+          "blue",
+          "A’s Neighbors"
+        ],
+        "fill": [
+          "orange",
+          "New B–C Coupling"
+        ],
+        "pivot": [
+          "purple",
+          "Eliminated Pivot"
+        ]
+      },
+      "blocks": {
+        "graphs": {
+          "kind": "vector",
+          "height": 178,
+          "views": [
+            {
+              "label": "Before Eliminating A",
+              "eliminated": false
+            },
+            {
+              "label": "After Eliminating A",
+              "eliminated": true
+            }
+          ],
+          "program": "const cx=w/2, dx=Math.min(w*0.25,100), A=[cx-dx,44], B=[cx+dx,44], C=[cx-dx,130], D=[cx+dx,130]; const gray=colors.neutral.ink; fig.line(B,D,gray,2.5); if(view.eliminated){fig.line(B,C,colors.fill.ink,4);}else{fig.line(A,B,colors.neighbor.ink,3);fig.line(A,C,colors.neighbor.ink,3);} for(const [p,label,role,ghost] of [[A,'A₁','pivot',view.eliminated],[B,'B₂','neighbor',false],[C,'C₃','neighbor',false],[D,'D₄','neutral',false]]){const [x,y]=p; const c=colors[role]; draw('circle',{cx:x,cy:y,r:20,fill:ghost?'none':c.fill,stroke:ghost?gray:c.ink,'stroke-width':2,'stroke-dasharray':ghost?'4 4':'none'}); fig.text(x,y+6,label,17,ghost?gray:c.ink,'middle');} if(view.eliminated){fig.text(cx,161,'A₁ removed; indices stay fixed',13,gray,'middle');}else{fig.text(cx,161,'A₁ has exactly two neighbors',13,gray,'middle');}"
+        },
+        "before": {
+          "kind": "matrix",
+          "title": "Original Matrix",
+          "rows": [
+            "A₁",
+            "B₂",
+            "C₃",
+            "D₄"
+          ],
+          "cols": [
+            "A₁",
+            "B₂",
+            "C₃",
+            "D₄"
+          ],
+          "values": [
+            [
+              [
+                4,
+                "@pivot"
+              ],
+              [
+                "−1",
+                "@neighbor"
+              ],
+              [
+                "−1",
+                "@neighbor"
+              ],
+              0
+            ],
+            [
+              [
+                "−1",
+                "@neighbor"
+              ],
+              4,
+              [
+                0,
+                "@fill"
+              ],
+              "−1"
+            ],
+            [
+              [
+                "−1",
+                "@neighbor"
+              ],
+              [
+                0,
+                "@fill"
+              ],
+              4,
+              0
+            ],
+            [
+              0,
+              "−1",
+              0,
+              4
+            ]
+          ]
+        },
+        "after": {
+          "kind": "matrix",
+          "title": "Schur Complement in the Same Slots",
+          "rows": [
+            "A₁",
+            "B₂",
+            "C₃",
+            "D₄"
+          ],
+          "cols": [
+            "A₁",
+            "B₂",
+            "C₃",
+            "D₄"
+          ],
+          "values": [
+            [
+              "—",
+              "—",
+              "—",
+              "—"
+            ],
+            [
+              "—",
+              "$15/4$",
+              [
+                "$-1/4$",
+                "@fill"
+              ],
+              "−1"
+            ],
+            [
+              "—",
+              [
+                "$-1/4$",
+                "@fill"
+              ],
+              "$15/4$",
+              0
+            ],
+            [
+              "—",
+              "−1",
+              0,
+              4
+            ]
+          ]
+        },
+        "lesson": {
+          "kind": "steps",
+          "style": "results",
+          "items": [
+            [
+              "B–C Is the New Edge",
+              "$S_{BC}=0-\\frac{(-1)(-1)}{4}=-\\frac14$",
+              "@fill",
+              "Both B and C touch A, so the update fills both symmetric B–C slots."
+            ],
+            [
+              "D Gets No Fill",
+              "$S_{Dj}=M_{Dj}-\\frac{0\\cdot M_{Aj}}{4}=M_{Dj}$",
+              "neutral",
+              "D does not touch A. Its B edge stays, and its C entry stays zero."
+            ],
+            [
+              "The Pivot Is Valid",
+              "$4>\\max_i\\sum_{j\\ne i}|M_{ij}|=2$",
+              "@pivot",
+              "The original matrix is symmetric and strictly diagonally dominant with positive diagonal, so it is positive definite."
+            ]
+          ]
+        }
+      },
+      "height": 928,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "graphs",
+              "x": 24,
+              "width": 952,
+              "height": 178
+            }
+          ]
+        },
+        {
+          "top": 236,
+          "blocks": [
+            {
+              "id": "before",
+              "x": 24,
+              "width": 463,
+              "height": 263
+            },
+            {
+              "id": "after",
+              "x": 513,
+              "width": 463,
+              "height": 263
+            }
+          ]
+        },
+        {
+          "top": 524,
+          "blocks": [
+            {
+              "id": "lesson",
+              "x": 24,
+              "width": 952,
+              "height": 379
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 79,
+        "clipped": [
+          "A₁ has exactly two neighbors",
+          "A₁ removed; indices stay fixed"
+        ],
+        "overlaps": [],
+        "overlapCount": 0,
+        "strokeLabelRisks": [
+          {
+            "text": "B₂",
+            "primitive": "line"
+          },
+          {
+            "text": "D₄",
+            "primitive": "line"
+          },
+          {
+            "text": "A₁",
+            "primitive": "line"
+          },
+          {
+            "text": "C₃",
+            "primitive": "line"
+          }
+        ],
+        "croppedGeometryCount": 0,
+        "croppedGeometry": []
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 188,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 188,
+      "renderMs": 120.74
+    }
+  ],
+  "totalMs": 188,
+  "charsPerSecond": 14610,
+  "status": "complete"
+}

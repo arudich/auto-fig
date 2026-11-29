@@ -1,0 +1,122 @@
+{
+  "plan": {
+    "question": "Does a reusable scene of named vertices make it easier for Sol to show changing topology while preserving positions and identities?",
+    "method": "Same current renderer, model and compact reference. One arm sees one additional graph signature. Four unfamiliar network mechanisms and two non-network controls. Check actual helper selection, command bytes, direct evidence, label fit and matched first-panel time.",
+    "success": "Use is expected where the graph supplies the explanation. On controls act as before. Keep case-level observations rather than generalizing a small sample.",
+    "budget": {
+      "solCalls": 12,
+      "retries": 0
+    },
+    "arms": [
+      {
+        "id": "without",
+        "reference": "active without graph"
+      },
+      {
+        "id": "graph",
+        "reference": "active compact"
+      }
+    ],
+    "cases": [
+      {
+        "id": "boruvka-components-round",
+        "title": "Borůvka Grows Every Component at Once",
+        "family": "graph partitions and minimum spanning trees",
+        "exposure": "New worked graph",
+        "order": [
+          "graph",
+          "without"
+        ],
+        "prompt": "Show one round of Borůvka’s minimum-spanning-tree algorithm on this undirected graph. Edges and weights are AB=1, CD=2, AC=4, BC=3, AD=6, BD=5. Start with components {A,B} and {C,D} after their within-component links were chosen. Show what both components choose in the next round, what the forest becomes, and why comparing only edges leaving a component matters.",
+        "check": "Both groups choose B–C weight 3, the cheapest crossing. Add it once to connect AB and CD into the tree with weight 1+2+3=6. The same edge endpoints and components should remain recognizable."
+      },
+      {
+        "id": "reachability-garbage-cycle",
+        "title": "An Unreachable Cycle Is Collectable",
+        "family": "heap reachability and references",
+        "exposure": "New prompt family",
+        "order": [
+          "without",
+          "graph"
+        ],
+        "prompt": "Explain why garbage collection by reachability can reclaim a cycle that naive reference counting retains. There is one root pointing to A; A points to B; B points back to A. Separate objects X and Y point to each other and have no path from the root. Show the same heap to explain both rules, including the iteration when marking stops.",
+        "check": "A and B remain because the root can reach them. X and Y each have incoming count 1 but are never marked and can be reclaimed. A visited set terminates the marking at the reachable cycle."
+      },
+      {
+        "id": "damped-pagerank-one-step",
+        "title": "Link Flow and Teleportation Share a Step",
+        "family": "probability transport on a network",
+        "exposure": "New numeric ranking example",
+        "order": [
+          "graph",
+          "without"
+        ],
+        "prompt": "Draw one probability update of a tiny PageRank model. Start evenly among three pages. Links are A→B, A→C, B→C, C→A. With probability 0.75 follow an outgoing link uniformly, else teleport uniformly. Make it visually clear why C gets more than B after this one update. Keep the link paths and the uniform injection separate but tied to the same destinations.",
+        "check": "Link-only contributions after the 0.75 factor to A, B, C are 1/4, 1/8, 3/8. Each gets 1/12 teleport. Final values 1/3, 5/24, 11/24 sum to one."
+      },
+      {
+        "id": "transitive-edges-dag",
+        "title": "Transitive Edges Change Hop Count, Not Reachability",
+        "family": "directed graph equivalence",
+        "exposure": "New reduction task",
+        "order": [
+          "without",
+          "graph"
+        ],
+        "prompt": "Compare a directed acyclic graph with its transitive reduction. Start with A→B→C→D and shortcuts A→C, B→D and A→D. Explain what can be removed while preserving reachability. Show one direct comparison of shortest hop counts so the reader sees what the reduction does change.",
+        "check": "Keep only A→B→C→D. Same reachable pairs. A to D changes from 1 hop to 3 and A to C from 1 to 2 if shown. Keep shortcut positions intelligible."
+      },
+      {
+        "id": "trapezoid-area-curvature",
+        "title": "Curvature Sets the Sign of a Trapezoid Error",
+        "family": "calculus and continuous geometry",
+        "exposure": "New sign-of-error task",
+        "order": [
+          "graph",
+          "without"
+        ],
+        "prompt": "Explain why a trapezoid overestimates the integral of a convex curve and underestimates a concave curve on the same interval. Compare f(x)=x² and g(x)=2x−x² on [0,1], whose endpoints are the same. Show the same straight chord and the exact two areas on matched axes.",
+        "check": "Chord y=x has area 1/2. Curves have areas 1/3 and 2/3. Show the error strips on the correct sides of the same chord."
+      },
+      {
+        "id": "log-transform-power-law",
+        "title": "A Power Law Becomes a Straight Line",
+        "family": "data transforms and coordinate geometry",
+        "exposure": "New chart comparison",
+        "order": [
+          "without",
+          "graph"
+        ],
+        "prompt": "Teach why y=2x³ becomes a straight line on log-log axes. Use x=1,2,4,8 and show how each step has the same separation after the logarithm, despite unequal linear spacing. Label axis units or transformed quantities so the reader can recover both the exponent and the original scale factor.",
+        "check": "Points y=2,16,128,1024 correspond to log₂ x = 0,1,2,3 and log₂ y = 1,4,7,10. Slope 3, intercept 1 for the transformed axis. Visually link the points and original quantities."
+      }
+    ]
+  },
+  "contracts": {
+    "boruvka-components-round": {
+      "without": "81f89149199fbff4c721fd79ebd659f060bc95797146770fbbda4e9bdccf27b7",
+      "graph": "44f242a8a7eb112114efce12a80a8e624d74e22f280c61b8cdcf67336977cfb5"
+    },
+    "reachability-garbage-cycle": {
+      "without": "81f89149199fbff4c721fd79ebd659f060bc95797146770fbbda4e9bdccf27b7",
+      "graph": "44f242a8a7eb112114efce12a80a8e624d74e22f280c61b8cdcf67336977cfb5"
+    },
+    "damped-pagerank-one-step": {
+      "without": "81f89149199fbff4c721fd79ebd659f060bc95797146770fbbda4e9bdccf27b7",
+      "graph": "44f242a8a7eb112114efce12a80a8e624d74e22f280c61b8cdcf67336977cfb5"
+    },
+    "transitive-edges-dag": {
+      "without": "81f89149199fbff4c721fd79ebd659f060bc95797146770fbbda4e9bdccf27b7",
+      "graph": "44f242a8a7eb112114efce12a80a8e624d74e22f280c61b8cdcf67336977cfb5"
+    },
+    "trapezoid-area-curvature": {
+      "without": "81f89149199fbff4c721fd79ebd659f060bc95797146770fbbda4e9bdccf27b7",
+      "graph": "44f242a8a7eb112114efce12a80a8e624d74e22f280c61b8cdcf67336977cfb5"
+    },
+    "log-transform-power-law": {
+      "without": "81f89149199fbff4c721fd79ebd659f060bc95797146770fbbda4e9bdccf27b7",
+      "graph": "44f242a8a7eb112114efce12a80a8e624d74e22f280c61b8cdcf67336977cfb5"
+    }
+  },
+  "rendererSha256": "996dcb83c9c6ea8eb7c3cf709f6df0b9c81b943741993fc1494923dcf2c8a607"
+}

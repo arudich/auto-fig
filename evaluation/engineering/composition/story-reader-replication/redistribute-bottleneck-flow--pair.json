@@ -1,0 +1,99 @@
+{
+  "model": "gpt-6.2-sol",
+  "order": [
+    "native",
+    "app"
+  ],
+  "rubricSha256": "fea8153fdf78ff44ad5d026e7efc7d2bc2743bb05e5febaf3d559592779f2bd5",
+  "imageSha256": [
+    "73b4e9427ae2ebcf13a2b359db69520789ff2d88d4d2f3ac52513c40ef7938fc",
+    "5a4a2c9c7ac4b272c5c4b0803337b0e72df1961fbbb2940f4cfcc0188254c3af"
+  ],
+  "status": "complete",
+  "usage": {
+    "input_tokens": 8391,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 472,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 8863,
+    "attribution": {
+      "items": {
+        "msg_05ee189cc68489d9016b0c4e0e2a0887d29ce9172e11c2e982": {
+          "input_tokens": 8110,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 5,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 4141,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 3962,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_05ee189cc68489d9016b0c4e0f8f7487d28a16643374b893d4": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 472,
+          "content": [
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 472
+            }
+          ]
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 279,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "review": {
+    "traceA": "I first learn that the original edges have unit capacity. I follow the blue first path s→a→b→t, then the green residual edges joined by the dashed b→a arrow. The bottom note explains that b→a cancels flow on a→b rather than adding a new original edge. The final blue edges carry two units, one via a and one via b, though the path captions are clipped.",
+    "traceB": "I first learn that canceling flow on a→b makes room for a second unit. I follow the saturated first path, then s→b→a→t, and read the final 0/1 on a→b and 1/1 on both routes through a and b. The footer supplies the flow/capacity key and clarifies that the middle panel shows only the chosen residual path. The two unit-capacity edges out of s establish that 2 is the maximum.",
+    "choice": "B",
+    "reason": "B makes the evidence-to-result path more direct: its path captions are readable, its edge labels show both flow and capacity, and it explains why the final flow is maximal. A explains cancellation correctly, but readers must reconstruct the clipped paths from the arrows and infer the maximum from the source capacities.",
+    "readinessA": "revise",
+    "readinessB": "revise",
+    "sharedObstacle": "Both figures show the reverse arrow and the final zero flow on a→b, but neither puts the cancellation rule on the arrow itself. A says only “undo 1” there, while B's reverse-edge label overlaps the a→t arrow and the t node. Across the figures, green also changes meaning: A uses it for forward residual edges, while B also uses it for final flow.",
+    "repair": "In A, move the three path captions up so they render in full. In B, replace the overlapping middle annotation with a short callout in clear space beside the dashed arrow: “b→a cancels 1 on a→b.” Use that same wording in place of A's “undo 1.” If the figures are presented as a pair, use blue for edges carrying flow in B's final panel, as in A."
+  },
+  "elapsedMs": 11479,
+  "raw": "{\n  \"traceA\": \"I first learn that the original edges have unit capacity. I follow the blue first path s→a→b→t, then the green residual edges joined by the dashed b→a arrow. The bottom note explains that b→a cancels flow on a→b rather than adding a new original edge. The final blue edges carry two units, one via a and one via b, though the path captions are clipped.\",\n  \"traceB\": \"I first learn that canceling flow on a→b makes room for a second unit. I follow the saturated first path, then s→b→a→t, and read the final 0/1 on a→b and 1/1 on both routes through a and b. The footer supplies the flow/capacity key and clarifies that the middle panel shows only the chosen residual path. The two unit-capacity edges out of s establish that 2 is the maximum.\",\n  \"choice\": \"B\",\n  \"reason\": \"B makes the evidence-to-result path more direct: its path captions are readable, its edge labels show both flow and capacity, and it explains why the final flow is maximal. A explains cancellation correctly, but readers must reconstruct the clipped paths from the arrows and infer the maximum from the source capacities.\",\n  \"readinessA\": \"revise\",\n  \"readinessB\": \"revise\",\n  \"sharedObstacle\": \"Both figures show the reverse arrow and the final zero flow on a→b, but neither puts the cancellation rule on the arrow itself. A says only “undo 1” there, while B's reverse-edge label overlaps the a→t arrow and the t node. Across the figures, green also changes meaning: A uses it for forward residual edges, while B also uses it for final flow.\",\n  \"repair\": \"In A, move the three path captions up so they render in full. In B, replace the overlapping middle annotation with a short callout in clear space beside the dashed arrow: “b→a cancels 1 on a→b.” Use that same wording in place of A's “undo 1.” If the figures are presented as a pair, use blue for edges carrying flow in B's final panel, as in A.\"\n}"
+}

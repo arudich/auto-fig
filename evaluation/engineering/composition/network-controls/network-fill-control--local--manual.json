@@ -1,0 +1,180 @@
+{
+  "id": "network-fill-control",
+  "model": "local",
+  "mode": "local",
+  "condition": "manual",
+  "sourceBytes": 1927,
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Eliminating One Node Connects Its Neighbors",
+      "roles": {
+        "removed": [
+          "orange",
+          "Eliminated"
+        ],
+        "remaining": [
+          "blue",
+          "Retained"
+        ],
+        "new": [
+          "teal",
+          "New Coupling"
+        ]
+      },
+      "rows": [
+        "network",
+        "outcomes"
+      ],
+      "blocks": {
+        "network": {
+          "kind": "vector",
+          "height": 355,
+          "views": [
+            {
+              "label": "Before Eliminating A",
+              "links": [
+                [
+                  "A",
+                  "B",
+                  "−1",
+                  "@removed"
+                ],
+                [
+                  "A",
+                  "C",
+                  "−1",
+                  "@removed"
+                ],
+                [
+                  "B",
+                  "D",
+                  "−1",
+                  "neutral"
+                ]
+              ]
+            },
+            {
+              "label": "After Eliminating A",
+              "hide": [
+                "A"
+              ],
+              "links": [
+                [
+                  "B",
+                  "C",
+                  "−¼",
+                  "@new"
+                ],
+                [
+                  "B",
+                  "D",
+                  "−1",
+                  "neutral"
+                ]
+              ]
+            }
+          ],
+          "data": {
+            "nodes": {
+              "A": [
+                0,
+                2,
+                "@removed"
+              ],
+              "B": [
+                -1,
+                1,
+                "@remaining"
+              ],
+              "C": [
+                1,
+                1,
+                "@remaining"
+              ],
+              "D": [
+                -1,
+                0,
+                "neutral"
+              ]
+            },
+            "directed": false
+          },
+          "program": "\nconst ink=colors.black.ink;\nconst palette=t=>colors[t.startsWith('@')?t.slice(1):t];\nconst hidden=new Set(view.hide||[]), ys=Object.values(data.nodes).map(n=>n[1]);\nconst ymin=Math.min(...ys), ymax=Math.max(...ys);\nconst at=key=>{const [x,y]=data.nodes[key];return [w/2+x*(w-100)/4,48+(ymax-y)*(h-96)/(ymax-ymin)];};\nconst near=(a,b,dist)=>{const s=Math.hypot(b[0]-a[0],b[1]-a[1]);return [\n a[0]+dist*(b[0]-a[0])/s,a[1]+dist*(b[1]-a[1])/s];};\nfor(const [a,b,label,tone] of view.links){\n if(hidden.has(a)||hidden.has(b))continue;\n const u=at(a),v=at(b),c=palette(tone).ink;\n const start=near(u,v,25), finish=near(v,u,25);\n if(data.directed)fig.arrow(start,finish,c);else fig.line(start,finish,c,2.6);\n if(label)fig.callout([(u[0]+v[0])/2,(u[1]+v[1])/2],label,c);\n}\nfor(const [key,[, ,tone]] of Object.entries(data.nodes)){\n if(hidden.has(key))continue;\n const [x,y]=at(key),color=palette(tone);\n fig.rect({x:x-22,y:y-18,width:44,height:36,rx:6,fill:color.fill,stroke:color.ink,'stroke-width':1.6});\n fig.text(x,y,key,19,color.ink);\n}\n"
+        },
+        "outcomes": {
+          "kind": "steps",
+          "style": "results",
+          "items": [
+            [
+              "New B–C Coupling",
+              "−¼",
+              "@new",
+              "Both B and C shared neighbor A."
+            ],
+            [
+              "Existing B–D Coupling",
+              "−1",
+              "neutral",
+              "D did not connect to A."
+            ]
+          ]
+        }
+      },
+      "height": 556,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "network",
+              "x": 24,
+              "width": 952,
+              "height": 355
+            }
+          ]
+        },
+        {
+          "top": 413,
+          "blocks": [
+            {
+              "id": "outcomes",
+              "x": 24,
+              "width": 952,
+              "height": 118
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 23,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 128,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 128,
+      "renderMs": 117.2
+    }
+  ],
+  "totalMs": 128,
+  "charsPerSecond": 14934,
+  "status": "complete"
+}

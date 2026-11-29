@@ -1,0 +1,159 @@
+{
+  "id": "balanced-tree-amortized-split",
+  "model": "gpt-6.2-sol",
+  "condition": "extended",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "A Root Split Preserves Order and Leaf Depth",
+      "height": 700,
+      "numbered": true,
+      "data": {
+        "leaves": [
+          [
+            4,
+            7
+          ],
+          [
+            12,
+            17
+          ],
+          [
+            22,
+            28
+          ],
+          [
+            33,
+            39
+          ]
+        ],
+        "ranges": [
+          "Below 10",
+          "Between 10 and 20",
+          "Between 20 and 30",
+          "Above 30"
+        ]
+      },
+      "program": "const ink='#18263a', muted='#526278', edge='#8c9aab', pale='#f3f6fa', white='#ffffff', blue='#174da5', blueFill='#e8f0ff', orange='#934500', orangeFill='#fff0db'; const xs=[155,385,615,845]; function rect(x,y,ww,hh,fill,stroke='none',r=8){draw('rect',{x,y,width:ww,height:hh,rx:r,fill,stroke,'stroke-width':1.5});} function line(a,b,c=edge,sw=1.8){fig.line(a,b,c,sw);} function text(x,y,s,z=16,c=ink,a='middle'){fig.text(x,y,s,z,c,a);} function stage(n,y,title,note){rect(24,y-21,29,28,blueFill);text(38.5,y-2,String(n),16,blue);draw('text',{x:65,y:y-1,fill:ink,'font-size':21,'font-weight':700},title);text(65,y+23,note,16,muted,'start');} function node(cx,y,keys,active=-1,mode='blue'){const cw=47,ww=cw*keys.length, x=cx-ww/2, ac=mode==='orange'?orange:blue, af=mode==='orange'?orangeFill:blueFill;rect(x,y,ww,34,white,edge);if(active>=0)rect(x+active*cw+2,y+2,cw-4,30,af,'none',5);keys.forEach((k,i)=>{if(i)line([x+i*cw,y+5],[x+i*cw,y+29],'#d5dde7',1);text(x+(i+.5)*cw,y+23,String(k),18,i===active?ac:ink);});} function leaves(y,highlight=-1){rect(42,y-5,916,44,pale);data.leaves.forEach((keys,i)=>{node(xs[i],y,keys,i===highlight?0:-1);text(xs[i],y+60,data.ranges[i],15,i===highlight?blue:muted);});} stage(1,35,'Start with the full root','Minimum degree 2: a node can hold at most three keys.');text(950,94,'Leaves at depth 1',15,muted,'end');[439,480,520,561].forEach((x,i)=>line([x,124],[xs[i],160]));leaves(160);node(500,90,[10,20,30],1,'orange');line([24,244],[976,244],'#d8e0ea',1);stage(2,275,'Split before inserting 25','Promote 20 into a new root; each side keeps its two original child ranges.');text(950,332,'Leaves at depth 2',15,muted,'end');line([486,363],[270,398]);line([514,363],[730,398],blue,2.8);line([252,432],[155,470]);line([288,432],[385,470]);line([712,432],[615,470],blue,2.8);line([748,432],[845,470]);text(646,374,'25 > 20',15,blue);text(640,445,'25 < 30',15,blue);leaves(470);node(500,329,[20],0,'orange');node(270,398,[10]);node(730,398,[30]);line([24,548],[976,548],'#d8e0ea',1);stage(3,580,'Insert 25 into the selected leaf','It goes between 22 and 28 in the leaf for keys between 20 and 30.');node(300,619,data.leaves[2]);fig.arrow([370,636],[530,636],blue);node(615,619,[22,25,28],1);text(500,683,'The new root adds one level above every leaf. Inserting 25 adds no level.',16,muted);",
+      "title": ""
+    }
+  ],
+  "prompt": "Explain how a B-tree split keeps keys sorted and the leaves at the same depth. Use a full root containing [10,20,30] with four child ranges in a minimum-degree-2 B-tree. Split the root before inserting 25. Show where the middle key goes, which child ranges follow each side, and where 25 then belongs.",
+  "instructionsSha256": "25158ebeea2174709fea77b59691f9e5f0a7605ac3ed353520b1dd1f216727b4",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain how a B-tree split keeps keys sorted and the leaves at the same depth. Use a full root containing [10,20,30] with four child ranges in a minimum-degree-2 B-tree. Split the root before inserting 25. Show where the middle key goes, which child ranges follow each side, and where 25 then belongs."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 7976,
+  "firstRenderedPanelMs": 26113,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 26113,
+      "renderMs": 127.03
+    }
+  ],
+  "usage": {
+    "input_tokens": 1225,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1237,
+    "output_tokens_details": {
+      "reasoning_tokens": 224
+    },
+    "total_tokens": 2462,
+    "attribution": {
+      "items": {
+        "msg_0751aa17e4596da4016b0c428e78cc87d297c8e2242905a79f": {
+          "input_tokens": 88,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 88,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0751aa17e4596da4016b0c4295f94487d2aeaaffeab7cd1555": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1013,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1013
+            }
+          ]
+        },
+        "rs_0751aa17e4596da4016b0c4295f94887d28c1cb8b98eb9c05b": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 224
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1135,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 26115,
+  "charsPerSecond": 145,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"A Root Split Preserves Order and Leaf Depth\",\n  \"height\": 700,\n  \"numbered\": true,\n  \"data\": {\n    \"leaves\": [[4,7],[12,17],[22,28],[33,39]],\n    \"ranges\": [\"Below 10\",\"Between 10 and 20\",\"Between 20 and 30\",\"Above 30\"]\n  },\n  \"program\": \"const ink='#18263a', muted='#526278', edge='#8c9aab', pale='#f3f6fa', white='#ffffff', blue='#174da5', blueFill='#e8f0ff', orange='#934500', orangeFill='#fff0db'; const xs=[155,385,615,845]; function rect(x,y,ww,hh,fill,stroke='none',r=8){draw('rect',{x,y,width:ww,height:hh,rx:r,fill,stroke,'stroke-width':1.5});} function line(a,b,c=edge,sw=1.8){fig.line(a,b,c,sw);} function text(x,y,s,z=16,c=ink,a='middle'){fig.text(x,y,s,z,c,a);} function stage(n,y,title,note){rect(24,y-21,29,28,blueFill);text(38.5,y-2,String(n),16,blue);draw('text',{x:65,y:y-1,fill:ink,'font-size':21,'font-weight':700},title);text(65,y+23,note,16,muted,'start');} function node(cx,y,keys,active=-1,mode='blue'){const cw=47,ww=cw*keys.length, x=cx-ww/2, ac=mode==='orange'?orange:blue, af=mode==='orange'?orangeFill:blueFill;rect(x,y,ww,34,white,edge);if(active>=0)rect(x+active*cw+2,y+2,cw-4,30,af,'none',5);keys.forEach((k,i)=>{if(i)line([x+i*cw,y+5],[x+i*cw,y+29],'#d5dde7',1);text(x+(i+.5)*cw,y+23,String(k),18,i===active?ac:ink);});} function leaves(y,highlight=-1){rect(42,y-5,916,44,pale);data.leaves.forEach((keys,i)=>{node(xs[i],y,keys,i===highlight?0:-1);text(xs[i],y+60,data.ranges[i],15,i===highlight?blue:muted);});} stage(1,35,'Start with the full root','Minimum degree 2: a node can hold at most three keys.');text(950,94,'Leaves at depth 1',15,muted,'end');[439,480,520,561].forEach((x,i)=>line([x,124],[xs[i],160]));leaves(160);node(500,90,[10,20,30],1,'orange');line([24,244],[976,244],'#d8e0ea',1);stage(2,275,'Split before inserting 25','Promote 20 into a new root; each side keeps its two original child ranges.');text(950,332,'Leaves at depth 2',15,muted,'end');line([486,363],[270,398]);line([514,363],[730,398],blue,2.8);line([252,432],[155,470]);line([288,432],[385,470]);line([712,432],[615,470],blue,2.8);line([748,432],[845,470]);text(646,374,'25 > 20',15,blue);text(640,445,'25 < 30',15,blue);leaves(470);node(500,329,[20],0,'orange');node(270,398,[10]);node(730,398,[30]);line([24,548],[976,548],'#d8e0ea',1);stage(3,580,'Insert 25 into the selected leaf','It goes between 22 and 28 in the leaf for keys between 20 and 30.');node(300,619,data.leaves[2]);fig.arrow([370,636],[530,636],blue);node(615,619,[22,25,28],1);text(500,683,'The new root adds one level above every leaf. Inserting 25 adds no level.',16,muted);\"\n}",
+  "status": "complete",
+  "elapsedMs": 26115,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 49,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 49,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "balanced-tree-amortized-split--sol--extended.png",
+    "sha256": "2c9992e9f7716a93b5dde47c1238ce591138e6ae6a656e148d23c7d655defafe"
+  }
+}

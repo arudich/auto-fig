@@ -1,0 +1,227 @@
+{
+  "id": "phase-run-length-frequency",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "sourceBatch": "composition/replication",
+  "source": "phase-run-length-frequency--sol--native.json",
+  "originalStatus": "complete",
+  "rawSha256": "c8e0232d2c23d17e58f913924f960e657f73ef4b11166870f0e403e8cc0ec3d7",
+  "rendererSha256": "6257b8cea0c68234c0972c2ffe3c33bd1b3ac82afa0d1de381e66018324344c0",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "First Differences Cancel DC and Double Alternation",
+      "rows": [
+        [
+          "rule"
+        ],
+        [
+          "constant"
+        ],
+        [
+          "alternating"
+        ],
+        [
+          "outcomes"
+        ]
+      ],
+      "roles": {
+        "pair": [
+          "blue",
+          "Neighbor Pair for the First Output"
+        ]
+      },
+      "blocks": {
+        "rule": {
+          "kind": "steps",
+          "items": [
+            [
+              "Neighbor Pair",
+              "$y[n]=x[n]-x[n-1]$",
+              "blue",
+              "Subtract the previous input from the current one and place the result at the current index. Continue each input pattern back to $n=-1$ so the first output is defined at $n=0$."
+            ]
+          ]
+        },
+        "constant": {
+          "kind": "matrix",
+          "title": "Constant Input",
+          "cols": [
+            "$n=-1$",
+            "$n=0$",
+            "$n=1$",
+            "$n=2$",
+            "$n=3$"
+          ],
+          "rows": [
+            "Input $x[n]$",
+            "Output $y[n]$"
+          ],
+          "values": [
+            [
+              [
+                2,
+                "@pair"
+              ],
+              [
+                2,
+                "@pair"
+              ],
+              2,
+              2,
+              2
+            ],
+            [
+              null,
+              [
+                "$2-2=0$",
+                "@pair"
+              ],
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "alternating": {
+          "kind": "matrix",
+          "title": "Alternating Input",
+          "cols": [
+            "$n=-1$",
+            "$n=0$",
+            "$n=1$",
+            "$n=2$",
+            "$n=3$"
+          ],
+          "rows": [
+            "Input $x[n]$",
+            "Output $y[n]$"
+          ],
+          "values": [
+            [
+              [
+                -2,
+                "@pair"
+              ],
+              [
+                2,
+                "@pair"
+              ],
+              -2,
+              2,
+              -2
+            ],
+            [
+              null,
+              [
+                "$2-(-2)=4$",
+                "@pair"
+              ],
+              -4,
+              4,
+              -4
+            ]
+          ]
+        },
+        "outcomes": {
+          "kind": "steps",
+          "style": "compare",
+          "items": [
+            [
+              "Equal Neighbors",
+              "Zero DC response",
+              "neutral",
+              "$x[n-1]=x[n]$, so $y[n]=0$."
+            ],
+            [
+              "Opposite Neighbors",
+              "Twice the input magnitude",
+              "teal",
+              "$x[n-1]=-x[n]$, so $y[n]=2x[n]$ and the output still alternates."
+            ]
+          ]
+        }
+      },
+      "height": 722,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "rule",
+              "x": 24,
+              "width": 952,
+              "height": 135
+            }
+          ]
+        },
+        {
+          "top": 193,
+          "blocks": [
+            {
+              "id": "constant",
+              "x": 24,
+              "width": 952,
+              "height": 161
+            }
+          ]
+        },
+        {
+          "top": 379,
+          "blocks": [
+            {
+              "id": "alternating",
+              "x": 24,
+              "width": 952,
+              "height": 161
+            }
+          ]
+        },
+        {
+          "top": 565,
+          "blocks": [
+            {
+              "id": "outcomes",
+              "x": 24,
+              "width": 952,
+              "height": 132
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 46,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0,
+        "strokeLabelRisks": [],
+        "croppedGeometryCount": 0,
+        "croppedGeometry": []
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 176,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 176,
+      "renderMs": 2.51
+    }
+  ],
+  "totalMs": 176,
+  "charsPerSecond": 8832,
+  "status": "complete"
+}

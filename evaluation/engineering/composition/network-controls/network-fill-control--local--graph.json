@@ -1,0 +1,177 @@
+{
+  "id": "network-fill-control",
+  "model": "local",
+  "mode": "local",
+  "condition": "graph",
+  "sourceBytes": 849,
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Eliminating One Node Connects Its Neighbors",
+      "roles": {
+        "removed": [
+          "orange",
+          "Eliminated"
+        ],
+        "remaining": [
+          "blue",
+          "Retained"
+        ],
+        "new": [
+          "teal",
+          "New Coupling"
+        ]
+      },
+      "rows": [
+        "network",
+        "outcomes"
+      ],
+      "blocks": {
+        "network": {
+          "kind": "graph",
+          "height": 355,
+          "nodes": {
+            "A": [
+              0,
+              2,
+              "@removed"
+            ],
+            "B": [
+              -1,
+              1,
+              "@remaining"
+            ],
+            "C": [
+              1,
+              1,
+              "@remaining"
+            ],
+            "D": [
+              -1,
+              0,
+              "neutral"
+            ]
+          },
+          "views": [
+            {
+              "label": "Before Eliminating A",
+              "links": [
+                [
+                  "A",
+                  "B",
+                  "−1",
+                  "@removed"
+                ],
+                [
+                  "A",
+                  "C",
+                  "−1",
+                  "@removed"
+                ],
+                [
+                  "B",
+                  "D",
+                  "−1",
+                  "neutral"
+                ]
+              ]
+            },
+            {
+              "label": "After Eliminating A",
+              "hide": [
+                "A"
+              ],
+              "links": [
+                [
+                  "B",
+                  "C",
+                  "−¼",
+                  "@new"
+                ],
+                [
+                  "B",
+                  "D",
+                  "−1",
+                  "neutral"
+                ]
+              ]
+            }
+          ],
+          "directed": false
+        },
+        "outcomes": {
+          "kind": "steps",
+          "style": "results",
+          "items": [
+            [
+              "New B–C Coupling",
+              "−¼",
+              "@new",
+              "Both B and C shared neighbor A."
+            ],
+            [
+              "Existing B–D Coupling",
+              "−1",
+              "neutral",
+              "D did not connect to A."
+            ]
+          ]
+        }
+      },
+      "height": 556,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "network",
+              "x": 24,
+              "width": 952,
+              "height": 355
+            }
+          ]
+        },
+        {
+          "top": 413,
+          "blocks": [
+            {
+              "id": "outcomes",
+              "x": 24,
+              "width": 952,
+              "height": 118
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 23,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 3,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 3,
+      "renderMs": 2.52
+    }
+  ],
+  "totalMs": 3,
+  "charsPerSecond": 285121,
+  "status": "complete"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "rotated-cylinder-projection",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "sourceBatch": "composition/spatial-extension",
+  "source": "rotated-cylinder-projection--sol--compact.json",
+  "originalStatus": "complete",
+  "rawSha256": "111e232bf11094488ae2e42a6f383812aa7b644f8a122fe2500075706a155765",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "A Tilted Circle Looks Like an Ellipse",
+      "height": 496,
+      "program": "const blue=colors.blue.ink, orange=colors.orange.ink, ink='#17283A', muted='#52677C', pale='#B8C7D5'; const text=(x,y,s,n=16,c=ink,a='start')=>fig.text(x,y,s,n,c,a); const bold=(x,y,s)=>draw('text',{x,y,fill:ink,'font-size':20,'font-weight':700},s); const seg=(a,b,c,width=1.5,dash)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':width,'stroke-dasharray':dash,'stroke-linecap':'round'}); const dot=(p,c)=>draw('circle',{cx:p[0],cy:p[1],r:4.2,fill:c,stroke:'#fff','stroke-width':1.2}); const oval=(map,tilted)=>Array.from({length:121},(_,i)=>{const t=i*Math.PI/60; return map(4*Math.cos(t), (tilted?4:2)*Math.sin(t));}); const plane=(x,y)=>[248+31*x+16*y,350-16*y]; const disk=(x,v)=>{const p=plane(x,v/2); return [p[0],p[1]-25*(5+v*Math.sqrt(3)/2)];}; const top=(x,y)=>[745+37*x,240-37*y]; const diam=(map,b)=>{const a=map(-4,0),z=map(4,0),m=map(0,-b),p=map(0,b); seg(a,z,blue,3); seg(m,p,orange,3); [a,z].forEach(q=>dot(q,blue)); [m,p].forEach(q=>dot(q,orange)); dot(map(0,0),ink);}; bold(30,31,'Tilted Disk in 3D'); text(30,56,'Radius $4$ · tilted $60°$ from horizontal',16,muted); bold(542,31,'Straight-Down View'); text(542,56,'Orthographic projection onto the XY plane',16,muted); seg([500,22],[500,415],'#DCE5ED',1); const corners=[plane(-5.3,-4),plane(5.3,-4),plane(5.3,4),plane(-5.3,4)]; fig.path([...corners,corners[0]],pale,'#F1F6FA',1.4); fig.path(oval(plane,false),'#536D83','#DCE9F3',1.8); diam(plane,2); [[-4,0],[4,0],[0,-4],[0,4]].forEach(([x,v])=>seg(disk(x,v),plane(x,v/2),'#75899D',1.35,'5 5')); fig.path(oval(disk,true),'#314B63','#E8F2FA',2.1); diam(disk,4); fig.arrow([423,155],[423,249],muted); text(423,140,'View down',15,muted,'middle'); text(423,270,'along −z',15,muted,'middle'); text(286,401,'XY image plane',15,muted); seg([565,240],[916,240],'#C5D2DE',1.15,'4 5'); seg([745,144],[745,331],'#C5D2DE',1.15,'4 5'); fig.path(oval(top,false),'#314B63','#E8F2FA',2.1); diam(top,2); text(913,233,'x',16,muted); text(757,151,'y',16,muted); const dim=(a,b,c)=>{seg(a,b,c,1.5); const vertical=a[0]===b[0]; [a,b].forEach(([x,y])=>seg([x-(vertical?5:0),y-(vertical?0:5)],[x+(vertical?5:0),y+(vertical?0:5)],c,1.5));}; seg([597,249],[597,352],blue,0.9,'2 5'); seg([893,249],[893,352],blue,0.9,'2 5'); dim([597,353],[893,353],blue); text(745,381,'$8$ units',18,blue,'middle'); seg([754,166],[940,166],orange,0.9,'2 5'); seg([754,314],[940,314],orange,0.9,'2 5'); dim([940,166],[940,314],orange); text(953,246,'$4$',18,orange); draw('rect',{x:27,y:429,width:946,height:52,rx:10,fill:'#F2F6FA'}); seg([46,455],[70,455],blue,3); text(82,461,'Horizontal diameter stays $8$.',17,blue); seg([434,455],[458,455],orange,3); text(470,461,'Tilted diameter shrinks to $8\\cos(60°)=4$.',17,orange);",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 13,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 135,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 135,
+      "renderMs": 135.31
+    }
+  ],
+  "totalMs": 135,
+  "charsPerSecond": 21190,
+  "status": "complete"
+}

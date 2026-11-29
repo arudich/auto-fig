@@ -1,0 +1,183 @@
+{
+  "id": "redistribute-bottleneck-flow",
+  "model": "gpt-6.2-sol",
+  "condition": "app",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "max_flow",
+      "kind": "vector",
+      "headline": "Max Flow: A Reverse Residual Edge Cancels Earlier Flow",
+      "title": "How Canceling Flow on a → b Makes Room for a Second Unit",
+      "titleRole": "subtitle",
+      "span": "full",
+      "height": 418,
+      "data": {
+        "edges": [
+          [
+            "s",
+            "a"
+          ],
+          [
+            "s",
+            "b"
+          ],
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "t"
+          ],
+          [
+            "b",
+            "t"
+          ]
+        ],
+        "first": [
+          "s",
+          "a",
+          "b",
+          "t"
+        ],
+        "second": [
+          "s",
+          "b",
+          "a",
+          "t"
+        ],
+        "capacity": 1
+      },
+      "program": "const blue='#355f97', teal='#146c5a', purple='#704395', gray='#77818b', ink='#243244', pale='#d4dbe3'; const P={s:[42,161],a:[151,78],b:[151,244],t:[260,161]}; const before=data.edges.map(([u,v])=>+(data.first.indexOf(v)===data.first.indexOf(u)+1)); const delta=data.edges.map(([u,v])=>data.second.indexOf(v)===data.second.indexOf(u)+1?1:data.second.indexOf(u)===data.second.indexOf(v)+1?-1:0); const after=before.map((f,i)=>f+delta[i]); const L=[[82,99],[81,223],[178,161],[221,99],[221,223]]; function arrow(x,u,v,c,dash=false){const [ax,ay]=P[u], [bx,by]=P[v], d=Math.hypot(bx-ax,by-ay), dx=(bx-ax)/d,dy=(by-ay)/d; const sx=x+ax+19*dx,sy=ay+19*dy,ex=x+bx-19*dx,ey=by-19*dy; const tx=ex-10*dx,ty=ey-10*dy; draw('line',{x1:sx,y1:sy,x2:tx,y2:ty,stroke:c,'stroke-width':3,'stroke-dasharray':dash?'7 5':'none'}); draw('polygon',{points:`${ex},${ey} ${tx-5*dy},${ty+5*dx} ${tx+5*dy},${ty-5*dx}`,fill:c});} function text(x,y,s,size=18,c=ink,bold=false){draw('text',{x,y,'text-anchor':'middle','font-size':size,fill:c,'font-weight':bold?700:400},s);} const path=p=>p.join(' → '); const value=f=>data.edges.reduce((sum,[u],i)=>sum+(u==='s'?f[i]:0),0); [8,349,690].forEach((x,k)=>{text(x+151,23,['1. Send One Unit','2. Use the Residual Path','3. Read the Final Flow'][k],21,ink,true);text(x+151,50,[path(data.first),path(data.second),'s → a → t   +   s → b → t'][k],19,[blue,teal,teal][k]);data.edges.forEach(([u,v],i)=>{const rev=delta[i]<0; if(k===1){if(!delta[i])return; arrow(x,rev?v:u,rev?u:v,rev?purple:teal,rev);if(rev){text(x+215,151,'b → a',20,purple,true);text(x+225,175,'Reverse Edge',16,purple);}return;} const f=(k===0?before:after)[i];const c=k===2&&rev?purple:f?(k===0?blue:teal):gray;arrow(x,u,v,c);text(x+L[i][0],L[i][1]+6,`${f}/${data.capacity}`,17,c,!!f||k===2&&rev);});Object.entries(P).forEach(([n,[px,py]])=>{draw('circle',{cx:x+px,cy:py,r:17,fill:'white',stroke:ink,'stroke-width':2});text(x+px,py+6,n,20,ink,true);});text(x+151,291,[`Flow: ${value(before)} Unit`,'Path Can Carry 1 More Unit',`Flow: ${value(after)} Units (Maximum)`][k],19,[blue,teal,teal][k],true);});[329,671].forEach(x=>draw('line',{x1:x,y1:18,x2:x,y2:297,stroke:pale,'stroke-width':1}));draw('rect',{x:30,y:316,width:940,height:86,rx:12,fill:'#f4f1f8'});text(500,342,'Using b → a subtracts 1 from the flow on a → b:  1 → 0.',22,purple,true);text(500,368,'It does not send flow on a new original edge. Without that cancellation, s → b reaches b,',17);text(500,390,'but b → t is full. After the update, both edges out of s are full, so 2 is the maximum.',17);",
+      "key": "Original graph labels: flow / capacity. The middle view shows only the chosen residual path."
+    }
+  ],
+  "prompt": "Illustrate why a max-flow algorithm sometimes needs a reverse residual edge. Use nodes s,a,b,t and five unit-capacity directed edges s→a, s→b, a→b, a→t, b→t. First send one unit along s→a→b→t. Show the remaining augmenting path and the resulting flow of two units, with special attention to the meaning of using b→a.",
+  "instructionsSha256": "bf47ed611a4619d51dd284b3fd390ae18aea576537a7a78df29c44507cc5b1b9",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Illustrate why a max-flow algorithm sometimes needs a reverse residual edge. Use nodes s,a,b,t and five unit-capacity directed edges s→a, s→b, a→b, a→t, b→t. First send one unit along s→a→b→t. Show the remaining augmenting path and the resulting flow of two units, with special attention to the meaning of using b→a."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "a92d35849021814548fe929d39a06337463cc52242cddca4e62080323ea10793",
+  "firstTextMs": 3106,
+  "firstRenderedPanelMs": 25555,
+  "panels": [
+    {
+      "id": "max_flow",
+      "kind": "vector",
+      "readyMs": 25555,
+      "renderMs": 137.0
+    }
+  ],
+  "usage": {
+    "input_tokens": 7578,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1215,
+    "output_tokens_details": {
+      "reasoning_tokens": 82
+    },
+    "total_tokens": 8793,
+    "attribution": {
+      "items": {
+        "msg_0b97cb293656d435016b0c44354f1087d2a02720d617a14da4": {
+          "input_tokens": 103,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 103,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0b97cb293656d435016b0c4437ffa887d29f0f0c9a89215a7f": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1133,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1133
+            }
+          ]
+        },
+        "rs_0b97cb293656d435016b0c4437ee4087d2875f2e447eb4d4d3": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 82
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 7473,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 25557,
+  "charsPerSecond": 135,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"max_flow\",\"kind\":\"vector\",\"headline\":\"Max Flow: A Reverse Residual Edge Cancels Earlier Flow\",\"title\":\"How Canceling Flow on a → b Makes Room for a Second Unit\",\"titleRole\":\"subtitle\",\"span\":\"full\",\"height\":418,\"data\":{\"edges\":[[\"s\",\"a\"],[\"s\",\"b\"],[\"a\",\"b\"],[\"a\",\"t\"],[\"b\",\"t\"]],\"first\":[\"s\",\"a\",\"b\",\"t\"],\"second\":[\"s\",\"b\",\"a\",\"t\"],\"capacity\":1},\"program\":\"const blue='#355f97', teal='#146c5a', purple='#704395', gray='#77818b', ink='#243244', pale='#d4dbe3'; const P={s:[42,161],a:[151,78],b:[151,244],t:[260,161]}; const before=data.edges.map(([u,v])=>+(data.first.indexOf(v)===data.first.indexOf(u)+1)); const delta=data.edges.map(([u,v])=>data.second.indexOf(v)===data.second.indexOf(u)+1?1:data.second.indexOf(u)===data.second.indexOf(v)+1?-1:0); const after=before.map((f,i)=>f+delta[i]); const L=[[82,99],[81,223],[178,161],[221,99],[221,223]]; function arrow(x,u,v,c,dash=false){const [ax,ay]=P[u], [bx,by]=P[v], d=Math.hypot(bx-ax,by-ay), dx=(bx-ax)/d,dy=(by-ay)/d; const sx=x+ax+19*dx,sy=ay+19*dy,ex=x+bx-19*dx,ey=by-19*dy; const tx=ex-10*dx,ty=ey-10*dy; draw('line',{x1:sx,y1:sy,x2:tx,y2:ty,stroke:c,'stroke-width':3,'stroke-dasharray':dash?'7 5':'none'}); draw('polygon',{points:`${ex},${ey} ${tx-5*dy},${ty+5*dx} ${tx+5*dy},${ty-5*dx}`,fill:c});} function text(x,y,s,size=18,c=ink,bold=false){draw('text',{x,y,'text-anchor':'middle','font-size':size,fill:c,'font-weight':bold?700:400},s);} const path=p=>p.join(' → '); const value=f=>data.edges.reduce((sum,[u],i)=>sum+(u==='s'?f[i]:0),0); [8,349,690].forEach((x,k)=>{text(x+151,23,['1. Send One Unit','2. Use the Residual Path','3. Read the Final Flow'][k],21,ink,true);text(x+151,50,[path(data.first),path(data.second),'s → a → t   +   s → b → t'][k],19,[blue,teal,teal][k]);data.edges.forEach(([u,v],i)=>{const rev=delta[i]<0; if(k===1){if(!delta[i])return; arrow(x,rev?v:u,rev?u:v,rev?purple:teal,rev);if(rev){text(x+215,151,'b → a',20,purple,true);text(x+225,175,'Reverse Edge',16,purple);}return;} const f=(k===0?before:after)[i];const c=k===2&&rev?purple:f?(k===0?blue:teal):gray;arrow(x,u,v,c);text(x+L[i][0],L[i][1]+6,`${f}/${data.capacity}`,17,c,!!f||k===2&&rev);});Object.entries(P).forEach(([n,[px,py]])=>{draw('circle',{cx:x+px,cy:py,r:17,fill:'white',stroke:ink,'stroke-width':2});text(x+px,py+6,n,20,ink,true);});text(x+151,291,[`Flow: ${value(before)} Unit`,'Path Can Carry 1 More Unit',`Flow: ${value(after)} Units (Maximum)`][k],19,[blue,teal,teal][k],true);});[329,671].forEach(x=>draw('line',{x1:x,y1:18,x2:x,y2:297,stroke:pale,'stroke-width':1}));draw('rect',{x:30,y:316,width:940,height:86,rx:12,fill:'#f4f1f8'});text(500,342,'Using b → a subtracts 1 from the flow on a → b:  1 → 0.',22,purple,true);text(500,368,'It does not send flow on a new original edge. Without that cancellation, s → b reaches b,',17);text(500,390,'but b → t is full. After the update, both edges out of s are full, so 2 is the maximum.',17);\",\"key\":\"Original graph labels: flow / capacity. The middle view shows only the chosen residual path.\"}",
+  "status": "complete",
+  "elapsedMs": 25557,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "max_flow",
+        "labelCount": 36,
+        "clipped": [],
+        "overlaps": [
+          [
+            "Reverse Edge",
+            "t"
+          ]
+        ],
+        "overlapCount": 1
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "max_flow",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "max_flow",
+          "labelCount": 36,
+          "clipped": [],
+          "overlaps": [
+            [
+              "Reverse Edge",
+              "t"
+            ]
+          ],
+          "overlapCount": 1
+        }
+      ]
+    },
+    "path": "redistribute-bottleneck-flow--sol--app.png",
+    "sha256": "5a4a2c9c7ac4b272c5c4b0803337b0e72df1961fbbb2940f4cfcc0188254c3af"
+  }
+}

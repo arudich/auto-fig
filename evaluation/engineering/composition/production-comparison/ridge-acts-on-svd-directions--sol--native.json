@@ -1,0 +1,239 @@
+{
+  "id": "ridge-acts-on-svd-directions",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Ridge Shrinks Weak Directions More",
+      "rows": [
+        [
+          "coefficients"
+        ],
+        [
+          "noise"
+        ]
+      ],
+      "roles": {
+        "strong": [
+          "blue",
+          "Strong Direction"
+        ],
+        "weak": [
+          "orange",
+          "Weak Direction"
+        ],
+        "ridge": [
+          "teal",
+          "Ridge"
+        ]
+      },
+      "blocks": {
+        "coefficients": {
+          "kind": "matrix",
+          "title": "Weights and Recovered Coefficients at $\\lambda=1$",
+          "cols": [
+            "Quantity",
+            "Strong Direction",
+            "Weak Direction"
+          ],
+          "values": [
+            [
+              "Singular value $\\sigma$",
+              [
+                "$4$",
+                "@strong"
+              ],
+              [
+                "$1/4$",
+                "@weak"
+              ]
+            ],
+            [
+              "Measured coefficient $y$",
+              "$4$",
+              "$1/4$"
+            ],
+            [
+              "Plain inverse weight $1/\\sigma$",
+              "$1/4$",
+              "$4$"
+            ],
+            [
+              "Ridge weight $\\sigma/(\\sigma^2+1)$",
+              "$4/17$",
+              "$4/17$"
+            ],
+            [
+              "Plain inverse output: weight $\\times\\,y$",
+              "$1$",
+              "$1$"
+            ],
+            [
+              "Ridge output: weight $\\times\\,y$",
+              [
+                "$16/17$",
+                "@ridge"
+              ],
+              [
+                "$1/17$",
+                "@ridge"
+              ]
+            ]
+          ]
+        },
+        "noise": {
+          "kind": "vector",
+          "title": "How Much of the Same Measurement Error Gets Through?",
+          "height": 186,
+          "program": "const x0=w*0.29, span=w*0.56; fig.text(w*0.03,24,'Add $+1/16$ to either measured coefficient. Bar length shows the change in the recovered coefficient.',16,colors.neutral.ink,'start'); const rows=[['Plain Inverse · Strong',1/64,'$+1/64$',colors.strong.ink],['Plain Inverse · Weak',1/4,'$+1/4$',colors.weak.ink],['Ridge · Either',1/68,'$+1/68$',colors.ridge.ink]]; fig.line([x0,43],[x0,146],colors.neutral.ink,1); rows.forEach(([label,n,value,color],i)=>{const y=58+i*36, end=x0+span*n/(1/4); fig.text(w*0.03,y+5,label,15,color,'start'); draw('rect',{x:x0,y:y-6,width:end-x0,height:12,rx:3,fill:color}); fig.text(end+9,y+5,value,15,color,'start');}); fig.text(w*0.03,174,'Plain inversion makes the same error $16\\\\times$ larger in the weak direction than in the strong one.',16,colors.neutral.ink,'start');"
+        }
+      },
+      "height": 659,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "coefficients",
+              "x": 24,
+              "width": 952,
+              "height": 346
+            }
+          ]
+        },
+        {
+          "top": 404,
+          "blocks": [
+            {
+              "id": "noise",
+              "x": 24,
+              "width": 952,
+              "height": 230
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "Show how ridge regularization treats weak and strong singular directions differently. In singular-vector coordinates take singular values 4 and 1/4, measured coefficients 4 and 1/4, and penalty λ=1. Compare plain inverse weights 1/σ and ridge weights σ/(σ²+λ), and show what both do to those exact measured coefficients. Give a way to see why noise in the weak direction is a problem.",
+  "instructionsSha256": "0b4b2270f3ee7ad63d59dbccb048f1457a415dd464d6785a5712f97184fdfebe",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Show how ridge regularization treats weak and strong singular directions differently. In singular-vector coordinates take singular values 4 and 1/4, measured coefficients 4 and 1/4, and penalty λ=1. Compare plain inverse weights 1/σ and ridge weights σ/(σ²+λ), and show what both do to those exact measured coefficients. Give a way to see why noise in the weak direction is a problem."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 4580,
+  "firstRenderedPanelMs": 17015,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 17015,
+      "renderMs": 135.38
+    }
+  ],
+  "usage": {
+    "input_tokens": 1092,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 769,
+    "output_tokens_details": {
+      "reasoning_tokens": 142
+    },
+    "total_tokens": 1861,
+    "attribution": {
+      "items": {
+        "msg_031b9c4997bfce02016b0c3fe84a6087d2943d30d53ce0ee9d": {
+          "input_tokens": 105,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 105,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_031b9c4997bfce02016b0c3fec5b8c87d29b40c97d85f98d5c": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 627,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 627
+            }
+          ]
+        },
+        "rs_031b9c4997bfce02016b0c3fec416c87d2add31fef83e9dcd0": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 142
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 985,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 17016,
+  "charsPerSecond": 154,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"Ridge Shrinks Weak Directions More\",\n  \"rows\": [[\"coefficients\"], [\"noise\"]],\n  \"roles\": {\n    \"strong\": [\"blue\", \"Strong Direction\"],\n    \"weak\": [\"orange\", \"Weak Direction\"],\n    \"ridge\": [\"teal\", \"Ridge\"]\n  },\n  \"blocks\": {\n    \"coefficients\": {\n      \"kind\": \"matrix\",\n      \"title\": \"Weights and Recovered Coefficients at $\\\\lambda=1$\",\n      \"cols\": [\"Quantity\", \"Strong Direction\", \"Weak Direction\"],\n      \"values\": [\n        [\"Singular value $\\\\sigma$\", [\"$4$\", \"@strong\"], [\"$1/4$\", \"@weak\"]],\n        [\"Measured coefficient $y$\", \"$4$\", \"$1/4$\"],\n        [\"Plain inverse weight $1/\\\\sigma$\", \"$1/4$\", \"$4$\"],\n        [\"Ridge weight $\\\\sigma/(\\\\sigma^2+1)$\", \"$4/17$\", \"$4/17$\"],\n        [\"Plain inverse output: weight $\\\\times\\\\,y$\", \"$1$\", \"$1$\"],\n        [\"Ridge output: weight $\\\\times\\\\,y$\", [\"$16/17$\", \"@ridge\"], [\"$1/17$\", \"@ridge\"]]\n      ]\n    },\n    \"noise\": {\n      \"kind\": \"vector\",\n      \"title\": \"How Much of the Same Measurement Error Gets Through?\",\n      \"height\": 186,\n      \"program\": \"const x0=w*0.29, span=w*0.56; fig.text(w*0.03,24,'Add $+1/16$ to either measured coefficient. Bar length shows the change in the recovered coefficient.',16,colors.neutral.ink,'start'); const rows=[['Plain Inverse · Strong',1/64,'$+1/64$',colors.strong.ink],['Plain Inverse · Weak',1/4,'$+1/4$',colors.weak.ink],['Ridge · Either',1/68,'$+1/68$',colors.ridge.ink]]; fig.line([x0,43],[x0,146],colors.neutral.ink,1); rows.forEach(([label,n,value,color],i)=>{const y=58+i*36, end=x0+span*n/(1/4); fig.text(w*0.03,y+5,label,15,color,'start'); draw('rect',{x:x0,y:y-6,width:end-x0,height:12,rx:3,fill:color}); fig.text(end+9,y+5,value,15,color,'start');}); fig.text(w*0.03,174,'Plain inversion makes the same error $16\\\\\\\\times$ larger in the weak direction than in the strong one.',16,colors.neutral.ink,'start');\"\n    }\n  }\n}",
+  "status": "complete",
+  "elapsedMs": 17016,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 35,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 35,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "ridge-acts-on-svd-directions--sol--native.png",
+    "sha256": "2b99355b588fe6d300d3086257601d99b406859b7cffd3e47088b35b1681c5bc"
+  }
+}

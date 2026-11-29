@@ -1,0 +1,192 @@
+{
+  "id": "monotone-stack-witness",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "plan-first",
+  "sourceBatch": "composition/layout-cue",
+  "source": "monotone-stack-witness--sol--plan-first.json",
+  "originalStatus": "complete",
+  "rawSha256": "3d91ecb6967786dd1d8dc2de82e80b0ad9aa5a43341aee4001c190d6eeac7410",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "A Decreasing Stack Finds the Next Greater Value",
+      "rows": [
+        [
+          "scan"
+        ],
+        [
+          "why"
+        ]
+      ],
+      "roles": {
+        "early": [
+          "blue",
+          "Resolved by 4"
+        ],
+        "batch": [
+          "teal",
+          "Resolved by 6"
+        ]
+      },
+      "key": "Stack entries are values with indices. Read each stack from bottom to top.",
+      "blocks": {
+        "scan": {
+          "kind": "matrix",
+          "title": "Left-to-Right Scan of the Example [5, 2, 4, 3, 6]",
+          "cols": [
+            "Index $i$ (0-based)",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "rows": [
+            "Incoming value",
+            "Pop and assign (in order)",
+            "Stack after pushing",
+            "Final next greater by index"
+          ],
+          "values": [
+            [
+              "",
+              5,
+              2,
+              [
+                4,
+                "@early"
+              ],
+              3,
+              [
+                6,
+                "@batch"
+              ]
+            ],
+            [
+              "",
+              "—",
+              "—",
+              [
+                "$2_{[1]}\\to4$",
+                "@early"
+              ],
+              "—",
+              [
+                "$3_{[3]}\\to6,\\;4_{[2]}\\to6,\\;5_{[0]}\\to6$",
+                "@batch"
+              ]
+            ],
+            [
+              "",
+              "$[5_{[0]}]$",
+              "$[5_{[0]},2_{[1]}]$",
+              "$[5_{[0]},4_{[2]}]$",
+              "$[5_{[0]},4_{[2]},3_{[3]}]$",
+              "$[6_{[4]}]$"
+            ],
+            [
+              "",
+              [
+                6,
+                "@batch"
+              ],
+              [
+                4,
+                "@early"
+              ],
+              [
+                6,
+                "@batch"
+              ],
+              [
+                6,
+                "@batch"
+              ],
+              "None"
+            ]
+          ]
+        },
+        "why": {
+          "kind": "steps",
+          "style": "compare",
+          "items": [
+            [
+              "Pop while the top is smaller",
+              "Compare the incoming value with the top. If it is strictly greater, assign it to the popped index and test the newly exposed top. Then push the incoming index. Here the waiting values decrease from bottom to top."
+            ],
+            [
+              "Why 6 resolves three at once",
+              "$6>3$, then $6>4$, then $6>5$. All three were still waiting, so 6 is the first greater value to the right of each.",
+              "@batch"
+            ],
+            [
+              "Why 2 gets 4, not 6",
+              "4 arrives before 6 and is already greater than 2. Popping 2 records its first greater value and removes it from the waiting stack.",
+              "@early"
+            ]
+          ]
+        }
+      },
+      "height": 639,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "scan",
+              "x": 24,
+              "width": 952,
+              "height": 262
+            }
+          ]
+        },
+        {
+          "top": 320,
+          "blocks": [
+            {
+              "id": "why",
+              "x": 24,
+              "width": 952,
+              "height": 294
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 59,
+        "clipped": [],
+        "overlaps": [
+          [
+            "—",
+            "$3_{[3]}\\to6,\\;4_{[2]}\\to6,\\;5_{[0]}\\to6$"
+          ]
+        ],
+        "overlapCount": 1
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 116,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 116,
+      "renderMs": 2.33
+    }
+  ],
+  "totalMs": 116,
+  "charsPerSecond": 15164,
+  "status": "complete"
+}

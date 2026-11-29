@@ -1,0 +1,164 @@
+{
+  "id": "transitive-edges-dag",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "without",
+  "sourceBatch": "composition/network-extension",
+  "source": "transitive-edges-dag--sol--without.json",
+  "originalStatus": "complete",
+  "rawSha256": "27118a477be5f46a3b7ffd1ee5ef93f4b48ebd873e11f8393863f2de6a86a961",
+  "rendererSha256": "761332032bac7f04880c887e999e8451ad96c09432d90f6d601ebab0ab41dcb8",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Same Reachability, More Hops",
+      "rows": [
+        [
+          "graphs"
+        ],
+        [
+          "removal"
+        ],
+        [
+          "before",
+          "after"
+        ]
+      ],
+      "roles": {
+        "kept": [
+          "blue",
+          "Kept Edges"
+        ],
+        "shortcut": [
+          "orange",
+          "Removable Shortcuts"
+        ]
+      },
+      "blocks": {
+        "graphs": {
+          "kind": "vector",
+          "height": 174,
+          "views": [
+            {
+              "label": "Original DAG",
+              "shortcuts": true
+            },
+            {
+              "label": "Transitive Reduction",
+              "shortcuts": false
+            }
+          ],
+          "program": "const blue=colors.kept.ink, orange=colors.shortcut.ink; const xs=[0.10,0.367,0.633,0.90].map(f=>f*w), y=108, r=15; function arc(i,j,cy){const a=xs[i], b=xs[j], s=y+(cy<y?-r:r); draw('path',{d:`M ${a} ${s} Q ${(a+b)/2} ${cy} ${b} ${s}`,fill:'none',stroke:orange,'stroke-width':2}); fig.arrow([b-(b-a)*0.06,s+(cy-s)*0.113],[b,s],orange);} if(view.shortcuts){arc(0,3,-32);arc(0,2,34);arc(1,3,190);} for(let i=0;i<3;i++)fig.arrow([xs[i]+r,y],[xs[i+1]-r,y],blue); xs.forEach((x,i)=>{draw('circle',{cx:x,cy:y,r,fill:colors.kept.fill,stroke:blue,'stroke-width':2});fig.text(x,y+5,'ABCD'[i],15,blue,'middle');});"
+        },
+        "removal": {
+          "kind": "steps",
+          "items": [
+            [
+              "Remove the shortcuts",
+              "A→C, B→D, A→D",
+              "@shortcut",
+              "Each shortcut has a replacement path along A→B→C→D, so exactly the same pairs remain reachable."
+            ]
+          ]
+        },
+        "before": {
+          "kind": "steps",
+          "title": "Original DAG",
+          "style": "results",
+          "items": [
+            [
+              "Shortest A-to-D path",
+              "1 hop",
+              "@shortcut",
+              "A→D"
+            ]
+          ]
+        },
+        "after": {
+          "kind": "steps",
+          "title": "Transitive Reduction",
+          "style": "results",
+          "items": [
+            [
+              "Shortest A-to-D path",
+              "3 hops",
+              "@kept",
+              "A→B→C→D"
+            ]
+          ]
+        }
+      },
+      "height": 573,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "graphs",
+              "x": 24,
+              "width": 952,
+              "height": 174
+            }
+          ]
+        },
+        {
+          "top": 232,
+          "blocks": [
+            {
+              "id": "removal",
+              "x": 24,
+              "width": 952,
+              "height": 129
+            }
+          ]
+        },
+        {
+          "top": 386,
+          "blocks": [
+            {
+              "id": "before",
+              "x": 24,
+              "width": 463,
+              "height": 162
+            },
+            {
+              "id": "after",
+              "x": 513,
+              "width": 463,
+              "height": 162
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 24,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 117,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 117,
+      "renderMs": 109.37
+    }
+  ],
+  "totalMs": 117,
+  "charsPerSecond": 14582,
+  "status": "complete"
+}

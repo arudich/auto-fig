@@ -1,0 +1,105 @@
+{
+  "model": "gpt-6.2-sol",
+  "order": [
+    "app",
+    "native"
+  ],
+  "rubricSha256": "fea8153fdf78ff44ad5d026e7efc7d2bc2743bb05e5febaf3d559592779f2bd5",
+  "imageSha256": [
+    "599e28c700896b51a095783af6a5d179d0b8fbbdad95b42728d6d85918217dbf",
+    "63d4ec843a0cd4b08c88f2fd6f97095a70967e0e7906832fc671862fe3fb2cfb"
+  ],
+  "status": "complete",
+  "usage": {
+    "input_tokens": 12981,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 572,
+    "output_tokens_details": {
+      "reasoning_tokens": 146
+    },
+    "total_tokens": 13553,
+    "attribution": {
+      "items": {
+        "msg_048c2bd3c238c2f9016b0c4e1a0db487d2a35c3668963e02b3": {
+          "input_tokens": 12700,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 5,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 5761,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 2,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 6932,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_048c2bd3c238c2f9016b0c4e1ea42887d2926f4b81e743b644": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 426,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 426
+            }
+          ]
+        },
+        "rs_048c2bd3c238c2f9016b0c4e1ea42887d2bcb13009a6d87371": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 146
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 279,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "review": {
+    "traceA": "Entry: compare each one-pixel shift with the starting window. Evidence: the colored marks show right/down change counts of 0/0 for the flat patch, 5/0 for the edge, and 3/3 for the corner. Result: the patches have two small, one large, and two large eigenvalues, respectively. The footer supplies the key: a marked cell differs from the same cell in the starting window.",
+    "traceB": "Entry: a corner changes under both illustrated shifts. Evidence: outlined cells show right/down counts of 0/0, 6/0, and 3/3 against the reference. Result: only the corner has a large response even in its least-sensitive direction. The bottom note clarifies that this means all directions at a fixed shift length, not just right and down.",
+    "choice": "B",
+    "reason": "B explicitly separates the illustrative pixel counts from the weighted squared brightness differences and uses the eigenvalue table to show why the weakest response distinguishes a corner from an edge. A makes that connection less directly, and its three explanatory captions run together.",
+    "readinessA": "revise",
+    "readinessB": "revise",
+    "sharedObstacle": "The right and down examples alone do not establish that the response is large in every direction: an oblique edge can change under both shifts. Neither figure visibly links the corner's two perpendicular gradient directions to its large minimum eigenvalue.",
+    "repair": "In each corner grid, add gradient arrows normal to the two arms and label them: 'A shift tangent to one arm still crosses the other.' In A, put a changed-cell key beside the grids and wrap each eigenvalue caption within its own column. In B, move the divider below the right-shift counts and use a single outlined-cell key beside the grids. If the figures are shown as a matched pair, use the same grid size, light/dark layout, and changed-cell symbol so equivalent examples have matching counts."
+  },
+  "elapsedMs": 13464,
+  "raw": "{\n  \"traceA\": \"Entry: compare each one-pixel shift with the starting window. Evidence: the colored marks show right/down change counts of 0/0 for the flat patch, 5/0 for the edge, and 3/3 for the corner. Result: the patches have two small, one large, and two large eigenvalues, respectively. The footer supplies the key: a marked cell differs from the same cell in the starting window.\",\n  \"traceB\": \"Entry: a corner changes under both illustrated shifts. Evidence: outlined cells show right/down counts of 0/0, 6/0, and 3/3 against the reference. Result: only the corner has a large response even in its least-sensitive direction. The bottom note clarifies that this means all directions at a fixed shift length, not just right and down.\",\n  \"choice\": \"B\",\n  \"reason\": \"B explicitly separates the illustrative pixel counts from the weighted squared brightness differences and uses the eigenvalue table to show why the weakest response distinguishes a corner from an edge. A makes that connection less directly, and its three explanatory captions run together.\",\n  \"readinessA\": \"revise\",\n  \"readinessB\": \"revise\",\n  \"sharedObstacle\": \"The right and down examples alone do not establish that the response is large in every direction: an oblique edge can change under both shifts. Neither figure visibly links the corner's two perpendicular gradient directions to its large minimum eigenvalue.\",\n  \"repair\": \"In each corner grid, add gradient arrows normal to the two arms and label them: 'A shift tangent to one arm still crosses the other.' In A, put a changed-cell key beside the grids and wrap each eigenvalue caption within its own column. In B, move the divider below the right-shift counts and use a single outlined-cell key beside the grids. If the figures are shown as a matched pair, use the same grid size, light/dark layout, and changed-cell symbol so equivalent examples have matching counts.\"\n}"
+}

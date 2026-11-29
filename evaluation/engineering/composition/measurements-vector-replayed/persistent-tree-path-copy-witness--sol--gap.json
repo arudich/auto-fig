@@ -1,0 +1,50 @@
+{
+  "id": "persistent-tree-path-copy-witness",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "gap",
+  "sourceBatch": "composition/measurements-vector",
+  "source": "persistent-tree-path-copy-witness--sol--gap.json",
+  "originalStatus": "complete",
+  "rawSha256": "28ee45fd3d0f6fc7a1b1e103c0557411b69a726f4d607afcc1a1bf4c8f619440",
+  "rendererSha256": "3f8b31167b08672b508c14da48ebe02930f91d081866f24315168474d4736d80",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Copy the Path, Share the Rest",
+      "height": 460,
+      "program": "const teal=colors.teal, orange=colors.orange, blue=colors.blue, gray=colors.neutral; const P={8:[235,91],4:[131,151],12:[339,151],2:[79,211],6:[183,211],10:[287,211],14:[391,211],9:[248,273]}; const edges=[[8,4],[8,12],[4,2],[4,6],[12,10],[12,14],[10,9]]; const path=new Set([8,12,10,9]); function label(x,y,s,size,color,weight=400,anchor='start'){draw('text',{x,y,fill:color,'font-size':size,'font-weight':weight,'text-anchor':anchor},s);} function edge(offset,a,b,c,dash=false){const [x,y]=P[a], [u,v]=P[b], d=Math.hypot(u-x,v-y), dx=(u-x)/d,dy=(v-y)/d; draw('line',{x1:offset+x+20*dx,y1:y+20*dy,x2:offset+u-20*dx,y2:v-20*dy,stroke:c,'stroke-width':2.5,'stroke-dasharray':dash?'5 5':undefined,'stroke-linecap':'round'});} function node(offset,k,tone){const [x,y]=P[k]; draw('circle',{cx:x+offset,cy:y,r:20,fill:tone.fill,stroke:tone.ink,'stroke-width':2}); label(x+offset,y+6,String(k),16,tone.ink,700,'middle');} fig.line([500,18],[500,299],gray.fill,2); for(const after of [false,true]){const o=after?525:5, accent=after?orange:blue; label(o+235,29,after?'After • New Root':'Before • Reader’s Root',21,accent.ink,700,'middle'); for(const [a,b] of edges){if(b===9&&!after) continue; edge(o,a,b,path.has(a)&&path.has(b)?accent.ink:gray.ink);} if(!after){edge(o,10,9,blue.ink,true); label(o+248,279,'empty',15,blue.ink,500,'middle');} for(const k of [8,4,12,2,6,10,14]) node(o,k,path.has(k)?accent:teal); if(after) node(o,9,orange);} fig.line([40,312],[960,312],gray.fill,2); label(40,347,'Insertion path',17,orange.ink,700); label(210,347,'8 → 12 → 10: copy these three nodes, then attach a new 9 as 10’s left child.',17,gray.ink); label(40,385,'Shared nodes',17,teal.ink,700); label(210,385,'Both versions point to the same 4, 2, 6, and 14 objects.',17,gray.ink); label(40,423,'Why 9 Stays Hidden',17,blue.ink,700); label(210,423,'The reader holds the old root. Its links never change, so 10’s left child is still empty.',17,gray.ink);",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 24,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0,
+        "strokeLabelRisks": [],
+        "croppedGeometryCount": 0,
+        "croppedGeometry": []
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 113,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 113,
+      "renderMs": 112.59
+    }
+  ],
+  "totalMs": 113,
+  "charsPerSecond": 18410,
+  "status": "complete"
+}

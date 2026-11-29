@@ -1,0 +1,55 @@
+{
+  "id": "causal-clock-update",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "brief",
+  "sourceBatch": "composition/reference",
+  "source": "causal-clock-update--sol--brief.json",
+  "originalStatus": "failed",
+  "rawSha256": "843bfa4aa6157c5de583cd3fa4af45f585d19a60d1a7742927193417d6180364",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Lamport Clocks Preserve Causal Order, but Clock Order Does Not Prove Causality",
+      "height": 394,
+      "data": {
+        "start": 0,
+        "aLocal": 1,
+        "aSend": 2,
+        "bLocal": 1,
+        "bReceive": 3,
+        "cFirst": 1,
+        "cSecond": 2
+      },
+      "program": "const ink=colors.black.ink, muted=colors.neutral.ink, lane=colors.neutral.fill, msg=colors.orange.ink, pair=colors.purple.ink; fig.text(28,29,'Event order within each process →  (horizontal spacing is schematic)',16,muted,'start'); for(const [name,y] of [['A',94],['B',181],['C',284]]){fig.text(28,y+6,name,22,ink,'start'); fig.line([106,y],[952,y],lane,2); fig.circle(106,y,4,muted); fig.text(106,y+25,'Start · '+data.start,15,muted,'middle');} function event(x,y,label,t,c){fig.circle(x,y,6,c); fig.text(x,y-15,label+' · '+t,17,c,'middle');} fig.arrow([508,97],[761,177],msg); fig.text(640,123,'Message carries '+data.aSend,16,msg,'middle'); event(292,94,'Local',data.aLocal,ink); event(500,94,'Send to B',data.aSend,msg); event(338,181,'Local',data.bLocal,pair); event(770,181,'Receive from A',data.bReceive,msg); fig.text(770,211,'$\\\\max('+data.aSend+', '+data.bLocal+')+1='+data.bReceive+'$',17,msg,'middle'); fig.text(770,235,'The send causally precedes the receipt.',15,ink,'middle'); event(252,284,'First local',data.cFirst,ink); event(558,284,'Second local',data.cSecond,pair); fig.text(767,290,'C exchanges no messages.',16,muted,'middle'); fig.line([28,325],[952,325],lane,2); fig.text(28,352,'Unequal stamps, no causal dependence',17,pair,'start'); fig.text(28,378,'B’s local event ('+data.bLocal+') and C’s second local event ('+data.cSecond+') have no causal path in either direction.',16,ink,'start');",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 19,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 112,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 112,
+      "renderMs": 112.22
+    }
+  ],
+  "totalMs": 112,
+  "charsPerSecond": 15491,
+  "status": "complete"
+}

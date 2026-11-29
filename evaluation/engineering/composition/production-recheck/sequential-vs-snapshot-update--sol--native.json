@@ -1,0 +1,237 @@
+{
+  "id": "sequential-vs-snapshot-update",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "sourceBatch": "composition/production-comparison",
+  "source": "sequential-vs-snapshot-update--sol--native.json",
+  "originalStatus": "complete",
+  "rawSha256": "cef0da03200694152365602b2af90b4a5d56fbc26c44f58a593b887a0fd14730",
+  "rendererSha256": "a92d35849021814548fe929d39a06337463cc52242cddca4e62080323ea10793",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Which Stored Value Does the Update Read?",
+      "roles": {
+        "old": [
+          "blue",
+          "Start-of-Sweep Value"
+        ],
+        "fresh": [
+          "orange",
+          "Freshly Computed Value"
+        ]
+      },
+      "rows": [
+        [
+          "rules"
+        ],
+        [
+          "jacobi",
+          "seidel"
+        ],
+        [
+          "results"
+        ]
+      ],
+      "blocks": {
+        "rules": {
+          "kind": "steps",
+          "style": "compare",
+          "items": [
+            [
+              "Starting Store",
+              "$(x_0,y_0)=(0,0)$",
+              "@old"
+            ],
+            [
+              "From $4x+y=8$",
+              "$x_{\\mathrm{new}}=(8-y_{\\mathrm{read}})/4$"
+            ],
+            [
+              "From $x+3y=6$",
+              "$y_{\\mathrm{new}}=(6-x_{\\mathrm{read}})/3$"
+            ]
+          ]
+        },
+        "jacobi": {
+          "kind": "flow",
+          "title": "Jacobi · Read the Old Store",
+          "direction": "auto",
+          "stages": [
+            [
+              "jy",
+              "jx"
+            ],
+            [
+              "joutx",
+              "jouty"
+            ]
+          ],
+          "nodes": {
+            "jy": [
+              "Stored $y_0=0$",
+              "@old"
+            ],
+            "jx": [
+              "Stored $x_0=0$",
+              "@old"
+            ],
+            "joutx": [
+              "$x_1=(8-0)/4=2$",
+              "@fresh"
+            ],
+            "jouty": [
+              "$y_1=(6-0)/3=2$",
+              "@fresh"
+            ]
+          },
+          "links": [
+            [
+              "jy",
+              "joutx",
+              "reads $y_0$",
+              "@old"
+            ],
+            [
+              "jx",
+              "jouty",
+              "reads $x_0$",
+              "@old"
+            ]
+          ]
+        },
+        "seidel": {
+          "kind": "flow",
+          "title": "Gauss–Seidel · Use the Fresh Value",
+          "direction": "auto",
+          "stages": [
+            [
+              "sy"
+            ],
+            [
+              "sx"
+            ],
+            [
+              "souty"
+            ]
+          ],
+          "nodes": {
+            "sy": [
+              "Stored $y_0=0$",
+              "@old"
+            ],
+            "sx": [
+              "Store $x_1=(8-0)/4=2$",
+              "@fresh"
+            ],
+            "souty": [
+              "$y_1=(6-2)/3=4/3$",
+              "@fresh"
+            ]
+          },
+          "links": [
+            [
+              "sy",
+              "sx",
+              "reads $y_0$",
+              "@old"
+            ],
+            [
+              "sx",
+              "souty",
+              "reads $x_1$",
+              "@fresh"
+            ]
+          ]
+        },
+        "results": {
+          "kind": "steps",
+          "title": "After One Complete Sweep",
+          "style": "results",
+          "items": [
+            [
+              "Jacobi: $(2,2)$",
+              "Both updates read old values, so neither waits for the other."
+            ],
+            [
+              "Gauss–Seidel: $(2,4/3)$",
+              "The $y$ update waits for $x_1$. Reading $2$ instead of $0$ makes $y_1$ smaller by $2/3$."
+            ]
+          ]
+        }
+      },
+      "height": 768,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "rules",
+              "x": 24,
+              "width": 952,
+              "height": 91
+            }
+          ]
+        },
+        {
+          "top": 149,
+          "blocks": [
+            {
+              "id": "jacobi",
+              "x": 24,
+              "width": 463,
+              "height": 282
+            },
+            {
+              "id": "seidel",
+              "x": 513,
+              "width": 463,
+              "height": 409
+            }
+          ]
+        },
+        {
+          "top": 583,
+          "blocks": [
+            {
+              "id": "results",
+              "x": 24,
+              "width": 952,
+              "height": 160
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 29,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 206,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 206,
+      "renderMs": 2.43
+    }
+  ],
+  "totalMs": 206,
+  "charsPerSecond": 9346,
+  "status": "complete"
+}

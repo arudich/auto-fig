@@ -1,0 +1,133 @@
+{
+  "id": "motor-back-emf-operating-point",
+  "model": "gpt-6.2-sol",
+  "condition": "uncued",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "DC Motor Speed Reduces Current and Torque",
+      "key": "Blue: winding resistance drop · Orange: opposing back EMF",
+      "height": 466,
+      "program": "const blue='#1d5c9b',orange='#a64a09',ink='#172637',muted='#526273'; const x=218,L=528; fig.text(500,28,'Worked example: $V=12$ V and $R=2$ Ω in both cases',20,ink); fig.text(500,59,'$12=IR+V_{\\\\mathrm{back}}$, with $V_{\\\\mathrm{back}}=0.04\\\\,\\\\omega$ in volts',19,ink); fig.line([x,102],[x+L,102],muted,1); for(const v of [0,4,8,12]){const px=x+L*v/12;fig.line([px,97],[px,107],muted,1);fig.text(px,89,''+v,15,muted);} fig.text(x+L+18,89,'V',15,muted,'start'); function row(y,name,speed,back){const drop=12-back,I=drop/2,w=L*drop/12;fig.text(32,y+3,name,22,ink,'start');fig.text(32,y+31,'$\\\\omega='+speed+'$ rad/s',17,muted,'start');draw('rect',{x:x,y:y-23,width:w,height:58,fill:blue});fig.text(x+w/2,y+12,'$IR='+drop+'$ V',20,'#ffffff');if(back){draw('rect',{x:x+w,y:y-23,width:L-w,height:58,fill:orange});fig.text(x+w+(L-w)/2,y+12,'$V_{\\\\mathrm{back}}='+back+'$ V',19,'#ffffff');}else{fig.text(x+L,y+59,'$V_{\\\\mathrm{back}}=0$ V',17,orange,'end');}fig.text(775,y+3,'$I='+drop+'/2='+I+'$ A',20,ink,'start');fig.text(775,y+31,'$\\\\tau='+I+'k_t$',18,ink,'start');} row(150,'Standstill',0,0);fig.line([32,232],[968,232],'#d4dbe1',1);row(282,'Spinning',200,8);fig.line([32,344],[968,344],'#d4dbe1',1);fig.text(32,377,'The same winding current that causes the $IR$ drop also produces torque: $\\\\tau=k_t I$.',19,ink,'start');fig.text(32,408,'At 200 rad/s, back EMF leaves only 4 V across the winding resistance, so current and torque fall to one-third.',17,ink,'start');fig.text(32,439,'Both cases use the steady-current model, after any inductive transient.',16,muted,'start');",
+      "title": ""
+    }
+  ],
+  "prompt": "Explain why a simple DC motor draws high current at standstill and less current while spinning at the same applied voltage. Assume V=12 V, R=2 Ω, and V_back=0.04 ω where angular speed is in rad/s. Compare 0 and 200 rad/s. Show where the voltage drops are in both cases and how the same current produces torque.",
+  "instructionsSha256": "2045864578b183d9ccefb4ed256f5cbfc63dc52399de304d2563c2ed6755f8e9",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain why a simple DC motor draws high current at standstill and less current while spinning at the same applied voltage. Assume V=12 V, R=2 Ω, and V_back=0.04 ω where angular speed is in rad/s. Compare 0 and 200 rad/s. Show where the voltage drops are in both cases and how the same current produces torque."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 3792,
+  "firstRenderedPanelMs": 16925,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 16925,
+      "renderMs": 191.36
+    }
+  ],
+  "usage": {
+    "input_tokens": 1409,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 777,
+    "output_tokens_details": {
+      "reasoning_tokens": 86
+    },
+    "total_tokens": 2186,
+    "attribution": {
+      "items": {
+        "msg_04db12ac3a7d1d6c016b0c3d584f3487d29fd76b46c98a41b0": {
+          "input_tokens": 93,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 93,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_04db12ac3a7d1d6c016b0c3d5bc5b887d285760c4eeecf564f": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 691,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 691
+            }
+          ]
+        },
+        "rs_04db12ac3a7d1d6c016b0c3d5bafec87d2a1d3473e8ef212ff": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 86
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1314,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 16926,
+  "charsPerSecond": 138,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"DC Motor Speed Reduces Current and Torque\",\n  \"key\": \"Blue: winding resistance drop · Orange: opposing back EMF\",\n  \"height\": 466,\n  \"program\": \"const blue='#1d5c9b',orange='#a64a09',ink='#172637',muted='#526273'; const x=218,L=528; fig.text(500,28,'Worked example: $V=12$ V and $R=2$ Ω in both cases',20,ink); fig.text(500,59,'$12=IR+V_{\\\\\\\\mathrm{back}}$, with $V_{\\\\\\\\mathrm{back}}=0.04\\\\\\\\,\\\\\\\\omega$ in volts',19,ink); fig.line([x,102],[x+L,102],muted,1); for(const v of [0,4,8,12]){const px=x+L*v/12;fig.line([px,97],[px,107],muted,1);fig.text(px,89,''+v,15,muted);} fig.text(x+L+18,89,'V',15,muted,'start'); function row(y,name,speed,back){const drop=12-back,I=drop/2,w=L*drop/12;fig.text(32,y+3,name,22,ink,'start');fig.text(32,y+31,'$\\\\\\\\omega='+speed+'$ rad/s',17,muted,'start');draw('rect',{x:x,y:y-23,width:w,height:58,fill:blue});fig.text(x+w/2,y+12,'$IR='+drop+'$ V',20,'#ffffff');if(back){draw('rect',{x:x+w,y:y-23,width:L-w,height:58,fill:orange});fig.text(x+w+(L-w)/2,y+12,'$V_{\\\\\\\\mathrm{back}}='+back+'$ V',19,'#ffffff');}else{fig.text(x+L,y+59,'$V_{\\\\\\\\mathrm{back}}=0$ V',17,orange,'end');}fig.text(775,y+3,'$I='+drop+'/2='+I+'$ A',20,ink,'start');fig.text(775,y+31,'$\\\\\\\\tau='+I+'k_t$',18,ink,'start');} row(150,'Standstill',0,0);fig.line([32,232],[968,232],'#d4dbe1',1);row(282,'Spinning',200,8);fig.line([32,344],[968,344],'#d4dbe1',1);fig.text(32,377,'The same winding current that causes the $IR$ drop also produces torque: $\\\\\\\\tau=k_t I$.',19,ink,'start');fig.text(32,408,'At 200 rad/s, back EMF leaves only 4 V across the winding resistance, so current and torque fall to one-third.',17,ink,'start');fig.text(32,439,'Both cases use the steady-current model, after any inductive transient.',16,muted,'start');\"\n}",
+  "status": "complete",
+  "elapsedMs": 16926,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 22,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 22,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "motor-back-emf-operating-point--sol--uncued.png",
+    "sha256": "c06f7c1dbeab39ec5a6a639ba771e32d832beaaf7cfb38dd511d9e697bd9552e"
+  }
+}

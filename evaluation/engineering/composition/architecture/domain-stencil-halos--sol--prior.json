@@ -1,0 +1,132 @@
+{
+  "id": "domain-stencil-halos",
+  "model": "gpt-6.2-sol",
+  "condition": "prior",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Why a Three-Point Stencil Needs a One-Cell Halo",
+      "title": "",
+      "height": 505,
+      "program": "const blue='#1d4ed8', orange='#9a3412', purple='#7e22ce', ink='#172033', gray='#526075', faint='#e2e8f0'; const x=i=>265+74*i; const b=(x(3)+x(4))/2; const box=(cx,cy,fill,stroke)=>draw('rect',{x:cx-31,y:cy-18,width:62,height:36,rx:5,fill,stroke,'stroke-width':1.5}); const v=i=>'$x_{'+i+'}$'; fig.text(500,25,'Each output $j$ reads $x_{j-1}$, $x_j$, and $x_{j+1}$.',20,ink); fig.text((x(0)+x(3))/2,60,'Left Tile Owns 0–3',18,blue); fig.text((x(4)+x(7))/2,60,'Right Tile Owns 4–7',18,orange); fig.line([b,73],[b,455],'#94a3b8',2); fig.text(215,93,'Index $i$',16,gray,'end'); fig.text(215,126,'Owned input',16,gray,'end'); for(let i=0;i<8;i++){fig.text(x(i),93,String(i),16,gray); box(x(i),124,i<4?'#eff6ff':'#fff7ed',i<4?blue:orange); fig.text(x(i),130,v(i),18,i<4?blue:orange);} fig.text(215,181,'Halo exchange',18,ink,'end'); fig.arrow([x(3),176],[x(4),176],blue); fig.text(x(4)+48,182,'Left sends $x_3$ → right halo',17,blue,'start'); fig.arrow([x(4),216],[x(3),216],orange); fig.text(x(3)-48,222,'Right sends $x_4$ → left halo',17,orange,'end'); fig.line([70,243],[935,243],faint,1); fig.text(215,269,'Output',16,gray,'end'); fig.text(x(0),269,'Inputs read (aligned by index)',16,gray,'start'); function row(j,y,owner,hue,fill,remote){fig.text(215,y+6,owner+': $j='+j+'$',18,hue,'end'); for(let i=j-1;i<=j+1;i++){const halo=i===remote; box(x(i),y,halo?'#f3e8ff':fill,halo?purple:hue); fig.text(x(i),y+6,v(i),19,halo?purple:hue);} fig.text(850,y+6,remote===null?'All local':'Needs '+v(remote)+' from halo',17,remote===null?gray:purple);} row(3,308,'Left tile',blue,'#eff6ff',4); row(4,369,'Right tile',orange,'#fff7ed',3); row(2,430,'Left tile',blue,'#eff6ff',null); fig.text(500,482,'A halo stores a copy of the neighbor’s edge value; ownership stays fixed.',18,ink);"
+    }
+  ],
+  "prompt": "Explain why a one-dimensional three-point stencil on two tiles needs a halo. Take eight positions indexed 0–7, tile boundary between 3 and 4. For each interior output j the stencil reads positions j−1, j, j+1. Show the data needed for output j=3 and j=4, what each tile sends, and an interior example that needs no exchange.",
+  "instructionsSha256": "5b4ebc2978cee2dd69f89b34e53780257e893897b5e98e06aecd67da593f3ba6",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain why a one-dimensional three-point stencil on two tiles needs a halo. Take eight positions indexed 0–7, tile boundary between 3 and 4. For each interior output j the stencil reads positions j−1, j, j+1. Show the data needed for output j=3 and j=4, what each tile sends, and an interior example that needs no exchange."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 7914,
+  "firstRenderedPanelMs": 22659,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 22659,
+      "renderMs": 251.12
+    }
+  ],
+  "usage": {
+    "input_tokens": 886,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1047,
+    "output_tokens_details": {
+      "reasoning_tokens": 275
+    },
+    "total_tokens": 1933,
+    "attribution": {
+      "items": {
+        "msg_0fbdaa762d9c39cf016b0c3789af3c87d2901e32bd4f27898a": {
+          "input_tokens": 97,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 97,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0fbdaa762d9c39cf016b0c3790bf0487d2937ffbbf05471b6b": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 772,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 772
+            }
+          ]
+        },
+        "rs_0fbdaa762d9c39cf016b0c3790add487d2b589e82b208dde9e": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 275
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 787,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 22660,
+  "charsPerSecond": 132,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Why a Three-Point Stencil Needs a One-Cell Halo\",\n  \"title\": \"\",\n  \"height\": 505,\n  \"program\": \"const blue='#1d4ed8', orange='#9a3412', purple='#7e22ce', ink='#172033', gray='#526075', faint='#e2e8f0'; const x=i=>265+74*i; const b=(x(3)+x(4))/2; const box=(cx,cy,fill,stroke)=>draw('rect',{x:cx-31,y:cy-18,width:62,height:36,rx:5,fill,stroke,'stroke-width':1.5}); const v=i=>'$x_{'+i+'}$'; fig.text(500,25,'Each output $j$ reads $x_{j-1}$, $x_j$, and $x_{j+1}$.',20,ink); fig.text((x(0)+x(3))/2,60,'Left Tile Owns 0–3',18,blue); fig.text((x(4)+x(7))/2,60,'Right Tile Owns 4–7',18,orange); fig.line([b,73],[b,455],'#94a3b8',2); fig.text(215,93,'Index $i$',16,gray,'end'); fig.text(215,126,'Owned input',16,gray,'end'); for(let i=0;i<8;i++){fig.text(x(i),93,String(i),16,gray); box(x(i),124,i<4?'#eff6ff':'#fff7ed',i<4?blue:orange); fig.text(x(i),130,v(i),18,i<4?blue:orange);} fig.text(215,181,'Halo exchange',18,ink,'end'); fig.arrow([x(3),176],[x(4),176],blue); fig.text(x(4)+48,182,'Left sends $x_3$ → right halo',17,blue,'start'); fig.arrow([x(4),216],[x(3),216],orange); fig.text(x(3)-48,222,'Right sends $x_4$ → left halo',17,orange,'end'); fig.line([70,243],[935,243],faint,1); fig.text(215,269,'Output',16,gray,'end'); fig.text(x(0),269,'Inputs read (aligned by index)',16,gray,'start'); function row(j,y,owner,hue,fill,remote){fig.text(215,y+6,owner+': $j='+j+'$',18,hue,'end'); for(let i=j-1;i<=j+1;i++){const halo=i===remote; box(x(i),y,halo?'#f3e8ff':fill,halo?purple:hue); fig.text(x(i),y+6,v(i),19,halo?purple:hue);} fig.text(850,y+6,remote===null?'All local':'Needs '+v(remote)+' from halo',17,remote===null?gray:purple);} row(3,308,'Left tile',blue,'#eff6ff',4); row(4,369,'Right tile',orange,'#fff7ed',3); row(2,430,'Left tile',blue,'#eff6ff',null); fig.text(500,482,'A halo stores a copy of the neighbor’s edge value; ownership stays fixed.',18,ink);\"\n}",
+  "status": "complete",
+  "elapsedMs": 22660,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 42,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 42,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "domain-stencil-halos--sol--prior.png",
+    "sha256": "4fbc589e4a1b51bd2ef5cdc36d90dd7759d90976098d01ba476d96a27b73926d"
+  }
+}

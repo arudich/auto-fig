@@ -39,7 +39,7 @@ def deadline(seconds):
 
 
 def run(row, model, condition, folder, timeout, contract_override=None, *, example_png=None,
-        panel_kind=None, capture_first=False):
+        panel_kind=None, capture_first=False, renderer_digest=None):
     name = f"{row['id']}--{model}--{condition}"
     report_path = folder / (name+'.json')
     context = input_context([], [], row['prompt'])
@@ -69,6 +69,8 @@ def run(row, model, condition, folder, timeout, contract_override=None, *, examp
         report['payloadKind']=kind
     if example_png is not None:
         report['styleSha256']=hashlib.sha256(example_png).hexdigest()
+    if renderer_digest is not None:
+        report['rendererSha256']=renderer_digest
     try:
         with report_path.open('x') as claim:
             json.dump(dict(report,status='running'),claim)

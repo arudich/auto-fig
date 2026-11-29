@@ -1,0 +1,84 @@
+{
+  "id": "trapezoid-area-curvature",
+  "model": "gpt-6.2-sol",
+  "condition": "graph",
+  "commands": [],
+  "prompt": "Explain why a trapezoid overestimates the integral of a convex curve and underestimates a concave curve on the same interval. Compare f(x)=x² and g(x)=2x−x² on [0,1], whose endpoints are the same. Show the same straight chord and the exact two areas on matched axes.",
+  "instructionsSha256": "44f242a8a7eb112114efce12a80a8e624d74e22f280c61b8cdcf67336977cfb5",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain why a trapezoid overestimates the integral of a convex curve and underestimates a concave curve on the same interval. Compare f(x)=x² and g(x)=2x−x² on [0,1], whose endpoints are the same. Show the same straight chord and the exact two areas on matched axes."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "996dcb83c9c6ea8eb7c3cf709f6df0b9c81b943741993fc1494923dcf2c8a607",
+  "firstTextMs": 6151,
+  "usage": {
+    "input_tokens": 1359,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1158,
+    "output_tokens_details": {
+      "reasoning_tokens": 205
+    },
+    "total_tokens": 2517,
+    "attribution": {
+      "items": {
+        "msg_0fe21c9e2f8023f4016b0c46ef09c487d29efb7fe2b55469b8": {
+          "input_tokens": 86,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 86,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0fe21c9e2f8023f4016b0c46f4e34c87d29a8c5e35799a6bc2": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 953,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 953
+            }
+          ]
+        },
+        "rs_0fe21c9e2f8023f4016b0c46f4e34c87d29ca50f4b02640c5e": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 205
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1271,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "Vector calculation failed: TypeError: cannot read property 'Symbol.iterator' of undefined\n    at frame (<input>:32)\n    at <anonymous> (<input>)\n    at forEach (native)\n    at <anonymous> (<input>:3)\n    at <anonymous> (<input>:4)\n    at <anonymous> (<input>:4)\n    at <eval> (<input>:5)",
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"The Chord Explains the Trapezoid Error\",\n  \"height\": 488,\n  \"data\": {\n    \"plots\": [\n      {\"left\": 82, \"title\": \"Convex\", \"tone\": \"blue\", \"formula\": \"$f(x)=x^2$\", \"exact\": \"$\\\\int_0^1 x^2\\\\,dx=\\\\frac{1}{3}$\", \"position\": \"Chord above curve\", \"result\": \"Overestimate by $\\\\frac{1}{6}$\"},\n      {\"left\": 582, \"title\": \"Concave\", \"tone\": \"teal\", \"formula\": \"$g(x)=2x-x^2$\", \"exact\": \"$\\\\int_0^1 (2x-x^2)\\\\,dx=\\\\frac{2}{3}$\", \"position\": \"Chord below curve\", \"result\": \"Underestimate by $\\\\frac{1}{6}$\"}\n    ]\n  },\n  \"program\": \"const ink=colors.black.ink, muted=colors.neutral.ink, gap=colors.orange; fig.line([147,25],[183,25],ink,3); fig.text(194,30,'Shared chord $y=x$',17,ink,'start'); draw('rect',{x:475,y:17,width:18,height:15,rx:2,fill:gap.fill,stroke:gap.ink}); fig.text(503,30,'Area between chord and curve',17,ink,'start'); fig.text(500,59,'Same endpoints: $(0,0)$ and $(1,1)$. Area under the chord: $\\\\frac{1}{2}$.',17,muted,'middle'); fig.line([500,85],[500,455],colors.neutral.fill,1.5); data.plots.forEach((d,i)=>{const c=colors[d.tone], L=d.left, W=333, T=132, H=220, M=L+W/2; const p=fig.frame([L,T,W,H],[0,1,0,1]); const f=x=>i===0?x*x:2*x-x*x; const trace=Array.from({length:101},(_,j)=>p.at(j/100,f(j/100))); const A=p.at(0,0), B=p.at(1,1), C=p.at(1,0); draw('text',{x:M,y:92,'text-anchor':'middle','font-size':22,'font-weight':700,fill:ink},d.title); fig.text(M,116,d.formula,17,c.ink,'middle'); fig.path([...trace,C,A],'none',c.fill,0); fig.path([...trace,A],'none',gap.fill,0); p.line([0,1],[1,1],colors.neutral.fill,1); p.line([1,0],[1,1],colors.neutral.fill,1); p.line([0,0],[1,0],muted,1.5); p.line([0,0],[0,1],muted,1.5); p.line([1,-0.018],[1,0.018],muted,1.5); p.line([-0.012,1],[0.012,1],muted,1.5); fig.path(trace,c.ink,'none',3.5); fig.line(A,B,ink,2.6); p.line([0.5,0.5],[0.5,f(0.5)],gap.ink,2); fig.circle(A[0],A[1],4,ink); fig.circle(B[0],B[1],4,ink); fig.text(L-12,T+5,'$1$',15,muted,'end'); fig.text(L-10,T+H+20,'$0$',15,muted,'end'); fig.text(L+W,T+H+20,'$1$',15,muted,'middle'); fig.text(L+W+23,T+H+5,'$x$',16,muted,'middle'); fig.text(L-22,T+28,'$y$',16,muted,'middle'); fig.text(M,403,d.exact,21,c.ink,'middle'); fig.text(M,431,d.position,16,ink,'middle'); fig.text(M,455,d.result,18,gap.ink,'middle');});\"\n}",
+  "status": "failed",
+  "elapsedMs": 24313
+}

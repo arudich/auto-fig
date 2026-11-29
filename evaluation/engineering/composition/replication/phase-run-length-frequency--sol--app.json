@@ -1,0 +1,169 @@
+{
+  "id": "phase-run-length-frequency",
+  "model": "gpt-6.2-sol",
+  "condition": "app",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "first-difference",
+      "kind": "vector",
+      "span": "full",
+      "headline": "The First-Difference Filter Measures Change Between Neighbors",
+      "title": "Subtract the Previous Sample From the Current Sample",
+      "titleRole": "subtitle",
+      "height": 570,
+      "data": {
+        "cases": [
+          {
+            "name": "Constant Input",
+            "samples": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "tone": "blue",
+            "result": "Zero DC Response",
+            "why": "DC means the constant component.",
+            "detail": "Equal neighbors always cancel."
+          },
+          {
+            "name": "Alternating Input",
+            "samples": [
+              -1,
+              1,
+              -1,
+              1,
+              -1,
+              1
+            ],
+            "tone": "teal",
+            "result": "Doubled Alternating Magnitude",
+            "why": "Opposite signs make the magnitudes add.",
+            "detail": "The output still alternates: |y[n]| = 2|x[n]|."
+          }
+        ]
+      },
+      "program": "const ink='#202a35', gray='#536170', faint='#d4dbe2', accent=colors.orange.ink; const T=(x,y,s,size=18,c=ink,b=false,a='start')=>draw('text',{x,y,fill:c,'font-size':size,'font-weight':b?700:400,'text-anchor':a,'dominant-baseline':'middle'},s); const L=(x,y,u,v,c=faint,sw=1,d='')=>draw('line',{x1:x,y1:y,x2:u,y2:v,stroke:c,'stroke-width':sw,'stroke-dasharray':d}); const X=i=>170+89*i, signed=v=>v>0?'+'+v:v<0?'−'+Math.abs(v):'0'; T(36,20,'y[n] = x[n] − x[n−1]',23,ink,true); T(322,20,'At n = 0, use x[−1] from the same pattern (no zero padding).',19,gray); data.cases.forEach((r,k)=>{const t=53+252*k, bi=t+91, bo=t+190, c=colors[r.tone].ink, prev=2, cur=3, p=X(prev), q=X(cur), yy=v=>bi-23*v, a=r.samples[prev], b=r.samples[cur], outputs=r.samples.slice(1).map((v,j)=>v-r.samples[j]); if(k)L(36,t-12,966,t-12,faint); T(36,t+9,r.name+'  ·  |x[n]| = 1',22,ink,true); draw('rect',{x:X(0)-32,y:t+30,width:64,height:198,rx:8,fill:'#eef1f4'}); draw('rect',{x:q-15,y:t+31,width:30,height:196,rx:7,fill:colors.orange.fill,opacity:0.36}); L(q,t+38,q,t+227,accent,1,'4 5'); L(125,bi,649,bi,gray); L(125,bo,649,bo,gray); T(36,bi,'Input x[n]',18,gray,true); T(36,bo,'Output y[n]',18,gray,true); T(123,t+232,'n',17,gray,true,'end'); r.samples.forEach((v,i)=>{const x=X(i), y=yy(v), color=i===0?gray:i===prev||i===cur?accent:c; L(x,bi,x,y,color,2.6); draw('circle',{cx:x,cy:y,r:5.4,fill:i===0?'white':color,stroke:color,'stroke-width':2}); T(x,y+(v>0?-14:16),signed(v),16,color,true,'middle'); T(x,t+232,i===0?'−1':String(i-1),17,i===cur?accent:gray,i===cur,'middle');}); T(X(0),bo,'—',19,gray,false,'middle'); outputs.forEach((v,j)=>{const i=j+1,x=X(i),y=bo-23*v,color=i===cur?accent:c; L(x,bo,x,y,color,2.8); draw('circle',{cx:x,cy:y,r:5.5,fill:color}); T(x,y+(v<0?14:-14),signed(v),16,color,true,'middle');}); const m=(p+q)/2; if(a===b){L(p+8,yy(a),q-8,yy(b),accent,2,'5 4');}else{L(p+8,yy(a),m,yy(a),accent,1.7,'4 3'); L(m,yy(b),q-8,yy(b),accent,1.7,'4 3'); fig.arrow([m,yy(a)],[m,yy(b)],accent);} T(680,t+53,'At n = 2: Current − Previous',18,accent,true); T(680,t+83,'y[2] = ('+signed(b)+') − ('+signed(a)+') = '+signed(b-a),23,ink,true); T(680,t+148,r.result,20,c,true); T(680,t+176,r.why,16,gray); T(680,t+200,r.detail,16,gray); });"
+    }
+  ],
+  "prompt": "Explain the first-difference filter y[n] = x[n] − x[n−1]. Compare a constant sequence with an alternating equal-amplitude sequence, and connect the visible neighboring samples to zero DC response and a doubled alternating magnitude. Keep input and output time indices aligned, including the convention chosen for the first sample.",
+  "instructionsSha256": "bf47ed611a4619d51dd284b3fd390ae18aea576537a7a78df29c44507cc5b1b9",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain the first-difference filter y[n] = x[n] − x[n−1]. Compare a constant sequence with an alternating equal-amplitude sequence, and connect the visible neighboring samples to zero DC response and a doubled alternating magnitude. Keep input and output time indices aligned, including the convention chosen for the first sample."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "a92d35849021814548fe929d39a06337463cc52242cddca4e62080323ea10793",
+  "firstTextMs": 6882,
+  "firstRenderedPanelMs": 28517,
+  "panels": [
+    {
+      "id": "first-difference",
+      "kind": "vector",
+      "readyMs": 28517,
+      "renderMs": 114.03
+    }
+  ],
+  "usage": {
+    "input_tokens": 7556,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1362,
+    "output_tokens_details": {
+      "reasoning_tokens": 238
+    },
+    "total_tokens": 8918,
+    "attribution": {
+      "items": {
+        "msg_05282ba2ca945f71016b0c4473bbdc87d2b3239d95c20556d7": {
+          "input_tokens": 81,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 81,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_05282ba2ca945f71016b0c447a333087d28f7d6820bf278489": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1124,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1124
+            }
+          ]
+        },
+        "rs_05282ba2ca945f71016b0c447a333087d28e73087ea0f633d4": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 238
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 7473,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 28518,
+  "charsPerSecond": 134,
+  "rawOutput": "{\"op\":\"panel\",\"id\":\"first-difference\",\"kind\":\"vector\",\"span\":\"full\",\"headline\":\"The First-Difference Filter Measures Change Between Neighbors\",\"title\":\"Subtract the Previous Sample From the Current Sample\",\"titleRole\":\"subtitle\",\"height\":570,\"data\":{\"cases\":[{\"name\":\"Constant Input\",\"samples\":[1,1,1,1,1,1],\"tone\":\"blue\",\"result\":\"Zero DC Response\",\"why\":\"DC means the constant component.\",\"detail\":\"Equal neighbors always cancel.\"},{\"name\":\"Alternating Input\",\"samples\":[-1,1,-1,1,-1,1],\"tone\":\"teal\",\"result\":\"Doubled Alternating Magnitude\",\"why\":\"Opposite signs make the magnitudes add.\",\"detail\":\"The output still alternates: |y[n]| = 2|x[n]|.\"}]},\"program\":\"const ink='#202a35', gray='#536170', faint='#d4dbe2', accent=colors.orange.ink; const T=(x,y,s,size=18,c=ink,b=false,a='start')=>draw('text',{x,y,fill:c,'font-size':size,'font-weight':b?700:400,'text-anchor':a,'dominant-baseline':'middle'},s); const L=(x,y,u,v,c=faint,sw=1,d='')=>draw('line',{x1:x,y1:y,x2:u,y2:v,stroke:c,'stroke-width':sw,'stroke-dasharray':d}); const X=i=>170+89*i, signed=v=>v>0?'+'+v:v<0?'−'+Math.abs(v):'0'; T(36,20,'y[n] = x[n] − x[n−1]',23,ink,true); T(322,20,'At n = 0, use x[−1] from the same pattern (no zero padding).',19,gray); data.cases.forEach((r,k)=>{const t=53+252*k, bi=t+91, bo=t+190, c=colors[r.tone].ink, prev=2, cur=3, p=X(prev), q=X(cur), yy=v=>bi-23*v, a=r.samples[prev], b=r.samples[cur], outputs=r.samples.slice(1).map((v,j)=>v-r.samples[j]); if(k)L(36,t-12,966,t-12,faint); T(36,t+9,r.name+'  ·  |x[n]| = 1',22,ink,true); draw('rect',{x:X(0)-32,y:t+30,width:64,height:198,rx:8,fill:'#eef1f4'}); draw('rect',{x:q-15,y:t+31,width:30,height:196,rx:7,fill:colors.orange.fill,opacity:0.36}); L(q,t+38,q,t+227,accent,1,'4 5'); L(125,bi,649,bi,gray); L(125,bo,649,bo,gray); T(36,bi,'Input x[n]',18,gray,true); T(36,bo,'Output y[n]',18,gray,true); T(123,t+232,'n',17,gray,true,'end'); r.samples.forEach((v,i)=>{const x=X(i), y=yy(v), color=i===0?gray:i===prev||i===cur?accent:c; L(x,bi,x,y,color,2.6); draw('circle',{cx:x,cy:y,r:5.4,fill:i===0?'white':color,stroke:color,'stroke-width':2}); T(x,y+(v>0?-14:16),signed(v),16,color,true,'middle'); T(x,t+232,i===0?'−1':String(i-1),17,i===cur?accent:gray,i===cur,'middle');}); T(X(0),bo,'—',19,gray,false,'middle'); outputs.forEach((v,j)=>{const i=j+1,x=X(i),y=bo-23*v,color=i===cur?accent:c; L(x,bo,x,y,color,2.8); draw('circle',{cx:x,cy:y,r:5.5,fill:color}); T(x,y+(v<0?14:-14),signed(v),16,color,true,'middle');}); const m=(p+q)/2; if(a===b){L(p+8,yy(a),q-8,yy(b),accent,2,'5 4');}else{L(p+8,yy(a),m,yy(a),accent,1.7,'4 3'); L(m,yy(b),q-8,yy(b),accent,1.7,'4 3'); fig.arrow([m,yy(a)],[m,yy(b)],accent);} T(680,t+53,'At n = 2: Current − Previous',18,accent,true); T(680,t+83,'y[2] = ('+signed(b)+') − ('+signed(a)+') = '+signed(b-a),23,ink,true); T(680,t+148,r.result,20,c,true); T(680,t+176,r.why,16,gray); T(680,t+200,r.detail,16,gray); });\"}\n",
+  "status": "complete",
+  "elapsedMs": 28519,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "first-difference",
+        "labelCount": 56,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "first-difference",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "first-difference",
+          "labelCount": 56,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "phase-run-length-frequency--sol--app.png",
+    "sha256": "dcf1edaf05f3201409266b17487c7449fb9a1d372d095aaf8b95d163db39c018"
+  }
+}

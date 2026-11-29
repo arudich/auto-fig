@@ -1,0 +1,648 @@
+{
+  "id": "insert-aligned-outcomes",
+  "condition": "edit",
+  "model": "gpt-6.2-sol",
+  "status": "complete",
+  "prompt": "Keep both of the flow diagrams. Immediately before them, add a small visual comparison of the starting point (0, 0) and the two outcomes (2, 2) and (2, 4/3) on one set of x and y axes. Use consistent labels, and keep the equations and all data unchanged.",
+  "context": {
+    "recent": [],
+    "scene": [
+      {
+        "op": "panel",
+        "id": "main",
+        "kind": "composition",
+        "headline": "Which Stored Value Does the Update Read?",
+        "roles": {
+          "old": [
+            "blue",
+            "Start-of-Sweep Value"
+          ],
+          "fresh": [
+            "orange",
+            "Freshly Computed Value"
+          ]
+        },
+        "rows": [
+          [
+            "rules"
+          ],
+          [
+            "jacobi",
+            "seidel"
+          ],
+          [
+            "results"
+          ]
+        ],
+        "blocks": {
+          "rules": {
+            "kind": "steps",
+            "style": "compare",
+            "items": [
+              [
+                "Starting Store",
+                "$(x_0,y_0)=(0,0)$",
+                "@old"
+              ],
+              [
+                "From $4x+y=8$",
+                "$x_{\\mathrm{new}}=(8-y_{\\mathrm{read}})/4$"
+              ],
+              [
+                "From $x+3y=6$",
+                "$y_{\\mathrm{new}}=(6-x_{\\mathrm{read}})/3$"
+              ]
+            ]
+          },
+          "jacobi": {
+            "kind": "flow",
+            "title": "Jacobi · Read the Old Store",
+            "direction": "auto",
+            "stages": [
+              [
+                "jy",
+                "jx"
+              ],
+              [
+                "joutx",
+                "jouty"
+              ]
+            ],
+            "nodes": {
+              "jy": [
+                "Stored $y_0=0$",
+                "@old"
+              ],
+              "jx": [
+                "Stored $x_0=0$",
+                "@old"
+              ],
+              "joutx": [
+                "$x_1=(8-0)/4=2$",
+                "@fresh"
+              ],
+              "jouty": [
+                "$y_1=(6-0)/3=2$",
+                "@fresh"
+              ]
+            },
+            "links": [
+              [
+                "jy",
+                "joutx",
+                "reads $y_0$",
+                "@old"
+              ],
+              [
+                "jx",
+                "jouty",
+                "reads $x_0$",
+                "@old"
+              ]
+            ]
+          },
+          "seidel": {
+            "kind": "flow",
+            "title": "Gauss–Seidel · Use the Fresh Value",
+            "direction": "auto",
+            "stages": [
+              [
+                "sy"
+              ],
+              [
+                "sx"
+              ],
+              [
+                "souty"
+              ]
+            ],
+            "nodes": {
+              "sy": [
+                "Stored $y_0=0$",
+                "@old"
+              ],
+              "sx": [
+                "Store $x_1=(8-0)/4=2$",
+                "@fresh"
+              ],
+              "souty": [
+                "$y_1=(6-2)/3=4/3$",
+                "@fresh"
+              ]
+            },
+            "links": [
+              [
+                "sy",
+                "sx",
+                "reads $y_0$",
+                "@old"
+              ],
+              [
+                "sx",
+                "souty",
+                "reads $x_1$",
+                "@fresh"
+              ]
+            ]
+          },
+          "results": {
+            "kind": "steps",
+            "title": "After One Complete Sweep",
+            "style": "results",
+            "items": [
+              [
+                "Jacobi: $(2,2)$",
+                "Both updates read old values, so neither waits for the other."
+              ],
+              [
+                "Gauss–Seidel: $(2,4/3)$",
+                "The $y$ update waits for $x_1$. Reading $2$ instead of $0$ makes $y_1$ smaller by $2/3$."
+              ]
+            ]
+          }
+        },
+        "height": 768,
+        "span": "full",
+        "title": "",
+        "layoutSummary": [
+          {
+            "top": 33,
+            "blocks": [
+              {
+                "id": "rules",
+                "x": 24,
+                "width": 952,
+                "height": 91
+              }
+            ]
+          },
+          {
+            "top": 149,
+            "blocks": [
+              {
+                "id": "jacobi",
+                "x": 24,
+                "width": 463,
+                "height": 282
+              },
+              {
+                "id": "seidel",
+                "x": 513,
+                "width": 463,
+                "height": 409
+              }
+            ]
+          },
+          {
+            "top": 583,
+            "blocks": [
+              {
+                "id": "results",
+                "x": 24,
+                "width": 952,
+                "height": 160
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "text": "Keep both of the flow diagrams. Immediately before them, add a small visual comparison of the starting point (0, 0) and the two outcomes (2, 2) and (2, 4/3) on one set of x and y axes. Use consistent labels, and keep the equations and all data unchanged.",
+    "originalObjective": "Compare which stored value Jacobi and Gauss–Seidel read from the same start."
+  },
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Which Stored Value Does the Update Read?",
+      "roles": {
+        "old": [
+          "blue",
+          "Start-of-Sweep Value"
+        ],
+        "fresh": [
+          "orange",
+          "Freshly Computed Value"
+        ]
+      },
+      "rows": [
+        [
+          "rules"
+        ],
+        [
+          "comparison"
+        ],
+        [
+          "jacobi",
+          "seidel"
+        ],
+        [
+          "results"
+        ]
+      ],
+      "blocks": {
+        "rules": {
+          "kind": "steps",
+          "style": "compare",
+          "items": [
+            [
+              "Starting Store",
+              "$(x_0,y_0)=(0,0)$",
+              "@old"
+            ],
+            [
+              "From $4x+y=8$",
+              "$x_{\\mathrm{new}}=(8-y_{\\mathrm{read}})/4$"
+            ],
+            [
+              "From $x+3y=6$",
+              "$y_{\\mathrm{new}}=(6-x_{\\mathrm{read}})/3$"
+            ]
+          ]
+        },
+        "jacobi": {
+          "kind": "flow",
+          "title": "Jacobi · Read the Old Store",
+          "direction": "auto",
+          "stages": [
+            [
+              "jy",
+              "jx"
+            ],
+            [
+              "joutx",
+              "jouty"
+            ]
+          ],
+          "nodes": {
+            "jy": [
+              "Stored $y_0=0$",
+              "@old"
+            ],
+            "jx": [
+              "Stored $x_0=0$",
+              "@old"
+            ],
+            "joutx": [
+              "$x_1=(8-0)/4=2$",
+              "@fresh"
+            ],
+            "jouty": [
+              "$y_1=(6-0)/3=2$",
+              "@fresh"
+            ]
+          },
+          "links": [
+            [
+              "jy",
+              "joutx",
+              "reads $y_0$",
+              "@old"
+            ],
+            [
+              "jx",
+              "jouty",
+              "reads $x_0$",
+              "@old"
+            ]
+          ]
+        },
+        "seidel": {
+          "kind": "flow",
+          "title": "Gauss–Seidel · Use the Fresh Value",
+          "direction": "auto",
+          "stages": [
+            [
+              "sy"
+            ],
+            [
+              "sx"
+            ],
+            [
+              "souty"
+            ]
+          ],
+          "nodes": {
+            "sy": [
+              "Stored $y_0=0$",
+              "@old"
+            ],
+            "sx": [
+              "Store $x_1=(8-0)/4=2$",
+              "@fresh"
+            ],
+            "souty": [
+              "$y_1=(6-2)/3=4/3$",
+              "@fresh"
+            ]
+          },
+          "links": [
+            [
+              "sy",
+              "sx",
+              "reads $y_0$",
+              "@old"
+            ],
+            [
+              "sx",
+              "souty",
+              "reads $x_1$",
+              "@fresh"
+            ]
+          ]
+        },
+        "results": {
+          "kind": "steps",
+          "title": "After One Complete Sweep",
+          "style": "results",
+          "items": [
+            [
+              "Jacobi: $(2,2)$",
+              "Both updates read old values, so neither waits for the other."
+            ],
+            [
+              "Gauss–Seidel: $(2,4/3)$",
+              "The $y$ update waits for $x_1$. Reading $2$ instead of $0$ makes $y_1$ smaller by $2/3$."
+            ]
+          ]
+        },
+        "comparison": {
+          "kind": "frames",
+          "title": "Same Start, Two Outcomes",
+          "height": 180,
+          "base": [
+            [
+              "path",
+              [
+                [
+                  -0.25,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ]
+              ],
+              "$x$",
+              "gray"
+            ],
+            [
+              "path",
+              [
+                [
+                  0,
+                  -0.25
+                ],
+                [
+                  0,
+                  2.6
+                ]
+              ],
+              "$y$",
+              "gray"
+            ],
+            [
+              "path",
+              [
+                [
+                  -0.055,
+                  0
+                ],
+                [
+                  0,
+                  0.055
+                ],
+                [
+                  0.055,
+                  0
+                ],
+                [
+                  0,
+                  -0.055
+                ],
+                [
+                  -0.055,
+                  0
+                ]
+              ],
+              "Starting Store: $(0,0)$",
+              "@old"
+            ],
+            [
+              "path",
+              [
+                [
+                  1.945,
+                  2
+                ],
+                [
+                  2,
+                  2.055
+                ],
+                [
+                  2.055,
+                  2
+                ],
+                [
+                  2,
+                  1.945
+                ],
+                [
+                  1.945,
+                  2
+                ]
+              ],
+              "Jacobi: $(2,2)$",
+              "@fresh"
+            ],
+            [
+              "path",
+              [
+                [
+                  1.945,
+                  1.3333333333333333
+                ],
+                [
+                  2.055,
+                  1.3333333333333333
+                ]
+              ],
+              "Gauss–Seidel: $(2,4/3)$",
+              "@fresh"
+            ],
+            [
+              "path",
+              [
+                [
+                  2,
+                  1.2783333333333333
+                ],
+                [
+                  2,
+                  1.3883333333333334
+                ]
+              ],
+              "",
+              "@fresh"
+            ]
+          ],
+          "frames": [
+            {}
+          ]
+        }
+      },
+      "height": 1214,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "rules",
+              "x": 24,
+              "width": 952,
+              "height": 91
+            }
+          ]
+        },
+        {
+          "top": 149,
+          "blocks": [
+            {
+              "id": "comparison",
+              "x": 24,
+              "width": 952,
+              "height": 421
+            }
+          ]
+        },
+        {
+          "top": 595,
+          "blocks": [
+            {
+              "id": "jacobi",
+              "x": 24,
+              "width": 463,
+              "height": 282
+            },
+            {
+              "id": "seidel",
+              "x": 513,
+              "width": 463,
+              "height": 409
+            }
+          ]
+        },
+        {
+          "top": 1029,
+          "blocks": [
+            {
+              "id": "results",
+              "x": 24,
+              "width": 952,
+              "height": 160
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 35,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "instructionsSha256": "18a768d1770b083ad37f1dd86b9aec8d879aaac5c4a5912253e12dac19f98317",
+  "parent": "insert-aligned-outcomes--local--seed.json",
+  "firstTextMs": 8920,
+  "firstRenderedPanelMs": 13866,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 13866,
+      "renderMs": 15.81
+    }
+  ],
+  "usage": {
+    "input_tokens": 1475,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 621,
+    "output_tokens_details": {
+      "reasoning_tokens": 265
+    },
+    "total_tokens": 2096,
+    "attribution": {
+      "items": {
+        "msg_0cb658d22da07eaf016b0c452c691c87d29633064452f9e1b9": {
+          "input_tokens": 859,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 859,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0cb658d22da07eaf016b0c453502bc87d29dd21d8b56080ffa": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 356,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 356
+            }
+          ]
+        },
+        "rs_0cb658d22da07eaf016b0c4534ed7c87d2bd9cde6ce4275de5": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 265
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 614,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 13867,
+  "charsPerSecond": 172,
+  "checks": {
+    "sameFigure": true,
+    "keptBothFlows": true,
+    "addedComparison": true,
+    "beforeFlows": true
+  },
+  "rawOutput": "{\n  \"op\": \"editComposition\",\n  \"id\": \"main\",\n  \"set\": {\n    \"rows\": [[\"rules\"], [\"comparison\"], [\"jacobi\", \"seidel\"], [\"results\"]]\n  },\n  \"blocks\": {\n    \"comparison\": {\n      \"kind\": \"frames\",\n      \"title\": \"Same Start, Two Outcomes\",\n      \"height\": 180,\n      \"base\": [\n        [\"path\", [[-0.25, 0], [3, 0]], \"$x$\", \"gray\"],\n        [\"path\", [[0, -0.25], [0, 2.6]], \"$y$\", \"gray\"],\n        [\"path\", [[-0.055, 0], [0, 0.055], [0.055, 0], [0, -0.055], [-0.055, 0]], \"Starting Store: $(0,0)$\", \"@old\"],\n        [\"path\", [[1.945, 2], [2, 2.055], [2.055, 2], [2, 1.945], [1.945, 2]], \"Jacobi: $(2,2)$\", \"@fresh\"],\n        [\"path\", [[1.945, 1.3333333333333333], [2.055, 1.3333333333333333]], \"Gauss–Seidel: $(2,4/3)$\", \"@fresh\"],\n        [\"path\", [[2, 1.2783333333333333], [2, 1.3883333333333334]], \"\", \"@fresh\"]\n      ],\n      \"frames\": [{}]\n    }\n  }\n}",
+  "elapsedMs": 14540
+}

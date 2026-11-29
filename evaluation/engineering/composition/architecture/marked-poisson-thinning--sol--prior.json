@@ -1,0 +1,133 @@
+{
+  "id": "marked-poisson-thinning",
+  "model": "gpt-6.2-sol",
+  "condition": "prior",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Independent Labels Split a Poisson Stream",
+      "title": "",
+      "key": "Red: probability ¼ per event · Blue: probability ¾ per event",
+      "height": 500,
+      "program": "const red='#b83240',blue='#205eb0',ink='#172334',muted='#526273',grid='#d5dee8'; const times=[0.07,0.18,0.29,0.46,0.59,0.67,0.82,0.94], reds=[1,5]; const x=t=>220+550*t; fig.text(30,29,'Illustrative 1-second sequence: labels change the track, not the event times.',20,ink,'start'); const rows=[[85,'Source','8 events/s',ink],[148,'Red','2 events/s',red],[211,'Blue','6 events/s',blue]]; for(const [y,name,rate,c] of rows){fig.text(30,y+6,name,20,c,'start');fig.line([220,y],[770,y],grid,2);fig.text(805,y+6,rate,19,c,'start');} for(const t of [0,0.5,1]){fig.line([x(t),224],[x(t),231],muted,1);fig.text(x(t),251,t+' s',15,muted);} times.forEach((t,i)=>{const r=reds.includes(i),y=r?148:211,c=r?red:blue;fig.line([x(t),85],[x(t),y],grid,1);fig.circle(x(t),85,6,ink);fig.circle(x(t),y,7,c);}); fig.text(30,282,'Each event goes to exactly one track. The combined count is unchanged in every interval.',18,ink,'start'); fig.text(30,310,'Mean rates: $8 × ¼ = 2$ red/s and $8 × ¾ = 6$ blue/s; together, $2 + 6 = 8$ events/s.',18,ink,'start'); fig.line([30,333],[970,333],grid,1); fig.text(30,361,'Why the output streams are independent',21,ink,'start'); fig.text(30,391,'In any $t$ seconds, to get $r$ red and $b$ blue, first get $r+b$ arrivals, then choose which are red:',18,ink,'start'); fig.text(500,426,'$P(R=r,B=b)=e^{-8t}\\\\frac{(8t)^{r+b}}{(r+b)!}\\\\binom{r+b}{r}(¼)^r(¾)^b = \\\\left[e^{-2t}\\\\frac{(2t)^r}{r!}\\\\right]\\\\left[e^{-6t}\\\\frac{(6t)^b}{b!}\\\\right]$',20,ink); fig.text(30,469,'The two Poisson probabilities multiply. Counts in disjoint intervals remain independent,',18,muted,'start'); fig.text(30,491,'so this factorization gives independent streams, not just independent counts in one interval.',18,muted,'start');"
+    }
+  ],
+  "prompt": "Explain why independent red/blue labeling splits a Poisson stream into two independent Poisson streams. A source rate is 8 per second and each event is independently marked red with probability 1/4. Use a short worked sequence and explain why the resulting rates are 2 and 6 even though the combined rate stays 8.",
+  "instructionsSha256": "5b4ebc2978cee2dd69f89b34e53780257e893897b5e98e06aecd67da593f3ba6",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain why independent red/blue labeling splits a Poisson stream into two independent Poisson streams. A source rate is 8 per second and each event is independently marked red with probability 1/4. Use a short worked sequence and explain why the resulting rates are 2 and 6 even though the combined rate stays 8."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 3020,
+  "firstRenderedPanelMs": 17031,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 17031,
+      "renderMs": 241.77
+    }
+  ],
+  "usage": {
+    "input_tokens": 873,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 769,
+    "output_tokens_details": {
+      "reasoning_tokens": 45
+    },
+    "total_tokens": 1642,
+    "attribution": {
+      "items": {
+        "msg_0a9774c8afd7d2f6016b0c378992e487d2beb7c20263bf4327": {
+          "input_tokens": 84,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 84,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0a9774c8afd7d2f6016b0c378bd51087d287028cea743fb464": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 724,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 724
+            }
+          ]
+        },
+        "rs_0a9774c8afd7d2f6016b0c378bbf2487d28f23382ae00cf69d": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 45
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 787,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 17032,
+  "charsPerSecond": 141,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Independent Labels Split a Poisson Stream\",\n  \"title\": \"\",\n  \"key\": \"Red: probability ¼ per event · Blue: probability ¾ per event\",\n  \"height\": 500,\n  \"program\": \"const red='#b83240',blue='#205eb0',ink='#172334',muted='#526273',grid='#d5dee8'; const times=[0.07,0.18,0.29,0.46,0.59,0.67,0.82,0.94], reds=[1,5]; const x=t=>220+550*t; fig.text(30,29,'Illustrative 1-second sequence: labels change the track, not the event times.',20,ink,'start'); const rows=[[85,'Source','8 events/s',ink],[148,'Red','2 events/s',red],[211,'Blue','6 events/s',blue]]; for(const [y,name,rate,c] of rows){fig.text(30,y+6,name,20,c,'start');fig.line([220,y],[770,y],grid,2);fig.text(805,y+6,rate,19,c,'start');} for(const t of [0,0.5,1]){fig.line([x(t),224],[x(t),231],muted,1);fig.text(x(t),251,t+' s',15,muted);} times.forEach((t,i)=>{const r=reds.includes(i),y=r?148:211,c=r?red:blue;fig.line([x(t),85],[x(t),y],grid,1);fig.circle(x(t),85,6,ink);fig.circle(x(t),y,7,c);}); fig.text(30,282,'Each event goes to exactly one track. The combined count is unchanged in every interval.',18,ink,'start'); fig.text(30,310,'Mean rates: $8 × ¼ = 2$ red/s and $8 × ¾ = 6$ blue/s; together, $2 + 6 = 8$ events/s.',18,ink,'start'); fig.line([30,333],[970,333],grid,1); fig.text(30,361,'Why the output streams are independent',21,ink,'start'); fig.text(30,391,'In any $t$ seconds, to get $r$ red and $b$ blue, first get $r+b$ arrivals, then choose which are red:',18,ink,'start'); fig.text(500,426,'$P(R=r,B=b)=e^{-8t}\\\\\\\\frac{(8t)^{r+b}}{(r+b)!}\\\\\\\\binom{r+b}{r}(¼)^r(¾)^b = \\\\\\\\left[e^{-2t}\\\\\\\\frac{(2t)^r}{r!}\\\\\\\\right]\\\\\\\\left[e^{-6t}\\\\\\\\frac{(6t)^b}{b!}\\\\\\\\right]$',20,ink); fig.text(30,469,'The two Poisson probabilities multiply. Counts in disjoint intervals remain independent,',18,muted,'start'); fig.text(30,491,'so this factorization gives independent streams, not just independent counts in one interval.',18,muted,'start');\"\n}",
+  "status": "complete",
+  "elapsedMs": 17032,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 17,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 17,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "marked-poisson-thinning--sol--prior.png",
+    "sha256": "58adef90b80fe4ae5e1df1ba260aff991f4ff24015cd6ddb56bff03bc7ef9162"
+  }
+}

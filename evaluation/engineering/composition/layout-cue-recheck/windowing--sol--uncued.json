@@ -1,0 +1,398 @@
+{
+  "id": "windowing",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "uncued",
+  "sourceBatch": "composition/layout-cue",
+  "source": "windowing--sol--uncued.json",
+  "originalStatus": "complete",
+  "rawSha256": "490624c8c2c12fcfeb161260ff61c7f4f9744e7420cdfe34301f7fde3213e71d",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Window Tapering Lowers Sidelobes but Widens the Main Lobe",
+      "rows": [
+        [
+          "windows"
+        ],
+        [
+          "spectra"
+        ]
+      ],
+      "roles": {
+        "rect": [
+          "blue",
+          "Rectangular"
+        ],
+        "hann": [
+          "orange",
+          "Hann"
+        ]
+      },
+      "blocks": {
+        "windows": {
+          "kind": "frames",
+          "setup": "Analytic example: multiply the same 10 Hz complex sinusoid by either window over the same 1 s interval.",
+          "x": "Time $t$ (s)",
+          "y": "Window weight",
+          "limits": [
+            -0.7,
+            0.7,
+            -0.06,
+            1.14
+          ],
+          "functions": {
+            "hannWeight": "0.5+0.5*cos(6.283185307179586*x)"
+          },
+          "base": [
+            [
+              "path",
+              [
+                [
+                  -0.7,
+                  0
+                ],
+                [
+                  -0.5,
+                  0
+                ],
+                [
+                  -0.5,
+                  1
+                ],
+                [
+                  0.5,
+                  1
+                ],
+                [
+                  0.5,
+                  0
+                ],
+                [
+                  0.7,
+                  0
+                ]
+              ],
+              "",
+              "@rect"
+            ],
+            [
+              "curve",
+              [
+                "hannWeight",
+                [
+                  -0.5,
+                  0.5
+                ]
+              ],
+              "",
+              "@hann"
+            ],
+            [
+              "point",
+              [
+                "hannWeight",
+                -0.5
+              ],
+              "",
+              "@hann"
+            ],
+            [
+              "point",
+              [
+                "hannWeight",
+                0.5
+              ],
+              "",
+              "@hann"
+            ]
+          ],
+          "frames": [
+            {}
+          ]
+        },
+        "spectra": {
+          "kind": "frames",
+          "layout": "row",
+          "x": "Offset from the tone, $f-10$ (Hz)",
+          "y": "Magnitude relative to peak (dB)",
+          "limits": [
+            -6,
+            6,
+            -80,
+            5
+          ],
+          "functions": {
+            "rectDb": "10*log(0.0000000316227766+(sin(3.141592653589793*x)/(3.141592653589793*x))^2)/log(10)",
+            "hannDb": "10*log(0.0000000316227766+(sin(3.141592653589793*x)/(3.141592653589793*x*(1-x^2)))^2)/log(10)"
+          },
+          "frames": [
+            {
+              "label": "Rectangular",
+              "marks": [
+                [
+                  "curve",
+                  [
+                    "rectDb",
+                    [
+                      -6,
+                      -0.0001
+                    ]
+                  ],
+                  "",
+                  "@rect"
+                ],
+                [
+                  "curve",
+                  [
+                    "rectDb",
+                    [
+                      0.0001,
+                      6
+                    ]
+                  ],
+                  "",
+                  "@rect"
+                ],
+                [
+                  "point",
+                  [
+                    "rectDb",
+                    1.4303
+                  ],
+                  "",
+                  "@rect"
+                ],
+                [
+                  "label",
+                  [
+                    "rectDb",
+                    1.4303
+                  ],
+                  "−13.3 dB",
+                  "@rect"
+                ],
+                [
+                  "guide",
+                  [
+                    [
+                      -1,
+                      -75
+                    ],
+                    [
+                      -1,
+                      -61
+                    ]
+                  ],
+                  "",
+                  "@rect"
+                ],
+                [
+                  "guide",
+                  [
+                    [
+                      1,
+                      -75
+                    ],
+                    [
+                      1,
+                      -61
+                    ]
+                  ],
+                  "",
+                  "@rect"
+                ],
+                [
+                  "span",
+                  [
+                    [
+                      -1,
+                      -61
+                    ],
+                    [
+                      1,
+                      -61
+                    ]
+                  ],
+                  "2 Hz",
+                  "@rect"
+                ]
+              ]
+            },
+            {
+              "label": "Hann",
+              "marks": [
+                [
+                  "curve",
+                  [
+                    "hannDb",
+                    [
+                      -6,
+                      -1.0001
+                    ]
+                  ],
+                  "",
+                  "@hann"
+                ],
+                [
+                  "curve",
+                  [
+                    "hannDb",
+                    [
+                      -0.9999,
+                      -0.0001
+                    ]
+                  ],
+                  "",
+                  "@hann"
+                ],
+                [
+                  "curve",
+                  [
+                    "hannDb",
+                    [
+                      0.0001,
+                      0.9999
+                    ]
+                  ],
+                  "",
+                  "@hann"
+                ],
+                [
+                  "curve",
+                  [
+                    "hannDb",
+                    [
+                      1.0001,
+                      6
+                    ]
+                  ],
+                  "",
+                  "@hann"
+                ],
+                [
+                  "point",
+                  [
+                    "hannDb",
+                    2.3619
+                  ],
+                  "",
+                  "@hann"
+                ],
+                [
+                  "label",
+                  [
+                    "hannDb",
+                    2.3619
+                  ],
+                  "−31.5 dB",
+                  "@hann"
+                ],
+                [
+                  "guide",
+                  [
+                    [
+                      -2,
+                      -75
+                    ],
+                    [
+                      -2,
+                      -61
+                    ]
+                  ],
+                  "",
+                  "@hann"
+                ],
+                [
+                  "guide",
+                  [
+                    [
+                      2,
+                      -75
+                    ],
+                    [
+                      2,
+                      -61
+                    ]
+                  ],
+                  "",
+                  "@hann"
+                ],
+                [
+                  "span",
+                  [
+                    [
+                      -2,
+                      -61
+                    ],
+                    [
+                      2,
+                      -61
+                    ]
+                  ],
+                  "4 Hz",
+                  "@hann"
+                ]
+              ]
+            }
+          ],
+          "footer": "Each spectrum is the window’s Fourier magnitude shifted to 10 Hz and normalized to its own peak. Spans mark first-null widths; dots mark first sidelobe peaks. A −75 dB display floor keeps nulls visible."
+        }
+      },
+      "height": 969,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "windows",
+              "x": 24,
+              "width": 952,
+              "height": 431
+            }
+          ]
+        },
+        {
+          "top": 489,
+          "blocks": [
+            {
+              "id": "spectra",
+              "x": 24,
+              "width": 952,
+              "height": 455
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 51,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 58,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 58,
+      "renderMs": 42.8
+    }
+  ],
+  "totalMs": 58,
+  "charsPerSecond": 48433,
+  "status": "complete"
+}

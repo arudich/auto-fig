@@ -1,0 +1,132 @@
+{
+  "id": "tetrahedral-plane-intercepts",
+  "model": "gpt-6.2-sol",
+  "condition": "extended",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Half the Height, One Quarter the Area",
+      "height": 555,
+      "program": "const blue=colors.blue.ink, orange=colors.orange.ink, ink='#172536', muted='#526477'; const text=(x,y,s,n=17,c=ink,a='start')=>fig.text(x,y,s,n,c,a); const bold=(x,y,s)=>draw('text',{x,y,fill:ink,'font-size':19,'font-weight':700},s); const rect=(x,y,width,height,fill)=>draw('rect',{x,y,width,height,rx:14,fill}); const dash=(a,b,c)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':1.5,'stroke-dasharray':'5 5'}); rect(20,12,527,382,'#f5f8fc'); rect(565,12,415,382,'#f8fafc'); bold(43,44,'The First-Octant Tetrahedron'); text(43,73,'$x/2+y/3+z/4=1$',18); bold(588,44,'The Two Triangles, Viewed From Above'); text(588,73,'Both legs scale by $\\frac12$.',17,muted); const p=fig.space3d([103,95,355,237],[[0,0,0],[2,3,4]]); const O=[0,0,0], X=[2,0,0], Y=[0,3,0], T=[0,0,4], M=[0,0,2], U=[1,0,2], V=[0,1.5,2]; const poly=(pts,stroke,fill,width)=>fig.path([...pts,pts[0]].map(q=>p.at(q)),stroke,fill,width); p.faces([{points:[O,X,T],fill:'#e4ebf4',stroke:'#a8b8ca'},{points:[O,Y,T],fill:'#ecf0f6',stroke:'#a8b8ca'},{points:[X,Y,T],fill:'#d9e4f0',stroke:'#a8b8ca'}]); poly([O,X,Y],blue,'#b9d9fa',2.4); poly([M,U,V],orange,'#ffd4a6',2.8); for(const q of [X,Y])p.line(q,T,'#62758b',1.55); dash(p.at(O),p.at(T),'#62758b'); const at=(q,dx,dy,s,c=ink,a='start')=>{const r=p.at(q);text(r[0]+dx,r[1]+dy,s,16,c,a);}; for(const [q,c] of [[O,blue],[X,blue],[Y,blue],[M,orange],[U,orange],[V,orange],[T,ink]]){const r=p.at(q);fig.circle(r[0],r[1],3.3,c);} const center=p.at(O); for(const [q,s] of [[X,'$x=2$'],[Y,'$y=3$']]){const r=p.at(q),left=r[0]<center[0];at(q,left?-10:10,13,s,blue,left?'end':'start');} at(T,0,-13,'$z=4$',ink,'middle'); at(M,-12,-5,'$z=2$',orange,'end'); at(O,0,21,'$O$',blue,'middle'); fig.line([62,367],[90,367],blue,3); text(99,373,'Base at $z=0$',17,blue); fig.line([273,367],[301,367],orange,3); text(310,373,'Slice at $z=2$',17,orange); const B=[628,333], C=[780,333], D=[628,105], E=[704,333], F=[628,219]; fig.path([B,C,D,B],blue,'#dcecff',2.4); fig.path([B,E,F,B],orange,'#ffd4a6',2.8); fig.path([[628,319],[642,319],[642,333]],ink,'none',1.3); text(613,180,'$3$',17,blue,'end'); text(639,274,'$1.5$',16,orange); text(668,354,'$1$',16,orange,'middle'); text(753,354,'$2$',17,blue,'middle'); text(814,146,'Base Area',16,blue); text(814,175,'$\\frac12(2)(3)=3$',19,blue); text(814,237,'Halfway Area',16,orange); text(814,266,'$\\frac12(1)(1.5)=\\frac34$',18,orange); text(814,309,'$\\frac{3/4}{3}=\\frac14$',22,orange); rect(20,412,960,125,'#eef3f8'); bold(43,443,'Stack the Horizontal Slices'); text(43,475,'At height $z$, each leg is $1-z/4$ times its base length.',17,muted); text(43,511,'$A(z)=3(1-z/4)^2$',22,blue); fig.arrow([348,503],[407,503],muted); text(432,511,'$V=\\int_0^4 A(z)\\,dz=\\frac13(3)(4)=4$ cubic units',23,ink);",
+      "title": ""
+    }
+  ],
+  "prompt": "Explain the volume under x/a + y/b + z/c = 1 in the first octant. Use intercepts a=2, b=3, c=4. Show the actual tetrahedron with its triangular base, and why a slice at half the height has one quarter the base area. Make the total volume and the relationship to the slice visually traceable.",
+  "instructionsSha256": "25158ebeea2174709fea77b59691f9e5f0a7605ac3ed353520b1dd1f216727b4",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain the volume under x/a + y/b + z/c = 1 in the first octant. Use intercepts a=2, b=3, c=4. Show the actual tetrahedron with its triangular base, and why a slice at half the height has one quarter the base area. Make the total volume and the relationship to the slice visually traceable."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 16361,
+  "firstRenderedPanelMs": 36492,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 36492,
+      "renderMs": 211.97
+    }
+  ],
+  "usage": {
+    "input_tokens": 1229,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1760,
+    "output_tokens_details": {
+      "reasoning_tokens": 511
+    },
+    "total_tokens": 2989,
+    "attribution": {
+      "items": {
+        "msg_0008142f8dd062aa016b0c42752cbc87d2bdd0cbae9a287125": {
+          "input_tokens": 92,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 92,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0008142f8dd062aa016b0c42852cb487d28d2583dc72a79e79": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1249,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1249
+            }
+          ]
+        },
+        "rs_0008142f8dd062aa016b0c428517c087d2b79ccf4a57d72720": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 511
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1135,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 36493,
+  "charsPerSecond": 145,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Half the Height, One Quarter the Area\",\n  \"height\": 555,\n  \"program\": \"const blue=colors.blue.ink, orange=colors.orange.ink, ink='#172536', muted='#526477'; const text=(x,y,s,n=17,c=ink,a='start')=>fig.text(x,y,s,n,c,a); const bold=(x,y,s)=>draw('text',{x,y,fill:ink,'font-size':19,'font-weight':700},s); const rect=(x,y,width,height,fill)=>draw('rect',{x,y,width,height,rx:14,fill}); const dash=(a,b,c)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':1.5,'stroke-dasharray':'5 5'}); rect(20,12,527,382,'#f5f8fc'); rect(565,12,415,382,'#f8fafc'); bold(43,44,'The First-Octant Tetrahedron'); text(43,73,'$x/2+y/3+z/4=1$',18); bold(588,44,'The Two Triangles, Viewed From Above'); text(588,73,'Both legs scale by $\\\\frac12$.',17,muted); const p=fig.space3d([103,95,355,237],[[0,0,0],[2,3,4]]); const O=[0,0,0], X=[2,0,0], Y=[0,3,0], T=[0,0,4], M=[0,0,2], U=[1,0,2], V=[0,1.5,2]; const poly=(pts,stroke,fill,width)=>fig.path([...pts,pts[0]].map(q=>p.at(q)),stroke,fill,width); p.faces([{points:[O,X,T],fill:'#e4ebf4',stroke:'#a8b8ca'},{points:[O,Y,T],fill:'#ecf0f6',stroke:'#a8b8ca'},{points:[X,Y,T],fill:'#d9e4f0',stroke:'#a8b8ca'}]); poly([O,X,Y],blue,'#b9d9fa',2.4); poly([M,U,V],orange,'#ffd4a6',2.8); for(const q of [X,Y])p.line(q,T,'#62758b',1.55); dash(p.at(O),p.at(T),'#62758b'); const at=(q,dx,dy,s,c=ink,a='start')=>{const r=p.at(q);text(r[0]+dx,r[1]+dy,s,16,c,a);}; for(const [q,c] of [[O,blue],[X,blue],[Y,blue],[M,orange],[U,orange],[V,orange],[T,ink]]){const r=p.at(q);fig.circle(r[0],r[1],3.3,c);} const center=p.at(O); for(const [q,s] of [[X,'$x=2$'],[Y,'$y=3$']]){const r=p.at(q),left=r[0]<center[0];at(q,left?-10:10,13,s,blue,left?'end':'start');} at(T,0,-13,'$z=4$',ink,'middle'); at(M,-12,-5,'$z=2$',orange,'end'); at(O,0,21,'$O$',blue,'middle'); fig.line([62,367],[90,367],blue,3); text(99,373,'Base at $z=0$',17,blue); fig.line([273,367],[301,367],orange,3); text(310,373,'Slice at $z=2$',17,orange); const B=[628,333], C=[780,333], D=[628,105], E=[704,333], F=[628,219]; fig.path([B,C,D,B],blue,'#dcecff',2.4); fig.path([B,E,F,B],orange,'#ffd4a6',2.8); fig.path([[628,319],[642,319],[642,333]],ink,'none',1.3); text(613,180,'$3$',17,blue,'end'); text(639,274,'$1.5$',16,orange); text(668,354,'$1$',16,orange,'middle'); text(753,354,'$2$',17,blue,'middle'); text(814,146,'Base Area',16,blue); text(814,175,'$\\\\frac12(2)(3)=3$',19,blue); text(814,237,'Halfway Area',16,orange); text(814,266,'$\\\\frac12(1)(1.5)=\\\\frac34$',18,orange); text(814,309,'$\\\\frac{3/4}{3}=\\\\frac14$',22,orange); rect(20,412,960,125,'#eef3f8'); bold(43,443,'Stack the Horizontal Slices'); text(43,475,'At height $z$, each leg is $1-z/4$ times its base length.',17,muted); text(43,511,'$A(z)=3(1-z/4)^2$',22,blue); fig.arrow([348,503],[407,503],muted); text(432,511,'$V=\\\\int_0^4 A(z)\\\\,dz=\\\\frac13(3)(4)=4$ cubic units',23,ink);\"\n}",
+  "status": "complete",
+  "elapsedMs": 36493,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 24,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 24,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "tetrahedral-plane-intercepts--sol--extended.png",
+    "sha256": "5e23dd8e016c2accca7ef44ca094c280d41f3e1a83d13e9bd3eb12db07d0876a"
+  }
+}

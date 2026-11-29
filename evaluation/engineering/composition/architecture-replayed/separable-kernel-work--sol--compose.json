@@ -1,0 +1,272 @@
+{
+  "id": "separable-kernel-work",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "compose",
+  "sourceBatch": "composition/architecture",
+  "source": "separable-kernel-work--sol--compose.json",
+  "originalStatus": "complete",
+  "rawSha256": "3aff02fb9b19cc89a66c9e7cfe99ae9611a70a08067195810547cdaeb58f0e51",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Two 1D Passes Match the Full 3×3 Kernel Sum",
+      "title": "One illustrative input patch; coefficients are applied as written, without flipping.",
+      "rows": [
+        [
+          "patch",
+          "kernel"
+        ],
+        [
+          "horizontal",
+          "vertical"
+        ],
+        [
+          "direct"
+        ]
+      ],
+      "roles": {
+        "input": [
+          "blue",
+          "Input samples"
+        ],
+        "horizontal": [
+          "teal",
+          "Horizontal pass"
+        ],
+        "vertical": [
+          "purple",
+          "Vertical weights"
+        ],
+        "output": [
+          "orange",
+          "Center output"
+        ]
+      },
+      "blocks": {
+        "patch": {
+          "kind": "matrix",
+          "title": "Illustrative Input Patch",
+          "rows": [
+            "Top",
+            "Middle",
+            "Bottom"
+          ],
+          "cols": [
+            "Left",
+            "Center",
+            "Right"
+          ],
+          "values": [
+            [
+              [
+                1,
+                "@input"
+              ],
+              [
+                2,
+                "@input"
+              ],
+              [
+                3,
+                "@input"
+              ]
+            ],
+            [
+              [
+                4,
+                "@input"
+              ],
+              [
+                5,
+                "@input"
+              ],
+              [
+                7,
+                "@input"
+              ]
+            ],
+            [
+              [
+                8,
+                "@input"
+              ],
+              [
+                9,
+                "@input"
+              ],
+              [
+                10,
+                "@input"
+              ]
+            ]
+          ]
+        },
+        "kernel": {
+          "kind": "matrix",
+          "title": "Kernel: $[1,2,1]^\\mathsf{T}[1,0,-1]$",
+          "rows": [
+            "Top",
+            "Middle",
+            "Bottom"
+          ],
+          "cols": [
+            "Left",
+            "Center",
+            "Right"
+          ],
+          "values": [
+            [
+              1,
+              0,
+              -1
+            ],
+            [
+              2,
+              0,
+              -2
+            ],
+            [
+              1,
+              0,
+              -1
+            ]
+          ]
+        },
+        "horizontal": {
+          "kind": "steps",
+          "title": "1. Apply $[1,0,-1]$ Across Each Row",
+          "items": [
+            [
+              "Top",
+              "$1(1)+0(2)-1(3)=-2$",
+              "@horizontal"
+            ],
+            [
+              "Middle",
+              "$1(4)+0(5)-1(7)=-3$",
+              "@horizontal"
+            ],
+            [
+              "Bottom",
+              "$1(8)+0(9)-1(10)=-2$",
+              "@horizontal"
+            ]
+          ]
+        },
+        "vertical": {
+          "kind": "steps",
+          "title": "2. Apply $[1,2,1]^\\mathsf{T}$ Down the Intermediate Column",
+          "items": [
+            [
+              "Intermediate column (top to bottom)",
+              "$[-2,-3,-2]^\\mathsf{T}$",
+              "@horizontal"
+            ],
+            [
+              "Vertical weighted sum",
+              "$1(-2)+2(-3)+1(-2)$",
+              "@vertical"
+            ],
+            [
+              "Center output",
+              "$-10$",
+              "@output"
+            ]
+          ]
+        },
+        "direct": {
+          "kind": "steps",
+          "title": "Check: Multiply All Nine Entries and Sum",
+          "items": [
+            [
+              "Products grouped by row",
+              "$(1+0-3)+(8+0-14)+(8+0-10)$"
+            ],
+            [
+              "Same center output",
+              "$-2-6-2=-10$",
+              "@output"
+            ]
+          ]
+        }
+      },
+      "height": 777,
+      "span": "full",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "patch",
+              "x": 24,
+              "width": 463,
+              "height": 197
+            },
+            {
+              "id": "kernel",
+              "x": 513,
+              "width": 463,
+              "height": 197
+            }
+          ]
+        },
+        {
+          "top": 255,
+          "blocks": [
+            {
+              "id": "horizontal",
+              "x": 24,
+              "width": 463,
+              "height": 341
+            },
+            {
+              "id": "vertical",
+              "x": 513,
+              "width": 463,
+              "height": 341
+            }
+          ]
+        },
+        {
+          "top": 621,
+          "blocks": [
+            {
+              "id": "direct",
+              "x": 24,
+              "width": 952,
+              "height": 131
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 57,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 89,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 89,
+      "renderMs": 2.97
+    }
+  ],
+  "totalMs": 89,
+  "charsPerSecond": 22371,
+  "status": "complete"
+}

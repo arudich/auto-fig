@@ -1,0 +1,48 @@
+{
+  "id": "z-plane-sample-stability",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "app",
+  "sourceBatch": "composition/production-comparison",
+  "source": "z-plane-sample-stability--sol--app.json",
+  "originalStatus": "complete",
+  "rawSha256": "b55c04e953b550f58ef8e8d19d655b7bdb1959636e07b922e80c065ecdf07adf",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "resonator",
+      "kind": "vector",
+      "span": "full",
+      "headline": "Pole Radius Controls Decay and Growth in a Discrete-Time Resonator",
+      "title": "Same 45° Rotation per Sample, Different Change in Magnitude",
+      "titleRole": "subtitle",
+      "height": 758,
+      "program": "const B='#355f97',R='#a12e36',K='#263343',G='#a0aab5',L='#e1e6eb',th=Math.PI/4; const cases=[{r:.8,c:B,label:'r = 0.8 · Inside',result:'Decays to Zero'},{r:1.1,c:R,label:'r = 1.1 · Outside',result:'Grows in Amplitude'}]; const text=(x,y,s,z=17,c=K,a='middle')=>fig.text(x,y,s,z,c,a); const line=(a,b,c=G,w=1)=>fig.line(a,b,c,w); const dot=(p,c,r=5)=>draw('circle',{cx:p[0],cy:p[1],r,fill:c}); const dash=(a,b,c,w=1.5)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':w,'stroke-dasharray':'5 5'}); const power=(r,n)=>{const clean=v=>Math.abs(v)<1e-12?0:v;return [clean(r**n*Math.cos(n*th)),clean(r**n*Math.sin(n*th))]}; text(245,22,'1 · Locate the Poles'); text(735,22,'2 · Project the Third Powers onto the Real Axis'); const O=[182,173],Q=[744,173],s=104; const pos=(o,x,y)=>[o[0]+s*x,o[1]-s*y]; function axes(o){line(pos(o,-1.46,0),pos(o,1.35,0));line(pos(o,0,-1.07),pos(o,0,1.18));text(o[0]+150,o[1]+14,'Re',13);text(o[0]+13,o[1]-118,'Im',13);} axes(O);axes(Q); draw('circle',{cx:O[0],cy:O[1],r:s,fill:'none',stroke:G,'stroke-width':1.6,'stroke-dasharray':'5 5'}); text(58,269,'Unit Circle',15);line([103,262],pos(O,-.68,-.73));line(O,pos(O,.92,.92),G); fig.path(Array.from({length:20},(_,i)=>pos(O,.37*Math.cos(th*i/19),.37*Math.sin(th*i/19))),G,'none',1.3);text(239,154,'45°',14); const p0=pos(O,...power(.8,1)),p1=pos(O,...power(1.1,1));dot(p0,B);dot(p1,R);line(p0,[298,125],B);line(p1,[298,74],R);text(306,125,cases[0].label,15,B,'start');text(306,74,cases[1].label,15,R,'start'); for(const a of cases){const [x,y]=power(a.r,3),p=pos(Q,x,y),foot=pos(Q,x,0);line(Q,p,a.c,2);dash(p,foot,a.c);dot(p,a.c);dot(foot,a.c,4);} text(635,193,'−0.941',15,R);text(709,193,'−0.362',15,B);text(761,83,'p³ has angle 135°',16,K,'start');text(761,106,'Its horizontal coordinate',15,K,'start');text(761,127,'is the sample at n = 3.',15,K,'start');text(500,303,'pⁿ = rⁿ(cos(n·45°) + i sin(n·45°))       →       x[n] = Re(pⁿ) = rⁿ cos(n·45°)',21);text(500,338,'3 · Compare the Real Samples on Identical Scales',18); const X=n=>220+86*n; const centers=[438,607],u=30; for(let j=0;j<2;j++){const a=cases[j],cy=centers[j],Y=v=>cy-u*v; text(30,cy-13,a.label,16,a.c,'start');text(30,cy+12,a.result,15,a.c,'start');for(const v of [-2,0,2]){line([X(0)-12,Y(v)],[X(8)+12,Y(v)],v===0?G:L);text(X(0)-25,Y(v),String(v).replace('-','−'),13,K,'end');}dash([X(3),Y(2.35)],[X(3),Y(-2.35)],G,1); for(const sign of [-1,1]){const path=Array.from({length:81},(_,i)=>[X(i/10),Y(sign*a.r**(i/10))]);fig.path(path,a.c,'none',1.4); } for(let n=0;n<=8;n++){const v=power(a.r,n)[0];line([X(n),Y(0)],[X(n),Y(v)],a.c,2.5);dot([X(n),Y(v)],a.c,n===3?5.5:4);} text(X(3)+12,Y(power(a.r,3)[0])+13,j===0?'−0.362':'−0.941',14,a.c,'start');text(928,Y(a.r**8),j===0?'0.168':'2.144',14,a.c,'start');} for(let n=0;n<=8;n++)text(X(n),689,String(n),14,n===3?K:'#526171');text(955,689,'n',16);text(500,719,'Dots: real samples. Curves: bounds ±rⁿ. Each step multiplies the distance from the origin by r.',16);text(500,744,'Inside: the bounds shrink to zero. Outside: the bounds grow, and every eighth sample reaches the upper bound.',16);"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "resonator",
+        "labelCount": 43,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 113,
+  "panels": [
+    {
+      "id": "resonator",
+      "kind": "vector",
+      "readyMs": 113,
+      "renderMs": 113.01
+    }
+  ],
+  "totalMs": 113,
+  "charsPerSecond": 29755,
+  "status": "complete"
+}

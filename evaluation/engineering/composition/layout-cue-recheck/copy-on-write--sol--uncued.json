@@ -1,0 +1,62 @@
+{
+  "id": "copy-on-write",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "uncued",
+  "sourceBatch": "composition/layout-cue",
+  "source": "copy-on-write--sol--uncued.json",
+  "originalStatus": "complete",
+  "rawSha256": "ecd2c98ee471a4875b36dce599bdf77b33064bd29acbdb29ded7db01e7c79aaf",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Copy-on-Write Changes the Writer’s Mapping",
+      "title": "Illustrative 4 KiB page · Byte at offset 0",
+      "key": "Blue: original frame · Orange: private copy · Arrows: page mappings",
+      "height": 320,
+      "views": [
+        {
+          "label": "Before the Write",
+          "aValue": "0x07",
+          "copied": false
+        },
+        {
+          "label": "After A Writes 0x09",
+          "aValue": "0x09",
+          "copied": true
+        }
+      ],
+      "program": "const ink='#172333',blue='#245b9e',orange='#a64a14'; const left=16,right=w*0.61,boxW=w-right-16,start=w*0.37; const a=98,b=211; function process(name,y,value,tone){fig.text(left,y-25,name,17,ink,'start');fig.text(left,y,'VA 0x4000',15,ink,'start');fig.text(left,y+24,'Reads '+value,16,tone,'start');} function frame(y,name,value,stroke,fill){draw('rect',{x:right,y:y-33,width:boxW,height:66,rx:8,fill:fill,stroke:stroke,'stroke-width':2});fig.text(right+boxW/2,y-8,name,15,stroke);fig.text(right+boxW/2,y+16,'Byte 0: '+value,16,ink);} fig.text(left,28,'Virtual Pages',15,ink,'start');fig.text(right+boxW/2,28,'Physical Frames',15,ink); process('Process A',a,view.aValue,view.copied?orange:blue);process('Process B',b,'0x07',blue);frame(b,'Original F₀','0x07',blue,'#eaf2fb');if(view.copied){frame(a,'Private F₁','0x09',orange,'#fff0e4');fig.arrow([start,a],[right-6,a],orange);}else{fig.arrow([start,a],[right-6,b-17],blue);}fig.arrow([start,b],[right-6,b],blue);fig.text(w/2,284,view.copied?'The OS copies F₀ and remaps A before the write completes.':'Both virtual pages point to the same physical frame.',15,ink);"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 26,
+        "clipped": [
+          "Both virtual pages point to the same physical frame.",
+          "The OS copies F₀ and remaps A before the write completes."
+        ],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 114,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 114,
+      "renderMs": 113.51
+    }
+  ],
+  "totalMs": 114,
+  "charsPerSecond": 13739,
+  "status": "complete"
+}

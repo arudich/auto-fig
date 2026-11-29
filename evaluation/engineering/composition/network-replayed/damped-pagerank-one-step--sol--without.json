@@ -1,0 +1,177 @@
+{
+  "id": "damped-pagerank-one-step",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "without",
+  "sourceBatch": "composition/network-extension",
+  "source": "damped-pagerank-one-step--sol--without.json",
+  "originalStatus": "complete",
+  "rawSha256": "1a5ef3180e98791adbdb4b005b8b8108318e6f2819a4f22e9695e022c8f72263",
+  "rendererSha256": "761332032bac7f04880c887e999e8451ad96c09432d90f6d601ebab0ab41dcb8",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "C Pulls Ahead on Link Flow",
+      "rows": [
+        [
+          "start"
+        ],
+        [
+          "update"
+        ],
+        [
+          "why"
+        ]
+      ],
+      "roles": {
+        "follow": [
+          "blue",
+          "Follow Links"
+        ],
+        "teleport": [
+          "purple",
+          "Teleport"
+        ]
+      },
+      "blocks": {
+        "start": {
+          "kind": "steps",
+          "items": [
+            [
+              "Start Evenly",
+              "$A=B=C=\\frac{1}{3}=\\frac{8}{24}$",
+              "neutral",
+              "Count probability in units of $\\frac{1}{24}$. Each page sends 6 of its 8 units along its links, split evenly, and puts the other 2 into a shared teleport pool."
+            ]
+          ]
+        },
+        "update": {
+          "kind": "vector",
+          "height": 350,
+          "data": {
+            "destinations": [
+              {
+                "name": "A",
+                "links": [
+                  [
+                    "C",
+                    6
+                  ]
+                ],
+                "follow": 6,
+                "teleport": 2,
+                "total": 8
+              },
+              {
+                "name": "B",
+                "links": [
+                  [
+                    "A",
+                    3
+                  ]
+                ],
+                "follow": 3,
+                "teleport": 2,
+                "total": 5
+              },
+              {
+                "name": "C",
+                "links": [
+                  [
+                    "A",
+                    3
+                  ],
+                  [
+                    "B",
+                    6
+                  ]
+                ],
+                "follow": 9,
+                "teleport": 2,
+                "total": 11
+              }
+            ]
+          },
+          "program": "const X=n=>n*w/1000, blue=colors.follow, violet=colors.teleport, ink='#17243A', muted='#516078'; const text=(x,y,s,k,c=ink,a='start')=>fig.text(X(x),y,s,k,c,a); const box=(x,y,ww,hh,fill,r=0,stroke='none')=>draw('rect',{x:X(x),y,width:X(ww),height:hh,rx:r,fill,stroke}); const rule=(y)=>fig.line([X(20),y],[X(980),y],'#DCE3EC',1); const arrow=(a,b,y,c)=>fig.arrow([X(a),y],[X(b),y],c); box(12,52,976,113,blue.fill,10); box(12,174,976,65,violet.fill,10); rule(254); text(25,30,'DESTINATION',13,muted); text(25,92,'Follow Links',18,blue.ink); text(25,116,'75% · along edges',13,blue.ink); text(25,201,'Teleport',18,violet.ink); text(25,222,'25% · uniform',13,violet.ink); text(25,286,'After One Update',18); text(25,308,'Out of 24 units',13,muted); data.destinations.forEach((d,i)=>{const x=228+i*252; text(x+100,31,d.name,23,ink,'middle'); d.links.forEach(([from,n],j)=>{const y=84+j*48; box(x,y-16,200,32,'#FFFFFF',7); text(x+19,y+5,from,16); arrow(x+45,x+90,y,blue.ink); text(x+105,y+5,d.name,16); text(x+184,y+5,'+'+n,17,blue.ink,'end');}); box(x,191,200,32,'#FFFFFF',7); text(x+13,212,'Pool',14,violet.ink); arrow(x+49,x+90,207,violet.ink); text(x+105,212,d.name,16); text(x+184,212,'+'+d.teleport,17,violet.ink,'end'); text(x,287,d.total+' / 24',22,ink); const unit=15; box(x,300,12*unit,16,'#E9EDF3',3); box(x,300,d.follow*unit,16,blue.ink,2); box(x+d.follow*unit,300,d.teleport*unit,16,violet.ink,2);});"
+        },
+        "why": {
+          "kind": "steps",
+          "style": "results",
+          "items": [
+            [
+              "What Puts C Ahead?",
+              "$C-B=\\frac{6}{24}=\\frac14$",
+              "@follow",
+              "B and C each get 3 units from A and 2 from teleporting. Only C gets the extra 6 units from B."
+            ]
+          ]
+        }
+      },
+      "height": 738,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "start",
+              "x": 24,
+              "width": 952,
+              "height": 148
+            }
+          ]
+        },
+        {
+          "top": 206,
+          "blocks": [
+            {
+              "id": "update",
+              "x": 24,
+              "width": 952,
+              "height": 350
+            }
+          ]
+        },
+        {
+          "top": 581,
+          "blocks": [
+            {
+              "id": "why",
+              "x": 24,
+              "width": 952,
+              "height": 132
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 43,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 272,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 272,
+      "renderMs": 123.04
+    }
+  ],
+  "totalMs": 273,
+  "charsPerSecond": 9652,
+  "status": "complete"
+}

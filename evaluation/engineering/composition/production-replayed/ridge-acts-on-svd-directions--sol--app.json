@@ -1,0 +1,49 @@
+{
+  "id": "ridge-acts-on-svd-directions",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "app",
+  "sourceBatch": "composition/production-comparison",
+  "source": "ridge-acts-on-svd-directions--sol--app.json",
+  "originalStatus": "complete",
+  "rawSha256": "67944db882b81ea5e9c8412a336312018b819d7a3eff134ee74180c5ca6534d7",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "ridge",
+      "kind": "vector",
+      "headline": "Ridge Regularization Dampens Weak Singular Directions",
+      "title": "The Same Measured Coefficients, With and Without a Ridge Penalty (λ = 1)",
+      "titleRole": "subtitle",
+      "span": "full",
+      "key": "σ is the singular value: it tells how much the forward map scales a coefficient in that direction.",
+      "height": 640,
+      "program": "const ink='#253247',gray='#526176',rule='#d6dde7',blue='#355f97',teal='#146c5a'; const lambda=1, dirs=[{name:'Strong Direction',p:4,q:1},{name:'Weak Direction',p:1,q:4}]; const frac=(n,d)=>{const gcd=(a,b)=>b?gcd(b,a%b):a;const g=gcd(n,d);return d/g===1?String(n/g):`${n/g}/${d/g}`;}; const text=(x,y,s,size=19,c=ink,a='start',bold=false)=>draw('text',{x,y,fill:c,'font-size':size,'text-anchor':a,'font-weight':bold?700:400},s); const line=(x,y,X,Y,c=rule,width=1)=>fig.line([x,y],[X,Y],c,width); const methods=[{name:'Plain Inverse',formula:'1/σ',c:blue,fill:'#d9e8fa'},{name:'Ridge',formula:'σ/(σ² + λ)',c:teal,fill:'#c4e8dd'}]; for(const d of dirs){d.weights=[[d.q,d.p],[d.p*d.q,d.p*d.p+lambda*d.q*d.q]];} dirs.forEach((d,i)=>{const x=35+i*480;const v=frac(d.p,d.q);text(x+225,34,`${d.name}  ·  σ = ${v}`,25,ink,'middle',true);text(x+225,74,`Measured Coefficient: ${v}`,21,ink,'middle');line(x+225,86,x+225,100,gray);line(x+111,100,x+339,100,gray);methods.forEach((m,j)=>{const cx=x+111+j*228;fig.arrow([cx,100],[cx,121],gray);draw('rect',{x:cx-104,y:127,width:208,height:133,rx:12,fill:m.fill});const [n,k]=d.weights[j];const weight=frac(n,k),out=frac(n*d.p,k*d.q);text(cx,155,m.name,20,m.c,'middle',true);text(cx,185,`Weight: ${m.formula} = ${weight}`,17,m.c,'middle');text(cx,229,`${v} × ${weight} = ${out}`,23,m.c,'middle',true);});});line(35,285,965,285);text(35,327,'What If Both Readings Contain the Same +1/16 Error?',26,ink,'start',true);text(35,360,'Each output error is the same +1/16 multiplied by the weight above.',19,gray);const x0=330,L=540,max=1/4;for(let j=0;j<=4;j++){const x=x0+L*j/4;line(x,385,x,552,rule);text(x,576,frac(j,16),16,gray,'middle');}dirs.forEach((d,i)=>{const y=400+i*82;text(35,y+17,d.name,19,ink,'start',true);methods.forEach((m,j)=>{const [n,k]=d.weights[j], yy=y+j*31, len=L*(n/(16*k))/max;text(194,yy+5,m.name,16,m.c);draw('rect',{x:x0,y:yy-7,width:len,height:14,fill:m.c});text(x0+len+9,yy+5,`+${frac(n,16*k)}`,17,m.c,'start',true);});});text(35,620,'Plain inversion amplifies weak-direction noise 4×; ridge attenuates it, but also shrinks the signal.',19,ink,'start',true);"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "ridge",
+        "labelCount": 34,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 125,
+  "panels": [
+    {
+      "id": "ridge",
+      "kind": "vector",
+      "readyMs": 125,
+      "renderMs": 124.33
+    }
+  ],
+  "totalMs": 125,
+  "charsPerSecond": 19926,
+  "status": "complete"
+}

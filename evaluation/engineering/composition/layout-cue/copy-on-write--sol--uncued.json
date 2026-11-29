@@ -1,0 +1,145 @@
+{
+  "id": "copy-on-write",
+  "model": "gpt-6.2-sol",
+  "condition": "uncued",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Copy-on-Write Changes the Writer’s Mapping",
+      "title": "Illustrative 4 KiB page · Byte at offset 0",
+      "key": "Blue: original frame · Orange: private copy · Arrows: page mappings",
+      "height": 320,
+      "views": [
+        {
+          "label": "Before the Write",
+          "aValue": "0x07",
+          "copied": false
+        },
+        {
+          "label": "After A Writes 0x09",
+          "aValue": "0x09",
+          "copied": true
+        }
+      ],
+      "program": "const ink='#172333',blue='#245b9e',orange='#a64a14'; const left=16,right=w*0.61,boxW=w-right-16,start=w*0.37; const a=98,b=211; function process(name,y,value,tone){fig.text(left,y-25,name,17,ink,'start');fig.text(left,y,'VA 0x4000',15,ink,'start');fig.text(left,y+24,'Reads '+value,16,tone,'start');} function frame(y,name,value,stroke,fill){draw('rect',{x:right,y:y-33,width:boxW,height:66,rx:8,fill:fill,stroke:stroke,'stroke-width':2});fig.text(right+boxW/2,y-8,name,15,stroke);fig.text(right+boxW/2,y+16,'Byte 0: '+value,16,ink);} fig.text(left,28,'Virtual Pages',15,ink,'start');fig.text(right+boxW/2,28,'Physical Frames',15,ink); process('Process A',a,view.aValue,view.copied?orange:blue);process('Process B',b,'0x07',blue);frame(b,'Original F₀','0x07',blue,'#eaf2fb');if(view.copied){frame(a,'Private F₁','0x09',orange,'#fff0e4');fig.arrow([start,a],[right-6,a],orange);}else{fig.arrow([start,a],[right-6,b-17],blue);}fig.arrow([start,b],[right-6,b],blue);fig.text(w/2,284,view.copied?'The OS copies F₀ and remaps A before the write completes.':'Both virtual pages point to the same physical frame.',15,ink);"
+    }
+  ],
+  "prompt": "Two processes initially map a page to the same physical frame. After one writes, the system gives the writer a private copy; the other still sees the original contents.",
+  "instructionsSha256": "2045864578b183d9ccefb4ed256f5cbfc63dc52399de304d2563c2ed6755f8e9",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Two processes initially map a page to the same physical frame. After one writes, the system gives the writer a private copy; the other still sees the original contents."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 4021,
+  "firstRenderedPanelMs": 14473,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 14473,
+      "renderMs": 139.43
+    }
+  ],
+  "usage": {
+    "input_tokens": 1366,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 669,
+    "output_tokens_details": {
+      "reasoning_tokens": 120
+    },
+    "total_tokens": 2035,
+    "attribution": {
+      "items": {
+        "msg_01b8f65ab1e3d2d1016b0c3d0f207c87d2843a9d2fadff0e17": {
+          "input_tokens": 50,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 50,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_01b8f65ab1e3d2d1016b0c3d12d6c887d280a27ae0bc715554": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 549,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 549
+            }
+          ]
+        },
+        "rs_01b8f65ab1e3d2d1016b0c3d12d6cc87d2b81aa6d9aeba6605": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 120
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1314,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 14557,
+  "charsPerSecond": 148,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Copy-on-Write Changes the Writer’s Mapping\",\n  \"title\": \"Illustrative 4 KiB page · Byte at offset 0\",\n  \"key\": \"Blue: original frame · Orange: private copy · Arrows: page mappings\",\n  \"height\": 320,\n  \"views\": [\n    {\"label\": \"Before the Write\", \"aValue\": \"0x07\", \"copied\": false},\n    {\"label\": \"After A Writes 0x09\", \"aValue\": \"0x09\", \"copied\": true}\n  ],\n  \"program\": \"const ink='#172333',blue='#245b9e',orange='#a64a14'; const left=16,right=w*0.61,boxW=w-right-16,start=w*0.37; const a=98,b=211; function process(name,y,value,tone){fig.text(left,y-25,name,17,ink,'start');fig.text(left,y,'VA 0x4000',15,ink,'start');fig.text(left,y+24,'Reads '+value,16,tone,'start');} function frame(y,name,value,stroke,fill){draw('rect',{x:right,y:y-33,width:boxW,height:66,rx:8,fill:fill,stroke:stroke,'stroke-width':2});fig.text(right+boxW/2,y-8,name,15,stroke);fig.text(right+boxW/2,y+16,'Byte 0: '+value,16,ink);} fig.text(left,28,'Virtual Pages',15,ink,'start');fig.text(right+boxW/2,28,'Physical Frames',15,ink); process('Process A',a,view.aValue,view.copied?orange:blue);process('Process B',b,'0x07',blue);frame(b,'Original F₀','0x07',blue,'#eaf2fb');if(view.copied){frame(a,'Private F₁','0x09',orange,'#fff0e4');fig.arrow([start,a],[right-6,a],orange);}else{fig.arrow([start,a],[right-6,b-17],blue);}fig.arrow([start,b],[right-6,b],blue);fig.text(w/2,284,view.copied?'The OS copies F₀ and remaps A before the write completes.':'Both virtual pages point to the same physical frame.',15,ink);\"\n}",
+  "status": "complete",
+  "elapsedMs": 14557,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 26,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 26,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "copy-on-write--sol--uncued.png",
+    "sha256": "fc8c2054438f92d1842f2199d7ee8fa2e28e1259f89347401c5a40989750611b"
+  }
+}

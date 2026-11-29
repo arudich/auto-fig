@@ -1,0 +1,46 @@
+{
+  "id": "inverse-area-differential",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "uncued",
+  "sourceBatch": "composition/layout-cue",
+  "source": "inverse-area-differential--sol--uncued.json",
+  "originalStatus": "complete",
+  "rawSha256": "493939d80192cceaa7aeed1ca34c178f87b080a39a5e52f78d8d718add628478",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "The Angular Side Grows With Radius",
+      "height": 490,
+      "program": "const blue='#2166ac', orange='#b65016', gray='#586675', ink='#172b3a', fill='#eaf2fa'; fig.text(171,54,'One Coordinate Rectangle',21,ink); fig.text(684,54,'Two Sector Patches at the Same Scale',21,ink); fig.text(500,88,'Illustrative increments held fixed: $\\\\Delta r=0.30$ cm and $\\\\Delta\\\\theta=0.40$ rad',18,ink); draw('rect',{x:62,y:196,width:136,height:102,fill:fill,stroke:gray,'stroke-width':1.5}); fig.text(130,245,'$(r,\\\\theta)$',22,ink); fig.line([62,298],[198,298],orange,4); fig.line([198,196],[198,298],blue,4); fig.text(130,330,'$\\\\Delta\\\\theta=0.40$ rad',17,orange); fig.text(211,251,'$\\\\Delta r=0.30$ cm',17,blue,'start'); fig.arrow([333,247],[385,247],gray); const X=421,Y=300,S=145,T=0.4; const p=(r,t)=>[X+S*r*Math.cos(t),Y-S*r*Math.sin(t)]; const arc=(r,t=T)=>Array.from({length:33},(_,i)=>p(r,t*i/32)); fig.line([X,Y],p(3.52,0),'#9aa6ae',1.5); fig.line([X,Y],p(3.52,T),'#9aa6ae',1.5); fig.circle(X,Y,3,ink); fig.text(X-10,Y+24,'Origin',15,gray); fig.path(arc(0.26),gray,'none',1.5); fig.text(0+X+85,Y-12,'$0.40$ rad',15,gray); for(const r of [1,3]) { const a=arc(r), b=arc(r+0.3); fig.path([...a,...b.slice().reverse(),a[0]],gray,fill,1.5); fig.path(a,orange,'none',4); fig.line(p(r,0),p(r+0.3,0),blue,4); fig.text(p(r+0.15,0)[0],325,'$0.30$ cm',16,blue); fig.text(p(r+0.15,0)[0],352,`$r=${r}$ cm`,17,ink); const q=p(r,T), lx=q[0]-20, ly=q[1]-24; fig.line([lx,ly+6],q,orange,1); fig.text(lx,ly-3,`$r\\\\Delta\\\\theta=${(r*T).toFixed(2)}$ cm`,17,orange); } fig.line([45,380],[955,380],'#c4cdd4',1); fig.text(500,419,'$\\\\dfrac{\\\\text{sector patch area}}{\\\\Delta r\\\\,\\\\Delta\\\\theta}=r+\\\\dfrac{\\\\Delta r}{2}\\\\;\\\\longrightarrow\\\\;r$ as the increments shrink',24,ink); fig.text(500,460,'The angular side becomes an arc of length $r\\\\Delta\\\\theta$; the radial side stays $\\\\Delta r$. Thus $dA=r\\\\,dr\\\\,d\\\\theta$.',19,ink);",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 16,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 469,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 469,
+      "renderMs": 469.12
+    }
+  ],
+  "totalMs": 469,
+  "charsPerSecond": 4316,
+  "status": "complete"
+}

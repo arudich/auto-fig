@@ -1,0 +1,89 @@
+{
+  "id": "reciprocal-rate-mixture",
+  "model": "gpt-6.2-sol",
+  "condition": "brief",
+  "commands": [],
+  "prompt": "Use two 60 km road segments at constant speeds 30 km/h and 60 km/h to explain why overall speed is 40 km/h. Make clear how the slower segment receives more weight in a time-average and how the overall speed could be read from a distance-time plot. Include a compact contrast with averaging the two speed readings.",
+  "instructionsSha256": "de0f6cb106175f7d0be817a0f29f7e4f26c00986bf302e0d631122fe088ccfc9",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Use two 60 km road segments at constant speeds 30 km/h and 60 km/h to explain why overall speed is 40 km/h. Make clear how the slower segment receives more weight in a time-average and how the overall speed could be read from a distance-time plot. Include a compact contrast with averaging the two speed readings."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 20455,
+  "usage": {
+    "input_tokens": 735,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1786,
+    "output_tokens_details": {
+      "reasoning_tokens": 771
+    },
+    "total_tokens": 2521,
+    "attribution": {
+      "items": {
+        "msg_070d5ff2989b987a016b0c3a9edb8087d290f9121077e2c887": {
+          "input_tokens": 85,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 85,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_070d5ff2989b987a016b0c3ab2f33c87d286f6565e630ec632": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1015,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1015
+            }
+          ]
+        },
+        "rs_070d5ff2989b987a016b0c3aacc65087d2bed485818040ce92": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        },
+        "rs_070d5ff2989b987a016b0c3ab2f33c87d2b483fcdd4596f68e": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 255
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 648,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "Vector calculation failed: TypeError: cannot read property 'ink' of undefined\n    at <anonymous> (<input>:3)\n    at <anonymous> (<input>:4)\n    at <eval> (<input>:5)",
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"Average Speed: Equal Distances, Unequal Times\",\n  \"rows\": [[\"plot\"], [\"result\"]],\n  \"data\": {\n    \"times\": [0, 2, 3],\n    \"distances\": [0, 60, 120],\n    \"speeds\": [30, 60]\n  },\n  \"blocks\": {\n    \"plot\": {\n      \"kind\": \"vector\",\n      \"title\": \"Two 60 km Segments on a Distance–Time Plot\",\n      \"height\": 390,\n      \"data\": {\n        \"times\": {\"$ref\": \"times\"},\n        \"distances\": {\"$ref\": \"distances\"},\n        \"speeds\": {\"$ref\": \"speeds\"}\n      },\n      \"program\": \"const t=data.times,d=data.distances,s=data.speeds; const x=v=>76+(w-120)*v/t[2],y=v=>265-220*v/d[2]; const ink=colors.black.ink,blue=colors.blue.ink,orange=colors.orange.ink,purple=colors.purple.ink; const avg=(d[2]-d[0])/(t[2]-t[0]); fig.text(18,21,'Distance (km)',15,ink,'start'); for(const v of d){if(v>0)fig.line([x(0),y(v)],[x(t[2]),y(v)],'#d9dde3',1); fig.text(x(0)-12,y(v)+5,String(v),15,ink,'end');} for(const v of t){fig.line([x(v),y(0)],[x(v),y(0)+6],ink,1);fig.text(x(v),y(0)+24,String(v),15,ink,'middle');} fig.line([x(t[1]),y(d[1])],[x(t[1]),y(0)],'#d9dde3',1); fig.line([x(0),y(d[2])],[x(0),y(0)],ink,1.5); fig.line([x(0),y(0)],[x(t[2])+13,y(0)],ink,1.5); draw('line',{x1:x(0),y1:y(0),x2:x(t[2]),y2:y(d[2]),stroke:purple,'stroke-width':2.5,'stroke-dasharray':'8 6'}); fig.line([x(t[0]),y(d[0])],[x(t[1]),y(d[1])],blue,4); fig.line([x(t[1]),y(d[1])],[x(t[2]),y(d[2])],orange,4); fig.circle(x(t[0]),y(d[0]),4,blue); fig.circle(x(t[1]),y(d[1]),4,ink); fig.circle(x(t[2]),y(d[2]),4,orange); fig.text(x(1.40),y(81),'Start-to-finish slope: '+avg+' km/h',17,purple,'middle'); fig.text(x(1.02),y(15),s[0]+' km/h',17,blue,'middle'); fig.text(x(2.55),y(65),s[1]+' km/h',17,orange,'middle'); for(let i=0;i<2;i++){const c=i===0?blue:orange;fig.line([x(t[i])+2,312],[x(t[i+1])-2,312],c,6);fig.text((x(t[i])+x(t[i+1]))/2,339,(t[i+1]-t[i])+' h',18,c,'middle');} fig.text((x(0)+x(t[2]))/2,375,'Elapsed time (h)',15,ink,'middle');\"\n    },\n    \"result\": {\n      \"kind\": \"steps\",\n      \"title\": \"Weight by Time, Not by the Number of Readings\",\n      \"items\": [\n        [\"Time-Weighted Average\", \"The slower speed lasts $2$ of the $3$ hours, so it gets twice the weight: $\\\\frac{2\\\\times30+1\\\\times60}{3}=40\\\\ \\\\mathrm{km/h}$. The dashed slope gives the same result: $120\\\\ \\\\mathrm{km}/3\\\\ \\\\mathrm{h}$.\", \"purple\"],\n        [\"Equal-Weight Average\", \"$\\\\frac{30+60}{2}=45\\\\ \\\\mathrm{km/h}$ weights the readings equally. That would give the trip average if the times, rather than the distances, were equal.\", \"neutral\"]\n      ]\n    }\n  }\n}",
+  "status": "failed",
+  "elapsedMs": 37219
+}

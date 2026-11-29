@@ -1,0 +1,69 @@
+{
+  "id": "crossing-density-band",
+  "model": "local",
+  "mode": "local",
+  "condition": "manual",
+  "sourceBytes": 1342,
+  "commands": [
+    {
+      "kind": "vector",
+      "height": 420,
+      "program": "\nconst f=fig.frame([86,52,865,301],data.x,data.y);\nconst [xmin,xmax]=data.x,[ymin,ymax]=data.y;\nconst neutral='#4f6472',grid='#dce5ec';\nfor(const tick of data.xTicks){\n const p=f.at(tick,ymin);fig.line(p,f.at(tick,ymax),grid,1);\n fig.text(p[0],368,tick,15,neutral);\n}\nfor(const tick of data.yTicks){\n const p=f.at(xmin,tick);fig.line(p,f.at(xmax,tick),grid,1);\n fig.text(p[0]-8,p[1],tick,15,neutral,'end');\n}\nf.line([xmin,ymin],[xmax,ymin],neutral,1.5);f.line([xmin,ymin],[xmin,ymax],neutral,1.5);\nfig.text(86,35,data.yLabel,17,'#263445','start'); fig.text(518.5,388,data.xLabel,17,'#263445');\n\nconst a=x=>2*x, b=x=>2*(1-x);\n\nconst curve=Array.from({length:513},(_,i)=>data.x[0]+(data.x[1]-data.x[0])*i/512);\nf.path([...curve.map(x=>[x,Math.max(a(x),b(x))]),...curve.slice().reverse().map(x=>[x,Math.min(a(x),b(x))])],\n       'none',colors.orange.fill,0);\n\nf.curve(a,0,1,colors.blue.ink);\nf.curve(b,0,1,colors.teal.ink);\nfig.callout(f.at(.82,a(.82)),'Density 2x',colors.blue.ink);\nfig.callout(f.at(.18,b(.18)),'Density 2(1 − x)',colors.teal.ink);\n",
+      "data": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          2
+        ],
+        "xTicks": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          1
+        ],
+        "yTicks": [
+          0,
+          0.5,
+          1,
+          1.5,
+          2
+        ],
+        "xLabel": "Position",
+        "yLabel": "Probability Density"
+      },
+      "op": "panel",
+      "id": "main",
+      "headline": "Two Densities Differ on Both Sides of Their Crossing",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 14,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 119,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 119,
+      "renderMs": 118.53
+    }
+  ],
+  "totalMs": 119,
+  "charsPerSecond": 11301,
+  "status": "complete"
+}

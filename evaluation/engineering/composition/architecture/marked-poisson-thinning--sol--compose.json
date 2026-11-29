@@ -1,0 +1,83 @@
+{
+  "id": "marked-poisson-thinning",
+  "model": "gpt-6.2-sol",
+  "condition": "compose",
+  "commands": [],
+  "prompt": "Explain why independent red/blue labeling splits a Poisson stream into two independent Poisson streams. A source rate is 8 per second and each event is independently marked red with probability 1/4. Use a short worked sequence and explain why the resulting rates are 2 and 6 even though the combined rate stays 8.",
+  "instructionsSha256": "97ad304979e1c4b1e2a4a8692c0b83ae39fbfe6f83f9088efb1284b360ef9103",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain why independent red/blue labeling splits a Poisson stream into two independent Poisson streams. A source rate is 8 per second and each event is independently marked red with probability 1/4. Use a short worked sequence and explain why the resulting rates are 2 and 6 even though the combined rate stays 8."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 5098,
+  "usage": {
+    "input_tokens": 1322,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 900,
+    "output_tokens_details": {
+      "reasoning_tokens": 176
+    },
+    "total_tokens": 2222,
+    "attribution": {
+      "items": {
+        "msg_033f11cf0db4862d016b0c379ae44087d2841ced62669ffab3": {
+          "input_tokens": 84,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 84,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_033f11cf0db4862d016b0c379fb4ec87d2ae190a334a3ee1f3": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 724,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 724
+            }
+          ]
+        },
+        "rs_033f11cf0db4862d016b0c379fa3e887d2a6a39e23389f3f9a": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 176
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1236,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "Use a custom block height of 180–900.",
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"Independent Red–Blue Labels Split a Poisson Stream\",\n  \"rows\": [[\"sequence\"], [\"rates\"], [\"proof\"]],\n  \"roles\": {\n    \"source\": \"neutral\",\n    \"red\": \"red\",\n    \"blue\": \"blue\"\n  },\n  \"blocks\": {\n    \"sequence\": {\n      \"kind\": \"vector\",\n      \"height\": 155,\n      \"program\": \"const a=0.09*w,b=0.91*w,y=83; const ink=colors.source.ink; fig.text(w/2,25,'Illustrative 1-second sequence · each arrival gets exactly one label',20,ink); fig.line([a,y],[b,y],ink,2); for (const x of [a,b]) fig.line([x,y-7],[x,y+7],ink,2); const t=[0.06,0.18,0.27,0.42,0.48,0.66,0.79,0.94]; t.forEach((s,i)=>fig.circle(a+s*(b-a),y,8,(i===2||i===6)?colors.red.ink:colors.blue.ink)); fig.text(a,112,'0 s',16,ink); fig.text(b,112,'1 s',16,ink); fig.text(w/2,140,'Shown: 2 red and 6 blue. Counts vary from second to second.',17,ink);\"\n    },\n    \"rates\": {\n      \"kind\": \"matrix\",\n      \"title\": \"Labeling Changes the Rates, Not the Arrival Times\",\n      \"cols\": [\"Red stream\", \"Blue stream\", \"Combined stream\"],\n      \"rows\": [\"Per-arrival probability\", \"Mean rate (events/s)\"],\n      \"values\": [\n        [[\"$1/4$\", \"@red\"], [\"$3/4$\", \"@blue\"], [\"$1$\", \"@source\"]],\n        [[\"$8\\\\times(1/4)=2$\", \"@red\"], [\"$8\\\\times(3/4)=6$\", \"@blue\"], [\"$2+6=8$\", \"@source\"]]\n      ]\n    },\n    \"proof\": {\n      \"kind\": \"steps\",\n      \"title\": \"Why the Two Streams Are Independent\",\n      \"items\": [\n        [\"Condition on the source count\", \"In a window of $t$ seconds, let $N\\\\sim\\\\mathrm{Poisson}(8t)$, with red and blue counts $R$ and $B$. Given $N=n$, independent labels give $\\\\mathbb{E}[u^R v^B\\\\mid N=n]=(u/4+3v/4)^n$.\"],\n        [\"Average over the random count\", \"$\\\\mathbb{E}[u^R v^B]=e^{8t(u/4+3v/4-1)}=e^{2t(u-1)}\\\\,e^{6t(v-1)}$. This product of two Poisson generating functions means $R$ and $B$ are independent, with means $2t$ and $6t$.\"],\n        [\"Extend to the streams\", \"Source counts in disjoint windows are independent, and so are the labels used in those windows. Thus the split has independent increments and yields two independent Poisson streams.\"]\n      ]\n    }\n  }\n}",
+  "status": "failed",
+  "elapsedMs": 19111
+}

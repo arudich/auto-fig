@@ -1,0 +1,142 @@
+{
+  "id": "kalman-gain-noise-contrast",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "A Noisier Measurement Pulls Less",
+      "height": 395,
+      "data": {
+        "predicted": 0,
+        "priorVariance": 4,
+        "measurement": 3,
+        "measurementVariances": [
+          1,
+          16
+        ]
+      },
+      "program": "const ink=colors.black.ink, muted=colors.neutral.ink, blue=colors.blue.ink, teal=colors.teal.ink, purple=colors.purple.ink, orange=colors.orange.ink; const x=v=>274+(v+3)*55; const text=(a,b,s,c=ink,n=16,anchor='start')=>fig.text(a,b,s,n,c,anchor); const bold=(a,b,s,c=ink,n=16,anchor='start')=>draw('text',{x:a,y:b,fill:c,'font-size':n,'font-weight':700,'text-anchor':anchor},s); const guide=(v,c,pattern)=>draw('line',{x1:x(v),x2:x(v),y1:49,y2:272,stroke:c,'stroke-width':1.4,'stroke-dasharray':pattern,opacity:0.55}); bold(x(data.predicted),35,'Prediction: 0',blue,16,'middle'); bold(x(data.measurement),35,'Measurement: 3',orange,16,'middle'); bold(795,35,'Mean position',ink,15,'middle'); bold(916,35,'State variance',ink,15,'middle'); text(795,55,'position units',muted,13,'middle'); text(916,55,'squared units',muted,13,'middle'); guide(data.predicted,blue,'4 5'); guide(data.measurement,orange,'4 5'); const prior={label:'Prediction',note:'Before the update',mean:data.predicted,variance:data.priorVariance,color:blue,y:89}; const cases=data.measurementVariances.map((r,i)=>{const k=data.priorVariance/(data.priorVariance+r); return {label:i===0?'Less noisy reading':'Noisier reading',note:'Measurement variance: '+r,mean:data.predicted+k*(data.measurement-data.predicted),variance:(1-k)*data.priorVariance,color:i===0?teal:purple,y:159+i*70,k};}); for(const a of [prior,...cases]){const s=Math.sqrt(a.variance), y=a.y, lo=x(a.mean-s), hi=x(a.mean+s), mid=x(a.mean); bold(38,y-5,a.label,a.color,17); text(38,y+17,a.note,muted,14); if(a.k!==undefined) fig.arrow([x(data.predicted),y-19],[mid,y-19],a.color); fig.line([lo,y],[hi,y],a.color,4); fig.line([lo,y-7],[lo,y+7],a.color,2); fig.line([hi,y-7],[hi,y+7],a.color,2); fig.circle(mid,y,6,a.color); bold(795,y+5,String(+a.mean.toFixed(1)),a.color,19,'middle'); bold(916,y+5,String(+a.variance.toFixed(1)),a.color,19,'middle'); } fig.line([x(-3),272],[x(5),272],muted,1); for(let v=-3;v<=5;v++){fig.line([x(v),272],[x(v),278],muted,1); text(x(v),297,String(v).replace('-','−'),muted,13,'middle');} bold(x(1),320,'Position',ink,15,'middle'); fig.line([39,346],[962,346],muted,0.8); text(39,372,'Dot: mean   ·   Bar: mean ± 1 standard deviation   ·   Arrow: shift from prediction',ink,15); text(962,372,'$K=4/(4+R)$; shift $=K(3-0)$',ink,15,'end');",
+      "title": ""
+    }
+  ],
+  "prompt": "Explain the effect of measurement noise in one scalar Kalman update. Start from predicted position 0 with variance 4 and measurement 3. Compare measurement variances 1 and 16 using the same two inputs. Show how far the posterior mean moves and how its uncertainty changes on a common position scale. Clearly distinguish position from variance.",
+  "instructionsSha256": "81f89149199fbff4c721fd79ebd659f060bc95797146770fbbda4e9bdccf27b7",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain the effect of measurement noise in one scalar Kalman update. Start from predicted position 0 with variance 4 and measurement 3. Compare measurement variances 1 and 16 using the same two inputs. Show how far the posterior mean moves and how its uncertainty changes on a common position scale. Clearly distinguish position from variance."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "a92d35849021814548fe929d39a06337463cc52242cddca4e62080323ea10793",
+  "firstTextMs": 8330,
+  "firstRenderedPanelMs": 24536,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 24536,
+      "renderMs": 207.86
+    }
+  ],
+  "usage": {
+    "input_tokens": 1269,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1158,
+    "output_tokens_details": {
+      "reasoning_tokens": 264
+    },
+    "total_tokens": 2427,
+    "attribution": {
+      "items": {
+        "msg_02c021905cf4f35b016b0c448a793887d2a48e038f852e9b5a": {
+          "input_tokens": 84,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 84,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_02c021905cf4f35b016b0c449279cc87d28fddb380b6165876": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 894,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 894
+            }
+          ]
+        },
+        "rs_02c021905cf4f35b016b0c4492622087d29d441a989f822a95": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 264
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1183,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 24537,
+  "charsPerSecond": 158,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"A Noisier Measurement Pulls Less\",\n  \"height\": 395,\n  \"data\": {\n    \"predicted\": 0,\n    \"priorVariance\": 4,\n    \"measurement\": 3,\n    \"measurementVariances\": [1, 16]\n  },\n  \"program\": \"const ink=colors.black.ink, muted=colors.neutral.ink, blue=colors.blue.ink, teal=colors.teal.ink, purple=colors.purple.ink, orange=colors.orange.ink; const x=v=>274+(v+3)*55; const text=(a,b,s,c=ink,n=16,anchor='start')=>fig.text(a,b,s,n,c,anchor); const bold=(a,b,s,c=ink,n=16,anchor='start')=>draw('text',{x:a,y:b,fill:c,'font-size':n,'font-weight':700,'text-anchor':anchor},s); const guide=(v,c,pattern)=>draw('line',{x1:x(v),x2:x(v),y1:49,y2:272,stroke:c,'stroke-width':1.4,'stroke-dasharray':pattern,opacity:0.55}); bold(x(data.predicted),35,'Prediction: 0',blue,16,'middle'); bold(x(data.measurement),35,'Measurement: 3',orange,16,'middle'); bold(795,35,'Mean position',ink,15,'middle'); bold(916,35,'State variance',ink,15,'middle'); text(795,55,'position units',muted,13,'middle'); text(916,55,'squared units',muted,13,'middle'); guide(data.predicted,blue,'4 5'); guide(data.measurement,orange,'4 5'); const prior={label:'Prediction',note:'Before the update',mean:data.predicted,variance:data.priorVariance,color:blue,y:89}; const cases=data.measurementVariances.map((r,i)=>{const k=data.priorVariance/(data.priorVariance+r); return {label:i===0?'Less noisy reading':'Noisier reading',note:'Measurement variance: '+r,mean:data.predicted+k*(data.measurement-data.predicted),variance:(1-k)*data.priorVariance,color:i===0?teal:purple,y:159+i*70,k};}); for(const a of [prior,...cases]){const s=Math.sqrt(a.variance), y=a.y, lo=x(a.mean-s), hi=x(a.mean+s), mid=x(a.mean); bold(38,y-5,a.label,a.color,17); text(38,y+17,a.note,muted,14); if(a.k!==undefined) fig.arrow([x(data.predicted),y-19],[mid,y-19],a.color); fig.line([lo,y],[hi,y],a.color,4); fig.line([lo,y-7],[lo,y+7],a.color,2); fig.line([hi,y-7],[hi,y+7],a.color,2); fig.circle(mid,y,6,a.color); bold(795,y+5,String(+a.mean.toFixed(1)),a.color,19,'middle'); bold(916,y+5,String(+a.variance.toFixed(1)),a.color,19,'middle'); } fig.line([x(-3),272],[x(5),272],muted,1); for(let v=-3;v<=5;v++){fig.line([x(v),272],[x(v),278],muted,1); text(x(v),297,String(v).replace('-','−'),muted,13,'middle');} bold(x(1),320,'Position',ink,15,'middle'); fig.line([39,346],[962,346],muted,0.8); text(39,372,'Dot: mean   ·   Bar: mean ± 1 standard deviation   ·   Arrow: shift from prediction',ink,15); text(962,372,'$K=4/(4+R)$; shift $=K(3-0)$',ink,15,'end');\"\n}",
+  "status": "complete",
+  "elapsedMs": 24537,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 30,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 30,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "kalman-gain-noise-contrast--sol--native.png",
+    "sha256": "f0855fe3e24dfee8492282545abbd6ac5ca1b9c93e5b5a3fcfdb1b5b316bd66d"
+  }
+}

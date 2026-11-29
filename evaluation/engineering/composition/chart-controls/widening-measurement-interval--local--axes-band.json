@@ -1,0 +1,71 @@
+{
+  "id": "widening-measurement-interval",
+  "model": "local",
+  "mode": "local",
+  "condition": "axes-band",
+  "sourceBytes": 605,
+  "commands": [
+    {
+      "kind": "vector",
+      "height": 420,
+      "program": "const f=fig.axes([30,20,940,380],data);\n\nconst center=x=>3+.42*x, a=x=>center(x)+.5+.18*x, b=x=>center(x)-.5-.18*x;\n\nf.band(a,b,data.x[0],data.x[1],colors.orange.fill);\n\nf.curve(center,0,10,colors.blue.ink);\nfig.callout(f.at(7,center(7)),'Same Predicted Trend',colors.blue.ink);\nfig.callout(f.at(9,a(9)),'Wider Interval',colors.orange.ink);\n",
+      "data": {
+        "x": [
+          0,
+          10
+        ],
+        "y": [
+          0,
+          10
+        ],
+        "xTicks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "yTicks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "xLabel": "Time (s)",
+        "yLabel": "Predicted Distance (m)"
+      },
+      "op": "panel",
+      "id": "main",
+      "headline": "The Prediction Interval Widens With Time",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 16,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 116,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 116,
+      "renderMs": 116.44
+    }
+  ],
+  "totalMs": 116,
+  "charsPerSecond": 5194,
+  "status": "complete"
+}

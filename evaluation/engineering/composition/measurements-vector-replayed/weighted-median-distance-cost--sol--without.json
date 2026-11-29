@@ -1,0 +1,185 @@
+{
+  "id": "weighted-median-distance-cost",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "without",
+  "sourceBatch": "composition/measurements-vector",
+  "source": "weighted-median-distance-cost--sol--without.json",
+  "originalStatus": "complete",
+  "rawSha256": "74cd8d8089b1b222dcc1515917db03bc59532dbc496e72401a6e5a2c9a0bd20b",
+  "rendererSha256": "3f8b31167b08672b508c14da48ebe02930f91d081866f24315168474d4736d80",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Why the Weighted Median Wins",
+      "rows": [
+        [
+          "cost"
+        ],
+        [
+          "distances"
+        ],
+        [
+          "balance"
+        ]
+      ],
+      "roles": {
+        "best": [
+          "teal",
+          "Minimum at 3"
+        ],
+        "move": [
+          "purple",
+          "Move From 3 to 5"
+        ]
+      },
+      "blocks": {
+        "cost": {
+          "kind": "vector",
+          "height": 305,
+          "program": "const teal=colors.best.ink, purple=colors.move.ink, ink=colors.neutral.ink; const f=fig.axes([78,32,w-136,208],{x:[-1.5,9.5],y:[6,25],xTicks:[0,3,5,8],yTicks:[8,12,18,24],xLabel:'Facility position',yLabel:'Total weighted distance'}); const p=(x,y)=>f.at(x,y); fig.path([p(-1.5,20),p(0,14),p(3,8)],teal,'none',4); fig.path([p(3,8),p(5,12),p(8,18),p(9.5,24)],ink,'none',4); fig.line(p(3,8),p(5,12),purple,6); for(const [x,y,c] of [[0,14,teal],[3,8,teal],[5,12,purple],[8,18,ink]]){const a=p(x,y); fig.circle(a[0],a[1],5,c);} const a=p(3,8), b=p(5,12), l=p(1.15,15.5), r=p(6.65,20.5); fig.text(l[0],l[1],'−2 per unit',17,teal,'middle'); fig.text(r[0],r[1],'+2 per unit',17,ink,'middle'); fig.text(a[0],a[1]-19,'Minimum: 8',18,teal,'middle'); fig.text(b[0]+13,b[1]+22,'At 5: 12',18,purple,'start');"
+        },
+        "distances": {
+          "kind": "matrix",
+          "title": "What Changes When the Facility Moves Right?",
+          "cols": [
+            "At 0 · weight 1",
+            "At 3 · weight 2",
+            "At 8 · weight 1",
+            "Total"
+          ],
+          "rows": [
+            "Facility at 3",
+            "Facility at 5",
+            "Change"
+          ],
+          "values": [
+            [
+              "$1\\times3=3$",
+              "$2\\times0=0$",
+              "$1\\times5=5$",
+              [
+                8,
+                "@best"
+              ]
+            ],
+            [
+              "$1\\times5=5$",
+              "$2\\times2=4$",
+              "$1\\times3=3$",
+              [
+                12,
+                "@move"
+              ]
+            ],
+            [
+              "$+2$",
+              "$+4$",
+              "$-2$",
+              [
+                "$+4$",
+                "@move"
+              ]
+            ]
+          ]
+        },
+        "balance": {
+          "kind": "steps",
+          "style": "compare",
+          "title": "The Slope Comes From the Weight on Each Side",
+          "items": [
+            [
+              "Just Left of 3",
+              "$1-3=-2$",
+              "@best",
+              "Moving right adds 1 per unit to demand on the left but saves 3 per unit on the right. The cost falls."
+            ],
+            [
+              "Just Right of 3",
+              "$3-1=+2$",
+              "@move",
+              "The weight 2 at 3 is now on the left. Moving right adds 3 per unit and saves only 1, so two units add 4."
+            ],
+            [
+              "At the Weighted Median",
+              "$1\\leq 4/2$ on each side",
+              "@best",
+              "Neither side holds more than half the weight. Moving away in either direction makes the weight you move away from outweigh the weight you approach. Farther out, that imbalance only grows."
+            ]
+          ]
+        }
+      },
+      "height": 941,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "cost",
+              "x": 24,
+              "y": 33,
+              "width": 952,
+              "height": 305
+            }
+          ]
+        },
+        {
+          "top": 363,
+          "blocks": [
+            {
+              "id": "distances",
+              "x": 24,
+              "y": 363,
+              "width": 952,
+              "height": 197
+            }
+          ]
+        },
+        {
+          "top": 585,
+          "blocks": [
+            {
+              "id": "balance",
+              "x": 24,
+              "y": 585,
+              "width": 952,
+              "height": 331
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 60,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0,
+        "strokeLabelRisks": [],
+        "croppedGeometryCount": 0,
+        "croppedGeometry": []
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 187,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 187,
+      "renderMs": 150.76
+    }
+  ],
+  "totalMs": 187,
+  "charsPerSecond": 12700,
+  "status": "complete"
+}

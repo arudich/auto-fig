@@ -1,0 +1,193 @@
+{
+  "id": "reservoir-pressure",
+  "model": "local",
+  "mode": "local",
+  "condition": "manual",
+  "sourceBytes": 825,
+  "commands": [
+    {
+      "kind": "composition",
+      "rows": [
+        [
+          "chart",
+          "margin"
+        ]
+      ],
+      "roles": {
+        "value": [
+          "blue",
+          "Current"
+        ],
+        "distance": [
+          "teal",
+          "Reserve"
+        ]
+      },
+      "blocks": {
+        "chart": {
+          "kind": "frames",
+          "title": "Locate the Two Values",
+          "equal": false,
+          "x": "Location Along the Tank",
+          "y": "Pressure Head (m)",
+          "limits": [
+            0,
+            10,
+            0,
+            7
+          ],
+          "points": {
+            "Current": [
+              4,
+              5.5,
+              "@value"
+            ],
+            "Minimum": [
+              4,
+              2.0,
+              "neutral"
+            ]
+          },
+          "base": [
+            [
+              "guide",
+              [
+                [
+                  0.7,
+                  2
+                ],
+                [
+                  9.3,
+                  2
+                ]
+              ],
+              "Required Pressure",
+              "neutral"
+            ],
+            [
+              "line",
+              [
+                [
+                  0.7,
+                  5.5
+                ],
+                [
+                  9.3,
+                  5.5
+                ]
+              ],
+              "Available Pressure",
+              "@value"
+            ],
+            [
+              "guide",
+              [
+                "Current",
+                [
+                  4.2,
+                  5.5
+                ]
+              ],
+              "",
+              "@distance"
+            ],
+            [
+              "guide",
+              [
+                "Minimum",
+                [
+                  4.2,
+                  2.0
+                ]
+              ],
+              "",
+              "@distance"
+            ],
+            [
+              "span",
+              [
+                [
+                  4.2,
+                  5.5
+                ],
+                [
+                  4.2,
+                  2.0
+                ]
+              ],
+              "Reserve 3.5",
+              "@distance"
+            ]
+          ],
+          "frames": [
+            {}
+          ]
+        },
+        "margin": {
+          "kind": "steps",
+          "style": "results",
+          "title": "Read the Margin",
+          "items": [
+            [
+              "Reserve",
+              "3.5 m",
+              "@distance"
+            ]
+          ]
+        }
+      },
+      "op": "panel",
+      "id": "main",
+      "headline": "Pressure Reserve Is the Gap Between Heads",
+      "height": 479,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "chart",
+              "x": 24,
+              "y": 33,
+              "width": 463,
+              "height": 421
+            },
+            {
+              "id": "margin",
+              "x": 513,
+              "y": 33,
+              "width": 463,
+              "height": 140
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 22,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 16,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 16,
+      "renderMs": 7.67
+    }
+  ],
+  "totalMs": 16,
+  "charsPerSecond": 52582,
+  "status": "complete"
+}

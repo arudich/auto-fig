@@ -1,0 +1,273 @@
+{
+  "id": "reachability-garbage-cycle",
+  "model": "gpt-6.2-sol",
+  "condition": "graph",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Reachability Reclaims Unreachable Cycles",
+      "rows": [
+        [
+          "heap"
+        ],
+        [
+          "rules"
+        ],
+        [
+          "outcomes"
+        ]
+      ],
+      "blocks": {
+        "heap": {
+          "kind": "vector",
+          "title": "One Heap, Two Cycles",
+          "height": 125,
+          "program": "const a=w*.28,b=w*.43,x=w*.70,y=w*.86,r=w*.10,cy=49; const blue=colors.blue.ink, orange=colors.orange.ink, neutral=colors.neutral.ink; function pair(l,k,c){fig.arrow([l+19,cy-8],[k-19,cy-8],c);fig.arrow([k-19,cy+8],[l+19,cy+8],c);} fig.arrow([r+24,cy],[a-21,cy],blue);pair(a,b,blue);pair(x,y,orange);fig.text(r,cy+5,'Root',15,neutral,'middle');for(const [p,label,tone] of [[a,'A','blue'],[b,'B','blue'],[x,'X','orange'],[y,'Y','orange']]){draw('circle',{cx:p,cy:cy,r:19,fill:colors[tone].fill,stroke:colors[tone].ink,'stroke-width':2});fig.text(p,cy+6,label,17,colors[tone].ink,'middle');}fig.text((a+b)/2,102,'Reachable from the root',14,blue,'middle');fig.text((x+y)/2,102,'No path from the root',14,orange,'middle');"
+        },
+        "rules": {
+          "kind": "matrix",
+          "cols": [
+            "A",
+            "B",
+            "X",
+            "Y"
+          ],
+          "rows": [
+            "Naive Ref Count · Incoming Pointers",
+            "Mark 0 · Follow Root",
+            "Mark 1 · Scan A",
+            "Mark 2 · Scan B, Then Stop"
+          ],
+          "values": [
+            [
+              [
+                2,
+                "blue"
+              ],
+              [
+                1,
+                "blue"
+              ],
+              [
+                1,
+                "orange"
+              ],
+              [
+                1,
+                "orange"
+              ]
+            ],
+            [
+              [
+                "Newly marked",
+                "blue"
+              ],
+              "Unmarked",
+              "Unmarked",
+              "Unmarked"
+            ],
+            [
+              [
+                "Marked",
+                "blue"
+              ],
+              [
+                "Newly marked",
+                "blue"
+              ],
+              "Unmarked",
+              "Unmarked"
+            ],
+            [
+              [
+                "Marked",
+                "blue"
+              ],
+              [
+                "Marked",
+                "blue"
+              ],
+              "Unmarked",
+              "Unmarked"
+            ]
+          ]
+        },
+        "outcomes": {
+          "kind": "steps",
+          "style": "compare",
+          "items": [
+            [
+              "Naive Reference Counting",
+              "Keeps X and Y",
+              "orange",
+              "No path from the root, but each object has one incoming pointer from the other. Neither count is zero."
+            ],
+            [
+              "Reachability + Sweep",
+              "Reclaims X and Y",
+              "blue",
+              "Scanning B finds only the already marked A. Nothing new is marked, so marking stops. X and Y have no path from the root and remain unmarked."
+            ]
+          ]
+        }
+      },
+      "height": 636,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 8,
+          "blocks": [
+            {
+              "id": "heap",
+              "x": 24,
+              "width": 952,
+              "height": 169
+            }
+          ]
+        },
+        {
+          "top": 202,
+          "blocks": [
+            {
+              "id": "rules",
+              "x": 24,
+              "width": 952,
+              "height": 211
+            }
+          ]
+        },
+        {
+          "top": 438,
+          "blocks": [
+            {
+              "id": "outcomes",
+              "x": 24,
+              "width": 952,
+              "height": 173
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "Explain why garbage collection by reachability can reclaim a cycle that naive reference counting retains. There is one root pointing to A; A points to B; B points back to A. Separate objects X and Y point to each other and have no path from the root. Show the same heap to explain both rules, including the iteration when marking stops.",
+  "instructionsSha256": "44f242a8a7eb112114efce12a80a8e624d74e22f280c61b8cdcf67336977cfb5",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain why garbage collection by reachability can reclaim a cycle that naive reference counting retains. There is one root pointing to A; A points to B; B points back to A. Separate objects X and Y point to each other and have no path from the root. Show the same heap to explain both rules, including the iteration when marking stops."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "996dcb83c9c6ea8eb7c3cf709f6df0b9c81b943741993fc1494923dcf2c8a607",
+  "firstTextMs": 6364,
+  "firstRenderedPanelMs": 18256,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 18256,
+      "renderMs": 119.9
+    }
+  ],
+  "usage": {
+    "input_tokens": 1359,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 862,
+    "output_tokens_details": {
+      "reasoning_tokens": 184
+    },
+    "total_tokens": 2221,
+    "attribution": {
+      "items": {
+        "msg_00f31531a62c6cad016b0c46e1d1b087d2bc6ac4d515cf7997": {
+          "input_tokens": 86,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 86,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_00f31531a62c6cad016b0c46e7db5087d2ab784b6b89a95860": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 678,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 678
+            }
+          ]
+        },
+        "rs_00f31531a62c6cad016b0c46e7b73887d2a3e471bb70e7216d": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 184
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1271,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 18258,
+  "charsPerSecond": 174,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"Reachability Reclaims Unreachable Cycles\",\n  \"rows\": [[\"heap\"], [\"rules\"], [\"outcomes\"]],\n  \"blocks\": {\n    \"heap\": {\n      \"kind\": \"vector\",\n      \"title\": \"One Heap, Two Cycles\",\n      \"height\": 125,\n      \"program\": \"const a=w*.28,b=w*.43,x=w*.70,y=w*.86,r=w*.10,cy=49; const blue=colors.blue.ink, orange=colors.orange.ink, neutral=colors.neutral.ink; function pair(l,k,c){fig.arrow([l+19,cy-8],[k-19,cy-8],c);fig.arrow([k-19,cy+8],[l+19,cy+8],c);} fig.arrow([r+24,cy],[a-21,cy],blue);pair(a,b,blue);pair(x,y,orange);fig.text(r,cy+5,'Root',15,neutral,'middle');for(const [p,label,tone] of [[a,'A','blue'],[b,'B','blue'],[x,'X','orange'],[y,'Y','orange']]){draw('circle',{cx:p,cy:cy,r:19,fill:colors[tone].fill,stroke:colors[tone].ink,'stroke-width':2});fig.text(p,cy+6,label,17,colors[tone].ink,'middle');}fig.text((a+b)/2,102,'Reachable from the root',14,blue,'middle');fig.text((x+y)/2,102,'No path from the root',14,orange,'middle');\"\n    },\n    \"rules\": {\n      \"kind\": \"matrix\",\n      \"cols\": [\"A\", \"B\", \"X\", \"Y\"],\n      \"rows\": [\n        \"Naive Ref Count · Incoming Pointers\",\n        \"Mark 0 · Follow Root\",\n        \"Mark 1 · Scan A\",\n        \"Mark 2 · Scan B, Then Stop\"\n      ],\n      \"values\": [\n        [[2, \"blue\"], [1, \"blue\"], [1, \"orange\"], [1, \"orange\"]],\n        [[\"Newly marked\", \"blue\"], \"Unmarked\", \"Unmarked\", \"Unmarked\"],\n        [[\"Marked\", \"blue\"], [\"Newly marked\", \"blue\"], \"Unmarked\", \"Unmarked\"],\n        [[\"Marked\", \"blue\"], [\"Marked\", \"blue\"], \"Unmarked\", \"Unmarked\"]\n      ]\n    },\n    \"outcomes\": {\n      \"kind\": \"steps\",\n      \"style\": \"compare\",\n      \"items\": [\n        [\"Naive Reference Counting\", \"Keeps X and Y\", \"orange\", \"No path from the root, but each object has one incoming pointer from the other. Neither count is zero.\"],\n        [\"Reachability + Sweep\", \"Reclaims X and Y\", \"blue\", \"Scanning B finds only the already marked A. Nothing new is marked, so marking stops. X and Y have no path from the root and remain unmarked.\"]\n      ]\n    }\n  }\n}",
+  "status": "complete",
+  "elapsedMs": 18258,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 44,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 44,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "reachability-garbage-cycle--sol--graph.png",
+    "sha256": "f1ea91b21b7b97499d0f8466a7c318b5ba64e1a323e6de34c6c513005bb47aa7"
+  }
+}

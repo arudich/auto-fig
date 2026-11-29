@@ -1,0 +1,132 @@
+{
+  "id": "two-cells-one-flux-face",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Interior Flux Cancels",
+      "height": 550,
+      "program": "const ink=colors.black.ink, edge=colors.neutral.ink, blue=colors.blue.ink, teal=colors.teal.ink, orange=colors.orange.ink;\nconst txt=(x,y,s,n,c=ink,a='middle')=>fig.text(x,y,s,n,c,a);\nconst poly=(p,fill,stroke=edge,width=1.5)=>fig.path([...p,p[0]],stroke,fill,width);\nconst rect=(x,y,width,height,fill,stroke='none')=>draw('rect',{x,y,width,height,rx:12,fill,stroke});\nconst dash=(x1,y1,x2,y2,c)=>draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':1.8,'stroke-dasharray':'5 5'});\nconst arr=(x1,x2,y,c)=>{fig.line([x1,y],[x2-13,y],c,4);poly([[x2-15,y-8],[x2,y],[x2-15,y+8]],c,c,1);};\nconst L=280,M=460,R=640,D=72,T=151,B=331,H=51;\nfor(const [a,b,fill] of [[L,M,'#eef5ff'],[M,R,'#f0faf7']]){poly([[a,T],[b,T],[b,B],[a,B]],fill);poly([[a,T],[a+D,T-H],[b+D,T-H],[b,T]],fill);}\npoly([[R,T],[R+D,T-H],[R+D,B-H],[R,B]],'#dceee9');\npoly([[M,T],[M+D,T-H],[M+D,B-H],[M,B]],'#fae9d4','none',0);\nfig.line([M,T],[M,B],orange,2.4);fig.line([M,T],[M+D,T-H],orange,2.4);dash(M+D,T-H,M+D,B-H,orange);dash(M+D,B-H,M,B,orange);\nfig.line([559,72],[496,125],orange,1.5);txt(567,72,'Shared face',18,orange,'start');\ntxt(370,315,'Left cell',19);txt(570,315,'Right cell',19);\narr(122,352,215,blue);arr(400,585,215,orange);arr(625,870,215,teal);\ntxt(208,193,'5 units/s in',19,blue);txt(495,193,'3 units/s',19,orange);txt(790,193,'2 units/s out',19,teal);\ntxt(500,361,'Sign convention: gain is positive; loss is negative.',17,edge);\nrect(125,381,360,72,'#eef5ff');rect(515,381,360,72,'#f0faf7');\ntxt(305,406,'Left Cell',17);txt(695,406,'Right Cell',17);\ntxt(245,435,'$+5$',24,blue);txt(298,435,'$-3$',24,orange);txt(366,435,'$=+2$',24);\ntxt(633,435,'$+3$',24,orange);txt(686,435,'$-2$',24,teal);txt(754,435,'$=+1$',24);\nrect(125,468,750,63,'#f4f5f7');txt(153,505,'Combined Volume',19,ink,'start');\ntxt(406,505,'$+5$',23,blue);txt(442,505,'$-2$',23,teal);txt(476,505,'$+$',23);\nrect(495,478,132,42,'#fae9d4');txt(561,504,'$(-3+3)$',23,orange);txt(685,505,'$=+3$',23);txt(779,505,'units/s',17,edge);\n",
+      "title": ""
+    }
+  ],
+  "prompt": "Illustrate why a conservative finite-volume scheme cancels flux at an interior face when combining neighboring cells. Use two 3D cubical cells with common face. Give an example of 3 units per second crossing that face from left cell to right, and external inflow 5 and outflow 2. Draw the flux arrows and the exact signed contribution to each cell and the combined volume.",
+  "instructionsSha256": "0b4b2270f3ee7ad63d59dbccb048f1457a415dd464d6785a5712f97184fdfebe",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Illustrate why a conservative finite-volume scheme cancels flux at an interior face when combining neighboring cells. Use two 3D cubical cells with common face. Give an example of 3 units per second crossing that face from left cell to right, and external inflow 5 and outflow 2. Draw the flux arrows and the exact signed contribution to each cell and the combined volume."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 4640,
+  "firstRenderedPanelMs": 22920,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 22920,
+      "renderMs": 198.28
+    }
+  ],
+  "usage": {
+    "input_tokens": 1083,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1064,
+    "output_tokens_details": {
+      "reasoning_tokens": 142
+    },
+    "total_tokens": 2147,
+    "attribution": {
+      "items": {
+        "msg_04e024b0ce08ca79016b0c425e45e487d2a1f15dfc0908abad": {
+          "input_tokens": 96,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 96,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_04e024b0ce08ca79016b0c4262941487d2a20e96d34f163e44": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 922,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 922
+            }
+          ]
+        },
+        "rs_04e024b0ce08ca79016b0c4262941887d2a56de3973bc4f268": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 142
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 985,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 22921,
+  "charsPerSecond": 116,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Interior Flux Cancels\",\n  \"height\": 550,\n  \"program\": \"const ink=colors.black.ink, edge=colors.neutral.ink, blue=colors.blue.ink, teal=colors.teal.ink, orange=colors.orange.ink;\\nconst txt=(x,y,s,n,c=ink,a='middle')=>fig.text(x,y,s,n,c,a);\\nconst poly=(p,fill,stroke=edge,width=1.5)=>fig.path([...p,p[0]],stroke,fill,width);\\nconst rect=(x,y,width,height,fill,stroke='none')=>draw('rect',{x,y,width,height,rx:12,fill,stroke});\\nconst dash=(x1,y1,x2,y2,c)=>draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':1.8,'stroke-dasharray':'5 5'});\\nconst arr=(x1,x2,y,c)=>{fig.line([x1,y],[x2-13,y],c,4);poly([[x2-15,y-8],[x2,y],[x2-15,y+8]],c,c,1);};\\nconst L=280,M=460,R=640,D=72,T=151,B=331,H=51;\\nfor(const [a,b,fill] of [[L,M,'#eef5ff'],[M,R,'#f0faf7']]){poly([[a,T],[b,T],[b,B],[a,B]],fill);poly([[a,T],[a+D,T-H],[b+D,T-H],[b,T]],fill);}\\npoly([[R,T],[R+D,T-H],[R+D,B-H],[R,B]],'#dceee9');\\npoly([[M,T],[M+D,T-H],[M+D,B-H],[M,B]],'#fae9d4','none',0);\\nfig.line([M,T],[M,B],orange,2.4);fig.line([M,T],[M+D,T-H],orange,2.4);dash(M+D,T-H,M+D,B-H,orange);dash(M+D,B-H,M,B,orange);\\nfig.line([559,72],[496,125],orange,1.5);txt(567,72,'Shared face',18,orange,'start');\\ntxt(370,315,'Left cell',19);txt(570,315,'Right cell',19);\\narr(122,352,215,blue);arr(400,585,215,orange);arr(625,870,215,teal);\\ntxt(208,193,'5 units/s in',19,blue);txt(495,193,'3 units/s',19,orange);txt(790,193,'2 units/s out',19,teal);\\ntxt(500,361,'Sign convention: gain is positive; loss is negative.',17,edge);\\nrect(125,381,360,72,'#eef5ff');rect(515,381,360,72,'#f0faf7');\\ntxt(305,406,'Left Cell',17);txt(695,406,'Right Cell',17);\\ntxt(245,435,'$+5$',24,blue);txt(298,435,'$-3$',24,orange);txt(366,435,'$=+2$',24);\\ntxt(633,435,'$+3$',24,orange);txt(686,435,'$-2$',24,teal);txt(754,435,'$=+1$',24);\\nrect(125,468,750,63,'#f4f5f7');txt(153,505,'Combined Volume',19,ink,'start');\\ntxt(406,505,'$+5$',23,blue);txt(442,505,'$-2$',23,teal);txt(476,505,'$+$',23);\\nrect(495,478,132,42,'#fae9d4');txt(561,504,'$(-3+3)$',23,orange);txt(685,505,'$=+3$',23);txt(779,505,'units/s',17,edge);\\n\"\n}",
+  "status": "complete",
+  "elapsedMs": 22921,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 22,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 22,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "two-cells-one-flux-face--sol--compact.png",
+    "sha256": "4c9735af60fbca60fbf286c26f0cc8b340ca015f0e8505f280da5511833637a3"
+  }
+}

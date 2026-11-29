@@ -1,0 +1,89 @@
+{
+  "id": "3d-rotation-fixed-axis",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "commands": [],
+  "prompt": "Teach rotation around the Z axis by following a point (2,0,1) through a 90° positive rotation to (0,2,1). Show the orbital arc in 3D, and relate it to the 2D coordinates read in the XY plane. Compare what happens to the distance from the axis versus the total displacement.",
+  "instructionsSha256": "0b4b2270f3ee7ad63d59dbccb048f1457a415dd464d6785a5712f97184fdfebe",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Teach rotation around the Z axis by following a point (2,0,1) through a 90° positive rotation to (0,2,1). Show the orbital arc in 3D, and relate it to the 2D coordinates read in the XY plane. Compare what happens to the distance from the axis versus the total displacement."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 22514,
+  "usage": {
+    "input_tokens": 1074,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 2381,
+    "output_tokens_details": {
+      "reasoning_tokens": 989
+    },
+    "total_tokens": 3455,
+    "attribution": {
+      "items": {
+        "msg_0cfd1285b6a574fb016b0c426dbe7487d2821aff6533de7ca3": {
+          "input_tokens": 87,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 87,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0cfd1285b6a574fb016b0c4283e7e487d2914531c9c8b9388c": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1392,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1392
+            }
+          ]
+        },
+        "rs_0cfd1285b6a574fb016b0c42799c3087d2b3f02a8b38b9eb5d": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        },
+        "rs_0cfd1285b6a574fb016b0c4283d62087d28b9490a467d555a4": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 473
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 985,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "Use a shared data path such as samples or samples.0.",
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"A 90° Turn Around the Z Axis\",\n  \"rows\": [[\"rotation\"], [\"distances\"]],\n  \"roles\": {\n    \"orbit\": [\"teal\", \"Quarter-Circle Orbit\"],\n    \"endpoint\": \"blue\",\n    \"radius\": [\"purple\", \"Distance From the Z Axis\"],\n    \"displacement\": [\"orange\", \"Straight-Line Displacement\"]\n  },\n  \"data\": {\n    \"start\": [2, 0, 1],\n    \"end\": [0, 2, 1],\n    \"angle\": 90\n  },\n  \"blocks\": {\n    \"rotation\": {\n      \"kind\": \"vector\",\n      \"height\": 451,\n      \"data\": {\"$ref\": \"\"},\n      \"program\": \"const ink=colors.black.ink, blue=colors.endpoint.ink, teal=colors.orbit.ink, purple=colors.radius.ink, orange=colors.displacement.ink; const soft='#69758a', grid='#aab7c8'; const A=[2,0,1], B=[0,2,1]; const p=(x,y,z=0)=>[248-63*x+69*y,323+27*x+22*y-136*z]; const q=(x,y)=>[697+71*x,360-71*y]; const txt=(x,y,s,n=16,c=ink,a='start')=>fig.text(x,y,s,n,c,a); const dash=(a,b,c,width=1.6,pattern='5 5')=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':width,'stroke-dasharray':pattern,'stroke-linecap':'round'}); const dot=(a,r,c)=>draw('circle',{cx:a[0],cy:a[1],r,fill:c,stroke:'#fff','stroke-width':1.5}); const arc=(map,t)=>map(2*Math.cos(t),2*Math.sin(t)); const trace=map=>Array.from({length:41},(_,i)=>arc(map,i*Math.PI/80)); const swoop=(map,t)=>{fig.path(trace(map),teal,'none',4);fig.arrow(arc(map,t-.11),arc(map,t),teal);}; const P=(x,y)=>p(x,y,1); txt(248,32,'The Orbit in 3D',23,ink,'middle'); txt(248,58,'The point stays at height z = 1',16,soft,'middle'); txt(751,32,'The Same Turn in the XY Plane',23,ink,'middle'); txt(751,58,'Viewed from +Z, the turn is counterclockwise',16,soft,'middle'); fig.line([508,22],[508,427],'#e2e8f0',1); draw('polygon',{points:[p(-.43,-.43),p(2.52,-.43),p(2.52,2.52),p(-.43,2.52)].map(v=>v.join(',')).join(' '),fill:'#f1f5fa',stroke:'#d7e0eb','stroke-width':1.3}); fig.arrow(p(-.48,0),p(2.76,0),soft); fig.arrow(p(0,-.48),p(0,2.79),soft); fig.arrow(p(0,0),p(0,0,1.56),soft); txt(59,414,'X'); txt(449,393,'Y'); txt(259,111,'Z'); txt(251,418,'XY plane · z = 0',15,soft,'middle'); dash(p(...A),p(A[0],A[1]),grid); dash(p(...B),p(B[0],B[1]),grid); dot(p(2,0),4,grid); dot(p(0,2),4,grid); fig.line(P(0,0),p(...A),purple,2); fig.line(P(0,0),p(...B),purple,2); dot(P(0,0),4,purple); txt(234,176,'z = 1',15,purple,'end'); swoop(P,.88); dot(p(...A),6,blue); dot(p(...B),6,blue); txt(109,228,'A (2, 0, 1)',17,blue,'middle'); txt(396,214,'B (0, 2, 1)',17,blue,'middle'); fig.arrow(q(-.32,0),q(3.18,0),soft); fig.arrow(q(0,-.35),q(0,2.88),soft); txt(930,367,'X'); txt(688,144,'Y'); fig.line(q(0,0),q(2,0),purple,2.5); fig.line(q(0,0),q(0,2),purple,2.5); dash(q(2,0),q(0,2),orange,2.6,'7 5'); swoop(q,.94); dot(q(0,0),4,purple); dot(q(2,0),6,blue); dot(q(0,2),6,blue); txt(684,383,'(0, 0)',15,soft,'end'); txt(839,384,'A  (2, 0)',17,blue,'middle'); txt(681,210,'B  (0, 2)',17,blue,'end'); txt(752,349,'r = 2',15,purple,'middle'); txt(829,234,'+90°',18,teal); dash([635,423],[674,423],orange,2.6,'7 5'); txt(684,428,'Straight-line displacement',15,orange);\"\n    },\n    \"distances\": {\n      \"kind\": \"steps\",\n      \"style\": \"compare\",\n      \"items\": [\n        [\"Distance From the Z Axis\", \"$r=\\\\sqrt{x^2+y^2}=2$ throughout the turn.\", \"@radius\"],\n        [\"Total Displacement\", \"$\\\\Delta\\\\mathbf{p}=(-2,2,0)$, with length $\\\\sqrt{2^2+2^2}=2\\\\sqrt{2}$. The dashed chord is not the arc traveled.\", \"@displacement\"]\n      ]\n    }\n  }\n}",
+  "status": "failed",
+  "elapsedMs": 49119
+}

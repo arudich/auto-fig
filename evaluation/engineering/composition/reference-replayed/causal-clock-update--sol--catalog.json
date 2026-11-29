@@ -1,0 +1,46 @@
+{
+  "id": "causal-clock-update",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "catalog",
+  "sourceBatch": "composition/reference",
+  "source": "causal-clock-update--sol--catalog.json",
+  "originalStatus": "complete",
+  "rawSha256": "7b0ef4796ba5e1888cdaf0b6ee03ac99011d764ab7da5c28d75a97659321fe09",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Lamport Clocks Preserve Causality, but Clock Order Does Not Prove It",
+      "title": "",
+      "height": 445,
+      "program": "const ink='#172033', gray='#536176', rail='#8B98AA', teal='#087F83', purple='#7541A5';\nfig.text(500,27,'Illustrative trace · Labels give logical clock values (ticks), not elapsed time',17,gray);\nfig.text(130,57,'Start',16,gray);\nfig.text(945,57,'Process order →',16,gray,'end');\nfor(const [name,y] of [['A',110],['B',222],['C',330]]){fig.text(53,y+6,name,24,ink);fig.arrow([130,y],[945,y],rail);fig.circle(130,y,5,ink);fig.text(130,y+27,'0',17,ink);}\nfig.arrow([490,115],[715,216],teal);\nfig.text(620,151,'Message carries $2$',17,teal,'start');\nfor(const [x,y,r] of [[720,222,3],[590,330,2]]){draw('circle',{cx:x,cy:y,r:13,fill:'none',stroke:purple,'stroke-width':2});fig.circle(x,y,6,r===3?teal:ink);}\nfor(const [x,y,c] of [[285,110,ink],[485,110,teal],[365,222,ink],[305,330,ink]])fig.circle(x,y,6,c);\nfig.text(285,88,'Local · $1$',18,ink);\nfig.text(485,88,'Send · $2$',18,teal);\nfig.text(365,199,'Local · $1$',18,ink);\nfig.text(742,228,'Receive · $3$',18,teal,'start');\nfig.text(720,263,'$\\\\max(2,1)+1=3$',20,teal);\nfig.text(305,307,'First local · $1$',18,ink);\nfig.text(590,307,'Second local · $2$',18,purple);\nfig.line([75,369],[945,369],'#CCD3DE',1);\nfig.text(78,398,'Causal chain:',18,teal,'start');\nfig.text(225,398,'Each causal step increases the clock, including send $2$ → receive $3$.',18,ink,'start');\nfig.text(78,426,'Circled pair:',18,purple,'start');\nfig.text(225,426,'C’s second event has $2<3$, but neither event causally precedes the other.',18,ink,'start');"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 21,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 148,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 148,
+      "renderMs": 147.95
+    }
+  ],
+  "totalMs": 148,
+  "charsPerSecond": 11413,
+  "status": "complete"
+}

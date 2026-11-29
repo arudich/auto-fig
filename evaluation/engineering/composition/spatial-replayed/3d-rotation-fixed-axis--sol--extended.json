@@ -1,0 +1,265 @@
+{
+  "id": "3d-rotation-fixed-axis",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "extended",
+  "sourceBatch": "composition/spatial-extension",
+  "source": "3d-rotation-fixed-axis--sol--extended.json",
+  "originalStatus": "complete",
+  "rawSha256": "776d95dbf255517a74882cac26ea5555f00feda194a5b9bcf07849c423cf030f",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "A Quarter Turn About the Z Axis",
+      "rows": [
+        [
+          "orbit"
+        ],
+        [
+          "xy",
+          "distances"
+        ]
+      ],
+      "roles": {
+        "orbit": [
+          "teal",
+          "Rotation path"
+        ],
+        "start": [
+          "blue",
+          "Start"
+        ],
+        "finish": [
+          "orange",
+          "Finish"
+        ],
+        "chord": [
+          "purple",
+          "Displacement"
+        ]
+      },
+      "blocks": {
+        "orbit": {
+          "kind": "vector",
+          "title": "The Orbit Stays at z = 1",
+          "height": 345,
+          "program": "const p=fig.space3d([65,22,w-130,h-48],[[-0.65,-0.65,-0.12],[2.85,2.85,2.15]]); const gray=colors.neutral.ink, teal=colors.orbit.ink, blue=colors.start.ink, orange=colors.finish.ink; const O=[0,0,0], C=[0,0,1], A=[2,0,1], B=[0,2,1], a=[2,0,0], b=[0,2,0]; const dashed=(u,v,color)=>{const s=p.at(u),t=p.at(v);draw('line',{x1:s[0],y1:s[1],x2:t[0],y2:t[1],stroke:color,'stroke-width':1.6,'stroke-dasharray':'5 5','stroke-opacity':0.65});}; const arc=(z)=>Array.from({length:49},(_,i)=>{const t=i*Math.PI/96;return [2*Math.cos(t),2*Math.sin(t),z];}); const ground=[[-0.4,-0.4,0],[2.55,-0.4,0],[2.55,2.55,0],[-0.4,2.55,0]]; p.faces([{points:ground,fill:colors.neutral.fill,stroke:'none'}]); p.arrow(O,[2.7,0,0],gray); p.arrow(O,[0,2.7,0],gray); p.label([2.79,0,0],'X',gray); p.label([0,2.79,0],'Y',gray); p.arrow(O,[0,0,2.05],gray); p.label([0,0,2.15],'Z',gray); const ghost=arc(0); draw('polyline',{points:ghost.map(q=>p.at(q).join(',')).join(' '),fill:'none',stroke:teal,'stroke-width':1.6,'stroke-dasharray':'4 5','stroke-opacity':0.55}); dashed(A,a,blue); dashed(B,b,orange); p.line(C,A,gray,1.7); p.line(C,B,gray,1.7); const orbit=arc(1); fig.path(orbit.map(q=>p.at(q)),teal,'none',3.5); p.arrow(orbit[23],orbit[27],teal); for(const [q,r,c] of [[a,3,blue],[b,3,orange],[C,3.5,gray],[A,5.5,blue],[B,5.5,orange]]){const [x,y]=p.at(q);fig.circle(x,y,r,c);} fig.callout(p.at(A),'A  (2, 0, 1)',blue); fig.callout(p.at(B),'B  (0, 2, 1)',orange); p.label([0,0,1.25],'z = 1',gray); p.label([2.5,2.5,0],'XY plane',gray);"
+        },
+        "xy": {
+          "kind": "frames",
+          "title": "XY View From +Z",
+          "limits": [
+            -0.55,
+            3.05,
+            -0.55,
+            2.8
+          ],
+          "equal": true,
+          "x": "x",
+          "y": "y",
+          "base": [
+            [
+              "line",
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "",
+              "neutral"
+            ],
+            [
+              "line",
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  2
+                ]
+              ],
+              "",
+              "neutral"
+            ],
+            [
+              "curve",
+              [
+                "sqrt(4-x^2)",
+                [
+                  0,
+                  2
+                ]
+              ],
+              "",
+              "@orbit"
+            ],
+            [
+              "arrow",
+              [
+                [
+                  1.64,
+                  1.145
+                ],
+                [
+                  1.414,
+                  1.414
+                ]
+              ],
+              "",
+              "@orbit"
+            ],
+            [
+              "line",
+              [
+                [
+                  2,
+                  0
+                ],
+                [
+                  0,
+                  2
+                ]
+              ],
+              "",
+              "@chord"
+            ],
+            [
+              "point",
+              [
+                2,
+                0
+              ],
+              "",
+              "@start"
+            ],
+            [
+              "point",
+              [
+                0,
+                2
+              ],
+              "",
+              "@finish"
+            ],
+            [
+              "label",
+              [
+                2.28,
+                0.26
+              ],
+              "A (2, 0)",
+              "@start"
+            ],
+            [
+              "label",
+              [
+                0.48,
+                2.25
+              ],
+              "B (0, 2)",
+              "@finish"
+            ],
+            [
+              "label",
+              [
+                0.49,
+                0.42
+              ],
+              "+90°",
+              "@orbit"
+            ]
+          ],
+          "frames": [
+            {
+              "note": "Drop the height coordinate to read $(x,y)$. A positive turn is counterclockwise in this view."
+            }
+          ]
+        },
+        "distances": {
+          "kind": "steps",
+          "title": "Radius vs. Displacement",
+          "style": "compare",
+          "items": [
+            [
+              "Distance from the Z Axis",
+              "$r=\\sqrt{x^2+y^2}=2$ throughout the turn.",
+              "neutral"
+            ],
+            [
+              "Magnitude of Displacement",
+              "$\\|B-A\\|=\\sqrt{(-2)^2+2^2+0^2}=2\\sqrt{2}$. This is the straight chord, not the arc.",
+              "@chord"
+            ]
+          ]
+        }
+      },
+      "height": 960,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "orbit",
+              "x": 24,
+              "width": 952,
+              "height": 389
+            }
+          ]
+        },
+        {
+          "top": 447,
+          "blocks": [
+            {
+              "id": "xy",
+              "x": 24,
+              "width": 463,
+              "height": 488
+            },
+            {
+              "id": "distances",
+              "x": 513,
+              "width": 463,
+              "height": 267
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 34,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 211,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 211,
+      "renderMs": 124.13
+    }
+  ],
+  "totalMs": 211,
+  "charsPerSecond": 15334,
+  "status": "complete"
+}

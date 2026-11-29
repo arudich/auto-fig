@@ -1,0 +1,320 @@
+{
+  "id": "adaptive-quadrature-diagnosis",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "catalog",
+  "sourceBatch": "composition/reference",
+  "source": "adaptive-quadrature-diagnosis--sol--catalog.json",
+  "originalStatus": "complete",
+  "rawSha256": "f8244be444787821edcdf728dc8eca0d5499f22ee8616c1e744b28a7a3f8b71b",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Adaptive Simpson Refines the Peak Before the Shoulder",
+      "rows": [
+        [
+          "samples"
+        ],
+        [
+          "comparison"
+        ],
+        [
+          "next"
+        ]
+      ],
+      "roles": {
+        "reused": [
+          "blue",
+          "Reused endpoint or midpoint"
+        ],
+        "added": [
+          "teal",
+          "New quarter-point evaluation"
+        ],
+        "split": [
+          "orange",
+          "Split and test again"
+        ],
+        "accept": [
+          "neutral",
+          "Accept at this tolerance"
+        ]
+      },
+      "blocks": {
+        "samples": {
+          "kind": "frames",
+          "functions": {
+            "f": "exp(-200*(x-0.375)^2)"
+          },
+          "setup": "$f(x)=\\exp[-200(x-0.375)^2]$ on $[0,1]$. The initial test gives $|S_2-S_1|/15\\approx 4.88\\times10^{-4}$, above the chosen tolerance $4\\times10^{-4}$. Split at $x=0.5$ and give each half tolerance $2\\times10^{-4}$.",
+          "limits": [
+            0,
+            1,
+            -0.16,
+            1.16
+          ],
+          "x": "$x$ (dimensionless)",
+          "y": "$f(x)$ (dimensionless)",
+          "base": [
+            [
+              "curve",
+              [
+                "f",
+                [
+                  0,
+                  1
+                ]
+              ],
+              "",
+              "black"
+            ],
+            [
+              "guide",
+              [
+                [
+                  0.5,
+                  -0.12
+                ],
+                [
+                  0.5,
+                  1.04
+                ]
+              ],
+              "",
+              "neutral"
+            ],
+            [
+              "span",
+              [
+                [
+                  0,
+                  -0.09
+                ],
+                [
+                  0.5,
+                  -0.09
+                ]
+              ],
+              "Peak half",
+              "@split"
+            ],
+            [
+              "span",
+              [
+                [
+                  0.5,
+                  -0.09
+                ],
+                [
+                  1,
+                  -0.09
+                ]
+              ],
+              "Shoulder half",
+              "@accept"
+            ],
+            [
+              "points",
+              [
+                [
+                  "f",
+                  0
+                ],
+                [
+                  "f",
+                  0.25
+                ],
+                [
+                  "f",
+                  0.5
+                ],
+                [
+                  "f",
+                  0.75
+                ],
+                [
+                  "f",
+                  1
+                ]
+              ],
+              "",
+              "@reused"
+            ],
+            [
+              "points",
+              [
+                [
+                  "f",
+                  0.125
+                ],
+                [
+                  "f",
+                  0.375
+                ],
+                [
+                  "f",
+                  0.625
+                ],
+                [
+                  "f",
+                  0.875
+                ]
+              ],
+              "",
+              "@added"
+            ],
+            [
+              "label",
+              [
+                "f",
+                0.375
+              ],
+              "$f(0.375)=1$",
+              "@added"
+            ]
+          ],
+          "frames": [
+            {}
+          ],
+          "footer": "On each half, $S_1$ uses its endpoints and midpoint. To get $S_2$, sum Simpson estimates on its two children: reuse all three values and evaluate only the two quarter points."
+        },
+        "comparison": {
+          "kind": "matrix",
+          "title": "Same Test, Different Decisions",
+          "cols": [
+            "Interval",
+            "One Simpson Estimate $S_1$",
+            "Two Half Estimates $S_2$",
+            "Error Indicator $|S_2-S_1|/15$",
+            "Compare With $2\\times10^{-4}$"
+          ],
+          "values": [
+            [
+              [
+                "Peak $[0,0.5]$",
+                "@split"
+              ],
+              [
+                "$0.01830706$",
+                "@reused"
+              ],
+              [
+                "$0.17215940$",
+                "@added"
+              ],
+              [
+                "$0.01025682$",
+                "@split"
+              ],
+              [
+                "Above → split",
+                "@split"
+              ]
+            ],
+            [
+              [
+                "Shoulder $[0.5,1]$",
+                "@accept"
+              ],
+              [
+                "$0.00366141$",
+                "@reused"
+              ],
+              [
+                "$0.00183133$",
+                "@added"
+              ],
+              [
+                "$0.00012201$",
+                "@accept"
+              ],
+              [
+                "Below → accept",
+                "@accept"
+              ]
+            ]
+          ]
+        },
+        "next": {
+          "kind": "steps",
+          "items": [
+            [
+              "Where the next evaluations go",
+              "Test the two children of the peak half at $x=0.0625,\\ 0.1875,\\ 0.3125,\\ 0.4375$. The accepted shoulder gets no more evaluations.",
+              "@split"
+            ],
+            [
+              "What the test can miss",
+              "The discrepancy uses sampled values, not a guaranteed error bound. If both grids miss a much narrower peak, their estimates can agree and still be wrong."
+            ]
+          ]
+        }
+      },
+      "height": 994,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 61,
+          "blocks": [
+            {
+              "id": "samples",
+              "x": 24,
+              "width": 952,
+              "height": 517
+            }
+          ]
+        },
+        {
+          "top": 603,
+          "blocks": [
+            {
+              "id": "comparison",
+              "x": 24,
+              "width": 952,
+              "height": 186
+            }
+          ]
+        },
+        {
+          "top": 814,
+          "blocks": [
+            {
+              "id": "next",
+              "x": 24,
+              "width": 952,
+              "height": 155
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 54,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 428,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 428,
+      "renderMs": 22.93
+    }
+  ],
+  "totalMs": 428,
+  "charsPerSecond": 6214,
+  "status": "complete"
+}

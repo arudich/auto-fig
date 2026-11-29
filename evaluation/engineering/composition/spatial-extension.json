@@ -1,0 +1,39 @@
+{
+  "question": "Do an advertised equal-scale 3D projection and reusable matched views lower Sol's drawing effort on new visual mechanisms?",
+  "method": "Same current runtime in both arms. Compact is the exact pre-extension reference. Extended adds only the reference to the shared 3D camera and matched vector blocks. Compare four 3D geometry tasks and two 2D controls, with their arm labels concealed during grading. The appearance must communicate the relationship and preserve the same data where it occurs in several places.",
+  "success": "Show complete, correct, directly readable spatial evidence on examples the operation did not target. Compare use, written program bytes, output tokens, and first panel time. Do not use the eight cases from the previous comparison again.",
+  "budget":{"solCalls":12,"retries":0},
+  "arms":[{"id":"compact","reference":"compact-v2"},{"id":"extended","reference":"active compact"}],
+  "cases":[
+    {
+      "id":"rotated-cylinder-projection","title":"An Inclined Circle Projects to an Ellipse","family":"3D projection and analytical geometry","exposure":"New comparison","order":["compact","extended"],
+      "prompt":"Show why looking straight down on a circular disk tilted 60° from horizontal makes it look like an ellipse. Draw the same tilted disk in a visible 3D scene and on the XY image plane, carrying the two perpendicular diameters into the projected image. Keep the projection orthographic. Pick a radius and show the two projected diameters.",
+      "check":"A tilt about one diameter leaves that length unchanged, and the orthogonal projected diameter is half as long. One clear orthographic mapping relates the source diameters to the ellipse."
+    },
+    {
+      "id":"two-cells-one-flux-face","title":"A Shared Face Cancels Internal Flux","family":"finite-volume analysis and geometry","exposure":"Related conservation topic with a new 3D specimen","order":["extended","compact"],
+      "prompt":"Illustrate why a conservative finite-volume scheme cancels flux at an interior face when combining neighboring cells. Use two 3D cubical cells with common face. Give an example of 3 units per second crossing that face from left cell to right, and external inflow 5 and outflow 2. Draw the flux arrows and the exact signed contribution to each cell and the combined volume.",
+      "check":"The cells share the same face with opposite outward normals. Cell changes +2, +1, combined +3. Internal contribution cancels while external inflow and outflow remain visible."
+    },
+    {
+      "id":"3d-rotation-fixed-axis","title":"A Rotation Preserves Distance to Its Axis","family":"3D rigid rotation","exposure":"New prompt family","order":["extended","compact"],
+      "prompt":"Teach rotation around the Z axis by following a point (2,0,1) through a 90° positive rotation to (0,2,1). Show the orbital arc in 3D, and relate it to the 2D coordinates read in the XY plane. Compare what happens to the distance from the axis versus the total displacement.",
+      "check":"The projected XY arc is CCW viewed from positive Z; same height z=1 and radius 2. The displacement magnitude is 2√2. Carry the same endpoints or colors between both representations."
+    },
+    {
+      "id":"tetrahedral-plane-intercepts","title":"Axis Intercepts Determine a Tetrahedron's Volume","family":"spatial integral bounds and scaling","exposure":"New intercept problem, related tetrahedron visual control","order":["compact","extended"],
+      "prompt":"Explain the volume under x/a + y/b + z/c = 1 in the first octant. Use intercepts a=2, b=3, c=4. Show the actual tetrahedron with its triangular base, and why a slice at half the height has one quarter the base area. Make the total volume and the relationship to the slice visually traceable.",
+      "check":"Base triangle area 3, slice area at z=2 is 0.75, height 4, tetrahedron volume 4. Preserve the full triangle and section plane consistently."
+    },
+    {
+      "id":"checkerboard-red-black-relaxation","title":"A Checkerboard Separates a Stencil's Read and Write Sets","family":"2D grid and dependency graph","exposure":"New exact stencil coloring example","order":["compact","extended"],
+      "prompt":"Show why a red-black relaxation sweep for the five-point 2D stencil can update one checkerboard color at a time in place. Show one interior point and its four neighbors before the first color update and make the role reversal in the second update clear. Include the case where a diagonal stencil term would invalidate this separation.",
+      "check":"Four axial neighbors lie in the other parity class and diagonal neighbors have the same parity. Depending on the order, new values from the first color feed the second pass. Geometry and read/write roles remain aligned."
+    },
+    {
+      "id":"balanced-tree-amortized-split","title":"A Full Node Splits Around Its Median","family":"2D data structures and ordered state","exposure":"New search-tree update task","order":["extended","compact"],
+      "prompt":"Explain how a B-tree split keeps keys sorted and the leaves at the same depth. Use a full root containing [10,20,30] with four child ranges in a minimum-degree-2 B-tree. Split the root before inserting 25. Show where the middle key goes, which child ranges follow each side, and where 25 then belongs.",
+      "check":"Promote 20, residual left [10] and right [30], allocate ranges <10, (10,20), (20,30), >30 consistently. Key 25 follows the right node then the child below 30. Both subtrees gain one root level together."
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "id": "composition-check-024",
+  "mode": "local",
+  "model": "local",
+  "condition": "layout",
+  "status": "complete",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "composition-check-024",
+      "kind": "composition",
+      "headline": "Check Shared Inputs and Their Changing Outcomes",
+      "rows": [
+        [
+          "first",
+          "second"
+        ]
+      ],
+      "numbered": false,
+      "roles": {
+        "input": "blue",
+        "result": "teal"
+      },
+      "data": {
+        "measurements": [
+          2
+        ]
+      },
+      "blocks": {
+        "first": {
+          "kind": "frames",
+          "title": "Locate the Measured Level Before Applying the Update",
+          "limits": [
+            0,
+            6,
+            0,
+            6
+          ],
+          "equal": false,
+          "x": "Time (Hours)",
+          "y": "Signal (Millivolts)",
+          "points": {
+            "P": [
+              2,
+              2,
+              "@input"
+            ]
+          },
+          "base": [
+            [
+              "line",
+              [
+                [
+                  0.3,
+                  0.3
+                ],
+                [
+                  5.6,
+                  5.6
+                ]
+              ],
+              "Calibration",
+              "@result"
+            ],
+            [
+              "guide",
+              [
+                [
+                  0,
+                  2
+                ],
+                [
+                  5.8,
+                  2
+                ]
+              ],
+              "Decision Threshold"
+            ]
+          ],
+          "frames": [
+            {
+              "focus": [
+                "P"
+              ]
+            }
+          ]
+        },
+        "second": {
+          "kind": "vector",
+          "title": "Label the Signal Near Its Witness",
+          "height": 150,
+          "data": {
+            "$ref": "measurements"
+          },
+          "program": "\n                const p=[w-38,50];\n                fig.line([18,h/2],[w-18,h/2],colors.neutral.ink,3);\n                fig.circle(...p,8,colors.input.ink);\n                fig.callout(p,'Initial Reading '+data[0],colors.input.ink);\n                fig.callout([w/2,h/2],'Shared Reference',colors.result.ink);\n                "
+        }
+      },
+      "height": 482,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 8,
+          "blocks": [
+            {
+              "id": "first",
+              "x": 24,
+              "y": 8,
+              "width": 463,
+              "height": 449
+            },
+            {
+              "id": "second",
+              "x": 513,
+              "y": 8,
+              "width": 463,
+              "height": 222
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceSpec": {
+    "op": "panel",
+    "id": "composition-check-024",
+    "kind": "composition",
+    "headline": "Check Shared Inputs and Their Changing Outcomes",
+    "rows": [
+      [
+        "first",
+        "second"
+      ]
+    ],
+    "numbered": false,
+    "roles": {
+      "input": "blue",
+      "result": "teal"
+    },
+    "data": {
+      "measurements": [
+        2
+      ]
+    },
+    "blocks": {
+      "first": {
+        "kind": "frames",
+        "title": "Locate the Measured Level Before Applying the Update",
+        "limits": [
+          0,
+          6,
+          0,
+          6
+        ],
+        "equal": false,
+        "x": "Time (Hours)",
+        "y": "Signal (Millivolts)",
+        "points": {
+          "P": [
+            2,
+            2,
+            "@input"
+          ]
+        },
+        "base": [
+          [
+            "line",
+            [
+              [
+                0.3,
+                0.3
+              ],
+              [
+                5.6,
+                5.6
+              ]
+            ],
+            "Calibration",
+            "@result"
+          ],
+          [
+            "guide",
+            [
+              [
+                0,
+                2
+              ],
+              [
+                5.8,
+                2
+              ]
+            ],
+            "Decision Threshold"
+          ]
+        ],
+        "frames": [
+          {
+            "focus": [
+              "P"
+            ]
+          }
+        ]
+      },
+      "second": {
+        "kind": "vector",
+        "title": "Label the Signal Near Its Witness",
+        "height": 150,
+        "data": {
+          "$ref": "measurements"
+        },
+        "program": "\n                const p=[w-38,50];\n                fig.line([18,h/2],[w-18,h/2],colors.neutral.ink,3);\n                fig.circle(...p,8,colors.input.ink);\n                fig.callout(p,'Initial Reading '+data[0],colors.input.ink);\n                fig.callout([w/2,h/2],'Shared Reference',colors.result.ink);\n                "
+      }
+    }
+  },
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "composition-check-024",
+        "labelCount": 18,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  }
+}

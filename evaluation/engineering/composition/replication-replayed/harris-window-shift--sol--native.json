@@ -1,0 +1,164 @@
+{
+  "id": "harris-window-shift",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "sourceBatch": "composition/replication",
+  "source": "harris-window-shift--sol--native.json",
+  "originalStatus": "complete",
+  "rawSha256": "68981bfe16ee70860d7650e02d01b65cf4185b8d1d383b8843732df62dfeccc1",
+  "rendererSha256": "07b5e39738b900493c47694bc39c5d6e42a10d518934fa6c31a1fae202d8a496",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "A Corner Changes in Both Directions",
+      "rows": [
+        [
+          "patches"
+        ],
+        [
+          "eigenvalues"
+        ],
+        [
+          "connection"
+        ]
+      ],
+      "roles": {
+        "change": [
+          "orange",
+          "Changed pixel"
+        ]
+      },
+      "blocks": {
+        "patches": {
+          "kind": "vector",
+          "height": 455,
+          "program": "const dark='#293549', light='#F2F5F9', ink='#182436', muted='#536276', orange=colors.change.ink; const xs=[334,592,850], ys=[67,189,311], s=15, n=6, side=n*s; const names=['Flat','Vertical Edge','Right-Angle Corner']; const rows=[['Reference','Same 6 × 6 window in every view'],['Shift Right →','1 pixel from the reference'],['Shift Down ↓','1 pixel from the reference']]; const shifts=[[0,0],[1,0],[0,1]]; const bright=(p,x,y)=>p===0 ? false : p===1 ? x>=3 : x>=3&&y>=3; for(let r=0;r<3;r++){const y=ys[r]; fig.text(24,y+34,rows[r][0],21,ink,'start'); fig.text(24,y+58,rows[r][1],14,muted,'start'); if(r>0) fig.line([24,y-13],[966,y-13],'#DCE3EC',1); for(let p=0;p<3;p++){const x=xs[p]-side/2; const [dx,dy]=shifts[r]; let changed=0; if(r===0) fig.text(xs[p],39,names[p],23,ink,'middle'); for(let j=0;j<n;j++){for(let i=0;i<n;i++){const v=bright(p,i+dx,j+dy); draw('rect',{x:x+i*s,y:y+j*s,width:s,height:s,fill:v?light:dark,stroke:v?'#DCE3EC':'#435066','stroke-width':0.6}); if(v!==bright(p,i,j)){changed++; draw('rect',{x:x+i*s+1.4,y:y+j*s+1.4,width:s-2.8,height:s-2.8,fill:'none',stroke:orange,'stroke-width':2});}}} draw('rect',{x,y,width:side,height:side,fill:'none',stroke:'#64748B','stroke-width':1}); if(r>0) fig.text(xs[p],y+side+19,changed+' changed',15,changed?orange:muted,'middle'); }} draw('rect',{x:24,y:430,width:13,height:13,fill:'none',stroke:orange,'stroke-width':2}); fig.text(46,442,'Changed pixel: compare the same grid cell with the reference above.',15,muted,'start');"
+        },
+        "eigenvalues": {
+          "kind": "matrix",
+          "title": "What the Two Eigenvalues See",
+          "cols": [
+            "Patch",
+            "Most Change: $\\lambda_{\\max}$",
+            "Least Change: $\\lambda_{\\min}$"
+          ],
+          "values": [
+            [
+              "Flat",
+              [
+                "Near zero",
+                "neutral"
+              ],
+              [
+                "Near zero",
+                "neutral"
+              ]
+            ],
+            [
+              "Vertical edge",
+              [
+                "Large · across the edge",
+                "@change"
+              ],
+              [
+                "Near zero · along the edge",
+                "neutral"
+              ]
+            ],
+            [
+              "Right-angle corner",
+              [
+                "Large",
+                "@change"
+              ],
+              [
+                "Large · even in the least-changing direction",
+                "@change"
+              ]
+            ]
+          ]
+        },
+        "connection": {
+          "kind": "steps",
+          "style": "results",
+          "items": [
+            [
+              "From Changed Pixels to Harris",
+              "$E(\\delta)\\approx\\delta^{\\mathsf T}M\\delta$",
+              "blue",
+              "Harris uses weighted squared brightness differences, not pixel counts. The eigenvalues of the structure tensor $M$ give the strongest and weakest responses to a small shift of fixed length, over all directions—not just right and down."
+            ]
+          ]
+        }
+      },
+      "height": 955,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "patches",
+              "x": 24,
+              "width": 952,
+              "height": 455
+            }
+          ]
+        },
+        {
+          "top": 513,
+          "blocks": [
+            {
+              "id": "eigenvalues",
+              "x": 24,
+              "width": 952,
+              "height": 222
+            }
+          ]
+        },
+        {
+          "top": 760,
+          "blocks": [
+            {
+              "id": "connection",
+              "x": 24,
+              "width": 952,
+              "height": 170
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 36,
+        "clipped": [
+          "Right-Angle Corner"
+        ],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 232,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 232,
+      "renderMs": 124.1
+    }
+  ],
+  "totalMs": 232,
+  "charsPerSecond": 12021,
+  "status": "complete"
+}

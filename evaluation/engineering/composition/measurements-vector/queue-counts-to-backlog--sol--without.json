@@ -1,0 +1,133 @@
+{
+  "id": "queue-counts-to-backlog",
+  "model": "gpt-6.2-sol",
+  "condition": "without",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "The Gap Is the Backlog",
+      "height": 510,
+      "program": "const blue=colors.blue.ink, teal=colors.teal.ink, purple=colors.purple.ink, ink=colors.black.ink;\nfig.line([88,28],[118,28],blue,4); fig.text(130,28,'Arrivals $A(t)$',19,blue,'start');\nfig.line([316,28],[346,28],teal,4); fig.text(358,28,'Completions $D(t)$',19,teal,'start');\nfig.text(920,28,'Backlog $B(t)=A(t)-D(t)$',19,purple,'end');\nconst f=fig.axes([88,72,832,306],{x:[0,8],y:[0,14],xLabel:'Time $t$',yLabel:'Cumulative jobs',xTicks:[0,2,4,6,8],yTicks:[0,4,6,8,12]});\nconst A=t=>Math.min(3*t,12), D=t=>Math.min(2*t,12);\nf.band(A,D,0,6,colors.purple.fill);\nfor(const t of [2,4,6]){const [x,y]=f.at(t,D(t)); const [,bottom]=f.at(t,0); draw('line',{x1:x,y1:y,x2:x,y2:bottom,stroke:purple,'stroke-opacity':0.35,'stroke-width':1.5,'stroke-dasharray':'4 5'});}\nf.path([[0,0],[4,12],[8,12]],blue,'none',4);\nf.path([[0,0],[6,12]],teal,'none',4);\nconst [sx,sy]=f.at(6,12), [ex,ey]=f.at(8,12); draw('line',{x1:sx,y1:sy,x2:ex,y2:ey,stroke:teal,'stroke-width':4,'stroke-dasharray':'8 7'});\nfor(const [t,label] of [[2,'$6-4=2$'],[4,'$12-8=4$']]){const hi=f.at(t,A(t)), lo=f.at(t,D(t)); const x=hi[0], y=(hi[1]+lo[1])/2; fig.line(hi,lo,purple,3); for(const p of [hi,lo]){fig.line([x-6,p[1]],[x+6,p[1]],purple,3);} draw('rect',{x:x+12,y:y-15,width:110,height:30,rx:7,fill:'white',stroke:colors.purple.fill}); fig.text(x+67,y,label,17,purple,'middle');}\nfig.circle(sx,sy,6,purple); fig.line([sx+4,sy+5],[sx+18,sy+23],purple,1.5); fig.text(sx+23,sy+30,'Empty at $t=6$',17,purple,'start'); fig.text(sx+23,sy+53,'Both totals are 12.',15,ink,'start');\ndraw('rect',{x:88,y:440,width:832,height:53,rx:10,fill:colors.purple.fill});\nfig.text(108,466,'Why it drains',18,purple,'start'); fig.text(254,466,'After $t=4$, arrivals stop; completions clear 2 jobs per time unit until $t=6$.',17,ink,'start');",
+      "title": ""
+    }
+  ],
+  "prompt": "Show how to read the size and fate of a waiting queue from cumulative counts. Arrivals are A(t)=3t from t=0 to 4 and stay at 12 thereafter. Completions are D(t)=2t until t=6 and then stay at 12. Treat unfinished work as backlog. Explain what the backlog is at t=2 and t=4 and why it then drains. Make it possible to recover the two values directly from the traces and see when the queue empties.",
+  "instructionsSha256": "18ae3754222c66fe3f3d550da5eb810d9a2be7c32414e6426c1788299462933c",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Show how to read the size and fate of a waiting queue from cumulative counts. Arrivals are A(t)=3t from t=0 to 4 and stay at 12 thereafter. Completions are D(t)=2t until t=6 and then stay at 12. Treat unfinished work as backlog. Explain what the backlog is at t=2 and t=4 and why it then drains. Make it possible to recover the two values directly from the traces and see when the queue empties."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "b80bcc9df09b150f15987e4594de75585e1db2b2434709ddbf6a708e2a37e3b2",
+  "firstTextMs": 6306,
+  "firstRenderedPanelMs": 21663,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 21663,
+      "renderMs": 154.07
+    }
+  ],
+  "usage": {
+    "input_tokens": 1618,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1023,
+    "output_tokens_details": {
+      "reasoning_tokens": 209
+    },
+    "total_tokens": 2641,
+    "attribution": {
+      "items": {
+        "msg_0a901ee886988656016b0c508d468c87d295e7d784cf2490a3": {
+          "input_tokens": 120,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 120,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0a901ee886988656016b0c509331e487d2b42d822a896615e0": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 814,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 814
+            }
+          ]
+        },
+        "rs_0a901ee886988656016b0c5093216c87d2b9c8dcd0ebbd195e": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 209
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1496,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 21664,
+  "charsPerSecond": 125,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"The Gap Is the Backlog\",\n  \"height\": 510,\n  \"program\": \"const blue=colors.blue.ink, teal=colors.teal.ink, purple=colors.purple.ink, ink=colors.black.ink;\\nfig.line([88,28],[118,28],blue,4); fig.text(130,28,'Arrivals $A(t)$',19,blue,'start');\\nfig.line([316,28],[346,28],teal,4); fig.text(358,28,'Completions $D(t)$',19,teal,'start');\\nfig.text(920,28,'Backlog $B(t)=A(t)-D(t)$',19,purple,'end');\\nconst f=fig.axes([88,72,832,306],{x:[0,8],y:[0,14],xLabel:'Time $t$',yLabel:'Cumulative jobs',xTicks:[0,2,4,6,8],yTicks:[0,4,6,8,12]});\\nconst A=t=>Math.min(3*t,12), D=t=>Math.min(2*t,12);\\nf.band(A,D,0,6,colors.purple.fill);\\nfor(const t of [2,4,6]){const [x,y]=f.at(t,D(t)); const [,bottom]=f.at(t,0); draw('line',{x1:x,y1:y,x2:x,y2:bottom,stroke:purple,'stroke-opacity':0.35,'stroke-width':1.5,'stroke-dasharray':'4 5'});}\\nf.path([[0,0],[4,12],[8,12]],blue,'none',4);\\nf.path([[0,0],[6,12]],teal,'none',4);\\nconst [sx,sy]=f.at(6,12), [ex,ey]=f.at(8,12); draw('line',{x1:sx,y1:sy,x2:ex,y2:ey,stroke:teal,'stroke-width':4,'stroke-dasharray':'8 7'});\\nfor(const [t,label] of [[2,'$6-4=2$'],[4,'$12-8=4$']]){const hi=f.at(t,A(t)), lo=f.at(t,D(t)); const x=hi[0], y=(hi[1]+lo[1])/2; fig.line(hi,lo,purple,3); for(const p of [hi,lo]){fig.line([x-6,p[1]],[x+6,p[1]],purple,3);} draw('rect',{x:x+12,y:y-15,width:110,height:30,rx:7,fill:'white',stroke:colors.purple.fill}); fig.text(x+67,y,label,17,purple,'middle');}\\nfig.circle(sx,sy,6,purple); fig.line([sx+4,sy+5],[sx+18,sy+23],purple,1.5); fig.text(sx+23,sy+30,'Empty at $t=6$',17,purple,'start'); fig.text(sx+23,sy+53,'Both totals are 12.',15,ink,'start');\\ndraw('rect',{x:88,y:440,width:832,height:53,rx:10,fill:colors.purple.fill});\\nfig.text(108,466,'Why it drains',18,purple,'start'); fig.text(254,466,'After $t=4$, arrivals stop; completions clear 2 jobs per time unit until $t=6$.',17,ink,'start');\"\n}",
+  "status": "complete",
+  "elapsedMs": 21664,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 21,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 21,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "queue-counts-to-backlog--sol--without.png",
+    "sha256": "75f0dea1b3b06244b36ce2148946893d2d8a874a561284d00347e7833a43df8e"
+  }
+}

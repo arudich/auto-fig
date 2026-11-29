@@ -1,0 +1,48 @@
+{
+  "id": "screw-pitch-force-distance",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "app",
+  "sourceBatch": "composition/production-comparison",
+  "source": "screw-pitch-force-distance--sol--app.json",
+  "originalStatus": "complete",
+  "rawSha256": "821b3875c26e1c2c1c20254d692a5e9c5583884a8cff33b0051288f3b9c858a1",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Why a Fine-Pitch Screw Produces More Axial Force",
+      "title": "Same Torque, Same Work per Turn, Less Axial Travel",
+      "titleRole": "subtitle",
+      "span": "full",
+      "height": 524,
+      "program": "const ink='#233243', muted='#536477', gray='#aab7c4', tau=0.5, work=2*Math.PI*tau; const cases=[{x:235,p:1,name:'Fine Pitch',c:'#355f97',fill:'#d9e8fa'},{x:715,p:4,name:'Coarse Pitch',c:'#146c5a',fill:'#c4e8dd'}].map(d=>({...d,F:work/(d.p/1000)})); const txt=(x,y,s,size=22,color=ink,anchor='middle',bold=false)=>draw('text',{x,y,fill:color,'font-size':size,'text-anchor':anchor,'font-weight':bold?700:400},s); const ln=(x1,y1,x2,y2,c=gray,width=1.5,dash='')=>draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':width,'stroke-dasharray':dash}); txt(500,26,'Both Screws: 0.5 N·m Through One Full Turn (2π rad)',23,ink,'middle',true); ln(500,52,500,300,'#dce3ea'); for(const d of cases){const {x,p,c,fill,F}=d, r=67, base=254, rise=35*p, top=base-rise, b=x+103; txt(x+15,65,d.name,23,c,'middle',true); draw('rect',{x:x-r,y:92,width:2*r,height:184,fill:'#f3f6f9'}); draw('ellipse',{cx:x,cy:276,rx:r,ry:13,fill:'#f3f6f9',stroke:gray}); ln(x-r,92,x-r,276); ln(x+r,92,x+r,276); draw('ellipse',{cx:x,cy:92,rx:r,ry:13,fill:'#e6edf4',stroke:gray}); ln(x,94,x,274,gray,1,'4 5'); const pts=(a,z)=>Array.from({length:65},(_,i)=>{const t=a+(z-a)*i/64,q=2*Math.PI*t;return [x+r*Math.cos(q),base-rise*t+13*Math.sin(q)];}); draw('polyline',{points:pts(.5,1).map(a=>a.join(',')).join(' '),fill:'none',stroke:c,'stroke-width':3,'stroke-dasharray':'5 5',opacity:.8}); fig.path(pts(0,.5),c,'none',4); const seg=pts(.18,.23); fig.arrow(seg[0],seg[seg.length-1],c); ln(x+r,base,b+8,base,c,1.3,'4 3'); ln(x+r,top,b+8,top,c,1.3,'4 3'); fig.arrow([b,base],[b,top],c); draw('circle',{cx:x+r,cy:base,r:4.5,fill:'white',stroke:c,'stroke-width':2.5}); draw('circle',{cx:x+r,cy:top,r:4.5,fill:c}); txt(b+16,(top+base)/2-3,p+' mm',23,c,'start',true); txt(b+16,(top+base)/2+17,'axial rise',16,muted,'start'); txt(x-r-14,base+6,'Start',16,muted,'end'); ln(x-r-8,base,x-7,base,gray,1,'3 4'); } txt(500,311,'Each highlighted helix returns to the same angle, one pitch higher.',19,muted); draw('rect',{x:54,y:329,width:892,height:52,rx:9,fill:'#edf2f7'}); txt(500,362,'Work per Turn: Torque × 2π = 3.14 J = Axial Force × Rise',24,ink,'middle',true); txt(500,407,'Ideal Axial Force = 3.14 J ÷ Rise in Meters',21,ink,'middle',true); for(const d of cases){const left=d.x-136; draw('rect',{x:left,y:427,width:200,height:21,rx:4,fill:'#eef2f6'}); draw('rect',{x:left,y:427,width:200*d.F/cases[0].F,height:21,rx:4,fill:d.c}); txt(left+214,445,d.F>=1000?(d.F/1000).toFixed(2)+' kN':Math.round(d.F)+' N',23,d.c,'start',true);} txt(500,480,'One-quarter the rise gives four times the force: the same work is spread over less travel.',20,ink,'middle',true); txt(500,509,'Ideal: single-start threads (rise = pitch), steady motion, and no friction or other energy losses.',17,muted);"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 16,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 111,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 111,
+      "renderMs": 111.25
+    }
+  ],
+  "totalMs": 111,
+  "charsPerSecond": 26586,
+  "status": "complete"
+}

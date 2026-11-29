@@ -1,0 +1,46 @@
+{
+  "id": "min-plus-transitive-update",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "uncued",
+  "sourceBatch": "composition/layout-cue",
+  "source": "min-plus-transitive-update--sol--uncued.json",
+  "originalStatus": "complete",
+  "rawSha256": "2c8b1d9795af2637b4c93161f68e9dcfbe4e01215a1e4fee2547a16a4529c03d",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Floyd–Warshall via B: A→C Shortens, A→D Stays Fixed",
+      "height": 460,
+      "program": "const ink='#172b3b',muted='#4c6070',blue='#15558a',purple='#63418c',teal='#08786a',grid='#c9d4dd'; const t=(x,y,s,z=19,c=ink,a='middle')=>fig.text(x,y,s,z,c,a); const box=(x,y,width,height,fill,stroke='none')=>draw('rect',{x,y,width,height,rx:5,fill,stroke}); const math=s=>'$'+s+'$'; t(50,32,'Illustrative directed graph · distances in weight units',18,muted,'start'); t(50,67,math('d_{\\\\mathrm{new}}(A,j)=\\\\min\\\\{d_{\\\\mathrm{old}}(A,j),\\\\;d_{\\\\mathrm{old}}(A,B)+d_{\\\\mathrm{old}}(B,j)\\\\}'),22,ink,'start'); t(50,126,'Before: Relevant Distance Entries',21,ink,'start'); t(590,126,'Update the Two Cells in Row A',21,ink,'start'); t(103,174,'From ↓',16,muted); t(173,174,'To →',16,muted); const xs=[247,355,463]; ['B','C','D'].forEach((s,i)=>t(xs[i],174,s,19,i===0?blue:ink)); box(199,185,96,60,'#dfedfb',blue); box(307,185,96,60,'#f5f7f9',grid); box(415,185,96,60,'#f5f7f9',grid); box(307,253,96,60,'#eee6f8',purple); box(415,253,96,60,'#eee6f8',purple); t(158,223,'A',21); t(158,291,'B',21,purple); [[247,223,'2',blue],[355,223,'8',ink],[463,223,'5',ink],[355,291,'3',purple],[463,291,'4',purple]].forEach(([x,y,s,c])=>t(x,y,s,24,c)); t(50,350,'B column: A→B = 2, shared by both updates',17,blue,'start'); t(50,380,'B row: B→C = 3 or B→D = 4',17,purple,'start'); box(568,150,382,123,'#e5f5f0'); box(568,288,382,123,'#f5f7f9'); t(590,178,'A→C: 8 → 5  ·  Shorter via B',21,teal,'start'); t(590,316,'A→D: 5 → 5  ·  Direct stays shorter',21,ink,'start'); function calc(y,old,leg,sum,c){t(590,y,math('\\\\min\\\\{'),20,ink,'start'); t(648,y,math(old+','),20,ink,'start'); t(675,y,math('2'),20,blue,'start'); t(695,y,math('+'),20,ink,'start'); t(718,y,math(leg),20,purple,'start'); t(738,y,math('\\\\}=\\\\min\\\\{'+old+','+sum+'\\\\}'),20,ink,'start'); t(869,y,math('='+Math.min(+old,+sum)),20,c,'start');} calc(222,'8','3','5',teal); calc(360,'5','4','6',ink); t(590,248,'Via B costs 5, below the direct cost of 8.',16,teal,'start'); t(590,386,'Via B costs 6, above the direct cost of 5.',16,muted,'start');",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 36,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 165,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 165,
+      "renderMs": 165.21
+    }
+  ],
+  "totalMs": 165,
+  "charsPerSecond": 13179,
+  "status": "complete"
+}

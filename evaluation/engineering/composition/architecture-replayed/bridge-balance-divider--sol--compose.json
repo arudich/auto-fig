@@ -1,0 +1,46 @@
+{
+  "id": "bridge-balance-divider",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "compose",
+  "sourceBatch": "composition/architecture",
+  "source": "bridge-balance-divider--sol--compose.json",
+  "originalStatus": "complete",
+  "rawSha256": "8fad53c51a08fdc9f720186b218335f115ac9047ea0796d252136a8dad05ccd9",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Wheatstone Bridge: Equal Midpoint Voltages Give a Zero Reading",
+      "height": 465,
+      "program": "const ink='#182436', wire='#657386', blue='#1d5ca8', teal='#00786f', orange='#ab4c00', pale='#edf2f7';\nfunction panel(o, balanced){\n const X=x=>o+x, L=115, R=385, M=250, top=78, mid=209, bot=341;\n const text=(x,y,s,n=18,c=ink,a='middle')=>fig.text(X(x),y,s,n,c,a);\n const line=(x,y,u,v,c=wire,n=2)=>fig.line([X(x),y],[X(u),v],c,n);\n const dot=(x,y,c)=>fig.circle(X(x),y,4.5,c);\n function resistor(x,y,c){const p=[[x,y-23],[x-8,y-16],[x+8,y-9],[x-8,y-2],[x+8,y+5],[x-8,y+12],[x+8,y+19],[x,y+24]];fig.path(p.map(([a,b])=>[X(a),b]),c,'none',2.6);}\n function branch(x,c,bottomColor){line(x,top,x,111,c);resistor(x,134,c);line(x,158,x,mid,c);line(x,mid,x,254,c);resistor(x,277,bottomColor);line(x,301,x,bot,c);dot(x,top,c);dot(x,mid,c);dot(x,bot,c);}\n text(M,30,balanced?'A  ·  Balanced':'B  ·  Right Bottom Resistor Changed',22);\n line(L,top,R,top);line(L,bot,R,bot);\n text(M,67,'+9 V supply rail',17);text(M,365,'0 V reference rail',17);\n branch(L,blue,blue);branch(R,teal,balanced?teal:orange);\n text(154,140,'2 Ω',18,blue);text(346,140,'3 Ω',18,teal);\n text(154,283,'4 Ω',18,blue);text(346,283,balanced?'6 Ω':'9 Ω',18,balanced?teal:orange);\n fig.arrow([X(58),105],[X(58),135],blue);text(58,157,'1.50 A',16,blue);\n fig.arrow([X(442),105],[X(442),135],teal);text(442,157,balanced?'1.00 A':'0.75 A',16,teal);\n line(L,mid,228,mid,blue);line(272,mid,R,mid,teal);\n draw('circle',{cx:X(M),cy:mid,r:22,fill:'#ffffff',stroke:ink,'stroke-width':2});text(M,216,'V',20);\n text(213,199,'+',16,blue);text(287,199,'−',16,teal);\n text(L,192,'$V_L=6.00\\\\,\\\\mathrm{V}$',18,blue);\n text(R,192,balanced?'$V_R=6.00\\\\,\\\\mathrm{V}$':'$V_R=6.75\\\\,\\\\mathrm{V}$',18,teal);\n text(M,257,balanced?'$V_L-V_R=0.00\\\\,\\\\mathrm{V}$':'$V_L-V_R=-0.75\\\\,\\\\mathrm{V}$',20);\n text(M,397,balanced?'$\\\\frac{4}{2+4}=\\\\frac{6}{3+6}=\\\\frac{2}{3}$':'$\\\\frac{4}{2+4}=\\\\frac{2}{3},\\\\quad \\\\frac{9}{3+9}=\\\\frac{3}{4}$',19);\n}\nfig.line([500,12],[500,407],pale,2);\npanel(0,true);panel(500,false);\nfig.line([40,415],[960,415],pale,2);\nfig.text(500,436,'Each midpoint is 9 V × its bottom resistor’s fraction of the branch resistance.',17,ink);\nfig.text(500,457,'The ideal meter draws 0 A: it reads the difference between the midpoints, not the current in either branch.',16,ink);",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 34,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 219,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 219,
+      "renderMs": 219.3
+    }
+  ],
+  "totalMs": 219,
+  "charsPerSecond": 11210,
+  "status": "complete"
+}

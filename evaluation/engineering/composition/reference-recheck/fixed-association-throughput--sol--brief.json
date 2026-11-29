@@ -1,0 +1,369 @@
+{
+  "id": "fixed-association-throughput",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "brief",
+  "sourceBatch": "composition/reference",
+  "source": "fixed-association-throughput--sol--brief.json",
+  "originalStatus": "complete",
+  "rawSha256": "9c49736d13cfd93b015de9798301277d50072ced158cad92523d6f47fd8c6bb2",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Cache Conflicts: Two Ways Let Colliding Blocks Share a Set",
+      "roles": {
+        "block0": [
+          "blue",
+          "Block 0"
+        ],
+        "block4": [
+          "purple",
+          "Block 4"
+        ],
+        "miss": "red",
+        "hit": "teal"
+      },
+      "data": {
+        "reads": [
+          "Cold start",
+          "Read 1: 0",
+          "Read 2: 4",
+          "Read 3: 0",
+          "Read 4: 4"
+        ],
+        "empty": "—",
+        "zero": [
+          0,
+          "@block0"
+        ],
+        "four": [
+          4,
+          "@block4"
+        ],
+        "miss": [
+          "Miss",
+          "@miss"
+        ],
+        "hit": [
+          "Hit",
+          "@hit"
+        ]
+      },
+      "rows": [
+        [
+          "setup"
+        ],
+        [
+          "direct",
+          "twoWay"
+        ],
+        [
+          "result"
+        ]
+      ],
+      "blocks": {
+        "setup": {
+          "kind": "steps",
+          "title": "Same Four Physical Line Slots, Same Reads",
+          "items": [
+            [
+              "Start cold",
+              "Read blocks $0, 4, 0, 4$ in order. A dash marks an empty slot.",
+              "neutral"
+            ],
+            [
+              "Index by set count",
+              "Set index = block number modulo number of sets. Both blocks map to set 0 in both caches.",
+              "neutral"
+            ]
+          ]
+        },
+        "direct": {
+          "kind": "matrix",
+          "title": "Direct-Mapped: 4 Sets × 1 Way",
+          "cols": [
+            "Set 0",
+            "Set 1",
+            "Set 2",
+            "Set 3",
+            "Read Result"
+          ],
+          "rows": {
+            "$ref": "reads"
+          },
+          "values": [
+            [
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              "—"
+            ],
+            [
+              {
+                "$ref": "zero"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "miss"
+              }
+            ],
+            [
+              {
+                "$ref": "four"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "miss"
+              }
+            ],
+            [
+              {
+                "$ref": "zero"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "miss"
+              }
+            ],
+            [
+              {
+                "$ref": "four"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "miss"
+              }
+            ]
+          ]
+        },
+        "twoWay": {
+          "kind": "matrix",
+          "title": "Two-Way Set-Associative: 2 Sets × 2 Ways",
+          "cols": [
+            "Set 0, Way 0",
+            "Set 0, Way 1",
+            "Set 1, Way 0",
+            "Set 1, Way 1",
+            "Read Result"
+          ],
+          "rows": {
+            "$ref": "reads"
+          },
+          "values": [
+            [
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              "—"
+            ],
+            [
+              {
+                "$ref": "zero"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "miss"
+              }
+            ],
+            [
+              {
+                "$ref": "zero"
+              },
+              {
+                "$ref": "four"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "miss"
+              }
+            ],
+            [
+              {
+                "$ref": "zero"
+              },
+              {
+                "$ref": "four"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "hit"
+              }
+            ],
+            [
+              {
+                "$ref": "zero"
+              },
+              {
+                "$ref": "four"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "empty"
+              },
+              {
+                "$ref": "hit"
+              }
+            ]
+          ]
+        },
+        "result": {
+          "kind": "steps",
+          "title": "More Ways Mean Fewer Sets, Not More Slots",
+          "items": [
+            [
+              "Direct-mapped: 0 of 4 hits",
+              "Set 0 has one slot, so each read after the first evicts the other block, even though the other sets are empty.",
+              "@miss"
+            ],
+            [
+              "Two-way: 2 of 4 hits",
+              "Set 0 has two slots, so both blocks stay resident after their first reads. The last two reads hit.",
+              "@hit"
+            ]
+          ]
+        }
+      },
+      "height": 780,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "setup",
+              "x": 24,
+              "width": 952,
+              "height": 175
+            }
+          ]
+        },
+        {
+          "top": 233,
+          "blocks": [
+            {
+              "id": "direct",
+              "x": 24,
+              "width": 463,
+              "height": 322
+            },
+            {
+              "id": "twoWay",
+              "x": 513,
+              "width": 463,
+              "height": 322
+            }
+          ]
+        },
+        {
+          "top": 580,
+          "blocks": [
+            {
+              "id": "result",
+              "x": 24,
+              "width": 952,
+              "height": 175
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 98,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 67,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 67,
+      "renderMs": 3.72
+    }
+  ],
+  "totalMs": 67,
+  "charsPerSecond": 42825,
+  "status": "complete"
+}

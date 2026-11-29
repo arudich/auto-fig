@@ -1,0 +1,259 @@
+{
+  "id": "min-plus-transitive-update",
+  "model": "gpt-6.2-sol",
+  "condition": "plan-first",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Floyd–Warshall Through B: A → C Shortens, A → D Stays Fixed",
+      "rows": [
+        [
+          "distances"
+        ],
+        [
+          "toC",
+          "toD"
+        ]
+      ],
+      "roles": {
+        "in": [
+          "blue",
+          "Shared input: A → B"
+        ],
+        "c": [
+          "teal",
+          "Column C"
+        ],
+        "d": [
+          "orange",
+          "Column D"
+        ]
+      },
+      "blocks": {
+        "distances": {
+          "kind": "matrix",
+          "title": "Distances Before the Update · Rows Are Sources, Columns Are Destinations",
+          "rows": [
+            "A",
+            "B"
+          ],
+          "cols": [
+            "B",
+            "C",
+            "D"
+          ],
+          "values": [
+            [
+              [
+                2,
+                "@in"
+              ],
+              [
+                8,
+                "@c"
+              ],
+              [
+                5,
+                "@d"
+              ]
+            ],
+            [
+              0,
+              [
+                3,
+                "@c"
+              ],
+              [
+                4,
+                "@d"
+              ]
+            ]
+          ]
+        },
+        "toC": {
+          "kind": "steps",
+          "title": "Update Cell (A, C)",
+          "style": "compare",
+          "items": [
+            [
+              "Via B: (A, B) + (B, C)",
+              "$2+3=5$"
+            ],
+            [
+              "Keep the smaller distance",
+              "$\\min(8,5)=5$ · drops from 8 to 5",
+              "@c"
+            ]
+          ]
+        },
+        "toD": {
+          "kind": "steps",
+          "title": "Update Cell (A, D)",
+          "style": "compare",
+          "items": [
+            [
+              "Via B: (A, B) + (B, D)",
+              "$2+4=6$"
+            ],
+            [
+              "Keep the smaller distance",
+              "$\\min(5,6)=5$ · stays at 5",
+              "@d"
+            ]
+          ]
+        }
+      },
+      "height": 491,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "distances",
+              "x": 24,
+              "width": 952,
+              "height": 187
+            }
+          ]
+        },
+        {
+          "top": 245,
+          "blocks": [
+            {
+              "id": "toC",
+              "x": 24,
+              "width": 463,
+              "height": 221
+            },
+            {
+              "id": "toD",
+              "x": 513,
+              "width": 463,
+              "height": 221
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "Explain one Floyd–Warshall update through vertex B. Direct edges A→B = 2, B→C = 3, A→C = 8, B→D = 4, A→D = 5. All weights are directed. Show why routing through B lowers A→C but leaves A→D unchanged. Make it visually clear which row and column entries determine the two updated cells.",
+  "instructionsSha256": "b10e55e6e2a17ea056bc5e676dee26316a155bac10105909c59a817c4e1c8616",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain one Floyd–Warshall update through vertex B. Direct edges A→B = 2, B→C = 3, A→C = 8, B→D = 4, A→D = 5. All weights are directed. Show why routing through B lowers A→C but leaves A→D unchanged. Make it visually clear which row and column entries determine the two updated cells."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 8148,
+  "firstRenderedPanelMs": 14383,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 14383,
+      "renderMs": 1.57
+    }
+  ],
+  "usage": {
+    "input_tokens": 1477,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 647,
+    "output_tokens_details": {
+      "reasoning_tokens": 239
+    },
+    "total_tokens": 2124,
+    "attribution": {
+      "items": {
+        "msg_050edafda161fe59016b0c3d1eb59c87d29b0611cf9d4d83de": {
+          "input_tokens": 101,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 101,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_050edafda161fe59016b0c3d267b1c87d2bc638e0054a73fe2": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 408,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 408
+            }
+          ]
+        },
+        "rs_050edafda161fe59016b0c3d26686487d2afebf52578d9f9cd": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 239
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1374,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 14384,
+  "charsPerSecond": 182,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"Floyd–Warshall Through B: A → C Shortens, A → D Stays Fixed\",\n  \"rows\": [[\"distances\"], [\"toC\", \"toD\"]],\n  \"roles\": {\n    \"in\": [\"blue\", \"Shared input: A → B\"],\n    \"c\": [\"teal\", \"Column C\"],\n    \"d\": [\"orange\", \"Column D\"]\n  },\n  \"blocks\": {\n    \"distances\": {\n      \"kind\": \"matrix\",\n      \"title\": \"Distances Before the Update · Rows Are Sources, Columns Are Destinations\",\n      \"rows\": [\"A\", \"B\"],\n      \"cols\": [\"B\", \"C\", \"D\"],\n      \"values\": [\n        [[2, \"@in\"], [8, \"@c\"], [5, \"@d\"]],\n        [0, [3, \"@c\"], [4, \"@d\"]]\n      ]\n    },\n    \"toC\": {\n      \"kind\": \"steps\",\n      \"title\": \"Update Cell (A, C)\",\n      \"style\": \"compare\",\n      \"items\": [\n        [\"Via B: (A, B) + (B, C)\", \"$2+3=5$\"],\n        [\"Keep the smaller distance\", \"$\\\\min(8,5)=5$ · drops from 8 to 5\", \"@c\"]\n      ]\n    },\n    \"toD\": {\n      \"kind\": \"steps\",\n      \"title\": \"Update Cell (A, D)\",\n      \"style\": \"compare\",\n      \"items\": [\n        [\"Via B: (A, B) + (B, D)\", \"$2+4=6$\"],\n        [\"Keep the smaller distance\", \"$\\\\min(5,6)=5$ · stays at 5\", \"@d\"]\n      ]\n    }\n  }\n}",
+  "status": "complete",
+  "elapsedMs": 14384,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 26,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 26,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "min-plus-transitive-update--sol--plan-first.png",
+    "sha256": "5612d234ece713f653e4ef9a82c4ac5f85f330bfa1087e7c95febc65660e08b0"
+  }
+}

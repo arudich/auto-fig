@@ -1,0 +1,49 @@
+{
+  "question": "Can the expanded compact API preserve a polished explanation while shortening Sol's emitted code relative to the normal app?",
+  "method": "Same Sol model, default effort, prompt and renderer. Compare the normal app instructions to the concise expanded component reference. The examples have a mix of value traces, continuous dynamics, geometry and multi-stage mechanisms. Engineering judges read actual PNGs with arm IDs concealed. Record command bytes, output and reasoning tokens, time to first visible panel, and API selection.",
+  "success": "Assess transfer on this fixed sample. A renderer repair is measured by exact-output replay. Claims about a default require independent validation beyond this sample. Library components remain available where they reduce authoring effort without degrading unrelated render shapes.",
+  "budget": {"solCalls":16,"retries":0},
+  "arms":[{"id":"app","reference":"default"},{"id":"native","reference":"compact-v2"}],
+  "cases":[
+    {
+      "id":"sequential-vs-snapshot-update","title":"Jacobi and Gauss–Seidel Iteration","family":"numerical solver and data dependencies","exposure":"New iterative linear solve, related snapshot operations","order":["native","app"],
+      "prompt":"Explain why a Jacobi iteration can update two unknowns simultaneously while Gauss–Seidel uses the fresh first value in the second update. Use the equations 4x+y=8 and x+3y=6, starting at x=y=0. Compare the first complete sweep of each method. Show which specific stored value is read at each place and its effect on the result.",
+      "check":"Same initial zero state and shared x=2. Jacobi reads old x=0 and gives y=2, Gauss–Seidel reads new x=2 and gives y=4/3. Make the dependency visible."
+    },
+    {
+      "id":"z-plane-sample-stability","title":"Discrete-Time Pole and Stability","family":"complex geometry and time response","exposure":"New feedback task related to rotations","order":["app","native"],
+      "prompt":"Explain why a discrete-time damped resonator tends to zero when its complex pole is inside the unit circle, but grows when it is just outside. Compare two poles with the same angle of 45 degrees and radii 0.8 and 1.1. Connect their positions in the complex plane to the real output samples of their powers. Keep the response scales comparable.",
+      "check":"Same angle in both complex positions, actual comparison of time samples of the same powers, and r^n decay vs growth. The covariance between pole angle and oscillation period remains explicit."
+    },
+    {
+      "id":"ridge-acts-on-svd-directions","title":"Ridge Regularization Shrinks Weak Directions","family":"linear algebra and inverse problems","exposure":"New numeric case related to ridge and SVD","order":["app","native"],
+      "prompt":"Show how ridge regularization treats weak and strong singular directions differently. In singular-vector coordinates take singular values 4 and 1/4, measured coefficients 4 and 1/4, and penalty λ=1. Compare plain inverse weights 1/σ and ridge weights σ/(σ²+λ), and show what both do to those exact measured coefficients. Give a way to see why noise in the weak direction is a problem.",
+      "check":"Unregularized output [1,1]. Ridge output [16/17,1/17]. Visually connect attenuation factors to the same singular directions and noisy inverse gain of 4."
+    },
+    {
+      "id":"cyclic-remainder-witness","title":"A Polynomial Remainder Detects a Bit Flip","family":"finite fields and data transformation","exposure":"New prompt family","order":["native","app"],
+      "prompt":"Show how a remainder check detects a single flipped bit under modulo-2 polynomial division. Use message bits 1011 and generator bits 1011 (x³+x+1). Append three zeros, divide using XOR, insert the remainder, then flip the second bit from the right in transmission and compare the receiver’s two remainders. Keep the polynomial-to-bit correspondence visible.",
+      "check":"Data word 1011000 is divisible by 1011, so the transmitted remainder bits are 000. Flipping the second bit from the right adds x, so the observed remainder is 010. The diagram explains why."
+    },
+    {
+      "id":"screw-pitch-force-distance","title":"A Screw Trades Travel for Force","family":"mechanical geometry and work","exposure":"New prompt family","order":["native","app"],
+      "prompt":"Explain why one full turn of a fine-pitch screw produces more ideal axial force for the same applied torque than a coarse screw. Compare 1 mm and 4 mm pitches at 0.5 N·m torque. Show a screw or helix and relate one turn, linear rise, and the work balance. State ideal assumptions and avoid turning the whole figure into a derivation.",
+      "check":"One revolution is 2π rad and gives one pitch of rise. Both consume π joules. Ideal forces π/.001 ≈3142 N and π/.004 ≈785 N under the same torque. Geometry and result should tie visually."
+    },
+    {
+      "id":"orbital-handoff-progression","title":"Hohmann Transfer Uses Two Tangential Burns","family":"orbital geometry and mechanics","exposure":"New prompt family","order":["app","native"],
+      "prompt":"Explain the two impulses of a Hohmann transfer from a circular orbit of radius 1 to a larger circular orbit of radius 2 around the same central body. Show the same craft on the inner circle, transfer ellipse and outer circle. Make it clear where and in what direction the impulses act and why leaving out the second burn does not stay in the larger circle. Use normalized units if helpful.",
+      "check":"Confocal circles about central body and ellipse tangent at periapsis r=1 and opposite apoapsis r=2. Increases speed tangentially at both contacts. Without second impulse it stays on the transfer orbit."
+    },
+    {
+      "id":"linear-stability-two-integration-rules","title":"Two Time Steppers on a Stable Decay","family":"numerical analysis and differential dynamics","exposure":"New method comparison","order":["app","native"],
+      "prompt":"Compare explicit Euler and backward Euler for y′=−4y, y(0)=1, at a time step of 0.6. Show why the continuous solution decays but one discretization alternates with growing amplitude. Connect the update algebra to concrete sample values over the same time axis and show where the stability decision comes from.",
+      "check":"Explicit multiplier −1.4 and implicit multiplier 1/3.4. Match time samples and distinguish sign alternation from decay. Same original y(0). Keep the true curve and discrete histories related."
+    },
+    {
+      "id":"friction-cone-grip","title":"A Contact Holds Inside Its Friction Cone","family":"contact mechanics and constrained force geometry","exposure":"New prompt family","order":["native","app"],
+      "prompt":"Use a small object pressed against a vertical wall to explain the friction cone. For normal force 10 N and coefficient μ=0.5, compare tangential demands of 4 N and 7 N. Show the physical contact, how the force components correspond to the cone plot, and the consequence of exceeding the cone. Distinguish the applied tangential demand from the friction the wall can actually exert.",
+      "check":"At normal 10 N, available static friction magnitude is at most 5 N. 4 N is inside, 7 N demand is outside; motion follows unless other forces act. The cone and object use the same force orientation and colors."
+    }
+  ]
+}

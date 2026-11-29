@@ -1,0 +1,121 @@
+{
+  "id": "transitive-edges-dag",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "graph",
+  "sourceBatch": "composition/network-extension",
+  "source": "transitive-edges-dag--sol--graph.json",
+  "originalStatus": "complete",
+  "rawSha256": "e471b11fe159338a94a40011b2fdb299e4f6bfeb3f84cd920f7e5df20d708e72",
+  "rendererSha256": "761332032bac7f04880c887e999e8451ad96c09432d90f6d601ebab0ab41dcb8",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Same Reachability, More Hops",
+      "rows": [
+        [
+          "graphs"
+        ],
+        [
+          "takeaway"
+        ]
+      ],
+      "roles": {
+        "chain": [
+          "blue",
+          "Edges kept"
+        ],
+        "shortcut": [
+          "orange",
+          "Shortcuts removed"
+        ]
+      },
+      "blocks": {
+        "graphs": {
+          "kind": "vector",
+          "height": 216,
+          "views": [
+            {
+              "label": "Original DAG",
+              "shortcuts": true
+            },
+            {
+              "label": "Transitive Reduction",
+              "shortcuts": false
+            }
+          ],
+          "program": "const x=[0.10,0.367,0.633,0.90].map(t=>t*w), y=115, r=15; const blue=colors.chain.ink, orange=colors.shortcut.ink; function tip(a,b,c){const d=Math.hypot(b[0]-a[0],b[1]-a[1]),u=(b[0]-a[0])/d,v=(b[1]-a[1])/d;draw('polygon',{points:[b,[b[0]-9*u+4*v,b[1]-9*v-4*u],[b[0]-9*u-4*v,b[1]-9*v+4*u]].map(p=>p.join(',')).join(' '),fill:c});} function arc(i,j,dy){const a=[x[i]+5,y+Math.sign(dy)*14],b=[x[j]-5,y+Math.sign(dy)*14],m=[(a[0]+b[0])/2,y+dy];draw('path',{d:`M ${a.join(' ')} Q ${m.join(' ')} ${b.join(' ')}`,fill:'none',stroke:orange,'stroke-width':2,'stroke-dasharray':'6 4'});tip(m,b,orange);} if(view.shortcuts){arc(0,3,-109);arc(1,3,-55);arc(0,2,68);} for(let i=0;i<3;i++){const a=[x[i]+r,y],b=[x[i+1]-r,y];fig.line(a,b,blue,2.5);tip(a,b,blue);} x.forEach((p,i)=>{draw('circle',{cx:p,cy:y,r,fill:colors.chain.fill,stroke:blue,'stroke-width':2});fig.text(p,y+5,'ABCD'[i],15,blue,'middle');}); fig.text(w/2,194,view.shortcuts?'A to D: 1 hop (direct)':'A to D: 3 hops (via B and C)',16,view.shortcuts?orange:blue,'middle');"
+        },
+        "takeaway": {
+          "kind": "steps",
+          "style": "results",
+          "items": [
+            [
+              "Remove the Shortcuts",
+              "$A\\to C,\\; B\\to D,\\; A\\to D$",
+              "@shortcut",
+              "Each shortcut’s destination is still reachable from its source along the blue chain."
+            ]
+          ]
+        }
+      },
+      "height": 417,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "graphs",
+              "x": 24,
+              "width": 952,
+              "height": 216
+            }
+          ]
+        },
+        {
+          "top": 274,
+          "blocks": [
+            {
+              "id": "takeaway",
+              "x": 24,
+              "width": 952,
+              "height": 118
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 17,
+        "clipped": [
+          "A to D: 1 hop (direct)",
+          "A to D: 3 hops (via B and C)"
+        ],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 122,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 122,
+      "renderMs": 110.66
+    }
+  ],
+  "totalMs": 122,
+  "charsPerSecond": 14612,
+  "status": "complete"
+}

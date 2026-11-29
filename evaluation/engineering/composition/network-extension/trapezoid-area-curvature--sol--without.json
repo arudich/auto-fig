@@ -1,0 +1,239 @@
+{
+  "id": "trapezoid-area-curvature",
+  "model": "gpt-6.2-sol",
+  "condition": "without",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "The Same Chord, Opposite Errors",
+      "rows": [
+        [
+          "shared"
+        ],
+        [
+          "plots"
+        ],
+        [
+          "convex",
+          "concave"
+        ]
+      ],
+      "roles": {
+        "curve": [
+          "blue",
+          "Exact Integral"
+        ],
+        "gap": [
+          "orange",
+          "Difference"
+        ]
+      },
+      "blocks": {
+        "shared": {
+          "kind": "steps",
+          "style": "results",
+          "items": [
+            [
+              "Same Chord",
+              "$y=x$",
+              "neutral",
+              "Both curves join $(0,0)$ to $(1,1)$. The dashed chord gives the same trapezoid area in both plots: $T=\\frac{1}{2}$."
+            ]
+          ]
+        },
+        "plots": {
+          "kind": "vector",
+          "height": 335,
+          "program": "const ink=colors.neutral.ink, blue=colors.blue.ink, orange=colors.orange.ink; const drawPlot=(offset,concave)=>{const left=offset+0.16*w/2, right=offset+0.89*w/2, top=61, bottom=273; const A=[left,bottom], B=[right,top], C=[right,bottom]; const Q=concave?[left,top]:[right,bottom]; const pair=p=>p.join(' '); const arc='Q '+pair(Q)+' '+pair(B); fig.text((left+right)/2,26,concave?'Concave: chord below':'Convex: chord above',19,ink,'middle'); draw('path',{d:'M '+pair(A)+' '+arc+' L '+pair(C)+' Z',fill:colors.blue.fill,stroke:'none'}); draw('path',{d:'M '+pair(A)+' '+arc+' Z',fill:colors.orange.fill,stroke:'none'}); fig.line([left-8,bottom],[right+22,bottom],ink,1.25); fig.line([left,bottom+7],[left,top-15],ink,1.25); fig.line([right,bottom-4],[right,bottom+5],ink,1.25); fig.line([left-5,top],[left+5,top],ink,1.25); draw('path',{d:'M '+pair(A)+' '+arc,fill:'none',stroke:blue,'stroke-width':3}); draw('line',{x1:left,y1:bottom,x2:right,y2:top,stroke:ink,'stroke-width':2.4,'stroke-dasharray':'8 6'}); fig.circle(left,bottom,4,ink); fig.circle(right,top,4,ink); fig.text(left-10,bottom+20,'0',14,ink,'end'); fig.text(right,bottom+22,'1',14,ink,'middle'); fig.text(left-12,top+5,'1',14,ink,'end'); fig.text(right+24,bottom+4,'x',15,ink,'start'); fig.text(left-1,top-23,'y',15,ink,'middle');}; drawPlot(0,false); drawPlot(w/2,true); const mid=w/2; fig.line([mid-175,320],[mid-151,320],blue,3); fig.text(mid-143,325,'Exact integral',15,ink,'start'); draw('rect',{x:mid+10,y:313,width:16,height:13,rx:2,fill:colors.orange.fill,stroke:orange,'stroke-width':1}); fig.text(mid+34,325,'Area between chord and curve',15,ink,'start');"
+        },
+        "convex": {
+          "kind": "steps",
+          "style": "results",
+          "items": [
+            [
+              "Convex · Overestimate",
+              "$\\int_0^1 x^2\\,dx=\\frac{1}{3}$",
+              "@curve",
+              "A convex curve lies below its chord, so the trapezoid adds the orange area: $\\frac{1}{2}-\\frac{1}{3}=\\frac{1}{6}$."
+            ]
+          ]
+        },
+        "concave": {
+          "kind": "steps",
+          "style": "results",
+          "items": [
+            [
+              "Concave · Underestimate",
+              "$\\int_0^1 (2x-x^2)\\,dx=\\frac{2}{3}$",
+              "@curve",
+              "A concave curve lies above its chord, so the trapezoid misses the orange area: $\\frac{2}{3}-\\frac{1}{2}=\\frac{1}{6}$."
+            ]
+          ]
+        }
+      },
+      "height": 775,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "shared",
+              "x": 24,
+              "width": 952,
+              "height": 152
+            }
+          ]
+        },
+        {
+          "top": 210,
+          "blocks": [
+            {
+              "id": "plots",
+              "x": 24,
+              "width": 952,
+              "height": 335
+            }
+          ]
+        },
+        {
+          "top": 570,
+          "blocks": [
+            {
+              "id": "convex",
+              "x": 24,
+              "width": 463,
+              "height": 180
+            },
+            {
+              "id": "concave",
+              "x": 513,
+              "width": 463,
+              "height": 180
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "Explain why a trapezoid overestimates the integral of a convex curve and underestimates a concave curve on the same interval. Compare f(x)=x² and g(x)=2x−x² on [0,1], whose endpoints are the same. Show the same straight chord and the exact two areas on matched axes.",
+  "instructionsSha256": "81f89149199fbff4c721fd79ebd659f060bc95797146770fbbda4e9bdccf27b7",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain why a trapezoid overestimates the integral of a convex curve and underestimates a concave curve on the same interval. Compare f(x)=x² and g(x)=2x−x² on [0,1], whose endpoints are the same. Show the same straight chord and the exact two areas on matched axes."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "996dcb83c9c6ea8eb7c3cf709f6df0b9c81b943741993fc1494923dcf2c8a607",
+  "firstTextMs": 7154,
+  "firstRenderedPanelMs": 26899,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 26899,
+      "renderMs": 114.24
+    }
+  ],
+  "usage": {
+    "input_tokens": 1271,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1267,
+    "output_tokens_details": {
+      "reasoning_tokens": 266
+    },
+    "total_tokens": 2538,
+    "attribution": {
+      "items": {
+        "msg_01c1f4a481ea639b016b0c47076ce487d2860b3d19990d9d30": {
+          "input_tokens": 86,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 86,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_01c1f4a481ea639b016b0c470e34e887d28f9d4b3483c2f073": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1001,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1001
+            }
+          ]
+        },
+        "rs_01c1f4a481ea639b016b0c470e23a087d2b929989e3a0d48e1": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 266
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1183,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 26900,
+  "charsPerSecond": 145,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"The Same Chord, Opposite Errors\",\n  \"rows\": [[\"shared\"], [\"plots\"], [\"convex\", \"concave\"]],\n  \"roles\": {\n    \"curve\": [\"blue\", \"Exact Integral\"],\n    \"gap\": [\"orange\", \"Difference\"]\n  },\n  \"blocks\": {\n    \"shared\": {\n      \"kind\": \"steps\",\n      \"style\": \"results\",\n      \"items\": [\n        [\"Same Chord\", \"$y=x$\", \"neutral\", \"Both curves join $(0,0)$ to $(1,1)$. The dashed chord gives the same trapezoid area in both plots: $T=\\\\frac{1}{2}$.\"]\n      ]\n    },\n    \"plots\": {\n      \"kind\": \"vector\",\n      \"height\": 335,\n      \"program\": \"const ink=colors.neutral.ink, blue=colors.blue.ink, orange=colors.orange.ink; const drawPlot=(offset,concave)=>{const left=offset+0.16*w/2, right=offset+0.89*w/2, top=61, bottom=273; const A=[left,bottom], B=[right,top], C=[right,bottom]; const Q=concave?[left,top]:[right,bottom]; const pair=p=>p.join(' '); const arc='Q '+pair(Q)+' '+pair(B); fig.text((left+right)/2,26,concave?'Concave: chord below':'Convex: chord above',19,ink,'middle'); draw('path',{d:'M '+pair(A)+' '+arc+' L '+pair(C)+' Z',fill:colors.blue.fill,stroke:'none'}); draw('path',{d:'M '+pair(A)+' '+arc+' Z',fill:colors.orange.fill,stroke:'none'}); fig.line([left-8,bottom],[right+22,bottom],ink,1.25); fig.line([left,bottom+7],[left,top-15],ink,1.25); fig.line([right,bottom-4],[right,bottom+5],ink,1.25); fig.line([left-5,top],[left+5,top],ink,1.25); draw('path',{d:'M '+pair(A)+' '+arc,fill:'none',stroke:blue,'stroke-width':3}); draw('line',{x1:left,y1:bottom,x2:right,y2:top,stroke:ink,'stroke-width':2.4,'stroke-dasharray':'8 6'}); fig.circle(left,bottom,4,ink); fig.circle(right,top,4,ink); fig.text(left-10,bottom+20,'0',14,ink,'end'); fig.text(right,bottom+22,'1',14,ink,'middle'); fig.text(left-12,top+5,'1',14,ink,'end'); fig.text(right+24,bottom+4,'x',15,ink,'start'); fig.text(left-1,top-23,'y',15,ink,'middle');}; drawPlot(0,false); drawPlot(w/2,true); const mid=w/2; fig.line([mid-175,320],[mid-151,320],blue,3); fig.text(mid-143,325,'Exact integral',15,ink,'start'); draw('rect',{x:mid+10,y:313,width:16,height:13,rx:2,fill:colors.orange.fill,stroke:orange,'stroke-width':1}); fig.text(mid+34,325,'Area between chord and curve',15,ink,'start');\"\n    },\n    \"convex\": {\n      \"kind\": \"steps\",\n      \"style\": \"results\",\n      \"items\": [\n        [\"Convex · Overestimate\", \"$\\\\int_0^1 x^2\\\\,dx=\\\\frac{1}{3}$\", \"@curve\", \"A convex curve lies below its chord, so the trapezoid adds the orange area: $\\\\frac{1}{2}-\\\\frac{1}{3}=\\\\frac{1}{6}$.\"]\n      ]\n    },\n    \"concave\": {\n      \"kind\": \"steps\",\n      \"style\": \"results\",\n      \"items\": [\n        [\"Concave · Underestimate\", \"$\\\\int_0^1 (2x-x^2)\\\\,dx=\\\\frac{2}{3}$\", \"@curve\", \"A concave curve lies above its chord, so the trapezoid misses the orange area: $\\\\frac{2}{3}-\\\\frac{1}{2}=\\\\frac{1}{6}$.\"]\n      ]\n    }\n  }\n}",
+  "status": "complete",
+  "elapsedMs": 26901,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 28,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 28,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "trapezoid-area-curvature--sol--without.png",
+    "sha256": "5d1948ee6a35d33f60636df531155448768ff2d8185af2e2ce45ff14fb723ad0"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "id": "barycentric-outside-triangle",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "app",
+  "sourceBatch": "composition/replication",
+  "source": "barycentric-outside-triangle--sol--app.json",
+  "originalStatus": "complete",
+  "rawSha256": "de118e3e2dd4620e5aaa6ecca81bd442c4318a9c68a5304b4445dc3ead83cd8a",
+  "rendererSha256": "6257b8cea0c68234c0972c2ffe3c33bd1b3ac82afa0d1de381e66018324344c0",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "barycentric",
+      "kind": "vector",
+      "headline": "Barycentric Coordinates: Read Each Weight From the Opposite Edge",
+      "title": "The Same Signed-Distance Rule Works Inside and Outside the Triangle",
+      "titleRole": "subtitle",
+      "span": "full",
+      "height": 638,
+      "data": {
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "cases": [
+          {
+            "name": "P",
+            "point": [
+              1,
+              0.5
+            ]
+          },
+          {
+            "name": "Q",
+            "point": [
+              3,
+              1
+            ]
+          }
+        ]
+      },
+      "program": "const [A,B,C]=data.vertices; const ink='#1d2939', gray='#475467', blue='#355f97', teal='#146c5a', purple='#714799'; const names=['A','B','C'], edges=['BC','CA','AB'], tones=[blue,teal,purple], fills=['#d9e8fa','#c4e8dd','#eee2f6']; const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]], det=(a,b)=>a[0]*b[1]-a[1]*b[0]; const ordered=[[B,C],[C,A],[A,B]]; const area=(U,V,X)=>det(sub(V,U),sub(X,U))/2; const total=area(A,B,C); const fmt=n=>String(n).replace('-','−'); const frac=n=>({'0.5':'½','0.25':'¼','0.75':'¾','-0.25':'−¼'}[String(n)]||fmt(n)); const txt=(x,y,s,size=18,col=ink,anchor='start',bold=false)=>draw('text',{x,y,'dominant-baseline':'middle','font-size':size,fill:col,'text-anchor':anchor,'font-weight':bold?700:400},s); const line=(a,b,c,w=1,dash)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':w,'stroke-dasharray':dash||'none','stroke-linecap':'round'}); const poly=(p,fill,stroke,width)=>draw('polygon',{points:p.map(q=>q.join(',')).join(' '),fill,stroke,'stroke-width':width}); const distance=(a,i)=>i===0?fmt(a)+'/√5':i===1?fmt(a):fmt(a/2); const subs=['ₐ','ᵦ','꜀']; txt(500,20,'Divide the point’s signed perpendicular distance by the opposite vertex’s distance.',21,ink,'middle'); txt(500,48,'Positive on the vertex’s side of the edge line; zero on the line; negative on the other side.',17,gray,'middle'); line([500,76],[500,512],'#d0d5dd'); for(let k=0;k<2;k++){const {name,point:X}=data.cases[k]; const ox=500*k; const at=([x,y])=>[ox+62+90*x,315-90*y]; const xp=at(X); const S=ordered.map(([U,V])=>area(U,V,X)); const W=S.map(s=>s/total); txt(ox+250,87,`${name} = (${X.join(', ')})  ·  ${k?'Outside Across BC':'Inside ABC'}`,22,ink,'middle',true); poly([A,B,C].map(at),'#fafbfc','none',0); poly([B,C,X].map(at),fills[0],'none',0); ordered.forEach(([U,V],i)=>line(at(U),at(V),tones[i],3.5)); ordered.forEach(([U,V],i)=>{const e=sub(V,U); const v=sub(X,U); const t=(v[0]*e[0]+v[1]*e[1])/(e[0]*e[0]+e[1]*e[1]); const F=[U[0]+t*e[0],U[1]+t*e[1]]; const fp=at(F); line(fp,xp,tones[i],2.7,'5 4'); const a=sub(at(V),at(U)); const b=sub(xp,fp); const u=a.map(q=>q/Math.hypot(...a)*8), n=b.map(q=>q/Math.hypot(...b)*8); const p=[fp[0]+u[0],fp[1]+u[1]], q=[fp[0]+n[0],fp[1]+n[1]]; line(p,[p[0]+n[0],p[1]+n[1]],tones[i],1); line([p[0]+n[0],p[1]+n[1]],q,tones[i],1); const offs=i===0?(k?[17,8]:[17,-4]):i===1?[0,-11]:[11,0]; txt((xp[0]+fp[0])/2+offs[0],(xp[1]+fp[1])/2+offs[1],distance(S[i],i),16,tones[i],i===1?'middle':'start',true); }); [A,B,C].forEach(V=>fig.circle(...at(V),4,ink)); fig.circle(...xp,5,ink); txt(ox+62,337,'A (0, 0)',16,ink,'middle'); txt(ox+422,337,'B (4, 0)',16,ink,'middle'); txt(ox+62,117,'C (0, 2)',16,ink,'middle'); txt(xp[0]+8,xp[1]-15,name,18,ink,'start',true); const col=[ox+29,ox+223,ox+358,ox+461]; ['Weight / Edge','Distance Ratio','Signed Area Ratio','Weight'].forEach((s,i)=>txt(col[i],378,s,14,gray,i?'middle':'start',true)); S.forEach((s,i)=>{const y=410+i*30; draw('rect',{x:ox+18,y:y-13,width:464,height:26,rx:4,fill:fills[i],opacity:0.48}); txt(col[0],y,`${names[i]} weight / ${edges[i]}`,17,tones[i],'start',true); txt(col[1],y,`${distance(s,i)} ÷ ${distance(total,i)}`,17,tones[i],'middle'); txt(col[2],y,`(${s>0?'+':''}${fmt(s)}) / ${total}`,17,tones[i],'middle'); txt(col[3],y,frac(W[i]),20,tones[i],'middle',true);}); txt(ox+250,505,`${name} = ${frac(W[0])} A ${W[1]<0?'−':'+'} ${frac(Math.abs(W[1]))} B ${W[2]<0?'−':'+'} ${frac(Math.abs(W[2]))} C`,22,ink,'middle',true); } line([28,529],[972,529],'#d0d5dd'); txt(500,550,'Blue shading shows the subtriangle on BC. Each area ratio uses the same base above and below,',17,ink,'middle'); txt(500,573,'so it equals the signed height ratio. The full triangle has area 4.',17,ink,'middle'); txt(500,601,'Same affine rule: x = 4 × B weight,  y = 2 × C weight,  and the three weights sum to 1.',18,ink,'middle',true); txt(500,624,'At Q, the B and C weights already add to 1¼, so the A weight must be −¼.',17,blue,'middle');"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "barycentric",
+        "labelCount": 56,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0,
+        "strokeLabelRisks": [],
+        "croppedGeometryCount": 0,
+        "croppedGeometry": []
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 109,
+  "panels": [
+    {
+      "id": "barycentric",
+      "kind": "vector",
+      "readyMs": 109,
+      "renderMs": 109.12
+    }
+  ],
+  "totalMs": 109,
+  "charsPerSecond": 39439,
+  "status": "complete"
+}

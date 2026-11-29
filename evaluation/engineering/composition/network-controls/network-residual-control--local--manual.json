@@ -1,0 +1,189 @@
+{
+  "id": "network-residual-control",
+  "model": "local",
+  "mode": "local",
+  "condition": "manual",
+  "sourceBytes": 2025,
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "A Reverse Residual Edge Redirects the Earlier Assignment",
+      "roles": {
+        "used": [
+          "blue",
+          "Original Unit"
+        ],
+        "reversed": [
+          "orange",
+          "Cancel the Middle Edge"
+        ],
+        "updated": [
+          "teal",
+          "After Reassignment"
+        ]
+      },
+      "rows": [
+        "network",
+        "outcomes"
+      ],
+      "blocks": {
+        "network": {
+          "kind": "vector",
+          "height": 355,
+          "views": [
+            {
+              "label": "Augment in the Residual Graph",
+              "links": [
+                [
+                  "S",
+                  "B",
+                  "Send 1",
+                  "@updated"
+                ],
+                [
+                  "B",
+                  "A",
+                  "Undo 1",
+                  "@reversed"
+                ],
+                [
+                  "A",
+                  "T",
+                  "Send 1",
+                  "@updated"
+                ]
+              ]
+            },
+            {
+              "label": "Updated Flow in the Original Graph",
+              "links": [
+                [
+                  "S",
+                  "A",
+                  "1",
+                  "@used"
+                ],
+                [
+                  "A",
+                  "T",
+                  "1",
+                  "@used"
+                ],
+                [
+                  "S",
+                  "B",
+                  "1",
+                  "@updated"
+                ],
+                [
+                  "B",
+                  "T",
+                  "1",
+                  "@updated"
+                ]
+              ]
+            }
+          ],
+          "data": {
+            "nodes": {
+              "S": [
+                -2,
+                1,
+                "neutral"
+              ],
+              "A": [
+                0,
+                2,
+                "neutral"
+              ],
+              "B": [
+                0,
+                0,
+                "neutral"
+              ],
+              "T": [
+                2,
+                1,
+                "neutral"
+              ]
+            },
+            "directed": true
+          },
+          "program": "\nconst ink=colors.black.ink;\nconst palette=t=>colors[t.startsWith('@')?t.slice(1):t];\nconst hidden=new Set(view.hide||[]), ys=Object.values(data.nodes).map(n=>n[1]);\nconst ymin=Math.min(...ys), ymax=Math.max(...ys);\nconst at=key=>{const [x,y]=data.nodes[key];return [w/2+x*(w-100)/4,48+(ymax-y)*(h-96)/(ymax-ymin)];};\nconst near=(a,b,dist)=>{const s=Math.hypot(b[0]-a[0],b[1]-a[1]);return [\n a[0]+dist*(b[0]-a[0])/s,a[1]+dist*(b[1]-a[1])/s];};\nfor(const [a,b,label,tone] of view.links){\n if(hidden.has(a)||hidden.has(b))continue;\n const u=at(a),v=at(b),c=palette(tone).ink;\n const start=near(u,v,25), finish=near(v,u,25);\n if(data.directed)fig.arrow(start,finish,c);else fig.line(start,finish,c,2.6);\n if(label)fig.callout([(u[0]+v[0])/2,(u[1]+v[1])/2],label,c);\n}\nfor(const [key,[, ,tone]] of Object.entries(data.nodes)){\n if(hidden.has(key))continue;\n const [x,y]=at(key),color=palette(tone);\n fig.rect({x:x-22,y:y-18,width:44,height:36,rx:6,fill:color.fill,stroke:color.ink,'stroke-width':1.6});\n fig.text(x,y,key,19,color.ink);\n}\n"
+        },
+        "outcomes": {
+          "kind": "steps",
+          "style": "results",
+          "items": [
+            [
+              "Flow on A→B",
+              "0",
+              "@reversed",
+              "Undoing the old middle step frees both routes."
+            ],
+            [
+              "Flow Reaching T",
+              "2",
+              "@updated",
+              "One through A and one through B."
+            ]
+          ]
+        }
+      },
+      "height": 578,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "network",
+              "x": 24,
+              "width": 952,
+              "height": 355
+            }
+          ]
+        },
+        {
+          "top": 413,
+          "blocks": [
+            {
+              "id": "outcomes",
+              "x": 24,
+              "width": 952,
+              "height": 140
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 27,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 116,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 116,
+      "renderMs": 111.26
+    }
+  ],
+  "totalMs": 116,
+  "charsPerSecond": 17389,
+  "status": "complete"
+}

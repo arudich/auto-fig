@@ -1,0 +1,59 @@
+{
+  "id": "translation-deadband-width",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "without",
+  "sourceBatch": "composition/measurements-vector",
+  "source": "translation-deadband-width--sol--without.json",
+  "originalStatus": "complete",
+  "rawSha256": "880918ee166818474852dacdb97fba3000ead73741a7ab59a27bc137ae2c152e",
+  "rendererSha256": "426569a9d4d3cea6d4a12cb1bcecabf23a7ad05d35377049adae702fe14b5373",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Only the Command Beyond the Deadband Moves the Controller",
+      "height": 470,
+      "program": "const f=fig.frame([120,62,800,280],[-5,5],[-3.5,3.5]); const p=f.at; const blue=colors.blue.ink, teal=colors.teal.ink, orange=colors.orange.ink, ink='#172534', muted='#536373', grid='#dbe3e9'; const rect=(x,y,width,height,fill)=>draw('rect',{x,y,width,height,fill}); const dash=(a,b,color)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:color,'stroke-width':1.5,'stroke-dasharray':'5 5','stroke-opacity':0.65}); const text=(x,y,label,size,color=ink,anchor='middle')=>fig.text(x,y,label,size,color,anchor); const bold=(x,y,label,color=ink,size=17)=>draw('text',{x,y,fill:color,'font-size':size,'font-weight':700,'text-anchor':'middle'},label); rect(360,62,320,280,colors.teal.fill); for(const y of [-3,-2,-1,0,1,2,3]){fig.line(p(-5,y),p(5,y),y===0?'#8493a0':grid,y===0?1.5:1);text(105,p(-5,y)[1]+5,String(y).replace('-','−'),14,muted,'end');} fig.line([120,62],[120,342],'#8493a0',1.5); fig.line([120,342],[920,342],'#8493a0',1.5); text(120,39,'Motion $y$ (mm)',17,ink,'start'); text(920,389,'Command $x$ (mm)',17,ink,'end'); for(const x of [-4,-2,0,2,3,4]){const X=p(x,0)[0];fig.line([X,342],[X,348],'#8493a0',1.5);text(X,368,String(x).replace('-','−'),16,x===3?blue:Math.abs(x)===2?teal:muted);} for(const x of [-2,2])dash(p(x,-3.5),p(x,3.5),teal); dash(p(3,-3.5),p(3,1),blue); dash(p(-5,1),p(3,1),blue); fig.line(p(-2,0),p(-4.55,-2.55),orange,4); fig.arrow(p(-4.4,-2.4),p(-4.85,-2.85),orange); fig.line(p(-2,0),p(2,0),teal,6); fig.line(p(2,0),p(4.55,2.55),blue,4); fig.arrow(p(4.4,2.4),p(4.85,2.85),blue); for(const x of [-2,2]){const [X,Y]=p(x,0);fig.circle(X,Y,5.5,teal);} const [X,Y]=p(3,1);fig.circle(X,Y,8,'#ffffff');fig.circle(X,Y,5.5,blue); bold(520,129,'No Motion',teal,19); text(520,151,'$y=0$ for $−2\\le x\\le 2$',16,teal); bold(280,277,'Negative Motion',orange); text(280,299,'$y=x+2<0$',16,orange); bold(729,79,'Positive Motion',blue); text(729,101,'$y=x−2>0$',16,blue); text(785,168,'$y=1$ mm',17,blue,'start'); const bracket=(a,b,color)=>{fig.line([a,393],[a,417],color,1.6);fig.line([b,393],[b,417],color,1.6);fig.line([a,407],[b,407],color,1.8);}; bracket(360,680,teal); bracket(680,760,blue); for(const [x,c] of [[360,teal],[680,teal],[760,blue]])dash([x,375],[x,393],c); text(520,435,'$4$ mm Deadband',18,teal); text(720,435,'$1$ mm Beyond',18,blue);",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 24,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0,
+        "strokeLabelRisks": [
+          {
+            "text": "Positive Motion",
+            "primitive": "line"
+          },
+          {
+            "text": "Negative Motion",
+            "primitive": "line"
+          }
+        ],
+        "croppedGeometryCount": 0,
+        "croppedGeometry": []
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 131,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 131,
+      "renderMs": 130.97
+    }
+  ],
+  "totalMs": 131,
+  "charsPerSecond": 18633,
+  "status": "complete"
+}

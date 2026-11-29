@@ -1,0 +1,83 @@
+{
+  "id": "monotone-stack-witness",
+  "model": "gpt-6.2-sol",
+  "condition": "uncued",
+  "commands": [],
+  "prompt": "Using [5,2,4,3,6], show how scanning left to right with a decreasing stack assigns the next greater value to each index. Explain why the arrival of 6 can resolve several waiting values at once and why an item popped earlier gets a different next greater value.",
+  "instructionsSha256": "2045864578b183d9ccefb4ed256f5cbfc63dc52399de304d2563c2ed6755f8e9",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Using [5,2,4,3,6], show how scanning left to right with a decreasing stack assigns the next greater value to each index. Explain why the arrival of 6 can resolve several waiting values at once and why an item popped earlier gets a different next greater value."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 5027,
+  "usage": {
+    "input_tokens": 1391,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 701,
+    "output_tokens_details": {
+      "reasoning_tokens": 157
+    },
+    "total_tokens": 2092,
+    "attribution": {
+      "items": {
+        "msg_0516604fec8bcaeb016b0c3d47cef887d285888a38ef6b4ba8": {
+          "input_tokens": 75,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 75,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0516604fec8bcaeb016b0c3d4c7fec87d2a415d5b2fa11a0dd": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 544,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 544
+            }
+          ]
+        },
+        "rs_0516604fec8bcaeb016b0c3d4c473c87d2b26206beb55406f8": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 157
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1314,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "error": "Use at most four distinct states in one track.",
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"frames\",\n  \"headline\": \"How a Decreasing Stack Finds the Next Greater Value\",\n  \"title\": \"Illustrative Scan of [5, 2, 4, 3, 6]\",\n  \"x\": \"Input index (zero-based)\",\n  \"y\": \"Input value\",\n  \"limits\": [-0.5, 4.5, 1, 7],\n  \"points\": {\n    \"5\": [0, 5, \"neutral\"],\n    \"2\": [1, 2, \"neutral\"],\n    \"4\": [2, 4, \"orange\"],\n    \"3\": [3, 3, \"neutral\"],\n    \"6\": [4, 6, \"teal\"]\n  },\n  \"setup\": \"Scan left to right. While the arriving value is strictly greater than the stack top, pop that index and record the arriving value as its answer. Then push the arriving index.\",\n  \"frames\": [\n    {\n      \"focus\": [\"4\", \"6\"],\n      \"tracks\": [\n        {\n          \"label\": \"Popped → answer (pop order)\",\n          \"at\": [\"5\", \"2\", \"4\", \"3\", \"6\"],\n          \"states\": [\"—\", \"—\", \"2 → 4\", \"—\", \"3, 4, 5 → 6\"],\n          \"colors\": {\"2 → 4\": \"orange\", \"3, 4, 5 → 6\": \"teal\"}\n        },\n        {\n          \"label\": \"Stack values after push (bottom → top)\",\n          \"at\": [\"5\", \"2\", \"4\", \"3\", \"6\"],\n          \"states\": [\"[5]\", \"[5, 2]\", \"[5, 4]\", \"[5, 4, 3]\", \"[6]\"]\n        },\n        {\n          \"label\": \"Final answer at this index\",\n          \"at\": [\"5\", \"2\", \"4\", \"3\", \"6\"],\n          \"states\": [\"6\", \"4\", \"6\", \"6\", \"None\"],\n          \"colors\": {\"4\": \"orange\", \"6\": \"teal\"}\n        }\n      ]\n    }\n  ],\n  \"footer\": \"At index $4$, $6$ exceeds each newly exposed top: $3$, then $4$, then $5$. But $2$ is already gone: $4$ was the first larger value to its right, so $6$ cannot replace that answer.\"\n}",
+  "status": "failed",
+  "elapsedMs": 15178
+}

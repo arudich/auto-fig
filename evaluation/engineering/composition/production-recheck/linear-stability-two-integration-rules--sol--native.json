@@ -1,0 +1,402 @@
+{
+  "id": "linear-stability-two-integration-rules",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "native",
+  "sourceBatch": "composition/production-comparison",
+  "source": "linear-stability-two-integration-rules--sol--native.json",
+  "originalStatus": "complete",
+  "rawSha256": "c14aa6af0cab9e4f5ac259d26f7616e71ef628626c6ddda97519a088a89550a7",
+  "rendererSha256": "a92d35849021814548fe929d39a06337463cc52242cddca4e62080323ea10793",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "One Step Size, Two Stability Outcomes",
+      "roles": {
+        "exact": [
+          "black",
+          "Exact solution"
+        ],
+        "explicit": [
+          "orange",
+          "Explicit Euler"
+        ],
+        "backward": [
+          "blue",
+          "Backward Euler"
+        ]
+      },
+      "rows": [
+        [
+          "plot"
+        ],
+        [
+          "samples"
+        ],
+        [
+          "exactRule",
+          "explicitRule",
+          "backwardRule"
+        ]
+      ],
+      "blocks": {
+        "plot": {
+          "kind": "frames",
+          "title": "$y'=-4y$, $y(0)=1$, step size $h=0.6$",
+          "limits": [
+            -0.08,
+            2.5,
+            -3.2,
+            4.25
+          ],
+          "x": "$t$",
+          "y": "$y$",
+          "base": [
+            [
+              "guide",
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2.4,
+                  0
+                ]
+              ],
+              "",
+              "neutral"
+            ],
+            [
+              "path",
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0.6,
+                  -1.4
+                ],
+                [
+                  1.2,
+                  1.96
+                ],
+                [
+                  1.8,
+                  -2.744
+                ],
+                [
+                  2.4,
+                  3.8416
+                ]
+              ],
+              "",
+              "@explicit"
+            ],
+            [
+              "path",
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0.6,
+                  0.294118
+                ],
+                [
+                  1.2,
+                  0.086505
+                ],
+                [
+                  1.8,
+                  0.025443
+                ],
+                [
+                  2.4,
+                  0.007483
+                ]
+              ],
+              "",
+              "@backward"
+            ],
+            [
+              "curve",
+              [
+                "exp(-4*x)",
+                [
+                  0,
+                  2.4
+                ]
+              ],
+              "",
+              "@exact"
+            ],
+            [
+              "points",
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0.6,
+                  -1.4
+                ],
+                [
+                  1.2,
+                  1.96
+                ],
+                [
+                  1.8,
+                  -2.744
+                ],
+                [
+                  2.4,
+                  3.8416
+                ]
+              ],
+              "",
+              "@explicit"
+            ],
+            [
+              "points",
+              [
+                [
+                  0.6,
+                  0.294118
+                ],
+                [
+                  1.2,
+                  0.086505
+                ],
+                [
+                  1.8,
+                  0.025443
+                ],
+                [
+                  2.4,
+                  0.007483
+                ]
+              ],
+              "",
+              "@backward"
+            ]
+          ],
+          "frames": [
+            {}
+          ]
+        },
+        "samples": {
+          "kind": "matrix",
+          "title": "Samples on the Same Time Grid",
+          "cols": [
+            "$t=0$",
+            "$0.6$",
+            "$1.2$",
+            "$1.8$",
+            "$2.4$"
+          ],
+          "rows": [
+            "Exact",
+            "Explicit Euler",
+            "Backward Euler"
+          ],
+          "values": [
+            [
+              [
+                1,
+                "@exact"
+              ],
+              [
+                "0.09072",
+                "@exact"
+              ],
+              [
+                "0.008230",
+                "@exact"
+              ],
+              [
+                "0.0007466",
+                "@exact"
+              ],
+              [
+                "0.00006773",
+                "@exact"
+              ]
+            ],
+            [
+              [
+                1,
+                "@explicit"
+              ],
+              [
+                "−1.4",
+                "@explicit"
+              ],
+              [
+                "1.96",
+                "@explicit"
+              ],
+              [
+                "−2.744",
+                "@explicit"
+              ],
+              [
+                "3.8416",
+                "@explicit"
+              ]
+            ],
+            [
+              [
+                1,
+                "@backward"
+              ],
+              [
+                "0.2941",
+                "@backward"
+              ],
+              [
+                "0.08651",
+                "@backward"
+              ],
+              [
+                "0.02544",
+                "@backward"
+              ],
+              [
+                "0.007483",
+                "@backward"
+              ]
+            ]
+          ]
+        },
+        "exactRule": {
+          "kind": "steps",
+          "title": "Exact Solution",
+          "items": [
+            [
+              "Continuous decay",
+              "$y(t)=e^{-4t}$ stays positive and tends to zero.",
+              "@exact"
+            ],
+            [
+              "Stability test",
+              "For $y_{n+1}=R y_n$, the magnitude shrinks exactly when $|R|<1$."
+            ]
+          ]
+        },
+        "explicitRule": {
+          "kind": "steps",
+          "title": "Explicit Euler",
+          "items": [
+            [
+              "Use the old slope",
+              "$y_{n+1}=y_n-4hy_n=(1-4h)y_n$.",
+              "@explicit"
+            ],
+            [
+              "Flips and grows",
+              "$R=-1.4$: the sign flips and the magnitude grows by $1.4$ each step. $|1-4h|<1$ requires $0<h<0.5$.",
+              "@explicit"
+            ]
+          ]
+        },
+        "backwardRule": {
+          "kind": "steps",
+          "title": "Backward Euler",
+          "items": [
+            [
+              "Use the new slope",
+              "$y_{n+1}=y_n-4hy_{n+1}$, so $y_{n+1}=y_n/(1+4h)$.",
+              "@backward"
+            ],
+            [
+              "Stays positive and shrinks",
+              "$R=1/3.4\\approx0.2941$. For every $h>0$, $0<R<1$.",
+              "@backward"
+            ]
+          ]
+        }
+      },
+      "height": 1029,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "plot",
+              "x": 24,
+              "width": 952,
+              "height": 421
+            }
+          ]
+        },
+        {
+          "top": 479,
+          "blocks": [
+            {
+              "id": "samples",
+              "x": 24,
+              "width": 952,
+              "height": 197
+            }
+          ]
+        },
+        {
+          "top": 701,
+          "blocks": [
+            {
+              "id": "exactRule",
+              "x": 24,
+              "width": 285,
+              "height": 300
+            },
+            {
+              "id": "explicitRule",
+              "x": 335,
+              "width": 331,
+              "height": 303
+            },
+            {
+              "id": "backwardRule",
+              "x": 692,
+              "width": 284,
+              "height": 299
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 64,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 248,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 248,
+      "renderMs": 6.99
+    }
+  ],
+  "totalMs": 248,
+  "charsPerSecond": 10824,
+  "status": "complete"
+}

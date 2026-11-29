@@ -1,0 +1,152 @@
+{
+  "id": "monotone-stack-witness",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "uncued",
+  "sourceBatch": "composition/layout-cue",
+  "source": "monotone-stack-witness--sol--uncued.json",
+  "originalStatus": "failed",
+  "rawSha256": "ee03f3ea08584256946cbe2159592986debded45e65f3e0becc05087aff37583",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "How a Decreasing Stack Finds the Next Greater Value",
+      "title": "Illustrative Scan of [5, 2, 4, 3, 6]",
+      "x": "Input index (zero-based)",
+      "y": "Input value",
+      "limits": [
+        -0.5,
+        4.5,
+        1,
+        7
+      ],
+      "points": {
+        "5": [
+          0,
+          5,
+          "neutral"
+        ],
+        "2": [
+          1,
+          2,
+          "neutral"
+        ],
+        "4": [
+          2,
+          4,
+          "orange"
+        ],
+        "3": [
+          3,
+          3,
+          "neutral"
+        ],
+        "6": [
+          4,
+          6,
+          "teal"
+        ]
+      },
+      "setup": "Scan left to right. While the arriving value is strictly greater than the stack top, pop that index and record the arriving value as its answer. Then push the arriving index.",
+      "frames": [
+        {
+          "focus": [
+            "4",
+            "6"
+          ],
+          "tracks": [
+            {
+              "label": "Popped → answer (pop order)",
+              "at": [
+                "5",
+                "2",
+                "4",
+                "3",
+                "6"
+              ],
+              "states": [
+                "—",
+                "—",
+                "2 → 4",
+                "—",
+                "3, 4, 5 → 6"
+              ],
+              "colors": {
+                "2 → 4": "orange",
+                "3, 4, 5 → 6": "teal"
+              }
+            },
+            {
+              "label": "Stack values after push (bottom → top)",
+              "at": [
+                "5",
+                "2",
+                "4",
+                "3",
+                "6"
+              ],
+              "states": [
+                "[5]",
+                "[5, 2]",
+                "[5, 4]",
+                "[5, 4, 3]",
+                "[6]"
+              ]
+            },
+            {
+              "label": "Final answer at this index",
+              "at": [
+                "5",
+                "2",
+                "4",
+                "3",
+                "6"
+              ],
+              "states": [
+                "6",
+                "4",
+                "6",
+                "6",
+                "None"
+              ],
+              "colors": {
+                "4": "orange",
+                "6": "teal"
+              }
+            }
+          ]
+        }
+      ],
+      "footer": "At index $4$, $6$ exceeds each newly exposed top: $3$, then $4$, then $5$. But $2$ is already gone: $4$ was the first larger value to its right, so $6$ cannot replace that answer.",
+      "height": 751,
+      "span": "full"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 44,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 197,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 197,
+      "renderMs": 11.28
+    }
+  ],
+  "totalMs": 197,
+  "charsPerSecond": 7737,
+  "status": "complete"
+}

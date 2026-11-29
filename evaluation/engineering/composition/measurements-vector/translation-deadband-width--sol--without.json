@@ -1,0 +1,139 @@
+{
+  "id": "translation-deadband-width",
+  "model": "gpt-6.2-sol",
+  "condition": "without",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Only the Command Beyond the Deadband Moves the Controller",
+      "height": 470,
+      "program": "const f=fig.frame([120,62,800,280],[-5,5],[-3.5,3.5]); const p=f.at; const blue=colors.blue.ink, teal=colors.teal.ink, orange=colors.orange.ink, ink='#172534', muted='#536373', grid='#dbe3e9'; const rect=(x,y,width,height,fill)=>draw('rect',{x,y,width,height,fill}); const dash=(a,b,color)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:color,'stroke-width':1.5,'stroke-dasharray':'5 5','stroke-opacity':0.65}); const text=(x,y,label,size,color=ink,anchor='middle')=>fig.text(x,y,label,size,color,anchor); const bold=(x,y,label,color=ink,size=17)=>draw('text',{x,y,fill:color,'font-size':size,'font-weight':700,'text-anchor':'middle'},label); rect(360,62,320,280,colors.teal.fill); for(const y of [-3,-2,-1,0,1,2,3]){fig.line(p(-5,y),p(5,y),y===0?'#8493a0':grid,y===0?1.5:1);text(105,p(-5,y)[1]+5,String(y).replace('-','−'),14,muted,'end');} fig.line([120,62],[120,342],'#8493a0',1.5); fig.line([120,342],[920,342],'#8493a0',1.5); text(120,39,'Motion $y$ (mm)',17,ink,'start'); text(920,389,'Command $x$ (mm)',17,ink,'end'); for(const x of [-4,-2,0,2,3,4]){const X=p(x,0)[0];fig.line([X,342],[X,348],'#8493a0',1.5);text(X,368,String(x).replace('-','−'),16,x===3?blue:Math.abs(x)===2?teal:muted);} for(const x of [-2,2])dash(p(x,-3.5),p(x,3.5),teal); dash(p(3,-3.5),p(3,1),blue); dash(p(-5,1),p(3,1),blue); fig.line(p(-2,0),p(-4.55,-2.55),orange,4); fig.arrow(p(-4.4,-2.4),p(-4.85,-2.85),orange); fig.line(p(-2,0),p(2,0),teal,6); fig.line(p(2,0),p(4.55,2.55),blue,4); fig.arrow(p(4.4,2.4),p(4.85,2.85),blue); for(const x of [-2,2]){const [X,Y]=p(x,0);fig.circle(X,Y,5.5,teal);} const [X,Y]=p(3,1);fig.circle(X,Y,8,'#ffffff');fig.circle(X,Y,5.5,blue); bold(520,129,'No Motion',teal,19); text(520,151,'$y=0$ for $−2\\le x\\le 2$',16,teal); bold(280,277,'Negative Motion',orange); text(280,299,'$y=x+2<0$',16,orange); bold(729,79,'Positive Motion',blue); text(729,101,'$y=x−2>0$',16,blue); text(785,168,'$y=1$ mm',17,blue,'start'); const bracket=(a,b,color)=>{fig.line([a,393],[a,417],color,1.6);fig.line([b,393],[b,417],color,1.6);fig.line([a,407],[b,407],color,1.8);}; bracket(360,680,teal); bracket(680,760,blue); for(const [x,c] of [[360,teal],[680,teal],[760,blue]])dash([x,375],[x,393],c); text(520,435,'$4$ mm Deadband',18,teal); text(720,435,'$1$ mm Beyond',18,blue);",
+      "title": ""
+    }
+  ],
+  "prompt": "Explain the deadband of a positioning controller. Its response is y=x+2 for x<−2 mm, y=0 between −2 and 2 mm inclusive, and y=x−2 for x>2 mm. Show the interval of commands swallowed by the rule, how far an input of 3 mm lies beyond it, and the positive and negative motion directions outside it. Keep the width of the quiet zone and the remaining command tied to the plotted evidence.",
+  "instructionsSha256": "18ae3754222c66fe3f3d550da5eb810d9a2be7c32414e6426c1788299462933c",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain the deadband of a positioning controller. Its response is y=x+2 for x<−2 mm, y=0 between −2 and 2 mm inclusive, and y=x−2 for x>2 mm. Show the interval of commands swallowed by the rule, how far an input of 3 mm lies beyond it, and the positive and negative motion directions outside it. Keep the width of the quiet zone and the remaining command tied to the plotted evidence."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "b80bcc9df09b150f15987e4594de75585e1db2b2434709ddbf6a708e2a37e3b2",
+  "firstTextMs": 13849,
+  "firstRenderedPanelMs": 33674,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 33674,
+      "renderMs": 201.07
+    }
+  ],
+  "usage": {
+    "input_tokens": 1610,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1622,
+    "output_tokens_details": {
+      "reasoning_tokens": 587
+    },
+    "total_tokens": 3232,
+    "attribution": {
+      "items": {
+        "msg_00fcdb5edc0cbe04016b0c5078f7d887d2a948b5a4e14fa349": {
+          "input_tokens": 112,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 112,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_00fcdb5edc0cbe04016b0c50866ec487d2b5233cbd502f3010": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1035,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1035
+            }
+          ]
+        },
+        "rs_00fcdb5edc0cbe04016b0c5084d51087d29ffbae71622b79fc": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 516
+        },
+        "rs_00fcdb5edc0cbe04016b0c50865e0487d2b358ebe3419dd2cd": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 71
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1496,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 33675,
+  "charsPerSecond": 123,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Only the Command Beyond the Deadband Moves the Controller\",\n  \"height\": 470,\n  \"program\": \"const f=fig.frame([120,62,800,280],[-5,5],[-3.5,3.5]); const p=f.at; const blue=colors.blue.ink, teal=colors.teal.ink, orange=colors.orange.ink, ink='#172534', muted='#536373', grid='#dbe3e9'; const rect=(x,y,width,height,fill)=>draw('rect',{x,y,width,height,fill}); const dash=(a,b,color)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:color,'stroke-width':1.5,'stroke-dasharray':'5 5','stroke-opacity':0.65}); const text=(x,y,label,size,color=ink,anchor='middle')=>fig.text(x,y,label,size,color,anchor); const bold=(x,y,label,color=ink,size=17)=>draw('text',{x,y,fill:color,'font-size':size,'font-weight':700,'text-anchor':'middle'},label); rect(360,62,320,280,colors.teal.fill); for(const y of [-3,-2,-1,0,1,2,3]){fig.line(p(-5,y),p(5,y),y===0?'#8493a0':grid,y===0?1.5:1);text(105,p(-5,y)[1]+5,String(y).replace('-','−'),14,muted,'end');} fig.line([120,62],[120,342],'#8493a0',1.5); fig.line([120,342],[920,342],'#8493a0',1.5); text(120,39,'Motion $y$ (mm)',17,ink,'start'); text(920,389,'Command $x$ (mm)',17,ink,'end'); for(const x of [-4,-2,0,2,3,4]){const X=p(x,0)[0];fig.line([X,342],[X,348],'#8493a0',1.5);text(X,368,String(x).replace('-','−'),16,x===3?blue:Math.abs(x)===2?teal:muted);} for(const x of [-2,2])dash(p(x,-3.5),p(x,3.5),teal); dash(p(3,-3.5),p(3,1),blue); dash(p(-5,1),p(3,1),blue); fig.line(p(-2,0),p(-4.55,-2.55),orange,4); fig.arrow(p(-4.4,-2.4),p(-4.85,-2.85),orange); fig.line(p(-2,0),p(2,0),teal,6); fig.line(p(2,0),p(4.55,2.55),blue,4); fig.arrow(p(4.4,2.4),p(4.85,2.85),blue); for(const x of [-2,2]){const [X,Y]=p(x,0);fig.circle(X,Y,5.5,teal);} const [X,Y]=p(3,1);fig.circle(X,Y,8,'#ffffff');fig.circle(X,Y,5.5,blue); bold(520,129,'No Motion',teal,19); text(520,151,'$y=0$ for $−2\\\\le x\\\\le 2$',16,teal); bold(280,277,'Negative Motion',orange); text(280,299,'$y=x+2<0$',16,orange); bold(729,79,'Positive Motion',blue); text(729,101,'$y=x−2>0$',16,blue); text(785,168,'$y=1$ mm',17,blue,'start'); const bracket=(a,b,color)=>{fig.line([a,393],[a,417],color,1.6);fig.line([b,393],[b,417],color,1.6);fig.line([a,407],[b,407],color,1.8);}; bracket(360,680,teal); bracket(680,760,blue); for(const [x,c] of [[360,teal],[680,teal],[760,blue]])dash([x,375],[x,393],c); text(520,435,'$4$ mm Deadband',18,teal); text(720,435,'$1$ mm Beyond',18,blue);\"\n}",
+  "status": "complete",
+  "elapsedMs": 33675,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 24,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 24,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "translation-deadband-width--sol--without.png",
+    "sha256": "f082cf50a2ad83879836417208b5f47cc777f35d754efaa3fc175e012a2aca7c"
+  }
+}

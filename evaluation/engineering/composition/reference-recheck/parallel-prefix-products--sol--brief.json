@@ -1,0 +1,203 @@
+{
+  "id": "parallel-prefix-products",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "brief",
+  "sourceBatch": "composition/reference",
+  "source": "parallel-prefix-products--sol--brief.json",
+  "originalStatus": "failed",
+  "rawSha256": "888f90450eb4f9ce6fcc24bbbc30bca11fc43603b3297b24f0fc641cdde4f81b",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Inclusive Parallel Prefix Product: Each Snapshot Round Doubles the Coverage",
+      "roles": {
+        "last": [
+          "teal",
+          "Rightmost partial product"
+        ],
+        "wrong": [
+          "red",
+          "Incorrect same-round read"
+        ]
+      },
+      "blocks": {
+        "rounds": {
+          "kind": "matrix",
+          "title": "Start With One Factor per Slot; Read Only From the Previous Row",
+          "cols": [
+            "Slot 0",
+            "Slot 1",
+            "Slot 2",
+            "Slot 3",
+            "Slot 4",
+            "Slot 5",
+            "Slot 6",
+            "Slot 7"
+          ],
+          "rows": [
+            "Input",
+            "$k=0$: offset 1",
+            "$k=1$: offset 2",
+            "$k=2$: offset 4"
+          ],
+          "values": [
+            [
+              2,
+              3,
+              5,
+              7,
+              11,
+              13,
+              17,
+              [
+                19,
+                "@last"
+              ]
+            ],
+            [
+              2,
+              6,
+              15,
+              35,
+              77,
+              143,
+              221,
+              [
+                323,
+                "@last"
+              ]
+            ],
+            [
+              2,
+              6,
+              30,
+              210,
+              1155,
+              5005,
+              17017,
+              [
+                46189,
+                "@last"
+              ]
+            ],
+            [
+              2,
+              6,
+              30,
+              210,
+              2310,
+              30030,
+              510510,
+              [
+                9699690,
+                "@last"
+              ]
+            ]
+          ]
+        },
+        "coverage": {
+          "kind": "steps",
+          "title": "Why the Coverage Doubles",
+          "items": [
+            [
+              "Join neighboring blocks",
+              "At offset $d=2^k$, the old product at slot $i$ covers up to $d$ factors ending at $i$. Its left partner ends at $i-d$, just before that block starts. The blocks touch without overlapping, so their product covers up to $2d$ factors.",
+              "@last"
+            ],
+            [
+              "Stop at the left edge",
+              "A missing partner means the slot already reaches slot 0. At slot 7, coverage grows from $1$ to $2$ to $4$ to $8$ factors. The final row gives the product from slot 0 through each slot, inclusive.",
+              "@last"
+            ]
+          ]
+        },
+        "hazard": {
+          "kind": "steps",
+          "title": "Why Same-Round Reads Break the Result",
+          "items": [
+            [
+              "Correct snapshot read at slot 2",
+              "In round $k=0$, slot 2 uses the old value at slot 1: $5\\times 3=15$.",
+              "blue"
+            ],
+            [
+              "Wrong left-to-right overwrite",
+              "If slot 1 has already been overwritten with $2\\times 3=6$, slot 2 gets $5\\times 6=30$. The extra factor $2$ arrived a round early. In the next round, slot 2 multiplies by slot 0 and gets $60$ instead of $30$, counting the $2$ twice.",
+              "@wrong"
+            ]
+          ]
+        }
+      },
+      "rows": [
+        [
+          "rounds"
+        ],
+        [
+          "coverage",
+          "hazard"
+        ]
+      ],
+      "height": 783,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "rounds",
+              "x": 24,
+              "width": 952,
+              "height": 235
+            }
+          ]
+        },
+        {
+          "top": 293,
+          "blocks": [
+            {
+              "id": "coverage",
+              "x": 24,
+              "width": 463,
+              "height": 465
+            },
+            {
+              "id": "hazard",
+              "x": 513,
+              "width": 463,
+              "height": 395
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 73,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 404,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 404,
+      "renderMs": 3.15
+    }
+  ],
+  "totalMs": 404,
+  "charsPerSecond": 5216,
+  "status": "complete"
+}

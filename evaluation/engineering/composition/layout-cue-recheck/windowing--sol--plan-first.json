@@ -1,0 +1,47 @@
+{
+  "id": "windowing",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "plan-first",
+  "sourceBatch": "composition/layout-cue",
+  "source": "windowing--sol--plan-first.json",
+  "originalStatus": "complete",
+  "rawSha256": "ff53b4e48ed9a943f062df4f0039b5a09818192d2651fb237a7a0f2453ac3d47",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Window Tapering Lowers Sidelobes but Widens the Main Lobe",
+      "title": "",
+      "key": "Blue: rectangular window · Orange: Hann window",
+      "height": 746,
+      "program": "const blue='#245ca6', orange='#b94e13', ink='#17212d', gray='#566471', grid='#dbe2e8'; const T=0.1, f0=100; const tx=t=>120+(t+65)*710/130, wy=v=>211-100*v; const fx=d=>105+(d+65)*710/130, sy=d=>366-d*3.6; const ln=(x1,y1,x2,y2,c=grid,s=1)=>fig.line([x1,y1],[x2,y2],c,s); const txt=(x,y,s,n=16,c=ink,a='middle')=>fig.text(x,y,s,n,c,a); const sample=(a,b,n,X,Y)=>Array.from({length:n+1},(_,i)=>{const t=a+(b-a)*i/n;return [X(t),Y(t)];}); const rect=t=>1, hann=t=>0.5+0.5*Math.cos(2*Math.PI*t/(1000*T)); const sinc=u=>Math.abs(u)<1e-10?1:Math.sin(Math.PI*u)/(Math.PI*u); const R=u=>sinc(u), H=u=>sinc(u)+0.5*(sinc(u-1)+sinc(u+1)); const db=(F,d)=>20*Math.log10(Math.max(1e-15,Math.abs(F(d*T)))); txt(55,31,'1   Multiply the same sinusoid by two windows',22,ink,'start'); txt(55,62,'Worked example: $x(t)=e^{i2\\pi f_0t}$, $f_0=100$ Hz. Both windows are zero outside the same $T=100$ ms segment.',16,gray,'start'); for(const a of [0,0.5,1]){ln(120,wy(a),830,wy(a));txt(108,wy(a)+5,String(a),14,gray,'end');} txt(108,91,'$w(t)$',16,ink,'end'); ln(120,111,120,211,gray); for(const t of [-50,0,50]){ln(tx(t),211,tx(t),218,gray);txt(tx(t),238,String(t).replace('-','−'),14,gray);} txt(835,237,'Time (ms)',15,ink,'end'); fig.path([[tx(-65),wy(0)],[tx(-50),wy(0)],...sample(-50,50,2,tx,t=>wy(rect(t))),[tx(50),wy(0)],[tx(65),wy(0)]],blue,'none',3); fig.path(sample(-50,50,240,tx,t=>wy(hann(t))),orange,'none',3); txt(tx(-34),102,'Rectangular: abrupt edges',15,blue,'start'); txt(tx(28),151,'Hann: smooth taper to zero',15,orange,'start'); ln(55,266,945,266); txt(55,298,'2   Read the spectral trade-off',22,ink,'start'); txt(55,327,'Multiplication by $w(t)$ gives a copy of its spectrum centered at $f_0$: $Y(f)=W(f-f_0)$.',16,gray,'start'); txt(105,352,'Magnitude relative to each peak (dB)',15,ink,'start'); for(const d of [0,-20,-40,-60]){ln(105,sy(d),815,sy(d));txt(93,sy(d)+5,String(d).replace('-','−'),14,gray,'end');} ln(105,366,105,sy(-65),gray); ln(105,sy(-65),815,sy(-65),gray); for(const d of [-60,-40,-20,0,20,40,60]){ln(fx(d),sy(-65),fx(d),sy(-65)+6,gray);txt(fx(d),624,String(d).replace('-','−'),14,gray);} const dProbe=45; draw('line',{x1:fx(dProbe),y1:366,x2:fx(dProbe),y2:sy(-65),stroke:'#93a0ac','stroke-width':1,'stroke-dasharray':'4 4'}); const spectrum=(F,c)=>{let seg=[]; const flush=()=>{if(seg.length>1)fig.path(seg,c,'none',2.6);seg=[];}; for(let i=0;i<=2600;i++){const d=-65+i/20, y=db(F,d); if(y>=-65)seg.push([fx(d),sy(y)]);else flush();}flush();}; spectrum(R,blue); spectrum(H,orange); txt(835,390,'At +45 Hz',15,gray,'start'); for(const [F,c] of [[R,blue],[H,orange]]){const d=db(F,dProbe), y=sy(d);fig.circle(fx(dProbe),y,4.5,c);ln(fx(dProbe)+7,y,827,y,c,1.2);txt(835,y+5,'−'+Math.abs(d).toFixed(1)+' dB',16,c,'start');} txt(460,650,'Frequency offset from the sinusoid, $f-f_0$ (Hz)',16); const span=(a,b,y,c,label)=>{ln(fx(a),y,fx(b),y,c,2);ln(fx(a),y-5,fx(a),y+5,c,2);ln(fx(b),y-5,fx(b),y+5,c,2);txt(fx(b)+12,y+5,label,15,c,'start');}; span(-10,10,680,blue,'20 Hz between first nulls'); span(-20,20,709,orange,'40 Hz between first nulls');"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 32,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 162,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 162,
+      "renderMs": 161.85
+    }
+  ],
+  "totalMs": 162,
+  "charsPerSecond": 20390,
+  "status": "complete"
+}

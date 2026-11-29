@@ -1,0 +1,133 @@
+{
+  "id": "queue-counts-to-backlog",
+  "model": "gpt-6.2-sol",
+  "condition": "gap",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "The Gap Is the Backlog",
+      "height": 520,
+      "program": "const blue=colors.blue.ink, teal=colors.teal.ink, orange=colors.orange.ink, ink=colors.black.ink; fig.line([92,27],[124,27],blue,4); fig.text(135,32,'Arrivals $A(t)$',18,blue,'start'); fig.line([316,27],[348,27],teal,4); fig.text(359,32,'Completions $D(t)$',18,teal,'start'); fig.text(945,32,'Backlog $B(t)=A(t)-D(t)$',18,orange,'end'); const f=fig.axes([92,65,840,302],{x:[0,7.4],y:[0,13.5],xLabel:'Time $t$',yLabel:'Cumulative count',xTicks:[0,1,2,3,4,5,6,7],yTicks:[0,2,4,6,8,10,12]}); f.band(t=>3*t,t=>2*t,0,4,colors.orange.fill); f.band(t=>12,t=>2*t,4,6,colors.orange.fill); f.path([[0,0],[4,12],[6,12]],blue,undefined,4); f.path([[0,0],[6,12]],teal,undefined,4); const p=f.at(6,12), q=f.at(7.4,12); fig.line(p,q,blue,4); draw('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:teal,'stroke-width':4,'stroke-dasharray':'8 7'}); for(const [t,a,d] of [[2,6,4],[4,12,8]]){ f.gap([t,d],[t,a],String(a-d),orange); for(const [v,c] of [[a,blue],[d,teal]]){const s=f.at(t,v); fig.circle(s[0],s[1],4.5,c);} } fig.circle(p[0],p[1],5,ink); fig.line([p[0],p[1]+7],[p[0],p[1]+30],ink,1.3); fig.text(p[0],p[1]+50,'Queue empties',17,ink,'middle'); fig.text(p[0],p[1]+73,'$t=6$: both at 12',16,ink,'middle'); fig.line([92,420],[932,420],colors.neutral.ink,1); fig.text(92,451,'At $t=2$',19,orange,'start'); fig.text(92,481,'$6-4=2$ unfinished',17,ink,'start'); fig.text(309,451,'At $t=4$',19,orange,'start'); fig.text(309,481,'$12-8=4$ unfinished',17,ink,'start'); fig.text(535,451,'From $t=4$ to $t=6$',19,orange,'start'); fig.text(535,479,'Arrivals stop; completions continue at 2 per unit.',17,ink,'start'); fig.text(535,503,'The gap shrinks to zero and stays there.',17,ink,'start');",
+      "title": ""
+    }
+  ],
+  "prompt": "Show how to read the size and fate of a waiting queue from cumulative counts. Arrivals are A(t)=3t from t=0 to 4 and stay at 12 thereafter. Completions are D(t)=2t until t=6 and then stay at 12. Treat unfinished work as backlog. Explain what the backlog is at t=2 and t=4 and why it then drains. Make it possible to recover the two values directly from the traces and see when the queue empties.",
+  "instructionsSha256": "d03ad504e91e0ecb434e8790ed4a7f27cba01ff0e36146d25b4ad5b7476c5ffb",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Show how to read the size and fate of a waiting queue from cumulative counts. Arrivals are A(t)=3t from t=0 to 4 and stay at 12 thereafter. Completions are D(t)=2t until t=6 and then stay at 12. Treat unfinished work as backlog. Explain what the backlog is at t=2 and t=4 and why it then drains. Make it possible to recover the two values directly from the traces and see when the queue empties."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "b80bcc9df09b150f15987e4594de75585e1db2b2434709ddbf6a708e2a37e3b2",
+  "firstTextMs": 4361,
+  "firstRenderedPanelMs": 19612,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 19612,
+      "renderMs": 247.3
+    }
+  ],
+  "usage": {
+    "input_tokens": 1674,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 904,
+    "output_tokens_details": {
+      "reasoning_tokens": 140
+    },
+    "total_tokens": 2578,
+    "attribution": {
+      "items": {
+        "msg_015931a51a1feaba016b0c5078ffe087d2a2fa9c14a7d0f11d": {
+          "input_tokens": 120,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 120,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_015931a51a1feaba016b0c507cdeec87d2afa99f399c4c4582": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 764,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 764
+            }
+          ]
+        },
+        "rs_015931a51a1feaba016b0c507cdeec87d2b789ea91088d413e": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 140
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1552,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 19613,
+  "charsPerSecond": 118,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"The Gap Is the Backlog\",\n  \"height\": 520,\n  \"program\": \"const blue=colors.blue.ink, teal=colors.teal.ink, orange=colors.orange.ink, ink=colors.black.ink; fig.line([92,27],[124,27],blue,4); fig.text(135,32,'Arrivals $A(t)$',18,blue,'start'); fig.line([316,27],[348,27],teal,4); fig.text(359,32,'Completions $D(t)$',18,teal,'start'); fig.text(945,32,'Backlog $B(t)=A(t)-D(t)$',18,orange,'end'); const f=fig.axes([92,65,840,302],{x:[0,7.4],y:[0,13.5],xLabel:'Time $t$',yLabel:'Cumulative count',xTicks:[0,1,2,3,4,5,6,7],yTicks:[0,2,4,6,8,10,12]}); f.band(t=>3*t,t=>2*t,0,4,colors.orange.fill); f.band(t=>12,t=>2*t,4,6,colors.orange.fill); f.path([[0,0],[4,12],[6,12]],blue,undefined,4); f.path([[0,0],[6,12]],teal,undefined,4); const p=f.at(6,12), q=f.at(7.4,12); fig.line(p,q,blue,4); draw('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:teal,'stroke-width':4,'stroke-dasharray':'8 7'}); for(const [t,a,d] of [[2,6,4],[4,12,8]]){ f.gap([t,d],[t,a],String(a-d),orange); for(const [v,c] of [[a,blue],[d,teal]]){const s=f.at(t,v); fig.circle(s[0],s[1],4.5,c);} } fig.circle(p[0],p[1],5,ink); fig.line([p[0],p[1]+7],[p[0],p[1]+30],ink,1.3); fig.text(p[0],p[1]+50,'Queue empties',17,ink,'middle'); fig.text(p[0],p[1]+73,'$t=6$: both at 12',16,ink,'middle'); fig.line([92,420],[932,420],colors.neutral.ink,1); fig.text(92,451,'At $t=2$',19,orange,'start'); fig.text(92,481,'$6-4=2$ unfinished',17,ink,'start'); fig.text(309,451,'At $t=4$',19,orange,'start'); fig.text(309,481,'$12-8=4$ unfinished',17,ink,'start'); fig.text(535,451,'From $t=4$ to $t=6$',19,orange,'start'); fig.text(535,479,'Arrivals stop; completions continue at 2 per unit.',17,ink,'start'); fig.text(535,503,'The gap shrinks to zero and stays there.',17,ink,'start');\"\n}",
+  "status": "complete",
+  "elapsedMs": 19613,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 31,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 31,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "queue-counts-to-backlog--sol--gap.png",
+    "sha256": "e7b930b8929a0fc412bd7a1b4fe86540bdc66eb919b33ea10b43f04e52241b97"
+  }
+}

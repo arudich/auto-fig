@@ -1,0 +1,50 @@
+{
+  "id": "translation-deadband-width",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "gap",
+  "sourceBatch": "composition/measurements-vector",
+  "source": "translation-deadband-width--sol--gap.json",
+  "originalStatus": "complete",
+  "rawSha256": "7fe560082edc15ddfbb44d05567bc2eac7906788f5b9ac37dfe86880bb9a0a5f",
+  "rendererSha256": "426569a9d4d3cea6d4a12cb1bcecabf23a7ad05d35377049adae702fe14b5373",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Only the Command Beyond the Deadband Moves",
+      "height": 475,
+      "program": "const teal=colors.teal.ink, blue=colors.blue.ink, purple=colors.purple.ink, gray=colors.neutral.ink; const f=fig.axes([110,38,770,355],{x:[-5,5],y:[-3.5,3.5],xLabel:'Command x (mm)',yLabel:'Motion y (mm)',xTicks:[-4,-2,0,2,3,4],yTicks:[-3,-2,-1,0,1,2,3]}); const dash=(a,b,c)=>{const [x1,y1]=f.at(...a),[x2,y2]=f.at(...b);draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':1.5,'stroke-dasharray':'5 5',opacity:0.75});}; const label=(x,y,s,size,c,anchor='middle')=>{const [a,b]=f.at(x,y);fig.text(a,b,s,size,c,anchor);}; const dot=(x,y,r,c)=>{const [a,b]=f.at(x,y);fig.circle(a,b,r,c);}; const dim=(a,b,y,c)=>{f.line([a,y],[b,y],c,2); for(const x of [a,b])f.line([x,y-.10],[x,y+.10],c,2);}; dash([0,1],[3,1],blue); dash([-2,0],[-2,-1.42],teal); dash([2,0],[2,-1.42],teal); dash([3,1],[3,-1.42],blue); f.line([-5,-3],[-2,0],purple,4); f.line([-2,0],[2,0],teal,6); f.line([2,0],[5,3],blue,4); dot(-2,0,5,teal); dot(2,0,5,teal); dot(3,1,7,blue); label(0,0.26,'No motion',21,teal); label(3.64,2.97,'Positive motion',19,blue); label(-3.54,-2.91,'Negative motion',19,purple); label(3.23,0.77,'1 mm output',19,blue,'start'); dim(-2,2,-1.42,teal); dim(2,3,-1.42,blue); label(0,-1.92,'4 mm quiet zone',22,teal); label(0,-2.37,'From −2 to +2 mm, inclusive',17,gray); label(2.5,-1.92,'1 mm',21,blue); label(2.5,-2.37,'beyond',17,blue);",
+      "title": ""
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 23,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0,
+        "strokeLabelRisks": [],
+        "croppedGeometryCount": 0,
+        "croppedGeometry": []
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 110,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 110,
+      "renderMs": 109.63
+    }
+  ],
+  "totalMs": 110,
+  "charsPerSecond": 13404,
+  "status": "complete"
+}

@@ -1,0 +1,200 @@
+{
+  "id": "layout-extrapolation",
+  "model": "local",
+  "mode": "local",
+  "condition": "stack",
+  "sourceBytes": 1037,
+  "commands": [
+    {
+      "kind": "composition",
+      "rows": [
+        [
+          "main",
+          [
+            "input",
+            "result"
+          ]
+        ]
+      ],
+      "roles": {
+        "sample": [
+          "blue",
+          "Computed Estimate"
+        ],
+        "limit": [
+          "teal",
+          "Extrapolated Limit"
+        ]
+      },
+      "blocks": {
+        "main": {
+          "kind": "frames",
+          "title": "Project the Estimates to Step Size Zero",
+          "x": "Squared Step Size",
+          "y": "Computed Estimate",
+          "equal": false,
+          "limits": [
+            0,
+            0.295,
+            1.955,
+            2.245
+          ],
+          "functions": {
+            "model": "2+0.7*x"
+          },
+          "points": {
+            "S1": [
+              "model",
+              0.25,
+              "@sample"
+            ],
+            "S2": [
+              "model",
+              0.0625,
+              "@sample"
+            ],
+            "S3": [
+              "model",
+              0.015625,
+              "@sample"
+            ],
+            "Limit": [
+              "model",
+              0,
+              "@limit"
+            ]
+          },
+          "base": [
+            [
+              "curve",
+              [
+                "model",
+                [
+                  0,
+                  0.29
+                ]
+              ],
+              "Linear Leading Error",
+              "@sample"
+            ]
+          ],
+          "frames": [
+            {
+              "focus": [
+                "Limit"
+              ],
+              "unlabeled": [
+                "S1",
+                "S2",
+                "S3"
+              ]
+            }
+          ]
+        },
+        "input": {
+          "kind": "matrix",
+          "title": "Read the Three Computed Values",
+          "cols": [
+            "Step h",
+            "Estimate"
+          ],
+          "values": [
+            [
+              0.5,
+              [
+                2.175,
+                "@sample"
+              ]
+            ],
+            [
+              0.25,
+              [
+                2.04375,
+                "@sample"
+              ]
+            ],
+            [
+              0.125,
+              [
+                2.01094,
+                "@sample"
+              ]
+            ]
+          ]
+        },
+        "result": {
+          "kind": "steps",
+          "style": "results",
+          "title": "Take the Intercept",
+          "items": [
+            [
+              "Estimated Limit",
+              "2.000",
+              "@limit",
+              "$[4(2.04375)-2.175]/3$"
+            ]
+          ]
+        }
+      },
+      "op": "panel",
+      "id": "main",
+      "headline": "Extrapolation Removes the Leading Error Term",
+      "height": 507,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "main",
+              "x": 24,
+              "y": 33,
+              "width": 463,
+              "height": 449
+            },
+            {
+              "id": "input",
+              "x": 513,
+              "y": 33,
+              "width": 463,
+              "height": 225
+            },
+            {
+              "id": "result",
+              "x": 513,
+              "y": 283,
+              "width": 463,
+              "height": 164
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 27,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 3,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 3,
+      "renderMs": 2.75
+    }
+  ],
+  "totalMs": 3,
+  "charsPerSecond": 334125,
+  "status": "complete"
+}

@@ -1,0 +1,340 @@
+{
+  "id": "boundary-admission-rules",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "Fixed Windows Admit a Burst Across the Reset Boundary",
+      "setup": "Illustrative arrivals: one request per tick from 3 through 9. Both policies budget 2 accepted requests per 4 ticks; rejections do not count.",
+      "key": "Teal = accepted; red = rejected; highlighted ticks = boundary burst.",
+      "x": "Time (ticks)",
+      "limits": [
+        0.5,
+        12.5,
+        -0.5,
+        3.5
+      ],
+      "points": {
+        "r3": [
+          3,
+          0,
+          "neutral"
+        ],
+        "r4": [
+          4,
+          0,
+          "neutral"
+        ],
+        "r5": [
+          5,
+          0,
+          "neutral"
+        ],
+        "r6": [
+          6,
+          0,
+          "neutral"
+        ],
+        "r7": [
+          7,
+          0,
+          "neutral"
+        ],
+        "r8": [
+          8,
+          0,
+          "neutral"
+        ],
+        "r9": [
+          9,
+          0,
+          "neutral"
+        ]
+      },
+      "base": [
+        [
+          "span",
+          [
+            [
+              0.5,
+              2.8
+            ],
+            [
+              4.5,
+              2.8
+            ]
+          ],
+          "Fixed: ticks 1–4",
+          "blue"
+        ],
+        [
+          "span",
+          [
+            [
+              4.5,
+              2.8
+            ],
+            [
+              8.5,
+              2.8
+            ]
+          ],
+          "Fixed: ticks 5–8",
+          "blue"
+        ],
+        [
+          "span",
+          [
+            [
+              8.5,
+              2.8
+            ],
+            [
+              12.5,
+              2.8
+            ]
+          ],
+          "Fixed: ticks 9–12",
+          "blue"
+        ],
+        [
+          "guide",
+          [
+            [
+              4.5,
+              0
+            ],
+            [
+              4.5,
+              2.8
+            ]
+          ],
+          "Reset",
+          "blue"
+        ],
+        [
+          "span",
+          [
+            [
+              3,
+              1.25
+            ],
+            [
+              6,
+              1.25
+            ]
+          ],
+          "At tick 6: sliding range $[3,6]$",
+          "purple"
+        ],
+        [
+          "points",
+          [
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "r8",
+            "r9"
+          ]
+        ]
+      ],
+      "frames": [
+        {
+          "label": "Same Arrivals, Two Counting Rules",
+          "unlabeled": [
+            "r3",
+            "r4",
+            "r5",
+            "r6",
+            "r7",
+            "r8",
+            "r9"
+          ],
+          "focus": [
+            "r3",
+            "r4",
+            "r5",
+            "r6"
+          ],
+          "tracks": [
+            {
+              "label": "Fixed",
+              "at": [
+                "r3",
+                "r4",
+                "r5",
+                "r6",
+                "r7",
+                "r8",
+                "r9"
+              ],
+              "states": [
+                "Accept",
+                "Accept",
+                "Accept",
+                "Accept",
+                "Reject",
+                "Reject",
+                "Accept"
+              ],
+              "colors": {
+                "Accept": "teal",
+                "Reject": "red"
+              }
+            },
+            {
+              "label": "Sliding",
+              "at": [
+                "r3",
+                "r4",
+                "r5",
+                "r6",
+                "r7",
+                "r8",
+                "r9"
+              ],
+              "states": [
+                "Accept",
+                "Accept",
+                "Reject",
+                "Reject",
+                "Accept",
+                "Accept",
+                "Reject"
+              ],
+              "colors": {
+                "Accept": "teal",
+                "Reject": "red"
+              }
+            }
+          ]
+        }
+      ],
+      "footer": "The fixed budget resets at tick 5, allowing 4 accepts across ticks 3–6. The sliding rule checks the inclusive range $[t-3,t]$: at ticks 5 and 6, the accepts at 3 and 4 still fill the budget, so only 2 requests are accepted across that same span.",
+      "height": 610,
+      "span": "full",
+      "title": ""
+    }
+  ],
+  "prompt": "Explain why a fixed-window request limit can admit a burst across a boundary that a sliding window prevents. Requests arrive at ticks 3, 4, 5, 6, 7, 8 and 9. Both policies allow two accepted requests per four ticks. Fixed windows are ticks 1–4, 5–8, and 9–12. For the sliding window, count accepted requests in the inclusive range from the current tick minus 3 through the current tick. Rejected requests do not consume the budget.",
+  "instructionsSha256": "ce9f70e16e8540fddbdfc732319b9b098585a8deb8b55c90cbb855fc25625c25",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Explain why a fixed-window request limit can admit a burst across a boundary that a sliding window prevents. Requests arrive at ticks 3, 4, 5, 6, 7, 8 and 9. Both policies allow two accepted requests per four ticks. Fixed windows are ticks 1–4, 5–8, and 9–12. For the sliding window, count accepted requests in the inclusive range from the current tick minus 3 through the current tick. Rejected requests do not consume the budget."
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 5647,
+  "firstRenderedPanelMs": 20271,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 20271,
+      "renderMs": 14.29
+    }
+  ],
+  "usage": {
+    "input_tokens": 979,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 947,
+    "output_tokens_details": {
+      "reasoning_tokens": 165
+    },
+    "total_tokens": 1926,
+    "attribution": {
+      "items": {
+        "msg_082b9f334e85aa45016b0c32c2596c87d2be756f21f09d82e5": {
+          "input_tokens": 125,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 125,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_082b9f334e85aa45016b0c32c77f8887d2bcbde971348ebe9f": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 782,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 782
+            }
+          ]
+        },
+        "rs_082b9f334e85aa45016b0c32c76e3487d28b7c02d9405570ca": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 165
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 852,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 20272,
+  "charsPerSecond": 140,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"frames\",\n  \"headline\": \"Fixed Windows Admit a Burst Across the Reset Boundary\",\n  \"setup\": \"Illustrative arrivals: one request per tick from 3 through 9. Both policies budget 2 accepted requests per 4 ticks; rejections do not count.\",\n  \"key\": \"Teal = accepted; red = rejected; highlighted ticks = boundary burst.\",\n  \"x\": \"Time (ticks)\",\n  \"limits\": [0.5, 12.5, -0.5, 3.5],\n  \"points\": {\n    \"r3\": [3, 0, \"neutral\"],\n    \"r4\": [4, 0, \"neutral\"],\n    \"r5\": [5, 0, \"neutral\"],\n    \"r6\": [6, 0, \"neutral\"],\n    \"r7\": [7, 0, \"neutral\"],\n    \"r8\": [8, 0, \"neutral\"],\n    \"r9\": [9, 0, \"neutral\"]\n  },\n  \"base\": [\n    [\"span\", [[0.5, 2.8], [4.5, 2.8]], \"Fixed: ticks 1–4\", \"blue\"],\n    [\"span\", [[4.5, 2.8], [8.5, 2.8]], \"Fixed: ticks 5–8\", \"blue\"],\n    [\"span\", [[8.5, 2.8], [12.5, 2.8]], \"Fixed: ticks 9–12\", \"blue\"],\n    [\"guide\", [[4.5, 0], [4.5, 2.8]], \"Reset\", \"blue\"],\n    [\"span\", [[3, 1.25], [6, 1.25]], \"At tick 6: sliding range $[3,6]$\", \"purple\"],\n    [\"points\", [\"r3\", \"r4\", \"r5\", \"r6\", \"r7\", \"r8\", \"r9\"]]\n  ],\n  \"frames\": [\n    {\n      \"label\": \"Same Arrivals, Two Counting Rules\",\n      \"unlabeled\": [\"r3\", \"r4\", \"r5\", \"r6\", \"r7\", \"r8\", \"r9\"],\n      \"focus\": [\"r3\", \"r4\", \"r5\", \"r6\"],\n      \"tracks\": [\n        {\n          \"label\": \"Fixed\",\n          \"at\": [\"r3\", \"r4\", \"r5\", \"r6\", \"r7\", \"r8\", \"r9\"],\n          \"states\": [\"Accept\", \"Accept\", \"Accept\", \"Accept\", \"Reject\", \"Reject\", \"Accept\"],\n          \"colors\": {\"Accept\": \"teal\", \"Reject\": \"red\"}\n        },\n        {\n          \"label\": \"Sliding\",\n          \"at\": [\"r3\", \"r4\", \"r5\", \"r6\", \"r7\", \"r8\", \"r9\"],\n          \"states\": [\"Accept\", \"Accept\", \"Reject\", \"Reject\", \"Accept\", \"Accept\", \"Reject\"],\n          \"colors\": {\"Accept\": \"teal\", \"Reject\": \"red\"}\n        }\n      ]\n    }\n  ],\n  \"footer\": \"The fixed budget resets at tick 5, allowing 4 accepts across ticks 3–6. The sliding rule checks the inclusive range $[t-3,t]$: at ticks 5 and 6, the accepts at 3 and 4 still fill the budget, so only 2 requests are accepted across that same span.\"\n}",
+  "status": "complete",
+  "elapsedMs": 20272,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 38,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 38,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "boundary-admission-rules--sol--compact.png",
+    "sha256": "2586a5311f81fb7a1c090bb808de68178a463dd4ee04540da67a92d38532af43"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "id": "sensor-saturation-clips-error",
+  "model": "gpt-6.2-sol",
+  "condition": "without",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "vector",
+      "headline": "Saturation Hides the Input",
+      "height": 598,
+      "program": "const blue=colors.blue.ink, orange=colors.orange.ink, ink='#172638', muted='#536578', gray='#718196'; const txt=(x,y,s,size=16,c=ink,a='start',bold=false)=>{if(bold) draw('text',{x,y,fill:c,'font-size':size,'font-weight':700,'text-anchor':a},s); else fig.text(x,y,s,size,c,a);}; const dash=(a,b,c,width=1.5,pattern='5 5')=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':width,'stroke-dasharray':pattern}); const box=(x,y,width,height,fill,stroke)=>draw('rect',{x,y,width,height,rx:14,fill,stroke}); const f=fig.axes([83,55,640,376],{x:[0,9],y:[0,9],xLabel:'Input (V)',yLabel:'Reading (V)',xTicks:[0,3,5,6,8,9],yTicks:[0,3,5,6,8,9]}); const p=f.at; dash([88,22],[122,22],gray,2,'7 5'); txt(132,27,'Ideal: $y=x$',16,muted); fig.line([285,22],[319,22],blue,4); txt(329,27,'Display: clipped to 0–5 V',16,blue); for(const [x,y] of [[3,3],[6,5],[8,5]]) dash(p(x,0),p(x,y),'#9aaabd',1.5,'4 5'); dash(p(0,3),p(3,3),'#9aaabd'); dash(p(0,5),p(5,5),'#9aaabd'); dash(p(0,0),p(9,9),gray,2,'8 6'); f.line([0,0],[5,5],blue,4); f.line([5,5],[9,5],blue,4); for(const [x,y] of [[6,6],[8,8]]) { const top=p(x,y), bottom=p(x,5); fig.line(top,bottom,orange,2.5); fig.line([top[0]-6,top[1]],[top[0]+6,top[1]],orange,2); const mid=(top[1]+bottom[1])/2; draw('rect',{x:top[0]+9,y:mid-14,width:49,height:26,rx:5,fill:'#ffffff'}); txt(top[0]+17,mid+5,(y-5)+' V',16,orange,'start',true); draw('circle',{cx:top[0],cy:top[1],r:5,fill:'#ffffff',stroke:gray,'stroke-width':2}); } for(const [x,y] of [[3,3],[6,5],[8,5]]) { const [cx,cy]=p(x,y); draw('circle',{cx,cy,r:6.5,fill:blue,stroke:'#ffffff','stroke-width':2}); } txt(314,p(5,5)[1]-12,'5 V ceiling',15,blue,'start',true); box(752,55,227,376,'#f7f9fc','#dce4ed'); txt(772,88,'Check Each Reading',17,ink,'start',true); const cols=[790,860,935]; ['Input','Display','Lost'].forEach((s,i)=>txt(cols[i],128,s,14,i===2?orange:muted,'middle',true)); fig.line([770,143],[961,143],'#dce4ed',1); box(824,202,72,92,'#e8f2ff','none'); [[3,3,0],[6,5,1],[8,5,3]].forEach((row,i)=>row.forEach((v,j)=>txt(cols[j],179+i*49,v+' V',18,j===1?blue:j===2&&v>0?orange:ink,'middle',true))); fig.line([770,309],[961,309],'#dce4ed',1); txt(772,340,'Lost = ideal − display',15,orange); txt(772,368,'The orange gap shows',14,muted); txt(772,388,'how much was clipped.',14,muted); box(83,494,896,82,'#eef5fd','#d6e5f6'); txt(106,523,'Two inputs, one display',18,blue,'start',true); txt(106,551,'Both 6 V and 8 V display 5 V. Even with the known calibration, the display cannot tell them apart.',16,ink);",
+      "title": ""
+    }
+  ],
+  "prompt": "Draw why saturating a linear sensor destroys information even if we know its calibration. The ideal reading is y=x; the sensor is limited to 0–5 V. Use inputs 3, 6, and 8 V. Show the lost amount on the transfer characteristic and how two different inputs end up as the same display value. The viewer should be able to confirm each reading from the figure.",
+  "instructionsSha256": "29b55acb25457bf84898c415061e6bb131edb76aa488b0f1d0d42f2c7fc15d69",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Draw why saturating a linear sensor destroys information even if we know its calibration. The ideal reading is y=x; the sensor is limited to 0–5 V. Use inputs 3, 6, and 8 V. Show the lost amount on the transfer characteristic and how two different inputs end up as the same display value. The viewer should be able to confirm each reading from the figure."
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "bac1e9f2e9b55ca4bed39fcfba32894af6c8b41c98574688e77193ef889995b0",
+  "firstTextMs": 5849,
+  "firstRenderedPanelMs": 27793,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "vector",
+      "readyMs": 27793,
+      "renderMs": 186.13
+    }
+  ],
+  "usage": {
+    "input_tokens": 1572,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1321,
+    "output_tokens_details": {
+      "reasoning_tokens": 219
+    },
+    "total_tokens": 2893,
+    "attribution": {
+      "items": {
+        "msg_05350706e32bffef016b0c4f25932087d2b32c2e952a9b5cc9": {
+          "input_tokens": 98,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 98,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_05350706e32bffef016b0c4f2b121487d28f2d9b605752aabd": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1102,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1102
+            }
+          ]
+        },
+        "rs_05350706e32bffef016b0c4f2b121887d2a6d2c1021d13216d": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 219
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1472,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 27794,
+  "charsPerSecond": 121,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Saturation Hides the Input\",\n  \"height\": 598,\n  \"program\": \"const blue=colors.blue.ink, orange=colors.orange.ink, ink='#172638', muted='#536578', gray='#718196'; const txt=(x,y,s,size=16,c=ink,a='start',bold=false)=>{if(bold) draw('text',{x,y,fill:c,'font-size':size,'font-weight':700,'text-anchor':a},s); else fig.text(x,y,s,size,c,a);}; const dash=(a,b,c,width=1.5,pattern='5 5')=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':width,'stroke-dasharray':pattern}); const box=(x,y,width,height,fill,stroke)=>draw('rect',{x,y,width,height,rx:14,fill,stroke}); const f=fig.axes([83,55,640,376],{x:[0,9],y:[0,9],xLabel:'Input (V)',yLabel:'Reading (V)',xTicks:[0,3,5,6,8,9],yTicks:[0,3,5,6,8,9]}); const p=f.at; dash([88,22],[122,22],gray,2,'7 5'); txt(132,27,'Ideal: $y=x$',16,muted); fig.line([285,22],[319,22],blue,4); txt(329,27,'Display: clipped to 0–5 V',16,blue); for(const [x,y] of [[3,3],[6,5],[8,5]]) dash(p(x,0),p(x,y),'#9aaabd',1.5,'4 5'); dash(p(0,3),p(3,3),'#9aaabd'); dash(p(0,5),p(5,5),'#9aaabd'); dash(p(0,0),p(9,9),gray,2,'8 6'); f.line([0,0],[5,5],blue,4); f.line([5,5],[9,5],blue,4); for(const [x,y] of [[6,6],[8,8]]) { const top=p(x,y), bottom=p(x,5); fig.line(top,bottom,orange,2.5); fig.line([top[0]-6,top[1]],[top[0]+6,top[1]],orange,2); const mid=(top[1]+bottom[1])/2; draw('rect',{x:top[0]+9,y:mid-14,width:49,height:26,rx:5,fill:'#ffffff'}); txt(top[0]+17,mid+5,(y-5)+' V',16,orange,'start',true); draw('circle',{cx:top[0],cy:top[1],r:5,fill:'#ffffff',stroke:gray,'stroke-width':2}); } for(const [x,y] of [[3,3],[6,5],[8,5]]) { const [cx,cy]=p(x,y); draw('circle',{cx,cy,r:6.5,fill:blue,stroke:'#ffffff','stroke-width':2}); } txt(314,p(5,5)[1]-12,'5 V ceiling',15,blue,'start',true); box(752,55,227,376,'#f7f9fc','#dce4ed'); txt(772,88,'Check Each Reading',17,ink,'start',true); const cols=[790,860,935]; ['Input','Display','Lost'].forEach((s,i)=>txt(cols[i],128,s,14,i===2?orange:muted,'middle',true)); fig.line([770,143],[961,143],'#dce4ed',1); box(824,202,72,92,'#e8f2ff','none'); [[3,3,0],[6,5,1],[8,5,3]].forEach((row,i)=>row.forEach((v,j)=>txt(cols[j],179+i*49,v+' V',18,j===1?blue:j===2&&v>0?orange:ink,'middle',true))); fig.line([770,309],[961,309],'#dce4ed',1); txt(772,340,'Lost = ideal − display',15,orange); txt(772,368,'The orange gap shows',14,muted); txt(772,388,'how much was clipped.',14,muted); box(83,494,896,82,'#eef5fd','#d6e5f6'); txt(106,523,'Two inputs, one display',18,blue,'start',true); txt(106,551,'Both 6 V and 8 V display 5 V. Even with the known calibration, the display cannot tell them apart.',16,ink);\"\n}",
+  "status": "complete",
+  "elapsedMs": 27794,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 37,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 37,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "sensor-saturation-clips-error--sol--without.png",
+    "sha256": "ff0f6fae03e2367f649c80ddcb3113bcbffde288b0680fe4e53593ae7e77d515"
+  }
+}

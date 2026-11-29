@@ -1,0 +1,219 @@
+{
+  "id": "persistent-tree-path-copy-witness",
+  "model": "gpt-6.2-sol",
+  "condition": "without",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Copy the Path, Share the Rest",
+      "rows": [
+        [
+          "trees"
+        ],
+        [
+          "summary"
+        ]
+      ],
+      "roles": {
+        "original": [
+          "orange",
+          "Original Path"
+        ],
+        "fresh": [
+          "blue",
+          "Newly Allocated"
+        ],
+        "shared": [
+          "teal",
+          "Same Node in Both Versions"
+        ]
+      },
+      "blocks": {
+        "trees": {
+          "kind": "vector",
+          "height": 350,
+          "program": "const old=colors.original, fresh=colors.fresh, shared=colors.shared, ink=colors.black.ink, muted=colors.neutral.ink; const pos={8:[0,85],4:[-106,148],12:[106,148],2:[-159,211],6:[-53,211],10:[53,211],14:[159,211],9:[25,274]}; const edges=[[8,4],[8,12],[4,2],[4,6],[12,10],[12,14],[10,9]]; const sharedKeys=[4,2,6,14]; fig.line([w/2,14],[w/2,300],colors.neutral.fill,2); for(const [i,cx] of [w/4,3*w/4].entries()){const tone=i?fresh:old; fig.text(cx,28,i?'New Version':'Old Version',23,ink,'middle'); const pt=k=>[cx+pos[k][0],pos[k][1]]; for(const [a,b] of edges){const p=pt(a),q=pt(b),d=Math.hypot(q[0]-p[0],q[1]-p[1]),ux=(q[0]-p[0])/d,uy=(q[1]-p[1])/d; const s=[p[0]+21*ux,p[1]+21*uy],t=[q[0]-21*ux,q[1]-21*uy]; const onPath=!sharedKeys.includes(b); if(!i&&b===9){draw('line',{x1:s[0],y1:s[1],x2:t[0],y2:t[1],stroke:muted,'stroke-width':1.5,'stroke-dasharray':'4 4'});}else{fig.line(s,t,onPath?tone.ink:shared.ink,onPath?3:1.8);} if(onPath){const label=b===12?'R':'L'; fig.text((s[0]+t[0])/2+(b===12?0:-15),(s[1]+t[1])/2+(b===12?-9:3),label,13,!i&&b===9?muted:tone.ink,'middle');}} for(const k of [8,4,12,2,6,10,14,9]){const [x,y]=pt(k),c=sharedKeys.includes(k)?shared:tone; if(!i&&k===9){draw('rect',{x:x-28,y:y-13,width:56,height:26,rx:7,fill:'none',stroke:muted,'stroke-width':1.5,'stroke-dasharray':'4 4'}); fig.text(x,y+5,'empty',13,muted,'middle');}else{draw('circle',{cx:x,cy:y,r:20,fill:c.fill,stroke:c.ink,'stroke-width':2}); fig.text(x,y+6,String(k)+(i&&k!==9&&!sharedKeys.includes(k)?'′':''),17,c.ink,'middle');}}} const legend=[[w*.15,old,'Original Path'],[w*.39,fresh,'Newly Allocated'],[w*.64,shared,'Same Node in Both Versions']]; for(const [x,c,label] of legend){draw('circle',{cx:x,cy:328,r:7,fill:c.fill,stroke:c.ink,'stroke-width':2}); fig.text(x+14,333,label,15,c.ink,'start');}"
+        },
+        "summary": {
+          "kind": "steps",
+          "style": "sequence",
+          "items": [
+            [
+              "Follow the Search Path",
+              "$R \\to L \\to L$",
+              "@original",
+              "From 8, go right to 12, left to 10, then left to the empty slot."
+            ],
+            [
+              "Allocate Four Nodes",
+              "$8′,\\ 12′,\\ 10′,\\ 9$",
+              "@fresh",
+              "The primes mark new nodes with the same keys. The new leaf 9 is the left child of 10′."
+            ],
+            [
+              "Reuse Four Nodes",
+              "$4,\\ 2,\\ 6,\\ 14$",
+              "@shared",
+              "Both versions point to the same subtree rooted at 4 and to the same leaf 14."
+            ],
+            [
+              "Keep the Old Root",
+              "9 Is Absent",
+              "@original",
+              "No existing node or child pointer changed. A reader holding the original root 8 still reaches the empty slot under the original 10."
+            ]
+          ]
+        }
+      },
+      "height": 822,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "trees",
+              "x": 24,
+              "y": 33,
+              "width": 952,
+              "height": 350
+            }
+          ]
+        },
+        {
+          "top": 408,
+          "blocks": [
+            {
+              "id": "summary",
+              "x": 24,
+              "y": 408,
+              "width": 952,
+              "height": 389
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "prompt": "Draw a persistent binary search tree where we insert key 9 into this old structure: root 8, left child 4 with leaves 2 and 6, and right child 12 with leaves 10 and 14. Explain which new nodes the insertion creates, which existing nodes remain shared by both versions, and why a reader still sees the old value of the tree after the edit.",
+  "instructionsSha256": "18ae3754222c66fe3f3d550da5eb810d9a2be7c32414e6426c1788299462933c",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "Draw a persistent binary search tree where we insert key 9 into this old structure: root 8, left child 4 with leaves 2 and 6, and right child 12 with leaves 10 and 14. Explain which new nodes the insertion creates, which existing nodes remain shared by both versions, and why a reader still sees the old value of the tree after the edit.",
+    "drawing_contract": "interval"
+  },
+  "timeoutSeconds": 90,
+  "reasoningEffort": "provider default",
+  "rendererSha256": "b80bcc9df09b150f15987e4594de75585e1db2b2434709ddbf6a708e2a37e3b2",
+  "firstTextMs": 3832,
+  "firstRenderedPanelMs": 25473,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 25473,
+      "renderMs": 118.21
+    }
+  ],
+  "usage": {
+    "input_tokens": 1600,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 1204,
+    "output_tokens_details": {
+      "reasoning_tokens": 107
+    },
+    "total_tokens": 2804,
+    "attribution": {
+      "items": {
+        "msg_058ea200a9213e94016b0c50cc42e887d2b1e0bd28d886ee11": {
+          "input_tokens": 102,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 102,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_058ea200a9213e94016b0c50cfa89487d2aee3b5c490adea09": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 1097,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 1097
+            }
+          ]
+        },
+        "rs_058ea200a9213e94016b0c50cf979887d28f4d31578675666b": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 107
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1496,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 25474,
+  "charsPerSecond": 136,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"Copy the Path, Share the Rest\",\n  \"rows\": [[\"trees\"], [\"summary\"]],\n  \"roles\": {\n    \"original\": [\"orange\", \"Original Path\"],\n    \"fresh\": [\"blue\", \"Newly Allocated\"],\n    \"shared\": [\"teal\", \"Same Node in Both Versions\"]\n  },\n  \"blocks\": {\n    \"trees\": {\n      \"kind\": \"vector\",\n      \"height\": 350,\n      \"program\": \"const old=colors.original, fresh=colors.fresh, shared=colors.shared, ink=colors.black.ink, muted=colors.neutral.ink; const pos={8:[0,85],4:[-106,148],12:[106,148],2:[-159,211],6:[-53,211],10:[53,211],14:[159,211],9:[25,274]}; const edges=[[8,4],[8,12],[4,2],[4,6],[12,10],[12,14],[10,9]]; const sharedKeys=[4,2,6,14]; fig.line([w/2,14],[w/2,300],colors.neutral.fill,2); for(const [i,cx] of [w/4,3*w/4].entries()){const tone=i?fresh:old; fig.text(cx,28,i?'New Version':'Old Version',23,ink,'middle'); const pt=k=>[cx+pos[k][0],pos[k][1]]; for(const [a,b] of edges){const p=pt(a),q=pt(b),d=Math.hypot(q[0]-p[0],q[1]-p[1]),ux=(q[0]-p[0])/d,uy=(q[1]-p[1])/d; const s=[p[0]+21*ux,p[1]+21*uy],t=[q[0]-21*ux,q[1]-21*uy]; const onPath=!sharedKeys.includes(b); if(!i&&b===9){draw('line',{x1:s[0],y1:s[1],x2:t[0],y2:t[1],stroke:muted,'stroke-width':1.5,'stroke-dasharray':'4 4'});}else{fig.line(s,t,onPath?tone.ink:shared.ink,onPath?3:1.8);} if(onPath){const label=b===12?'R':'L'; fig.text((s[0]+t[0])/2+(b===12?0:-15),(s[1]+t[1])/2+(b===12?-9:3),label,13,!i&&b===9?muted:tone.ink,'middle');}} for(const k of [8,4,12,2,6,10,14,9]){const [x,y]=pt(k),c=sharedKeys.includes(k)?shared:tone; if(!i&&k===9){draw('rect',{x:x-28,y:y-13,width:56,height:26,rx:7,fill:'none',stroke:muted,'stroke-width':1.5,'stroke-dasharray':'4 4'}); fig.text(x,y+5,'empty',13,muted,'middle');}else{draw('circle',{cx:x,cy:y,r:20,fill:c.fill,stroke:c.ink,'stroke-width':2}); fig.text(x,y+6,String(k)+(i&&k!==9&&!sharedKeys.includes(k)?'′':''),17,c.ink,'middle');}}} const legend=[[w*.15,old,'Original Path'],[w*.39,fresh,'Newly Allocated'],[w*.64,shared,'Same Node in Both Versions']]; for(const [x,c,label] of legend){draw('circle',{cx:x,cy:328,r:7,fill:c.fill,stroke:c.ink,'stroke-width':2}); fig.text(x+14,333,label,15,c.ink,'start');}\"\n    },\n    \"summary\": {\n      \"kind\": \"steps\",\n      \"style\": \"sequence\",\n      \"items\": [\n        [\"Follow the Search Path\", \"$R \\\\to L \\\\to L$\", \"@original\", \"From 8, go right to 12, left to 10, then left to the empty slot.\"],\n        [\"Allocate Four Nodes\", \"$8′,\\\\ 12′,\\\\ 10′,\\\\ 9$\", \"@fresh\", \"The primes mark new nodes with the same keys. The new leaf 9 is the left child of 10′.\"],\n        [\"Reuse Four Nodes\", \"$4,\\\\ 2,\\\\ 6,\\\\ 14$\", \"@shared\", \"Both versions point to the same subtree rooted at 4 and to the same leaf 14.\"],\n        [\"Keep the Old Root\", \"9 Is Absent\", \"@original\", \"No existing node or child pointer changed. A reader holding the original root 8 still reaches the empty slot under the original 10.\"]\n      ]\n    }\n  }\n}",
+  "status": "complete",
+  "elapsedMs": 25474,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 53,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 53,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "persistent-tree-path-copy-witness--sol--without.png",
+    "sha256": "07223c0a03773f308109af98ba95138eb7b0d9b473b8d0b40c5f66a601a6793d"
+  }
+}

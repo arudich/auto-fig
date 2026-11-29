@@ -1,0 +1,61 @@
+{
+  "id": "rc-step-charging-balance",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "app",
+  "sourceBatch": "composition/replication",
+  "source": "rc-step-charging-balance--sol--app.json",
+  "originalStatus": "complete",
+  "rawSha256": "1f8cd8c3662ebbad3dd286740098e0163d6d71c846d413a023d8d472607fd027",
+  "rendererSha256": "6257b8cea0c68234c0972c2ffe3c33bd1b3ac82afa0d1de381e66018324344c0",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "rc_charging",
+      "kind": "vector",
+      "span": "full",
+      "headline": "Why a Charging Capacitor Approaches the Source Exponentially",
+      "title": "A 10 V Step, a 2 kΩ Resistor, and an Initially Uncharged 500 μF Capacitor",
+      "titleRole": "subtitle",
+      "height": 740,
+      "program": "const V=10,R=2000,C=500e-6,tau=R*C; const gap=t=>V*Math.exp(-t/tau),vc=t=>V-gap(t),ma=t=>1000*gap(t)/R,slope=t=>gap(t)/tau; const ink='#223246',mut='#526477',blue='#355f97',teal='#146c5a',orange='#965414',grid='#d4dde5'; const T=(x,y,s,n=18,c=ink,a='middle',b=false)=>draw('text',{x,y,fill:c,'font-size':n,'text-anchor':a,'font-weight':b?700:400,'dominant-baseline':'middle'},s); const L=(x,y,u,v,c=ink,w=2,d)=>draw('line',{x1:x,y1:y,x2:u,y2:v,stroke:c,'stroke-width':w,...(d?{'stroke-dasharray':d}:{})}); const dot=(x,y,r,c)=>draw('circle',{cx:x,cy:y,r,fill:c}); const fmt=n=>Number(n.toFixed(2)).toString(); function circuit(x,t,label){const S=(u,y,s,n,c,a,b)=>T(x+u,y,s,n,c,a,b); const W=(u,y,v,z,c=ink,w=2)=>L(x+u,y,x+v,z,c,w); const P=(pts,c=ink,w=2)=>fig.path(pts.map(([u,y])=>[x+u,y]),c,'none',w); S(215,24,label,23,ink,'middle',true); P([[35,105],[35,83],[71,83]]); dot(x+71,83,3.8,ink); W(71,83,110,83,ink,3); dot(x+110,83,3.8,ink); W(110,83,145,83); P([[145,83],[152,73],[163,93],[174,73],[185,93],[196,73],[207,93],[214,83]],orange,2.7); P([[214,83],[313,83],[313,119]]); P([[313,133],[313,178],[35,178],[35,149]]); draw('circle',{cx:x+35,cy:127,r:22,fill:'white',stroke:ink,'stroke-width':2}); S(35,118,'+',17,ink); S(35,137,'−',17,ink); S(66,127,'10 V',19,ink,'start'); W(296,119,330,119,blue,3); W(296,133,330,133,blue,3); S(338,104,'+',16,blue); S(338,149,'−',16,blue); S(348,126,'V꜀ = '+fmt(vc(t))+' V',17,blue,'start',true); S(250,154,'500 μF',16,mut); S(179,57,'2 kΩ',16,mut); S(179,109,'Vᵣ = '+fmt(gap(t))+' V',18,orange,'middle',true); fig.arrow([x+230,70],[x+230+66*gap(t)/V,70],teal); S(267,49,'I = '+fmt(ma(t))+' mA',17,teal,'middle',true); S(215,206,'Curve slope: '+fmt(slope(t))+' V/s',19,teal,'middle',true); } circuit(55,0,'Just After Closing · t = 0⁺'); circuit(520,tau,'One Time Constant Later · t = 1 s'); L(500,22,500,217,grid,1); draw('rect',{x:55,y:234,width:890,height:65,rx:9,fill:'#f3f6f9'}); T(500,254,'Resistor Drop Sets the Current, and Current Sets the Slope',20,ink,'middle',true); T(500,280,'Vᵣ = 10 V − V꜀       →       I = Vᵣ / R       →       dV꜀/dt = I / C = (10 V − V꜀) / RC',20,ink); T(105,327,'Capacitor Voltage, V꜀ (V)',18,blue,'start',true); T(915,327,'Time Constant: τ = RC = 1 s',18,ink,'end',true); const f=fig.frame([105,351,810,242],[0,4],[0,11]); for(const v of [0,5,10]){const [x,y]=f.at(0,v); T(x-16,y,String(v),16,mut,'end'); if(v===5)f.line([0,v],[4,v],grid,1); } const seg=(a,b,c,w,d)=>L(...f.at(...a),...f.at(...b),c,w,d); seg([0,0],[4,0],ink,1.6); seg([0,0],[0,11],ink,1.6); seg([0,V],[4,V],mut,1.6,'7 6'); const [rx,ry]=f.at(4,V); T(rx-2,ry-13,'10 V Source',16,mut,'end'); for(let i=0;i<=4;i++){const [x,y]=f.at(i,0); L(x,y,x,y+6,ink,1.5); T(x,y+21,String(i),16,mut);} T(510,640,'Time Since Closing (s)',17,ink); seg([tau,0],[tau,vc(tau)],grid,2,'5 5'); function bracket(t,dx){const [x,y]=f.at(t,vc(t)),top=f.at(t,V)[1],u=x+dx; L(u,top,u,y,orange,2.4); L(u-5,top,u+5,top,orange,2.4); L(u-5,y,u+5,y,orange,2.4); if(dx<0)L(u+5,y,x-6,y,orange,1.5); } bracket(0,-43); bracket(tau,0); T(121,421,'10 V across R at 0⁺',16,orange,'start',true); L(68,415,114,421,orange,1.2); const [a,b]=f.at(tau,8.3); T(a+13,b,'3.68 V across R at 1 s',16,orange,'start',true); f.curve(t=>[t,vc(t)],0,4,blue); for(const [t,lo,hi] of [[0,0,0.51],[tau,0.65,1.54]]){seg([lo,vc(t)+slope(t)*(lo-t)],[hi,vc(t)+slope(t)*(hi-t)],teal,2.6,'5 4'); dot(...f.at(t,vc(t)),5.5,blue);} T(212,485,'10 V/s',16,teal,'start',true); T(427,463,'3.68 V/s',16,teal,'start',true); const [px,py]=f.at(tau,vc(tau)); T(px+11,py+19,'6.32 V',16,blue,'start',true); T(121,577,'0 V',16,blue,'start',true); L(55,660,945,660,grid,1); T(500,683,'V꜀(t) = 10 V × (1 − e⁻ᵗ⁄τ)',22,blue,'middle',true); T(500,714,'Each second leaves about 37% of the remaining gap, not the same number of volts.',19,ink);"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "rc_charging",
+        "labelCount": 46,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0,
+        "strokeLabelRisks": [
+          {
+            "text": "10 V/s",
+            "primitive": "polyline"
+          },
+          {
+            "text": "3.68 V across R at 1 s",
+            "primitive": "polyline"
+          }
+        ],
+        "croppedGeometryCount": 0,
+        "croppedGeometry": []
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 135,
+  "panels": [
+    {
+      "id": "rc_charging",
+      "kind": "vector",
+      "readyMs": 135,
+      "renderMs": 134.49
+    }
+  ],
+  "totalMs": 135,
+  "charsPerSecond": 30292,
+  "status": "complete"
+}

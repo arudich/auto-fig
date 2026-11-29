@@ -1,0 +1,129 @@
+{
+  "id": "reciprocal-rate-mixture",
+  "mode": "offline",
+  "model": "gpt-6.2-sol",
+  "condition": "brief",
+  "sourceBatch": "composition/reference",
+  "source": "reciprocal-rate-mixture--sol--brief.json",
+  "originalStatus": "failed",
+  "rawSha256": "764989b673f90e7cda91f5679e79951a836d6655347cb9e627e2b284f8f5456d",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "Average Speed: Equal Distances, Unequal Times",
+      "rows": [
+        [
+          "plot"
+        ],
+        [
+          "result"
+        ]
+      ],
+      "data": {
+        "times": [
+          0,
+          2,
+          3
+        ],
+        "distances": [
+          0,
+          60,
+          120
+        ],
+        "speeds": [
+          30,
+          60
+        ]
+      },
+      "blocks": {
+        "plot": {
+          "kind": "vector",
+          "title": "Two 60 km Segments on a Distance–Time Plot",
+          "height": 390,
+          "data": {
+            "times": {
+              "$ref": "times"
+            },
+            "distances": {
+              "$ref": "distances"
+            },
+            "speeds": {
+              "$ref": "speeds"
+            }
+          },
+          "program": "const t=data.times,d=data.distances,s=data.speeds; const x=v=>76+(w-120)*v/t[2],y=v=>265-220*v/d[2]; const ink=colors.black.ink,blue=colors.blue.ink,orange=colors.orange.ink,purple=colors.purple.ink; const avg=(d[2]-d[0])/(t[2]-t[0]); fig.text(18,21,'Distance (km)',15,ink,'start'); for(const v of d){if(v>0)fig.line([x(0),y(v)],[x(t[2]),y(v)],'#d9dde3',1); fig.text(x(0)-12,y(v)+5,String(v),15,ink,'end');} for(const v of t){fig.line([x(v),y(0)],[x(v),y(0)+6],ink,1);fig.text(x(v),y(0)+24,String(v),15,ink,'middle');} fig.line([x(t[1]),y(d[1])],[x(t[1]),y(0)],'#d9dde3',1); fig.line([x(0),y(d[2])],[x(0),y(0)],ink,1.5); fig.line([x(0),y(0)],[x(t[2])+13,y(0)],ink,1.5); draw('line',{x1:x(0),y1:y(0),x2:x(t[2]),y2:y(d[2]),stroke:purple,'stroke-width':2.5,'stroke-dasharray':'8 6'}); fig.line([x(t[0]),y(d[0])],[x(t[1]),y(d[1])],blue,4); fig.line([x(t[1]),y(d[1])],[x(t[2]),y(d[2])],orange,4); fig.circle(x(t[0]),y(d[0]),4,blue); fig.circle(x(t[1]),y(d[1]),4,ink); fig.circle(x(t[2]),y(d[2]),4,orange); fig.text(x(1.40),y(81),'Start-to-finish slope: '+avg+' km/h',17,purple,'middle'); fig.text(x(1.02),y(15),s[0]+' km/h',17,blue,'middle'); fig.text(x(2.55),y(65),s[1]+' km/h',17,orange,'middle'); for(let i=0;i<2;i++){const c=i===0?blue:orange;fig.line([x(t[i])+2,312],[x(t[i+1])-2,312],c,6);fig.text((x(t[i])+x(t[i+1]))/2,339,(t[i+1]-t[i])+' h',18,c,'middle');} fig.text((x(0)+x(t[2]))/2,375,'Elapsed time (h)',15,ink,'middle');"
+        },
+        "result": {
+          "kind": "steps",
+          "title": "Weight by Time, Not by the Number of Readings",
+          "items": [
+            [
+              "Time-Weighted Average",
+              "The slower speed lasts $2$ of the $3$ hours, so it gets twice the weight: $\\frac{2\\times30+1\\times60}{3}=40\\ \\mathrm{km/h}$. The dashed slope gives the same result: $120\\ \\mathrm{km}/3\\ \\mathrm{h}$.",
+              "purple"
+            ],
+            [
+              "Equal-Weight Average",
+              "$\\frac{30+60}{2}=45\\ \\mathrm{km/h}$ weights the readings equally. That would give the trip average if the times, rather than the distances, were equal.",
+              "neutral"
+            ]
+          ]
+        }
+      },
+      "height": 706,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 8,
+          "blocks": [
+            {
+              "id": "plot",
+              "x": 24,
+              "width": 952,
+              "height": 434
+            }
+          ]
+        },
+        {
+          "top": 467,
+          "blocks": [
+            {
+              "id": "result",
+              "x": 24,
+              "width": 952,
+              "height": 214
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 25,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 270,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 270,
+      "renderMs": 110.59
+    }
+  ],
+  "totalMs": 270,
+  "charsPerSecond": 9553,
+  "status": "complete"
+}
