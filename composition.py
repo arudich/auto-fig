@@ -107,11 +107,20 @@ def read_plan(panel):
         raise ValueError('Use short identifiers for blocks.')
     arrangement = normalize_arrangement(panel).get('rows')
     rows = []
-    for row in items(arrangement,8):
-        columns = [row] if isinstance(row,str) else items(row,3)
-        rows.append([[column] if isinstance(column,str) else items(column,4)
-                     for column in columns])
-    ordered = [name for row in rows for column in row for name in column]
+    for row in items(arrangement, 8):
+        widths = None
+        if isinstance(row, dict):
+            if set(row) != {'columns', 'widths'}:
+                raise ValueError('A weighted row supplies columns and widths.')
+            columns = items(row['columns'], 3)
+            widths = items(row['widths'], len(columns), len(columns))
+            if any(type(weight) is not int or not 1 <= weight <= 9 for weight in widths):
+                raise ValueError('Use a relative width from 1 to 9 for each column.')
+        else:
+            columns = [row] if isinstance(row, str) else items(row, 3)
+        rows.append([([column] if isinstance(column, str) else items(column, 4), weight)
+                     for column, weight in zip(columns, widths or [None] * len(columns))])
+    ordered = [name for row in rows for column, _ in row for name in column]
     if not all(isinstance(name, str) for name in ordered) or sorted(ordered) != sorted(blocks):
         raise ValueError('List each block exactly once in rows.')
     if type(panel.get('numbered', False)) is not bool:
@@ -162,38 +171,70 @@ def minimum_width(block):
 def fitted_rows(rows, content):
     for row in rows:
         current, required = [], 0
-        for column in row:
+        for column, weight in row:
             need = max(minimum_width(content[name]) for name in column)
             if current and required + GUTTER + need > BODY_WIDTH:
                 yield current
                 current, required = [], 0
             required += (GUTTER if current else 0) + need
-            current.append((column, need))
+            current.append((column, need, weight))
         yield current
 
 
+def column_widths(row):
+    available = BODY_WIDTH - GUTTER * (len(row) - 1)
+    minimums = [need for _, need, _ in row]
+    weights = [weight for _, _, weight in row]
+    if weights[0] is None:
+        equal, remainder = divmod(available, len(row))
+        if max(minimums) <= equal:
+            return [equal + (i < remainder) for i in range(len(row))]
+        extra, remainder = divmod(available - sum(minimums), len(row))
+        return [need + extra + (i < remainder) for i, need in enumerate(minimums)]
+
+    widths = [0] * len(row)
+    pending = list(range(len(row)))
+    while pending:
+        total = sum(weights[i] for i in pending)
+        too_small = [i for i in pending if available * weights[i] < total * minimums[i]]
+        if not too_small:
+            for i in pending:
+                widths[i] = available * weights[i] // total
+            widths[pending[0]] += available - sum(widths[i] for i in pending)
+            break
+        for i in too_small:
+            widths[i] = minimums[i]
+            available -= widths[i]
+            pending.remove(i)
+    return widths
+
+
+def size_columns(row, content, widths):
+    columns = [column for column, _, _ in row]
+    contents = [[content[name] for name in column] for column in columns]
+    if all(len(column) == 1 for column in columns):
+        contents = [[block] for block in shared_flow_direction([col[0] for col in contents], widths)]
+    return [[(name, width, block_height(block, width), block) for name, block in zip(column, specs)]
+            for column, specs, width in zip(columns, contents, widths)]
+
+
 def sized_rows(rows, content):
-    for row in fitted_rows(rows,content):
-        available = BODY_WIDTH - GUTTER*(len(row)-1)
-        equal, remainder = divmod(available,len(row))
-        if all(need<=equal for _,need in row):
-            widths = [equal+(i<remainder) for i in range(len(row))]
-        else:
-            extra, remainder = divmod(available-sum(need for _,need in row),len(row))
-            widths = [need+extra+(i<remainder) for i,(_,need) in enumerate(row)]
-        columns = [column for column,_ in row]
-        contents = [[content[name] for name in column] for column in columns]
-        if all(len(column)==1 for column in columns):
-            contents = [[block] for block in shared_flow_direction([s[0] for s in contents],widths)]
+    for row in fitted_rows(rows, content):
         try:
-            bodies = [[(name,width,block_height(block,width),block) for name,block in zip(column,blocks)]
-                      for column,blocks,width in zip(columns,contents,widths)]
+            yield size_columns(row, content, column_widths(row))
         except LayoutWidthError:
-            if len(columns)==1:
+            if len(row) == 1:
                 raise
-            yield from sized_rows([[column] for column in columns],content)
-        else:
-            yield bodies
+            if row[0][2] is not None:
+                # Preserve the side-by-side relationship when long labels need
+                # more space than their preliminary widths allowed.
+                balanced = [(column, need, None) for column, need, _ in row]
+                try:
+                    yield size_columns(balanced, content, column_widths(balanced))
+                    continue
+                except LayoutWidthError:
+                    pass
+            yield from sized_rows([[(column, None)] for column, _, _ in row], content)
 
 
 def legend_layout(roles):

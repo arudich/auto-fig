@@ -46,6 +46,37 @@ class TestComposition(unittest.TestCase):
         rows=draw(spec)['command']['layoutSummary']
         self.assertEqual([[b['id'] for b in r['blocks']] for r in rows],[['pairs'],['next','last']])
 
+    def test_width_preferences_respect_each_blocks_readable_minimum(self):
+        chart = dict(kind='vector', height=150, program="fig.line([10,10],[w-10,h-10])")
+        table = dict(kind='matrix', values=[[1,2,3,4,5,6]])
+        blocks = {'chart': chart, 'table': table}
+        row = {'columns':['chart','table'], 'widths':[2,1]}
+        summary = draw(panel([row], blocks))['command']['layoutSummary'][0]['blocks']
+        self.assertEqual([block['width'] for block in summary], [506,420])
+        blocks['table'] = dict(table, values=[[1,2]])
+        summary = draw(panel([row], blocks))['command']['layoutSummary'][0]['blocks']
+        self.assertEqual([block['width'] for block in summary], [618,308])
+
+    def test_weighted_overfull_rows_reflow_before_drawing(self):
+        large = dict(kind='matrix', values=[list(range(9))])
+        row = {'columns':['first','second'], 'widths':[9,1]}
+        spec = panel([row], {'first':large,'second':large})
+        summary = draw(spec)['command']['layoutSummary']
+        self.assertEqual([(r['blocks'][0]['id'],r['blocks'][0]['width']) for r in summary],
+                         [('first',952),('second',952)])
+        row['widths'] = [9,0]
+        with self.assertRaisesRegex(ValueError, 'relative width'):
+            draw(spec)
+
+    def test_weighted_row_balances_before_separating_related_blocks(self):
+        chart = dict(kind='vector', height=150, program="fig.line([10,10],[w-10,h-10])")
+        table = dict(kind='matrix', rows=['Reading'], cols=['Acceleration', 'Velocity', 'Position'],
+                     values=[[1,2,3]])
+        spec = panel([{'columns':['chart','table'], 'widths':[9,1]}], {'chart':chart,'table':table})
+        rows = draw(spec)['command']['layoutSummary']
+        self.assertEqual(len(rows), 1)
+        self.assertEqual([block['width'] for block in rows[0]['blocks']], [463,463])
+
     def test_custom_blocks_receive_local_width_and_have_unique_markers(self):
         art=dict(kind='vector',height=180,program="""
             draw('arrow',{x1:10,y1:80,x2:w-10,y2:80,stroke:colors.result.ink});
