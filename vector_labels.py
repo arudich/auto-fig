@@ -149,6 +149,10 @@ def boxed_font_family():
     return 'DejaVu Sans'
 
 
+class TextBoxOverflow(ValueError):
+    pass
+
+
 def boxed_text(attrs, label, width, height):
     keys = {'x','y','width','height','size','minSize','weight','color','align'}
     if (not isinstance(attrs, dict) or set(attrs) != keys or not isinstance(label, str)
@@ -188,13 +192,52 @@ def boxed_text(attrs, label, width, height):
             svg.marks[-1][1]['font-family'] = family + ', Arial, sans-serif'
             cursor += row_height
         return svg.marks
-    raise ValueError(f'Give {label[:64]!r} a larger textBox or shorten the label.')
+    raise TextBoxOverflow(f'Give {label[:64]!r} a larger textBox or shorten the label.')
 
 
-def expand_text_boxes(marks, width, height):
+def text_box_growth(scope, index, attrs, height):
+    """Use at most one extra line of clear space directly below a text box."""
+    x, y, w, h = (attrs[key] for key in ('x','y','width','height'))
+    bottom = y + h
+    limit = min(height, bottom + attrs['minSize'] + 4)
+    for i, (tag, other, label) in enumerate(scope):
+        if index == i or not isinstance(other, dict):
+            continue
+        if tag in ('textBox', 'rect'):
+            values = [other.get(key) for key in ('x','y','width','height')]
+            if not all(type(v) in (int,float) and math.isfinite(v) for v in values):
+                continue
+            a, top, wide, high = values
+            b, end = a + wide, top + high
+            if tag == 'rect' and a <= x and b >= x+w and top <= y and end >= bottom:
+                limit = min(limit,end-4)
+                continue
+        elif tag == 'text' and (bounds := text_box(other, label)):
+            a, top, b, end = bounds
+        else:
+            continue
+        if x < b and a < x+w and top >= y and end > bottom:
+            limit = min(limit, top-4)
+    return max(h,limit-y)
+
+
+def expand_text_boxes(marks, width, height, *, fit_labels=False):
     def expand(scope, w, h):
-        return [mark for tag, attrs, text in scope
-                for mark in (boxed_text(attrs,text,w,h) if tag=='textBox' else [[tag,attrs,text]])]
+        result = []
+        for index, (tag, attrs, text) in enumerate(scope):
+            if tag != 'textBox':
+                result.append([tag,attrs,text])
+                continue
+            try:
+                result.extend(boxed_text(attrs,text,w,h))
+            except TextBoxOverflow:
+                if not fit_labels:
+                    raise
+                grown = text_box_growth(scope,index,attrs,h)
+                if grown == attrs['height']:
+                    raise
+                result.extend(boxed_text(dict(attrs,height=grown),text,w,h))
+        return result
 
     return map_viewports(marks,width,height,expand)
 

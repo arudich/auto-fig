@@ -205,7 +205,7 @@ def marks_svg(marks, canvas_height, *, canvas_width=1000, fit_labels=False):
         raise ValueError('Draw 1–16000 static vector marks.')
     if any(mark[0]=='textBox' for mark in marks):
         from vector_labels import expand_text_boxes
-        marks=expand_text_boxes(marks,canvas_width,canvas_height)
+        marks=expand_text_boxes(marks,canvas_width,canvas_height,fit_labels=fit_labels)
     if fit_labels:
         from vector_labels import fit_viewport_text, prioritize_tick_labels
         marks=prioritize_tick_labels(marks,canvas_width,canvas_height)

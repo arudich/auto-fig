@@ -232,6 +232,21 @@ class VectorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'larger textBox'):
             figures.render(panel)
 
+    def test_overflowing_caption_uses_clear_space_without_covering_a_neighbor(self):
+        program="""
+            fig.rect({x:20,y:15,width:334,height:190,fill:'#eef3f8'});
+            fig.textBox([42,60,294,41],
+                'Use the shared scale for every row. Give the reader room to compare both groups.',{size:15});
+            fig.textBox([42,115,294,25],'Next Label',{size:15});
+        """
+        panel=dict(kind='vector',height=240,program=program)
+        nodes=ElementTree.fromstring(figures.render(panel)).findall('{*}text')
+        self.assertEqual([label.text for label in nodes][-2:],['groups.','Next Label'])
+        self.assertGreater(float(nodes[-1].get('y'))-float(nodes[-2].get('y')),18)
+        tighter=program.replace('[42,115,294,25]','[42,104,294,25]')
+        with self.assertRaisesRegex(ValueError,'larger textBox'):
+            figures.render(dict(panel,program=tighter))
+
     def test_label_box_accepts_a_single_line_in_an_ordinary_line_height(self):
         panel=dict(kind='vector',height=240,program="""
             fig.textBox([50,20,240,24],'Elapsed Time',{size:18,minSize:18,weight:400});
