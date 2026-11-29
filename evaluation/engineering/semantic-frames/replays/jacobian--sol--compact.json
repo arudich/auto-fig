@@ -1,0 +1,173 @@
+{
+  "id": "jacobian",
+  "mode": "offline",
+  "source": "jacobian--sol--compact.json",
+  "sourceBatch": "semantic-frames/development",
+  "replayLabel": "Same model output through repaired API",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "The Jacobian Matches the Map to First Order",
+      "title": "",
+      "key": "Orange: true boundary · Blue: Jacobian prediction · Black dot: fixed center",
+      "layout": "row",
+      "equal": true,
+      "limits": [
+        -0.36,
+        0.36,
+        -0.61,
+        0.68
+      ],
+      "points": {
+        "O": [
+          0,
+          0,
+          "black"
+        ]
+      },
+      "frames": [
+        {
+          "label": "Input Square",
+          "marks": [
+            [
+              "path",
+              [
+                [
+                  -0.25,
+                  -0.25
+                ],
+                [
+                  0.25,
+                  -0.25
+                ],
+                [
+                  0.25,
+                  0.25
+                ],
+                [
+                  -0.25,
+                  0.25
+                ],
+                [
+                  -0.25,
+                  -0.25
+                ]
+              ],
+              "",
+              "neutral"
+            ]
+          ],
+          "note": "The square is centered at $O=(0,0)$ with half-side $h=1/4$."
+        },
+        {
+          "label": "True Image and Linear Prediction",
+          "marks": [
+            [
+              "path",
+              [
+                [
+                  -0.25,
+                  -0.5
+                ],
+                [
+                  0.25,
+                  0
+                ],
+                [
+                  0.25,
+                  0.5
+                ],
+                [
+                  -0.25,
+                  0
+                ],
+                [
+                  -0.25,
+                  -0.5
+                ]
+              ],
+              "",
+              "blue"
+            ],
+            [
+              "map",
+              [
+                [
+                  [
+                    -0.25,
+                    -0.25
+                  ],
+                  [
+                    0.25,
+                    -0.25
+                  ],
+                  [
+                    0.25,
+                    0.25
+                  ],
+                  [
+                    -0.25,
+                    0.25
+                  ],
+                  [
+                    -0.25,
+                    -0.25
+                  ]
+                ],
+                "x",
+                "y+x+x*x"
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "arrow",
+              [
+                [
+                  0.25,
+                  0.5
+                ],
+                [
+                  0.25,
+                  0.5625
+                ]
+              ],
+              "",
+              "neutral"
+            ]
+          ],
+          "note": "At $O$, the Jacobian sends $(x,y)$ to $(x,y+x)$. The true image is $x^2$ higher: zero at $x=0$, and $h^2=1/16$ at the corners (arrow)."
+        }
+      ],
+      "setup": "Illustrative map: $F(x,y)=(x,y+x+x^2)$",
+      "height": 468,
+      "span": "full"
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 10,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 166,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 166,
+      "renderMs": 3.02
+    }
+  ],
+  "totalMs": 166,
+  "charsPerSecond": 6870
+}

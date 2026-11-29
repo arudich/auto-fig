@@ -1,0 +1,269 @@
+{
+  "id": "pca",
+  "model": "gpt-6.2-sol",
+  "condition": "compact",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "frames",
+      "headline": "One PCA Score Preserves Position Along PC1",
+      "key": "Illustrative centered sensor readings. The score z is the signed coordinate along PC1.",
+      "equal": true,
+      "limits": [
+        -4.5,
+        4.5,
+        -2,
+        2
+      ],
+      "x": "PC1",
+      "y": "PC2",
+      "points": {
+        "A": [
+          -3,
+          1,
+          "blue"
+        ],
+        "B": [
+          -3,
+          -1,
+          "blue"
+        ],
+        "C": [
+          3,
+          1,
+          "orange"
+        ],
+        "D": [
+          3,
+          -1,
+          "orange"
+        ],
+        "L": [
+          -3,
+          0,
+          "blue"
+        ],
+        "R": [
+          3,
+          0,
+          "orange"
+        ]
+      },
+      "base": [
+        [
+          "line",
+          [
+            [
+              -4.1,
+              0
+            ],
+            [
+              4.1,
+              0
+            ]
+          ],
+          "",
+          "neutral"
+        ]
+      ],
+      "frames": [
+        {
+          "label": "Centered Readings",
+          "hide": [
+            "L",
+            "R"
+          ],
+          "marks": [
+            [
+              "guide",
+              [
+                "A",
+                "L"
+              ],
+              "",
+              "blue"
+            ],
+            [
+              "guide",
+              [
+                "B",
+                "L"
+              ],
+              "",
+              "blue"
+            ],
+            [
+              "guide",
+              [
+                "C",
+                "R"
+              ],
+              "",
+              "orange"
+            ],
+            [
+              "guide",
+              [
+                "D",
+                "R"
+              ],
+              "",
+              "orange"
+            ]
+          ],
+          "note": "Variance: 9 along PC1, 1 along PC2."
+        },
+        {
+          "label": "One-Dimensional Encoding",
+          "hide": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "marks": [
+            [
+              "label",
+              [
+                -3,
+                -0.65
+              ],
+              "z = −3 (2 readings)",
+              "blue"
+            ],
+            [
+              "label",
+              [
+                3,
+                -0.65
+              ],
+              "z = +3 (2 readings)",
+              "orange"
+            ]
+          ],
+          "note": "PC1 retains 90% of the variance. Readings that differ only along PC2 get the same score."
+        }
+      ],
+      "height": 441,
+      "span": "full",
+      "title": ""
+    }
+  ],
+  "prompt": "A cloud of sensor readings has one direction with much more variation than the others. PCA centers the readings, then chooses orthogonal directions of decreasing projected variance. What information survives a one-dimensional encoding?",
+  "instructionsSha256": "292ebf5431213403a2f964e978306aae8dc7ee3a72e7b82087ce7a3c482d90b5",
+  "bankStage": "development",
+  "context": {
+    "recent": [],
+    "scene": [],
+    "text": "A cloud of sensor readings has one direction with much more variation than the others. PCA centers the readings, then chooses orthogonal directions of decreasing projected variance. What information survives a one-dimensional encoding?"
+  },
+  "timeoutSeconds": 85,
+  "reasoningEffort": "provider default",
+  "firstTextMs": 5330,
+  "firstRenderedPanelMs": 14563,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "frames",
+      "readyMs": 14563,
+      "renderMs": 6.36
+    }
+  ],
+  "usage": {
+    "input_tokens": 973,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 642,
+    "output_tokens_details": {
+      "reasoning_tokens": 192
+    },
+    "total_tokens": 1615,
+    "attribution": {
+      "items": {
+        "msg_0f0faa8e8787defb016b0ba0522c5c87d2bbd76fa1c4836aa5": {
+          "input_tokens": 56,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 56,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_0f0faa8e8787defb016b0ba056f88087d2bf617249aeb9f19b": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 450,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 450
+            }
+          ]
+        },
+        "rs_0f0faa8e8787defb016b0ba056cfb487d2b658647c68c2464c": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 192
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 915,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "totalMs": 14799,
+  "charsPerSecond": 130,
+  "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"frames\",\n  \"headline\": \"One PCA Score Preserves Position Along PC1\",\n  \"key\": \"Illustrative centered sensor readings. The score z is the signed coordinate along PC1.\",\n  \"equal\": true,\n  \"limits\": [-4.5, 4.5, -2, 2],\n  \"x\": \"PC1\",\n  \"y\": \"PC2\",\n  \"points\": {\n    \"A\": [-3, 1, \"blue\"],\n    \"B\": [-3, -1, \"blue\"],\n    \"C\": [3, 1, \"orange\"],\n    \"D\": [3, -1, \"orange\"],\n    \"L\": [-3, 0, \"blue\"],\n    \"R\": [3, 0, \"orange\"]\n  },\n  \"base\": [\n    [\"line\", [[-4.1, 0], [4.1, 0]], \"\", \"neutral\"]\n  ],\n  \"frames\": [\n    {\n      \"label\": \"Centered Readings\",\n      \"hide\": [\"L\", \"R\"],\n      \"marks\": [\n        [\"guide\", [\"A\", \"L\"], \"\", \"blue\"],\n        [\"guide\", [\"B\", \"L\"], \"\", \"blue\"],\n        [\"guide\", [\"C\", \"R\"], \"\", \"orange\"],\n        [\"guide\", [\"D\", \"R\"], \"\", \"orange\"]\n      ],\n      \"note\": \"Variance: 9 along PC1, 1 along PC2.\"\n    },\n    {\n      \"label\": \"One-Dimensional Encoding\",\n      \"hide\": [\"A\", \"B\", \"C\", \"D\"],\n      \"marks\": [\n        [\"label\", [-3, -0.65], \"z = −3 (2 readings)\", \"blue\"],\n        [\"label\", [3, -0.65], \"z = +3 (2 readings)\", \"orange\"]\n      ],\n      \"note\": \"PC1 retains 90% of the variance. Readings that differ only along PC2 get the same score.\"\n    }\n  ]\n}",
+  "status": "complete",
+  "elapsedMs": 14799,
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 34,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0
+      }
+    ]
+  },
+  "firstFigure": {
+    "id": "main",
+    "layout": {
+      "method": "vector label bounds v1",
+      "panels": [
+        {
+          "id": "main",
+          "labelCount": 34,
+          "clipped": [],
+          "overlaps": [],
+          "overlapCount": 0
+        }
+      ]
+    },
+    "path": "pca--sol--compact.png",
+    "sha256": "eb4ea8e4e94e4899259dfb6592d93f0cfd035d7642fe0da12c53120d286eb797"
+  }
+}
