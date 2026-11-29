@@ -59,6 +59,15 @@ Sealed grader prediction versus the latest explicit choice on the original pair:
 
 Sealed grader prediction versus the latest explicit choice on the original pair: **match**.
 
+### Bloom Filter False Positive
+
+[Original transcript and every selection](reader-rooms/image-reference-bloom-6058efb601.json)
+
+| Reviewed figure | Latest slide decision | Latest preference vs. parent |
+|---|---|---|
+| [Revision 1](reader-rooms/images/6058efb601cae74ca3e89c926e68cd260f8c7db3e4829933e7e8a7c5d4aa45a9.png) | — | — |
+| [Revision 2](reader-rooms/images/d1adc08a77e4b3bb5a8d7ddfe7b40e5b7525a9f6183a35e37927b20de9005d18.png) | slide-ready | current |
+
 ### How Do Stored Curvature Pairs Turn a Search Step?
 
 [Original transcript and every selection](reader-rooms/lbfgs-direction-detail.json)
