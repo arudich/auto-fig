@@ -90,6 +90,9 @@ Sealed grader prediction versus the latest explicit choice on the original pair:
 | [Revision 4](reader-rooms/images/57aeaee01324712800ae2d9cedaf55861202e66ece1d098b70053b04da47a87c.png) | — | — |
 | [Revision 5](reader-rooms/images/8eb77bb11e29aad11d8b53ecf54eadf511cc6c6199946c31e5b6711ccc9dc94d.png) | revise | current |
 | [Revision 6](reader-rooms/images/4d2995bfb8f3b4e811ac69584d762eb6d184e008175e47b25c2ffa8ca0b30e0b.png) | revise | parent |
+| [Revision 7](reader-rooms/images/142e8848927f482497a590db78440c30f0b8412b1af82261173de9b880770a75.png) | — | — |
+| [Revision 8](reader-rooms/images/b467b1086e40af7dc781bf021573013ee028e5b498ff94df6343e718b2487c94.png) | revise | current |
+| [Revision 9](reader-rooms/images/b16f50af3e0a5454389b83af4bf9c11965655189bea81f7d1e9c2c0667a2f201.png) | slide-ready | current |
 
 ### How Does a Matched Filter Find a Pulse in Noise?
 
