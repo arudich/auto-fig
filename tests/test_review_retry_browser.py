@@ -3,7 +3,6 @@ import json
 import os
 from http.server import ThreadingHTTPServer
 from pathlib import Path
-import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 import threading
@@ -11,11 +10,11 @@ import unittest
 from unittest.mock import patch
 
 from app import Handler
+from browser_runtime import browser_executable, browser_unavailable
 from figures import render
 import review_studio
 
-BROWSER=next((p for n in ('chromium','google-chrome','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
-              if (p:=shutil.which(n))),None)
+BROWSER=browser_executable()
 PAGE="""<!doctype html><iframe id=f src="/review.html?room=graph-diffusion&v=initial"></iframe><script>
 const frame=document.getElementById('f'),wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function until(fn){for(let i=0;i<220;i++){if(fn())return;await wait(50)}throw Error('Timeout: '+fn.toString()+' '+el('status')?.textContent+' '+el('attempt')?.textContent);}
@@ -85,7 +84,7 @@ async function send(text){
 </script>"""
 
 
-@unittest.skipUnless(BROWSER,'Chrome required for the review-room integration check')
+@unittest.skipUnless(BROWSER,browser_unavailable())
 class RetryBrowserTests(unittest.TestCase):
     def test_error_and_no_change_remain_visible_across_reload(self):
         payloads=[];headline_checks=[];finished=threading.Event();outcome=[];release_stalls=threading.Event()

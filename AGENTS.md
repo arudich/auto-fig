@@ -30,6 +30,8 @@ For a proposed modification, log the affected complaint, responsible layer, pred
 
 For API or renderer work, start with the local batch in `evaluation/engineering/renderer_batch.py`. Check what the model’s exact recorded instructions offered and what the saved code used. Use saved commands to check compatibility and compare the effort required to express the same figure. Use live draws for open questions about model choice or figure quality after those checks.
 
+On macOS, run browser exports and browser integration tests in an approved process outside the restricted worker. Chromium’s AppKit startup aborts in the restricted worker and produces visible crash alerts. Use the shared browser discovery in `browser_runtime.py` for automation.
+
 Commit completed work at natural, verified checkpoints. Keep each commit focused on one change and stage the files that belong to it. The user's personal notes live in `Todos.md` and stay outside version control.
 
 Use Sol through Auto Fig’s drawing harness for visual experiment reports. Publish every recorded attempt, including failures and offline replays, in the run atlas.

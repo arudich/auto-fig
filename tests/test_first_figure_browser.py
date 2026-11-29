@@ -2,19 +2,17 @@
 from http.server import ThreadingHTTPServer
 import json
 from pathlib import Path
-import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 import threading
 import unittest
 
 from app import Handler
+from browser_runtime import browser_executable, browser_unavailable
 from figures import DRAW, render, unpack_computed_data
 
 
-BROWSER = next((p for n in ('chromium', 'google-chrome',
-                            '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
-                if (p := shutil.which(n))), None)
+BROWSER = browser_executable()
 PAGE = """<!doctype html><iframe id="view"></iframe><script type="module">
 import {apply} from '/scene.js';
 const view = document.getElementById('view');
@@ -47,7 +45,7 @@ try {
 </script>"""
 
 
-@unittest.skipUnless(BROWSER, 'Chrome required for the first-figure integration check')
+@unittest.skipUnless(BROWSER, browser_unavailable())
 class FirstFigureBrowserTests(unittest.TestCase):
     def test_renderer_supported_panel_survives_a_failed_tail_in_both_workspaces(self):
         done = threading.Event()

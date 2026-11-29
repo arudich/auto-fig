@@ -5,12 +5,12 @@ import json
 import math
 from xml.etree import ElementTree as ET
 import re
-import shutil
 import subprocess
 import tempfile
 import time
 from pathlib import Path
 
+from browser_runtime import browser_executable, browser_unavailable
 from figures import canonical_panel_captions, render
 
 ROOT=Path(__file__).resolve().parent
@@ -62,11 +62,9 @@ def export(report, output, first=False, *, layout=None, stroke_audit=False):
             scene.pop(command['id'],None)
     if not scene:
         raise ValueError('This trial has no rendered panels.')
-    browser=next((path for name in ('chromium','google-chrome','chromium-browser',
-                    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
-                  if (path:=shutil.which(name))),None)
+    browser=browser_executable()
     if not browser:
-        raise ValueError('PNG export needs Chrome or Chromium.')
+        raise ValueError(browser_unavailable())
     with tempfile.TemporaryDirectory(prefix='autofig-export-') as folder:
         tmp=Path(folder)
         # Inline modules work on file URLs. Encode all generated content as data.
@@ -125,7 +123,12 @@ document.head.append(audit);
                     while proc.poll() is None and time.monotonic()<until:
                         size=monitor.seek(0,2)
                         monitor.seek(max(0,size-128))
-                        if b'</body></html>' in monitor.read():break
+                        if b'</body></html>' in monitor.read():
+                            try:
+                                proc.wait(timeout=1)
+                            except subprocess.TimeoutExpired:
+                                pass
+                            break
                         time.sleep(.1)
                 finally:
                     if proc.poll() is None:
@@ -135,9 +138,11 @@ document.head.append(audit);
                             proc.kill()
                             proc.wait()
             match=re.search(rb'<body>data:image/png;base64,([^<]+)</body>',dom.read_bytes())
-            if match:
+            if match or proc.returncode:
                 break
         if not match:
+            if proc.returncode:
+                raise ValueError(f'Headless browser exited with status {proc.returncode} before producing a PNG.')
             raise ValueError('Browser did not finish the PNG export.')
         if layout is not None:
             audit = re.search(rb'<meta name="autofig-layout" content="([A-Za-z0-9+/=]+)">',dom.read_bytes())

@@ -1,15 +1,28 @@
 import json
 import unittest
 from collections import Counter
+from unittest.mock import patch
 from xml.etree import ElementTree as ET
 
 from app import events
+from browser_runtime import browser_executable, browser_unavailable
 from figures import canonical_panel_captions, render
 from evaluation.learning.coverage import BANK, assigned_stage, manifest, read
 from evaluation.learning.sheet import commands
 
 
 class LearningEvidenceTests(unittest.TestCase):
+    def test_restricted_macos_export_fails_before_launching_the_browser(self):
+        from export_trial import export
+
+        record = {'commands': [{'op':'panel','id':'main','kind':'vector','title':'Check'}]}
+        with patch('browser_runtime.sys.platform', 'darwin'), \
+                patch.dict('browser_runtime.os.environ', {'CODEX_SANDBOX':'seatbelt'}), \
+                patch('export_trial.subprocess.Popen') as launch:
+            with self.assertRaisesRegex(ValueError, 'outside the restricted macOS worker'):
+                export(record, 'unused.png')
+            launch.assert_not_called()
+
     def test_frozen_validation_was_not_in_previously_recorded_bank_attempts(self):
         split = manifest()
         rows = read(BANK)
@@ -61,11 +74,9 @@ class LearningEvidenceTests(unittest.TestCase):
     def test_browser_measures_clipped_and_overlapping_labels_without_changing_png(self):
         from pathlib import Path
         import tempfile
-        import shutil
         from export_trial import export
-        if not any(shutil.which(exe) for exe in ('chromium','google-chrome','chromium-browser',
-                     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')):
-            self.skipTest('PNG export requires Chromium')
+        if not browser_executable():
+            self.skipTest(browser_unavailable())
         program="""fig.text(0,40,'Clipped μ',22); fig.text(150,90,'First',20);
                    fig.text(152,90,'Second',20); fig.text(800,150,'Clear',20);
                    fig.text(450,220,'$x^2$',24); fig.text(450,220,'Term',24);"""
@@ -86,11 +97,9 @@ class LearningEvidenceTests(unittest.TestCase):
     def test_browser_reports_labels_outside_nested_viewports(self):
         from pathlib import Path
         import tempfile
-        import shutil
         from export_trial import export
-        if not any(shutil.which(exe) for exe in ('chromium','google-chrome','chromium-browser',
-                     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')):
-            self.skipTest('PNG export requires Chromium')
+        if not browser_executable():
+            self.skipTest(browser_unavailable())
         spec=dict(op='panel',id='main',title='Compare',kind='vector',height=430,
                   views=[{'label':'First'},{'label':'Second'}],viewBounds=[40,45,920,180],
                   fitLabels=False,
@@ -109,11 +118,9 @@ class LearningEvidenceTests(unittest.TestCase):
     def test_stroke_risks_distinguish_dark_intersections_from_grid_lines(self):
         from pathlib import Path
         import tempfile
-        import shutil
         from export_trial import export
-        if not any(shutil.which(exe) for exe in ('chromium','google-chrome','chromium-browser',
-                     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')):
-            self.skipTest('PNG export requires Chromium')
+        if not browser_executable():
+            self.skipTest(browser_unavailable())
         spec=dict(op='panel',id='main',kind='vector',title='Stroke Audit',height=220,program="""
             fig.line([10,50],[900,50],'#253445',2);
             fig.text(330,50,'Over the Path',21);
