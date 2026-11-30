@@ -1160,17 +1160,18 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R1198](../engineering/composition/layout-cue-replayed/toposort--sol--plan-first.json) | toposort | sol · plan-first | [PNG](../engineering/composition/layout-cue-replayed/toposort--sol--plan-first.png) | The same shared build graph is visible before and after one back edge. Acyclic choices and stalled initial state are explicit. |
 | [R1183](../engineering/composition/layout-cue-recheck/toposort--sol--uncued.json) | toposort | sol · uncued | [PNG](../engineering/composition/layout-cue-recheck/toposort--sol--uncued.png) | Named tasks and matched graph geometry situate the comparison after the same completed work. Shows the valid order and what remains blocked. |
 | [R1199](../engineering/composition/layout-cue-replayed/toposort--sol--uncued.json) | toposort | sol · uncued | [PNG](../engineering/composition/layout-cue-replayed/toposort--sol--uncued.png) | Named tasks and matched graph geometry situate the comparison after the same completed work. Shows the valid order and what remains blocked. |
+| [R1860](../engineering/studio-reliability/trajectory-metric--sol--replay.json) | trajectory-metric-first-draw | sol · exact command with corrected viewport | [PNG](../engineering/studio-reliability/trajectory-metric--sol--replay.png) | — |
 | [R846](../engineering/semantic-frames/app-figure-spacing/transfer-curve-before--sol--app.json) | transfer-curve-before | sol · app | [PNG](../engineering/semantic-frames/app-figure-spacing/transfer-curve-before--sol--app.png) | — |
 | [R853](../engineering/semantic-frames/app-probe-replay/transfer-curve-before--sol--app.json) | transfer-curve-before | sol · app | [PNG](../engineering/semantic-frames/app-probe-replay/transfer-curve-before--sol--app.png) | — |
 | [R847](../engineering/semantic-frames/app-figure-spacing/transfer-curve-edit--sol--app.json) | transfer-curve-edit | sol · app | [PNG](../engineering/semantic-frames/app-figure-spacing/transfer-curve-edit--sol--app.png) | — |
-| [R848](../engineering/semantic-frames/app-figure-spacing/transfer-curve-scale--sol--app.json) | transfer-curve-scale | sol · app | [PNG](../engineering/semantic-frames/app-figure-spacing/transfer-curve-scale--sol--app.png) | — |
 
 ### Offline replays · page 37 of 39
 
-[![Offline replays · page 37 of 39](atlas/offline-replays-R1226.png)](atlas/offline-replays-R1226.png)
+[![Offline replays · page 37 of 39](atlas/offline-replays-R848.png)](atlas/offline-replays-R848.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R848](../engineering/semantic-frames/app-figure-spacing/transfer-curve-scale--sol--app.json) | transfer-curve-scale | sol · app | [PNG](../engineering/semantic-frames/app-figure-spacing/transfer-curve-scale--sol--app.png) | — |
 | [R1226](../engineering/composition/network-replayed/transitive-edges-dag--sol--graph.json) | transitive-edges-dag | sol · graph | [PNG](../engineering/composition/network-replayed/transitive-edges-dag--sol--graph.png) | The same nodes and replacement paths are visible. The requested direct numerical contrast in shortest hop count is absent. |
 | [R1227](../engineering/composition/network-replayed/transitive-edges-dag--sol--without.json) | transitive-edges-dag | sol · without | [PNG](../engineering/composition/network-replayed/transitive-edges-dag--sol--without.png) | Correct shortcuts and hop counts. The lower curved shortcut extends beyond its view, leaving visible stubs. |
 | [R1520](../engineering/composition/measurements-vector-clearance/translation-deadband-width--sol--gap.json) | translation-deadband-width | sol · gap | [PNG](../engineering/composition/measurements-vector-clearance/translation-deadband-width--sol--gap.png) | — |
@@ -1180,14 +1181,14 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R1228](../engineering/composition/network-replayed/trapezoid-area-curvature--sol--graph.json) | trapezoid-area-curvature | sol · graph | [PNG](../engineering/composition/network-replayed/trapezoid-area-curvature--sol--graph.png) | Filled exact areas and orange difference regions make both error signs clear at the same endpoints. |
 | [R1229](../engineering/composition/network-replayed/trapezoid-area-curvature--sol--without.json) | trapezoid-area-curvature | sol · without | [PNG](../engineering/composition/network-replayed/trapezoid-area-curvature--sol--without.png) | The formulas and error signs are correct. On the concave graph the blue region is the trapezoid, although the key calls blue the exact integral. |
 | [R043](../engineering/round2-replays/trie--luna--native.json) | trie | luna · native | — | Replay still rejected: Invalid figure panel field: 'nodes' |
-| [R044](../engineering/round2-replays/trust-region--luna--native.json) | trust-region | luna · native | — | Replay still rejected: Vector calculation failed: TypeError: not a function |
 
 ### Offline replays · page 38 of 39
 
-[![Offline replays · page 38 of 39](atlas/offline-replays-R1400.png)](atlas/offline-replays-R1400.png)
+[![Offline replays · page 38 of 39](atlas/offline-replays-R044.png)](atlas/offline-replays-R044.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R044](../engineering/round2-replays/trust-region--luna--native.json) | trust-region | luna · native | — | Replay still rejected: Vector calculation failed: TypeError: not a function |
 | [R1400](../engineering/composition/spatial-replayed/two-cells-one-flux-face--sol--compact.json) | two-cells-one-flux-face | sol · compact | [PNG](../engineering/composition/spatial-replayed/two-cells-one-flux-face--sol--compact.png) | Physical shared face and opposite signed contributions communicate cancellation. The 3 units/s label touches both face edges. |
 | [R1401](../engineering/composition/spatial-replayed/two-cells-one-flux-face--sol--extended.json) | two-cells-one-flux-face | sol · extended | [PNG](../engineering/composition/spatial-replayed/two-cells-one-flux-face--sol--extended.png) | The same orange flow visibly leaves one cube and enters the other. Label pills and paired net changes stay clear. |
 | [R110](../engineering/transfer-replays/union-find--luna--shortlist.json) | union-find | luna · shortlist | [PNG](../engineering/transfer-replays/union-find--luna--shortlist.png) | The longer heading now renders. Two after-state arrows point past the root into empty space even though the caption states the correct parents. |
@@ -1197,14 +1198,14 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R1522](../engineering/composition/measurements-vector-clearance/weighted-median-distance-cost--sol--gap.json) | weighted-median-distance-cost | sol · gap | [PNG](../engineering/composition/measurements-vector-clearance/weighted-median-distance-cost--sol--gap.png) | — |
 | [R1534](../engineering/composition/measurements-vector-replayed/weighted-median-distance-cost--sol--gap.json) | weighted-median-distance-cost | sol · gap | [PNG](../engineering/composition/measurements-vector-replayed/weighted-median-distance-cost--sol--gap.png) | Demand-dot weights, cost minima and table arithmetic agree. The minimum label intersects the cost trace and the justification is a dense paragraph. |
 | [R1523](../engineering/composition/measurements-vector-clearance/weighted-median-distance-cost--sol--without.json) | weighted-median-distance-cost | sol · without | [PNG](../engineering/composition/measurements-vector-clearance/weighted-median-distance-cost--sol--without.png) | — |
-| [R1535](../engineering/composition/measurements-vector-replayed/weighted-median-distance-cost--sol--without.json) | weighted-median-distance-cost | sol · without | [PNG](../engineering/composition/measurements-vector-replayed/weighted-median-distance-cost--sol--without.png) | The shared positions, three weighted distances and labeled slope changes support the minimum and the cost of moving. The lower row is text heavy. |
 
 ### Offline replays · page 39 of 39
 
-[![Offline replays · page 39 of 39](atlas/offline-replays-R1184.png)](atlas/offline-replays-R1184.png)
+[![Offline replays · page 39 of 39](atlas/offline-replays-R1535.png)](atlas/offline-replays-R1535.png)
 
 | Run | Topic | Model · condition | Figure | Review |
 |---|---|---|---|---|
+| [R1535](../engineering/composition/measurements-vector-replayed/weighted-median-distance-cost--sol--without.json) | weighted-median-distance-cost | sol · without | [PNG](../engineering/composition/measurements-vector-replayed/weighted-median-distance-cost--sol--without.png) | The shared positions, three weighted distances and labeled slope changes support the minimum and the cost of moving. The lower row is text heavy. |
 | [R1184](../engineering/composition/layout-cue-recheck/windowing--sol--plan-first.json) | windowing | sol · plan-first | [PNG](../engineering/composition/layout-cue-recheck/windowing--sol--plan-first.png) | The shared width and overlay make the wider principal lobe and suppressed sidelobes directly comparable. The 45 Hz witness is clearly labeled. |
 | [R1200](../engineering/composition/layout-cue-replayed/windowing--sol--plan-first.json) | windowing | sol · plan-first | [PNG](../engineering/composition/layout-cue-replayed/windowing--sol--plan-first.png) | The shared width and overlay make the wider principal lobe and suppressed sidelobes directly comparable. The 45 Hz witness is clearly labeled. |
 | [R1185](../engineering/composition/layout-cue-recheck/windowing--sol--uncued.json) | windowing | sol · uncued | [PNG](../engineering/composition/layout-cue-recheck/windowing--sol--uncued.png) | Identical limits let the reader compare bandwidth and first sidelobe levels. Time-domain window and frequency-domain panels use the same two colors. |
@@ -3052,6 +3053,14 @@ Each keyed row links to its saved record and, when available, its exported figur
 | [R663](../engineering/structured-state/heap--luna--structured.json) | heap | luna · structured | [PNG](../engineering/structured-state/heap--luna--structured.png) | The model did not finish a valid drawing command. |
 | [R664](../engineering/structured-state/markov--luna--baseline.json) | markov | luna · baseline | [PNG](../engineering/structured-state/markov--luna--baseline.png) | Use labels of at most 160 characters. |
 | [R665](../engineering/structured-state/markov--luna--structured.json) | markov | luna · structured | [PNG](../engineering/structured-state/markov--luna--structured.png) | — |
+
+### Studio-reliability · page 1 of 1
+
+[![Studio-reliability · page 1 of 1](atlas/studio-reliability-R1859.png)](atlas/studio-reliability-R1859.png)
+
+| Run | Topic | Model · condition | Figure | Review |
+|---|---|---|---|---|
+| [R1859](../engineering/studio-reliability/trajectory-metric--sol--firefox.json) | trajectory-metric-first-draw | sol · Firefox layout gate | — | Firefox rejected a typeset equation after applying the parent SVG transform to the nested viewport. |
 
 ### Tangent-transfer · page 1 of 1
 

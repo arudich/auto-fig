@@ -1,0 +1,383 @@
+{
+  "id": "trajectory-metric-first-draw",
+  "model": "gpt-6.2-sol",
+  "status": "failed",
+  "condition": "Firefox layout gate",
+  "prompt": "In LBFGS, you can multiply the step with a PSD matrix before the inverse hessian.  Show a resulting update in the context of trajectory optimization with and without an adjustment.  Show options from the literature for what type of matrix we might use and its affect on the trajectory.",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "A PSD Metric Spreads the L-BFGS Lift",
+      "span": "full",
+      "roles": {
+        "plain": [
+          "blue",
+          "Unadjusted L-BFGS"
+        ],
+        "smooth": [
+          "teal",
+          "Metric-Adjusted L-BFGS"
+        ]
+      },
+      "rows": [
+        [
+          "rule"
+        ],
+        [
+          "paths"
+        ],
+        [
+          "setup"
+        ],
+        [
+          "choices"
+        ],
+        [
+          "check"
+        ]
+      ],
+      "blocks": {
+        "rule": {
+          "kind": "steps",
+          "title": "Update Rule",
+          "style": "compare",
+          "items": [
+            [
+              "Unadjusted",
+              "$q^+=q-\\alpha H_k g$",
+              "@plain",
+              "$g=\\nabla J(q)$; $H_k$ approximates the inverse Hessian."
+            ],
+            [
+              "Metric-Adjusted",
+              "$q^+=q-\\alpha H_k(A g)$",
+              "@smooth",
+              "$A\\succeq0$ acts on the gradient first."
+            ]
+          ]
+        },
+        "paths": {
+          "kind": "frames",
+          "title": "Same Center Lift, Same Fixed Endpoints",
+          "layout": "row",
+          "limits": [
+            -0.35,
+            4.35,
+            -0.25,
+            1.55
+          ],
+          "x": "Waypoint Position",
+          "y": "Lateral Offset",
+          "base": [
+            [
+              "guide",
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ]
+              ],
+              "Starting Path",
+              "neutral"
+            ]
+          ],
+          "frames": [
+            {
+              "label": "Unadjusted · Local Lift",
+              "note": "Only the center rises: $\\Delta q=(0,1,0)$.",
+              "marks": [
+                [
+                  "path",
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ]
+                  ],
+                  "",
+                  "@plain"
+                ],
+                [
+                  "points",
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ]
+                  ],
+                  "",
+                  "@plain"
+                ],
+                [
+                  "point",
+                  [
+                    2,
+                    1
+                  ],
+                  "Center Lift = 1",
+                  "@plain"
+                ]
+              ]
+            },
+            {
+              "label": "Adjusted · Shared Lift",
+              "note": "Both neighbors rise: $\\Delta q=(1/3,1,1/3)$.",
+              "marks": [
+                [
+                  "path",
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      0.3333333333333333
+                    ],
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      3,
+                      0.3333333333333333
+                    ],
+                    [
+                      4,
+                      0
+                    ]
+                  ],
+                  "",
+                  "@smooth"
+                ],
+                [
+                  "points",
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      0.3333333333333333
+                    ],
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      3,
+                      0.3333333333333333
+                    ],
+                    [
+                      4,
+                      0
+                    ]
+                  ],
+                  "",
+                  "@smooth"
+                ],
+                [
+                  "point",
+                  [
+                    2,
+                    1
+                  ],
+                  "Center Lift = 1",
+                  "@smooth"
+                ]
+              ]
+            }
+          ]
+        },
+        "setup": {
+          "kind": "steps",
+          "style": "compare",
+          "items": [
+            [
+              "Shared Inputs",
+              "$H_k=I,\\quad \\alpha=1,\\quad g=(0,-1,0)$",
+              "neutral",
+              "Only the three interior lateral offsets can move."
+            ],
+            [
+              "Matched Lift",
+              "$c=7/3$",
+              "@smooth",
+              "This scale gives the velocity-adjusted step the same center lift."
+            ]
+          ]
+        },
+        "choices": {
+          "kind": "steps",
+          "title": "Metric Choices",
+          "style": "compare",
+          "items": [
+            [
+              "Velocity · Shown",
+              "$A=c(I+D_1^\\top D_1)^{-1}$",
+              "@smooth",
+              "Penalizes changes in the update between neighbors, so the lift spreads."
+            ],
+            [
+              "Acceleration",
+              "$A=(D_2^\\top D_2+\\varepsilon I)^{-1}$",
+              "teal",
+              "Penalizes bending in the update. CHOMP uses a related smoothness metric; STOMP uses inverse smoothness as a sampling covariance."
+            ],
+            [
+              "Diagonal Curvature",
+              "$A=\\operatorname{diag}((B_{ii}+\\varepsilon)^{-1})$",
+              "neutral",
+              "For $B\\succeq0$ (e.g., Gauss–Newton), stiff coordinates move less. This scaling alone does not couple neighbors."
+            ]
+          ]
+        },
+        "check": {
+          "kind": "steps",
+          "style": "compare",
+          "items": [
+            [
+              "Descent Check",
+              "$g^\\top H_k A g>0$",
+              "orange",
+              "PSD alone does not ensure descent. If the test fails, use $-H_k g$ for line search."
+            ],
+            [
+              "Difference Operators",
+              "$D_1$: first differences · $D_2$: second differences",
+              "neutral",
+              "Differences include the fixed endpoints. The ridge $\\varepsilon>0$ regularizes the inverse."
+            ]
+          ]
+        }
+      },
+      "metadata": {
+        "sources": [
+          "Ratliff et al. (2009), CHOMP: Gradient Optimization Techniques for Efficient Motion Planning, IEEE ICRA.",
+          "Kalakrishnan et al. (2011), STOMP: Stochastic Trajectory Optimization for Motion Planning, IEEE ICRA. The inverse smoothness matrix is a sampling covariance, not an L-BFGS update.",
+          "Nocedal and Wright (2006), Numerical Optimization, 2nd ed., Springer. Background on quasi-Newton methods and scaling."
+        ],
+        "example": "Illustrative single update from a straight path, not a comparison of converged trajectories. Waypoint positions along the horizontal axis are fixed. The plotted adjusted step has a smaller change in slope at the center despite the same center lift."
+      },
+      "height": 1338,
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 33,
+          "blocks": [
+            {
+              "id": "rule",
+              "x": 24,
+              "y": 33,
+              "width": 952,
+              "height": 180
+            }
+          ]
+        },
+        {
+          "top": 238,
+          "blocks": [
+            {
+              "id": "paths",
+              "x": 24,
+              "y": 238,
+              "width": 952,
+              "height": 443
+            }
+          ]
+        },
+        {
+          "top": 706,
+          "blocks": [
+            {
+              "id": "setup",
+              "x": 24,
+              "y": 706,
+              "width": 952,
+              "height": 132
+            }
+          ]
+        },
+        {
+          "top": 863,
+          "blocks": [
+            {
+              "id": "choices",
+              "x": 24,
+              "y": 863,
+              "width": 952,
+              "height": 268
+            }
+          ]
+        },
+        {
+          "top": 1156,
+          "blocks": [
+            {
+              "id": "check",
+              "x": 24,
+              "y": 1156,
+              "width": 952,
+              "height": 157
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "error": "Firefox rejected a typeset equation after applying the parent SVG transform to the nested viewport.",
+  "evidence": {
+    "browser": "Firefox",
+    "originalDiagnostic": "No new figure. Label layout: “$q^+=q-\\alpha H_k g$” runs outside the panel. Move or shorten the labels and draw again. Your prompt is saved.",
+    "recoveredFrom": "Review Studio browser failure record",
+    "expectedViewport": [
+      24,
+      77,
+      952,
+      136
+    ],
+    "measuredOrigin": [
+      0,
+      0
+    ]
+  }
+}
