@@ -19,6 +19,15 @@ Across the initial and additional samples, each model reviewed 16 images from ei
 
 Open a review to read the complete original turn. Signal names and summaries are editorial annotations. A preference for a revision is a different judgment from accepting a slide as-is.
 
+### K-Means Center Movement in 3D · Sol drawer / Sol critic
+
+[Original transcript and every selection](reader-rooms/chain-kmeans-3d-trajectory--sol--sol--data-review.json)
+
+| Reviewed figure | Latest slide decision | Latest preference vs. parent |
+|---|---|---|
+| [Revision 1](reader-rooms/images/8c3966f3ddbf2fc4b19d802490176df91756aef05d85bb25e92e2af4abe01abd.png) | — | — |
+| [Revision 2](reader-rooms/images/00eb6a7fa4cfad6c124bc628c4d2da132395c4bcb9f9b778f0e34b7db6d293d7.png) | — | parent |
+
 ### L-BFGS · Luna drawer / Luna critic · revised guidance
 
 [Original transcript and every selection](reader-rooms/chain-lbfgs--luna--luna--verified.json)
