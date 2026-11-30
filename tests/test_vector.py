@@ -17,6 +17,18 @@ class VectorTests(unittest.TestCase):
             self.assertGreater(labels['y'],7)
             self.assertEqual(labels['far'],-40)
 
+    def test_bottom_caption_wrap_growth_keeps_matched_views_equal(self):
+        from vector_panel import vector_layout
+        figure=dict(kind='vector',height=220,
+                    views=[{'label':'A','note':'First view.'},{'label':'B','note':
+                           'Use the shared scale for every row. Give the reader room to compare both groups.'}],
+                    program="fig.textBox([8,h-40,294,36],view.note,{size:15});")
+        svg,height=vector_layout(figure)
+        panes=ElementTree.fromstring(svg).findall('{*}svg')
+        self.assertGreater(height,220)
+        self.assertEqual(panes[0].get('height'),panes[1].get('height'))
+        self.assertEqual(len(panes[1].findall('{*}text')),3)
+
     def test_projected_axis_key_and_symbol_legend_use_their_lanes(self):
         figure=dict(kind='vector',height=240,program="""
             const p=fig.space3d([20,10,300,150],[[0,0,0],[2,2,2]]);

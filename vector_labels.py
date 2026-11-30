@@ -247,6 +247,7 @@ def grow_matched_views(marks, panel_height):
     panes = []
     required = 0
     current = None
+    result = list(marks)
     for index, (tag, attrs, label) in enumerate(marks):
         if tag == 'viewport':
             current = attrs
@@ -261,11 +262,28 @@ def grow_matched_views(marks, panel_height):
                     bottom = bounds[3]
             elif tag == 'textBox' and all(type(attrs.get(key)) in (int, float) for key in ('y','height')):
                 bottom = attrs['y'] + attrs['height']
+                if 0 <= current['height']-bottom <= 10:
+                    # A bottom caption can borrow one line below the matching views.
+                    try:
+                        boxed_text(attrs,label,current['width'],current['height'])
+                    except TextBoxOverflow:
+                        start = panes[-1]+1
+                        end = next(i for i in range(index+1,len(marks)) if marks[i][0]=='endViewport')
+                        grown = text_box_growth(marks[start:end],index-start,attrs,
+                                                current['height']+attrs['minSize']+4)
+                        revised = dict(attrs,height=grown)
+                        new_bottom = attrs['y']+grown
+                        try:
+                            boxed_text(revised,label,current['width'],new_bottom+5)
+                        except TextBoxOverflow:
+                            pass
+                        else:
+                            result[index] = [tag,revised,label]
+                            bottom = new_bottom
             if bottom is not None and math.isfinite(bottom) and bottom > current['height']:
                 required = max(required, math.ceil(bottom + 5))
     if not required:
         return marks, panel_height
-    result = list(marks)
     for index in panes:
         tag, attrs, label = marks[index]
         height = max(attrs['height'], required)

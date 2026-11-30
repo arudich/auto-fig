@@ -1,0 +1,929 @@
+{
+  "topic": "kmeans-3d-trajectory",
+  "model": "gpt-6.2-sol",
+  "mode": "local",
+  "condition": "exact model response replay",
+  "source": "evaluation/data_reporting/kmeans-followup/draw/updated/kmeans-3d-trajectory-attempt-1.json",
+  "datasetSha256": "b534b2ced85cbc57f28dcbf3bf1c6dd75e475ebdaff86dfac0573925cd81ddb3",
+  "rawSha256": "717025af4cbf76f7c1cb2165fd54689f3cdf9ab8780cc6d568b1d27729842499",
+  "commands": [
+    {
+      "op": "panel",
+      "id": "main",
+      "kind": "composition",
+      "headline": "K-Means Centers Move as the Objective Falls",
+      "rows": [
+        [
+          "key"
+        ],
+        [
+          "snapshots"
+        ],
+        [
+          "objective"
+        ]
+      ],
+      "blocks": {
+        "key": {
+          "kind": "vector",
+          "height": 68,
+          "data": {
+            "$ref": "dataset"
+          },
+          "program": "const ink=colors.neutral.ink; fig.textBox([18,0,w-36,25],`${data.points.length} fixed points · XYZ in arbitrary units · Same orthographic camera and scale`,{size:17,color:ink,weight:700}); fig.legend([18,30,w-36,32],[['dot','Point, colored by assignment',ink],['diamond','Center 1',colors.blue.ink],['diamond','Center 2',colors.teal.ink],['diamond','Center 3',colors.orange.ink],['arrow','Center moves since prior view',ink]],{columns:5,size:14});"
+        },
+        "snapshots": {
+          "kind": "vector",
+          "height": 282,
+          "data": {
+            "$ref": "dataset"
+          },
+          "views": [
+            {
+              "label": "Iteration 0 · Initialization",
+              "i": 0,
+              "from": 0,
+              "note": "All three centers start in the left-hand cloud."
+            },
+            {
+              "label": "Iteration 2 · Middle",
+              "i": 2,
+              "from": 0,
+              "note": "Center 2 has reached the upper cloud; Center 1 still serves points in both other clouds."
+            },
+            {
+              "label": "Iteration 4 · Convergence",
+              "i": 4,
+              "from": 2,
+              "note": "Centers 1 and 3 now each serve a separate cloud."
+            }
+          ],
+          "program": "const palette=[colors.blue,colors.teal,colors.orange]; const lo=[-4.5,-3,-3.7],hi=[3.8,5.8,3.9]; const p=fig.space3d([8,5,w-16,h-58],[lo,hi]); const s=data.states[view.i]; p.box(lo,hi,'#d9e1e9','none'); p.scatter(data.points,{groups:s.labels,palette}); for(let k=0;k<3;k++){const c=palette[k].ink; for(let j=view.from+1;j<=view.i;j++){const a=data.states[j-1].centers[k], b=data.states[j].centers[k]; const A=p.at(a),B=p.at(b); const d=Math.hypot(A[0]-B[0],A[1]-B[1]); if(d>15) p.motion(a,b,{color:c,radius:7}); else if(d>0.5) p.line(a,b,c,2);}} for(let k=0;k<3;k++){const q=s.centers[k]; p.symbol(q,'diamond','#ffffff',10); p.symbol(q,'diamond',palette[k].ink,7);} if(view.i===0) p.triad([8,h-60,54]); fig.textBox([view.i===0?69:16,h-48,w-(view.i===0?81:32),45],view.note,{size:15,color:colors.neutral.ink,weight:500});"
+        },
+        "objective": {
+          "kind": "vector",
+          "height": 242,
+          "data": {
+            "$ref": "dataset"
+          },
+          "program": "const ss=data.states, J=ss.map(s=>s.inertia), last=J.length-1, drop=100*(1-J[last]/J[0]); const ink=colors.black.ink, muted=colors.neutral.ink; const cw=Math.round(w*0.70); fig.textBox([18,0,cw-20,29],'Objective: Sum of Squared Distances to Assigned Centers',{size:20,color:ink,weight:700}); const f=fig.axes([12,34,cw-12,h-36],{x:[-0.4,last+0.48],y:[0,1700],xTicks:J.map((_,i)=>i),yTicks:[0,500,1000,1500],xLabel:'Iteration',yLabel:'Squared units'}); f.path(J.map((v,i)=>f.at(i,v)),ink,'none',2.5); J.forEach((v,i)=>{const p=f.at(i,v),shown=[0,2,last].includes(i); fig.symbol(p,shown?'diamond':'ring',ink,shown?6:4); fig.text(p[0],p[1]-12,v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),14,ink,'middle');}); const x=cw+24, tw=w-x-18; fig.line([cw+8,47],[cw+8,211],'#d9e1e9',1); fig.textBox([x,43,tw,47],`${drop.toFixed(1)}% lower`,{size:30,color:ink,weight:700}); fig.textBox([x,97,tw,122],`At iteration 3, ${ss[3].changed} points switch centers. At iteration 4, no points switch, but moving the centers to their cluster means lowers the objective again.`,{size:17,color:muted,weight:500});"
+        }
+      },
+      "data": {
+        "dataset": {
+          "points": [
+            [
+              -2.4046,
+              -1.7437,
+              0.3872
+            ],
+            [
+              -3.367,
+              -0.5716,
+              1.1249
+            ],
+            [
+              -2.5469,
+              -0.8569,
+              -0.4268
+            ],
+            [
+              -3.6589,
+              -1.7167,
+              -0.3946
+            ],
+            [
+              -3.6026,
+              -0.487,
+              -0.1435
+            ],
+            [
+              -2.4315,
+              -1.8148,
+              0.4277
+            ],
+            [
+              -2.1974,
+              -0.893,
+              0.3598
+            ],
+            [
+              -2.7662,
+              -1.4092,
+              -0.0948
+            ],
+            [
+              -3.1261,
+              -1.6466,
+              0.3905
+            ],
+            [
+              -3.5848,
+              -1.5144,
+              0.799
+            ],
+            [
+              -3.421,
+              -1.3712,
+              0.5768
+            ],
+            [
+              -2.5699,
+              -2.3573,
+              0.2149
+            ],
+            [
+              -1.962,
+              -1.2704,
+              -0.3259
+            ],
+            [
+              -3.6455,
+              0.1927,
+              -0.1516
+            ],
+            [
+              -2.5085,
+              -1.1197,
+              1.7938
+            ],
+            [
+              -3.565,
+              -0.8954,
+              0.9623
+            ],
+            [
+              -3.1355,
+              -1.7083,
+              -1.0453
+            ],
+            [
+              -2.7561,
+              -1.8811,
+              0.8956
+            ],
+            [
+              -4.0006,
+              -1.8655,
+              -0.2161
+            ],
+            [
+              -2.3446,
+              -2.5633,
+              0.4382
+            ],
+            [
+              -2.6005,
+              -1.348,
+              1.5497
+            ],
+            [
+              -3.2438,
+              -1.8504,
+              0.6238
+            ],
+            [
+              2.0063,
+              -1.7092,
+              3.1243
+            ],
+            [
+              1.4652,
+              -0.9067,
+              2.3383
+            ],
+            [
+              2.7323,
+              -1.1236,
+              2.3078
+            ],
+            [
+              3.3448,
+              -2.3196,
+              2.7732
+            ],
+            [
+              2.5529,
+              -1.6279,
+              2.484
+            ],
+            [
+              2.5485,
+              -0.2734,
+              2.2348
+            ],
+            [
+              2.968,
+              -1.8842,
+              2.0108
+            ],
+            [
+              3.2735,
+              -0.2082,
+              1.7086
+            ],
+            [
+              2.3286,
+              -1.0347,
+              2.7137
+            ],
+            [
+              2.7228,
+              -1.2503,
+              2.4633
+            ],
+            [
+              2.2902,
+              -1.6232,
+              2.6549
+            ],
+            [
+              2.6305,
+              -0.689,
+              2.7351
+            ],
+            [
+              3.1295,
+              -1.0128,
+              3.4918
+            ],
+            [
+              3.0322,
+              -0.2707,
+              2.006
+            ],
+            [
+              3.2521,
+              -0.5391,
+              2.4806
+            ],
+            [
+              2.5867,
+              -1.8157,
+              3.1851
+            ],
+            [
+              3.1663,
+              -1.9766,
+              1.8823
+            ],
+            [
+              1.4404,
+              1.7225,
+              2.7257
+            ],
+            [
+              2.7387,
+              -1.1763,
+              2.6916
+            ],
+            [
+              2.0988,
+              -0.287,
+              2.9218
+            ],
+            [
+              3.2724,
+              -1.0792,
+              2.7185
+            ],
+            [
+              3.3017,
+              -0.5873,
+              2.212
+            ],
+            [
+              0.181,
+              2.49,
+              -1.6705
+            ],
+            [
+              -0.0324,
+              4.0805,
+              -1.2374
+            ],
+            [
+              1.0445,
+              5.3573,
+              -1.971
+            ],
+            [
+              0.2904,
+              3.5081,
+              -0.5473
+            ],
+            [
+              0.2365,
+              4.0423,
+              -1.2278
+            ],
+            [
+              -0.0015,
+              2.9717,
+              -2.1208
+            ],
+            [
+              0.7003,
+              3.705,
+              -2.8281
+            ],
+            [
+              1.3744,
+              3.7832,
+              -2.1801
+            ],
+            [
+              -0.239,
+              3.0567,
+              -2.0975
+            ],
+            [
+              -0.3746,
+              3.2936,
+              -1.413
+            ],
+            [
+              0.7557,
+              4.082,
+              -3.2713
+            ],
+            [
+              0.6361,
+              3.7329,
+              -1.3011
+            ],
+            [
+              0.8891,
+              3.6267,
+              -1.5667
+            ],
+            [
+              0.8004,
+              3.0628,
+              -1.4255
+            ],
+            [
+              1.4612,
+              3.8128,
+              -1.9765
+            ],
+            [
+              0.3721,
+              2.8982,
+              -0.9635
+            ],
+            [
+              0.6416,
+              2.6497,
+              -1.8764
+            ],
+            [
+              0.6165,
+              3.3316,
+              -1.4797
+            ],
+            [
+              0.2541,
+              3.6338,
+              -1.3971
+            ],
+            [
+              1.3032,
+              3.3608,
+              -1.3393
+            ],
+            [
+              0.0968,
+              3.1698,
+              -1.1247
+            ],
+            [
+              0.4657,
+              3.2743,
+              -1.8192
+            ]
+          ],
+          "states": [
+            {
+              "centers": [
+                [
+                  -2.4046,
+                  -1.7437,
+                  0.3872
+                ],
+                [
+                  -2.5469,
+                  -0.8569,
+                  -0.4268
+                ],
+                [
+                  -3.6455,
+                  0.1927,
+                  -0.1516
+                ]
+              ],
+              "labels": [
+                0,
+                2,
+                1,
+                1,
+                2,
+                0,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                2,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                2,
+                2,
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                2,
+                1,
+                1,
+                1
+              ],
+              "inertia": 1403.64501,
+              "changed": null
+            },
+            {
+              "centers": [
+                [
+                  0.580726,
+                  -1.24696,
+                  1.848789
+                ],
+                [
+                  -0.282423,
+                  2.052441,
+                  -1.407659
+                ],
+                [
+                  -1.021844,
+                  2.561078,
+                  -0.773756
+                ]
+              ],
+              "labels": [
+                0,
+                0,
+                2,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                2,
+                1,
+                2,
+                2,
+                1,
+                1,
+                1,
+                1,
+                2,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "inertia": 550.98897,
+              "changed": 9
+            },
+            {
+              "centers": [
+                [
+                  0.078985,
+                  -1.249093,
+                  1.569066
+                ],
+                [
+                  0.630678,
+                  3.444406,
+                  -1.8005
+                ],
+                [
+                  -1.382157,
+                  1.967614,
+                  -0.735343
+                ]
+              ],
+              "labels": [
+                0,
+                0,
+                2,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "inertia": 463.44958,
+              "changed": 5
+            },
+            {
+              "centers": [
+                [
+                  0.159348,
+                  -1.237612,
+                  1.634425
+                ],
+                [
+                  0.521459,
+                  3.496536,
+                  -1.674295
+                ],
+                [
+                  -3.232625,
+                  -0.714875,
+                  -0.4418
+                ]
+              ],
+              "labels": [
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "inertia": 256.6007,
+              "changed": 18
+            },
+            {
+              "centers": [
+                [
+                  2.676473,
+                  -0.9851,
+                  2.539282
+                ],
+                [
+                  0.521459,
+                  3.496536,
+                  -1.674295
+                ],
+                [
+                  -2.9745,
+                  -1.395082,
+                  0.352073
+                ]
+              ],
+              "labels": [
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "inertia": 72.28489,
+              "changed": 0
+            }
+          ]
+        }
+      },
+      "height": 696,
+      "span": "full",
+      "title": "",
+      "layoutSummary": [
+        {
+          "top": 8,
+          "blocks": [
+            {
+              "id": "key",
+              "x": 24,
+              "y": 8,
+              "width": 952,
+              "height": 68
+            }
+          ]
+        },
+        {
+          "top": 101,
+          "blocks": [
+            {
+              "id": "snapshots",
+              "x": 24,
+              "y": 101,
+              "width": 952,
+              "height": 303
+            }
+          ]
+        },
+        {
+          "top": 429,
+          "blocks": [
+            {
+              "id": "objective",
+              "x": 24,
+              "y": 429,
+              "width": 952,
+              "height": 242
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "main",
+        "labelCount": 44,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0,
+        "covered": [],
+        "strokeLabelRisks": [],
+        "croppedGeometryCount": 1,
+        "croppedGeometry": [
+          "polyline"
+        ]
+      }
+    ]
+  },
+  "firstTextMs": 0,
+  "firstRenderedPanelMs": 382,
+  "panels": [
+    {
+      "id": "main",
+      "kind": "composition",
+      "readyMs": 382,
+      "renderMs": 248.13
+    }
+  ],
+  "totalMs": 382,
+  "charsPerSecond": 8876,
+  "status": "complete"
+}
