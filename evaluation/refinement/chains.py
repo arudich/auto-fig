@@ -18,6 +18,7 @@ from review import pixels_only
 from export_trial import export
 from harness import for_turn,input_context
 from providers import stream_http
+from review_language import with_ste
 from trial import measure
 
 BANK={row['id']:row for row in json.loads((ENG/'prompts.json').read_text())}
@@ -91,6 +92,7 @@ def chain(topic,drawer,critic,retry=False,protocol='baseline'):
             from visual_review import instructions as design_instructions
             critic_rubric=design_instructions()
         if protocol=='verified':critic_rubric+='\n'+(HERE/'verified-critic.txt').read_text()
+        critic_rubric=with_ste(critic_rubric)
         def critique(rec,path):
             with closing(stream_http('direct',objective,lambda u:rec.update(usage=u),model=MODELS[critic],
                          preview_png=pixels_only(image.read_bytes()),instructions_override=critic_rubric,output_limit=1200)) as stream:

@@ -1,0 +1,235 @@
+{
+  "id": "edit",
+  "model": "gpt-6.2-sol",
+  "condition": "plain-retry",
+  "commands": [],
+  "prompt": "{\"originalQuestion\": \"Show how these three k-means centers move through the same 3D point cloud. Use the fixed original points in every view. Make initialization, a middle iteration, and convergence comparable from a common camera. Connect the movement to the measured decrease in the objective.\", \"readerRequest\": \"\"}",
+  "reviewImage": "evaluation/human/reader-rooms/images/00eb6a7fa4cfad6c124bc628c4d2da132395c4bcb9f9b778f0e34b7db6d293d7.png",
+  "previewSha256": "00eb6a7fa4cfad6c124bc628c4d2da132395c4bcb9f9b778f0e34b7db6d293d7",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nBefore proposing an edit, inspect the picture for hidden glyphs under later artwork, leaders that touch letters, and unintended background-colored seams between adjacent samples. A blocky raster can still be correct. Check whether a repeated view preserves the same coordinates and shows the changing state of the evidence as well as the moving summary marks. When the data's changing membership or category explains that movement, check whether the individual marks carry the same category encoding as the summary. Check annotation economy: keep labels that identify measurements or explain a relationship, and flag text that only names already-obvious negative space. Name each material defect you can actually point to, then prioritize one coherent repair. A clean panel with visible evidence can be kept.\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n\nInspect each check independently before deciding whether to revise. Record defects in findings, including secondary defects that matter to the reader. Leave a field empty when it passes. Put descriptions of what works in trace and preserve. Quote or locate the visible evidence for each finding. An inference you made from the original question does not count as a label the reader can see.\n\n- headings: read the main title and actual subheadings independently of the brief. Naming the methods or a recognizable operation can establish the subject. Identify a missing subject or an unsolicited question heading.\n- legibility: inspect letters and ticks at the edges and guides that meet or cross text. Identify each visible collision or crop. Compare the space above and below an axis label with the spacing inside the two linked sections, and flag conspicuously cramped or detached labels.\n- quantities: read the actual words immediately beside the main values. Identify any unspecified object, units, group or denominator. A count plus a generic noun such as “items” does not identify what was counted. Ask if the settings say what happens in one update, trial or unit of measurement. A number that can be deduced by adding the plotted parts can still need a plain label.\n- symbols: start at each unfamiliar event or marker and locate its matching swatch or readable direct label. Test the match without tracing other plots or guessing from color. A symbol's familiar name elsewhere on the image does not explain where it appears or what one mark denotes. Flag a missing or damaged match in this field even if the same cropping belongs under legibility.\n- uncertainty: state what the shaded interval covers and what visible evidence identifies how it was obtained. Flag missing scope, a pointwise interval presented as if it described the whole curve, and an unexplained interval method when the interval is a central result. Describe missing information separately from suspected calculation errors.\n- setup: follow the original state through the operation to the outcome, where that sequence is needed. If the figure compares a result to a reference, check that the reference has a visible meaning and the reader knows what operation or input produced it.\n- economy: inspect the small print and settings in pairs. Name both labels when a technical term repeats an operational definition, or when a list restates relationships already encoded as marks. When the list is necessary because the marks are difficult to follow, propose a coherent edit that makes the marks readable and removes the duplicate list. Keep detail that adds evidence.\n- credits: inspect the bottom of the plate for credits and citations. Keep a study series, date or source name wherever it is needed to identify the data. If a separate credit contains no new context and none was requested, flag it. If it does double duty, move the needed identity into the title or labels and keep the citation with the metadata.\n- grouping: compare shared settings and keys before reading the outcomes. Name elements that look like separate sections even though they describe the same comparison. If one parameter or label alone uses a strong accent, check whether the same accent identifies evidence or a relationship elsewhere. Report when the accent draws attention away from what to compare. Uniform type and neutral grouping can work without a surrounding box.\n\nUse observation for the highest-priority problem and instruction for one coherent edit that preserves the important evidence. A refinement is material if a reader could misread a quantity or relationship, miss an essential part of the story, encounter a visible obstruction, or see a clear violation of the approved standards. An optional alternate arrangement does not require a revision when the current image already affords that read. Return finish when no material defect remains.",
+  "responseFormat": {
+    "type": "json_schema",
+    "name": "visual_edit_review",
+    "strict": true,
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "findings",
+        "decision",
+        "trace",
+        "observation",
+        "instruction",
+        "preserve"
+      ],
+      "properties": {
+        "findings": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "headings",
+            "legibility",
+            "quantities",
+            "symbols",
+            "uncertainty",
+            "setup",
+            "economy",
+            "credits",
+            "grouping"
+          ],
+          "properties": {
+            "headings": {
+              "type": "string",
+              "description": "One specific visible issue, or empty if this check passes."
+            },
+            "legibility": {
+              "type": "string",
+              "description": "One specific visible issue, or empty if this check passes."
+            },
+            "quantities": {
+              "type": "string",
+              "description": "One specific visible issue, or empty if this check passes."
+            },
+            "symbols": {
+              "type": "string",
+              "description": "One specific visible issue, or empty if this check passes."
+            },
+            "uncertainty": {
+              "type": "string",
+              "description": "One specific visible issue, or empty if this check passes."
+            },
+            "setup": {
+              "type": "string",
+              "description": "One specific visible issue, or empty if this check passes."
+            },
+            "economy": {
+              "type": "string",
+              "description": "One specific visible issue, or empty if this check passes."
+            },
+            "credits": {
+              "type": "string",
+              "description": "One specific visible issue, or empty if this check passes."
+            },
+            "grouping": {
+              "type": "string",
+              "description": "One specific visible issue, or empty if this check passes."
+            }
+          }
+        },
+        "trace": {
+          "type": "string"
+        },
+        "observation": {
+          "type": "string"
+        },
+        "instruction": {
+          "type": "string"
+        },
+        "preserve": {
+          "type": "string"
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "revise",
+            "finish"
+          ]
+        }
+      }
+    }
+  },
+  "usage": {
+    "input_tokens": 7493,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 757,
+    "output_tokens_details": {
+      "reasoning_tokens": 287
+    },
+    "total_tokens": 8250,
+    "attribution": {
+      "items": {
+        "msg_04ed3a567978745f016b0cd043c3f887d2ac9415738fc2d838": {
+          "input_tokens": 5649,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 67,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 5582,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_04ed3a567978745f016b0cd04ce19c87d28d53624c6ac3679f": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 470,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 470
+            }
+          ]
+        },
+        "rs_04ed3a567978745f016b0cd04c877c87d2b16e6a9c8fa49733": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 287
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1519,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        },
+        "text.format": {
+          "input_tokens": 323,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "review": {
+    "findings": {
+      "headings": "",
+      "legibility": "In the convergence panel, the green leader runs across the edge of the rightmost teal point, and the inset’s bottom border touches the subscript in “C₁ direction only.”",
+      "quantities": "The “94.9% less inertia” callout does not name iteration 0 as its comparison baseline.",
+      "symbols": "The legend describes arrows as net moves, but the enlarged C₁ arrow relies on a cramped “direction only” label to distinguish it from the common-scale arrows.",
+      "uncertainty": "",
+      "setup": "The note about iterations 3 and 4 gives the assignment count but leaves the reader to infer why inertia can still fall: the centers can move even when assignments stay fixed.",
+      "economy": "",
+      "credits": "",
+      "grouping": ""
+    },
+    "trace": "The figure answers the requested question: the same 66 point positions recur at iterations 0, 2, and 4, while dot colors show assignments and diamonds and hollow-tailed arrows show center movements. The 0→2 and 2→4 tags match brackets on the inertia plot, so readers can connect the two movement spans to decreases of 940.20 and 391.16.",
+    "observation": "In the convergence view, the C₁ inset interferes with the evidence it explains: its leader skims a fixed data point, and its border crowds the label that says the enlarged arrow shows direction rather than distance. That makes the small C₁ move harder to compare with the two arrows drawn at the common scale.",
+    "instruction": "Move the C₁ inset and its label into the open upper-right margin of the convergence panel, and route its leader clear of the point cloud. Check that the full point and subscript are visible and label the inset “C₁ direction only · enlarged” so its arrow cannot be read as a comparable distance.",
+    "preserve": "Keep the fixed point coordinates and common camera and scale, the assignment colors and actual center positions, and the matched iteration spans and measured inertia drops.",
+    "decision": "revise"
+  },
+  "language": {
+    "words": 288,
+    "longest": 36,
+    "aboveLimit": 8,
+    "lengths": {
+      "trace": [
+        31,
+        25
+      ],
+      "observation": [
+        36,
+        18
+      ],
+      "instruction": [
+        25,
+        28
+      ],
+      "preserve": [
+        26
+      ],
+      "headings": [],
+      "legibility": [
+        28
+      ],
+      "quantities": [
+        14
+      ],
+      "symbols": [
+        26
+      ],
+      "uncertainty": [],
+      "setup": [
+        31
+      ],
+      "economy": [],
+      "credits": [],
+      "grouping": []
+    }
+  },
+  "status": "complete",
+  "raw": "{\n  \"findings\": {\n    \"headings\": \"\",\n    \"legibility\": \"In the convergence panel, the green leader runs across the edge of the rightmost teal point, and the inset’s bottom border touches the subscript in “C₁ direction only.”\",\n    \"quantities\": \"The “94.9% less inertia” callout does not name iteration 0 as its comparison baseline.\",\n    \"symbols\": \"The legend describes arrows as net moves, but the enlarged C₁ arrow relies on a cramped “direction only” label to distinguish it from the common-scale arrows.\",\n    \"uncertainty\": \"\",\n    \"setup\": \"The note about iterations 3 and 4 gives the assignment count but leaves the reader to infer why inertia can still fall: the centers can move even when assignments stay fixed.\",\n    \"economy\": \"\",\n    \"credits\": \"\",\n    \"grouping\": \"\"\n  },\n  \"trace\": \"The figure answers the requested question: the same 66 point positions recur at iterations 0, 2, and 4, while dot colors show assignments and diamonds and hollow-tailed arrows show center movements. The 0→2 and 2→4 tags match brackets on the inertia plot, so readers can connect the two movement spans to decreases of 940.20 and 391.16.\",\n  \"observation\": \"In the convergence view, the C₁ inset interferes with the evidence it explains: its leader skims a fixed data point, and its border crowds the label that says the enlarged arrow shows direction rather than distance. That makes the small C₁ move harder to compare with the two arrows drawn at the common scale.\",\n  \"instruction\": \"Move the C₁ inset and its label into the open upper-right margin of the convergence panel, and route its leader clear of the point cloud. Check that the full point and subscript are visible and label the inset “C₁ direction only · enlarged” so its arrow cannot be read as a comparable distance.\",\n  \"preserve\": \"Keep the fixed point coordinates and common camera and scale, the assignment colors and actual center positions, and the matched iteration spans and measured inertia drops.\"\n, \"decision\": \"revise\"\n}",
+  "elapsedMs": 18595
+}

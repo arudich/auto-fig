@@ -2,6 +2,7 @@
 from contextlib import closing
 import json
 from pathlib import Path
+from review_language import with_ste
 
 ROOT=Path(__file__).resolve().parent
 RULE=("Title the lesson the reader came to learn. For an explanatory request, name the subject and the idea or "
@@ -22,7 +23,7 @@ def headline(scene,fallback):
 def review(objective,title,record,*,rule=True):
     from providers import stream_http
     prompt=json.dumps(dict(readerQuestion=objective,displayedHeadline=title),ensure_ascii=False)
-    instructions=BASE+(' '+RULE if rule else '')+OUTPUT
+    instructions=with_ste(BASE+(' '+RULE if rule else '')+OUTPUT)
     record.update(prompt=prompt,instructions=instructions,model=MODEL)
     parts=[]
     try:

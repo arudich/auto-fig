@@ -1,0 +1,235 @@
+{
+  "id": "first",
+  "model": "gpt-6.2-sol",
+  "condition": "ste-review",
+  "commands": [],
+  "prompt": "{\"originalQuestion\": \"Show how these three k-means centers move through the same 3D point cloud. Use the fixed original points in every view. Make initialization, a middle iteration, and convergence comparable from a common camera. Connect the movement to the measured decrease in the objective.\", \"readerRequest\": \"\"}",
+  "reviewImage": "evaluation/human/reader-rooms/images/8c3966f3ddbf2fc4b19d802490176df91756aef05d85bb25e92e2af4abe01abd.png",
+  "previewSha256": "8c3966f3ddbf2fc4b19d802490176df91756aef05d85bb25e92e2af4abe01abd",
+  "instructions": "Read the picture as someone seeing the subject here for the first time. Reconstruct the question the visible figure seems to answer. Compare it to the supplied original question. What relationship would the reader need to understand, and which actual marks let them see it? In trace, describe the visual evidence you could follow. In observation, identify the first unsupported inference, misleading relationship or rendering error and its consequence for this reader. Verify any claimed technical error. Correct arithmetic or a polished layout alone cannot establish explanatory success. Use the form of evidence appropriate to the subject. A static relationship may need no sequence at all.\nCheck the actual headline against the reader’s original question. For a general explanation, would the headline still teach the same idea if the example data changed? Flag an example-specific answer in the headline, including a paraphrase of the same answer. Where the task asks for a specific finding, a result headline can fit.\nConsider one change that could make the central idea easier to discover even if every caption is correct. Respect the reader’s current request when supplied. Compare what the eye can do before and after that change. Name the existing evidence, a specific change to its placement, grouping, geometry or representation if warranted, and what the reader could then see directly. A request to relocate an explanation requires a visible destination for it. Keep an effective figure when no material gain is apparent.\nFor this individual image, suggest an actionable repair at the scale of the problem. A local defect may need a label; an unexplained central idea can require a different representation. Preserve the inputs, question and evidence that still work. Finish when the picture supports its central claim and reads independently. Return one JSON object, one or two concise sentences per field.\n{\"decision\":\"revise or finish\",\"trace\":\"what the reader can follow\",\"observation\":\"specific visible evidence or error\",\"instruction\":\"one actionable edit, or leave as drawn\",\"preserve\":\"what must survive\"}\n\nBefore proposing an edit, inspect the picture for hidden glyphs under later artwork, leaders that touch letters, and unintended background-colored seams between adjacent samples. A blocky raster can still be correct. Check whether a repeated view preserves the same coordinates and shows the changing state of the evidence as well as the moving summary marks. When the data's changing membership or category explains that movement, check whether the individual marks carry the same category encoding as the summary. Check annotation economy: keep labels that identify measurements or explain a relationship, and flag text that only names already-obvious negative space. Name each material defect you can actually point to, then prioritize one coherent repair. A clean panel with visible evidence can be kept.\n\nIf the reader asks for a revision, first identify the change they want to be able to SEE. Decide what work the current words or marks do, where that work belongs in the revised picture, and what observable difference would satisfy the request. If the request calls for a compositional change, don't settle for another caption. Recommend one coherent design, with the source and destination named. When no specific edit is requested, choose the improvement that most reduces the reader's inference effort, or finish. State one way to check the result in the revised image.\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n\nInspect each check independently before deciding whether to revise. Record defects in findings, including secondary defects that matter to the reader. Leave a field empty when it passes. Put descriptions of what works in trace and preserve. Quote or locate the visible evidence for each finding. An inference you made from the original question does not count as a label the reader can see.\n\n- headings: read the main title and actual subheadings independently of the brief. Naming the methods or a recognizable operation can establish the subject. Identify a missing subject or an unsolicited question heading.\n- legibility: inspect letters and ticks at the edges and guides that meet or cross text. Identify each visible collision or crop. Compare the space above and below an axis label with the spacing inside the two linked sections, and flag conspicuously cramped or detached labels.\n- quantities: read the actual words immediately beside the main values. Identify any unspecified object, units, group or denominator. A count plus a generic noun such as “items” does not identify what was counted. Ask if the settings say what happens in one update, trial or unit of measurement. A number that can be deduced by adding the plotted parts can still need a plain label.\n- symbols: start at each unfamiliar event or marker and locate its matching swatch or readable direct label. Test the match without tracing other plots or guessing from color. A symbol's familiar name elsewhere on the image does not explain where it appears or what one mark denotes. Flag a missing or damaged match in this field even if the same cropping belongs under legibility.\n- uncertainty: state what the shaded interval covers and what visible evidence identifies how it was obtained. Flag missing scope, a pointwise interval presented as if it described the whole curve, and an unexplained interval method when the interval is a central result. Describe missing information separately from suspected calculation errors.\n- setup: follow the original state through the operation to the outcome, where that sequence is needed. If the figure compares a result to a reference, check that the reference has a visible meaning and the reader knows what operation or input produced it.\n- economy: inspect each repeated label, badge, inset and key. Name the two places that repeat the same role. Check whether the reader can follow the relationship after removing the extra element. If a mark is unclear, first consider one shared explanation or a change to the mark itself. Extra explanation can be necessary when it reveals evidence the main view cannot show.\n- credits: inspect the bottom of the plate for credits and citations. Keep a study series, date or source name wherever it is needed to identify the data. If a separate credit contains no new context and none was requested, flag it. If it does double duty, move the needed identity into the title or labels and keep the citation with the metadata.\n- grouping: start at the opening and locate the key. Check whether setup, symbol meanings and explanatory text have distinct visual roles. Flag a key that makes readers parse adjacent lines of similar prose to learn what individual marks mean. Consider putting an example mark beside its short meaning. Keep uniform type when the entries have equivalent roles. Check that an accent color points to evidence or a relationship.\n\nUse observation for the highest-priority problem and instruction for one coherent edit that preserves the important evidence. A refinement is material if a reader could misread a quantity or relationship, miss an essential part of the story, encounter a visible obstruction, or see a clear violation of the approved standards. An optional alternate arrangement does not require a revision when the current image already affords that read. Return finish when no material defect remains.\n\nWrite all reviewer prose in ASD-STE100 Simplified Technical English, Issue 9.\nUse approved words in their approved meanings and consistent terms for the same feature.\nKeep necessary technical names, values, symbols and exact quotations from the figure.\nUse active sentences. Limit descriptions to 25 words per sentence.\nUse commands with one action per sentence for instructions. Limit these sentences to 20 words.\nUse short steps in their working order. Keep JSON field names and decision values unchanged.\nIf a replacement headline is required, use a short Title Case phrase.",
+  "responseFormat": {
+    "type": "json_schema",
+    "name": "visual_edit_review",
+    "strict": true,
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "findings",
+        "decision",
+        "trace",
+        "observation",
+        "instruction",
+        "preserve"
+      ],
+      "properties": {
+        "findings": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "headings",
+            "legibility",
+            "quantities",
+            "symbols",
+            "uncertainty",
+            "setup",
+            "economy",
+            "credits",
+            "grouping"
+          ],
+          "properties": {
+            "headings": {
+              "type": "string",
+              "description": "One specific visible issue, or empty if this check passes."
+            },
+            "legibility": {
+              "type": "string",
+              "description": "One specific visible issue, or empty if this check passes."
+            },
+            "quantities": {
+              "type": "string",
+              "description": "One specific visible issue, or empty if this check passes."
+            },
+            "symbols": {
+              "type": "string",
+              "description": "One specific visible issue, or empty if this check passes."
+            },
+            "uncertainty": {
+              "type": "string",
+              "description": "One specific visible issue, or empty if this check passes."
+            },
+            "setup": {
+              "type": "string",
+              "description": "One specific visible issue, or empty if this check passes."
+            },
+            "economy": {
+              "type": "string",
+              "description": "One specific visible issue, or empty if this check passes."
+            },
+            "credits": {
+              "type": "string",
+              "description": "One specific visible issue, or empty if this check passes."
+            },
+            "grouping": {
+              "type": "string",
+              "description": "One specific visible issue, or empty if this check passes."
+            }
+          }
+        },
+        "trace": {
+          "type": "string"
+        },
+        "observation": {
+          "type": "string"
+        },
+        "instruction": {
+          "type": "string"
+        },
+        "preserve": {
+          "type": "string"
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "revise",
+            "finish"
+          ]
+        }
+      }
+    }
+  },
+  "usage": {
+    "input_tokens": 7337,
+    "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 0,
+        "ttl_12h_tokens": 0
+      }
+    },
+    "output_tokens": 712,
+    "output_tokens_details": {
+      "reasoning_tokens": 360
+    },
+    "total_tokens": 8049,
+    "attribution": {
+      "items": {
+        "msg_02a6cd79f5ff4a87016b0ccf94ad2c87d2912935c71404479b": {
+          "input_tokens": 5379,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0,
+          "content": [
+            {
+              "input_tokens": 67,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            },
+            {
+              "input_tokens": 5312,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 0
+            }
+          ]
+        },
+        "msg_02a6cd79f5ff4a87016b0ccf9dc8b087d2980cb165fd644e2d": {
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 352,
+          "content": [
+            {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "output_tokens": 352
+            }
+          ]
+        },
+        "rs_02a6cd79f5ff4a87016b0ccf9d74a087d2910f23b36376999f": {
+          "input_tokens": 2,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 360
+        }
+      },
+      "request_fields": {
+        "instructions": {
+          "input_tokens": 1633,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        },
+        "text.format": {
+          "input_tokens": 323,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  },
+  "review": {
+    "findings": {
+      "headings": "",
+      "legibility": "In the convergence view, the green diamond hides the short C₁ move.",
+      "quantities": "",
+      "symbols": "The key does not show the open circles at arrow starts, the brown rings around C₂, or the rings on the inertia plot.",
+      "uncertainty": "",
+      "setup": "The arrow starts in views 2 and 4 match centers in the prior displayed views, but “Arrow = center update” suggests one update.",
+      "economy": "",
+      "credits": "",
+      "grouping": "The key shows diamond samples but puts the dot and arrow meanings in a line of text without matching samples."
+    },
+    "trace": "The three views show the same point positions from the same camera, with new assignment colors and center positions. The inertia plot shows the objective falling from 1403.64501 to 72.28489.",
+    "observation": "The arrows connect displayed states two iterations apart, but the key calls each arrow a “center update.” A reader can mistake each straight segment for the path of one update.",
+    "instruction": "Replace the prose key with symbol samples for assignment colors, center positions, and arrows from the prior shown view. Match the inertia rings to the view headings with labels 0, 2, and 4.",
+    "preserve": "Keep the headline, the 66 fixed points, the common camera and scale, and the assignment colors. Keep all five measured inertia values and the note about the final decrease without assignment changes.",
+    "decision": "revise"
+  },
+  "language": {
+    "words": 203,
+    "longest": 30,
+    "aboveLimit": 1,
+    "lengths": {
+      "trace": [
+        19,
+        11
+      ],
+      "observation": [
+        30
+      ],
+      "instruction": [
+        19,
+        14
+      ],
+      "preserve": [
+        16,
+        16
+      ],
+      "headings": [],
+      "legibility": [
+        12
+      ],
+      "quantities": [],
+      "symbols": [
+        23
+      ],
+      "uncertainty": [],
+      "setup": [
+        23
+      ],
+      "economy": [],
+      "credits": [],
+      "grouping": [
+        20
+      ]
+    }
+  },
+  "status": "complete",
+  "raw": "{\n  \"findings\": {\n    \"headings\": \"\",\n    \"legibility\": \"In the convergence view, the green diamond hides the short C₁ move.\",\n    \"quantities\": \"\",\n    \"symbols\": \"The key does not show the open circles at arrow starts, the brown rings around C₂, or the rings on the inertia plot.\",\n    \"uncertainty\": \"\",\n    \"setup\": \"The arrow starts in views 2 and 4 match centers in the prior displayed views, but “Arrow = center update” suggests one update.\",\n    \"economy\": \"\",\n    \"credits\": \"\",\n    \"grouping\": \"The key shows diamond samples but puts the dot and arrow meanings in a line of text without matching samples.\"\n  },\n  \"trace\": \"The three views show the same point positions from the same camera, with new assignment colors and center positions. The inertia plot shows the objective falling from 1403.64501 to 72.28489.\",\n  \"observation\": \"The arrows connect displayed states two iterations apart, but the key calls each arrow a “center update.” A reader can mistake each straight segment for the path of one update.\",\n  \"instruction\": \"Replace the prose key with symbol samples for assignment colors, center positions, and arrows from the prior shown view. Match the inertia rings to the view headings with labels 0, 2, and 4.\",\n  \"preserve\": \"Keep the headline, the 66 fixed points, the common camera and scale, and the assignment colors. Keep all five measured inertia values and the note about the final decrease without assignment changes.\"\n, \"decision\": \"revise\"\n}",
+  "elapsedMs": 15797
+}

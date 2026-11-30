@@ -30,6 +30,8 @@ Own the evidence loop. Gather and parse new reviews, classify specific complaint
 
 Use the reader's written critiques and classifications as the primary evidence. Do not ask the reader for numerical rubric scores or infer scores from prose. Keep any explicit slide acceptance and preference, prior numeric grades, and automated scores in their own fields.
 
+Write live reviewer responses in ASD-STE100 Simplified Technical English, Issue 9. Preserve necessary domain terms and literal figure labels. Use this language for reviewer prose, including headline checks, while keeping drawing content and archived trials intact. Measure readability and agreement separately.
+
 Keep the reader's classification and wording in the source record. Trace the affected feature through the exact revisions and compare it with other prompt families. Treat classifications as signals to investigate. Generalize the reader's intended outcome in your own words, with observable criteria and exceptions. Distinguish durable requirements from editorial defaults and choices specific to a figure. Ask the reader to approve proposed rules before adding them to the plotting guidelines or either harness. Keep pending proposals in `evaluation/feedback/style-proposals/`.
 
 Visual story, reading order and continuity through time are standing priorities from this reader. Check whether a reader can find an entry point, learn each prerequisite before using it and follow one consequential relationship to its outcome. For a changing system, track the same entity across the decisive change. For a static idea, test whether the spatial relationship carries the inference. Choose the representation that fits the subject.
