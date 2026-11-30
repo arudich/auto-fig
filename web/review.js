@@ -44,7 +44,8 @@ function clearDraft(key=draftKey()){
 function showFirstRetry(){
   const retry=$('retryFirst');
   retry.hidden=!firstFailure||firstFailure.prompt!==$('newPrompt').value.trim();
-  retry.textContent=firstFailure?.layoutContext||!firstFailure?.message?'Retry with layout guidance':'Retry drawing';
+  retry.textContent=!firstFailure?.message||firstFailure.message.includes('Label layout:')?'Retry with layout guidance':
+    firstFailure.layoutContext?'Retry with diagnostic':'Retry drawing';
   retry.disabled=busy||!!drawing;
 }
 function saveFirstFailure(record){
@@ -60,12 +61,12 @@ function saveFirstFailure(record){
   showFirstRetry();
 }
 function layoutContextFor(rejected){
-  let context='Local rendering rejected the following candidate panels. Fix the placement that caused each diagnostic, keep the figure’s objective and evidence, and return valid replacement panels. Preserve any accepted panels unless a layout change requires moving them.\n';
+  let context='The local renderer rejected these commands. Address each diagnostic and return valid replacements. Keep the original objective, evidence, and already accepted panels.\n';
   for(const {message,command} of [...rejected.values()].slice(0,4)){
-    const detail=command.id+' ('+command.kind+'): '+message+'\n';
+    const detail=(command.id||'unidentified')+' ('+(command.kind||command.op||'command')+'): '+message.slice(0,300)+'\n';
     const source=JSON.stringify(command);
     context+=detail;
-    if(context.length+source.length<10500)context+='Rejected panel source: '+source+'\n';
+    if(context.length+source.length<10000)context+='Rejected panel source: '+source+'\n';
   }
   return context;
 }
@@ -171,7 +172,10 @@ function render(){
   const repair=$('repairPartial');
   repair.hidden=!partial?.layoutContext;
   repair.disabled=busy||!!drawing;
-  if(!repair.hidden)repair.onclick=()=>drawFigure({repair:partial.layoutContext});
+  if(!repair.hidden){
+    repair.textContent=partial.detail.includes('Label layout:')?'Repair figure layout':'Repair incomplete figure';
+    repair.onclick=()=>drawFigure({repair:partial.layoutContext});
+  }
   const audit=records.filter(r=>r.revision===selected.id&&r.kind==='machine-title-end').at(-1);
   const checking=records.some(r=>r.revision===selected.id&&r.kind==='machine-title-start');
   $('titleCheck').hidden=false;
@@ -325,6 +329,15 @@ async function drawFigure({first=false,repair=''}={}){
   overall=setTimeout(()=>stop('Drawing reached the three-minute limit.'),DRAW_LIMIT_MS);
   const scene=new Map(before.map(p=>[p.id,p]));
   const rejected=new Map();
+  function reject(command,message){
+    rejected.set(command.id||Symbol(),{command,message});
+    job.message='A drawing command was rejected. Waiting for the rest of the response…';
+    report(job.message);render();
+  }
+  function recordFirstOutcome(state,detail,layoutContext=''){
+    void api('reviews/draw-outcome',{room:id,id,first:true,state,detail:detail.slice(0,2000),layoutContext})
+      .catch(error=>console.error('Could not record first-draw result',error));
+  }
   const changed=()=>job.changed&&scene.size&&JSON.stringify([...scene.values()])!==JSON.stringify(before);
   try{
     let recent=[],preview;
@@ -344,7 +357,7 @@ async function drawFigure({first=false,repair=''}={}){
     const plate=new Plate(live);
     activity();
     try{
-      const res=await api('turn',{session:id,reviewRoom:first?id:room,provider:'direct',model,text,
+      const res=await api('turn',{session:id,reviewRoom:first?id:room,provider:'direct',model,text,studio:true,
         recent:recent.length?recent.join('\n').slice(-48000).split('\n'):[],
         originalObjective:first?text:data.originalObjective||data.prompt,scene:before,preview},signal);
       const reader=res.body.pipeThrough(new TextDecoderStream()).getReader();
@@ -360,6 +373,10 @@ async function drawFigure({first=false,repair=''}={}){
             const event=JSON.parse(line);
             if(event.type==='error')throw Error(event.message);
             if(event.type==='done'){done=true;break;}
+            if(event.type==='rejected'){
+              reject(event.command,event.message);
+              continue;
+            }
             if(event.type==='modelText'){
               job.message='Sol is generating a drawing…';
               render();report(job.message);
@@ -369,9 +386,7 @@ async function drawFigure({first=false,repair=''}={}){
               try{checkPanelLayout(event.command,event.svg);}
               catch(error){
                 if(!error?.message?.startsWith('Label layout:'))throw error;
-                rejected.set(event.command.id,{message:error.message,command:event.command});
-                job.message='A panel failed the layout check. Waiting for the rest of the drawing…';
-                report(job.message);render();continue;
+                reject(event.command,error.message);continue;
               }
               rejected.delete(event.command.id);
               const nextScene=new Map(scene);
@@ -401,12 +416,22 @@ async function drawFigure({first=false,repair=''}={}){
       const layoutContext=rejected.size?layoutContextFor(rejected):'';
       if(first){
         const heading=panels.find(panel=>panel.headline)?.headline||panels[0].title||text.split('\n')[0];
-        await api('reviews/create',{room:id,title:heading.slice(0,180),prompt:text,model,partialReason,layoutContext,scene:panels,png});
+        try{
+          await api('reviews/create',{room:id,title:heading.slice(0,180),prompt:text,model,partialReason,layoutContext,scene:panels,png});
+        }catch(error){
+          const existing=await api('reviews?room='+encodeURIComponent(id)).catch(()=>null);
+          if(!existing)throw error;
+        }
         if(localStorage.getItem(key)===text){clearDraft(key);saveFirstFailure(null);}
         location.assign(roomUrl(id));
         return;
       }
-      await api('reviews/revision',{room,id,parent,text,model,partialReason,layoutContext,scene:panels,png});
+      try{
+        await api('reviews/revision',{room,id,parent,text,model,partialReason,layoutContext,scene:panels,png});
+      }catch(error){
+        await reload().catch(()=>{});
+        if(!data.revisions.some(r=>r.id===id))throw error;
+      }
       saved=true;
       if(partialReason){
         localStorage.setItem(draftKey(id),text);
@@ -425,7 +450,10 @@ async function drawFigure({first=false,repair=''}={}){
         await reload();
       }
       report(detail);
-      if(first)saveFirstFailure({prompt:text,message:detail,layoutContext:''});
+      if(first){
+        saveFirstFailure({prompt:text,message:detail,layoutContext:''});
+        recordFirstOutcome('no-change',detail);
+      }
     }
   }catch(error){
     clearTimers();
@@ -440,7 +468,9 @@ async function drawFigure({first=false,repair=''}={}){
     if(first){
       if(rejected.size&&!detail.includes('Label layout:'))detail+=' '+[...rejected.values()][0].message;
       detail+=' Your prompt is saved.';
-      saveFirstFailure({prompt:text,message:detail,layoutContext:rejected.size?layoutContextFor(rejected):''});
+      const layoutContext=rejected.size?layoutContextFor(rejected):'';
+      saveFirstFailure({prompt:text,message:detail,layoutContext});
+      recordFirstOutcome('failed',detail,layoutContext);
     }
     report(detail);
   }finally{
@@ -544,7 +574,7 @@ async function open(){
   try{firstFailure=JSON.parse(localStorage.getItem(firstFailureKey)||'null');}catch{}
   const firstPrompt=$('newPrompt').value.trim();
   if(firstPrompt){
-    $('newFigure').open=true;
+    $('newFigure').open=!params.has('room')||data.originalObjective!==firstPrompt;
     if(firstFailure?.prompt===firstPrompt)$('newStatus').textContent=firstFailure.message;
     else firstFailure={prompt:firstPrompt,layoutContext:''};
   }

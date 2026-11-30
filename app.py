@@ -44,12 +44,68 @@ def session(key, model=MODEL):
         return sessions[key]
 
 
-def events(chunks, report_progress=False, scene=(), *, vector_data=None, payload_kind=None, dataset=None):
+def command_events(command, displayed, vector_edits, vector_data, dataset):
+    edits=('restyle','caption','editVector','editFrames','editComposition')
+    if command.get('op') not in ('panel','delete','noop',*edits):
+        raise ValueError('The model returned an unsupported drawing command.')
+    commands=edited_panels(command,displayed,vector_edits.get(str(command.get('id')))) if command['op'] in edits else [command]
+    for resolved in commands:
+        if resolved['op']!='noop':
+            ident=resolved.get('id')
+            if not isinstance(ident,str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}',ident):
+                raise ValueError('The model returned an invalid object ID.')
+        if resolved['op']=='panel':
+            if dataset is not None and resolved.get('kind') in ('vector','composition'):
+                data = resolved.get('data', {})
+                if not isinstance(data, dict):
+                    raise ValueError('Drawing data must be an object when a dataset is attached.')
+                resolved = dict(resolved,data={**data,'dataset':dataset})
+            resolved=figures.canonical_panel_captions(figures.unpack_computed_data(resolved))
+        event={'type':'command','command':resolved}
+        if resolved['op']=='panel':
+            prior=displayed.get(resolved['id'],{})
+            if 'appearance' in prior and 'appearance' not in resolved:
+                resolved=dict(resolved,appearance=prior['appearance'])
+                event['command']=resolved
+            if vector_data is not None and resolved.get('kind')=='vector':
+                resolved=dict(resolved,data=vector_data)
+                event['command']=resolved
+            builder=None
+            if command['op']=='panel':
+                if resolved.get('kind')=='threshold':
+                    builder,inputs=threshold_headline,('classes','cutoffs')
+                elif resolved.get('kind')=='partition':
+                    builder,inputs=sampling_headline,('bins','draw')
+                elif (resolved.get('kind')=='cohort' and resolved.get('destinations')
+                      and resolved.get('focus')):
+                    builder,inputs=share_headline,('population','selection','destinations','groups','focus')
+            if (builder and prior.get('headline') and resolved.get('headline')==prior['headline']
+                    and prior.get('kind')==resolved.get('kind')
+                    and all(resolved.get(k)==prior.get(k) for k in inputs)):
+                builder=None
+            started=time.perf_counter()
+            # Validate the panel data first. A discarded draft headline is never displayed.
+            event['svg']=figures.render(dict(resolved,headline='') if builder else resolved)
+            if command['op']=='editVector':
+                vector_edits[resolved['id']]=(resolved['program'],{(e['find'],e['put']) for e in command['edits']})
+            elif prior.get('program')!=resolved.get('program'):
+                vector_edits.pop(resolved['id'],None)
+            event['renderMs']=(time.perf_counter()-started)*1000
+            if builder:
+                resolved=dict(resolved,headline=builder(resolved))
+                event['command']=resolved
+            displayed[resolved['id']]=resolved
+        elif resolved['op']=='delete':
+            displayed.pop(resolved['id'],None)
+        yield event
+
+
+def events(chunks, report_progress=False, scene=(), *, vector_data=None, payload_kind=None, dataset=None, recover_commands=False):
     displayed={p["id"]:p for p in scene}
     vector_edits={}
     decoder = json.JSONDecoder()
     buffer = ""
-    count = chars = consecutive_noops = 0
+    count = chars = consecutive_noops = rejected = 0
     first = None
     for chunk in chunks:
         if not chunk:
@@ -86,63 +142,31 @@ def events(chunks, report_progress=False, scene=(), *, vector_data=None, payload
                 subtype = command.get('kind',op)
                 if isinstance(subtype,str) and (subtype==op or subtype not in figures.DRAW):
                     command=dict(command,kind=op,op='panel')
-            edits=('restyle','caption','editVector','editFrames','editComposition')
-            if not isinstance(command,dict) or command.get('op') not in ('panel','delete','noop',*edits):
-                raise ValueError('The model returned an unsupported drawing command.')
-            consecutive_noops = consecutive_noops + 1 if command['op'] == 'noop' else 0
+            consecutive_noops = consecutive_noops + 1 if command.get('op') == 'noop' else 0
             if consecutive_noops >= 3:
                 raise ValueError('Stopped a repeating no-change stream. Any completed panels are preserved.')
-            commands=edited_panels(command,displayed,vector_edits.get(str(command.get('id')))) if command['op'] in edits else [command]
-            for resolved in commands:
-                if resolved['op']!='noop' and not re.fullmatch(r'[A-Za-z0-9_-]{1,80}',str(resolved.get('id',''))):
-                    raise ValueError('The model returned an invalid object ID.')
-                if resolved['op']=='panel':
-                    if dataset is not None and resolved.get('kind') in ('vector','composition'):
-                        data = resolved.get('data', {})
-                        if not isinstance(data, dict):
-                            raise ValueError('Drawing data must be an object when a dataset is attached.')
-                        resolved = dict(resolved,data={**data,'dataset':dataset})
-                    resolved=figures.canonical_panel_captions(figures.unpack_computed_data(resolved))
-                event={'type':'command','command':resolved}
-                if resolved['op']=='panel':
-                    prior=displayed.get(resolved['id'],{})
-                    if 'appearance' in prior and 'appearance' not in resolved:
-                        resolved=dict(resolved,appearance=prior['appearance'])
-                        event['command']=resolved
-                    if vector_data is not None and resolved.get('kind')=='vector':
-                        resolved=dict(resolved,data=vector_data)
-                        event['command']=resolved
-                    builder=None
-                    if command['op']=='panel':
-                        if resolved.get('kind')=='threshold':
-                            builder,inputs=threshold_headline,('classes','cutoffs')
-                        elif resolved.get('kind')=='partition':
-                            builder,inputs=sampling_headline,('bins','draw')
-                        elif (resolved.get('kind')=='cohort' and resolved.get('destinations')
-                              and resolved.get('focus')):
-                            builder,inputs=share_headline,('population','selection','destinations','groups','focus')
-                    if (builder and prior.get('headline') and resolved.get('headline')==prior['headline']
-                            and prior.get('kind')==resolved.get('kind')
-                            and all(resolved.get(k)==prior.get(k) for k in inputs)):
-                        builder=None
-                    started=time.perf_counter()
-                    # Validate the panel data first. A discarded draft headline is never displayed.
-                    event['svg']=figures.render(dict(resolved,headline='') if builder else resolved)
-                    if command['op']=='editVector':
-                        vector_edits[resolved['id']]=(resolved['program'],{(e['find'],e['put']) for e in command['edits']})
-                    elif prior.get('program')!=resolved.get('program'):
-                        vector_edits.pop(resolved['id'],None)
-                    event['renderMs']=(time.perf_counter()-started)*1000
-                    if builder:
-                        resolved=dict(resolved,headline=builder(resolved))
-                        event['command']=resolved
-                    displayed[resolved['id']]=resolved
-                elif resolved['op']=='delete':
-                    displayed.pop(resolved['id'],None)
-                count+=1
-                yield event
+            try:
+                if end>65536:
+                    raise ValueError('Drawing command exceeded the stream limit.')
+                if recover_commands:
+                    json.dumps(command,allow_nan=False)
+                for event in command_events(command, displayed, vector_edits, vector_data, dataset):
+                    count+=1
+                    yield event
+            except (ValueError, KeyError, TypeError, IndexError) as error:
+                if not recover_commands:
+                    raise
+                rejected+=1
+                compact={key:command[key][:80] for key in ('id','op','kind') if isinstance(command.get(key),str)}
+                if end<=65536:
+                    try:
+                        json.dumps(command,allow_nan=False)
+                        compact=command
+                    except ValueError:
+                        pass
+                yield {'type':'rejected','command':compact,'message':str(error)[:1800]}
             buffer = buffer[end:]
-    if buffer.strip() or not count:
+    if buffer.strip() or not (count or rejected):
         raise ValueError("The model did not finish a valid drawing command.")
     elapsed = time.perf_counter() - first
     yield {"type":"done","charsPerSecond":round(chars / elapsed) if elapsed > .001 else None}
@@ -364,12 +388,19 @@ class Handler(SimpleHTTPRequestHandler):
             else:
                 prompt = harness.input_context(data["recent"],data["scene"],data["text"],data.get('originalObjective'),
                                                compact=bool(room))
+            studio=data.get('studio') is True
+            if studio:
+                review_studio.begin_draw(data['session'],room,model,data['text'])
         except (KeyError, TypeError, ValueError, OSError, sqlite3.Error) as e:
             return self.reply({"error":str(e)},400)
         self.send_response(200)
         self.send_header("Content-Type","application/x-ndjson")
         self.send_header("Cache-Control","no-store")
         self.end_headers()
+        stream_state='interrupted'
+        stream_error=''
+        observed=[]
+        usage={}
         def fail_attempt(reason):
             if data.get('reviewRoom'):
                 review_studio.stream_error(data['reviewRoom'],data['session'],reason)
@@ -379,7 +410,6 @@ class Handler(SimpleHTTPRequestHandler):
         try:
             local_edit=not preview and quick_recolor(data["text"],data["scene"])
             capture=data.get('capture') is True
-            usage={}
             if capture:
                 emit(dict(type='context',provider=provider,model=model,revision=harness.revision(),
                           prompt=prompt,instructions=harness.instructions()+'\n'+harness.REVISION_GUIDE if provider=='codex' else harness.for_turn(prompt),
@@ -399,22 +429,31 @@ class Handler(SimpleHTTPRequestHandler):
                     yield delta
             try:
                 for event in events(recorded(chunks) if capture else chunks, report_progress=not local_edit,
-                                    scene=data["scene"],dataset=dataset):
+                                    scene=data["scene"],dataset=dataset,recover_commands=studio):
+                    if studio and len(observed)<32 and event['type'] in ('command','rejected'):
+                        observed.append({k:event[k] for k in ('type','command','message','renderMs') if k in event})
                     emit(event)
+                stream_state='finished'
             finally:
                 if hasattr(chunks, 'close'):
                     chunks.close()
                 if capture:
                     emit(dict(type='record',output=''.join(output),usage=usage))
         except (BrokenPipeError,ConnectionResetError):
-            fail_attempt('Connection closed before the figure was saved.')
+            stream_error='Connection closed before the figure was saved.'
+            fail_attempt(stream_error)
         except urllib.error.HTTPError as e:
             message=f"Provider returned HTTP {e.code}. Check access, model selection and usage limits."
+            stream_state,stream_error='failed',message
             fail_attempt(message)
             emit({"type":"error","message":message})
         except Exception as e:
-            fail_attempt(str(e) or type(e).__name__)
-            emit({"type":"error","message":str(e)})
+            stream_state,stream_error='failed',str(e) or type(e).__name__
+            fail_attempt(stream_error)
+            emit({"type":"error","message":stream_error})
+        finally:
+            if studio:
+                review_studio.end_draw_stream(data['session'],stream_state,stream_error,observed,usage)
 
 
 def close():

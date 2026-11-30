@@ -12,17 +12,36 @@ from unittest.mock import patch
 from app import Handler, ROOT
 from browser_runtime import browser_executable, browser_unavailable
 from figures import DRAW, render, unpack_computed_data
+import review_studio
 
 
 BROWSER = browser_executable()
 PAGE = """<!doctype html><iframe id="view"></iframe><script type="module">
 import {apply} from '/scene.js';
+import {measureLabels} from '/label-check.js';
 const view = document.getElementById('view');
 const get = id=>view.contentDocument?.getElementById(id);
 const wait = ms=>new Promise(r=>setTimeout(r,ms));
 async function until(fn){for(let i=0;i<180;i++){if(fn())return;await wait(50)}throw Error(fn.toString());}
 try {
   for(const kind of __KINDS__) if(!apply(new Map(),{op:'panel',kind,id:'p'})) throw Error(kind);
+  const matrix=SVGSVGElement.prototype.getScreenCTM;
+  SVGSVGElement.prototype.getScreenCTM=function(){
+    return matrix.call(this.ownerSVGElement||this);
+  };
+  try {
+    const art=`<svg xmlns="http://www.w3.org/2000/svg" width="500" height="400">
+      <svg x="50" y="150" width="200" height="100" viewBox="0 0 400 200">
+        <g role="img" aria-label="Equation"><rect x="20" y="120" width="100" height="12"/></g>
+        <text x="20" y="220">Actually outside</text>
+      </svg>
+    </svg>`;
+    const [audit]=measureLabels([[{kind:'composition',id:'test'},art]]);
+    if(JSON.stringify(audit.clipped)!==JSON.stringify(['Actually outside']))
+      throw Error('An inner SVG failed its viewport check: '+JSON.stringify(audit));
+  } finally {
+    SVGSVGElement.prototype.getScreenCTM=matrix;
+  }
   localStorage.setItem('autofig.workspace.v1',JSON.stringify({runs:[{id:'saved',title:'Saved transcript',
     entries:[{text:'First passage'},{text:'Use only this saved passage'}]}]}));
   await new Promise((resolve,reject)=>{
@@ -166,9 +185,13 @@ class FirstFigureBrowserTests(unittest.TestCase):
                         finish_stream.wait(12)
                         events=[]
                     else:
-                        events=[rejected_event,fixed_event]
+                        events=[dict(type='rejected',command=rejected,message='Invalid command'),fixed_event]
                     self.wfile.write(('\n'.join(map(json.dumps,[*events,complete]))+'\n').encode())
                     return
+                if self.path=='/api/reviews/create' and len(requests)==2:
+                    payload=json.loads(self.rfile.read(int(self.headers['Content-Length'])))
+                    review_studio.post('create',payload)
+                    return self.reply({'error':'Lost the acknowledgement after committing'},503)
                 return super().do_POST()
 
         with TemporaryDirectory() as temp, ThreadingHTTPServer(('127.0.0.1',0),Fixture) as server:

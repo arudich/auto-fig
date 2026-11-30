@@ -2,7 +2,13 @@
 function viewportBounds(svg, root) {
   if (svg === root) return root.getBoundingClientRect();
   const parent = viewportBounds(svg.ownerSVGElement, root);
-  const map = svg.getScreenCTM();
+  // Gecko omits an inner <svg>'s own x, y and viewBox from its screen
+  // matrix. A child graphics element sees the viewport's full transform.
+  const probe = document.createElementNS(root.namespaceURI, 'g');
+  svg.append(probe);
+  let map;
+  try { map = probe.getScreenCTM(); }
+  finally { probe.remove(); }
   if (!map) return parent;
   // A nested SVG's element box can include child geometry outside its clip.
   // Map the declared viewport instead of using the nested element's box.

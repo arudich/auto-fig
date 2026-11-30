@@ -55,6 +55,8 @@ def database():
           FOREIGN KEY(room,parent) REFERENCES revisions(room,id));
         CREATE TABLE IF NOT EXISTS feedback(room TEXT,revision TEXT,id TEXT,kind TEXT,value TEXT,created TEXT DEFAULT CURRENT_TIMESTAMP,
           PRIMARY KEY(room,id),FOREIGN KEY(room,revision) REFERENCES revisions(room,id));
+        CREATE TABLE IF NOT EXISTS studio_draws(id TEXT PRIMARY KEY,room TEXT NOT NULL,model TEXT NOT NULL,
+          prompt TEXT NOT NULL,started TEXT DEFAULT CURRENT_TIMESTAMP,stream TEXT,result TEXT);
         """)
         yield db
 
@@ -247,6 +249,30 @@ def draw_result(state,detail,layout_context=''):
     return result
 
 
+def begin_draw(ident,room,model,prompt):
+    with database() as db:
+        inserted=db.execute('INSERT OR IGNORE INTO studio_draws(id,room,model,prompt) VALUES(?,?,?,?)',
+                            (token(ident),token(room),words(model,120),words(prompt,12000)))
+        if not inserted.rowcount:
+            raise ValueError('This draw request already started. Retry from the saved prompt.')
+
+
+def end_draw_stream(ident,state,error,events,usage):
+    result=dict(state=state,events=events,usage=usage)
+    if error:
+        result['error']=error[:1800]
+    with database() as db:
+        db.execute('UPDATE studio_draws SET stream=? WHERE id=?',
+                   (json.dumps(result),ident))
+
+
+def finish_draw(db,room,ident,result,*,saved=False):
+    # A saved image is authoritative even if a client lost its save response.
+    allowed='' if saved else ' AND result IS NULL'
+    db.execute('UPDATE studio_draws SET result=? WHERE room=? AND id=?'+allowed,
+               (json.dumps(result),room,token(ident)))
+
+
 def stream_error(room,request,reason):
     """A stream failure can still have a usable, separately saved partial revision."""
     with database() as db:
@@ -361,18 +387,28 @@ def post(action,data):
             create(db,room,data['title'],data['prompt'],data['model'],data['scene'],base64.b64decode(data['png'],validate=True))
             pin_objective(db,room,data.get('originalObjective',data['prompt']))
             if data.get('partialReason'):
+                result=draw_result('partial','Partial figure saved. '+words(data['partialReason'],1700),
+                                   data.get('layoutContext',''))
                 technical_event(db,room,'initial','initial','draw-end',
-                                draw_result('partial','Partial figure saved. '+words(data['partialReason'],1700),
-                                            data.get('layoutContext','')))
+                                result)
+            else:
+                result=draw_result('saved','Figure saved.')
+            finish_draw(db,room,room,result,saved=True)
         elif action=='revision':
             revision(db,room,data['id'],token(data['parent']),data['text'],data['model'],data['scene'],base64.b64decode(data['png'],validate=True))
+            reason=data.get('partialReason')
+            result=draw_result('partial' if reason else 'saved',
+                               'Partial revision saved. '+words(reason,1700) if reason else 'Figure saved.',
+                               data.get('layoutContext',''))
             if db.execute("SELECT 1 FROM feedback WHERE room=? AND id=? AND kind='request'",(room,data['id'])).fetchone():
-                reason=data.get('partialReason')
-                attempt_end(db,room,data['id'],'partial' if reason else 'saved',
-                            'Partial revision saved. '+words(reason,1700) if reason else 'Figure saved.',
-                            data.get('layoutContext',''))
+                attempt_end(db,room,data['id'],result['state'],result['detail'],result.get('layoutContext',''))
+            finish_draw(db,room,data['id'],result,saved=True)
         elif action=='draw-outcome':
             if data['state'] not in ('failed','no-change'):raise ValueError('Invalid client draw status.')
+            result=draw_result(data['state'],data['detail'],data.get('layoutContext',''))
+            finish_draw(db,room,data['id'],result)
+            if data.get('first') is True and room==data['id']:
+                return {'saved':True}
             attempt_end(db,room,data['id'],data['state'],data['detail'],data.get('layoutContext',''))
         elif action=='feedback':
             kind=data['kind'];v=words(data['value'],12000)

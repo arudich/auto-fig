@@ -17,12 +17,15 @@ export function revisionContext(data, path, currentRequest) {
     }
   }
   const last = path[path.length-1];
-  const priorLayout = [...(data.machineEvents||[])].reverse().find(event=>
-    event.kind==='machine-draw-end' && event.value.includes('Label layout:') &&
-    (event.revision===last?.id || JSON.parse(event.value).request===last?.id));
+  const priorLayout = [...(data.machineEvents||[])].reverse().find(event=>{
+    if(event.kind!=='machine-draw-end')return false;
+    const result=JSON.parse(event.value);
+    return (result.layoutContext||result.detail.includes('Label layout:'))&&
+      (event.revision===last?.id||result.request===last?.id);
+  });
   if (priorLayout) {
     const {detail,layoutContext}=JSON.parse(priorLayout.value);
-    text.push('Previous local layout check: '+detail.slice(detail.indexOf('Label layout:')));
+    if(detail.includes('Label layout:'))text.push('Previous local layout check: '+detail.slice(detail.indexOf('Label layout:')));
     if(layoutContext)text.push(layoutContext);
   }
   return text;

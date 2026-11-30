@@ -1,4 +1,7 @@
 import json
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import threading
 import unittest
 from http.server import ThreadingHTTPServer
@@ -6,9 +9,44 @@ from unittest.mock import patch
 from urllib.request import Request, urlopen
 
 from app import Handler
+from review_studio import database, post
 
 
 class ComparisonTransport(unittest.TestCase):
+    def test_studio_stream_recovers_a_good_panel_and_records_first_draw_failures(self):
+        approved=dict(op='panel',id='p',kind='array',title='Valid Values',values=[1,2])
+
+        def stream(provider,prompt,usage,**options):
+            yield '{"op":"panel","id":"p","kind":"array","values":[NaN]}'
+            yield '{"id":"unusable"}'
+            yield json.dumps(approved)
+            usage({'output_tokens':40})
+
+        with TemporaryDirectory() as folder,patch.dict(os.environ,{'AUTOFIG_REVIEW_DB':str(Path(folder)/'reviews.sqlite')}):
+            with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,patch('app.stream_http',side_effect=stream):
+                threading.Thread(target=server.serve_forever,daemon=True).start()
+                origin=f'http://127.0.0.1:{server.server_port}'
+                payload=dict(provider='direct',model='gpt-6.2-sol',studio=True,session='first',
+                             reviewRoom='first',text='Draw the values.',scene=[],recent=[])
+                request=Request(origin+'/api/turn',json.dumps(payload).encode(),
+                                headers={'Origin':origin,'Content-Type':'application/json'})
+                try:
+                    with urlopen(request) as response:
+                        result=[json.loads(line) for line in response]
+                finally:
+                    server.shutdown()
+            self.assertEqual([event['type'] for event in result],['modelText','rejected','rejected','command','done'])
+            self.assertEqual(result[1]['command'],dict(op='panel',id='p',kind='array'))
+            self.assertEqual(result[3]['command'],approved)
+            post('draw-outcome',dict(room='first',id='first',first=True,state='failed',
+                                     detail='The browser could not show this figure.',layoutContext='Check the label.'))
+            with database() as db:
+                attempt=db.execute('SELECT * FROM studio_draws').fetchone()
+                self.assertEqual(attempt['prompt'],payload['text'])
+                self.assertEqual(json.loads(attempt['stream'])['usage'],{'output_tokens':40})
+                self.assertEqual(json.loads(attempt['result'])['state'],'failed')
+                self.assertFalse(db.execute("SELECT 1 FROM rooms WHERE id='first'").fetchone())
+
     def test_review_turns_default_to_compact_for_the_first_draw_and_revisions(self):
         panel = dict(op='panel', kind='vector', id='main', height=220,
                      headline='Trace the Sample', program="fig.text(500,110,'Sample')")
