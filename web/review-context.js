@@ -21,8 +21,9 @@ export function revisionContext(data, path, currentRequest) {
     event.kind==='machine-draw-end' && event.value.includes('Label layout:') &&
     (event.revision===last?.id || JSON.parse(event.value).request===last?.id));
   if (priorLayout) {
-    const detail=JSON.parse(priorLayout.value).detail;
+    const {detail,layoutContext}=JSON.parse(priorLayout.value);
     text.push('Previous local layout check: '+detail.slice(detail.indexOf('Label layout:')));
+    if(layoutContext)text.push(layoutContext);
   }
   return text;
 }

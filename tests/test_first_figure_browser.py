@@ -56,18 +56,28 @@ try {
   get('prompts').querySelectorAll('button')[1].click();
   if(get('newPrompt').value!=='Use only this saved passage')throw Error('Did not load one transcript item');
   get('startFigure').requestSubmit();
+  await until(()=>!get('retryFirst').hidden&&!get('retryFirst').disabled&&get('newStatus').textContent.includes('runs outside'));
+  if(!get('firstLive').hidden)throw Error('The unreadable panel was displayed');
+  const failed=view.contentDocument;
+  view.contentWindow.location.reload();
+  await until(()=>view.contentDocument!==failed&&get('newFigure').open&&!get('retryFirst').hidden&&!get('retryFirst').disabled);
+  if(get('newPrompt').value!=='Use only this saved passage')throw Error('Lost first-draw prompt');
+  get('retryFirst').click();
   await until(()=>!get('firstLive').hidden&&get('firstLive').querySelector('image'));
   if(get('firstLive').querySelector('title')||get('firstLive').closest('[title]'))throw Error('Live figure has a native hover title');
   await fetch('/continue',{method:'POST'});
-  await until(()=>get('attempt')?.textContent.includes('Fixture stream failed')&&get('figure').naturalWidth>0);
+  await until(()=>get('attempt')?.textContent.includes('runs outside')&&get('figure').naturalWidth>0);
   if(get('figure').closest('[title]'))throw Error('Figure has a native hover title');
   const previous=view.contentDocument;
   view.contentWindow.location.reload();
-  await until(()=>view.contentDocument!==previous && get('attempt')?.textContent.includes('Fixture stream failed'));
+  await until(()=>view.contentDocument!==previous && get('attempt')?.textContent.includes('runs outside'));
   get('figure').click();
   if(!get('zoom').open)throw Error('Figure did not expand');
   get('zoomImage').click();
   if(get('zoom').open)throw Error('Figure did not close');
+  if(get('repairPartial').hidden)throw Error('Partial figure has no layout repair action');
+  get('repairPartial').click();
+  await until(()=>get('version').textContent.includes('Revision 2')&&get('attempt').hidden);
   get('savedReviews').open=true;
   await until(()=>get('rooms').textContent.includes('Track a Shared Value'));
   get('archivedConversations').open=true;
@@ -82,7 +92,7 @@ try {
 
 @unittest.skipUnless(BROWSER, browser_unavailable())
 class FirstFigureBrowserTests(unittest.TestCase):
-    def test_renderer_supported_first_panel_survives_a_failed_tail(self):
+    def test_first_drawing_and_partial_figure_can_recover_from_layout_failures(self):
         done = threading.Event()
         finish_stream = threading.Event()
         outcome = []
@@ -90,8 +100,13 @@ class FirstFigureBrowserTests(unittest.TestCase):
         panel = unpack_computed_data(dict(op='panel', id='transfer', kind='state-rows',
                      headline='Track a Shared Value', title='Two Steps',
                      columns=['Left','Right'], rows=[['Before',[6,4]], ['After',[4,6],1]]))
-        events = [dict(type='command', command=panel, svg=render(panel)),
-                  dict(type='error', message='Fixture stream failed')]
+        rejected=dict(op='panel',id='comparison',kind='vector',title='Compare the Results',height=200,
+                      fitLabels=False,program="fig.text(w-12,62,'Without Adjustment · M = I',19,'#112233','start');")
+        rejected_event=dict(type='command',command=rejected,svg=render(rejected))
+        good_event=dict(type='command',command=panel,svg=render(panel))
+        fixed=dict(rejected,fitLabels=True)
+        fixed_event=dict(type='command',command=fixed,svg=render(fixed))
+        complete=dict(type='done')
 
         class Fixture(Handler):
             def log_message(self, *_):
@@ -126,10 +141,16 @@ class FirstFigureBrowserTests(unittest.TestCase):
                     self.send_response(200)
                     self.send_header('Content-Type','application/x-ndjson')
                     self.end_headers()
-                    self.wfile.write((json.dumps(events[0])+'\n').encode())
-                    self.wfile.flush()
-                    finish_stream.wait(12)
-                    self.wfile.write((json.dumps(events[1])+'\n').encode())
+                    if len(requests)==1:
+                        events=[rejected_event]
+                    elif len(requests)==2:
+                        self.wfile.write(('\n'.join(map(json.dumps,[rejected_event,good_event]))+'\n').encode())
+                        self.wfile.flush()
+                        finish_stream.wait(12)
+                        events=[]
+                    else:
+                        events=[rejected_event,fixed_event]
+                    self.wfile.write(('\n'.join(map(json.dumps,[*events,complete]))+'\n').encode())
                     return
                 return super().do_POST()
 
@@ -146,13 +167,19 @@ class FirstFigureBrowserTests(unittest.TestCase):
             try:
                 self.assertTrue(done.wait(32), 'The browser fixture did not finish.')
                 self.assertEqual(outcome,['ok'])
-                self.assertEqual(len(requests),1)
+                self.assertEqual(len(requests),3)
                 request=requests[0]
                 self.assertEqual((request['provider'],request['model']),('direct','gpt-6.2-sol'))
                 self.assertEqual(request['text'],'Use only this saved passage')
                 self.assertEqual(request['scene'],[])
                 self.assertNotIn('preview',request)
                 self.assertEqual(request['reviewRoom'],request['session'])
+                self.assertEqual(requests[1]['text'],request['text'])
+                self.assertEqual(requests[1]['originalObjective'],request['text'])
+                self.assertIn(rejected['program'],'\n'.join(requests[1]['recent']))
+                self.assertEqual(requests[2]['originalObjective'],request['text'])
+                self.assertEqual([p['id'] for p in requests[2]['scene']],['transfer'])
+                self.assertIn('runs outside the panel','\n'.join(requests[2]['recent']))
             finally:
                 proc.terminate()
                 try:

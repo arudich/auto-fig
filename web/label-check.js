@@ -127,8 +127,8 @@ export function measureLabels(entries, {strokes=false}={}) {
 }
 
 
-// Stop a new drawing at the first unreadable panel and let the stream caller
-// retain any earlier valid commands. Previously saved figures remain readable.
+export class PanelLayoutError extends Error {}
+
 export function checkPanelLayout(spec, art) {
   if (spec.op !== 'panel' || !['vector','state-rows','frames','composition'].includes(spec.kind) || !art) return;
   const [panel] = measureLabels([[spec, art]]);
@@ -141,5 +141,5 @@ export function checkPanelLayout(spec, art) {
   if (panel.clipped.length) problems.push(quoted(panel.clipped[0]) + ' runs outside the panel');
   if (panel.covered.length) problems.push(quoted(panel.covered[0]) + ' is covered by later artwork');
   if (problems.length)
-    throw Error('Label layout: ' + problems.join('. ') + '. Move or shorten the labels and draw again.');
+    throw new PanelLayoutError('Label layout: ' + problems.join('. ') + '.');
 }

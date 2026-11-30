@@ -232,12 +232,19 @@ def dirty(db,room):
     db.execute('INSERT INTO review_intake VALUES(?,1) ON CONFLICT(room) DO UPDATE SET generation=generation+1',(room,))
 
 
-def attempt_end(db,room,request,state,detail):
+def attempt_end(db,room,request,state,detail,layout_context=''):
     request=token(request)
     row=db.execute("SELECT revision FROM feedback WHERE room=? AND id=? AND kind='request'",(room,request)).fetchone()
     if not row:raise ValueError('Missing parent request for this draw outcome.')
     if state not in ('failed','no-change','saved','partial'):raise ValueError('Unknown draw outcome.')
-    return technical_event(db,room,row[0],request,'draw-end',dict(state=state,detail=words(detail,2000)))
+    return technical_event(db,room,row[0],request,'draw-end',draw_result(state,detail,layout_context))
+
+
+def draw_result(state,detail,layout_context=''):
+    result=dict(state=state,detail=words(detail,2000))
+    if layout_context:
+        result['layoutContext']=words(layout_context,12000)
+    return result
 
 
 def stream_error(room,request,reason):
@@ -355,16 +362,18 @@ def post(action,data):
             pin_objective(db,room,data.get('originalObjective',data['prompt']))
             if data.get('partialReason'):
                 technical_event(db,room,'initial','initial','draw-end',
-                                dict(state='partial',detail='Partial figure saved. '+words(data['partialReason'],1700)))
+                                draw_result('partial','Partial figure saved. '+words(data['partialReason'],1700),
+                                            data.get('layoutContext','')))
         elif action=='revision':
             revision(db,room,data['id'],token(data['parent']),data['text'],data['model'],data['scene'],base64.b64decode(data['png'],validate=True))
             if db.execute("SELECT 1 FROM feedback WHERE room=? AND id=? AND kind='request'",(room,data['id'])).fetchone():
                 reason=data.get('partialReason')
                 attempt_end(db,room,data['id'],'partial' if reason else 'saved',
-                            'Partial revision saved. '+words(reason,1700) if reason else 'Figure saved.')
+                            'Partial revision saved. '+words(reason,1700) if reason else 'Figure saved.',
+                            data.get('layoutContext',''))
         elif action=='draw-outcome':
             if data['state'] not in ('failed','no-change'):raise ValueError('Invalid client draw status.')
-            attempt_end(db,room,data['id'],data['state'],data['detail'])
+            attempt_end(db,room,data['id'],data['state'],data['detail'],data.get('layoutContext',''))
         elif action=='feedback':
             kind=data['kind'];v=words(data['value'],12000)
             if kind in RUBRIC_DIMENSIONS:

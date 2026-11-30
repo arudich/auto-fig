@@ -317,13 +317,15 @@ def fit_scope_text(marks, width, height, *, nudge_only=False):
         revised = dict(attrs,x=float(attrs.get('x',0))+dx,y=float(attrs.get('y',0))+dy)
         moved=(x0+dx,y0+dy,x1+dx,y1+dy)
         if abs(dx)>28:
-            # A centered caption near an edge can usually use the same
-            # authored anchor as its start or end, retaining font and row.
-            if attrs.get('text-anchor')!='middle':
+            # Turn a label inward at its authored anchor before moving it
+            # far enough to disconnect it from the marks it describes.
+            anchor=attrs.get('text-anchor','start')
+            inward='start' if dx>0 else 'end'
+            if anchor==inward:
                 continue
-            revised.update(x=attrs.get('x',0), **{'text-anchor':'start' if dx>0 else 'end'})
+            revised.update(x=attrs.get('x',0), **{'text-anchor':inward})
             moved=text_box(revised,text)
-            if moved[0]<bounds[0] or moved[2]>bounds[2]:
+            if moved[0]<bounds[0] or moved[1]<bounds[1] or moved[2]>bounds[2] or moved[3]>bounds[3]:
                 continue
         if any(other is not None and i!=index and box_overlaps(moved,other)
                for i,other in boxes.items()):

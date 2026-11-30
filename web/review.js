@@ -1,4 +1,4 @@
-import {checkPanelLayout} from './label-check.js';
+import {checkPanelLayout,PanelLayoutError} from './label-check.js';
 import {revisionContext} from './review-context.js';
 import {saveExport} from './project-exports.js';
 import {Plate} from './plates.js';
@@ -24,6 +24,9 @@ const {finishDictation,addMicrophone}=dictationControls(make,api,status);
 let data,selected,busy=false,drawing=null;
 const model='gpt-6.2-sol';
 const firstDraft='autofig.review.new-draft';
+const firstFailureKey=firstDraft+'.failure';
+const layoutGuidance='Preserve the original objective and evidence. Give labels more room in their own blocks, use short section headings, and reserve a gutter between adjacent labels.';
+let firstFailure=null;
 const DRAW_IDLE_MS=60000,DRAW_LIMIT_MS=180000;
 const names={'gpt-6-luna':'Luna','gpt-6.1-terra':'Terra','gpt-6.2-sol':'Sol'};
 const pick=(box,text,on,handler)=>{
@@ -37,6 +40,34 @@ const suggestionIds=()=>JSON.parse(localStorage.getItem(draftKey()+'.suggestions
 const draftKey=(revision=selected.id)=>JSON.stringify(['autofig.review.draft',room,revision]);
 function clearDraft(key=draftKey()){
   localStorage.removeItem(key);localStorage.removeItem(key+'.suggestions');
+}
+function showFirstRetry(){
+  const retry=$('retryFirst');
+  retry.hidden=!firstFailure||firstFailure.prompt!==$('newPrompt').value.trim();
+  retry.textContent=firstFailure?.layoutContext||!firstFailure?.message?'Retry with layout guidance':'Retry drawing';
+  retry.disabled=busy||!!drawing;
+}
+function saveFirstFailure(record){
+  firstFailure=record;
+  try{
+    if(record)localStorage.setItem(firstFailureKey,JSON.stringify(record));
+    else localStorage.removeItem(firstFailureKey);
+  }catch{
+    if(record){
+      try{localStorage.setItem(firstFailureKey,JSON.stringify({...record,layoutContext:''}));}catch{}
+    }
+  }
+  showFirstRetry();
+}
+function layoutContextFor(rejected){
+  let context='Local rendering rejected the following candidate panels. Fix the placement that caused each diagnostic, keep the figure’s objective and evidence, and return valid replacement panels. Preserve any accepted panels unless a layout change requires moving them.\n';
+  for(const {message,command} of [...rejected.values()].slice(0,4)){
+    const detail=command.id+' ('+command.kind+'): '+message+'\n';
+    const source=JSON.stringify(command);
+    context+=detail;
+    if(context.length+source.length<10500)context+='Rejected panel source: '+source+'\n';
+  }
+  return context;
 }
 function addEntry(title,body){
   const div=make('div','','entry');div.append(make('strong',title),document.createTextNode(body));$('logbook').append(div);
@@ -137,6 +168,10 @@ function render(){
     $('words').focus();
     status('Saved request loaded. Draw when ready.');
   };
+  const repair=$('repairPartial');
+  repair.hidden=!partial?.layoutContext;
+  repair.disabled=busy||!!drawing;
+  if(!repair.hidden)repair.onclick=()=>drawFigure({repair:partial.layoutContext});
   const audit=records.filter(r=>r.revision===selected.id&&r.kind==='machine-title-end').at(-1);
   const checking=records.some(r=>r.revision===selected.id&&r.kind==='machine-title-start');
   $('titleCheck').hidden=false;
@@ -211,6 +246,7 @@ function render(){
   $('revise').disabled=busy||!!drawing;
   $('exportNext').disabled=busy||!!drawing;
   $('drawFirst').disabled=busy||!!drawing;
+  showFirstRetry();
   $('newPrompt').readOnly=!!drawing?.first;
   $('stopDraw').hidden=!drawing||drawing.first;
   $('stopFirst').hidden=!drawing?.first;
@@ -253,11 +289,11 @@ function interruptible(promise,signal){
   });
 }
 
-async function drawFigure(first=false){
+async function drawFigure({first=false,repair=''}={}){
   if(busy||drawing)return;
   const field=$(first?'newPrompt':'words');
   finishDictation(field);
-  const text=field.value.trim();
+  const text=field.value.trim()||(repair&&!first?'Complete the original figure and repair the rejected panel layout.':'');
   if(!text){field.focus();return;}
   const source=selected,{id:parent}=source,id=crypto.randomUUID();
   const before=first?[]:source.scene;
@@ -287,6 +323,7 @@ async function drawFigure(first=false){
   };
   overall=setTimeout(()=>stop('Drawing reached the three-minute limit.'),DRAW_LIMIT_MS);
   const scene=new Map(before.map(p=>[p.id,p]));
+  const rejected=new Map();
   const changed=()=>job.changed&&scene.size&&JSON.stringify([...scene.values()])!==JSON.stringify(before);
   try{
     let recent=[],preview;
@@ -298,6 +335,10 @@ async function drawFigure(first=false){
       const titleReview=titleEvent&&JSON.parse(titleEvent.value).review;
       if(titleReview?.verdict==='revise')recent.push('Editorial headline check: '+titleReview.reason+' Suggested title: '+titleReview.replacement);
       preview=await interruptible(previewPng(imageUrl(parent)),signal);
+    }
+    if(repair){
+      recent.push(layoutGuidance);
+      if(!recent.includes(repair))recent.push(repair);
     }
     const plate=new Plate(live);
     activity();
@@ -323,8 +364,15 @@ async function drawFigure(first=false){
               render();report(job.message);
             }
             if(event.type==='command'){
-              checkPanelLayout(event.command,event.svg);
               sawCommand=true;
+              try{checkPanelLayout(event.command,event.svg);}
+              catch(error){
+                if(!(error instanceof PanelLayoutError))throw error;
+                rejected.set(event.command.id,{message:error.message,command:event.command});
+                job.message='A panel failed the layout check. Waiting for the rest of the drawing…';
+                report(job.message);render();continue;
+              }
+              rejected.delete(event.command.id);
               const nextScene=new Map(scene);
               if(!apply(nextScene,event.command))continue;
               await interruptible(plate.update(nextScene,title,event.command,event.svg),signal);
@@ -339,6 +387,7 @@ async function drawFigure(first=false){
         void reader.cancel().catch(()=>{});
       }
       if(!done)throw Error('The response ended before the drawing stream completed.');
+      if(rejected.size)throw Error([...rejected.values()][0].message);
     }catch(error){
       if(!changed())throw error;
       partialReason=String(signal.reason?.message||error.message||error).slice(0,1600);
@@ -348,14 +397,15 @@ async function drawFigure(first=false){
     if(changed()){
       const png=await interruptible(snapshotPng(plate),AbortSignal.timeout(15000));
       const panels=[...scene.values()];
+      const layoutContext=rejected.size?layoutContextFor(rejected):'';
       if(first){
         const heading=panels.find(panel=>panel.headline)?.headline||panels[0].title||text.split('\n')[0];
-        await api('reviews/create',{room:id,title:heading.slice(0,180),prompt:text,model,partialReason,scene:panels,png});
-        if(localStorage.getItem(key)===text)clearDraft(key);
+        await api('reviews/create',{room:id,title:heading.slice(0,180),prompt:text,model,partialReason,layoutContext,scene:panels,png});
+        if(localStorage.getItem(key)===text){clearDraft(key);saveFirstFailure(null);}
         location.assign(roomUrl(id));
         return;
       }
-      await api('reviews/revision',{room,id,parent,text,model,partialReason,scene:panels,png});
+      await api('reviews/revision',{room,id,parent,text,model,partialReason,layoutContext,scene:panels,png});
       saved=true;
       if(partialReason){
         localStorage.setItem(draftKey(id),text);
@@ -374,15 +424,22 @@ async function drawFigure(first=false){
         await reload();
       }
       report(detail);
+      if(first)saveFirstFailure({prompt:text,message:detail,layoutContext:''});
     }
   }catch(error){
     clearTimers();
     let detail=(saved?'Figure saved. Refresh failed: ':'No new figure. ')+(signal.reason?.message||error.message);
     if(requested&&!saved){
       try{
-        await api('reviews/draw-outcome',{room,id,state:'failed',detail});
+        const layoutContext=rejected.size?layoutContextFor(rejected):'';
+        await api('reviews/draw-outcome',{room,id,state:'failed',detail,layoutContext});
         await reload();
       }catch(saveError){detail+=' Could not confirm the saved outcome: '+saveError.message;}
+    }
+    if(first){
+      if(rejected.size&&!detail.includes('Label layout:'))detail+=' '+[...rejected.values()][0].message;
+      detail+=' Your prompt is saved.';
+      saveFirstFailure({prompt:text,message:detail,layoutContext:rejected.size?layoutContextFor(rejected):''});
     }
     report(detail);
   }finally{
@@ -408,7 +465,15 @@ $('suggest').onclick=async()=>{
 };
 $('words').oninput=()=>{if($('words').value)localStorage.setItem(draftKey(),$('words').value);else clearDraft();};
 $('compose').onsubmit=e=>{e.preventDefault();drawFigure();};$('note').onclick=saveComment;
-$('startFigure').onsubmit=e=>{e.preventDefault();drawFigure(true);};
+$('startFigure').onsubmit=e=>{
+  e.preventDefault();
+  const prior=firstFailure?.prompt===$('newPrompt').value.trim()?firstFailure:null;
+  drawFigure({first:true,repair:prior?.layoutContext||''});
+};
+$('retryFirst').onclick=()=>{
+  const repair=firstFailure?.layoutContext||(!firstFailure?.message?'Use a simpler layout with more space for each label.':'');
+  drawFigure({first:true,repair});
+};
 $('compare').onclick=()=>{
   const panel=$('comparison');panel.hidden=!panel.hidden;$('paperView').hidden=!panel.hidden;panel.replaceChildren();
   if(!panel.hidden)for(const id of [selected.parent,selected.id]){
@@ -475,7 +540,18 @@ async function open(){
   addMicrophone($('words'),$('micActions'),'Review feedback');
   addMicrophone($('newPrompt'),$('newMicActions'),'Figure prompt');
   $('newPrompt').value=localStorage.getItem(firstDraft)||'';
-  $('newPrompt').oninput=()=>localStorage.setItem(firstDraft,$('newPrompt').value);
+  try{firstFailure=JSON.parse(localStorage.getItem(firstFailureKey)||'null');}catch{}
+  const firstPrompt=$('newPrompt').value.trim();
+  if(firstPrompt){
+    $('newFigure').open=true;
+    if(firstFailure?.prompt===firstPrompt)$('newStatus').textContent=firstFailure.message;
+    else firstFailure={prompt:firstPrompt,layoutContext:''};
+  }
+  $('newPrompt').oninput=()=>{
+    localStorage.setItem(firstDraft,$('newPrompt').value);
+    $('newStatus').textContent=firstFailure?.prompt===$('newPrompt').value.trim()?firstFailure.message||'':'';
+    showFirstRetry();
+  };
   $('connect').hidden=settings.connected;
   $('connect').onclick=async()=>{
     const popup=window.open('about:blank','_blank');

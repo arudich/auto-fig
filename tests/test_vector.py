@@ -5,6 +5,18 @@ import figures
 
 
 class VectorTests(unittest.TestCase):
+    def test_edge_labels_turn_inward_without_moving_the_anchor_or_shrinking(self):
+        panel=dict(kind='vector',height=210,program="""
+            fig.text(w-12,62,'Current Forecast',19,'#112233','start');
+            fig.text(12,125,'Previous Forecast',19,'#112233','end');
+        """)
+        root=ElementTree.fromstring(figures.render(panel))
+        labels={node.text:node for node in root.findall('{*}text')}
+        right,left=labels['Current Forecast'],labels['Previous Forecast']
+        self.assertEqual((right.get('x'),right.get('text-anchor')),('988','end'))
+        self.assertEqual((left.get('x'),left.get('text-anchor')),('12','start'))
+        self.assertTrue(all(node.get('font-size')=='19' for node in (right,left)))
+
     def test_fixed_views_repair_a_small_label_spill_without_growing(self):
         from vector_panel import vector_layout
         figure=dict(kind='vector',height=240,fitLabels=False,views=[{'label':'A'},{'label':'B'}],
