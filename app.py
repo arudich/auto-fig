@@ -238,6 +238,9 @@ class Handler(SimpleHTTPRequestHandler):
             bank=json.loads((ROOT/'evaluation/engineering/prompts.json').read_text())
             prompts.extend(dict(id='engineering-'+r['id'],title=r['title'],group=r['domain'],
                                 passages=[r['prompt']]) for r in bank)
+            research=json.loads((ROOT/'evaluation/research_prompts/prompts.json').read_text())
+            prompts.extend(dict(id=r['id'],title=r['title'],group='Research · '+r['domain'],
+                                passages=[r['prompt']]) for r in research)
             model_options=json.loads((ROOT/'web/model-options.json').read_text())
             return self.reply(dict(models=list(dict.fromkeys([*model_options,MODEL])),
                                    localModel=os.getenv('AUTOFIG_OLLAMA_MODEL','qwen2.5:7b'),prompts=prompts))

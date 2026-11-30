@@ -1,0 +1,165 @@
+{
+  "lbfgs-seed": {
+    "technique": "Structured L-BFGS",
+    "scope": "Known regularizer curvature can enter the seed inside L-BFGS. The first study reports results on 22 registration problems and also examines model quadratics. Its comparisons concern structured seeds under the tested conditions.",
+    "sources": [
+      {
+        "authors": "Mannel, Aggrawal and Modersitzki",
+        "title": "A structured L-BFGS method and its application to inverse problems",
+        "year": 2024,
+        "url": "https://arxiv.org/pdf/2310.07296v7",
+        "location": "Algorithm SLBFGS and §5.1, especially Fig. 4"
+      },
+      {
+        "authors": "Mannel and Aggrawal",
+        "title": "A structured L-BFGS method with diagonal scaling and its application to image registration",
+        "year": 2024,
+        "url": "https://arxiv.org/pdf/2405.19834v3",
+        "location": "Structured seed and diagonal scaling schemes"
+      }
+    ]
+  },
+  "elkan-kmeans": {
+    "technique": "Triangle Bounds in K-Means",
+    "scope": "Bounds skip distance evaluations without changing Lloyd’s assignments when ties are resolved consistently.",
+    "sources": [
+      {
+        "authors": "Elkan",
+        "title": "Using the triangle inequality to accelerate k-means",
+        "year": 2003,
+        "url": "https://cdn.aaai.org/ICML/2003/ICML03-022.pdf",
+        "location": "§2–3, distance tests and bound updates"
+      }
+    ]
+  },
+  "flashattention": {
+    "technique": "Online Softmax in FlashAttention",
+    "scope": "Dense attention keeps the same mathematical result while tiling changes the traffic between memory levels.",
+    "sources": [
+      {
+        "authors": "Dao, Fu, Ermon, Rudra and Ré",
+        "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "year": 2022,
+        "url": "https://arxiv.org/pdf/2205.14135",
+        "location": "§3, Fig. 1 and Algorithm 1"
+      }
+    ]
+  },
+  "radix-heap": {
+    "technique": "Radix Heaps in Dijkstra",
+    "scope": "The key property is monotone extracted distances on nonnegative edges. The common XOR-bucket presentation is one implementation of the monotone idea.",
+    "sources": [
+      {
+        "authors": "Ahuja, Mehlhorn, Orlin and Tarjan",
+        "title": "Faster algorithms for the shortest path problem",
+        "year": 1990,
+        "url": "https://www.princeton.edu/~alaink/Orf467F11/AhujaRadixHeap.pdf",
+        "location": "§3, one-level radix heap and shortest-path conditions"
+      }
+    ]
+  },
+  "morton-bvh": {
+    "technique": "Parallel BVH Build from Morton Codes",
+    "scope": "Morton ordering supplies contiguous key ranges. Parallel radix topology construction and bounding-box aggregation are distinct phases.",
+    "sources": [
+      {
+        "authors": "Karras",
+        "title": "Maximizing Parallelism in the Construction of BVHs, Octrees, and k-d Trees",
+        "year": 2012,
+        "url": "https://research.nvidia.com/sites/default/files/pubs/2012-06_Maximizing-Parallelism-in/karras2012hpg_paper.pdf",
+        "location": "§2–4, Figs. 2–3, Algorithm 1"
+      }
+    ]
+  },
+  "split-radix-scale": {
+    "technique": "Rescaling Split-Radix FFT",
+    "scope": "Scaling simplifies selected factors inside a conjugate-pair split-radix recursion. The unscaled DFT and asymptotic order are preserved.",
+    "sources": [
+      {
+        "authors": "Johnson and Frigo",
+        "title": "A Modified Split-Radix FFT With Fewer Arithmetic Operations",
+        "year": 2007,
+        "url": "https://www.fftw.org/newsplit.pdf",
+        "location": "§II–IV and Table I"
+      }
+    ]
+  },
+  "pipelined-cg": {
+    "technique": "Pipelined Conjugate Gradient",
+    "scope": "Recurrences create independent work to overlap one nonblocking reduction, with extra vector updates and potential finite-precision trade-offs.",
+    "sources": [
+      {
+        "authors": "Ghysels and Vanroose",
+        "title": "Hiding global synchronization latency in the preconditioned Conjugate Gradient algorithm",
+        "year": 2014,
+        "url": "https://doi.org/10.1016/j.parco.2013.06.001",
+        "location": "§3.2, Algorithm 4"
+      }
+    ]
+  },
+  "timsort-gallop": {
+    "technique": "Galloping in TimSort",
+    "scope": "Galloping finds a boundary and copies a winning block. Comparisons and element movement are different costs.",
+    "sources": [
+      {
+        "authors": "Ghasemi, Jugé and Khalighinejad",
+        "title": "Galloping in fast-growth natural merge sorts",
+        "year": 2022,
+        "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol229-icalp2022/LIPIcs.ICALP.2022.68/LIPIcs.ICALP.2022.68.pdf",
+        "location": "Galloping merge routine and comparison counts"
+      }
+    ]
+  },
+  "alias-vose": {
+    "technique": "Vose Alias Sampling",
+    "scope": "The table partitions probability mass into equal-width columns with at most two outcomes each.",
+    "sources": [
+      {
+        "authors": "Vose",
+        "title": "A Linear Algorithm for Generating Random Numbers with a Given Distribution",
+        "year": 1991,
+        "url": "https://www.computer.org/csdl/journal/ts/1991/09/e0972/13rRUxBa5oH",
+        "location": "Linear initialization and constant-time sampling"
+      }
+    ]
+  },
+  "sqrt-kalman": {
+    "technique": "Square-Root Kalman Filtering",
+    "scope": "Triangular factors retain covariance structure through QR and corresponding factor computations.",
+    "sources": [
+      {
+        "authors": "Tracy",
+        "title": "A Square-Root Kalman Filter Using Only QR Decompositions",
+        "year": 2022,
+        "url": "https://arxiv.org/pdf/2208.06452",
+        "location": "§3.1–3.3, covariance prediction and update"
+      }
+    ]
+  },
+  "path-halving": {
+    "technique": "Path Halving in Union-Find",
+    "scope": "Find changes parent links while keeping components and roots. Splitting and halving have different read/write traces.",
+    "sources": [
+      {
+        "authors": "Tarjan and van Leeuwen",
+        "title": "Worst-Case Analysis of Set Union Algorithms",
+        "year": 1984,
+        "url": "https://collaborate.princeton.edu/en/publications/worst-case-analysis-of-set-union-algorithms/",
+        "location": "One-pass path compaction variants"
+      }
+    ]
+  },
+  "gustavson-spgemm": {
+    "technique": "Gustavson Sparse Matrix Multiplication",
+    "scope": "A nonzero of an input row selects a row of the other matrix. Contributions meet in output-column accumulator slots.",
+    "sources": [
+      {
+        "authors": "Gustavson",
+        "title": "Two Fast Algorithms for Sparse Matrices: Multiplication and Permuted Transposition",
+        "year": 1978,
+        "url": "https://research.ibm.com/publications/two-fast-algorithms-for-sparse-matrices-multiplication-and-permuted-transposition",
+        "location": "Multiplication and unordered sparse-row merge"
+      }
+    ]
+  }
+}
