@@ -2,9 +2,9 @@
 
 The reader preferred the first figure over the critic’s edit. They identified repeated iteration labels, the direction-only inset and a prose-heavy key. Two later attempts failed the same axis-label check. The archived successful figures have clear text bounds. The two failed replies preserved their error but contain neither drawing commands nor token totals. [Source review room](http://127.0.0.1:8768/review.html?room=chain-kmeans-3d-trajectory--sol--sol--data-review&v=edit-1&compare=1)
 
-## Proposed Figure Defaults
+## Approved Figure Defaults
 
-Use one shared explanation when the section headings, data or scale already show the relationship. An extra marker, bracket or inset earns its place when hiding it removes evidence the reader needs. Put an unfamiliar shape next to its short meaning in a distinct key. Equivalent entries can use the same treatment, and colors should retain a consistent meaning. These proposals use the reliability and transport reviews as counterexamples to blanket rules about adding text or changing fonts. They await approval as defaults. [Proposals and examples](../../feedback/style-proposals/kmeans-2026-11-29.md)
+Use one shared explanation when the section headings, data or scale already show the relationship. An extra marker, bracket or inset earns its place when hiding it removes evidence the reader needs. Put an unfamiliar shape next to its short meaning in a distinct key. Equivalent entries can use the same treatment, and colors should retain a consistent meaning. The reader approved both defaults on November 29, 2026. [Approval and examples](../../feedback/style-proposals/kmeans-2026-11-29.md)
 
 ## Library
 
