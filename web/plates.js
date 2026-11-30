@@ -151,7 +151,9 @@ export class Plate {
   compose(specs,name){
     const svg=this.svg,root=node('g',{'font-family':'Arial, sans-serif'});
     const headline=specs.find(p=>p.headline)?.headline||(specs.length===1?specs[0].title:name);
-    svg.replaceChildren(node('title',{},headline),root);
+    svg.setAttribute('role','img');
+    svg.setAttribute('aria-label',headline);
+    svg.replaceChildren(root);
     const afterHeadline=headlineLabel(root,headline);
     let y=afterHeadline+7;
     const first=specs[0];
