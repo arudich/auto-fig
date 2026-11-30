@@ -14,23 +14,19 @@ python3 -m venv .venv
 
 Open http://127.0.0.1:8765. Use the same browser and address to keep access to the same session library. Set PORT to change the port. Set AUTOFIG_NAME to change the visible project name and the name used to register a new ChatGPT connection.
 
-Open **Inference settings → Continue with ChatGPT** and authorize this installation to use your eligible plan. New sessions use direct Responses by default. Codex App Server remains available in inference settings. Microphone mode uses the browser’s SpeechRecognition implementation and may send audio to the browser vendor. Use a supported browser such as Chrome and grant microphone permission.
+Click **Connect ChatGPT** to authorize this installation. Review Studio draws with Sol through direct Responses. For dictation, grant microphone permission in a browser that supports speech recognition. Its speech service may process audio online.
 
 ## Develop the drawing skill
 
-Open the [figure review studio](http://127.0.0.1:8765/review.html) to dictate or type feedback on a saved drawing. **Save comment** records an observation. **Draw revision** sends your instruction, the selected picture and its conversation to the chosen model. Click a revision to revisit or branch from it. Each version has optional rubric buttons and a slide decision. **Compare with parent** places the two actual pictures together. **Export review** includes their PNGs, drawing commands and dated feedback. A model comparison also has a **Review this revision** button for each completed figure.
+Open [Review Studio](http://127.0.0.1:8765/review.html). Under **New figure**, type or dictate a prompt or select an item from a saved transcript. **Draw figure** starts a new review with Sol and Compact. **Saved reviews** lists review rooms and refinement chains. It also lets you export older conversations and open their completed figures using the same browser and address where they were saved.
+
+**Save comment** records an observation. **Draw revision** sends your instruction, the selected picture and its conversation to Sol. Click a revision to revisit or branch from it. **Compare with parent** puts the two figures side by side. **Export review** saves their PNGs, drawing commands and dated feedback. The **Data reporting** tab opens cases with a reference figure in Review Studio.
 
 The [grader experiments](evaluation/grader/README.md) test automated recommendations against recorded reader preferences. The [experiment atlas](evaluation/report/README.md) includes attempts, failures and offline replays.
 
-Record feedback and hand-reviewed experiments in the [drawing journal](DRAWING-JOURNAL.md). The drawer receives [drawing guidance](drawing.md) and a [compact API reference](drawing-api.md) through every inference backend. Use **Library → Curve sampling comparison → Open** for a local side-by-side review.
+The drawer receives [drawing guidance](drawing.md) and a [compact API reference](drawing-api.md). Add reusable Matplotlib primitives in `figures.py`.
 
-1. Open the included example or create a session. Send each thought as a passage. The model can emit a no-op for words that add nothing to the figure.
-2. Inspect the command log using the code button beside **Live transcript**. The model describes a geometry panel, matrix, indexed array or labeled plot in one command. Stable IDs let the model revise a panel. Save SVG exports vector artwork with embedded panel geometry. Save PNG exports a 2,400-pixel-wide slide image. Each includes the figure title and reference keys. The tree panel can pair parent–child links and stored values with a geometry view.
-3. Extend **figures.py** to add a reusable Matplotlib primitive, such as a swept bound derived from a set of sample positions. Edit **drawing.md** to tune the illustrator. Each new Codex thread reads the file once. HTTP transports read it for each turn.
-4. Click **Run transcript** below the transcript title, or select **Run transcript** beside an older session in **Library**. Choose **Show saved** to display a passage’s saved figure locally. Choose **Run item** to regenerate that passage in place. A saved panel can preview immediately while the selected provider draws a fresh figure from that passage alone. Each item keeps its latest successful result alongside the transcript. Full-transcript replays get numbered sessions. Running it again reuses the full saved input, even after an interrupted replay. The app creates a fresh run and sends the original passages in order, one per turn, as fast as inference allows. Opening the original restores its recorded drawing without inference. Regeneration uses the selected provider’s allowance.
-5. Compare results and per-passage measurements. **Export current run** saves JSON with the transcript, commands, provider and measured timings. **Import transcript** uses the exported text and passage times as fresh experimental input. Archive important runs outside the browser before clearing site data.
-
-## Inference transports
+## Inference transports for development
 
 | Setting | Credential source | Runtime |
 | --- | --- | --- |
@@ -40,11 +36,9 @@ Record feedback and hand-reviewed experiments in the [drawing journal](DRAWING-J
 | Application API key | AUTOFIG_MANAGED_API_KEY environment variable | Streams Responses using the application billing account. |
 | Ollama | User’s local Ollama service | Streams /api/chat at 127.0.0.1:11434. Install and load the selected model separately. |
 
-AUTOFIG_CODEX_EFFORT selects the Codex reasoning effort and defaults to low. Normal turns carry the most recent 48,000 characters of prior transcript plus the scene. Isolated item runs use the selected passage alone.
+AUTOFIG_CODEX_EFFORT selects the Codex reasoning effort and defaults to low. Review revisions carry up to 48,000 characters of prior context and the current scene.
 
-AUTOFIG_MODEL selects the OpenAI drawing model for subscription and API transports. The default is gpt-6.2-sol. Each drawing turn uses one pass. You can request a separate Sol visual review in Review Studio or have Sol review and revise its own figure in Compare Models. AUTOFIG_OLLAMA_MODEL defaults to qwen2.5:7b.
-
-To try the compact figure path, add “Use data-first frames” to a new prompt. It gives Sol a short reference for shared-scale plots, geometry, and state changes. Curves and named measurements can use the same equation, and the renderer places labels and applies consistent scales. Custom drawing is still available for other compositions.
+AUTOFIG_MODEL selects the default OpenAI model for development clients that omit a model ID. Review Studio uses one Sol 6.2 drawing pass per request and can request a separate Sol visual review. AUTOFIG_OLLAMA_MODEL defaults to qwen2.5:7b.
 
 ## Latency measurements
 
@@ -72,7 +66,7 @@ The static frontend in web/ uses a small HTTP/NDJSON contract. The Python servic
 | HTTP and persistent Codex transports | providers.py |
 | Turn routing and incremental command decoding | app.py |
 | Speech capture, scene state/rendering and local persistence | web/transcription.js, web/scene.js, web/store.js |
-| Workspace orchestration and measurements | web/app.js |
+| Review Studio and saved work | web/review.js, web/review-library.js, review_studio.py |
 | Drawing instructions and comparison fixture | drawing.md, figures.py, web/plates.js, web/examples.json |
 
 See [the authentication investigation](AUTHENTICATION.md) for supported subscription endpoints, current developer terms and deployment constraints.

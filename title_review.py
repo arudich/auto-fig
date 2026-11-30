@@ -20,14 +20,14 @@ def headline(scene,fallback):
     return next((p['headline'] for p in scene if p.get('headline')),None) or (scene[0].get('title') if len(scene)==1 else None) or fallback
 
 
-def review(objective,title,record,*,rule=True):
+def review(objective,title,record,*,rule=True,model=MODEL):
     from providers import stream_http
     prompt=json.dumps(dict(readerQuestion=objective,displayedHeadline=title),ensure_ascii=False)
     instructions=with_ste(BASE+(' '+RULE if rule else '')+OUTPUT)
-    record.update(prompt=prompt,instructions=instructions,model=MODEL)
+    record.update(prompt=prompt,instructions=instructions,model=model)
     parts=[]
     try:
-        with closing(stream_http('direct',prompt,lambda u:record.update(usage=u),model=MODEL,instructions_override=instructions,output_limit=450)) as chunks:
+        with closing(stream_http('direct',prompt,lambda u:record.update(usage=u),model=model,instructions_override=instructions,output_limit=450)) as chunks:
             for part in chunks: parts.append(part)
     finally:
         record['raw']=''.join(parts)

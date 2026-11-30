@@ -321,7 +321,8 @@ def suggest_visual_edit(room, ident, focus, model=None):
 
 
 def check_title(room,ident):
-    from title_review import headline,review,MODEL,RULE
+    from providers import DEFAULT_MODEL
+    from title_review import headline,review,RULE
     from time import monotonic
     with database() as db:
         row=db.execute('SELECT r.scene,r.sha,m.title,COALESCE(o.text,m.prompt) AS objective FROM revisions r '
@@ -329,14 +330,14 @@ def check_title(room,ident):
                        (room,ident)).fetchone()
         if not row:raise ValueError('Unknown revision.')
         title=headline(json.loads(row['scene']),row['title'])
-        audit=hashlib.sha256(json.dumps([ident,row['sha'],row['objective'],title,RULE,MODEL]).encode()).hexdigest()
-        if not technical_event(db,room,ident,audit,'title-start',dict(model=MODEL,title=title)):
+        audit=hashlib.sha256(json.dumps([ident,row['sha'],row['objective'],title,RULE,DEFAULT_MODEL]).encode()).hexdigest()
+        if not technical_event(db,room,ident,audit,'title-start',dict(model=DEFAULT_MODEL,title=title)):
             return {'requested':False}
         dirty(db,room)
     record=dict(title=title,sha256=row['sha'])
     started=monotonic()
     try:
-        record.update(review=review(row['objective'],title,record),status='complete')
+        record.update(review=review(row['objective'],title,record,model=DEFAULT_MODEL),status='complete')
     except Exception as error:
         record.update(status='failed',error=str(error)[:1600])
     record['elapsedMs']=round((monotonic()-started)*1000)
@@ -352,6 +353,9 @@ def post(action,data):
         if action=='create':
             create(db,room,data['title'],data['prompt'],data['model'],data['scene'],base64.b64decode(data['png'],validate=True))
             pin_objective(db,room,data.get('originalObjective',data['prompt']))
+            if data.get('partialReason'):
+                technical_event(db,room,'initial','initial','draw-end',
+                                dict(state='partial',detail='Partial figure saved. '+words(data['partialReason'],1700)))
         elif action=='revision':
             revision(db,room,data['id'],token(data['parent']),data['text'],data['model'],data['scene'],base64.b64decode(data['png'],validate=True))
             if db.execute("SELECT 1 FROM feedback WHERE room=? AND id=? AND kind='request'",(room,data['id'])).fetchone():

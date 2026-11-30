@@ -60,6 +60,11 @@ def summary(path):
 def catalog():
     return [summary(p) for p in sorted(RUNS.glob('*/chain.json'))]
 
+def review_links():
+    records=[read(path) for path in sorted(RUNS.glob('*/chain.json'))]
+    return [dict(id=r['room'],title=f"{r['title']} · {r['drawer'].title()} drawer / {r['critic'].title()} critic")
+            for r in records]
+
 def load_room(db,room):
     import review_studio as rooms
     path=RUNS/room.removeprefix('chain-')/'chain.json'

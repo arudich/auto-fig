@@ -5,6 +5,7 @@ import {Plate} from './plates.js';
 import {apply} from './scene.js';
 import {dictationControls} from './dictation.js';
 import {snapshotPng,previewPng} from './review-image.js';
+import {setupLibrary} from './review-library.js';
 
 const $=id=>document.getElementById(id);
 const make=(tag,text='',cls='')=>{
@@ -20,8 +21,9 @@ async function api(path,data,signal=AbortSignal.timeout(15000)){
 const params=new URLSearchParams(location.search),room=params.get('room')||'graph-diffusion';
 const endpoint='reviews?room='+encodeURIComponent(room);
 const {finishDictation,addMicrophone}=dictationControls(make,api,status);
-let data,selected,busy=false,model='gpt-6.2-sol';
-let reviewer='gpt-6.2-sol',drawing=null;
+let data,selected,busy=false,drawing=null;
+const model='gpt-6.2-sol';
+const firstDraft='autofig.review.new-draft';
 const DRAW_IDLE_MS=60000,DRAW_LIMIT_MS=180000;
 const names={'gpt-6-luna':'Luna','gpt-6.1-terra':'Terra','gpt-6.2-sol':'Sol'};
 const pick=(box,text,on,handler)=>{
@@ -50,9 +52,10 @@ function select(id){
   render();
 }
 function showDrawing(){
-  const live=drawing?.parent===selected.id && drawing.changed;
+  const live=!drawing?.first&&drawing?.parent===selected.id&&drawing.changed;
   $('live').hidden=!live;
   $('figure').hidden=!!live;
+  $('firstLive').hidden=!drawing?.first||!drawing.changed;
 }
 function lineageFor(revision=selected){
   const path=[];let r=revision;
@@ -83,15 +86,11 @@ function render(){
     b.setAttribute('aria-label','View revision '+number(r.id));b.title=r.parent?'From revision '+number(r.parent):'Starting figure';
   }
   const records=(data.machineEvents||[]).map(f=>({...JSON.parse(f.value),eventId:f.id,kind:f.kind,revision:f.revision}));
-  const choices=$('reviewerChoices');choices.replaceChildren(make('span','Reviewer'));
-  for(const m of ['gpt-6-luna','gpt-6.2-sol']){
-    const choice=pick(choices,names[m],reviewer===m,()=>{reviewer=m;render();});choice.type='button';
-  }
-  const suggestion=records.filter(e=>e.kind==='machine-design-end'&&e.revision===selected.id&&e.model===reviewer).at(-1);
+  const suggestion=records.filter(e=>e.kind==='machine-design-end'&&e.revision===selected.id).at(-1);
   const designBox=$('designReview');designBox.replaceChildren();
   if(suggestion?.review){
     const r=suggestion.review;
-    designBox.append(make('strong',r.decision==='finish'?'Reviewer would keep this figure':names[reviewer]+'’s suggested edit'),
+    designBox.append(make('strong',r.decision==='finish'?'Reviewer would keep this figure':(names[suggestion.model]||suggestion.model)+'’s suggested edit'),
       make('p',r.observation));
     const findings=Object.values(r.findings||{});
     if(findings.length){
@@ -136,7 +135,7 @@ function render(){
     $('words').value=request.value;
     $('words').dispatchEvent(new Event('input'));
     $('words').focus();
-    status('Saved request loaded. Choose a model and draw when ready.');
+    status('Saved request loaded. Draw when ready.');
   };
   const audit=records.filter(r=>r.revision===selected.id&&r.kind==='machine-title-end').at(-1);
   const checking=records.some(r=>r.revision===selected.id&&r.kind==='machine-title-start');
@@ -207,13 +206,15 @@ function render(){
     for(const [value,caption] of options)pick(row,caption,value===current,()=>recordGrade(kind,value===current?'clear':value));
     $(['decision','preference'].includes(kind)?'verdict':'rubric').append(row);
   }
-  $('models').replaceChildren(make('span',data.drawingMode==='compact'?'Draw with · Compact':'Draw with'));
-  for(const [id,name] of Object.entries(names))pick($('models'),name,id===model,()=>{model=id;render();});
+  $('models').textContent=data.drawingMode==='compact'?'Drawer and reviewer · Sol · Compact drawing':'Drawer and reviewer · Sol';
   for(const id of ['words','note','expand','suggest'])$(id).disabled=busy;
   $('revise').disabled=busy||!!drawing;
   $('exportNext').disabled=busy||!!drawing;
-  $('stopDraw').hidden=!drawing;
-  $('stopDraw').disabled=!!drawing?.saving||!!drawing?.controller.signal.aborted;
+  $('drawFirst').disabled=busy||!!drawing;
+  $('newPrompt').readOnly=!!drawing?.first;
+  $('stopDraw').hidden=!drawing||drawing.first;
+  $('stopFirst').hidden=!drawing?.first;
+  $('stopDraw').disabled=$('stopFirst').disabled=!!drawing?.saving||!!drawing?.controller.signal.aborted;
   for(const b of $('micActions').querySelectorAll('button'))b.disabled=busy;
 }
 async function feedback(id,kind,value,signal){
@@ -252,19 +253,24 @@ function interruptible(promise,signal){
   });
 }
 
-async function drawRevision(){
+async function drawFigure(first=false){
   if(busy||drawing)return;
-  finishDictation($('words'));
-  const field=$('words'),text=field.value.trim();
+  const field=$(first?'newPrompt':'words');
+  finishDictation(field);
+  const text=field.value.trim();
   if(!text){field.focus();return;}
-  const source=selected,{id:parent}=source,id=crypto.randomUUID(),drawer=model;
-  const key=draftKey(parent),used=suggestionIds(),controller=new AbortController(),signal=controller.signal;
+  const source=selected,{id:parent}=source,id=crypto.randomUUID();
+  const before=first?[]:source.scene;
+  const title=first?'New figure':data.title;
+  const report=first?message=>{$('newStatus').textContent=message;}:status;
+  const key=first?firstDraft:draftKey(parent),used=first?[]:suggestionIds();
+  const controller=new AbortController(),signal=controller.signal;
   localStorage.setItem(key,text);
   // Give each attempt its own SVG so late image decoding cannot paint over a newer attempt.
-  const live=$('live').cloneNode(false);
-  live.hidden=true;$('live').replaceWith(live);
-  const job={parent,controller,changed:false,saving:false,message:'Waiting for '+names[drawer]+'…'};
-  drawing=job;render();status(job.message);
+  const surface=$(first?'firstLive':'live'),live=surface.cloneNode(false);
+  live.hidden=true;surface.replaceWith(live);
+  const job={first,parent:first?null:parent,controller,changed:false,saving:false,message:'Waiting for Sol…'};
+  drawing=job;render();report(job.message);
   let idle,overall,requested=false,saved=false,sawCommand=false,partialReason='';
   const stop=(message)=>controller.abort(Error(message));
   const activity=()=>{
@@ -280,21 +286,25 @@ async function drawRevision(){
     data=fresh;selected=data.revisions.find(r=>r.id===selected.id)||selected;
   };
   overall=setTimeout(()=>stop('Drawing reached the three-minute limit.'),DRAW_LIMIT_MS);
-  const scene=new Map(source.scene.map(p=>[p.id,p]));
+  const scene=new Map(before.map(p=>[p.id,p]));
+  const changed=()=>job.changed&&scene.size&&JSON.stringify([...scene.values()])!==JSON.stringify(before);
   try{
-    await feedback(id,'request',text,AbortSignal.any([signal,AbortSignal.timeout(15000)]));
-    requested=true;
-    const recent=revisionContext(data,lineageFor(source),id);
-    const titleEvent=(data.machineEvents||[]).filter(e=>e.revision===parent&&e.kind==='machine-title-end').at(-1);
-    const titleReview=titleEvent&&JSON.parse(titleEvent.value).review;
-    if(titleReview?.verdict==='revise')recent.push('Editorial headline check: '+titleReview.reason+' Suggested title: '+titleReview.replacement);
-    const preview=await interruptible(previewPng(imageUrl(parent)),signal);
+    let recent=[],preview;
+    if(!first){
+      await feedback(id,'request',text,AbortSignal.any([signal,AbortSignal.timeout(15000)]));
+      requested=true;
+      recent=revisionContext(data,lineageFor(source),id);
+      const titleEvent=(data.machineEvents||[]).filter(e=>e.revision===parent&&e.kind==='machine-title-end').at(-1);
+      const titleReview=titleEvent&&JSON.parse(titleEvent.value).review;
+      if(titleReview?.verdict==='revise')recent.push('Editorial headline check: '+titleReview.reason+' Suggested title: '+titleReview.replacement);
+      preview=await interruptible(previewPng(imageUrl(parent)),signal);
+    }
     const plate=new Plate(live);
     activity();
     try{
-      const res=await api('turn',{session:id,reviewRoom:room,provider:'direct',model:drawer,text,
-        recent:recent.join('\n').slice(-48000).split('\n'),originalObjective:data.originalObjective||data.prompt,
-        scene:source.scene,preview},signal);
+      const res=await api('turn',{session:id,reviewRoom:first?id:room,provider:'direct',model,text,
+        recent:recent.length?recent.join('\n').slice(-48000).split('\n'):[],
+        originalObjective:first?text:data.originalObjective||data.prompt,scene:before,preview},signal);
       const reader=res.body.pipeThrough(new TextDecoderStream()).getReader();
       let tail='',done=false;
       try{
@@ -309,15 +319,15 @@ async function drawRevision(){
             if(event.type==='error')throw Error(event.message);
             if(event.type==='done'){done=true;break;}
             if(event.type==='modelText'){
-              job.message=names[drawer]+' is generating a drawing…';
-              render();status(job.message);
+              job.message='Sol is generating a drawing…';
+              render();report(job.message);
             }
             if(event.type==='command'){
               checkPanelLayout(event.command,event.svg);
               sawCommand=true;
               const nextScene=new Map(scene);
               if(!apply(nextScene,event.command))continue;
-              await interruptible(plate.update(nextScene,data.title,event.command,event.svg),signal);
+              await interruptible(plate.update(nextScene,title,event.command,event.svg),signal);
               scene.clear();
               for(const [key,panel] of nextScene)scene.set(key,panel);
               job.changed=true;showDrawing();
@@ -330,14 +340,22 @@ async function drawRevision(){
       }
       if(!done)throw Error('The response ended before the drawing stream completed.');
     }catch(error){
-      if(!job.changed||!scene.size||JSON.stringify([...scene.values()])===JSON.stringify(source.scene))throw error;
+      if(!changed())throw error;
       partialReason=String(signal.reason?.message||error.message||error).slice(0,1600);
     }
     clearTimers();
-    job.saving=true;job.message='Saving drawing result…';render();
-    if(job.changed&&scene.size&&JSON.stringify([...scene.values()])!==JSON.stringify(source.scene)){
+    job.saving=true;job.message='Saving drawing result…';render();report(job.message);
+    if(changed()){
       const png=await interruptible(snapshotPng(plate),AbortSignal.timeout(15000));
-      await api('reviews/revision',{room,id,parent,text,model:drawer,partialReason,scene:[...scene.values()],png});
+      const panels=[...scene.values()];
+      if(first){
+        const heading=panels.find(panel=>panel.headline)?.headline||panels[0].title||text.split('\n')[0];
+        await api('reviews/create',{room:id,title:heading.slice(0,180),prompt:text,model,partialReason,scene:panels,png});
+        if(localStorage.getItem(key)===text)clearDraft(key);
+        location.assign(roomUrl(id));
+        return;
+      }
+      await api('reviews/revision',{room,id,parent,text,model,partialReason,scene:panels,png});
       saved=true;
       if(partialReason){
         localStorage.setItem(draftKey(id),text);
@@ -351,8 +369,11 @@ async function drawRevision(){
     }else{
       const detail=sawCommand?'No new figure. The returned commands made no visible change. Your request is saved.':
         'No new figure. The response ended without a drawing command. Your request is saved.';
-      await api('reviews/draw-outcome',{room,id,state:'no-change',detail});
-      await reload();status(detail);
+      if(!first){
+        await api('reviews/draw-outcome',{room,id,state:'no-change',detail});
+        await reload();
+      }
+      report(detail);
     }
   }catch(error){
     clearTimers();
@@ -363,30 +384,31 @@ async function drawRevision(){
         await reload();
       }catch(saveError){detail+=' Could not confirm the saved outcome: '+saveError.message;}
     }
-    status(detail);
+    report(detail);
   }finally{
     clearTimers();
     drawing=null;showDrawing();render();
   }
 }
-$('stopDraw').onclick=()=>{
+$('stopFirst').onclick=$('stopDraw').onclick=()=>{
   if(drawing&&!drawing.saving){
     drawing.controller.abort(Error('Drawing stopped.'));
-    $('stopDraw').disabled=true;
+    $('stopDraw').disabled=$('stopFirst').disabled=true;
   }
 };
 $('suggest').onclick=async()=>{
   if(busy)return;
   finishDictation($('words'));busy=true;render();status('Reviewing this figure and your draft…');
   try{
-    const res=await (await api('reviews/suggest-edit',{room,id:selected.id,focus:$('words').value,model:reviewer},AbortSignal.timeout(120000))).json();
+    const res=await (await api('reviews/suggest-edit',{room,id:selected.id,focus:$('words').value,model},AbortSignal.timeout(120000))).json();
     data=await (await api(endpoint)).json();
     status(res.status==='pending'?'Visual review is running. Check again shortly.':
            res.status==='failed'?'Visual review failed. Your draft is saved.':'Visual review ready.');
   }catch(err){status('Visual review unavailable · '+err.message);}finally{busy=false;render();}
 };
 $('words').oninput=()=>{if($('words').value)localStorage.setItem(draftKey(),$('words').value);else clearDraft();};
-$('compose').onsubmit=e=>{e.preventDefault();drawRevision();};$('note').onclick=saveComment;
+$('compose').onsubmit=e=>{e.preventDefault();drawFigure();};$('note').onclick=saveComment;
+$('startFigure').onsubmit=e=>{e.preventDefault();drawFigure(true);};
 $('compare').onclick=()=>{
   const panel=$('comparison');panel.hidden=!panel.hidden;$('paperView').hidden=!panel.hidden;panel.replaceChildren();
   if(!panel.hidden)for(const id of [selected.parent,selected.id]){
@@ -431,14 +453,14 @@ function showDataCase(report){
   $('expandReference').onclick=()=>{$('zoomImage').src=url;$('zoom').showModal();};
 }
 async function open(){
-  const [list,detail,settings]=await Promise.all(['reviews',endpoint,'status'].map(async p=>(await api(p)).json()));
+  const [detail,settings]=await Promise.all([endpoint,'status'].map(async p=>(await api(p)).json()));
   data=detail;$('brand').textContent=settings.name;
   if(data.automatedChain){
     const grading=document.querySelector('.grading'),optional=make('details');
     grading.before(optional);optional.append(make('summary','Optional detailed grade'),grading);
   }
   if(data.dataCase)showDataCase(data.dataCase);
-  else if(list.length>1)for(const item of list){const a=make('a',item.title);a.href=roomUrl(item.id);$('rooms').append(a);}
+  setupLibrary({$,make,api,roomUrl});
   async function exportReview(next){
     const button=$('export'),advance=$('exportNext');
     button.disabled=true;advance.disabled=true;
@@ -451,7 +473,22 @@ async function open(){
   $('export').onclick=()=>exportReview();
   $('exportNext').onclick=()=>exportReview(data.dataCase?.nextRoom);
   addMicrophone($('words'),$('micActions'),'Review feedback');
-  if(names[settings.defaultModel])model=settings.defaultModel;
+  addMicrophone($('newPrompt'),$('newMicActions'),'Figure prompt');
+  $('newPrompt').value=localStorage.getItem(firstDraft)||'';
+  $('newPrompt').oninput=()=>localStorage.setItem(firstDraft,$('newPrompt').value);
+  $('connect').hidden=settings.connected;
+  $('connect').onclick=async()=>{
+    const popup=window.open('about:blank','_blank');
+    if(popup)popup.opener=null;
+    try{
+      const {url}=await (await api('login',{})).json();
+      if(popup)popup.location=url;else location.assign(url);
+    }catch(err){popup?.close();status(err.message);}
+  };
+  window.addEventListener('focus',async()=>{
+    try{$('connect').hidden=(await (await api('status')).json()).connected;}
+    catch(err){status(err.message);}
+  });
   select(params.get('v'));
   if(selected.parent&&params.get('compare')==='1')$('compare').click();
 }

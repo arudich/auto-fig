@@ -26,8 +26,8 @@ async function send(text){
 (async()=>{try{
  await until(()=>el('version')?.textContent.includes('Revision 1'));
  if(!el('models').textContent.includes('Compact'))throw Error('Compact mode is not shown');
- if(el('models').querySelector('[aria-pressed=true]').textContent!=='Sol'||
-    el('reviewerChoices').querySelector('[aria-pressed=true]').textContent!=='Sol')throw Error('Sol is not the default');
+ if(!el('models').textContent.includes('Sol')||
+    !el('suggest').textContent.includes('Sol'))throw Error('Sol is not the default');
  await send('The title should teach the method.');
  if(!el('attempt').textContent.includes('Fixture provider error')||!el('words').value)throw Error('Failure lost');
  await send('Revise as described');
@@ -72,8 +72,6 @@ async function send(text){
  const check=el('titleCheck').querySelector('button');
  if(!check||check.disabled)throw Error('Headline check is unavailable on demand');
  el('words').value='Retry the saved instructions';el('words').dispatchEvent(new Event('input'));
- el('reviewerChoices').querySelectorAll('button')[1].click();
- if(el('models').querySelector('[aria-pressed=true]').textContent!=='Sol')throw Error('Reviewer changed drawer');
  el('suggest').click();
  await until(()=>el('designReview').querySelector('button') && !el('suggest').disabled);
  el('designReview').querySelector('button').click();

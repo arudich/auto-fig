@@ -76,6 +76,7 @@ class RecurringReviewTests(unittest.TestCase):
                 self.assertTrue(rooms.check_title('graph-diffusion','initial')['requested'])
                 self.assertFalse(rooms.check_title('graph-diffusion','initial')['requested'])
                 self.assertEqual(model.call_count,1)
+                self.assertEqual(model.call_args.kwargs['model'],'gpt-6.2-sol')
             rooms.retitle('graph-diffusion','initial','corrected')
             result=rooms.get('graph-diffusion')
             new=result['revisions'][-1]

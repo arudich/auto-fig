@@ -23,7 +23,7 @@ This development bank has 36 prompts across 12 algorithm families. Each family h
 
 ## Run and Grade
 
-In [Model Comparison](http://127.0.0.1:8768/compare.html), search for **Research** or the algorithm name. Each choice puts one question in the shared prompt field. The three reader prompts are separate conversations.
+In [Review Studio](http://127.0.0.1:8768/review.html), open **New figure** and **Find a saved prompt or transcript**. Search for **Research** or the algorithm name. Each choice fills the prompt for a new review.
 
 [Read the prompt bank](prompts.json) or use the existing benchmark runner with its `--prompts` argument.
 

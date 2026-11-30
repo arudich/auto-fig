@@ -10,7 +10,7 @@ import urllib.error
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, urlencode, urlsplit
 
 import harness
 import mic_bridge
@@ -168,10 +168,28 @@ class Handler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(raw)
 
+    def redirect_to_studio(self, url):
+        if url.path not in ("/", "/index.html", "/compare.html", "/refinements.html", "/feedback.html"):
+            return False
+        query = parse_qs(url.query)
+        review_query = urlencode({key: query[key][0] for key in ("room", "v", "compare") if key in query})
+        self.send_response(302)
+        self.send_header("Location", "/review.html" + ("?" + review_query if review_query else ""))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+        return True
+
+    def do_HEAD(self):
+        if self.allowed() and not self.redirect_to_studio(urlsplit(self.path)):
+            super().do_HEAD()
+
     def do_GET(self):
         if not self.allowed():
             return
         url = urlsplit(self.path)
+        if self.redirect_to_studio(url):
+            return
         if url.path == "/api/feedback/preferences":
             from evaluation.learning.preferences import preference_report
             return self.reply(preference_report())
@@ -209,6 +227,8 @@ class Handler(SimpleHTTPRequestHandler):
             return self.png(report.read_bytes())
         if url.path == "/api/refinements":
             return self.reply(review_studio.refinement_studies.catalog())
+        if url.path == "/api/reviews/catalog":
+            return self.reply(review_studio.refinement_studies.review_links())
         if url.path == "/api/reviews/reference":
             try:
                 name=parse_qs(url.query).get('case',[''])[0]
@@ -224,7 +244,7 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.reply(result)
             except (ValueError,OSError,sqlite3.Error) as exc:
                 return self.reply({'error':str(exc)},400)
-        if url.path == "/api/comparison":
+        if url.path in ("/api/prompts", "/api/comparison"):
             titles={'binary-search':'Binary and linear search','octrees':'BVH and octree',
                     'four-card-code':'Four-card majority-color code','four-card-parity':'Four-card parity code'}
             prompts=[]
@@ -241,6 +261,8 @@ class Handler(SimpleHTTPRequestHandler):
             research=json.loads((ROOT/'evaluation/research_prompts/prompts.json').read_text())
             prompts.extend(dict(id=r['id'],title=r['title'],group='Research · '+r['domain'],
                                 passages=[r['prompt']]) for r in research)
+            if url.path=="/api/prompts":
+                return self.reply(prompts)
             model_options=json.loads((ROOT/'web/model-options.json').read_text())
             return self.reply(dict(models=list(dict.fromkeys([*model_options,MODEL])),
                                    localModel=os.getenv('AUTOFIG_OLLAMA_MODEL','qwen2.5:7b'),prompts=prompts))

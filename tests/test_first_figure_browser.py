@@ -1,11 +1,13 @@
-"""Verify that the normal Studio and comparison paths keep an accepted first figure."""
+"""Verify the Review Studio landing page and its streamed first figure."""
 from http.server import ThreadingHTTPServer
 import json
+import os
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 import threading
 import unittest
+from unittest.mock import patch
 
 from app import Handler
 from browser_runtime import browser_executable, browser_unavailable
@@ -21,25 +23,58 @@ const wait = ms=>new Promise(r=>setTimeout(r,ms));
 async function until(fn){for(let i=0;i<180;i++){if(fn())return;await wait(50)}throw Error(fn.toString());}
 try {
   for(const kind of __KINDS__) if(!apply(new Map(),{op:'panel',kind,id:'p'})) throw Error(kind);
-  localStorage.setItem('autofig.welcome','1');
+  localStorage.setItem('autofig.workspace.v1',JSON.stringify({runs:[{id:'saved',title:'Saved transcript',
+    entries:[{text:'First passage'},{text:'Use only this saved passage'}]}]}));
+  await new Promise((resolve,reject)=>{
+    const request=indexedDB.open('autofig-comparisons',1);
+    request.onupgradeneeded=()=>request.result.createObjectStore('conversations',{keyPath:'id'});
+    request.onerror=()=>reject(request.error);
+    request.onsuccess=()=>{
+      const db=request.result,tx=db.transaction('conversations','readwrite');
+      tx.objectStore('conversations').put({id:'prior',title:'Previous conversation',branches:[
+        {model:'gpt-6-luna',turns:[{id:'old-turn',input:'Previous prompt',state:'complete',sceneAfter:[__PANEL__]}]}
+      ]});
+      tx.oncomplete=()=>{db.close();resolve();};
+      tx.onabort=()=>reject(tx.error);
+    };
+  });
+  for(const route of ['/', '/index.html','/compare.html','/refinements.html','/feedback.html']){
+    const response=await fetch(route);
+    if(!response.redirected||!response.url.endsWith('/review.html'))throw Error('Old route active: '+route);
+  }
+  const deep=await fetch('/compare.html?room=graph-diffusion&v=initial');
+  if(!deep.url.endsWith('/review.html?room=graph-diffusion&v=initial'))throw Error('Lost deep link');
   view.src='/';
-  await until(()=>get('activity')?.textContent==='Recorded example'||get('activity')?.textContent==='Ready for input');
-  get('input').value='First figure in the studio';
-  get('form').requestSubmit();
-  await until(()=>get('activity')?.textContent==='Figure kept · Response incomplete');
-  if(!get('sheet').querySelector('image')||!get('entries').textContent.includes('Fixture stream failed'))
-    throw Error('Studio lost the accepted figure or its warning');
-  view.src='/compare.html';
-  await until(()=>get('lanes')?.querySelector('.lane'));
-  get('common').value='First figure in the comparison';
-  get('shared').requestSubmit();
-  await until(()=>get('lanes')?.textContent.includes('Figure kept · Response incomplete'));
-  if(!get('lanes').querySelector('.art image')||!get('lanes').textContent.includes('View figure'))
-    throw Error('Comparison lost the partial figure or its history controls');
+  await until(()=>get('drawFirst')?.disabled===false);
+  get('newFigure').open=true;get('promptLibrary').open=true;
+  await until(()=>get('prompts').querySelector('button'));
+  const filter=get('promptFilter');
+  for(const text of ['Research','Saved transcript']){
+    filter.value=text;filter.dispatchEvent(new Event('input'));
+    if(!get('prompts').textContent.includes(text))throw Error('Missing prompt source '+text);
+  }
+  get('prompts').querySelectorAll('button')[1].click();
+  if(get('newPrompt').value!=='Use only this saved passage')throw Error('Did not load one transcript item');
+  get('startFigure').requestSubmit();
+  await until(()=>!get('firstLive').hidden&&get('firstLive').querySelector('image'));
+  if(get('firstLive').querySelector('title')||get('firstLive').closest('[title]'))throw Error('Live figure has a native hover title');
+  await fetch('/continue',{method:'POST'});
+  await until(()=>get('attempt')?.textContent.includes('Fixture stream failed')&&get('figure').naturalWidth>0);
+  if(get('figure').closest('[title]'))throw Error('Figure has a native hover title');
   const previous=view.contentDocument;
   view.contentWindow.location.reload();
-  await until(()=>view.contentDocument!==previous && get('lanes')?.querySelector('.art image'));
-  if(!get('lanes').textContent.includes('Fixture stream failed'))throw Error('Lost the warning after reload');
+  await until(()=>view.contentDocument!==previous && get('attempt')?.textContent.includes('Fixture stream failed'));
+  get('figure').click();
+  if(!get('zoom').open)throw Error('Figure did not expand');
+  get('zoomImage').click();
+  if(get('zoom').open)throw Error('Figure did not close');
+  get('savedReviews').open=true;
+  await until(()=>get('rooms').textContent.includes('Track a Shared Value'));
+  get('archivedConversations').open=true;
+  await until(()=>get('archive').textContent.includes('Export Saved transcript'));
+  const old=get('archive').querySelector('details');
+  old.open=true;old.querySelector('.library-list button').click();
+  await until(()=>get('version')?.textContent.includes('Luna')&&get('logbook').textContent.includes('Previous prompt'));
   await fetch('/finished',{method:'POST',body:'ok'});
 }catch(err){await fetch('/finished',{method:'POST',body:err.message});}
 </script>"""
@@ -47,8 +82,9 @@ try {
 
 @unittest.skipUnless(BROWSER, browser_unavailable())
 class FirstFigureBrowserTests(unittest.TestCase):
-    def test_renderer_supported_panel_survives_a_failed_tail_in_both_workspaces(self):
+    def test_renderer_supported_first_panel_survives_a_failed_tail(self):
         done = threading.Event()
+        finish_stream = threading.Event()
         outcome = []
         requests = []
         panel = unpack_computed_data(dict(op='panel', id='transfer', kind='state-rows',
@@ -68,11 +104,17 @@ class FirstFigureBrowserTests(unittest.TestCase):
                     self.send_response(200)
                     self.send_header('Content-Type','text/html; charset=utf-8')
                     self.end_headers()
-                    self.wfile.write(PAGE.replace('__KINDS__',json.dumps(sorted(DRAW))).encode())
+                    html=PAGE.replace('__KINDS__',json.dumps(sorted(DRAW))).replace('__PANEL__',json.dumps(panel))
+                    self.wfile.write(html.encode())
                     return
                 return super().do_GET()
 
             def do_POST(self):
+                if self.path == '/continue':
+                    finish_stream.set()
+                    self.send_response(204)
+                    self.end_headers()
+                    return
                 if self.path == '/finished':
                     outcome.append(self.rfile.read(int(self.headers['Content-Length'])).decode())
                     self.send_response(204)
@@ -84,11 +126,18 @@ class FirstFigureBrowserTests(unittest.TestCase):
                     self.send_response(200)
                     self.send_header('Content-Type','application/x-ndjson')
                     self.end_headers()
-                    self.wfile.write(('\n'.join(map(json.dumps,events))+'\n').encode())
+                    self.wfile.write((json.dumps(events[0])+'\n').encode())
+                    self.wfile.flush()
+                    finish_stream.wait(12)
+                    self.wfile.write((json.dumps(events[1])+'\n').encode())
                     return
                 return super().do_POST()
 
         with TemporaryDirectory() as temp, ThreadingHTTPServer(('127.0.0.1',0),Fixture) as server:
+            environment=patch.dict(os.environ,{'AUTOFIG_REVIEW_DB':str(Path(temp)/'reviews.sqlite')})
+            sync=patch('project_exports.sync_reviews')
+            environment.start();sync.start()
+            self.addCleanup(environment.stop);self.addCleanup(sync.stop)
             thread = threading.Thread(target=server.serve_forever,daemon=True)
             thread.start()
             proc = subprocess.Popen([BROWSER,'--headless','--disable-gpu','--no-first-run','--use-mock-keychain',
@@ -97,8 +146,13 @@ class FirstFigureBrowserTests(unittest.TestCase):
             try:
                 self.assertTrue(done.wait(32), 'The browser fixture did not finish.')
                 self.assertEqual(outcome,['ok'])
-                self.assertEqual([r['provider'] for r in requests], ['direct','direct'])
-                self.assertEqual(requests[1]['model'],'gpt-6.2-sol')
+                self.assertEqual(len(requests),1)
+                request=requests[0]
+                self.assertEqual((request['provider'],request['model']),('direct','gpt-6.2-sol'))
+                self.assertEqual(request['text'],'Use only this saved passage')
+                self.assertEqual(request['scene'],[])
+                self.assertNotIn('preview',request)
+                self.assertEqual(request['reviewRoom'],request['session'])
             finally:
                 proc.terminate()
                 try:
