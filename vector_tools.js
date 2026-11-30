@@ -32,6 +32,37 @@ const fig = (() => {
   function circle(x,y,r,color=ink){
     draw('circle',{cx:x,cy:y,r,fill:color});
   }
+  function symbol([x,y],shape,color=ink,r=6) {
+    if (shape==='dot') circle(x,y,r,color);
+    else if (shape==='ring') draw('circle',{cx:x,cy:y,r,fill:'#fff',stroke:color,'stroke-width':1.7});
+    else if (shape==='diamond') path([[x-r,y],[x,y-r],[x+r,y],[x,y+r]],'#fff',color,1.4);
+    else if (shape==='line') line([x-r,y],[x+r,y],color,2.2);
+    else if (shape==='tick') line([x,y-r],[x,y+r],color,2.2);
+    else if (shape==='arrow') arrow([x-r,y],[x+r,y],color);
+    else throw Error('Use a dot, ring, diamond, line, tick or arrow symbol.');
+  }
+  function legend([x,y,width,height],items,{columns=items?.length,size=16}={}) {
+    if (![x,y,width,height].every(Number.isFinite) || !Array.isArray(items) || !items.length ||
+        !Number.isInteger(columns) || columns<1 || columns>items.length ||
+        width/columns<68 || height/Math.ceil(items.length/columns)<24 ||
+        !items.every(item=>Array.isArray(item) && typeof item[1]==='string' && item[1].trim()))
+      throw Error('Give the key a separate rectangle with room for each symbol and label.');
+    const cell=width/columns, row=height/Math.ceil(items.length/columns);
+    items.forEach(([shape,label,color],i)=>{
+      const left=x+(i%columns)*cell, top=y+Math.floor(i/columns)*row;
+      symbol([left+16,top+row/2],shape,color,shape==='arrow'||shape==='line'?9:5.5);
+      textBox([left+31,top,cell-37,row],label,{size});
+    });
+  }
+  function motion(a,b,{color=ink,radius=6}={}) {
+    const dx=b[0]-a[0],dy=b[1]-a[1],length=Math.hypot(dx,dy);
+    if(length<2)return;
+    const tip=length>radius+8 ? [b[0]-dx*radius/length,b[1]-dy*radius/length] : b;
+    line(a,tip,'#fff',5);
+    if(length>radius+8)arrow(a,tip,color);
+    else line(a,tip,color,2);
+    if(length>radius+3)symbol(a,'ring',color,3);
+  }
   function rect(attributes) {
     draw('rect',attributes);
   }
@@ -473,7 +504,28 @@ const fig = (() => {
         draw('circle',{cx,cy,r:radius,opacity,fill:fills[groups?.[i]??0]});
       });
     }
-    return {at, faces, box, scatter,
+    function triad([x,y,size=66],color='#526777') {
+      if (![x,y,size].every(Number.isFinite) || x<0 || y<0 || size<50)
+        throw Error('Reserve a square at least 50 units wide for the axis key.');
+      const origin=[x+size/2,y+size/2], arm=Math.min(19,size/2-13);
+      const labels=[];
+      [[1,0,0],[0,1,0],[0,0,1]].forEach((point,i)=>{
+        const [dx,dy]=project(point), length=Math.hypot(dx,dy);
+        if(length<1e-6)return;
+        const along = n => [origin[0]+n*dx/length,origin[1]+n*dy/length];
+        const [tx,ty]=along(arm+5);
+        const side= offset=>[Math.max(x+6,Math.min(x+size-6,tx-dy*offset/length)),
+                             Math.max(y+8,Math.min(y+size-8,ty+dx*offset/length))];
+        const label=[side(0),side(12),side(-12),along(arm-9)].find(
+          ([a,b])=>labels.every(([c,d])=>Math.abs(a-c)>10||Math.abs(b-d)>14))||side(0);
+        arrow(origin,along(arm),color);
+        text(...label,'xyz'[i],13,color);
+        labels.push(label);
+      });
+    }
+    return {at, faces, box, scatter, triad,
+      symbol: (point,shape,color,radius)=>symbol(at(point),shape,color,radius),
+      motion: (a,b,options)=>motion(at(a),at(b),options),
       line: (a,b,color,width)=>line(at(a),at(b),color,width),
       arrow: (a,b,color)=>arrow(at(a),at(b),color),
       path: (points,color,fill,weight)=>path(points.map(at),color,fill,weight,'dataPolyline'),
@@ -620,5 +672,5 @@ const fig = (() => {
     text(x+17,y,marker,16,'#ffffff');
     text(x+40,y,label,19,ink,'start');
   }
-  return {frame,axes,heatmap,mirrorBars,grid,strip,sampleTrace,space3d,text,textBox,line,guide,path,arrow,circle,rect,couplings,snapshots,compare,probe,callout,stateRows,section};
+  return {frame,axes,heatmap,mirrorBars,grid,strip,sampleTrace,space3d,text,textBox,line,guide,path,arrow,circle,rect,symbol,legend,motion,couplings,snapshots,compare,probe,callout,stateRows,section};
 })();

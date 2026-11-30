@@ -5,6 +5,32 @@ import figures
 
 
 class VectorTests(unittest.TestCase):
+    def test_fixed_views_repair_a_small_label_spill_without_growing(self):
+        from vector_panel import vector_layout
+        figure=dict(kind='vector',height=240,fitLabels=False,views=[{'label':'A'},{'label':'B'}],
+                    program="fig.text(1,40,'x',13); fig.text(2,80,'y',13); fig.text(-40,120,'far',13);")
+        svg,height=vector_layout(figure)
+        self.assertEqual(height,240)
+        for pane in ElementTree.fromstring(svg).findall('{*}svg'):
+            labels={t.text:float(t.get('x')) for t in pane.findall('{*}text')}
+            self.assertGreater(labels['x'],7)
+            self.assertGreater(labels['y'],7)
+            self.assertEqual(labels['far'],-40)
+
+    def test_projected_axis_key_and_symbol_legend_use_their_lanes(self):
+        figure=dict(kind='vector',height=240,program="""
+            const p=fig.space3d([20,10,300,150],[[0,0,0],[2,2,2]]);
+            p.triad([0,0,60]);
+            p.symbol([1,1,1],'diamond',colors.teal.ink);
+            fig.legend([330,10,390,34],[['diamond','Center',colors.teal.ink],['dot','Point',colors.blue.ink]]);
+        """)
+        art=ElementTree.fromstring(figures.render(figure))
+        captions={p.text:(float(p.get('x')),float(p.get('y'))) for p in art.findall('{*}text')}
+        for axis in 'xyz':
+            self.assertTrue(all(7<value<53 for value in captions[axis]))
+        self.assertLess(captions['Center'][0],captions['Point'][0])
+        self.assertEqual(captions['Center'][1],captions['Point'][1])
+
     def test_saved_raw_labels_keep_highlighted_ticks_and_fit_edge_captions(self):
         panel = dict(kind='vector',height=320,program="""
             for (const v of [0,10,20,30,40]) fig.text(500,30+4*v,v,13,'#445577');

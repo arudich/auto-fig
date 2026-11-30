@@ -157,6 +157,9 @@ def _vector_layout(encoded, canvas_width, encoded_palette, embedded):
         marks, height = grow_matched_views(marks, height)
     from vector_labels import protect_vector_labels
     marks = protect_vector_labels(marks, canvas_width, height)
+    if not fit_labels and any(mark[0]=='viewport' for mark in marks):
+        from vector_labels import fit_viewport_text
+        marks = fit_viewport_text(marks,canvas_width,height,nudge_only=True)
     return marks_svg(marks, height, canvas_width=canvas_width, fit_labels=fit_labels), height
 
 

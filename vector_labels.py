@@ -276,7 +276,7 @@ def grow_matched_views(marks, panel_height):
     return result, panel_height
 
 
-def fit_scope_text(marks, width, height):
+def fit_scope_text(marks, width, height, *, nudge_only=False):
     boxes={i:text_box(attrs,text) for i,(tag,attrs,text) in enumerate(marks)
            if tag=='text' and isinstance(attrs,dict) and text.strip()}
     bounds=(5,5,width-5,height-5)
@@ -292,6 +292,9 @@ def fit_scope_text(marks, width, height):
         dx=max(0,bounds[0]-x0)-max(0,x1-bounds[2])
         dy=max(0,bounds[1]-y0)-max(0,y1-bounds[3])
         if not (dx or dy) or abs(dy)>28:
+            continue
+        if nudge_only and (max(abs(dx),abs(dy))>12 or
+                           x0>=0 and y0>=0 and x1<=width and y1<=height):
             continue
         revised = dict(attrs,x=float(attrs.get('x',0))+dx,y=float(attrs.get('y',0))+dy)
         moved=(x0+dx,y0+dy,x1+dx,y1+dy)
@@ -351,9 +354,9 @@ def wrap_edge_caption(attrs, text, others, bounds):
     return wrapped
 
 
-def fit_viewport_text(marks, width, height):
+def fit_viewport_text(marks, width, height, *, nudge_only=False):
     """Correct small edge overruns while keeping all text in its authored view."""
-    return map_viewports(marks,width,height,fit_scope_text)
+    return map_viewports(marks,width,height,partial(fit_scope_text,nudge_only=nudge_only))
 
 
 def filled_rect(attrs):
