@@ -152,6 +152,18 @@ class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT / "web"), **kwargs)
 
+    def send_head(self):
+        self.revalidate_web_asset = urlsplit(self.path).path.endswith((".html", ".js", ".css"))
+        try:
+            return super().send_head()
+        finally:
+            self.revalidate_web_asset = False
+
+    def end_headers(self):
+        if getattr(self, "revalidate_web_asset", False):
+            self.send_header("Cache-Control", "no-cache")
+        super().end_headers()
+
     def allowed(self):
         host = self.headers.get("Host","")
         if host not in {f"127.0.0.1:{self.server.server_port}",f"localhost:{self.server.server_port}"}:

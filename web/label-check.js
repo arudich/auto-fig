@@ -127,8 +127,6 @@ export function measureLabels(entries, {strokes=false}={}) {
 }
 
 
-export class PanelLayoutError extends Error {}
-
 export function checkPanelLayout(spec, art) {
   if (spec.op !== 'panel' || !['vector','state-rows','frames','composition'].includes(spec.kind) || !art) return;
   const [panel] = measureLabels([[spec, art]]);
@@ -141,5 +139,5 @@ export function checkPanelLayout(spec, art) {
   if (panel.clipped.length) problems.push(quoted(panel.clipped[0]) + ' runs outside the panel');
   if (panel.covered.length) problems.push(quoted(panel.covered[0]) + ' is covered by later artwork');
   if (problems.length)
-    throw new PanelLayoutError('Label layout: ' + problems.join('. ') + '.');
+    throw Error('Label layout: ' + problems.join('. ') + '.');
 }

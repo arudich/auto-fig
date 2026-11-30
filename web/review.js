@@ -1,4 +1,4 @@
-import {checkPanelLayout,PanelLayoutError} from './label-check.js';
+import {checkPanelLayout} from './label-check.js';
 import {revisionContext} from './review-context.js';
 import {saveExport} from './project-exports.js';
 import {Plate} from './plates.js';
@@ -246,6 +246,7 @@ function render(){
   $('revise').disabled=busy||!!drawing;
   $('exportNext').disabled=busy||!!drawing;
   $('drawFirst').disabled=busy||!!drawing;
+  $('drawFirst').textContent=drawing?.first?'Drawing…':'Draw figure';
   showFirstRetry();
   $('newPrompt').readOnly=!!drawing?.first;
   $('stopDraw').hidden=!drawing||drawing.first;
@@ -367,7 +368,7 @@ async function drawFigure({first=false,repair=''}={}){
               sawCommand=true;
               try{checkPanelLayout(event.command,event.svg);}
               catch(error){
-                if(!(error instanceof PanelLayoutError))throw error;
+                if(!error?.message?.startsWith('Label layout:'))throw error;
                 rejected.set(event.command.id,{message:error.message,command:event.command});
                 job.message='A panel failed the layout check. Waiting for the rest of the drawing…';
                 report(job.message);render();continue;
@@ -568,4 +569,4 @@ async function open(){
   select(params.get('v'));
   if(selected.parent&&params.get('compare')==='1')$('compare').click();
 }
-open().catch(err=>{status(err.message);$('compose').hidden=true;});
+await open();

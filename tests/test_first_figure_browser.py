@@ -9,7 +9,7 @@ import threading
 import unittest
 from unittest.mock import patch
 
-from app import Handler
+from app import Handler, ROOT
 from browser_runtime import browser_executable, browser_unavailable
 from figures import DRAW, render, unpack_computed_data
 
@@ -44,8 +44,16 @@ try {
   }
   const deep=await fetch('/compare.html?room=graph-diffusion&v=initial');
   if(!deep.url.endsWith('/review.html?room=graph-diffusion&v=initial'))throw Error('Lost deep link');
+  for(const path of ['/review.html','/review.js','/label-check.js','/review.css']){
+    const asset=await fetch(path);
+    if(asset.headers.get('Cache-Control')!=='no-cache')throw Error('Browser can reuse an old asset: '+path);
+  }
+  view.src='/review.html?broken-module=1';
+  await until(()=>get('reloadStudio')&&!get('reloadStudio').hidden);
+  if(!get('studioStartupMessage').textContent.includes('could not start')||!get('drawFirst').disabled)
+    throw Error('A missing module did not show a startup recovery action');
   view.src='/';
-  await until(()=>get('drawFirst')?.disabled===false);
+  await until(()=>get('studioStartup')?.hidden&&get('drawFirst')?.disabled===false);
   get('newFigure').open=true;get('promptLibrary').open=true;
   await until(()=>get('prompts').querySelector('button'));
   const filter=get('promptFilter');
@@ -64,6 +72,8 @@ try {
   if(get('newPrompt').value!=='Use only this saved passage')throw Error('Lost first-draw prompt');
   get('retryFirst').click();
   await until(()=>!get('firstLive').hidden&&get('firstLive').querySelector('image'));
+  if(!get('drawFirst').textContent.includes('Drawing')||get('stopFirst').hidden)
+    throw Error('Drawing progress or stop control missing');
   if(get('firstLive').querySelector('title')||get('firstLive').closest('[title]'))throw Error('Live figure has a native hover title');
   await fetch('/continue',{method:'POST'});
   await until(()=>get('attempt')?.textContent.includes('runs outside')&&get('figure').naturalWidth>0);
@@ -115,6 +125,13 @@ class FirstFigureBrowserTests(unittest.TestCase):
             def do_GET(self):
                 if self.path == '/api/status':
                     return self.reply(dict(name='Auto Fig', connected=True, defaultModel='gpt-6.2-sol'))
+                if self.path == '/review.html?broken-module=1':
+                    self.send_response(200)
+                    self.send_header('Content-Type','text/html; charset=utf-8')
+                    self.end_headers()
+                    html=(ROOT/'web'/'review.html').read_text().replace("import('./review.js?", "import('./missing.js?")
+                    self.wfile.write(html.encode())
+                    return
                 if self.path == '/fixture':
                     self.send_response(200)
                     self.send_header('Content-Type','text/html; charset=utf-8')
