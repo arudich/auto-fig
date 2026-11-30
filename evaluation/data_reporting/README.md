@@ -45,6 +45,8 @@ In Review Studio, choose **Data reporting**. Every case opens with its original 
 
 To prepare an independent review with an automated critique, run `.venv/bin/python -m evaluation.data_reporting.seed_review CASE`. The generated chain opens with the original reference, a fresh Compact draw, Sol’s visual critique, and one revision when Sol proposes an edit. The chain keeps the case and dataset attached for any reader follow-up.
 
+[K-means review follow-up](kmeans-followup/results.md) records the fixed-view repair, shorter drawing commands, ASD-STE100 reviewer comparison and per-plot token changes.
+
 The first Old Faithful attempt needed support for the SVG pixel-rendering attribute. The room uses an exact renderer replay. The first 3D k-means attempt needed local sizing and label-position changes to render cleanly. Both original failures remain in `runs/initial/`, with the visible drafts in `runs/recovery/`.
 
 The [review-driven refinement study](refinement/results.md) compares approved figures with shorter local recodes, calibrates the Sol reviewer on the archived images, and records fresh Sol draws and exact-command renderer recoveries.

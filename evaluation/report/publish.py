@@ -53,7 +53,7 @@ def publish(workers=2):
     text.extend([
           'Sol authored the plots through the Auto Fig drawing harness. Open a summary figure for the comparison, or use the atlas to inspect an individual attempt. Times are seconds from request start to a server-rendered panel. Each reviewed figure receives 0–2 points apiece for fidelity, visible evidence and legibility.',''])
     text.extend(['[Engineering findings and experiment decisions](../engineering/results.md) · [Machine-readable observations](observations.json)',''])
-    order=[s for s in ('data-story-refinement','data-refinement','release','selection','latency','comparison','history') if s in authors]
+    order=[s for s in ('kmeans-ste-followup','data-story-refinement','data-refinement','release','selection','latency','comparison','history') if s in authors]
     for name in order:
         file=authors[name]
         d=json.loads(file.read_text())

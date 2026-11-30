@@ -1,0 +1,241 @@
+{
+  "model": "gpt-6.2-sol",
+  "purpose": "kmeans-ste-followup",
+  "prompt": {
+    "recent": [],
+    "scene": [
+      {
+        "op": "panel",
+        "id": "clearer-key",
+        "kind": "vector",
+        "span": "full",
+        "headline": "Label Repairs Held, but Total Tokens Rose in Both Cases",
+        "title": "A Clearer Key and Fewer Labels",
+        "height": 772,
+        "program": "const l=data.library,r=data.reviewer,ink='#182632',muted='#455766',rule='#cbd5de',blue='#355f97',teal='#146c5a',red='#a12e36'; const n=v=>v.toLocaleString('en-US'); const t=(x,y,s,z=18,c=ink,a='start',b=false)=>draw('text',{x,y,'dominant-baseline':'middle','font-size':z,fill:c,'text-anchor':a,'font-weight':b?700:400},s); const box=(x,y,width,height,fill,rx=8)=>fig.rect({x,y,width,height,fill,rx}); const line=(x,y,x2,y2,c=rule,k=1)=>fig.line([x,y],[x2,y2],c,k); const head=(y,s)=>t(36,y,s,24,ink,'start',true); const pair=(a,b)=>n(a)+' → '+n(b); const plus=v=>(v>=0?'+':'')+n(v); head(24,'What Readers Saw'); box(36,47,445,92,'#f1f4f7'); box(497,47,467,92,'#f1f4f7'); t(53,69,'Archived K-Means Critic Edit',17,blue,'start',true); t(53,101,r.findings,18); t(514,69,'Later Reproduction (Not Archived)',17,blue,'start',true); t(514,94,'Clipped axis label in '+l.earlierSample,17); t(514,119,'Fixed-view clipped labels: '+pair(l.beforeClipped,l.afterClipped),17,teal,'start',true); box(36,153,928,67,'#f1f4f7'); t(53,174,'Manual Drawing Source',17,ink,'start',true); t(53,200,'Bytes, Not Tokens',15,muted); const bytes=[['Initial',l.initialBytes],['Critic Edit',l.criticBytes],['Compact',l.compactBytes]]; bytes.forEach(([s,v],i)=>{const x=309+i*144;t(x,174,s,15,muted,'middle');t(x,200,n(v),20,ink,'middle',true);}); line(666,165,666,208); t(690,174,n(l.criticBytes-l.compactBytes)+' Bytes Saved',19,teal,'start',true); t(690,200,'Compact vs. Critic Edit',15,muted); line(36,237,964,237); head(263,'Reviewer Check'); t(36,292,'Matched sentences over the length limit · STE = Simplified Technical English',17,muted); const review=[['Old',r.oldOverLimit],['STE Only',r.steOnlyOverLimit],['Final Check',r.finalOverLimit]]; review.forEach(([s,v],i)=>{const x=[36,229,464][i], widths=[174,217,500];box(x,309,widths[i],43,i===2?'#e4f3ee':'#f1f4f7');t(x+15,332,s,17,i===2?teal:ink,'start',true);t(x+widths[i]-15,332,n(v)+(i===2?' over limit':''),19,i===2?teal:ink,'end',true);}); t(36,376,r.control,17,muted); t(964,376,r.decision,18,blue,'end',true); line(36,400,964,400); head(426,'Measured Tokens'); t(36,454,'Before → After',16,muted); const cols=[318,493,666]; ['Input','Output','Total'].forEach((s,i)=>t(cols[i],484,s,17,i===2?ink:muted,'middle',true)); t(785,484,'Total Change',17,red,'start',true); line(36,500,964,500); const max=Math.max(1,...data.plots.map(p=>Math.abs(p.delta))); data.plots.forEach((p,i)=>{const top=506+i*65,y=top+27;box(36,top,928,59,i%2===0?'#f1f4f7':'#f8fafb');box(766,top,198,59,'#fbe9e8');t(53,y,p.case,19,ink,'start',true);['input','output','total'].forEach((k,j)=>t(cols[j],y,pair(p.earlier[k],p.updated[k]),j===2?21:18,ink,'middle',j===2));t(785,top+21,plus(p.delta),24,red,'start',true);t(948,top+21,plus(p.risePercent)+'%',17,red,'end',true);line(785,top+44,948,top+44,'#edc9c9',4);line(785,top+44,785+163*Math.abs(p.delta)/max,top+44,red,4);}); t(36,650,data.scope,16,muted); box(36,677,928,78,'#e4f3ee'); t(53,699,'Decision',17,teal,'start',true); t(168,699,data.decision,18); t(53,731,'Next Check',17,teal,'start',true); t(168,731,data.next,18);",
+        "data": {
+          "library": {
+            "initialBytes": 3651,
+            "criticBytes": 4501,
+            "compactBytes": 1997,
+            "beforeClipped": 2,
+            "afterClipped": 0,
+            "earlierSample": "Fixed View Axis Key"
+          },
+          "reviewer": {
+            "oldOverLimit": 8,
+            "steOnlyOverLimit": 1,
+            "finalOverLimit": 0,
+            "findings": "Repeated labels, direction inset and prose key",
+            "control": "Accepted transport figure left as drawn",
+            "decision": "Keep Reviewer Advice Optional"
+          },
+          "plots": [
+            {
+              "case": "3D K-Means",
+              "earlier": {
+                "input": 5050,
+                "output": 2598,
+                "total": 7648,
+                "reasoning": 1162,
+                "firstSeconds": 53.5
+              },
+              "updated": {
+                "input": 5242,
+                "output": 2815,
+                "total": 8057,
+                "reasoning": 1552,
+                "firstSeconds": 58.1
+              },
+              "delta": 409,
+              "risePercent": 5.3
+            },
+            {
+              "case": "Survival Curve",
+              "earlier": {
+                "input": 3423,
+                "output": 1303,
+                "total": 4726,
+                "reasoning": 324,
+                "firstSeconds": 27.0
+              },
+              "updated": {
+                "input": 3587,
+                "output": 1934,
+                "total": 5521,
+                "reasoning": 733,
+                "firstSeconds": 40.9
+              },
+              "delta": 795,
+              "risePercent": 16.8
+            }
+          ],
+          "scope": "One completed response per case and condition. The updated K-Means value is from the retry.",
+          "decision": "Keep the label repairs and shared symbol API.",
+          "next": "Test shortcut discovery and token use on unfamiliar data."
+        }
+      }
+    ],
+    "text": "Revise the displayed evidence report as requested. Preserve its data and use one editVector command.",
+    "data": {
+      "library": {
+        "initialBytes": 3651,
+        "criticBytes": 4501,
+        "compactBytes": 1997,
+        "beforeClipped": 2,
+        "afterClipped": 0,
+        "earlierSample": "Fixed View Axis Key"
+      },
+      "reviewer": {
+        "oldOverLimit": 8,
+        "steOnlyOverLimit": 1,
+        "finalOverLimit": 0,
+        "findings": "Repeated labels, direction inset and prose key",
+        "control": "Accepted transport figure left as drawn",
+        "decision": "Keep Reviewer Advice Optional"
+      },
+      "plots": [
+        {
+          "case": "3D K-Means",
+          "earlier": {
+            "input": 5050,
+            "output": 2598,
+            "total": 7648,
+            "reasoning": 1162,
+            "firstSeconds": 53.5
+          },
+          "updated": {
+            "input": 5242,
+            "output": 2815,
+            "total": 8057,
+            "reasoning": 1552,
+            "firstSeconds": 58.1
+          },
+          "delta": 409,
+          "risePercent": 5.3
+        },
+        {
+          "case": "Survival Curve",
+          "earlier": {
+            "input": 3423,
+            "output": 1303,
+            "total": 4726,
+            "reasoning": 324,
+            "firstSeconds": 27.0
+          },
+          "updated": {
+            "input": 3587,
+            "output": 1934,
+            "total": 5521,
+            "reasoning": 733,
+            "firstSeconds": 40.9
+          },
+          "delta": 795,
+          "risePercent": 16.8
+        }
+      ],
+      "scope": "One completed response per case and condition. The updated K-Means value is from the retry.",
+      "decision": "Keep the label repairs and shared symbol API.",
+      "next": "Test shortcut discovery and token use on unfamiliar data."
+    },
+    "review": "Keep the figure and token table. Set the headline to “Clearer K-Means Labels, Higher Token Use” and clear the subtitle. Rename “Later Reproduction (Not Archived)” to “Fixed-View Test”. Use “Drawing Source (Bytes)” as the source heading and remove its repeated units line. Give the reviewer findings their own short line from data.reviewer.findings. Add a short line near the decision with the two proposed defaults, Match Real Marks to the Key and Keep Extras That Add Evidence. Allocate separate rows for those lines and prevent overlaps. Use short, direct labels throughout."
+  },
+  "instructionsSha256": "bda7ad076497acb3b63a66456a5d6c5259324fe41af0206ee2d48f95a117e788",
+  "status": "complete",
+  "mode": "local",
+  "condition": "local wording edit",
+  "source": "kmeans-ste-followup-2.json",
+  "sourceEdits": [
+    "Shortened the headline.",
+    "Identified the fixed-view probe as a synthetic test."
+  ],
+  "commands": [
+    {
+      "op": "panel",
+      "id": "clearer-key",
+      "kind": "vector",
+      "span": "full",
+      "headline": "Clearer K-Means Labels, Higher Token Use",
+      "title": "",
+      "height": 804,
+      "program": "const l=data.library,r=data.reviewer,ink='#182632',muted='#455766',rule='#cbd5de',blue='#355f97',teal='#146c5a',red='#a12e36'; const n=v=>v.toLocaleString('en-US'); const t=(x,y,s,z=18,c=ink,a='start',b=false)=>draw('text',{x,y,'dominant-baseline':'middle','font-size':z,fill:c,'text-anchor':a,'font-weight':b?700:400},s); const box=(x,y,width,height,fill,rx=8)=>fig.rect({x,y,width,height,fill,rx}); const line=(x,y,x2,y2,c=rule,k=1)=>fig.line([x,y],[x2,y2],c,k); const head=(y,s)=>t(36,y,s,24,ink,'start',true); const pair=(a,b)=>n(a)+' → '+n(b); const plus=v=>(v>=0?'+':'')+n(v); head(24,'What Readers Saw'); box(36,47,445,92,'#f1f4f7'); box(497,47,467,92,'#f1f4f7'); t(53,69,'Archived K-Means Critic Edit',17,blue,'start',true); t(53,94,'Reviewer Findings',15,muted); t(53,119,r.findings,17); t(514,69,'Fixed-View Test',17,blue,'start',true); t(514,94,'Synthetic axis-label probe',16,muted); t(514,119,'Clipped axis labels: '+pair(l.beforeClipped,l.afterClipped),17,teal,'start',true); box(36,153,928,67,'#f1f4f7'); t(53,186,'Drawing Source (Bytes)',17,ink,'start',true); const bytes=[['Initial',l.initialBytes],['Critic Edit',l.criticBytes],['Compact',l.compactBytes]]; bytes.forEach(([s,v],i)=>{const x=309+i*144;t(x,174,s,15,muted,'middle');t(x,200,n(v),20,ink,'middle',true);}); line(666,165,666,208); t(690,174,n(l.criticBytes-l.compactBytes)+' Bytes Saved',19,teal,'start',true); t(690,200,'Compact vs. Critic Edit',15,muted); line(36,237,964,237); head(263,'Reviewer Check'); t(36,292,'Matched sentences over the length limit · STE = Simplified Technical English',17,muted); const review=[['Old',r.oldOverLimit],['STE Only',r.steOnlyOverLimit],['Final Check',r.finalOverLimit]]; review.forEach(([s,v],i)=>{const x=[36,229,464][i], widths=[174,217,500];box(x,309,widths[i],43,i===2?'#e4f3ee':'#f1f4f7');t(x+15,332,s,17,i===2?teal:ink,'start',true);t(x+widths[i]-15,332,n(v)+(i===2?' over limit':''),19,i===2?teal:ink,'end',true);}); t(36,376,r.control,17,muted); t(964,376,r.decision,18,blue,'end',true); line(36,400,964,400); head(426,'Measured Tokens'); t(36,454,'Before → After',16,muted); const cols=[318,493,666]; ['Input','Output','Total'].forEach((s,i)=>t(cols[i],484,s,17,i===2?ink:muted,'middle',true)); t(785,484,'Total Change',17,red,'start',true); line(36,500,964,500); const max=Math.max(1,...data.plots.map(p=>Math.abs(p.delta))); data.plots.forEach((p,i)=>{const top=506+i*65,y=top+27;box(36,top,928,59,i%2===0?'#f1f4f7':'#f8fafb');box(766,top,198,59,'#fbe9e8');t(53,y,p.case,19,ink,'start',true);['input','output','total'].forEach((k,j)=>t(cols[j],y,pair(p.earlier[k],p.updated[k]),j===2?21:18,ink,'middle',j===2));t(785,top+21,plus(p.delta),24,red,'start',true);t(948,top+21,plus(p.risePercent)+'%',17,red,'end',true);line(785,top+44,948,top+44,'#edc9c9',4);line(785,top+44,785+163*Math.abs(p.delta)/max,top+44,red,4);}); t(36,650,data.scope,16,muted); box(36,677,928,110,'#e4f3ee'); t(53,699,'Decision',17,teal,'start',true); t(220,699,data.decision,18); t(53,731,'Proposed Defaults',17,teal,'start',true); t(220,731,'Match Real Marks to the Key · Keep Extras That Add Evidence',17); t(53,763,'Next Check',17,teal,'start',true); t(220,763,data.next,18);",
+      "data": {
+        "library": {
+          "initialBytes": 3651,
+          "criticBytes": 4501,
+          "compactBytes": 1997,
+          "beforeClipped": 2,
+          "afterClipped": 0,
+          "earlierSample": "Fixed View Axis Key"
+        },
+        "reviewer": {
+          "oldOverLimit": 8,
+          "steOnlyOverLimit": 1,
+          "finalOverLimit": 0,
+          "findings": "Repeated labels, direction inset and prose key",
+          "control": "Accepted transport figure left as drawn",
+          "decision": "Keep Reviewer Advice Optional"
+        },
+        "plots": [
+          {
+            "case": "3D K-Means",
+            "earlier": {
+              "input": 5050,
+              "output": 2598,
+              "total": 7648,
+              "reasoning": 1162,
+              "firstSeconds": 53.5
+            },
+            "updated": {
+              "input": 5242,
+              "output": 2815,
+              "total": 8057,
+              "reasoning": 1552,
+              "firstSeconds": 58.1
+            },
+            "delta": 409,
+            "risePercent": 5.3
+          },
+          {
+            "case": "Survival Curve",
+            "earlier": {
+              "input": 3423,
+              "output": 1303,
+              "total": 4726,
+              "reasoning": 324,
+              "firstSeconds": 27.0
+            },
+            "updated": {
+              "input": 3587,
+              "output": 1934,
+              "total": 5521,
+              "reasoning": 733,
+              "firstSeconds": 40.9
+            },
+            "delta": 795,
+            "risePercent": 16.8
+          }
+        ],
+        "scope": "One completed response per case and condition. The updated K-Means value is from the retry.",
+        "decision": "Keep the label repairs and shared symbol API.",
+        "next": "Test shortcut discovery and token use on unfamiliar data."
+      }
+    }
+  ],
+  "layout": {
+    "method": "vector label bounds v1",
+    "panels": [
+      {
+        "id": "clearer-key",
+        "labelCount": 51,
+        "clipped": [],
+        "overlaps": [],
+        "overlapCount": 0,
+        "covered": [],
+        "strokeLabelRisks": [],
+        "croppedGeometryCount": 0,
+        "croppedGeometry": []
+      }
+    ]
+  }
+}

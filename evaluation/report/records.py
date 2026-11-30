@@ -107,7 +107,8 @@ def records():
             if path.parent==OUT/'authors':
                 topic=d['purpose']
                 suffix=path.stem.rsplit('-',1)[-1]
-                condition=('local data update '+suffix if d.get('mode')=='local' else 'attempt '+suffix)
+                condition=(d.get('condition','local data update')+' '+suffix
+                           if d.get('mode')=='local' else 'attempt '+suffix)
             elif not engineering and topic=='prompt' and rel.parts[0]=='examples':
                 topic=rel.parts[1]
             review=reviews.get(path)
@@ -149,6 +150,10 @@ def records():
                 group='data-reporting second batch review' if 'reviewImage' in d else 'data-reporting second batch library'
                 if batch in ('exact-command','compact-recode'):
                     condition=path.parent.parent.name+' '+batch.replace('-',' ')
+            if rel.parts[:3]==('evaluation','data_reporting','kmeans-followup'):
+                group='k-means follow-up '+rel.parts[3]
+            if path.parent==OUT/'authors' and d.get('purpose')=='kmeans-ste-followup':
+                group='k-means follow-up report'
             if path.parent==OUT/'authors' and d.get('purpose')=='data-figure-refinement':
                 group='data-reporting study report'
             if path.parent==OUT/'authors' and d.get('purpose')=='data-story-refinement':
