@@ -35,12 +35,28 @@
   "Control, same renderer question asked of the commands: 6 of 6 commands accepted, no printed NaN, no audit flag. Its fem command also has one rectangle with an outline and no fill, so the black fill is not an effect of the rules. No saved Sol command in pilot-4, pilot-5 or storyboard-1 has one.",
   "Renderer repairs in 8b9b87a, each with a test: a raw-TeX matrix keeps its rows (qr renders on replay); an outlined rectangle is not filled; a sentence that runs just past its card is fitted inside it (qr); stacked lines that only share a strip of their boxes keep their places (lock-in); a formula's box counts as ink for the label mover (em). Across all 174 saved ablation commands the audit's overlaps fall from 8 to 6 and no figure gains one; two older figures each have one more label outlined over a pale grid line.",
   "Still wrong after the repairs: em prints NaN (the studio's label check now reports it; nothing repairs it); em has one line on a card border; clt has a key bar through a caption; fem has a formula touching the next label and two brackets that abut.",
-  "Time and size, six draws each: rules median 61 s and 3,000 output tokens; control median 53 s and 2,830; storyboard-1 median 55 s and 2,712. The contract is 88 tokens longer. No phrase below 14 and no headline over 39 characters in any set."
+  "Time and size, six draws each: rules median 61 s and 3,000 output tokens; control median 53 s and 2,830; storyboard-1 median 55 s and 2,712. The contract is 88 tokens longer. No phrase below 14 and no headline over 39 characters in any set.",
+  "After the reader's note. Across the 180 saved ablation commands, 9 labels or formulas lay mostly in a bordered card and crossed its border, and 30 pairs of labels ran together on one line (12 figures). The renderer now brings 3 of the 9 back inside, including the reader's sum, which is drawn at about 80% and stays fully typeset, and separates all 30 pairs. No figure gains an overlap or a crossed label. Six labels in five older figures still cross a card border."
  ],
  "limits": [
   "One draw per prompt in each arm. The rejection and the NaN each happened once; six draws cannot tell a rule effect from variation.",
   "The plain-words reading is Claude's. No reader has seen these figures.",
   "Typeset fractions are drawn at about 70% of the label size. Whether the reader finds them large enough is unknown."
  ],
- "inference": "Both rules change what Sol draws in the direction the reader asked for: no slash divisions, and a setup sentence that says what to follow. The round also shows that Sol's first draws are not free of serious defects: three of six needed a repair or are wrong, against none noticed in the eighteen figures the reader scored. Two of the three causes were renderer traps and are closed. A wrong computed value is now reported in the studio and is not repaired."
+ "inference": "Both rules change what Sol draws in the direction the reader asked for: no slash divisions, and a setup sentence that says what to follow. The round also shows that Sol's first draws are not free of serious defects: three of six needed a repair or are wrong, against none noticed in the eighteen figures the reader scored. Two of the three causes were renderer traps and are closed. A wrong computed value is now reported in the studio and is not repaired.",
+ "reader": {
+  "date": "2026-12-02",
+  "glance": {
+   "statement": "All figures pass our 3 second test with a 5",
+   "source": "chat message after the reader opened the study page",
+   "applies": "the figures on the study page at that time: six under the rules (qr as its replay) and six control figures, rendered with 8b9b87a and 7b2f62e",
+   "limits": "Given as one statement, not per figure on the blind glance page. The study page names the arm. All twelve repeat prompts the reader scored in storyboard-1."
+  },
+  "note": {
+   "prompt": "sb-fem",
+   "words": "equation exceeds its zone.   I do think the equation rendered in full latex should be there",
+   "source": "judgments.jsonl, 2026-12-02T22:02:42Z, no arm chosen",
+   "reading": "Claude's reading: the temperature sum with limits in frame 02 of the control figure, whose lower limit crossed the card border. The figure under the rules had a second instance: an equation that ran into the next label. The reader wants the equation kept, fully typeset, and inside its region."
+  }
+ }
 }
