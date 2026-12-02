@@ -93,16 +93,16 @@ def glance_deck(name):
     return dict(study=name, studies=studies(), runs=runs, scored=len(scored), scale=GLANCE)
 
 
-def glance(name, run, score, shown_ms):
-    """Record whether a short look at one figure made the reader want to read it."""
+def glance(name, run, score, viewed_ms=None):
+    """Record whether a glance at one figure made the reader want to read it."""
     folder = _study(name)
     if not isinstance(run, str) or not NAME.fullmatch(run) or not (folder / 'figures' / (run + '.png')).exists():
         raise ValueError('Unknown figure.')
     if type(score) is not int or score not in GLANCE:
         raise ValueError('Score the glance 1, 2 or 3.')
-    if type(shown_ms) not in (int, float) or not 200 <= shown_ms <= 10000:
-        raise ValueError('Record how long the figure was shown.')
-    entry = dict(run=run, score=score, shownMs=round(shown_ms), created=datetime.now(timezone.utc).isoformat())
+    entry = dict(run=run, score=score, created=datetime.now(timezone.utc).isoformat())
+    if type(viewed_ms) in (int, float) and 0 <= viewed_ms < 86400000:
+        entry['viewedMs'] = round(viewed_ms)  # Time on screen before the answer; the look itself is not timed.
     with (folder / 'glances.jsonl').open('a') as file:
         file.write(json.dumps(entry) + '\n')
     return entry

@@ -429,7 +429,7 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.reply(model_compare.judge(data["room"],data["revision"],data["choice"],
                                                       data.get("note",""),data.get("runs",{})))
             if self.path == "/api/ablation/glance":
-                return self.reply(library_ablation.glance(data["study"],data["run"],data["score"],data["shownMs"]))
+                return self.reply(library_ablation.glance(data["study"],data["run"],data["score"],data.get("viewedMs")))
             if self.path == "/api/ablation/judge":
                 return self.reply(library_ablation.judge(data["study"],data["prompt"],data.get("choice",""),
                                                          data.get("note","")))

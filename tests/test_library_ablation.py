@@ -54,14 +54,14 @@ class LibraryAblationTests(unittest.TestCase):
         self.assertEqual(library_ablation.glance_deck('pilot')['runs'], ['heap--current--sol'])
         library_ablation.glance('pilot', 'heap--current--sol', 1, 2003.4)
         entry = library_ablation.glance('pilot', 'heap--current--sol', 3, 2001)
-        self.assertEqual((entry['score'], entry['shownMs']), (3, 2001))
+        self.assertEqual((entry['score'], entry['viewedMs']), (3, 2001))
         self.assertEqual(library_ablation.study('pilot')['glances'], {'heap--current--sol': 3})
         self.assertEqual(library_ablation.glance_deck('pilot')['runs'], [])
         self.assertEqual(len((self.store / 'pilot' / 'glances.jsonl').read_text().splitlines()), 2)
-        for run, score, shown in (('heap--current--claude', 2, 2000), ('heap--current--sol', 4, 2000),
-                                  ('heap--current--sol', 2, 50), ('heap--current--sol', '3', 2000)):
+        self.assertNotIn('viewedMs', library_ablation.glance('pilot', 'heap--current--sol', 3))
+        for run, score in (('heap--current--claude', 2), ('heap--current--sol', 4), ('heap--current--sol', '3')):
             with self.assertRaises(ValueError):
-                library_ablation.glance('pilot', run, score, shown)
+                library_ablation.glance('pilot', run, score)
 
 
 if __name__ == '__main__':
