@@ -65,7 +65,9 @@ const fig = (() => {
   function textBox([x, y, width, height], content, {
     size = 19, minSize, weight = 600, color = ink, align = 'left'
   } = {}) {
-    size = Math.max(size, 14);
+    // The same weight words and fractional sizes that fig.text takes.
+    weight = weight === 'bold' ? 700 : weight === 'normal' ? 600 : weight;
+    size = Math.max(Math.round(size), 14);
     minSize ??= Math.min(size, 15);
     draw('textBox', {x, y, width, height, size, minSize, weight, color, align}, content);
   }

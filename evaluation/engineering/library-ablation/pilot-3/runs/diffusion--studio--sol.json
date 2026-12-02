@@ -1,0 +1,99 @@
+{
+ "prompt": "diffusion",
+ "domain": "Physical and computational engineering",
+ "passage": "Start with a hot spot on an insulated rod. Show three profiles at different times, keeping the integral comparable.",
+ "arm": "studio",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "2121f32c98c6",
+ "instructionsSha256": "1ffb1ec7a7cacfa08bdacccab732a100e1c8e652b080a41979b68ca0ab4fcda4",
+ "instructionChars": 5070,
+ "started": "2026-12-02T18:46:24.126966+00:00",
+ "usage": {
+  "input_tokens": 1258,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 986,
+  "output_tokens_details": {
+   "reasoning_tokens": 176
+  },
+  "total_tokens": 2244,
+  "attribution": {
+   "items": {
+    "msg_07e6d210f440bf40016b106780953887d2840e183f186dcd16": {
+     "input_tokens": 72,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 72,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_07e6d210f440bf40016b106786876887d2a0368799db7fc001": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 810,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 810
+      }
+     ]
+    },
+    "rs_07e6d210f440bf40016b106786779c87d29005b105b0f25e4e": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 176
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1184,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Heat Spreads but Stays in the Insulated Rod",
+   "height": 430,
+   "program": "const ink=colors.black.ink, muted=colors.neutral.ink, hot=colors.orange.ink, shade=colors.orange.fill; fig.rect({x:40,y:13,width:920,height:67,fill:colors.neutral.fill,rx:12}); fig.rect({x:62,y:37,width:224,height:18,fill:colors.blue.fill,stroke:colors.blue.ink,rx:4}); fig.rect({x:156,y:38,width:36,height:16,fill:shade,rx:4}); fig.circle(174,46,6,hot); for(const x of [62,286]) fig.line([x,32],[x,60],ink,4); fig.text(310,46,'A hot spot starts at the center. The ends let no heat escape.',21,ink,'start'); fig.text(40,112,'Excess Temperature',20,ink,'start','bold'); fig.text(960,112,'Same scale in all three plots',17,muted,'end'); const lefts=[66,382,698], widths=242, top=179, base=315, ymax=8; const names=['Initial Hot Spot','Later','Later Still']; const sigmas=[0.055,0.13,0.24]; function profile(x,s){let sum=0; for(let k=-3;k<=3;k++) sum+=Math.exp(-0.5*((x-0.5-k)/s)**2); return sum/(s*Math.sqrt(2*Math.PI));} for(let i=0;i<3;i++){const l=lefts[i], r=l+widths, Y=v=>base-(base-top)*v/ymax; fig.text((l+r)/2,148,names[i],21,ink,'middle','bold'); for(const v of [4,8]) fig.guide([l,Y(v)],[r,Y(v)],colors.neutral); const pts=Array.from({length:161},(_,j)=>[l+widths*j/160,Y(profile(j/160,sigmas[i]))]); fig.path([[l,base],...pts,[r,base]],'none',shade,0); fig.line([l,top],[l,base],muted,1.4); fig.line([l,base],[r,base],muted,1.4); fig.path(pts,hot,'none',3.4); for(const v of [0,4,8]){fig.line([l-5,Y(v)],[l,Y(v)],muted,1.2); fig.text(l-10,Y(v),String(v),14,muted,'end');} for(const [x,label] of [[l,'$0$'],[r,'$L$']]){fig.line([x,base],[x,base+5],muted,1.2); fig.text(x,332,label,15,muted,'middle');}} fig.text(500,357,'Position Along the Rod',17,ink,'middle'); fig.rect({x:40,y:380,width:920,height:42,fill:colors.neutral.fill,rx:10}); fig.rect({x:63,y:393,width:26,height:16,fill:shade,stroke:hot,rx:3}); fig.text(104,401,'Equal Shaded Areas',19,ink,'start','bold'); fig.text(320,401,'$\\\\int_0^L \\\\Delta T(x,t)\\\\,dx$ stays constant as the peak lowers and widens.',18,ink,'start');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 6396,
+ "state": "finished",
+ "totalMs": 21581,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Heat Spreads but Stays in the Insulated Rod\",\n  \"height\": 430,\n  \"program\": \"const ink=colors.black.ink, muted=colors.neutral.ink, hot=colors.orange.ink, shade=colors.orange.fill; fig.rect({x:40,y:13,width:920,height:67,fill:colors.neutral.fill,rx:12}); fig.rect({x:62,y:37,width:224,height:18,fill:colors.blue.fill,stroke:colors.blue.ink,rx:4}); fig.rect({x:156,y:38,width:36,height:16,fill:shade,rx:4}); fig.circle(174,46,6,hot); for(const x of [62,286]) fig.line([x,32],[x,60],ink,4); fig.text(310,46,'A hot spot starts at the center. The ends let no heat escape.',21,ink,'start'); fig.text(40,112,'Excess Temperature',20,ink,'start','bold'); fig.text(960,112,'Same scale in all three plots',17,muted,'end'); const lefts=[66,382,698], widths=242, top=179, base=315, ymax=8; const names=['Initial Hot Spot','Later','Later Still']; const sigmas=[0.055,0.13,0.24]; function profile(x,s){let sum=0; for(let k=-3;k<=3;k++) sum+=Math.exp(-0.5*((x-0.5-k)/s)**2); return sum/(s*Math.sqrt(2*Math.PI));} for(let i=0;i<3;i++){const l=lefts[i], r=l+widths, Y=v=>base-(base-top)*v/ymax; fig.text((l+r)/2,148,names[i],21,ink,'middle','bold'); for(const v of [4,8]) fig.guide([l,Y(v)],[r,Y(v)],colors.neutral); const pts=Array.from({length:161},(_,j)=>[l+widths*j/160,Y(profile(j/160,sigmas[i]))]); fig.path([[l,base],...pts,[r,base]],'none',shade,0); fig.line([l,top],[l,base],muted,1.4); fig.line([l,base],[r,base],muted,1.4); fig.path(pts,hot,'none',3.4); for(const v of [0,4,8]){fig.line([l-5,Y(v)],[l,Y(v)],muted,1.2); fig.text(l-10,Y(v),String(v),14,muted,'end');} for(const [x,label] of [[l,'$0$'],[r,'$L$']]){fig.line([x,base],[x,base+5],muted,1.2); fig.text(x,332,label,15,muted,'middle');}} fig.text(500,357,'Position Along the Rod',17,ink,'middle'); fig.rect({x:40,y:380,width:920,height:42,fill:colors.neutral.fill,rx:10}); fig.rect({x:63,y:393,width:26,height:16,fill:shade,stroke:hot,rx:3}); fig.text(104,401,'Equal Shaded Areas',19,ink,'start','bold'); fig.text(320,401,'$\\\\\\\\int_0^L \\\\\\\\Delta T(x,t)\\\\\\\\,dx$ stays constant as the peak lowers and widens.',18,ink,'start');\"\n}",
+ "codeChars": 1992,
+ "helpers": [
+  "circle",
+  "guide",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

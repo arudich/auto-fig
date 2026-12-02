@@ -2,7 +2,7 @@
 
 The plotting library is judged by what it changes for the drawer: the same prompt is drawn with and without it, and time, tokens, first-draw figures and clarity are compared across prompts.
 
-- `run.py STUDY --prompts ... [--arms current core primitives] [--models claude sol]` draws each prompt once per arm and model and saves every attempt, including failures, in `STUDY/runs`. `--replay` renders each rejected output again with the current renderer as a separate `--replay` record. It makes no model call.
+- `run.py STUDY --prompts ... [--arms studio current core primitives] [--models claude sol]` draws each prompt once per arm and model and saves every attempt, including failures, in `STUDY/runs`. `--replay` renders each rejected output again with the current renderer as a separate `--replay` record. It makes no model call.
 - `export.py STUDY` writes a PNG for each record that has panels. Run it outside the restricted worker.
 - `run.py --effort low` changes Claude's effort; `--thinking` also saves Claude's summarized thinking for diagnosis.
 - `layout_audit.py` reports text drawn over text, text cut by an edge and word counts for a vector panel. `/glance.html?study=STUDY` shows the figures one at a time in shuffled order with their source hidden, and saves the reader's glance score out of 5, with an optional note, in `STUDY/glances.jsonl`.
@@ -18,6 +18,7 @@ The plotting library is judged by what it changes for the drawer: the same promp
 | `thinking-1` (2026-12-02) | Diagnostic: four Claude draws with summarized thinking saved (`run.py --thinking`). | About 65% of Claude's time is thinking before the first character: choosing and checking the worked example, and working out coordinates so labels do not collide. Claude spend $0.34. |
 | `pilot-2` (2026-12-02) | Six fresh development prompts × refined core (`core2`), short core, primitives only, and refined core plus a compute-in-program line (`core3`) × Claude medium and Sol. | Claude: 6 of 6 figures with the refined core (4 of 6 with the short core), a median 0.82× the time and output tokens of primitives (5 of 6 lower). Sol flat. New calls used in 12 programs: text weight 12, box 2, node 1, link 0, views 0. The compute line was slower for both drawers and is not adopted. Claude spend $1.77. |
 | `pilot-2-low` (2026-12-02) | The refined core on the same prompts with Claude at low effort. | 6 of 6 figures in a median 11 s (0.42× medium effort, lower on 6 of 6). One figure has wrong central evidence. Claude spend $0.15. |
+| `pilot-3` (2026-12-02) | The six `pilot-2` prompts redrawn with the `studio` arm: the contract Review Studio sends for a new figure, after the reader approved five standards from the glance notes. | Claude 5 of 6 figures (one passed a weight word to a fitted text box; fixed and replayed), median 32 s; Sol 6 of 6, 21 s. Glance scores pending. Development check only. Claude spend $0.45. |
 
 ## What Is Established and What Is Not
 

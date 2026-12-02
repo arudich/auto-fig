@@ -1,0 +1,43 @@
+{
+ "prompt": "bloom",
+ "domain": "Algorithms and data structures",
+ "passage": "Insert two keys into a small Bloom filter. Show one absent key that passes the membership test anyway.",
+ "arm": "studio",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "2121f32c98c6",
+ "instructionsSha256": "1ffb1ec7a7cacfa08bdacccab732a100e1c8e652b080a41979b68ca0ab4fcda4",
+ "instructionChars": 5070,
+ "started": "2026-12-02T18:47:24.753640+00:00",
+ "usage": {
+  "input_tokens": 112,
+  "output_tokens": 2272,
+  "cache_creation_input_tokens": 1833,
+  "cache_read_input_tokens": 0
+ },
+ "firstTextMs": 17823,
+ "totalMs": 25483,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Bloom Filter: Bits Set by Other Keys Fake a Match\",\"height\":600,\"program\":\"const cw=70,top=260,ch=70,x0=150;\\nconst cx=i=>x0+cw*i+cw/2;\\nconst setBy={1:'cat',3:'dog',4:'both',7:'cat',8:'dog'};\\nfig.text(500,35,'Insert: each key sets the bits at its 3 hash positions $h_1,h_2,h_3$',17,colors.black,'middle','bold');\\nconst cat=fig.box([160,65,140,50],'insert \\\"cat\\\"',colors.blue);\\nconst dog=fig.box([640,65,140,50],'insert \\\"dog\\\"',colors.teal);\\n[1,4,7].forEach(i=>fig.arrow([230,117],[cx(i),top-4],colors.blue.ink));\\n[3,4,8].forEach(i=>fig.arrow([710,117],[cx(i),top-4],colors.teal.ink));\\nfig.text(140,top+ch/2,'bits',15,colors.neutral.ink,'end');\\nfor(let i=0;i<10;i++){\\n const on=setBy[i]!==undefined;\\n const c=setBy[i]==='cat'?colors.blue.fill:setBy[i]==='dog'?colors.teal.fill:setBy[i]==='both'?colors.purple.fill:'white';\\n fig.rect({x:x0+cw*i,y:top,width:cw,height:ch,fill:c,stroke:colors.neutral.ink,rx:0});\\n fig.text(x0+cw*i+6,top+13,String(i),12,colors.neutral.ink,'start');\\n fig.text(cx(i),top+40,on?'1':'0',26,on?colors.black:colors.neutral.ink,'middle',on?'bold':'normal');\\n}\\nfig.text(cx(4),top+ch+16,'set twice',12,colors.purple.ink,'middle');\\nconst fox=fig.box([400,455,140,50],'query \\\"fox\\\"',colors.orange);\\n[1,3,8].forEach(i=>fig.arrow([470,453],[cx(i),top+ch+4],colors.orange.ink));\\nfig.text(385,480,'never inserted',14,colors.orange.ink,'end');\\nfig.textBox([580,445,390,70],'Bits 1, 3, 8 are all 1 → answer \\\"maybe present\\\": a false positive',{size:16,color:colors.red.ink,weight:'bold',align:'left'});\\nfig.textBox([150,540,700,44],'cat set bit 1, dog set bits 3 and 8. A query finds a 0 only when the key is definitely absent.',{size:14,color:colors.neutral.ink,align:'center'});\"}",
+ "costUsd": 0.0551,
+ "codeChars": 1772,
+ "helpers": [
+  "arrow",
+  "box",
+  "rect",
+  "text"
+ ],
+ "replayOf": "bloom--studio--claude.json",
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Bloom Filter: Bits Set by Other Keys Fake a Match",
+   "height": 600,
+   "program": "const cw=70,top=260,ch=70,x0=150;\nconst cx=i=>x0+cw*i+cw/2;\nconst setBy={1:'cat',3:'dog',4:'both',7:'cat',8:'dog'};\nfig.text(500,35,'Insert: each key sets the bits at its 3 hash positions $h_1,h_2,h_3$',17,colors.black,'middle','bold');\nconst cat=fig.box([160,65,140,50],'insert \"cat\"',colors.blue);\nconst dog=fig.box([640,65,140,50],'insert \"dog\"',colors.teal);\n[1,4,7].forEach(i=>fig.arrow([230,117],[cx(i),top-4],colors.blue.ink));\n[3,4,8].forEach(i=>fig.arrow([710,117],[cx(i),top-4],colors.teal.ink));\nfig.text(140,top+ch/2,'bits',15,colors.neutral.ink,'end');\nfor(let i=0;i<10;i++){\n const on=setBy[i]!==undefined;\n const c=setBy[i]==='cat'?colors.blue.fill:setBy[i]==='dog'?colors.teal.fill:setBy[i]==='both'?colors.purple.fill:'white';\n fig.rect({x:x0+cw*i,y:top,width:cw,height:ch,fill:c,stroke:colors.neutral.ink,rx:0});\n fig.text(x0+cw*i+6,top+13,String(i),12,colors.neutral.ink,'start');\n fig.text(cx(i),top+40,on?'1':'0',26,on?colors.black:colors.neutral.ink,'middle',on?'bold':'normal');\n}\nfig.text(cx(4),top+ch+16,'set twice',12,colors.purple.ink,'middle');\nconst fox=fig.box([400,455,140,50],'query \"fox\"',colors.orange);\n[1,3,8].forEach(i=>fig.arrow([470,453],[cx(i),top+ch+4],colors.orange.ink));\nfig.text(385,480,'never inserted',14,colors.orange.ink,'end');\nfig.textBox([580,445,390,70],'Bits 1, 3, 8 are all 1 → answer \"maybe present\": a false positive',{size:16,color:colors.red.ink,weight:'bold',align:'left'});\nfig.textBox([150,540,700,44],'cat set bit 1, dog set bits 3 and 8. A query finds a 0 only when the key is definitely absent.',{size:14,color:colors.neutral.ink,align:'center'});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "state": "finished"
+}

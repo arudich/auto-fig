@@ -1,0 +1,41 @@
+{
+ "prompt": "cache-stride",
+ "domain": "Systems and computation",
+ "passage": "Trace eight reads through a tiny direct-mapped cache. Choose addresses that keep evicting each other despite unused lines.",
+ "arm": "studio",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "2121f32c98c6",
+ "instructionsSha256": "1ffb1ec7a7cacfa08bdacccab732a100e1c8e652b080a41979b68ca0ab4fcda4",
+ "instructionChars": 5070,
+ "started": "2026-12-02T18:45:44.304313+00:00",
+ "usage": {
+  "input_tokens": 130,
+  "output_tokens": 2716,
+  "cache_creation_input_tokens": 1833,
+  "cache_read_input_tokens": 0
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Two Addresses That Share a Line Miss on Every Read",
+   "height": 560,
+   "program": "const rowH=46, top0=90;\nconst cols={read:55,addr:140,bits:250,line:370,res:490};\nfig.text(cols.read,60,'Read',15,colors.black.ink,'middle','bold');\nfig.text(cols.addr,60,'Address',15,colors.black.ink,'middle','bold');\nfig.text(cols.bits,60,'Tag | Index',15,colors.black.ink,'middle','bold');\nfig.text(cols.line,60,'Line',15,colors.black.ink,'middle','bold');\nfig.text(cols.res,60,'Result',15,colors.black.ink,'middle','bold');\nfig.line([25,76],[600,76],colors.neutral.ink,1);\nconst seq=[0,8,0,8,0,8,0,8];\nfor(let i=0;i<8;i++){\n const a=seq[i];const y=top0+rowH/2+i*rowH;\n const c=a===0?colors.blue:colors.orange;\n if(i%2===1) fig.rect({x:25,y:y-rowH/2,width:575,height:rowH,fill:colors.neutral.fill,stroke:'none',rx:0});\n fig.text(cols.read,y,String(i+1),16,colors.black.ink,'middle');\n fig.rect({x:cols.addr-28,y:y-15,width:56,height:30,fill:c.fill,stroke:c.ink,rx:6});\n fig.text(cols.addr,y,String(a),17,c.ink,'middle','bold');\n fig.text(cols.bits-8,y,a===0?'00':'10',17,c.ink,'end','bold');\n fig.text(cols.bits,y,'|',17,colors.neutral.ink,'middle');\n fig.text(cols.bits+8,y,'00',17,colors.red.ink,'start','bold');\n fig.text(cols.line,y,'0',17,colors.red.ink,'middle','bold');\n const msg=i===0?'MISS · fill':('MISS · evicts '+seq[i-1]);\n fig.rect({x:cols.res-62,y:y-15,width:124,height:30,fill:colors.red.fill,stroke:colors.red.ink,rx:6});\n fig.text(cols.res,y,msg,14,colors.red.ink,'middle','bold');\n fig.arrow([cols.res+64,y],[652,112+i*6],colors.red.ink);\n}\nfig.text(800,60,'4-Line Cache (line = address mod 4)',15,colors.black.ink,'middle','bold');\nconst ly=[90,186,282,378];\nfig.rect({x:655,y:ly[0],width:310,height:80,fill:colors.red.fill,stroke:colors.red.ink,rx:8});\nfig.text(670,ly[0]+20,'Line 0  (index 00)',16,colors.red.ink,'start','bold');\nfig.text(670,ly[0]+44,'holds 0 → 8 → 0 → 8 …',14,colors.black.ink,'start');\nfig.text(670,ly[0]+64,'8 loads, 0 hits',14,colors.red.ink,'start','bold');\nconst idx=['01','10','11'];\nfor(let k=1;k<4;k++){\n fig.rect({x:655,y:ly[k],width:310,height:80,fill:'none',stroke:colors.neutral.ink,rx:8});\n fig.text(670,ly[k]+28,'Line '+k+'  (index '+idx[k-1]+')',16,colors.neutral.ink,'start','bold');\n fig.text(670,ly[k]+54,'empty — never used',14,colors.neutral.ink,'start');\n}\nfig.textBox([40,482,920,60],'Both addresses end in index bits 00, so they compete for line 0 and evict each other: 8 reads, 8 misses.\\nThree of four lines stay empty — the misses come from the mapping, not from lack of space.',{size:15,color:colors.black.ink,align:'center'});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 16054,
+ "state": "finished",
+ "totalMs": 26630,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Two Addresses That Share a Line Miss on Every Read\",\"height\":560,\"program\":\"const rowH=46, top0=90;\\nconst cols={read:55,addr:140,bits:250,line:370,res:490};\\nfig.text(cols.read,60,'Read',15,colors.black.ink,'middle','bold');\\nfig.text(cols.addr,60,'Address',15,colors.black.ink,'middle','bold');\\nfig.text(cols.bits,60,'Tag | Index',15,colors.black.ink,'middle','bold');\\nfig.text(cols.line,60,'Line',15,colors.black.ink,'middle','bold');\\nfig.text(cols.res,60,'Result',15,colors.black.ink,'middle','bold');\\nfig.line([25,76],[600,76],colors.neutral.ink,1);\\nconst seq=[0,8,0,8,0,8,0,8];\\nfor(let i=0;i<8;i++){\\n const a=seq[i];const y=top0+rowH/2+i*rowH;\\n const c=a===0?colors.blue:colors.orange;\\n if(i%2===1) fig.rect({x:25,y:y-rowH/2,width:575,height:rowH,fill:colors.neutral.fill,stroke:'none',rx:0});\\n fig.text(cols.read,y,String(i+1),16,colors.black.ink,'middle');\\n fig.rect({x:cols.addr-28,y:y-15,width:56,height:30,fill:c.fill,stroke:c.ink,rx:6});\\n fig.text(cols.addr,y,String(a),17,c.ink,'middle','bold');\\n fig.text(cols.bits-8,y,a===0?'00':'10',17,c.ink,'end','bold');\\n fig.text(cols.bits,y,'|',17,colors.neutral.ink,'middle');\\n fig.text(cols.bits+8,y,'00',17,colors.red.ink,'start','bold');\\n fig.text(cols.line,y,'0',17,colors.red.ink,'middle','bold');\\n const msg=i===0?'MISS · fill':('MISS · evicts '+seq[i-1]);\\n fig.rect({x:cols.res-62,y:y-15,width:124,height:30,fill:colors.red.fill,stroke:colors.red.ink,rx:6});\\n fig.text(cols.res,y,msg,14,colors.red.ink,'middle','bold');\\n fig.arrow([cols.res+64,y],[652,112+i*6],colors.red.ink);\\n}\\nfig.text(800,60,'4-Line Cache (line = address mod 4)',15,colors.black.ink,'middle','bold');\\nconst ly=[90,186,282,378];\\nfig.rect({x:655,y:ly[0],width:310,height:80,fill:colors.red.fill,stroke:colors.red.ink,rx:8});\\nfig.text(670,ly[0]+20,'Line 0  (index 00)',16,colors.red.ink,'start','bold');\\nfig.text(670,ly[0]+44,'holds 0 → 8 → 0 → 8 …',14,colors.black.ink,'start');\\nfig.text(670,ly[0]+64,'8 loads, 0 hits',14,colors.red.ink,'start','bold');\\nconst idx=['01','10','11'];\\nfor(let k=1;k<4;k++){\\n fig.rect({x:655,y:ly[k],width:310,height:80,fill:'none',stroke:colors.neutral.ink,rx:8});\\n fig.text(670,ly[k]+28,'Line '+k+'  (index '+idx[k-1]+')',16,colors.neutral.ink,'start','bold');\\n fig.text(670,ly[k]+54,'empty — never used',14,colors.neutral.ink,'start');\\n}\\nfig.textBox([40,482,920,60],'Both addresses end in index bits 00, so they compete for line 0 and evict each other: 8 reads, 8 misses.\\\\nThree of four lines stay empty — the misses come from the mapping, not from lack of space.',{size:15,color:colors.black.ink,align:'center'});\"}",
+ "costUsd": 0.064,
+ "codeChars": 2498,
+ "helpers": [
+  "arrow",
+  "rect",
+  "text"
+ ]
+}

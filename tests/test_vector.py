@@ -133,6 +133,13 @@ class VectorTests(unittest.TestCase):
         embedded=vector_layout(figure,roles={})[1]
         self.assertEqual(embedded,300)
 
+    def test_text_boxes_take_the_weight_words_and_sizes_that_text_takes(self):
+        figure=dict(kind='vector',height=200,program="""
+            fig.textBox([40,40,400,60],'Bold box title',{size:18.5,weight:'bold',align:'center'});
+        """)
+        art=ElementTree.fromstring(figures.render(figure))
+        self.assertEqual([node.get('font-weight') for node in art.iter('{http://www.w3.org/2000/svg}text')],['700'])
+
     def test_four_matched_views_share_the_stated_size(self):
         figure=dict(kind='vector',height=300,views=[{'label':name} for name in 'ABCD'],
                     program="fig.text(w/2,h/2,Math.round(w)+' by '+Math.round(h),16);")

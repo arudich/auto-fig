@@ -1,7 +1,7 @@
 // Results page for a library ablation: one summary row per contract and drawer, then every attempt per prompt.
 const $=id=>document.getElementById(id);
 const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n;};
-const ARMS={current:'Current contract',core3:'Refined core + compute line',core2:'Refined core',core:'Short core',primitives:'Primitives only'};
+const ARMS={studio:'Studio contract (refined core + approved rules)',current:'Block contract',core3:'Refined core + compute line',core2:'Refined core',core:'Short core',primitives:'Primitives only'};
 const MODELS={claude:'Claude',sol:'Sol'};
 const GRADES={clear:'clear',harder:'harder to read',missing:'missing evidence',none:'no figure'};
 const median=v=>{const s=[...v].sort((a,b)=>a-b);return s.length?(s[(s.length-1)>>1]+s[s.length>>1])/2:null;};

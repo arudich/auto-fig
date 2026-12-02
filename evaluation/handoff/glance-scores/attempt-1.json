@@ -1,0 +1,99 @@
+{
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "2121f32c98c6",
+ "passage": "Make one slide that shows how inviting a reader found AI-drawn figures at a glance, by drawer and by drawing contract. The reader scored 46 figures from 1 (would not read) to 5 (want to read) without knowing which drawer or contract made each one. Six prompts were drawn once per setting.\n\nMean glance score out of 5:\n- Sol 6.2: primitives only 4.67, short core 4.67, refined core 4.50, refined core plus a compute line 4.67.\n- Claude Opus 5.5: primitives only 3.67, short core 3.75 (only 4 figures, 2 were rejected), refined core 3.33, refined core plus a compute line 3.00.\n\nThe reader should see at a glance that the drawer matters and the contract does not: Sol sits about one point above Claude under every contract, and within one drawer the contracts are close together. Draw the eight means as dots on one shared 1 to 5 scale, one row per drawer, with the contract named at each dot. Mark the gap between the drawers. Add one short line: what held scores back was text over lines, floating text blocks, thin gray text, and title spacing. Use few words. The headline must name the subject and the lesson.",
+ "objective": "Make one slide that shows how inviting a reader found AI-drawn figures at a glance, by drawer and by drawing contract. The reader scored 46 figures from 1 (would not read) to 5 (want to read) without knowing which drawer or contract made each one. Six prompts were drawn once per setting.\n\nMean glance score out of 5:\n- Sol 6.2: primitives only 4.67, short core 4.67, refined core 4.50, refined core plus a compute line 4.67.\n- Claude Opus 5.5: primitives only 3.67, short core 3.75 (only 4 figures, 2 were rejected), refined core 3.33, refined core plus a compute line 3.00.\n\nThe reader should see at a glance that the drawer matters and the contract does not: Sol sits about one point above Claude under every contract, and within one drawer the contracts are close together. Draw the eight means as dots on one shared 1 to 5 scale, one row per drawer, with the contract named at each dot. Mark the gap between the drawers. Add one short line: what held scores back was text over lines, floating text blocks, thin gray text, and title spacing. Use few words. The headline must name the subject and the lesson.",
+ "inputSha256": "3dbf97aa3b612ab9084fb31580d4bcbaf732d41146bd2f11a59f6fd440d78916",
+ "instructionsSha256": "1ffb1ec7a7cacfa08bdacccab732a100e1c8e652b080a41979b68ca0ab4fcda4",
+ "started": "2026-12-02T18:44:31.572525+00:00",
+ "usage": {
+  "input_tokens": 1780,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 2364,
+  "output_tokens_details": {
+   "reasoning_tokens": 1365
+  },
+  "total_tokens": 4144,
+  "attribution": {
+   "items": {
+    "msg_0849bf5c31d8d78a016b106710af5887d2af535c753f6e0263": {
+     "input_tokens": 594,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 594,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0849bf5c31d8d78a016b10672d22d487d288ca3faf765990fa": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 999,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 999
+      }
+     ]
+    },
+    "rs_0849bf5c31d8d78a016b10671c234c87d292240df941b95905": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_0849bf5c31d8d78a016b1067261bfc87d296ee270b95b9e669": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 518
+    },
+    "rs_0849bf5c31d8d78a016b10672d22d887d2999c5329fc1fa20a": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 331
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1184,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "AI-Drawn Figures: Drawer Mattered More Than Contract",
+   "height": 514,
+   "program": "const N=colors.neutral, B=colors.black, S=colors.teal, C=colors.purple; const X=v=>190+185*(v-1); const text=(x,y,s,z,c=N.ink,a='start',b='normal')=>fig.text(x,y,s,z,c,a,b); const line=(x1,y1,x2,y2,c=N.ink,z=1)=>fig.line([x1,y1],[x2,y2],c,z); text(26,23,'Mean Glance Score',22,B.ink,'start','bold'); text(26,49,'46 figures · 1 blinded reader · 6 prompts per setting',16); const yS=138,yC=330; for(const y of [yS,yC]){line(X(1),y,X(5),y,N.ink,0.8); for(let i=1;i<=5;i++)line(X(i),y-3,X(i),y+3,N.ink,1);} text(26,yS,'Sol 6.2',23,S.ink,'start','bold'); text(26,yC,'Claude Opus 5.5',19,C.ink,'start','bold'); const labels=[{x:X(4.67),y:124,p:[[X(4.67),78],[850,78]],tx:843,ty:78,s:'Primitives only',a:'end',c:S},{x:X(4.67),y:yS,p:[[879,yS],[884,115]],tx:890,ty:115,s:'Short core',a:'start',c:S},{x:X(4.50),y:yS,p:[[X(4.50),111],[825,111]],tx:819,ty:111,s:'Refined core',a:'end',c:S},{x:X(4.67),y:152,p:[[X(4.67),184],[850,184]],tx:843,ty:184,s:'Refined core + compute line',a:'end',c:S},{x:X(3.67),y:yC,p:[[X(3.67),288],[675,288]],tx:668,ty:288,s:'Primitives only',a:'end',c:C},{x:X(3.75),y:yC,p:[[718,302]],tx:726,ty:301,s:'Short core',a:'start',c:C},{x:X(3.33),y:yC,p:[[X(3.33),372],[633,372]],tx:640,ty:372,s:'Refined core',a:'start',c:C},{x:X(3.00),y:yC,p:[[X(3.00),305],[548,305]],tx:541,ty:305,s:'Refined core + compute line',a:'end',c:C}]; for(const d of labels){fig.path([[d.x,d.y],...d.p],d.c.ink,'none',1);text(d.tx,d.ty,d.s,16,d.c.ink,d.a);} text(726,321,'4 scored · 2 rejected',13); for(const d of labels)fig.circle(d.x,d.y,5.5,d.c.ink); const a=X(3.4375), b=X(4.6275), gy=227; line(a,gy,b,gy,B.ink,1.6); line(a,gy-5,a,gy+5,C.ink,2); line(b,gy-5,b,gy+5,S.ink,2); text((a+b)/2,247,'+1.19 points on average',17,B.ink,'middle','bold'); line(X(1),411,X(5),411,N.ink,1.2); for(let i=1;i<=5;i++){line(X(i),411,X(i),417,N.ink,1.2);text(X(i),431,String(i),16,B.ink,'middle');} text(X(1),453,'Would not read',14,N.ink,'middle'); text(X(5),453,'Want to read',14,N.ink,'middle'); line(26,473,974,473,N.ink,0.7); text(26,492,'What held scores back:',16,B.ink,'start','bold'); text(230,492,'Text over lines, floating text blocks, thin gray text, and title spacing.',16);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "state": "finished",
+ "totalMs": 49203,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"AI-Drawn Figures: Drawer Mattered More Than Contract\",\n  \"height\": 514,\n  \"program\": \"const N=colors.neutral, B=colors.black, S=colors.teal, C=colors.purple; const X=v=>190+185*(v-1); const text=(x,y,s,z,c=N.ink,a='start',b='normal')=>fig.text(x,y,s,z,c,a,b); const line=(x1,y1,x2,y2,c=N.ink,z=1)=>fig.line([x1,y1],[x2,y2],c,z); text(26,23,'Mean Glance Score',22,B.ink,'start','bold'); text(26,49,'46 figures · 1 blinded reader · 6 prompts per setting',16); const yS=138,yC=330; for(const y of [yS,yC]){line(X(1),y,X(5),y,N.ink,0.8); for(let i=1;i<=5;i++)line(X(i),y-3,X(i),y+3,N.ink,1);} text(26,yS,'Sol 6.2',23,S.ink,'start','bold'); text(26,yC,'Claude Opus 5.5',19,C.ink,'start','bold'); const labels=[{x:X(4.67),y:124,p:[[X(4.67),78],[850,78]],tx:843,ty:78,s:'Primitives only',a:'end',c:S},{x:X(4.67),y:yS,p:[[879,yS],[884,115]],tx:890,ty:115,s:'Short core',a:'start',c:S},{x:X(4.50),y:yS,p:[[X(4.50),111],[825,111]],tx:819,ty:111,s:'Refined core',a:'end',c:S},{x:X(4.67),y:152,p:[[X(4.67),184],[850,184]],tx:843,ty:184,s:'Refined core + compute line',a:'end',c:S},{x:X(3.67),y:yC,p:[[X(3.67),288],[675,288]],tx:668,ty:288,s:'Primitives only',a:'end',c:C},{x:X(3.75),y:yC,p:[[718,302]],tx:726,ty:301,s:'Short core',a:'start',c:C},{x:X(3.33),y:yC,p:[[X(3.33),372],[633,372]],tx:640,ty:372,s:'Refined core',a:'start',c:C},{x:X(3.00),y:yC,p:[[X(3.00),305],[548,305]],tx:541,ty:305,s:'Refined core + compute line',a:'end',c:C}]; for(const d of labels){fig.path([[d.x,d.y],...d.p],d.c.ink,'none',1);text(d.tx,d.ty,d.s,16,d.c.ink,d.a);} text(726,321,'4 scored · 2 rejected',13); for(const d of labels)fig.circle(d.x,d.y,5.5,d.c.ink); const a=X(3.4375), b=X(4.6275), gy=227; line(a,gy,b,gy,B.ink,1.6); line(a,gy-5,a,gy+5,C.ink,2); line(b,gy-5,b,gy+5,S.ink,2); text((a+b)/2,247,'+1.19 points on average',17,B.ink,'middle','bold'); line(X(1),411,X(5),411,N.ink,1.2); for(let i=1;i<=5;i++){line(X(i),411,X(i),417,N.ink,1.2);text(X(i),431,String(i),16,B.ink,'middle');} text(X(1),453,'Would not read',14,N.ink,'middle'); text(X(5),453,'Want to read',14,N.ink,'middle'); line(26,473,974,473,N.ink,0.7); text(26,492,'What held scores back:',16,B.ink,'start','bold'); text(230,492,'Text over lines, floating text blocks, thin gray text, and title spacing.',16);\"\n}"
+}

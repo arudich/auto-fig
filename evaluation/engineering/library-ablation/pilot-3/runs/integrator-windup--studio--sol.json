@@ -1,0 +1,92 @@
+{
+ "prompt": "integrator-windup",
+ "domain": "Dynamics and control",
+ "passage": "A heater is at full power yet measured temperature is still below its target. Integral error keeps growing even though the actuator cannot respond further. Later the stored integral delays recovery.",
+ "arm": "studio",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "2121f32c98c6",
+ "instructionsSha256": "1ffb1ec7a7cacfa08bdacccab732a100e1c8e652b080a41979b68ca0ab4fcda4",
+ "instructionChars": 5070,
+ "started": "2026-12-02T18:46:11.113849+00:00",
+ "usage": {
+  "input_tokens": 1282,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1321,
+  "output_tokens_details": {
+   "reasoning_tokens": 282
+  },
+  "total_tokens": 2603,
+  "attribution": {
+   "items": {
+    "msg_02db1b0616f4d0d8016b10677390a887d2a3352a8530f5ee65": {
+     "input_tokens": 96,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 96,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_02db1b0616f4d0d8016b10677cf71887d29dde374b0a40131b": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 1039,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 1039
+      }
+     ]
+    },
+    "rs_02db1b0616f4d0d8016b10677cf71887d2a6a5e06a9991f31c": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 282
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1184,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Integral Windup Keeps the Heater at Full Power",
+   "height": 520,
+   "program": "const x0=245, xc=570, xr=778, x1=951;\nconst b=colors.blue, o=colors.orange, p=colors.purple, n=colors.neutral, k=colors.black;\nconst path=(d,stroke,width=3.5,fill='none')=>draw('path',{d,stroke,'stroke-width':width,fill,'stroke-linecap':'round','stroke-linejoin':'round'});\nfig.rect({x:xc,y:48,width:xr-xc,height:367,fill:o.fill});\nfig.guide([xc,48],[xc,417],o.ink);\nfig.guide([xr,48],[xr,417],o.ink);\nfig.text(xc-10,25,'Temperature Reaches Target',17,k.ink,'end','bold');\nfig.text(xr+10,25,'Power Starts to Drop',17,k.ink,'start','bold');\nfig.line([x0,179],[x1,179],n.fill,2);\nfig.line([x0,291],[x1,291],n.fill,2);\nfig.text(35,73,'Temperature',22,k.ink,'start','bold');\nfig.text(35,108,'Target',17,n.ink,'start');\nfig.text(35,148,'Measured',17,b.ink,'start');\npath('M245 157 C345 152 454 131 570 108 L245 108 Z','none',0,b.fill);\nfig.guide([x0,108],[x1,108],n.ink);\npath('M245 157 C345 152 454 131 570 108 C655 91 725 77 778 73 C815 70 840 72 865 79 C904 89 930 98 951 102',b.ink);\nfig.text(260,126,'Below target: $e>0$',16,b.ink,'start','bold');\nfig.text(675,133,'Above target: $e<0$',16,b.ink,'middle','bold');\nfig.circle(xc,108,5,b.ink);\nfig.text(35,224,'Stored Integral',22,k.ink,'start','bold');\nfig.text(35,251,'$I=K_i\\\\int e\\\\,dt$',17,p.ink,'start');\npath('M245 268 C369 233 466 206 570 206 C674 206 806 237 951 261',p.ink);\nfig.circle(xc,206,5,p.ink);\nfig.text(393,267,'Positive error builds $I$',16,p.ink,'middle');\nfig.text(678,254,'$I$ unwinds',16,p.ink,'middle');\nfig.text(35,325,'Heater Power',22,k.ink,'start','bold');\nfig.text(35,357,'100% Limit',17,n.ink,'start');\nfig.line([36,388],[61,388],p.ink,3);\nfig.text(71,388,'Requested',16,p.ink,'start');\nfig.line([36,413],[61,413],o.ink,5);\nfig.text(71,413,'Delivered',16,o.ink,'start');\nfig.guide([x0,357],[x1,357],n.ink);\npath('M245 335 C340 318 455 306 548 312 C644 318 721 336 778 357 C830 376 898 392 951 395',p.ink,3);\npath('M245 357 L778 357 C830 376 898 392 951 395',o.ink,5);\nfig.circle(xr,357,5,o.ink);\nfig.text(406,382,'Clipped at full power',16,o.ink,'middle','bold');\nfig.line([xc,421],[xc,433],o.ink,2);\nfig.line([xr,421],[xr,433],o.ink,2);\nfig.line([xc,427],[xr,427],o.ink,2);\nfig.text((xc+xr)/2,450,'Still at full power after reaching target',17,o.ink,'middle','bold');\nfig.arrow([x0,486],[x1,486],n.ink);\nfig.text(x0,505,'Time',16,n.ink,'start');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 9914,
+ "state": "finished",
+ "totalMs": 28015,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Integral Windup Keeps the Heater at Full Power\",\n  \"height\": 520,\n  \"program\": \"const x0=245, xc=570, xr=778, x1=951;\\nconst b=colors.blue, o=colors.orange, p=colors.purple, n=colors.neutral, k=colors.black;\\nconst path=(d,stroke,width=3.5,fill='none')=>draw('path',{d,stroke,'stroke-width':width,fill,'stroke-linecap':'round','stroke-linejoin':'round'});\\nfig.rect({x:xc,y:48,width:xr-xc,height:367,fill:o.fill});\\nfig.guide([xc,48],[xc,417],o.ink);\\nfig.guide([xr,48],[xr,417],o.ink);\\nfig.text(xc-10,25,'Temperature Reaches Target',17,k.ink,'end','bold');\\nfig.text(xr+10,25,'Power Starts to Drop',17,k.ink,'start','bold');\\nfig.line([x0,179],[x1,179],n.fill,2);\\nfig.line([x0,291],[x1,291],n.fill,2);\\nfig.text(35,73,'Temperature',22,k.ink,'start','bold');\\nfig.text(35,108,'Target',17,n.ink,'start');\\nfig.text(35,148,'Measured',17,b.ink,'start');\\npath('M245 157 C345 152 454 131 570 108 L245 108 Z','none',0,b.fill);\\nfig.guide([x0,108],[x1,108],n.ink);\\npath('M245 157 C345 152 454 131 570 108 C655 91 725 77 778 73 C815 70 840 72 865 79 C904 89 930 98 951 102',b.ink);\\nfig.text(260,126,'Below target: $e>0$',16,b.ink,'start','bold');\\nfig.text(675,133,'Above target: $e<0$',16,b.ink,'middle','bold');\\nfig.circle(xc,108,5,b.ink);\\nfig.text(35,224,'Stored Integral',22,k.ink,'start','bold');\\nfig.text(35,251,'$I=K_i\\\\\\\\int e\\\\\\\\,dt$',17,p.ink,'start');\\npath('M245 268 C369 233 466 206 570 206 C674 206 806 237 951 261',p.ink);\\nfig.circle(xc,206,5,p.ink);\\nfig.text(393,267,'Positive error builds $I$',16,p.ink,'middle');\\nfig.text(678,254,'$I$ unwinds',16,p.ink,'middle');\\nfig.text(35,325,'Heater Power',22,k.ink,'start','bold');\\nfig.text(35,357,'100% Limit',17,n.ink,'start');\\nfig.line([36,388],[61,388],p.ink,3);\\nfig.text(71,388,'Requested',16,p.ink,'start');\\nfig.line([36,413],[61,413],o.ink,5);\\nfig.text(71,413,'Delivered',16,o.ink,'start');\\nfig.guide([x0,357],[x1,357],n.ink);\\npath('M245 335 C340 318 455 306 548 312 C644 318 721 336 778 357 C830 376 898 392 951 395',p.ink,3);\\npath('M245 357 L778 357 C830 376 898 392 951 395',o.ink,5);\\nfig.circle(xr,357,5,o.ink);\\nfig.text(406,382,'Clipped at full power',16,o.ink,'middle','bold');\\nfig.line([xc,421],[xc,433],o.ink,2);\\nfig.line([xr,421],[xr,433],o.ink,2);\\nfig.line([xc,427],[xr,427],o.ink,2);\\nfig.text((xc+xr)/2,450,'Still at full power after reaching target',17,o.ink,'middle','bold');\\nfig.arrow([x0,486],[x1,486],n.ink);\\nfig.text(x0,505,'Time',16,n.ink,'start');\"\n}",
+ "codeChars": 2325,
+ "helpers": []
+}

@@ -1,0 +1,97 @@
+{
+ "prompt": "bloom",
+ "domain": "Algorithms and data structures",
+ "passage": "Insert two keys into a small Bloom filter. Show one absent key that passes the membership test anyway.",
+ "arm": "studio",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "2121f32c98c6",
+ "instructionsSha256": "1ffb1ec7a7cacfa08bdacccab732a100e1c8e652b080a41979b68ca0ab4fcda4",
+ "instructionChars": 5070,
+ "started": "2026-12-02T18:46:10.024523+00:00",
+ "usage": {
+  "input_tokens": 1254,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1011,
+  "output_tokens_details": {
+   "reasoning_tokens": 316
+  },
+  "total_tokens": 2265,
+  "attribution": {
+   "items": {
+    "msg_00b0c13a0d69cbe0016b1067727cc087d2aef66775d85af426": {
+     "input_tokens": 68,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 68,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_00b0c13a0d69cbe0016b10677a775087d2a7246e956fc7187a": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 695,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 695
+      }
+     ]
+    },
+    "rs_00b0c13a0d69cbe0016b10677a630087d2a547e1eaaf7153e9": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 316
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1184,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Bloom Filters Can Give False Positives",
+   "height": 420,
+   "program": "const xs=[366,468,570,672,774,876]; const A=[1,3], B=[2,5], C=[1,5];\nfig.text(48,31,'Bit Positions',22,colors.black,'start','bold');\nfig.text(48,57,'All bits start at $0$.',17,colors.neutral,'start');\nxs.forEach((x,i)=>fig.text(x,39,'$'+i+'$',20,colors.neutral,'middle'));\nfig.line([48,76],[952,76],colors.neutral.fill,2);\nfig.text(48,108,'Insert $A$',22,colors.blue,'start','bold');\nfig.text(48,151,'Insert $B$',22,colors.teal,'start','bold');\nfig.text(155,108,'set $1$ and $3$',17,colors.neutral,'start');\nfig.text(155,151,'set $2$ and $5$',17,colors.neutral,'start');\nA.forEach(i=>fig.circle(xs[i],108,8,colors.blue.ink));\nB.forEach(i=>fig.circle(xs[i],151,8,colors.teal.ink));\nfig.line([48,177],[952,177],colors.neutral.fill,2);\nC.forEach(i=>fig.rect({x:xs[i]-41,y:184,width:82,height:151,fill:colors.purple.fill,rx:13}));\nfig.text(48,219,'Stored Bits',22,colors.black,'start','bold');\nxs.forEach((x,i)=>{const source=A.includes(i)?colors.blue:B.includes(i)?colors.teal:null; const checked=C.includes(i); fig.rect({x:x-30,y:194,width:60,height:50,rx:8,fill:source?source.fill:colors.neutral.fill,stroke:checked?colors.purple.ink:undefined}); fig.text(x,219,source?'$1$':'$0$',24,source?source.ink:colors.neutral.ink,'middle','bold');});\nfig.text(48,285,'Test $C$',22,colors.purple,'start','bold');\nfig.text(48,312,'Check $1$ and $5$.',17,colors.neutral,'start');\nC.forEach(i=>{const x=xs[i];fig.arrow([x,250],[x,275],colors.purple.ink);fig.text(x,301,'✓',25,colors.purple,'middle','bold');});\nfig.rect({x:48,y:350,width:904,height:54,rx:12,fill:colors.purple.fill});\nfig.text(68,377,'False Positive',22,colors.purple,'start','bold');\nfig.text(250,377,'Both checked bits are $1$, so $C$ passes—even though it was never inserted.',20,colors.black,'start');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 8443,
+ "state": "finished",
+ "totalMs": 21287,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Bloom Filters Can Give False Positives\",\n  \"height\": 420,\n  \"program\": \"const xs=[366,468,570,672,774,876]; const A=[1,3], B=[2,5], C=[1,5];\\nfig.text(48,31,'Bit Positions',22,colors.black,'start','bold');\\nfig.text(48,57,'All bits start at $0$.',17,colors.neutral,'start');\\nxs.forEach((x,i)=>fig.text(x,39,'$'+i+'$',20,colors.neutral,'middle'));\\nfig.line([48,76],[952,76],colors.neutral.fill,2);\\nfig.text(48,108,'Insert $A$',22,colors.blue,'start','bold');\\nfig.text(48,151,'Insert $B$',22,colors.teal,'start','bold');\\nfig.text(155,108,'set $1$ and $3$',17,colors.neutral,'start');\\nfig.text(155,151,'set $2$ and $5$',17,colors.neutral,'start');\\nA.forEach(i=>fig.circle(xs[i],108,8,colors.blue.ink));\\nB.forEach(i=>fig.circle(xs[i],151,8,colors.teal.ink));\\nfig.line([48,177],[952,177],colors.neutral.fill,2);\\nC.forEach(i=>fig.rect({x:xs[i]-41,y:184,width:82,height:151,fill:colors.purple.fill,rx:13}));\\nfig.text(48,219,'Stored Bits',22,colors.black,'start','bold');\\nxs.forEach((x,i)=>{const source=A.includes(i)?colors.blue:B.includes(i)?colors.teal:null; const checked=C.includes(i); fig.rect({x:x-30,y:194,width:60,height:50,rx:8,fill:source?source.fill:colors.neutral.fill,stroke:checked?colors.purple.ink:undefined}); fig.text(x,219,source?'$1$':'$0$',24,source?source.ink:colors.neutral.ink,'middle','bold');});\\nfig.text(48,285,'Test $C$',22,colors.purple,'start','bold');\\nfig.text(48,312,'Check $1$ and $5$.',17,colors.neutral,'start');\\nC.forEach(i=>{const x=xs[i];fig.arrow([x,250],[x,275],colors.purple.ink);fig.text(x,301,'✓',25,colors.purple,'middle','bold');});\\nfig.rect({x:48,y:350,width:904,height:54,rx:12,fill:colors.purple.fill});\\nfig.text(68,377,'False Positive',22,colors.purple,'start','bold');\\nfig.text(250,377,'Both checked bits are $1$, so $C$ passes—even though it was never inserted.',20,colors.black,'start');\"\n}",
+ "codeChars": 1758,
+ "helpers": [
+  "arrow",
+  "circle",
+  "rect",
+  "text"
+ ]
+}

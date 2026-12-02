@@ -1,7 +1,8 @@
 """Draw the same prompts with different library contracts and record cost, latency and code size.
 
 Usage: .venv/bin/python evaluation/engineering/library-ablation/run.py STUDY --prompts id ... [--models claude sol] [--cap 3.0]
-Arms: current (the live compact contract), core and primitives (STUDY/contracts). Every attempt is saved
+Arms: studio (what Review Studio sends for a new figure), current (the earlier block contract), and any
+STUDY/contracts/ARM.md such as core and primitives. Every attempt is saved
 under STUDY/runs, including failures. Existing records are kept, so a rerun only fills gaps.
 """
 import argparse
@@ -34,6 +35,8 @@ HELPER = re.compile(r'\bfig\.(\w+)\s*\(')
 def contract(study, arm):
     if arm == 'current':
         return harness.composition_instructions()
+    if arm == 'studio':  # What Review Studio sends for a new figure.
+        return harness.core_instructions()
     folder = study / 'contracts'
     return '\n\n'.join(((folder / 'head.md').read_text().strip(), (folder / (arm + '.md')).read_text().strip(),
                         harness.plotting_standards())) + '\n'
