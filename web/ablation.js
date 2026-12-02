@@ -20,6 +20,12 @@ async function load(study){
   $('question').textContent=n.question||'';
   $('findings').replaceChildren(...(n.findings||[]).map(t=>el('li',{textContent:t})));
   $('limits').replaceChildren(...(n.limits||[]).map(t=>el('li',{textContent:t})));
+  $('summaryFigure').hidden=!n.summary;
+  if(n.summary){
+    const src=`api/ablation/png?study=${encodeURIComponent(data.study)}&run=${encodeURIComponent(n.summary.run)}`;
+    $('summaryImg').src=src;$('summaryCaption').textContent=n.summary.caption||'';
+    $('summaryButton').onclick=()=>{$('zoomImg').src=src;$('zoomLink').href=src;$('zoom').showModal();};
+  }
   summary();prompts();
 }
 

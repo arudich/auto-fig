@@ -1,0 +1,1 @@
+In the second and third blocks the small "Out of 6" label is drawn on top of the "Current contract" row label. Move "out of 6" into each block heading, for example "Figures on First Draw (of 6)". Change nothing else.

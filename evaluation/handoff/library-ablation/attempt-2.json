@@ -1,0 +1,259 @@
+{
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "0cba73a705d9",
+ "passage": "In the second and third blocks the small \"Out of 6\" label is drawn on top of the \"Current contract\" row label. Move \"out of 6\" into each block heading, for example \"Figures on First Draw (of 6)\". Change nothing else.",
+ "objective": "Make one slide that shows whether Auto Fig's plotting library earns its place, from a pilot on 2 December 2026.\n\nSix new prompts were each drawn once by two drawers, Claude Opus 5.5 and Sol, with three versions of the drawing contract: Current contract (composition blocks and all helpers), Short core (custom drawing with a few helpers), and Primitives only (text, line, arrow, circle, path, rect).\n\nResults per drawer and contract, in the order Current, Short core, Primitives only:\n- Claude, median seconds per draw: 29, 36, 45.\n- Claude, figures produced on the first draw, out of 6: 2, 4, 5.\n- Claude, figures graded clear in an engineering reading, out of 6: 1, 1, 5.\n- Sol, median seconds per draw: 23, 26, 24.\n- Sol, figures produced on the first draw, out of 6: 6, 6, 6.\n- Sol, figures graded clear, out of 6: 4, 5, 4.\n\nAfter four renderer and wording fixes, Claude produced 5 of 6 figures on the first draw with the Current contract.\n\nThe reader should see three things at a glance: the library makes Claude faster; Claude's figures were clearest without it; Sol is about the same in every arm. Use the same order of contracts and the same scales for both drawers so the reader can compare them directly. Keep words few and let the marks carry the comparison. State that this is one draw per prompt on six development prompts, and that clarity is an engineering reading and not the reader's judgment.",
+ "revises": "attempt-1.json",
+ "inputSha256": "7e5f31668ec6ac8d81febac571fe615fd882764da466d4f301e76dfd4b58172f",
+ "instructionsSha256": "372dc96062617dac27c31319c241ab91c57fc9c3ef27c4384b16bdc169f9faeb",
+ "started": "2026-12-02T15:38:04.173937+00:00",
+ "usage": {
+  "input_tokens": 8592,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 112,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "total_tokens": 8704,
+  "attribution": {
+   "items": {
+    "msg_04f9ecf0ad37289a016b103b5ccb4c87d2a8e8e12159dafc7e": {
+     "input_tokens": 5525,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 1293,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 4232,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_04f9ecf0ad37289a016b103b5e048887d289c6a914445248c5": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 112,
+     "content": [
+      {
+       "input_tokens": 2,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 112
+      }
+     ]
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 3065,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Auto Fig’s Library Speeds Up Claude at a Clarity Cost",
+   "height": 514,
+   "data": {
+    "contracts": [
+     "Current contract",
+     "Short core",
+     "Primitives only"
+    ],
+    "drawers": [
+     "Claude Opus 5.5",
+     "Sol"
+    ],
+    "metrics": [
+     {
+      "label": "Median Time per Draw",
+      "max": 50,
+      "ticks": [
+       0,
+       25,
+       50
+      ],
+      "unit": " s",
+      "values": [
+       [
+        29,
+        36,
+        45
+       ],
+       [
+        23,
+        26,
+        24
+       ]
+      ]
+     },
+     {
+      "label": "Figures on First Draw",
+      "max": 6,
+      "ticks": [
+       0,
+       3,
+       6
+      ],
+      "unit": "",
+      "values": [
+       [
+        2,
+        4,
+        5
+       ],
+       [
+        6,
+        6,
+        6
+       ]
+      ]
+     },
+     {
+      "label": "Figures Graded Clear",
+      "max": 6,
+      "ticks": [
+       0,
+       3,
+       6
+      ],
+      "unit": "",
+      "values": [
+       [
+        1,
+        1,
+        5
+       ],
+       [
+        4,
+        5,
+        4
+       ]
+      ]
+     }
+    ],
+    "afterFixes": 5
+   },
+   "program": "const ink='#172430', muted='#4E5D6B', grid='#D5DFE6', blue=colors.blue.ink, teal=colors.teal.ink, palette=[blue,'#748392',teal]; const x0=[218,617], span=316; const txt=(x,y,s,size=16,c=ink,a='start')=>fig.text(x,y,s,size,c,a); const bold=(x,y,width,s,size=19,c=ink)=>fig.textBox([x,y,width,25],s,{size,color:c,weight:700}); txt(18,20,'PILOT  /  2 DECEMBER 2026',15,muted); data.drawers.forEach((d,j)=>bold(x0[j],34,350,d,23)); data.metrics.forEach((m,i)=>{const top=65+i*127; draw('rect',{x:8,y:top,width:984,height:120,rx:8,fill:i%2===0?'#F2F6F8':'#FAFBFC'}); bold(18,top+7,i>0?240:197,m.label+(i>0?' (of 6)':''),16); x0.forEach((left,j)=>{const px=v=>left+span*v/m.max; m.ticks.forEach(t=>{fig.line([px(t),top+26],[px(t),top+94],grid,1); txt(px(t),top+112,String(t)+(t===m.max?m.unit:''),13,muted,'middle');}); m.values[j].forEach((v,k)=>{const cy=top+35+24*k; if(j===0)txt(18,cy+5,data.contracts[k],15,ink); draw('rect',{x:left,y:cy-5.5,width:px(v)-left,height:11,rx:2,fill:palette[k]}); txt(px(v)+8,cy+5,String(v),16,ink); if(i===1&&j===0&&k===0){fig.symbol([px(data.afterFixes),cy],'ring',blue,6); txt(px(data.afterFixes)+12,cy+5,String(data.afterFixes),16,blue);}});});}); fig.symbol([24,459],'ring',blue,6); txt(39,464,'After four renderer and wording fixes: Claude produced 5 of 6 on the first draw with the Current contract.',15,ink); fig.line([18,477],[982,477],grid,1); txt(18,500,'One draw per prompt on six development prompts in each arm. Clarity is an engineering reading, not the reader’s judgment.',15,muted);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "state": "finished",
+ "newCommands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Auto Fig’s Library Speeds Up Claude at a Clarity Cost",
+   "height": 514,
+   "data": {
+    "contracts": [
+     "Current contract",
+     "Short core",
+     "Primitives only"
+    ],
+    "drawers": [
+     "Claude Opus 5.5",
+     "Sol"
+    ],
+    "metrics": [
+     {
+      "label": "Median Time per Draw",
+      "max": 50,
+      "ticks": [
+       0,
+       25,
+       50
+      ],
+      "unit": " s",
+      "values": [
+       [
+        29,
+        36,
+        45
+       ],
+       [
+        23,
+        26,
+        24
+       ]
+      ]
+     },
+     {
+      "label": "Figures on First Draw",
+      "max": 6,
+      "ticks": [
+       0,
+       3,
+       6
+      ],
+      "unit": "",
+      "values": [
+       [
+        2,
+        4,
+        5
+       ],
+       [
+        6,
+        6,
+        6
+       ]
+      ]
+     },
+     {
+      "label": "Figures Graded Clear",
+      "max": 6,
+      "ticks": [
+       0,
+       3,
+       6
+      ],
+      "unit": "",
+      "values": [
+       [
+        1,
+        1,
+        5
+       ],
+       [
+        4,
+        5,
+        4
+       ]
+      ]
+     }
+    ],
+    "afterFixes": 5
+   },
+   "program": "const ink='#172430', muted='#4E5D6B', grid='#D5DFE6', blue=colors.blue.ink, teal=colors.teal.ink, palette=[blue,'#748392',teal]; const x0=[218,617], span=316; const txt=(x,y,s,size=16,c=ink,a='start')=>fig.text(x,y,s,size,c,a); const bold=(x,y,width,s,size=19,c=ink)=>fig.textBox([x,y,width,25],s,{size,color:c,weight:700}); txt(18,20,'PILOT  /  2 DECEMBER 2026',15,muted); data.drawers.forEach((d,j)=>bold(x0[j],34,350,d,23)); data.metrics.forEach((m,i)=>{const top=65+i*127; draw('rect',{x:8,y:top,width:984,height:120,rx:8,fill:i%2===0?'#F2F6F8':'#FAFBFC'}); bold(18,top+7,i>0?240:197,m.label+(i>0?' (of 6)':''),16); x0.forEach((left,j)=>{const px=v=>left+span*v/m.max; m.ticks.forEach(t=>{fig.line([px(t),top+26],[px(t),top+94],grid,1); txt(px(t),top+112,String(t)+(t===m.max?m.unit:''),13,muted,'middle');}); m.values[j].forEach((v,k)=>{const cy=top+35+24*k; if(j===0)txt(18,cy+5,data.contracts[k],15,ink); draw('rect',{x:left,y:cy-5.5,width:px(v)-left,height:11,rx:2,fill:palette[k]}); txt(px(v)+8,cy+5,String(v),16,ink); if(i===1&&j===0&&k===0){fig.symbol([px(data.afterFixes),cy],'ring',blue,6); txt(px(data.afterFixes)+12,cy+5,String(data.afterFixes),16,blue);}});});}); fig.symbol([24,459],'ring',blue,6); txt(39,464,'After four renderer and wording fixes: Claude produced 5 of 6 on the first draw with the Current contract.',15,ink); fig.line([18,477],[982,477],grid,1); txt(18,500,'One draw per prompt on six development prompts in each arm. Clarity is an engineering reading, not the reader’s judgment.',15,muted);",
+   "title": ""
+  }
+ ],
+ "totalMs": 4432,
+ "rawOutput": "{\n  \"op\": \"editVector\",\n  \"id\": \"main\",\n  \"edits\": [\n    {\n      \"find\": \"bold(18,top+7,197,m.label,16); if(i>0)txt(18,top+39,'Out of 6',13,muted);\",\n      \"put\": \"bold(18,top+7,i>0?240:197,m.label+(i>0?' (of 6)':''),16);\"\n    }\n  ]\n}"
+}
