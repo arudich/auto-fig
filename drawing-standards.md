@@ -14,3 +14,4 @@
 - **Keep phrases at reading size.** Write a phrase or sentence at size 14 or larger. A single number or symbol can be smaller.
 - **Keep the headline on one line.** Write a headline of at most 50 characters.
 - **Typeset division as a fraction.** In an equation write $\frac{a}{b}$. Use a slash only between two plain numbers, two single symbols, or units.
+- **State the worked example in plain words.** Say first what the thing is and what the reader will follow. Put each number on the part of the picture it belongs to. Keep a definition that needs symbols for the frame that uses it.
