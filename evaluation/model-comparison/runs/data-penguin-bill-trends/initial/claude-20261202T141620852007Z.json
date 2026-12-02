@@ -1,0 +1,42 @@
+{
+ "schema": "autofig.model-comparison.v1",
+ "id": "claude-20261202T141620852007Z",
+ "arm": "claude",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "room": "data-penguin-bill-trends",
+ "revision": "initial",
+ "title": "Penguin Bill Trends by Species",
+ "question": "Make a standalone comparison of the relationship between bill length and bill depth before and after accounting for species. Use the same axes and the same observations in both views. Put the pooled fit beside the species fits so the reader can see how grouping changes the conclusion.",
+ "dataCase": "penguin-bill-trends",
+ "harnessRevision": "8f44879bc673",
+ "timeLimitSeconds": 300,
+ "inputSha256": "e59f35e55aec6d35fd2076e44b0f7e924ca0fef7b7afd0e0244e305705af7e50",
+ "instructionsSha256": "e2a58347244f03a3291545d247d415cc329a68f3bc20f4abe497e3be8b6e1805",
+ "started": "2026-12-02T14:16:20.854713+00:00",
+ "usage": {
+  "input_tokens": 4261,
+  "output_tokens": 4670,
+  "cache_creation_input_tokens": 5077,
+  "cache_read_input_tokens": 0
+ },
+ "commands": [],
+ "rejected": [
+  {
+   "command": {
+    "op": "panel",
+    "id": "main",
+    "kind": "vector",
+    "headline": "Accounting for Species Flips the Bill Length–Depth Trend",
+    "height": 640,
+    "program": "const d=data.dataset;const P=d.points;const F=d.fits;\nconst C=[colors.orange.ink,colors.purple.ink,colors.teal.ink];\nconst slope=f=>(f[1][1]-f[0][1])/(f[1][0]-f[0][0]);\nconst pred=(f,x)=>f[0][1]+slope(f)*(x-f[0][0]);\nconst fmt=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(3);\nconst n=[0,0,0];P.forEach(p=>n[p[2]]++);\nconst A=P.reduce((m,p)=>p[0]>m[0]?p:m,P[0]);\nconst resPool=A[1]-pred(F[0],A[0]);\nconst resSp=A[1]-pred(F[1+A[2]],A[0]);\nconst red=colors.red.ink, blk=colors.black.ink, gray=colors.neutral.ink;\nfig.legend([30,6,940,34],[['dot',d.species[0]+' (n='+n[0]+')',C[0]],['dot',d.species[1]+' (n='+n[1]+')',C[1]],['dot',d.species[2]+' (n='+n[2]+')',C[2]],['line','Pooled fit, all birds',blk],['ring','Bird A (one '+d.species[A[2]]+')',red]],{columns:5,size:15});\nfig.textBox([30,44,940,28],'Same '+P.length+' penguins with both bill measures and the same axes in both views · lines are least-squares fits · slope = mm of depth per mm of length',{size:15,color:gray,weight:400,align:'center'});\nconst opts=t=>({x:[30,62],y:[12.5,22],title:t,xLabel:'Bill length (mm)',yLabel:'Bill depth (mm)',xTicks:[30,35,40,45,50,55,60],yTicks:[13,15,17,19,21],xLabelGap:20});\nconst L=fig.axes([20,84,470,460],opts('1 · Species ignored: one line'));\nconst R=fig.axes([510,84,470,460],opts('2 · Species accounted for: one line each'));\n// left: all points neutral\nP.forEach(p=>fig.symbol(L.at(p[0],p[1]),'dot',gray,3));\nL.line(F[0][0],F[0][1],blk,3.5);\nfig.symbol(L.at(A[0],A[1]),'ring',red,8);\nfig.callout(L.at(36,pred(F[0],36)),'Pooled '+fmt(slope(F[0])),blk);\nfig.callout(L.at(A[0],A[1]),'Bird A: '+Math.abs(resPool).toFixed(1)+' mm '+(resPool>0?'above':'below')+' pooled line',red);\n// right: same points by species\nP.forEach(p=>fig.symbol(R.at(p[0],p[1]),'dot',C[p[2]],3));\nR.guide(F[0][0],F[0][1],blk);\nfor(let s=0;s<3;s++){R.line(F[1+s][0],F[1+s][1],C[s],3.5);}\nfig.symbol(R.at(A[0],A[1]),'ring',red,8);\nconst lab=[[33.5,0],[55.5,1],[44,2]];\nlab.forEach(([x,s])=>fig.callout(R.at(x,pred(F[1+s],x)),d.species[s]+' '+fmt(slope(F[1+s])),C[s]));\nfig.callout(R.at(A[0],A[1]),'Bird A: '+Math.abs(resSp).toFixed(1)+' mm '+(resSp>0?'above':'below')+' '+d.species[A[2]]+' line',red);\nconst sp=[1,2,3].map(i=>slope(F[i]));\nfig.textBox([30,566,450,60],'Pooled slope '+fmt(slope(F[0]))+': longer bills look shallower, because species differ in both size and shape.',{size:16,color:blk,weight:600,align:'left'});\nfig.textBox([520,566,450,60],'Every species slope is positive ('+fmt(Math.min(...sp))+' to '+fmt(Math.max(...sp))+'): within a species, longer bills are deeper. Dashed = pooled fit.',{size:16,color:blk,weight:600,align:'left'});"
+   },
+   "message": "No clear space remains for callout 'Bird A: 1.2 mm above pooled line'. Give its view more room."
+  }
+ ],
+ "firstTextMs": 32251,
+ "state": "finished",
+ "totalMs": 44011,
+ "rawOutput": "```json\n{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Accounting for Species Flips the Bill Length–Depth Trend\",\"height\":640,\"program\":\"const d=data.dataset;const P=d.points;const F=d.fits;\\nconst C=[colors.orange.ink,colors.purple.ink,colors.teal.ink];\\nconst slope=f=>(f[1][1]-f[0][1])/(f[1][0]-f[0][0]);\\nconst pred=(f,x)=>f[0][1]+slope(f)*(x-f[0][0]);\\nconst fmt=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(3);\\nconst n=[0,0,0];P.forEach(p=>n[p[2]]++);\\nconst A=P.reduce((m,p)=>p[0]>m[0]?p:m,P[0]);\\nconst resPool=A[1]-pred(F[0],A[0]);\\nconst resSp=A[1]-pred(F[1+A[2]],A[0]);\\nconst red=colors.red.ink, blk=colors.black.ink, gray=colors.neutral.ink;\\nfig.legend([30,6,940,34],[['dot',d.species[0]+' (n='+n[0]+')',C[0]],['dot',d.species[1]+' (n='+n[1]+')',C[1]],['dot',d.species[2]+' (n='+n[2]+')',C[2]],['line','Pooled fit, all birds',blk],['ring','Bird A (one '+d.species[A[2]]+')',red]],{columns:5,size:15});\\nfig.textBox([30,44,940,28],'Same '+P.length+' penguins with both bill measures and the same axes in both views · lines are least-squares fits · slope = mm of depth per mm of length',{size:15,color:gray,weight:400,align:'center'});\\nconst opts=t=>({x:[30,62],y:[12.5,22],title:t,xLabel:'Bill length (mm)',yLabel:'Bill depth (mm)',xTicks:[30,35,40,45,50,55,60],yTicks:[13,15,17,19,21],xLabelGap:20});\\nconst L=fig.axes([20,84,470,460],opts('1 · Species ignored: one line'));\\nconst R=fig.axes([510,84,470,460],opts('2 · Species accounted for: one line each'));\\n// left: all points neutral\\nP.forEach(p=>fig.symbol(L.at(p[0],p[1]),'dot',gray,3));\\nL.line(F[0][0],F[0][1],blk,3.5);\\nfig.symbol(L.at(A[0],A[1]),'ring',red,8);\\nfig.callout(L.at(36,pred(F[0],36)),'Pooled '+fmt(slope(F[0])),blk);\\nfig.callout(L.at(A[0],A[1]),'Bird A: '+Math.abs(resPool).toFixed(1)+' mm '+(resPool>0?'above':'below')+' pooled line',red);\\n// right: same points by species\\nP.forEach(p=>fig.symbol(R.at(p[0],p[1]),'dot',C[p[2]],3));\\nR.guide(F[0][0],F[0][1],blk);\\nfor(let s=0;s<3;s++){R.line(F[1+s][0],F[1+s][1],C[s],3.5);}\\nfig.symbol(R.at(A[0],A[1]),'ring',red,8);\\nconst lab=[[33.5,0],[55.5,1],[44,2]];\\nlab.forEach(([x,s])=>fig.callout(R.at(x,pred(F[1+s],x)),d.species[s]+' '+fmt(slope(F[1+s])),C[s]));\\nfig.callout(R.at(A[0],A[1]),'Bird A: '+Math.abs(resSp).toFixed(1)+' mm '+(resSp>0?'above':'below')+' '+d.species[A[2]]+' line',red);\\nconst sp=[1,2,3].map(i=>slope(F[i]));\\nfig.textBox([30,566,450,60],'Pooled slope '+fmt(slope(F[0]))+': longer bills look shallower, because species differ in both size and shape.',{size:16,color:blk,weight:600,align:'left'});\\nfig.textBox([520,566,450,60],'Every species slope is positive ('+fmt(Math.min(...sp))+' to '+fmt(Math.max(...sp))+'): within a species, longer bills are deeper. Dashed = pooled fit.',{size:16,color:blk,weight:600,align:'left'});\"}\n```",
+ "fencesStripped": true
+}

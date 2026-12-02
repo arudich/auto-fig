@@ -1,0 +1,125 @@
+{
+ "schema": "autofig.model-comparison.v1",
+ "id": "claude-20261202T142005489935Z",
+ "arm": "claude",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "room": "data-swarm-obstacle-routes",
+ "revision": "initial",
+ "title": "Particle Swarm Search Around Two Obstacles",
+ "question": "Explain how particle swarm optimization finds a path around these two obstacles. Each particle represents an entire route through two waypoints. The optimizer prefers short routes that satisfy the minimum clearance, updating candidates from their own best choices and the swarm’s best choice. Show how the best available route becomes feasible, and make it clear what is changing as the optimization proceeds.",
+ "dataCase": "swarm-obstacle-routes",
+ "harnessRevision": "8f44879bc673",
+ "timeLimitSeconds": 300,
+ "inputSha256": "3fcb6bc1c48a1fef0d91860ce497dff6d9f78a66493560e5cefb0f4b5e34ee9b",
+ "instructionsSha256": "e2a58347244f03a3291545d247d415cc329a68f3bc20f4abe497e3be8b6e1805",
+ "started": "2026-12-02T14:20:05.492810+00:00",
+ "usage": {
+  "input_tokens": 1845,
+  "output_tokens": 11132,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 5077
+ },
+ "commands": [],
+ "rejected": [
+  {
+   "command": {
+    "op": "panel",
+    "id": "main",
+    "kind": "composition",
+    "headline": "Particle Swarm Pulls the Best Route Clear of Two Obstacles",
+    "rows": [
+     [
+      "how"
+     ],
+     [
+      "key"
+     ],
+     [
+      "maps"
+     ],
+     [
+      "trend"
+     ]
+    ],
+    "blocks": {
+     "how": {
+      "kind": "steps",
+      "style": "sequence",
+      "items": [
+       [
+        "Each particle is a whole route",
+        "$(y_1, y_2)$",
+        "blue",
+        "Waypoint heights at $x=-2$ and $x=2$. The route runs start → $y_1$ → $y_2$ → goal."
+       ],
+       [
+        "Score every route",
+        "length, penalized below 0.2 clearance",
+        "red",
+        "Clearance is the closest any segment comes to an obstacle edge. A negative value means the route enters a disk."
+       ],
+       [
+        "Move every particle",
+        "pull toward $p_i$ and $g$",
+        "orange",
+        "$v \\leftarrow wv + c_1r_1(p_i-y) + c_2r_2(g-y)$, then $y \\leftarrow y+v$. Here $p_i$ is the particle's own best and $g$ is the swarm best, shown in orange."
+       ]
+      ]
+     },
+     "key": {
+      "kind": "vector",
+      "height": 46,
+      "data": {
+       "$ref": "dataset"
+      },
+      "program": "fig.legend([0,4,w,38],[['line','Particle route (14)',colors.blue.ink],['line','Swarm best route g',colors.orange.ink],['dot','Waypoints y₁, y₂',colors.orange.ink],['ring','Obstacle',colors.neutral.ink],['ring','0.2 clearance boundary',colors.red.ink],['diamond','Start / goal',colors.black.ink]],{columns:6,size:15});"
+     },
+     "maps": {
+      "kind": "vector",
+      "title": "All 14 routes at three steps (same map and scale)",
+      "data": {
+       "$ref": "dataset"
+      },
+      "views": [
+       {
+        "label": "Step 0: Scattered, None Clear",
+        "snap": 0,
+        "w": 320,
+        "h": 195
+       },
+       {
+        "label": "Step 3: Best Route Drops Below",
+        "snap": 1,
+        "w": 320,
+        "h": 195
+       },
+       {
+        "label": "Step 40: Swarm Converges",
+        "snap": 2,
+        "w": 320,
+        "h": 195
+       }
+      ],
+      "program": "const s=data.snapshots[view.snap],H=data.history[s.step],X=[-4.4,4.4],Y=[-2,1.6],fw=w-10,sc=fw/8.8,fh=sc*3.6,f=fig.frame([5,4,fw,fh],X,Y),ok=H[1]>=data.minimumClearance,fm=v=>(v<0?'−':'')+Math.abs(v).toFixed(2);data.waypointX.forEach((x,i)=>{f.guide([x,Y[0]],[x,Y[1]],colors.neutral.ink);const a=f.at(x,Y[0]);fig.text(a[0]+12,a[1]-6,i?'y₂':'y₁',14,colors.neutral.ink,'middle');});for(const [cx,cy,r] of data.obstacles){const c=f.at(cx,cy);draw('circle',{cx:c[0],cy:c[1],r:(r+data.minimumClearance)*sc,fill:'none',stroke:colors.red.ink,'stroke-width':1.3,'stroke-dasharray':'5 4'});draw('circle',{cx:c[0],cy:c[1],r:r*sc,fill:colors.neutral.fill,stroke:colors.neutral.ink,'stroke-width':1.2});}const route=y=>[data.start,[data.waypointX[0],y[0]],[data.waypointX[1],y[1]],data.goal];for(const c of s.candidates)f.path(route(c),colors.blue.ink,'none',1.1);f.path(route(s.leader),colors.orange.ink,'none',3.2);route(s.leader).slice(1,3).forEach(p=>fig.symbol(f.at(p[0],p[1]),'dot',colors.orange.ink,5));[[data.start,'Start'],[data.goal,'Goal']].forEach(([p,t])=>{const a=f.at(p[0],p[1]);fig.symbol(a,'diamond',colors.black.ink,6);fig.text(a[0],a[1]-12,t,13,colors.black.ink,'middle');});const y0=4+fh+24;fig.text(w/2,y0,'Best clearance '+fm(H[1])+(ok?' ✓ clear':' ✗ blocked'),15,ok?colors.teal.ink:colors.red.ink,'middle');fig.text(w/2,y0+22,'Length '+H[0].toFixed(2)+' · '+H[2]+' of '+s.candidates.length+' feasible',14,colors.black.ink,'middle');"
+     },
+     "trend": {
+      "kind": "vector",
+      "title": "Swarm best route over 40 steps (orange dots mark the three maps)",
+      "height": 270,
+      "data": {
+       "$ref": "dataset"
+      },
+      "program": "const Hs=data.history,cw=(w-60)/3,snaps=data.snapshots.map(s=>s.step),or=colors.orange.ink;const mk=(i,spec)=>fig.axes([i*(cw+30),0,cw,h-5],spec);const f1=mk(0,{x:[0,40],y:[-1,0.4],title:'Clearance rises to the 0.2 limit',xLabel:'Step',yLabel:'Clearance (units)',xTicks:[0,10,20,30,40],yTicks:[-1,-0.5,0,0.2],xLabelGap:20});f1.guide([0,0.2],[40,0.2],colors.red.ink);const g=f1.at(40,0.2);fig.text(g[0]-4,g[1]+18,'Required 0.2',13,colors.red.ink,'end');f1.path(Hs.map((r,i)=>[i,r[1]]),or,'none',2.5);snaps.forEach(i=>fig.symbol(f1.at(i,Hs[i][1]),'dot',or,5));fig.callout(f1.at(3,Hs[3][1]),'Feasible at step 3',colors.teal.ink);const f2=mk(1,{x:[0,40],y:[8,8.85],title:'Length grows to clear, then trims',xLabel:'Step',yLabel:'Route length (units)',xTicks:[0,10,20,30,40],yTicks:[8,8.2,8.4,8.6,8.8],xLabelGap:20});f2.path(Hs.map((r,i)=>[i,r[0]]),or,'none',2.5);snaps.forEach(i=>fig.symbol(f2.at(i,Hs[i][0]),'dot',or,5));fig.callout(f2.at(0,Hs[0][0]),'8.05 but blocked',colors.red.ink);fig.callout(f2.at(40,Hs[40][0]),'8.75 and clear',colors.teal.ink);const f3=mk(2,{x:[0,40],y:[0,14],title:'Feasible particles (of 14)',xLabel:'Step',yLabel:'Routes',xTicks:[0,10,20,30,40],yTicks:[0,7,14],xLabelGap:20});f3.step(Hs.map((r,i)=>[i,r[2]]),colors.blue.ink,{where:'post',width:2.5});snaps.forEach(i=>fig.symbol(f3.at(i,Hs[i][2]),'dot',or,5));"
+     }
+    }
+   },
+   "message": "Give 'Length grows to clear, then trims' a larger textBox or shorten the label."
+  }
+ ],
+ "firstTextMs": 82458,
+ "state": "finished",
+ "totalMs": 99229,
+ "rawOutput": "```json\n{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"composition\",\"headline\":\"Particle Swarm Pulls the Best Route Clear of Two Obstacles\",\"rows\":[[\"how\"],[\"key\"],[\"maps\"],[\"trend\"]],\"blocks\":{\"how\":{\"kind\":\"steps\",\"style\":\"sequence\",\"items\":[[\"Each particle is a whole route\",\"$(y_1, y_2)$\",\"blue\",\"Waypoint heights at $x=-2$ and $x=2$. The route runs start → $y_1$ → $y_2$ → goal.\"],[\"Score every route\",\"length, penalized below 0.2 clearance\",\"red\",\"Clearance is the closest any segment comes to an obstacle edge. A negative value means the route enters a disk.\"],[\"Move every particle\",\"pull toward $p_i$ and $g$\",\"orange\",\"$v \\\\leftarrow wv + c_1r_1(p_i-y) + c_2r_2(g-y)$, then $y \\\\leftarrow y+v$. Here $p_i$ is the particle's own best and $g$ is the swarm best, shown in orange.\"]]},\"key\":{\"kind\":\"vector\",\"height\":46,\"data\":{\"$ref\":\"dataset\"},\"program\":\"fig.legend([0,4,w,38],[['line','Particle route (14)',colors.blue.ink],['line','Swarm best route g',colors.orange.ink],['dot','Waypoints y₁, y₂',colors.orange.ink],['ring','Obstacle',colors.neutral.ink],['ring','0.2 clearance boundary',colors.red.ink],['diamond','Start / goal',colors.black.ink]],{columns:6,size:15});\"},\"maps\":{\"kind\":\"vector\",\"title\":\"All 14 routes at three steps (same map and scale)\",\"data\":{\"$ref\":\"dataset\"},\"views\":[{\"label\":\"Step 0: Scattered, None Clear\",\"snap\":0,\"w\":320,\"h\":195},{\"label\":\"Step 3: Best Route Drops Below\",\"snap\":1,\"w\":320,\"h\":195},{\"label\":\"Step 40: Swarm Converges\",\"snap\":2,\"w\":320,\"h\":195}],\"program\":\"const s=data.snapshots[view.snap],H=data.history[s.step],X=[-4.4,4.4],Y=[-2,1.6],fw=w-10,sc=fw/8.8,fh=sc*3.6,f=fig.frame([5,4,fw,fh],X,Y),ok=H[1]>=data.minimumClearance,fm=v=>(v<0?'−':'')+Math.abs(v).toFixed(2);data.waypointX.forEach((x,i)=>{f.guide([x,Y[0]],[x,Y[1]],colors.neutral.ink);const a=f.at(x,Y[0]);fig.text(a[0]+12,a[1]-6,i?'y₂':'y₁',14,colors.neutral.ink,'middle');});for(const [cx,cy,r] of data.obstacles){const c=f.at(cx,cy);draw('circle',{cx:c[0],cy:c[1],r:(r+data.minimumClearance)*sc,fill:'none',stroke:colors.red.ink,'stroke-width':1.3,'stroke-dasharray':'5 4'});draw('circle',{cx:c[0],cy:c[1],r:r*sc,fill:colors.neutral.fill,stroke:colors.neutral.ink,'stroke-width':1.2});}const route=y=>[data.start,[data.waypointX[0],y[0]],[data.waypointX[1],y[1]],data.goal];for(const c of s.candidates)f.path(route(c),colors.blue.ink,'none',1.1);f.path(route(s.leader),colors.orange.ink,'none',3.2);route(s.leader).slice(1,3).forEach(p=>fig.symbol(f.at(p[0],p[1]),'dot',colors.orange.ink,5));[[data.start,'Start'],[data.goal,'Goal']].forEach(([p,t])=>{const a=f.at(p[0],p[1]);fig.symbol(a,'diamond',colors.black.ink,6);fig.text(a[0],a[1]-12,t,13,colors.black.ink,'middle');});const y0=4+fh+24;fig.text(w/2,y0,'Best clearance '+fm(H[1])+(ok?' ✓ clear':' ✗ blocked'),15,ok?colors.teal.ink:colors.red.ink,'middle');fig.text(w/2,y0+22,'Length '+H[0].toFixed(2)+' · '+H[2]+' of '+s.candidates.length+' feasible',14,colors.black.ink,'middle');\"},\"trend\":{\"kind\":\"vector\",\"title\":\"Swarm best route over 40 steps (orange dots mark the three maps)\",\"height\":270,\"data\":{\"$ref\":\"dataset\"},\"program\":\"const Hs=data.history,cw=(w-60)/3,snaps=data.snapshots.map(s=>s.step),or=colors.orange.ink;const mk=(i,spec)=>fig.axes([i*(cw+30),0,cw,h-5],spec);const f1=mk(0,{x:[0,40],y:[-1,0.4],title:'Clearance rises to the 0.2 limit',xLabel:'Step',yLabel:'Clearance (units)',xTicks:[0,10,20,30,40],yTicks:[-1,-0.5,0,0.2],xLabelGap:20});f1.guide([0,0.2],[40,0.2],colors.red.ink);const g=f1.at(40,0.2);fig.text(g[0]-4,g[1]+18,'Required 0.2',13,colors.red.ink,'end');f1.path(Hs.map((r,i)=>[i,r[1]]),or,'none',2.5);snaps.forEach(i=>fig.symbol(f1.at(i,Hs[i][1]),'dot',or,5));fig.callout(f1.at(3,Hs[3][1]),'Feasible at step 3',colors.teal.ink);const f2=mk(1,{x:[0,40],y:[8,8.85],title:'Length grows to clear, then trims',xLabel:'Step',yLabel:'Route length (units)',xTicks:[0,10,20,30,40],yTicks:[8,8.2,8.4,8.6,8.8],xLabelGap:20});f2.path(Hs.map((r,i)=>[i,r[0]]),or,'none',2.5);snaps.forEach(i=>fig.symbol(f2.at(i,Hs[i][0]),'dot',or,5));fig.callout(f2.at(0,Hs[0][0]),'8.05 but blocked',colors.red.ink);fig.callout(f2.at(40,Hs[40][0]),'8.75 and clear',colors.teal.ink);const f3=mk(2,{x:[0,40],y:[0,14],title:'Feasible particles (of 14)',xLabel:'Step',yLabel:'Routes',xTicks:[0,10,20,30,40],yTicks:[0,7,14],xLabelGap:20});f3.step(Hs.map((r,i)=>[i,r[2]]),colors.blue.ink,{where:'post',width:2.5});snaps.forEach(i=>fig.symbol(f3.at(i,Hs[i][2]),'dot',or,5));\"}}}\n```",
+ "fencesStripped": true
+}

@@ -1,0 +1,471 @@
+{
+ "schema": "autofig.model-comparison.v1",
+ "id": "claude-20261202T141403062941Z",
+ "arm": "claude",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "room": "worked-use-minkowski-ff9c6c9cb3",
+ "revision": "clearance-844c356f85",
+ "title": "A Segment Swept by a Disk",
+ "question": "Explain the Minkowski sum of a line segment and a disk.",
+ "dataCase": null,
+ "harnessRevision": "8f44879bc673",
+ "timeLimitSeconds": 300,
+ "inputSha256": "9f9ce0116c57008f27107a5016bce3e6d936ae204da0b7ada9db9d56ba92cbb7",
+ "instructionsSha256": "93e6e3b425fe74f6dcd82be9caaf68b07a16f3d610e31bc6eaca009352a3a754",
+ "started": "2026-12-02T14:14:03.065139+00:00",
+ "usage": {
+  "input_tokens": 88,
+  "output_tokens": 3018,
+  "cache_creation_input_tokens": 4351,
+  "cache_read_input_tokens": 0
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "composition",
+   "headline": "Sliding a Disk Along a Segment Makes a Capsule",
+   "rows": [
+    [
+     "sweep"
+    ],
+    [
+     "rule"
+    ]
+   ],
+   "roles": {
+    "seg": [
+     "blue",
+     "Segment S"
+    ],
+    "disk": [
+     "orange",
+     "Disk D (radius 1)"
+    ],
+    "sum": [
+     "teal",
+     "Sum S ⊕ D"
+    ]
+   },
+   "blocks": {
+    "sweep": {
+     "kind": "frames",
+     "layout": "row",
+     "equal": true,
+     "limits": [
+      -1.6,
+      5.6,
+      -1.9,
+      1.9
+     ],
+     "points": {
+      "A": [
+       0,
+       0,
+       "blue"
+      ],
+      "B": [
+       4,
+       0,
+       "blue"
+      ],
+      "O": [
+       0,
+       0,
+       "orange"
+      ],
+      "P": [
+       3,
+       0,
+       "blue"
+      ],
+      "Q": [
+       3,
+       1,
+       "orange"
+      ]
+     },
+     "frames": [
+      {
+       "label": "1. Two inputs",
+       "note": "S runs from (0,0) to (4,0). D is centered at the origin.",
+       "focus": [
+        "A",
+        "B",
+        "O"
+       ],
+       "hide": [
+        "P",
+        "Q"
+       ],
+       "marks": [
+        [
+         "line",
+         [
+          "A",
+          "B"
+         ],
+         "S",
+         "blue"
+        ],
+        [
+         "ellipse",
+         [
+          0,
+          0,
+          1,
+          1,
+          0
+         ],
+         "D",
+         "orange"
+        ],
+        [
+         "arrow",
+         [
+          [
+           0,
+           0
+          ],
+          [
+           0,
+           1
+          ]
+         ],
+         "d",
+         "orange"
+        ]
+       ]
+      },
+      {
+       "label": "2. Copy D to each point of S",
+       "note": "Point P = (3,0) is shifted by d to P + d = (3,1).",
+       "focus": [
+        "P",
+        "Q"
+       ],
+       "hide": [
+        "O"
+       ],
+       "marks": [
+        [
+         "line",
+         [
+          "A",
+          "B"
+         ],
+         "S",
+         "blue"
+        ],
+        [
+         "ellipse",
+         [
+          0,
+          0,
+          1,
+          1,
+          0
+         ],
+         "",
+         "neutral"
+        ],
+        [
+         "ellipse",
+         [
+          1,
+          0,
+          1,
+          1,
+          0
+         ],
+         "",
+         "neutral"
+        ],
+        [
+         "ellipse",
+         [
+          2,
+          0,
+          1,
+          1,
+          0
+         ],
+         "",
+         "neutral"
+        ],
+        [
+         "ellipse",
+         [
+          4,
+          0,
+          1,
+          1,
+          0
+         ],
+         "",
+         "neutral"
+        ],
+        [
+         "ellipse",
+         [
+          3,
+          0,
+          1,
+          1,
+          0
+         ],
+         "D at P",
+         "orange"
+        ],
+        [
+         "arrow",
+         [
+          "P",
+          "Q"
+         ],
+         "d",
+         "orange"
+        ],
+        [
+         "label",
+         "Q",
+         "P + d",
+         "orange"
+        ]
+       ]
+      },
+      {
+       "label": "3. The union is the sum",
+       "note": "P + d lies on the flat top edge. The ends are half disks.",
+       "focus": [
+        "Q"
+       ],
+       "hide": [
+        "O"
+       ],
+       "marks": [
+        [
+         "area",
+         [
+          [
+           0,
+           1
+          ],
+          [
+           4,
+           1
+          ],
+          [
+           4.259,
+           0.966
+          ],
+          [
+           4.5,
+           0.866
+          ],
+          [
+           4.707,
+           0.707
+          ],
+          [
+           4.866,
+           0.5
+          ],
+          [
+           4.966,
+           0.259
+          ],
+          [
+           5,
+           0
+          ],
+          [
+           4.966,
+           -0.259
+          ],
+          [
+           4.866,
+           -0.5
+          ],
+          [
+           4.707,
+           -0.707
+          ],
+          [
+           4.5,
+           -0.866
+          ],
+          [
+           4.259,
+           -0.966
+          ],
+          [
+           4,
+           -1
+          ],
+          [
+           0,
+           -1
+          ],
+          [
+           -0.259,
+           -0.966
+          ],
+          [
+           -0.5,
+           -0.866
+          ],
+          [
+           -0.707,
+           -0.707
+          ],
+          [
+           -0.866,
+           -0.5
+          ],
+          [
+           -0.966,
+           -0.259
+          ],
+          [
+           -1,
+           0
+          ],
+          [
+           -0.966,
+           0.259
+          ],
+          [
+           -0.866,
+           0.5
+          ],
+          [
+           -0.707,
+           0.707
+          ],
+          [
+           -0.5,
+           0.866
+          ],
+          [
+           -0.259,
+           0.966
+          ]
+         ],
+         "S ⊕ D",
+         "teal"
+        ],
+        [
+         "line",
+         [
+          "A",
+          "B"
+         ],
+         "S",
+         "blue"
+        ],
+        [
+         "gap",
+         [
+          [
+           4,
+           0
+          ],
+          [
+           4,
+           1
+          ]
+         ],
+         "r = 1",
+         "orange"
+        ],
+        [
+         "gap",
+         [
+          [
+           0,
+           -1.45
+          ],
+          [
+           4,
+           -1.45
+          ]
+         ],
+         "L = 4",
+         "blue"
+        ],
+        [
+         "point",
+         "Q",
+         "P + d",
+         "orange"
+        ]
+       ]
+      }
+     ]
+    },
+    "rule": {
+     "kind": "steps",
+     "style": "results",
+     "items": [
+      [
+       "Definition",
+       "$S\\oplus D=\\{\\,s+d : s\\in S,\\ d\\in D\\,\\}$",
+       "purple",
+       "Add every point of S to every point of D."
+      ],
+      [
+       "Shape",
+       "Capsule (stadium)",
+       "teal",
+       "It has two parallel sides of length L and two half disks of radius r."
+      ],
+      [
+       "Area",
+       "$2rL+\\pi r^2 = 8+\\pi$",
+       "teal",
+       "The rectangle has area 2·1·4 = 8. The two half disks together have area π·1² = π."
+      ]
+     ]
+    }
+   },
+   "height": 810,
+   "span": "full",
+   "title": "",
+   "layoutSummary": [
+    {
+     "top": 33,
+     "blocks": [
+      {
+       "id": "sweep",
+       "x": 24,
+       "y": 33,
+       "width": 952,
+       "height": 426
+      }
+     ]
+    },
+    {
+     "top": 484,
+     "blocks": [
+      {
+       "id": "rule",
+       "x": 24,
+       "y": 484,
+       "width": 952,
+       "height": 301
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 17275,
+ "firstPanelMs": 25935,
+ "state": "finished",
+ "totalMs": 25936,
+ "rawOutput": "```json\n{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"composition\",\"headline\":\"Sliding a Disk Along a Segment Makes a Capsule\",\"rows\":[[\"sweep\"],[\"rule\"]],\"roles\":{\"seg\":[\"blue\",\"Segment S\"],\"disk\":[\"orange\",\"Disk D (radius 1)\"],\"sum\":[\"teal\",\"Sum S ⊕ D\"]},\"blocks\":{\"sweep\":{\"kind\":\"frames\",\"layout\":\"row\",\"equal\":true,\"limits\":[-1.6,5.6,-1.9,1.9],\"points\":{\"A\":[0,0,\"blue\"],\"B\":[4,0,\"blue\"],\"O\":[0,0,\"orange\"],\"P\":[3,0,\"blue\"],\"Q\":[3,1,\"orange\"]},\"frames\":[{\"label\":\"1. Two inputs\",\"note\":\"S runs from (0,0) to (4,0). D is centered at the origin.\",\"focus\":[\"A\",\"B\",\"O\"],\"hide\":[\"P\",\"Q\"],\"marks\":[[\"line\",[\"A\",\"B\"],\"S\",\"blue\"],[\"ellipse\",[0,0,1,1,0],\"D\",\"orange\"],[\"arrow\",[[0,0],[0,1]],\"d\",\"orange\"]]},{\"label\":\"2. Copy D to each point of S\",\"note\":\"Point P = (3,0) is shifted by d to P + d = (3,1).\",\"focus\":[\"P\",\"Q\"],\"hide\":[\"O\"],\"marks\":[[\"line\",[\"A\",\"B\"],\"S\",\"blue\"],[\"ellipse\",[0,0,1,1,0],\"\",\"neutral\"],[\"ellipse\",[1,0,1,1,0],\"\",\"neutral\"],[\"ellipse\",[2,0,1,1,0],\"\",\"neutral\"],[\"ellipse\",[4,0,1,1,0],\"\",\"neutral\"],[\"ellipse\",[3,0,1,1,0],\"D at P\",\"orange\"],[\"arrow\",[\"P\",\"Q\"],\"d\",\"orange\"],[\"label\",\"Q\",\"P + d\",\"orange\"]]},{\"label\":\"3. The union is the sum\",\"note\":\"P + d lies on the flat top edge. The ends are half disks.\",\"focus\":[\"Q\"],\"hide\":[\"O\"],\"marks\":[[\"area\",[[0,1],[4,1],[4.259,0.966],[4.5,0.866],[4.707,0.707],[4.866,0.5],[4.966,0.259],[5,0],[4.966,-0.259],[4.866,-0.5],[4.707,-0.707],[4.5,-0.866],[4.259,-0.966],[4,-1],[0,-1],[-0.259,-0.966],[-0.5,-0.866],[-0.707,-0.707],[-0.866,-0.5],[-0.966,-0.259],[-1,0],[-0.966,0.259],[-0.866,0.5],[-0.707,0.707],[-0.5,0.866],[-0.259,0.966]],\"S ⊕ D\",\"teal\"],[\"line\",[\"A\",\"B\"],\"S\",\"blue\"],[\"gap\",[[4,0],[4,1]],\"r = 1\",\"orange\"],[\"gap\",[[0,-1.45],[4,-1.45]],\"L = 4\",\"blue\"],[\"point\",\"Q\",\"P + d\",\"orange\"]]}]},\"rule\":{\"kind\":\"steps\",\"style\":\"results\",\"items\":[[\"Definition\",\"$S\\\\oplus D=\\\\{\\\\,s+d : s\\\\in S,\\\\ d\\\\in D\\\\,\\\\}$\",\"purple\",\"Add every point of S to every point of D.\"],[\"Shape\",\"Capsule (stadium)\",\"teal\",\"It has two parallel sides of length L and two half disks of radius r.\"],[\"Area\",\"$2rL+\\\\pi r^2 = 8+\\\\pi$\",\"teal\",\"The rectangle has area 2·1·4 = 8. The two half disks together have area π·1² = π.\"]]}}}\n```",
+ "fencesStripped": true
+}
