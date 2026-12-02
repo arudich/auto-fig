@@ -93,6 +93,23 @@ class VectorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'headline is shown above'):
             figures.render(only)
 
+    def test_gray_or_thin_text_takes_the_dark_ink_at_a_readable_weight(self):
+        figure=dict(kind='vector',height=220,program="""
+            fig.text(40,40,'Thin gray note',15,colors.neutral,'start',500);
+            fig.text(40,80,'Blue label',15,colors.blue,'start',700);
+            fig.circle(60,130,16,colors.blue); fig.text(60,130,'1',16,'#ffffff');
+            draw('text',{x:40,y:180,fill:'gray','font-size':15},'Raw gray text');
+            fig.textBox([300,20,300,60],'Gray box text',{size:16,color:colors.neutral.ink,weight:400});
+        """)
+        art=ElementTree.fromstring(figures.render(figure))
+        look={node.text:(node.get('fill'),node.get('font-weight')) for node in art.iter('{http://www.w3.org/2000/svg}text')}
+        dark=look['Thin gray note'][0]
+        self.assertNotIn(dark,('gray','#5e7476'))
+        self.assertEqual({look[name] for name in ('Thin gray note','Raw gray text','Gray box text')},{(dark,'600')})
+        self.assertEqual(look['Blue label'][1],'700')
+        self.assertNotEqual(look['Blue label'][0],dark)
+        self.assertEqual(look['1'][0],'#ffffff')
+
     def test_four_matched_views_share_the_stated_size(self):
         figure=dict(kind='vector',height=300,views=[{'label':name} for name in 'ABCD'],
                     program="fig.text(w/2,h/2,Math.round(w)+' by '+Math.round(h),16);")

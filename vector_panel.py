@@ -122,6 +122,42 @@ def same_words(value):
     return ' '.join(value.casefold().split())
 
 
+GRAYS = {'gray','grey','darkgray','darkgrey','dimgray','dimgrey','lightgray','lightgrey','silver',
+         'slategray','slategrey','lightslategray','lightslategrey'}
+
+
+def washed_out(color):
+    """A mid-gray text color. Dark ink, saturated inks and white on a dark fill are left alone."""
+    if not isinstance(color, str):
+        return False
+    color = color.strip().lower()
+    if color in GRAYS:
+        return True
+    if re.fullmatch(r'#[0-9a-f]{3}', color):
+        color = '#' + ''.join(c * 2 for c in color[1:])
+    if not re.fullmatch(r'#[0-9a-f]{6}', color):
+        return False
+    r, g, b = (int(color[i:i + 2], 16) for i in (1, 3, 5))
+    light = (.2126 * r + .7152 * g + .0722 * b) / 255
+    return max(r, g, b) - min(r, g, b) <= 45 and .33 < light < .8
+
+
+def readable_text(marks, ink):
+    """The reader asked for no light or thin gray text: gray labels take the dark ink at 600 weight or more."""
+    for tag, attrs, *_ in marks:
+        keys = {'text': ('fill', 'font-weight'), 'textBox': ('color', 'weight'), 'callout': ('fill', None)}.get(tag)
+        if not keys or not isinstance(attrs, dict):
+            continue
+        if washed_out(attrs.get(keys[0])):
+            attrs[keys[0]] = ink
+        if keys[1]:
+            weight = attrs.get(keys[1], 400 if tag == 'text' else 600)
+            number = int(weight) if str(weight).isdigit() else {'bold': 700, 'bolder': 700}.get(weight, 400)
+            if number < 600:
+                attrs[keys[1]] = 600
+    return marks
+
+
 def vector(panel, *, canvas_width=1000, roles=None):
     return vector_layout(panel, canvas_width=canvas_width, roles=roles)[0]
 
@@ -191,6 +227,7 @@ def _vector_layout(encoded, canvas_width, encoded_palette, embedded):
         marks = [mark for mark in marks if not (mark[0] in ('text','textBox') and same_words(mark[2]) == headline)]
         if not marks:
             raise ValueError('Draw the evidence in the panel. The headline is shown above it.')
+    marks = readable_text(marks, json.loads(encoded_palette).get('black', {}).get('ink', '#263445'))
     if fit_labels and 'views' in panel:
         from vector_labels import grow_matched_views
         marks, height = grow_matched_views(marks, height)
