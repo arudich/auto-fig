@@ -20,7 +20,7 @@ class HarnessTests(unittest.TestCase):
         self.assertTrue(records)
         for record in records:
             for attempt in record['attempts']:
-                self.assertNotIn(attempt['context'], instructions())
+                self.assertNotIn(attempt['change'], instructions())
         self.assertEqual(lookup('unmatched-term-482')['memory'], [])
 
     def test_operation_lookup_uses_no_example_ids(self):
