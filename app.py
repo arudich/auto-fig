@@ -321,12 +321,14 @@ class Handler(SimpleHTTPRequestHandler):
                                    "judgments":model_compare.judgments(query['room'],query['revision'])})
             except (KeyError,ValueError,OSError) as exc:
                 return self.reply({'error':str(exc)},404)
-        if url.path in ("/api/ablation","/api/ablation/png"):
+        if url.path in ("/api/ablation","/api/ablation/png","/api/ablation/glance"):
             query={k:v[0] for k,v in parse_qs(url.query).items()}
             try:
                 name=query.get('study') or library_ablation.studies()[0]
                 if url.path.endswith('png'):
                     return self.png(library_ablation.png(name,query.get('run')))
+                if url.path.endswith('glance'):
+                    return self.reply(library_ablation.glance_deck(name))
                 return self.reply(library_ablation.study(name))
             except (IndexError,ValueError,OSError) as exc:
                 return self.reply({'error':str(exc)},404)
@@ -426,6 +428,8 @@ class Handler(SimpleHTTPRequestHandler):
             if self.path == "/api/compare/judge":
                 return self.reply(model_compare.judge(data["room"],data["revision"],data["choice"],
                                                       data.get("note",""),data.get("runs",{})))
+            if self.path == "/api/ablation/glance":
+                return self.reply(library_ablation.glance(data["study"],data["run"],data["score"],data["shownMs"]))
             if self.path == "/api/ablation/judge":
                 return self.reply(library_ablation.judge(data["study"],data["prompt"],data.get("choice",""),
                                                          data.get("note","")))

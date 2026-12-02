@@ -38,7 +38,7 @@ def study(name):
             codeChars=r.get('codeChars'), helpers=r.get('helpers', []), costUsd=r.get('costUsd'),
             instructionChars=r.get('instructionChars'), hasPng=(folder / 'figures' / (path.stem + '.png')).exists()))
     notes = folder / 'notes.json'
-    return dict(study=name, studies=studies(), runs=runs,
+    return dict(study=name, studies=studies(), runs=runs, glances=glances(name),
                 notes=json.loads(notes.read_text()) if notes.exists() else {}, judgments=judgments(name))
 
 
@@ -65,4 +65,44 @@ def judge(name, prompt, choice, note):
     entry = dict(prompt=prompt, choice=choice, note=note.strip(), created=datetime.now(timezone.utc).isoformat())
     with (folder / 'judgments.jsonl').open('a') as file:
         file.write(json.dumps(entry, ensure_ascii=False) + '\n')
+    return entry
+
+
+GLANCE = {1: 'Would not read', 2: 'Unsure', 3: 'Want to read'}
+
+
+def _glance_log(name):
+    path = _study(name) / 'glances.jsonl'
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()] if path.exists() else []
+
+
+def glances(name):
+    """The reader's latest glance score for each figure. Earlier scores stay in the log."""
+    return {entry['run']: entry['score'] for entry in _glance_log(name)}
+
+
+def glance_deck(name):
+    """First-draw figures the reader has not scored yet. The page shuffles them and hides their source."""
+    folder, scored = _study(name), glances(name)
+    runs = []
+    for path in sorted((folder / 'runs').glob('*.json')):
+        if json.loads(path.read_text()).get('replayOf') or path.stem in scored:
+            continue
+        if (folder / 'figures' / (path.stem + '.png')).exists():
+            runs.append(path.stem)
+    return dict(study=name, studies=studies(), runs=runs, scored=len(scored), scale=GLANCE)
+
+
+def glance(name, run, score, shown_ms):
+    """Record whether a short look at one figure made the reader want to read it."""
+    folder = _study(name)
+    if not isinstance(run, str) or not NAME.fullmatch(run) or not (folder / 'figures' / (run + '.png')).exists():
+        raise ValueError('Unknown figure.')
+    if type(score) is not int or score not in GLANCE:
+        raise ValueError('Score the glance 1, 2 or 3.')
+    if type(shown_ms) not in (int, float) or not 200 <= shown_ms <= 10000:
+        raise ValueError('Record how long the figure was shown.')
+    entry = dict(run=run, score=score, shownMs=round(shown_ms), created=datetime.now(timezone.utc).isoformat())
+    with (folder / 'glances.jsonl').open('a') as file:
+        file.write(json.dumps(entry) + '\n')
     return entry

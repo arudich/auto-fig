@@ -46,6 +46,23 @@ class LibraryAblationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 library_ablation.judge('pilot', prompt, choice, note)
 
+    def test_glance_deck_hides_scored_figures_and_replays_and_keeps_the_latest_score(self):
+        figures = self.store / 'pilot' / 'figures'
+        figures.mkdir()
+        for name in ('heap--current--sol', 'heap--current--claude--replay'):
+            (figures / (name + '.png')).write_bytes(b'png')
+        self.assertEqual(library_ablation.glance_deck('pilot')['runs'], ['heap--current--sol'])
+        library_ablation.glance('pilot', 'heap--current--sol', 1, 2003.4)
+        entry = library_ablation.glance('pilot', 'heap--current--sol', 3, 2001)
+        self.assertEqual((entry['score'], entry['shownMs']), (3, 2001))
+        self.assertEqual(library_ablation.study('pilot')['glances'], {'heap--current--sol': 3})
+        self.assertEqual(library_ablation.glance_deck('pilot')['runs'], [])
+        self.assertEqual(len((self.store / 'pilot' / 'glances.jsonl').read_text().splitlines()), 2)
+        for run, score, shown in (('heap--current--claude', 2, 2000), ('heap--current--sol', 4, 2000),
+                                  ('heap--current--sol', 2, 50), ('heap--current--sol', '3', 2000)):
+            with self.assertRaises(ValueError):
+                library_ablation.glance('pilot', run, score, shown)
+
 
 if __name__ == '__main__':
     unittest.main()

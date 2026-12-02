@@ -1,7 +1,8 @@
 // Results page for a library ablation: one summary row per contract and drawer, then every attempt per prompt.
 const $=id=>document.getElementById(id);
 const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n;};
-const ARMS={current:'Current contract',core:'Short core',primitives:'Primitives only'};
+const ARMS={current:'Current contract',core3:'Refined core + compute line',core2:'Refined core',core:'Short core',primitives:'Primitives only'};
+const GLANCE={1:'would not read',2:'unsure',3:'want to read'};
 const MODELS={claude:'Claude',sol:'Sol'};
 const GRADES={clear:'clear',harder:'harder to read',missing:'missing evidence',none:'no figure'};
 const median=v=>{const s=[...v].sort((a,b)=>a-b);return s.length?(s[(s.length-1)>>1]+s[s.length>>1])/2:null;};
@@ -14,6 +15,7 @@ async function load(study){
   data=await (await fetch('api/ablation'+query)).json();
   if(data.error){$('title').textContent=data.error;return;}
   history.replaceState(null,'','?study='+encodeURIComponent(data.study));
+  $('glanceLink').href='glance.html?study='+encodeURIComponent(data.study);
   $('study').replaceChildren(...data.studies.map(s=>el('option',{value:s,textContent:s,selected:s===data.study})));
   const n=data.notes;
   $('title').textContent=n.title||data.study;
@@ -41,16 +43,18 @@ function summary(){
       clear:v.filter(r=>grades[r.run]?.grade==='clear').length,graded:v.filter(r=>grades[r.run]).length,
       input:median(v.map(r=>r.tokens.input)),output:median(v.map(r=>r.tokens.output)),
       seconds:median(v.map(r=>r.totalMs/1000)),code:median(v.map(r=>r.codeChars)),
-      cost:cost.length?cost.reduce((a,b)=>a+b,0)/cost.length:null});
+      cost:cost.length?cost.reduce((a,b)=>a+b,0)/cost.length:null,
+      glance:v.map(r=>data.glances[r.run]).filter(Boolean)});
   }
   const max=k=>Math.max(...rows.map(r=>r[k]||0));
   const bar=(row,k,text)=>{const td=el('td',{className:'num'});td.append(el('span',{className:'bar'}),text);td.firstChild.style.width=Math.round(90*(row[k]||0)/max(k))+'px';return td;};
-  const head=el('tr',{},...['Drawer','Contract','Figure on first draw','After renderer fixes (offline replay)','Clear (my reading)','Seconds','Output tokens','Input tokens','Code characters','Claude cost per draw'].map(t=>el('th',{textContent:t})));
+  const head=el('tr',{},...['Drawer','Contract','Figure on first draw','After renderer fixes (offline replay)','Clear (my reading)','Your glance score (1–3)','Seconds','Output tokens','Input tokens','Code characters','Claude cost per draw'].map(t=>el('th',{textContent:t})));
   $('summary').replaceChildren(head,...rows.map((r,i)=>el('tr',{className:r.model+(i&&rows[i-1].model!==r.model?' gap':'')},
     el('td',{textContent:MODELS[r.model]}),el('td',{textContent:ARMS[r.arm]}),
     el('td',{className:'num',textContent:`${r.figures} of ${r.n}`}),
     el('td',{className:'num',textContent:r.replayed?`${r.figures+r.replayed} of ${r.n}`:'—'}),
     el('td',{className:'num',textContent:r.graded?`${r.clear} of ${r.graded}`:'not graded'}),
+    el('td',{className:'num',textContent:r.glance.length?`${(r.glance.reduce((a,b)=>a+b,0)/r.glance.length).toFixed(2)} (${r.glance.filter(s=>s===3).length} of ${r.glance.length} want to read)`:'not scored'}),
     bar(r,'seconds',r.seconds.toFixed(0)+' s'),bar(r,'output',fmt(r.output)),bar(r,'input',fmt(r.input)),bar(r,'code',fmt(r.code)),
     el('td',{className:'num',textContent:r.cost==null?'—':'$'+r.cost.toFixed(3)}))));
 }
@@ -69,6 +73,8 @@ function cell(run,replay){
   box.append(run.hasPng?figure(run,label):el('div',{className:'nofig',textContent:'No figure. '+why(run)}));
   const g=grades[run.run], meta=el('div',{className:'meta'});
   if(g)meta.append(el('span',{className:'tag '+g.grade,textContent:GRADES[g.grade]}),g.note,el('br'));
+  const look=data.glances[run.run];
+  if(look)meta.append(el('span',{className:'tag glance'+look,textContent:'Your glance: '+GLANCE[look]}),el('br'));
   meta.append(`${(run.totalMs/1000).toFixed(0)} s · ${fmt(run.tokens.output)} output tokens · ${fmt(run.codeChars)} code characters`+(run.costUsd!=null?` · $${run.costUsd.toFixed(3)}`:''),
     el('br'),run.helpers.length?'Helpers: '+run.helpers.join(', '):'No helper calls');
   box.append(meta);
