@@ -139,6 +139,14 @@ class VectorTests(unittest.TestCase):
         grid=dict(kind='vector',height=200,program="fig.line([100,100],[900,100],'#dce5ec',2);fig.text(400,100,'On the grid',20);")
         pale={node.text:node for node in ElementTree.fromstring(vector_layout(grid)[0]).iter('{http://www.w3.org/2000/svg}text')}['On the grid']
         self.assertEqual((pale.get('y'),pale.get('paint-order')),('100','stroke'))
+        # A typeset formula is an obstacle: the label does not move onto it.
+        formula=dict(kind='vector',height=260,program="""
+            fig.line([100,150],[900,150],colors.teal,2);
+            fig.text(400,150,'On the line',20);
+            fig.text(400,128,'$x^2 + y^2 = r^2$',20);
+        """)
+        moved={node.text:node for node in ElementTree.fromstring(vector_layout(formula)[0]).iter('{http://www.w3.org/2000/svg}text')}['On the line']
+        self.assertGreater(float(moved.get('y')),150)
         embedded=vector_layout(figure,roles={})[1]
         self.assertEqual(embedded,300)
 

@@ -345,7 +345,7 @@ def finish_svg(svg, width, height, *, trim):
     ElementTree.register_namespace('', SVG_NS)
     root = ElementTree.fromstring(svg)
     number = lambda node, key: float(node.get(key, 0))
-    texts, segments, fills, tops, measured = [], [], [], [], True
+    texts, segments, fills, tops, formulas, measured = [], [], [], [], [], True
     for tag, node, dx, dy, clip in _leaves(root):
         try:
             if tag == 'text':
@@ -378,8 +378,12 @@ def finish_svg(svg, width, height, *, trim):
                 tops.append(cy - ry)
                 fills.append((cx - rx * .7, cy - ry * .7, cx + rx * .7, cy + ry * .7, node.get('fill', '#000000')))
             elif tag == 'g':  # A typeset math label: its baseline is known, its height is not.
-                shift = re.search(r'translate\(\s*\S+[ ,]+(\S+?)\s*\)', node[0].get('transform', '')) if len(node) else None
-                tops.append(float(shift.group(1)) + dy - 26 if shift else 0)
+                shift = re.search(r'translate\(\s*(\S+?)[ ,]+(\S+?)\s*\)', node[0].get('transform', '')) if len(node) else None
+                tops.append(float(shift.group(2)) + dy - 26 if shift else 0)
+                values = [float(v) for v in NUMBER.findall(node[0].get('d', ''))] if shift else []
+                if len(values) > 1:  # The glyph outline is drawn upward from the baseline.
+                    x, y = float(shift.group(1)) + dx, float(shift.group(2)) + dy
+                    formulas.append((x + min(values[::2]), y - max(values[1::2]), x + max(values[::2]), y - min(values[1::2])))
             else:
                 measured = False
         except (TypeError, ValueError):
@@ -400,7 +404,7 @@ def finish_svg(svg, width, height, *, trim):
             reach = 2.2 * h + .6 * w
             near = [(a, b, pale) for a, b, pale in segments if min(a[0], b[0]) < box[2] + reach and max(a[0], b[0]) > box[0] - reach
                     and min(a[1], b[1]) < box[3] + reach and max(a[1], b[1]) > box[1] - reach]
-            others = [other[1] for other in texts if other is not item]
+            others = [other[1] for other in texts if other is not item] + formulas
             steps = [(0, -.9 * h), (0, .9 * h), (0, -1.4 * h), (0, 1.4 * h), (-.35 * w, 0), (.35 * w, 0),
                      (.6 * w, -.9 * h), (-.6 * w, -.9 * h), (.6 * w, .9 * h), (-.6 * w, .9 * h),
                      (-.6 * w, 0), (.6 * w, 0), (0, -2 * h), (0, 2 * h)]
