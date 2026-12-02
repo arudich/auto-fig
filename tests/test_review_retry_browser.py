@@ -124,7 +124,7 @@ class RetryBrowserTests(unittest.TestCase):
                         return
                     self.wfile.write(('\n'.join(map(json.dumps,data))+'\n').encode());return
                 return super().do_POST()
-        with TemporaryDirectory() as tmp,patch.dict(os.environ,{'AUTOFIG_REVIEW_DB':str(Path(tmp)/'review.db')}),patch('project_exports.sync_reviews'),patch('visual_review.review',return_value=dict(
+        with TemporaryDirectory() as tmp,patch.dict(os.environ,{'AUTOFIG_REVIEW_DB':str(Path(tmp)/'review.db')}),patch('app.claude_auth.status',return_value={'connected':False}),patch('project_exports.sync_reviews'),patch('visual_review.review',return_value=dict(
                 decision='revise',trace='Two states',observation='A missing link',instruction='Draw the missing connection.',preserve='The graph.')) as review:
             with ThreadingHTTPServer(('127.0.0.1',0),Fixture) as server:
                 thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()

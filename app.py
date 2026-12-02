@@ -28,11 +28,11 @@ from cohort_view import share_headline
 from partition_view import sampling_headline
 from threshold_view import threshold_headline
 from presentation import edited_panels, quick_recolor
-from providers import Codex, MODEL, ROOT, stream_http
+from providers import Codex, MODEL, ROOT, stream_anthropic, stream_http
 
 sessions = {}
 session_lock = threading.Lock()
-providers = {"codex", "direct", "ollama", "user-key", "managed"}
+providers = {"codex", "direct", "ollama", "user-key", "managed", "anthropic"}
 
 
 def session(key, model=MODEL):
@@ -333,7 +333,12 @@ class Handler(SimpleHTTPRequestHandler):
         if url.path == "/api/harness":
             return self.reply(harness.lookup(parse_qs(url.query).get("q", [""])[0]))
         if self.path == "/api/status":
-            return self.reply({"connected":auth.status(),"name":os.getenv("AUTOFIG_NAME","Auto Fig"),"defaultModel":MODEL})
+            claude=claude_auth.status()["connected"]
+            drawers=[dict(id=model_compare.CLAUDE_MODEL,name="Claude Opus 5.5",provider="anthropic",connected=claude),
+                     dict(id=MODEL,name="Sol",provider="direct",connected=bool(auth.status()))]
+            # Claude draws by default. Sol takes over while no Claude key is connected.
+            return self.reply({"connected":auth.status(),"name":os.getenv("AUTOFIG_NAME","Auto Fig"),"defaultModel":MODEL,
+                               "drawers":drawers,"defaultDrawer":drawers[0 if claude else 1]["id"]})
         super().do_GET()
 
     def png(self,image):
@@ -435,7 +440,10 @@ class Handler(SimpleHTTPRequestHandler):
                 raise ValueError("Unknown provider or session.")
             if not isinstance(data["text"],str) or not data["text"].strip():
                 raise ValueError("Enter a passage first.")
-            model=data.get('model',os.getenv('AUTOFIG_OLLAMA_MODEL','qwen2.5:7b') if provider=='ollama' else MODEL)
+            model=data.get('model',os.getenv('AUTOFIG_OLLAMA_MODEL','qwen2.5:7b') if provider=='ollama' else
+                           model_compare.CLAUDE_MODEL if provider=='anthropic' else MODEL)
+            if (provider=='anthropic')!=str(model).startswith('claude-'):
+                raise ValueError('Choose a Claude model for the Claude drawer.')
             if not isinstance(model,str) or not re.fullmatch(r'[A-Za-z0-9_./:-]{1,120}',model):
                 raise ValueError('Invalid model ID.')
             preview={}
@@ -485,6 +493,10 @@ class Handler(SimpleHTTPRequestHandler):
             else:
                 if provider == "codex":
                     chunks = session(data["session"],model).stream(prompt, isolated=data.get("isolated") is True,**preview)
+                elif provider == "anthropic":
+                    chunks = model_compare.strip_fences(stream_anthropic(
+                        prompt,usage.update,instructions=harness.for_turn(prompt),model=model,
+                        effort=model_compare.DEFAULT_EFFORT,time_limit=180 if data.get("reviewRoom") else None,**preview),{})
                 else:
                     limits = {"time_limit": 180} if data.get("reviewRoom") and provider == "direct" else {}
                     chunks = stream_http(provider,prompt,usage.update,model=model,**preview,**limits)

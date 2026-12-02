@@ -113,7 +113,7 @@ CLAUDE_MODEL = os.getenv("AUTOFIG_CLAUDE_MODEL", "claude-opus-5-5")
 
 
 def stream_anthropic(prompt, on_usage=None, *, instructions, model=None, effort="medium",
-                     time_limit=None, output_limit=64000):
+                     time_limit=None, output_limit=64000, preview_png=None):
     """Stream Claude text deltas for the same instructions and input the OpenAI drawer receives.
 
     Thinking is adaptive and its text is not returned; only the visible answer reaches the
@@ -129,6 +129,12 @@ def stream_anthropic(prompt, on_usage=None, *, instructions, model=None, effort=
                    system=[{"type": "text", "text": instructions, "cache_control": {"type": "ephemeral"}}],
                    thinking={"type": "adaptive"}, output_config={"effort": effort},
                    messages=[{"role": "user", "content": prompt}])
+    if preview_png is not None:
+        # The rendered parent figure follows the text, as it does in the Sol request.
+        request["messages"][0]["content"] = [
+            {"type": "text", "text": prompt},
+            {"type": "image", "source": {"type": "base64", "media_type": "image/png",
+                                         "data": base64.b64encode(preview_png).decode("ascii")}}]
     try:
         with client.messages.stream(**request) as stream:
             for event in stream:

@@ -14,7 +14,7 @@ python3 -m venv .venv
 
 Open http://127.0.0.1:8765. Use the same browser and address to keep access to the same session library. Set PORT to change the port. Set AUTOFIG_NAME to change the visible project name and the name used to register a new ChatGPT connection.
 
-Click **Connect ChatGPT** to authorize this installation. Review Studio draws with Sol through direct Responses. For dictation, grant microphone permission in a browser that supports speech recognition. Its speech service may process audio online.
+Click **Connect ChatGPT** to authorize this installation. Review Studio draws with the drawer chosen in its header: Claude Opus 5.5 at medium effort when a Claude API key is connected, and Sol through direct Responses otherwise. Both receive the same instructions and input. The choice is remembered in the browser. For dictation, grant microphone permission in a browser that supports speech recognition. Its speech service may process audio online.
 
 ## Develop the drawing skill
 
@@ -38,7 +38,7 @@ The drawer receives [drawing guidance](drawing.md) and a [compact API reference]
 
 AUTOFIG_CODEX_EFFORT selects the Codex reasoning effort and defaults to low. Review revisions carry up to 48,000 characters of prior context and the current scene.
 
-AUTOFIG_MODEL selects the default OpenAI model for development clients that omit a model ID. Review Studio uses one Sol 6.2 drawing pass per request and can request a separate Sol visual review. AUTOFIG_OLLAMA_MODEL defaults to qwen2.5:7b.
+AUTOFIG_MODEL selects the default OpenAI model for development clients that omit a model ID. Review Studio uses one drawing pass per request, by Claude Opus 5.5 or Sol 6.2, and can request a separate Sol visual review. AUTOFIG_OLLAMA_MODEL defaults to qwen2.5:7b.
 
 ## Latency measurements
 
@@ -120,6 +120,10 @@ Open [Model comparison](http://127.0.0.1:8765/models.html). It lists every revis
 Paste a Claude API key on the page, or set `ANTHROPIC_API_KEY` before starting the server. A pasted key is checked with one Models API call and stored at `~/.config/auto-fig/anthropic.json` with owner-only permissions. Claude defaults to `claude-opus-5-5` with adaptive thinking and **medium** effort. Change either on the page, or set `AUTOFIG_CLAUDE_MODEL`. Both arms share the same 300-second limit and the same parser. Markdown code-fence lines around the JSON are removed for both arms, and the record notes when that happened.
 
 Each attempt, including failures, is saved under `evaluation/model-comparison/runs/ROOM/REVISION/` with its raw output, resolved commands, rejected commands, usage, first-text and first-panel latency, and the hashes of the exact input and instructions (stored once under `inputs/` and `instructions/`). The page also saves the rendered PNG. Reader choices go to `judgments.jsonl` in the same folder, together with the run IDs that were on screen.
+
+### The plotting library, with and without
+
+Open [Library ablation](http://127.0.0.1:8765/ablation.html). Each study draws the same prompts with different versions of the drawing contract and lists time, tokens, first-draw figures and every figure side by side, with offline renderer replays kept apart from live attempts. A note box under each prompt saves your own reading. [How to run a study and what the pilots found](evaluation/engineering/library-ablation/README.md)
 
 ### Engineering prompt bank
 

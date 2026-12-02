@@ -22,13 +22,15 @@ const params=new URLSearchParams(location.search),room=params.get('room')||'grap
 const endpoint='reviews?room='+encodeURIComponent(room);
 const {finishDictation,addMicrophone}=dictationControls(make,api,status);
 let data,selected,busy=false,drawing=null;
-const model='gpt-6.2-sol';
+// The drawer is chosen in the header. The visual reviewer stays on Sol until its Claude path exists.
+let model='gpt-6.2-sol',provider='direct';
+const reviewer='gpt-6.2-sol';
 const firstDraft='autofig.review.new-draft';
 const firstFailureKey=firstDraft+'.failure';
 const layoutGuidance='Preserve the original objective and evidence. Give labels more room in their own blocks, use short section headings, and reserve a gutter between adjacent labels.';
 let firstFailure=null;
 const DRAW_IDLE_MS=60000,DRAW_LIMIT_MS=180000;
-const names={'gpt-6-luna':'Luna','gpt-6.1-terra':'Terra','gpt-6.2-sol':'Sol'};
+const names={'gpt-6-luna':'Luna','gpt-6.1-terra':'Terra','gpt-6.2-sol':'Sol','claude-opus-5-5':'Claude Opus 5.5'};
 const pick=(box,text,on,handler)=>{
   const b=make('button',text,'grade-option');b.type='button';b.setAttribute('aria-pressed',String(on));
   b.disabled=busy;b.onclick=handler;box.append(b);return b;
@@ -357,7 +359,7 @@ async function drawFigure({first=false,repair=''}={}){
     const plate=new Plate(live);
     activity();
     try{
-      const res=await api('turn',{session:id,reviewRoom:first?id:room,provider:'direct',model,text,studio:true,
+      const res=await api('turn',{session:id,reviewRoom:first?id:room,provider,model,text,studio:true,
         recent:recent.length?recent.join('\n').slice(-48000).split('\n'):[],
         originalObjective:first?text:data.originalObjective||data.prompt,scene:before,preview},signal);
       const reader=res.body.pipeThrough(new TextDecoderStream()).getReader();
@@ -488,7 +490,7 @@ $('suggest').onclick=async()=>{
   if(busy)return;
   finishDictation($('words'));busy=true;render();status('Reviewing this figure and your draft…');
   try{
-    const res=await (await api('reviews/suggest-edit',{room,id:selected.id,focus:$('words').value,model},AbortSignal.timeout(120000))).json();
+    const res=await (await api('reviews/suggest-edit',{room,id:selected.id,focus:$('words').value,model:reviewer},AbortSignal.timeout(120000))).json();
     data=await (await api(endpoint)).json();
     status(res.status==='pending'?'Visual review is running. Check again shortly.':
            res.status==='failed'?'Visual review failed. Your draft is saved.':'Visual review ready.');
@@ -551,6 +553,17 @@ function showDataCase(report){
 async function open(){
   const [detail,settings]=await Promise.all([endpoint,'status'].map(async p=>(await api(p)).json()));
   data=detail;$('brand').textContent=settings.name;
+  const drawers=settings.drawers||[], drawerKey='autofig.review.drawer';
+  const choose=id=>{
+    const d=drawers.find(x=>x.id===id&&x.connected)||drawers.find(x=>x.id===settings.defaultDrawer&&x.connected)||drawers.find(x=>x.connected);
+    if(d){model=d.id;provider=d.provider;}
+  };
+  choose(localStorage.getItem(drawerKey));
+  $('drawer').replaceChildren(...drawers.map(d=>{
+    const option=make('option',d.name+(d.connected?'':' (not connected)'));
+    option.value=d.id;option.disabled=!d.connected;option.selected=d.id===model;return option;
+  }));
+  $('drawer').onchange=()=>{choose($('drawer').value);localStorage.setItem(drawerKey,model);};
   if(data.automatedChain){
     const grading=document.querySelector('.grading'),optional=make('details');
     grading.before(optional);optional.append(make('summary','Optional detailed grade'),grading);

@@ -144,3 +144,47 @@ class ComparisonTransport(unittest.TestCase):
                 self.assertEqual(transport.call_count,2)
             finally:
                 server.shutdown()
+
+
+class ClaudeStudioDrawer(unittest.TestCase):
+    def test_studio_draws_with_claude_on_the_same_request_and_reports_both_drawers(self):
+        import harness
+        approved=dict(op='panel',id='p',kind='array',title='Valid Values',values=[1,2])
+        seen={}
+
+        def stream(prompt,usage,**options):
+            seen.update(options,prompt=prompt)
+            yield '```json\n'+json.dumps(approved)+'\n```'
+            usage({'output_tokens':40})
+
+        def post_turn(origin,**changes):
+            payload=dict(provider='anthropic',model='claude-opus-5-5',studio=True,session='first',
+                         reviewRoom='first',text='Draw the values.',scene=[],recent=[])
+            payload.update(changes)
+            return Request(origin+'/api/turn',json.dumps(payload).encode(),
+                           headers={'Origin':origin,'Content-Type':'application/json'})
+
+        with TemporaryDirectory() as folder,patch.dict(os.environ,{'AUTOFIG_REVIEW_DB':str(Path(folder)/'reviews.sqlite')}):
+            with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server,patch('app.stream_anthropic',side_effect=stream), \
+                    patch('app.claude_auth.status',return_value={'connected':True}):
+                threading.Thread(target=server.serve_forever,daemon=True).start()
+                origin=f'http://127.0.0.1:{server.server_port}'
+                try:
+                    with urlopen(post_turn(origin)) as response:
+                        result=[json.loads(line) for line in response]
+                    with self.assertRaises(Exception) as mismatch:
+                        urlopen(post_turn(origin,model='gpt-6.2-sol'))
+                    with urlopen(Request(origin+'/api/status',headers={'Origin':origin})) as response:
+                        status=json.loads(response.read())
+                finally:
+                    server.shutdown()
+            self.assertEqual(result[-2]['command'],approved)
+            self.assertEqual(mismatch.exception.code,400)
+            # Claude receives the instructions and input that Sol would receive for this turn.
+            self.assertEqual(seen['instructions'],harness.for_turn(seen['prompt']))
+            self.assertEqual((seen['model'],seen['effort'],seen['time_limit']),('claude-opus-5-5','medium',180))
+            self.assertEqual([d['provider'] for d in status['drawers']],['anthropic','direct'])
+            self.assertEqual(status['defaultDrawer'],'claude-opus-5-5')
+            with database() as db:
+                attempt=db.execute('SELECT * FROM studio_draws').fetchone()
+                self.assertEqual(json.loads(attempt['stream'])['usage'],{'output_tokens':40})
