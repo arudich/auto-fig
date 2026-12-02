@@ -1,6 +1,7 @@
 """Draw the same prompts with different library contracts and record cost, latency and code size.
 
 Usage: .venv/bin/python evaluation/engineering/library-ablation/run.py STUDY --prompts id ... [--models claude sol] [--cap 3.0]
+Prompts come from STUDY/prompts.json when it exists, otherwise from the engineering bank.
 Arms: studio (what Review Studio sends for a new figure), current (the earlier block contract), and any
 STUDY/contracts/ARM.md such as core and primitives. Every attempt is saved
 under STUDY/runs, including failures. Existing records are kept, so a rerun only fills gaps.
@@ -146,7 +147,9 @@ def main():
     args = parser.parse_args()
     if args.replay:
         return replay(args.study)
-    bank = {p['id']: p for p in json.loads((ROOT / 'evaluation/engineering/prompts.json').read_text())}
+    # A study can carry its own prompts, such as storyboard versions of bank topics.
+    local = args.study / 'prompts.json'
+    bank = {p['id']: p for p in json.loads((local if local.exists() else ROOT / 'evaluation/engineering/prompts.json').read_text())}
     for done in (args.study / 'runs').glob('*--claude*.json') if (args.study / 'runs').is_dir() else ():
         saved = json.loads(done.read_text())
         spent[0] += 0 if saved.get('replayOf') else saved.get('costUsd') or 0
