@@ -1,0 +1,106 @@
+{
+ "prompt": "sb-qr",
+ "domain": "Linear algebra",
+ "passage": "Make a storyboard that explains QR factorization of a 2×2 matrix by Gram–Schmidt, geometrically. Go step by step: the two original columns as arrows, normalizing the first, removing its shadow from the second, normalizing what is left, reading the entries of R off those steps, and checking that Q times R rebuilds the original columns. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.",
+ "arm": "studio",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "4b2e85fbea0e",
+ "instructionsSha256": "099fb0f0bef44068fbced99fde134e93938877601d3b5e5d2d8a08ec8e7b0f37",
+ "instructionChars": 5949,
+ "started": "2026-12-02T20:55:36.886655+00:00",
+ "usage": {
+  "input_tokens": 1638,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 2593,
+  "output_tokens_details": {
+   "reasoning_tokens": 739
+  },
+  "total_tokens": 4231,
+  "attribution": {
+   "items": {
+    "msg_0e787c428ddb8464016b1085c9574887d2bfcf01e99781d14f": {
+     "input_tokens": 246,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 246,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0e787c428ddb8464016b1085da196887d2999bdd8fc89df50c": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 1854,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 1854
+      }
+     ]
+    },
+    "rs_0e787c428ddb8464016b1085d4fd0087d29caca27b7036732c": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_0e787c428ddb8464016b1085da091087d28785f59ab734c05c": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 223
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1390,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "QR Factorization by Gram–Schmidt",
+   "height": 652,
+   "program": "const K=colors.black.ink,N=colors.neutral.ink,F=colors.neutral.fill,B=colors.blue.ink,T=colors.teal.ink; const cards=[[20,10],[346,10],[672,10],[20,334],[346,334],[672,334]]; function card(i,title){const [x,y]=cards[i]; fig.rect({x,y,width:308,height:306,fill:'white',stroke:F,rx:12}); fig.circle(x+24,y+25,12,K); fig.text(x+24,y+25,String(i+1),14,'white','middle','bold'); fig.text(x+45,y+25,title,18,K,'start','bold'); const pt=(a,b)=>[x+a,y+b], p=(a,b)=>pt(128+32*a,193-32*b); const text=(a,b,s,c=K,n=16,align='start',weight)=>fig.text(x+a,y+b,s,n,c,align,weight); const rule=(a,b,c,d,col=N,width=1)=>fig.line(pt(a,b),pt(c,d),col,width); const arrow=(a,b,col)=>fig.arrow(p(...a),p(...b),col); const guide=(a,b,col=N)=>fig.guide(p(...a),p(...b),col); function axes(){rule(49,193,267,193,N,0.8); rule(128,211,128,48,N,0.8); for(let j=1;j<=4;j++){rule(128+32*j,190,128+32*j,196,N,0.8);rule(125,193-32*j,131,193-32*j,N,0.8);} text(270,193,'$x$',N,13);text(128,43,'$y$',N,13,'middle');text(134,205,'$0$',N,12);fig.circle(...p(0,0),2,K);} function band(){fig.rect({x:x+10,y:y+219,width:288,height:77,fill:F,rx:8});} return {pt,p,text,rule,arrow,guide,axes,band};} const O=[0,0],A=[2,2],D=[2,4],S=[3,3],U=[-1,1],e=1/Math.sqrt(2),E=[e,e],G=[-e,e]; function corner(c){fig.path([c.p(2.82,2.82),c.p(2.64,3),c.p(2.82,3.18)],N,'none',1.3);} let c=card(0,'Draw the Two Columns'); c.axes(); c.arrow(O,A,K);c.arrow(O,D,K);c.text(201,130,'$a_1$');c.text(201,65,'$a_2$');c.band();c.text(154,242,'$a_1=(2,2),\\\\quad a_2=(2,4)$',K,17,'middle');c.text(154,276,'Both columns start at the origin.',K,15,'middle'); c=card(1,'Make the First Arrow Unit');c.axes();c.guide(O,A);fig.circle(...c.p(...A),3,K);c.arrow(O,E,B);c.text(200,130,'$a_1$',K);c.text(150,178,'$q_1$',B);c.band();c.text(154,242,'$q_1=a_1/\\\\|a_1\\\\|=(1,1)/\\\\sqrt{2}$',B,17,'middle');c.text(154,276,'Divide by $2\\\\sqrt{2}$; keep the direction.',K,15,'middle'); c=card(2,'Remove the Shadow');c.axes();c.arrow(O,D,K);c.arrow(O,S,B);c.arrow(S,D,T);corner(c);c.text(173,55,'$a_2$',K);c.text(226,109,'$s$',B);c.text(226,68,'$u_2$',T);c.band();c.text(22,239,'Shadow: $s=(q_1\\\\cdot a_2)q_1=(3,3)$',B,16);c.text(22,266,'Left over: $u_2=a_2-s=(-1,1)$',T,16);c.text(22,287,'The leftover is perpendicular to $q_1$.',K,14); c=card(3,'Make the Leftover Unit');c.axes();c.guide(O,U,T);fig.circle(...c.p(...U),3,T);c.arrow(O,G,T);c.arrow(O,E,B);c.text(84,150,'$u_2$',T,15,'end');c.text(94,180,'$q_2$',T,16,'end');c.text(156,168,'$q_1$',B);fig.path([c.p(-0.13,0.13),c.p(0,0.26),c.p(0.13,0.13)],N,'none',1.3);c.band();c.text(154,242,'$q_2=u_2/\\\\sqrt{2}=(-1,1)/\\\\sqrt{2}$',T,17,'middle');c.text(154,276,'$Q=[\\\\,q_1\\\\;q_2\\\\,]$: two orthonormal columns.',K,15,'middle'); c=card(4,'Read the Weights in R');c.text(22,65,'First length',B,15);c.text(286,65,'$r_{11}=\\\\|a_1\\\\|=2\\\\sqrt{2}$',B,17,'end');c.text(22,98,'Shadow weight',B,15);c.text(286,98,'$r_{12}=q_1\\\\cdot a_2=3\\\\sqrt{2}$',B,17,'end');c.text(22,131,'Leftover length',T,15);c.text(286,131,'$r_{22}=\\\\|u_2\\\\|=\\\\sqrt{2}$',T,17,'end');c.rule(22,152,286,152,F,2);c.text(154,172,'Weights for $a_1$ and $a_2$, by column',K,15,'middle');c.text(75,221,'$R=$',K,21,'middle');fig.path([c.pt(116,193),c.pt(108,193),c.pt(108,248),c.pt(116,248)],K,'none',1.5);fig.path([c.pt(229,193),c.pt(237,193),c.pt(237,248),c.pt(229,248)],K,'none',1.5);c.text(143,207,'$2\\\\sqrt{2}$',B,19,'middle');c.text(201,207,'$3\\\\sqrt{2}$',B,19,'middle');c.text(143,234,'$0$',K,19,'middle');c.text(201,234,'$\\\\sqrt{2}$',T,19,'middle');c.text(154,276,'$a_1$ needs no $q_2$ component.',K,15,'middle'); c=card(5,'Rebuild Both Columns');c.axes();c.guide(O,D);c.arrow(O,S,B);c.arrow(S,D,T);fig.circle(...c.p(...A),4,B);fig.circle(...c.p(...D),3,K);c.text(199,141,'$a_1$',K);c.text(195,54,'$a_2$',K);c.text(232,94,'$s$',B);c.text(234,67,'$u_2$',T);c.band();c.text(22,239,'$2\\\\sqrt{2}q_1=(2,2)=a_1$',K,16);c.text(22,261,'$3\\\\sqrt{2}q_1+\\\\sqrt{2}q_2=(3,3)+(-1,1)$',K,16);c.text(22,284,'$=(2,4)=a_2$',K,16);c.text(286,284,'$QR=A$',K,17,'end','bold');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 17219,
+ "state": "finished",
+ "totalMs": 53381,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"QR Factorization by Gram–Schmidt\",\n  \"height\": 652,\n  \"program\": \"const K=colors.black.ink,N=colors.neutral.ink,F=colors.neutral.fill,B=colors.blue.ink,T=colors.teal.ink; const cards=[[20,10],[346,10],[672,10],[20,334],[346,334],[672,334]]; function card(i,title){const [x,y]=cards[i]; fig.rect({x,y,width:308,height:306,fill:'white',stroke:F,rx:12}); fig.circle(x+24,y+25,12,K); fig.text(x+24,y+25,String(i+1),14,'white','middle','bold'); fig.text(x+45,y+25,title,18,K,'start','bold'); const pt=(a,b)=>[x+a,y+b], p=(a,b)=>pt(128+32*a,193-32*b); const text=(a,b,s,c=K,n=16,align='start',weight)=>fig.text(x+a,y+b,s,n,c,align,weight); const rule=(a,b,c,d,col=N,width=1)=>fig.line(pt(a,b),pt(c,d),col,width); const arrow=(a,b,col)=>fig.arrow(p(...a),p(...b),col); const guide=(a,b,col=N)=>fig.guide(p(...a),p(...b),col); function axes(){rule(49,193,267,193,N,0.8); rule(128,211,128,48,N,0.8); for(let j=1;j<=4;j++){rule(128+32*j,190,128+32*j,196,N,0.8);rule(125,193-32*j,131,193-32*j,N,0.8);} text(270,193,'$x$',N,13);text(128,43,'$y$',N,13,'middle');text(134,205,'$0$',N,12);fig.circle(...p(0,0),2,K);} function band(){fig.rect({x:x+10,y:y+219,width:288,height:77,fill:F,rx:8});} return {pt,p,text,rule,arrow,guide,axes,band};} const O=[0,0],A=[2,2],D=[2,4],S=[3,3],U=[-1,1],e=1/Math.sqrt(2),E=[e,e],G=[-e,e]; function corner(c){fig.path([c.p(2.82,2.82),c.p(2.64,3),c.p(2.82,3.18)],N,'none',1.3);} let c=card(0,'Draw the Two Columns'); c.axes(); c.arrow(O,A,K);c.arrow(O,D,K);c.text(201,130,'$a_1$');c.text(201,65,'$a_2$');c.band();c.text(154,242,'$a_1=(2,2),\\\\\\\\quad a_2=(2,4)$',K,17,'middle');c.text(154,276,'Both columns start at the origin.',K,15,'middle'); c=card(1,'Make the First Arrow Unit');c.axes();c.guide(O,A);fig.circle(...c.p(...A),3,K);c.arrow(O,E,B);c.text(200,130,'$a_1$',K);c.text(150,178,'$q_1$',B);c.band();c.text(154,242,'$q_1=a_1/\\\\\\\\|a_1\\\\\\\\|=(1,1)/\\\\\\\\sqrt{2}$',B,17,'middle');c.text(154,276,'Divide by $2\\\\\\\\sqrt{2}$; keep the direction.',K,15,'middle'); c=card(2,'Remove the Shadow');c.axes();c.arrow(O,D,K);c.arrow(O,S,B);c.arrow(S,D,T);corner(c);c.text(173,55,'$a_2$',K);c.text(226,109,'$s$',B);c.text(226,68,'$u_2$',T);c.band();c.text(22,239,'Shadow: $s=(q_1\\\\\\\\cdot a_2)q_1=(3,3)$',B,16);c.text(22,266,'Left over: $u_2=a_2-s=(-1,1)$',T,16);c.text(22,287,'The leftover is perpendicular to $q_1$.',K,14); c=card(3,'Make the Leftover Unit');c.axes();c.guide(O,U,T);fig.circle(...c.p(...U),3,T);c.arrow(O,G,T);c.arrow(O,E,B);c.text(84,150,'$u_2$',T,15,'end');c.text(94,180,'$q_2$',T,16,'end');c.text(156,168,'$q_1$',B);fig.path([c.p(-0.13,0.13),c.p(0,0.26),c.p(0.13,0.13)],N,'none',1.3);c.band();c.text(154,242,'$q_2=u_2/\\\\\\\\sqrt{2}=(-1,1)/\\\\\\\\sqrt{2}$',T,17,'middle');c.text(154,276,'$Q=[\\\\\\\\,q_1\\\\\\\\;q_2\\\\\\\\,]$: two orthonormal columns.',K,15,'middle'); c=card(4,'Read the Weights in R');c.text(22,65,'First length',B,15);c.text(286,65,'$r_{11}=\\\\\\\\|a_1\\\\\\\\|=2\\\\\\\\sqrt{2}$',B,17,'end');c.text(22,98,'Shadow weight',B,15);c.text(286,98,'$r_{12}=q_1\\\\\\\\cdot a_2=3\\\\\\\\sqrt{2}$',B,17,'end');c.text(22,131,'Leftover length',T,15);c.text(286,131,'$r_{22}=\\\\\\\\|u_2\\\\\\\\|=\\\\\\\\sqrt{2}$',T,17,'end');c.rule(22,152,286,152,F,2);c.text(154,172,'Weights for $a_1$ and $a_2$, by column',K,15,'middle');c.text(75,221,'$R=$',K,21,'middle');fig.path([c.pt(116,193),c.pt(108,193),c.pt(108,248),c.pt(116,248)],K,'none',1.5);fig.path([c.pt(229,193),c.pt(237,193),c.pt(237,248),c.pt(229,248)],K,'none',1.5);c.text(143,207,'$2\\\\\\\\sqrt{2}$',B,19,'middle');c.text(201,207,'$3\\\\\\\\sqrt{2}$',B,19,'middle');c.text(143,234,'$0$',K,19,'middle');c.text(201,234,'$\\\\\\\\sqrt{2}$',T,19,'middle');c.text(154,276,'$a_1$ needs no $q_2$ component.',K,15,'middle'); c=card(5,'Rebuild Both Columns');c.axes();c.guide(O,D);c.arrow(O,S,B);c.arrow(S,D,T);fig.circle(...c.p(...A),4,B);fig.circle(...c.p(...D),3,K);c.text(199,141,'$a_1$',K);c.text(195,54,'$a_2$',K);c.text(232,94,'$s$',B);c.text(234,67,'$u_2$',T);c.band();c.text(22,239,'$2\\\\\\\\sqrt{2}q_1=(2,2)=a_1$',K,16);c.text(22,261,'$3\\\\\\\\sqrt{2}q_1+\\\\\\\\sqrt{2}q_2=(3,3)+(-1,1)$',K,16);c.text(22,284,'$=(2,4)=a_2$',K,16);c.text(286,284,'$QR=A$',K,17,'end','bold');\"\n}",
+ "codeChars": 3984,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

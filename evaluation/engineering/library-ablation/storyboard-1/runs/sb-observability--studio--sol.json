@@ -1,0 +1,106 @@
+{
+ "prompt": "sb-observability",
+ "domain": "Dynamics and control",
+ "passage": "Make a storyboard that explains observability with two carts joined by a spring when only one position is measured. Show two different internal states whose measurements match for all time, why the sensor cannot tell them apart, what the observability test says about it, and how moving or adding a sensor fixes it. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.",
+ "arm": "studio",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "4b2e85fbea0e",
+ "instructionsSha256": "099fb0f0bef44068fbced99fde134e93938877601d3b5e5d2d8a08ec8e7b0f37",
+ "instructionChars": 5949,
+ "started": "2026-12-02T20:55:43.731543+00:00",
+ "usage": {
+  "input_tokens": 1608,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 2726,
+  "output_tokens_details": {
+   "reasoning_tokens": 918
+  },
+  "total_tokens": 4334,
+  "attribution": {
+   "items": {
+    "msg_0305a12ff0962c97016b1085d02a4c87d29673024941fb757d": {
+     "input_tokens": 216,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 216,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0305a12ff0962c97016b1085e6b8e487d289f803a3aff94133": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 1808,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 1808
+      }
+     ]
+    },
+    "rs_0305a12ff0962c97016b1085dd351087d29645110d1f85cc83": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_0305a12ff0962c97016b1085e6a79887d29fac4f1992bbe5e1": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 402
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1390,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Which Position Reveals Both Carts?",
+   "height": 773,
+   "program": "const N=colors.neutral,K=colors.black,A=colors.blue,B=colors.purple,S=colors.teal; const txt=(x,y,s,z=15,c=K,a='start',b)=>fig.text(x,y,s,z,c,a,b); const card=(x,y,width,height)=>fig.rect({x,y,width,height,fill:'white',stroke:N.fill,rx:12}); const rule=(x,y,w)=>fig.line([x,y],[x+w,y],N.fill,1.5); const heading=(x,y,n,s)=>{fig.circle(x+11,y,11,N.fill);txt(x+11,y,n,13,K,'middle','bold');txt(x+32,y,s,20,K,'start','bold');}; const spring=(l,r,y)=>{const pts=[[l,y],[l+9,y]];for(let i=0;i<16;i++)pts.push([l+13+(r-l-26)*i/15,y+(i%2?8:-8)]);pts.push([r-9,y],[r,y]);fig.path(pts,N.ink,'none',1.7);}; const cart=(x,y,s,c)=>{fig.rect({x:x-24,y:y-15,width:48,height:29,fill:c.fill,stroke:c.ink,rx:4});txt(x,y,s,15,c,'middle','bold');fig.circle(x-13,y+18,4,N.ink);fig.circle(x+13,y+18,4,N.ink);}; const setup=(x,spread,c,title,state)=>{const mid=x+229,y=116; txt(x+11,74,title,16,c,'start','bold');fig.line([x+25,y+23],[x+432,y+23],N.ink,1);spring(mid-spread+24,mid+spread-24,y);cart(mid-spread,y,'L',c);cart(mid+spread,y,'R',c);txt(mid,81,'S',15,S,'middle','bold');fig.guide([mid,91],[mid,y-5],S);fig.circle(mid,y,4.7,S.ink);txt(mid,162,state,15,c,'middle');}; card(22,12,956,216);heading(40,37,'1','Start With Two Different Spring States');txt(950,37,'Free carts · $m_L=m_R=1$ kg · $k=2$ N/m',15,N,'end');rule(40,55,920);fig.line([500,65],[500,174],N.fill,1.5);setup(35,91,A,'State A · Spring At Rest Length','$x_L(0)=1,\\quad x_R(0)=1$ m');setup(507,116,B,'State B · Spring Stretched','$x_L(0)=0.5,\\quad x_R(0)=1.5$ m');rule(40,178,920);txt(42,194,'Both carts initially move right at $0.25$ m/s in both states. Positions are displacements from spring-rest reference locations.',15);txt(42,214,'Midpoint $q=(x_L+x_R)/2=1+0.25t$ in both; half-stretch $r=(x_R-x_L)/2$ is $0$ in A and $0.5\\cos(2t)$ in B.',15);\nconst trace=(pts,c,dashed)=>{const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2)).join(' ');draw('path',{d,fill:'none',stroke:c.ink,'stroke-width':dashed?2.6:3.5,'stroke-dasharray':dashed?'7 5':'none','stroke-linecap':'round','stroke-linejoin':'round'});}; const q=t=>1+.25*t; const series=(x,moved)=>{const L=x+62,R=x+435,T=338,D=465;const at=(t,y)=>[L+(R-L)*t/3,D-(D-T)*y/2.5];txt(L,321,'S position (m)',14,S,'start','bold');trace([[x+229,321],[x+254,321]],A,false);txt(x+261,321,'State A',14,A);trace([[x+331,321],[x+356,321]],B,true);txt(x+363,321,'State B',14,B);for(const y of [0,.5,1,1.5,2,2.5]){fig.line(at(0,y),at(3,y),N.fill,1);txt(L-9,at(0,y)[1],String(y),13,N,'end');}for(const t of [0,1,2,3]){fig.line(at(t,0),at(t,2.5),N.fill,1);txt(at(t,0)[0],D+14,String(t),13,N,'middle');}fig.line(at(0,0),at(3,0),N.ink,1);fig.line(at(0,0),at(0,2.5),N.ink,1);txt(R,D+32,'Time $t$ (s) →',14,N,'end');const pts=fn=>Array.from({length:181},(_,i)=>at(i/60,fn(i/60)));trace(pts(q),A,false);trace(pts(t=>q(t)-(moved?.5*Math.cos(2*t):0)),B,true);};\nconst panel=(x,moved)=>{card(x,241,468,410);heading(x+16,265,moved?'3':'2',moved?'Move S To The Left Cart':'Track The Spring Midpoint');txt(x+17,294,moved?'$y_S=x_L=q-r$   ·   Spring motion reaches S':'$y_S=q$   ·   Opposite cart motions cancel at S',15);series(x,moved);rule(x+16,506,436);txt(x+17,524,'Observability Test',16,K,'start','bold');txt(x+449,524,moved?'Rank 4 of 4':'Rank 2 of 4',16,K,'end','bold');txt(x+17,548,moved?'$D=(q-r,\\ \\dot q-\\dot r,\\ 4r,\\ 4\\dot r)$':'$D=(q,\\ \\dot q,\\ 0,\\ 0)$',16);txt(x+17,572,moved?'At $t=0$: A gives $(1,0.25,0,0)$; B gives $(0.5,0.25,2,0)$.':'At $t=0$: both give $(1,0.25,0,0)$.',14);txt(x+17,594,moved?'All four state components can be recovered.':'Neither spring state component reaches the sensor.',14);rule(x+16,606,436);txt(x+17,624,'$D=(y_S,\\dot y_S,\\ddot y_S,y_S^{(3)})$ from $(q,\\dot q,r,\\dot r)$',14,N);txt(x+17,642,'Dynamics: $\\ddot q=0,\\quad \\ddot r=-4r$.',14,N);}; panel(22,false);panel(510,true);\ncard(22,663,956,94);heading(40,686,'4','Keep S At The Midpoint And Add A Cart Sensor');txt(43,720,'$S$: midpoint $q$',16,S,'start','bold');txt(223,720,'$S_2$: left cart $x_L$',16,S,'start','bold');fig.arrow([404,720],[442,720],N);txt(457,720,'$r=q-x_L$:  $0$ m in A,  $0.5$ m in B at $t=0$',16);txt(457,743,'The two traces and their slopes give the full state. Rank 4 of 4.',14);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 23033,
+ "state": "finished",
+ "totalMs": 56192,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Which Position Reveals Both Carts?\",\n  \"height\": 773,\n  \"program\": \"const N=colors.neutral,K=colors.black,A=colors.blue,B=colors.purple,S=colors.teal; const txt=(x,y,s,z=15,c=K,a='start',b)=>fig.text(x,y,s,z,c,a,b); const card=(x,y,width,height)=>fig.rect({x,y,width,height,fill:'white',stroke:N.fill,rx:12}); const rule=(x,y,w)=>fig.line([x,y],[x+w,y],N.fill,1.5); const heading=(x,y,n,s)=>{fig.circle(x+11,y,11,N.fill);txt(x+11,y,n,13,K,'middle','bold');txt(x+32,y,s,20,K,'start','bold');}; const spring=(l,r,y)=>{const pts=[[l,y],[l+9,y]];for(let i=0;i<16;i++)pts.push([l+13+(r-l-26)*i/15,y+(i%2?8:-8)]);pts.push([r-9,y],[r,y]);fig.path(pts,N.ink,'none',1.7);}; const cart=(x,y,s,c)=>{fig.rect({x:x-24,y:y-15,width:48,height:29,fill:c.fill,stroke:c.ink,rx:4});txt(x,y,s,15,c,'middle','bold');fig.circle(x-13,y+18,4,N.ink);fig.circle(x+13,y+18,4,N.ink);}; const setup=(x,spread,c,title,state)=>{const mid=x+229,y=116; txt(x+11,74,title,16,c,'start','bold');fig.line([x+25,y+23],[x+432,y+23],N.ink,1);spring(mid-spread+24,mid+spread-24,y);cart(mid-spread,y,'L',c);cart(mid+spread,y,'R',c);txt(mid,81,'S',15,S,'middle','bold');fig.guide([mid,91],[mid,y-5],S);fig.circle(mid,y,4.7,S.ink);txt(mid,162,state,15,c,'middle');}; card(22,12,956,216);heading(40,37,'1','Start With Two Different Spring States');txt(950,37,'Free carts · $m_L=m_R=1$ kg · $k=2$ N/m',15,N,'end');rule(40,55,920);fig.line([500,65],[500,174],N.fill,1.5);setup(35,91,A,'State A · Spring At Rest Length','$x_L(0)=1,\\\\quad x_R(0)=1$ m');setup(507,116,B,'State B · Spring Stretched','$x_L(0)=0.5,\\\\quad x_R(0)=1.5$ m');rule(40,178,920);txt(42,194,'Both carts initially move right at $0.25$ m/s in both states. Positions are displacements from spring-rest reference locations.',15);txt(42,214,'Midpoint $q=(x_L+x_R)/2=1+0.25t$ in both; half-stretch $r=(x_R-x_L)/2$ is $0$ in A and $0.5\\\\cos(2t)$ in B.',15);\\nconst trace=(pts,c,dashed)=>{const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2)).join(' ');draw('path',{d,fill:'none',stroke:c.ink,'stroke-width':dashed?2.6:3.5,'stroke-dasharray':dashed?'7 5':'none','stroke-linecap':'round','stroke-linejoin':'round'});}; const q=t=>1+.25*t; const series=(x,moved)=>{const L=x+62,R=x+435,T=338,D=465;const at=(t,y)=>[L+(R-L)*t/3,D-(D-T)*y/2.5];txt(L,321,'S position (m)',14,S,'start','bold');trace([[x+229,321],[x+254,321]],A,false);txt(x+261,321,'State A',14,A);trace([[x+331,321],[x+356,321]],B,true);txt(x+363,321,'State B',14,B);for(const y of [0,.5,1,1.5,2,2.5]){fig.line(at(0,y),at(3,y),N.fill,1);txt(L-9,at(0,y)[1],String(y),13,N,'end');}for(const t of [0,1,2,3]){fig.line(at(t,0),at(t,2.5),N.fill,1);txt(at(t,0)[0],D+14,String(t),13,N,'middle');}fig.line(at(0,0),at(3,0),N.ink,1);fig.line(at(0,0),at(0,2.5),N.ink,1);txt(R,D+32,'Time $t$ (s) →',14,N,'end');const pts=fn=>Array.from({length:181},(_,i)=>at(i/60,fn(i/60)));trace(pts(q),A,false);trace(pts(t=>q(t)-(moved?.5*Math.cos(2*t):0)),B,true);};\\nconst panel=(x,moved)=>{card(x,241,468,410);heading(x+16,265,moved?'3':'2',moved?'Move S To The Left Cart':'Track The Spring Midpoint');txt(x+17,294,moved?'$y_S=x_L=q-r$   ·   Spring motion reaches S':'$y_S=q$   ·   Opposite cart motions cancel at S',15);series(x,moved);rule(x+16,506,436);txt(x+17,524,'Observability Test',16,K,'start','bold');txt(x+449,524,moved?'Rank 4 of 4':'Rank 2 of 4',16,K,'end','bold');txt(x+17,548,moved?'$D=(q-r,\\\\ \\\\dot q-\\\\dot r,\\\\ 4r,\\\\ 4\\\\dot r)$':'$D=(q,\\\\ \\\\dot q,\\\\ 0,\\\\ 0)$',16);txt(x+17,572,moved?'At $t=0$: A gives $(1,0.25,0,0)$; B gives $(0.5,0.25,2,0)$.':'At $t=0$: both give $(1,0.25,0,0)$.',14);txt(x+17,594,moved?'All four state components can be recovered.':'Neither spring state component reaches the sensor.',14);rule(x+16,606,436);txt(x+17,624,'$D=(y_S,\\\\dot y_S,\\\\ddot y_S,y_S^{(3)})$ from $(q,\\\\dot q,r,\\\\dot r)$',14,N);txt(x+17,642,'Dynamics: $\\\\ddot q=0,\\\\quad \\\\ddot r=-4r$.',14,N);}; panel(22,false);panel(510,true);\\ncard(22,663,956,94);heading(40,686,'4','Keep S At The Midpoint And Add A Cart Sensor');txt(43,720,'$S$: midpoint $q$',16,S,'start','bold');txt(223,720,'$S_2$: left cart $x_L$',16,S,'start','bold');fig.arrow([404,720],[442,720],N);txt(457,720,'$r=q-x_L$:  $0$ m in A,  $0.5$ m in B at $t=0$',16);txt(457,743,'The two traces and their slopes give the full state. Rank 4 of 4.',14);\"\n}",
+ "codeChars": 4196,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "prompt": "sb-clt",
+ "domain": "Probability and inference",
+ "passage": "Make a storyboard that explains the central limit theorem with skewed sensor errors. Start from single errors, then show how the distribution of batch means changes as the batch grows, why the skew fades, how fast the spread shrinks, and what stays skewed no matter how large the batch is. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.",
+ "arm": "studio",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "4b2e85fbea0e",
+ "instructionsSha256": "099fb0f0bef44068fbced99fde134e93938877601d3b5e5d2d8a08ec8e7b0f37",
+ "instructionChars": 5949,
+ "started": "2026-12-02T20:55:12.379642+00:00",
+ "usage": {
+  "input_tokens": 1606,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 2601,
+  "output_tokens_details": {
+   "reasoning_tokens": 982
+  },
+  "total_tokens": 4207,
+  "attribution": {
+   "items": {
+    "msg_095efad67997c1ae016b1085b0cba487d2b8c2f41c42d580c7": {
+     "input_tokens": 214,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 214,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_095efad67997c1ae016b1085c98f5087d2af716544dab4f5b9": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 1619,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 1619
+      }
+     ]
+    },
+    "rs_095efad67997c1ae016b1085bed89087d2aafb43964aa0137f": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_095efad67997c1ae016b1085c97ce087d29204e0f6404d6445": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 466
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1390,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Averaging Tames Thermometer Skew",
+   "height": 925,
+   "program": "const N=colors.neutral,B=colors.black,O=colors.orange,U=colors.blue,T=colors.teal; const txt=(x,y,s,size=15,c=B,a='start',bold=false)=>fig.text(x,y,s,size,c,a,bold?'bold':undefined); const rect=(x,y,width,height,fill,rx=0)=>fig.rect({x,y,width,height,fill,rx}); const line=(x1,y1,x2,y2,c=N,w=1)=>fig.line([x1,y1],[x2,y2],c,w); const ticksA=[-2,0,2,4,6],ticksB=[-4,-2,0,2,4]; const A=v=>120+(v+3)*30.6, S=v=>493+(v+4)*30; const num=v=>String(v).replace('-','−');\nrect(25,16,950,83,N.fill,12); txt(43,37,'Thermometer A',19,B,'start',true); txt(43,62,'Error = reading − true temperature. Model each error as $X-2$ °C, with $X$ exponential of mean 2.',16); txt(43,83,'Errors are independent with the same distribution: mean 0 °C, standard deviation 2 °C, and a long right tail.',15);\ntxt(39,126,'Batch',16,B,'start',true); txt(39,148,'size',14,N); txt(120,126,'Mean Error in °C',17,B,'start',true); txt(120,148,'Same axes • bracket = ±1 SD',14,N); txt(493,126,'Mean Error in SD Units',17,B,'start',true); line(494,148,517,148,N.ink,1.3); txt(524,148,'Normal reference',14,N); fig.circle(796,126,4.5,T.ink); txt(808,126,'One +6 °C Error',16,B,'start',true); txt(791,148,'Other errors average 0',14,N);\nconst ns=[1,4,16,64], sd=['2','1','0.5','0.25'], sk=['2','1','0.5','0.25'], pull=['6','1.5','0.375','0.09375']; const norm=z=>Math.exp(-z*z/2)/Math.sqrt(2*Math.PI); function profile(map,lo,hi,density,base,scale,c){const p=[]; for(let j=0;j<=420;j++){const v=lo+(hi-lo)*j/420;p.push([map(v),base-scale*density(v)]);} fig.path([[map(lo),base],...p,[map(hi),base],[map(lo),base]],'none',c.fill,0); const edge=p.slice(); if(density(lo)>0.01)edge.unshift([map(lo),base]); fig.path(edge,c.ink,'none',2.2);}\nns.forEach((n,i)=>{const y=166+143*i, base=y+87, c=i===0?O:U, se=2/Math.sqrt(n); let lg=0; for(let k=1;k<n;k++) lg+=Math.log(k); const d=m=>{const q=n*(1+m/2); if(q<=0)return n===1&&q>=-1e-12?0.5:0;return Math.exp((n-1)*Math.log(q)-q-lg+Math.log(n/2));};\nline(25,y,975,y,N.ink,0.6); txt(39,y+33,'$n='+n+'$',21,c,'start',true); txt(39,y+57,i===0?'Single':'Mean',14,c); fig.guide([A(0),y+12],[A(0),base],N); fig.guide([S(0),y+12],[S(0),base],N);\nprofile(A,-2,7,d,base,45,c); profile(S,Math.max(-4,-Math.sqrt(n)),5,z=>se*d(z*se),base,72,c);\nconst ref=[]; for(let j=0;j<=240;j++){const z=-4+9*j/240;ref.push([S(z),base-72*norm(z)]);} fig.path(ref,N.ink,'none',1.3);\n[[A,-3,7,ticksA],[S,-4,5,ticksB]].forEach(([map,lo,hi,ticks])=>{line(map(lo),base,map(hi),base,N.ink); ticks.forEach(v=>{line(map(v),base,map(v),base+4,N.ink);txt(map(v),base+14,num(v),12,N,'middle');});});\nconst l=A(-se),r=A(se),by=base+30; line(l,by,r,by,c.ink,1.6);line(l,by-4,l,by+4,c.ink,1.6);line(r,by-4,r,by+4,c.ink,1.6);txt(425,by,'SD '+sd[i]+' °C',15,c,'end',true); txt(628,by,'Skewness '+sk[i],15,c,'middle',true);\nfig.circle(A(6/n),base,4.3,T.ink); txt(791,y+40,'$+6/'+n+'$',17,T);txt(791,y+66,'= +'+pull[i]+' °C',18,T,'start',true);});\nconst cardsY=750; rect(25,cardsY,310,151,U.fill,11); rect(345,cardsY,310,151,U.fill,11); rect(665,cardsY,310,151,O.fill,11);\ntxt(42,773,'Why the Skew Fades',17,B,'start',true); txt(42,802,'For independent errors, variances',15); txt(42,822,'and third central moments add.',15); txt(42,847,'Skewness $=2n/n^{3/2}=2/\\\\sqrt{n}$.',16,U,'start',true); txt(42,875,'The standardized shape tends to normal.',14);\ntxt(362,773,'How Fast the Mean Tightens',17,B,'start',true); txt(362,802,'The sum’s SD grows as $\\\\sqrt{n}$;',15); txt(362,822,'dividing by $n$ more than offsets it.',15); txt(362,847,'SD of mean $=2/\\\\sqrt{n}$ °C.',16,U,'start',true); txt(362,875,'Quadruple the batch, halve the SD.',14);\ntxt(682,773,'What Stays Skewed',17,B,'start',true); txt(682,802,'Individual errors keep that right tail',15); txt(682,822,'and skewness 2, at every batch size.',15); txt(682,847,'The +6 °C reading stays +6 °C.',15,O,'start',true); txt(682,875,'Only its contribution to the mean shrinks.',14);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 25201,
+ "state": "finished",
+ "totalMs": 53117,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Averaging Tames Thermometer Skew\",\n  \"height\": 925,\n  \"program\": \"const N=colors.neutral,B=colors.black,O=colors.orange,U=colors.blue,T=colors.teal; const txt=(x,y,s,size=15,c=B,a='start',bold=false)=>fig.text(x,y,s,size,c,a,bold?'bold':undefined); const rect=(x,y,width,height,fill,rx=0)=>fig.rect({x,y,width,height,fill,rx}); const line=(x1,y1,x2,y2,c=N,w=1)=>fig.line([x1,y1],[x2,y2],c,w); const ticksA=[-2,0,2,4,6],ticksB=[-4,-2,0,2,4]; const A=v=>120+(v+3)*30.6, S=v=>493+(v+4)*30; const num=v=>String(v).replace('-','−');\\nrect(25,16,950,83,N.fill,12); txt(43,37,'Thermometer A',19,B,'start',true); txt(43,62,'Error = reading − true temperature. Model each error as $X-2$ °C, with $X$ exponential of mean 2.',16); txt(43,83,'Errors are independent with the same distribution: mean 0 °C, standard deviation 2 °C, and a long right tail.',15);\\ntxt(39,126,'Batch',16,B,'start',true); txt(39,148,'size',14,N); txt(120,126,'Mean Error in °C',17,B,'start',true); txt(120,148,'Same axes • bracket = ±1 SD',14,N); txt(493,126,'Mean Error in SD Units',17,B,'start',true); line(494,148,517,148,N.ink,1.3); txt(524,148,'Normal reference',14,N); fig.circle(796,126,4.5,T.ink); txt(808,126,'One +6 °C Error',16,B,'start',true); txt(791,148,'Other errors average 0',14,N);\\nconst ns=[1,4,16,64], sd=['2','1','0.5','0.25'], sk=['2','1','0.5','0.25'], pull=['6','1.5','0.375','0.09375']; const norm=z=>Math.exp(-z*z/2)/Math.sqrt(2*Math.PI); function profile(map,lo,hi,density,base,scale,c){const p=[]; for(let j=0;j<=420;j++){const v=lo+(hi-lo)*j/420;p.push([map(v),base-scale*density(v)]);} fig.path([[map(lo),base],...p,[map(hi),base],[map(lo),base]],'none',c.fill,0); const edge=p.slice(); if(density(lo)>0.01)edge.unshift([map(lo),base]); fig.path(edge,c.ink,'none',2.2);}\\nns.forEach((n,i)=>{const y=166+143*i, base=y+87, c=i===0?O:U, se=2/Math.sqrt(n); let lg=0; for(let k=1;k<n;k++) lg+=Math.log(k); const d=m=>{const q=n*(1+m/2); if(q<=0)return n===1&&q>=-1e-12?0.5:0;return Math.exp((n-1)*Math.log(q)-q-lg+Math.log(n/2));};\\nline(25,y,975,y,N.ink,0.6); txt(39,y+33,'$n='+n+'$',21,c,'start',true); txt(39,y+57,i===0?'Single':'Mean',14,c); fig.guide([A(0),y+12],[A(0),base],N); fig.guide([S(0),y+12],[S(0),base],N);\\nprofile(A,-2,7,d,base,45,c); profile(S,Math.max(-4,-Math.sqrt(n)),5,z=>se*d(z*se),base,72,c);\\nconst ref=[]; for(let j=0;j<=240;j++){const z=-4+9*j/240;ref.push([S(z),base-72*norm(z)]);} fig.path(ref,N.ink,'none',1.3);\\n[[A,-3,7,ticksA],[S,-4,5,ticksB]].forEach(([map,lo,hi,ticks])=>{line(map(lo),base,map(hi),base,N.ink); ticks.forEach(v=>{line(map(v),base,map(v),base+4,N.ink);txt(map(v),base+14,num(v),12,N,'middle');});});\\nconst l=A(-se),r=A(se),by=base+30; line(l,by,r,by,c.ink,1.6);line(l,by-4,l,by+4,c.ink,1.6);line(r,by-4,r,by+4,c.ink,1.6);txt(425,by,'SD '+sd[i]+' °C',15,c,'end',true); txt(628,by,'Skewness '+sk[i],15,c,'middle',true);\\nfig.circle(A(6/n),base,4.3,T.ink); txt(791,y+40,'$+6/'+n+'$',17,T);txt(791,y+66,'= +'+pull[i]+' °C',18,T,'start',true);});\\nconst cardsY=750; rect(25,cardsY,310,151,U.fill,11); rect(345,cardsY,310,151,U.fill,11); rect(665,cardsY,310,151,O.fill,11);\\ntxt(42,773,'Why the Skew Fades',17,B,'start',true); txt(42,802,'For independent errors, variances',15); txt(42,822,'and third central moments add.',15); txt(42,847,'Skewness $=2n/n^{3/2}=2/\\\\\\\\sqrt{n}$.',16,U,'start',true); txt(42,875,'The standardized shape tends to normal.',14);\\ntxt(362,773,'How Fast the Mean Tightens',17,B,'start',true); txt(362,802,'The sum’s SD grows as $\\\\\\\\sqrt{n}$;',15); txt(362,822,'dividing by $n$ more than offsets it.',15); txt(362,847,'SD of mean $=2/\\\\\\\\sqrt{n}$ °C.',16,U,'start',true); txt(362,875,'Quadruple the batch, halve the SD.',14);\\ntxt(682,773,'What Stays Skewed',17,B,'start',true); txt(682,802,'Individual errors keep that right tail',15); txt(682,822,'and skewness 2, at every batch size.',15); txt(682,847,'The +6 °C reading stays +6 °C.',15,O,'start',true); txt(682,875,'Only its contribution to the mean shrinks.',14);\"\n}",
+ "codeChars": 3895,
+ "helpers": [
+  "circle",
+  "guide",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

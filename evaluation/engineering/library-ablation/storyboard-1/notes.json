@@ -19,5 +19,30 @@
   "advancement": "This round is the first comparison on storyboards. It can show a difference between the drawers on this kind of figure. Six prompts and one draw each cannot settle the default alone; the reader decides with all rounds in view.",
   "exposure": "The six topics leave the unused development pool.",
   "spendLimit": "$3.00 of Claude draws"
+ },
+ "findings": [
+  "First-draw figures: Sol 6 of 6, Claude 5 of 6. Claude's observability command was refused for one label, “\\sqrt2 t”, which is valid TeX; the renderer now typesets a square root written without braces, and the command renders on offline replay. All 12 figures are shown.",
+  "Time and size, median of six: Claude 116 s, 11,900 output tokens, 5,500 characters of drawing code, $0.28 a figure ($1.66 in all). Sol 55 s, 2,700 output tokens, 4,100 characters.",
+  "The two rules approved before this round held in every figure: no phrase below 14 units, and every headline has 50 characters or fewer (Claude 41 to 47, Sol 32 to 41).",
+  "Shape, seen by Claude in the pictures: Claude drew a grid of six or seven numbered frames in every figure, each with a picture and a caption under it (277 to 537 words a figure). Sol drew three to six numbered steps as rows or cards with more typeset equations (233 to 345 words).",
+  "Mathematics checked by Claude against the labels: the lock-in product and filter bandwidth, the batch-mean spread and skew and the 22% tail, both QR examples, both finite-element systems and their solved temperatures, both observability models, and the first EM responsibility. No error found. Sol's EM numbers after round one were not recomputed.",
+  "Layout defects seen by Claude, after the renderer fixes below. Claude, clt: “One batch of 4 readings (mm)” lies on “mean 2.5”; three rows of text were placed in room for two and neither label has a clear spot. Claude, qr: a unit circle runs through the first caption line in frames 2 and 5; the line is outlined in place. Sol, lock-in: the heading “03 Low-Pass Filter” and the filter note sit tight under the frequency axis titles. Sol, qr: the label $q_1$ touches its arrow in frame 2.",
+  "Renderer changes made after the draws, from looking at these figures (commit ecb6ec0): Unicode subscripts in a plain label were drawn by a fallback font as specks (Claude, qr and fem) and are now drawn small and low in the page's face; a ring outline counts as a stroke for the label mover; an unbraced square root is typeset. The figures shown are the final render of the saved commands.",
+  "No reader score yet."
+ ],
+ "limits": [
+  "No paired baseline, one draw per prompt and drawer, six prompts.",
+  "One of Claude's six figures is an offline replay of a refused draw.",
+  "The renderer changed after the draws.",
+  "The prompts name the steps to show, so they test how each drawer lays out a given story more than how it chooses one.",
+  "No figure here is graded by Claude. The observations above are visible marks, not a ranking."
+ ],
+ "inference": {
+  "sb-lock-in": "Multiplying by the reference turns the matched tone into DC; the filter removes everything else; the wrong phase reads low.",
+  "sb-clt": "Batch means narrow as 1/√n and lose skew as 1/√n, while single errors stay skewed.",
+  "sb-em": "EM gives the ambiguous point a share of each cluster and refits with those shares; k-means gives it whole to one.",
+  "sb-fem": "Each element adds a 2×2 block; shared nodes add up in the global matrix; fixed ends make it solvable.",
+  "sb-qr": "R holds the lengths and shadows found while making the columns perpendicular unit arrows; Q times R rebuilds the columns.",
+  "sb-observability": "The midpoint reading is the same for a stretched and an unstretched spring for all time; a sensor on one cart tells them apart."
  }
 }
