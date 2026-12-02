@@ -20,7 +20,8 @@ const runs={sol:[],claude:[]},busy={sol:false,claude:false};
 const columns=Object.fromEntries(ARMS.map(arm=>{
   const el=$('col-'+arm);
   return [arm,{el,svg:el.querySelector('svg'),select:el.querySelector('.runs'),meta:el.querySelector('.run-meta'),
-    empty:el.querySelector('.empty'),button:el.querySelector('.draw-one'),frame:el.querySelector('.figure-frame')}];
+    empty:el.querySelector('.empty'),button:el.querySelector('.draw-one'),retry:el.querySelector('.retry'),
+    frame:el.querySelector('.figure-frame'),shown:null,issues:[]}];
 }));
 const current=()=>info.figures[index];
 
@@ -37,6 +38,26 @@ function describe(run){
   return parts.filter(Boolean).join(' · ');
 }
 
+// Review Studio rejects a panel whose labels fail this check; record the same diagnostics here.
+async function layoutIssues(commands){
+  const panels=[...scenes(commands).values()].filter(p=>p.op==='panel'&&['vector','state-rows','frames','composition'].includes(p.kind));
+  if(!panels.length)return [];
+  const {images}=await (await api('render',{panels})).json();
+  const issues=[];
+  panels.forEach((command,i)=>{try{checkPanelLayout(command,images[i]);}catch(error){
+    if(error?.message?.startsWith('Label layout:'))issues.push({command,message:error.message});}});
+  return issues;
+}
+function needsRetry(run,issues){
+  return !!run&&(run.state!=='finished'||!run.commands?.length||run.rejected?.length>0||issues.length>0);
+}
+function showRetry(arm){
+  const col=columns[arm],run=col.shown;
+  col.retry.hidden=!needsRetry(run,col.issues)||!ready(arm);
+  col.retry.disabled=busy[arm];
+  col.retry.textContent=(run?.rejected?.length||col.issues.length)?'Retry with layout guidance':'Retry drawing';
+}
+
 function scenes(commands){
   const scene=new Map();
   for(const command of commands||[]){try{apply(scene,command);}catch(error){console.warn(error);}}
@@ -45,6 +66,7 @@ function scenes(commands){
 
 async function show(arm,run){
   const col=columns[arm];
+  col.shown=run||null;col.issues=[];
   col.meta.textContent=describe(run);
   col.meta.classList.toggle('error',run?.state==='failed');
   const scene=scenes(run?.commands);
@@ -57,14 +79,18 @@ async function show(arm,run){
     col.plate=new Plate(col.svg);
     try{await col.plate.restore(scene,current().title);}
     catch(error){col.meta.textContent+=' · Render failed: '+error.message;}
+    try{col.issues=await layoutIssues(run.commands);}catch(error){console.warn(error);}
+    if(col.issues.length&&col.shown===run)col.meta.textContent+=' · Review Studio would reject this: '+col.issues[0].message;
   }
+  showRetry(arm);
 }
 
 function fillRuns(arm){
   const col=columns[arm],live=runs[arm].filter(r=>!r.replayOf).map(r=>r.id);
   const when=run=>new Date(run.started).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
-  col.select.replaceChildren(...runs[arm].map(run=>new Option(
-    (run.replayOf?'Replay of attempt '+(live.indexOf(run.replayOf)+1):'Attempt '+(live.indexOf(run.id)+1))+' · '+when(run),run.id)).reverse());
+  const label=run=>run.replayOf?'Replay of attempt '+(live.indexOf(run.replayOf)+1):
+    'Attempt '+(live.indexOf(run.id)+1)+(run.retryOf?' (retry with guidance)':'');
+  col.select.replaceChildren(...runs[arm].map(run=>new Option(label(run)+' · '+when(run),run.id)).reverse());
   col.select.hidden=!runs[arm].length;
 }
 
@@ -112,12 +138,14 @@ function updateButtons(){
   for(const arm of ARMS){
     columns[arm].button.disabled=busy[arm]||!ready(arm);
     columns[arm].button.textContent=busy[arm]?'Drawing…':runs[arm].length?'Draw again':'Draw';
+    showRetry(arm);
   }
   $('drawBoth').disabled=ARMS.some(a=>busy[a])||!ARMS.some(ready);
 }
 
-async function draw(arm){
+async function draw(arm,retry=false){
   const f=current(),col=columns[arm];
+  const retryOf=retry?col.shown?.id:undefined,layoutIssues=retry?col.issues.map(({command,message})=>({command,message})):undefined;
   busy[arm]=true;updateButtons();
   col.svg.hidden=true;col.empty.hidden=false;col.empty.textContent=NAMES[arm]+' is thinking…';
   col.meta.classList.remove('error');col.meta.textContent='';
@@ -126,7 +154,7 @@ async function draw(arm){
   let saved=null;
   try{
     const res=await api('compare/draw',{arm,room:f.room,revision:f.revision,effort:$('effort').value,
-      model:arm==='claude'?$('claudeModel').value.trim()||undefined:undefined});
+      model:arm==='claude'?$('claudeModel').value.trim()||undefined:undefined,retryOf,layoutIssues});
     const reader=res.body.pipeThrough(new TextDecoderStream()).getReader();
     let tail='';
     while(true){
@@ -139,9 +167,10 @@ async function draw(arm){
         if(event.type==='modelText')col.empty.textContent=NAMES[arm]+' is writing the drawing…';
         if(event.type==='error')col.meta.textContent='Error: '+event.message;
         if(event.type==='command'){
-          try{checkPanelLayout(event.command,event.svg);}catch(error){warnings.push(error.message);}
+          try{checkPanelLayout(event.command,event.svg);}
+          catch(error){if(error?.message?.startsWith('Label layout:'))warnings.push({command:event.command,message:error.message});}
           const next=new Map(scene);
-          try{if(!apply(next,event.command))continue;}catch(error){warnings.push(error.message);continue;}
+          try{if(!apply(next,event.command))continue;}catch(error){console.warn(error);continue;}
           await plate.update(next,f.title,event.command,event.svg);
           scene.clear();for(const [k,v] of next)scene.set(k,v);
           col.svg.hidden=false;col.empty.hidden=true;
@@ -163,7 +192,8 @@ async function draw(arm){
     f.runs[arm]=saved;
     if(f===current()){
       runs[arm].push(saved);fillRuns(arm);
-      col.meta.textContent=describe(saved)+(saved.error?' · '+saved.error:'')+(warnings.length?' · Layout: '+warnings[0]:'');
+      col.shown=saved;col.issues=warnings;
+      col.meta.textContent=describe(saved)+(saved.error?' · '+saved.error:'')+(warnings.length?' · Review Studio would reject this: '+warnings[0].message:'');
       col.meta.classList.toggle('error',saved.state==='failed');
       const reason=saved.error||saved.rejected?.[0]?.message;
       if(!scene.size)col.empty.textContent='No figure'+(reason?'. '+reason:'');
@@ -203,6 +233,7 @@ async function start(){
 for(const arm of ARMS){
   const col=columns[arm];
   col.button.onclick=()=>draw(arm);
+  col.retry.onclick=()=>draw(arm,true);
   col.select.onchange=()=>show(arm,runs[arm].find(r=>r.id===col.select.value));
   col.frame.onclick=()=>{if(!col.svg.hidden)zoom(col.svg);};
 }

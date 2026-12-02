@@ -38,6 +38,46 @@ WHERE l.rn = 1 AND l.value = 'slide-ready'
 ORDER BY l.created"""
 
 
+# Copied from web/review.js so a retry here sends what Review Studio's retry sends.
+LAYOUT_GUIDANCE = ('Preserve the original objective and evidence. Give labels more room in their own blocks, '
+                   'use short section headings, and reserve a gutter between adjacent labels.')
+
+
+def layout_context(rejected):
+    """Python form of review.js layoutContextFor: each diagnostic and, while it fits, the rejected source."""
+    context = ('The local renderer rejected these commands. Address each diagnostic and return valid replacements. '
+               'Keep the original objective, evidence, and already accepted panels.\n')
+    for item in rejected[:4]:
+        command = item['command']
+        context += (str(command.get('id') or 'unidentified') + ' (' + str(command.get('kind') or command.get('op') or 'command')
+                    + '): ' + item['message'][:300] + '\n')
+        source = json.dumps(command, ensure_ascii=False, separators=(',', ':'))
+        if len(context) + len(source) < 10000:
+            context += 'Rejected panel source: ' + source + '\n'
+    return context
+
+
+def retry_recent(source, layout_issues):
+    """The recent lines of Review Studio's first-draw retry for this failed attempt."""
+    rejected = list(source.get('rejected') or []) + list(layout_issues)
+    if not rejected and source.get('state') == 'finished' and source.get('commands'):
+        raise ValueError('This attempt produced an accepted figure; there is nothing to retry.')
+    recent = [LAYOUT_GUIDANCE]
+    if rejected:
+        recent.append(layout_context(rejected))
+    return '\n'.join(recent)[-48000:].split('\n')
+
+
+def _layout_issues(value):
+    if not isinstance(value, list) or len(value) > 8:
+        raise ValueError('Expected at most eight layout diagnostics.')
+    for item in value:
+        if (not isinstance(item, dict) or not isinstance(item.get('command'), dict)
+                or not isinstance(item.get('message'), str) or len(item['message']) > 2000):
+            raise ValueError('Each layout diagnostic needs its command and message.')
+    return value
+
+
 def _folder(room, revision):
     return STORE / 'runs' / review_studio.token(room) / review_studio.token(revision)
 
@@ -68,16 +108,16 @@ def find(room, revision):
     return dict(row)
 
 
-def request(row):
-    """The exact (input, instructions) pair a fresh Review Studio draw would send."""
+def request(row, recent=()):
+    """The exact (input, instructions) pair a fresh Review Studio draw, or its retry, would send."""
     text = question(row)
     case = data_reporting.case_for_room(row['room'])
     if case:
         spec, dataset, _, _ = data_reporting.review_case(case)
-        context = data_reporting.drawer_context(spec, dataset, [], [], spec['prompt'], spec['prompt'])
+        context = data_reporting.drawer_context(spec, dataset, list(recent), [], spec['prompt'], spec['prompt'])
     else:
         dataset = None
-        context = harness.input_context([], [], text, text, compact=True)
+        context = harness.input_context(list(recent), [], text, text, compact=True)
     return context, harness.for_turn(context), dataset
 
 
@@ -115,7 +155,7 @@ def strip_fences(chunks, note):
         note['fencesStripped'] = True
 
 
-def draw(arm, room, revision, events, *, effort='high', claude_model=None):
+def draw(arm, room, revision, events, *, effort='high', claude_model=None, retry_of=None, layout_issues=()):
     """Validate now; return a generator of the studio's drawing events that saves the attempt."""
     if arm not in ARMS:
         raise ValueError('Unknown comparison arm.')
@@ -124,7 +164,13 @@ def draw(arm, room, revision, events, *, effort='high', claude_model=None):
     if claude_model is not None and not re.fullmatch(r'claude-[a-z0-9.-]{1,60}', claude_model):
         raise ValueError('Invalid Claude model ID.')
     row = find(room, revision)
-    context, instructions, dataset = request(row)
+    recent = []
+    if retry_of is not None:
+        source = json.loads((_folder(row['room'], row['revision']) / (review_studio.token(retry_of) + '.json')).read_text())
+        if source['arm'] != arm:
+            raise ValueError('Retry an attempt from the same drawer.')
+        recent = retry_recent(source, _layout_issues(list(layout_issues)))
+    context, instructions, dataset = request(row, recent)
     model = SOL_MODEL if arm == 'sol' else (claude_model or CLAUDE_MODEL)
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     record = dict(schema='autofig.model-comparison.v1', id=f'{arm}-{stamp}', arm=arm, model=model,
@@ -134,6 +180,8 @@ def draw(arm, room, revision, events, *, effort='high', claude_model=None):
                   inputSha256=_content_file('inputs', context, '.json'),
                   instructionsSha256=_content_file('instructions', instructions, '.md'),
                   started=datetime.now(timezone.utc).isoformat(), usage={}, commands=[], rejected=[])
+    if retry_of is not None:
+        record.update(retryOf=retry_of, retryKind='layout guidance', layoutIssues=list(layout_issues), recent=recent)
     return _stream(arm, row, record, context, instructions, dataset, events, model, effort)
 
 
@@ -216,7 +264,7 @@ def replay(room, revision, run, events):
 
 def summary(record):
     keep = ('id', 'arm', 'model', 'effort', 'state', 'error', 'firstTextMs', 'firstPanelMs', 'totalMs',
-            'usage', 'commands', 'rejected', 'started', 'fencesStripped', 'replayOf')
+            'usage', 'commands', 'rejected', 'started', 'fencesStripped', 'replayOf', 'retryOf')
     result = {k: record.get(k) for k in keep}
     result['hasPng'] = (_folder(record['room'], record['revision']) / (record['id'] + '.png')).exists()
     return result

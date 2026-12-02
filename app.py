@@ -343,7 +343,8 @@ class Handler(SimpleHTTPRequestHandler):
         if arm=="sol" and not auth.status():
             raise ValueError("Connect ChatGPT first.")
         stream=model_compare.draw(arm,data["room"],data["revision"],events,effort=data.get("effort","high"),
-                                  claude_model=data.get("model"))
+                                  claude_model=data.get("model"),retry_of=data.get("retryOf"),
+                                  layout_issues=data.get("layoutIssues",[]))
         self.send_response(200)
         self.send_header("Content-Type","application/x-ndjson")
         self.send_header("Cache-Control","no-store")

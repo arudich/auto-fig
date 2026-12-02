@@ -87,6 +87,36 @@ class ModelComparisonChecks(unittest.TestCase):
         with self.assertRaises(ValueError):
             model_compare.replay('graph-diffusion', 'initial', replay['id'], app.events)
 
+    def test_retry_sends_review_studios_layout_guidance_and_diagnostics(self):
+        bad = dict(PANEL, values='not a list')
+        sent = []
+        for arm in ('sol', 'claude'):
+            self.run_arm(arm, [json.dumps(bad)], sent)
+        first = {r['arm']: r for r in model_compare.runs('graph-diffusion', 'initial')}
+        issue = {'command': dict(PANEL, id='other', kind='vector'), 'message': 'Label layout: “x” runs outside the panel.'}
+        for arm in ('sol', 'claude'):
+            name = 'stream_http' if arm == 'sol' else 'stream_anthropic'
+            with patch.object(model_compare, name, self.fake([json.dumps(PANEL)], sent)):
+                list(model_compare.draw(arm, 'graph-diffusion', 'initial', app.events,
+                                        retry_of=first[arm]['id'], layout_issues=[issue]))
+        sol_retry, claude_retry = (json.loads(prompt) for prompt, _ in sent[2:])
+        self.assertEqual(sol_retry, claude_retry)
+        expected = model_compare.retry_recent(
+            json.loads((model_compare._folder('graph-diffusion', 'initial') / (first['sol']['id'] + '.json')).read_text()), [issue])
+        self.assertEqual(sol_retry['recent'], expected)
+        self.assertEqual(expected[0], model_compare.LAYOUT_GUIDANCE)
+        text = '\n'.join(expected)
+        self.assertIn('active (array): ', text)
+        self.assertIn('other (vector): Label layout:', text)
+        self.assertIn('Rejected panel source: {"op":"panel","id":"active"', text)
+        self.assertEqual(sol_retry['text'], sol_retry['originalObjective'])
+        retry = model_compare.runs('graph-diffusion', 'initial')[-1]
+        self.assertEqual((retry['retryOf'], retry['state'], len(retry['commands'])), (first['claude']['id'], 'finished', 1))
+        with self.assertRaisesRegex(ValueError, 'nothing to retry'):
+            model_compare.draw('claude', 'graph-diffusion', 'initial', app.events, retry_of=retry['id'])
+        with self.assertRaisesRegex(ValueError, 'same drawer'):
+            model_compare.draw('sol', 'graph-diffusion', 'initial', app.events, retry_of=retry['id'])
+
     def test_only_currently_approved_revisions_can_be_drawn_or_judged(self):
         rooms.post('feedback', dict(room='graph-diffusion', id='d2', revision='initial', kind='decision', value='revise'))
         self.assertEqual(model_compare.approved(), [])
