@@ -147,6 +147,26 @@ class VectorTests(unittest.TestCase):
         group=next(node for node in ElementTree.fromstring(vector_layout(typeset)[0]).iter('{http://www.w3.org/2000/svg}g') if node.get('role')=='img')
         shift=float(group[0].get('transform').split('(')[1].split()[0])
         self.assertTrue(420<shift<460 and group[0].get('stroke') is None,group[0].get('transform'))
+        # A dot under a label does not hold it: the label moves off the line, clear of the dots,
+        # and a label in a wide shaded region moves inside that region.
+        scatter=dict(kind='vector',height=260,program="""
+            fig.rect({x:300,y:40,width:400,height:200,fill:'#fde2c4'});
+            fig.line([100,150],[900,150],colors.teal,2);
+            fig.circle(430,150,4,colors.blue);fig.circle(430,128,4,colors.blue);
+            fig.text(430,150,'Band label',20);
+        """)
+        band={node.text:node for node in ElementTree.fromstring(vector_layout(scatter)[0]).iter('{http://www.w3.org/2000/svg}text')}['Band label']
+        self.assertEqual((band.get('stroke'),float(band.get('y'))>160),(None,True))
+        # A label drawn on another label moves clear of it. A number keeps its place.
+        stacked=dict(kind='vector',height=260,program="""
+            fig.text(400,100,'A long first label here',20);
+            fig.text(410,106,'second',16);
+            fig.text(400,200,'Axis note beside a tick',20);
+            fig.text(400,204,'0.5',16);
+        """)
+        placed={node.text:node for node in ElementTree.fromstring(vector_layout(stacked)[0]).iter('{http://www.w3.org/2000/svg}text')}
+        self.assertNotEqual(placed['second'].get('y'),'106')
+        self.assertEqual((placed['A long first label here'].get('y'),placed['0.5'].get('y')),('100','204'))
         # A typeset formula is an obstacle: the label does not move onto it.
         formula=dict(kind='vector',height=260,program="""
             fig.line([100,150],[900,150],colors.teal,2);

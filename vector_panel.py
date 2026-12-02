@@ -423,7 +423,7 @@ def finish_svg(svg, width, height, *, trim):
                 rx = float(node.get('r', node.get('rx', 0)))
                 ry = float(node.get('r', node.get('ry', 0)))
                 tops.append(cy - ry)
-                fills.append((cx - rx * .7, cy - ry * .7, cx + rx * .7, cy + ry * .7, node.get('fill', '#000000')))
+                fills.append((cx - rx, cy - ry, cx + rx, cy + ry, node.get('fill', '#000000')))
             elif tag == 'g':  # A typeset math label: its baseline is known, its height is not.
                 shift = re.search(r'translate\(\s*(\S+?)[ ,]+(\S+?)\s*\)', node[0].get('transform', '')) if len(node) else None
                 tops.append(float(shift.group(2)) + dy - 26 if shift else 0)
@@ -442,38 +442,55 @@ def finish_svg(svg, width, height, *, trim):
         except (TypeError, ValueError, IndexError):
             measured = False
     overlap = lambda p, q: p[0] < q[2] and q[0] < p[2] and p[1] < q[3] and q[1] < p[3]
-    for item in texts:
+    fills = [f for f in fills if f[4] not in ('none', 'transparent')]
+    # Two labels drawn over each other: their boxes share more than a sliver, and they are not copies.
+    over = lambda p, q: (min(p[2], q[2]) - max(p[0], q[0]) > 3 and min(p[3], q[3]) - max(p[1], q[1]) > 3
+                         and max(abs(p[0] - q[0]), abs(p[1] - q[1]), abs(p[2] - q[2]), abs(p[3] - q[3])) > 3)
+    area = lambda item: (item[1][2] - item[1][0]) * (item[1][3] - item[1][1])
+    for item in sorted(texts, key=area):   # Of two labels that collide, the smaller one moves.
         node, box, clip, formula = item
         ink = node if formula is None else node[0]   # The element that carries the glyphs.
         crossing = [(a, b, pale) for a, b, pale in segments if _crosses(a, b, box)]
-        if ink.get('stroke') or not crossing:
+        # A number is a tick or a data value: it keeps its place when another label lands on it.
+        words = node.get('aria-label') if formula else ''.join(node.itertext())
+        clash = [] if re.fullmatch(r'[\s$+−\-.,\d%π/]*', words or '') else [other[1] for other in texts if other is not item and over(box, other[1])]
+        if ink.get('stroke') or not (crossing or clash):
             continue
-        cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
-        behind = [fill for x0, y0, x1, y1, fill in fills if x0 <= cx <= x1 and y0 <= cy <= y1
-                  and fill not in ('none', 'transparent')]
         w, h = box[2] - box[0], box[3] - box[1]
-        # A free label moves off a dark line to the nearest clear spot. A label inside a shape, one
-        # line of a fitted block, or a label that only a pale grid line crosses stays where it is.
-        if not behind and not node.get('font-family') and not all(pale for a, b, pale in crossing):
-            reach = 2.2 * h + .6 * w
+        # The shapes that hold the whole label, smallest last. A dot under a label does not hold it.
+        holds = lambda f, b: f[0] - 2 <= b[0] and b[2] <= f[2] + 2 and f[1] - 2 <= b[1] and b[3] <= f[3] + 2
+        homes = sorted((f for f in fills if holds(f, box)), key=lambda f: -(f[2] - f[0]) * (f[3] - f[1]))
+        home = homes[-1] if homes else None
+        behind = [f[4] for f in homes]
+        # A label in a box or node belongs there and stays. A label in a wide region moves inside it.
+        roomy = home is None or (home[3] - home[1] > 3.5 * h and home[2] - home[0] > 1.5 * w)
+        # A free label moves off a dark line to the nearest clear spot. One line of a fitted block,
+        # or a label that only a pale grid line crosses, stays where it is.
+        if roomy and not node.get('font-family') and (clash or not all(pale for a, b, pale in crossing)):
+            if home:
+                clip = (max(clip[0], home[0]), max(clip[1], home[1]), min(clip[2], home[2]), min(clip[3], home[3]))
+            reach = 3.2 * h
             near = [(a, b, pale) for a, b, pale in segments if min(a[0], b[0]) < box[2] + reach and max(a[0], b[0]) > box[0] - reach
                     and min(a[1], b[1]) < box[3] + reach and max(a[1], b[1]) > box[1] - reach]
             others = [other[1] for other in texts if other is not item]
-            steps = [(0, -.9 * h), (0, .9 * h), (0, -1.4 * h), (0, 1.4 * h), (-.35 * w, 0), (.35 * w, 0),
-                     (.6 * w, -.9 * h), (-.6 * w, -.9 * h), (.6 * w, .9 * h), (-.6 * w, .9 * h),
-                     (-.6 * w, 0), (.6 * w, 0), (0, -2 * h), (0, 2 * h)]
+            # A move stays within two label heights up or down and three sideways, so the label
+            # still reads as belonging to its mark.
+            steps = [(0, -.9 * h), (0, .9 * h), (0, -1.4 * h), (0, 1.4 * h), (-1.5 * h, 0), (1.5 * h, 0),
+                     (1.5 * h, -.9 * h), (-1.5 * h, -.9 * h), (1.5 * h, .9 * h), (-1.5 * h, .9 * h),
+                     (-3 * h, 0), (3 * h, 0), (0, -2 * h), (0, 2 * h)]
             # The shortest straight moves that clear the dark strokes now in the label.
             dark = [(a, b) for a, b, pale in crossing if not pale]
-            xs = [x for a, b in dark for x in (a[0], b[0])]
-            ys = [y for a, b in dark for y in (a[1], b[1])]
+            xs = [x for a, b in dark for x in (a[0], b[0])] + [x for other in clash for x in (other[0], other[2])]
+            ys = [y for a, b in dark for y in (a[1], b[1])] + [y for other in clash for y in (other[1], other[3])]
             steps = [(0, min(ys) - box[3] - 4), (0, max(ys) - box[1] + 4), (max(xs) - box[0] + 5, 0), (min(xs) - box[2] - 5, 0)] + steps
-            steps = sorted((s for s in steps if abs(s[0]) <= .6 * w + 1 and abs(s[1]) <= 2 * h + 1),
+            steps = sorted((s for s in steps if abs(s[0]) <= 3 * h + 1 and abs(s[1]) <= 2 * h + 1),
                            key=lambda s: s[0] * s[0] + s[1] * s[1])
             for mx, my in steps:
                 moved = (box[0] + mx, box[1] + my, box[2] + mx, box[3] + my)
                 if (moved[0] < clip[0] + 2 or moved[1] < clip[1] + 2 or moved[2] > clip[2] - 2 or moved[3] > clip[3] - 2
                         or any(_crosses(a, b, moved) for a, b, pale in near if not pale)
-                        or any(overlap((moved[0] - 2, moved[1] - 2, moved[2] + 2, moved[3] + 2), other) for other in others)):
+                        or any(overlap((moved[0] - 2, moved[1] - 2, moved[2] + 2, moved[3] + 2), other) for other in others)
+                        or any(overlap(moved, f) and not holds(f, moved) for f in fills)):
                     continue
                 if formula is None:
                     node.set('x', str(round(float(node.get('x', 0)) + mx, 2)))
@@ -482,10 +499,10 @@ def finish_svg(svg, width, height, *, trim):
                     ink.set('transform', f'translate({round(formula[0] + mx, 2)} {round(formula[1] + my, 2)}) scale(1 -1)')
                 item[1] = moved
                 break
-            else:
-                behind = ['#ffffff']
             if item[1] is not box and not any(_crosses(a, b, item[1]) for a, b, pale in near):
                 continue
+        if not crossing:
+            continue   # An outline does not help one label that sits on another.
         ink.attrib.update({'stroke': behind[-1] if behind else '#ffffff', 'stroke-width': '4',
                            'stroke-linejoin': 'round', 'paint-order': 'stroke'})
     start = int(min(tops) - 10) if trim and measured and tops else 0

@@ -10,8 +10,12 @@ class LayoutAuditTests(unittest.TestCase):
                    program="fig.text(200,60,'Alpha label',18); fig.text(200,120,'Beta label',18);")
         found=layout_audit.audit_command(clean)
         self.assertEqual((found['overlaps'],found['clipped'],found['words'],found['labels']),([],[],6,2))
+        # The renderer moves one of two free labels that collide, so nothing is left to report.
         crowded=dict(clean,program="fig.text(200,60,'Alpha label',18); fig.text(215,66,'Beta label',18);")
-        self.assertEqual(layout_audit.audit_command(crowded)['overlaps'],[['Alpha label','Beta label']])
+        self.assertEqual(layout_audit.audit_command(crowded)['overlaps'],[])
+        # Two labels in one small box have nowhere to go. The audit reports them.
+        boxed=dict(clean,program="draw('rect',{x:140,y:40,width:170,height:50,fill:'#eef3f8'});"+crowded['program'])
+        self.assertEqual(layout_audit.audit_command(boxed)['overlaps'],[['Alpha label','Beta label']])
         cut=dict(kind='vector',height=200,fitLabels=False,views=[{'label':'A'},{'label':'B'}],
                  program="draw('text',{x:w-10,y:80,'font-size':18},'Runs past the edge of its view');")
         self.assertEqual(layout_audit.audit_command(cut)['clipped'],['Runs past the edge of its view']*2)

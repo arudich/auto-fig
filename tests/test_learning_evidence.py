@@ -77,7 +77,10 @@ class LearningEvidenceTests(unittest.TestCase):
         from export_trial import export
         if not browser_executable():
             self.skipTest(browser_unavailable())
-        program="""fig.text(0,40,'Clipped μ',22); fig.text(150,90,'First',20);
+        # Each colliding pair sits in a small box, so the renderer cannot move a label clear.
+        program="""draw('rect',{x:100,y:70,width:110,height:40,fill:'#eef3f8'});
+                   draw('rect',{x:400,y:196,width:100,height:48,fill:'#eef3f8'});
+                   fig.text(0,40,'Clipped μ',22); fig.text(150,90,'First',20);
                    fig.text(152,90,'Second',20); fig.text(800,150,'Clear',20);
                    fig.text(450,220,'$x^2$',24); fig.text(450,220,'Term',24);"""
         record=dict(commands=[dict(op='panel',id='main',title='Probe',kind='vector',program=program)])
@@ -122,7 +125,7 @@ class LearningEvidenceTests(unittest.TestCase):
         if not browser_executable():
             self.skipTest(browser_unavailable())
         spec=dict(op='panel',id='main',kind='vector',title='Stroke Audit',height=220,program="""
-            draw('rect',{x:300,y:32,width:300,height:36,fill:'#eef3f8'});
+            draw('rect',{x:240,y:32,width:180,height:36,fill:'#eef3f8'});
             fig.line([10,50],[900,50],'#253445',2);
             fig.text(330,50,'Over the Path',21);
             fig.line([10,130],[900,130],'#dce5ec',2);
