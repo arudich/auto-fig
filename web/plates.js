@@ -155,7 +155,9 @@ export class Plate {
     svg.setAttribute('aria-label',headline);
     svg.replaceChildren(root);
     const afterHeadline=headlineLabel(root,headline);
-    let y=afterHeadline+7;
+    // The headline returns the baseline of a next line. Start the figure one short gap under the
+    // headline itself, so the title and its evidence read as one unit.
+    let y=afterHeadline-16;
     const first=specs[0];
     const hasSubtitle=first?.titleRole==='subtitle' ||
       (specs.length===1 && first?.kind==='butterfly' && !first.titleRole);

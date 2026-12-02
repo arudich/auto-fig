@@ -3,6 +3,7 @@ from functools import lru_cache
 import base64
 from io import BytesIO
 import json
+from xml.etree import ElementTree
 import math
 from pathlib import Path
 import re
@@ -171,11 +172,13 @@ def vector_layout(panel, *, canvas_width=1000, roles=None):
     keys = ('height','program','views','viewBounds','data','fitLabels','headline')
     spec = {key:panel[key] for key in keys if key in panel}
     encoded = json.dumps(spec, ensure_ascii=True, allow_nan=False, separators=(',',':'))
-    return _vector_layout(encoded, canvas_width, encoded_palette, roles is not None)
+    # Only a drawer's own top-level program is trimmed. Typed panels keep the height they declared.
+    return _vector_layout(encoded, canvas_width, encoded_palette, roles is not None,
+                          roles is None and panel.get('kind') == 'vector')
 
 
 @lru_cache(maxsize=48)
-def _vector_layout(encoded, canvas_width, encoded_palette, embedded):
+def _vector_layout(encoded, canvas_width, encoded_palette, embedded, trim=False):
     panel = json.loads(encoded)
     height=panel.get('height',600)
     source=panel.get('program')
@@ -236,7 +239,8 @@ def _vector_layout(encoded, canvas_width, encoded_palette, embedded):
     if not fit_labels and any(mark[0]=='viewport' for mark in marks):
         from vector_labels import fit_viewport_text
         marks = fit_viewport_text(marks,canvas_width,height,nudge_only=True)
-    return marks_svg(marks, height, canvas_width=canvas_width, fit_labels=fit_labels), height
+    return finish_svg(marks_svg(marks, height, canvas_width=canvas_width, fit_labels=fit_labels),
+                      canvas_width, height, trim=trim)
 
 
 def raster_grid(parent, attrs, index):
@@ -276,6 +280,102 @@ def raster_grid(parent, attrs, index):
         SubElement(region,'rect',dict(zip(geometry,map(str,clip))))
         image['clip-path']=f'url(#{ident})'
     SubElement(parent,'image',image)
+
+
+SVG_NS = 'http://www.w3.org/2000/svg'
+NUMBER = re.compile(r'-?\d*\.?\d+(?:e-?\d+)?')
+
+
+def _leaves(node, dx=0.0, dy=0.0):
+    for child in node:
+        tag = child.tag.split('}')[-1]
+        if tag == 'svg':
+            yield from _leaves(child, dx + float(child.get('x', 0)), dy + float(child.get('y', 0)))
+        elif tag == 'g' and child.get('role') != 'img':
+            yield from _leaves(child, dx, dy)
+        elif tag != 'defs':
+            yield tag, child, dx, dy
+
+
+def _crosses(a, b, box):
+    """Does the segment from a to b pass through the box?"""
+    t0, t1, dx, dy = 0.0, 1.0, b[0] - a[0], b[1] - a[1]
+    for p, q in ((-dx, a[0] - box[0]), (dx, box[2] - a[0]), (-dy, a[1] - box[1]), (dy, box[3] - a[1])):
+        if p == 0:
+            if q < 0:
+                return False
+            continue
+        t = q / p
+        t0, t1 = (max(t0, t), t1) if p < 0 else (t0, min(t1, t))
+        if t0 > t1:
+            return False
+    return True
+
+
+def finish_svg(svg, width, height, *, trim):
+    """Keep text readable where a stroke runs through it, and close the empty band under the headline.
+
+    A label crossed by a line or curve gets an outline in the color behind it. With trim, the view
+    starts just above the first mark, so the gap between the headline and the figure is the same
+    for every drawing. Shapes the renderer cannot measure leave the view as drawn.
+    """
+    from vector_labels import text_box
+    ElementTree.register_namespace('', SVG_NS)
+    root = ElementTree.fromstring(svg)
+    number = lambda node, key: float(node.get(key, 0))
+    texts, segments, fills, tops, measured = [], [], [], [], True
+    for tag, node, dx, dy in _leaves(root):
+        try:
+            if tag == 'text':
+                label = ''.join(node.itertext())
+                box = text_box(node.attrib, label) if label.strip() else None
+                if box:
+                    box = (box[0] + 3 + dx, box[1] + 2 + dy, box[2] - 3 + dx, box[3] - 2 + dy)
+                    texts.append((node, box))
+                    tops.append(box[1])
+            elif tag == 'line':
+                a = (number(node, 'x1') + dx, number(node, 'y1') + dy)
+                b = (number(node, 'x2') + dx, number(node, 'y2') + dy)
+                segments.append((a, b))
+                tops.append(min(a[1], b[1]))
+            elif tag in ('polyline', 'polygon'):
+                values = [float(v) for v in NUMBER.findall(node.get('points', ''))]
+                points = [(x + dx, y + dy) for x, y in zip(values[::2], values[1::2])]
+                if points:
+                    tops.append(min(y for _, y in points))
+                if tag == 'polyline' and node.get('stroke', 'none') != 'none':
+                    segments.extend(zip(points, points[1:]))
+            elif tag == 'rect':
+                x, y, w, h = (number(node, key) for key in ('x', 'y', 'width', 'height'))
+                tops.append(y + dy)
+                fills.append((x + dx, y + dy, x + dx + w, y + dy + h, node.get('fill', '#000000')))
+            elif tag in ('circle', 'ellipse'):
+                cx, cy = number(node, 'cx') + dx, number(node, 'cy') + dy
+                rx = float(node.get('r', node.get('rx', 0)))
+                ry = float(node.get('r', node.get('ry', 0)))
+                tops.append(cy - ry)
+                fills.append((cx - rx * .7, cy - ry * .7, cx + rx * .7, cy + ry * .7, node.get('fill', '#000000')))
+            elif tag == 'g':  # A typeset math label: its baseline is known, its height is not.
+                shift = re.search(r'translate\(\s*\S+[ ,]+(\S+?)\s*\)', node[0].get('transform', '')) if len(node) else None
+                tops.append(float(shift.group(1)) + dy - 26 if shift else 0)
+            else:
+                measured = False
+        except (TypeError, ValueError):
+            measured = False
+    for node, box in texts:
+        if node.get('stroke') or not any(_crosses(a, b, box) for a, b in segments):
+            continue
+        cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+        behind = [fill for x0, y0, x1, y1, fill in fills if x0 <= cx <= x1 and y0 <= cy <= y1
+                  and fill not in ('none', 'transparent')]
+        node.attrib.update({'stroke': behind[-1] if behind else '#ffffff', 'stroke-width': '4',
+                            'stroke-linejoin': 'round', 'paint-order': 'stroke'})
+    start = int(min(tops) - 10) if trim and measured and tops else 0
+    if start >= 8:
+        height -= start
+        root.set('viewBox', f'0 {start} {width} {height}')
+        root.set('height', str(height))
+    return ElementTree.tostring(root, encoding='unicode'), height
 
 
 def marks_svg(marks, canvas_height, *, canvas_width=1000, fit_labels=False):

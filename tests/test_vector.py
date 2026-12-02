@@ -110,6 +110,29 @@ class VectorTests(unittest.TestCase):
         self.assertNotEqual(look['Blue label'][0],dark)
         self.assertEqual(look['1'][0],'#ffffff')
 
+    def test_a_label_crossed_by_a_line_is_outlined_and_the_empty_top_band_is_trimmed(self):
+        from vector_panel import vector_layout
+        figure=dict(kind='vector',height=300,program="""
+            fig.rect({x:300,y:120,width:200,height:60,fill:colors.blue.fill,stroke:colors.blue.ink});
+            fig.line([100,150],[900,150],colors.orange,2);
+            fig.text(200,150,'On the line',18);
+            fig.text(400,150,'In the box',18);
+            fig.text(200,220,'Clear label',18);
+        """)
+        svg,height=vector_layout(figure)
+        art=ElementTree.fromstring(svg)
+        look={node.text:node for node in art.iter('{http://www.w3.org/2000/svg}text')}
+        self.assertEqual((look['On the line'].get('stroke'),look['On the line'].get('paint-order')),('#ffffff','stroke'))
+        self.assertEqual(look['In the box'].get('stroke'),look['In the box'].getparent().find('{*}rect').get('fill')
+                         if hasattr(look['In the box'],'getparent') else art.find('{*}rect').get('fill'))
+        self.assertIsNone(look['Clear label'].get('stroke'))
+        # The first mark starts at y=120, so the view starts 10 units above it.
+        self.assertEqual((height,art.get('viewBox'),art.get('height')),(190,'0 110 1000 190','190'))
+        import layout_audit
+        self.assertEqual(sorted(layout_audit.audit(svg)['crossed']),['In the box','On the line'])
+        embedded=vector_layout(figure,roles={})[1]
+        self.assertEqual(embedded,300)
+
     def test_four_matched_views_share_the_stated_size(self):
         figure=dict(kind='vector',height=300,views=[{'label':name} for name in 'ABCD'],
                     program="fig.text(w/2,h/2,Math.round(w)+' by '+Math.round(h),16);")

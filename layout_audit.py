@@ -33,7 +33,10 @@ def _texts(node, dx, dy, clip, out):
 
 
 def audit(svg, headline=''):
-    """Return {'overlaps': [...], 'clipped': [...], 'words': n, 'labels': n, 'longest': n}."""
+    """Return {'overlaps': [...], 'clipped': [...], 'crossed': [...], 'words': n, 'labels': n, 'longest': n}.
+
+    crossed lists labels a line or curve runs through; the renderer has outlined them.
+    """
     root = ElementTree.fromstring(svg)
     width, height = float(root.get('width')), float(root.get('height'))
     items = []
@@ -53,7 +56,8 @@ def audit(svg, headline=''):
             if w * h > .12 * smaller and w > 3 and h > 3:
                 overlaps.append([a['label'], b['label']])
     counts = [len(re.findall(r"[^\W_]+(?:['’.-][^\W_]+)*", item['label'])) for item in items]
-    return dict(overlaps=overlaps, clipped=clipped, labels=len(items),
+    crossed = [''.join(node.itertext()) for node in root.iter(SVG + 'text') if node.get('paint-order') == 'stroke']
+    return dict(overlaps=overlaps, clipped=clipped, crossed=crossed, labels=len(items),
                 words=sum(counts) + len(headline.split()), longest=max(counts, default=0))
 
 
