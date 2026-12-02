@@ -7,7 +7,7 @@ view, and how much there is to read. It does not judge the explanation.
 import re
 from xml.etree import ElementTree
 
-from vector_labels import labels_collide, text_box
+from vector_labels import labels_collide, labels_run_together, text_box
 
 SVG = '{http://www.w3.org/2000/svg}'
 PAD = (3, 2)  # text_box adds this margin on each side.
@@ -24,13 +24,18 @@ def _texts(node, dx, dy, clip, out):
             # A typeset formula: its glyph outline is drawn upward from a translated baseline.
             shift = re.search(r'translate\(\s*(\S+?)[ ,]+(\S+?)\s*\)', child[0].get('transform', '')) if len(child) else None
             values = [float(v) for v in re.findall(r'-?\d+(?:\.\d+)?(?:e-?\d+)?', child[0].get('d', ''))] if shift else []
+            scale = re.search(r'scale\(\s*(\S+?)[ ,]+(\S+?)\s*\)', child[0].get('transform', '')) if shift else None
             box = None
             if len(values) > 1:
                 x, y = float(shift.group(1)) + dx, float(shift.group(2)) + dy
-                box = (x + min(values[::2]), y - max(values[1::2]), x + max(values[::2]), y - min(values[1::2]))
+                sx, sy = (float(scale.group(1)), -float(scale.group(2))) if scale else (1, 1)   # The renderer may draw it smaller.
+                box = (x + sx * min(values[::2]), y - sy * max(values[1::2]), x + sx * max(values[::2]), y - sy * min(values[1::2]))
             out.append(dict(label=child.get('aria-label', ''), box=box, clip=clip, formula=1))
         elif tag == 'g':
             _texts(child, dx, dy, clip, out)
+        elif tag == 'rect' and child.get('stroke', 'none') != 'none' and float(child.get('width', 0)) >= 120 and float(child.get('height', 0)) >= 60:
+            x, y = float(child.get('x', 0)) + dx, float(child.get('y', 0)) + dy   # A bordered card or chart frame.
+            out.append(dict(label='', box=None, clip=clip, card=(x, y, x + float(child.get('width')), y + float(child.get('height')))))
         elif tag == 'text':
             label = ''.join(child.itertext())
             box = text_box(child.attrib, label) if label.strip() else None
@@ -52,6 +57,8 @@ def audit(svg, headline=''):
     'headlineChars': n, 'longHeadline': bool, 'slashDivisions': [...], 'brokenValues': [...]}.
 
     overlaps counts plain labels and typeset formulas. brokenValues lists labels that print NaN or undefined.
+    outside lists labels and formulas that lie mostly in a bordered card and cross its border.
+    joined lists pairs of labels on one line with no space between them.
 
     slashDivisions lists labels that write a division with a slash beside a bracket, root or norm.
 
@@ -61,13 +68,18 @@ def audit(svg, headline=''):
     width, height = float(root.get('width')), float(root.get('height'))
     items = []
     _texts(root, 0, 0, (0, 0, width, height), items)
+    cards = [item['card'] for item in items if item.get('card')]
+    items = [item for item in items if not item.get('card')]
     boxed = [item for item in items if item['box']]
     clipped = [item['label'] for item in boxed
                if item['box'][0] < item['clip'][0] - 2 or item['box'][1] < item['clip'][1] - 2
                or item['box'][2] > item['clip'][2] + 2 or item['box'][3] > item['clip'][3] + 2]
-    overlaps = []
+    overlaps, joined = [], []
+    wordless = lambda label: not any(ch.isalpha() for ch in label)   # Digits and separators, as in 00|01.
     for i, a in enumerate(boxed):
         for b in boxed[i + 1:]:
+            if labels_run_together(a['box'], b['box']) and not (wordless(a['label']) and wordless(b['label'])):
+                joined.append([a['label'], b['label']])
             w = min(a['box'][2], b['box'][2]) - max(a['box'][0], b['box'][0])
             h = min(a['box'][3], b['box'][3]) - max(a['box'][1], b['box'][1])
             if w <= 0 or h <= 0:
@@ -76,13 +88,19 @@ def audit(svg, headline=''):
             formulas = a.get('formula', 0) + b.get('formula', 0)
             if (formulas or w * h > .12 * smaller) and labels_collide(a['box'], b['box'], formulas):
                 overlaps.append([a['label'], b['label']])
+    def leaves(box):   # Mostly inside a bordered card, and across its border.
+        area = (box[2] - box[0]) * (box[3] - box[1])
+        return any(min(box[2], c[2]) > max(box[0], c[0]) and (c[2] - c[0]) * (c[3] - c[1]) >= 6 * area
+                   and (min(box[2], c[2]) - max(box[0], c[0])) * (min(box[3], c[3]) - max(box[1], c[1])) >= .5 * area
+                   and (box[0] < c[0] - 1 or box[1] < c[1] - 1 or box[2] > c[2] + 1 or box[3] > c[3] + 1) for c in cards)
     counts = [len(re.findall(r"[^\W_]+(?:['’.-][^\W_]+)*", item['label'])) for item in items]
     crossed = [''.join(node.itertext()) for node in root.iter(SVG + 'text') if node.get('paint-order') == 'stroke']
     return dict(overlaps=overlaps, clipped=clipped, crossed=crossed, labels=len(items),
                 words=sum(counts) + len(headline.split()), longest=max(counts, default=0),
                 headlineChars=len(headline), longHeadline=len(headline) > HEADLINE_LIMIT,
                 slashDivisions=[item['label'] for item in items if SLASH_DIVISION.search(item['label'])],
-                brokenValues=[item['label'] for item in items if BROKEN_VALUE.search(item['label'])])
+                brokenValues=[item['label'] for item in items if BROKEN_VALUE.search(item['label'])],
+                outside=[item['label'] for item in boxed if leaves(item['box'])], joined=joined)
 
 
 def audit_command(command):

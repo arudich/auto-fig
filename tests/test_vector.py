@@ -1,6 +1,7 @@
 import unittest
 from xml.etree import ElementTree
 
+import re
 import figures
 from vector_labels import text_box
 
@@ -935,6 +936,43 @@ class VectorTests(unittest.TestCase):
         root=ElementTree.fromstring(figures.render(panel))
         self.assertEqual([n.get('fill') for n in root.iter() if n.tag.endswith('rect')][:2],['none',root.findall('.//{*}rect')[1].get('fill')])
         self.assertNotEqual(root.findall('.//{*}rect')[1].get('fill'),'none')
+
+    def test_a_formula_that_crosses_its_card_border_is_kept_and_fitted_inside(self):
+        # The reader: "equation exceeds its zone. I do think the equation rendered in full latex should be there".
+        # A sum with limits sat under a tick label and its lower limit crossed the card's border.
+        import layout_audit
+        command=dict(kind='vector',height=260,headline='Build the Hat Functions',program=r"""
+            fig.rect({x:20,y:20,width:440,height:200,stroke:colors.neutral.ink,fill:'none',rx:12});
+            fig.text(420,168,'3',15,colors.neutral,'middle');
+            fig.text(330,202,'$T_h=\\sum_{i=0}^{3} T_i\\phi_i$',20,colors.black,'start');""")
+        root=ElementTree.fromstring(figures.render(command))
+        formula=next(n for n in root.iter() if n.get('role')=='img')
+        self.assertEqual(formula.get('aria-label'),r'$T_h=\sum_{i=0}^{3} T_i\phi_i$')
+        scale=float(re.search(r'scale\((\S+) ',formula[0].get('transform')).group(1))
+        self.assertTrue(.75<=scale<1)
+        found=layout_audit.audit_command(command)
+        self.assertEqual((found['outside'],found['overlaps']),([],[]))
+
+    def test_a_label_that_crosses_its_card_border_moves_inside_when_the_spot_is_free(self):
+        panel=dict(kind='vector',height=260,program="""
+            fig.rect({x:20,y:20,width:440,height:200,stroke:colors.neutral.ink,fill:'none',rx:12});
+            fig.text(40,216,'Each hat is 1 at its node.',15,colors.black,'start','bold');""")
+        root=ElementTree.fromstring(figures.render(panel))
+        node=next(n for n in root.iter() if n.tag.endswith('text'))
+        self.assertLessEqual(text_box(node.attrib,'Each hat is 1 at its node.')[3]-2,220-4)
+
+    def test_two_labels_with_no_space_between_them_are_separated(self):
+        # Sol ended an equation where the next label began: "...+T_3N_3N_1 spans both neighbors."
+        import layout_audit
+        command=dict(kind='vector',height=200,headline='Give Each Node a Hat',program="""
+            fig.text(40,80,'Blue share of the weight',16,colors.blue,'start','bold');
+            fig.text(226,80,'Orange share',16,colors.orange,'start','bold');
+            fig.text(40,140,'00',16,colors.black,'start');fig.text(58,140,'|',16,colors.black,'start');""")
+        self.assertEqual(layout_audit.audit_command(command)['joined'],[])
+        root=ElementTree.fromstring(figures.render(command))
+        at={''.join(n.itertext()):float(n.get('x')) for n in root.iter() if n.tag.endswith('text')}
+        self.assertGreater(at['Orange share'],226)
+        self.assertEqual((at['00'],at['|']),(40,58))   # Digits and a separator are one written value.
 
     def test_a_square_root_written_without_braces_is_typeset(self):
         # Claude wrote \\sqrt2 t in a storyboard label; TeX reads one token after \\sqrt.

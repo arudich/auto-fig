@@ -423,11 +423,11 @@ def finish_svg(svg, width, height, *, trim):
     starts just above the first mark, so the gap between the headline and the figure is the same
     for every drawing. Shapes the renderer cannot measure leave the view as drawn.
     """
-    from vector_labels import labels_collide, text_box
+    from vector_labels import labels_collide, labels_run_together, text_box
     ElementTree.register_namespace('', SVG_NS)
     root = ElementTree.fromstring(svg)
     number = lambda node, key: float(node.get(key, 0))
-    texts, segments, fills, frames, tops, measured = [], [], [], [], [], True
+    texts, segments, fills, frames, cards, tops, measured = [], [], [], [], [], [], True
     stroked = lambda node: node.get('stroke', 'none') != 'none'
     for tag, node, dx, dy, clip in _leaves(root):
         try:
@@ -436,7 +436,7 @@ def finish_svg(svg, width, height, *, trim):
                 box = text_box(node.attrib, label) if label.strip() else None
                 if box:
                     box = (box[0] + 3 + dx, box[1] + 2 + dy, box[2] - 3 + dx, box[3] - 2 + dy)
-                    texts.append([node, box, clip, None])
+                    texts.append([node, box, clip, None, (dx, dy)])
                     tops.append(box[1])
             elif tag == 'line':
                 a = (number(node, 'x1') + dx, number(node, 'y1') + dy)
@@ -456,6 +456,8 @@ def finish_svg(svg, width, height, *, trim):
                 tops.append(y + dy)
                 fills.append((x + dx, y + dy, x + dx + w, y + dy + h, node.get('fill', '#000000')))
                 frames.append(fills[-1][:4])
+                if stroked(node) and w >= 120 and h >= 60:   # A bordered card or chart frame.
+                    cards.append(fills[-1][:4])
             elif tag in ('circle', 'ellipse'):
                 cx, cy = number(node, 'cx') + dx, number(node, 'cy') + dy
                 rx = float(node.get('r', node.get('rx', 0)))
@@ -473,7 +475,7 @@ def finish_svg(svg, width, height, *, trim):
                     x, y = float(shift.group(1)), float(shift.group(2))
                     box = (x + dx + min(values[::2]), y + dy - max(values[1::2]),
                            x + dx + max(values[::2]), y + dy - min(values[1::2]))
-                    texts.append([node, box, clip, (x, y)])
+                    texts.append([node, box, clip, (x, y), (dx, dy)])
             else:
                 if tag == 'path' and stroked(node) and not node.get('transform'):
                     pale = _pale(node.get('stroke'))
@@ -493,7 +495,7 @@ def finish_svg(svg, width, height, *, trim):
     # A sentence that starts in a card and runs a little past its right edge is fitted inside it:
     # first a smaller size, no smaller than the reading size, then letters set slightly closer.
     for item in texts:
-        node, box, clip, formula = item
+        node, box, clip, formula = item[:4]
         if formula is not None or node.get('font-family') or node.get('text-anchor', 'start') != 'start' or len(node):
             continue
         left, right, h = box[0], box[2], box[3] - box[1]
@@ -511,7 +513,7 @@ def finish_svg(svg, width, height, *, trim):
             node.attrib.update({'textLength': str(round((right - left) * factor, 2)), 'lengthAdjust': 'spacingAndGlyphs'})
         item[1] = (box[0], box[1], left + (right - left) * factor, box[3])
     for item in sorted(texts, key=area):   # Of two labels that collide, the smaller one moves.
-        node, box, clip, formula = item
+        node, box, clip, formula = item[:4]
         ink = node if formula is None else node[0]   # The element that carries the glyphs.
         crossing = [(a, b, pale) for a, b, pale in segments if _crosses(a, b, box)]
         # A number is a tick or a data value: it keeps its place when another label lands on it.
@@ -573,6 +575,65 @@ def finish_svg(svg, width, height, *, trim):
             continue   # An outline does not help one label that sits on another.
         ink.attrib.update({'stroke': behind[-1] if behind else '#ffffff', 'stroke-width': '4',
                            'stroke-linejoin': 'round', 'paint-order': 'stroke'})
+    # A label that lies mostly in a bordered card and crosses its border is brought back inside. It
+    # moves when the spot is free. A formula with no free spot is drawn smaller, not below 75%.
+    def shift(item, mx, my):
+        node, box, formula = item[0], item[1], item[3]
+        ink = node if formula is None else node[0]
+        if formula is None:
+            node.set('x', str(round(float(node.get('x', 0)) + mx, 2)))
+            node.set('y', str(round(float(node.get('y', 0)) + my, 2)))
+        else:
+            place = re.search(r'translate\(\s*(\S+?)[ ,]+(\S+?)\s*\)', ink.get('transform', ''))
+            if not place or 'scale(1 -1)' not in ink.get('transform', ''):
+                return False
+            ink.set('transform', f'translate({round(float(place.group(1)) + mx, 2)} {round(float(place.group(2)) + my, 2)}) scale(1 -1)')
+        item[1] = (box[0] + mx, box[1] + my, box[2] + mx, box[3] + my)
+        return True
+    free = lambda item, moved: (not any(overlap(moved, other[1]) for other in texts if other is not item)
+                                and not any(_crosses(a, b, moved) for a, b, pale in segments if not pale))
+    inside = lambda box, c: c[0] <= box[0] and c[1] <= box[1] and box[2] <= c[2] and box[3] <= c[3]
+    # Digits and separators set side by side, as in 00|01, are one written value.
+    wordless = lambda item: not any(ch.isalpha() for ch in (item[0].get('aria-label') if item[3] else ''.join(item[0].itertext())) or '')
+    # Two labels on one line with no space between them read as one. One of them steps aside.
+    row = sorted((item for item in texts if not item[0].get('font-family')), key=lambda item: item[1][0])
+    for i, a in enumerate(row):
+        for b in row[i + 1:]:
+            if not labels_run_together(a[1], b[1]) or (wordless(a) and wordless(b)):
+                continue
+            first, second = (a, b) if a[1][0] <= b[1][0] else (b, a)
+            need = min(6, .3 * min(a[1][3] - a[1][1], b[1][3] - b[1][1])) - (second[1][0] - first[1][2]) + 1
+            for item, step in ((second, need), (first, -need)):
+                box = item[1]
+                moved = (box[0] + step, box[1], box[2] + step, box[3])
+                if (moved[0] >= item[2][0] + 2 and moved[2] <= item[2][2] - 2 and free(item, moved)
+                        and all(inside(moved, c) for c in cards if inside(box, c)) and shift(item, step, 0)):
+                    break
+    for item in texts:
+        node, box, clip, formula, (ox, oy) = item
+        w, h = box[2] - box[0], box[3] - box[1]
+        for c in cards:
+            shared = (min(box[2], c[2]) - max(box[0], c[0])) * (min(box[3], c[3]) - max(box[1], c[1]))
+            if (min(box[2], c[2]) <= max(box[0], c[0]) or shared < .5 * w * h or (c[2] - c[0]) * (c[3] - c[1]) < 6 * w * h
+                    or not (box[0] < c[0] - 1 or box[1] < c[1] - 1 or box[2] > c[2] + 1 or box[3] > c[3] + 1)):
+                continue
+            left, top, right, bottom = c[0] + 4 - box[0], c[1] + 4 - box[1], box[2] - c[2] + 4, box[3] - c[3] + 4
+            mx, my = max(left, 0) - max(right, 0), max(top, 0) - max(bottom, 0)
+            moved = (box[0] + mx, box[1] + my, box[2] + mx, box[3] + my)
+            ink = node if formula is None else node[0]
+            place = re.search(r'translate\(\s*(\S+?)[ ,]+(\S+?)\s*\)', ink.get('transform', '')) if formula is not None else None
+            if w <= c[2] - c[0] - 8 and h <= c[3] - c[1] - 8 and free(item, moved):
+                shift(item, mx, my)
+            elif place and 'scale(1 -1)' in ink.get('transform', ''):
+                scale = min(1, (w - max(left, 0) - max(right, 0)) / w, (h - max(top, 0) - max(bottom, 0)) / h)
+                if scale < .75 or (left > 0 and right > 0) or (top > 0 and bottom > 0):
+                    break   # Too large for the card. The audit reports it.
+                ax, ay = (box[2] if left > 0 else box[0]), (box[3] if top > 0 else box[1])   # The corner that stays.
+                x, y = float(place.group(1)), float(place.group(2))
+                ink.set('transform', f'translate({round((ax - ox) * (1 - scale) + scale * x, 2)} {round((ay - oy) * (1 - scale) + scale * y, 2)}) '
+                                     f'scale({round(scale, 3)} {round(-scale, 3)})')
+                item[1] = (ax + scale * (box[0] - ax), ay + scale * (box[1] - ay), ax + scale * (box[2] - ax), ay + scale * (box[3] - ay))
+            break
     start = int(min(tops) - 10) if trim and measured and tops else 0
     if start >= 8:
         height -= start

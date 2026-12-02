@@ -23,6 +23,13 @@ def labels_collide(p, q, formulas=0):
     return min(p[2], q[2]) - max(p[0], q[0]) > 3 and min(p[3], q[3]) - max(p[1], q[1]) > strip
 
 
+def labels_run_together(p, q):
+    """Whether two labels on one line have no space between them, so they read as one."""
+    height = min(p[3] - p[1], q[3] - q[1])
+    gap = max(p[0], q[0]) - min(p[2], q[2])
+    return min(p[3], q[3]) - max(p[1], q[1]) > .5 * height and -3 <= gap < min(6, .3 * height)
+
+
 def text_box(attrs, label):
     try:
         x,y = float(attrs.get('x',0)),float(attrs.get('y',0))
