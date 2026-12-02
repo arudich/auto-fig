@@ -222,7 +222,7 @@ async function start(){
   info=await (await api('compare/approved')).json();
   $('solModel').textContent=info.solModel;
   $('claudeModel').value=info.claudeModel;
-  $('effort').replaceChildren(...info.efforts.map(e=>new Option(e,e,e==='high',e==='high')));
+  $('effort').replaceChildren(...info.efforts.map(e=>new Option(e,e,e===info.defaultEffort,e===info.defaultEffort)));
   await refreshConnections();
   if(!info.figures.length){$('title').textContent='No slide-ready figures yet';return;}
   const p=new URLSearchParams(location.search);

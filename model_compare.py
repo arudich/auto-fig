@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parent
 STORE = ROOT / 'evaluation/model-comparison'
 TIME_LIMIT = 300
 EFFORTS = ('low', 'medium', 'high', 'xhigh', 'max')
+DEFAULT_EFFORT = 'medium'
 ARMS = {'sol': 'ChatGPT · Sol', 'claude': 'Claude'}
 
 APPROVED = """
@@ -155,7 +156,7 @@ def strip_fences(chunks, note):
         note['fencesStripped'] = True
 
 
-def draw(arm, room, revision, events, *, effort='high', claude_model=None, retry_of=None, layout_issues=()):
+def draw(arm, room, revision, events, *, effort=DEFAULT_EFFORT, claude_model=None, retry_of=None, layout_issues=()):
     """Validate now; return a generator of the studio's drawing events that saves the attempt."""
     if arm not in ARMS:
         raise ValueError('Unknown comparison arm.')

@@ -308,7 +308,7 @@ class Handler(SimpleHTTPRequestHandler):
             try:
                 return self.reply({"figures":model_compare.approved(),"chatgpt":auth.status(),
                                    "claude":claude_auth.status(),"solModel":MODEL,
-                                   "claudeModel":model_compare.CLAUDE_MODEL,"efforts":model_compare.EFFORTS})
+                                   "claudeModel":model_compare.CLAUDE_MODEL,"efforts":model_compare.EFFORTS,"defaultEffort":model_compare.DEFAULT_EFFORT})
             except (ValueError,OSError,sqlite3.Error) as exc:
                 return self.reply({'error':str(exc)},400)
         if url.path in ("/api/compare/runs","/api/compare/png"):
@@ -342,7 +342,7 @@ class Handler(SimpleHTTPRequestHandler):
             raise ValueError("Connect a Claude API key first.")
         if arm=="sol" and not auth.status():
             raise ValueError("Connect ChatGPT first.")
-        stream=model_compare.draw(arm,data["room"],data["revision"],events,effort=data.get("effort","high"),
+        stream=model_compare.draw(arm,data["room"],data["revision"],events,effort=data.get("effort",model_compare.DEFAULT_EFFORT),
                                   claude_model=data.get("model"),retry_of=data.get("retryOf"),
                                   layout_issues=data.get("layoutIssues",[]))
         self.send_response(200)

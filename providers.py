@@ -112,7 +112,7 @@ def stream_http(provider, prompt, on_usage=None, *, model=None, preview_png=None
 CLAUDE_MODEL = os.getenv("AUTOFIG_CLAUDE_MODEL", "claude-opus-5-5")
 
 
-def stream_anthropic(prompt, on_usage=None, *, instructions, model=None, effort="high",
+def stream_anthropic(prompt, on_usage=None, *, instructions, model=None, effort="medium",
                      time_limit=None, output_limit=64000):
     """Stream Claude text deltas for the same instructions and input the OpenAI drawer receives.
 
