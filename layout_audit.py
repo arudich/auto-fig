@@ -7,7 +7,7 @@ view, and how much there is to read. It does not judge the explanation.
 import re
 from xml.etree import ElementTree
 
-from vector_labels import text_box
+from vector_labels import labels_collide, text_box
 
 SVG = '{http://www.w3.org/2000/svg}'
 PAD = (3, 2)  # text_box adds this margin on each side.
@@ -21,7 +21,14 @@ def _texts(node, dx, dy, clip, out):
             inner = (dx + x, dy + y, dx + x + float(child.get('width', 0)), dy + y + float(child.get('height', 0)))
             _texts(child, dx + x, dy + y, inner if child.get('overflow') == 'hidden' else clip, out)
         elif tag == 'g' and child.get('role') == 'img':
-            out.append(dict(label=child.get('aria-label', ''), box=None, clip=clip))
+            # A typeset formula: its glyph outline is drawn upward from a translated baseline.
+            shift = re.search(r'translate\(\s*(\S+?)[ ,]+(\S+?)\s*\)', child[0].get('transform', '')) if len(child) else None
+            values = [float(v) for v in re.findall(r'-?\d+(?:\.\d+)?(?:e-?\d+)?', child[0].get('d', ''))] if shift else []
+            box = None
+            if len(values) > 1:
+                x, y = float(shift.group(1)) + dx, float(shift.group(2)) + dy
+                box = (x + min(values[::2]), y - max(values[1::2]), x + max(values[::2]), y - min(values[1::2]))
+            out.append(dict(label=child.get('aria-label', ''), box=box, clip=clip, formula=1))
         elif tag == 'g':
             _texts(child, dx, dy, clip, out)
         elif tag == 'text':
@@ -35,12 +42,16 @@ def _texts(node, dx, dy, clip, out):
 # A slash with a bracketed group, a root or a norm beside it is a division the reader must parse by eye.
 # A slash between two numbers, two symbols or two units is simple.
 SLASH_DIVISION = re.compile(r'[)}\]‖|]\s*/|/\s*(?:[({\[‖|√]|\\(?!,|;|!|\s))')
+# A value the program failed to compute, printed as it is.
+BROKEN_VALUE = re.compile(r'\bNaN|\bundefined\b|\[object ')
 HEADLINE_LIMIT = 50   # About 55 characters fit on one line above the figure; the reader asked for one line.
 
 
 def audit(svg, headline=''):
     """Return {'overlaps': [...], 'clipped': [...], 'crossed': [...], 'words': n, 'labels': n, 'longest': n,
-    'headlineChars': n, 'longHeadline': bool, 'slashDivisions': [...]}.
+    'headlineChars': n, 'longHeadline': bool, 'slashDivisions': [...], 'brokenValues': [...]}.
+
+    overlaps counts plain labels and typeset formulas. brokenValues lists labels that print NaN or undefined.
 
     slashDivisions lists labels that write a division with a slash beside a bracket, root or norm.
 
@@ -62,14 +73,16 @@ def audit(svg, headline=''):
             if w <= 0 or h <= 0:
                 continue
             smaller = min((x['box'][2] - x['box'][0]) * (x['box'][3] - x['box'][1]) for x in (a, b))
-            if w * h > .12 * smaller and w > 3 and h > 3:
+            formulas = a.get('formula', 0) + b.get('formula', 0)
+            if (formulas or w * h > .12 * smaller) and labels_collide(a['box'], b['box'], formulas):
                 overlaps.append([a['label'], b['label']])
     counts = [len(re.findall(r"[^\W_]+(?:['’.-][^\W_]+)*", item['label'])) for item in items]
     crossed = [''.join(node.itertext()) for node in root.iter(SVG + 'text') if node.get('paint-order') == 'stroke']
     return dict(overlaps=overlaps, clipped=clipped, crossed=crossed, labels=len(items),
                 words=sum(counts) + len(headline.split()), longest=max(counts, default=0),
                 headlineChars=len(headline), longHeadline=len(headline) > HEADLINE_LIMIT,
-                slashDivisions=[item['label'] for item in items if SLASH_DIVISION.search(item['label'])])
+                slashDivisions=[item['label'] for item in items if SLASH_DIVISION.search(item['label'])],
+                brokenValues=[item['label'] for item in items if BROKEN_VALUE.search(item['label'])])
 
 
 def audit_command(command):

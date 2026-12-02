@@ -32,5 +32,15 @@ class LayoutAuditTests(unittest.TestCase):
         self.assertIsNone(layout_audit.audit_command({'kind':'composition'}))
 
 
+    def test_a_formula_drawn_over_a_label_and_a_value_that_is_not_a_number_are_reported(self):
+        # Sol set a tall fraction of sums on the line above it and printed NaN% for the worked point.
+        svg=('<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="220">'
+             '<text x="40" y="80" font-size="16" dominant-baseline="middle">Orange mean 4.75 and width 1.06</text>'
+             '<g role="img" aria-label="$\\mu_k$"><path transform="translate(40 96) scale(1 -1)" d="M0 -8 L120 -8 L120 30 L0 30 Z"/></g>'
+             '<text x="40" y="180" font-size="18" dominant-baseline="middle">P: NaN% Blue</text></svg>')
+        found=layout_audit.audit(svg)
+        self.assertEqual(found['overlaps'],[['Orange mean 4.75 and width 1.06','$\\mu_k$']])
+        self.assertEqual(found['brokenValues'],['P: NaN% Blue'])
+
 if __name__=='__main__':
     unittest.main()

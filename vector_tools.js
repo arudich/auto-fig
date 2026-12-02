@@ -127,7 +127,9 @@ const fig = (() => {
     if(length>radius+3)symbol(a,'ring',color,3);
   }
   function rect(attributes) {
-    draw('rect',attributes);
+    // An outline given without a fill is an outline. SVG would fill it black.
+    const outline=attributes&&attributes.stroke!==undefined&&attributes.fill===undefined;
+    draw('rect',outline?Object.assign({},attributes,{fill:'none'}):attributes);
   }
   function path(points, color = ink, fill = 'none', weight = 3, lineTag = 'polyline') {
     color = color == null ? ink : tone(color).ink;

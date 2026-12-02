@@ -25,6 +25,8 @@ MATH_ESCAPE = re.compile(r'''\\(?:
     \\ | x[0-9A-Fa-f]{2} | u(?:[0-9A-Fa-f]{4}|\{[0-9A-Fa-f]+\}) |
     (?P<control>[A-Za-z]{2,}(?![A-Za-z]) | [,;:!{}|])
 )''', re.X)
+# An author who writes \begin with one backslash is writing raw TeX, where \\ ends a row.
+RAW_ENVIRONMENT = re.compile(r'(?<!\\)\\begin\{')
 PRELUDE = """
 // Older QuickJS builds lack the standard relative array index.
 if (!Array.prototype.at) Object.defineProperty(Array.prototype, 'at', {
@@ -95,14 +97,16 @@ def restore_math_labels(ctx, source, output):
 
     replacements = {}
 
-    def preserve(match):
-        return '\\' + match[0] if match['control'] else match[0]
+    def restore(span):
+        rows = bool(RAW_ENVIRONMENT.search(span[0]))
+        return MATH_ESCAPE.sub(lambda m: '\\' + m[0] if m['control'] else m[0] * 2 if rows and m[0] == '\\\\' else m[0],
+                               span[0])
 
     for match in JS_LITERAL.finditer(source):
         literal = match['string']
         if not literal:
             continue
-        repaired = MATH_SPAN.sub(lambda span: MATH_ESCAPE.sub(preserve, span[0]), literal)
+        repaired = MATH_SPAN.sub(restore, literal)
         if repaired != literal:
             try:
                 label = ctx.eval('(' + literal + ')')
@@ -419,11 +423,11 @@ def finish_svg(svg, width, height, *, trim):
     starts just above the first mark, so the gap between the headline and the figure is the same
     for every drawing. Shapes the renderer cannot measure leave the view as drawn.
     """
-    from vector_labels import text_box
+    from vector_labels import labels_collide, text_box
     ElementTree.register_namespace('', SVG_NS)
     root = ElementTree.fromstring(svg)
     number = lambda node, key: float(node.get(key, 0))
-    texts, segments, fills, tops, measured = [], [], [], [], True
+    texts, segments, fills, frames, tops, measured = [], [], [], [], [], True
     stroked = lambda node: node.get('stroke', 'none') != 'none'
     for tag, node, dx, dy, clip in _leaves(root):
         try:
@@ -451,6 +455,7 @@ def finish_svg(svg, width, height, *, trim):
                 x, y, w, h = (number(node, key) for key in ('x', 'y', 'width', 'height'))
                 tops.append(y + dy)
                 fills.append((x + dx, y + dy, x + dx + w, y + dy + h, node.get('fill', '#000000')))
+                frames.append(fills[-1][:4])
             elif tag in ('circle', 'ellipse'):
                 cx, cy = number(node, 'cx') + dx, number(node, 'cy') + dy
                 rx = float(node.get('r', node.get('rx', 0)))
@@ -480,16 +485,38 @@ def finish_svg(svg, width, height, *, trim):
     overlap = lambda p, q: p[0] < q[2] and q[0] < p[2] and p[1] < q[3] and q[1] < p[3]
     fills = [f for f in fills if f[4] not in ('none', 'transparent')]
     # Two labels drawn over each other: their boxes share more than a sliver, and they are not copies.
-    over = lambda p, q: (min(p[2], q[2]) - max(p[0], q[0]) > 3 and min(p[3], q[3]) - max(p[1], q[1]) > 3
-                         and max(abs(p[0] - q[0]), abs(p[1] - q[1]), abs(p[2] - q[2]), abs(p[3] - q[3])) > 3)
+    def over(a, b):
+        p, q = a[1], b[1]
+        return (labels_collide(p, q, (a[3] is not None) + (b[3] is not None))
+                and max(abs(p[0] - q[0]), abs(p[1] - q[1]), abs(p[2] - q[2]), abs(p[3] - q[3])) > 3)
     area = lambda item: (item[1][2] - item[1][0]) * (item[1][3] - item[1][1])
+    # A sentence that starts in a card and runs a little past its right edge is fitted inside it:
+    # first a smaller size, no smaller than the reading size, then letters set slightly closer.
+    for item in texts:
+        node, box, clip, formula = item
+        if formula is not None or node.get('font-family') or node.get('text-anchor', 'start') != 'start' or len(node):
+            continue
+        left, right, h = box[0], box[2], box[3] - box[1]
+        homes = [f for f in frames if f[0] <= left and f[1] <= box[1] and box[3] <= f[3] and left < f[2] - 2 < right
+                 and f[3] - f[1] > 3.5 * h and right - f[2] < .12 * (right - left)]
+        if not homes:
+            continue
+        size = float(node.get('font-size', 16))
+        factor = (max(f[2] for f in homes) - 6 - left) / (right - left)
+        fitted = max(min(size, READING_SIZE), size * factor)
+        if factor * size / fitted < .94:
+            continue   # Too long to fit without harm. The audit reports it.
+        node.set('font-size', str(round(fitted, 2)))
+        if factor * size / fitted < .999:
+            node.attrib.update({'textLength': str(round((right - left) * factor, 2)), 'lengthAdjust': 'spacingAndGlyphs'})
+        item[1] = (box[0], box[1], left + (right - left) * factor, box[3])
     for item in sorted(texts, key=area):   # Of two labels that collide, the smaller one moves.
         node, box, clip, formula = item
         ink = node if formula is None else node[0]   # The element that carries the glyphs.
         crossing = [(a, b, pale) for a, b, pale in segments if _crosses(a, b, box)]
         # A number is a tick or a data value: it keeps its place when another label lands on it.
         words = node.get('aria-label') if formula else ''.join(node.itertext())
-        clash = [] if re.fullmatch(r'[\s$+−\-.,\d%π/]*', words or '') else [other[1] for other in texts if other is not item and over(box, other[1])]
+        clash = [] if re.fullmatch(r'[\s$+−\-.,\d%π/]*', words or '') else [other[1] for other in texts if other is not item and over(item, other)]
         if ink.get('stroke') or not (crossing or clash):
             continue
         w, h = box[2] - box[0], box[3] - box[1]
@@ -516,8 +543,9 @@ def finish_svg(svg, width, height, *, trim):
                      (-3 * h, 0), (3 * h, 0), (0, -2 * h), (0, 2 * h)]
             # The shortest straight moves that clear the dark strokes now in the label.
             dark = [(a, b) for a, b, pale in crossing if not pale]
-            xs = [x for a, b in dark for x in (a[0], b[0])] + [x for other in clash for x in (other[0], other[2])]
-            ys = [y for a, b in dark for y in (a[1], b[1])] + [y for other in clash for y in (other[1], other[3])]
+            beside = [other for other in others if overlap(box, other)]   # Labels on it, or stacked close to it.
+            xs = [x for a, b in dark for x in (a[0], b[0])] + [x for other in beside for x in (other[0], other[2])]
+            ys = [y for a, b in dark for y in (a[1], b[1])] + [y for other in beside for y in (other[1], other[3])]
             steps = [(0, min(ys) - box[3] - 4), (0, max(ys) - box[1] + 4), (max(xs) - box[0] + 5, 0), (min(xs) - box[2] - 5, 0)] + steps
             steps = sorted((s for s in steps if abs(s[0]) <= 3 * h + 1 and abs(s[1]) <= 2 * h + 1),
                            key=lambda s: s[0] * s[0] + s[1] * s[1])

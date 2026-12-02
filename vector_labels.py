@@ -12,12 +12,24 @@ from evidence_frames import (
 from math_labels import math_clauses
 
 
+def labels_collide(p, q, formulas=0):
+    """Whether two label boxes put letters on letters. formulas counts the typeset formulas among them.
+
+    A plain label's line box is taller than its letters, so two stacked lines can share a thin
+    strip of their boxes without touching. A formula's box is its ink, so any shared strip is a
+    collision. The renderer's label mover and the layout audit both use this rule.
+    """
+    strip = (max(3, .28 * min(p[3] - p[1], q[3] - q[1])), 4, 1)[formulas]
+    return min(p[2], q[2]) - max(p[0], q[0]) > 3 and min(p[3], q[3]) - max(p[1], q[1]) > strip
+
+
 def text_box(attrs, label):
     try:
         x,y = float(attrs.get('x',0)),float(attrs.get('y',0))
         size,weight = float(attrs.get('font-size',16)),attrs.get('font-weight',400)
         weight=int(weight) if str(weight).isdigit() else weight
         width = text_width(label,size,weight,family=boxed_font_family(),padding=0)
+        width = float(attrs.get('textLength',width))   # A label the renderer fitted to a frame.
         height = sum(line_heights([label],size,weight))
     except (TypeError,ValueError):
         return None

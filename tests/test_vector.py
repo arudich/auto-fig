@@ -2,6 +2,7 @@ import unittest
 from xml.etree import ElementTree
 
 import figures
+from vector_labels import text_box
 
 
 class VectorTests(unittest.TestCase):
@@ -886,6 +887,54 @@ class VectorTests(unittest.TestCase):
         self.assertIn(r'$J(p)=[\,2\;\;-1\,;\;1\;\;2\,]$',labels)
         self.assertIn(r'$\{x\}$ and $a\,b$',labels)
         self.assertIn('a,b in plain text',labels)
+
+    def test_a_matrix_written_in_raw_tex_keeps_its_rows(self):
+        # Sol wrote a matrix with single-backslash commands, so \\ in the label was a TeX row break.
+        panel=dict(kind='vector',height=200,program=r"""
+            fig.text(40,60,'$R=\begin{bmatrix}5&6\\0&2\end{bmatrix}$',24,colors.black,'start');
+            fig.text(40,140,'$\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$',24,colors.black,'start');""")
+        root=ElementTree.fromstring(figures.render(panel))
+        labels=[n.get('aria-label') for n in root.iter() if n.get('aria-label')]
+        self.assertEqual(labels,[r'$R=\begin{bmatrix}5&6\\0&2\end{bmatrix}$',r'$\begin{pmatrix}a&b\\c&d\end{pmatrix}$'])
+
+    def test_a_sentence_that_runs_just_past_its_card_is_fitted_inside_it(self):
+        # Sol set a 15-unit bold sentence in a 312-unit card; its last word ran into the next card.
+        def drawn(sentence):
+            panel=dict(kind='vector',height=320,program="""
+                fig.rect({x:20,y:20,width:312,height:280,stroke:colors.neutral.fill,fill:'none',rx:12});
+                fig.rect({x:344,y:20,width:312,height:280,stroke:colors.neutral.fill,fill:'none',rx:12});
+                fig.text(38,270,'%s',15,colors.black,'start','bold');"""%sentence)
+            root=ElementTree.fromstring(figures.render(panel))
+            node=next(n for n in root.iter() if n.tag.endswith('text') and ''.join(n.itertext())==sentence)
+            return node,text_box(node.attrib,sentence)
+        node,box=drawn('Now both arrows are unit and perpendicular.')
+        self.assertLessEqual(box[2]-3,332-5)
+        self.assertGreaterEqual(float(node.get('font-size')),14)
+        # A much longer sentence cannot be fitted without harm, so it stays as drawn for the audit to report.
+        node,box=drawn('Now both arrows are unit and perpendicular to each other.')
+        self.assertEqual(node.get('font-size'),'15')
+        self.assertIsNone(node.get('textLength'))
+
+    def test_stacked_lines_that_only_share_a_strip_keep_their_places(self):
+        # A unit label 16 units under a sentence was moved onto the chart's top grid line.
+        panel=dict(kind='vector',height=300,program="""
+            fig.text(35,130,'Low-pass: take a 1 s moving average.',15,colors.black,'start');
+            fig.text(35,146,'mV',14,colors.neutral,'start');
+            fig.text(59,161,'14',13,colors.neutral,'end');
+            fig.line([66,161],[308,161],colors.neutral.fill,1);""")
+        root=ElementTree.fromstring(figures.render(panel))
+        unit=next(n for n in root.iter() if ''.join(n.itertext())=='mV')
+        self.assertEqual((float(unit.get('x')),float(unit.get('y'))),(35,146))
+
+    def test_a_rectangle_with_an_outline_and_no_fill_is_not_filled_black(self):
+        # Sol outlined six storyboard cards with a stroke and no fill; every card was drawn solid black.
+        panel=dict(kind='vector',height=200,program="""
+            fig.rect({x:20,y:20,width:300,height:160,stroke:colors.neutral.fill,rx:12});
+            fig.rect({x:40,y:40,width:30,height:30,fill:colors.neutral.fill});
+            fig.text(90,60,'Split the Rod',18,colors.black,'start','bold');""")
+        root=ElementTree.fromstring(figures.render(panel))
+        self.assertEqual([n.get('fill') for n in root.iter() if n.tag.endswith('rect')][:2],['none',root.findall('.//{*}rect')[1].get('fill')])
+        self.assertNotEqual(root.findall('.//{*}rect')[1].get('fill'),'none')
 
     def test_a_square_root_written_without_braces_is_typeset(self):
         # Claude wrote \\sqrt2 t in a storyboard label; TeX reads one token after \\sqrt.
