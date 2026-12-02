@@ -5,7 +5,7 @@ The plotting library is judged by what it changes for the drawer: the same promp
 - `run.py STUDY --prompts ... [--arms current core primitives] [--models claude sol]` draws each prompt once per arm and model and saves every attempt, including failures, in `STUDY/runs`. `--replay` renders each rejected output again with the current renderer as a separate `--replay` record. It makes no model call.
 - `export.py STUDY` writes a PNG for each record that has panels. Run it outside the restricted worker.
 - `run.py --effort low` changes Claude's effort; `--thinking` also saves Claude's summarized thinking for diagnosis.
-- `layout_audit.py` reports text drawn over text, text cut by an edge and word counts for a vector panel. `/glance.html?study=STUDY` shows the figures one at a time in shuffled order with their source hidden, and saves the reader's 1–3 glance score in `STUDY/glances.jsonl`.
+- `layout_audit.py` reports text drawn over text, text cut by an edge and word counts for a vector panel. `/glance.html?study=STUDY` shows the figures one at a time in shuffled order with their source hidden, and saves the reader's glance score out of 5, with an optional note, in `STUDY/glances.jsonl`.
 - `STUDY/contracts` holds the contract text for arms other than `current`. `STUDY/notes.json` holds the findings, limits, the inference each prompt should give the reader, and Claude's engineering grade for each figure. `STUDY/judgments.jsonl` holds the reader's notes from the results page.
 - Results page: `/ablation.html?study=STUDY`.
 

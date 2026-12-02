@@ -52,16 +52,18 @@ class LibraryAblationTests(unittest.TestCase):
         for name in ('heap--current--sol', 'heap--current--claude--replay'):
             (figures / (name + '.png')).write_bytes(b'png')
         self.assertEqual(library_ablation.glance_deck('pilot')['runs'], ['heap--current--sol'])
-        library_ablation.glance('pilot', 'heap--current--sol', 1, 2003.4)
-        entry = library_ablation.glance('pilot', 'heap--current--sol', 3, 2001)
-        self.assertEqual((entry['score'], entry['viewedMs']), (3, 2001))
-        self.assertEqual(library_ablation.study('pilot')['glances'], {'heap--current--sol': 3})
+        library_ablation.glance('pilot', 'heap--current--sol', 2, 2003.4)
+        entry = library_ablation.glance('pilot', 'heap--current--sol', 4, 2001, ' The title sits too far from the figure. ')
+        self.assertEqual((entry['score'], entry['outOf'], entry['viewedMs']), (4, 5, 2001))
+        self.assertEqual(library_ablation.study('pilot')['glances'],
+                         {'heap--current--sol': dict(score=4, note='The title sits too far from the figure.')})
         self.assertEqual(library_ablation.glance_deck('pilot')['runs'], [])
         self.assertEqual(len((self.store / 'pilot' / 'glances.jsonl').read_text().splitlines()), 2)
-        self.assertNotIn('viewedMs', library_ablation.glance('pilot', 'heap--current--sol', 3))
-        for run, score in (('heap--current--claude', 2), ('heap--current--sol', 4), ('heap--current--sol', '3')):
+        self.assertNotIn('viewedMs', library_ablation.glance('pilot', 'heap--current--sol', 5))
+        for run, score, note in (('heap--current--claude', 2, ''), ('heap--current--sol', 6, ''),
+                                 ('heap--current--sol', '3', ''), ('heap--current--sol', 3, 'x' * 4001)):
             with self.assertRaises(ValueError):
-                library_ablation.glance('pilot', run, score)
+                library_ablation.glance('pilot', run, score, None, note)
 
 
 if __name__ == '__main__':

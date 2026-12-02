@@ -68,7 +68,7 @@ def judge(name, prompt, choice, note):
     return entry
 
 
-GLANCE = {1: 'Would not read', 2: 'Unsure', 3: 'Want to read'}
+GLANCE = {1: 'Would not read', 2: '', 3: '', 4: '', 5: 'Want to read'}
 
 
 def _glance_log(name):
@@ -77,8 +77,8 @@ def _glance_log(name):
 
 
 def glances(name):
-    """The reader's latest glance score for each figure. Earlier scores stay in the log."""
-    return {entry['run']: entry['score'] for entry in _glance_log(name)}
+    """The reader's latest glance score and note for each figure. Earlier entries stay in the log."""
+    return {entry['run']: dict(score=entry['score'], note=entry.get('note', '')) for entry in _glance_log(name)}
 
 
 def glance_deck(name):
@@ -93,16 +93,18 @@ def glance_deck(name):
     return dict(study=name, studies=studies(), runs=runs, scored=len(scored), scale=GLANCE)
 
 
-def glance(name, run, score, viewed_ms=None):
-    """Record whether a glance at one figure made the reader want to read it."""
+def glance(name, run, score, viewed_ms=None, note=''):
+    """Record, out of 5, whether a glance at one figure made the reader want to read it, with an optional note."""
     folder = _study(name)
     if not isinstance(run, str) or not NAME.fullmatch(run) or not (folder / 'figures' / (run + '.png')).exists():
         raise ValueError('Unknown figure.')
     if type(score) is not int or score not in GLANCE:
-        raise ValueError('Score the glance 1, 2 or 3.')
-    entry = dict(run=run, score=score, created=datetime.now(timezone.utc).isoformat())
+        raise ValueError('Score the glance from 1 to 5.')
+    if not isinstance(note, str) or len(note) > 4000:
+        raise ValueError('Write a note of at most 4000 characters.')
+    entry = dict(run=run, score=score, outOf=5, note=note.strip(), created=datetime.now(timezone.utc).isoformat())
     if type(viewed_ms) in (int, float) and 0 <= viewed_ms < 86400000:
         entry['viewedMs'] = round(viewed_ms)  # Time on screen before the answer; the look itself is not timed.
     with (folder / 'glances.jsonl').open('a') as file:
-        file.write(json.dumps(entry) + '\n')
+        file.write(json.dumps(entry, ensure_ascii=False) + '\n')
     return entry
