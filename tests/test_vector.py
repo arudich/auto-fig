@@ -140,6 +140,17 @@ class VectorTests(unittest.TestCase):
         art=ElementTree.fromstring(figures.render(figure))
         self.assertEqual([node.get('font-weight') for node in art.iter('{http://www.w3.org/2000/svg}text')],['700'])
 
+    def test_a_long_chart_title_stays_larger_than_the_axis_label_under_it(self):
+        figure=dict(kind='vector',height=320,program="""
+            fig.axes([40,20,380,260],{x:[0,4],y:[0,6],title:'Command Plane: Same Torque Line',yLabel:'Motor 2 command',xLabel:'Motor 1 command'});
+        """)
+        art=ElementTree.fromstring(figures.render(figure))
+        look={node.text:(float(node.get('font-size')),int(node.get('font-weight'))) for node in art.iter('{http://www.w3.org/2000/svg}text')}
+        title=min(v for k,v in look.items() if k and ('Command Plane' in k or 'Torque Line' in k))
+        self.assertGreaterEqual(title[0],look['Motor 2 command'][0])
+        self.assertGreater(title[1],look['Motor 2 command'][1])
+        self.assertEqual(look['Motor 2 command'],look['Motor 1 command'])
+
     def test_four_matched_views_share_the_stated_size(self):
         figure=dict(kind='vector',height=300,views=[{'label':name} for name in 'ABCD'],
                     program="fig.text(w/2,h/2,Math.round(w)+' by '+Math.round(h),16);")

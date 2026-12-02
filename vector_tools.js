@@ -286,9 +286,11 @@ const fig = (() => {
     }
     f.line([xmin,ymin],[xmax,ymin],muted,1.5);
     f.line([xmin,ymin],[xmin,ymax],muted,1.5);
+    // A fitted title can shrink to 15, so the axis labels are 15: the title is never the smaller one,
+    // and it is the heavier one.
     if(title)textBox([horizontal[0],top,w,30],title,{size:20,weight:700});
-    if(yLabel)text(horizontal[0],top+15+inset,yLabel,17,ink,'start');
-    if(xLabel)text(horizontal[0]+w/2,bottom+15+xLabelGap,xLabel,17,ink);
+    if(yLabel)text(horizontal[0],top+15+inset,yLabel,15,ink,'start');
+    if(xLabel)text(horizontal[0]+w/2,bottom+15+xLabelGap,xLabel,15,ink);
     return f;
   }
   function mirrorBars([x,y,width,height], {
