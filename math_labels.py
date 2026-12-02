@@ -21,7 +21,9 @@ UNBRACED_FONT = re.compile(r'\\(mathbf|mathrm|mathit|mathsf|mathtt|mathcal|mathb
 UNBRACED_ROOT = re.compile(r'\\sqrt\s*(\\[A-Za-z]+|[0-9A-Za-z])')
 BOLD_ALIAS = re.compile(r'\\bm(?![A-Za-z])')
 FRACTION_ALIAS = re.compile(r'\\[td]frac(?![A-Za-z])')
-COMPACT_FRACTION = re.compile(r'\\frac\s*([0-9])\s*([0-9])')
+# TeX takes one token for each part of a fraction, as in \frac12, \frac b2 or \frac\pi2.
+COMPACT_FRACTION = re.compile(r'\\frac\s*([0-9A-Za-z]|\\[A-Za-z]+)\s*([0-9A-Za-z]|\\[A-Za-z]+)')
+HALF_BRACED_FRACTION = re.compile(r'\\frac\s*([0-9A-Za-z]|\\[A-Za-z]+)\s*(?=\{)')
 RELATION_ALIAS = re.compile(r'\\(le|ge|ne)(?![A-Za-z])')
 MODULO_ALIAS = re.compile(r'\\bmod(?![A-Za-z])|\\pmod\{([^{}]+)\}')
 RELATION_NAMES = {'le': 'leq', 'ge': 'geq', 'ne': 'neq'}
@@ -32,13 +34,23 @@ BRACE = re.compile(r'\\(underbrace|overbrace)(?![A-Za-z])')
 TEXT_LOCK = threading.RLock()
 
 
+# The math face has no raised minus and few raised or lowered digits. Typeset them as scripts.
+RAISED = str.maketrans('⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿ', '0123456789+-=()n')
+LOWERED = str.maketrans('₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎', '0123456789+-=()')
+RAISED_RUN = re.compile('[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿ]+')
+LOWERED_RUN = re.compile('[₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎]+')
+
+
 def _math(fragment):
+    fragment = RAISED_RUN.sub(lambda m: '^{' + m[0].translate(RAISED) + '}', fragment)
+    fragment = LOWERED_RUN.sub(lambda m: '_{' + m[0].translate(LOWERED) + '}', fragment)
     fragment = RELATION_ALIAS.sub(lambda m: '\\' + RELATION_NAMES[m[1]], fragment)
     fragment = MODULO_ALIAS.sub(lambda m: r'\;(\mathrm{mod}\;' + m[1] + ')' if m[1]
                                else r'\;\mathrm{mod}\;', fragment)
     fragment = BOLD_ALIAS.sub(lambda _: r'\boldsymbol', fragment)
     fragment = FRACTION_ALIAS.sub(lambda _: r'\frac', fragment)
     fragment = COMPACT_FRACTION.sub(lambda m: r'\frac{' + m[1] + '}{' + m[2] + '}', fragment)
+    fragment = HALF_BRACED_FRACTION.sub(lambda m: r'\frac{' + m[1] + '}', fragment)
     fragment = UNBRACED_ROOT.sub(lambda m: r'\sqrt{' + m[1] + '}', fragment)
     return UNBRACED_FONT.sub(lambda m: '\\' + m[1] + '{' + m[2] + '}', fragment)
 
@@ -103,6 +115,12 @@ def prepare_label(value):
         has_math = False
     parts.append(_plain(value[cursor:]))
     text = ''.join(parts)
+    if has_math:   # The words of a typeset label use the math face too, which lacks raised and lowered characters.
+        pieces = DOLLAR.split(text)
+        for index in range(0, len(pieces), 2):
+            pieces[index] = RAISED_RUN.sub(lambda m: '$^{' + m[0].translate(RAISED) + '}$', pieces[index])
+            pieces[index] = LOWERED_RUN.sub(lambda m: '$_{' + m[0].translate(LOWERED) + '}$', pieces[index])
+        text = '$'.join(pieces)
     return (text if has_math else text.replace(r'\$', '$')), has_math
 
 

@@ -975,6 +975,25 @@ class VectorTests(unittest.TestCase):
         self.assertGreater(at['Orange share'],226)
         self.assertEqual((at['00'],at['|']),(40,58))   # Digits and a separator are one written value.
 
+    def test_a_fraction_written_without_braces_is_typeset(self):
+        # Sol wrote \\frac b2=3 in a completing-the-square storyboard; TeX reads one token for each part.
+        panel=dict(kind='vector',height=200,program=r"""
+            fig.text(40,50,'$\\frac b2=3$ and $\\frac\\pi2$',22,colors.blue,'start');
+            fig.text(40,120,'$\\frac1{n}$ and $\\frac{a}{b}$',22,colors.blue,'start');""")
+        root=ElementTree.fromstring(figures.render(panel))
+        labels=[n.get('aria-label') for n in root.iter() if n.get('aria-label')]
+        self.assertEqual(labels,[r'$\frac{b}{2}=3$ and $\frac{\pi}{2}$',r'$\frac{1}{n}$ and $\frac{a}{b}$'])
+
+    def test_unicode_scripts_inside_a_formula_are_typeset_as_scripts(self):
+        # Sol wrote (m⁻¹) inside a formula; the math face has no raised minus and drew an empty box.
+        panel=dict(kind='vector',height=200,program="""
+            fig.text(40,60,'$N_0=-1$ (m⁻¹) and $x₁²$',20,colors.black,'start');
+            fig.text(40,120,'slopes $-1, +1\\ (\\mathrm{m}⁻¹)$',20,colors.black,'start');""")
+        root=ElementTree.fromstring(figures.render(panel))
+        labels=[n.get('aria-label') for n in root.iter() if n.get('aria-label')]
+        self.assertEqual(labels[0],'$N_0=-1$ (m$^{-1}$) and $x_{1}^{2}$')
+        self.assertIn('\\mathrm{m}^{-1}',labels[1])
+
     def test_a_square_root_written_without_braces_is_typeset(self):
         # Claude wrote \\sqrt2 t in a storyboard label; TeX reads one token after \\sqrt.
         panel=dict(kind='vector',height=200,program=r"""
