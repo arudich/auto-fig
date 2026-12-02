@@ -1,0 +1,100 @@
+{
+ "prompt": "pca",
+ "domain": "Statistical learning",
+ "passage": "A cloud of sensor readings has one direction with much more variation than the others. PCA centers the readings, then chooses orthogonal directions of decreasing projected variance. What information survives a one-dimensional encoding?",
+ "arm": "studio",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "2121f32c98c6",
+ "instructionsSha256": "1ffb1ec7a7cacfa08bdacccab732a100e1c8e652b080a41979b68ca0ab4fcda4",
+ "instructionChars": 5070,
+ "started": "2026-12-02T19:02:08.449421+00:00",
+ "usage": {
+  "input_tokens": 1292,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1668,
+  "output_tokens_details": {
+   "reasoning_tokens": 610
+  },
+  "total_tokens": 2960,
+  "attribution": {
+   "items": {
+    "msg_0bf8b8abecbd0c6f016b106b30ef0c87d28bd6dec9d36188d9": {
+     "input_tokens": 106,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 106,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0bf8b8abecbd0c6f016b106b433bfc87d298380ffaaae87153": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 1058,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 1058
+      }
+     ]
+    },
+    "rs_0bf8b8abecbd0c6f016b106b405afc87d2b553eae80986c99a": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_0bf8b8abecbd0c6f016b106b433c0087d2a1885f7d2a688092": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 94
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1184,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "One-Dimensional PCA Keeps the Widest Spread",
+   "height": 562,
+   "program": "const n=colors.neutral, b=colors.blue, p=colors.purple, t=colors.teal, o=colors.orange, k=colors.black;\nfig.rect({x:36,y:14,width:928,height:294,fill:n.fill,rx:16});\nfig.text(62,42,'Centered Sensor Readings',23,k,'start','bold');\nfig.text(938,42,'Each dot is one reading',17,n.ink,'end');\nconst raw=[[-372,-12],[-346,23],[-320,-20],[-296,5],[-279,36],[-264,-30],[-245,15],[-225,-11],[-209,38],[-194,-38],[-172,9],[-157,-17],[-141,48],[-125,26],[-112,-42],[-95,0],[-79,19],[-65,-24],[-44,39],[-23,-48],[-7,12],[10,-10],[29,34],[49,-29],[68,3],[83,48],[103,-37],[123,22],[142,-7],[160,32],[177,-23],[195,10],[227,57],[227,-57],[243,-25],[264,24],[285,-11],[302,14],[327,-19],[349,7],[372,-5]];\nconst mean=raw.reduce((a,d)=>[a[0]+d[0]/raw.length,a[1]+d[1]/raw.length],[0,0]);\nconst q=raw.map(([x,y])=>[x-mean[0],y-mean[1]]);\nconst slope=q.reduce((s,[x,y])=>s+x*y,0)/q.reduce((s,[x])=>s+x*x,0);\nconst pts=q.map(([x,y])=>[500+x,190-y+slope*x]);\nconst [ax,ay]=pts[32], by=pts[33][1];\nfig.arrow([82,190],[924,190],b.ink);\nfig.arrow([500,274],[500,72],n.ink);\nfig.text(519,77,'PC2 · Less Variance',17,n.ink,'start','bold');\nfig.text(926,218,'PC1 · Most Variance',17,b.ink,'end','bold');\nfig.guide([ax,ay],[ax,by],p.ink);\nfig.guide([ax,by+10],[ax,394],p.ink);\npts.forEach(([x,y],i)=>{if(i!==32&&i!==33)fig.circle(x,y,4.3,b.ink);});\nfig.circle(500,190,4,k.ink);\nfig.circle(ax,ay,7,p.ink);\nfig.circle(ax,by,7,p.ink);\nfig.circle(ax,190,7,p.ink);\nfig.text(ax+15,ay-2,'A',20,p.ink,'start','bold');\nfig.text(ax+15,by+2,'B',20,p.ink,'start','bold');\nfig.text(62,345,'One-Dimensional Encoding',23,k,'start','bold');\nfig.text(62,373,'One PC1 score per reading',17,n.ink,'start');\nfig.arrow([82,410],[924,410],b.ink);\npts.forEach(([x],i)=>{if(i!==32&&i!==33)fig.circle(x,410,3.8,b.ink);});\nfig.line([500,420],[500,427],n.ink,1.5);\nfig.text(500,444,'$0$',17,n.ink,'middle');\nfig.line([ax,394],[ax,402],p.ink,2);\nfig.circle(ax,410,8,p.ink);\nfig.text(ax,444,'A and B: Same Score',18,p.ink,'middle','bold');\nfig.rect({x:36,y:478,width:451,height:67,fill:t.fill,rx:12});\nfig.rect({x:513,y:478,width:451,height:67,fill:o.fill,rx:12});\nfig.text(56,498,'Kept',17,t.ink,'start','bold');\nfig.text(56,525,'Signed position along PC1 from the mean',19,k,'start');\nfig.text(533,498,'Lost',17,o.ink,'start','bold');\nfig.text(533,525,'Perpendicular differences, like A vs. B',19,k,'start');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 18814,
+ "state": "finished",
+ "totalMs": 34950,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"One-Dimensional PCA Keeps the Widest Spread\",\n  \"height\": 562,\n  \"program\": \"const n=colors.neutral, b=colors.blue, p=colors.purple, t=colors.teal, o=colors.orange, k=colors.black;\\nfig.rect({x:36,y:14,width:928,height:294,fill:n.fill,rx:16});\\nfig.text(62,42,'Centered Sensor Readings',23,k,'start','bold');\\nfig.text(938,42,'Each dot is one reading',17,n.ink,'end');\\nconst raw=[[-372,-12],[-346,23],[-320,-20],[-296,5],[-279,36],[-264,-30],[-245,15],[-225,-11],[-209,38],[-194,-38],[-172,9],[-157,-17],[-141,48],[-125,26],[-112,-42],[-95,0],[-79,19],[-65,-24],[-44,39],[-23,-48],[-7,12],[10,-10],[29,34],[49,-29],[68,3],[83,48],[103,-37],[123,22],[142,-7],[160,32],[177,-23],[195,10],[227,57],[227,-57],[243,-25],[264,24],[285,-11],[302,14],[327,-19],[349,7],[372,-5]];\\nconst mean=raw.reduce((a,d)=>[a[0]+d[0]/raw.length,a[1]+d[1]/raw.length],[0,0]);\\nconst q=raw.map(([x,y])=>[x-mean[0],y-mean[1]]);\\nconst slope=q.reduce((s,[x,y])=>s+x*y,0)/q.reduce((s,[x])=>s+x*x,0);\\nconst pts=q.map(([x,y])=>[500+x,190-y+slope*x]);\\nconst [ax,ay]=pts[32], by=pts[33][1];\\nfig.arrow([82,190],[924,190],b.ink);\\nfig.arrow([500,274],[500,72],n.ink);\\nfig.text(519,77,'PC2 · Less Variance',17,n.ink,'start','bold');\\nfig.text(926,218,'PC1 · Most Variance',17,b.ink,'end','bold');\\nfig.guide([ax,ay],[ax,by],p.ink);\\nfig.guide([ax,by+10],[ax,394],p.ink);\\npts.forEach(([x,y],i)=>{if(i!==32&&i!==33)fig.circle(x,y,4.3,b.ink);});\\nfig.circle(500,190,4,k.ink);\\nfig.circle(ax,ay,7,p.ink);\\nfig.circle(ax,by,7,p.ink);\\nfig.circle(ax,190,7,p.ink);\\nfig.text(ax+15,ay-2,'A',20,p.ink,'start','bold');\\nfig.text(ax+15,by+2,'B',20,p.ink,'start','bold');\\nfig.text(62,345,'One-Dimensional Encoding',23,k,'start','bold');\\nfig.text(62,373,'One PC1 score per reading',17,n.ink,'start');\\nfig.arrow([82,410],[924,410],b.ink);\\npts.forEach(([x],i)=>{if(i!==32&&i!==33)fig.circle(x,410,3.8,b.ink);});\\nfig.line([500,420],[500,427],n.ink,1.5);\\nfig.text(500,444,'$0$',17,n.ink,'middle');\\nfig.line([ax,394],[ax,402],p.ink,2);\\nfig.circle(ax,410,8,p.ink);\\nfig.text(ax,444,'A and B: Same Score',18,p.ink,'middle','bold');\\nfig.rect({x:36,y:478,width:451,height:67,fill:t.fill,rx:12});\\nfig.rect({x:513,y:478,width:451,height:67,fill:o.fill,rx:12});\\nfig.text(56,498,'Kept',17,t.ink,'start','bold');\\nfig.text(56,525,'Signed position along PC1 from the mean',19,k,'start');\\nfig.text(533,498,'Lost',17,o.ink,'start','bold');\\nfig.text(533,525,'Perpendicular differences, like A vs. B',19,k,'start');\"\n}",
+ "codeChars": 2355,
+ "helpers": [
+  "circle"
+ ]
+}

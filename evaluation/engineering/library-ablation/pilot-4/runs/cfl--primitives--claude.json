@@ -1,0 +1,41 @@
+{
+ "prompt": "cfl",
+ "domain": "Physical and computational engineering",
+ "passage": "Why can an explicit advection solver need a smaller time step on a finer grid?",
+ "arm": "primitives",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "2121f32c98c6",
+ "instructionsSha256": "01fa3b330f5b9bf40f7ed2245d19a4c27751ee536fa4b53cd330d568aecc9622",
+ "instructionChars": 3342,
+ "started": "2026-12-02T19:01:12.715617+00:00",
+ "usage": {
+  "input_tokens": 96,
+  "output_tokens": 4092,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1142
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Finer Grids Need Smaller Time Steps to Reach the Crest",
+   "height": 600,
+   "program": "const u=1.5;const sx=65,sy=260;const y0=440;\nconst panels=[\n{x0:70,dx:2,dt:1,title:'Coarse Grid, Δt = 1 s',sub:'Δx = 2 m · $C$ = 0.75',ok:true},\n{x0:395,dx:1,dt:1,title:'Fine Grid, Same Δt = 1 s',sub:'Δx = 1 m · $C$ = 1.5',ok:false},\n{x0:720,dx:1,dt:0.5,title:'Fine Grid, Δt = 0.5 s',sub:'Δx = 1 m · $C$ = 0.75',ok:true}];\nfor(const p of panels){\nconst X=v=>p.x0+v*sx;const T=t=>y0-t*sy;\nfig.rect({x:p.x0-40,y:72,width:312,height:448,fill:'none',stroke:colors.neutral.ink,rx:8});\nfig.text(p.x0+116,98,p.title,17,colors.black.ink,'middle');\nfig.text(p.x0+116,124,p.sub,14,colors.neutral.ink,'middle');\n// time axis\nfig.line([X(0),T(0)],[X(0),T(1)],colors.neutral.ink,1);\nfig.text(p.x0-8,T(0),'0',12,colors.neutral.ink,'end');\nfig.text(p.x0-8,T(p.dt),p.dt+' s',12,colors.neutral.ink,'end');\nfig.text(p.x0-8,T(1)-22,'t',13,colors.neutral.ink,'end');\nfig.line([X(0),T(p.dt)],[X(4),T(p.dt)],colors.neutral.fill,1);\n// x axis\nfig.line([X(0),y0],[X(4),y0],colors.neutral.ink,1);\nfor(let i=0;i<=4;i++)fig.text(X(i),462,String(i),12,colors.neutral.ink,'middle');\nfig.text(X(2),506,'x (m)',13,colors.neutral.ink,'middle');\n// stencil band\nfig.rect({x:X(2-p.dx),y:y0-7,width:p.dx*sx,height:14,fill:colors.blue.fill,stroke:'none',rx:3});\n// grid points\nfor(let v=0;v<=4;v+=p.dx){fig.circle(X(v),y0,5,colors.neutral.ink);}\n// stencil lines\nconst nx=X(2),ny=T(p.dt);\nfor(const v of [2-p.dx,2]){fig.line([nx,ny],[X(v),y0],colors.blue.ink,2.5);fig.circle(X(v),y0,6,colors.blue.ink);}\n// characteristic\nconst foot=2-u*p.dt;const col=p.ok?colors.orange.ink:colors.red.ink;\nfig.line([nx,ny],[X(foot),y0],col,2.5);\nfig.circle(X(foot),y0,6,col);\nfig.text(X(foot),484,'crest',13,col,'middle');\nfig.circle(nx,ny,7,colors.black.ink);\nfig.text(nx+12,ny-14,'new value',13,colors.black.ink,'start');\n// verdict\nfig.text(p.x0+116,546,p.ok?'✓ Crest inside stencil: stable':'✗ Crest outside stencil: blows up',15,p.ok?colors.teal.ink:colors.red.ink,'middle');\n}\n// key\nfig.rect({x:200,y:574,width:26,height:12,fill:colors.blue.fill,stroke:'none',rx:3});\nfig.line([200,580],[226,580],colors.blue.ink,2.5);\nfig.text(234,580,'Upwind stencil reach',13,colors.black.ink,'start');\nfig.line([410,580],[436,580],colors.orange.ink,2.5);\nfig.text(444,580,'Crest path, speed $u$ = 1.5 m/s',13,colors.black.ink,'start');\nfig.text(690,580,'Need $C = u\\,\\Delta t/\\Delta x \\le 1$',13,colors.black.ink,'start');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 30801,
+ "state": "finished",
+ "totalMs": 41808,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Finer Grids Need Smaller Time Steps to Reach the Crest\",\"height\":600,\"program\":\"const u=1.5;const sx=65,sy=260;const y0=440;\\nconst panels=[\\n{x0:70,dx:2,dt:1,title:'Coarse Grid, Δt = 1 s',sub:'Δx = 2 m · $C$ = 0.75',ok:true},\\n{x0:395,dx:1,dt:1,title:'Fine Grid, Same Δt = 1 s',sub:'Δx = 1 m · $C$ = 1.5',ok:false},\\n{x0:720,dx:1,dt:0.5,title:'Fine Grid, Δt = 0.5 s',sub:'Δx = 1 m · $C$ = 0.75',ok:true}];\\nfor(const p of panels){\\nconst X=v=>p.x0+v*sx;const T=t=>y0-t*sy;\\nfig.rect({x:p.x0-40,y:72,width:312,height:448,fill:'none',stroke:colors.neutral.ink,rx:8});\\nfig.text(p.x0+116,98,p.title,17,colors.black.ink,'middle');\\nfig.text(p.x0+116,124,p.sub,14,colors.neutral.ink,'middle');\\n// time axis\\nfig.line([X(0),T(0)],[X(0),T(1)],colors.neutral.ink,1);\\nfig.text(p.x0-8,T(0),'0',12,colors.neutral.ink,'end');\\nfig.text(p.x0-8,T(p.dt),p.dt+' s',12,colors.neutral.ink,'end');\\nfig.text(p.x0-8,T(1)-22,'t',13,colors.neutral.ink,'end');\\nfig.line([X(0),T(p.dt)],[X(4),T(p.dt)],colors.neutral.fill,1);\\n// x axis\\nfig.line([X(0),y0],[X(4),y0],colors.neutral.ink,1);\\nfor(let i=0;i<=4;i++)fig.text(X(i),462,String(i),12,colors.neutral.ink,'middle');\\nfig.text(X(2),506,'x (m)',13,colors.neutral.ink,'middle');\\n// stencil band\\nfig.rect({x:X(2-p.dx),y:y0-7,width:p.dx*sx,height:14,fill:colors.blue.fill,stroke:'none',rx:3});\\n// grid points\\nfor(let v=0;v<=4;v+=p.dx){fig.circle(X(v),y0,5,colors.neutral.ink);}\\n// stencil lines\\nconst nx=X(2),ny=T(p.dt);\\nfor(const v of [2-p.dx,2]){fig.line([nx,ny],[X(v),y0],colors.blue.ink,2.5);fig.circle(X(v),y0,6,colors.blue.ink);}\\n// characteristic\\nconst foot=2-u*p.dt;const col=p.ok?colors.orange.ink:colors.red.ink;\\nfig.line([nx,ny],[X(foot),y0],col,2.5);\\nfig.circle(X(foot),y0,6,col);\\nfig.text(X(foot),484,'crest',13,col,'middle');\\nfig.circle(nx,ny,7,colors.black.ink);\\nfig.text(nx+12,ny-14,'new value',13,colors.black.ink,'start');\\n// verdict\\nfig.text(p.x0+116,546,p.ok?'✓ Crest inside stencil: stable':'✗ Crest outside stencil: blows up',15,p.ok?colors.teal.ink:colors.red.ink,'middle');\\n}\\n// key\\nfig.rect({x:200,y:574,width:26,height:12,fill:colors.blue.fill,stroke:'none',rx:3});\\nfig.line([200,580],[226,580],colors.blue.ink,2.5);\\nfig.text(234,580,'Upwind stencil reach',13,colors.black.ink,'start');\\nfig.line([410,580],[436,580],colors.orange.ink,2.5);\\nfig.text(444,580,'Crest path, speed $u$ = 1.5 m/s',13,colors.black.ink,'start');\\nfig.text(690,580,'Need $C = u\\\\,\\\\Delta t/\\\\Delta x \\\\le 1$',13,colors.black.ink,'start');\"}",
+ "costUsd": 0.0825,
+ "codeChars": 2365,
+ "helpers": [
+  "circle",
+  "line",
+  "text"
+ ]
+}

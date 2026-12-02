@@ -1,0 +1,41 @@
+{
+ "prompt": "bode",
+ "domain": "Dynamics and control",
+ "passage": "A first-order low-pass filter barely attenuates slow inputs. Far above its corner its gain decreases by about 20 dB per decade and phase approaches minus 90 degrees.",
+ "arm": "primitives",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "2121f32c98c6",
+ "instructionsSha256": "01fa3b330f5b9bf40f7ed2245d19a4c27751ee536fa4b53cd330d568aecc9622",
+ "instructionChars": 3342,
+ "started": "2026-12-02T19:00:31.962687+00:00",
+ "usage": {
+  "input_tokens": 164,
+  "output_tokens": 4551,
+  "cache_creation_input_tokens": 1142,
+  "cache_read_input_tokens": 0
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "A Low-Pass Filter Passes Slow Inputs and Attenuates Fast Ones",
+   "height": 600,
+   "program": "const L=110,R=930,dec=164;\nconst X=r=>L+(Math.log10(r)+2)*dec;\nconst GT=70,GB=270,PT=350,PB=530;\nconst YG=db=>GT-db*(200/60);\nconst YP=deg=>PT-deg*2;\nconst N=colors.neutral, B=colors.blue;\n// frames\nfig.rect({x:L,y:GT,width:R-L,height:GB-GT,fill:'none',stroke:N.ink});\nfig.rect({x:L,y:PT,width:R-L,height:PB-PT,fill:'none',stroke:N.ink});\n// grid and ticks\n[0,-20,-40,-60].forEach(d=>{const y=YG(d);if(d<0&&d>-60)fig.line([L,y],[R,y],N.fill,1);fig.text(L-10,y,(d===0?'0':'−'+(-d))+' dB',13,N.ink,'end');});\n[0,-45,-90].forEach(d=>{const y=YP(d);if(d===-45)fig.line([L,y],[R,y],N.fill,1);fig.text(L-10,y,(d===0?'0':'−'+(-d))+'°',13,N.ink,'end');});\nconst labs=['0.01','0.1','1','10','100','1000'];\n[0.01,0.1,1,10,100,1000].forEach((r,i)=>{const x=X(r);if(i>0&&i<5){fig.line([x,GT],[x,GB],N.fill,1);fig.line([x,PT],[x,PB],N.fill,1);}fig.text(x,550,'$'+labs[i]+'\\,f_c$',13,N.ink,'middle');});\nfig.text((L+R)/2,580,'Input frequency (log scale, relative to corner $f_c$)',14,N.ink,'middle');\n// asymptotes\ndraw('polyline',{points:`${X(0.01)},${YG(0)} ${X(1)},${YG(0)} ${X(1000)},${YG(-60)}`,fill:'none',stroke:N.ink,'stroke-width':1.2,'stroke-dasharray':'5 4'});\ndraw('line',{x1:L,y1:YP(-90),x2:R,y2:YP(-90),stroke:N.ink,'stroke-width':1.2,'stroke-dasharray':'5 4'});\n// curves\nconst g=[],p=[];\nfor(let i=0;i<=200;i++){const r=Math.pow(10,-2+5*i/200);g.push([X(r),YG(-10*Math.log10(1+r*r))]);p.push([X(r),YP(-Math.atan(r)*180/Math.PI)]);}\nfig.path(g,B.ink,'none',3);fig.path(p,B.ink,'none',3);\nfig.text(950-20,88,'Gain $|H|$',15,colors.black.ink,'end');\nfig.text(950-20,368,'Phase',15,colors.black.ink,'end');\n// guide lines\nconst T=colors.teal,O=colors.orange;\n[[0.1,T],[100,O]].forEach(([r,c])=>{draw('line',{x1:X(r),y1:GT,x2:X(r),y2:PB,stroke:c.ink,'stroke-width':1.5,'stroke-dasharray':'3 3'});});\nfig.text(X(0.1),45,'Slow input $0.1\\,f_c$',14,T.ink,'middle');\nfig.text(X(100),45,'Fast input $100\\,f_c$',14,O.ink,'middle');\n// slow observations\nfig.circle(X(0.1),YG(-0.043),6,T.ink);\nfig.text(X(0.1)+10,92,'−0.04 dB',14,T.ink,'start');\nfig.text(X(0.1)+10,109,'barely attenuated',13,T.ink,'start');\nfig.circle(X(0.1),YP(-5.7),6,T.ink);\nfig.text(X(0.1)-10,382,'−6°: almost no lag',14,T.ink,'end');\n// corner\nfig.circle(X(1),YG(-3.01),5,B.ink);\nfig.text(X(1)+10,57,'−3 dB at corner',13,B.ink,'start');\nfig.circle(X(1),YP(-45),5,B.ink);\nfig.text(X(1)+12,424,'−45° at corner',13,B.ink,'start');\n// fast observations\nfig.circle(X(100),YG(-40),6,O.ink);\nfig.text(X(100)-12,232,'−40 dB (1/100 amplitude)',14,O.ink,'end');\nfig.circle(X(100),YP(-89.4),6,O.ink);\nfig.text(X(100)+12,505,'−89.4°: near −90° limit',14,O.ink,'start');\n// slope\nfig.text(792,170,'−20 dB / decade',14,colors.black.ink,'start');\nfig.arrow([830,180],[846,226],colors.black.ink);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 34323,
+ "state": "finished",
+ "totalMs": 47228,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"A Low-Pass Filter Passes Slow Inputs and Attenuates Fast Ones\",\"height\":600,\"program\":\"const L=110,R=930,dec=164;\\nconst X=r=>L+(Math.log10(r)+2)*dec;\\nconst GT=70,GB=270,PT=350,PB=530;\\nconst YG=db=>GT-db*(200/60);\\nconst YP=deg=>PT-deg*2;\\nconst N=colors.neutral, B=colors.blue;\\n// frames\\nfig.rect({x:L,y:GT,width:R-L,height:GB-GT,fill:'none',stroke:N.ink});\\nfig.rect({x:L,y:PT,width:R-L,height:PB-PT,fill:'none',stroke:N.ink});\\n// grid and ticks\\n[0,-20,-40,-60].forEach(d=>{const y=YG(d);if(d<0&&d>-60)fig.line([L,y],[R,y],N.fill,1);fig.text(L-10,y,(d===0?'0':'−'+(-d))+' dB',13,N.ink,'end');});\\n[0,-45,-90].forEach(d=>{const y=YP(d);if(d===-45)fig.line([L,y],[R,y],N.fill,1);fig.text(L-10,y,(d===0?'0':'−'+(-d))+'°',13,N.ink,'end');});\\nconst labs=['0.01','0.1','1','10','100','1000'];\\n[0.01,0.1,1,10,100,1000].forEach((r,i)=>{const x=X(r);if(i>0&&i<5){fig.line([x,GT],[x,GB],N.fill,1);fig.line([x,PT],[x,PB],N.fill,1);}fig.text(x,550,'$'+labs[i]+'\\\\,f_c$',13,N.ink,'middle');});\\nfig.text((L+R)/2,580,'Input frequency (log scale, relative to corner $f_c$)',14,N.ink,'middle');\\n// asymptotes\\ndraw('polyline',{points:`${X(0.01)},${YG(0)} ${X(1)},${YG(0)} ${X(1000)},${YG(-60)}`,fill:'none',stroke:N.ink,'stroke-width':1.2,'stroke-dasharray':'5 4'});\\ndraw('line',{x1:L,y1:YP(-90),x2:R,y2:YP(-90),stroke:N.ink,'stroke-width':1.2,'stroke-dasharray':'5 4'});\\n// curves\\nconst g=[],p=[];\\nfor(let i=0;i<=200;i++){const r=Math.pow(10,-2+5*i/200);g.push([X(r),YG(-10*Math.log10(1+r*r))]);p.push([X(r),YP(-Math.atan(r)*180/Math.PI)]);}\\nfig.path(g,B.ink,'none',3);fig.path(p,B.ink,'none',3);\\nfig.text(950-20,88,'Gain $|H|$',15,colors.black.ink,'end');\\nfig.text(950-20,368,'Phase',15,colors.black.ink,'end');\\n// guide lines\\nconst T=colors.teal,O=colors.orange;\\n[[0.1,T],[100,O]].forEach(([r,c])=>{draw('line',{x1:X(r),y1:GT,x2:X(r),y2:PB,stroke:c.ink,'stroke-width':1.5,'stroke-dasharray':'3 3'});});\\nfig.text(X(0.1),45,'Slow input $0.1\\\\,f_c$',14,T.ink,'middle');\\nfig.text(X(100),45,'Fast input $100\\\\,f_c$',14,O.ink,'middle');\\n// slow observations\\nfig.circle(X(0.1),YG(-0.043),6,T.ink);\\nfig.text(X(0.1)+10,92,'−0.04 dB',14,T.ink,'start');\\nfig.text(X(0.1)+10,109,'barely attenuated',13,T.ink,'start');\\nfig.circle(X(0.1),YP(-5.7),6,T.ink);\\nfig.text(X(0.1)-10,382,'−6°: almost no lag',14,T.ink,'end');\\n// corner\\nfig.circle(X(1),YG(-3.01),5,B.ink);\\nfig.text(X(1)+10,57,'−3 dB at corner',13,B.ink,'start');\\nfig.circle(X(1),YP(-45),5,B.ink);\\nfig.text(X(1)+12,424,'−45° at corner',13,B.ink,'start');\\n// fast observations\\nfig.circle(X(100),YG(-40),6,O.ink);\\nfig.text(X(100)-12,232,'−40 dB (1/100 amplitude)',14,O.ink,'end');\\nfig.circle(X(100),YP(-89.4),6,O.ink);\\nfig.text(X(100)+12,505,'−89.4°: near −90° limit',14,O.ink,'start');\\n// slope\\nfig.text(792,170,'−20 dB / decade',14,colors.black.ink,'start');\\nfig.arrow([830,180],[846,226],colors.black.ink);\"}",
+ "costUsd": 0.0974,
+ "codeChars": 2741,
+ "helpers": [
+  "line",
+  "path",
+  "text"
+ ]
+}

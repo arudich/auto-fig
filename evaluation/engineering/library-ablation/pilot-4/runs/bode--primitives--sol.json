@@ -1,0 +1,97 @@
+{
+ "prompt": "bode",
+ "domain": "Dynamics and control",
+ "passage": "A first-order low-pass filter barely attenuates slow inputs. Far above its corner its gain decreases by about 20 dB per decade and phase approaches minus 90 degrees.",
+ "arm": "primitives",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "2121f32c98c6",
+ "instructionsSha256": "01fa3b330f5b9bf40f7ed2245d19a4c27751ee536fa4b53cd330d568aecc9622",
+ "instructionChars": 3342,
+ "started": "2026-12-02T19:01:54.698657+00:00",
+ "usage": {
+  "input_tokens": 823,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1291,
+  "output_tokens_details": {
+   "reasoning_tokens": 341
+  },
+  "total_tokens": 2114,
+  "attribution": {
+   "items": {
+    "msg_0d55c1a25cd4304d016b106b234c1887d2856d484b21ca0238": {
+     "input_tokens": 100,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 100,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0d55c1a25cd4304d016b106b2d07a887d2b502ee2841a7d11c": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 950,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 950
+      }
+     ]
+    },
+    "rs_0d55c1a25cd4304d016b106b2cf55487d28fab74d24b512d0e": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 341
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 721,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "A First-Order Low-Pass Filter Passes Slow Inputs",
+   "height": 600,
+   "program": "const n=colors.neutral.ink,b=colors.blue.ink,p=colors.purple.ink,o=colors.orange.ink,k=colors.black.ink; const L=140,R=920,C=530; const X=t=>L+(t+2)*195; const G=d=>106-3.75*d; const P=d=>348-d*150/90; const gain=t=>-10*Math.log10(1+10**(2*t)); const phase=t=>-Math.atan(10**t)*180/Math.PI; const text=(x,y,s,z,c=k,a='start')=>fig.text(x,y,s,z,c,a); const bold=(x,y,s,z,c=k,a='start')=>draw('text',{x,y,fill:c,'font-size':z,'font-weight':700,'text-anchor':a,'dominant-baseline':'middle'},s); const dash=(x1,y1,x2,y2,c,opacity=1)=>draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':1.5,'stroke-dasharray':'5 6',opacity}); const grid=(x1,y1,x2,y2)=>draw('line',{x1,y1,x2,y2,stroke:n,'stroke-width':1,opacity:.2}); bold(250,28,'Slow Inputs',19,k,'middle'); bold(C,28,'Corner',19,o,'middle'); bold(800,28,'Fast Inputs',19,k,'middle'); bold(L,74,'Gain (dB)',22,b); bold(L,316,'Phase (Degrees)',22,p); for(const d of [0,-20,-40]){const y=G(d);grid(L,y,R,y);text(L-15,y,`${d}`.replace('-','−'),17,n,'end');} for(const d of [0,-45,-90]){const y=P(d);grid(L,y,R,y);text(L-15,y,`${d}`.replace('-','−'),17,n,'end');} for(const t of [-2,-1,1,2]){const x=X(t);grid(x,106,x,256);grid(x,348,x,498);} fig.line([L,106],[L,256],n,1.25); fig.line([L,348],[L,498],n,1.25); fig.line([L,498],[R,498],n,1.25); dash(C,48,C,506,o,.75); const x10=X(1),y10=G(gain(1)),y100=G(gain(2)); dash(x10,y10,R,y10,b,.65); dash(R,y10,R,y100,b,.65); const ga=[],ph=[]; for(let i=0;i<=240;i++){const t=-2+i/60;ga.push([X(t),G(gain(t))]);ph.push([X(t),P(phase(t))]);} fig.path(ga,b,'none',4); fig.path(ph,p,'none',4); fig.circle(C,G(gain(0)),5.5,o); fig.circle(C,P(phase(0)),5.5,o); fig.circle(x10,y10,4,b); fig.circle(R,y100,4,b); text(188,133,'Nearly $0$ dB',18,b); text(C+17,106,'$-3$ dB',18,b); text((x10+R)/2,161,'≈ 20 dB Drop in One Decade',17,b,'middle'); text(C+17,414,'$-45^\\\\circ$',18,p); text(791,461,'Approaches $-90^\\\\circ$',18,p,'middle'); const ticks=['$0.01$','$0.1$','$1$','$10$','$100$']; for(let i=0;i<5;i++){const x=X(i-2);fig.line([x,498],[x,505],i===2?o:n,1.4);text(x,526,ticks[i],18,i===2?o:k,'middle');} text(C,566,'Frequency Relative to the Corner, $f/f_c$ (Log Scale)',19,k,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 10330,
+ "state": "finished",
+ "totalMs": 27204,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"A First-Order Low-Pass Filter Passes Slow Inputs\",\n  \"height\": 600,\n  \"program\": \"const n=colors.neutral.ink,b=colors.blue.ink,p=colors.purple.ink,o=colors.orange.ink,k=colors.black.ink; const L=140,R=920,C=530; const X=t=>L+(t+2)*195; const G=d=>106-3.75*d; const P=d=>348-d*150/90; const gain=t=>-10*Math.log10(1+10**(2*t)); const phase=t=>-Math.atan(10**t)*180/Math.PI; const text=(x,y,s,z,c=k,a='start')=>fig.text(x,y,s,z,c,a); const bold=(x,y,s,z,c=k,a='start')=>draw('text',{x,y,fill:c,'font-size':z,'font-weight':700,'text-anchor':a,'dominant-baseline':'middle'},s); const dash=(x1,y1,x2,y2,c,opacity=1)=>draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':1.5,'stroke-dasharray':'5 6',opacity}); const grid=(x1,y1,x2,y2)=>draw('line',{x1,y1,x2,y2,stroke:n,'stroke-width':1,opacity:.2}); bold(250,28,'Slow Inputs',19,k,'middle'); bold(C,28,'Corner',19,o,'middle'); bold(800,28,'Fast Inputs',19,k,'middle'); bold(L,74,'Gain (dB)',22,b); bold(L,316,'Phase (Degrees)',22,p); for(const d of [0,-20,-40]){const y=G(d);grid(L,y,R,y);text(L-15,y,`${d}`.replace('-','−'),17,n,'end');} for(const d of [0,-45,-90]){const y=P(d);grid(L,y,R,y);text(L-15,y,`${d}`.replace('-','−'),17,n,'end');} for(const t of [-2,-1,1,2]){const x=X(t);grid(x,106,x,256);grid(x,348,x,498);} fig.line([L,106],[L,256],n,1.25); fig.line([L,348],[L,498],n,1.25); fig.line([L,498],[R,498],n,1.25); dash(C,48,C,506,o,.75); const x10=X(1),y10=G(gain(1)),y100=G(gain(2)); dash(x10,y10,R,y10,b,.65); dash(R,y10,R,y100,b,.65); const ga=[],ph=[]; for(let i=0;i<=240;i++){const t=-2+i/60;ga.push([X(t),G(gain(t))]);ph.push([X(t),P(phase(t))]);} fig.path(ga,b,'none',4); fig.path(ph,p,'none',4); fig.circle(C,G(gain(0)),5.5,o); fig.circle(C,P(phase(0)),5.5,o); fig.circle(x10,y10,4,b); fig.circle(R,y100,4,b); text(188,133,'Nearly $0$ dB',18,b); text(C+17,106,'$-3$ dB',18,b); text((x10+R)/2,161,'≈ 20 dB Drop in One Decade',17,b,'middle'); text(C+17,414,'$-45^\\\\\\\\circ$',18,p); text(791,461,'Approaches $-90^\\\\\\\\circ$',18,p,'middle'); const ticks=['$0.01$','$0.1$','$1$','$10$','$100$']; for(let i=0;i<5;i++){const x=X(i-2);fig.line([x,498],[x,505],i===2?o:n,1.4);text(x,526,ticks[i],18,i===2?o:k,'middle');} text(C,566,'Frequency Relative to the Corner, $f/f_c$ (Log Scale)',19,k,'middle');\"\n}",
+ "codeChars": 2167,
+ "helpers": [
+  "circle",
+  "line",
+  "path",
+  "text"
+ ]
+}

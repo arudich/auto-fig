@@ -1,0 +1,98 @@
+{
+ "prompt": "cfl",
+ "domain": "Physical and computational engineering",
+ "passage": "Why can an explicit advection solver need a smaller time step on a finer grid?",
+ "arm": "studio",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "2121f32c98c6",
+ "instructionsSha256": "1ffb1ec7a7cacfa08bdacccab732a100e1c8e652b080a41979b68ca0ab4fcda4",
+ "instructionChars": 5070,
+ "started": "2026-12-02T19:02:22.087603+00:00",
+ "usage": {
+  "input_tokens": 1248,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 889,
+  "output_tokens_details": {
+   "reasoning_tokens": 249
+  },
+  "total_tokens": 2137,
+  "attribution": {
+   "items": {
+    "msg_067dc42ea20ec56b016b106b3ed61087d2a227623ed8d769bd": {
+     "input_tokens": 62,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 62,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_067dc42ea20ec56b016b106b49010c87d2962b7a1bb01650c2": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 640,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 640
+      }
+     ]
+    },
+    "rs_067dc42ea20ec56b016b106b49011087d2ac75909e6dd1685b": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 249
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1184,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Why Finer Grids Limit Explicit Advection Steps",
+   "height": 520,
+   "program": "const B=colors.blue,T=colors.teal,R=colors.red,N=colors.neutral,K=colors.black; const x0=75,L=640,end=x0+0.8*160; fig.text(48,27,'Same Flow, Same Time Step',23,K,'start','bold'); fig.text(48,59,'First-order upwind  ·  Speed $u=1$ m/s  ·  Trial step $\\Delta t=0.8$ s',19,N,'start'); const row=(y,n,title,dx,C,ok)=>{const d=L/n,A=ok?T:R; fig.text(48,y,title,22,K,'start','bold'); fig.text(715,y,'$\\Delta x='+dx+'$ m',19,N,'end'); const gy=y+65,ay=y+48; for(let i=0;i<n;i++)fig.rect({x:x0+i*d,y:gy,width:d,height:31,fill:i===0?T.fill:(i%2===0?N.fill:'white'),stroke:N.ink,rx:0}); fig.rect({x:x0,y:gy,width:d,height:31,fill:T.fill,stroke:T.ink,rx:0}); fig.line([x0,y+39],[x0,gy+31],B,2); fig.guide([end,ay+1],[end,gy+28],B); fig.arrow([x0,ay],[end,ay],B); fig.text((x0+end)/2,y+31,'0.8 m',17,B,'middle','bold'); fig.text(x0,gy+50,'0',16,N,'middle'); fig.text(x0+L,gy+50,'4 m',16,N,'middle'); fig.rect({x:750,y:y+27,width:202,height:88,fill:A.fill,rx:12}); fig.text(851,y+53,'$C='+C+'$',23,A,'middle','bold'); fig.text(851,y+86,ok?'Within One Cell':'Beyond One Cell',18,A,'middle','bold'); }; row(103,4,'Coarse Grid','1','0.8',true); fig.line([48,263],[952,263],N,1); row(291,8,'Fine Grid','0.5','1.6',false); fig.rect({x:48,y:447,width:904,height:62,fill:B.fill,rx:12}); fig.text(69,468,'Upwind Stability',20,B,'start','bold'); fig.text(267,468,'$C=|u|\\Delta t/\\Delta x\\leq 1$',22,K,'start'); fig.text(69,492,'Halving the cell width halves the largest stable step: from 1 s to 0.5 s.',19,K,'start');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 10922,
+ "state": "finished",
+ "totalMs": 21213,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Why Finer Grids Limit Explicit Advection Steps\",\"height\":520,\"program\":\"const B=colors.blue,T=colors.teal,R=colors.red,N=colors.neutral,K=colors.black; const x0=75,L=640,end=x0+0.8*160; fig.text(48,27,'Same Flow, Same Time Step',23,K,'start','bold'); fig.text(48,59,'First-order upwind  ·  Speed $u=1$ m/s  ·  Trial step $\\\\Delta t=0.8$ s',19,N,'start'); const row=(y,n,title,dx,C,ok)=>{const d=L/n,A=ok?T:R; fig.text(48,y,title,22,K,'start','bold'); fig.text(715,y,'$\\\\Delta x='+dx+'$ m',19,N,'end'); const gy=y+65,ay=y+48; for(let i=0;i<n;i++)fig.rect({x:x0+i*d,y:gy,width:d,height:31,fill:i===0?T.fill:(i%2===0?N.fill:'white'),stroke:N.ink,rx:0}); fig.rect({x:x0,y:gy,width:d,height:31,fill:T.fill,stroke:T.ink,rx:0}); fig.line([x0,y+39],[x0,gy+31],B,2); fig.guide([end,ay+1],[end,gy+28],B); fig.arrow([x0,ay],[end,ay],B); fig.text((x0+end)/2,y+31,'0.8 m',17,B,'middle','bold'); fig.text(x0,gy+50,'0',16,N,'middle'); fig.text(x0+L,gy+50,'4 m',16,N,'middle'); fig.rect({x:750,y:y+27,width:202,height:88,fill:A.fill,rx:12}); fig.text(851,y+53,'$C='+C+'$',23,A,'middle','bold'); fig.text(851,y+86,ok?'Within One Cell':'Beyond One Cell',18,A,'middle','bold'); }; row(103,4,'Coarse Grid','1','0.8',true); fig.line([48,263],[952,263],N,1); row(291,8,'Fine Grid','0.5','1.6',false); fig.rect({x:48,y:447,width:904,height:62,fill:B.fill,rx:12}); fig.text(69,468,'Upwind Stability',20,B,'start','bold'); fig.text(267,468,'$C=|u|\\\\Delta t/\\\\Delta x\\\\leq 1$',22,K,'start'); fig.text(69,492,'Halving the cell width halves the largest stable step: from 1 s to 0.5 s.',19,K,'start');\"}",
+ "codeChars": 1495,
+ "helpers": [
+  "arrow",
+  "guide",
+  "line",
+  "rect",
+  "text"
+ ]
+}

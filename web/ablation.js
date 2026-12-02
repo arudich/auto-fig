@@ -43,7 +43,7 @@ function summary(){
       input:median(v.map(r=>r.tokens.input)),output:median(v.map(r=>r.tokens.output)),
       seconds:median(v.map(r=>r.totalMs/1000)),code:median(v.map(r=>r.codeChars)),
       cost:cost.length?cost.reduce((a,b)=>a+b,0)/cost.length:null,
-      glance:v.map(r=>data.glances[r.run]?.score).filter(Boolean)});
+      glance:v.map(r=>(data.glances[r.run]||data.glances[r.run+'--replay'])?.score).filter(Boolean)});
   }
   const max=k=>Math.max(...rows.map(r=>r[k]||0));
   const bar=(row,k,text)=>{const td=el('td',{className:'num'});td.append(el('span',{className:'bar'}),text);td.firstChild.style.width=Math.round(90*(row[k]||0)/max(k))+'px';return td;};

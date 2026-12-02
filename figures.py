@@ -560,7 +560,8 @@ def _plain_caption_atom(match):
     # whose grouping is preserved by ordinary text and Unicode digit subscripts.
     atom = r'[A-Za-z](?:_(?:[0-9]|\{[0-9]+\}))?′?'
     product = rf'[-−]?(?:{atom})+'
-    if re.fullmatch(rf'{product}(?:\s*=\s*{product})?', body):
+    # A value on the right of an equals sign reads the same in plain text: x₂ = 7.
+    if re.fullmatch(rf'{product}(?:\s*=\s*(?:{product}|{numeric}))?', body):
         return re.sub(r'_([0-9]|\{[0-9]+\})',
                       lambda m: m[1].strip('{}').translate(_SUBSCRIPT_DIGITS), body).replace('-', '−')
     return match[0]

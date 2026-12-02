@@ -1,0 +1,51 @@
+{
+ "prompt": "cfl",
+ "domain": "Physical and computational engineering",
+ "passage": "Why can an explicit advection solver need a smaller time step on a finer grid?",
+ "arm": "studio",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "2121f32c98c6",
+ "instructionsSha256": "1ffb1ec7a7cacfa08bdacccab732a100e1c8e652b080a41979b68ca0ab4fcda4",
+ "instructionChars": 5070,
+ "started": "2026-12-02T19:01:09.275956+00:00",
+ "usage": {
+  "input_tokens": 96,
+  "output_tokens": 3825,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1833
+ },
+ "commands": [],
+ "rejected": [
+  {
+   "command": {
+    "op": "panel",
+    "id": "main",
+    "kind": "vector",
+    "headline": "Finer Cells Shrink the Stencil Reach, So Δt Must Shrink",
+    "height": 600,
+    "views": [
+     {
+      "label": "Coarse Grid"
+     },
+     {
+      "label": "Fine Grid"
+     }
+    ],
+    "program": "const fine=view.label==='Fine Grid';const dx=fine?0.125:0.5;\nfig.text(w/2,22,'$\\\\Delta x$ = '+dx+' m · $\\\\Delta t$ = 0.25 s · $u$ = 1 m/s',15,colors.black,'middle','bold');\nconst f=fig.axes([40,48,w-60,300],{x:[0.5,2],y:[0,0.32],title:'Crest Path vs Upwind Stencil Reach',xLabel:'position x (m)',yLabel:'time (s)',xTicks:[0.5,1,1.5,2],yTicks:[0,0.25]});\nconst T=f.at(1.5,0.25),L=f.at(1.5-dx,0),R=f.at(1.5,0);\nfig.path([T,L,R,T],colors.blue.ink,colors.blue.fill,1.5);\nfor(const t of [0,0.25]){for(let x=0.5;x<=2.0001;x+=dx){const p=f.at(x,t);fig.circle(p[0],p[1],fine?3.5:5,colors.neutral.ink);}}\nfig.circle(L[0],L[1],fine?4.5:6,colors.blue.ink);fig.circle(R[0],R[1],fine?4.5:6,colors.blue.ink);\nconst S=f.at(1.25,0);\nfig.arrow(S,T,colors.red.ink);\nfig.circle(S[0],S[1],6,colors.red.ink);\nfig.circle(T[0],T[1],7,colors.orange.ink);\nfig.text(T[0],T[1]-18,'new value at $x_i$',13,colors.orange.ink,'middle','bold');\nfig.text(S[0]-10,S[1]-16,'crest starts here',13,colors.red.ink,'end');\nconst sl=f.at(1.53,0.07);fig.text(sl[0],sl[1],'stencil reach',13,colors.blue.ink,'start','bold');\nconst ml=f.at(1.3,0.15);fig.text(ml[0]-8,ml[1],'crest moves $u\\\\Delta t$',13,colors.red.ink,'end');\nfig.box([20,385,w-40,70],fine?'Crest starts OUTSIDE reach: $C=u\\\\Delta t/\\\\Delta x=2>1$ → Unstable':'Crest starts INSIDE reach: $C=u\\\\Delta t/\\\\Delta x=0.5\\\\le 1$ → Stable',fine?colors.red:colors.teal);\nfig.textBox([20,470,w-40,64],fine?'Stability needs $\\\\Delta t\\\\le\\\\Delta x/u$ = 0.125 s: 4× finer cells need a 4× smaller step':'Stability needs $\\\\Delta t\\\\le\\\\Delta x/u$ = 0.5 s: the current 0.25 s step fits',{size:14,color:colors.black,align:'center'});"
+   },
+   "message": "SVG attributes must be strings or numbers."
+  }
+ ],
+ "firstTextMs": 29091,
+ "state": "finished",
+ "totalMs": 37241,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Finer Cells Shrink the Stencil Reach, So Δt Must Shrink\",\"height\":600,\"views\":[{\"label\":\"Coarse Grid\"},{\"label\":\"Fine Grid\"}],\"program\":\"const fine=view.label==='Fine Grid';const dx=fine?0.125:0.5;\\nfig.text(w/2,22,'$\\\\\\\\Delta x$ = '+dx+' m · $\\\\\\\\Delta t$ = 0.25 s · $u$ = 1 m/s',15,colors.black,'middle','bold');\\nconst f=fig.axes([40,48,w-60,300],{x:[0.5,2],y:[0,0.32],title:'Crest Path vs Upwind Stencil Reach',xLabel:'position x (m)',yLabel:'time (s)',xTicks:[0.5,1,1.5,2],yTicks:[0,0.25]});\\nconst T=f.at(1.5,0.25),L=f.at(1.5-dx,0),R=f.at(1.5,0);\\nfig.path([T,L,R,T],colors.blue.ink,colors.blue.fill,1.5);\\nfor(const t of [0,0.25]){for(let x=0.5;x<=2.0001;x+=dx){const p=f.at(x,t);fig.circle(p[0],p[1],fine?3.5:5,colors.neutral.ink);}}\\nfig.circle(L[0],L[1],fine?4.5:6,colors.blue.ink);fig.circle(R[0],R[1],fine?4.5:6,colors.blue.ink);\\nconst S=f.at(1.25,0);\\nfig.arrow(S,T,colors.red.ink);\\nfig.circle(S[0],S[1],6,colors.red.ink);\\nfig.circle(T[0],T[1],7,colors.orange.ink);\\nfig.text(T[0],T[1]-18,'new value at $x_i$',13,colors.orange.ink,'middle','bold');\\nfig.text(S[0]-10,S[1]-16,'crest starts here',13,colors.red.ink,'end');\\nconst sl=f.at(1.53,0.07);fig.text(sl[0],sl[1],'stencil reach',13,colors.blue.ink,'start','bold');\\nconst ml=f.at(1.3,0.15);fig.text(ml[0]-8,ml[1],'crest moves $u\\\\\\\\Delta t$',13,colors.red.ink,'end');\\nfig.box([20,385,w-40,70],fine?'Crest starts OUTSIDE reach: $C=u\\\\\\\\Delta t/\\\\\\\\Delta x=2>1$ → Unstable':'Crest starts INSIDE reach: $C=u\\\\\\\\Delta t/\\\\\\\\Delta x=0.5\\\\\\\\le 1$ → Stable',fine?colors.red:colors.teal);\\nfig.textBox([20,470,w-40,64],fine?'Stability needs $\\\\\\\\Delta t\\\\\\\\le\\\\\\\\Delta x/u$ = 0.125 s: 4× finer cells need a 4× smaller step':'Stability needs $\\\\\\\\Delta t\\\\\\\\le\\\\\\\\Delta x/u$ = 0.5 s: the current 0.25 s step fits',{size:14,color:colors.black,align:'center'});\"}",
+ "costUsd": 0.0773,
+ "codeChars": 1878,
+ "helpers": [
+  "axes",
+  "circle",
+  "text"
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "prompt": "prefix-scan",
+ "domain": "Systems and computation",
+ "passage": "Compute an exclusive prefix sum on eight values. Make one leaf’s value traceable through the up-sweep and down-sweep.",
+ "arm": "studio",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "2121f32c98c6",
+ "instructionsSha256": "1ffb1ec7a7cacfa08bdacccab732a100e1c8e652b080a41979b68ca0ab4fcda4",
+ "instructionChars": 5070,
+ "started": "2026-12-02T19:01:19.383383+00:00",
+ "usage": {
+  "input_tokens": 134,
+  "output_tokens": 5146,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1833
+ },
+ "commands": [],
+ "rejected": [
+  {
+   "command": {
+    "op": "panel",
+    "id": "main",
+    "kind": "vector",
+    "headline": "Tracing Leaf $x_2 = 7$ Through a Blelloch Exclusive Scan",
+    "height": 830,
+    "program": "const vals=[[3,1,7,0,4,1,6,3],[3,4,7,7,4,5,6,9],[3,4,7,11,4,5,6,14],[3,4,7,11,4,5,6,25],[3,4,7,11,4,5,6,0],[3,4,7,0,4,5,6,11],[3,0,7,4,4,11,6,16],[0,3,4,11,11,15,16,22]];\nconst has=[[0,0,1,0,0,0,0,0],[0,0,1,1,0,0,0,0],[0,0,1,1,0,0,0,0],[0,0,1,1,0,0,0,1],[0,0,1,1,0,0,0,0],[0,0,1,0,0,0,0,1],[0,0,1,0,0,1,0,1],[0,0,0,1,1,1,1,1]];\nconst changed=[[],[1,3,5,7],[3,7],[7],[7],[3,7],[1,3,5,7],[0,1,2,3,4,5,6,7]];\nconst labels=['Input $x$','Up-sweep · stride 1','Up-sweep · stride 2','Up-sweep · stride 4','Root ← 0 (total 25)','Down-sweep · stride 4','Down-sweep · stride 2','Down-sweep · stride 1'];\nconst cx=i=>246+97*i, cy=k=>80+88*k, cw=72, ch=44;\nfor(let i=0;i<8;i++) fig.text(cx(i),30,'index '+i,13,colors.neutral.ink,'middle');\nfor(let k=0;k<8;k++){\n  const bold=(k===0||k===7);\n  fig.text(20,cy(k),labels[k],15,k<4?colors.blue.ink:(k===4?colors.neutral.ink:colors.teal.ink),'start',bold?'bold':'normal');\n  for(let i=0;i<8;i++){\n    const h1=has[k][i]===1, ch1=changed[k].includes(i);\n    fig.rect({x:cx(i)-cw/2,y:cy(k)-ch/2,width:cw,height:ch,fill:h1?colors.orange.fill:colors.neutral.fill,stroke:ch1?colors.black.ink:'none',rx:6});\n    fig.text(cx(i),cy(k),String(vals[k][i]),20,h1?colors.orange.ink:colors.black.ink,'middle',h1?'bold':'normal');\n  }\n}\nconst bot=(i,k)=>[cx(i),cy(k)+ch/2], top=(i,k)=>[cx(i),cy(k)-ch/2];\nconst col=(k,i)=>has[k][i]?colors.orange.ink:colors.neutral.ink;\n[[0,1],[1,2],[2,4]].forEach(([k,d])=>{for(let i=2*d-1;i<8;i+=2*d){fig.arrow(bot(i-d,k),top(i,k+1),col(k,i-d));fig.arrow(bot(i,k),top(i,k+1),col(k,i));}});\nfig.guide(bot(7,3),top(7,4),colors.neutral.ink);\n[[4,4],[5,2],[6,1]].forEach(([k,d])=>{for(let i=2*d-1;i<8;i+=2*d){const l=i-d;fig.guide(bot(i,k),top(l,k+1),col(k,i));fig.arrow(bot(l,k),top(i,k+1),col(k,l));fig.arrow(bot(i,k),top(i,k+1),col(k,i));}});\nconst ly=760;\nfig.rect({x:210,y:ly-9,width:26,height:18,fill:colors.orange.fill,rx:4});\nfig.text(244,ly,'holds part of $x_2=7$',14,colors.orange.ink,'start');\nfig.rect({x:440,y:ly-9,width:26,height:18,fill:colors.neutral.fill,stroke:colors.black.ink,rx:4});\nfig.text(474,ly,'written this step',14,colors.black.ink,'start');\nfig.arrow([640,ly],[680,ly],colors.neutral.ink);\nfig.text(688,ly,'feeds a sum',14,colors.black.ink,'start');\nfig.guide([810,ly],[850,ly],colors.neutral.ink);\nfig.text(858,ly,'copies',14,colors.black.ink,'start');\nfig.text(590,800,'Output $y_i$ sums inputs before $i$, so $x_2=7$ reaches only $y_3$–$y_7$, e.g. $y_3=3+1+7=11$',15,colors.black.ink,'middle');"
+   },
+   "message": "Use Unicode for mathematical notation in the headline, title or key. Place typeset equations inside the drawing."
+  }
+ ],
+ "firstTextMs": 36140,
+ "state": "finished",
+ "totalMs": 47747,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Tracing Leaf $x_2 = 7$ Through a Blelloch Exclusive Scan\",\"height\":830,\"program\":\"const vals=[[3,1,7,0,4,1,6,3],[3,4,7,7,4,5,6,9],[3,4,7,11,4,5,6,14],[3,4,7,11,4,5,6,25],[3,4,7,11,4,5,6,0],[3,4,7,0,4,5,6,11],[3,0,7,4,4,11,6,16],[0,3,4,11,11,15,16,22]];\\nconst has=[[0,0,1,0,0,0,0,0],[0,0,1,1,0,0,0,0],[0,0,1,1,0,0,0,0],[0,0,1,1,0,0,0,1],[0,0,1,1,0,0,0,0],[0,0,1,0,0,0,0,1],[0,0,1,0,0,1,0,1],[0,0,0,1,1,1,1,1]];\\nconst changed=[[],[1,3,5,7],[3,7],[7],[7],[3,7],[1,3,5,7],[0,1,2,3,4,5,6,7]];\\nconst labels=['Input $x$','Up-sweep · stride 1','Up-sweep · stride 2','Up-sweep · stride 4','Root ← 0 (total 25)','Down-sweep · stride 4','Down-sweep · stride 2','Down-sweep · stride 1'];\\nconst cx=i=>246+97*i, cy=k=>80+88*k, cw=72, ch=44;\\nfor(let i=0;i<8;i++) fig.text(cx(i),30,'index '+i,13,colors.neutral.ink,'middle');\\nfor(let k=0;k<8;k++){\\n  const bold=(k===0||k===7);\\n  fig.text(20,cy(k),labels[k],15,k<4?colors.blue.ink:(k===4?colors.neutral.ink:colors.teal.ink),'start',bold?'bold':'normal');\\n  for(let i=0;i<8;i++){\\n    const h1=has[k][i]===1, ch1=changed[k].includes(i);\\n    fig.rect({x:cx(i)-cw/2,y:cy(k)-ch/2,width:cw,height:ch,fill:h1?colors.orange.fill:colors.neutral.fill,stroke:ch1?colors.black.ink:'none',rx:6});\\n    fig.text(cx(i),cy(k),String(vals[k][i]),20,h1?colors.orange.ink:colors.black.ink,'middle',h1?'bold':'normal');\\n  }\\n}\\nconst bot=(i,k)=>[cx(i),cy(k)+ch/2], top=(i,k)=>[cx(i),cy(k)-ch/2];\\nconst col=(k,i)=>has[k][i]?colors.orange.ink:colors.neutral.ink;\\n[[0,1],[1,2],[2,4]].forEach(([k,d])=>{for(let i=2*d-1;i<8;i+=2*d){fig.arrow(bot(i-d,k),top(i,k+1),col(k,i-d));fig.arrow(bot(i,k),top(i,k+1),col(k,i));}});\\nfig.guide(bot(7,3),top(7,4),colors.neutral.ink);\\n[[4,4],[5,2],[6,1]].forEach(([k,d])=>{for(let i=2*d-1;i<8;i+=2*d){const l=i-d;fig.guide(bot(i,k),top(l,k+1),col(k,i));fig.arrow(bot(l,k),top(i,k+1),col(k,l));fig.arrow(bot(i,k),top(i,k+1),col(k,i));}});\\nconst ly=760;\\nfig.rect({x:210,y:ly-9,width:26,height:18,fill:colors.orange.fill,rx:4});\\nfig.text(244,ly,'holds part of $x_2=7$',14,colors.orange.ink,'start');\\nfig.rect({x:440,y:ly-9,width:26,height:18,fill:colors.neutral.fill,stroke:colors.black.ink,rx:4});\\nfig.text(474,ly,'written this step',14,colors.black.ink,'start');\\nfig.arrow([640,ly],[680,ly],colors.neutral.ink);\\nfig.text(688,ly,'feeds a sum',14,colors.black.ink,'start');\\nfig.guide([810,ly],[850,ly],colors.neutral.ink);\\nfig.text(858,ly,'copies',14,colors.black.ink,'start');\\nfig.text(590,800,'Output $y_i$ sums inputs before $i$, so $x_2=7$ reaches only $y_3$–$y_7$, e.g. $y_3=3+1+7=11$',15,colors.black.ink,'middle');\"}",
+ "costUsd": 0.1038,
+ "codeChars": 2643,
+ "helpers": [
+  "arrow",
+  "guide",
+  "rect",
+  "text"
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "prompt": "prefix-scan",
+ "domain": "Systems and computation",
+ "passage": "Compute an exclusive prefix sum on eight values. Make one leaf’s value traceable through the up-sweep and down-sweep.",
+ "arm": "primitives",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "2121f32c98c6",
+ "instructionsSha256": "01fa3b330f5b9bf40f7ed2245d19a4c27751ee536fa4b53cd330d568aecc9622",
+ "instructionChars": 3342,
+ "started": "2026-12-02T19:02:43.485221+00:00",
+ "usage": {
+  "input_tokens": 803,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1941,
+  "output_tokens_details": {
+   "reasoning_tokens": 944
+  },
+  "total_tokens": 2744,
+  "attribution": {
+   "items": {
+    "msg_08e0cb8014b75ac1016b106b543ac087d2b77340423c64a9b3": {
+     "input_tokens": 80,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 80,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_08e0cb8014b75ac1016b106b6a531887d28803f1b4156c29c0": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 997,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 997
+      }
+     ]
+    },
+    "rs_08e0cb8014b75ac1016b106b60802c87d28d64edd17f349c20": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_08e0cb8014b75ac1016b106b6a41e487d2bf782964e32bbb44": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 428
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 721,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "How an Exclusive Prefix Sum Carries One Value Forward",
+   "height": 671,
+   "program": "const K=colors.black.ink,N=colors.neutral.ink,P=colors.purple.ink,F=colors.purple.fill,B=colors.neutral.fill;\nconst text=(x,y,s,z=17,c=K,a='start')=>fig.text(x,y,s,z,c,a);\nconst bold=(x,y,s,z=17,c=K)=>draw('text',{x,y,fill:c,'font-size':z,'font-weight':700,'dominant-baseline':'central'},s);\nconst xs=[[212,312,412,512,612,712,812,912],[262,462,662,862],[362,762],[562]];\nconst uy=[103,168,232,293],dy=[574,510,445,381];\nconst up=[[3,1,7,4,2,5,6,8],[4,11,7,14],[15,21],[36]],down=[[0,3,4,11,15,17,22,28],[0,4,15,22],[0,15],[0]];\nconst uPick=[3,1,0,0],dPick=[[4,5,6,7],[2,3],[1],[]];\nfunction node(x,y,v,p,root=false){fig.rect({x:x-25,y:y-18,width:50,height:36,rx:9,fill:p?F:B,stroke:p?P:N});text(x,y,'$'+v+'$',19,p?P:K,'middle');}\nfig.circle(41,29,5,P);bold(55,29,'Tracked Leaf',16,P);text(181,29,'$a_3=4$',18,P);text(255,29,'Purple marks every sum or prefix that contains this leaf.',16,N);\nfig.line([31,51],[969,51],N,1);\nbold(32,72,'Index',15);bold(32,103,'Input',16);\nfor(let i=0;i<8;i++)text(xs[0][i],72,'$'+i+'$',14,i===3?P:N,'middle');\nbold(32,170,'Up-Sweep',21);text(32,198,'Add the two',16,N);text(32,220,'child sums.',16,N);\nbold(32,445,'Down-Sweep',21);text(32,474,'Left gets $p$.',16,N);text(32,497,'Right gets $p+L$.',16,N);text(32,522,'$L$: saved left sum',14,N);\nbold(32,574,'Exclusive Prefix',17);\nfor(let l=0;l<3;l++){for(let j=0;j<xs[l].length;j++){const k=Math.floor(j/2),a=[xs[l][j],uy[l]],b=[xs[l+1][k],uy[l+1]];const p=j===uPick[l];fig.line(a,b,p?P:N,p?3:1.3);}}\nfor(let l=2;l>=0;l--){for(let j=0;j<xs[l].length;j++){const k=Math.floor(j/2),a=[xs[l+1][k],dy[l+1]],b=[xs[l][j],dy[l]];const p=dPick[l].includes(j);fig.line(a,b,p?P:N,p?3:1.3);}}\nfig.arrow([562,314],[562,358],N);text(584,337,'Reset the root to $0$: nothing precedes the array.',16,N);\nfor(let l=0;l<4;l++){for(let j=0;j<xs[l].length;j++){node(xs[l][j],uy[l],up[l][j],j===uPick[l]);node(xs[l][j],dy[l],down[l][j],dPick[l].includes(j));}}\ntext(400,232,'Saved Left Sum',15,P);text(604,293,'Array Total',15,N);text(604,381,'Incoming Prefix $p$',15,N);text(800,445,'$0+15$',17,P);\nfig.line([31,608],[969,608],N,1);\nfig.circle(41,637,5,P);text(55,637,'The prefix at $i=3$ excludes its own $4$. The tracked $4$ first appears in the prefix at $i=4$.',17,K);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 22853,
+ "state": "finished",
+ "totalMs": 40479,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"How an Exclusive Prefix Sum Carries One Value Forward\",\"height\":671,\"program\":\"const K=colors.black.ink,N=colors.neutral.ink,P=colors.purple.ink,F=colors.purple.fill,B=colors.neutral.fill;\\nconst text=(x,y,s,z=17,c=K,a='start')=>fig.text(x,y,s,z,c,a);\\nconst bold=(x,y,s,z=17,c=K)=>draw('text',{x,y,fill:c,'font-size':z,'font-weight':700,'dominant-baseline':'central'},s);\\nconst xs=[[212,312,412,512,612,712,812,912],[262,462,662,862],[362,762],[562]];\\nconst uy=[103,168,232,293],dy=[574,510,445,381];\\nconst up=[[3,1,7,4,2,5,6,8],[4,11,7,14],[15,21],[36]],down=[[0,3,4,11,15,17,22,28],[0,4,15,22],[0,15],[0]];\\nconst uPick=[3,1,0,0],dPick=[[4,5,6,7],[2,3],[1],[]];\\nfunction node(x,y,v,p,root=false){fig.rect({x:x-25,y:y-18,width:50,height:36,rx:9,fill:p?F:B,stroke:p?P:N});text(x,y,'$'+v+'$',19,p?P:K,'middle');}\\nfig.circle(41,29,5,P);bold(55,29,'Tracked Leaf',16,P);text(181,29,'$a_3=4$',18,P);text(255,29,'Purple marks every sum or prefix that contains this leaf.',16,N);\\nfig.line([31,51],[969,51],N,1);\\nbold(32,72,'Index',15);bold(32,103,'Input',16);\\nfor(let i=0;i<8;i++)text(xs[0][i],72,'$'+i+'$',14,i===3?P:N,'middle');\\nbold(32,170,'Up-Sweep',21);text(32,198,'Add the two',16,N);text(32,220,'child sums.',16,N);\\nbold(32,445,'Down-Sweep',21);text(32,474,'Left gets $p$.',16,N);text(32,497,'Right gets $p+L$.',16,N);text(32,522,'$L$: saved left sum',14,N);\\nbold(32,574,'Exclusive Prefix',17);\\nfor(let l=0;l<3;l++){for(let j=0;j<xs[l].length;j++){const k=Math.floor(j/2),a=[xs[l][j],uy[l]],b=[xs[l+1][k],uy[l+1]];const p=j===uPick[l];fig.line(a,b,p?P:N,p?3:1.3);}}\\nfor(let l=2;l>=0;l--){for(let j=0;j<xs[l].length;j++){const k=Math.floor(j/2),a=[xs[l+1][k],dy[l+1]],b=[xs[l][j],dy[l]];const p=dPick[l].includes(j);fig.line(a,b,p?P:N,p?3:1.3);}}\\nfig.arrow([562,314],[562,358],N);text(584,337,'Reset the root to $0$: nothing precedes the array.',16,N);\\nfor(let l=0;l<4;l++){for(let j=0;j<xs[l].length;j++){node(xs[l][j],uy[l],up[l][j],j===uPick[l]);node(xs[l][j],dy[l],down[l][j],dPick[l].includes(j));}}\\ntext(400,232,'Saved Left Sum',15,P);text(604,293,'Array Total',15,N);text(604,381,'Incoming Prefix $p$',15,N);text(800,445,'$0+15$',17,P);\\nfig.line([31,608],[969,608],N,1);\\nfig.circle(41,637,5,P);text(55,637,'The prefix at $i=3$ excludes its own $4$. The tracked $4$ first appears in the prefix at $i=4$.',17,K);\"}",
+ "codeChars": 2235,
+ "helpers": [
+  "line",
+  "rect",
+  "text"
+ ]
+}

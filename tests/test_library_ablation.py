@@ -51,12 +51,18 @@ class LibraryAblationTests(unittest.TestCase):
         figures.mkdir()
         for name in ('heap--current--sol', 'heap--current--claude--replay'):
             (figures / (name + '.png')).write_bytes(b'png')
-        self.assertEqual(library_ablation.glance_deck('pilot')['runs'], ['heap--current--sol'])
+        # The Claude draw was rejected, so its replay is scored in its place.
+        self.assertEqual(library_ablation.glance_deck('pilot')['runs'], ['heap--current--claude--replay', 'heap--current--sol'])
+        (figures / 'heap--current--claude.png').write_bytes(b'png')
+        self.assertEqual(library_ablation.glance_deck('pilot')['runs'], ['heap--current--claude', 'heap--current--sol'])
+        (figures / 'heap--current--claude.png').unlink()
+        library_ablation.glance('pilot', 'heap--current--claude--replay', 5)
         library_ablation.glance('pilot', 'heap--current--sol', 2, 2003.4)
         entry = library_ablation.glance('pilot', 'heap--current--sol', 4, 2001, ' The title sits too far from the figure. ')
         self.assertEqual((entry['score'], entry['outOf'], entry['viewedMs']), (4, 5, 2001))
         self.assertEqual(library_ablation.study('pilot')['glances'],
-                         {'heap--current--sol': dict(score=4, note='The title sits too far from the figure.')})
+                         {'heap--current--claude--replay': dict(score=5, note=''),
+                          'heap--current--sol': dict(score=4, note='The title sits too far from the figure.')})
         self.assertEqual(library_ablation.glance_deck('pilot')['runs'], [])
         self.assertEqual(len((self.store / 'pilot' / 'glances.jsonl').read_text().splitlines()), 2)
         self.assertNotIn('viewedMs', library_ablation.glance('pilot', 'heap--current--sol', 5))

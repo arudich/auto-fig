@@ -1,0 +1,96 @@
+{
+ "prompt": "dynamic-programming",
+ "domain": "Algorithms and data structures",
+ "passage": "A machine may accept nonoverlapping jobs with different payouts. Sorted by finish time, taking a job leaves the best compatible prefix; skipping it leaves the previous prefix.",
+ "arm": "primitives",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "2121f32c98c6",
+ "instructionsSha256": "01fa3b330f5b9bf40f7ed2245d19a4c27751ee536fa4b53cd330d568aecc9622",
+ "instructionChars": 3342,
+ "started": "2026-12-02T19:01:42.823527+00:00",
+ "usage": {
+  "input_tokens": 817,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1196,
+  "output_tokens_details": {
+   "reasoning_tokens": 266
+  },
+  "total_tokens": 2013,
+  "attribution": {
+   "items": {
+    "msg_0b6d548a77f23405016b106b1732c487d2b4b77d136c3e3101": {
+     "input_tokens": 94,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 94,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0b6d548a77f23405016b106b20a65c87d29053904673b9e512": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 930,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 930
+      }
+     ]
+    },
+    "rs_0b6d548a77f23405016b106b20913c87d28742e80ed188b040": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 266
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 721,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Job Scheduling Compares Two Prefixes",
+   "height": 580,
+   "program": "const c=colors; const text=(x,y,s,z=18,k=c.black.ink,a='start',bold=false)=>{if(bold){draw('text',{x,y,fill:k,'font-size':z,'font-weight':700,'text-anchor':a,'dominant-baseline':'central'},s);}else{fig.text(x,y,s,z,k,a);}}; const jobs=[['A',0,2,4],['B',1,4,8],['C',2,5,5],['D',4,6,7]]; text(32,26,'Consider job D last: the jobs are ordered by finish time.',21); text(32,57,'Bars show job times and payouts in points. A job may start when another ends.',17,c.neutral.ink); function panel(x,take){const accent=take?c.blue:c.teal; const X=t=>x+62+55*t; fig.rect({x,y:88,width:456,height:366,fill:'white',stroke:c.neutral.ink,rx:14}); text(x+22,118,take?'Take Job D':'Skip Job D',25,accent.ink,'start',true); text(x+22,150,take?'D starts at 4. Only A and B finish by then.':'Without D, the prefix is A, B, C.',17); text(x+273,179,'Time →',14,c.neutral.ink,'middle'); for(let t=0;t<=6;t++){fig.line([X(t),212],[X(t),371],c.neutral.fill,1.5); text(X(t),202,String(t),14,c.neutral.ink,'middle');} fig.line([X(0),214],[X(6),214],c.neutral.ink,1); if(take){draw('line',{x1:X(4),y1:214,x2:X(4),y2:369,stroke:c.orange.ink,'stroke-width':1.5,'stroke-dasharray':'4 4'});} jobs.forEach(([name,s,e,p],i)=>{const y=238+i*39, last=i===3, chosen=take?(i===1||last):(i===0||i===2), palette=last?c.orange:chosen?accent:c.neutral; text(x+25,y,name,17,last?c.orange.ink:c.black.ink,'middle',true); if(last&&!take){draw('rect',{x:X(s),y:y-13,width:X(e)-X(s),height:26,rx:5,fill:'white',stroke:palette.ink,'stroke-width':1.5,'stroke-dasharray':'5 4'});}else{fig.rect({x:X(s),y:y-13,width:X(e)-X(s),height:26,rx:5,fill:palette.fill,stroke:chosen?palette.ink:'none'});} text((X(s)+X(e))/2,y,String(p),16,palette.ink,'middle',chosen);}); fig.rect({x:x+16,y:388,width:424,height:50,fill:accent.fill,stroke:'none',rx:8}); text(x+30,413,take?'Best choice: B + D':'Best choice: A + C',18,accent.ink,'start',true); fig.text(x+426,413,take?'$8+7=15$ pts':'$4+5=9$ pts',19,accent.ink,'end');} panel(32,true); panel(512,false); fig.rect({x:32,y:476,width:936,height:82,fill:c.neutral.fill,stroke:'none',rx:12}); text(52,499,'Keep the Larger Payout',19,c.black.ink,'start',true); fig.text(52,532,'$F(4)=\\max\\{7+F(2),\\,F(3)\\}=15$',24,c.blue.ink,'start'); fig.text(500,532,'$F(k)$ is the best payout among the first $k$ jobs.',17,c.black.ink,'start');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 9835,
+ "state": "finished",
+ "totalMs": 25463,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Job Scheduling Compares Two Prefixes\",\n  \"height\": 580,\n  \"program\": \"const c=colors; const text=(x,y,s,z=18,k=c.black.ink,a='start',bold=false)=>{if(bold){draw('text',{x,y,fill:k,'font-size':z,'font-weight':700,'text-anchor':a,'dominant-baseline':'central'},s);}else{fig.text(x,y,s,z,k,a);}}; const jobs=[['A',0,2,4],['B',1,4,8],['C',2,5,5],['D',4,6,7]]; text(32,26,'Consider job D last: the jobs are ordered by finish time.',21); text(32,57,'Bars show job times and payouts in points. A job may start when another ends.',17,c.neutral.ink); function panel(x,take){const accent=take?c.blue:c.teal; const X=t=>x+62+55*t; fig.rect({x,y:88,width:456,height:366,fill:'white',stroke:c.neutral.ink,rx:14}); text(x+22,118,take?'Take Job D':'Skip Job D',25,accent.ink,'start',true); text(x+22,150,take?'D starts at 4. Only A and B finish by then.':'Without D, the prefix is A, B, C.',17); text(x+273,179,'Time →',14,c.neutral.ink,'middle'); for(let t=0;t<=6;t++){fig.line([X(t),212],[X(t),371],c.neutral.fill,1.5); text(X(t),202,String(t),14,c.neutral.ink,'middle');} fig.line([X(0),214],[X(6),214],c.neutral.ink,1); if(take){draw('line',{x1:X(4),y1:214,x2:X(4),y2:369,stroke:c.orange.ink,'stroke-width':1.5,'stroke-dasharray':'4 4'});} jobs.forEach(([name,s,e,p],i)=>{const y=238+i*39, last=i===3, chosen=take?(i===1||last):(i===0||i===2), palette=last?c.orange:chosen?accent:c.neutral; text(x+25,y,name,17,last?c.orange.ink:c.black.ink,'middle',true); if(last&&!take){draw('rect',{x:X(s),y:y-13,width:X(e)-X(s),height:26,rx:5,fill:'white',stroke:palette.ink,'stroke-width':1.5,'stroke-dasharray':'5 4'});}else{fig.rect({x:X(s),y:y-13,width:X(e)-X(s),height:26,rx:5,fill:palette.fill,stroke:chosen?palette.ink:'none'});} text((X(s)+X(e))/2,y,String(p),16,palette.ink,'middle',chosen);}); fig.rect({x:x+16,y:388,width:424,height:50,fill:accent.fill,stroke:'none',rx:8}); text(x+30,413,take?'Best choice: B + D':'Best choice: A + C',18,accent.ink,'start',true); fig.text(x+426,413,take?'$8+7=15$ pts':'$4+5=9$ pts',19,accent.ink,'end');} panel(32,true); panel(512,false); fig.rect({x:32,y:476,width:936,height:82,fill:c.neutral.fill,stroke:'none',rx:12}); text(52,499,'Keep the Larger Payout',19,c.black.ink,'start',true); fig.text(52,532,'$F(4)=\\\\max\\\\{7+F(2),\\\\,F(3)\\\\}=15$',24,c.blue.ink,'start'); fig.text(500,532,'$F(k)$ is the best payout among the first $k$ jobs.',17,c.black.ink,'start');\"\n}",
+ "codeChars": 2313,
+ "helpers": [
+  "line",
+  "rect",
+  "text"
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "prompt": "cfl",
+ "domain": "Physical and computational engineering",
+ "passage": "Why can an explicit advection solver need a smaller time step on a finer grid?",
+ "arm": "primitives",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "2121f32c98c6",
+ "instructionsSha256": "01fa3b330f5b9bf40f7ed2245d19a4c27751ee536fa4b53cd330d568aecc9622",
+ "instructionChars": 3342,
+ "started": "2026-12-02T19:02:31.833373+00:00",
+ "usage": {
+  "input_tokens": 785,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1186,
+  "output_tokens_details": {
+   "reasoning_tokens": 379
+  },
+  "total_tokens": 1971,
+  "attribution": {
+   "items": {
+    "msg_044ce59636c976dd016b106b48656087d2a7fa51089491ec93": {
+     "input_tokens": 62,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 62,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_044ce59636c976dd016b106b52dab887d2afee90fb48ed3b90": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 807,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 807
+      }
+     ]
+    },
+    "rs_044ce59636c976dd016b106b52c87c87d2b3e4d7e53237d55b": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 379
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 721,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Finer Advection Grids Need Shorter Time Steps",
+   "height": 600,
+   "program": "const n=colors.neutral.ink,k=colors.black.ink,b=colors.blue.ink,t=colors.teal.ink,r=colors.red.ink;\nfunction bold(x,y,s,size,color){draw('text',{x:x,y:y,'dominant-baseline':'central','font-size':size,'font-weight':700,fill:color},s);}\nfig.text(50,29,'Same rightward flow: $u=50$ m/s. Same time step: $\\\\Delta t=3$ s.',23,k,'start');\nfunction panel(y,dx,heading,c,status,ink,tint){\n  fig.rect({x:48,y,width:904,height:190,fill:'none',stroke:colors.neutral.fill,rx:13});\n  bold(72,y+26,heading,25,k);\n  const x=90,a=y+80,base=y+124,tip=x+150;\n  fig.text((x+tip)/2,y+62,'150 m per step',17,b,'middle');\n  fig.rect({x:x,y:a,width:600,height:44,fill:'none',stroke:n,rx:0});\n  fig.rect({x:x,y:a,width:dx,height:44,fill:colors.teal.fill,stroke:'none',rx:0});\n  fig.line([x,a],[x+600,a],n,1.5);\n  fig.line([x,base],[x+600,base],n,1.5);\n  for(let j=0;j<=600;j+=dx)fig.line([x+j,a],[x+j,base],n,1.5);\n  fig.arrow([x,a+22],[tip,a+22],b);\n  fig.circle(x,a+22,5,b);\n  if(dx<150){fig.line([x+dx+2,a+22],[tip-11,a+22],r,3);}\n  const q=base+13;\n  fig.line([x,q],[x+dx,q],t,1.6);\n  fig.line([x,q-4],[x,q+4],t,1.6);\n  fig.line([x+dx,q-4],[x+dx,q+4],t,1.6);\n  fig.text(x+dx/2,q+24,'$\\\\Delta x='+dx+'$ m',18,t,'middle');\n  fig.rect({x:715,y:y+54,width:210,height:96,fill:tint,stroke:'none',rx:10});\n  fig.text(820,y+83,c,21,ink,'middle');\n  fig.text(820,y+119,status,18,ink,'middle');\n}\npanel(64,200,'Coarse Grid','$C=0.75$','Within One Cell',t,colors.teal.fill);\npanel(269,100,'Fine Grid','$C=1.5$','Beyond One Cell',r,colors.red.fill);\nfig.rect({x:48,y:478,width:904,height:102,fill:colors.blue.fill,stroke:'none',rx:12});\nbold(71,502,'The One-Cell Limit',21,k);\nfig.text(71,530,'First-order explicit upwind requires $C=|u|\\\\Delta t/\\\\Delta x\\\\leq 1$.',21,k,'start');\nfig.text(71,558,'Halving the cell width halves the largest stable step: $4$ s → $2$ s.',21,k,'start');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 11025,
+ "state": "finished",
+ "totalMs": 25438,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Finer Advection Grids Need Shorter Time Steps\",\"height\":600,\"program\":\"const n=colors.neutral.ink,k=colors.black.ink,b=colors.blue.ink,t=colors.teal.ink,r=colors.red.ink;\\nfunction bold(x,y,s,size,color){draw('text',{x:x,y:y,'dominant-baseline':'central','font-size':size,'font-weight':700,fill:color},s);}\\nfig.text(50,29,'Same rightward flow: $u=50$ m/s. Same time step: $\\\\\\\\Delta t=3$ s.',23,k,'start');\\nfunction panel(y,dx,heading,c,status,ink,tint){\\n  fig.rect({x:48,y,width:904,height:190,fill:'none',stroke:colors.neutral.fill,rx:13});\\n  bold(72,y+26,heading,25,k);\\n  const x=90,a=y+80,base=y+124,tip=x+150;\\n  fig.text((x+tip)/2,y+62,'150 m per step',17,b,'middle');\\n  fig.rect({x:x,y:a,width:600,height:44,fill:'none',stroke:n,rx:0});\\n  fig.rect({x:x,y:a,width:dx,height:44,fill:colors.teal.fill,stroke:'none',rx:0});\\n  fig.line([x,a],[x+600,a],n,1.5);\\n  fig.line([x,base],[x+600,base],n,1.5);\\n  for(let j=0;j<=600;j+=dx)fig.line([x+j,a],[x+j,base],n,1.5);\\n  fig.arrow([x,a+22],[tip,a+22],b);\\n  fig.circle(x,a+22,5,b);\\n  if(dx<150){fig.line([x+dx+2,a+22],[tip-11,a+22],r,3);}\\n  const q=base+13;\\n  fig.line([x,q],[x+dx,q],t,1.6);\\n  fig.line([x,q-4],[x,q+4],t,1.6);\\n  fig.line([x+dx,q-4],[x+dx,q+4],t,1.6);\\n  fig.text(x+dx/2,q+24,'$\\\\\\\\Delta x='+dx+'$ m',18,t,'middle');\\n  fig.rect({x:715,y:y+54,width:210,height:96,fill:tint,stroke:'none',rx:10});\\n  fig.text(820,y+83,c,21,ink,'middle');\\n  fig.text(820,y+119,status,18,ink,'middle');\\n}\\npanel(64,200,'Coarse Grid','$C=0.75$','Within One Cell',t,colors.teal.fill);\\npanel(269,100,'Fine Grid','$C=1.5$','Beyond One Cell',r,colors.red.fill);\\nfig.rect({x:48,y:478,width:904,height:102,fill:colors.blue.fill,stroke:'none',rx:12});\\nbold(71,502,'The One-Cell Limit',21,k);\\nfig.text(71,530,'First-order explicit upwind requires $C=|u|\\\\\\\\Delta t/\\\\\\\\Delta x\\\\\\\\leq 1$.',21,k,'start');\\nfig.text(71,558,'Halving the cell width halves the largest stable step: $4$ s → $2$ s.',21,k,'start');\"}",
+ "codeChars": 1852,
+ "helpers": [
+  "arrow",
+  "circle",
+  "line",
+  "rect",
+  "text"
+ ]
+}

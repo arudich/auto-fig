@@ -1,0 +1,41 @@
+{
+ "prompt": "dynamic-programming",
+ "domain": "Algorithms and data structures",
+ "passage": "A machine may accept nonoverlapping jobs with different payouts. Sorted by finish time, taking a job leaves the best compatible prefix; skipping it leaves the previous prefix.",
+ "arm": "primitives",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "2121f32c98c6",
+ "instructionsSha256": "01fa3b330f5b9bf40f7ed2245d19a4c27751ee536fa4b53cd330d568aecc9622",
+ "instructionChars": 3342,
+ "started": "2026-12-02T19:00:31.962260+00:00",
+ "usage": {
+  "input_tokens": 168,
+  "output_tokens": 4137,
+  "cache_creation_input_tokens": 1142,
+  "cache_read_input_tokens": 0
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Weighted Job Scheduling: Take or Skip Job 5",
+   "height": 600,
+   "program": "const jobs=[[0,3,3],[1,5,5],[4,7,4],[2,9,7],[6,10,6],[8,11,3]];\nfig.text(500,32,'Six jobs sorted by finish time (hours), with v = payout. Decide job 5 two ways:',14,colors.black.ink,'middle');\nfunction panel(px,mode){\n  fig.rect({x:px,y:58,width:450,height:420,fill:'none',stroke:colors.neutral.ink,rx:8});\n  const take=mode==='take';\n  fig.text(px+225,84,take?'Take Job 5':'Skip Job 5',17,take?colors.orange.ink:colors.blue.ink,'middle');\n  const x0=px+45,u=35,X=t=>x0+t*u;\n  if(take){\n    draw('line',{x1:X(6),y1:100,x2:X(6),y2:372,stroke:colors.orange.ink,'stroke-width':1.5,'stroke-dasharray':'5,4'});\n    fig.text(X(6)+6,104,'job 5 starts at 6',12,colors.orange.ink,'start');\n  }\n  jobs.forEach((jb,i)=>{\n    const j=i+1,y=128+i*45,[s,f,v]=jb;\n    let c=colors.neutral,dash=null;\n    if(take){ if(j<=2)c=colors.blue; else if(j===5)c=colors.orange; }\n    else { if(j<=4)c=colors.blue; else if(j===5)dash='5,4'; }\n    const a={x:X(s),y:y-12,width:(f-s)*u,height:24,fill:c.fill,stroke:c.ink,rx:4};\n    if(dash){draw('rect',{x:a.x,y:a.y,width:a.width,height:a.height,fill:'none',stroke:colors.neutral.ink,'stroke-width':1.5,'stroke-dasharray':dash,rx:4});}\n    else fig.rect(a);\n    fig.text(x0-8,y,'job '+j,12,colors.black.ink,'end');\n    fig.text((X(s)+X(f))/2,y,'v='+v,12,c.ink,'middle');\n    if(take&&(j===3||j===4))fig.text(X(f)+6,y,'overlaps',12,colors.neutral.ink,'start');\n    if(!take&&j===5)fig.text(X(f)+6,y,'skipped',12,colors.neutral.ink,'start');\n  });\n  const ay=385;\n  fig.line([X(0),ay],[X(11),ay],colors.black.ink,1);\n  for(let t=0;t<=11;t++){fig.line([X(t),ay],[X(t),ay+5],colors.black.ink,1);fig.text(X(t),ay+16,String(t),11,colors.black.ink,'middle');}\n  fig.text(X(11),ay-10,'hours',11,colors.neutral.ink,'end');\n  if(take){\n    fig.text(px+225,428,'Left over: best of jobs 1–2, OPT(2) = 5',14,colors.blue.ink,'middle');\n    fig.text(px+225,455,'$6+\\\\mathrm{OPT}(2)=6+5=11$',16,colors.orange.ink,'middle');\n  } else {\n    fig.text(px+225,428,'Left over: best of jobs 1–4, OPT(4) = 7',14,colors.blue.ink,'middle');\n    fig.text(px+225,455,'$\\\\mathrm{OPT}(4)=7$',16,colors.blue.ink,'middle');\n  }\n}\npanel(30,'take');\npanel(520,'skip');\nfig.rect({x:120,y:495,width:760,height:90,fill:colors.teal.fill,stroke:colors.teal.ink,rx:8});\nfig.text(500,523,'$\\\\mathrm{OPT}(5)=\\\\max(6+\\\\mathrm{OPT}(2),\\\\ \\\\mathrm{OPT}(4))=\\\\max(11,7)=11$',19,colors.black.ink,'middle');\nfig.text(500,560,'Taking job 5 wins. Blue = remaining prefix; grey = overlaps job 5 or finishes later.',13,colors.teal.ink,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 29813,
+ "state": "finished",
+ "totalMs": 40567,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Weighted Job Scheduling: Take or Skip Job 5\",\"height\":600,\"program\":\"const jobs=[[0,3,3],[1,5,5],[4,7,4],[2,9,7],[6,10,6],[8,11,3]];\\nfig.text(500,32,'Six jobs sorted by finish time (hours), with v = payout. Decide job 5 two ways:',14,colors.black.ink,'middle');\\nfunction panel(px,mode){\\n  fig.rect({x:px,y:58,width:450,height:420,fill:'none',stroke:colors.neutral.ink,rx:8});\\n  const take=mode==='take';\\n  fig.text(px+225,84,take?'Take Job 5':'Skip Job 5',17,take?colors.orange.ink:colors.blue.ink,'middle');\\n  const x0=px+45,u=35,X=t=>x0+t*u;\\n  if(take){\\n    draw('line',{x1:X(6),y1:100,x2:X(6),y2:372,stroke:colors.orange.ink,'stroke-width':1.5,'stroke-dasharray':'5,4'});\\n    fig.text(X(6)+6,104,'job 5 starts at 6',12,colors.orange.ink,'start');\\n  }\\n  jobs.forEach((jb,i)=>{\\n    const j=i+1,y=128+i*45,[s,f,v]=jb;\\n    let c=colors.neutral,dash=null;\\n    if(take){ if(j<=2)c=colors.blue; else if(j===5)c=colors.orange; }\\n    else { if(j<=4)c=colors.blue; else if(j===5)dash='5,4'; }\\n    const a={x:X(s),y:y-12,width:(f-s)*u,height:24,fill:c.fill,stroke:c.ink,rx:4};\\n    if(dash){draw('rect',{x:a.x,y:a.y,width:a.width,height:a.height,fill:'none',stroke:colors.neutral.ink,'stroke-width':1.5,'stroke-dasharray':dash,rx:4});}\\n    else fig.rect(a);\\n    fig.text(x0-8,y,'job '+j,12,colors.black.ink,'end');\\n    fig.text((X(s)+X(f))/2,y,'v='+v,12,c.ink,'middle');\\n    if(take&&(j===3||j===4))fig.text(X(f)+6,y,'overlaps',12,colors.neutral.ink,'start');\\n    if(!take&&j===5)fig.text(X(f)+6,y,'skipped',12,colors.neutral.ink,'start');\\n  });\\n  const ay=385;\\n  fig.line([X(0),ay],[X(11),ay],colors.black.ink,1);\\n  for(let t=0;t<=11;t++){fig.line([X(t),ay],[X(t),ay+5],colors.black.ink,1);fig.text(X(t),ay+16,String(t),11,colors.black.ink,'middle');}\\n  fig.text(X(11),ay-10,'hours',11,colors.neutral.ink,'end');\\n  if(take){\\n    fig.text(px+225,428,'Left over: best of jobs 1–2, OPT(2) = 5',14,colors.blue.ink,'middle');\\n    fig.text(px+225,455,'$6+\\\\\\\\mathrm{OPT}(2)=6+5=11$',16,colors.orange.ink,'middle');\\n  } else {\\n    fig.text(px+225,428,'Left over: best of jobs 1–4, OPT(4) = 7',14,colors.blue.ink,'middle');\\n    fig.text(px+225,455,'$\\\\\\\\mathrm{OPT}(4)=7$',16,colors.blue.ink,'middle');\\n  }\\n}\\npanel(30,'take');\\npanel(520,'skip');\\nfig.rect({x:120,y:495,width:760,height:90,fill:colors.teal.fill,stroke:colors.teal.ink,rx:8});\\nfig.text(500,523,'$\\\\\\\\mathrm{OPT}(5)=\\\\\\\\max(6+\\\\\\\\mathrm{OPT}(2),\\\\\\\\ \\\\\\\\mathrm{OPT}(4))=\\\\\\\\max(11,7)=11$',19,colors.black.ink,'middle');\\nfig.text(500,560,'Taking job 5 wins. Blue = remaining prefix; grey = overlaps job 5 or finishes later.',13,colors.teal.ink,'middle');\"}",
+ "costUsd": 0.0891,
+ "codeChars": 2515,
+ "helpers": [
+  "line",
+  "rect",
+  "text"
+ ]
+}

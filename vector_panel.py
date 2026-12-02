@@ -43,6 +43,12 @@ function draw(tag,attrs,text=''){
     tag='line';
     attrs={...attrs,'marker-end':'url(#arrow)'};
   }
+  // A palette entry given as a color: shapes take its tint as fill and its ink as stroke; text takes the ink.
+  if(attrs&&typeof attrs==='object')for(const key of ['fill','stroke','color']){
+    const value=attrs[key];
+    if(value&&typeof value==='object'&&typeof value.ink==='string')
+      attrs={...attrs,[key]:key==='fill'&&tag!=='text'&&tag!=='callout'&&typeof value.fill==='string'?value.fill:value.ink};
+  }
   marks.push([tag,attrs,String(text)]);
 }
 """

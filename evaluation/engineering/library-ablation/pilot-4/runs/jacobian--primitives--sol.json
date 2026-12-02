@@ -1,0 +1,105 @@
+{
+ "prompt": "jacobian",
+ "domain": "Geometry and analysis",
+ "passage": "Map a small square near a point through a nonlinear transformation. Compare the true boundary and the parallelogram predicted by the Jacobian.",
+ "arm": "primitives",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "2121f32c98c6",
+ "instructionsSha256": "01fa3b330f5b9bf40f7ed2245d19a4c27751ee536fa4b53cd330d568aecc9622",
+ "instructionChars": 3342,
+ "started": "2026-12-02T19:02:07.139250+00:00",
+ "usage": {
+  "input_tokens": 805,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1903,
+  "output_tokens_details": {
+   "reasoning_tokens": 1001
+  },
+  "total_tokens": 2708,
+  "attribution": {
+   "items": {
+    "msg_0c918f8119d1fbba016b106b2f978087d2a1c947c7e3fadbaf": {
+     "input_tokens": 82,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 82,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0c918f8119d1fbba016b106b47e2c087d2a58c28b59e3defe0": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 902,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 902
+      }
+     ]
+    },
+    "rs_0c918f8119d1fbba016b106b3d081887d28e5344ef91d425f0": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_0c918f8119d1fbba016b106b47d04087d2bc02a12e33aab7d7": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 485
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 721,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "The Jacobian Predicts Straight Edges",
+   "height": 550,
+   "program": "const N=colors.neutral.ink, K=colors.black.ink, B=colors.blue.ink, T=colors.teal.ink, P=colors.purple.ink, O=colors.orange.ink; const a=.30,s=390,Y=330,L=225,R=730; const pt=(c,x,y)=>[c+s*x,Y-s*y]; const exact=(x,y)=>pt(R,x+y/2,y+2*x*x); const linear=(x,y)=>pt(R,x+y/2,y); const corners=[[-a,-a],[a,-a],[a,a],[-a,a]]; const bold=(x,y,t,size,fill=K)=>draw('text',{x,y,'text-anchor':'middle','dominant-baseline':'central','font-size':size,'font-weight':700,fill},t); const dash=(points,width=2.8)=>draw('polyline',{points:points.map(p=>p.join(',')).join(' '),fill:'none',stroke:P,'stroke-width':width,'stroke-dasharray':'8 6','stroke-linejoin':'round'}); const axes=(c,lo,hi,xlab,ylab)=>{fig.arrow([lo,Y],[hi,Y],N);fig.arrow([c,497],[c,138],N);fig.text(hi+11,Y+1,xlab,17,N,'start');fig.text(c+13,140,ylab,17,N,'start');}; fig.rect({x:67,y:18,width:866,height:49,fill:colors.neutral.fill,stroke:'none',rx:9});fig.text(500,43,'$F(x,y)=(x+y/2,\\;y+2x^2)$',24,K,'middle');bold(L,101,'Input Square',23);bold(R,101,'Mapped Boundaries',23);fig.text(L,126,'$|x|,|y|\\leq 0.30$',17,N,'middle');fig.text(R,126,'Same Scale as Input',16,N,'middle');fig.line([465,91],[465,531],colors.neutral.fill,2); const sq=corners.map(p=>pt(L,...p));const curve=[];for(let i=0;i<=64;i++)curve.push(exact(-a+2*a*i/64,-a));for(let i=0;i<=64;i++)curve.push(exact(a-2*a*i/64,a));const para=corners.map(p=>linear(...p)); fig.path(sq,B,colors.blue.fill,2.8);fig.path(curve,T,colors.teal.fill,3.2);axes(L,67,384,'$x$','$y$');axes(R,504,941,'$u$','$v$');dash([...para,para[0]]);for(const c of [L,R]){fig.circle(c,Y,3,K);fig.text(c-11,Y+13,'$0$',15,K,'end');} const q=sq[1],e=exact(a,-a),j=linear(a,-a);fig.line(q,[q[0],464],O,1.6);fig.circle(...q,5.5,O);fig.text(q[0],480,'Bottom-Right Corner',17,O,'middle');fig.line(e,j,O,2);fig.circle(...e,5.5,O);fig.circle(...j,5.5,O);fig.line([j[0],(e[1]+j[1])/2],[806,(e[1]+j[1])/2],O,1.6);fig.text(814,405,'Corner Lift',17,O,'start');fig.text(814,427,'$2(0.30)^2=0.18$',17,O,'start');fig.line([507,523],[542,523],T,3.2);fig.text(551,523,'True Boundary',17,K,'start');dash([[681,523],[716,523]]);fig.text(725,523,'Jacobian: $(x+y/2,\\;y)$',17,K,'start');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 24813,
+ "state": "finished",
+ "totalMs": 39405,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"The Jacobian Predicts Straight Edges\",\"height\":550,\"program\":\"const N=colors.neutral.ink, K=colors.black.ink, B=colors.blue.ink, T=colors.teal.ink, P=colors.purple.ink, O=colors.orange.ink; const a=.30,s=390,Y=330,L=225,R=730; const pt=(c,x,y)=>[c+s*x,Y-s*y]; const exact=(x,y)=>pt(R,x+y/2,y+2*x*x); const linear=(x,y)=>pt(R,x+y/2,y); const corners=[[-a,-a],[a,-a],[a,a],[-a,a]]; const bold=(x,y,t,size,fill=K)=>draw('text',{x,y,'text-anchor':'middle','dominant-baseline':'central','font-size':size,'font-weight':700,fill},t); const dash=(points,width=2.8)=>draw('polyline',{points:points.map(p=>p.join(',')).join(' '),fill:'none',stroke:P,'stroke-width':width,'stroke-dasharray':'8 6','stroke-linejoin':'round'}); const axes=(c,lo,hi,xlab,ylab)=>{fig.arrow([lo,Y],[hi,Y],N);fig.arrow([c,497],[c,138],N);fig.text(hi+11,Y+1,xlab,17,N,'start');fig.text(c+13,140,ylab,17,N,'start');}; fig.rect({x:67,y:18,width:866,height:49,fill:colors.neutral.fill,stroke:'none',rx:9});fig.text(500,43,'$F(x,y)=(x+y/2,\\\\;y+2x^2)$',24,K,'middle');bold(L,101,'Input Square',23);bold(R,101,'Mapped Boundaries',23);fig.text(L,126,'$|x|,|y|\\\\leq 0.30$',17,N,'middle');fig.text(R,126,'Same Scale as Input',16,N,'middle');fig.line([465,91],[465,531],colors.neutral.fill,2); const sq=corners.map(p=>pt(L,...p));const curve=[];for(let i=0;i<=64;i++)curve.push(exact(-a+2*a*i/64,-a));for(let i=0;i<=64;i++)curve.push(exact(a-2*a*i/64,a));const para=corners.map(p=>linear(...p)); fig.path(sq,B,colors.blue.fill,2.8);fig.path(curve,T,colors.teal.fill,3.2);axes(L,67,384,'$x$','$y$');axes(R,504,941,'$u$','$v$');dash([...para,para[0]]);for(const c of [L,R]){fig.circle(c,Y,3,K);fig.text(c-11,Y+13,'$0$',15,K,'end');} const q=sq[1],e=exact(a,-a),j=linear(a,-a);fig.line(q,[q[0],464],O,1.6);fig.circle(...q,5.5,O);fig.text(q[0],480,'Bottom-Right Corner',17,O,'middle');fig.line(e,j,O,2);fig.circle(...e,5.5,O);fig.circle(...j,5.5,O);fig.line([j[0],(e[1]+j[1])/2],[806,(e[1]+j[1])/2],O,1.6);fig.text(814,405,'Corner Lift',17,O,'start');fig.text(814,427,'$2(0.30)^2=0.18$',17,O,'start');fig.line([507,523],[542,523],T,3.2);fig.text(551,523,'True Boundary',17,K,'start');dash([[681,523],[716,523]]);fig.text(725,523,'Jacobian: $(x+y/2,\\\\;y)$',17,K,'start');\"}",
+ "codeChars": 2156,
+ "helpers": [
+  "arrow",
+  "circle",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

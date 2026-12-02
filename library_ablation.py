@@ -82,14 +82,19 @@ def glances(name):
 
 
 def glance_deck(name):
-    """First-draw figures the reader has not scored yet. The page shuffles them and hides their source."""
+    """Figures the reader has not scored yet: each first draw, or its offline replay when the draw was rejected.
+
+    The page shuffles them and hides their source.
+    """
     folder, scored = _study(name), glances(name)
     runs = []
+    has_png = lambda name: (folder / 'figures' / (name + '.png')).exists()
     for path in sorted((folder / 'runs').glob('*.json')):
-        if json.loads(path.read_text()).get('replayOf') or path.stem in scored:
+        source = json.loads(path.read_text()).get('replayOf')
+        # A replay stands in only when the live draw it repeats gave no figure.
+        if path.stem in scored or not has_png(path.stem) or (source and has_png(Path(source).stem)):
             continue
-        if (folder / 'figures' / (path.stem + '.png')).exists():
-            runs.append(path.stem)
+        runs.append(path.stem)
     return dict(study=name, studies=studies(), runs=runs, scored=len(scored), scale=GLANCE)
 
 

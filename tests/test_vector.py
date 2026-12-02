@@ -151,6 +151,25 @@ class VectorTests(unittest.TestCase):
         self.assertGreater(title[1],look['Motor 2 command'][1])
         self.assertEqual(look['Motor 2 command'],look['Motor 1 command'])
 
+    def test_palette_entries_work_as_colors_in_shapes_text_boxes_and_raw_marks(self):
+        figure=dict(kind='vector',height=220,program="""
+            fig.rect({x:40,y:40,width:200,height:60,fill:colors.blue,stroke:colors.blue});
+            fig.textBox([40,120,300,40],'Boxed words',{color:colors.orange});
+            draw('circle',{cx:400,cy:70,r:20,fill:colors.teal,stroke:colors.teal});
+            draw('text',{x:500,y:70,fill:colors.red,'font-size':16},'Raw words');
+        """)
+        art=ElementTree.fromstring(figures.render(figure))
+        rect,circle=art.find('{*}rect'),art.find('{*}circle')
+        self.assertTrue(all(node.get(key).startswith('#') for node in (rect,circle) for key in ('fill','stroke')))
+        self.assertNotEqual(rect.get('fill'),rect.get('stroke'))
+        look={node.text:node.get('fill') for node in art.iter('{http://www.w3.org/2000/svg}text')}
+        self.assertTrue(look['Boxed words'].startswith('#') and look['Raw words'].startswith('#'))
+        self.assertNotEqual(look['Boxed words'],look['Raw words'])
+
+    def test_a_headline_variable_with_a_value_becomes_plain_text(self):
+        panel=figures.canonical_panel_captions(dict(kind='vector',headline='Tracing Leaf $x_2 = 7$ Through a Scan'))
+        self.assertEqual(panel['headline'],'Tracing Leaf x₂ = 7 Through a Scan')
+
     def test_four_matched_views_share_the_stated_size(self):
         figure=dict(kind='vector',height=300,views=[{'label':name} for name in 'ABCD'],
                     program="fig.text(w/2,h/2,Math.round(w)+' by '+Math.round(h),16);")
