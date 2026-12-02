@@ -71,6 +71,22 @@ class ModelComparisonChecks(unittest.TestCase):
         run = model_compare.runs('graph-diffusion', 'initial')[-1]
         self.assertEqual((run['state'], run['error'], len(run['commands'])), ('failed', 'Claude declined the request.', 1))
 
+    def test_replay_renders_a_saved_output_as_a_separate_labeled_attempt(self):
+        def rejected_then(prompt, on_usage=None, **kwargs):
+            yield json.dumps(dict(PANEL, values='not a list'))
+        with patch.object(model_compare, 'stream_anthropic', rejected_then):
+            list(model_compare.draw('claude', 'graph-diffusion', 'initial', app.events))
+        live = model_compare.runs('graph-diffusion', 'initial')[0]
+        self.assertEqual(len(live['rejected']), 1)
+        record = model_compare._folder('graph-diffusion', 'initial') / (live['id'] + '.json')
+        saved = json.loads(record.read_text())
+        record.write_text(json.dumps(dict(saved, rawOutput=json.dumps(PANEL))))
+        replay = model_compare.replay('graph-diffusion', 'initial', live['id'], app.events)
+        self.assertEqual((replay['replayOf'], len(replay['commands']), replay['rejected']), (live['id'], 1, []))
+        self.assertEqual([r['id'] for r in model_compare.runs('graph-diffusion', 'initial')], [live['id'], replay['id']])
+        with self.assertRaises(ValueError):
+            model_compare.replay('graph-diffusion', 'initial', replay['id'], app.events)
+
     def test_only_currently_approved_revisions_can_be_drawn_or_judged(self):
         rooms.post('feedback', dict(room='graph-diffusion', id='d2', revision='initial', kind='decision', value='revise'))
         self.assertEqual(model_compare.approved(), [])

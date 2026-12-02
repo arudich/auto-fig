@@ -181,9 +181,42 @@ def _stream(arm, row, record, context, instructions, dataset, events, model, eff
     yield {'type': 'saved', 'run': summary(record)}
 
 
+def replay(room, revision, run, events):
+    """Render a saved model output again with the current renderer, as a separate attempt.
+
+    The live outcome stays in its own record. The replay keeps the model, effort and raw
+    output and adds replayOf and the renderer's harness revision.
+    """
+    folder = _folder(room, revision)
+    source = json.loads((folder / (review_studio.token(run) + '.json')).read_text())
+    if source.get('replayOf'):
+        raise ValueError('Replay the original live attempt.')
+    row = find(room, revision)
+    _, _, dataset = request(row)
+    stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+    record = {k: source[k] for k in ('schema', 'arm', 'model', 'effort', 'room', 'revision', 'title', 'question',
+                                     'dataCase', 'inputSha256', 'instructionsSha256', 'rawOutput', 'usage')}
+    record.update(id=f"{source['arm']}-{stamp}-replay", replayOf=source['id'], harnessRevision=harness.revision(),
+                  started=datetime.now(timezone.utc).isoformat(), commands=[], rejected=[])
+    note = {}
+    try:
+        for event in events(strip_fences(iter([source['rawOutput']]), note), scene=[], dataset=dataset,
+                            recover_commands=True):
+            if event['type'] == 'command':
+                record['commands'].append(event['command'])
+            elif event['type'] == 'rejected':
+                record['rejected'].append({k: event[k] for k in ('command', 'message')})
+        record['state'] = 'finished'
+    except Exception as error:
+        record.update(state='failed', error=str(error) or type(error).__name__)
+    record.update(note)
+    (folder / (record['id'] + '.json')).write_text(json.dumps(record, ensure_ascii=False, indent=1))
+    return summary(record)
+
+
 def summary(record):
     keep = ('id', 'arm', 'model', 'effort', 'state', 'error', 'firstTextMs', 'firstPanelMs', 'totalMs',
-            'usage', 'commands', 'rejected', 'started', 'fencesStripped')
+            'usage', 'commands', 'rejected', 'started', 'fencesStripped', 'replayOf')
     result = {k: record.get(k) for k in keep}
     result['hasPng'] = (_folder(record['room'], record['revision']) / (record['id'] + '.png')).exists()
     return result

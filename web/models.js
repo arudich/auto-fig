@@ -28,7 +28,7 @@ function seconds(ms){return ms==null?'—':(ms/1000).toFixed(1)+' s';}
 function describe(run){
   if(!run)return '';
   const u=run.usage||{};
-  const parts=[run.model+(run.effort&&run.effort!=='default'?' · '+run.effort:''),
+  const parts=[(run.replayOf?'offline renderer replay of a saved output · ':'')+run.model+(run.effort&&run.effort!=='default'?' · '+run.effort:''),
     run.state==='finished'?'finished':run.state==='failed'?'failed':run.state||'',
     'first panel '+seconds(run.firstPanelMs),'total '+seconds(run.totalMs)];
   if(u.input_tokens!=null)parts.push(u.input_tokens+' in / '+(u.output_tokens??'?')+' out tokens');
@@ -61,11 +61,10 @@ async function show(arm,run){
 }
 
 function fillRuns(arm){
-  const col=columns[arm];
-  col.select.replaceChildren(...runs[arm].map((run,i)=>{
-    const o=new Option('Attempt '+(i+1)+' · '+new Date(run.started).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}),run.id);
-    return o;
-  }).reverse());
+  const col=columns[arm],live=runs[arm].filter(r=>!r.replayOf).map(r=>r.id);
+  const when=run=>new Date(run.started).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+  col.select.replaceChildren(...runs[arm].map(run=>new Option(
+    (run.replayOf?'Replay of attempt '+(live.indexOf(run.replayOf)+1):'Attempt '+(live.indexOf(run.id)+1))+' · '+when(run),run.id)).reverse());
   col.select.hidden=!runs[arm].length;
 }
 

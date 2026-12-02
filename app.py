@@ -410,6 +410,8 @@ class Handler(SimpleHTTPRequestHandler):
             if self.path == "/api/compare/judge":
                 return self.reply(model_compare.judge(data["room"],data["revision"],data["choice"],
                                                       data.get("note",""),data.get("runs",{})))
+            if self.path == "/api/compare/replay":
+                return self.reply(model_compare.replay(data["room"],data["revision"],data["run"],events))
             if self.path == "/api/compare/draw":
                 return self.compare_draw(data)
             if self.path != "/api/turn":
