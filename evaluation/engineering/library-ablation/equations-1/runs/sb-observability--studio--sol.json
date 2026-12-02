@@ -1,0 +1,107 @@
+{
+ "prompt": "sb-observability",
+ "domain": "Dynamics and control",
+ "passage": "Make a storyboard that explains observability with two carts joined by a spring when only one position is measured. Show two different internal states whose measurements match for all time, why the sensor cannot tell them apart, what the observability test says about it, and how moving or adding a sensor fixes it. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.",
+ "arm": "studio",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "f05403d9d70a",
+ "instructionsSha256": "02338e3035301ffc4868a6a3a15d50ef349bd434749d3ccef6c42f8e3cc839fe",
+ "instructionChars": 6328,
+ "started": "2026-12-02T22:27:02.975670+00:00",
+ "usage": {
+  "input_tokens": 1696,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 2629,
+  "output_tokens_details": {
+   "reasoning_tokens": 861
+  },
+  "total_tokens": 4325,
+  "attribution": {
+   "items": {
+    "msg_0137a9eb68ea52bb016b109b3782c087d2a1ba6b4f57ab644f": {
+     "input_tokens": 216,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 216,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0137a9eb68ea52bb016b109b4bb97487d29b43a8c9fd5023a3": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 1768,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 1768
+      }
+     ]
+    },
+    "rs_0137a9eb68ea52bb016b109b43efb487d28a36eb546ff0a720": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_0137a9eb68ea52bb016b109b4b740c87d2816892c5e1e68abe": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 345
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1478,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "When Carts Hide Their Spring Motion",
+   "height": 1010,
+   "program": "const N=colors.neutral,K=colors.black,A=colors.blue,B=colors.orange,M=colors.teal; const tx=(x,y,s,z=16,c=K,a='start',b)=>fig.text(x,y,s,z,c,a,b); const head=(x,y,s)=>tx(x,y,s,20,K,'start','bold'); const card=(x,y,width,height,fill='white')=>fig.rect({x,y,width,height,fill,stroke:N.fill,rx:13}); const rule=(x,y,u)=>fig.line([x,y],[u,y],N.fill,2); const key=(x,y,s,c)=>{fig.line([x,y],[x+24,y],c,3);tx(x+32,y,s,15,c);};\nhead(27,23,'01   Start With Two Different Cart States');\ntx(27,51,'Two 1 kg carts roll on a frictionless track, joined by an ideal spring (stiffness 2 N/m).',17);\ntx(27,76,String.raw`Follow the Midpoint Trace $y_M$: the only position readout. All positions are displacements from reference marks.`,16);\nfunction setup(x,c,name,gap,initial){card(x,94,464,133);tx(x+16,114,name,16,c,'start','bold');const mid=x+232,yy=155,L=mid-gap,R=mid+gap;fig.line([x+22,181],[x+442,181],N.ink,1);const pts=[[L+24,yy]];for(let i=1;i<=16;i++)pts.push([L+24+(R-L-48)*i/17,yy+(i%2?6:-6)]);pts.push([R-24,yy]);fig.path(pts,c,'none',2);[L,R].forEach((p,i)=>{fig.rect({x:p-23,y:142,width:46,height:27,fill:c.fill,stroke:c.ink,rx:5});tx(p,155,String(i+1),16,c,'middle','bold');fig.circle(p-13,174,4,c);fig.circle(p+13,174,4,c);fig.arrow([p-15,135],[p+16,135],c);});fig.line([mid,139],[mid,171],M,1);fig.circle(mid,yy,5,M);tx(mid,174,String.raw`$y_M$`,14,M,'middle','bold');tx(mid,202,initial,16,c,'middle');};\nsetup(27,A,'A   Spring At Rest Length',78,String.raw`$x_1(0)=1$ m,  $x_2(0)=1$ m`);\nsetup(509,B,'B   Spring Stretched By 2 m',116,String.raw`$x_1(0)=0$ m,  $x_2(0)=2$ m`);\ntx(500,242,'All four velocity arrows show the same initial speed: 0.5 m/s to the right.',15,N,'middle');\ncard(27,264,946,244);head(44,287,'02   The Midpoint Trace Is Identical');\nconst c=t=>1+0.5*t; const q=t=>Math.cos(2*t); const axis={x:[0,3.2],y:[-0.3,3.9],xLabel:'Time (s)',yLabel:'Position (m)',xTicks:[0,1,2,3],yTicks:[0,1,2,3]};\nconst overlap=fig.axes([43,309,453,175],axis);overlap.curve(c,0,3.2,M);let dot=overlap.at(0,1);fig.circle(dot[0],dot[1],4,M);key(149,491,'Midpoint Trace: A and B overlap for all time',M);\nfig.line([515,313],[515,488],N.fill,2);\ntx(538,323,String.raw`$c=\\frac{x_1+x_2}{2}$: midpoint displacement`,17,M);\ntx(538,353,String.raw`$q=\\frac{x_2-x_1}{2}$: half the spring extension`,17);\ntx(538,388,String.raw`$\\ddot c=0,\\quad c(t)=1+0.5t$ in both runs.`,17,M);\ntx(538,419,String.raw`$\\ddot q=-4q$: A has $q(t)=0$; B has $q(t)=\\cos(2t)$.`,17);\ntx(538,452,String.raw`$x_1=c-q,\\quad x_2=c+q$`,17);\ntx(538,479,'The opposite spring motions cancel in the average.',16);\ncard(27,525,946,132,N.fill);head(44,549,'03   The Rank Test Finds Two Hidden Components');\ntx(44,578,String.raw`State: $(c,\\dot c,q,\\dot q)$. The test reads the coefficients of this state in $y,\\dot y,\\ddot y,y^{(3)}$.`,17);\ntx(44,607,String.raw`For $y_M$, those four outputs are $(c,\\dot c,0,0)$. Only two independent rows: rank $2$ of $4$.`,17,M);\ntx(44,635,String.raw`The initial B − A difference $(0,0,1,0)$ is invisible. Even a change in $\\dot q(0)$ would be invisible.`,16);\nhead(27,685,'04   Give The Spring Motion A Way Into The Readout');\nfunction fix(x,add){card(x,705,464,286);head(x+15,728,add?'Add A Sensor At Cart 1':'Move The Sensor To Cart 1');tx(x+15,753,add?String.raw`Keep the Midpoint Trace $y_M$ and read $y_1=x_1$.`:String.raw`Replace the Midpoint Trace with $y_1=x_1$.`,16);const f=fig.axes([x+14,769,436,147],axis);f.curve(c,0,3.2,A);f.curve(t=>c(t)-q(t),0,3.2,B);if(add)f.guide([0,1],[3.2,c(3.2)],M);[[1,A],[0,B]].forEach(([v,col])=>{const p=f.at(0,v);fig.circle(p[0],p[1],4,col);});key(x+25,924,String.raw`A: $y_1$`,A);key(x+117,924,String.raw`B: $y_1$`,B);if(add){fig.guide([x+213,924],[x+237,924],M);tx(x+244,924,String.raw`$y_M$ lies on A's line`,15,M);}rule(x+15,940,x+449);if(add){tx(x+15,955,String.raw`Read $c=y_M$ and $q=y_M-y_1$: at $t=0$, $q$ is 0 vs. 1 m.`,15);tx(x+15,977,String.raw`Their slopes give $\\dot c$ and $\\dot q$. Rank $4$ of $4$.`,16);}else{tx(x+15,955,String.raw`A starts at 1 m; B at 0 m. The traces separate.`,15);tx(x+15,977,String.raw`$\\ddot y_1=4q$, $y_1^{(3)}=4\\dot q$; recover the rest. Rank $4$ of $4$.`,16);}};\nfix(27,false);fix(509,true);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 20842,
+ "state": "finished",
+ "totalMs": 53973,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"When Carts Hide Their Spring Motion\",\n  \"height\": 1010,\n  \"program\": \"const N=colors.neutral,K=colors.black,A=colors.blue,B=colors.orange,M=colors.teal; const tx=(x,y,s,z=16,c=K,a='start',b)=>fig.text(x,y,s,z,c,a,b); const head=(x,y,s)=>tx(x,y,s,20,K,'start','bold'); const card=(x,y,width,height,fill='white')=>fig.rect({x,y,width,height,fill,stroke:N.fill,rx:13}); const rule=(x,y,u)=>fig.line([x,y],[u,y],N.fill,2); const key=(x,y,s,c)=>{fig.line([x,y],[x+24,y],c,3);tx(x+32,y,s,15,c);};\\nhead(27,23,'01   Start With Two Different Cart States');\\ntx(27,51,'Two 1 kg carts roll on a frictionless track, joined by an ideal spring (stiffness 2 N/m).',17);\\ntx(27,76,String.raw`Follow the Midpoint Trace $y_M$: the only position readout. All positions are displacements from reference marks.`,16);\\nfunction setup(x,c,name,gap,initial){card(x,94,464,133);tx(x+16,114,name,16,c,'start','bold');const mid=x+232,yy=155,L=mid-gap,R=mid+gap;fig.line([x+22,181],[x+442,181],N.ink,1);const pts=[[L+24,yy]];for(let i=1;i<=16;i++)pts.push([L+24+(R-L-48)*i/17,yy+(i%2?6:-6)]);pts.push([R-24,yy]);fig.path(pts,c,'none',2);[L,R].forEach((p,i)=>{fig.rect({x:p-23,y:142,width:46,height:27,fill:c.fill,stroke:c.ink,rx:5});tx(p,155,String(i+1),16,c,'middle','bold');fig.circle(p-13,174,4,c);fig.circle(p+13,174,4,c);fig.arrow([p-15,135],[p+16,135],c);});fig.line([mid,139],[mid,171],M,1);fig.circle(mid,yy,5,M);tx(mid,174,String.raw`$y_M$`,14,M,'middle','bold');tx(mid,202,initial,16,c,'middle');};\\nsetup(27,A,'A   Spring At Rest Length',78,String.raw`$x_1(0)=1$ m,  $x_2(0)=1$ m`);\\nsetup(509,B,'B   Spring Stretched By 2 m',116,String.raw`$x_1(0)=0$ m,  $x_2(0)=2$ m`);\\ntx(500,242,'All four velocity arrows show the same initial speed: 0.5 m/s to the right.',15,N,'middle');\\ncard(27,264,946,244);head(44,287,'02   The Midpoint Trace Is Identical');\\nconst c=t=>1+0.5*t; const q=t=>Math.cos(2*t); const axis={x:[0,3.2],y:[-0.3,3.9],xLabel:'Time (s)',yLabel:'Position (m)',xTicks:[0,1,2,3],yTicks:[0,1,2,3]};\\nconst overlap=fig.axes([43,309,453,175],axis);overlap.curve(c,0,3.2,M);let dot=overlap.at(0,1);fig.circle(dot[0],dot[1],4,M);key(149,491,'Midpoint Trace: A and B overlap for all time',M);\\nfig.line([515,313],[515,488],N.fill,2);\\ntx(538,323,String.raw`$c=\\\\frac{x_1+x_2}{2}$: midpoint displacement`,17,M);\\ntx(538,353,String.raw`$q=\\\\frac{x_2-x_1}{2}$: half the spring extension`,17);\\ntx(538,388,String.raw`$\\\\ddot c=0,\\\\quad c(t)=1+0.5t$ in both runs.`,17,M);\\ntx(538,419,String.raw`$\\\\ddot q=-4q$: A has $q(t)=0$; B has $q(t)=\\\\cos(2t)$.`,17);\\ntx(538,452,String.raw`$x_1=c-q,\\\\quad x_2=c+q$`,17);\\ntx(538,479,'The opposite spring motions cancel in the average.',16);\\ncard(27,525,946,132,N.fill);head(44,549,'03   The Rank Test Finds Two Hidden Components');\\ntx(44,578,String.raw`State: $(c,\\\\dot c,q,\\\\dot q)$. The test reads the coefficients of this state in $y,\\\\dot y,\\\\ddot y,y^{(3)}$.`,17);\\ntx(44,607,String.raw`For $y_M$, those four outputs are $(c,\\\\dot c,0,0)$. Only two independent rows: rank $2$ of $4$.`,17,M);\\ntx(44,635,String.raw`The initial B − A difference $(0,0,1,0)$ is invisible. Even a change in $\\\\dot q(0)$ would be invisible.`,16);\\nhead(27,685,'04   Give The Spring Motion A Way Into The Readout');\\nfunction fix(x,add){card(x,705,464,286);head(x+15,728,add?'Add A Sensor At Cart 1':'Move The Sensor To Cart 1');tx(x+15,753,add?String.raw`Keep the Midpoint Trace $y_M$ and read $y_1=x_1$.`:String.raw`Replace the Midpoint Trace with $y_1=x_1$.`,16);const f=fig.axes([x+14,769,436,147],axis);f.curve(c,0,3.2,A);f.curve(t=>c(t)-q(t),0,3.2,B);if(add)f.guide([0,1],[3.2,c(3.2)],M);[[1,A],[0,B]].forEach(([v,col])=>{const p=f.at(0,v);fig.circle(p[0],p[1],4,col);});key(x+25,924,String.raw`A: $y_1$`,A);key(x+117,924,String.raw`B: $y_1$`,B);if(add){fig.guide([x+213,924],[x+237,924],M);tx(x+244,924,String.raw`$y_M$ lies on A's line`,15,M);}rule(x+15,940,x+449);if(add){tx(x+15,955,String.raw`Read $c=y_M$ and $q=y_M-y_1$: at $t=0$, $q$ is 0 vs. 1 m.`,15);tx(x+15,977,String.raw`Their slopes give $\\\\dot c$ and $\\\\dot q$. Rank $4$ of $4$.`,16);}else{tx(x+15,955,String.raw`A starts at 1 m; B at 0 m. The traces separate.`,15);tx(x+15,977,String.raw`$\\\\ddot y_1=4q$, $y_1^{(3)}=4\\\\dot q$; recover the rest. Rank $4$ of $4$.`,16);}};\\nfix(27,false);fix(509,true);\"\n}",
+ "codeChars": 4171,
+ "helpers": [
+  "arrow",
+  "axes",
+  "circle",
+  "guide",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

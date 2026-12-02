@@ -1,0 +1,106 @@
+{
+ "prompt": "sb-qr",
+ "domain": "Linear algebra",
+ "passage": "Make a storyboard that explains QR factorization of a 2×2 matrix by Gram–Schmidt, geometrically. Go step by step: the two original columns as arrows, normalizing the first, removing its shadow from the second, normalizing what is left, reading the entries of R off those steps, and checking that Q times R rebuilds the original columns. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.",
+ "arm": "equation-rule",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "f05403d9d70a",
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "instructionChars": 6507,
+ "started": "2026-12-02T22:27:27.288210+00:00",
+ "usage": {
+  "input_tokens": 1767,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 3041,
+  "output_tokens_details": {
+   "reasoning_tokens": 840
+  },
+  "total_tokens": 4808,
+  "attribution": {
+   "items": {
+    "msg_00483ed8aa18df88016b109b4faf8487d2abe477e65fe08f9c": {
+     "input_tokens": 246,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 246,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_00483ed8aa18df88016b109b62efb087d29bf89f468c1e2106": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 2201,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 2201
+      }
+     ]
+    },
+    "rs_00483ed8aa18df88016b109b5b34b887d28d7ff3c21d7b25a5": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_00483ed8aa18df88016b109b62dda887d2a79f64840b36ea14": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 324
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "QR Factorization, One Shadow at a Time",
+   "height": 916,
+   "program": "const {blue:B,teal:T,orange:S,purple:P,neutral:N,black:K}=colors;\nfig.text(24,23,'Follow the two columns of a 2 × 2 matrix as arrows.',18,K,'start','bold');\nfig.text(976,23,'$A=\\\\begin{pmatrix}3&0\\\\\\\\4&5\\\\end{pmatrix}$',22,K,'end');\nfig.line([24,47],[976,47],N,1);\nconst a=[3,4], b=[0,5], p=[12/5,16/5], u=[-12/5,9/5], q=[3/5,4/5], v=[-4/5,3/5], z=[0,0];\nfunction card(i,title,note){\n  const x=24+(i%2)*488,y=61+Math.floor(i/2)*284;\n  const point=(a,b)=>[x+a,y+b];\n  const txt=(a,b,s,c=K,k=16,j='start',bold)=>fig.text(x+a,y+b,s,k,c,j,bold);\n  const ln=(a,b,c,d,color=N,width=1)=>fig.line(point(a,b),point(c,d),color,width);\n  const rect=(a,b,width,height,fill,stroke,rx=0)=>fig.rect({x:x+a,y:y+b,width,height,fill,stroke,rx});\n  rect(0,0,464,267,'none',N.fill,12);\n  fig.circle(x+25,y+24,13,K);\n  txt(25,24,String(i+1),'white',14,'middle','bold');\n  txt(48,24,title,K,19,'start','bold');\n  ln(16,44,448,44,N.fill,1.4);\n  rect(14,224,436,31,N.fill,'none',6);\n  txt(25,240,note,K,14);\n  const at=([a,b])=>point(137+24*a,184-24*b);\n  const arrow=(a,b,c)=>fig.arrow(at(a),at(b),c);\n  const guide=(a,b,c)=>fig.guide(at(a),at(b),c);\n  const dot=(a,c,r=2.7)=>{const [xx,yy]=at(a);fig.circle(xx,yy,r,c);};\n  const axes=()=>{\n    ln(51,184,231,184,N.fill,1.6);ln(137,54,137,201,N.fill,1.6);\n    for(let j=-3;j<=3;j++)ln(137+24*j,181,137+24*j,187,N.fill,1.2);\n    for(let j=1;j<=5;j++)ln(134,184-24*j,140,184-24*j,N.fill,1.2);\n    txt(231,195,'$x$',N,13,'end');txt(127,55,'$y$',N,13,'end');\n  };\n  return {txt,ln,rect,at,arrow,guide,dot,axes};\n}\nfunction rhs(c,rows){ rows.forEach(([y,s,color,size])=>c.txt(254,y,s,color||K,size||17)); }\n{\n const c=card(0,'Draw the Columns','Start both arrows at the origin, on the same scale.');\n c.axes();c.arrow(z,a,B);c.arrow(z,b,T);c.dot(z,K);\n c.txt(213,86,'$a_1$',B,16);c.txt(128,67,'$a_2$',T,16,'end');\n rhs(c,[[75,'First column',B,15],[104,'$a_1=(3,4)$',B,19],[147,'Second column',T,15],[176,'$a_2=(0,5)$',T,19]]);\n}\n{\n const c=card(1,'Normalize the First Arrow','Keep the direction of the first column; make its length 1.');\n c.axes();c.arrow(z,b,T);c.guide(q,a,B);c.dot(a,B);c.arrow(z,q,B);c.dot(z,K);\n c.txt(213,86,'$a_1$',B,16);c.txt(128,67,'$a_2$',T,16,'end');c.txt(160,173,'$q_1$',B,16);\n rhs(c,[[83,'$\\\\|a_1\\\\|=\\\\sqrt{3^2+4^2}=5$',B,17],[146,'$q_1=\\\\frac{a_1}{5}$',B,19],[190,'$q_1=\\\\left(\\\\frac35,\\\\frac45\\\\right)$',B,19]]);\n}\n{\n const c=card(2,'Remove the Shadow','Subtract the shadow from the second column: the leftover is perpendicular.');\n c.axes();c.arrow(z,b,T);c.guide(p,a,B);c.arrow(z,p,S);c.arrow(p,b,P);c.dot(z,K);\n c.txt(127,66,'$a_2$',T,16,'end');c.txt(174,70,'$u_2$',P,16);c.txt(204,118,'$4q_1$',S,16);\n c.txt(159,166,'$q_1$ ray',B,14);\n const m=[p[0]-.36*q[0],p[1]-.36*q[1]], n=[p[0]+.36*v[0],p[1]+.36*v[1]], k=[m[0]+.36*v[0],m[1]+.36*v[1]];\n fig.path([c.at(m),c.at(k),c.at(n)],N,'none',1.5);\n rhs(c,[[70,'Shadow length',S,15],[96,'$q_1\\\\cdot a_2=4$',S,18],[129,'Leftover: tip to tip',P,15],[156,'$u_2=a_2-4q_1$',P,18],[198,'$u_2=\\\\left(-\\\\frac{12}{5},\\\\frac95\\\\right)$',P,18]]);\n}\n{\n const c=card(3,'Normalize the Leftover','The two unit arrows are perpendicular: they are the columns of Q.');\n c.axes();c.guide(v,u,P);c.dot(u,P);c.arrow(z,v,P);c.arrow(z,q,B);c.dot(z,K);\n c.txt(73,130,'$u_2$',P,16,'end');c.txt(110,160,'$q_2$',P,16,'end');c.txt(159,158,'$q_1$',B,16);\n rhs(c,[[83,'$\\\\|u_2\\\\|=3$',P,19],[136,'$q_2=\\\\frac{u_2}{3}$',P,19],[183,'$q_2=\\\\left(-\\\\frac45,\\\\frac35\\\\right)$',P,19]]);\n}\n{\n const c=card(4,'Read the Entries of R','Each column of R gives the weights on the two unit arrows.');\n c.txt(168,69,'For $a_1$',B,15,'middle','bold');c.txt(263,69,'For $a_2$',T,15,'middle','bold');\n c.ln(24,84,300,84,N.fill,1.5);c.ln(24,126,300,126,N.fill,1.5);c.ln(24,169,300,169,N.fill,1.5);\n c.txt(24,105,'Along $q_1$',B,15);c.txt(24,148,'Along $q_2$',P,15);\n c.txt(168,105,'$5$',B,22,'middle');c.txt(263,105,'$4$',S,22,'middle');\n c.txt(168,148,'$0$',N,22,'middle');c.txt(263,148,'$3$',P,22,'middle');\n c.rect(313,87,135,80,N.fill,'none',8);\n c.txt(380,127,'$R=\\\\begin{pmatrix}5&4\\\\\\\\0&3\\\\end{pmatrix}$',K,21,'middle');\n c.txt(24,195,'$Q=[\\\\,q_1\\\\;q_2\\\\,]$',K,19);c.txt(191,195,'$a_1$ has no $q_2$ part.',K,15);\n}\n{\n const c=card(5,'Rebuild Both Columns','The rebuilt columns match the starting arrows, so $QR=A$.');\n c.axes();c.guide(z,b,T);c.dot(b,T,4);c.arrow(z,a,B);c.arrow(z,p,S);c.arrow(p,b,P);c.dot(z,K);\n c.txt(211,82,'$a_1$',B,16);c.txt(127,65,'$a_2$',T,16,'end');c.txt(172,72,'$3q_2$',P,15);c.txt(181,147,'$4q_1$',S,15);\n rhs(c,[[70,'First column of $QR$',B,15],[103,'$5q_1+0q_2=(3,4)$',B,18],[147,'Second column of $QR$',T,15],[182,'$4q_1+3q_2=(0,5)$',T,18]]);\n}",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 19658,
+ "state": "finished",
+ "totalMs": 62440,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"QR Factorization, One Shadow at a Time\",\n  \"height\": 916,\n  \"program\": \"const {blue:B,teal:T,orange:S,purple:P,neutral:N,black:K}=colors;\\nfig.text(24,23,'Follow the two columns of a 2 × 2 matrix as arrows.',18,K,'start','bold');\\nfig.text(976,23,'$A=\\\\\\\\begin{pmatrix}3&0\\\\\\\\\\\\\\\\4&5\\\\\\\\end{pmatrix}$',22,K,'end');\\nfig.line([24,47],[976,47],N,1);\\nconst a=[3,4], b=[0,5], p=[12/5,16/5], u=[-12/5,9/5], q=[3/5,4/5], v=[-4/5,3/5], z=[0,0];\\nfunction card(i,title,note){\\n  const x=24+(i%2)*488,y=61+Math.floor(i/2)*284;\\n  const point=(a,b)=>[x+a,y+b];\\n  const txt=(a,b,s,c=K,k=16,j='start',bold)=>fig.text(x+a,y+b,s,k,c,j,bold);\\n  const ln=(a,b,c,d,color=N,width=1)=>fig.line(point(a,b),point(c,d),color,width);\\n  const rect=(a,b,width,height,fill,stroke,rx=0)=>fig.rect({x:x+a,y:y+b,width,height,fill,stroke,rx});\\n  rect(0,0,464,267,'none',N.fill,12);\\n  fig.circle(x+25,y+24,13,K);\\n  txt(25,24,String(i+1),'white',14,'middle','bold');\\n  txt(48,24,title,K,19,'start','bold');\\n  ln(16,44,448,44,N.fill,1.4);\\n  rect(14,224,436,31,N.fill,'none',6);\\n  txt(25,240,note,K,14);\\n  const at=([a,b])=>point(137+24*a,184-24*b);\\n  const arrow=(a,b,c)=>fig.arrow(at(a),at(b),c);\\n  const guide=(a,b,c)=>fig.guide(at(a),at(b),c);\\n  const dot=(a,c,r=2.7)=>{const [xx,yy]=at(a);fig.circle(xx,yy,r,c);};\\n  const axes=()=>{\\n    ln(51,184,231,184,N.fill,1.6);ln(137,54,137,201,N.fill,1.6);\\n    for(let j=-3;j<=3;j++)ln(137+24*j,181,137+24*j,187,N.fill,1.2);\\n    for(let j=1;j<=5;j++)ln(134,184-24*j,140,184-24*j,N.fill,1.2);\\n    txt(231,195,'$x$',N,13,'end');txt(127,55,'$y$',N,13,'end');\\n  };\\n  return {txt,ln,rect,at,arrow,guide,dot,axes};\\n}\\nfunction rhs(c,rows){ rows.forEach(([y,s,color,size])=>c.txt(254,y,s,color||K,size||17)); }\\n{\\n const c=card(0,'Draw the Columns','Start both arrows at the origin, on the same scale.');\\n c.axes();c.arrow(z,a,B);c.arrow(z,b,T);c.dot(z,K);\\n c.txt(213,86,'$a_1$',B,16);c.txt(128,67,'$a_2$',T,16,'end');\\n rhs(c,[[75,'First column',B,15],[104,'$a_1=(3,4)$',B,19],[147,'Second column',T,15],[176,'$a_2=(0,5)$',T,19]]);\\n}\\n{\\n const c=card(1,'Normalize the First Arrow','Keep the direction of the first column; make its length 1.');\\n c.axes();c.arrow(z,b,T);c.guide(q,a,B);c.dot(a,B);c.arrow(z,q,B);c.dot(z,K);\\n c.txt(213,86,'$a_1$',B,16);c.txt(128,67,'$a_2$',T,16,'end');c.txt(160,173,'$q_1$',B,16);\\n rhs(c,[[83,'$\\\\\\\\|a_1\\\\\\\\|=\\\\\\\\sqrt{3^2+4^2}=5$',B,17],[146,'$q_1=\\\\\\\\frac{a_1}{5}$',B,19],[190,'$q_1=\\\\\\\\left(\\\\\\\\frac35,\\\\\\\\frac45\\\\\\\\right)$',B,19]]);\\n}\\n{\\n const c=card(2,'Remove the Shadow','Subtract the shadow from the second column: the leftover is perpendicular.');\\n c.axes();c.arrow(z,b,T);c.guide(p,a,B);c.arrow(z,p,S);c.arrow(p,b,P);c.dot(z,K);\\n c.txt(127,66,'$a_2$',T,16,'end');c.txt(174,70,'$u_2$',P,16);c.txt(204,118,'$4q_1$',S,16);\\n c.txt(159,166,'$q_1$ ray',B,14);\\n const m=[p[0]-.36*q[0],p[1]-.36*q[1]], n=[p[0]+.36*v[0],p[1]+.36*v[1]], k=[m[0]+.36*v[0],m[1]+.36*v[1]];\\n fig.path([c.at(m),c.at(k),c.at(n)],N,'none',1.5);\\n rhs(c,[[70,'Shadow length',S,15],[96,'$q_1\\\\\\\\cdot a_2=4$',S,18],[129,'Leftover: tip to tip',P,15],[156,'$u_2=a_2-4q_1$',P,18],[198,'$u_2=\\\\\\\\left(-\\\\\\\\frac{12}{5},\\\\\\\\frac95\\\\\\\\right)$',P,18]]);\\n}\\n{\\n const c=card(3,'Normalize the Leftover','The two unit arrows are perpendicular: they are the columns of Q.');\\n c.axes();c.guide(v,u,P);c.dot(u,P);c.arrow(z,v,P);c.arrow(z,q,B);c.dot(z,K);\\n c.txt(73,130,'$u_2$',P,16,'end');c.txt(110,160,'$q_2$',P,16,'end');c.txt(159,158,'$q_1$',B,16);\\n rhs(c,[[83,'$\\\\\\\\|u_2\\\\\\\\|=3$',P,19],[136,'$q_2=\\\\\\\\frac{u_2}{3}$',P,19],[183,'$q_2=\\\\\\\\left(-\\\\\\\\frac45,\\\\\\\\frac35\\\\\\\\right)$',P,19]]);\\n}\\n{\\n const c=card(4,'Read the Entries of R','Each column of R gives the weights on the two unit arrows.');\\n c.txt(168,69,'For $a_1$',B,15,'middle','bold');c.txt(263,69,'For $a_2$',T,15,'middle','bold');\\n c.ln(24,84,300,84,N.fill,1.5);c.ln(24,126,300,126,N.fill,1.5);c.ln(24,169,300,169,N.fill,1.5);\\n c.txt(24,105,'Along $q_1$',B,15);c.txt(24,148,'Along $q_2$',P,15);\\n c.txt(168,105,'$5$',B,22,'middle');c.txt(263,105,'$4$',S,22,'middle');\\n c.txt(168,148,'$0$',N,22,'middle');c.txt(263,148,'$3$',P,22,'middle');\\n c.rect(313,87,135,80,N.fill,'none',8);\\n c.txt(380,127,'$R=\\\\\\\\begin{pmatrix}5&4\\\\\\\\\\\\\\\\0&3\\\\\\\\end{pmatrix}$',K,21,'middle');\\n c.txt(24,195,'$Q=[\\\\\\\\,q_1\\\\\\\\;q_2\\\\\\\\,]$',K,19);c.txt(191,195,'$a_1$ has no $q_2$ part.',K,15);\\n}\\n{\\n const c=card(5,'Rebuild Both Columns','The rebuilt columns match the starting arrows, so $QR=A$.');\\n c.axes();c.guide(z,b,T);c.dot(b,T,4);c.arrow(z,a,B);c.arrow(z,p,S);c.arrow(p,b,P);c.dot(z,K);\\n c.txt(211,82,'$a_1$',B,16);c.txt(127,65,'$a_2$',T,16,'end');c.txt(172,72,'$3q_2$',P,15);c.txt(181,147,'$4q_1$',S,15);\\n rhs(c,[[70,'First column of $QR$',B,15],[103,'$5q_1+0q_2=(3,4)$',B,18],[147,'Second column of $QR$',T,15],[182,'$4q_1+3q_2=(0,5)$',T,18]]);\\n}\"\n}",
+ "codeChars": 4633,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

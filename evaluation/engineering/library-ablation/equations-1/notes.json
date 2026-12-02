@@ -22,5 +22,19 @@
   ],
   "advancement": "The reader decides the rule from the pictures. The counts can show whether the rule changes how often the renderer must repair an equation. Eight prompts with one draw each cannot show a small effect.",
   "reader": "Shown side by side on the study page, as the reader asked. Three prompts repeat storyboards the reader has scored; the reader asked for these redraws."
- }
+ },
+ "findings": [
+  "First draw: without the rule 8 of 8 commands accepted; with the rule 7 of 8. The rejected command wrote a fraction without braces (\\frac b2). The typesetter now reads it, and the same command renders on replay.",
+  "Counts over the eight figures, renderer of this commit, without the rule then with it. Typeset formulas 282 and 278. Formulas the renderer had to draw smaller 1 and 0. Labels across a card border 3 and 3. Labels crossed by a stroke 0 and 1. Run-together pairs, overlaps and printed NaN 0 in both. The counts do not separate the arms.",
+  "Time and size: without the rule median 58.5 s and 2,801 output tokens; with it 53.0 s and 2,614. The contract is 179 characters longer.",
+  "Claude's reading of the pictures, not a reader judgment. With the rule Sol gives an equation its own centred line in 7 of 8 figures, usually under the picture and below a thin rule, or in a column beside it, and it highlights the final result (Euler, normal equations, quadratic, QR). Without the rule the equations more often sit beside a curve or share a line with a caption (Euler frames 1 to 3, heat-flow frame 4, observability frame 2).",
+  "Per figure. Euler: without the rule a caption runs out of frame 1 and three equations crowd the axis labels in frame 3; with the rule each frame has one equation line, and in frame 3 a derivative sits on the divider rule. Quadratic: both arms have a step label that runs under the next card; without the rule one formula was shrunk and the result touches its box. Normal equations: both read well; without the rule two sums in a table cell run together. Fourier coefficient: both read well; the fractions in the product-to-sum identities are small in both. Observability: both read well; with the rule there are fewer equations (16 against 23). QR: with the rule the equations have room beside each picture, and two long captions run past their cards. Heat-flow rod: without the rule a note runs out of frame 4; with the rule the integral and the matrices each have a line. Jacobian: with the rule the two maps sit on their own line under the picture; a key label is crossed by a dashed line.",
+  "Renderer repairs found in this round, each with a test: a fraction written without braces is typeset; raised and lowered Unicode characters in a typeset label are drawn as scripts (a unit written m⁻¹ showed an empty box)."
+ ],
+ "limits": [
+  "One draw per prompt and arm. The differences in the counts are one or two labels and are within variation.",
+  "The reading of the pictures is Claude's. The reader's side-by-side judgment decides the rule.",
+  "Typeset fractions are still drawn at about 70% of the label size in both arms."
+ ],
+ "inference": "The rule changes where Sol puts equations: on their own lines, with room, and with the result set apart. It does not change how often the renderer must repair a figure, because the leftovers are long captions and step labels, not equations."
 }

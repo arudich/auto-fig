@@ -1,0 +1,106 @@
+{
+ "prompt": "eq-euler",
+ "domain": "Complex numbers",
+ "passage": "Make a storyboard that derives Euler's identity, e^(iπ) + 1 = 0, with pictures that motivate each step. Start from what multiplying by i does to a point on the complex plane, show why e^(iθ) moves around the unit circle, and arrive at θ = π. Use as many frames and rows as the story needs. Give each equation a picture that shows why it is true, and make each frame show what changed and why it matters.",
+ "arm": "studio",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "f05403d9d70a",
+ "instructionsSha256": "02338e3035301ffc4868a6a3a15d50ef349bd434749d3ccef6c42f8e3cc839fe",
+ "instructionChars": 6328,
+ "started": "2026-12-02T22:26:07.162366+00:00",
+ "usage": {
+  "input_tokens": 1704,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 2273,
+  "output_tokens_details": {
+   "reasoning_tokens": 534
+  },
+  "total_tokens": 3977,
+  "attribution": {
+   "items": {
+    "msg_06525cf7587db8d3016b109b00759887d2bf280fbc2d65a745": {
+     "input_tokens": 224,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 224,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_06525cf7587db8d3016b109b0df0b487d296569c17fc559cf4": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 1739,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 1739
+      }
+     ]
+    },
+    "rs_06525cf7587db8d3016b109b0d894487d2ba2f0bbb274d8419": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_06525cf7587db8d3016b109b0ddf0887d2b932014b88202fdc": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 18
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1478,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Euler’s Identity Is a Half-Turn",
+   "height": 744,
+   "program": "const N=colors.neutral,K=colors.black,B=colors.blue,T=colors.teal,O=colors.orange,P=colors.purple; const r=79,a=Math.PI/6; function txt(x,y,s,n=17,c=K,align='start',weight){fig.text(x,y,s,n,c.ink,align,weight);} function card(x,y,n,title){fig.rect({x,y,width:472,height:350,fill:'#fff',stroke:N.fill,rx:16});fig.circle(x+29,y+29,14,B.ink);fig.text(x+29,y+29,n,15,'#fff','middle','bold');txt(x+52,y+29,title,21,K,'start','bold');fig.line([x+16,y+52],[x+456,y+52],N.fill,1.4);return [x+147,y+177];} function plane(c){const [x,y]=c;fig.arrow([x-112,y],[x+118,y],N.ink);fig.arrow([x,y+89],[x,y-103],N.ink);txt(x+119,y+17,'$\\mathrm{Re}$',14,N,'end');txt(x+10,y-104,'$\\mathrm{Im}$',14,N);txt(x+8,y+15,'$0$',13,N); } function p(c,d,t){return [c[0]+d*Math.cos(t),c[1]-d*Math.sin(t)];} function dot(q,c,s=4.5){fig.circle(q[0],q[1],s,c.ink);} function arc(c,d,lo,hi,col,tip=true,width=2.5){const pts=Array.from({length:65},(_,i)=>p(c,d,lo+(hi-lo)*i/64));fig.path(pts,col.ink,'none',width);if(tip){const u=pts[60],v=pts[64],dx=v[0]-u[0],dy=v[1]-u[1],m=Math.hypot(dx,dy),ex=dx/m,ey=dy/m;fig.path([v,[v[0]-9*ex+4*ey,v[1]-9*ey-4*ex],[v[0]-9*ex-4*ey,v[1]-9*ey+4*ex],v],col.ink,col.ink,1);}} function band(x,y,l1,l2,c){fig.rect({x:x+16,y:y+278,width:440,height:58,fill:c.fill,rx:9});txt(x+29,y+296,l1,16,c,'start','bold');txt(x+29,y+318,l2,15,K);} function vec(c,d,t,col){const q=p(c,d,t);fig.arrow(c,q,col.ink);dot(q,col);return q;} function tangent(q,len){const v=p(q,len,a+Math.PI/2);fig.arrow(q,v,T.ink);return v;}\nlet x=18,y=10,c=card(x,y,'1','Multiply by i');plane(c);let q=vec(c,r,a,B),v=vec(c,r,a+Math.PI/2,T);arc(c,47,a,a+Math.PI/2,T);txt(c[0]+15,c[1]-31,'$90°$',14,T);txt(q[0]+10,q[1]-3,'$z$',17,B);txt(v[0]-10,v[1]-7,'$iz$',17,T,'end');txt(x+274,y+107,'$z=x+iy$',19,B);txt(x+274,y+146,'$iz=-y+ix$',19,T);txt(x+274,y+190,'$(x,y)\\\\mapsto(-y,x)$',18,K);band(x,y,'The Quarter-Turn','Follow the blue point: multiplying by i turns it left without stretching it.',T);\nx=510;y=10;c=card(x,y,'2','Turn Position Into Velocity');plane(c);q=vec(c,r,a,B);v=tangent(q,r);txt(q[0]+10,q[1]+1,'$z$',17,B);txt(v[0]+10,v[1]-2,\"$z'=iz$\",16,T);fig.path([p(q,11,a+Math.PI),p(p(q,11,a+Math.PI),11,a+Math.PI/2),p(q,11,a+Math.PI/2)],N.ink,'none',1.2);txt(x+274,y+107,'$z(\\\\theta)=e^{i\\\\theta}$',19,B);txt(x+274,y+143,\"$z'(\\\\theta)=iz(\\\\theta)$\",19,T);txt(x+274,y+180,'Differentiate the',15,N);txt(x+274,y+201,'exponential series.',15,N);band(x,y,'The Quarter-Turn Gives the Heading','The teal velocity points across the radius, never in or out.',T);\nx=18;y=376;c=card(x,y,'3','Stay at Radius One');plane(c);arc(c,r,0,2*Math.PI,N,false,1.3);q=vec(c,r,a,B);v=tangent(q,46);const start=p(c,r,0);dot(start,B);txt(start[0]+5,start[1]+23,'$z(0)=1$',15,B);arc(c,52,0,a,O);txt(c[0]+40,c[1]-11,'$\\\\phi$',15,O);txt(c[0]+31,c[1]-35,'$r=1$',15,B);txt(v[0]+8,v[1]-3,\"$|z'|=r$\",15,T);txt(x+274,y+110,'No outward speed:',15,N);txt(x+274,y+134,'$r=|z(0)|=1$',19,B);txt(x+274,y+180,'$\\\\frac{d\\\\phi}{d\\\\theta}=\\\\frac{|z\\u0027|}{r}=1$',19,O);txt(x+274,y+223,'$\\\\phi(0)=0\\\\;\\\\Rightarrow\\\\;\\\\phi=\\\\theta$',17,O);band(x,y,'The Quarter-Turn Keeps the Radius Fixed','Each unit of θ sweeps one radian counterclockwise.',T);\nx=510;y=376;c=card(x,y,'4','Stop at a Half-Turn');plane(c);arc(c,r,0,2*Math.PI,N,false,1.3);arc(c,r,0,Math.PI,O,true,3);const left=p(c,r,Math.PI),right=p(c,r,0);dot(left,B,5);dot(right,B,5);txt(c[0]-21,c[1]-94,'$\\\\theta=\\\\pi$',17,O,'end');txt(left[0],left[1]-16,'$-1$',16,B);txt(right[0]+4,right[1]-16,'$1$',16,B);fig.guide(left,[left[0],left[1]+30],P.ink);fig.guide(c,[c[0],c[1]+30],P.ink);fig.arrow([left[0],left[1]+30],[c[0],c[1]+30],P.ink);txt(c[0]-r/2,c[1]+48,'$+1$',16,P,'middle');txt(x+274,y+111,'$e^{i\\\\pi}=-1$',22,B);txt(x+274,y+157,'Add 1 to reach 0.',16,P);txt(x+274,y+204,'$e^{i\\\\pi}+1=0$',24,K,'start','bold');band(x,y,'From 1 to −1, Then Back to 0','A half-turn lands at −1; one step right cancels it.',O);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 14767,
+ "state": "finished",
+ "totalMs": 47440,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Euler’s Identity Is a Half-Turn\",\n  \"height\": 744,\n  \"program\": \"const N=colors.neutral,K=colors.black,B=colors.blue,T=colors.teal,O=colors.orange,P=colors.purple; const r=79,a=Math.PI/6; function txt(x,y,s,n=17,c=K,align='start',weight){fig.text(x,y,s,n,c.ink,align,weight);} function card(x,y,n,title){fig.rect({x,y,width:472,height:350,fill:'#fff',stroke:N.fill,rx:16});fig.circle(x+29,y+29,14,B.ink);fig.text(x+29,y+29,n,15,'#fff','middle','bold');txt(x+52,y+29,title,21,K,'start','bold');fig.line([x+16,y+52],[x+456,y+52],N.fill,1.4);return [x+147,y+177];} function plane(c){const [x,y]=c;fig.arrow([x-112,y],[x+118,y],N.ink);fig.arrow([x,y+89],[x,y-103],N.ink);txt(x+119,y+17,'$\\\\mathrm{Re}$',14,N,'end');txt(x+10,y-104,'$\\\\mathrm{Im}$',14,N);txt(x+8,y+15,'$0$',13,N); } function p(c,d,t){return [c[0]+d*Math.cos(t),c[1]-d*Math.sin(t)];} function dot(q,c,s=4.5){fig.circle(q[0],q[1],s,c.ink);} function arc(c,d,lo,hi,col,tip=true,width=2.5){const pts=Array.from({length:65},(_,i)=>p(c,d,lo+(hi-lo)*i/64));fig.path(pts,col.ink,'none',width);if(tip){const u=pts[60],v=pts[64],dx=v[0]-u[0],dy=v[1]-u[1],m=Math.hypot(dx,dy),ex=dx/m,ey=dy/m;fig.path([v,[v[0]-9*ex+4*ey,v[1]-9*ey-4*ex],[v[0]-9*ex-4*ey,v[1]-9*ey+4*ex],v],col.ink,col.ink,1);}} function band(x,y,l1,l2,c){fig.rect({x:x+16,y:y+278,width:440,height:58,fill:c.fill,rx:9});txt(x+29,y+296,l1,16,c,'start','bold');txt(x+29,y+318,l2,15,K);} function vec(c,d,t,col){const q=p(c,d,t);fig.arrow(c,q,col.ink);dot(q,col);return q;} function tangent(q,len){const v=p(q,len,a+Math.PI/2);fig.arrow(q,v,T.ink);return v;}\\nlet x=18,y=10,c=card(x,y,'1','Multiply by i');plane(c);let q=vec(c,r,a,B),v=vec(c,r,a+Math.PI/2,T);arc(c,47,a,a+Math.PI/2,T);txt(c[0]+15,c[1]-31,'$90°$',14,T);txt(q[0]+10,q[1]-3,'$z$',17,B);txt(v[0]-10,v[1]-7,'$iz$',17,T,'end');txt(x+274,y+107,'$z=x+iy$',19,B);txt(x+274,y+146,'$iz=-y+ix$',19,T);txt(x+274,y+190,'$(x,y)\\\\\\\\mapsto(-y,x)$',18,K);band(x,y,'The Quarter-Turn','Follow the blue point: multiplying by i turns it left without stretching it.',T);\\nx=510;y=10;c=card(x,y,'2','Turn Position Into Velocity');plane(c);q=vec(c,r,a,B);v=tangent(q,r);txt(q[0]+10,q[1]+1,'$z$',17,B);txt(v[0]+10,v[1]-2,\\\"$z'=iz$\\\",16,T);fig.path([p(q,11,a+Math.PI),p(p(q,11,a+Math.PI),11,a+Math.PI/2),p(q,11,a+Math.PI/2)],N.ink,'none',1.2);txt(x+274,y+107,'$z(\\\\\\\\theta)=e^{i\\\\\\\\theta}$',19,B);txt(x+274,y+143,\\\"$z'(\\\\\\\\theta)=iz(\\\\\\\\theta)$\\\",19,T);txt(x+274,y+180,'Differentiate the',15,N);txt(x+274,y+201,'exponential series.',15,N);band(x,y,'The Quarter-Turn Gives the Heading','The teal velocity points across the radius, never in or out.',T);\\nx=18;y=376;c=card(x,y,'3','Stay at Radius One');plane(c);arc(c,r,0,2*Math.PI,N,false,1.3);q=vec(c,r,a,B);v=tangent(q,46);const start=p(c,r,0);dot(start,B);txt(start[0]+5,start[1]+23,'$z(0)=1$',15,B);arc(c,52,0,a,O);txt(c[0]+40,c[1]-11,'$\\\\\\\\phi$',15,O);txt(c[0]+31,c[1]-35,'$r=1$',15,B);txt(v[0]+8,v[1]-3,\\\"$|z'|=r$\\\",15,T);txt(x+274,y+110,'No outward speed:',15,N);txt(x+274,y+134,'$r=|z(0)|=1$',19,B);txt(x+274,y+180,'$\\\\\\\\frac{d\\\\\\\\phi}{d\\\\\\\\theta}=\\\\\\\\frac{|z\\\\u0027|}{r}=1$',19,O);txt(x+274,y+223,'$\\\\\\\\phi(0)=0\\\\\\\\;\\\\\\\\Rightarrow\\\\\\\\;\\\\\\\\phi=\\\\\\\\theta$',17,O);band(x,y,'The Quarter-Turn Keeps the Radius Fixed','Each unit of θ sweeps one radian counterclockwise.',T);\\nx=510;y=376;c=card(x,y,'4','Stop at a Half-Turn');plane(c);arc(c,r,0,2*Math.PI,N,false,1.3);arc(c,r,0,Math.PI,O,true,3);const left=p(c,r,Math.PI),right=p(c,r,0);dot(left,B,5);dot(right,B,5);txt(c[0]-21,c[1]-94,'$\\\\\\\\theta=\\\\\\\\pi$',17,O,'end');txt(left[0],left[1]-16,'$-1$',16,B);txt(right[0]+4,right[1]-16,'$1$',16,B);fig.guide(left,[left[0],left[1]+30],P.ink);fig.guide(c,[c[0],c[1]+30],P.ink);fig.arrow([left[0],left[1]+30],[c[0],c[1]+30],P.ink);txt(c[0]-r/2,c[1]+48,'$+1$',16,P,'middle');txt(x+274,y+111,'$e^{i\\\\\\\\pi}=-1$',22,B);txt(x+274,y+157,'Add 1 to reach 0.',16,P);txt(x+274,y+204,'$e^{i\\\\\\\\pi}+1=0$',24,K,'start','bold');band(x,y,'From 1 to −1, Then Back to 0','A half-turn lands at −1; one step right cancels it.',O);\"\n}",
+ "codeChars": 3889,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

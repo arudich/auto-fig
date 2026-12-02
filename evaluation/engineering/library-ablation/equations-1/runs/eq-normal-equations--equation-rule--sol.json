@@ -1,0 +1,106 @@
+{
+ "prompt": "eq-normal-equations",
+ "domain": "Linear algebra",
+ "passage": "Make a storyboard that derives the normal equations of least squares from a projection. Fit a line to three points that do not lie on a line. Show the vector of measurements, the plane of everything the line can produce, the closest point in that plane, and why the leftover is perpendicular to the plane. Arrive at AᵀA x = Aᵀb and solve it. Use as many frames and rows as the story needs. Give each equation a picture that shows why it is true, and make each frame show what changed and why it matters. Carry the same three points through every frame.",
+ "arm": "equation-rule",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "f05403d9d70a",
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "instructionChars": 6507,
+ "started": "2026-12-02T22:26:07.162284+00:00",
+ "usage": {
+  "input_tokens": 1797,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 3390,
+  "output_tokens_details": {
+   "reasoning_tokens": 1005
+  },
+  "total_tokens": 5187,
+  "attribution": {
+   "items": {
+    "msg_0febe67dbd9b7a1b016b109b00956487d2a62e685ab209d6bf": {
+     "input_tokens": 276,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 276,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0febe67dbd9b7a1b016b109b180d5087d2b0dd86dab87a50c1": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 2385,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 2385
+      }
+     ]
+    },
+    "rs_0febe67dbd9b7a1b016b109b0d567087d2a304429bb20a46d1": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_0febe67dbd9b7a1b016b109b17fc9087d2b13da3bda000a749": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 489
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Least Squares Projects Data Onto a Plane",
+   "height": 955,
+   "program": "const N=colors.neutral,K=colors.black,B=colors.blue,T=colors.teal,P=colors.purple,R=colors.red;\nconst panel=(x,y,n,title)=>{fig.rect({x,y,width:466,height:290,fill:'white',stroke:N.fill,rx:12}); fig.circle(x+24,y+25,12,N.fill); fig.text(x+24,y+25,n,13,K,'middle','bold'); fig.text(x+46,y+25,title,20,K,'start','bold'); fig.line([x+16,y+47],[x+450,y+47],N.fill,1); const pt=([a,b])=>[x+a,y+b];return {t:(a,b,s,z=16,c=K,an='start',wt='normal')=>fig.text(x+a,y+b,s,z,c,an,wt),l:(a,b,c=N,z=1)=>fig.line(pt(a),pt(b),c,z),a:(a,b,c)=>fig.arrow(pt(a),pt(b),c),g:(a,b,c)=>fig.guide(pt(a),pt(b),c),d:(a,b,r,c)=>fig.circle(x+a,y+b,r,c),p:(ps,c,f,z)=>fig.path(ps.map(pt),c,f,z),box:(a,b,ww,hh,c)=>fig.rect({x:x+a,y:y+b,width:ww,height:hh,fill:c.fill,rx:7})};};\nfig.text(20,20,'Fit one line to three measured heights. Follow the same measurements from the data to the fit.',17,K,'start');\nconst F=panel(20,45,'1','Stack the Three Heights');\nconst G=panel(514,45,'2','Build the Prediction Plane');\nconst H=panel(20,349,'3','Drop to the Closest Point');\nconst J=panel(514,349,'4','Turn Right Angles Into Equations');\nconst L=panel(20,653,'5','Solve for the Line');\nconst M=panel(514,653,'6','Put the Fit Back on the Data');\nconst pts=[[0,2],[1,0],[2,4]];\nconst chart=(f,fit)=>{const at=(t,y)=>[55+75*t,219-31*y]; f.a([42,219],[231,219],N); f.a([55,230],[55,65],N); f.t(231,236,'$t$',15,N,'middle'); f.t(38,72,'$y$',15,N,'middle'); for(let i=0;i<=2;i++){f.l([55+75*i,219],[55+75*i,224],N); f.t(55+75*i,240,`$${i}$`,14,N,'middle');} for(let i=1;i<=4;i++){f.l([50,219-31*i],[55,219-31*i],N); f.t(43,219-31*i,`$${i}$`,13,N,'end');} if(fit){f.l(at(-.12,.88),at(2.23,3.23),T,3); pts.forEach(([t,y])=>{f.g(at(t,1+t),at(t,y),R); f.d(...at(t,1+t),4,T);});} pts.forEach(([t,y])=>f.d(...at(t,y),5,B));};\nchart(F,false);\nF.t(253,73,'Observed Heights',16,B,'start','bold');\npts.forEach(([t,y],i)=>{const yy=110+i*31; F.t(253,yy,`$t=${t}$`,16,N); F.a([300,yy],[326,yy],N); F.d(340,yy,4,B); F.t(355,yy,`$${y}$`,18,B);});\nF.box(248,202,196,43,B); F.t(346,223,'$b=(2,0,4)^\\\\top$',21,B,'middle');\nF.t(17,269,'Read the blue heights from left to right.',15,N);\nconst O=[91,204], U=[53,-6], V=[38,-26];\nconst uv=(s,m)=>[O[0]+s*U[0]+m*V[0],O[1]+s*U[1]+m*V[1]];\nconst pp=uv(1,1), bb=[pp[0],pp[1]-75], qq=uv(3,1-12/26);\nconst plane=f=>{f.p([uv(-.65,-.65),uv(3.45,-.65),uv(3.45,2.5),uv(-.65,2.5),uv(-.65,-.65)],T,T.fill,1); f.d(...O,3,N); f.t(84,221,'$0$',13,N,'middle'); f.d(...bb,5,B);};\nplane(G);\nG.a(O,uv(1,0),P); G.a(O,uv(0,1),P);\nG.t(152,173,'$a_1$',16,P); G.t(109,164,'$a_2$',16,P);\nG.t(195,94,'$b=(2,0,4)^\\\\top$',18,B);\nG.t(351,161,'Prediction',15,T,'start','bold'); G.t(351,180,'Plane',15,T,'start','bold');\nG.t(17,63,'A line $y=c+mt$ predicts three heights at $t=0,1,2$.',16,K);\nG.t(233,240,'$a_1=(1,1,1)^\\\\top,\\\\quad a_2=(0,1,2)^\\\\top$',17,P,'middle');\nG.t(233,269,'$Ax=ca_1+ma_2=(c,c+m,c+2m)^\\\\top$',19,T,'middle');\nplane(H);\nH.t(17,63,'Project $b$ onto the plane to get $p=A\\\\hat{x}$.',16,K);\nH.l(bb,qq,N,2); H.l(pp,qq,T,2); H.a(pp,bb,R);\nH.p([[pp[0],pp[1]-12],[pp[0]+12,pp[1]-12],[pp[0]+12,pp[1]]],K,'none',1.4);\nH.d(...pp,4,T); H.d(...qq,4,N); H.t(194,94,'$b$',19,B); H.t(169,132,'$r$',19,R); H.t(180,191,'$p$',19,T,'middle'); H.t(279,182,'$q$',18,N); H.t(279,201,'Any Other Prediction',14,N);\nH.t(233,239,'$\\\\|b-q\\\\|^2=\\\\|r\\\\|^2+\\\\|p-q\\\\|^2$',20,K,'middle');\nH.t(233,268,'The right angle makes every other prediction farther away.',15,N,'middle');\nJ.t(17,66,'The leftover $r=b-A\\\\hat{x}$ is perpendicular to both directions.',16,K);\nconst orth=(x,y,label)=>{J.l([x-22,y+13],[x+24,y+13],P,2); J.a([x,y+13],[x,y-27],R); J.p([[x,y+4],[x+9,y+4],[x+9,y+13]],K,'none',1); J.t(x+29,y+13,label,17,P); J.t(x-11,y-21,'$r$',16,R,'end');};\north(98,118,'$a_1$'); orth(324,118,'$a_2$');\nJ.t(105,160,'$a_1^\\\\top r=0$',19,K,'middle'); J.t(331,160,'$a_2^\\\\top r=0$',19,K,'middle');\nJ.t(233,194,'Stack the two dot products as rows:',15,N,'middle');\nJ.t(233,220,'$A^\\\\top r=A^\\\\top(b-A\\\\hat{x})=0$',21,K,'middle');\nJ.box(110,244,246,33,T); J.t(233,260,'$A^\\\\top A\\\\hat{x}=A^\\\\top b$',22,T,'middle');\nL.t(17,67,'Use the same $b$ and the two plane directions.',16,K);\nL.t(233,112,'$\\\\underbrace{\\\\begin{pmatrix}3&3\\\\\\\\3&5\\\\end{pmatrix}}_{A^\\\\top A}\\\\begin{pmatrix}c\\\\\\\\m\\\\end{pmatrix}=\\\\underbrace{\\\\begin{pmatrix}6\\\\\\\\8\\\\end{pmatrix}}_{A^\\\\top b}$',22,K,'middle');\nL.box(19,160,162,32,N); L.box(19,196,162,32,N); L.t(100,176,'$3c+3m=6$',18,K,'middle'); L.t(100,212,'$3c+5m=8$',18,K,'middle');\nL.l([181,176],[195,176],N); L.l([181,212],[195,212],N); L.l([195,176],[195,212],N); L.a([195,194],[300,194],N); L.t(248,177,'Lower − Upper',14,N,'middle'); L.t(365,194,'$2m=2$',20,K,'middle');\nL.t(233,250,'$m=1$; the top row gives $c=1$.',18,K,'middle');\nchart(M,true);\nM.box(249,59,197,37,T); M.t(347,78,'$y=1+t$',23,T,'middle');\nM.t(249,119,'$p=(1,2,3)^\\\\top$',19,T); M.t(249,148,'$b=(2,0,4)^\\\\top$',19,B); M.t(249,187,'$r=b-p=(1,-2,1)^\\\\top$',18,R);\nM.g([251,219],[276,219],R); M.t(284,219,'Observed − fitted',14,R);\nM.t(17,269,'The three vertical gaps are the coordinates of $r$.',15,N);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 24889,
+ "state": "finished",
+ "totalMs": 70330,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Least Squares Projects Data Onto a Plane\",\n  \"height\": 955,\n  \"program\": \"const N=colors.neutral,K=colors.black,B=colors.blue,T=colors.teal,P=colors.purple,R=colors.red;\\nconst panel=(x,y,n,title)=>{fig.rect({x,y,width:466,height:290,fill:'white',stroke:N.fill,rx:12}); fig.circle(x+24,y+25,12,N.fill); fig.text(x+24,y+25,n,13,K,'middle','bold'); fig.text(x+46,y+25,title,20,K,'start','bold'); fig.line([x+16,y+47],[x+450,y+47],N.fill,1); const pt=([a,b])=>[x+a,y+b];return {t:(a,b,s,z=16,c=K,an='start',wt='normal')=>fig.text(x+a,y+b,s,z,c,an,wt),l:(a,b,c=N,z=1)=>fig.line(pt(a),pt(b),c,z),a:(a,b,c)=>fig.arrow(pt(a),pt(b),c),g:(a,b,c)=>fig.guide(pt(a),pt(b),c),d:(a,b,r,c)=>fig.circle(x+a,y+b,r,c),p:(ps,c,f,z)=>fig.path(ps.map(pt),c,f,z),box:(a,b,ww,hh,c)=>fig.rect({x:x+a,y:y+b,width:ww,height:hh,fill:c.fill,rx:7})};};\\nfig.text(20,20,'Fit one line to three measured heights. Follow the same measurements from the data to the fit.',17,K,'start');\\nconst F=panel(20,45,'1','Stack the Three Heights');\\nconst G=panel(514,45,'2','Build the Prediction Plane');\\nconst H=panel(20,349,'3','Drop to the Closest Point');\\nconst J=panel(514,349,'4','Turn Right Angles Into Equations');\\nconst L=panel(20,653,'5','Solve for the Line');\\nconst M=panel(514,653,'6','Put the Fit Back on the Data');\\nconst pts=[[0,2],[1,0],[2,4]];\\nconst chart=(f,fit)=>{const at=(t,y)=>[55+75*t,219-31*y]; f.a([42,219],[231,219],N); f.a([55,230],[55,65],N); f.t(231,236,'$t$',15,N,'middle'); f.t(38,72,'$y$',15,N,'middle'); for(let i=0;i<=2;i++){f.l([55+75*i,219],[55+75*i,224],N); f.t(55+75*i,240,`$${i}$`,14,N,'middle');} for(let i=1;i<=4;i++){f.l([50,219-31*i],[55,219-31*i],N); f.t(43,219-31*i,`$${i}$`,13,N,'end');} if(fit){f.l(at(-.12,.88),at(2.23,3.23),T,3); pts.forEach(([t,y])=>{f.g(at(t,1+t),at(t,y),R); f.d(...at(t,1+t),4,T);});} pts.forEach(([t,y])=>f.d(...at(t,y),5,B));};\\nchart(F,false);\\nF.t(253,73,'Observed Heights',16,B,'start','bold');\\npts.forEach(([t,y],i)=>{const yy=110+i*31; F.t(253,yy,`$t=${t}$`,16,N); F.a([300,yy],[326,yy],N); F.d(340,yy,4,B); F.t(355,yy,`$${y}$`,18,B);});\\nF.box(248,202,196,43,B); F.t(346,223,'$b=(2,0,4)^\\\\\\\\top$',21,B,'middle');\\nF.t(17,269,'Read the blue heights from left to right.',15,N);\\nconst O=[91,204], U=[53,-6], V=[38,-26];\\nconst uv=(s,m)=>[O[0]+s*U[0]+m*V[0],O[1]+s*U[1]+m*V[1]];\\nconst pp=uv(1,1), bb=[pp[0],pp[1]-75], qq=uv(3,1-12/26);\\nconst plane=f=>{f.p([uv(-.65,-.65),uv(3.45,-.65),uv(3.45,2.5),uv(-.65,2.5),uv(-.65,-.65)],T,T.fill,1); f.d(...O,3,N); f.t(84,221,'$0$',13,N,'middle'); f.d(...bb,5,B);};\\nplane(G);\\nG.a(O,uv(1,0),P); G.a(O,uv(0,1),P);\\nG.t(152,173,'$a_1$',16,P); G.t(109,164,'$a_2$',16,P);\\nG.t(195,94,'$b=(2,0,4)^\\\\\\\\top$',18,B);\\nG.t(351,161,'Prediction',15,T,'start','bold'); G.t(351,180,'Plane',15,T,'start','bold');\\nG.t(17,63,'A line $y=c+mt$ predicts three heights at $t=0,1,2$.',16,K);\\nG.t(233,240,'$a_1=(1,1,1)^\\\\\\\\top,\\\\\\\\quad a_2=(0,1,2)^\\\\\\\\top$',17,P,'middle');\\nG.t(233,269,'$Ax=ca_1+ma_2=(c,c+m,c+2m)^\\\\\\\\top$',19,T,'middle');\\nplane(H);\\nH.t(17,63,'Project $b$ onto the plane to get $p=A\\\\\\\\hat{x}$.',16,K);\\nH.l(bb,qq,N,2); H.l(pp,qq,T,2); H.a(pp,bb,R);\\nH.p([[pp[0],pp[1]-12],[pp[0]+12,pp[1]-12],[pp[0]+12,pp[1]]],K,'none',1.4);\\nH.d(...pp,4,T); H.d(...qq,4,N); H.t(194,94,'$b$',19,B); H.t(169,132,'$r$',19,R); H.t(180,191,'$p$',19,T,'middle'); H.t(279,182,'$q$',18,N); H.t(279,201,'Any Other Prediction',14,N);\\nH.t(233,239,'$\\\\\\\\|b-q\\\\\\\\|^2=\\\\\\\\|r\\\\\\\\|^2+\\\\\\\\|p-q\\\\\\\\|^2$',20,K,'middle');\\nH.t(233,268,'The right angle makes every other prediction farther away.',15,N,'middle');\\nJ.t(17,66,'The leftover $r=b-A\\\\\\\\hat{x}$ is perpendicular to both directions.',16,K);\\nconst orth=(x,y,label)=>{J.l([x-22,y+13],[x+24,y+13],P,2); J.a([x,y+13],[x,y-27],R); J.p([[x,y+4],[x+9,y+4],[x+9,y+13]],K,'none',1); J.t(x+29,y+13,label,17,P); J.t(x-11,y-21,'$r$',16,R,'end');};\\north(98,118,'$a_1$'); orth(324,118,'$a_2$');\\nJ.t(105,160,'$a_1^\\\\\\\\top r=0$',19,K,'middle'); J.t(331,160,'$a_2^\\\\\\\\top r=0$',19,K,'middle');\\nJ.t(233,194,'Stack the two dot products as rows:',15,N,'middle');\\nJ.t(233,220,'$A^\\\\\\\\top r=A^\\\\\\\\top(b-A\\\\\\\\hat{x})=0$',21,K,'middle');\\nJ.box(110,244,246,33,T); J.t(233,260,'$A^\\\\\\\\top A\\\\\\\\hat{x}=A^\\\\\\\\top b$',22,T,'middle');\\nL.t(17,67,'Use the same $b$ and the two plane directions.',16,K);\\nL.t(233,112,'$\\\\\\\\underbrace{\\\\\\\\begin{pmatrix}3&3\\\\\\\\\\\\\\\\3&5\\\\\\\\end{pmatrix}}_{A^\\\\\\\\top A}\\\\\\\\begin{pmatrix}c\\\\\\\\\\\\\\\\m\\\\\\\\end{pmatrix}=\\\\\\\\underbrace{\\\\\\\\begin{pmatrix}6\\\\\\\\\\\\\\\\8\\\\\\\\end{pmatrix}}_{A^\\\\\\\\top b}$',22,K,'middle');\\nL.box(19,160,162,32,N); L.box(19,196,162,32,N); L.t(100,176,'$3c+3m=6$',18,K,'middle'); L.t(100,212,'$3c+5m=8$',18,K,'middle');\\nL.l([181,176],[195,176],N); L.l([181,212],[195,212],N); L.l([195,176],[195,212],N); L.a([195,194],[300,194],N); L.t(248,177,'Lower − Upper',14,N,'middle'); L.t(365,194,'$2m=2$',20,K,'middle');\\nL.t(233,250,'$m=1$; the top row gives $c=1$.',18,K,'middle');\\nchart(M,true);\\nM.box(249,59,197,37,T); M.t(347,78,'$y=1+t$',23,T,'middle');\\nM.t(249,119,'$p=(1,2,3)^\\\\\\\\top$',19,T); M.t(249,148,'$b=(2,0,4)^\\\\\\\\top$',19,B); M.t(249,187,'$r=b-p=(1,-2,1)^\\\\\\\\top$',18,R);\\nM.g([251,219],[276,219],R); M.t(284,219,'Observed − fitted',14,R);\\nM.t(17,269,'The three vertical gaps are the coordinates of $r$.',15,N);\"\n}",
+ "codeChars": 5040,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

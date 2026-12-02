@@ -1,0 +1,112 @@
+{
+ "prompt": "sb-observability",
+ "domain": "Dynamics and control",
+ "passage": "Make a storyboard that explains observability with two carts joined by a spring when only one position is measured. Show two different internal states whose measurements match for all time, why the sensor cannot tell them apart, what the observability test says about it, and how moving or adding a sensor fixes it. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.",
+ "arm": "equation-rule",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "f05403d9d70a",
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "instructionChars": 6507,
+ "started": "2026-12-02T22:27:05.747003+00:00",
+ "usage": {
+  "input_tokens": 1737,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 2777,
+  "output_tokens_details": {
+   "reasoning_tokens": 1173
+  },
+  "total_tokens": 4514,
+  "attribution": {
+   "items": {
+    "msg_0511e73d6dda93b6016b109b3a1d1887d2a677c572569274cb": {
+     "input_tokens": 216,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 216,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0511e73d6dda93b6016b109b527d0487d28bd918765b809e10": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 1604,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 1604
+      }
+     ]
+    },
+    "rs_0511e73d6dda93b6016b109b453a6487d2af190a7852fc7411": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_0511e73d6dda93b6016b109b4f969c87d2ad6ff0c801ab18e7": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 518
+    },
+    "rs_0511e73d6dda93b6016b109b525e1c87d2a714ebde5c0b66b0": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 139
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "A Midpoint Sensor Misses the Spring Motion",
+   "height": 868,
+   "program": "const N=colors.neutral,K=colors.black,P=colors.purple,B=colors.blue,O=colors.orange; const T=(x,y,s,n=16,c=K,a='start',b='normal')=>fig.text(x,y,s,n,c,a,b); const bold=(x,y,s,c=K)=>T(x,y,s,18,c,'start','bold'); const card=(x,y,width,height)=>fig.rect({x,y,width,height,fill:'#ffffff',stroke:N.ink,rx:12});\ncard(24,12,952,237); bold(44,35,'01   Two Starts, One Reading'); T(44,62,'Two 1 kg carts roll without friction. One sensor tracks a marker at the spring’s midpoint.',16); T(44,86,'The spring rests at 4 m and has stiffness 0.5 N/m. Both carts start moving right at 0.25 m/s.',16);\nfunction setup(left,name,c,qL,qR){const p=q=>left+220+49*q; const y=160; T(left+10,116,name,16,c,'start','bold'); fig.line([p(-3.65),190],[p(3.65),190],N.ink,1); for(const q of [-2,2]){fig.guide([p(q),191],[p(q),202],N.ink); T(p(q),215,q===-2?'−2 m at rest':'+2 m at rest',14,N.ink,'middle');} const a=p(qL),b=p(qR),mid=p(0); const spring=[[a+23,y],[a+31,y]]; for(let i=0;i<12;i++)spring.push([a+31+(b-a-62)*(i+0.5)/12,y+(i%2?7:-7)]); spring.push([b-31,y],[b-23,y]); fig.path(spring,N.ink,'none',2); for(const x of [a,b]){fig.rect({x:x-23,y:y-14,width:46,height:28,fill:c.fill,stroke:c.ink,rx:4}); fig.circle(x-13,y+19,5,c.ink); fig.circle(x+13,y+19,5,c.ink);} T(a,136,(qL===-3?'−3':'−1')+' m',14,c,'middle'); T(b,136,(qR===3?'+3':'+1')+' m',14,c,'middle'); fig.circle(mid,y,5,P.ink); fig.guide([mid,y+6],[mid,197],P.ink); T(mid,215,'Reads 0 m',14,P,'middle','bold');}\nsetup(44,'A   •   Stretched to 6 m',B,-3,3); setup(515,'B   •   Compressed to 2 m',O,-1,1); fig.line([500,106],[500,227],N.ink,1);\ncard(24,265,467,198); card(509,265,467,198); bold(44,288,'02   Why the Midpoint Traces Match'); T(44,317,'Let $c$ be the midpoint and $r$ be half the spring’s extension.',15); T(44,345,'$\\\\ddot c=0,\\\\qquad \\\\ddot r=-r$',18); T(44,374,'Spring forces cancel for the midpoint, but drive $r$.',16); T(44,404,'Both: $c(t)=t/4$.',17,P); T(44,434,'$r_A(t)=\\\\cos t$',17,B); T(242,434,'$r_B(t)=-\\\\cos t$',17,O); T(468,434,'$t$ in s',14,N.ink,'end');\nbold(529,288,'03   What the Rank Test Sees'); T(529,317,'$z=(c,v,r,u),\\\\quad v=\\\\dot c,\\\\quad u=\\\\dot r$',17); T(529,346,'For $y=c$, the observability matrix maps the state to',16); T(529,376,'$\\\\mathcal O z=(y,\\\\dot y,\\\\ddot y,y^{(3)})=(c,v,0,0)$',18,P); T(529,405,'Rank 2 of 4: neither $r$ nor $u$ affects the reading.',16); T(529,434,'Initial difference $z_A-z_B=(0,0,2,0)$ lies in the kernel.',15);\nbold(24,490,'04   Change What the Sensor Sees'); T(24,515,'Move the sensor to the left cart or add one there. Its displacement from rest is $y_L=c-r$.',16);\nconst cols=[24,347,670]; const titles=['Keep the Midpoint Sensor','Move to the Left Cart','Add a Left Cart Sensor']; const mid=t=>t/4; const leftA=t=>mid(t)-Math.cos(t); const leftB=t=>mid(t)+Math.cos(t);\nfor(let i=0;i<3;i++){const x=cols[i]; card(x,538,306,293); bold(x+15,561,titles[i]); const f=fig.axes([x+10,579,286,162],{x:[0,6],y:[-1.25,2.75],xLabel:'Time (s)',yLabel:'Displacement (m)',xTicks:[0,2,4,6],yTicks:[-1,0,1,2]}); if(i===0)f.curve(mid,0,6,P); if(i===2)f.guide([0,0],[6,1.5],P); if(i>0){f.curve(leftA,0,6,B); f.curve(leftB,0,6,O);} fig.line([x+15,751],[x+291,751],N.ink,1); if(i===0){T(x+15,773,'A and B overlap for all time.',15,P); T(x+15,801,'Rank 2: same reading, different motion.',14,K);} if(i===1){T(x+15,773,'At 0 s: A reads −1 m; B reads +1 m.',15); T(x+15,801,'Rank 4: $\\\\mathcal O_L z=(c-r,v-u,r,u)$.',15);} if(i===2){T(x+15,773,'Subtract: $r=c-y_L$.',16); T(x+15,801,'Rank 4: positions and slopes give $z$.',15);}}\nfunction key(x,c,s,d=false){if(d)fig.guide([x,849],[x+25,849],c);else fig.line([x,849],[x+25,849],c,2); T(x+34,849,s,14,c);} key(115,P,'Midpoint trace'); key(307,B,'Left cart, A'); key(485,O,'Left cart, B'); key(667,P,'Midpoint trace kept',true);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 24746,
+ "state": "finished",
+ "totalMs": 56774,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"A Midpoint Sensor Misses the Spring Motion\",\n  \"height\": 868,\n  \"program\": \"const N=colors.neutral,K=colors.black,P=colors.purple,B=colors.blue,O=colors.orange; const T=(x,y,s,n=16,c=K,a='start',b='normal')=>fig.text(x,y,s,n,c,a,b); const bold=(x,y,s,c=K)=>T(x,y,s,18,c,'start','bold'); const card=(x,y,width,height)=>fig.rect({x,y,width,height,fill:'#ffffff',stroke:N.ink,rx:12});\\ncard(24,12,952,237); bold(44,35,'01   Two Starts, One Reading'); T(44,62,'Two 1 kg carts roll without friction. One sensor tracks a marker at the spring’s midpoint.',16); T(44,86,'The spring rests at 4 m and has stiffness 0.5 N/m. Both carts start moving right at 0.25 m/s.',16);\\nfunction setup(left,name,c,qL,qR){const p=q=>left+220+49*q; const y=160; T(left+10,116,name,16,c,'start','bold'); fig.line([p(-3.65),190],[p(3.65),190],N.ink,1); for(const q of [-2,2]){fig.guide([p(q),191],[p(q),202],N.ink); T(p(q),215,q===-2?'−2 m at rest':'+2 m at rest',14,N.ink,'middle');} const a=p(qL),b=p(qR),mid=p(0); const spring=[[a+23,y],[a+31,y]]; for(let i=0;i<12;i++)spring.push([a+31+(b-a-62)*(i+0.5)/12,y+(i%2?7:-7)]); spring.push([b-31,y],[b-23,y]); fig.path(spring,N.ink,'none',2); for(const x of [a,b]){fig.rect({x:x-23,y:y-14,width:46,height:28,fill:c.fill,stroke:c.ink,rx:4}); fig.circle(x-13,y+19,5,c.ink); fig.circle(x+13,y+19,5,c.ink);} T(a,136,(qL===-3?'−3':'−1')+' m',14,c,'middle'); T(b,136,(qR===3?'+3':'+1')+' m',14,c,'middle'); fig.circle(mid,y,5,P.ink); fig.guide([mid,y+6],[mid,197],P.ink); T(mid,215,'Reads 0 m',14,P,'middle','bold');}\\nsetup(44,'A   •   Stretched to 6 m',B,-3,3); setup(515,'B   •   Compressed to 2 m',O,-1,1); fig.line([500,106],[500,227],N.ink,1);\\ncard(24,265,467,198); card(509,265,467,198); bold(44,288,'02   Why the Midpoint Traces Match'); T(44,317,'Let $c$ be the midpoint and $r$ be half the spring’s extension.',15); T(44,345,'$\\\\\\\\ddot c=0,\\\\\\\\qquad \\\\\\\\ddot r=-r$',18); T(44,374,'Spring forces cancel for the midpoint, but drive $r$.',16); T(44,404,'Both: $c(t)=t/4$.',17,P); T(44,434,'$r_A(t)=\\\\\\\\cos t$',17,B); T(242,434,'$r_B(t)=-\\\\\\\\cos t$',17,O); T(468,434,'$t$ in s',14,N.ink,'end');\\nbold(529,288,'03   What the Rank Test Sees'); T(529,317,'$z=(c,v,r,u),\\\\\\\\quad v=\\\\\\\\dot c,\\\\\\\\quad u=\\\\\\\\dot r$',17); T(529,346,'For $y=c$, the observability matrix maps the state to',16); T(529,376,'$\\\\\\\\mathcal O z=(y,\\\\\\\\dot y,\\\\\\\\ddot y,y^{(3)})=(c,v,0,0)$',18,P); T(529,405,'Rank 2 of 4: neither $r$ nor $u$ affects the reading.',16); T(529,434,'Initial difference $z_A-z_B=(0,0,2,0)$ lies in the kernel.',15);\\nbold(24,490,'04   Change What the Sensor Sees'); T(24,515,'Move the sensor to the left cart or add one there. Its displacement from rest is $y_L=c-r$.',16);\\nconst cols=[24,347,670]; const titles=['Keep the Midpoint Sensor','Move to the Left Cart','Add a Left Cart Sensor']; const mid=t=>t/4; const leftA=t=>mid(t)-Math.cos(t); const leftB=t=>mid(t)+Math.cos(t);\\nfor(let i=0;i<3;i++){const x=cols[i]; card(x,538,306,293); bold(x+15,561,titles[i]); const f=fig.axes([x+10,579,286,162],{x:[0,6],y:[-1.25,2.75],xLabel:'Time (s)',yLabel:'Displacement (m)',xTicks:[0,2,4,6],yTicks:[-1,0,1,2]}); if(i===0)f.curve(mid,0,6,P); if(i===2)f.guide([0,0],[6,1.5],P); if(i>0){f.curve(leftA,0,6,B); f.curve(leftB,0,6,O);} fig.line([x+15,751],[x+291,751],N.ink,1); if(i===0){T(x+15,773,'A and B overlap for all time.',15,P); T(x+15,801,'Rank 2: same reading, different motion.',14,K);} if(i===1){T(x+15,773,'At 0 s: A reads −1 m; B reads +1 m.',15); T(x+15,801,'Rank 4: $\\\\\\\\mathcal O_L z=(c-r,v-u,r,u)$.',15);} if(i===2){T(x+15,773,'Subtract: $r=c-y_L$.',16); T(x+15,801,'Rank 4: positions and slopes give $z$.',15);}}\\nfunction key(x,c,s,d=false){if(d)fig.guide([x,849],[x+25,849],c);else fig.line([x,849],[x+25,849],c,2); T(x+34,849,s,14,c);} key(115,P,'Midpoint trace'); key(307,B,'Left cart, A'); key(485,O,'Left cart, B'); key(667,P,'Midpoint trace kept',true);\"\n}",
+ "codeChars": 3777,
+ "helpers": [
+  "axes",
+  "circle",
+  "guide",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

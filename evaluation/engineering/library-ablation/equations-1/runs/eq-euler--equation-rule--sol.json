@@ -1,0 +1,100 @@
+{
+ "prompt": "eq-euler",
+ "domain": "Complex numbers",
+ "passage": "Make a storyboard that derives Euler's identity, e^(iπ) + 1 = 0, with pictures that motivate each step. Start from what multiplying by i does to a point on the complex plane, show why e^(iθ) moves around the unit circle, and arrive at θ = π. Use as many frames and rows as the story needs. Give each equation a picture that shows why it is true, and make each frame show what changed and why it matters.",
+ "arm": "equation-rule",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "f05403d9d70a",
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "instructionChars": 6507,
+ "started": "2026-12-02T22:26:07.161428+00:00",
+ "usage": {
+  "input_tokens": 1745,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 2226,
+  "output_tokens_details": {
+   "reasoning_tokens": 512
+  },
+  "total_tokens": 3971,
+  "attribution": {
+   "items": {
+    "msg_07d7c02fd70cc173016b109b006f3c87d2afe7ae00b309a2bb": {
+     "input_tokens": 224,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 224,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_07d7c02fd70cc173016b109b0d256887d29b511d429ce2db91": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 1714,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 1714
+      }
+     ]
+    },
+    "rs_07d7c02fd70cc173016b109b0d15c087d2844c29f3b92a4e98": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 512
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Euler’s Identity From a Quarter Turn",
+   "height": 708,
+   "program": "const B=colors.blue,O=colors.orange,T=colors.teal,N=colors.neutral,K=colors.black;\nfunction card(x,y,num,title,sub){\n fig.rect({x,y,width:466,height:328,fill:'#ffffff',stroke:N.ink,rx:12});\n const p=(a,b)=>[x+a,y+b];\n const t=(a,b,s,z=16,c=K,anchor='middle',bold=false)=>fig.text(x+a,y+b,s,z,c,anchor,bold?'bold':undefined);\n const l=(a,b,c,d,col=N,sw=1)=>fig.line(p(a,b),p(c,d),col,sw);\n const ar=(a,b,c,d,col)=>fig.arrow(p(a,b),p(c,d),col);\n const g=(a,b,c,d)=>fig.guide(p(a,b),p(c,d),N);\n const dot=(a,b,c=B,r=4)=>fig.circle(x+a,y+b,r,c);\n const arc=(a,b,r,lo,hi,col,head=false)=>{const q=v=>p(a+r*Math.cos(v),b-r*Math.sin(v));const stop=head?hi-0.13:hi;fig.path(Array.from({length:65},(_,i)=>q(lo+(stop-lo)*i/64)),col,'none',2.4);if(head)fig.arrow(q(stop),q(hi),col);};\n t(22,27,num,16,K,'start',true);t(55,27,title,21,K,'start',true);t(22,55,sub,15,K,'start');\n return {t,l,ar,g,dot,arc};\n}\n{\n const {t,l,ar,g,dot,arc}=card(24,14,'01','Multiplying by $i$ Turns a Point','Follow a point on the complex plane.');\n l(76,195,398,195);l(223,80,223,239);t(403,195,'Re',14,N,'start');t(223,72,'Im',14,N);\n g(223,143,323,143);g(323,143,323,195);g(171,95,223,95);g(171,95,171,195);\n ar(223,195,323,143,B);ar(223,195,171,95,O);dot(323,143,B);dot(171,95,O);\n t(337,139,'$z$',19,B,'start',true);t(157,91,'$iz$',19,O,'end',true);\n t(273,210,'$x$',16,B);t(329,169,'$y$',16,B,'start');t(197,84,'$-y$',16,O);t(160,145,'$x$',16,O,'end');\n arc(223,195,42,Math.atan2(52,100),Math.atan2(52,100)+Math.PI/2,O,true);t(232,137,'$90^\\\\circ$',15,O);\n l(22,245,444,245,N);t(233,270,'$i(x+iy)=ix+i^2y=-y+ix$',23);\n t(233,306,'A quarter turn counterclockwise preserves length.',15,O);\n}\n{\n const {t,l,ar,dot}=card(510,14,'02','The Quarter Turn Sets the Velocity','Now follow the point $z(\\\\theta)=e^{i\\\\theta}$.');\n l(112,223,353,223);l(197,90,197,235);t(360,223,'Re',14,N,'start');t(197,81,'Im',14,N);\n ar(197,223,279,176,B);ar(279,176,232,94,O);dot(279,176,B);\n l(270,181,265,172,N,1.4);l(265,172,274,167,N,1.4);\n t(232,211,'$z$',19,B);t(295,137,\"$z'=iz$\",20,O,'start',true);t(295,160,'Velocity',15,O,'start');\n l(22,245,444,245,N);t(233,270,\"$z'(\\\\theta)=i e^{i\\\\theta}=iz(\\\\theta)$\",23);\n t(233,306,'Differentiate the exponential series, then use the chain rule.',14);\n}\n{\n const {t,l,ar,dot,arc}=card(24,366,'03','The Angle Tracks $\\\\theta$','The quarter-turned velocity has no radial component.');\n const cx=216,cy=165,r=73,a=1.03,px=cx+r*Math.cos(a),py=cy-r*Math.sin(a);\n l(114,cy,330,cy);l(cx,79,cx,211);arc(cx,cy,r,0,Math.PI*2,N);ar(cx,cy,px,py,B);dot(px,py,B);dot(cx+r,cy,B);\n arc(cx,cy,r,0,a,O,true);arc(cx,cy,26,0,a,O);t(255,152,'$\\\\theta$',17,O);t(294,185,'$1$',17,B);\n t(286,89,'Arc length $s$',15,O,'start');t(203,135,'Radius $1$',15,B,'end');\n l(22,219,444,219,N);\n t(233,240,\"$\\\\frac{d}{d\\\\theta}|z|^2=0,\\\\qquad |z(0)|=1$\",19);\n t(233,274,\"$\\\\frac{ds}{d\\\\theta}=|z'|=|z|=1,\\\\qquad s(0)=0$\",19);\n t(233,306,'$s=\\\\theta$  ·  On the unit circle, arc length gives radians.',15);\n}\n{\n const {t,l,ar,g,dot,arc}=card(510,366,'04','A Half Turn Lands at $-1$','As $\\\\theta$ reaches $\\\\pi$, the point crosses the upper semicircle.');\n const cx=233,cy=155,r=74;\n l(100,cy,366,cy);l(cx,79,cx,171);arc(cx,cy,r,0,Math.PI,O,true);\n dot(cx+r,cy,B);dot(cx-r,cy,B);dot(cx,cy,N,3);\n t(cx+r+11,137,'$\\\\theta=0$',15,B,'start');t(cx-r-11,137,'$\\\\theta=\\\\pi$',15,B,'end');t(371,cy,'Re',14,N,'start');\n t(cx-r,174,'$-1$',17,B);t(cx,174,'$0$',17,N);t(cx+r,174,'$1$',17,B);\n g(cx-r,186,cx-r,223);g(cx,186,cx,223);ar(cx-r,223,cx,223,T);dot(cx,223,T);t(cx-r/2,206,'$+1$',17,T);\n l(22,244,444,244,N);t(233,265,'$e^{i\\\\pi}=-1$',21,B);\n fig.rect({x:614,y:650,width:258,height:35,fill:T.fill,rx:7});t(233,302,'$e^{i\\\\pi}+1=0$',24,K,'middle',true);\n}",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 13990,
+ "state": "finished",
+ "totalMs": 46535,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Euler’s Identity From a Quarter Turn\",\n  \"height\": 708,\n  \"program\": \"const B=colors.blue,O=colors.orange,T=colors.teal,N=colors.neutral,K=colors.black;\\nfunction card(x,y,num,title,sub){\\n fig.rect({x,y,width:466,height:328,fill:'#ffffff',stroke:N.ink,rx:12});\\n const p=(a,b)=>[x+a,y+b];\\n const t=(a,b,s,z=16,c=K,anchor='middle',bold=false)=>fig.text(x+a,y+b,s,z,c,anchor,bold?'bold':undefined);\\n const l=(a,b,c,d,col=N,sw=1)=>fig.line(p(a,b),p(c,d),col,sw);\\n const ar=(a,b,c,d,col)=>fig.arrow(p(a,b),p(c,d),col);\\n const g=(a,b,c,d)=>fig.guide(p(a,b),p(c,d),N);\\n const dot=(a,b,c=B,r=4)=>fig.circle(x+a,y+b,r,c);\\n const arc=(a,b,r,lo,hi,col,head=false)=>{const q=v=>p(a+r*Math.cos(v),b-r*Math.sin(v));const stop=head?hi-0.13:hi;fig.path(Array.from({length:65},(_,i)=>q(lo+(stop-lo)*i/64)),col,'none',2.4);if(head)fig.arrow(q(stop),q(hi),col);};\\n t(22,27,num,16,K,'start',true);t(55,27,title,21,K,'start',true);t(22,55,sub,15,K,'start');\\n return {t,l,ar,g,dot,arc};\\n}\\n{\\n const {t,l,ar,g,dot,arc}=card(24,14,'01','Multiplying by $i$ Turns a Point','Follow a point on the complex plane.');\\n l(76,195,398,195);l(223,80,223,239);t(403,195,'Re',14,N,'start');t(223,72,'Im',14,N);\\n g(223,143,323,143);g(323,143,323,195);g(171,95,223,95);g(171,95,171,195);\\n ar(223,195,323,143,B);ar(223,195,171,95,O);dot(323,143,B);dot(171,95,O);\\n t(337,139,'$z$',19,B,'start',true);t(157,91,'$iz$',19,O,'end',true);\\n t(273,210,'$x$',16,B);t(329,169,'$y$',16,B,'start');t(197,84,'$-y$',16,O);t(160,145,'$x$',16,O,'end');\\n arc(223,195,42,Math.atan2(52,100),Math.atan2(52,100)+Math.PI/2,O,true);t(232,137,'$90^\\\\\\\\circ$',15,O);\\n l(22,245,444,245,N);t(233,270,'$i(x+iy)=ix+i^2y=-y+ix$',23);\\n t(233,306,'A quarter turn counterclockwise preserves length.',15,O);\\n}\\n{\\n const {t,l,ar,dot}=card(510,14,'02','The Quarter Turn Sets the Velocity','Now follow the point $z(\\\\\\\\theta)=e^{i\\\\\\\\theta}$.');\\n l(112,223,353,223);l(197,90,197,235);t(360,223,'Re',14,N,'start');t(197,81,'Im',14,N);\\n ar(197,223,279,176,B);ar(279,176,232,94,O);dot(279,176,B);\\n l(270,181,265,172,N,1.4);l(265,172,274,167,N,1.4);\\n t(232,211,'$z$',19,B);t(295,137,\\\"$z'=iz$\\\",20,O,'start',true);t(295,160,'Velocity',15,O,'start');\\n l(22,245,444,245,N);t(233,270,\\\"$z'(\\\\\\\\theta)=i e^{i\\\\\\\\theta}=iz(\\\\\\\\theta)$\\\",23);\\n t(233,306,'Differentiate the exponential series, then use the chain rule.',14);\\n}\\n{\\n const {t,l,ar,dot,arc}=card(24,366,'03','The Angle Tracks $\\\\\\\\theta$','The quarter-turned velocity has no radial component.');\\n const cx=216,cy=165,r=73,a=1.03,px=cx+r*Math.cos(a),py=cy-r*Math.sin(a);\\n l(114,cy,330,cy);l(cx,79,cx,211);arc(cx,cy,r,0,Math.PI*2,N);ar(cx,cy,px,py,B);dot(px,py,B);dot(cx+r,cy,B);\\n arc(cx,cy,r,0,a,O,true);arc(cx,cy,26,0,a,O);t(255,152,'$\\\\\\\\theta$',17,O);t(294,185,'$1$',17,B);\\n t(286,89,'Arc length $s$',15,O,'start');t(203,135,'Radius $1$',15,B,'end');\\n l(22,219,444,219,N);\\n t(233,240,\\\"$\\\\\\\\frac{d}{d\\\\\\\\theta}|z|^2=0,\\\\\\\\qquad |z(0)|=1$\\\",19);\\n t(233,274,\\\"$\\\\\\\\frac{ds}{d\\\\\\\\theta}=|z'|=|z|=1,\\\\\\\\qquad s(0)=0$\\\",19);\\n t(233,306,'$s=\\\\\\\\theta$  ·  On the unit circle, arc length gives radians.',15);\\n}\\n{\\n const {t,l,ar,g,dot,arc}=card(510,366,'04','A Half Turn Lands at $-1$','As $\\\\\\\\theta$ reaches $\\\\\\\\pi$, the point crosses the upper semicircle.');\\n const cx=233,cy=155,r=74;\\n l(100,cy,366,cy);l(cx,79,cx,171);arc(cx,cy,r,0,Math.PI,O,true);\\n dot(cx+r,cy,B);dot(cx-r,cy,B);dot(cx,cy,N,3);\\n t(cx+r+11,137,'$\\\\\\\\theta=0$',15,B,'start');t(cx-r-11,137,'$\\\\\\\\theta=\\\\\\\\pi$',15,B,'end');t(371,cy,'Re',14,N,'start');\\n t(cx-r,174,'$-1$',17,B);t(cx,174,'$0$',17,N);t(cx+r,174,'$1$',17,B);\\n g(cx-r,186,cx-r,223);g(cx,186,cx,223);ar(cx-r,223,cx,223,T);dot(cx,223,T);t(cx-r/2,206,'$+1$',17,T);\\n l(22,244,444,244,N);t(233,265,'$e^{i\\\\\\\\pi}=-1$',21,B);\\n fig.rect({x:614,y:650,width:258,height:35,fill:T.fill,rx:7});t(233,302,'$e^{i\\\\\\\\pi}+1=0$',24,K,'middle',true);\\n}\"\n}",
+ "codeChars": 3710,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

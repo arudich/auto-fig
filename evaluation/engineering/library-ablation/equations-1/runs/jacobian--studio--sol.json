@@ -1,0 +1,97 @@
+{
+ "prompt": "jacobian",
+ "domain": "Geometry and analysis",
+ "passage": "Map a small square near a point through a nonlinear transformation. Compare the true boundary and the parallelogram predicted by the Jacobian.",
+ "arm": "studio",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "f05403d9d70a",
+ "instructionsSha256": "02338e3035301ffc4868a6a3a15d50ef349bd434749d3ccef6c42f8e3cc839fe",
+ "instructionChars": 6328,
+ "started": "2026-12-02T22:27:57.414826+00:00",
+ "usage": {
+  "input_tokens": 1562,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1623,
+  "output_tokens_details": {
+   "reasoning_tokens": 478
+  },
+  "total_tokens": 3185,
+  "attribution": {
+   "items": {
+    "msg_0b8c2a8a6a5619e0016b109b6dd79487d2b31685841f05de53": {
+     "input_tokens": 82,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 82,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0b8c2a8a6a5619e0016b109b790a1887d2aa11d87237c617b1": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 1145,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 1145
+      }
+     ]
+    },
+    "rs_0b8c2a8a6a5619e0016b109b790a1c87d2bcd159bbcae7ac86": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 478
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1478,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "How the Jacobian Approximates a Square",
+   "height": 492,
+   "program": "const B=colors.blue, O=colors.orange, N=colors.neutral, K=colors.black;\nfig.text(48,32,'Input Square',23,K,'start','bold');\nfig.text(48,65,'$|x|,|y|\\leq 0.2$ around $p=(0,0)$',17,K,'start');\nfig.text(449,32,'Mapped Boundaries',23,K,'start','bold');\nfig.text(449,65,'$F(x,y)=(x+0.5y,\\;y+2x^2)$',18,B,'start');\nfig.text(449,94,'$J_F(0,0)(x,y)=(x+0.5y,\\;y)$',18,O,'start');\nfig.line([398,20],[398,403],N.fill,2);\nconst s=490, Y=267, X=185, U=632;\nconst at=(c,x,y)=>[c+s*x,Y-s*y];\nconst src=(x,y)=>at(X,x,y), lin=(x,y)=>at(U,x+0.5*y,y), exact=(x,y)=>at(U,x+0.5*y,y+2*x*x);\nfunction axes(c,left,right,a,b){fig.line([left,Y],[right,Y],N.ink,1);fig.line([c,392],[c,120],N.ink,1);fig.text(right+11,Y,a,16,N,'start');fig.text(c+12,121,b,16,N,'start');}\nfig.rect({x:X-s*.2,y:Y-s*.2,width:s*.4,height:s*.4,fill:N.fill});\nconst C=[[-.2,-.2],[.2,-.2],[.2,.2],[-.2,.2],[-.2,-.2]], boundary=[];\nfunction edge(a,b,m){return Array.from({length:81},(_,i)=>{const t=i/80;return m(a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]));});}\nfor(let i=0;i<4;i++)boundary.push(...edge(C[i],C[i+1],exact));\nfig.path(boundary,B.ink,B.fill,2.5);\naxes(X,59,335,'$x$','$y$'); axes(U,447,809,'$u$','$v$');\nfig.path(C.map(([x,y])=>src(x,y)),K.ink,'none',2);\nfig.line(src(-.2,.2),src(.2,.2),K.ink,5);\nfig.text(82,145,'Top Edge',17,K,'start','bold');\nfig.text(257,145,'$y=0.2$',16,K,'end');\nfunction dash(pts,sw){draw('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:O.ink,'stroke-width':sw,'stroke-dasharray':'8 6','stroke-linejoin':'round'});}\ndash(C.map(([x,y])=>lin(x,y)),2.5);\nfig.path(edge(C[3],C[2],exact),B.ink,'none',5);\ndash([lin(-.2,.2),lin(.2,.2)],4);\nfig.circle(X,Y,4.5,K);fig.text(X+12,Y+17,'$p$',16,K,'start');\nfig.circle(U,Y,4.5,K);fig.text(U+12,Y+17,'$F(p)$',16,K,'start');\nconst q=exact(.2,.2), r=lin(.2,.2), bx=807;\nfig.circle(...q,4.5,B);fig.circle(...r,4.5,O);\nfig.guide([q[0]+6,q[1]],[bx,q[1]],N);fig.guide([r[0]+6,r[1]],[bx,r[1]],N);\nfig.line([bx,q[1]],[bx,r[1]],N.ink,1.5);\nfor(const y of [q[1],r[1]])fig.line([bx-4,y],[bx+4,y],N.ink,1.5);\nfig.text(825,137,'$2(0.2)^2=0.08$',17,K,'start');\nfig.text(825,160,'Vertical Gap',15,N,'start');\nfig.line([48,411],[952,411],N.fill,2);\nfig.text(48,443,'Follow the Top Edge',18,K,'start','bold');\nfig.line([270,443],[311,443],B.ink,5);\nfig.text(323,443,'True image bends',17,B,'start');\ndash([[545,443],[585,443]],4);\nfig.text(597,443,'Jacobian keeps it straight',17,O,'start');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 11640,
+ "state": "finished",
+ "totalMs": 33761,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"How the Jacobian Approximates a Square\",\n  \"height\": 492,\n  \"program\": \"const B=colors.blue, O=colors.orange, N=colors.neutral, K=colors.black;\\nfig.text(48,32,'Input Square',23,K,'start','bold');\\nfig.text(48,65,'$|x|,|y|\\\\leq 0.2$ around $p=(0,0)$',17,K,'start');\\nfig.text(449,32,'Mapped Boundaries',23,K,'start','bold');\\nfig.text(449,65,'$F(x,y)=(x+0.5y,\\\\;y+2x^2)$',18,B,'start');\\nfig.text(449,94,'$J_F(0,0)(x,y)=(x+0.5y,\\\\;y)$',18,O,'start');\\nfig.line([398,20],[398,403],N.fill,2);\\nconst s=490, Y=267, X=185, U=632;\\nconst at=(c,x,y)=>[c+s*x,Y-s*y];\\nconst src=(x,y)=>at(X,x,y), lin=(x,y)=>at(U,x+0.5*y,y), exact=(x,y)=>at(U,x+0.5*y,y+2*x*x);\\nfunction axes(c,left,right,a,b){fig.line([left,Y],[right,Y],N.ink,1);fig.line([c,392],[c,120],N.ink,1);fig.text(right+11,Y,a,16,N,'start');fig.text(c+12,121,b,16,N,'start');}\\nfig.rect({x:X-s*.2,y:Y-s*.2,width:s*.4,height:s*.4,fill:N.fill});\\nconst C=[[-.2,-.2],[.2,-.2],[.2,.2],[-.2,.2],[-.2,-.2]], boundary=[];\\nfunction edge(a,b,m){return Array.from({length:81},(_,i)=>{const t=i/80;return m(a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]));});}\\nfor(let i=0;i<4;i++)boundary.push(...edge(C[i],C[i+1],exact));\\nfig.path(boundary,B.ink,B.fill,2.5);\\naxes(X,59,335,'$x$','$y$'); axes(U,447,809,'$u$','$v$');\\nfig.path(C.map(([x,y])=>src(x,y)),K.ink,'none',2);\\nfig.line(src(-.2,.2),src(.2,.2),K.ink,5);\\nfig.text(82,145,'Top Edge',17,K,'start','bold');\\nfig.text(257,145,'$y=0.2$',16,K,'end');\\nfunction dash(pts,sw){draw('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:O.ink,'stroke-width':sw,'stroke-dasharray':'8 6','stroke-linejoin':'round'});}\\ndash(C.map(([x,y])=>lin(x,y)),2.5);\\nfig.path(edge(C[3],C[2],exact),B.ink,'none',5);\\ndash([lin(-.2,.2),lin(.2,.2)],4);\\nfig.circle(X,Y,4.5,K);fig.text(X+12,Y+17,'$p$',16,K,'start');\\nfig.circle(U,Y,4.5,K);fig.text(U+12,Y+17,'$F(p)$',16,K,'start');\\nconst q=exact(.2,.2), r=lin(.2,.2), bx=807;\\nfig.circle(...q,4.5,B);fig.circle(...r,4.5,O);\\nfig.guide([q[0]+6,q[1]],[bx,q[1]],N);fig.guide([r[0]+6,r[1]],[bx,r[1]],N);\\nfig.line([bx,q[1]],[bx,r[1]],N.ink,1.5);\\nfor(const y of [q[1],r[1]])fig.line([bx-4,y],[bx+4,y],N.ink,1.5);\\nfig.text(825,137,'$2(0.2)^2=0.08$',17,K,'start');\\nfig.text(825,160,'Vertical Gap',15,N,'start');\\nfig.line([48,411],[952,411],N.fill,2);\\nfig.text(48,443,'Follow the Top Edge',18,K,'start','bold');\\nfig.line([270,443],[311,443],B.ink,5);\\nfig.text(323,443,'True image bends',17,B,'start');\\ndash([[545,443],[585,443]],4);\\nfig.text(597,443,'Jacobian keeps it straight',17,O,'start');\"\n}",
+ "codeChars": 2417,
+ "helpers": [
+  "circle",
+  "guide",
+  "line",
+  "text"
+ ]
+}

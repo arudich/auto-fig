@@ -1,0 +1,111 @@
+{
+ "prompt": "sb-qr",
+ "domain": "Linear algebra",
+ "passage": "Make a storyboard that explains QR factorization of a 2×2 matrix by Gram–Schmidt, geometrically. Go step by step: the two original columns as arrows, normalizing the first, removing its shadow from the second, normalizing what is left, reading the entries of R off those steps, and checking that Q times R rebuilds the original columns. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.",
+ "arm": "studio",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "f05403d9d70a",
+ "instructionsSha256": "02338e3035301ffc4868a6a3a15d50ef349bd434749d3ccef6c42f8e3cc839fe",
+ "instructionChars": 6328,
+ "started": "2026-12-02T22:27:17.914909+00:00",
+ "usage": {
+  "input_tokens": 1726,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 3299,
+  "output_tokens_details": {
+   "reasoning_tokens": 1277
+  },
+  "total_tokens": 5025,
+  "attribution": {
+   "items": {
+    "msg_088e2dfed44700ce016b109b465be087d2a6b12293e7dd874b": {
+     "input_tokens": 246,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 246,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_088e2dfed44700ce016b109b60a00887d2bea4499eafc64834": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 2022,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 2022
+      }
+     ]
+    },
+    "rs_088e2dfed44700ce016b109b5148c887d2aca78d7c0aff99b3": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_088e2dfed44700ce016b109b5ba4cc87d2976e02c016c30da8": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 518
+    },
+    "rs_088e2dfed44700ce016b109b60a00887d284b63e377d464eb9": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 243
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1478,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "QR Factorization by Gram–Schmidt",
+   "height": 680,
+   "program": "const {blue:B,orange:A,purple:P,teal:T,neutral:N,black:K}=colors; const m=s=>'$'+s.replaceAll('@',String.fromCharCode(92))+'$'; const g=Math.SQRT1_2; const a=[2,2],b=[1,5],p=[3,3],u=[-2,2],q=[g,g],v=[-g,g],o=[0,0];\nfig.text(18,20,'Start with two matrix columns as arrows. Follow the shadow of the second on the first.',18,K,'start');\nfunction key(x,c,s){fig.arrow([x,47],[x+22,47],c);fig.text(x+30,47,s,14,c,'start');} key(18,B,'First direction');key(234,A,'Second column');key(462,P,'Shadow');key(619,T,'Perpendicular part');\nfunction card(i,title){const X=16+328*(i%3),Y=69+301*Math.floor(i/3); const at=(x,y)=>[X+x,Y+y]; const text=(x,y,s,z=15,c=K,anchor='start',weight)=>fig.text(X+x,Y+y,s,z,c,anchor,weight); const line=(x,y,a,b,c=N,z=1)=>fig.line(at(x,y),at(a,b),c,z); fig.rect({x:X,y:Y,width:312,height:291,fill:N.fill,rx:13}); fig.rect({x:X+1,y:Y+1,width:310,height:289,fill:'white',rx:12}); fig.circle(X+23,Y+24,12,K);text(23,24,String(i+1),14,'white','middle','bold');text(44,24,title,17,K,'start','bold');line(14,224,298,224);return {at,text,line,mid:(y,s,z=15,c=K)=>text(156,y,s,z,c,'middle')};}\nfunction plot(c,ox=130,oy=207,s=29,lim=[-3,5,5.5]){const at=([x,y])=>c.at(ox+s*x,oy-s*y); const line=(a,b,col=N,z=1)=>fig.line(at(a),at(b),col,z); const arrow=(a,b,col)=>fig.arrow(at(a),at(b),col); const guide=(a,b,col=N)=>fig.guide(at(a),at(b),col); const dot=(a,col,r=3)=>{const [x,y]=at(a);fig.circle(x,y,r,col);};line([lim[0],0],[lim[1],0]);line([0,-.34],[0,lim[2]]);for(let x=Math.ceil(lim[0]);x<lim[1];x++)if(x)line([x,-.075],[x,.075]);for(let y=1;y<lim[2];y++)line([-.075,y],[.075,y]);dot(o,N,2.6);return {arrow,guide,dot,line};}\nfunction right(f,x,y,h){f.line([x-h,y-h],[x-2*h,y],T,1.4);f.line([x-2*h,y],[x-h,y+h],T,1.4);}\n{\n const c=card(0,'Draw the Columns'),f=plot(c); f.arrow(o,a,B);f.arrow(o,b,A);c.text(196,145,m('a_1'),17,B);c.text(170,61,m('a_2'),17,A);c.mid(246,m('a_1=(2,2),@qquad a_2=(1,5)'),17);c.mid(271,'Both arrows start at the origin.');\n}\n{\n const c=card(1,'Normalize the First Column'),f=plot(c);f.guide(o,[3.8,3.8],B);f.arrow(o,b,A);f.dot(a,B);f.arrow(o,q,B);c.text(170,61,m('a_2'),17,A);c.text(198,142,m('a_1'),17,B);c.text(124,173,m('q_1'),17,B,'end');c.mid(245,m('r_{11}=@|a_1@|=2@sqrt{2}'),17);c.mid(271,m('q_1=@frac{a_1}{r_{11}}=@frac{(1,1)}{@sqrt{2}}'),17,B);\n}\n{\n const c=card(2,'Subtract the Shadow'),f=plot(c);f.guide(o,[3.8,3.8],B);f.arrow(o,b,A);f.arrow(o,p,P);f.arrow(p,b,T);right(f,3,3,.21);c.text(140,54,m('a_2'),16,A,'end');c.text(202,77,m('u'),17,T);c.text(224,123,m('p=(3,3)'),16,P);c.mid(245,m('r_{12}=q_1@cdot a_2=3@sqrt{2},@quad p=r_{12}q_1'),16);c.mid(271,m('u=a_2-p=(-2,2)'),17,T);\n}\n{\n const c=card(3,'Normalize the Remainder'),f=plot(c);f.guide(o,p,P);f.guide(p,b,T);f.guide(u,b,P);f.arrow(o,q,B);f.guide(o,u,T);f.dot(u,T);f.arrow(o,v,T);f.line([.20,.20],[0,.40],T,1.4);f.line([0,.40],[-.20,.20],T,1.4);c.text(63,138,m('u'),17,T);c.text(96,187,m('q_2'),17,T,'end');c.text(161,188,m('q_1'),17,B);c.mid(245,m('r_{22}=@|u@|=2@sqrt{2}'),17);c.mid(271,m('q_2=@frac{u}{r_{22}}=@frac{(-1,1)}{@sqrt{2}}'),17,T);\n}\n{\n const c=card(4,'Read the Entries of R');c.mid(59,m('Q=[@,q_1@;q_2@,]'),19);c.mid(86,'Each column of R gives the weights in Q.');c.text(165,115,m('a_1'),17,B,'middle');c.text(245,115,m('a_2'),17,A,'middle');c.text(23,152,m('Along $q_1$'.replaceAll('$','@text{ }')).startsWith('never')?'':'Along '+m('q_1'),15,B);c.text(23,192,'Along '+m('q_2'),15,T);c.text(165,152,m('2@sqrt{2}'),20,B,'middle');c.text(245,152,m('3@sqrt{2}'),20,P,'middle');c.text(165,192,m('0'),20,K,'middle');c.text(245,192,m('2@sqrt{2}'),20,T,'middle'); c.line(127,133,117,133,K,1.6);c.line(117,133,117,210,K,1.6);c.line(117,210,127,210,K,1.6);c.line(279,133,289,133,K,1.6);c.line(289,133,289,210,K,1.6);c.line(289,210,279,210,K,1.6);c.mid(246,'No perpendicular part in the first column.');c.mid(271,'The shadow supplies the upper-right entry.',15,P);\n}\n{\n const c=card(5,'Rebuild the Columns With QR'); c.text(81,58,m('(QR)_{:1}'),17,B,'middle');c.text(231,58,m('(QR)_{:2}'),17,A,'middle');c.line(155,51,155,213,N);const f=plot(c,63,203,20,[-2.4,4,5.5]),j=plot(c,196,203,20,[-1.5,5,5.5]);f.arrow(o,a,B);f.dot(a,B);c.text(106,151,m('a_1'),16,B);j.guide(o,b,A);j.arrow(o,p,P);j.arrow(p,b,T);j.dot(b,A,4);c.text(226,98,m('a_2'),16,A);c.mid(245,m('2@sqrt{2}@,q_1+0@,q_2=(2,2)=a_1'),16);c.mid(271,m('3@sqrt{2}@,q_1+2@sqrt{2}@,q_2=(1,5)=a_2'),16);\n}",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 27156,
+ "state": "finished",
+ "totalMs": 67448,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"QR Factorization by Gram–Schmidt\",\n  \"height\": 680,\n  \"program\": \"const {blue:B,orange:A,purple:P,teal:T,neutral:N,black:K}=colors; const m=s=>'$'+s.replaceAll('@',String.fromCharCode(92))+'$'; const g=Math.SQRT1_2; const a=[2,2],b=[1,5],p=[3,3],u=[-2,2],q=[g,g],v=[-g,g],o=[0,0];\\nfig.text(18,20,'Start with two matrix columns as arrows. Follow the shadow of the second on the first.',18,K,'start');\\nfunction key(x,c,s){fig.arrow([x,47],[x+22,47],c);fig.text(x+30,47,s,14,c,'start');} key(18,B,'First direction');key(234,A,'Second column');key(462,P,'Shadow');key(619,T,'Perpendicular part');\\nfunction card(i,title){const X=16+328*(i%3),Y=69+301*Math.floor(i/3); const at=(x,y)=>[X+x,Y+y]; const text=(x,y,s,z=15,c=K,anchor='start',weight)=>fig.text(X+x,Y+y,s,z,c,anchor,weight); const line=(x,y,a,b,c=N,z=1)=>fig.line(at(x,y),at(a,b),c,z); fig.rect({x:X,y:Y,width:312,height:291,fill:N.fill,rx:13}); fig.rect({x:X+1,y:Y+1,width:310,height:289,fill:'white',rx:12}); fig.circle(X+23,Y+24,12,K);text(23,24,String(i+1),14,'white','middle','bold');text(44,24,title,17,K,'start','bold');line(14,224,298,224);return {at,text,line,mid:(y,s,z=15,c=K)=>text(156,y,s,z,c,'middle')};}\\nfunction plot(c,ox=130,oy=207,s=29,lim=[-3,5,5.5]){const at=([x,y])=>c.at(ox+s*x,oy-s*y); const line=(a,b,col=N,z=1)=>fig.line(at(a),at(b),col,z); const arrow=(a,b,col)=>fig.arrow(at(a),at(b),col); const guide=(a,b,col=N)=>fig.guide(at(a),at(b),col); const dot=(a,col,r=3)=>{const [x,y]=at(a);fig.circle(x,y,r,col);};line([lim[0],0],[lim[1],0]);line([0,-.34],[0,lim[2]]);for(let x=Math.ceil(lim[0]);x<lim[1];x++)if(x)line([x,-.075],[x,.075]);for(let y=1;y<lim[2];y++)line([-.075,y],[.075,y]);dot(o,N,2.6);return {arrow,guide,dot,line};}\\nfunction right(f,x,y,h){f.line([x-h,y-h],[x-2*h,y],T,1.4);f.line([x-2*h,y],[x-h,y+h],T,1.4);}\\n{\\n const c=card(0,'Draw the Columns'),f=plot(c); f.arrow(o,a,B);f.arrow(o,b,A);c.text(196,145,m('a_1'),17,B);c.text(170,61,m('a_2'),17,A);c.mid(246,m('a_1=(2,2),@qquad a_2=(1,5)'),17);c.mid(271,'Both arrows start at the origin.');\\n}\\n{\\n const c=card(1,'Normalize the First Column'),f=plot(c);f.guide(o,[3.8,3.8],B);f.arrow(o,b,A);f.dot(a,B);f.arrow(o,q,B);c.text(170,61,m('a_2'),17,A);c.text(198,142,m('a_1'),17,B);c.text(124,173,m('q_1'),17,B,'end');c.mid(245,m('r_{11}=@|a_1@|=2@sqrt{2}'),17);c.mid(271,m('q_1=@frac{a_1}{r_{11}}=@frac{(1,1)}{@sqrt{2}}'),17,B);\\n}\\n{\\n const c=card(2,'Subtract the Shadow'),f=plot(c);f.guide(o,[3.8,3.8],B);f.arrow(o,b,A);f.arrow(o,p,P);f.arrow(p,b,T);right(f,3,3,.21);c.text(140,54,m('a_2'),16,A,'end');c.text(202,77,m('u'),17,T);c.text(224,123,m('p=(3,3)'),16,P);c.mid(245,m('r_{12}=q_1@cdot a_2=3@sqrt{2},@quad p=r_{12}q_1'),16);c.mid(271,m('u=a_2-p=(-2,2)'),17,T);\\n}\\n{\\n const c=card(3,'Normalize the Remainder'),f=plot(c);f.guide(o,p,P);f.guide(p,b,T);f.guide(u,b,P);f.arrow(o,q,B);f.guide(o,u,T);f.dot(u,T);f.arrow(o,v,T);f.line([.20,.20],[0,.40],T,1.4);f.line([0,.40],[-.20,.20],T,1.4);c.text(63,138,m('u'),17,T);c.text(96,187,m('q_2'),17,T,'end');c.text(161,188,m('q_1'),17,B);c.mid(245,m('r_{22}=@|u@|=2@sqrt{2}'),17);c.mid(271,m('q_2=@frac{u}{r_{22}}=@frac{(-1,1)}{@sqrt{2}}'),17,T);\\n}\\n{\\n const c=card(4,'Read the Entries of R');c.mid(59,m('Q=[@,q_1@;q_2@,]'),19);c.mid(86,'Each column of R gives the weights in Q.');c.text(165,115,m('a_1'),17,B,'middle');c.text(245,115,m('a_2'),17,A,'middle');c.text(23,152,m('Along $q_1$'.replaceAll('$','@text{ }')).startsWith('never')?'':'Along '+m('q_1'),15,B);c.text(23,192,'Along '+m('q_2'),15,T);c.text(165,152,m('2@sqrt{2}'),20,B,'middle');c.text(245,152,m('3@sqrt{2}'),20,P,'middle');c.text(165,192,m('0'),20,K,'middle');c.text(245,192,m('2@sqrt{2}'),20,T,'middle'); c.line(127,133,117,133,K,1.6);c.line(117,133,117,210,K,1.6);c.line(117,210,127,210,K,1.6);c.line(279,133,289,133,K,1.6);c.line(289,133,289,210,K,1.6);c.line(289,210,279,210,K,1.6);c.mid(246,'No perpendicular part in the first column.');c.mid(271,'The shadow supplies the upper-right entry.',15,P);\\n}\\n{\\n const c=card(5,'Rebuild the Columns With QR'); c.text(81,58,m('(QR)_{:1}'),17,B,'middle');c.text(231,58,m('(QR)_{:2}'),17,A,'middle');c.line(155,51,155,213,N);const f=plot(c,63,203,20,[-2.4,4,5.5]),j=plot(c,196,203,20,[-1.5,5,5.5]);f.arrow(o,a,B);f.dot(a,B);c.text(106,151,m('a_1'),16,B);j.guide(o,b,A);j.arrow(o,p,P);j.arrow(p,b,T);j.dot(b,A,4);c.text(226,98,m('a_2'),16,A);c.mid(245,m('2@sqrt{2}@,q_1+0@,q_2=(2,2)=a_1'),16);c.mid(271,m('3@sqrt{2}@,q_1+2@sqrt{2}@,q_2=(1,5)=a_2'),16);\\n}\"\n}",
+ "codeChars": 4380,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "line",
+  "rect",
+  "text"
+ ]
+}

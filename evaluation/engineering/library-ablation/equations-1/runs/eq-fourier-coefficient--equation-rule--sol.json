@@ -1,0 +1,99 @@
+{
+ "prompt": "eq-fourier-coefficient",
+ "domain": "Signals and measurement",
+ "passage": "Make a storyboard that derives the size of the first sine wave inside a square wave. Show why multiplying the square wave by a sine and averaging picks out one frequency, why the other sines average to zero, and arrive at the coefficient 4/π. Then show the third and fifth harmonics with their coefficients. Use as many frames and rows as the story needs. Give each equation a picture that shows why it is true, and make each frame show what changed and why it matters.",
+ "arm": "equation-rule",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "f05403d9d70a",
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "instructionChars": 6507,
+ "started": "2026-12-02T22:26:54.879843+00:00",
+ "usage": {
+  "input_tokens": 1747,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 2399,
+  "output_tokens_details": {
+   "reasoning_tokens": 491
+  },
+  "total_tokens": 4146,
+  "attribution": {
+   "items": {
+    "msg_02cdc8e2cf8d67c3016b109b2f618487d28d0fddf254a772b7": {
+     "input_tokens": 226,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 226,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_02cdc8e2cf8d67c3016b109b3bb97887d2aa58bb168594acee": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 1908,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 1908
+      }
+     ]
+    },
+    "rs_02cdc8e2cf8d67c3016b109b3ba78887d2b5786ddfdc844419": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 491
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "How a Square Wave Reveals Its Sines",
+   "height": 1090,
+   "program": "const {blue,teal,orange,purple,neutral,black}=colors; const P=Math.PI; const m=s=>'$'+s.raw[0]+'$'; const txt=(x,y,s,c=black,z=16,a='start',b)=>fig.text(x,y,s,z,c,a,b); const title=(x,y,s)=>txt(x,y,s,black,20,'start','bold'); const card=(x,y,width,height)=>fig.rect({x,y,width,height,stroke:neutral.fill,fill:'none',rx:12}); const rule=y=>fig.line([26,y],[974,y],neutral.fill,2); const sine=n=>t=>Math.sin(n*t); const q=t=>t<P?1:-1; const mix=n=>t=>q(t)*Math.sin(n*t); function plot(x,y,W,A,f,c,opt={}){const X=t=>x+W*t/(2*P),Y=v=>y-A*v; for(const t of [0,P,2*P])fig.guide([X(t),y-A-5],[X(t),y+A+5],neutral.fill); if(opt.shade){const N=480;let pts=[[x,y]],sign=0;for(let i=0;i<=N;i++){const t=2*P*i/N,v=f(t),s=Math.abs(v)<1e-9?0:Math.sign(v);if(s&&s!==sign&&sign){pts.push([X(t),y]);fig.path(pts,'none',sign>0?teal.fill:orange.fill,0);pts=[[X(2*P*(i-1)/N),y]];}if(s)sign=s;pts.push([X(t),Y(v)]);}pts.push([x+W,y]);if(sign)fig.path(pts,'none',sign>0?teal.fill:orange.fill,0);}fig.line([x,y],[x+W+5,y],neutral.ink,1);if(opt.mean)fig.guide([x,Y(opt.mean)],[x+W,Y(opt.mean)],purple.ink);if(opt.step){fig.path([[x,Y(1)],[X(P),Y(1)],[X(P),Y(-1)],[x+W,Y(-1)]],c.ink,'none',3);}else{const a=[];for(let i=0;i<=360;i++){const t=2*P*i/360;a.push([X(t),Y(f(t))]);}fig.path(a,c.ink,'none',2.6);}if(opt.levels){txt(x-8,Y(1),'+1',neutral,13,'end');txt(x-8,Y(-1),'−1',neutral,13,'end');}if(opt.ticks){const yy=y+A+17;txt(x,yy,'0',neutral,13,'middle');txt(X(P),yy,m`\\pi`,neutral,14,'middle');txt(x+W,yy,m`2\\pi`,neutral,14,'middle');}}\n title(26,22,'1   Multiply by the First Sine'); txt(26,49,'Follow the signed area over one period of a square wave that switches between +1 and −1.');\n const top=[{x:26,t:'Square Wave',f:q,c:blue,eq:m`q(x)`,note:'The sign flips halfway through.'},{x:356,t:'Sine Probe',f:sine(1),c:purple,eq:m`\\sin x`,note:'The sine flips sign there too.'},{x:686,t:'Pointwise Product',f:mix(1),c:teal,eq:m`q(x)\\sin x=|\\sin x|`,note:'Multiplying flips the lower lobe up.'}];top.forEach((d,i)=>{card(d.x,68,288,174);title(d.x+16,87,d.t);txt(d.x+16,110,d.eq,d.c,18);plot(d.x+36,156,225,26,d.f,d.c,{step:i===0,shade:i===2,ticks:true,levels:i===0});txt(d.x+16,224,d.note,black,14);});txt(335,156,'×',black,24,'middle');txt(665,156,'=',black,24,'middle');\n rule(257);title(26,279,'2   Average to Keep Only the Matching Frequency');txt(26,306,'If the square wave is built from sines, what does each sine contribute to the product’s average?');\n card(26,325,462,233);card(512,325,462,233);title(44,347,'Same Frequency');title(530,347,'Different Frequencies');\n plot(61,406,378,34,t=>Math.sin(t)**2,teal,{shade:true,ticks:true,mean:0.5});txt(447,389,m`\\frac{1}{2}`,purple,16);\n plot(547,406,378,34,t=>Math.sin(t)*Math.sin(3*t),teal,{shade:true,ticks:true});\n txt(44,481,m`\\sin^2 x=\\frac{1-\\cos(2x)}{2}`,black,19);txt(44,517,'The oscillation averages out, leaving ½.',black,15);\n txt(530,478,m`\\sin x\\sin(nx)=\\frac{\\cos((n-1)x)-\\cos((n+1)x)}{2}`,black,17);txt(530,508,m`n=2,3,\\ldots`,black,15);txt(625,508,'Both cosines complete whole cycles.',black,14);txt(530,535,'Above: positive and negative areas cancel for n = 3.',black,14);\n rule(573);title(26,597,'3   Turn the Product Average Into an Amplitude');card(26,620,948,172);\n plot(57,714,382,46,mix(1),teal,{shade:true,ticks:true});txt(151,698,'Area 2',teal,15,'middle','bold');txt(343,698,'Area 2',teal,15,'middle','bold');txt(57,642,m`\\int_0^\\pi\\sin x\\,dx=[-\\cos x]_0^\\pi=2`,black,17);fig.arrow([454,708],[485,708],neutral.ink);\n txt(507,643,'Area ÷ Period',black,15,'start','bold');txt(507,674,m`\\mathrm{avg}(q\\sin x)=\\frac{2+2}{2\\pi}=\\frac{2}{\\pi}`,teal,22);\n txt(507,714,'Only the first sine contributes: its amplitude times ½.',black,15);txt(507,752,m`\\frac{b_1}{2}=\\frac{2}{\\pi}\\quad\\Longrightarrow\\quad b_1=\\frac{4}{\\pi}`,purple,25);\n rule(806);title(26,829,'4   Repeat With the Third and Fifth Sines');txt(26,853,'In each half-period, opposite lobes cancel in pairs. One positive lobe of area 2/n remains.');\n for(const [i,n] of [3,5].entries()){const x=26+i*486;card(x,871,462,204);title(x+16,891,n===3?'Third Harmonic':'Fifth Harmonic');txt(x+16,918,m`q(x)\\sin(nx)`,teal,17);plot(x+160,927,273,18,mix(n),teal,{shade:true});const label=n===3?m`b_3=\\frac{2}{2\\pi}\\left(\\frac{2}{3}+\\frac{2}{3}\\right)=\\frac{4}{3\\pi}`:m`b_5=\\frac{2}{2\\pi}\\left(\\frac{2}{5}+\\frac{2}{5}\\right)=\\frac{4}{5\\pi}`;txt(x+16,963,label,black,20);const term=n===3?m`\\frac{4}{3\\pi}\\sin(3x)`:m`\\frac{4}{5\\pi}\\sin(5x)`;txt(x+16,1022,term,purple,20);plot(x+160,1022,273,34,t=>4*Math.sin(n*t)/(n*P),purple,{ticks:true});}",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 12838,
+ "state": "finished",
+ "totalMs": 48992,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"How a Square Wave Reveals Its Sines\",\n  \"height\": 1090,\n  \"program\": \"const {blue,teal,orange,purple,neutral,black}=colors; const P=Math.PI; const m=s=>'$'+s.raw[0]+'$'; const txt=(x,y,s,c=black,z=16,a='start',b)=>fig.text(x,y,s,z,c,a,b); const title=(x,y,s)=>txt(x,y,s,black,20,'start','bold'); const card=(x,y,width,height)=>fig.rect({x,y,width,height,stroke:neutral.fill,fill:'none',rx:12}); const rule=y=>fig.line([26,y],[974,y],neutral.fill,2); const sine=n=>t=>Math.sin(n*t); const q=t=>t<P?1:-1; const mix=n=>t=>q(t)*Math.sin(n*t); function plot(x,y,W,A,f,c,opt={}){const X=t=>x+W*t/(2*P),Y=v=>y-A*v; for(const t of [0,P,2*P])fig.guide([X(t),y-A-5],[X(t),y+A+5],neutral.fill); if(opt.shade){const N=480;let pts=[[x,y]],sign=0;for(let i=0;i<=N;i++){const t=2*P*i/N,v=f(t),s=Math.abs(v)<1e-9?0:Math.sign(v);if(s&&s!==sign&&sign){pts.push([X(t),y]);fig.path(pts,'none',sign>0?teal.fill:orange.fill,0);pts=[[X(2*P*(i-1)/N),y]];}if(s)sign=s;pts.push([X(t),Y(v)]);}pts.push([x+W,y]);if(sign)fig.path(pts,'none',sign>0?teal.fill:orange.fill,0);}fig.line([x,y],[x+W+5,y],neutral.ink,1);if(opt.mean)fig.guide([x,Y(opt.mean)],[x+W,Y(opt.mean)],purple.ink);if(opt.step){fig.path([[x,Y(1)],[X(P),Y(1)],[X(P),Y(-1)],[x+W,Y(-1)]],c.ink,'none',3);}else{const a=[];for(let i=0;i<=360;i++){const t=2*P*i/360;a.push([X(t),Y(f(t))]);}fig.path(a,c.ink,'none',2.6);}if(opt.levels){txt(x-8,Y(1),'+1',neutral,13,'end');txt(x-8,Y(-1),'−1',neutral,13,'end');}if(opt.ticks){const yy=y+A+17;txt(x,yy,'0',neutral,13,'middle');txt(X(P),yy,m`\\\\pi`,neutral,14,'middle');txt(x+W,yy,m`2\\\\pi`,neutral,14,'middle');}}\\n title(26,22,'1   Multiply by the First Sine'); txt(26,49,'Follow the signed area over one period of a square wave that switches between +1 and −1.');\\n const top=[{x:26,t:'Square Wave',f:q,c:blue,eq:m`q(x)`,note:'The sign flips halfway through.'},{x:356,t:'Sine Probe',f:sine(1),c:purple,eq:m`\\\\sin x`,note:'The sine flips sign there too.'},{x:686,t:'Pointwise Product',f:mix(1),c:teal,eq:m`q(x)\\\\sin x=|\\\\sin x|`,note:'Multiplying flips the lower lobe up.'}];top.forEach((d,i)=>{card(d.x,68,288,174);title(d.x+16,87,d.t);txt(d.x+16,110,d.eq,d.c,18);plot(d.x+36,156,225,26,d.f,d.c,{step:i===0,shade:i===2,ticks:true,levels:i===0});txt(d.x+16,224,d.note,black,14);});txt(335,156,'×',black,24,'middle');txt(665,156,'=',black,24,'middle');\\n rule(257);title(26,279,'2   Average to Keep Only the Matching Frequency');txt(26,306,'If the square wave is built from sines, what does each sine contribute to the product’s average?');\\n card(26,325,462,233);card(512,325,462,233);title(44,347,'Same Frequency');title(530,347,'Different Frequencies');\\n plot(61,406,378,34,t=>Math.sin(t)**2,teal,{shade:true,ticks:true,mean:0.5});txt(447,389,m`\\\\frac{1}{2}`,purple,16);\\n plot(547,406,378,34,t=>Math.sin(t)*Math.sin(3*t),teal,{shade:true,ticks:true});\\n txt(44,481,m`\\\\sin^2 x=\\\\frac{1-\\\\cos(2x)}{2}`,black,19);txt(44,517,'The oscillation averages out, leaving ½.',black,15);\\n txt(530,478,m`\\\\sin x\\\\sin(nx)=\\\\frac{\\\\cos((n-1)x)-\\\\cos((n+1)x)}{2}`,black,17);txt(530,508,m`n=2,3,\\\\ldots`,black,15);txt(625,508,'Both cosines complete whole cycles.',black,14);txt(530,535,'Above: positive and negative areas cancel for n = 3.',black,14);\\n rule(573);title(26,597,'3   Turn the Product Average Into an Amplitude');card(26,620,948,172);\\n plot(57,714,382,46,mix(1),teal,{shade:true,ticks:true});txt(151,698,'Area 2',teal,15,'middle','bold');txt(343,698,'Area 2',teal,15,'middle','bold');txt(57,642,m`\\\\int_0^\\\\pi\\\\sin x\\\\,dx=[-\\\\cos x]_0^\\\\pi=2`,black,17);fig.arrow([454,708],[485,708],neutral.ink);\\n txt(507,643,'Area ÷ Period',black,15,'start','bold');txt(507,674,m`\\\\mathrm{avg}(q\\\\sin x)=\\\\frac{2+2}{2\\\\pi}=\\\\frac{2}{\\\\pi}`,teal,22);\\n txt(507,714,'Only the first sine contributes: its amplitude times ½.',black,15);txt(507,752,m`\\\\frac{b_1}{2}=\\\\frac{2}{\\\\pi}\\\\quad\\\\Longrightarrow\\\\quad b_1=\\\\frac{4}{\\\\pi}`,purple,25);\\n rule(806);title(26,829,'4   Repeat With the Third and Fifth Sines');txt(26,853,'In each half-period, opposite lobes cancel in pairs. One positive lobe of area 2/n remains.');\\n for(const [i,n] of [3,5].entries()){const x=26+i*486;card(x,871,462,204);title(x+16,891,n===3?'Third Harmonic':'Fifth Harmonic');txt(x+16,918,m`q(x)\\\\sin(nx)`,teal,17);plot(x+160,927,273,18,mix(n),teal,{shade:true});const label=n===3?m`b_3=\\\\frac{2}{2\\\\pi}\\\\left(\\\\frac{2}{3}+\\\\frac{2}{3}\\\\right)=\\\\frac{4}{3\\\\pi}`:m`b_5=\\\\frac{2}{2\\\\pi}\\\\left(\\\\frac{2}{5}+\\\\frac{2}{5}\\\\right)=\\\\frac{4}{5\\\\pi}`;txt(x+16,963,label,black,20);const term=n===3?m`\\\\frac{4}{3\\\\pi}\\\\sin(3x)`:m`\\\\frac{4}{5\\\\pi}\\\\sin(5x)`;txt(x+16,1022,term,purple,20);plot(x+160,1022,273,34,t=>4*Math.sin(n*t)/(n*P),purple,{ticks:true});}\"\n}",
+ "codeChars": 4541,
+ "helpers": [
+  "arrow",
+  "guide",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

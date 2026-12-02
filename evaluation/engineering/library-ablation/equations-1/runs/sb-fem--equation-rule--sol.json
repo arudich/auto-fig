@@ -1,0 +1,99 @@
+{
+ "prompt": "sb-fem",
+ "domain": "Physical and computational engineering",
+ "passage": "Make a storyboard that explains how the finite element method turns heat conduction in a rod into a matrix equation. Go step by step: split the rod into elements, the hat functions, one element's small stiffness matrix, assembling the elements into the global matrix through shared nodes, applying the end temperatures, and the solved temperature profile. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.",
+ "arm": "equation-rule",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "f05403d9d70a",
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "instructionChars": 6507,
+ "started": "2026-12-02T22:27:55.884775+00:00",
+ "usage": {
+  "input_tokens": 1747,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 2467,
+  "output_tokens_details": {
+   "reasoning_tokens": 319
+  },
+  "total_tokens": 4214,
+  "attribution": {
+   "items": {
+    "msg_0e970dd987340330016b109b6c477087d2b0efdda2dc343bd5": {
+     "input_tokens": 226,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 226,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0e970dd987340330016b109b758d8c87d298a4a2da7aec7e49": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 2148,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 2148
+      }
+     ]
+    },
+    "rs_0e970dd987340330016b109b758d9087d2a78657fcd20a1165": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 319
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "From Heat in a Rod to a Matrix",
+   "height": 967,
+   "program": "const B=colors.black,N=colors.neutral,P=colors.purple,T=colors.teal; const L=24,R=514,W=462; const txt=(x,y,s,z=16,c=B,a='start',wt)=>fig.text(x,y,s,z,c,a,wt); const mid=(x,y,s,z=16,c=B,wt)=>txt(x,y,s,z,c,'middle',wt); const line=(x,y,u,v,c=N,d=1)=>fig.line([x,y],[u,v],c,d); const dot=(x,y,r,c)=>fig.circle(x,y,r,c); function card(x,y,h,i,title){fig.rect({x,y,width:W,height:h,stroke:N.ink,rx:12});dot(x+25,y+27,13,B.ink);mid(x+25,y+27,i,14,'#ffffff','bold');txt(x+48,y+27,title,21,B,'start','bold');line(x+17,y+49,x+W-17,y+49,N);} function box(x,y,s,fill=N.fill,c=B){fig.rect({x:x+17,y:y-16,width:W-34,height:32,fill,rx:6});mid(x+W/2,y,s,15,c);} function mat(x,y,A,dx=36,dy=25,hi=null){const w=A[0].length*dx,h=A.length*dy;if(hi)fig.rect({x:x+hi[1]*dx+2,y:y+hi[0]*dy+1,width:dx-4,height:dy-2,fill:P.fill,rx:4});fig.path([[x+3,y],[x-3,y],[x-3,y+h],[x+3,y+h]],B.ink,'none',1.5);fig.path([[x+w-3,y],[x+w+3,y],[x+w+3,y+h],[x+w-3,y+h]],B.ink,'none',1.5);A.forEach((row,i)=>row.forEach((v,j)=>mid(x+(j+.5)*dx,y+(i+.5)*dy,v,17,hi&&hi[0]===i&&hi[1]===j?P:B)));} const pos=[67,177,287,397]; const idx=['0','1','2','3']; fig.rect({x:24,y:12,width:952,height:70,fill:N.fill,rx:10});txt(43,35,'A 3 m rod conducts heat at steady state, with no internal heating.',19,B,'start','bold');txt(43,60,'The ends stay at 90 °C and 30 °C. Follow',16);txt(369,60,'Node 1',16,P,'start','bold');txt(436,60,'from a mesh point to a temperature.',16); const y1=99,y2=369,y3=663; card(L,y1,250,'1','Split the Rod'); card(R,y1,250,'2','Build the Hat Functions'); card(L,y2,274,'3','Compute One Element Matrix'); card(R,y2,274,'4','Assemble at Shared Nodes'); card(L,y3,286,'5','Apply the End Temperatures'); card(R,y3,286,'6','Read the Temperature Profile'); [y1,y2,y3].forEach(y=>fig.arrow([491,y+27],[509,y+27],N)); const rodY=y1+112; line(L+67,rodY,L+397,rodY,T,7); pos.forEach((p,i)=>{dot(L+p,rodY,i===1?7:5,i===1?P:T);mid(L+p,rodY+25,'Node '+idx[i],14,i===1?P:B);mid(L+p,rodY+47,idx[i]+' m',14);});mid(L+67,rodY-24,'90 °C',16,T,'bold');mid(L+397,rodY-24,'30 °C',16,T,'bold');for(let i=0;i<3;i++)mid(L+(pos[i]+pos[i+1])/2,rodY-23,'$e_'+(i+1)+'$',16);box(L,y1+215,'Three 1 m elements give four nodal temperatures.'); const base=y1+161,peak=y1+88; line(R+53,base,R+417,base,N); pos.forEach((p,i)=>{line(R+p,base-4,R+p,base+5,N);mid(R+p,base+20,idx[i],14,i===1?P:B);});txt(R+32,peak,'1',14);txt(R+32,base,'0',14); [[0,1],[1,2,3],[2,3]].forEach((ids,j)=>{let top=[0,2,3][j];fig.path(ids.map(i=>[R+pos[i],i===top?peak:base]),N.ink,'none',2);});fig.path([[R+67,base],[R+177,peak],[R+287,base],[R+397,base]],P.ink,'none',3);dot(R+177,peak,5,P);mid(R+177,peak-16,'$N_1$',16,P,'bold');txt(R+415,base+20,'$x$ (m)',14);box(R,y1+215,'Each hat is 1 at its own node and 0 at the others.'); mid(L+231,y2+68,'Use $e_1$: nodes 0 and 1; $\\ell=1$ m, $kA=2$ W·m/K.',16);mid(L+231,y2+96,'Hat slopes on $e_1$: $N_0^\\prime=-1$, $N_1^\\prime=+1$ (m⁻¹).',16);mid(L+231,y2+130,'$K_{ij}^{(e)}=\\int_e kA\\,N_i^\\prime N_j^\\prime\\,dx$',20);txt(L+111,y2+188,'$K^{(e_1)}=$',19);mat(L+211,y2+161,[['2','−2'],['−2','2']],42,27,[1,1]);txt(L+320,y2+188,'W/K',14);box(L,y2+240,'Same slopes and length → same matrix on all three elements.');mid(R+231,y2+68,'Add each block at the rows and columns of its nodes.',16);mid(R+231,y2+95,'Node 1 is shared by $e_1$ and $e_2$:  $K_{11}=2+2=4$.',16,P,'bold');const gx=R+137,gy=y2+127;txt(R+81,gy+49,'$K=$',20);idx.forEach((v,i)=>{mid(gx+(i+.5)*45,gy-11,v,14,i===1?P:B);mid(gx-19,gy+(i+.5)*24,v,14,i===1?P:B);});mat(gx,gy,[['2','−2','0','0'],['−2','4','−2','0'],['0','−2','4','−2'],['0','0','−2','2']],45,24,[1,1]);box(R,y2+247,'Interior rows 1 and 2 balance heat: $(K\\mathbf{T})_i=0$.');mid(L+231,y3+71,'Fix $T_0=90$ °C and $T_3=30$ °C.',17);mid(L+231,y3+105,'Node 1 balance: $-2(90)+4T_1-2T_2=0$.',17,P);mid(L+231,y3+138,'Move the known end terms to the right.',16);const my=y3+164;mat(L+58,my,[['4','−2'],['−2','4']],40,29);mat(L+155,my,[['$T_1$'],['$T_2$']],42,29);mid(L+222,my+29,'$=$',20);mat(L+249,my,[['180'],['60']],54,29);txt(L+324,my+14,'$=2(90)$',15);txt(L+324,my+43,'$=2(30)$',15);box(L,y3+252,'Only the two interior temperatures remain unknown.'); txt(R+26,y3+70,'Temperature (°C)',15); const py=[y3+102,y3+140,y3+178,y3+216]; line(R+51,y3+94,R+51,y3+231,N);line(R+51,y3+231,R+415,y3+231,N);['90','70','50','30'].forEach((s,i)=>{line(R+51,py[i],R+411,py[i],N.fill);txt(R+42,py[i],s,14,i===1?P:B,'end');});fig.path(pos.map((p,i)=>[R+p,py[i]]),T.ink,'none',3);pos.forEach((p,i)=>{dot(R+p,py[i],i===1?6:4.5,i===1?P:T);mid(R+p,y3+243,idx[i],14,i===1?P:B);});txt(R+416,y3+243,'$x$ (m)',14);txt(R+194,py[1]-12,'Node 1: 70 °C',16,P,'start','bold');mid(R+231,y3+269,'The solved profile drops 20 °C per metre.',15);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 9684,
+ "state": "finished",
+ "totalMs": 50587,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"From Heat in a Rod to a Matrix\",\"height\":967,\"program\":\"const B=colors.black,N=colors.neutral,P=colors.purple,T=colors.teal; const L=24,R=514,W=462; const txt=(x,y,s,z=16,c=B,a='start',wt)=>fig.text(x,y,s,z,c,a,wt); const mid=(x,y,s,z=16,c=B,wt)=>txt(x,y,s,z,c,'middle',wt); const line=(x,y,u,v,c=N,d=1)=>fig.line([x,y],[u,v],c,d); const dot=(x,y,r,c)=>fig.circle(x,y,r,c); function card(x,y,h,i,title){fig.rect({x,y,width:W,height:h,stroke:N.ink,rx:12});dot(x+25,y+27,13,B.ink);mid(x+25,y+27,i,14,'#ffffff','bold');txt(x+48,y+27,title,21,B,'start','bold');line(x+17,y+49,x+W-17,y+49,N);} function box(x,y,s,fill=N.fill,c=B){fig.rect({x:x+17,y:y-16,width:W-34,height:32,fill,rx:6});mid(x+W/2,y,s,15,c);} function mat(x,y,A,dx=36,dy=25,hi=null){const w=A[0].length*dx,h=A.length*dy;if(hi)fig.rect({x:x+hi[1]*dx+2,y:y+hi[0]*dy+1,width:dx-4,height:dy-2,fill:P.fill,rx:4});fig.path([[x+3,y],[x-3,y],[x-3,y+h],[x+3,y+h]],B.ink,'none',1.5);fig.path([[x+w-3,y],[x+w+3,y],[x+w+3,y+h],[x+w-3,y+h]],B.ink,'none',1.5);A.forEach((row,i)=>row.forEach((v,j)=>mid(x+(j+.5)*dx,y+(i+.5)*dy,v,17,hi&&hi[0]===i&&hi[1]===j?P:B)));} const pos=[67,177,287,397]; const idx=['0','1','2','3']; fig.rect({x:24,y:12,width:952,height:70,fill:N.fill,rx:10});txt(43,35,'A 3 m rod conducts heat at steady state, with no internal heating.',19,B,'start','bold');txt(43,60,'The ends stay at 90 °C and 30 °C. Follow',16);txt(369,60,'Node 1',16,P,'start','bold');txt(436,60,'from a mesh point to a temperature.',16); const y1=99,y2=369,y3=663; card(L,y1,250,'1','Split the Rod'); card(R,y1,250,'2','Build the Hat Functions'); card(L,y2,274,'3','Compute One Element Matrix'); card(R,y2,274,'4','Assemble at Shared Nodes'); card(L,y3,286,'5','Apply the End Temperatures'); card(R,y3,286,'6','Read the Temperature Profile'); [y1,y2,y3].forEach(y=>fig.arrow([491,y+27],[509,y+27],N)); const rodY=y1+112; line(L+67,rodY,L+397,rodY,T,7); pos.forEach((p,i)=>{dot(L+p,rodY,i===1?7:5,i===1?P:T);mid(L+p,rodY+25,'Node '+idx[i],14,i===1?P:B);mid(L+p,rodY+47,idx[i]+' m',14);});mid(L+67,rodY-24,'90 °C',16,T,'bold');mid(L+397,rodY-24,'30 °C',16,T,'bold');for(let i=0;i<3;i++)mid(L+(pos[i]+pos[i+1])/2,rodY-23,'$e_'+(i+1)+'$',16);box(L,y1+215,'Three 1 m elements give four nodal temperatures.'); const base=y1+161,peak=y1+88; line(R+53,base,R+417,base,N); pos.forEach((p,i)=>{line(R+p,base-4,R+p,base+5,N);mid(R+p,base+20,idx[i],14,i===1?P:B);});txt(R+32,peak,'1',14);txt(R+32,base,'0',14); [[0,1],[1,2,3],[2,3]].forEach((ids,j)=>{let top=[0,2,3][j];fig.path(ids.map(i=>[R+pos[i],i===top?peak:base]),N.ink,'none',2);});fig.path([[R+67,base],[R+177,peak],[R+287,base],[R+397,base]],P.ink,'none',3);dot(R+177,peak,5,P);mid(R+177,peak-16,'$N_1$',16,P,'bold');txt(R+415,base+20,'$x$ (m)',14);box(R,y1+215,'Each hat is 1 at its own node and 0 at the others.'); mid(L+231,y2+68,'Use $e_1$: nodes 0 and 1; $\\\\ell=1$ m, $kA=2$ W·m/K.',16);mid(L+231,y2+96,'Hat slopes on $e_1$: $N_0^\\\\prime=-1$, $N_1^\\\\prime=+1$ (m⁻¹).',16);mid(L+231,y2+130,'$K_{ij}^{(e)}=\\\\int_e kA\\\\,N_i^\\\\prime N_j^\\\\prime\\\\,dx$',20);txt(L+111,y2+188,'$K^{(e_1)}=$',19);mat(L+211,y2+161,[['2','−2'],['−2','2']],42,27,[1,1]);txt(L+320,y2+188,'W/K',14);box(L,y2+240,'Same slopes and length → same matrix on all three elements.');mid(R+231,y2+68,'Add each block at the rows and columns of its nodes.',16);mid(R+231,y2+95,'Node 1 is shared by $e_1$ and $e_2$:  $K_{11}=2+2=4$.',16,P,'bold');const gx=R+137,gy=y2+127;txt(R+81,gy+49,'$K=$',20);idx.forEach((v,i)=>{mid(gx+(i+.5)*45,gy-11,v,14,i===1?P:B);mid(gx-19,gy+(i+.5)*24,v,14,i===1?P:B);});mat(gx,gy,[['2','−2','0','0'],['−2','4','−2','0'],['0','−2','4','−2'],['0','0','−2','2']],45,24,[1,1]);box(R,y2+247,'Interior rows 1 and 2 balance heat: $(K\\\\mathbf{T})_i=0$.');mid(L+231,y3+71,'Fix $T_0=90$ °C and $T_3=30$ °C.',17);mid(L+231,y3+105,'Node 1 balance: $-2(90)+4T_1-2T_2=0$.',17,P);mid(L+231,y3+138,'Move the known end terms to the right.',16);const my=y3+164;mat(L+58,my,[['4','−2'],['−2','4']],40,29);mat(L+155,my,[['$T_1$'],['$T_2$']],42,29);mid(L+222,my+29,'$=$',20);mat(L+249,my,[['180'],['60']],54,29);txt(L+324,my+14,'$=2(90)$',15);txt(L+324,my+43,'$=2(30)$',15);box(L,y3+252,'Only the two interior temperatures remain unknown.'); txt(R+26,y3+70,'Temperature (°C)',15); const py=[y3+102,y3+140,y3+178,y3+216]; line(R+51,y3+94,R+51,y3+231,N);line(R+51,y3+231,R+415,y3+231,N);['90','70','50','30'].forEach((s,i)=>{line(R+51,py[i],R+411,py[i],N.fill);txt(R+42,py[i],s,14,i===1?P:B,'end');});fig.path(pos.map((p,i)=>[R+p,py[i]]),T.ink,'none',3);pos.forEach((p,i)=>{dot(R+p,py[i],i===1?6:4.5,i===1?P:T);mid(R+p,y3+243,idx[i],14,i===1?P:B);});txt(R+416,y3+243,'$x$ (m)',14);txt(R+194,py[1]-12,'Node 1: 70 °C',16,P,'start','bold');mid(R+231,y3+269,'The solved profile drops 20 °C per metre.',15);\"}",
+ "codeChars": 4696,
+ "helpers": [
+  "arrow",
+  "circle",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}
