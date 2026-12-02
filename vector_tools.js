@@ -1,9 +1,66 @@
 // Helpers for QuickJS drawing programs. Coordinates in frame methods use data units.
 const fig = (() => {
   const ink = '#263445';
-  function text(x, y, content, size = 18, color = ink, anchor = 'middle') {
-    draw('text', {x, y, fill: color, 'font-size': size, 'font-weight': 600,
+  let palette = {};
+  // A role name, a palette entry or a literal color gives the same stroke and tint.
+  function tone(color) {
+    if (color && typeof color === 'object' && typeof color.ink === 'string') return color;
+    if (typeof color === 'string' && palette[color]) return palette[color];
+    return {ink: typeof color === 'string' ? color : ink, fill: '#ffffff'};
+  }
+  function text(x, y, content, size = 18, color = ink, anchor = 'middle', weight = 600) {
+    draw('text', {x, y, fill: tone(color).ink, 'font-size': size, 'font-weight': weight === 'bold' ? 700 : weight,
       'text-anchor': anchor, 'dominant-baseline': 'middle'}, content);
+  }
+  // A labeled shape returns its outline, so a link can stop at the edge.
+  function box([x, y, width, height], label = '', color = ink, {size = 18, weight = 600, rx = 8} = {}) {
+    if (![x, y, width, height].every(Number.isFinite) || width <= 0 || height <= 0)
+      throw Error('A box needs [left, top, width, height].');
+    const c = tone(color);
+    draw('rect', {x, y, width, height, rx, fill: c.fill, stroke: c.ink, 'stroke-width': 2});
+    label = String(label ?? '');
+    if (label.trim()) {
+      const oneLine = !label.includes('\n') && label.length * size * .62 <= width - 8 && size + 6 <= height;
+      if (oneLine) text(x + width / 2, y + height / 2, label, size, ink, 'middle', weight);
+      else textBox([x + 5, y + 2, width - 10, height - 4], label, {size, weight, align: 'center'});
+    }
+    return {x, y, width, height, cx: x + width / 2, cy: y + height / 2};
+  }
+  function node([cx, cy], label = '', color = ink, r = 20) {
+    if (![cx, cy, r].every(Number.isFinite) || r <= 0) throw Error('A node needs [x, y] and a radius.');
+    const c = tone(color);
+    draw('circle', {cx, cy, r, fill: c.fill, stroke: c.ink, 'stroke-width': 2});
+    label = String(label ?? '');
+    if (label.trim()) text(cx, cy, label, Math.max(14, Math.min(20, Math.round(r * .95))), ink);
+    return {cx, cy, r};
+  }
+  function edgePoint(shape, toward, gap = 4) {
+    if (Array.isArray(shape)) return shape;
+    const from = [shape.cx, shape.cy], dx = toward[0] - from[0], dy = toward[1] - from[1];
+    const length = Math.hypot(dx, dy);
+    if (!length) return from;
+    const reach = 'r' in shape ? shape.r
+      : Math.min(dx ? shape.width / 2 / Math.abs(dx / length) : Infinity,
+                 dy ? shape.height / 2 / Math.abs(dy / length) : Infinity);
+    const step = Math.min(reach + gap, length / 2);
+    return [from[0] + dx * step / length, from[1] + dy * step / length];
+  }
+  // An arrow between two shapes or points, trimmed at each outline, with an optional label beside it.
+  function link(a, b, color = ink, label = '') {
+    const center = s => Array.isArray(s) ? s : [s?.cx, s?.cy];
+    const ca = center(a), cb = center(b);
+    if (![...ca, ...cb].every(Number.isFinite)) throw Error('Link two boxes, nodes or [x, y] points.');
+    const start = edgePoint(a, cb), end = edgePoint(b, ca), c = tone(color).ink;
+    arrow(start, end, c);
+    label = String(label ?? '');
+    if (label.trim()) {
+      const dx = end[0] - start[0], dy = end[1] - start[1], length = Math.hypot(dx, dy) || 1;
+      // Put the label on the upper side of the line, or to the right of a vertical one.
+      let nx = dy / length, ny = -dx / length;
+      if (ny > 0 || (Math.abs(ny) < .2 && nx < 0)) { nx = -nx; ny = -ny; }
+      const anchor = Math.abs(nx) < .35 ? 'middle' : nx > 0 ? 'start' : 'end';
+      text((start[0] + end[0]) / 2 + nx * 13, (start[1] + end[1]) / 2 + ny * 13, label, 15, c, anchor);
+    }
   }
   function textBox([x, y, width, height], content, {
     size = 19, minSize, weight = 600, color = ink, align = 'left'
@@ -13,15 +70,18 @@ const fig = (() => {
     draw('textBox', {x, y, width, height, size, minSize, weight, color, align}, content);
   }
   function line(a, b, color = ink, width = 2) {
+    color = tone(color).ink;
     draw('line', {x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: color, 'stroke-width': width});
   }
   function guide(a, b, color = '#788996') {
+    color = tone(color).ink;
     draw('line', {x1:a[0], y1:a[1], x2:b[0], y2:b[1], stroke:color,
       'stroke-width':1.5, 'stroke-dasharray':'5 4'});
   }
   function arrow(a, b, color = ink) {
     const dx=b[0]-a[0], dy=b[1]-a[1], length=Math.hypot(dx,dy);
     if (!length) return;
+    color = tone(color).ink;
     const size=Math.min(10,length*.36), u=dx/length, v=dy/length;
     line(a,b,color,3);
     const base=[b[0]-size*u,b[1]-size*v];
@@ -30,7 +90,7 @@ const fig = (() => {
     draw('polygon',{points:points.map(p=>p.join(',')).join(' '),fill:color});
   }
   function circle(x,y,r,color=ink){
-    draw('circle',{cx:x,cy:y,r,fill:color});
+    draw('circle',{cx:x,cy:y,r,fill:tone(color).ink});
   }
   function symbol([x,y],shape,color=ink,r=6) {
     if (shape==='dot') circle(x,y,r,color);
@@ -68,7 +128,8 @@ const fig = (() => {
     draw('rect',attributes);
   }
   function path(points, color = ink, fill = 'none', weight = 3, lineTag = 'polyline') {
-    if (color == null) color = ink;
+    color = color == null ? ink : tone(color).ink;
+    if (fill && typeof fill === 'object') fill = fill.fill ?? 'none';
     if (fill == null || fill === false) fill = 'none';
     if (weight == null) weight = 3;
     if (typeof fill === 'number') {
@@ -628,9 +689,9 @@ const fig = (() => {
   // Equal local viewports keep comparison geometry independent of the page layout.
   function compare([x, y, width, height], views, paint) {
     const gap = 28;
-    if (!Array.isArray(views) || views.length < 2 || views.length > 3 ||
+    if (!Array.isArray(views) || views.length < 2 || views.length > 4 ||
         ![x,y,width,height].every(Number.isFinite) || height < 110 || typeof paint !== 'function')
-      throw Error('Give two or three labeled views and a drawing callback.');
+      throw Error('Give two to four labeled views and a drawing callback.');
     const pane = (width - gap * (views.length - 1)) / views.length;
     if (pane < 160) throw Error('Give each comparison view at least 160 px of width.');
     views.forEach((view, index) => paintView(x + index * (pane + gap), y, pane, height - 36, view, paint));
@@ -676,5 +737,6 @@ const fig = (() => {
     text(x+17,y,marker,16,'#ffffff');
     text(x+40,y,label,19,ink,'start');
   }
-  return {frame,axes,heatmap,mirrorBars,grid,strip,sampleTrace,space3d,text,textBox,line,guide,path,arrow,circle,rect,symbol,legend,motion,couplings,snapshots,compare,probe,callout,stateRows,section};
+  return {frame,axes,heatmap,mirrorBars,grid,strip,sampleTrace,space3d,text,textBox,line,guide,path,arrow,circle,rect,box,node,link,symbol,legend,motion,couplings,snapshots,compare,probe,callout,stateRows,section,
+    use(colors) { palette = colors || {}; }};
 })();

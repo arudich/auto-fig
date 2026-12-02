@@ -144,10 +144,10 @@ def _vector_layout(encoded, canvas_width, encoded_palette, embedded):
         views = panel['views']
         margin = 12 if embedded else 40
         bounds = panel.get('viewBounds', [margin, 0, canvas_width-2*margin, height])
-        if (not isinstance(views,list) or not 2<=len(views)<=3 or
+        if (not isinstance(views,list) or not 2<=len(views)<=4 or
                 not all(isinstance(v,dict) and isinstance(v.get('label'),str) and
                         1<=len(v['label'].strip())<=52 for v in views)):
-            raise ValueError('Supply two or three views with short labels.')
+            raise ValueError('Supply two to four views with short labels.')
         if (not isinstance(bounds,list) or len(bounds)!=4 or
                 not all(type(v) in (int,float) and math.isfinite(v) for v in bounds)):
             raise ValueError('Supply finite left, top, width and height for viewBounds.')
@@ -165,7 +165,7 @@ def _vector_layout(encoded, canvas_width, encoded_palette, embedded):
     if 'data' in panel:
         encoded=json.dumps(panel['data'],ensure_ascii=True,allow_nan=False,separators=(',',':'))
         source='const data=JSON.parse('+json.dumps(encoded)+');\n'+source
-    source = f'((w,h,colors)=>{{(()=>{{\n{source}\n}})()}})({canvas_width},{height},{encoded_palette});'
+    source = f'((w,h,colors)=>{{fig.use(colors);(()=>{{\n{source}\n}})()}})({canvas_width},{height},{encoded_palette});'
     try:
         proc=subprocess.run([sys.executable,'-I',str(Path(__file__).resolve())],input=source,
                             capture_output=True,text=True,timeout=4)

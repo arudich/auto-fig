@@ -58,6 +58,39 @@ class VectorTests(unittest.TestCase):
         nested=dict(flat,views=[{'label':'Before','view':{'count':2}},{'label':'After','view':{'count':5}}])
         self.assertEqual(figures.render(nested),figures.render(flat))
 
+    def test_links_stop_at_the_edges_of_labeled_boxes_and_nodes(self):
+        figure=dict(kind='vector',height=220,program="""
+            const a=fig.box([100,80,120,60],'Queue',colors.blue);
+            const n=fig.node([500,110],'9','orange',20);
+            fig.link(a,n,colors.blue,'8 jobs/s');
+            fig.line([0,200],[10,200],colors.teal);
+            fig.text(300,190,'Bold',18,colors.red,'middle','bold');
+        """)
+        art=ElementTree.fromstring(figures.render(figure))
+        shaft=next(node for node in art.findall('{*}line') if node.get('stroke-width')=='3')
+        # The arrow leaves the right edge of the box and stops short of the circle.
+        self.assertAlmostEqual(float(shaft.get('x1')),224)
+        self.assertLess(float(shaft.get('x2')),480)
+        self.assertEqual(float(shaft.get('y1')),110)
+        labels={node.text:node for node in art.findall('{*}text')}
+        self.assertEqual(set(labels),{'Queue','9','8 jobs/s','Bold'})
+        self.assertLess(float(labels['8 jobs/s'].get('y')),110)
+        self.assertEqual(labels['Bold'].get('font-weight'),'700')
+        # A role name and a palette entry give the same colors as their literal values.
+        circle=art.find('{*}circle')
+        self.assertNotIn(circle.get('stroke'),('orange','#ffffff'))
+        self.assertTrue(all(node.get('stroke','#').startswith('#') for node in art.findall('{*}line')))
+
+    def test_four_matched_views_share_the_stated_size(self):
+        figure=dict(kind='vector',height=300,views=[{'label':name} for name in 'ABCD'],
+                    program="fig.text(w/2,h/2,Math.round(w)+' by '+Math.round(h),16);")
+        art=ElementTree.fromstring(figures.render(figure))
+        sizes={node.text for node in art.iter('{http://www.w3.org/2000/svg}text')}
+        self.assertIn('209 by 264',sizes)
+        for count,width in ((2,446),(3,288)):
+            two=dict(figure,views=figure['views'][:count])
+            self.assertIn(f'{width} by 264',{n.text for n in ElementTree.fromstring(figures.render(two)).iter('{http://www.w3.org/2000/svg}text')})
+
     def test_projected_axis_key_and_symbol_legend_use_their_lanes(self):
         figure=dict(kind='vector',height=240,program="""
             const p=fig.space3d([20,10,300,150],[[0,0,0],[2,2,2]]);
