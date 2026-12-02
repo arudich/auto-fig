@@ -122,14 +122,23 @@ class VectorTests(unittest.TestCase):
         svg,height=vector_layout(figure)
         art=ElementTree.fromstring(svg)
         look={node.text:node for node in art.iter('{http://www.w3.org/2000/svg}text')}
-        self.assertEqual((look['On the line'].get('stroke'),look['On the line'].get('paint-order')),('#ffffff','stroke'))
+        # A free label moves off the line to the nearest clear spot and needs no outline.
+        self.assertEqual((look['On the line'].get('stroke'),float(look['On the line'].get('y'))<150),(None,True))
         self.assertEqual(look['In the box'].get('stroke'),look['In the box'].getparent().find('{*}rect').get('fill')
                          if hasattr(look['In the box'],'getparent') else art.find('{*}rect').get('fill'))
         self.assertIsNone(look['Clear label'].get('stroke'))
         # The first mark starts at y=120, so the view starts 10 units above it.
         self.assertEqual((height,art.get('viewBox'),art.get('height')),(190,'0 110 1000 190','190'))
         import layout_audit
-        self.assertEqual(sorted(layout_audit.audit(svg)['crossed']),['In the box','On the line'])
+        self.assertEqual(layout_audit.audit(svg)['crossed'],['In the box'])
+        boxed=dict(figure,program=figure['program']+"fig.line([100,0],[100,300],colors.teal,2);fig.line([0,150],[100,150],colors.teal,2);for(let y=20;y<300;y+=12)fig.line([100,y],[900,y],colors.teal,1);")
+        hemmed=ElementTree.fromstring(vector_layout(boxed)[0])
+        still={node.text:node for node in hemmed.iter('{http://www.w3.org/2000/svg}text')}['On the line']
+        self.assertEqual((still.get('y'),still.get('paint-order')),('150','stroke'))
+        # A pale grid line through a label does not move it. The label keeps its outline.
+        grid=dict(kind='vector',height=200,program="fig.line([100,100],[900,100],'#dce5ec',2);fig.text(400,100,'On the grid',20);")
+        pale={node.text:node for node in ElementTree.fromstring(vector_layout(grid)[0]).iter('{http://www.w3.org/2000/svg}text')}['On the grid']
+        self.assertEqual((pale.get('y'),pale.get('paint-order')),('100','stroke'))
         embedded=vector_layout(figure,roles={})[1]
         self.assertEqual(embedded,300)
 

@@ -122,7 +122,7 @@ class LearningEvidenceTests(unittest.TestCase):
         if not browser_executable():
             self.skipTest(browser_unavailable())
         spec=dict(op='panel',id='main',kind='vector',title='Stroke Audit',height=220,program="""
-            fig.line([10,50],[900,50],'#253445',2);
+            draw('path',{d:'M10 50 L900 50',stroke:'#253445','stroke-width':2,fill:'none'});
             fig.text(330,50,'Over the Path',21);
             fig.line([10,130],[900,130],'#dce5ec',2);
             fig.text(330,130,'Over Light Grid',21);
@@ -132,5 +132,5 @@ class LearningEvidenceTests(unittest.TestCase):
             layout={}
             export({'commands':[spec]},Path(folder)/'stroke.png',layout=layout,stroke_audit=True)
             self.assertEqual(layout['panels'][0]['strokeLabelRisks'],
-                             [{'text':'Over the Path','primitive':'line'}])
+                             [{'text':'Over the Path','primitive':'path'}])
             self.assertEqual(layout['panels'][0]['croppedGeometryCount'],1)

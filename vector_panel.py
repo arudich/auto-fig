@@ -292,15 +292,19 @@ SVG_NS = 'http://www.w3.org/2000/svg'
 NUMBER = re.compile(r'-?\d*\.?\d+(?:e-?\d+)?')
 
 
-def _leaves(node, dx=0.0, dy=0.0):
+def _leaves(node, dx=0.0, dy=0.0, clip=None):
+    """Yield each drawn element with the offset of its view and the rectangle that view shows."""
+    if clip is None:
+        clip = (0.0, 0.0, float(node.get('width', 1000)), float(node.get('height', 1000)))
     for child in node:
         tag = child.tag.split('}')[-1]
         if tag == 'svg':
-            yield from _leaves(child, dx + float(child.get('x', 0)), dy + float(child.get('y', 0)))
+            x, y = dx + float(child.get('x', 0)), dy + float(child.get('y', 0))
+            yield from _leaves(child, x, y, (x, y, x + float(child.get('width', 0)), y + float(child.get('height', 0))))
         elif tag == 'g' and child.get('role') != 'img':
-            yield from _leaves(child, dx, dy)
+            yield from _leaves(child, dx, dy, clip)
         elif tag != 'defs':
-            yield tag, child, dx, dy
+            yield tag, child, dx, dy, clip
 
 
 def _crosses(a, b, box):
@@ -318,10 +322,22 @@ def _crosses(a, b, box):
     return True
 
 
+def _pale(color):
+    """A grid-line color: every channel light. The browser's stroke check uses the same threshold."""
+    color = (color or '').strip().lower()
+    if re.fullmatch(r'#[0-9a-f]{3}', color):
+        color = '#' + ''.join(c * 2 for c in color[1:])
+    if re.fullmatch(r'#[0-9a-f]{6}', color):
+        return all(int(color[i:i + 2], 16) > 168 for i in (1, 3, 5))
+    channels = re.fullmatch(r'rgba?\(([^)]*)\)', color)
+    return bool(channels) and all(float(v) > 168 for v in NUMBER.findall(channels.group(1))[:3])
+
+
 def finish_svg(svg, width, height, *, trim):
     """Keep text readable where a stroke runs through it, and close the empty band under the headline.
 
-    A label crossed by a line or curve gets an outline in the color behind it. With trim, the view
+    A free label that a dark line or curve crosses moves to the nearest clear spot. A label that
+    cannot move gets an outline in the color behind it. With trim, the view
     starts just above the first mark, so the gap between the headline and the figure is the same
     for every drawing. Shapes the renderer cannot measure leave the view as drawn.
     """
@@ -330,19 +346,19 @@ def finish_svg(svg, width, height, *, trim):
     root = ElementTree.fromstring(svg)
     number = lambda node, key: float(node.get(key, 0))
     texts, segments, fills, tops, measured = [], [], [], [], True
-    for tag, node, dx, dy in _leaves(root):
+    for tag, node, dx, dy, clip in _leaves(root):
         try:
             if tag == 'text':
                 label = ''.join(node.itertext())
                 box = text_box(node.attrib, label) if label.strip() else None
                 if box:
                     box = (box[0] + 3 + dx, box[1] + 2 + dy, box[2] - 3 + dx, box[3] - 2 + dy)
-                    texts.append((node, box))
+                    texts.append([node, box, clip])
                     tops.append(box[1])
             elif tag == 'line':
                 a = (number(node, 'x1') + dx, number(node, 'y1') + dy)
                 b = (number(node, 'x2') + dx, number(node, 'y2') + dy)
-                segments.append((a, b))
+                segments.append((a, b, _pale(node.get('stroke'))))
                 tops.append(min(a[1], b[1]))
             elif tag in ('polyline', 'polygon'):
                 values = [float(v) for v in NUMBER.findall(node.get('points', ''))]
@@ -350,7 +366,7 @@ def finish_svg(svg, width, height, *, trim):
                 if points:
                     tops.append(min(y for _, y in points))
                 if tag == 'polyline' and node.get('stroke', 'none') != 'none':
-                    segments.extend(zip(points, points[1:]))
+                    segments.extend((a, b, _pale(node.get('stroke'))) for a, b in zip(points, points[1:]))
             elif tag == 'rect':
                 x, y, w, h = (number(node, key) for key in ('x', 'y', 'width', 'height'))
                 tops.append(y + dy)
@@ -368,12 +384,40 @@ def finish_svg(svg, width, height, *, trim):
                 measured = False
         except (TypeError, ValueError):
             measured = False
-    for node, box in texts:
-        if node.get('stroke') or not any(_crosses(a, b, box) for a, b in segments):
+    overlap = lambda p, q: p[0] < q[2] and q[0] < p[2] and p[1] < q[3] and q[1] < p[3]
+    for item in texts:
+        node, box, clip = item
+        crossing = [pale for a, b, pale in segments if _crosses(a, b, box)]
+        if node.get('stroke') or not crossing:
             continue
         cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
         behind = [fill for x0, y0, x1, y1, fill in fills if x0 <= cx <= x1 and y0 <= cy <= y1
                   and fill not in ('none', 'transparent')]
+        w, h = box[2] - box[0], box[3] - box[1]
+        # A free label moves off a dark line to the nearest clear spot. A label inside a shape, one
+        # line of a fitted block, or a label that only a pale grid line crosses stays where it is.
+        if not behind and not node.get('font-family') and not all(crossing):
+            reach = 2.2 * h + .6 * w
+            near = [(a, b, pale) for a, b, pale in segments if min(a[0], b[0]) < box[2] + reach and max(a[0], b[0]) > box[0] - reach
+                    and min(a[1], b[1]) < box[3] + reach and max(a[1], b[1]) > box[1] - reach]
+            others = [other[1] for other in texts if other is not item]
+            steps = [(0, -.9 * h), (0, .9 * h), (0, -1.4 * h), (0, 1.4 * h), (-.35 * w, 0), (.35 * w, 0),
+                     (.6 * w, -.9 * h), (-.6 * w, -.9 * h), (.6 * w, .9 * h), (-.6 * w, .9 * h),
+                     (-.6 * w, 0), (.6 * w, 0), (0, -2 * h), (0, 2 * h)]
+            for mx, my in steps:
+                moved = (box[0] + mx, box[1] + my, box[2] + mx, box[3] + my)
+                if (moved[0] < clip[0] + 2 or moved[1] < clip[1] + 2 or moved[2] > clip[2] - 2 or moved[3] > clip[3] - 2
+                        or any(_crosses(a, b, moved) for a, b, pale in near if not pale)
+                        or any(overlap((moved[0] - 2, moved[1] - 2, moved[2] + 2, moved[3] + 2), other) for other in others)):
+                    continue
+                node.set('x', str(round(float(node.get('x', 0)) + mx, 2)))
+                node.set('y', str(round(float(node.get('y', 0)) + my, 2)))
+                item[1] = moved
+                break
+            else:
+                behind = ['#ffffff']
+            if item[1] is not box and not any(_crosses(a, b, item[1]) for a, b, pale in near):
+                continue
         node.attrib.update({'stroke': behind[-1] if behind else '#ffffff', 'stroke-width': '4',
                             'stroke-linejoin': 'round', 'paint-order': 'stroke'})
     start = int(min(tops) - 10) if trim and measured and tops else 0
