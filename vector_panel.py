@@ -57,6 +57,28 @@ def state_rows(panel):
     })
 
 
+INVALID_ESCAPE = re.compile(r'(?<!\\)((?:\\\\)*)\\(u(?![0-9A-Fa-f]{4}|\{[0-9A-Fa-f]+\})|x(?![0-9A-Fa-f]{2}))')
+
+
+def repair_math_escapes(source):
+    """Keep TeX such as \\underbrace or \\xrightarrow in a math label from becoming a syntax error.
+
+    In a JavaScript string, a backslash before u or x must begin a hex escape. Inside a $...$
+    span the author meant a TeX command, so the backslash is doubled. Other escapes are kept
+    and restore_math_labels handles the TeX words they consumed.
+    """
+    if '$' not in source or '\\' not in source:
+        return source
+
+    def literal(match):
+        text = match['string']
+        if not text:
+            return match[0]
+        return MATH_SPAN.sub(lambda span: INVALID_ESCAPE.sub(lambda m: m[1] + '\\\\' + m[2], span[0]), text)
+
+    return JS_LITERAL.sub(literal, source)
+
+
 def restore_math_labels(ctx, source, output):
     """Restore single TeX backslashes consumed by ordinary JavaScript string literals."""
     if '$' not in source or '\\' not in source:
@@ -253,6 +275,11 @@ def marks_svg(marks, canvas_height, *, canvas_width=1000, fit_labels=False):
                     attrs.setdefault(coord,attrs.pop(start))
         clean={}
         for k,v in attrs.items():
+            if v is None:
+                # JavaScript null means "no value". A missing fill would paint black.
+                if k not in ('fill','stroke'):
+                    continue
+                v='none'
             if type(v) not in (str,int,float):
                 raise ValueError('SVG attributes must be strings or numbers.')
             v=str(v)
@@ -322,7 +349,7 @@ if __name__=='__main__':
     try:
         ctx.eval(PRELUDE)
         ctx.eval(Path(__file__).with_name('vector_tools.js').read_text())
-        source = sys.stdin.read()
+        source = repair_math_escapes(sys.stdin.read())
         ctx.eval('(()=>{'+source+'\n})()')
         output=ctx.eval('JSON.stringify(marks)')
         if not isinstance(output,str) or len(output)>1500000:

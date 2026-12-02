@@ -67,6 +67,9 @@ const fig = (() => {
     draw('rect',attributes);
   }
   function path(points, color = ink, fill = 'none', weight = 3, lineTag = 'polyline') {
+    if (color == null) color = ink;
+    if (fill == null || fill === false) fill = 'none';
+    if (weight == null) weight = 3;
     if (typeof fill === 'number') {
       weight = fill;
       fill = 'none';
@@ -483,7 +486,7 @@ const fig = (() => {
       if (!position(a) || !position(b) || a.some((value,i)=>value>=b[i]))
         throw Error('A 3D box needs distinct lower and upper corners.');
       const points = vertices(a,b);
-      if (fill === 'none') {
+      if (fill == null || fill === false || fill === 'none') {
         for (let i=0;i<8;i++) {
           for (const bit of [1,2,4]) if (!(i&bit)) line(at(points[i]),at(points[i|bit]),color,1.8);
         }

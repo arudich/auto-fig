@@ -572,3 +572,30 @@ class VectorTests(unittest.TestCase):
         self.assertEqual(mark.get('rx'), '8')
         with self.assertRaisesRegex(ValueError,'Unsupported vector element or attribute'):
             figures.render(dict(panel,program="fig.rect({x:20,onclick:'x'});"))
+
+    def test_null_fill_draws_an_unfilled_path_instead_of_failing(self):
+        # Claude passed null for "no fill" in a live comparison draw of a matched filter.
+        panel=dict(kind='vector',height=240,program="""
+            const f=fig.axes([40,10,400,200],{x:[0,4],y:[0,4]});
+            f.path([[0,0],[2,3],[4,1]],colors.blue.ink,null,3);
+            fig.path([[500,20],[600,120]],colors.teal.ink,null,2);
+            draw('rect',{x:700,y:20,width:40,height:40,fill:'#eee',stroke:null,rx:null});""")
+        root=ElementTree.fromstring(figures.render(panel))
+        lines=[n for n in root.iter() if n.tag.endswith('}polyline')]
+        self.assertEqual(len(lines),2)
+        self.assertFalse([n for n in root.iter() if n.tag.endswith('}polygon')])
+        self.assertTrue(all(n.get('fill')=='none' for n in lines))
+        rect=[n for n in root.iter() if n.tag.endswith('}rect') and n.get('fill')=='#eee'][0]
+        self.assertEqual((rect.get('stroke'),rect.get('rx')),('none',None))
+
+    def test_tex_commands_starting_with_u_or_x_in_math_labels_parse(self):
+        # Sol wrote \underbrace with a single backslash inside a JavaScript string.
+        panel=dict(kind='vector',height=200,program=r"""
+            fig.text(40,60,'$\underbrace{a+b}_{n}$',24,'#222','start');
+            fig.text(40,140,'café \x41',20,'#222','start');""")
+        root=ElementTree.fromstring(figures.render(panel))
+        labels=[n.get('aria-label') or n.text for n in root.iter() if n.get('aria-label') or n.text]
+        self.assertIn(r'$\underbrace{a+b}_{n}$',labels)
+        self.assertIn('café A',labels)
+        with self.assertRaisesRegex(ValueError,'Vector calculation failed'):
+            figures.render(dict(panel,program=r"fig.text(40,60,'plain \u bad',20,'#222','start');"))
