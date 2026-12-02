@@ -1,0 +1,131 @@
+{
+ "schema": "autofig.model-comparison.v1",
+ "id": "sol-20261202T135700498631Z",
+ "arm": "sol",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "room": "pulse-alignment",
+ "revision": "381a4f72-ac04-4a3a-a27d-1a600ff98559",
+ "title": "How Does a Matched Filter Find a Pulse in Noise?",
+ "question": "How does a matched filter locate a pulse in noise?",
+ "dataCase": null,
+ "harnessRevision": "8f44879bc673",
+ "timeLimitSeconds": 300,
+ "inputSha256": "054a6e38a85fde803cfea45c0e16f0787dc2a9cb6cc0b09a19c446dc025f112d",
+ "instructionsSha256": "93e6e3b425fe74f6dcd82be9caaf68b07a16f3d610e31bc6eaca009352a3a754",
+ "started": "2026-12-02T13:57:00.500562+00:00",
+ "usage": {
+  "input_tokens": 2779,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1321,
+  "output_tokens_details": {
+   "reasoning_tokens": 324
+  },
+  "total_tokens": 4100,
+  "attribution": {
+   "items": {
+    "msg_0d89ca3f81d0bc4e016b1023acf39487d28f2745a4a39df53b": {
+     "input_tokens": 50,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 50,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0d89ca3f81d0bc4e016b1023b6172087d2b699d661875e9e31": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 997,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 997
+      }
+     ]
+    },
+    "rs_0d89ca3f81d0bc4e016b1023b5fd9887d28930069c2573573e": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 324
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 2727,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [],
+ "rejected": [
+  {
+   "command": {
+    "op": "panel",
+    "id": "main",
+    "kind": "vector",
+    "headline": "How Does a Matched Filter Locate a Pulse in Noise?",
+    "height": 485,
+    "data": {
+     "samples": [
+      1.2,
+      -1.6,
+      0.4,
+      1.6,
+      -0.7,
+      -1.4,
+      1.2,
+      0.8,
+      -1.9,
+      1.1,
+      -0.2,
+      -0.8,
+      1.3,
+      1.7,
+      -2.3,
+      -0.8,
+      1.6,
+      -0.5,
+      -1.1,
+      1.8,
+      -1.2,
+      0.7,
+      -0.8
+     ],
+     "template": [
+      1,
+      2,
+      -2,
+      -1
+     ],
+     "trial": 3
+    },
+    "program": "const {samples:s,template:p,trial}=data; const r=s.slice(0,s.length-p.length+1).map((_,k)=>p.reduce((a,v,j)=>a+v*s[k+j],0)); const peak=r.indexOf(Math.max(...r)); const ink=colors.black.ink, muted=colors.neutral.ink, blue=colors.blue.ink, teal=colors.teal.ink; const L=66,R=w-45,X=k=>L+(R-L)*k/(s.length-1), dx=X(1)-X(0), A=v=>147-19*v,B=v=>325-6.55*v; const head=(x,y,width,t,c=ink)=>fig.textBox([x,y,width,28],t,{size:21,color:c,weight:700}); head(L,13,350,'Noisy Input'); head(w-450,13,405,'Known Pulse: $[+1,+2,-2,-1]$',teal); const window=(k,fill)=>draw('rect',{x:X(k)-dx*.42,y:91,width:dx*(p.length-1+.84),height:105,rx:7,fill}); window(trial,colors.blue.fill);window(peak,colors.teal.fill); fig.text(X(trial+1.5),75,'Trial Window',18,blue,'middle');fig.text(X(peak+1.5),75,'Pulse-Aligned Window',18,teal,'middle'); fig.guide([X(trial),196],[X(trial),381],blue);fig.guide([X(peak),196],[X(peak),381],teal); fig.line([L-10,A(0)],[R+10,A(0)],muted,1); fig.text(L-23,A(0)+5,'0',14,muted,'end'); s.forEach((v,k)=>{const c=k>=peak&&k<peak+p.length?teal:k>=trial&&k<trial+p.length?blue:muted;fig.line([X(k),A(0)],[X(k),A(v)],c,2);fig.circle(X(k),A(v),4,c);}); head(L,213,345,'Match Score at Each Start'); fig.line([L-10,B(0)],[R+10,B(0)],muted,1);fig.text(L-23,B(0)+5,'0',14,muted,'end'); fig.path(r.map((v,k)=>[X(k),B(v)]),muted,'none',2);r.forEach((v,k)=>fig.circle(X(k),B(v),k===peak||k===trial?6:3,k===peak?teal:k===trial?blue:muted)); fig.text(X(trial)+10,B(r[trial])-13,r[trial].toFixed(1),17,blue,'start');head(X(peak)+15,B(r[peak])-17,340,`Peak ${r[peak].toFixed(1)} → Start at Sample ${peak}`,teal); fig.line([L,381],[R,381],muted,1);[0,trial,6,9,peak,15,18,22].forEach(k=>{const c=k===peak?teal:k===trial?blue:muted;fig.line([X(k),381],[X(k),387],c,1);fig.text(X(k),406,String(k),16,c,'middle');});fig.text((L+R)/2,428,'Sample Index',16,muted,'middle');fig.textBox([L,443,R-L,31],'$r[k]=\\\\sum_{j=0}^{3}x[k+j]p[j]$   ·   Slide the pulse template. Multiply and add at each start.',{size:20,color:ink,weight:500});"
+   },
+   "message": "Give '$r[k]=\\\\sum_{j=0}^{3}x[k+j]p[j]$   ·   Slide the pulse template. ' a larger textBox or shorten the label."
+  }
+ ],
+ "firstTextMs": 9623,
+ "state": "finished",
+ "totalMs": 28195,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"How Does a Matched Filter Locate a Pulse in Noise?\",\n  \"height\": 485,\n  \"data\": {\n    \"samples\": [1.2,-1.6,0.4,1.6,-0.7,-1.4,1.2,0.8,-1.9,1.1,-0.2,-0.8,1.3,1.7,-2.3,-0.8,1.6,-0.5,-1.1,1.8,-1.2,0.7,-0.8],\n    \"template\": [1,2,-2,-1],\n    \"trial\": 3\n  },\n  \"program\": \"const {samples:s,template:p,trial}=data; const r=s.slice(0,s.length-p.length+1).map((_,k)=>p.reduce((a,v,j)=>a+v*s[k+j],0)); const peak=r.indexOf(Math.max(...r)); const ink=colors.black.ink, muted=colors.neutral.ink, blue=colors.blue.ink, teal=colors.teal.ink; const L=66,R=w-45,X=k=>L+(R-L)*k/(s.length-1), dx=X(1)-X(0), A=v=>147-19*v,B=v=>325-6.55*v; const head=(x,y,width,t,c=ink)=>fig.textBox([x,y,width,28],t,{size:21,color:c,weight:700}); head(L,13,350,'Noisy Input'); head(w-450,13,405,'Known Pulse: $[+1,+2,-2,-1]$',teal); const window=(k,fill)=>draw('rect',{x:X(k)-dx*.42,y:91,width:dx*(p.length-1+.84),height:105,rx:7,fill}); window(trial,colors.blue.fill);window(peak,colors.teal.fill); fig.text(X(trial+1.5),75,'Trial Window',18,blue,'middle');fig.text(X(peak+1.5),75,'Pulse-Aligned Window',18,teal,'middle'); fig.guide([X(trial),196],[X(trial),381],blue);fig.guide([X(peak),196],[X(peak),381],teal); fig.line([L-10,A(0)],[R+10,A(0)],muted,1); fig.text(L-23,A(0)+5,'0',14,muted,'end'); s.forEach((v,k)=>{const c=k>=peak&&k<peak+p.length?teal:k>=trial&&k<trial+p.length?blue:muted;fig.line([X(k),A(0)],[X(k),A(v)],c,2);fig.circle(X(k),A(v),4,c);}); head(L,213,345,'Match Score at Each Start'); fig.line([L-10,B(0)],[R+10,B(0)],muted,1);fig.text(L-23,B(0)+5,'0',14,muted,'end'); fig.path(r.map((v,k)=>[X(k),B(v)]),muted,'none',2);r.forEach((v,k)=>fig.circle(X(k),B(v),k===peak||k===trial?6:3,k===peak?teal:k===trial?blue:muted)); fig.text(X(trial)+10,B(r[trial])-13,r[trial].toFixed(1),17,blue,'start');head(X(peak)+15,B(r[peak])-17,340,`Peak ${r[peak].toFixed(1)} → Start at Sample ${peak}`,teal); fig.line([L,381],[R,381],muted,1);[0,trial,6,9,peak,15,18,22].forEach(k=>{const c=k===peak?teal:k===trial?blue:muted;fig.line([X(k),381],[X(k),387],c,1);fig.text(X(k),406,String(k),16,c,'middle');});fig.text((L+R)/2,428,'Sample Index',16,muted,'middle');fig.textBox([L,443,R-L,31],'$r[k]=\\\\\\\\sum_{j=0}^{3}x[k+j]p[j]$   ·   Slide the pulse template. Multiply and add at each start.',{size:20,color:ink,weight:500});\"\n}"
+}

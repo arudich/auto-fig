@@ -1,0 +1,38 @@
+{
+ "schema": "autofig.model-comparison.v1",
+ "arm": "claude",
+ "model": "claude-opus-5-5",
+ "effort": "high",
+ "room": "pulse-alignment",
+ "revision": "381a4f72-ac04-4a3a-a27d-1a600ff98559",
+ "title": "How Does a Matched Filter Find a Pulse in Noise?",
+ "question": "How does a matched filter locate a pulse in noise?",
+ "dataCase": null,
+ "inputSha256": "054a6e38a85fde803cfea45c0e16f0787dc2a9cb6cc0b09a19c446dc025f112d",
+ "instructionsSha256": "93e6e3b425fe74f6dcd82be9caaf68b07a16f3d610e31bc6eaca009352a3a754",
+ "rawOutput": "```json\n{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"A Matched Filter Finds a Hidden Pulse by Sliding Its Known Shape\",\"height\":840,\"program\":\"let a=12345;const rnd=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};const g=()=>{const u=rnd()||1e-9,v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};const N=200,L=21,H=10,c=100,sig=0.9,A=1.2;const s=[];for(let k=0;k<L;k++)s.push(Math.sin(Math.PI*(k+0.5)/L));const E=s.reduce((p,q)=>p+q*q,0);const r=[];for(let t=0;t<N;t++){let v=sig*g();const k=t-(c-H);if(k>=0&&k<L)v+=A*s[k];r.push(v);}const y=[];for(let t=H;t<N-H;t++){let acc=0;for(let k=0;k<L;k++)acc+=s[k]*r[t-H+k];y.push([t,acc]);}let pk=y[0];for(const q of y)if(q[1]>pk[1])pk=q;const thr=3*sig*Math.sqrt(E);const wrong=y[40-H];const blue=colors.blue.ink,orange=colors.orange.ink,teal=colors.teal.ink,red=colors.red.ink,gray=colors.neutral.ink;const fT=fig.axes([40,10,290,210],{x:[0,20],y:[-0.2,1.3],title:'1 · Known pulse shape s[k]',xLabel:'k (samples)',xTicks:[0,10,20],yTicks:[0,1]});fT.path(s.map((v,k)=>[k,v]),orange,null,3);fig.textBox([380,30,580,180],'The receiver knows the pulse shape, not its arrival time.\\\\nSlide the template along the input. At each shift t, multiply sample by sample and sum:\\\\ny[t] = Σₖ s[k] · r[t−10+k]',{size:19,color:colors.black?colors.black.ink:'#222',weight:500,align:'left'});const fR=fig.axes([40,250,920,250],{x:[0,199],y:[-3.5,4],title:'2 · Received r[t]: the pulse at t = 100 is buried in noise (σ = 0.9)',xLabel:'Sample t',xTicks:[0,40,100,160,199],yTicks:[-3,0,3]});fR.path(r.map((v,t)=>[t,v]),blue,null,1.5);fR.path(s.map((v,k)=>[40-H+k,A*v]),gray,null,3);fR.path(s.map((v,k)=>[c-H+k,A*v]),orange,null,3.5);fig.callout(fR.at(40,A+0.2),'Shift 40: shapes disagree',gray);fig.callout(fR.at(c,A+0.3),'Shift 100: shapes line up',orange);const fY=fig.axes([40,540,920,290],{x:[0,199],y:[-10,18],title:'3 · Matched-filter output y[t]: noise averages out, the pulse adds up',xLabel:'Shift t (template center)',xTicks:[0,40,100,160,199],yTicks:[-8,0,8,16]});fY.guide([0,thr],[199,thr],red);fig.text(fY.at(150,thr)[0],fY.at(150,thr)[1]-8,'Detection threshold = 3 × noise level',15,red,'middle');fY.path(y,teal,null,2.5);fig.circle(fY.at(wrong[0],wrong[1])[0],fY.at(wrong[0],wrong[1])[1],6,gray);fig.callout(fY.at(wrong[0],wrong[1]),'Small sum: '+wrong[1].toFixed(1),gray);fig.circle(fY.at(pk[0],pk[1])[0],fY.at(pk[0],pk[1])[1],7,orange);fig.callout(fY.at(pk[0],pk[1]),'Peak '+pk[1].toFixed(1)+' at t = '+pk[0]+' → pulse located',orange);fig.guide(fR.at(pk[0],-3.5),fY.at(pk[0],pk[1]),orange);\"}\n```",
+ "usage": {
+  "input_tokens": 80,
+  "output_tokens": 4117,
+  "cache_creation_input_tokens": 4351,
+  "cache_read_input_tokens": 0
+ },
+ "id": "claude-20261202T140144897075Z-replay",
+ "replayOf": "claude-20261202T135700497977Z",
+ "harnessRevision": "8f44879bc673",
+ "started": "2026-12-02T14:01:44.897451+00:00",
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "A Matched Filter Finds a Hidden Pulse by Sliding Its Known Shape",
+   "height": 840,
+   "program": "let a=12345;const rnd=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};const g=()=>{const u=rnd()||1e-9,v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};const N=200,L=21,H=10,c=100,sig=0.9,A=1.2;const s=[];for(let k=0;k<L;k++)s.push(Math.sin(Math.PI*(k+0.5)/L));const E=s.reduce((p,q)=>p+q*q,0);const r=[];for(let t=0;t<N;t++){let v=sig*g();const k=t-(c-H);if(k>=0&&k<L)v+=A*s[k];r.push(v);}const y=[];for(let t=H;t<N-H;t++){let acc=0;for(let k=0;k<L;k++)acc+=s[k]*r[t-H+k];y.push([t,acc]);}let pk=y[0];for(const q of y)if(q[1]>pk[1])pk=q;const thr=3*sig*Math.sqrt(E);const wrong=y[40-H];const blue=colors.blue.ink,orange=colors.orange.ink,teal=colors.teal.ink,red=colors.red.ink,gray=colors.neutral.ink;const fT=fig.axes([40,10,290,210],{x:[0,20],y:[-0.2,1.3],title:'1 · Known pulse shape s[k]',xLabel:'k (samples)',xTicks:[0,10,20],yTicks:[0,1]});fT.path(s.map((v,k)=>[k,v]),orange,null,3);fig.textBox([380,30,580,180],'The receiver knows the pulse shape, not its arrival time.\\nSlide the template along the input. At each shift t, multiply sample by sample and sum:\\ny[t] = Σₖ s[k] · r[t−10+k]',{size:19,color:colors.black?colors.black.ink:'#222',weight:500,align:'left'});const fR=fig.axes([40,250,920,250],{x:[0,199],y:[-3.5,4],title:'2 · Received r[t]: the pulse at t = 100 is buried in noise (σ = 0.9)',xLabel:'Sample t',xTicks:[0,40,100,160,199],yTicks:[-3,0,3]});fR.path(r.map((v,t)=>[t,v]),blue,null,1.5);fR.path(s.map((v,k)=>[40-H+k,A*v]),gray,null,3);fR.path(s.map((v,k)=>[c-H+k,A*v]),orange,null,3.5);fig.callout(fR.at(40,A+0.2),'Shift 40: shapes disagree',gray);fig.callout(fR.at(c,A+0.3),'Shift 100: shapes line up',orange);const fY=fig.axes([40,540,920,290],{x:[0,199],y:[-10,18],title:'3 · Matched-filter output y[t]: noise averages out, the pulse adds up',xLabel:'Shift t (template center)',xTicks:[0,40,100,160,199],yTicks:[-8,0,8,16]});fY.guide([0,thr],[199,thr],red);fig.text(fY.at(150,thr)[0],fY.at(150,thr)[1]-8,'Detection threshold = 3 × noise level',15,red,'middle');fY.path(y,teal,null,2.5);fig.circle(fY.at(wrong[0],wrong[1])[0],fY.at(wrong[0],wrong[1])[1],6,gray);fig.callout(fY.at(wrong[0],wrong[1]),'Small sum: '+wrong[1].toFixed(1),gray);fig.circle(fY.at(pk[0],pk[1])[0],fY.at(pk[0],pk[1])[1],7,orange);fig.callout(fY.at(pk[0],pk[1]),'Peak '+pk[1].toFixed(1)+' at t = '+pk[0]+' → pulse located',orange);fig.guide(fR.at(pk[0],-3.5),fY.at(pk[0],pk[1]),orange);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "state": "finished",
+ "fencesStripped": true
+}
