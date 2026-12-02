@@ -1,0 +1,28 @@
+{
+ "title": "Renderer Replay: Seven Transfer-Check Figures After Labels Move Off Dark Lines",
+ "question": "When the renderer moves a label that a dark line or curve crosses, do the figures the reader marked for text over a plot look clearer? The drawing commands are the saved pilot-4 commands. No model drew anything here.",
+ "findings": [
+  "Seven saved pilot-4 commands were rendered again with the label mover. Five are the figures whose glance note named text over a plot or an arrow. Two Jacobian figures had no such note and are here to show any harm from a move.",
+  "A label moved in 5 of the 7 figures (7 labels). On bode--studio--claude (glance score 2), “Corner ω_c: −3 dB” and “one decade → −20 dB” left the curve and the guide line. On pca--studio--claude--replay, “PC1: most variance” left the PC1 line. On pca--primitives--claude, “lost: PC2 offset” left the dashed line.",
+  "Still on a line: “Fast input 100ω_c: −40 dB” on the Bode curve, with the curve and two guide lines around it, and “lost: 0.6 along PC2” on the PC1 line. Both keep a white outline.",
+  "Nothing changed on pca--primitives--sol or prefix-scan--primitives--sol. Their notes are about text over dots, text that leaves a box, and text over an arrow drawn as a path. The mover does not measure those.",
+  "On jacobian--studio--claude the typeset label “gap 0.32 = 2h²” is still crossed by the curved edge. The mover does not move typeset math.",
+  "The first replay put “Corner Lift” on top of the typeset formula below it on jacobian--primitives--sol, because the mover did not count a typeset formula as an obstacle. That is fixed with a regression test, and the figure shown here is the render after the fix.",
+  "Across all 82 saved custom drawings in pilot-2, pilot-3 and pilot-4, every figure rendered, 37 labels moved in 19 figures, and 104 labels kept an outline in place. The slowest render took 0.47 s."
+ ],
+ "limits": [
+  "These are renderer replays of commands the reader has already seen. They are not fresh draws, and the reader has not scored them.",
+  "Claude looked at 5 of the 19 saved figures in which a label moved. The other 14 were checked only by the geometric rule: inside the view, off dark lines, clear of other labels and formulas.",
+  "A label moves at most about two label heights or 0.6 of its width. The check is geometric: it cannot tell whether a moved label still reads as belonging to its mark.",
+  "No figure here is graded by Claude."
+ ],
+ "inference": {
+  "dynamic-programming": "The best payout comes from comparing, for each job, taking it plus the best compatible earlier result against skipping it.",
+  "bode": "A first-order low-pass filter passes slow inputs and attenuates fast ones in proportion to frequency above its corner.",
+  "jacobian": "Near a point, a nonlinear map acts like its Jacobian: a small square becomes a parallelogram.",
+  "pca": "The first principal direction is the one along which the readings vary most, and projecting onto it keeps most of the variation.",
+  "cfl": "Information must not cross more than one cell per step, so a finer grid needs a smaller time step.",
+  "prefix-scan": "An up-sweep builds partial sums and a down-sweep distributes them, so each output is the sum of the values before it."
+ },
+ "grades": {}
+}

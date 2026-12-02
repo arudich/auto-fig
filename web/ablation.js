@@ -71,6 +71,7 @@ function cell(run,replay){
   const label=`${MODELS[run.model]}, ${ARMS[run.arm]}, ${run.prompt}`;
   box.append(run.hasPng?figure(run,label):el('div',{className:'nofig',textContent:'No figure. '+why(run)}));
   const g=grades[run.run], meta=el('div',{className:'meta'});
+  if(run.replayOf)meta.append('Renderer replay of the saved command in '+run.replayOf+'. The numbers below are from the original draw.',el('br'));
   if(g)meta.append(el('span',{className:'tag '+g.grade,textContent:GRADES[g.grade]}),g.note,el('br'));
   const look=data.glances[run.run];
   if(look)meta.append(el('span',{className:'tag glance'+look.score,textContent:`Your glance: ${look.score} of 5`}),look.note?'“'+look.note+'”':'',el('br'));
@@ -88,7 +89,8 @@ function cell(run,replay){
 }
 
 function prompts(){
-  const live=data.runs.filter(r=>!r.replayOf);
+  // A replay whose source draw is in another study is shown as its own figure.
+  const live=data.runs.filter(r=>!r.replayOf||!data.runs.some(s=>s.run+'.json'===r.replayOf));
   const arms=Object.keys(ARMS).filter(a=>live.some(r=>r.arm===a));
   const ids=[...new Set(live.map(r=>r.prompt))];
   $('prompts').replaceChildren(...ids.map(id=>{

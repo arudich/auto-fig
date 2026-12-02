@@ -1,0 +1,52 @@
+{
+ "prompt": "pca",
+ "domain": "Statistical learning",
+ "passage": "A cloud of sensor readings has one direction with much more variation than the others. PCA centers the readings, then chooses orthogonal directions of decreasing projected variance. What information survives a one-dimensional encoding?",
+ "arm": "studio",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "2121f32c98c6",
+ "instructionsSha256": "1ffb1ec7a7cacfa08bdacccab732a100e1c8e652b080a41979b68ca0ab4fcda4",
+ "instructionChars": 5070,
+ "started": "2026-12-02T19:30:58.333607+00:00",
+ "usage": {
+  "input_tokens": 182,
+  "output_tokens": 4375,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1833
+ },
+ "firstTextMs": 24633,
+ "totalMs": 40936,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"PCA's 1-D Code Keeps Each Reading's Position Along the Main Axis\",\"height\":500,\"program\":\"let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};const gauss=()=>{const a=Math.max(rnd(),1e-6),b=rnd();return Math.sqrt(-2*Math.log(a))*Math.cos(2*Math.PI*b)};\\nconst u=[0.866,0.5],v=[-0.5,0.866];\\nconst pts=[];for(let i=0;i<44;i++){let t=Math.max(-3.3,Math.min(3.3,1.6*gauss()));let s=Math.max(-0.9,Math.min(0.9,0.35*gauss()));pts.push({t,s,x:t*u[0]+s*v[0],y:t*u[1]+s*v[1]});}\\n// Left panel\\nfig.text(280,28,'Centered Readings With Principal Axes',17,colors.black,'middle','bold');\\nconst f=fig.frame([40,60,480,360],[-4,4],[-3,3]);\\nfig.rect({x:40,y:60,width:480,height:360,fill:'none',stroke:colors.neutral.fill,rx:4});\\nf.line([-4,0],[4,0],colors.neutral.fill,1);f.line([0,-3],[0,3],colors.neutral.fill,1);\\nfig.text(510,440,'Sensor 1 − mean (°C) →',13,colors.neutral.ink,'end');\\nfig.text(50,74,'↑ Sensor 2 − mean (°C)',13,colors.neutral.ink,'start');\\nf.line([-3.9,-2.25],[3.9,2.25],colors.teal.ink,2);\\nf.line([1.25,-2.17],[-1.25,2.17],colors.purple.ink,2);\\nconst p1=f.at(3.9,2.25);fig.text(p1[0]-6,p1[1]+16,'PC1: most variance',13,colors.teal.ink,'end','bold');\\nconst p2=f.at(-1.25,2.17);fig.text(p2[0]+8,p2[1]+4,'PC2 ⟂ PC1',13,colors.purple.ink,'start','bold');\\nfor(const p of pts){const c=f.at(p.x,p.y);fig.circle(c[0],c[1],3.5,colors.neutral.ink);}\\nconst o=f.at(0,0);fig.circle(o[0],o[1],5,colors.black);fig.text(o[0]+8,o[1]+16,'mean',12,colors.black,'start');\\n// Reading R\\nconst R=[2.2*u[0]+0.6*v[0],2.2*u[1]+0.6*v[1]],Rh=[2.2*u[0],2.2*u[1]];\\nconst cR=f.at(R[0],R[1]),cH=f.at(Rh[0],Rh[1]);\\nfig.line(o,cH,colors.teal.ink,5);\\nfig.guide(cR,cH,colors.red.ink);\\ndraw('circle',{cx:cH[0],cy:cH[1],r:6,fill:'white',stroke:colors.teal.ink,'stroke-width':2});\\nfig.circle(cR[0],cR[1],7,colors.orange.ink);\\nfig.text(cR[0]-12,cR[1]-6,'R',16,colors.orange.ink,'end','bold');\\nfig.text(cR[0]+12,cR[1]-14,'lost: 0.6 along PC2',12,colors.red.ink,'start');\\nfig.text(cH[0]+12,cH[1]+16,'R̂ = mean + 2.2·PC1',12,colors.teal.ink,'start');\\nconst mid=f.at(1.1*u[0],1.1*u[1]);fig.text(mid[0]+10,mid[1]+18,'z = 2.2',13,colors.teal.ink,'start','bold');\\n// divider\\nfig.line([565,20],[565,480],colors.neutral.fill,1);\\n// Right panel\\nfig.text(780,28,'The 1-D Code: One Score per Reading',17,colors.black,'middle','bold');\\nfig.text(780,70,'$z = (x - \\\\bar{x})\\\\cdot u_1$  (°C)',14,colors.black,'middle');\\nconst X=z=>600+(z+4)/8*360;\\nfig.line([600,140],[960,140],colors.neutral.ink,1.5);\\nfor(const z of [-4,-2,0,2,4]){fig.line([X(z),140],[X(z),146],colors.neutral.ink,1);fig.text(X(z),160,String(z),11,colors.neutral.ink,'middle');}\\nfor(const p of pts){fig.line([X(p.t),128],[X(p.t),140],colors.neutral.ink,1.5);}\\nfig.line([X(2.2),112],[X(2.2),140],colors.orange.ink,3);\\nfig.text(X(2.2),102,'R → z = 2.2',13,colors.orange.ink,'middle','bold');\\nfig.textBox([595,190,375,46],'Kept: where R sits along PC1, so R̂ lands near R',{size:14,color:colors.teal.ink,align:'left',weight:'bold'});\\nfig.textBox([595,240,375,46],'Lost: R’s small PC2 offset (0.6 °C) — every reading collapses onto the line',{size:14,color:colors.red.ink,align:'left'});\\nfig.text(600,322,'Share of total variance in the readings',13,colors.black,'start','bold');\\nfig.rect({x:600,y:340,width:342,height:30,fill:colors.teal.fill,stroke:colors.teal.ink,rx:3});\\nfig.rect({x:942,y:340,width:18,height:30,fill:colors.red.fill,stroke:colors.red.ink,rx:3});\\nfig.text(600,390,'≈95% kept by PC1',13,colors.teal.ink,'start','bold');\\nfig.text(960,390,'≈5% lost (PC2)',13,colors.red.ink,'end');\\nfig.textBox([595,415,375,50],'One number per reading keeps the dominant trend; the thin spread across it is discarded.',{size:13,color:colors.black,align:'left'});\"}",
+ "costUsd": 0.0886,
+ "codeChars": 3802,
+ "helpers": [
+  "circle",
+  "frame",
+  "line",
+  "text"
+ ],
+ "replayOf": "pilot-4/runs/pca--studio--claude--replay.json",
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "PCA's 1-D Code Keeps Each Reading's Position Along the Main Axis",
+   "height": 500,
+   "program": "let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};const gauss=()=>{const a=Math.max(rnd(),1e-6),b=rnd();return Math.sqrt(-2*Math.log(a))*Math.cos(2*Math.PI*b)};\nconst u=[0.866,0.5],v=[-0.5,0.866];\nconst pts=[];for(let i=0;i<44;i++){let t=Math.max(-3.3,Math.min(3.3,1.6*gauss()));let s=Math.max(-0.9,Math.min(0.9,0.35*gauss()));pts.push({t,s,x:t*u[0]+s*v[0],y:t*u[1]+s*v[1]});}\n// Left panel\nfig.text(280,28,'Centered Readings With Principal Axes',17,colors.black,'middle','bold');\nconst f=fig.frame([40,60,480,360],[-4,4],[-3,3]);\nfig.rect({x:40,y:60,width:480,height:360,fill:'none',stroke:colors.neutral.fill,rx:4});\nf.line([-4,0],[4,0],colors.neutral.fill,1);f.line([0,-3],[0,3],colors.neutral.fill,1);\nfig.text(510,440,'Sensor 1 − mean (°C) →',13,colors.neutral.ink,'end');\nfig.text(50,74,'↑ Sensor 2 − mean (°C)',13,colors.neutral.ink,'start');\nf.line([-3.9,-2.25],[3.9,2.25],colors.teal.ink,2);\nf.line([1.25,-2.17],[-1.25,2.17],colors.purple.ink,2);\nconst p1=f.at(3.9,2.25);fig.text(p1[0]-6,p1[1]+16,'PC1: most variance',13,colors.teal.ink,'end','bold');\nconst p2=f.at(-1.25,2.17);fig.text(p2[0]+8,p2[1]+4,'PC2 ⟂ PC1',13,colors.purple.ink,'start','bold');\nfor(const p of pts){const c=f.at(p.x,p.y);fig.circle(c[0],c[1],3.5,colors.neutral.ink);}\nconst o=f.at(0,0);fig.circle(o[0],o[1],5,colors.black);fig.text(o[0]+8,o[1]+16,'mean',12,colors.black,'start');\n// Reading R\nconst R=[2.2*u[0]+0.6*v[0],2.2*u[1]+0.6*v[1]],Rh=[2.2*u[0],2.2*u[1]];\nconst cR=f.at(R[0],R[1]),cH=f.at(Rh[0],Rh[1]);\nfig.line(o,cH,colors.teal.ink,5);\nfig.guide(cR,cH,colors.red.ink);\ndraw('circle',{cx:cH[0],cy:cH[1],r:6,fill:'white',stroke:colors.teal.ink,'stroke-width':2});\nfig.circle(cR[0],cR[1],7,colors.orange.ink);\nfig.text(cR[0]-12,cR[1]-6,'R',16,colors.orange.ink,'end','bold');\nfig.text(cR[0]+12,cR[1]-14,'lost: 0.6 along PC2',12,colors.red.ink,'start');\nfig.text(cH[0]+12,cH[1]+16,'R̂ = mean + 2.2·PC1',12,colors.teal.ink,'start');\nconst mid=f.at(1.1*u[0],1.1*u[1]);fig.text(mid[0]+10,mid[1]+18,'z = 2.2',13,colors.teal.ink,'start','bold');\n// divider\nfig.line([565,20],[565,480],colors.neutral.fill,1);\n// Right panel\nfig.text(780,28,'The 1-D Code: One Score per Reading',17,colors.black,'middle','bold');\nfig.text(780,70,'$z = (x - \\bar{x})\\cdot u_1$  (°C)',14,colors.black,'middle');\nconst X=z=>600+(z+4)/8*360;\nfig.line([600,140],[960,140],colors.neutral.ink,1.5);\nfor(const z of [-4,-2,0,2,4]){fig.line([X(z),140],[X(z),146],colors.neutral.ink,1);fig.text(X(z),160,String(z),11,colors.neutral.ink,'middle');}\nfor(const p of pts){fig.line([X(p.t),128],[X(p.t),140],colors.neutral.ink,1.5);}\nfig.line([X(2.2),112],[X(2.2),140],colors.orange.ink,3);\nfig.text(X(2.2),102,'R → z = 2.2',13,colors.orange.ink,'middle','bold');\nfig.textBox([595,190,375,46],'Kept: where R sits along PC1, so R̂ lands near R',{size:14,color:colors.teal.ink,align:'left',weight:'bold'});\nfig.textBox([595,240,375,46],'Lost: R’s small PC2 offset (0.6 °C) — every reading collapses onto the line',{size:14,color:colors.red.ink,align:'left'});\nfig.text(600,322,'Share of total variance in the readings',13,colors.black,'start','bold');\nfig.rect({x:600,y:340,width:342,height:30,fill:colors.teal.fill,stroke:colors.teal.ink,rx:3});\nfig.rect({x:942,y:340,width:18,height:30,fill:colors.red.fill,stroke:colors.red.ink,rx:3});\nfig.text(600,390,'≈95% kept by PC1',13,colors.teal.ink,'start','bold');\nfig.text(960,390,'≈5% lost (PC2)',13,colors.red.ink,'end');\nfig.textBox([595,415,375,50],'One number per reading keeps the dominant trend; the thin spread across it is discarded.',{size:13,color:colors.black,align:'left'});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "state": "finished",
+ "rendererReplay": "label moving",
+ "movedLabels": [
+  "PC1: most variance",
+  "mean"
+ ],
+ "outlinedInPlace": [
+  "PC2 ⟂ PC1",
+  "lost: 0.6 along PC2"
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "prompt": "pca",
+ "domain": "Statistical learning",
+ "passage": "A cloud of sensor readings has one direction with much more variation than the others. PCA centers the readings, then chooses orthogonal directions of decreasing projected variance. What information survives a one-dimensional encoding?",
+ "arm": "primitives",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "2121f32c98c6",
+ "instructionsSha256": "01fa3b330f5b9bf40f7ed2245d19a4c27751ee536fa4b53cd330d568aecc9622",
+ "instructionChars": 3342,
+ "started": "2026-12-02T19:30:59.569080+00:00",
+ "usage": {
+  "input_tokens": 829,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1607,
+  "output_tokens_details": {
+   "reasoning_tokens": 421
+  },
+  "total_tokens": 2436,
+  "attribution": {
+   "items": {
+    "msg_062373052a47a479016b106b3443f087d2b74d095614b505b3": {
+     "input_tokens": 106,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 106,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_062373052a47a479016b106b41a7d487d29008a6217a90ba4d": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 1186,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 1186
+      }
+     ]
+    },
+    "rs_062373052a47a479016b106b41921887d289ac1b0df02822e1": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 421
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 721,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "One-Dimensional PCA Keeps Only the PC1 Score",
+   "height": 526,
+   "program": "const n=colors.neutral.ink, k=colors.black.ink, b=colors.blue.ink, o=colors.orange.ink, t=colors.teal.ink;\nfig.rect({x:28,y:24,width:452,height:377,fill:'#ffffff',stroke:'#d8e0e8',rx:16});\nfig.rect({x:520,y:24,width:452,height:377,fill:'#ffffff',stroke:'#d8e0e8',rx:16});\nconst bold=(x,y,label,size,color,anchor='start')=>draw('text',{x,y,fill:color,'font-size':size,'font-weight':700,'text-anchor':anchor,'dominant-baseline':'central'},label);\nbold(52,58,'Centered Sensor Readings',23,k);\nfig.text(52,88,'Shown in the two PCA directions',17,n,'start');\nbold(544,58,'One-Dimensional Encoding',23,k);\nfig.text(544,88,'Each reading becomes one number',17,n,'start');\nconst cy=277, scale=68, left=250, right=742;\nconst pts=[[-2.46,.10],[-2.26,-.08],[-2.12,.23],[-1.98,-.29],[-1.83,.41],[-1.71,.02],[-1.56,-.14],[-1.43,.30],[-1.26,-.45],[-1.12,.08],[-.98,.51],[-.85,-.24],[-.68,.22],[-.56,-.59],[-.43,-.10],[-.31,.60],[-.16,.37],[-.05,-.35],[.14,.17],[.28,-.65],[.40,.48],[.53,-.28],[.65,.06],[.78,-.51],[.92,.35],[1.03,-.13],[1.17,.53],[1.31,-.30],[1.72,.21],[1.85,-.14],[2.00,.37],[2.13,-.22],[2.35,.04],[2.52,.16]];\nconst X=(c,s)=>c+s*scale;\nfig.arrow([left,351],[left,153],n);\nfig.text(left,134,'PC2',16,n,'middle');\nfor(const c of [left,right]){\n  fig.arrow([c-184,cy],[c+190,cy],n);\n  for(const s of [-2,0,2]){\n    const x=X(c,s);\n    fig.line([x,cy-4],[x,cy+5],n,1.2);\n    fig.text(x,365,s<0?'−2':String(s),14,n,'middle');\n    draw('line',{x1:x,y1:340,x2:x,y2:349,stroke:n,'stroke-width':1.2});\n  }\n  fig.text(c+192,365,'PC1 score',15,n,'end');\n}\nfor(const [s,v] of pts){\n  fig.circle(X(left,s),cy-v*scale,3.8,b);\n  draw('line',{x1:X(right,s),y1:cy-5,x2:X(right,s),y2:cy+5,stroke:b,'stroke-width':2,'stroke-linecap':'round'});\n}\nconst a=X(left,1.5), q=X(right,1.5), ay=cy-.89*scale, by=cy+.73*scale;\ndraw('line',{x1:a,y1:ay,x2:a,y2:by,stroke:o,'stroke-width':2,'stroke-dasharray':'5 5'});\nfig.circle(a,ay,7,o);\ndraw('circle',{cx:a,cy:by,r:6,fill:'#ffffff',stroke:o,'stroke-width':3});\ndraw('circle',{cx:a,cy:cy,r:5,fill:'#ffffff',stroke:o,'stroke-width':2.5});\nbold(a+14,ay-2,'A',17,o);\nbold(a+14,by+1,'B',17,o);\nfig.circle(q,cy,7,o);\nfig.arrow([q,232],[q,263],o);\nbold(q,190,'A and B',19,o,'middle');\nfig.text(q,214,'Same score: +1.5',17,o,'middle');\nfig.arrow([487,277],[513,277],k);\nfig.rect({x:28,y:423,width:944,height:80,fill:'#f4f8fa',stroke:'#d8e0e8',rx:14});\nfig.line([500,438],[500,488],'#d8e0e8',1);\nbold(52,446,'Kept',18,t);\nfig.text(52,476,'Signed position along PC1, the highest-variance direction.',16,k,'start');\nbold(524,446,'Lost',18,o);\nfig.text(524,476,'All perpendicular offsets, including what separates A and B.',16,k,'start');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 13771,
+ "state": "finished",
+ "totalMs": 33406,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"One-Dimensional PCA Keeps Only the PC1 Score\",\n  \"height\": 526,\n  \"program\": \"const n=colors.neutral.ink, k=colors.black.ink, b=colors.blue.ink, o=colors.orange.ink, t=colors.teal.ink;\\nfig.rect({x:28,y:24,width:452,height:377,fill:'#ffffff',stroke:'#d8e0e8',rx:16});\\nfig.rect({x:520,y:24,width:452,height:377,fill:'#ffffff',stroke:'#d8e0e8',rx:16});\\nconst bold=(x,y,label,size,color,anchor='start')=>draw('text',{x,y,fill:color,'font-size':size,'font-weight':700,'text-anchor':anchor,'dominant-baseline':'central'},label);\\nbold(52,58,'Centered Sensor Readings',23,k);\\nfig.text(52,88,'Shown in the two PCA directions',17,n,'start');\\nbold(544,58,'One-Dimensional Encoding',23,k);\\nfig.text(544,88,'Each reading becomes one number',17,n,'start');\\nconst cy=277, scale=68, left=250, right=742;\\nconst pts=[[-2.46,.10],[-2.26,-.08],[-2.12,.23],[-1.98,-.29],[-1.83,.41],[-1.71,.02],[-1.56,-.14],[-1.43,.30],[-1.26,-.45],[-1.12,.08],[-.98,.51],[-.85,-.24],[-.68,.22],[-.56,-.59],[-.43,-.10],[-.31,.60],[-.16,.37],[-.05,-.35],[.14,.17],[.28,-.65],[.40,.48],[.53,-.28],[.65,.06],[.78,-.51],[.92,.35],[1.03,-.13],[1.17,.53],[1.31,-.30],[1.72,.21],[1.85,-.14],[2.00,.37],[2.13,-.22],[2.35,.04],[2.52,.16]];\\nconst X=(c,s)=>c+s*scale;\\nfig.arrow([left,351],[left,153],n);\\nfig.text(left,134,'PC2',16,n,'middle');\\nfor(const c of [left,right]){\\n  fig.arrow([c-184,cy],[c+190,cy],n);\\n  for(const s of [-2,0,2]){\\n    const x=X(c,s);\\n    fig.line([x,cy-4],[x,cy+5],n,1.2);\\n    fig.text(x,365,s<0?'−2':String(s),14,n,'middle');\\n    draw('line',{x1:x,y1:340,x2:x,y2:349,stroke:n,'stroke-width':1.2});\\n  }\\n  fig.text(c+192,365,'PC1 score',15,n,'end');\\n}\\nfor(const [s,v] of pts){\\n  fig.circle(X(left,s),cy-v*scale,3.8,b);\\n  draw('line',{x1:X(right,s),y1:cy-5,x2:X(right,s),y2:cy+5,stroke:b,'stroke-width':2,'stroke-linecap':'round'});\\n}\\nconst a=X(left,1.5), q=X(right,1.5), ay=cy-.89*scale, by=cy+.73*scale;\\ndraw('line',{x1:a,y1:ay,x2:a,y2:by,stroke:o,'stroke-width':2,'stroke-dasharray':'5 5'});\\nfig.circle(a,ay,7,o);\\ndraw('circle',{cx:a,cy:by,r:6,fill:'#ffffff',stroke:o,'stroke-width':3});\\ndraw('circle',{cx:a,cy:cy,r:5,fill:'#ffffff',stroke:o,'stroke-width':2.5});\\nbold(a+14,ay-2,'A',17,o);\\nbold(a+14,by+1,'B',17,o);\\nfig.circle(q,cy,7,o);\\nfig.arrow([q,232],[q,263],o);\\nbold(q,190,'A and B',19,o,'middle');\\nfig.text(q,214,'Same score: +1.5',17,o,'middle');\\nfig.arrow([487,277],[513,277],k);\\nfig.rect({x:28,y:423,width:944,height:80,fill:'#f4f8fa',stroke:'#d8e0e8',rx:14});\\nfig.line([500,438],[500,488],'#d8e0e8',1);\\nbold(52,446,'Kept',18,t);\\nfig.text(52,476,'Signed position along PC1, the highest-variance direction.',16,k,'start');\\nbold(524,446,'Lost',18,o);\\nfig.text(524,476,'All perpendicular offsets, including what separates A and B.',16,k,'start');\"\n}",
+ "codeChars": 2653,
+ "helpers": [
+  "arrow",
+  "circle",
+  "line",
+  "text"
+ ],
+ "replayOf": "pilot-4/runs/pca--primitives--sol.json",
+ "rendererReplay": "label moving",
+ "movedLabels": [],
+ "outlinedInPlace": []
+}

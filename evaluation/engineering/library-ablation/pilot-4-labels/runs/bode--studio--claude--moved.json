@@ -1,0 +1,55 @@
+{
+ "prompt": "bode",
+ "domain": "Dynamics and control",
+ "passage": "A first-order low-pass filter barely attenuates slow inputs. Far above its corner its gain decreases by about 20 dB per decade and phase approaches minus 90 degrees.",
+ "arm": "studio",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "2121f32c98c6",
+ "instructionsSha256": "1ffb1ec7a7cacfa08bdacccab732a100e1c8e652b080a41979b68ca0ab4fcda4",
+ "instructionChars": 5070,
+ "started": "2026-12-02T19:30:57.686134+00:00",
+ "usage": {
+  "input_tokens": 164,
+  "output_tokens": 2429,
+  "cache_creation_input_tokens": 1833,
+  "cache_read_input_tokens": 0
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "A Low-Pass Filter Passes Slow Signals and Rolls Off Fast Ones",
+   "height": 600,
+   "program": "const H=u=>-10*Math.log10(1+Math.pow(10,2*u));\nconst P=u=>-Math.atan(Math.pow(10,u))*180/Math.PI;\nconst tl=['0.01','0.1','1','10','100'];\nconst m=fig.axes([70,10,870,270],{x:[-2,2],y:[-45,5],title:'Gain Stays Flat, Then Falls 20 dB per Decade',xLabel:'input frequency ω/ω_c (log scale)',yLabel:'gain (dB)',xTicks:[],yTicks:[0,-10,-20,-30,-40]});\nconst p=fig.axes([70,315,870,270],{x:[-2,2],y:[-100,10],title:'Phase Lag Grows Toward −90°',xLabel:'input frequency ω/ω_c (log scale)',yLabel:'phase (degrees)',xTicks:[],yTicks:[0,-45,-90]});\n[m,p].forEach((f,k)=>{const lo=k?-100:-45;[-2,-1,0,1,2].forEach((u,i)=>{const q=f.at(u,lo);fig.text(q[0],q[1]+12,tl[i],12,colors.neutral.ink,'middle');});});\n// magnitude\nm.guide([-2,0],[0,0],colors.neutral.ink);m.guide([0,0],[2,-40],colors.neutral.ink);\nm.curve(H,-2,2,colors.blue.ink);\nlet a=m.at(-1,H(-1));fig.circle(a[0],a[1],6,colors.orange.ink);fig.text(a[0],a[1]-20,'Slow input 0.1ω_c: −0.04 dB',13,colors.orange.ink,'middle','bold');\nlet c=m.at(0,H(0));fig.circle(c[0],c[1],6,colors.teal.ink);fig.text(c[0]+12,c[1]+18,'Corner ω_c: −3 dB',13,colors.teal.ink,'start','bold');\nlet b1=m.at(1,H(1)),b2=m.at(2,H(2));fig.circle(b1[0],b1[1],5,colors.blue.ink);fig.circle(b2[0],b2[1],6,colors.purple.ink);\nfig.text(b1[0]+10,b1[1]-14,'10ω_c: −20 dB',12,colors.blue.ink,'start');\nfig.text(b2[0]-10,b2[1]-18,'Fast input 100ω_c: −40 dB',13,colors.purple.ink,'end','bold');\nlet s1=m.at(1,-40);fig.guide([b1[0],b1[1]],[b1[0],s1[1]],colors.red.ink);fig.line([b1[0],s1[1]],[b2[0],s1[1]],colors.red.ink,1.5);\nfig.text((b1[0]+b2[0])/2,s1[1]+14,'one decade → −20 dB',13,colors.red.ink,'middle','bold');\n// phase\np.guide([-2,-90],[2,-90],colors.red.ink);\nlet g=p.at(-1.9,-90);fig.text(g[0],g[1]-12,'−90° limit',12,colors.red.ink,'start','bold');\np.curve(P,-2,2,colors.blue.ink);\nlet pa=p.at(-1,P(-1));fig.circle(pa[0],pa[1],6,colors.orange.ink);fig.text(pa[0],pa[1]+20,'Slow input: −5.7°',13,colors.orange.ink,'middle','bold');\nlet pc=p.at(0,P(0));fig.circle(pc[0],pc[1],6,colors.teal.ink);fig.text(pc[0]+12,pc[1]-10,'Corner: −45°',13,colors.teal.ink,'start','bold');\nlet pb=p.at(2,P(2));fig.circle(pb[0],pb[1],6,colors.purple.ink);fig.text(pb[0]-10,pb[1]-30,'Fast input: −89.4°',13,colors.purple.ink,'end','bold');\nlet eq=m.at(-1.95,-28);fig.textBox([eq[0],eq[1],300,44],'$H(j\\\\omega)=\\\\dfrac{1}{1+j\\\\omega/\\\\omega_c}$; dashed lines are asymptotes',{size:13,color:colors.neutral.ink,align:'left'});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 10782,
+ "state": "finished",
+ "totalMs": 23004,
+ "rawOutput": "```json\n{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"A Low-Pass Filter Passes Slow Signals and Rolls Off Fast Ones\",\"height\":600,\"program\":\"const H=u=>-10*Math.log10(1+Math.pow(10,2*u));\\nconst P=u=>-Math.atan(Math.pow(10,u))*180/Math.PI;\\nconst tl=['0.01','0.1','1','10','100'];\\nconst m=fig.axes([70,10,870,270],{x:[-2,2],y:[-45,5],title:'Gain Stays Flat, Then Falls 20 dB per Decade',xLabel:'input frequency ω/ω_c (log scale)',yLabel:'gain (dB)',xTicks:[],yTicks:[0,-10,-20,-30,-40]});\\nconst p=fig.axes([70,315,870,270],{x:[-2,2],y:[-100,10],title:'Phase Lag Grows Toward −90°',xLabel:'input frequency ω/ω_c (log scale)',yLabel:'phase (degrees)',xTicks:[],yTicks:[0,-45,-90]});\\n[m,p].forEach((f,k)=>{const lo=k?-100:-45;[-2,-1,0,1,2].forEach((u,i)=>{const q=f.at(u,lo);fig.text(q[0],q[1]+12,tl[i],12,colors.neutral.ink,'middle');});});\\n// magnitude\\nm.guide([-2,0],[0,0],colors.neutral.ink);m.guide([0,0],[2,-40],colors.neutral.ink);\\nm.curve(H,-2,2,colors.blue.ink);\\nlet a=m.at(-1,H(-1));fig.circle(a[0],a[1],6,colors.orange.ink);fig.text(a[0],a[1]-20,'Slow input 0.1ω_c: −0.04 dB',13,colors.orange.ink,'middle','bold');\\nlet c=m.at(0,H(0));fig.circle(c[0],c[1],6,colors.teal.ink);fig.text(c[0]+12,c[1]+18,'Corner ω_c: −3 dB',13,colors.teal.ink,'start','bold');\\nlet b1=m.at(1,H(1)),b2=m.at(2,H(2));fig.circle(b1[0],b1[1],5,colors.blue.ink);fig.circle(b2[0],b2[1],6,colors.purple.ink);\\nfig.text(b1[0]+10,b1[1]-14,'10ω_c: −20 dB',12,colors.blue.ink,'start');\\nfig.text(b2[0]-10,b2[1]-18,'Fast input 100ω_c: −40 dB',13,colors.purple.ink,'end','bold');\\nlet s1=m.at(1,-40);fig.guide([b1[0],b1[1]],[b1[0],s1[1]],colors.red.ink);fig.line([b1[0],s1[1]],[b2[0],s1[1]],colors.red.ink,1.5);\\nfig.text((b1[0]+b2[0])/2,s1[1]+14,'one decade → −20 dB',13,colors.red.ink,'middle','bold');\\n// phase\\np.guide([-2,-90],[2,-90],colors.red.ink);\\nlet g=p.at(-1.9,-90);fig.text(g[0],g[1]-12,'−90° limit',12,colors.red.ink,'start','bold');\\np.curve(P,-2,2,colors.blue.ink);\\nlet pa=p.at(-1,P(-1));fig.circle(pa[0],pa[1],6,colors.orange.ink);fig.text(pa[0],pa[1]+20,'Slow input: −5.7°',13,colors.orange.ink,'middle','bold');\\nlet pc=p.at(0,P(0));fig.circle(pc[0],pc[1],6,colors.teal.ink);fig.text(pc[0]+12,pc[1]-10,'Corner: −45°',13,colors.teal.ink,'start','bold');\\nlet pb=p.at(2,P(2));fig.circle(pb[0],pb[1],6,colors.purple.ink);fig.text(pb[0]-10,pb[1]-30,'Fast input: −89.4°',13,colors.purple.ink,'end','bold');\\nlet eq=m.at(-1.95,-28);fig.textBox([eq[0],eq[1],300,44],'$H(j\\\\\\\\omega)=\\\\\\\\dfrac{1}{1+j\\\\\\\\omega/\\\\\\\\omega_c}$; dashed lines are asymptotes',{size:13,color:colors.neutral.ink,align:'left'});\"}\n```",
+ "costUsd": 0.0584,
+ "fencesStripped": true,
+ "codeChars": 2424,
+ "helpers": [
+  "axes",
+  "circle",
+  "guide",
+  "line",
+  "text",
+  "textBox"
+ ],
+ "replayOf": "pilot-4/runs/bode--studio--claude.json",
+ "rendererReplay": "label moving",
+ "movedLabels": [
+  "Corner ω_c: −3 dB",
+  "one decade → −20 dB"
+ ],
+ "outlinedInPlace": [
+  "Fast input 100ω_c: −40 dB",
+  "asymptotes"
+ ]
+}
