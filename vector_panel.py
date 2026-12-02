@@ -154,6 +154,9 @@ def _vector_layout(encoded, canvas_width, encoded_palette, embedded):
         x,y,w,h = bounds
         if x<0 or y<0 or w<=0 or h<=0 or x+w>canvas_width or y+h>height:
             raise ValueError('Give the matched views enough space inside the panel.')
+        # Per-view values nested under "view" read the same as values placed beside the label.
+        views = [dict(v['view'], **{k: value for k, value in v.items() if k != 'view'})
+                 if isinstance(v.get('view'), dict) else v for v in views]
         encoded = json.dumps(views,ensure_ascii=True,allow_nan=False,separators=(',',':'))
         source = ('fig.compare('+json.dumps(bounds)+',JSON.parse('+json.dumps(encoded)+'),'
                   '(view,w,h)=>{\n'+source+'\n});')

@@ -109,6 +109,8 @@ def read_plan(panel):
     rows = []
     for row in items(arrangement, 8):
         widths = None
+        if isinstance(row, list) and len(row) == 1 and isinstance(row[0], dict):
+            row = row[0]  # A weighted row wrapped in a row list means the same thing.
         if isinstance(row, dict):
             if set(row) != {'columns', 'widths'}:
                 raise ValueError('A weighted row supplies columns and widths.')

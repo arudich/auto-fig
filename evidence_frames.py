@@ -228,7 +228,8 @@ def track_symbols(track,values):
 def canonical_frame_views(value):
     from figures import items
     frames=[]
-    for view in items(value,4):
+    # A chart with only shared marks is one unlabeled view.
+    for view in items([{}] if value is None else value,4):
         if not isinstance(view,dict):
             raise ValueError('Each frame must be an object.')
         if 'add' in view:

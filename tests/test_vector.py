@@ -41,6 +41,23 @@ class VectorTests(unittest.TestCase):
         self.assertEqual(panes[0].get('height'),panes[1].get('height'))
         self.assertEqual(len(panes[1].findall('{*}text')),3)
 
+    def test_tight_legend_rows_shrink_to_the_smallest_readable_size(self):
+        figure=dict(kind='vector',height=200,program="""
+            fig.legend([20,20,300,40],[['diamond','Across the valley',colors.orange.ink],['dot','Along the valley',colors.teal.ink]],{columns:1});
+        """)
+        art=ElementTree.fromstring(figures.render(figure))
+        sizes={p.text:float(p.get('font-size')) for p in art.findall('{*}text')}
+        self.assertEqual(sizes,{'Across the valley':14,'Along the valley':14})
+        figure['program']=figure['program'].replace('300,40','300,30')
+        with self.assertRaisesRegex(ValueError,'room for each symbol'):
+            figures.render(figure)
+
+    def test_matched_views_read_values_nested_under_view(self):
+        program="fig.text(w/2,h/2,String(view.count),18);"
+        flat=dict(kind='vector',height=200,program=program,views=[{'label':'Before','count':2},{'label':'After','count':5}])
+        nested=dict(flat,views=[{'label':'Before','view':{'count':2}},{'label':'After','view':{'count':5}}])
+        self.assertEqual(figures.render(nested),figures.render(flat))
+
     def test_projected_axis_key_and_symbol_legend_use_their_lanes(self):
         figure=dict(kind='vector',height=240,program="""
             const p=fig.space3d([20,10,300,150],[[0,0,0],[2,2,2]]);

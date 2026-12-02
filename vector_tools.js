@@ -44,14 +44,15 @@ const fig = (() => {
   function legend([x,y,width,height],items,{columns=items?.length,size=16}={}) {
     if (![x,y,width,height].every(Number.isFinite) || !Array.isArray(items) || !items.length ||
         !Number.isInteger(columns) || columns<1 || columns>items.length ||
-        width/columns<68 || height/Math.ceil(items.length/columns)<24 ||
+        width/columns<68 || height/Math.ceil(items.length/columns)<18 ||
         !items.every(item=>Array.isArray(item) && typeof item[1]==='string' && item[1].trim()))
       throw Error('Give the key a separate rectangle with room for each symbol and label.');
     const cell=width/columns, row=height/Math.ceil(items.length/columns);
     items.forEach(([shape,label,color],i)=>{
       const left=x+(i%columns)*cell, top=y+Math.floor(i/columns)*row;
       symbol([left+16,top+row/2],shape,color,shape==='arrow'||shape==='line'?9:5.5);
-      textBox([left+31,top,cell-37,row],label,{size});
+      // A tight row keeps its place and uses the smallest readable size.
+      textBox([left+31,top,cell-37,row],label,{size:row<24?14:size,minSize:14});
     });
   }
   function motion(a,b,{color=ink,radius=6}={}) {

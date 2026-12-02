@@ -56,6 +56,9 @@ class TestComposition(unittest.TestCase):
         blocks['table'] = dict(table, values=[[1,2]])
         summary = draw(panel([row], blocks))['command']['layoutSummary'][0]['blocks']
         self.assertEqual([block['width'] for block in summary], [618,308])
+        # A model may wrap the weighted row in a row list.
+        wrapped = draw(panel([[row]], blocks))['command']['layoutSummary'][0]['blocks']
+        self.assertEqual([block['width'] for block in wrapped], [618,308])
 
     def test_weighted_overfull_rows_reflow_before_drawing(self):
         large = dict(kind='matrix', values=[list(range(9))])

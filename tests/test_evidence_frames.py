@@ -23,6 +23,10 @@ class EvidenceFramesTests(unittest.TestCase):
         self.assertEqual(points[0][0],points[-1][0])
         self.assertLess(points[0][1],points[-1][1])
 
+    def test_chart_with_only_shared_marks_is_one_view(self):
+        spec=panel(limits=[0,6,0,100],base=[['path',[[0,100],[6,40]],'Tank A','blue']])
+        self.assertEqual(render(spec),render(dict(spec,frames=[{}])))
+
     def test_gap_recalculates_the_value_and_uses_the_same_role_in_both_views(self):
         spec = panel(x='Time',y='Load',limits=[0,4,0,8],equal=False,
                      roles={'reserve':'orange'}, points={'Actual':[2,2],'Limit':[2,7]},
