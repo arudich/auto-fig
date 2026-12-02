@@ -2,6 +2,12 @@
  "title": "Renderer Replay: Seven Transfer-Check Figures After Labels Move Off Dark Lines",
  "question": "When the renderer moves a label that a dark line or curve crosses, do the figures the reader marked for text over a plot look clearer? The drawing commands are the saved pilot-4 commands. No model drew anything here.",
  "findings": [
+  "Your glance scores, earlier render then this replay. Changed pixels: Bode (Claude, Studio) 2 then 5; PCA (Claude, primitives) 3 then 4; PCA (Claude, Studio) 4 then 2; Jacobian (Claude, Studio) 5 then 4; Jacobian (Sol, primitives) 5 then 5. Identical pixels: PCA (Sol, primitives) 4 then 5; prefix scan (Sol, primitives) 4 then 4.",
+  "Two figures with identical pixels were scored twice. One moved by a point. A change of one point on one figure is inside that repeat variation.",
+  "The Bode figure rose by three points with no note. The PCA figure from Claude with primitives rose by one: “still chaotic on plot and hard to read, but at least not overlapping”.",
+  "The PCA figure from Claude with the Studio contract fell by two points with no note. In the replay “PC1: most variance” no longer sits on “lost: 0.6 along PC2”, and “mean” moved onto a dot. The cause of the lower score is not known.",
+  "Two notes name a defect this replay did not fix: “text overlap line on right plot” (Jacobian, Claude) and “Text overlap with array” (prefix scan, Sol). In both, the crossed label is a typeset formula, which this replay did not move. The renderer now moves typeset formulas too; the Jacobian labels clear the curve on a later render, and the prefix-scan label has no clear spot and keeps an outline.",
+  "A new note: “J(p) equation confusing with all those semicolons and no prior context”. The drawer wrote the TeX spacing commands \\, and \\; and the renderer drew them as commas and semicolons. This is fixed with a regression test.",
   "Seven saved pilot-4 commands were rendered again with the label mover. Five are the figures whose glance note named text over a plot or an arrow. Two Jacobian figures had no such note and are here to show any harm from a move.",
   "A label moved in 5 of the 7 figures (7 labels). On bode--studio--claude (glance score 2), “Corner ω_c: −3 dB” and “one decade → −20 dB” left the curve and the guide line. On pca--studio--claude--replay, “PC1: most variance” left the PC1 line. On pca--primitives--claude, “lost: PC2 offset” left the dashed line.",
   "Still on a line: “Fast input 100ω_c: −40 dB” on the Bode curve, with the curve and two guide lines around it, and “lost: 0.6 along PC2” on the PC1 line. Both keep a white outline.",
@@ -11,7 +17,7 @@
   "Across all 82 saved custom drawings in pilot-2, pilot-3 and pilot-4, every figure rendered, 37 labels moved in 19 figures, and 104 labels kept an outline in place. The slowest render took 0.47 s."
  ],
  "limits": [
-  "These are renderer replays of commands the reader has already seen. They are not fresh draws, and the reader has not scored them.",
+  "These are renderer replays of commands the reader had already seen and scored once. Seven figures, one score each.",
   "Claude looked at 5 of the 19 saved figures in which a label moved. The other 14 were checked only by the geometric rule: inside the view, off dark lines, clear of other labels and formulas.",
   "A label moves at most about two label heights or 0.6 of its width. The check is geometric: it cannot tell whether a moved label still reads as belonging to its mark.",
   "No figure here is graded by Claude."
