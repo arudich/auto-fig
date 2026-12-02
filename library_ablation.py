@@ -1,0 +1,68 @@
+"""Read library-ablation studies for the results page: one record per attempt, plus the reader's notes."""
+import json
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+
+STORE = Path(__file__).resolve().parent / 'evaluation/engineering/library-ablation'
+NAME = re.compile(r'[A-Za-z0-9][A-Za-z0-9._-]{0,80}')
+
+
+def _study(name):
+    if not isinstance(name, str) or not NAME.fullmatch(name) or not (STORE / name / 'runs').is_dir():
+        raise ValueError('Unknown study.')
+    return STORE / name
+
+
+def studies():
+    return sorted(p.name for p in STORE.iterdir() if (p / 'runs').is_dir())
+
+
+def _tokens(usage):
+    read = lambda key: usage.get(key) or 0
+    return dict(input=read('input_tokens') + read('cache_creation_input_tokens') + read('cache_read_input_tokens'),
+                output=read('output_tokens'))
+
+
+def study(name):
+    folder = _study(name)
+    runs = []
+    for path in sorted((folder / 'runs').glob('*.json')):
+        r = json.loads(path.read_text())
+        runs.append(dict(
+            run=path.stem, prompt=r['prompt'], domain=r.get('domain'), passage=r['passage'], arm=r['arm'],
+            model='claude' if r['model'].startswith('claude') else 'sol', modelId=r['model'], effort=r.get('effort'),
+            state=r.get('state'), error=r.get('error'), figure=bool(r.get('commands')),
+            rejected=[x['message'] for x in r.get('rejected', [])], replayOf=r.get('replayOf'),
+            tokens=_tokens(r.get('usage') or {}), totalMs=r.get('totalMs'), firstTextMs=r.get('firstTextMs'),
+            codeChars=r.get('codeChars'), helpers=r.get('helpers', []), costUsd=r.get('costUsd'),
+            instructionChars=r.get('instructionChars'), hasPng=(folder / 'figures' / (path.stem + '.png')).exists()))
+    notes = folder / 'notes.json'
+    return dict(study=name, studies=studies(), runs=runs,
+                notes=json.loads(notes.read_text()) if notes.exists() else {}, judgments=judgments(name))
+
+
+def png(name, run):
+    if not isinstance(run, str) or not NAME.fullmatch(run):
+        raise ValueError('Unknown run.')
+    return (_study(name) / 'figures' / (run + '.png')).read_bytes()
+
+
+def judgments(name):
+    path = _study(name) / 'judgments.jsonl'
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()] if path.exists() else []
+
+
+def judge(name, prompt, choice, note):
+    """Append the reader's own words about one prompt's figures. Earlier entries are kept."""
+    folder = _study(name)
+    known = {json.loads(p.read_text())['prompt'] for p in (folder / 'runs').glob('*.json')}
+    runs = {p.stem for p in (folder / 'runs').glob('*.json')}
+    if prompt not in known or choice not in runs | {'', 'none'}:
+        raise ValueError('Unknown prompt or figure.')
+    if not isinstance(note, str) or len(note) > 4000 or not (choice or note.strip()):
+        raise ValueError('Choose a figure or write a note of at most 4000 characters.')
+    entry = dict(prompt=prompt, choice=choice, note=note.strip(), created=datetime.now(timezone.utc).isoformat())
+    with (folder / 'judgments.jsonl').open('a') as file:
+        file.write(json.dumps(entry, ensure_ascii=False) + '\n')
+    return entry

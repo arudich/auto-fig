@@ -1,0 +1,43 @@
+{
+ "prompt": "momentum",
+ "domain": "Numerical optimization",
+ "passage": "A narrow valley causes the steepest-descent direction to alternate across the valley. Momentum carries some previous velocity, so alternating components can cancel while persistent components accumulate.",
+ "arm": "primitives",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "8f44879bc673",
+ "instructionsSha256": "2bc85a8eeddc4d8e5f2ea2669123383939e72caab23c4d8af5afa62fd4fa52b0",
+ "instructionChars": 2948,
+ "started": "2026-12-02T15:15:42.852976+00:00",
+ "usage": {
+  "input_tokens": 162,
+  "output_tokens": 7150,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1013
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Momentum Cancels Zigzags and Builds Speed Down a Narrow Valley",
+   "height": 630,
+   "program": "const eta=0.075,b=25,beta=0.5,N=12;\nfunction run(m){let x=-10,y=1,vx=0,vy=0;const p=[[x,y]],v=[[0,0]];for(let k=0;k<N;k++){vx=m*vx-eta*x;vy=m*vy-eta*b*y;x+=vx;y+=vy;p.push([x,y]);v.push([vx,vy]);}return {p,v};}\nconst G=run(0),M=run(beta);\nconst sx=410/13.5,sy=55;\nconst X=(px,x)=>px+30+(x+11)*sx, Y=y=>180-y*sy;\nlet maxY=0,maxX=0;\nfor(const R of [G,M])for(let k=1;k<=N;k++){maxY=Math.max(maxY,Math.abs(R.p[k][1]-R.p[k-1][1]));maxX=Math.max(maxX,Math.abs(R.p[k][0]-R.p[k-1][0]));}\nconst panels=[{px:20,R:G,c:colors.blue,t:'Plain gradient descent',s:'$x_{k+1}=x_k-\\eta\\nabla f$',lab:'step 2 $=-\\eta\\nabla f$',note:'Across-valley steps flip sign at full size'},{px:510,R:M,c:colors.teal,t:'With momentum, $\\beta=0.5$',s:'$v_{k+1}=\\beta v_k-\\eta\\nabla f,\\ \\ x_{k+1}=x_k+v_{k+1}$',lab:'step 2 $=\\beta v_1-\\eta\\nabla f$',note:'Flips cancel; along-valley steps build up'}];\nfor(const P of panels){const px=P.px,x0=px+30,R=P.R;\nfig.text(px+235,28,P.t,17,colors.black.ink,'middle');\nfig.text(px+235,52,P.s,13,colors.neutral.ink,'middle');\nfig.rect({x:x0,y:70,width:410,height:220,fill:'none',stroke:colors.neutral.ink,rx:0});\nfor(const s of [2,4,6,8,10]){let seg=[];for(let i=0;i<=240;i++){const t=i/240*2*Math.PI;const ex=s*Math.cos(t),ey=s/5*Math.sin(t);if(ex<=2.5&&ex>=-11&&Math.abs(ey)<=2){seg.push([X(px,ex),Y(ey)]);}else{if(seg.length>1)fig.path(seg,colors.neutral.fill,'none',1.5);seg=[];}}if(seg.length>1)fig.path(seg,colors.neutral.fill,'none',1.5);}\nfig.circle(X(px,0),Y(0),4,colors.black.ink);fig.text(X(px,0)+8,Y(0)+14,'minimum',11,colors.black.ink,'start');\nconst pts=R.p.map(q=>[X(px,q[0]),Y(q[1])]);\nfig.path(pts,P.c.ink,'none',2);\nfig.line(pts[1],pts[2],colors.orange.ink,4);\nfor(const q of pts)fig.circle(q[0],q[1],3,P.c.ink);\nfig.text(pts[0][0],pts[0][1]-14,'start',11,colors.black.ink,'middle');\nfig.text(x0+402,272,P.lab,13,colors.orange.ink,'end');\n// bars\nfig.text(x0,316,'Across-valley step $\\Delta y$ (alternates)',13,colors.black.ink,'start');\nfig.line([x0,375],[x0+410,375],colors.neutral.ink,1);\nfig.text(x0,445,'Along-valley step $\\Delta x$ (persists)',13,colors.black.ink,'start');\nfig.line([x0,555],[x0+410,555],colors.neutral.ink,1);\nconst bw=410/N;\nfor(let k=1;k<=N;k++){const cx=x0+(k-0.5)*bw;const dy=R.p[k][1]-R.p[k-1][1],dx=R.p[k][0]-R.p[k-1][0];const col=k===2?colors.orange:P.c;\nconst hy=dy/maxY*45;fig.rect({x:cx-9,y:hy>0?375-hy:375,width:18,height:Math.max(Math.abs(hy),0.5),fill:col.ink,stroke:'none',rx:1});\nconst hx=dx/maxX*75;fig.rect({x:cx-9,y:555-hx,width:18,height:Math.max(hx,0.5),fill:col.ink,stroke:'none',rx:1});\nfig.text(cx,570,String(k),11,k===2?colors.orange.ink:colors.neutral.ink,'middle');}\nfig.text(x0+205,588,'step $k$',11,colors.neutral.ink,'middle');\nfig.text(px+235,614,P.note,14,P.c.ink,'middle');}\n// momentum decomposition at step 2\nconst px=510,p1=M.p[1],bv=[beta*M.v[1][0],beta*M.v[1][1]];\nconst a=[X(px,p1[0]),Y(p1[1])],m=[X(px,p1[0]+bv[0]),Y(p1[1]+bv[1])],c=[X(px,M.p[2][0]),Y(M.p[2][1])];\nfig.arrow(a,m,colors.purple.ink);fig.arrow(m,c,colors.red.ink);\nfig.text(m[0]-8,m[1]+2,'$\\beta v_1$',13,colors.purple.ink,'end');\nfig.text((m[0]+c[0])/2+12,(m[1]+c[1])/2+18,'$-\\eta\\nabla f$',13,colors.red.ink,'start');\nfig.line([495,20],[495,620],colors.neutral.fill,1);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 56250,
+ "state": "finished",
+ "totalMs": 71438,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Momentum Cancels Zigzags and Builds Speed Down a Narrow Valley\",\"height\":630,\"program\":\"const eta=0.075,b=25,beta=0.5,N=12;\\nfunction run(m){let x=-10,y=1,vx=0,vy=0;const p=[[x,y]],v=[[0,0]];for(let k=0;k<N;k++){vx=m*vx-eta*x;vy=m*vy-eta*b*y;x+=vx;y+=vy;p.push([x,y]);v.push([vx,vy]);}return {p,v};}\\nconst G=run(0),M=run(beta);\\nconst sx=410/13.5,sy=55;\\nconst X=(px,x)=>px+30+(x+11)*sx, Y=y=>180-y*sy;\\nlet maxY=0,maxX=0;\\nfor(const R of [G,M])for(let k=1;k<=N;k++){maxY=Math.max(maxY,Math.abs(R.p[k][1]-R.p[k-1][1]));maxX=Math.max(maxX,Math.abs(R.p[k][0]-R.p[k-1][0]));}\\nconst panels=[{px:20,R:G,c:colors.blue,t:'Plain gradient descent',s:'$x_{k+1}=x_k-\\\\eta\\\\nabla f$',lab:'step 2 $=-\\\\eta\\\\nabla f$',note:'Across-valley steps flip sign at full size'},{px:510,R:M,c:colors.teal,t:'With momentum, $\\\\beta=0.5$',s:'$v_{k+1}=\\\\beta v_k-\\\\eta\\\\nabla f,\\\\ \\\\ x_{k+1}=x_k+v_{k+1}$',lab:'step 2 $=\\\\beta v_1-\\\\eta\\\\nabla f$',note:'Flips cancel; along-valley steps build up'}];\\nfor(const P of panels){const px=P.px,x0=px+30,R=P.R;\\nfig.text(px+235,28,P.t,17,colors.black.ink,'middle');\\nfig.text(px+235,52,P.s,13,colors.neutral.ink,'middle');\\nfig.rect({x:x0,y:70,width:410,height:220,fill:'none',stroke:colors.neutral.ink,rx:0});\\nfor(const s of [2,4,6,8,10]){let seg=[];for(let i=0;i<=240;i++){const t=i/240*2*Math.PI;const ex=s*Math.cos(t),ey=s/5*Math.sin(t);if(ex<=2.5&&ex>=-11&&Math.abs(ey)<=2){seg.push([X(px,ex),Y(ey)]);}else{if(seg.length>1)fig.path(seg,colors.neutral.fill,'none',1.5);seg=[];}}if(seg.length>1)fig.path(seg,colors.neutral.fill,'none',1.5);}\\nfig.circle(X(px,0),Y(0),4,colors.black.ink);fig.text(X(px,0)+8,Y(0)+14,'minimum',11,colors.black.ink,'start');\\nconst pts=R.p.map(q=>[X(px,q[0]),Y(q[1])]);\\nfig.path(pts,P.c.ink,'none',2);\\nfig.line(pts[1],pts[2],colors.orange.ink,4);\\nfor(const q of pts)fig.circle(q[0],q[1],3,P.c.ink);\\nfig.text(pts[0][0],pts[0][1]-14,'start',11,colors.black.ink,'middle');\\nfig.text(x0+402,272,P.lab,13,colors.orange.ink,'end');\\n// bars\\nfig.text(x0,316,'Across-valley step $\\\\Delta y$ (alternates)',13,colors.black.ink,'start');\\nfig.line([x0,375],[x0+410,375],colors.neutral.ink,1);\\nfig.text(x0,445,'Along-valley step $\\\\Delta x$ (persists)',13,colors.black.ink,'start');\\nfig.line([x0,555],[x0+410,555],colors.neutral.ink,1);\\nconst bw=410/N;\\nfor(let k=1;k<=N;k++){const cx=x0+(k-0.5)*bw;const dy=R.p[k][1]-R.p[k-1][1],dx=R.p[k][0]-R.p[k-1][0];const col=k===2?colors.orange:P.c;\\nconst hy=dy/maxY*45;fig.rect({x:cx-9,y:hy>0?375-hy:375,width:18,height:Math.max(Math.abs(hy),0.5),fill:col.ink,stroke:'none',rx:1});\\nconst hx=dx/maxX*75;fig.rect({x:cx-9,y:555-hx,width:18,height:Math.max(hx,0.5),fill:col.ink,stroke:'none',rx:1});\\nfig.text(cx,570,String(k),11,k===2?colors.orange.ink:colors.neutral.ink,'middle');}\\nfig.text(x0+205,588,'step $k$',11,colors.neutral.ink,'middle');\\nfig.text(px+235,614,P.note,14,P.c.ink,'middle');}\\n// momentum decomposition at step 2\\nconst px=510,p1=M.p[1],bv=[beta*M.v[1][0],beta*M.v[1][1]];\\nconst a=[X(px,p1[0]),Y(p1[1])],m=[X(px,p1[0]+bv[0]),Y(p1[1]+bv[1])],c=[X(px,M.p[2][0]),Y(M.p[2][1])];\\nfig.arrow(a,m,colors.purple.ink);fig.arrow(m,c,colors.red.ink);\\nfig.text(m[0]-8,m[1]+2,'$\\\\beta v_1$',13,colors.purple.ink,'end');\\nfig.text((m[0]+c[0])/2+12,(m[1]+c[1])/2+18,'$-\\\\eta\\\\nabla f$',13,colors.red.ink,'start');\\nfig.line([495,20],[495,620],colors.neutral.fill,1);\"}",
+ "costUsd": 0.1439,
+ "codeChars": 3220,
+ "helpers": [
+  "arrow",
+  "circle",
+  "path",
+  "rect",
+  "text"
+ ]
+}

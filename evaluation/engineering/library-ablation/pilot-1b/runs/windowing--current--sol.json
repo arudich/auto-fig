@@ -1,0 +1,97 @@
+{
+ "prompt": "windowing",
+ "domain": "Signals and measurement",
+ "passage": "Taking a finite segment of a sinusoid multiplies it by a window. A tapered window reduces distant spectral sidelobes but broadens the main lobe.",
+ "arm": "current",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "2f5803899374df03210c49aa3b3a8b85bc4eac1246d24ccad51a3c43e461e961",
+ "instructionChars": 11668,
+ "started": "2026-12-02T15:24:01.860995+00:00",
+ "usage": {
+  "input_tokens": 2851,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1401,
+  "output_tokens_details": {
+   "reasoning_tokens": 373
+  },
+  "total_tokens": 4252,
+  "attribution": {
+   "items": {
+    "msg_0a62000535501774016b1038125e7487d2b8f23b624f4d630a": {
+     "input_tokens": 92,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 92,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0a62000535501774016b103821691087d2b226b42023ed7ff5": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 1028,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 1028
+      }
+     ]
+    },
+    "rs_0a62000535501774016b10382150f887d28c6fba81c3a3048a": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 373
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 2757,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Tapering a Tone Widens Its Spectral Peak",
+   "height": 530,
+   "program": "const blue=colors.blue.ink, teal=colors.teal.ink, ink=colors.black.ink, gray=colors.neutral.ink;\nfig.textBox([30,4,w-60,32],'Keep the same tone and duration $T$. Change only the window: $x(t)=e^{i2πf_0t}w(t)$.',{size:20,weight:500,align:'center',color:ink});\nconst cw=(w-60)/2;\nconst sinc=u=>Math.abs(u)<1e-10?1:Math.sin(Math.PI*u)/(Math.PI*u);\nfor(let j=0;j<2;j++){\n const left=20+j*(cw+20), c=j?teal:blue, a=j?2:1;\n fig.textBox([left,42,cw,30],j?'Hann Window':'Rectangular Window',{size:23,weight:700,align:'center',color:c});\n const p=fig.axes([left,80,cw,153],{x:[-.75,.75],y:[-1.2,1.2],title:'Time · Real Part of the Tone',xLabel:'Time $t/T$',xTicks:[-.5,0,.5],yTicks:[-1,0,1]});\n const win=t=>j?.5*(1+Math.cos(2*Math.PI*t)):1;\n const tone=t=>Math.cos(2*Math.PI*6*t+.35);\n p.curve(tone,-.75,.75,gray);\n p.line([-.75,0],[-.5,0],c,2.5); p.line([.5,0],[.75,0],c,2.5);\n p.curve(t=>win(t)*tone(t),-.5,.5,c);\n if(!j){p.line([-.5,0],[-.5,tone(-.5)],c,2);p.line([.5,tone(.5)],[.5,0],c,2);}\n const env=Array.from({length:81},(_,k)=>{const t=k/80-.5;return p.at(t,win(t));});\n draw('polyline',{points:env.map(q=>q.join(',')).join(' '),fill:'none',stroke:c,'stroke-width':1.8,'stroke-dasharray':'5 4'});\n const f=fig.axes([left,258,cw,222],{x:[-6,6],y:[-60,13],title:'Spectrum · dB Relative to Its Peak',xLabel:'Offset from the tone, $u=(f-f_0)T$',xTicks:[-6,-4,-2,0,2,4,6],yTicks:[-60,-40,-20,0]});\n const mag=u=>j?sinc(u)+.5*(sinc(u-1)+sinc(u+1)):sinc(u);\n const db=u=>20*Math.log10(Math.abs(mag(u)));\n f.curve(u=>Math.max(-60,db(u)),-6,6,c);\n for(const u of [-a,a]){f.guide([u,-60],[u,5],c);f.line([u,3],[u,7],c,1.8);}\n f.line([-a,5],[a,5],c,1.8);\n const mid=f.at(0,9);\n fig.text(mid[0],mid[1],j?'4 bins':'2 bins',16,c,'middle');\n const u=3.5, y=db(u), q=f.at(u,y);\n f.guide([u,-60],[u,y],gray);fig.circle(q[0],q[1],4,c);\n fig.text(q[0]+9,q[1]-9,j?'−42 dB':'−21 dB',16,c,'start');\n}\nfig.legend([60,231,w-120,25],[['line','Gray: original tone',gray],['line','Color: windowed tone',blue],['line','Dashed envelope: window $w(t)$',teal]],{columns:3,size:15});\nfig.textBox([30,488,w-60,35],'The Hann main lobe is twice as wide between its first zeros, but leakage is 21 dB lower at the same offset ($u=3.5$).',{size:18,weight:700,align:'center',color:ink});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 15521,
+ "state": "finished",
+ "totalMs": 31568,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Tapering a Tone Widens Its Spectral Peak\",\n  \"height\": 530,\n  \"program\": \"const blue=colors.blue.ink, teal=colors.teal.ink, ink=colors.black.ink, gray=colors.neutral.ink;\\nfig.textBox([30,4,w-60,32],'Keep the same tone and duration $T$. Change only the window: $x(t)=e^{i2πf_0t}w(t)$.',{size:20,weight:500,align:'center',color:ink});\\nconst cw=(w-60)/2;\\nconst sinc=u=>Math.abs(u)<1e-10?1:Math.sin(Math.PI*u)/(Math.PI*u);\\nfor(let j=0;j<2;j++){\\n const left=20+j*(cw+20), c=j?teal:blue, a=j?2:1;\\n fig.textBox([left,42,cw,30],j?'Hann Window':'Rectangular Window',{size:23,weight:700,align:'center',color:c});\\n const p=fig.axes([left,80,cw,153],{x:[-.75,.75],y:[-1.2,1.2],title:'Time · Real Part of the Tone',xLabel:'Time $t/T$',xTicks:[-.5,0,.5],yTicks:[-1,0,1]});\\n const win=t=>j?.5*(1+Math.cos(2*Math.PI*t)):1;\\n const tone=t=>Math.cos(2*Math.PI*6*t+.35);\\n p.curve(tone,-.75,.75,gray);\\n p.line([-.75,0],[-.5,0],c,2.5); p.line([.5,0],[.75,0],c,2.5);\\n p.curve(t=>win(t)*tone(t),-.5,.5,c);\\n if(!j){p.line([-.5,0],[-.5,tone(-.5)],c,2);p.line([.5,tone(.5)],[.5,0],c,2);}\\n const env=Array.from({length:81},(_,k)=>{const t=k/80-.5;return p.at(t,win(t));});\\n draw('polyline',{points:env.map(q=>q.join(',')).join(' '),fill:'none',stroke:c,'stroke-width':1.8,'stroke-dasharray':'5 4'});\\n const f=fig.axes([left,258,cw,222],{x:[-6,6],y:[-60,13],title:'Spectrum · dB Relative to Its Peak',xLabel:'Offset from the tone, $u=(f-f_0)T$',xTicks:[-6,-4,-2,0,2,4,6],yTicks:[-60,-40,-20,0]});\\n const mag=u=>j?sinc(u)+.5*(sinc(u-1)+sinc(u+1)):sinc(u);\\n const db=u=>20*Math.log10(Math.abs(mag(u)));\\n f.curve(u=>Math.max(-60,db(u)),-6,6,c);\\n for(const u of [-a,a]){f.guide([u,-60],[u,5],c);f.line([u,3],[u,7],c,1.8);}\\n f.line([-a,5],[a,5],c,1.8);\\n const mid=f.at(0,9);\\n fig.text(mid[0],mid[1],j?'4 bins':'2 bins',16,c,'middle');\\n const u=3.5, y=db(u), q=f.at(u,y);\\n f.guide([u,-60],[u,y],gray);fig.circle(q[0],q[1],4,c);\\n fig.text(q[0]+9,q[1]-9,j?'−42 dB':'−21 dB',16,c,'start');\\n}\\nfig.legend([60,231,w-120,25],[['line','Gray: original tone',gray],['line','Color: windowed tone',blue],['line','Dashed envelope: window $w(t)$',teal]],{columns:3,size:15});\\nfig.textBox([30,488,w-60,35],'The Hann main lobe is twice as wide between its first zeros, but leakage is 21 dB lower at the same offset ($u=3.5$).',{size:18,weight:700,align:'center',color:ink});\"\n}",
+ "codeChars": 2249,
+ "helpers": [
+  "axes",
+  "circle",
+  "text",
+  "textBox"
+ ]
+}

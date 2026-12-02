@@ -1,0 +1,104 @@
+{
+ "prompt": "dbscan",
+ "domain": "Statistical learning",
+ "passage": "Use a crescent of points and one isolated speck to explain density-based clustering. I want to see what the neighborhood radius does.",
+ "arm": "core",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "8f44879bc673",
+ "instructionsSha256": "7daba0de1aea2c2ed55a0cc81406a79c46be5b5ccf2b68a955f1d9d9b323e729",
+ "instructionChars": 4577,
+ "started": "2026-12-02T15:16:53.529803+00:00",
+ "usage": {
+  "input_tokens": 1162,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1667,
+  "output_tokens_details": {
+   "reasoning_tokens": 827
+  },
+  "total_tokens": 2829,
+  "attribution": {
+   "items": {
+    "msg_091ce247df12f7c9016b103665e6b887d2abc513a85acaddba": {
+     "input_tokens": 82,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 82,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_091ce247df12f7c9016b103680d88c87d2989554ab97d8a036": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 840,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 840
+      }
+     ]
+    },
+    "rs_091ce247df12f7c9016b103676b84887d2ac624075c66f26b4": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_091ce247df12f7c9016b103680d88c87d2a02530309ff770d1": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 311
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1078,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "A Larger Radius Joins the Crescent",
+   "height": 525,
+   "program": "const N=colors.neutral, B=colors.blue, V=colors.purple, O=colors.orange, K=colors.black;\nfig.textBox([42,12,916,40],'DBSCAN · A core point needs at least 3 points within $\\varepsilon$, counting itself.',{size:22,color:K.ink,align:'center'});\nconst angles=[43,56,69,82,95,108,121,134,147,160,182,195,208,221,234,247,260,273,286,299,312];\nfunction panel(x,large){\n  const r=large?48:30;\n  fig.rect({x,y:64,width:454,height:411,fill:'white',stroke:N.fill,rx:16});\n  fig.textBox([x+24,74,406,35],large?'Larger Radius · One Cluster':'Smaller Radius · Two Clusters',{size:24,weight:700,color:K.ink,align:'center'});\n  fig.text(x+227,122,large?'$\\varepsilon = 48$ units':'$\\varepsilon = 30$ units',19,N.ink,'middle');\n  const pts=angles.map(a=>[x+224+115*Math.cos(a*Math.PI/180),269+115*Math.sin(a*Math.PI/180)]);\n  const [px,py]=pts[9];\n  draw('circle',{cx:px,cy:py,r,fill:O.fill,stroke:O.ink,'stroke-width':1.6});\n  fig.line([px,py],[px+r,py],O.ink,1.5);\n  fig.line([px+r,py-4],[px+r,py+4],O.ink,1.5);\n  const ink=i=>large||i<10?B.ink:V.ink;\n  for(let i=0;i<pts.length-1;i++){\n    if(i===9&&!large)continue;\n    fig.line(pts[i],pts[i+1],ink(i),2);\n  }\n  pts.forEach(([a,b],i)=>fig.circle(a,b,4.5,ink(i)));\n  draw('circle',{cx:px,cy:py,r:8.5,fill:'none',stroke:K.ink,'stroke-width':1.7});\n  fig.text(px+17,py-15,'$P$',19,K.ink,'start');\n  fig.circle(x+348,269,5,N.ink);\n  fig.text(x+348,248,'Noise',17,N.ink,'middle');\n  fig.line([x+24,400],[x+430,400],N.fill,1.5);\n  fig.textBox([x+20,408,414,27],large?'$P$: 3 points inside · Core':'$P$: 2 points inside · Border',{size:20,weight:700,color:K.ink,align:'center'});\n  fig.textBox([x+20,437,414,25],large?'The new link closes the gap.':'$P$ belongs to its cluster, but the gap stays open.',{size:17,color:N.ink,align:'center'});\n}\npanel(32,false);panel(514,true);\nfig.legend([72,484,856,34],[['ring','Radius around $P$',O.ink],['line','Points within $\\varepsilon$ of each other',B.ink],['dot','Isolated speck',N.ink]],{columns:3});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 27275,
+ "state": "finished",
+ "totalMs": 39716,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"A Larger Radius Joins the Crescent\",\n  \"height\": 525,\n  \"program\": \"const N=colors.neutral, B=colors.blue, V=colors.purple, O=colors.orange, K=colors.black;\\nfig.textBox([42,12,916,40],'DBSCAN · A core point needs at least 3 points within $\\\\varepsilon$, counting itself.',{size:22,color:K.ink,align:'center'});\\nconst angles=[43,56,69,82,95,108,121,134,147,160,182,195,208,221,234,247,260,273,286,299,312];\\nfunction panel(x,large){\\n  const r=large?48:30;\\n  fig.rect({x,y:64,width:454,height:411,fill:'white',stroke:N.fill,rx:16});\\n  fig.textBox([x+24,74,406,35],large?'Larger Radius · One Cluster':'Smaller Radius · Two Clusters',{size:24,weight:700,color:K.ink,align:'center'});\\n  fig.text(x+227,122,large?'$\\\\varepsilon = 48$ units':'$\\\\varepsilon = 30$ units',19,N.ink,'middle');\\n  const pts=angles.map(a=>[x+224+115*Math.cos(a*Math.PI/180),269+115*Math.sin(a*Math.PI/180)]);\\n  const [px,py]=pts[9];\\n  draw('circle',{cx:px,cy:py,r,fill:O.fill,stroke:O.ink,'stroke-width':1.6});\\n  fig.line([px,py],[px+r,py],O.ink,1.5);\\n  fig.line([px+r,py-4],[px+r,py+4],O.ink,1.5);\\n  const ink=i=>large||i<10?B.ink:V.ink;\\n  for(let i=0;i<pts.length-1;i++){\\n    if(i===9&&!large)continue;\\n    fig.line(pts[i],pts[i+1],ink(i),2);\\n  }\\n  pts.forEach(([a,b],i)=>fig.circle(a,b,4.5,ink(i)));\\n  draw('circle',{cx:px,cy:py,r:8.5,fill:'none',stroke:K.ink,'stroke-width':1.7});\\n  fig.text(px+17,py-15,'$P$',19,K.ink,'start');\\n  fig.circle(x+348,269,5,N.ink);\\n  fig.text(x+348,248,'Noise',17,N.ink,'middle');\\n  fig.line([x+24,400],[x+430,400],N.fill,1.5);\\n  fig.textBox([x+20,408,414,27],large?'$P$: 3 points inside · Core':'$P$: 2 points inside · Border',{size:20,weight:700,color:K.ink,align:'center'});\\n  fig.textBox([x+20,437,414,25],large?'The new link closes the gap.':'$P$ belongs to its cluster, but the gap stays open.',{size:17,color:N.ink,align:'center'});\\n}\\npanel(32,false);panel(514,true);\\nfig.legend([72,484,856,34],[['ring','Radius around $P$',O.ink],['line','Points within $\\\\varepsilon$ of each other',B.ink],['dot','Isolated speck',N.ink]],{columns:3});\"\n}",
+ "codeChars": 1974,
+ "helpers": [
+  "circle",
+  "line",
+  "rect",
+  "text",
+  "textBox"
+ ]
+}

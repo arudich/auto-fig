@@ -1,0 +1,118 @@
+{
+ "prompt": "markov",
+ "domain": "Probability and inference",
+ "passage": "Water cycles between two tanks. Each minute a fixed fraction in each tank moves to the other. The total stays constant; the amounts can settle even though water continues to move.",
+ "arm": "current",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "8f44879bc673",
+ "instructionsSha256": "93e6e3b425fe74f6dcd82be9caaf68b07a16f3d610e31bc6eaca009352a3a754",
+ "instructionChars": 11538,
+ "started": "2026-12-02T15:18:06.563866+00:00",
+ "usage": {
+  "input_tokens": 2827,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1078,
+  "output_tokens_details": {
+   "reasoning_tokens": 374
+  },
+  "total_tokens": 3905,
+  "attribution": {
+   "items": {
+    "msg_0c19e14ba7e4c16f016b1036af015887d2962a9bde1fdd1eca": {
+     "input_tokens": 98,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 98,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0c19e14ba7e4c16f016b1036ba523087d29e16b7b5a2c59620": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 704,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 704
+      }
+     ]
+    },
+    "rs_0c19e14ba7e4c16f016b1036ba3ba887d29a50853f6315b500": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 374
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 2727,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Tank Levels Settle While Water Keeps Moving",
+   "height": 372,
+   "data": {
+    "states": [
+     {
+      "title": "At the Start",
+      "a": 80,
+      "b": 20,
+      "ab": 24,
+      "ba": 4,
+      "balance": "Tank A loses 20 L net",
+      "next": "After 1 minute: A has 60 L, B has 40 L"
+     },
+     {
+      "title": "At Equilibrium",
+      "a": 40,
+      "b": 60,
+      "ab": 12,
+      "ba": 12,
+      "balance": "Tank A loses 0 L net",
+      "next": "After 1 minute: A still has 40 L, B still has 60 L"
+     }
+    ]
+   },
+   "program": "const blue=colors.blue.ink, teal=colors.teal.ink, dark=colors.black.ink; const scale=w/1000; const X=x=>x*scale; function text(x,y,s,size,color,bold=false){draw('text',{x:X(x),y,'text-anchor':'middle','font-size':size,fill:color,'font-weight':bold?700:400},s);} function rect(x,y,ww,hh,fill,stroke='none',rx=0){draw('rect',{x:X(x),y,width:X(ww),height:hh,rx,fill,stroke});} function tank(x,label,L,tone){const bottom=258, top=122, ww=89, depth=(bottom-top)*L/100; text(x+ww/2,108,label,17,dark,true); rect(x,top,ww,bottom-top,'#ffffff'); rect(x,bottom-depth,ww,depth,tone.fill); fig.line([X(x),bottom-depth],[X(x+ww),bottom-depth],tone.ink,2); fig.path([[X(x),top],[X(x),bottom],[X(x+ww),bottom],[X(x+ww),top]],dark,'none',2); text(x+ww/2,bottom-depth/2+6,L+' L',19,tone.ink,true); } text(500,25,'100 L total at all times  ·  Same transfer fractions each minute',19,dark); data.states.forEach((s,i)=>{const x=20+490*i; rect(x,47,470,307,'#f8fafc','#dce4ec',14); text(x+235,77,s.title,22,dark,true); tank(x+26,'Tank A',s.a,colors.blue); tank(x+355,'Tank B',s.b,colors.teal); text(x+235,143,'30% of A: '+s.ab+' L',17,blue,true); fig.arrow([X(x+126),156],[X(x+344),156],blue); text(x+235,203,'20% of B: '+s.ba+' L',17,teal,true); fig.arrow([X(x+344),216],[X(x+126),216],teal); fig.line([X(x+25),278],[X(x+445),278],'#dce4ec',1); text(x+235,307,s.balance,20,dark,true); text(x+235,333,s.next,16,dark);});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 11713,
+ "state": "finished",
+ "totalMs": 22744,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Tank Levels Settle While Water Keeps Moving\",\n  \"height\": 372,\n  \"data\": {\n    \"states\": [\n      {\"title\":\"At the Start\",\"a\":80,\"b\":20,\"ab\":24,\"ba\":4,\"balance\":\"Tank A loses 20 L net\",\"next\":\"After 1 minute: A has 60 L, B has 40 L\"},\n      {\"title\":\"At Equilibrium\",\"a\":40,\"b\":60,\"ab\":12,\"ba\":12,\"balance\":\"Tank A loses 0 L net\",\"next\":\"After 1 minute: A still has 40 L, B still has 60 L\"}\n    ]\n  },\n  \"program\": \"const blue=colors.blue.ink, teal=colors.teal.ink, dark=colors.black.ink; const scale=w/1000; const X=x=>x*scale; function text(x,y,s,size,color,bold=false){draw('text',{x:X(x),y,'text-anchor':'middle','font-size':size,fill:color,'font-weight':bold?700:400},s);} function rect(x,y,ww,hh,fill,stroke='none',rx=0){draw('rect',{x:X(x),y,width:X(ww),height:hh,rx,fill,stroke});} function tank(x,label,L,tone){const bottom=258, top=122, ww=89, depth=(bottom-top)*L/100; text(x+ww/2,108,label,17,dark,true); rect(x,top,ww,bottom-top,'#ffffff'); rect(x,bottom-depth,ww,depth,tone.fill); fig.line([X(x),bottom-depth],[X(x+ww),bottom-depth],tone.ink,2); fig.path([[X(x),top],[X(x),bottom],[X(x+ww),bottom],[X(x+ww),top]],dark,'none',2); text(x+ww/2,bottom-depth/2+6,L+' L',19,tone.ink,true); } text(500,25,'100 L total at all times  ·  Same transfer fractions each minute',19,dark); data.states.forEach((s,i)=>{const x=20+490*i; rect(x,47,470,307,'#f8fafc','#dce4ec',14); text(x+235,77,s.title,22,dark,true); tank(x+26,'Tank A',s.a,colors.blue); tank(x+355,'Tank B',s.b,colors.teal); text(x+235,143,'30% of A: '+s.ab+' L',17,blue,true); fig.arrow([X(x+126),156],[X(x+344),156],blue); text(x+235,203,'20% of B: '+s.ba+' L',17,teal,true); fig.arrow([X(x+344),216],[X(x+126),216],teal); fig.line([X(x+25),278],[X(x+445),278],'#dce4ec',1); text(x+235,307,s.balance,20,dark,true); text(x+235,333,s.next,16,dark);});\"\n}",
+ "codeChars": 1400,
+ "helpers": [
+  "arrow",
+  "line",
+  "path"
+ ]
+}

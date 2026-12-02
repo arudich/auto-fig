@@ -22,6 +22,7 @@ import sqlite3
 import auth
 import claude_auth
 import figures
+import library_ablation
 import model_compare
 from cohort_view import share_headline
 from partition_view import sampling_headline
@@ -320,6 +321,15 @@ class Handler(SimpleHTTPRequestHandler):
                                    "judgments":model_compare.judgments(query['room'],query['revision'])})
             except (KeyError,ValueError,OSError) as exc:
                 return self.reply({'error':str(exc)},404)
+        if url.path in ("/api/ablation","/api/ablation/png"):
+            query={k:v[0] for k,v in parse_qs(url.query).items()}
+            try:
+                name=query.get('study') or library_ablation.studies()[0]
+                if url.path.endswith('png'):
+                    return self.png(library_ablation.png(name,query.get('run')))
+                return self.reply(library_ablation.study(name))
+            except (IndexError,ValueError,OSError) as exc:
+                return self.reply({'error':str(exc)},404)
         if url.path == "/api/harness":
             return self.reply(harness.lookup(parse_qs(url.query).get("q", [""])[0]))
         if self.path == "/api/status":
@@ -411,6 +421,9 @@ class Handler(SimpleHTTPRequestHandler):
             if self.path == "/api/compare/judge":
                 return self.reply(model_compare.judge(data["room"],data["revision"],data["choice"],
                                                       data.get("note",""),data.get("runs",{})))
+            if self.path == "/api/ablation/judge":
+                return self.reply(library_ablation.judge(data["study"],data["prompt"],data.get("choice",""),
+                                                         data.get("note","")))
             if self.path == "/api/compare/replay":
                 return self.reply(model_compare.replay(data["room"],data["revision"],data["run"],events))
             if self.path == "/api/compare/draw":

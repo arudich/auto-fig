@@ -1,0 +1,170 @@
+{
+ "prompt": "backpressure",
+ "domain": "Systems and computation",
+ "passage": "What happens when a bounded queue between two services fills?",
+ "arm": "current",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "2f5803899374df03210c49aa3b3a8b85bc4eac1246d24ccad51a3c43e461e961",
+ "instructionChars": 11668,
+ "started": "2026-12-02T15:24:01.988168+00:00",
+ "usage": {
+  "input_tokens": 2809,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 548,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "total_tokens": 3357,
+  "attribution": {
+   "items": {
+    "msg_0e2c7f021b0a5927016b1038125f7887d2b2ed49a20b4b06cb": {
+     "input_tokens": 50,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 50,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0e2c7f021b0a5927016b103813369c87d29ceacc47f2d6c635": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 548,
+     "content": [
+      {
+       "input_tokens": 2,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 548
+      }
+     ]
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 2757,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "composition",
+   "headline": "What Happens When a Bounded Queue Fills?",
+   "roles": {
+    "queued": [
+     "blue",
+     "Queued Request"
+    ],
+    "incoming": [
+     "orange",
+     "New Request"
+    ],
+    "wait": "purple",
+    "reject": "red",
+    "drop": "neutral"
+   },
+   "rows": [
+    [
+     "full"
+    ],
+    [
+     "policy"
+    ]
+   ],
+   "blocks": {
+    "full": {
+     "kind": "vector",
+     "height": 130,
+     "program": "const ink=colors.black.ink, q=colors.queued, r=colors.incoming; fig.textBox([0,4,w*.25,34],'Service A · Producer',{size:21,align:'center'}); fig.textBox([w*.28,4,w*.44,34],'Queue · 3 of 3 Slots Full',{size:21,align:'center'}); fig.textBox([w*.75,4,w*.25,34],'Service B · Consumer',{size:21,align:'center'}); fig.strip([w*.30,45,w*.40,58],[['P',q,'tint'],['Q',q,'tint'],['R',q,'tint']],{columns:3}); fig.textBox([w*.03,48,w*.19,44],'Request X',{size:20,color:r.ink,align:'center'}); fig.arrow([w*.22,70],[w*.285,70],r.ink); fig.line([w*.29,55],[w*.29,85],r.ink,3); fig.arrow([w*.71,70],[w*.80,70],q.ink); fig.textBox([w*.78,78,w*.20,35],'Takes next request',{size:16,weight:400,align:'center'});"
+    },
+    "policy": {
+     "kind": "steps",
+     "title": "Same Request X, Different Full-Queue Policies",
+     "style": "compare",
+     "items": [
+      [
+       "Wait",
+       "X Stays With A",
+       "@wait",
+       "A waits until B frees a slot. This is backpressure: the producer slows down."
+      ],
+      [
+       "Reject",
+       "X Gets an Error",
+       "@reject",
+       "The enqueue fails immediately. A can return an error or retry with backoff."
+      ],
+      [
+       "Drop New",
+       "X Is Discarded",
+       "@drop",
+       "The queue keeps its existing requests. X never reaches B."
+      ]
+     ]
+    }
+   },
+   "height": 430,
+   "span": "full",
+   "title": "",
+   "layoutSummary": [
+    {
+     "top": 33,
+     "blocks": [
+      {
+       "id": "full",
+       "x": 24,
+       "y": 33,
+       "width": 952,
+       "height": 130
+      }
+     ]
+    },
+    {
+     "top": 188,
+     "blocks": [
+      {
+       "id": "policy",
+       "x": 24,
+       "y": 188,
+       "width": 952,
+       "height": 217
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 1179,
+ "state": "finished",
+ "totalMs": 11983,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"What Happens When a Bounded Queue Fills?\",\n  \"roles\": {\n    \"queued\": [\"blue\", \"Queued Request\"],\n    \"incoming\": [\"orange\", \"New Request\"],\n    \"wait\": \"purple\",\n    \"reject\": \"red\",\n    \"drop\": \"neutral\"\n  },\n  \"rows\": [[\"full\"], [\"policy\"]],\n  \"blocks\": {\n    \"full\": {\n      \"kind\": \"vector\",\n      \"height\": 130,\n      \"program\": \"const ink=colors.black.ink, q=colors.queued, r=colors.incoming; fig.textBox([0,4,w*.25,34],'Service A · Producer',{size:21,align:'center'}); fig.textBox([w*.28,4,w*.44,34],'Queue · 3 of 3 Slots Full',{size:21,align:'center'}); fig.textBox([w*.75,4,w*.25,34],'Service B · Consumer',{size:21,align:'center'}); fig.strip([w*.30,45,w*.40,58],[['P',q,'tint'],['Q',q,'tint'],['R',q,'tint']],{columns:3}); fig.textBox([w*.03,48,w*.19,44],'Request X',{size:20,color:r.ink,align:'center'}); fig.arrow([w*.22,70],[w*.285,70],r.ink); fig.line([w*.29,55],[w*.29,85],r.ink,3); fig.arrow([w*.71,70],[w*.80,70],q.ink); fig.textBox([w*.78,78,w*.20,35],'Takes next request',{size:16,weight:400,align:'center'});\"\n    },\n    \"policy\": {\n      \"kind\": \"steps\",\n      \"title\": \"Same Request X, Different Full-Queue Policies\",\n      \"style\": \"compare\",\n      \"items\": [\n        [\"Wait\", \"X Stays With A\", \"@wait\", \"A waits until B frees a slot. This is backpressure: the producer slows down.\"],\n        [\"Reject\", \"X Gets an Error\", \"@reject\", \"The enqueue fails immediately. A can return an error or retry with backoff.\"],\n        [\"Drop New\", \"X Is Discarded\", \"@drop\", \"The queue keeps its existing requests. X never reaches B.\"]\n      ]\n    }\n  }\n}",
+ "codeChars": 1762,
+ "helpers": [
+  "arrow",
+  "line",
+  "strip",
+  "textBox"
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "prompt": "dbscan",
+ "domain": "Statistical learning",
+ "passage": "Use a crescent of points and one isolated speck to explain density-based clustering. I want to see what the neighborhood radius does.",
+ "arm": "primitives",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "8f44879bc673",
+ "instructionsSha256": "2bc85a8eeddc4d8e5f2ea2669123383939e72caab23c4d8af5afa62fd4fa52b0",
+ "instructionChars": 2948,
+ "started": "2026-12-02T15:15:00.382742+00:00",
+ "usage": {
+  "input_tokens": 126,
+  "output_tokens": 4050,
+  "cache_creation_input_tokens": 1013,
+  "cache_read_input_tokens": 0
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "The Neighborhood Radius Decides Whether a Lone Speck Is Noise",
+   "height": 600,
+   "program": "const B=colors.blue,R=colors.red,T=colors.teal,N=colors.neutral,K=colors.black;\nconst cy=330;\nfunction pts(cx){const a=[];for(let i=0;i<15;i++){const th=(200+i*10)*Math.PI/180;const r=(i%2)?138:118;a.push([cx+r*Math.cos(th),cy+r*Math.sin(th)]);}return a;}\nfunction panel(cx,eps,big){\n const a=pts(cx);const P=[cx+160,cy+10];\n const c=a[4];\n draw('circle',{cx:c[0],cy:c[1],r:eps,fill:T.fill,'fill-opacity':0.45,stroke:T.ink,'stroke-width':1.5,'stroke-dasharray':'5 4'});\n draw('circle',{cx:P[0],cy:P[1],r:eps,fill:big?T.fill:'none','fill-opacity':0.45,stroke:T.ink,'stroke-width':1.5,'stroke-dasharray':'5 4'});\n fig.line([c[0],c[1]],[c[0]-eps*0.707,c[1]-eps*0.707],T.ink,1.5);\n fig.text(c[0]-eps*0.707-6,c[1]-eps*0.707-10,'$\\\\varepsilon$',16,T.ink,'end');\n a.forEach((p,i)=>{if(i===0)draw('circle',{cx:p[0],cy:p[1],r:6,fill:B.fill,stroke:B.ink,'stroke-width':2});else fig.circle(p[0],p[1],6,B.ink);});\n const e=a[14];\n draw('line',{x1:P[0],y1:P[1],x2:e[0],y2:e[1],stroke:N.ink,'stroke-width':1.5,'stroke-dasharray':'3 3'});\n if(big){draw('circle',{cx:P[0],cy:P[1],r:7,fill:B.fill,stroke:B.ink,'stroke-width':2.5});}\n else{draw('circle',{cx:P[0],cy:P[1],r:7,fill:'white',stroke:R.ink,'stroke-width':2.5});}\n fig.text(P[0]+14,P[1]-2,'P',16,big?B.ink:R.ink,'start');\n fig.text(cx-40,cy+25,'crescent: one cluster',15,B.ink,'middle');\n}\npanel(230,38,false);panel(730,80,true);\nfig.text(255,70,'Small radius $\\\\varepsilon=38$',19,K.ink,'middle');\nfig.text(255,96,'P has no neighbors, so it stays noise',15,N.ink,'middle');\nfig.text(745,70,'Large radius $\\\\varepsilon=80$',19,K.ink,'middle');\nfig.text(745,96,'P reaches a core point, so it joins the cluster',15,N.ink,'middle');\nfig.line([500,60],[500,470],N.ink,1);\nfig.text(390,402,'speck P: noise',15,R.ink,'middle');\nfig.text(390,424,'nearest point is 70 away > 38',14,N.ink,'middle');\nfig.text(975,442,'speck P: border point',15,B.ink,'end');\nfig.text(975,464,'70 away < 80, inside a core point\\u2019s reach',14,N.ink,'end');\nfig.line([40,500],[960,500],N.ink,0.8);\nfig.circle(150,530,6,B.ink);fig.text(165,530,'core point',15,K.ink,'start');\ndraw('circle',{cx:330,cy:530,r:6,fill:B.fill,stroke:B.ink,'stroke-width':2});fig.text(345,530,'border point (in cluster)',15,K.ink,'start');\ndraw('circle',{cx:600,cy:530,r:7,fill:'white',stroke:R.ink,'stroke-width':2.5});fig.text(615,530,'noise',15,K.ink,'start');\ndraw('circle',{cx:730,cy:530,r:10,fill:T.fill,'fill-opacity':0.45,stroke:T.ink,'stroke-width':1.5,'stroke-dasharray':'4 3'});fig.text(748,530,'$\\\\varepsilon$-neighborhood',15,K.ink,'start');\nfig.text(500,570,'Core rule: at least 3 points (including itself) lie within $\\\\varepsilon$. Clusters grow through core points.',14,N.ink,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 30249,
+ "state": "finished",
+ "totalMs": 42313,
+ "rawOutput": "```json\n{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"The Neighborhood Radius Decides Whether a Lone Speck Is Noise\",\"height\":600,\"program\":\"const B=colors.blue,R=colors.red,T=colors.teal,N=colors.neutral,K=colors.black;\\nconst cy=330;\\nfunction pts(cx){const a=[];for(let i=0;i<15;i++){const th=(200+i*10)*Math.PI/180;const r=(i%2)?138:118;a.push([cx+r*Math.cos(th),cy+r*Math.sin(th)]);}return a;}\\nfunction panel(cx,eps,big){\\n const a=pts(cx);const P=[cx+160,cy+10];\\n const c=a[4];\\n draw('circle',{cx:c[0],cy:c[1],r:eps,fill:T.fill,'fill-opacity':0.45,stroke:T.ink,'stroke-width':1.5,'stroke-dasharray':'5 4'});\\n draw('circle',{cx:P[0],cy:P[1],r:eps,fill:big?T.fill:'none','fill-opacity':0.45,stroke:T.ink,'stroke-width':1.5,'stroke-dasharray':'5 4'});\\n fig.line([c[0],c[1]],[c[0]-eps*0.707,c[1]-eps*0.707],T.ink,1.5);\\n fig.text(c[0]-eps*0.707-6,c[1]-eps*0.707-10,'$\\\\\\\\varepsilon$',16,T.ink,'end');\\n a.forEach((p,i)=>{if(i===0)draw('circle',{cx:p[0],cy:p[1],r:6,fill:B.fill,stroke:B.ink,'stroke-width':2});else fig.circle(p[0],p[1],6,B.ink);});\\n const e=a[14];\\n draw('line',{x1:P[0],y1:P[1],x2:e[0],y2:e[1],stroke:N.ink,'stroke-width':1.5,'stroke-dasharray':'3 3'});\\n if(big){draw('circle',{cx:P[0],cy:P[1],r:7,fill:B.fill,stroke:B.ink,'stroke-width':2.5});}\\n else{draw('circle',{cx:P[0],cy:P[1],r:7,fill:'white',stroke:R.ink,'stroke-width':2.5});}\\n fig.text(P[0]+14,P[1]-2,'P',16,big?B.ink:R.ink,'start');\\n fig.text(cx-40,cy+25,'crescent: one cluster',15,B.ink,'middle');\\n}\\npanel(230,38,false);panel(730,80,true);\\nfig.text(255,70,'Small radius $\\\\\\\\varepsilon=38$',19,K.ink,'middle');\\nfig.text(255,96,'P has no neighbors, so it stays noise',15,N.ink,'middle');\\nfig.text(745,70,'Large radius $\\\\\\\\varepsilon=80$',19,K.ink,'middle');\\nfig.text(745,96,'P reaches a core point, so it joins the cluster',15,N.ink,'middle');\\nfig.line([500,60],[500,470],N.ink,1);\\nfig.text(390,402,'speck P: noise',15,R.ink,'middle');\\nfig.text(390,424,'nearest point is 70 away > 38',14,N.ink,'middle');\\nfig.text(975,442,'speck P: border point',15,B.ink,'end');\\nfig.text(975,464,'70 away < 80, inside a core point\\\\u2019s reach',14,N.ink,'end');\\nfig.line([40,500],[960,500],N.ink,0.8);\\nfig.circle(150,530,6,B.ink);fig.text(165,530,'core point',15,K.ink,'start');\\ndraw('circle',{cx:330,cy:530,r:6,fill:B.fill,stroke:B.ink,'stroke-width':2});fig.text(345,530,'border point (in cluster)',15,K.ink,'start');\\ndraw('circle',{cx:600,cy:530,r:7,fill:'white',stroke:R.ink,'stroke-width':2.5});fig.text(615,530,'noise',15,K.ink,'start');\\ndraw('circle',{cx:730,cy:530,r:10,fill:T.fill,'fill-opacity':0.45,stroke:T.ink,'stroke-width':1.5,'stroke-dasharray':'4 3'});fig.text(748,530,'$\\\\\\\\varepsilon$-neighborhood',15,K.ink,'start');\\nfig.text(500,570,'Core rule: at least 3 points (including itself) lie within $\\\\\\\\varepsilon$. Clusters grow through core points.',14,N.ink,'middle');\"}\n```",
+ "costUsd": 0.0866,
+ "fencesStripped": true,
+ "codeChars": 2695,
+ "helpers": [
+  "circle",
+  "line",
+  "text"
+ ]
+}

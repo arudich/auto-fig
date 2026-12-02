@@ -1,0 +1,52 @@
+{
+ "prompt": "backpressure",
+ "domain": "Systems and computation",
+ "passage": "What happens when a bounded queue between two services fills?",
+ "arm": "core",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "8f44879bc673",
+ "instructionsSha256": "7daba0de1aea2c2ed55a0cc81406a79c46be5b5ccf2b68a955f1d9d9b323e729",
+ "instructionChars": 4577,
+ "started": "2026-12-02T15:16:06.676962+00:00",
+ "usage": {
+  "input_tokens": 78,
+  "output_tokens": 3223,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1709
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "A Full Queue Forces a Choice: Block or Drop",
+   "height": 520,
+   "views": [
+    {
+     "label": "Block policy (backpressure)"
+    },
+    {
+     "label": "Drop policy (load shedding)"
+    }
+   ],
+   "program": "const B=view.label.startsWith('Block');\nconst acc=B?colors.blue:colors.red;\nfig.textBox([10,8,w-20,46],'The queue fills because arrivals outpace service: $10 > 6$ msg/s',{size:15,color:colors.neutral.ink,weight:400,align:'center'});\n// Service A\nfig.rect({x:8,y:110,width:100,height:90,fill:B?colors.red.fill:colors.neutral.fill,stroke:B?colors.red.ink:colors.neutral.ink,rx:8});\nfig.textBox([12,118,92,74],B?'Service A\\nblocked':'Service A\\n10 msg/s',{size:15,color:colors.black.ink,weight:700,align:'center'});\n// Queue slots\nconst q0=148,sw=42,gap=4;\nconst labs=['#8','#7','#6','#5'];\nfor(let i=0;i<4;i++){const x=q0+i*(sw+gap);fig.rect({x:x,y:135,width:sw,height:40,fill:colors.orange.fill,stroke:colors.orange.ink,rx:4});fig.text(x+sw/2,155,labs[i],14,colors.orange.ink,'middle');}\nconst qEnd=q0+4*(sw+gap)-gap;\nfig.text((q0+qEnd)/2,112,'Queue: 4 of 4 slots full',14,colors.orange.ink,'middle');\nfig.text((q0+qEnd)/2,196,'oldest (#5) leaves first →',12,colors.neutral.ink,'middle');\n// Service B\nconst bx=w-108;\nfig.rect({x:bx,y:110,width:100,height:90,fill:colors.teal.fill,stroke:colors.teal.ink,rx:8});\nfig.textBox([bx+4,118,92,74],'Service B\\n6 msg/s',{size:15,color:colors.black.ink,weight:700,align:'center'});\nfig.arrow([qEnd+4,155],[bx-4,155],colors.teal.ink);\n// New message #9\nconst mx=128;\nfig.circle(mx,155,13,acc.fill);\nfig.text(mx,155,'#9',12,acc.ink,'middle');\nif(B){\n fig.line([q0-5,128],[q0-5,182],colors.red.ink,5);\n fig.textBox([8,222,w-16,40],'#9 is held at A until B frees a slot',{size:15,color:colors.blue.ink,weight:700,align:'left'});\n} else {\n fig.arrow([mx,170],[mx,236],colors.red.ink);\n fig.line([mx-10,240],[mx+10,260],colors.red.ink,3);\n fig.line([mx+10,240],[mx-10,260],colors.red.ink,3);\n fig.textBox([150,226,w-160,40],'#9 is rejected at the full queue',{size:15,color:colors.red.ink,weight:700,align:'left'});\n}\n// Outcome\nfig.rect({x:8,y:290,width:w-16,height:200,fill:acc.fill,stroke:acc.ink,rx:10});\nfig.textBox([22,300,w-44,36],B?'Outcome: nothing lost, delay moves upstream':'Outcome: A keeps going, messages are lost',{size:16,color:acc.ink,weight:700,align:'left'});\nfig.textBox([22,344,w-44,136],B?'• A waits, so its rate falls to $6$ msg/s\\n• #9 enters when #5 is served\\n• A’s callers also slow down':'• #9 is lost or an error is returned\\n• A still sends $10$ msg/s\\n• $10-6=4$ msg/s are lost unless retried',{size:15,color:colors.black.ink,weight:400,align:'left'});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 23025,
+ "state": "finished",
+ "totalMs": 33735,
+ "rawOutput": "```json\n{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"A Full Queue Forces a Choice: Block or Drop\",\"height\":520,\"views\":[{\"label\":\"Block policy (backpressure)\"},{\"label\":\"Drop policy (load shedding)\"}],\"program\":\"const B=view.label.startsWith('Block');\\nconst acc=B?colors.blue:colors.red;\\nfig.textBox([10,8,w-20,46],'The queue fills because arrivals outpace service: $10 > 6$ msg/s',{size:15,color:colors.neutral.ink,weight:400,align:'center'});\\n// Service A\\nfig.rect({x:8,y:110,width:100,height:90,fill:B?colors.red.fill:colors.neutral.fill,stroke:B?colors.red.ink:colors.neutral.ink,rx:8});\\nfig.textBox([12,118,92,74],B?'Service A\\\\nblocked':'Service A\\\\n10 msg/s',{size:15,color:colors.black.ink,weight:700,align:'center'});\\n// Queue slots\\nconst q0=148,sw=42,gap=4;\\nconst labs=['#8','#7','#6','#5'];\\nfor(let i=0;i<4;i++){const x=q0+i*(sw+gap);fig.rect({x:x,y:135,width:sw,height:40,fill:colors.orange.fill,stroke:colors.orange.ink,rx:4});fig.text(x+sw/2,155,labs[i],14,colors.orange.ink,'middle');}\\nconst qEnd=q0+4*(sw+gap)-gap;\\nfig.text((q0+qEnd)/2,112,'Queue: 4 of 4 slots full',14,colors.orange.ink,'middle');\\nfig.text((q0+qEnd)/2,196,'oldest (#5) leaves first →',12,colors.neutral.ink,'middle');\\n// Service B\\nconst bx=w-108;\\nfig.rect({x:bx,y:110,width:100,height:90,fill:colors.teal.fill,stroke:colors.teal.ink,rx:8});\\nfig.textBox([bx+4,118,92,74],'Service B\\\\n6 msg/s',{size:15,color:colors.black.ink,weight:700,align:'center'});\\nfig.arrow([qEnd+4,155],[bx-4,155],colors.teal.ink);\\n// New message #9\\nconst mx=128;\\nfig.circle(mx,155,13,acc.fill);\\nfig.text(mx,155,'#9',12,acc.ink,'middle');\\nif(B){\\n fig.line([q0-5,128],[q0-5,182],colors.red.ink,5);\\n fig.textBox([8,222,w-16,40],'#9 is held at A until B frees a slot',{size:15,color:colors.blue.ink,weight:700,align:'left'});\\n} else {\\n fig.arrow([mx,170],[mx,236],colors.red.ink);\\n fig.line([mx-10,240],[mx+10,260],colors.red.ink,3);\\n fig.line([mx+10,240],[mx-10,260],colors.red.ink,3);\\n fig.textBox([150,226,w-160,40],'#9 is rejected at the full queue',{size:15,color:colors.red.ink,weight:700,align:'left'});\\n}\\n// Outcome\\nfig.rect({x:8,y:290,width:w-16,height:200,fill:acc.fill,stroke:acc.ink,rx:10});\\nfig.textBox([22,300,w-44,36],B?'Outcome: nothing lost, delay moves upstream':'Outcome: A keeps going, messages are lost',{size:16,color:acc.ink,weight:700,align:'left'});\\nfig.textBox([22,344,w-44,136],B?'• A waits, so its rate falls to $6$ msg/s\\\\n• #9 enters when #5 is served\\\\n• A’s callers also slow down':'• #9 is lost or an error is returned\\\\n• A still sends $10$ msg/s\\\\n• $10-6=4$ msg/s are lost unless retried',{size:15,color:colors.black.ink,weight:400,align:'left'});\"}\n```",
+ "costUsd": 0.0651,
+ "fencesStripped": true,
+ "codeChars": 2418,
+ "helpers": [
+  "arrow",
+  "line",
+  "rect",
+  "text",
+  "textBox"
+ ]
+}

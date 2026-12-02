@@ -1,0 +1,102 @@
+{
+ "prompt": "backpressure",
+ "domain": "Systems and computation",
+ "passage": "What happens when a bounded queue between two services fills?",
+ "arm": "current",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "8f44879bc673",
+ "instructionsSha256": "93e6e3b425fe74f6dcd82be9caaf68b07a16f3d610e31bc6eaca009352a3a754",
+ "instructionChars": 11538,
+ "started": "2026-12-02T15:16:00.466277+00:00",
+ "usage": {
+  "input_tokens": 78,
+  "output_tokens": 3329,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 4351
+ },
+ "commands": [],
+ "rejected": [
+  {
+   "command": {
+    "op": "panel",
+    "id": "main",
+    "kind": "composition",
+    "headline": "A Full Queue Forces a Choice: Wait or Drop",
+    "rows": [
+     [
+      "fill"
+     ],
+     [
+      "outcomes"
+     ]
+    ],
+    "roles": {
+     "full": [
+      "orange",
+      "Queued request"
+     ],
+     "obs": [
+      "purple",
+      "Request #19"
+     ],
+     "block": [
+      "blue",
+      "Backpressure"
+     ],
+     "drop": [
+      "red",
+      "Load shedding"
+     ],
+     "cap": [
+      "neutral",
+      "Capacity"
+     ]
+    },
+    "blocks": {
+     "fill": {
+      "kind": "vector",
+      "title": "1 · Service A outpaces Service B, so the queue fills",
+      "height": 300,
+      "program": "const f=fig.axes([40,10,920,270],{x:[0,10],y:[0,8],xLabel:'Time (s)',yLabel:'Requests in queue',xTicks:[0,2,4,6,8,10],yTicks:[0,2,4,6,8]});\nf.guide([0,6],[10,6],colors.cap.ink);\nfig.text(f.at(9.9,6.35)[0],f.at(9.9,6.35)[1],'Capacity = 6',16,colors.cap.ink,'end');\nf.path([[0,0],[6,6],[10,6]],colors.full.ink,null,4);\nconst t=f.at(2.6,3.6);fig.text(t[0],t[1],'A sends 3/s, B serves 2/s → +1 per second',17,colors.full.ink,'end');\nconst p=f.at(6.33,6);fig.symbol(p,'dot',colors.obs.ink,8);\nfig.callout(p,'#19 arrives at 6.3 s: no free slot',colors.obs.ink);"
+     },
+     "outcomes": {
+      "kind": "vector",
+      "title": "2 · What happens to Request #19",
+      "views": [
+       {
+        "label": "Backpressure: Block the Sender",
+        "mode": "block",
+        "w": 480,
+        "h": 260
+       },
+       {
+        "label": "Load Shedding: Reject the Request",
+        "mode": "drop",
+        "w": 480,
+        "h": 260
+       }
+      ],
+      "program": "const m=view.mode;\ndraw('rect',{x:10,y:80,width:90,height:70,rx:8,fill:colors.neutral.fill,stroke:colors.neutral.ink});\nfig.text(55,120,'Service A',16,colors.neutral.ink,'middle');\nconst cells=[];for(let i=13;i<=18;i++)cells.push(['#'+i,colors.full,'tint']);\nfig.strip([115,85,250,60],cells,{});\ndraw('rect',{x:380,y:80,width:90,height:70,rx:8,fill:colors.neutral.fill,stroke:colors.neutral.ink});\nfig.text(425,120,'Service B',16,colors.neutral.ink,'middle');\nfig.text(425,68,'serves 2/s',15,colors.neutral.ink,'middle');\nfig.circle(55,190,18,colors.obs.ink);\nfig.text(55,196,'#19',15,'#ffffff','middle');\nif(m==='block'){\n fig.guide([75,182],[130,150],colors.block.ink);\n fig.text(120,228,'waits in A',16,colors.block.ink,'middle');\n fig.textBox([210,165,260,90],'Nothing is lost. A slows to 2/s, so the delay moves upstream to A’s callers.',{size:16,color:colors.block.ink,weight:600});\n} else {\n fig.arrow([73,198],[120,228],colors.drop.ink);\n fig.text(126,240,'✗ rejected',16,colors.drop.ink,'start');\n fig.textBox([210,165,260,90],'The queue stays at 6 and latency stays bounded, but 1 of every 3 requests per second fails.',{size:16,color:colors.drop.ink,weight:600});\n}"
+     }
+    }
+   },
+   "message": "Place textBox inside its drawing view."
+  }
+ ],
+ "firstTextMs": 25636,
+ "state": "finished",
+ "totalMs": 35454,
+ "rawOutput": "```json\n{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"composition\",\"headline\":\"A Full Queue Forces a Choice: Wait or Drop\",\"rows\":[[\"fill\"],[\"outcomes\"]],\"roles\":{\"full\":[\"orange\",\"Queued request\"],\"obs\":[\"purple\",\"Request #19\"],\"block\":[\"blue\",\"Backpressure\"],\"drop\":[\"red\",\"Load shedding\"],\"cap\":[\"neutral\",\"Capacity\"]},\"blocks\":{\"fill\":{\"kind\":\"vector\",\"title\":\"1 · Service A outpaces Service B, so the queue fills\",\"height\":300,\"program\":\"const f=fig.axes([40,10,920,270],{x:[0,10],y:[0,8],xLabel:'Time (s)',yLabel:'Requests in queue',xTicks:[0,2,4,6,8,10],yTicks:[0,2,4,6,8]});\\nf.guide([0,6],[10,6],colors.cap.ink);\\nfig.text(f.at(9.9,6.35)[0],f.at(9.9,6.35)[1],'Capacity = 6',16,colors.cap.ink,'end');\\nf.path([[0,0],[6,6],[10,6]],colors.full.ink,null,4);\\nconst t=f.at(2.6,3.6);fig.text(t[0],t[1],'A sends 3/s, B serves 2/s → +1 per second',17,colors.full.ink,'end');\\nconst p=f.at(6.33,6);fig.symbol(p,'dot',colors.obs.ink,8);\\nfig.callout(p,'#19 arrives at 6.3 s: no free slot',colors.obs.ink);\"},\"outcomes\":{\"kind\":\"vector\",\"title\":\"2 · What happens to Request #19\",\"views\":[{\"label\":\"Backpressure: Block the Sender\",\"mode\":\"block\",\"w\":480,\"h\":260},{\"label\":\"Load Shedding: Reject the Request\",\"mode\":\"drop\",\"w\":480,\"h\":260}],\"program\":\"const m=view.mode;\\ndraw('rect',{x:10,y:80,width:90,height:70,rx:8,fill:colors.neutral.fill,stroke:colors.neutral.ink});\\nfig.text(55,120,'Service A',16,colors.neutral.ink,'middle');\\nconst cells=[];for(let i=13;i<=18;i++)cells.push(['#'+i,colors.full,'tint']);\\nfig.strip([115,85,250,60],cells,{});\\ndraw('rect',{x:380,y:80,width:90,height:70,rx:8,fill:colors.neutral.fill,stroke:colors.neutral.ink});\\nfig.text(425,120,'Service B',16,colors.neutral.ink,'middle');\\nfig.text(425,68,'serves 2/s',15,colors.neutral.ink,'middle');\\nfig.circle(55,190,18,colors.obs.ink);\\nfig.text(55,196,'#19',15,'#ffffff','middle');\\nif(m==='block'){\\n fig.guide([75,182],[130,150],colors.block.ink);\\n fig.text(120,228,'waits in A',16,colors.block.ink,'middle');\\n fig.textBox([210,165,260,90],'Nothing is lost. A slows to 2/s, so the delay moves upstream to A’s callers.',{size:16,color:colors.block.ink,weight:600});\\n} else {\\n fig.arrow([73,198],[120,228],colors.drop.ink);\\n fig.text(126,240,'✗ rejected',16,colors.drop.ink,'start');\\n fig.textBox([210,165,260,90],'The queue stays at 6 and latency stays bounded, but 1 of every 3 requests per second fails.',{size:16,color:colors.drop.ink,weight:600});\\n}\"}}}\n```",
+ "costUsd": 0.0678,
+ "fencesStripped": true,
+ "codeChars": 2438,
+ "helpers": [
+  "arrow",
+  "axes",
+  "guide",
+  "symbol",
+  "text",
+  "textBox"
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "prompt": "markov",
+ "domain": "Probability and inference",
+ "passage": "Water cycles between two tanks. Each minute a fixed fraction in each tank moves to the other. The total stays constant; the amounts can settle even though water continues to move.",
+ "arm": "primitives",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "8f44879bc673",
+ "instructionsSha256": "2bc85a8eeddc4d8e5f2ea2669123383939e72caab23c4d8af5afa62fd4fa52b0",
+ "instructionChars": 2948,
+ "started": "2026-12-02T15:18:09.915190+00:00",
+ "usage": {
+  "input_tokens": 735,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1041,
+  "output_tokens_details": {
+   "reasoning_tokens": 117
+  },
+  "total_tokens": 1776,
+  "attribution": {
+   "items": {
+    "msg_0d7c9f7f82b4053d016b1036b24a0087d2b9caaf442fac33ed": {
+     "input_tokens": 98,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 98,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0d7c9f7f82b4053d016b1036b7155c87d2968deb62d926ffcb": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 924,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 924
+      }
+     ]
+    },
+    "rs_0d7c9f7f82b4053d016b1036b7155c87d2b51fc9f7068a2c67": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 117
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 635,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Tank Levels Settle While Water Still Flows",
+   "height": 650,
+   "program": "const N=colors.neutral.ink,K=colors.black.ink,A=colors.blue.ink,B=colors.teal.ink; const bold=(x,y,label,size,color,anchor='start')=>draw('text',{x,y,fill:color,'font-size':size,'font-weight':700,'text-anchor':anchor,'dominant-baseline':'central'},label); fig.text(40,29,'Each minute, A sends 20% of its water to B, and B sends 10% to A.',21,K,'start'); bold(960,29,'120 L total',19,K,'end'); function tank(x,y,v,c){fig.rect({x,y,width:85,height:87,rx:7,fill:'#ffffff',stroke:c.ink}); const d=v*0.72; fig.rect({x:x+3,y:y+84-d,width:79,height:d,rx:3,fill:c.fill,stroke:'none'}); bold(x+42.5,y+43,v+' L',22,c.ink,'middle');} function card(x,title,a,b,ab,ba,note){fig.rect({x,y:58,width:448,height:240,rx:15,fill:'#ffffff',stroke:'#d8dfe5'}); bold(x+20,84,title,22,K); bold(x+66.5,120,'Tank A',17,A,'middle'); bold(x+381.5,120,'Tank B',17,B,'middle'); tank(x+24,139,a,colors.blue); tank(x+339,139,b,colors.teal); fig.text(x+224,143,ab+' L',18,A,'middle'); fig.arrow([x+126,163],[x+322,163],A); fig.arrow([x+322,201],[x+126,201],B); fig.text(x+224,222,ba+' L',18,B,'middle'); fig.line([x+20,241],[x+428,241],'#d8dfe5',1); bold(x+224,269,note,18,K,'middle');} card(40,'Start · Minute 0',90,30,18,3,'Net transfer: 15 L to B'); card(512,'Equilibrium',40,80,8,8,'Net transfer: 0 L'); bold(40,336,'How the Amounts Change',23,K); fig.text(40,368,'Water in each tank (L)',17,N,'start'); const X=t=>91+t*49, Y=v=>566-v*1.67; for(const v of [0,40,80,120]){fig.line([X(0),Y(v)],[X(15),Y(v)],v===0?'#9aa6b1':'#e0e6eb',1); fig.text(76,Y(v),''+v,15,N,'end');} fig.line([X(0),Y(120)],[X(0),Y(0)],'#9aa6b1',1); for(const t of [0,5,10,15]){fig.line([X(t),566],[X(t),573],'#9aa6b1',1); fig.text(X(t),589,''+t,15,N,'middle');} fig.text((X(0)+X(15))/2,622,'Time (minutes)',17,N,'middle'); for(const s of [{base:40,offset:50,color:A,name:'A → 40 L'},{base:80,offset:-50,color:B,name:'B → 80 L'}]){const pts=[]; for(let t=0;t<=15;t++)pts.push([X(t),Y(s.base+s.offset*Math.pow(0.7,t))]); fig.path(pts,s.color,'none',2.5); for(const [x,y] of pts)fig.circle(x,y,3,s.color); fig.line([X(15)+7,Y(s.base)],[X(15)+22,Y(s.base)],s.color,1.5); bold(X(15)+30,Y(s.base),s.name,19,s.color);}",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 5124,
+ "state": "finished",
+ "totalMs": 21832,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Tank Levels Settle While Water Still Flows\",\n  \"height\": 650,\n  \"program\": \"const N=colors.neutral.ink,K=colors.black.ink,A=colors.blue.ink,B=colors.teal.ink; const bold=(x,y,label,size,color,anchor='start')=>draw('text',{x,y,fill:color,'font-size':size,'font-weight':700,'text-anchor':anchor,'dominant-baseline':'central'},label); fig.text(40,29,'Each minute, A sends 20% of its water to B, and B sends 10% to A.',21,K,'start'); bold(960,29,'120 L total',19,K,'end'); function tank(x,y,v,c){fig.rect({x,y,width:85,height:87,rx:7,fill:'#ffffff',stroke:c.ink}); const d=v*0.72; fig.rect({x:x+3,y:y+84-d,width:79,height:d,rx:3,fill:c.fill,stroke:'none'}); bold(x+42.5,y+43,v+' L',22,c.ink,'middle');} function card(x,title,a,b,ab,ba,note){fig.rect({x,y:58,width:448,height:240,rx:15,fill:'#ffffff',stroke:'#d8dfe5'}); bold(x+20,84,title,22,K); bold(x+66.5,120,'Tank A',17,A,'middle'); bold(x+381.5,120,'Tank B',17,B,'middle'); tank(x+24,139,a,colors.blue); tank(x+339,139,b,colors.teal); fig.text(x+224,143,ab+' L',18,A,'middle'); fig.arrow([x+126,163],[x+322,163],A); fig.arrow([x+322,201],[x+126,201],B); fig.text(x+224,222,ba+' L',18,B,'middle'); fig.line([x+20,241],[x+428,241],'#d8dfe5',1); bold(x+224,269,note,18,K,'middle');} card(40,'Start · Minute 0',90,30,18,3,'Net transfer: 15 L to B'); card(512,'Equilibrium',40,80,8,8,'Net transfer: 0 L'); bold(40,336,'How the Amounts Change',23,K); fig.text(40,368,'Water in each tank (L)',17,N,'start'); const X=t=>91+t*49, Y=v=>566-v*1.67; for(const v of [0,40,80,120]){fig.line([X(0),Y(v)],[X(15),Y(v)],v===0?'#9aa6b1':'#e0e6eb',1); fig.text(76,Y(v),''+v,15,N,'end');} fig.line([X(0),Y(120)],[X(0),Y(0)],'#9aa6b1',1); for(const t of [0,5,10,15]){fig.line([X(t),566],[X(t),573],'#9aa6b1',1); fig.text(X(t),589,''+t,15,N,'middle');} fig.text((X(0)+X(15))/2,622,'Time (minutes)',17,N,'middle'); for(const s of [{base:40,offset:50,color:A,name:'A → 40 L'},{base:80,offset:-50,color:B,name:'B → 80 L'}]){const pts=[]; for(let t=0;t<=15;t++)pts.push([X(t),Y(s.base+s.offset*Math.pow(0.7,t))]); fig.path(pts,s.color,'none',2.5); for(const [x,y] of pts)fig.circle(x,y,3,s.color); fig.line([X(15)+7,Y(s.base)],[X(15)+22,Y(s.base)],s.color,1.5); bold(X(15)+30,Y(s.base),s.name,19,s.color);}\"\n}",
+ "codeChars": 2154,
+ "helpers": [
+  "arrow",
+  "circle",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "prompt": "backpressure",
+ "domain": "Systems and computation",
+ "passage": "What happens when a bounded queue between two services fills?",
+ "arm": "primitives",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "8f44879bc673",
+ "instructionsSha256": "2bc85a8eeddc4d8e5f2ea2669123383939e72caab23c4d8af5afa62fd4fa52b0",
+ "instructionChars": 2948,
+ "started": "2026-12-02T15:17:51.747312+00:00",
+ "usage": {
+  "input_tokens": 687,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1161,
+  "output_tokens_details": {
+   "reasoning_tokens": 408
+  },
+  "total_tokens": 1848,
+  "attribution": {
+   "items": {
+    "msg_0edf40f643de7b72016b1036a033ac87d2abb9d8da5bf640ca": {
+     "input_tokens": 50,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 50,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0edf40f643de7b72016b1036ae828487d280e368bb5c0d2a42": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 753,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 753
+      }
+     ]
+    },
+    "rs_0edf40f643de7b72016b1036ae6cb487d2a3d3d0fbb7a7d695": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 408
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 635,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "A Full Queue Forces a Choice",
+   "height": 480,
+   "program": "const n=colors.neutral,b=colors.blue,o=colors.orange,t=colors.teal,r=colors.red,k=colors.black;\nconst box=(x,y,width,height,fill,stroke,rx=12)=>fig.rect({x,y,width,height,fill,stroke,rx});\nconst txt=(x,y,s,size=18,color=k.ink,anchor='start')=>fig.text(x,y,s,size,color,anchor);\nconst bold=(x,y,s,size=20,color=k.ink,anchor='start')=>draw('text',{x,y,fill:color,'font-size':size,'font-weight':700,'text-anchor':anchor,'dominant-baseline':'central'},s);\nbox(36,24,928,158,n.fill,'none',16);\nbox(56,79,140,52,b.fill,b.ink); bold(126,105,'Producer',20,b.ink,'middle');\nfig.arrow([204,105],[228,105],n.ink);\nbox(238,83,90,44,o.fill,o.ink,9); bold(283,105,'Job 4',19,o.ink,'middle');\nfig.arrow([335,105],[377,105],o.ink); fig.line([380,93],[380,117],o.ink,3);\nbox(399,41,319,124,'none',n.ink);\nbold(558,61,'Bounded Queue',19,k.ink,'middle');\nfor(let i=0;i<3;i++){const x=417+i*98;box(x,83,87,44,b.fill,b.ink,8);txt(x+43.5,105,'Job '+(3-i),18,b.ink,'middle');}\ntxt(558,145,'Full · 3 of 3 slots occupied',16,n.ink,'middle');\nfig.arrow([728,105],[803,105],n.ink);\nbox(814,79,130,52,t.fill,t.ink); bold(879,105,'Worker',20,t.ink,'middle');\nbold(36,215,'At the Next Enqueue Attempt',20);\nbox(36,308,218,82,o.fill,o.ink); bold(145,335,'Job 4',22,o.ink,'middle'); txt(145,363,'No free slot',17,k.ink,'middle');\nfig.line([254,349],[288,349],n.ink,2); fig.line([288,271],[288,427],n.ink,2);\nconst rows=[{y:271,c:t,head:'Wait',body:'The producer waits to enqueue Job 4 until a slot opens.'},{y:349,c:r,head:'Reject',body:'The producer gets a “queue full” error for Job 4.'},{y:427,c:n,head:'Drop',body:'The queue discards Job 4, possibly without notice.'}];\nfor(const row of rows){fig.arrow([288,row.y],[322,row.y],row.c.ink);box(334,row.y-30,630,60,row.c.fill,'none',11);bold(354,row.y,row.head,20,row.c.ink);txt(454,row.y,row.body,18);}",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 14716,
+ "state": "finished",
+ "totalMs": 26238,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"A Full Queue Forces a Choice\",\n  \"height\": 480,\n  \"program\": \"const n=colors.neutral,b=colors.blue,o=colors.orange,t=colors.teal,r=colors.red,k=colors.black;\\nconst box=(x,y,width,height,fill,stroke,rx=12)=>fig.rect({x,y,width,height,fill,stroke,rx});\\nconst txt=(x,y,s,size=18,color=k.ink,anchor='start')=>fig.text(x,y,s,size,color,anchor);\\nconst bold=(x,y,s,size=20,color=k.ink,anchor='start')=>draw('text',{x,y,fill:color,'font-size':size,'font-weight':700,'text-anchor':anchor,'dominant-baseline':'central'},s);\\nbox(36,24,928,158,n.fill,'none',16);\\nbox(56,79,140,52,b.fill,b.ink); bold(126,105,'Producer',20,b.ink,'middle');\\nfig.arrow([204,105],[228,105],n.ink);\\nbox(238,83,90,44,o.fill,o.ink,9); bold(283,105,'Job 4',19,o.ink,'middle');\\nfig.arrow([335,105],[377,105],o.ink); fig.line([380,93],[380,117],o.ink,3);\\nbox(399,41,319,124,'none',n.ink);\\nbold(558,61,'Bounded Queue',19,k.ink,'middle');\\nfor(let i=0;i<3;i++){const x=417+i*98;box(x,83,87,44,b.fill,b.ink,8);txt(x+43.5,105,'Job '+(3-i),18,b.ink,'middle');}\\ntxt(558,145,'Full · 3 of 3 slots occupied',16,n.ink,'middle');\\nfig.arrow([728,105],[803,105],n.ink);\\nbox(814,79,130,52,t.fill,t.ink); bold(879,105,'Worker',20,t.ink,'middle');\\nbold(36,215,'At the Next Enqueue Attempt',20);\\nbox(36,308,218,82,o.fill,o.ink); bold(145,335,'Job 4',22,o.ink,'middle'); txt(145,363,'No free slot',17,k.ink,'middle');\\nfig.line([254,349],[288,349],n.ink,2); fig.line([288,271],[288,427],n.ink,2);\\nconst rows=[{y:271,c:t,head:'Wait',body:'The producer waits to enqueue Job 4 until a slot opens.'},{y:349,c:r,head:'Reject',body:'The producer gets a “queue full” error for Job 4.'},{y:427,c:n,head:'Drop',body:'The queue discards Job 4, possibly without notice.'}];\\nfor(const row of rows){fig.arrow([288,row.y],[322,row.y],row.c.ink);box(334,row.y-30,630,60,row.c.fill,'none',11);bold(354,row.y,row.head,20,row.c.ink);txt(454,row.y,row.body,18);}\"\n}",
+ "codeChars": 1822,
+ "helpers": [
+  "arrow",
+  "line",
+  "rect",
+  "text"
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "title": "Does the Plotting Library Earn Its Place?",
+ "question": "Same six new prompts, same plotting standards, three versions of the drawing contract: the current one (composition blocks and all helpers), a short core (custom drawing with a few helpers) and primitives only (text, line, arrow, circle, path, rect). Claude Opus 5.5 at medium effort and Sol drew each once.",
+ "findings": [
+  "The library makes Claude faster. Against primitives only, the current contract took a median 45% less time and 42% fewer output tokens (lower on 5 of 6 prompts). For Sol the median saving was 19% and 18% (lower on 4 of 6).",
+  "Claude could not use the current contract reliably. 4 of its 6 commands were rejected by the renderer; Sol had none in 18 draws. Each rejection was a reasonable reading of the contract that the renderer refused.",
+  "My reading of the figures: Claude was clearest with no library (5 of 6 clear) and weakest with the current contract (1 of 6). The composition blocks pull Claude toward tables and text cards, and helper-placed charts collect label collisions. Sol was about the same in every arm (4, 5 and 4 of 6)."
+ ],
+ "limits": [
+  "Six development prompts, one draw each. This sizes the effect and finds failures. It does not support a default.",
+  "The clarity grades are Claude's engineering reading from the exported images. They are not your judgments. Use the note box under any prompt to record yours.",
+  "Times include rejected draws, which spent the tokens and produced no figure."
+ ],
+ "inference": {
+  "dbscan": "A larger neighborhood radius changes which points join a cluster and whether the lone speck stays noise.",
+  "heap": "The last item sinks by swapping with its smaller child until both children are larger.",
+  "momentum": "Across-valley steps alternate and cancel; along-valley steps persist and add up.",
+  "windowing": "A tapered window lowers distant sidelobes and widens the main lobe.",
+  "backpressure": "A full queue forces the sender to wait or the request to be dropped.",
+  "markov": "The amounts settle when the two flows are equal, while water keeps moving."
+ },
+ "grades": {
+  "dbscan--current--claude": {
+   "grade": "none",
+   "note": "Rejected: a caption box was placed outside its view. The command declared a size for each view."
+  },
+  "dbscan--core--claude": {
+   "grade": "none",
+   "note": "Rejected: the key had 21 px rows and the renderer required 24."
+  },
+  "dbscan--core--claude--replay": {
+   "grade": "harder",
+   "note": "Three radii with cluster colors. The key repeats under every view and a blank band splits the page."
+  },
+  "dbscan--primitives--claude": {
+   "grade": "clear",
+   "note": "Two radii; P is noise at 38 and a border point at 80, with the distance 70 stated. Text is small."
+  },
+  "dbscan--current--sol": {
+   "grade": "harder",
+   "note": "The view headings run into the points of the crescent."
+  },
+  "dbscan--core--sol": {
+   "grade": "clear",
+   "note": "Two clusters against one, with the radius drawn at P and the speck marked."
+  },
+  "dbscan--primitives--sol": {
+   "grade": "clear",
+   "note": "Same points and scale; P sees 1 point, then 3."
+  },
+  "heap--current--claude": {
+   "grade": "clear",
+   "note": "Three trees; the orange item is tracked and the compared children are green."
+  },
+  "heap--core--claude": {
+   "grade": "harder",
+   "note": "Four steps. The first heading collides with a node and its label."
+  },
+  "heap--primitives--claude": {
+   "grade": "clear",
+   "note": "Start and result trees with numbered swaps along the path."
+  },
+  "heap--current--sol": {
+   "grade": "clear",
+   "note": "Three trees; the orange item is tracked."
+  },
+  "heap--core--sol": {
+   "grade": "clear",
+   "note": "Four framed steps; the orange item is tracked."
+  },
+  "heap--primitives--sol": {
+   "grade": "clear",
+   "note": "Four trees; the orange item is tracked through each step."
+  },
+  "momentum--current--claude": {
+   "grade": "none",
+   "note": "Rejected: a weighted row was wrapped in a row list."
+  },
+  "momentum--current--claude--replay": {
+   "grade": "harder",
+   "note": "Two stacked paths. The cancellation is carried by a table of numbers."
+  },
+  "momentum--core--claude": {
+   "grade": "none",
+   "note": "Rejected: the key had 20 px rows. After that fix a long label still overflows its box."
+  },
+  "momentum--primitives--claude": {
+   "grade": "clear",
+   "note": "Paths, plus bars of every across-valley and along-valley step. Text is small."
+  },
+  "momentum--current--sol": {
+   "grade": "clear",
+   "note": "Two paths on one scale; the zigzag shrinks with momentum."
+  },
+  "momentum--core--sol": {
+   "grade": "clear",
+   "note": "Two framed paths and a worked second step."
+  },
+  "momentum--primitives--sol": {
+   "grade": "clear",
+   "note": "Two paths with distances after 8 steps."
+  },
+  "windowing--current--claude": {
+   "grade": "missing",
+   "note": "The rectangular spectrum shows no taller main lobe, and the lobe-width label sits in the time plot."
+  },
+  "windowing--core--claude": {
+   "grade": "harder",
+   "note": "Spectra are readable. Labels for the weak tone lie on the time traces."
+  },
+  "windowing--primitives--claude": {
+   "grade": "clear",
+   "note": "Window, segment and spectrum for both windows, with lobe width and leakage marked."
+  },
+  "windowing--current--sol": {
+   "grade": "clear",
+   "note": "Both windows with lobe width and sidelobe level at one offset."
+  },
+  "windowing--core--sol": {
+   "grade": "harder",
+   "note": "A heading overlaps the line under it."
+  },
+  "windowing--primitives--sol": {
+   "grade": "harder",
+   "note": "One sentence is cut off at the right edge."
+  },
+  "backpressure--current--claude": {
+   "grade": "none",
+   "note": "Rejected: a caption box was placed outside its view. The command declared a size for each view."
+  },
+  "backpressure--core--claude": {
+   "grade": "harder",
+   "note": "Block and drop are drawn with request #9. The outcome boxes are cut off at the bottom."
+  },
+  "backpressure--primitives--claude": {
+   "grade": "none",
+   "note": "Rejected: the program called its own helper with the arguments in the wrong order."
+  },
+  "backpressure--current--sol": {
+   "grade": "harder",
+   "note": "The outcomes are three text cards. No queue state is drawn for them."
+  },
+  "backpressure--core--sol": {
+   "grade": "clear",
+   "note": "The full queue and three outcomes branch from one request."
+  },
+  "backpressure--primitives--sol": {
+   "grade": "clear",
+   "note": "Job 4 meets a full queue; three outcomes follow."
+  },
+  "markov--current--claude": {
+   "grade": "none",
+   "note": "Rejected: a chart had shared marks and no list of views."
+  },
+  "markov--current--claude--replay": {
+   "grade": "harder",
+   "note": "A chart, a table and four text cards. The equal flows are a table row."
+  },
+  "markov--core--claude": {
+   "grade": "clear",
+   "note": "Tanks with equal flows, plus amount and flow curves."
+  },
+  "markov--primitives--claude": {
+   "grade": "clear",
+   "note": "Tanks at the start and when settled, with flows, above the amount curves."
+  },
+  "markov--current--sol": {
+   "grade": "clear",
+   "note": "Two tank pairs with flows and the net change."
+  },
+  "markov--core--sol": {
+   "grade": "clear",
+   "note": "Two framed tank pairs with flows."
+  },
+  "markov--primitives--sol": {
+   "grade": "harder",
+   "note": "Tank pairs are clear. An axis label collides with a tick on the chart."
+  }
+ }
+}

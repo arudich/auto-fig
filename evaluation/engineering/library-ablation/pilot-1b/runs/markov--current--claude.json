@@ -1,0 +1,306 @@
+{
+ "prompt": "markov",
+ "domain": "Probability and inference",
+ "passage": "Water cycles between two tanks. Each minute a fixed fraction in each tank moves to the other. The total stays constant; the amounts can settle even though water continues to move.",
+ "arm": "current",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "2f5803899374df03210c49aa3b3a8b85bc4eac1246d24ccad51a3c43e461e961",
+ "instructionChars": 11668,
+ "started": "2026-12-02T15:23:27.715147+00:00",
+ "usage": {
+  "input_tokens": 154,
+  "output_tokens": 2272,
+  "cache_creation_input_tokens": 4388,
+  "cache_read_input_tokens": 0
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "composition",
+   "headline": "Two Tanks Settle When Opposite Flows Match",
+   "roles": {
+    "a": [
+     "blue",
+     "Tank A"
+    ],
+    "b": [
+     "orange",
+     "Tank B"
+    ],
+    "eq": [
+     "teal",
+     "Balance"
+    ]
+   },
+   "rows": [
+    [
+     {
+      "columns": [
+       "chart",
+       "table"
+      ],
+      "widths": [
+       3,
+       2
+      ]
+     }
+    ],
+    [
+     "balance"
+    ]
+   ],
+   "blocks": {
+    "chart": {
+     "kind": "vector",
+     "title": "Start: A = 100 L, B = 0 L. Each minute 30% of A moves to B and 20% of B moves to A",
+     "height": 380,
+     "program": "const f=fig.axes([20,10,w-40,h-20],{x:[0,10],y:[0,100],xLabel:'Minute',yLabel:'Water in tank (L)',xTicks:[0,2,4,6,8,10],yTicks:[0,20,40,60,80,100]});let A=100,B=0;const pa=[[0,A]],pb=[[0,B]];for(let t=1;t<=10;t++){const ab=0.3*A,ba=0.2*B;A=A-ab+ba;B=B+ab-ba;pa.push([t,A]);pb.push([t,B]);}f.guide([0,40],[10,40],colors.eq.ink);f.guide([0,60],[10,60],colors.eq.ink);f.path(pa,colors.a.ink,null,3);f.path(pb,colors.b.ink,null,3);pa.forEach(p=>fig.circle(f.at(p[0],p[1])[0],f.at(p[0],p[1])[1],5,colors.a.ink));pb.forEach(p=>fig.circle(f.at(p[0],p[1])[0],f.at(p[0],p[1])[1],5,colors.b.ink));fig.callout(f.at(1,70),'Tank A falls',colors.a.ink);fig.callout(f.at(1,30),'Tank B rises',colors.b.ink);fig.text(f.at(9.9,63)[0],f.at(9.9,63)[1],'Settles at 60 L',16,colors.b.ink,'end');fig.text(f.at(9.9,35)[0],f.at(9.9,35)[1],'Settles at 40 L',16,colors.a.ink,'end');"
+    },
+    "table": {
+     "kind": "matrix",
+     "title": "Flows in each minute (L)",
+     "cols": [
+      "A",
+      "B",
+      "A→B 30%",
+      "B→A 20%",
+      "Total"
+     ],
+     "rows": [
+      "Min 0",
+      "Min 1",
+      "Min 2",
+      "Min 3",
+      "Min 4",
+      "Min 5",
+      "Long run"
+     ],
+     "values": [
+      [
+       [
+        100,
+        "blue"
+       ],
+       [
+        0,
+        "orange"
+       ],
+       [
+        30,
+        "blue"
+       ],
+       [
+        0,
+        "orange"
+       ],
+       100
+      ],
+      [
+       [
+        70,
+        "blue"
+       ],
+       [
+        30,
+        "orange"
+       ],
+       [
+        21,
+        "blue"
+       ],
+       [
+        6,
+        "orange"
+       ],
+       100
+      ],
+      [
+       [
+        55,
+        "blue"
+       ],
+       [
+        45,
+        "orange"
+       ],
+       [
+        16.5,
+        "blue"
+       ],
+       [
+        9,
+        "orange"
+       ],
+       100
+      ],
+      [
+       [
+        47.5,
+        "blue"
+       ],
+       [
+        52.5,
+        "orange"
+       ],
+       [
+        14.3,
+        "blue"
+       ],
+       [
+        10.5,
+        "orange"
+       ],
+       100
+      ],
+      [
+       [
+        43.8,
+        "blue"
+       ],
+       [
+        56.3,
+        "orange"
+       ],
+       [
+        13.1,
+        "blue"
+       ],
+       [
+        11.3,
+        "orange"
+       ],
+       100
+      ],
+      [
+       [
+        41.9,
+        "blue"
+       ],
+       [
+        58.1,
+        "orange"
+       ],
+       [
+        12.6,
+        "blue"
+       ],
+       [
+        11.6,
+        "orange"
+       ],
+       100
+      ],
+      [
+       [
+        40,
+        "teal"
+       ],
+       [
+        60,
+        "teal"
+       ],
+       [
+        12,
+        "teal"
+       ],
+       [
+        12,
+        "teal"
+       ],
+       [
+        100,
+        "teal"
+       ]
+      ]
+     ],
+     "groups": [
+      [
+       6,
+       2,
+       3,
+       "Equal flows: no net change",
+       "teal"
+      ]
+     ]
+    },
+    "balance": {
+     "kind": "steps",
+     "style": "results",
+     "items": [
+      [
+       "Total is conserved",
+       "A + B = 100 L",
+       "neutral",
+       "Every litre that leaves one tank enters the other."
+      ],
+      [
+       "Balance condition",
+       "$0.3A = 0.2B$",
+       "teal",
+       "The levels stop changing when the flow A→B equals the flow B→A."
+      ],
+      [
+       "Settled amounts",
+       "A = 40 L, B = 60 L",
+       "teal",
+       "Water still moves: 12 L/min goes each way, so the net flow is zero."
+      ]
+     ]
+    }
+   },
+   "height": 786,
+   "span": "full",
+   "title": "",
+   "layoutSummary": [
+    {
+     "top": 33,
+     "blocks": [
+      {
+       "id": "chart",
+       "x": 24,
+       "y": 33,
+       "width": 474,
+       "height": 480
+      },
+      {
+       "id": "table",
+       "x": 524,
+       "y": 33,
+       "width": 452,
+       "height": 507
+      }
+     ]
+    },
+    {
+     "top": 565,
+     "blocks": [
+      {
+       "id": "balance",
+       "x": 24,
+       "y": 565,
+       "width": 952,
+       "height": 196
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 10118,
+ "state": "finished",
+ "totalMs": 19564,
+ "rawOutput": "```json\n{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"composition\",\"headline\":\"Two Tanks Settle When Opposite Flows Match\",\"roles\":{\"a\":[\"blue\",\"Tank A\"],\"b\":[\"orange\",\"Tank B\"],\"eq\":[\"teal\",\"Balance\"]},\"rows\":[[{\"columns\":[\"chart\",\"table\"],\"widths\":[3,2]}],[\"balance\"]],\"blocks\":{\"chart\":{\"kind\":\"vector\",\"title\":\"Start: A = 100 L, B = 0 L. Each minute 30% of A moves to B and 20% of B moves to A\",\"height\":380,\"program\":\"const f=fig.axes([20,10,w-40,h-20],{x:[0,10],y:[0,100],xLabel:'Minute',yLabel:'Water in tank (L)',xTicks:[0,2,4,6,8,10],yTicks:[0,20,40,60,80,100]});let A=100,B=0;const pa=[[0,A]],pb=[[0,B]];for(let t=1;t<=10;t++){const ab=0.3*A,ba=0.2*B;A=A-ab+ba;B=B+ab-ba;pa.push([t,A]);pb.push([t,B]);}f.guide([0,40],[10,40],colors.eq.ink);f.guide([0,60],[10,60],colors.eq.ink);f.path(pa,colors.a.ink,null,3);f.path(pb,colors.b.ink,null,3);pa.forEach(p=>fig.circle(f.at(p[0],p[1])[0],f.at(p[0],p[1])[1],5,colors.a.ink));pb.forEach(p=>fig.circle(f.at(p[0],p[1])[0],f.at(p[0],p[1])[1],5,colors.b.ink));fig.callout(f.at(1,70),'Tank A falls',colors.a.ink);fig.callout(f.at(1,30),'Tank B rises',colors.b.ink);fig.text(f.at(9.9,63)[0],f.at(9.9,63)[1],'Settles at 60 L',16,colors.b.ink,'end');fig.text(f.at(9.9,35)[0],f.at(9.9,35)[1],'Settles at 40 L',16,colors.a.ink,'end');\"},\"table\":{\"kind\":\"matrix\",\"title\":\"Flows in each minute (L)\",\"cols\":[\"A\",\"B\",\"A→B 30%\",\"B→A 20%\",\"Total\"],\"rows\":[\"Min 0\",\"Min 1\",\"Min 2\",\"Min 3\",\"Min 4\",\"Min 5\",\"Long run\"],\"values\":[[[100,\"blue\"],[0,\"orange\"],[30,\"blue\"],[0,\"orange\"],100],[[70,\"blue\"],[30,\"orange\"],[21,\"blue\"],[6,\"orange\"],100],[[55,\"blue\"],[45,\"orange\"],[16.5,\"blue\"],[9,\"orange\"],100],[[47.5,\"blue\"],[52.5,\"orange\"],[14.3,\"blue\"],[10.5,\"orange\"],100],[[43.8,\"blue\"],[56.3,\"orange\"],[13.1,\"blue\"],[11.3,\"orange\"],100],[[41.9,\"blue\"],[58.1,\"orange\"],[12.6,\"blue\"],[11.6,\"orange\"],100],[[40,\"teal\"],[60,\"teal\"],[12,\"teal\"],[12,\"teal\"],[100,\"teal\"]]],\"groups\":[[6,2,3,\"Equal flows: no net change\",\"teal\"]]},\"balance\":{\"kind\":\"steps\",\"style\":\"results\",\"items\":[[\"Total is conserved\",\"A + B = 100 L\",\"neutral\",\"Every litre that leaves one tank enters the other.\"],[\"Balance condition\",\"$0.3A = 0.2B$\",\"teal\",\"The levels stop changing when the flow A→B equals the flow B→A.\"],[\"Settled amounts\",\"A = 40 L, B = 60 L\",\"teal\",\"Water still moves: 12 L/min goes each way, so the net flow is zero.\"]]}}}\n```",
+ "costUsd": 0.068,
+ "fencesStripped": true,
+ "codeChars": 2795,
+ "helpers": [
+  "axes",
+  "callout",
+  "circle",
+  "text"
+ ]
+}

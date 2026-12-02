@@ -1,0 +1,185 @@
+{
+ "prompt": "heap",
+ "domain": "Algorithms and data structures",
+ "passage": "When the minimum leaves a binary heap, the last item fills its slot. Swapping it with the smaller child repairs the heap order locally until both children are large enough.",
+ "arm": "current",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "2f5803899374df03210c49aa3b3a8b85bc4eac1246d24ccad51a3c43e461e961",
+ "instructionChars": 11668,
+ "started": "2026-12-02T15:23:47.588042+00:00",
+ "usage": {
+  "input_tokens": 2855,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1048,
+  "output_tokens_details": {
+   "reasoning_tokens": 285
+  },
+  "total_tokens": 3903,
+  "attribution": {
+   "items": {
+    "msg_0322209c63f9b5d4016b1038052e9087d2b9b818e2b3a8efdb": {
+     "input_tokens": 96,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 96,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0322209c63f9b5d4016b10380efeb887d2947b2e6010420fb6": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 763,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 763
+      }
+     ]
+    },
+    "rs_0322209c63f9b5d4016b10380efebc87d2b0ec6db26592914a": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 285
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 2757,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Sift Down After Removing the Heap Minimum",
+   "height": 322,
+   "data": {
+    "titles": [
+     "Remove the Minimum",
+     "Move 10 to the Root",
+     "Swap 10 With 3",
+     "Swap 10 With 4"
+    ],
+    "values": [
+     [
+      1,
+      3,
+      5,
+      4,
+      8,
+      7,
+      9,
+      12,
+      14,
+      10
+     ],
+     [
+      10,
+      3,
+      5,
+      4,
+      8,
+      7,
+      9,
+      12,
+      14
+     ],
+     [
+      3,
+      10,
+      5,
+      4,
+      8,
+      7,
+      9,
+      12,
+      14
+     ],
+     [
+      3,
+      4,
+      5,
+      10,
+      8,
+      7,
+      9,
+      12,
+      14
+     ]
+    ],
+    "active": [
+     9,
+     0,
+     1,
+     3
+    ],
+    "checks": [
+     [
+      0
+     ],
+     [
+      1
+     ],
+     [
+      3
+     ],
+     [
+      7,
+      8
+     ]
+    ],
+    "notes": [
+     "1 leaves; 10 is the last item.",
+     "3 is smaller than 5.",
+     "4 is smaller than 8.",
+     "Both children are ≥ 10."
+    ],
+    "decisions": [
+     "Fill the root with 10",
+     "Swap: 10 > 3",
+     "Swap: 10 > 4",
+     "Stop: heap order restored"
+    ]
+   },
+   "program": "const cw=w/4, blue=colors.blue, teal=colors.teal, red=colors.red, ink=colors.black.ink, gray=colors.neutral; const xy=[[.50,69],[.31,111],[.75,111],[.19,153],[.43,153],[.64,153],[.86,153],[.10,195],[.28,195],[.43,195]]; for(let s=0;s<4;s++){const x=s*cw, mid=x+cw/2, a=data.values[s], pt=i=>[x+xy[i][0]*cw,xy[i][1]]; if(s) fig.line([x,12],[x,280],gray.fill,1.5); fig.textBox([x+8,8,cw-16,32],(s+1)+'. '+data.titles[s],{size:17,color:ink,weight:700,align:'center'}); for(let i=1;i<a.length;i++) fig.line(pt(Math.floor((i-1)/2)),pt(i),gray.ink,1.25); for(let i=0;i<a.length;i++){const [cx,cy]=pt(i), role=i===data.active[s]?blue:data.checks[s].includes(i)?(s===0?red:teal):null; draw('circle',{cx,cy,r:15,fill:role?role.fill:'#fff',stroke:role?role.ink:gray.ink,'stroke-width':role?2.5:1.25}); draw('text',{x:cx,y:cy+5,'text-anchor':'middle','font-size':15,'font-weight':role?700:500,fill:role?role.ink:ink},String(a[i]));} fig.text(mid,240,data.notes[s],15,ink,'middle'); fig.textBox([x+8,249,cw-16,27],data.decisions[s],{size:16,color:s===3?teal.ink:blue.ink,weight:700,align:'center'});} fig.legend([w*.25,288,w*.5,25],[['ring','10: item being sifted',blue.ink],['ring','Child used in the check',teal.ink]],{columns:2,size:15});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 11358,
+ "state": "finished",
+ "totalMs": 24172,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Sift Down After Removing the Heap Minimum\",\n  \"height\": 322,\n  \"data\": {\n    \"titles\": [\"Remove the Minimum\", \"Move 10 to the Root\", \"Swap 10 With 3\", \"Swap 10 With 4\"],\n    \"values\": [[1,3,5,4,8,7,9,12,14,10],[10,3,5,4,8,7,9,12,14],[3,10,5,4,8,7,9,12,14],[3,4,5,10,8,7,9,12,14]],\n    \"active\": [9,0,1,3],\n    \"checks\": [[0],[1],[3],[7,8]],\n    \"notes\": [\"1 leaves; 10 is the last item.\",\"3 is smaller than 5.\",\"4 is smaller than 8.\",\"Both children are ≥ 10.\"],\n    \"decisions\": [\"Fill the root with 10\",\"Swap: 10 > 3\",\"Swap: 10 > 4\",\"Stop: heap order restored\"]\n  },\n  \"program\": \"const cw=w/4, blue=colors.blue, teal=colors.teal, red=colors.red, ink=colors.black.ink, gray=colors.neutral; const xy=[[.50,69],[.31,111],[.75,111],[.19,153],[.43,153],[.64,153],[.86,153],[.10,195],[.28,195],[.43,195]]; for(let s=0;s<4;s++){const x=s*cw, mid=x+cw/2, a=data.values[s], pt=i=>[x+xy[i][0]*cw,xy[i][1]]; if(s) fig.line([x,12],[x,280],gray.fill,1.5); fig.textBox([x+8,8,cw-16,32],(s+1)+'. '+data.titles[s],{size:17,color:ink,weight:700,align:'center'}); for(let i=1;i<a.length;i++) fig.line(pt(Math.floor((i-1)/2)),pt(i),gray.ink,1.25); for(let i=0;i<a.length;i++){const [cx,cy]=pt(i), role=i===data.active[s]?blue:data.checks[s].includes(i)?(s===0?red:teal):null; draw('circle',{cx,cy,r:15,fill:role?role.fill:'#fff',stroke:role?role.ink:gray.ink,'stroke-width':role?2.5:1.25}); draw('text',{x:cx,y:cy+5,'text-anchor':'middle','font-size':15,'font-weight':role?700:500,fill:role?role.ink:ink},String(a[i]));} fig.text(mid,240,data.notes[s],15,ink,'middle'); fig.textBox([x+8,249,cw-16,27],data.decisions[s],{size:16,color:s===3?teal.ink:blue.ink,weight:700,align:'center'});} fig.legend([w*.25,288,w*.5,25],[['ring','10: item being sifted',blue.ink],['ring','Child used in the check',teal.ink]],{columns:2,size:15});\"\n}",
+ "codeChars": 1229,
+ "helpers": [
+  "legend",
+  "line",
+  "text",
+  "textBox"
+ ]
+}

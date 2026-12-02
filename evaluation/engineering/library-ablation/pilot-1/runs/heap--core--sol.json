@@ -1,0 +1,98 @@
+{
+ "prompt": "heap",
+ "domain": "Algorithms and data structures",
+ "passage": "When the minimum leaves a binary heap, the last item fills its slot. Swapping it with the smaller child repairs the heap order locally until both children are large enough.",
+ "arm": "core",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "8f44879bc673",
+ "instructionsSha256": "7daba0de1aea2c2ed55a0cc81406a79c46be5b5ccf2b68a955f1d9d9b323e729",
+ "instructionChars": 4577,
+ "started": "2026-12-02T15:17:05.873831+00:00",
+ "usage": {
+  "input_tokens": 1176,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1040,
+  "output_tokens_details": {
+   "reasoning_tokens": 182
+  },
+  "total_tokens": 2216,
+  "attribution": {
+   "items": {
+    "msg_0630035a7d629906016b103672476887d2b8df32eef4d7261c": {
+     "input_tokens": 96,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 96,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0630035a7d629906016b103677787c87d2a4e381d6cdefc2bd": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 858,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 858
+      }
+     ]
+    },
+    "rs_0630035a7d629906016b1036775d6887d2a359db4f5ebc9d3b": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 182
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1078,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Repair a Min-Heap by Sifting Down",
+   "height": 370,
+   "program": "const N=colors.neutral, K=colors.black, O=colors.orange, T=colors.teal, P=colors.purple;\nconst bold=(x,y,width,height,text,color=K.ink,size=19)=>fig.textBox([x,y,width,height],text,{size,color,weight:700,align:'center'});\nfig.text(28,29,'Remove the root, move the last item up, then swap it down.',20,K.ink,'start');\nfig.circle(698,29,7,O.ink); fig.text(712,29,'Last item',15,K.ink,'start');\nfig.circle(809,29,7,T.ink); fig.text(823,29,'Smaller child',15,K.ink,'start');\nconst stages=[\n {title:'1  Remove Min',a:[1,3,5,7,9,8,12],label:'Remove $1$',note:'Move $12$ to the root.'},\n {title:'2  Fill the Root',a:[12,3,5,7,9,8],pick:1,label:'$3 < 5$',note:'Swap $12$ with $3$.'},\n {title:'3  Sift Down',a:[3,12,5,7,9,8],pick:3,label:'$7 < 9$',note:'Swap $12$ with $7$.'},\n {title:'4  Stop',a:[3,7,5,12,9,8],label:'$12$ is at a leaf',note:'No children to check.'}\n];\nconst pos=[[0,129],[-46,182],[46,182],[-69,235],[-23,235],[23,235],[69,235]];\nfor(let j=0;j<4;j++){\n const s=stages[j], x=28+j*242, cx=x+109;\n fig.rect({x,y:62,width:218,height:261,fill:j===3?T.fill:'white',stroke:j===3?T.ink:N.ink,rx:15});\n bold(x+6,70,206,32,s.title,K.ink,19);\n for(let i=1;i<s.a.length;i++){\n  const p=pos[Math.floor((i-1)/2)], q=pos[i];\n  fig.line([cx+p[0],p[1]],[cx+q[0],q[1]],i===s.pick?T.ink:N.ink,i===s.pick?4:1.7);\n }\n for(let i=0;i<s.a.length;i++){\n  const v=s.a[i], [dx,y]=pos[i], c=v===12?O:i===s.pick?T:v===1?P:N;\n  const marked=c!==N;\n  draw('circle',{cx:cx+dx,cy:y,r:17,fill:marked?c.fill:'white',stroke:c.ink,'stroke-width':marked?2.5:1.4});\n  bold(cx+dx-17,y-16,34,32,'$'+v+'$',marked?c.ink:K.ink,17);\n }\n bold(x+8,260,202,26,s.label,j===0?P.ink:j<3?T.ink:K.ink,18);\n fig.text(cx,299,s.note,16,K.ink,'middle');\n if(j<3) fig.arrow([x+222,181],[x+238,181],N.ink);\n}\nfig.text(500,347,'Stop when the item has no smaller child.',18,K.ink,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 5566,
+ "state": "finished",
+ "totalMs": 21942,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Repair a Min-Heap by Sifting Down\",\n  \"height\": 370,\n  \"program\": \"const N=colors.neutral, K=colors.black, O=colors.orange, T=colors.teal, P=colors.purple;\\nconst bold=(x,y,width,height,text,color=K.ink,size=19)=>fig.textBox([x,y,width,height],text,{size,color,weight:700,align:'center'});\\nfig.text(28,29,'Remove the root, move the last item up, then swap it down.',20,K.ink,'start');\\nfig.circle(698,29,7,O.ink); fig.text(712,29,'Last item',15,K.ink,'start');\\nfig.circle(809,29,7,T.ink); fig.text(823,29,'Smaller child',15,K.ink,'start');\\nconst stages=[\\n {title:'1  Remove Min',a:[1,3,5,7,9,8,12],label:'Remove $1$',note:'Move $12$ to the root.'},\\n {title:'2  Fill the Root',a:[12,3,5,7,9,8],pick:1,label:'$3 < 5$',note:'Swap $12$ with $3$.'},\\n {title:'3  Sift Down',a:[3,12,5,7,9,8],pick:3,label:'$7 < 9$',note:'Swap $12$ with $7$.'},\\n {title:'4  Stop',a:[3,7,5,12,9,8],label:'$12$ is at a leaf',note:'No children to check.'}\\n];\\nconst pos=[[0,129],[-46,182],[46,182],[-69,235],[-23,235],[23,235],[69,235]];\\nfor(let j=0;j<4;j++){\\n const s=stages[j], x=28+j*242, cx=x+109;\\n fig.rect({x,y:62,width:218,height:261,fill:j===3?T.fill:'white',stroke:j===3?T.ink:N.ink,rx:15});\\n bold(x+6,70,206,32,s.title,K.ink,19);\\n for(let i=1;i<s.a.length;i++){\\n  const p=pos[Math.floor((i-1)/2)], q=pos[i];\\n  fig.line([cx+p[0],p[1]],[cx+q[0],q[1]],i===s.pick?T.ink:N.ink,i===s.pick?4:1.7);\\n }\\n for(let i=0;i<s.a.length;i++){\\n  const v=s.a[i], [dx,y]=pos[i], c=v===12?O:i===s.pick?T:v===1?P:N;\\n  const marked=c!==N;\\n  draw('circle',{cx:cx+dx,cy:y,r:17,fill:marked?c.fill:'white',stroke:c.ink,'stroke-width':marked?2.5:1.4});\\n  bold(cx+dx-17,y-16,34,32,'$'+v+'$',marked?c.ink:K.ink,17);\\n }\\n bold(x+8,260,202,26,s.label,j===0?P.ink:j<3?T.ink:K.ink,18);\\n fig.text(cx,299,s.note,16,K.ink,'middle');\\n if(j<3) fig.arrow([x+222,181],[x+238,181],N.ink);\\n}\\nfig.text(500,347,'Stop when the item has no smaller child.',18,K.ink,'middle');\"\n}",
+ "codeChars": 1839,
+ "helpers": [
+  "arrow",
+  "line",
+  "rect",
+  "text",
+  "textBox"
+ ]
+}

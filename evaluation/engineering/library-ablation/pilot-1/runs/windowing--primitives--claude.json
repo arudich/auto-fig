@@ -1,0 +1,43 @@
+{
+ "prompt": "windowing",
+ "domain": "Signals and measurement",
+ "passage": "Taking a finite segment of a sinusoid multiplies it by a window. A tapered window reduces distant spectral sidelobes but broadens the main lobe.",
+ "arm": "primitives",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "8f44879bc673",
+ "instructionsSha256": "2bc85a8eeddc4d8e5f2ea2669123383939e72caab23c4d8af5afa62fd4fa52b0",
+ "instructionChars": 2948,
+ "started": "2026-12-02T15:15:58.189349+00:00",
+ "usage": {
+  "input_tokens": 150,
+  "output_tokens": 5136,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1013
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "A Tapered Window Cuts Distant Leakage but Widens the Main Lobe",
+   "height": 600,
+   "program": "const D=f=>Math.abs(f)<1e-9?1:Math.sin(Math.PI*f)/(Math.PI*f);\nconst Wr=f=>Math.abs(D(f));\nconst Wh=f=>Math.abs(0.5*D(f)+0.25*D(f-1)+0.25*D(f+1))/0.5;\nconst dB=v=>Math.max(-100,20*Math.log10(Math.max(v,1e-12)));\nconst rows=[{name:'Rectangular window: hard cut',win:t=>(t>=0&&t<=1)?1:0,W:Wr,c:colors.blue,lobe:1},{name:'Hann window: tapered ends',win:t=>(t>=0&&t<=1)?0.5*(1-Math.cos(2*Math.PI*t)):0,W:Wh,c:colors.purple,lobe:2}];\nconst TX=t=>60+(t+0.2)/1.4*360;\nconst SX=f=>740+f*21;\nconst fObs=8.5;\nconst vals=[];\nrows.forEach((r,i)=>{\n const top=90+i*255, H=170;\n fig.text(60,top-26,r.name,15,colors.black.ink,'start');\n fig.text(530,top-26,'Spectrum',15,colors.black.ink,'start');\n // time panel\n const cy=top+85, A=68;\n fig.line([60,cy],[420,cy],colors.neutral.ink,1);\n let g=[],s=[],wv=[];\n for(let k=0;k<=700;k++){const t=-0.2+1.4*k/700;const x=TX(t);const y=Math.sin(2*Math.PI*6*t);g.push([x,cy-A*y]);s.push([x,cy-A*y*r.win(t)]);wv.push([x,cy-A*r.win(t)]);}\n fig.path(g,colors.neutral.fill,'none',1.5);\n draw('path',{d:'M'+wv.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L'),fill:'none',stroke:colors.orange.ink,'stroke-width':2,'stroke-dasharray':'6 4'});\n fig.path(s,r.c.ink,'none',2);\n [[0,'0'],[1,'T']].forEach(([t,l])=>{fig.line([TX(t),cy+A+6],[TX(t),cy+A+12],colors.black.ink,1);fig.text(TX(t),cy+A+24,l,12,colors.black.ink,'middle');});\n fig.text(240,cy+A+24,'time',12,colors.neutral.ink,'middle');\n if(i===0)fig.text(TX(1)+5,cy-A-4,'window',12,colors.orange.ink,'start');\n else fig.text(TX(0.5),cy-A-12,'window',12,colors.orange.ink,'middle');\n fig.text(TX(-0.2),top+2,'segment = sinusoid × window',12,colors.neutral.ink,'start');\n // spectrum\n const SY=d=>top+(-d)/100*H;\n [0,-20,-40,-60,-80,-100].forEach(d=>{fig.line([530,SY(d)],[950,SY(d)],colors.neutral.fill,1);fig.text(522,SY(d),d===0?'0 dB':String(d).replace('-','−'),11,colors.neutral.ink,'end');});\n fig.line([530,top+H],[950,top+H],colors.black.ink,1);\n [-10,-5,0,5,10].forEach(f=>{fig.line([SX(f),top+H],[SX(f),top+H+5],colors.black.ink,1);fig.text(SX(f),top+H+16,f>0?'+'+f:String(f).replace('-','−'),11,colors.black.ink,'middle');});\n fig.text(740,top+H+33,'frequency offset from the sinusoid (bins of $1/T$)',12,colors.neutral.ink,'middle');\n let sp=[];for(let k=0;k<=1600;k++){const f=-10+20*k/1600;sp.push([SX(f),SY(dB(r.W(f)))]);}\n fig.path(sp,r.c.ink,'none',1.6);\n // main-lobe bracket\n const by=top-8;\n fig.line([SX(-r.lobe),by],[SX(r.lobe),by],colors.black.ink,1.5);\n fig.line([SX(-r.lobe),by-4],[SX(-r.lobe),by+4],colors.black.ink,1.5);\n fig.line([SX(r.lobe),by-4],[SX(r.lobe),by+4],colors.black.ink,1.5);\n fig.text(SX(r.lobe)+6,by,'main lobe '+(2*r.lobe)+' bins',12,colors.black.ink,'start');\n // tracked observation\n const v=dB(r.W(fObs));vals.push(v);\n const px=SX(fObs),py=SY(v);\n fig.circle(px,py,5,colors.red.ink);\n fig.text(950,py-20,'leakage at +8.5: '+v.toFixed(0).replace('-','−')+' dB',12,colors.red.ink,'end');\n});\nfig.text(500,582,'Same sinusoid, same length T. Tapering drops leakage 8.5 bins away from '+vals[0].toFixed(0).replace('-','−')+' to '+vals[1].toFixed(0).replace('-','−')+' dB, while the main lobe doubles from 2 to 4 bins.',13,colors.black.ink,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 40062,
+ "state": "finished",
+ "totalMs": 55169,
+ "rawOutput": "```json\n{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"A Tapered Window Cuts Distant Leakage but Widens the Main Lobe\",\"height\":600,\"program\":\"const D=f=>Math.abs(f)<1e-9?1:Math.sin(Math.PI*f)/(Math.PI*f);\\nconst Wr=f=>Math.abs(D(f));\\nconst Wh=f=>Math.abs(0.5*D(f)+0.25*D(f-1)+0.25*D(f+1))/0.5;\\nconst dB=v=>Math.max(-100,20*Math.log10(Math.max(v,1e-12)));\\nconst rows=[{name:'Rectangular window: hard cut',win:t=>(t>=0&&t<=1)?1:0,W:Wr,c:colors.blue,lobe:1},{name:'Hann window: tapered ends',win:t=>(t>=0&&t<=1)?0.5*(1-Math.cos(2*Math.PI*t)):0,W:Wh,c:colors.purple,lobe:2}];\\nconst TX=t=>60+(t+0.2)/1.4*360;\\nconst SX=f=>740+f*21;\\nconst fObs=8.5;\\nconst vals=[];\\nrows.forEach((r,i)=>{\\n const top=90+i*255, H=170;\\n fig.text(60,top-26,r.name,15,colors.black.ink,'start');\\n fig.text(530,top-26,'Spectrum',15,colors.black.ink,'start');\\n // time panel\\n const cy=top+85, A=68;\\n fig.line([60,cy],[420,cy],colors.neutral.ink,1);\\n let g=[],s=[],wv=[];\\n for(let k=0;k<=700;k++){const t=-0.2+1.4*k/700;const x=TX(t);const y=Math.sin(2*Math.PI*6*t);g.push([x,cy-A*y]);s.push([x,cy-A*y*r.win(t)]);wv.push([x,cy-A*r.win(t)]);}\\n fig.path(g,colors.neutral.fill,'none',1.5);\\n draw('path',{d:'M'+wv.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L'),fill:'none',stroke:colors.orange.ink,'stroke-width':2,'stroke-dasharray':'6 4'});\\n fig.path(s,r.c.ink,'none',2);\\n [[0,'0'],[1,'T']].forEach(([t,l])=>{fig.line([TX(t),cy+A+6],[TX(t),cy+A+12],colors.black.ink,1);fig.text(TX(t),cy+A+24,l,12,colors.black.ink,'middle');});\\n fig.text(240,cy+A+24,'time',12,colors.neutral.ink,'middle');\\n if(i===0)fig.text(TX(1)+5,cy-A-4,'window',12,colors.orange.ink,'start');\\n else fig.text(TX(0.5),cy-A-12,'window',12,colors.orange.ink,'middle');\\n fig.text(TX(-0.2),top+2,'segment = sinusoid × window',12,colors.neutral.ink,'start');\\n // spectrum\\n const SY=d=>top+(-d)/100*H;\\n [0,-20,-40,-60,-80,-100].forEach(d=>{fig.line([530,SY(d)],[950,SY(d)],colors.neutral.fill,1);fig.text(522,SY(d),d===0?'0 dB':String(d).replace('-','−'),11,colors.neutral.ink,'end');});\\n fig.line([530,top+H],[950,top+H],colors.black.ink,1);\\n [-10,-5,0,5,10].forEach(f=>{fig.line([SX(f),top+H],[SX(f),top+H+5],colors.black.ink,1);fig.text(SX(f),top+H+16,f>0?'+'+f:String(f).replace('-','−'),11,colors.black.ink,'middle');});\\n fig.text(740,top+H+33,'frequency offset from the sinusoid (bins of $1/T$)',12,colors.neutral.ink,'middle');\\n let sp=[];for(let k=0;k<=1600;k++){const f=-10+20*k/1600;sp.push([SX(f),SY(dB(r.W(f)))]);}\\n fig.path(sp,r.c.ink,'none',1.6);\\n // main-lobe bracket\\n const by=top-8;\\n fig.line([SX(-r.lobe),by],[SX(r.lobe),by],colors.black.ink,1.5);\\n fig.line([SX(-r.lobe),by-4],[SX(-r.lobe),by+4],colors.black.ink,1.5);\\n fig.line([SX(r.lobe),by-4],[SX(r.lobe),by+4],colors.black.ink,1.5);\\n fig.text(SX(r.lobe)+6,by,'main lobe '+(2*r.lobe)+' bins',12,colors.black.ink,'start');\\n // tracked observation\\n const v=dB(r.W(fObs));vals.push(v);\\n const px=SX(fObs),py=SY(v);\\n fig.circle(px,py,5,colors.red.ink);\\n fig.text(950,py-20,'leakage at +8.5: '+v.toFixed(0).replace('-','−')+' dB',12,colors.red.ink,'end');\\n});\\nfig.text(500,582,'Same sinusoid, same length T. Tapering drops leakage 8.5 bins away from '+vals[0].toFixed(0).replace('-','−')+' to '+vals[1].toFixed(0).replace('-','−')+' dB, while the main lobe doubles from 2 to 4 bins.',13,colors.black.ink,'middle');\"}\n```",
+ "costUsd": 0.1035,
+ "fencesStripped": true,
+ "codeChars": 3171,
+ "helpers": [
+  "circle",
+  "line",
+  "path",
+  "text"
+ ]
+}

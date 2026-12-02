@@ -1,0 +1,41 @@
+{
+ "prompt": "heap",
+ "domain": "Algorithms and data structures",
+ "passage": "When the minimum leaves a binary heap, the last item fills its slot. Swapping it with the smaller child repairs the heap order locally until both children are large enough.",
+ "arm": "primitives",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "8f44879bc673",
+ "instructionsSha256": "2bc85a8eeddc4d8e5f2ea2669123383939e72caab23c4d8af5afa62fd4fa52b0",
+ "instructionChars": 2948,
+ "started": "2026-12-02T15:15:00.383018+00:00",
+ "usage": {
+  "input_tokens": 148,
+  "output_tokens": 4818,
+  "cache_creation_input_tokens": 1013,
+  "cache_read_input_tokens": 0
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "After Removing the Minimum, the Last Item Sinks Until Both Children Are Larger",
+   "height": 600,
+   "program": "const C=colors;\nconst L=[170,260,350,440];\nconst xs=[[250],[140,360],[85,195,305,415],[57.5,112.5,167.5,222.5,277.5,332.5,387.5,442.5]];\nfunction pos(i,ox){let d=Math.floor(Math.log2(i+1));let k=i+1-Math.pow(2,d);return [xs[d][k]+ox,L[d]];}\nconst n=13;\nconst leftV=[10,5,3,9,6,4,8,15,11,12,14,13,16];\nconst rightV=[3,5,4,9,6,10,8,15,11,12,14,13,16];\nfunction tree(ox,vals,style,edgeStyle){\n  for(let i=1;i<n;i++){let p=Math.floor((i-1)/2);let a=pos(p,ox),b=pos(i,ox);let es=edgeStyle[i];\n    if(es){draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:es.c,'stroke-width':es.w,'stroke-dasharray':es.d||'none'});}\n    else fig.line(a,b,C.neutral.ink,1.5);}\n  for(let i=0;i<n;i++){let [x,y]=pos(i,ox);let s=style[i]||{f:'#ffffff',s:C.neutral.ink,w:1.5};\n    draw('circle',{cx:x,cy:y,r:19,fill:s.f,stroke:s.s,'stroke-width':s.w});\n    fig.text(x,y,String(vals[i]),16,s.t||C.black.ink,'middle');}\n}\nconst orange={f:C.orange.fill,s:C.orange.ink,w:3,t:C.orange.ink};\nconst blue={f:C.blue.fill,s:C.blue.ink,w:2.5,t:C.blue.ink};\nconst teal={f:C.teal.fill,s:C.teal.ink,w:2.5,t:C.teal.ink};\n// left\nlet sl={};sl[0]=orange;sl[2]=blue;sl[5]=blue;\nlet el={};el[2]={c:C.orange.ink,w:4};el[5]={c:C.orange.ink,w:4};\ntree(30,leftV,sl,el);\n// badges left\nfunction badge(x,y,t,col){draw('circle',{cx:x,cy:y,r:12,fill:'#ffffff',stroke:col,'stroke-width':2});fig.text(x,y,t,13,col,'middle');}\nlet a=pos(0,30),b=pos(2,30),c=pos(5,30);\nbadge((a[0]+b[0])/2+14,(a[1]+b[1])/2-12,'1',C.orange.ink);\nbadge((b[0]+c[0])/2+16,(b[1]+c[1])/2+4,'2',C.orange.ink);\n// right\nlet sr={};sr[5]=orange;sr[0]=blue;sr[2]=blue;sr[11]=teal;sr[12]=teal;\nlet er={};er[2]={c:C.orange.ink,w:2.5,d:'6 4'};er[5]={c:C.orange.ink,w:2.5,d:'6 4'};er[11]={c:C.teal.ink,w:3};er[12]={c:C.teal.ink,w:3};\ntree(530,rightV,sr,er);\nlet r5=pos(5,530);badge(r5[0]+36,r5[1]-4,'3',C.teal.ink);\n// divider\nfig.line([500,80],[500,570],C.neutral.ink,1);\n// headings\nfig.text(250,82,'Start: last item 10 fills the root',19,C.black.ink,'middle');\nfig.text(250,112,'minimum 2 removed; 10 moved up from the last leaf',14,C.neutral.ink,'middle');\nfig.text(750,82,'Result: heap order restored',19,C.black.ink,'middle');\nfig.text(750,112,'smaller children 3 and 4 rose one level each',14,C.neutral.ink,'middle');\n// steps\nfig.text(40,500,'1  Compare 10 with children 5 and 3 → swap with 3',15,C.orange.ink,'start');\nfig.text(40,532,'2  Compare 10 with children 4 and 8 → swap with 4',15,C.orange.ink,'start');\nfig.text(540,500,'3  Compare 10 with children 13 and 16',15,C.teal.ink,'start');\nfig.text(540,532,'both larger: $10 < 13$, $10 < 16$ → stop',15,C.teal.ink,'start');\nfig.text(500,575,'Each swap uses the smaller child, so the new parent is ≤ both of its children.',14,C.neutral.ink,'middle');\n",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 35521,
+ "state": "finished",
+ "totalMs": 48437,
+ "rawOutput": "```json\n{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"After Removing the Minimum, the Last Item Sinks Until Both Children Are Larger\",\"height\":600,\"program\":\"const C=colors;\\nconst L=[170,260,350,440];\\nconst xs=[[250],[140,360],[85,195,305,415],[57.5,112.5,167.5,222.5,277.5,332.5,387.5,442.5]];\\nfunction pos(i,ox){let d=Math.floor(Math.log2(i+1));let k=i+1-Math.pow(2,d);return [xs[d][k]+ox,L[d]];}\\nconst n=13;\\nconst leftV=[10,5,3,9,6,4,8,15,11,12,14,13,16];\\nconst rightV=[3,5,4,9,6,10,8,15,11,12,14,13,16];\\nfunction tree(ox,vals,style,edgeStyle){\\n  for(let i=1;i<n;i++){let p=Math.floor((i-1)/2);let a=pos(p,ox),b=pos(i,ox);let es=edgeStyle[i];\\n    if(es){draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:es.c,'stroke-width':es.w,'stroke-dasharray':es.d||'none'});}\\n    else fig.line(a,b,C.neutral.ink,1.5);}\\n  for(let i=0;i<n;i++){let [x,y]=pos(i,ox);let s=style[i]||{f:'#ffffff',s:C.neutral.ink,w:1.5};\\n    draw('circle',{cx:x,cy:y,r:19,fill:s.f,stroke:s.s,'stroke-width':s.w});\\n    fig.text(x,y,String(vals[i]),16,s.t||C.black.ink,'middle');}\\n}\\nconst orange={f:C.orange.fill,s:C.orange.ink,w:3,t:C.orange.ink};\\nconst blue={f:C.blue.fill,s:C.blue.ink,w:2.5,t:C.blue.ink};\\nconst teal={f:C.teal.fill,s:C.teal.ink,w:2.5,t:C.teal.ink};\\n// left\\nlet sl={};sl[0]=orange;sl[2]=blue;sl[5]=blue;\\nlet el={};el[2]={c:C.orange.ink,w:4};el[5]={c:C.orange.ink,w:4};\\ntree(30,leftV,sl,el);\\n// badges left\\nfunction badge(x,y,t,col){draw('circle',{cx:x,cy:y,r:12,fill:'#ffffff',stroke:col,'stroke-width':2});fig.text(x,y,t,13,col,'middle');}\\nlet a=pos(0,30),b=pos(2,30),c=pos(5,30);\\nbadge((a[0]+b[0])/2+14,(a[1]+b[1])/2-12,'1',C.orange.ink);\\nbadge((b[0]+c[0])/2+16,(b[1]+c[1])/2+4,'2',C.orange.ink);\\n// right\\nlet sr={};sr[5]=orange;sr[0]=blue;sr[2]=blue;sr[11]=teal;sr[12]=teal;\\nlet er={};er[2]={c:C.orange.ink,w:2.5,d:'6 4'};er[5]={c:C.orange.ink,w:2.5,d:'6 4'};er[11]={c:C.teal.ink,w:3};er[12]={c:C.teal.ink,w:3};\\ntree(530,rightV,sr,er);\\nlet r5=pos(5,530);badge(r5[0]+36,r5[1]-4,'3',C.teal.ink);\\n// divider\\nfig.line([500,80],[500,570],C.neutral.ink,1);\\n// headings\\nfig.text(250,82,'Start: last item 10 fills the root',19,C.black.ink,'middle');\\nfig.text(250,112,'minimum 2 removed; 10 moved up from the last leaf',14,C.neutral.ink,'middle');\\nfig.text(750,82,'Result: heap order restored',19,C.black.ink,'middle');\\nfig.text(750,112,'smaller children 3 and 4 rose one level each',14,C.neutral.ink,'middle');\\n// steps\\nfig.text(40,500,'1  Compare 10 with children 5 and 3 → swap with 3',15,C.orange.ink,'start');\\nfig.text(40,532,'2  Compare 10 with children 4 and 8 → swap with 4',15,C.orange.ink,'start');\\nfig.text(540,500,'3  Compare 10 with children 13 and 16',15,C.teal.ink,'start');\\nfig.text(540,532,'both larger: $10 < 13$, $10 < 16$ → stop',15,C.teal.ink,'start');\\nfig.text(500,575,'Each swap uses the smaller child, so the new parent is ≤ both of its children.',14,C.neutral.ink,'middle');\\n\"}\n```",
+ "costUsd": 0.102,
+ "fencesStripped": true,
+ "codeChars": 2724,
+ "helpers": [
+  "line",
+  "text"
+ ]
+}

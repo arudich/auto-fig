@@ -1,0 +1,53 @@
+{
+ "prompt": "momentum",
+ "domain": "Numerical optimization",
+ "passage": "A narrow valley causes the steepest-descent direction to alternate across the valley. Momentum carries some previous velocity, so alternating components can cancel while persistent components accumulate.",
+ "arm": "core",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "7daba0de1aea2c2ed55a0cc81406a79c46be5b5ccf2b68a955f1d9d9b323e729",
+ "instructionChars": 4577,
+ "started": "2026-12-02T15:23:28.361826+00:00",
+ "usage": {
+  "input_tokens": 162,
+  "output_tokens": 4705,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1709
+ },
+ "firstTextMs": 32445,
+ "totalMs": 46005,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Momentum Cancels Valley Zigzags and Builds Downhill Speed\",\"height\":600,\"views\":[{\"label\":\"Gradient Descent (β = 0)\"},{\"label\":\"Momentum (β = 0.6)\"}],\"program\":\"const mom = view.label.indexOf('Momentum')>=0;\\nconst beta = mom?0.6:0, lr=0.075, B=25;\\nlet p=[-9,1.6], v=[0,0];\\nconst pts=[p.slice()], dxs=[], dys=[];\\nfor(let k=0;k<12;k++){\\n  const g=[p[0], B*p[1]];\\n  v=[beta*v[0]-lr*g[0], beta*v[1]-lr*g[1]];\\n  p=[p[0]+v[0], p[1]+v[1]];\\n  pts.push(p.slice()); dxs.push(v[0]); dys.push(v[1]);\\n}\\nconst L=50, T=50, W=w-80, H=250;\\nfig.text(L, 28, 'Path from start S, 12 steps, same step size $\\\\\\\\eta = 0.075$', 15, colors.black.ink, 'start');\\nconst F=fig.frame([L,T,W,H],[-10.5,3],[-2.4,2.4]);\\nfig.rect({x:L,y:T,width:W,height:H,fill:'none',stroke:colors.neutral.ink,rx:4});\\n[4,16,36,64,100].forEach(c=>{\\n  const a=Math.sqrt(c), b=Math.sqrt(c/B);\\n  const up=[], lo=[];\\n  for(let i=0;i<=80;i++){\\n    const t=Math.PI-i*Math.PI/80;\\n    const x=a*Math.cos(t);\\n    if(x>3) continue;\\n    up.push([x,b*Math.sin(t)]); lo.push([x,-b*Math.sin(t)]);\\n  }\\n  F.path(up,colors.neutral.ink,'none',1);\\n  F.path(lo,colors.neutral.ink,'none',1);\\n});\\nfig.circle(F.at(0,0)[0],F.at(0,0)[1],5,colors.black.ink);\\nfig.text(F.at(0,0)[0]+10,F.at(0,0)[1]-14,'minimum',13,colors.black.ink,'start');\\nconst col = mom?colors.teal.ink:colors.orange.ink;\\nF.path(pts,col,'none',2.5);\\npts.forEach(q=>{const c=F.at(q[0],q[1]); fig.circle(c[0],c[1],3.5,col);});\\nconst s=F.at(pts[0][0],pts[0][1]);\\nfig.circle(s[0],s[1],6,colors.black.ink);\\nfig.text(s[0]+10,s[1]-4,'S',16,colors.black.ink,'start');\\nconst e=pts[12];\\nfig.callout(F.at(e[0],e[1]),'after 12 steps: x = '+e[0].toFixed(1),col);\\nfig.text(L+6, T+H-14, 'valley floor runs left → right; walls are steep up/down', 12, colors.neutral.ink, 'start');\\nconst C=fig.axes([L,335,W,175],{x:[0.4,12.6],y:[-3.5,3.5],title: mom?'Across steps shrink; along steps grow':'Across steps keep flipping; along steps shrink',xLabel:'step k',yLabel:'step size',xTicks:[1,4,8,12],yTicks:[-3,0,3]});\\ndys.forEach((d,i)=>{\\n  const k=i+1;\\n  const a=C.at(k-0.28,Math.max(d,0)), b=C.at(k+0.28,Math.min(d,0));\\n  fig.rect({x:a[0],y:a[1],width:b[0]-a[0],height:Math.max(1,b[1]-a[1]),fill:colors.orange.fill,stroke:colors.orange.ink,rx:1});\\n});\\nC.path(dxs.map((d,i)=>[i+1,d]),colors.teal.ink,'none',2.5);\\ndxs.forEach((d,i)=>{const c=C.at(i+1,d); fig.circle(c[0],c[1],3.5,colors.teal.ink);});\\nfig.legend([L+W-200,345,195,40],[['diamond','Δ across valley (up/down)',colors.orange.ink],['dot','Δ along valley (toward min)',colors.teal.ink]],{columns:1});\\nfig.textBox([L,535,W,55], mom?'$v_{k+1} = 0.6\\\\\\\\,v_k - \\\\\\\\eta\\\\\\\\nabla f$,  $x_{k+1} = x_k + v_{k+1}$\\\\nflipping parts cancel in $v$; steady parts add up':'$x_{k+1} = x_k - \\\\\\\\eta\\\\\\\\nabla f(x_k)$\\\\neach step uses only the current slope',{size:15,color:colors.black.ink,weight:400,align:'center'});\"}",
+ "costUsd": 0.0951,
+ "codeChars": 2933,
+ "helpers": [
+  "axes",
+  "circle",
+  "frame",
+  "rect"
+ ],
+ "replayOf": "momentum--core--claude.json",
+ "commands": [],
+ "rejected": [
+  {
+   "command": {
+    "op": "panel",
+    "id": "main",
+    "kind": "vector",
+    "headline": "Momentum Cancels Valley Zigzags and Builds Downhill Speed",
+    "height": 600,
+    "views": [
+     {
+      "label": "Gradient Descent (β = 0)"
+     },
+     {
+      "label": "Momentum (β = 0.6)"
+     }
+    ],
+    "program": "const mom = view.label.indexOf('Momentum')>=0;\nconst beta = mom?0.6:0, lr=0.075, B=25;\nlet p=[-9,1.6], v=[0,0];\nconst pts=[p.slice()], dxs=[], dys=[];\nfor(let k=0;k<12;k++){\n  const g=[p[0], B*p[1]];\n  v=[beta*v[0]-lr*g[0], beta*v[1]-lr*g[1]];\n  p=[p[0]+v[0], p[1]+v[1]];\n  pts.push(p.slice()); dxs.push(v[0]); dys.push(v[1]);\n}\nconst L=50, T=50, W=w-80, H=250;\nfig.text(L, 28, 'Path from start S, 12 steps, same step size $\\\\eta = 0.075$', 15, colors.black.ink, 'start');\nconst F=fig.frame([L,T,W,H],[-10.5,3],[-2.4,2.4]);\nfig.rect({x:L,y:T,width:W,height:H,fill:'none',stroke:colors.neutral.ink,rx:4});\n[4,16,36,64,100].forEach(c=>{\n  const a=Math.sqrt(c), b=Math.sqrt(c/B);\n  const up=[], lo=[];\n  for(let i=0;i<=80;i++){\n    const t=Math.PI-i*Math.PI/80;\n    const x=a*Math.cos(t);\n    if(x>3) continue;\n    up.push([x,b*Math.sin(t)]); lo.push([x,-b*Math.sin(t)]);\n  }\n  F.path(up,colors.neutral.ink,'none',1);\n  F.path(lo,colors.neutral.ink,'none',1);\n});\nfig.circle(F.at(0,0)[0],F.at(0,0)[1],5,colors.black.ink);\nfig.text(F.at(0,0)[0]+10,F.at(0,0)[1]-14,'minimum',13,colors.black.ink,'start');\nconst col = mom?colors.teal.ink:colors.orange.ink;\nF.path(pts,col,'none',2.5);\npts.forEach(q=>{const c=F.at(q[0],q[1]); fig.circle(c[0],c[1],3.5,col);});\nconst s=F.at(pts[0][0],pts[0][1]);\nfig.circle(s[0],s[1],6,colors.black.ink);\nfig.text(s[0]+10,s[1]-4,'S',16,colors.black.ink,'start');\nconst e=pts[12];\nfig.callout(F.at(e[0],e[1]),'after 12 steps: x = '+e[0].toFixed(1),col);\nfig.text(L+6, T+H-14, 'valley floor runs left → right; walls are steep up/down', 12, colors.neutral.ink, 'start');\nconst C=fig.axes([L,335,W,175],{x:[0.4,12.6],y:[-3.5,3.5],title: mom?'Across steps shrink; along steps grow':'Across steps keep flipping; along steps shrink',xLabel:'step k',yLabel:'step size',xTicks:[1,4,8,12],yTicks:[-3,0,3]});\ndys.forEach((d,i)=>{\n  const k=i+1;\n  const a=C.at(k-0.28,Math.max(d,0)), b=C.at(k+0.28,Math.min(d,0));\n  fig.rect({x:a[0],y:a[1],width:b[0]-a[0],height:Math.max(1,b[1]-a[1]),fill:colors.orange.fill,stroke:colors.orange.ink,rx:1});\n});\nC.path(dxs.map((d,i)=>[i+1,d]),colors.teal.ink,'none',2.5);\ndxs.forEach((d,i)=>{const c=C.at(i+1,d); fig.circle(c[0],c[1],3.5,colors.teal.ink);});\nfig.legend([L+W-200,345,195,40],[['diamond','Δ across valley (up/down)',colors.orange.ink],['dot','Δ along valley (toward min)',colors.teal.ink]],{columns:1});\nfig.textBox([L,535,W,55], mom?'$v_{k+1} = 0.6\\\\,v_k - \\\\eta\\\\nabla f$,  $x_{k+1} = x_k + v_{k+1}$\\nflipping parts cancel in $v$; steady parts add up':'$x_{k+1} = x_k - \\\\eta\\\\nabla f(x_k)$\\neach step uses only the current slope',{size:15,color:colors.black.ink,weight:400,align:'center'});"
+   },
+   "message": "Give 'Across steps keep flipping; along steps shrink' a larger textBox or shorten the label."
+  }
+ ],
+ "state": "finished"
+}

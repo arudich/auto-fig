@@ -1,0 +1,104 @@
+{
+ "prompt": "windowing",
+ "domain": "Signals and measurement",
+ "passage": "Taking a finite segment of a sinusoid multiplies it by a window. A tapered window reduces distant spectral sidelobes but broadens the main lobe.",
+ "arm": "current",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "8f44879bc673",
+ "instructionsSha256": "93e6e3b425fe74f6dcd82be9caaf68b07a16f3d610e31bc6eaca009352a3a754",
+ "instructionChars": 11538,
+ "started": "2026-12-02T15:17:27.996801+00:00",
+ "usage": {
+  "input_tokens": 2821,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 2026,
+  "output_tokens_details": {
+   "reasoning_tokens": 654
+  },
+  "total_tokens": 4847,
+  "attribution": {
+   "items": {
+    "msg_03527f3354763e44016b1036886a2087d29648405988c6f52d": {
+     "input_tokens": 92,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 92,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_03527f3354763e44016b10369b7c9887d2bb13b303e95eaef2": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 1372,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 1372
+      }
+     ]
+    },
+    "rs_03527f3354763e44016b103697e78887d2b4992b18a92220c9": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_03527f3354763e44016b10369b667c87d282f838fbd7ac28be": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 138
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 2727,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Tapering Trades a Wider Main Lobe for Lower Sidelobes",
+   "height": 547,
+   "program": "const ink=colors.black.ink, gray=colors.neutral.ink, blue=colors.blue.ink, teal=colors.teal.ink;\nconst sinc=x=>Math.abs(x)<1e-9?1:Math.sin(Math.PI*x)/(Math.PI*x);\nfig.textBox([70,3,860,30],'Same tone, same duration $T$: multiply $x(t)=e^{2πif_0t}$ by $w(t)$.',{size:20,align:'center'});\nfig.textBox([70,35,860,25],'Time plots show the real part (solid) and the window (dashed).',{size:16,color:gray,align:'center'});\nconst dash=(a,b,c,opacity=.65)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':1.3,'stroke-dasharray':'5 4',opacity});\nconst path=(points,c,dashed)=>draw('polyline',{points:points.map(p=>p.join(',')).join(' '),fill:'none',stroke:c,'stroke-width':dashed?1.8:2.4,'stroke-dasharray':dashed?'6 4':null,'stroke-linejoin':'round'});\nfor(const [left,taper,c,title] of [[76,false,blue,'Rectangular Window'],[555,true,teal,'Hann Window']]){\n const width=374, mid=left+width/2;\n fig.textBox([left,66,width,28],title,{size:22,color:c,weight:700,align:'center'});\n const t=fig.frame([left,105,width,93],[-.68,.68],[-1.12,1.18]);\n t.line([-.68,0],[.68,0],gray,1);\n for(const edge of [-.5,.5]){dash(t.at(edge,-1.12),t.at(edge,1.18),gray,.35);}\n const win=u=>taper?.5+.5*Math.cos(2*Math.PI*u):1;\n const us=Array.from({length:301},(_,i)=>i/300-.5);\n const ends=(pts,fn)=>[t.at(-.68,0),t.at(-.5,0),...pts.map(u=>t.at(u,fn(u))),t.at(.5,0),t.at(.68,0)];\n path(ends(us,u=>win(u)*Math.cos(10*Math.PI*u)),c,false);\n path(ends(us,win),ink,true);\n fig.text(t.at(-.5,0)[0],219,'$−T/2$',15,gray,'middle');\n fig.text(mid,219,'$0$',15,gray,'middle');\n fig.text(t.at(.5,0)[0],219,'$T/2$',15,gray,'middle');\n fig.text(left+width,219,'$t$',16,gray,'end');\n const s=fig.frame([left,275,width,164],[-6.2,6.2],[-70,0]);\n const db=x=>20*Math.log10(Math.max(1e-12,Math.abs(taper?sinc(x)+.5*(sinc(x-1)+sinc(x+1)):sinc(x))));\n fig.textBox([left-2,243,width+4,25],'Magnitude Relative to Peak (dB)',{size:17,color:ink,weight:700,align:'center'});\n for(const y of [0,-20,-40,-60]){const a=s.at(-6.2,y), b=s.at(6.2,y);draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:gray,'stroke-width':1,opacity:.23});fig.text(left-8,a[1]+5,String(y).replace('-','−'),14,gray,'end');}\n const nullAt=taper?2:1;\n for(const x of [-nullAt,nullAt]){dash(s.at(x,-15),[s.at(x,0)[0],474],c,.42);}\n const sample=4.5, level=db(sample), p=s.at(sample,level);\n dash(p,s.at(sample,-70),c,.72);\n s.curve(x=>Math.max(-70,db(x)),-6.2,6.2,c);\n fig.circle(p[0],p[1],4.5,c);\n fig.text(left+width-3,p[1]-11,taper?'−49 dB':'−23 dB',16,c,'end');\n s.line([-6.2,-70],[6.2,-70],gray,1);\n for(const x of [-6,-4,-2,0,2,4.5,6]){const q=s.at(x,-70);fig.line(q,[q[0],q[1]+4],x===4.5?c:gray,1);fig.text(q[0],q[1]+19,String(x).replace('-','−'),14,x===4.5?c:gray,'middle');}\n const a=s.at(-nullAt,0)[0], b=s.at(nullAt,0)[0];\n fig.line([a,474],[b,474],c,2);fig.line([a,469],[a,479],c,2);fig.line([b,469],[b,479],c,2);\n fig.textBox([left,482,width,26],taper?'Main lobe: $4/T$ wide':'Main lobe: $2/T$ wide',{size:17,color:c,weight:700,align:'center'});\n}\nfig.textBox([65,514,870,26],'Frequency offset $(f−f_0)T$  ·  Brackets span the first nulls; dots compare the same offset.',{size:16,color:gray,align:'center'});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 19473,
+ "state": "finished",
+ "totalMs": 41601,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Tapering Trades a Wider Main Lobe for Lower Sidelobes\",\n  \"height\": 547,\n  \"program\": \"const ink=colors.black.ink, gray=colors.neutral.ink, blue=colors.blue.ink, teal=colors.teal.ink;\\nconst sinc=x=>Math.abs(x)<1e-9?1:Math.sin(Math.PI*x)/(Math.PI*x);\\nfig.textBox([70,3,860,30],'Same tone, same duration $T$: multiply $x(t)=e^{2πif_0t}$ by $w(t)$.',{size:20,align:'center'});\\nfig.textBox([70,35,860,25],'Time plots show the real part (solid) and the window (dashed).',{size:16,color:gray,align:'center'});\\nconst dash=(a,b,c,opacity=.65)=>draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':1.3,'stroke-dasharray':'5 4',opacity});\\nconst path=(points,c,dashed)=>draw('polyline',{points:points.map(p=>p.join(',')).join(' '),fill:'none',stroke:c,'stroke-width':dashed?1.8:2.4,'stroke-dasharray':dashed?'6 4':null,'stroke-linejoin':'round'});\\nfor(const [left,taper,c,title] of [[76,false,blue,'Rectangular Window'],[555,true,teal,'Hann Window']]){\\n const width=374, mid=left+width/2;\\n fig.textBox([left,66,width,28],title,{size:22,color:c,weight:700,align:'center'});\\n const t=fig.frame([left,105,width,93],[-.68,.68],[-1.12,1.18]);\\n t.line([-.68,0],[.68,0],gray,1);\\n for(const edge of [-.5,.5]){dash(t.at(edge,-1.12),t.at(edge,1.18),gray,.35);}\\n const win=u=>taper?.5+.5*Math.cos(2*Math.PI*u):1;\\n const us=Array.from({length:301},(_,i)=>i/300-.5);\\n const ends=(pts,fn)=>[t.at(-.68,0),t.at(-.5,0),...pts.map(u=>t.at(u,fn(u))),t.at(.5,0),t.at(.68,0)];\\n path(ends(us,u=>win(u)*Math.cos(10*Math.PI*u)),c,false);\\n path(ends(us,win),ink,true);\\n fig.text(t.at(-.5,0)[0],219,'$−T/2$',15,gray,'middle');\\n fig.text(mid,219,'$0$',15,gray,'middle');\\n fig.text(t.at(.5,0)[0],219,'$T/2$',15,gray,'middle');\\n fig.text(left+width,219,'$t$',16,gray,'end');\\n const s=fig.frame([left,275,width,164],[-6.2,6.2],[-70,0]);\\n const db=x=>20*Math.log10(Math.max(1e-12,Math.abs(taper?sinc(x)+.5*(sinc(x-1)+sinc(x+1)):sinc(x))));\\n fig.textBox([left-2,243,width+4,25],'Magnitude Relative to Peak (dB)',{size:17,color:ink,weight:700,align:'center'});\\n for(const y of [0,-20,-40,-60]){const a=s.at(-6.2,y), b=s.at(6.2,y);draw('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:gray,'stroke-width':1,opacity:.23});fig.text(left-8,a[1]+5,String(y).replace('-','−'),14,gray,'end');}\\n const nullAt=taper?2:1;\\n for(const x of [-nullAt,nullAt]){dash(s.at(x,-15),[s.at(x,0)[0],474],c,.42);}\\n const sample=4.5, level=db(sample), p=s.at(sample,level);\\n dash(p,s.at(sample,-70),c,.72);\\n s.curve(x=>Math.max(-70,db(x)),-6.2,6.2,c);\\n fig.circle(p[0],p[1],4.5,c);\\n fig.text(left+width-3,p[1]-11,taper?'−49 dB':'−23 dB',16,c,'end');\\n s.line([-6.2,-70],[6.2,-70],gray,1);\\n for(const x of [-6,-4,-2,0,2,4.5,6]){const q=s.at(x,-70);fig.line(q,[q[0],q[1]+4],x===4.5?c:gray,1);fig.text(q[0],q[1]+19,String(x).replace('-','−'),14,x===4.5?c:gray,'middle');}\\n const a=s.at(-nullAt,0)[0], b=s.at(nullAt,0)[0];\\n fig.line([a,474],[b,474],c,2);fig.line([a,469],[a,479],c,2);fig.line([b,469],[b,479],c,2);\\n fig.textBox([left,482,width,26],taper?'Main lobe: $4/T$ wide':'Main lobe: $2/T$ wide',{size:17,color:c,weight:700,align:'center'});\\n}\\nfig.textBox([65,514,870,26],'Frequency offset $(f−f_0)T$  ·  Brackets span the first nulls; dots compare the same offset.',{size:16,color:gray,align:'center'});\"\n}",
+ "codeChars": 3164,
+ "helpers": [
+  "circle",
+  "frame",
+  "line",
+  "text",
+  "textBox"
+ ]
+}

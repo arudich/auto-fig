@@ -1,0 +1,47 @@
+{
+ "prompt": "backpressure",
+ "domain": "Systems and computation",
+ "passage": "What happens when a bounded queue between two services fills?",
+ "arm": "primitives",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "2bc85a8eeddc4d8e5f2ea2669123383939e72caab23c4d8af5afa62fd4fa52b0",
+ "instructionChars": 2948,
+ "started": "2026-12-02T15:23:27.861760+00:00",
+ "usage": {
+  "input_tokens": 78,
+  "output_tokens": 4196,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1013
+ },
+ "firstTextMs": 26981,
+ "totalMs": 41744,
+ "rawOutput": "```json\n{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"A Full Queue Forces a Choice: Wait, Drop New, or Drop Old\",\"height\":600,\"program\":\"const C=colors;\\nfunction box(x,y,wd,ht,label,col,fill,sub){fig.rect({x:x,y:y,width:wd,height:ht,fill:fill,stroke:col.ink,rx:8});fig.text(x+wd/2,y+ht/2-(sub?8:0),label,15,col.ink,'middle');if(sub)fig.text(x+wd/2,y+ht/2+10,sub,12,col.ink,'middle');}\\nfunction slots(y,ht,labels){for(let i=0;i<8;i++){const x=330+i*50;const l=labels[i];const isNine=l==='#9';fig.rect({x:x+2,y:y,width:46,height:ht,fill:isNine?C.orange.fill:C.neutral.fill,stroke:isNine?C.orange.ink:C.neutral.ink,rx:4});fig.text(x+25,y+ht/2,l,13,isNine?C.orange.ink:C.black.ink,'middle');}}\\nfunction bold(x,y,s,size,col){draw('text',{x:x,y:y,'font-size':size,'font-weight':'bold',fill:col,'dominant-baseline':'middle','text-anchor':'start'},s);}\\nfunction cross(x,y,r){fig.line([x-r,y-r],[x+r,y+r],C.red.ink,3);fig.line([x-r,y+r],[x+r,y-r],C.red.ink,3);}\\nconst full=['#8','#7','#6','#5','#4','#3','#2','#1'];\\n// Top: the situation\\nfig.text(40,30,'Service A sends 120 msg/s, Service B drains 80 msg/s: the queue gains 40 msg/s until it is full.',14,C.black.ink,'start');\\nbox(40,95,130,50,'Service A','producer',C.blue,C.blue.fill);\\nbox(830,95,130,50,'Service B','consumer',C.teal,C.teal.fill);\\nfig.text(530,78,'bounded queue · capacity 8 · FULL',13,C.neutral.ink,'middle');\\nslots(95,50,full);\\nfig.text(355,160,'newest in',11,C.neutral.ink,'middle');\\nfig.text(705,160,'oldest out',11,C.neutral.ink,'middle');\\nfig.arrow([172,120],[252,120],C.blue.ink);\\nfig.text(212,106,'120/s',12,C.blue.ink,'middle');\\nfig.circle(276,120,19,C.orange.ink);\\nfig.text(276,120,'#9',13,'white','middle');\\nfig.arrow([732,120],[826,120],C.teal.ink);\\nfig.text(779,106,'80/s',12,C.teal.ink,'middle');\\nbold(40,188,'Message #9 arrives at the full queue. The overflow policy decides its fate:',15,C.black.ink);\\nfig.line([40,205],[960,205],C.neutral.ink,1);\\n// Rows\\nconst rows=[225,345,465];\\nconst heads=['1 · Block the producer (backpressure)','2 · Reject the new message (drop tail)','3 · Evict the oldest message (drop head)'];\\nconst caps=['Nothing lost: #9 waits at A. A is throttled to 80 msg/s, so delay spreads upstream to A’s callers.','#9 is lost or bounced as an error (e.g. HTTP 429). A keeps sending at 120/s and must retry or shed load.','#9 is kept; the oldest, #1, is discarded. B always sees the freshest data (fine for metrics, video frames).'];\\nrows.forEach((T,k)=>{\\n bold(40,T+10,heads[k],15,C.black.ink);\\n const y=T+30,ht=40,m=y+ht/2;\\n if(k===0)box(40,y,130,ht,'A paused',null,C.red,C.red.fill);else box(40,y,130,ht,'Service A',null,C.blue,C.blue.fill);\\n box(830,y,130,ht,'Service B',null,C.teal,C.teal.fill);\\n slots(y,ht,k===2?['#9','#8','#7','#6','#5','#4','#3','#2']:full);\\n if(k===0){fig.arrow([172,m],[256,m],C.red.ink);fig.circle(276,m,16,C.orange.ink);fig.text(276,m,'#9',12,'white','middle');fig.line([312,y-4],[312,y+ht+4],C.red.ink,4);fig.text(312,y-12,'wait',11,C.red.ink,'middle');}\\n if(k===1){fig.arrow([172,m],[256,m],C.blue.ink);fig.circle(276,m,16,C.orange.ink);fig.text(276,m,'#9',12,'white','middle');cross(276,m,18);fig.text(306,y-8,'rejected',11,C.red.ink,'start');}\\n if(k===2){fig.arrow([172,m],[326,m],C.blue.ink);fig.text(250,m-12,'#9 enters',11,C.orange.ink,'middle');fig.circle(772,m,15,C.neutral.ink);fig.text(772,m,'#1',12,'white','middle');cross(772,m,15);fig.text(772,y-8,'evicted',11,C.red.ink,'middle');fig.arrow([792,m],[826,m],C.teal.ink);}\\n else fig.arrow([732,m],[826,m],C.teal.ink);\\n fig.text(40,T+92,caps[k],13,k===0?C.red.ink:C.black.ink,'start');\\n});\\n\"}\n```",
+ "costUsd": 0.0844,
+ "fencesStripped": true,
+ "codeChars": 3628,
+ "helpers": [
+  "arrow",
+  "circle",
+  "line",
+  "rect",
+  "text"
+ ],
+ "replayOf": "backpressure--primitives--claude.json",
+ "commands": [],
+ "rejected": [
+  {
+   "command": {
+    "op": "panel",
+    "id": "main",
+    "kind": "vector",
+    "headline": "A Full Queue Forces a Choice: Wait, Drop New, or Drop Old",
+    "height": 600,
+    "program": "const C=colors;\nfunction box(x,y,wd,ht,label,col,fill,sub){fig.rect({x:x,y:y,width:wd,height:ht,fill:fill,stroke:col.ink,rx:8});fig.text(x+wd/2,y+ht/2-(sub?8:0),label,15,col.ink,'middle');if(sub)fig.text(x+wd/2,y+ht/2+10,sub,12,col.ink,'middle');}\nfunction slots(y,ht,labels){for(let i=0;i<8;i++){const x=330+i*50;const l=labels[i];const isNine=l==='#9';fig.rect({x:x+2,y:y,width:46,height:ht,fill:isNine?C.orange.fill:C.neutral.fill,stroke:isNine?C.orange.ink:C.neutral.ink,rx:4});fig.text(x+25,y+ht/2,l,13,isNine?C.orange.ink:C.black.ink,'middle');}}\nfunction bold(x,y,s,size,col){draw('text',{x:x,y:y,'font-size':size,'font-weight':'bold',fill:col,'dominant-baseline':'middle','text-anchor':'start'},s);}\nfunction cross(x,y,r){fig.line([x-r,y-r],[x+r,y+r],C.red.ink,3);fig.line([x-r,y+r],[x+r,y-r],C.red.ink,3);}\nconst full=['#8','#7','#6','#5','#4','#3','#2','#1'];\n// Top: the situation\nfig.text(40,30,'Service A sends 120 msg/s, Service B drains 80 msg/s: the queue gains 40 msg/s until it is full.',14,C.black.ink,'start');\nbox(40,95,130,50,'Service A','producer',C.blue,C.blue.fill);\nbox(830,95,130,50,'Service B','consumer',C.teal,C.teal.fill);\nfig.text(530,78,'bounded queue · capacity 8 · FULL',13,C.neutral.ink,'middle');\nslots(95,50,full);\nfig.text(355,160,'newest in',11,C.neutral.ink,'middle');\nfig.text(705,160,'oldest out',11,C.neutral.ink,'middle');\nfig.arrow([172,120],[252,120],C.blue.ink);\nfig.text(212,106,'120/s',12,C.blue.ink,'middle');\nfig.circle(276,120,19,C.orange.ink);\nfig.text(276,120,'#9',13,'white','middle');\nfig.arrow([732,120],[826,120],C.teal.ink);\nfig.text(779,106,'80/s',12,C.teal.ink,'middle');\nbold(40,188,'Message #9 arrives at the full queue. The overflow policy decides its fate:',15,C.black.ink);\nfig.line([40,205],[960,205],C.neutral.ink,1);\n// Rows\nconst rows=[225,345,465];\nconst heads=['1 · Block the producer (backpressure)','2 · Reject the new message (drop tail)','3 · Evict the oldest message (drop head)'];\nconst caps=['Nothing lost: #9 waits at A. A is throttled to 80 msg/s, so delay spreads upstream to A’s callers.','#9 is lost or bounced as an error (e.g. HTTP 429). A keeps sending at 120/s and must retry or shed load.','#9 is kept; the oldest, #1, is discarded. B always sees the freshest data (fine for metrics, video frames).'];\nrows.forEach((T,k)=>{\n bold(40,T+10,heads[k],15,C.black.ink);\n const y=T+30,ht=40,m=y+ht/2;\n if(k===0)box(40,y,130,ht,'A paused',null,C.red,C.red.fill);else box(40,y,130,ht,'Service A',null,C.blue,C.blue.fill);\n box(830,y,130,ht,'Service B',null,C.teal,C.teal.fill);\n slots(y,ht,k===2?['#9','#8','#7','#6','#5','#4','#3','#2']:full);\n if(k===0){fig.arrow([172,m],[256,m],C.red.ink);fig.circle(276,m,16,C.orange.ink);fig.text(276,m,'#9',12,'white','middle');fig.line([312,y-4],[312,y+ht+4],C.red.ink,4);fig.text(312,y-12,'wait',11,C.red.ink,'middle');}\n if(k===1){fig.arrow([172,m],[256,m],C.blue.ink);fig.circle(276,m,16,C.orange.ink);fig.text(276,m,'#9',12,'white','middle');cross(276,m,18);fig.text(306,y-8,'rejected',11,C.red.ink,'start');}\n if(k===2){fig.arrow([172,m],[326,m],C.blue.ink);fig.text(250,m-12,'#9 enters',11,C.orange.ink,'middle');fig.circle(772,m,15,C.neutral.ink);fig.text(772,m,'#1',12,'white','middle');cross(772,m,15);fig.text(772,y-8,'evicted',11,C.red.ink,'middle');fig.arrow([792,m],[826,m],C.teal.ink);}\n else fig.arrow([732,m],[826,m],C.teal.ink);\n fig.text(40,T+92,caps[k],13,k===0?C.red.ink:C.black.ink,'start');\n});\n"
+   },
+   "message": "Vector calculation failed: TypeError: cannot read property 'ink' of null\n    at box (<input>)\n    at <anonymous> (<input>:31)\n    at forEach (native)\n    at <anonymous> (<input>:39)\n    at <anonymous> (<input>:41)\n    at <anonymous> (<input>:41)\n    at <eval> (<input>:42)"
+  }
+ ],
+ "state": "finished"
+}

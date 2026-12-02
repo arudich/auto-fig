@@ -1,0 +1,46 @@
+{
+ "title": "After the Fixes: Claude Draws with the Current Contract",
+ "question": "The same six prompts and the current contract, drawn again after four changes: the renderer accepts a weighted row inside a row list, a chart with only shared marks, per-view values nested under \"view\", and tight key rows; and the contract now says the renderer sets the size of matched views.",
+ "findings": [
+  "Claude produced a figure on 5 of 6 first draws. Before the changes it was 2 of 6. Sol stayed at 6 of 6.",
+  "The figures still show the clarity problem. My reading is 0 of 6 clear: Claude chooses tables and text cards, and labels collide on helper-drawn charts."
+ ],
+ "limits": [
+  "One draw per prompt, on the prompts used to find the failures. This is a development check.",
+  "The Sol figures in this run are not graded yet."
+ ],
+ "inference": {
+  "dbscan": "A larger neighborhood radius changes which points join a cluster and whether the lone speck stays noise.",
+  "heap": "The last item sinks by swapping with its smaller child until both children are larger.",
+  "momentum": "Across-valley steps alternate and cancel; along-valley steps persist and add up.",
+  "windowing": "A tapered window lowers distant sidelobes and widens the main lobe.",
+  "backpressure": "A full queue forces the sender to wait or the request to be dropped.",
+  "markov": "The amounts settle when the two flows are equal, while water keeps moving."
+ },
+ "grades": {
+  "heap--current--claude": {
+   "grade": "harder",
+   "note": "The headings of steps 1 and 2 overlap."
+  },
+  "momentum--current--claude": {
+   "grade": "harder",
+   "note": "Annotations lie on the paths they describe."
+  },
+  "windowing--current--claude": {
+   "grade": "harder",
+   "note": "Both main lobes are now visible. Labels cross the traces."
+  },
+  "backpressure--current--claude": {
+   "grade": "harder",
+   "note": "Step cards, a chart, two tables and two outcome cards. The answer is carried by tables and text."
+  },
+  "markov--current--claude": {
+   "grade": "harder",
+   "note": "A chart, a table and three text cards."
+  },
+  "dbscan--current--claude": {
+   "grade": "none",
+   "note": "Rejected: the color key used full sentences as labels."
+  }
+ }
+}

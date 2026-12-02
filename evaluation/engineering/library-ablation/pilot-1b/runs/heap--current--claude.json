@@ -1,0 +1,114 @@
+{
+ "prompt": "heap",
+ "domain": "Algorithms and data structures",
+ "passage": "When the minimum leaves a binary heap, the last item fills its slot. Swapping it with the smaller child repairs the heap order locally until both children are large enough.",
+ "arm": "current",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "2f5803899374df03210c49aa3b3a8b85bc4eac1246d24ccad51a3c43e461e961",
+ "instructionChars": 11668,
+ "started": "2026-12-02T15:23:27.713054+00:00",
+ "usage": {
+  "input_tokens": 148,
+  "output_tokens": 3460,
+  "cache_creation_input_tokens": 4388,
+  "cache_read_input_tokens": 0
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Sift Down After Removing the Minimum",
+   "views": [
+    {
+     "label": "1. Min 1 leaves; last item 6 fills the root",
+     "arr": [
+      6,
+      3,
+      2,
+      5,
+      8,
+      4,
+      9,
+      10,
+      12,
+      11,
+      13,
+      7
+     ],
+     "cur": 0,
+     "kids": [
+      1,
+      2
+     ],
+     "pick": 2,
+     "note": "Children 3 and 2. 2 is smaller and less than 6, so swap 6 with 2."
+    },
+    {
+     "label": "2. 6 has moved down one level",
+     "arr": [
+      2,
+      3,
+      6,
+      5,
+      8,
+      4,
+      9,
+      10,
+      12,
+      11,
+      13,
+      7
+     ],
+     "cur": 2,
+     "kids": [
+      5,
+      6
+     ],
+     "pick": 5,
+     "note": "Children 4 and 9. 4 is smaller and less than 6, so swap 6 with 4."
+    },
+    {
+     "label": "3. Heap order is restored",
+     "arr": [
+      2,
+      3,
+      4,
+      5,
+      8,
+      6,
+      9,
+      10,
+      12,
+      11,
+      13,
+      7
+     ],
+     "cur": 5,
+     "kids": [
+      11
+     ],
+     "pick": -1,
+     "note": "Its only child is 7, and 7 > 6. Stop: no swap is needed."
+    }
+   ],
+   "program": "const arr=view.arr,n=arr.length;const top=26,bot=h-78;const r=Math.max(11,Math.min(19,w/22));function pos(i){const L=Math.floor(Math.log2(i+1));const p=i-(Math.pow(2,L)-1);return [w*(p+0.5)/Math.pow(2,L), top+L*(bot-top)/3];}\nfor(let i=1;i<n;i++){const a=pos(i),b=pos(Math.floor((i-1)/2));const hot=(view.kids.includes(i)&&Math.floor((i-1)/2)===view.cur);fig.line(a,b,hot?colors.teal.ink:'#bbb',hot?3:1.5);}\nfor(let i=0;i<n;i++){const [x,y]=pos(i);let fill='#fff',stroke='#999',tc='#333',sw=1.5;if(i===view.cur){fill=colors.orange.fill;stroke=colors.orange.ink;tc=colors.orange.ink;sw=3;}else if(i===view.pick){fill=colors.teal.fill;stroke=colors.teal.ink;tc=colors.teal.ink;sw=3;}else if(view.kids.includes(i)){stroke=colors.teal.ink;sw=2;}draw('circle',{cx:x,cy:y,r:r,fill:fill,stroke:stroke,'stroke-width':sw});fig.text(x,y+r*0.38,String(arr[i]),r*1.05,tc,'middle');}\nif(view.pick>=0){const a=pos(view.cur),b=pos(view.pick);const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy);const s=[a[0]+dx*(r+4)/d,a[1]+dy*(r+4)/d],e=[b[0]-dx*(r+6)/d,b[1]-dy*(r+6)/d];const ox=-dy/d*14,oy=dx/d*14;fig.arrow([s[0]+ox,s[1]+oy],[e[0]+ox,e[1]+oy],colors.orange.ink);fig.text((a[0]+b[0])/2+ox*2.4,(a[1]+b[1])/2+oy*2.4+5,'swap',14,colors.orange.ink,'middle');}\nfig.textBox([4,h-62,w-8,58],view.note+'\\nOrange: moving 6 · Teal: compared children',{size:15,color:'#333',weight:500,align:'center'});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 24888,
+ "state": "finished",
+ "totalMs": 33991,
+ "rawOutput": "```json\n{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Sift Down After Removing the Minimum\",\"views\":[{\"label\":\"1. Min 1 leaves; last item 6 fills the root\",\"arr\":[6,3,2,5,8,4,9,10,12,11,13,7],\"cur\":0,\"kids\":[1,2],\"pick\":2,\"note\":\"Children 3 and 2. 2 is smaller and less than 6, so swap 6 with 2.\"},{\"label\":\"2. 6 has moved down one level\",\"arr\":[2,3,6,5,8,4,9,10,12,11,13,7],\"cur\":2,\"kids\":[5,6],\"pick\":5,\"note\":\"Children 4 and 9. 4 is smaller and less than 6, so swap 6 with 4.\"},{\"label\":\"3. Heap order is restored\",\"arr\":[2,3,4,5,8,6,9,10,12,11,13,7],\"cur\":5,\"kids\":[11],\"pick\":-1,\"note\":\"Its only child is 7, and 7 > 6. Stop: no swap is needed.\"}],\"program\":\"const arr=view.arr,n=arr.length;const top=26,bot=h-78;const r=Math.max(11,Math.min(19,w/22));function pos(i){const L=Math.floor(Math.log2(i+1));const p=i-(Math.pow(2,L)-1);return [w*(p+0.5)/Math.pow(2,L), top+L*(bot-top)/3];}\\nfor(let i=1;i<n;i++){const a=pos(i),b=pos(Math.floor((i-1)/2));const hot=(view.kids.includes(i)&&Math.floor((i-1)/2)===view.cur);fig.line(a,b,hot?colors.teal.ink:'#bbb',hot?3:1.5);}\\nfor(let i=0;i<n;i++){const [x,y]=pos(i);let fill='#fff',stroke='#999',tc='#333',sw=1.5;if(i===view.cur){fill=colors.orange.fill;stroke=colors.orange.ink;tc=colors.orange.ink;sw=3;}else if(i===view.pick){fill=colors.teal.fill;stroke=colors.teal.ink;tc=colors.teal.ink;sw=3;}else if(view.kids.includes(i)){stroke=colors.teal.ink;sw=2;}draw('circle',{cx:x,cy:y,r:r,fill:fill,stroke:stroke,'stroke-width':sw});fig.text(x,y+r*0.38,String(arr[i]),r*1.05,tc,'middle');}\\nif(view.pick>=0){const a=pos(view.cur),b=pos(view.pick);const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy);const s=[a[0]+dx*(r+4)/d,a[1]+dy*(r+4)/d],e=[b[0]-dx*(r+6)/d,b[1]-dy*(r+6)/d];const ox=-dy/d*14,oy=dx/d*14;fig.arrow([s[0]+ox,s[1]+oy],[e[0]+ox,e[1]+oy],colors.orange.ink);fig.text((a[0]+b[0])/2+ox*2.4,(a[1]+b[1])/2+oy*2.4+5,'swap',14,colors.orange.ink,'middle');}\\nfig.textBox([4,h-62,w-8,58],view.note+'\\\\nOrange: moving 6 · Teal: compared children',{size:15,color:'#333',weight:500,align:'center'});\"}\n```",
+ "costUsd": 0.0917,
+ "fencesStripped": true,
+ "codeChars": 1379,
+ "helpers": [
+  "arrow",
+  "line",
+  "text"
+ ]
+}

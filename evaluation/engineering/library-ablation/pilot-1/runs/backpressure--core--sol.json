@@ -1,0 +1,98 @@
+{
+ "prompt": "backpressure",
+ "domain": "Systems and computation",
+ "passage": "What happens when a bounded queue between two services fills?",
+ "arm": "core",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "8f44879bc673",
+ "instructionsSha256": "7daba0de1aea2c2ed55a0cc81406a79c46be5b5ccf2b68a955f1d9d9b323e729",
+ "instructionChars": 4577,
+ "started": "2026-12-02T15:17:49.602533+00:00",
+ "usage": {
+  "input_tokens": 1130,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1008,
+  "output_tokens_details": {
+   "reasoning_tokens": 193
+  },
+  "total_tokens": 2138,
+  "attribution": {
+   "items": {
+    "msg_0269be7cf706b329016b10369df94c87d2992180e9bf4e5989": {
+     "input_tokens": 50,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 50,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0269be7cf706b329016b1036a5e42c87d2a6af8e7d4d18003d": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 815,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 815
+      }
+     ]
+    },
+    "rs_0269be7cf706b329016b1036a5cf3c87d2bcaf6bb4c41c16db": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 193
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1078,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "A Full Queue Delays or Drops Work",
+   "height": 445,
+   "program": "const b=colors.blue,t=colors.teal,o=colors.orange,r=colors.red,n=colors.neutral,k=colors.black;\nconst box=(x,y,width,height,fill,stroke,rx=12)=>fig.rect({x,y,width,height,fill,stroke,rx});\nconst bold=(x,y,width,height,text,color,size=22)=>fig.textBox([x,y,width,height],text,{size,color,weight:700,align:'center'});\nconst txt=(x,y,label,size,color)=>fig.text(x,y,label,size,color,'middle');\nbold(44,22,200,32,'Service A',k.ink); bold(350,22,322,32,'Queue · 3 of 3 slots full',k.ink); bold(770,22,184,32,'Service B',k.ink);\nbox(44,62,200,72,b.fill,b.ink); bold(44,63,200,34,'Request R4',b.ink,21); txt(144,113,'New arrival',17,b.ink);\nfig.arrow([248,98],[321,98],b.ink); fig.line([332,76],[332,120],r.ink,5);\nbox(350,62,322,72,n.fill,n.ink);\n['R3','R2','R1'].forEach((id,i)=>{const x=362+i*103; box(x,74,91,48,t.fill,t.ink,7); bold(x,74,91,48,id,t.ink,20);});\nfig.arrow([680,98],[761,98],t.ink);\nbox(770,62,184,72,n.fill,n.ink); bold(770,63,184,34,'Processing R0',k.ink,20); txt(862,113,'Already busy',17,n.ink);\nfig.textBox([413,142,259,30],'R1 is next to be taken.',{size:17,color:n.ink,align:'right'});\nfig.line([284,101],[284,190],b.ink,2);\nbox(139,190,290,40,b.fill,b.ink,20); bold(139,190,290,40,'What happens to R4?',b.ink,20);\nfig.line([284,230],[284,248],b.ink,2); fig.line([188,248],[812,248],b.ink,2);\n[188,500,812].forEach(x=>fig.arrow([x,248],[x,275],b.ink));\nconst cards=[{x:44,c:t,title:'Wait · Backpressure',body:'R4 waits for B to take R1.\\nA’s enqueue call stays pending.'},{x:356,c:o,title:'Reject · Fail Fast',body:'R4 never enters the queue.\\nA gets a “queue full” error.'},{x:668,c:r,title:'Evict · Make Room',body:'The queue drops R1\\nand admits R4 in its place.'}];\nfor(const q of cards){box(q.x,279,288,117,q.c.fill,q.c.ink); bold(q.x+8,290,272,30,q.title,q.c.ink,21); fig.textBox([q.x+12,325,264,57],q.body,{size:18,color:k.ink,align:'center'});}\ntxt(500,423,'The queue’s full-policy decides which outcome occurs.',18,n.ink);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 8246,
+ "state": "finished",
+ "totalMs": 21510,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"A Full Queue Delays or Drops Work\",\n  \"height\": 445,\n  \"program\": \"const b=colors.blue,t=colors.teal,o=colors.orange,r=colors.red,n=colors.neutral,k=colors.black;\\nconst box=(x,y,width,height,fill,stroke,rx=12)=>fig.rect({x,y,width,height,fill,stroke,rx});\\nconst bold=(x,y,width,height,text,color,size=22)=>fig.textBox([x,y,width,height],text,{size,color,weight:700,align:'center'});\\nconst txt=(x,y,label,size,color)=>fig.text(x,y,label,size,color,'middle');\\nbold(44,22,200,32,'Service A',k.ink); bold(350,22,322,32,'Queue · 3 of 3 slots full',k.ink); bold(770,22,184,32,'Service B',k.ink);\\nbox(44,62,200,72,b.fill,b.ink); bold(44,63,200,34,'Request R4',b.ink,21); txt(144,113,'New arrival',17,b.ink);\\nfig.arrow([248,98],[321,98],b.ink); fig.line([332,76],[332,120],r.ink,5);\\nbox(350,62,322,72,n.fill,n.ink);\\n['R3','R2','R1'].forEach((id,i)=>{const x=362+i*103; box(x,74,91,48,t.fill,t.ink,7); bold(x,74,91,48,id,t.ink,20);});\\nfig.arrow([680,98],[761,98],t.ink);\\nbox(770,62,184,72,n.fill,n.ink); bold(770,63,184,34,'Processing R0',k.ink,20); txt(862,113,'Already busy',17,n.ink);\\nfig.textBox([413,142,259,30],'R1 is next to be taken.',{size:17,color:n.ink,align:'right'});\\nfig.line([284,101],[284,190],b.ink,2);\\nbox(139,190,290,40,b.fill,b.ink,20); bold(139,190,290,40,'What happens to R4?',b.ink,20);\\nfig.line([284,230],[284,248],b.ink,2); fig.line([188,248],[812,248],b.ink,2);\\n[188,500,812].forEach(x=>fig.arrow([x,248],[x,275],b.ink));\\nconst cards=[{x:44,c:t,title:'Wait · Backpressure',body:'R4 waits for B to take R1.\\\\nA’s enqueue call stays pending.'},{x:356,c:o,title:'Reject · Fail Fast',body:'R4 never enters the queue.\\\\nA gets a “queue full” error.'},{x:668,c:r,title:'Evict · Make Room',body:'The queue drops R1\\\\nand admits R4 in its place.'}];\\nfor(const q of cards){box(q.x,279,288,117,q.c.fill,q.c.ink); bold(q.x+8,290,272,30,q.title,q.c.ink,21); fig.textBox([q.x+12,325,264,57],q.body,{size:18,color:k.ink,align:'center'});}\\ntxt(500,423,'The queue’s full-policy decides which outcome occurs.',18,n.ink);\"\n}",
+ "codeChars": 1950,
+ "helpers": [
+  "arrow",
+  "line",
+  "rect",
+  "text",
+  "textBox"
+ ]
+}

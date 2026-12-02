@@ -1,0 +1,43 @@
+{
+ "prompt": "heap",
+ "domain": "Algorithms and data structures",
+ "passage": "When the minimum leaves a binary heap, the last item fills its slot. Swapping it with the smaller child repairs the heap order locally until both children are large enough.",
+ "arm": "current",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "8f44879bc673",
+ "instructionsSha256": "93e6e3b425fe74f6dcd82be9caaf68b07a16f3d610e31bc6eaca009352a3a754",
+ "instructionChars": 11538,
+ "started": "2026-12-02T15:15:00.382251+00:00",
+ "usage": {
+  "input_tokens": 148,
+  "output_tokens": 3247,
+  "cache_creation_input_tokens": 4351,
+  "cache_read_input_tokens": 0
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Extract-Min: Sift the Last Item Down",
+   "height": 500,
+   "program": "const C=colors;\nconst neutral={ink:C.neutral.ink,fill:C.neutral.fill};\nfunction pos(k,L0){const L=Math.floor(Math.log2(k+1));const i=k-(2**L-1);return [L0+(i+0.5)*310/2**L,140+L*66];}\nconst states=[\n {left:15,title:'1  Remove the minimum 2',vals:[2,4,3,8,6,11,13,12,10],tone:{0:C.red,8:C.orange},note:'The last item, 10, must fill the empty root.'},\n {left:345,title:'2  10 fills the root',vals:[10,4,3,8,6,11,13,12],tone:{0:C.orange,1:C.teal,2:C.teal},note:'Children 4 and 3: smaller is 3.\\n3 < 10, so swap 10 with 3.'},\n {left:675,title:'3  Heap order restored',vals:[3,4,10,8,6,11,13,12],tone:{0:C.blue,2:C.orange,5:C.teal,6:C.teal},note:'Children 11 and 13 are both > 10.\\nStop: 10 stays here.'}\n];\nstates.forEach((s,si)=>{\n fig.textBox([s.left,40,310,40],s.title,{size:21,weight:700,align:'center'});\n const n=s.vals.length;\n for(let k=1;k<n;k++){const a=pos(k,s.left),b=pos(Math.floor((k-1)/2),s.left);fig.line(a,b,C.neutral.ink,2);}\n for(let k=0;k<n;k++){const [x,y]=pos(k,s.left);const t=s.tone[k]||neutral;const strong=!!s.tone[k];\n  draw('circle',{cx:x,cy:y,r:19,fill:t.fill,stroke:t.ink,'stroke-width':strong?3.5:1.5});\n  fig.text(x,y+7,String(s.vals[k]),19,strong?t.ink:C.black.ink,'middle');}\n if(si===0){const [x,y]=pos(0,s.left);fig.text(x+30,y+6,'min out',16,C.red.ink,'start');const [x8,y8]=pos(8,s.left);fig.text(x8+28,y8+6,'last item',16,C.orange.ink,'start');}\n if(si===1){const a=pos(0,s.left),b=pos(2,s.left);fig.arrow([a[0]+22,a[1]+4],[b[0]-6,b[1]-22],C.orange.ink);fig.text(b[0]+28,b[1]+6,'smaller',16,C.teal.ink,'start');}\n if(si===2){const [x,y]=pos(2,s.left);fig.text(x+28,y-14,'✓',22,C.teal.ink,'start');}\n fig.textBox([s.left+5,380,300,60],s.note,{size:17,align:'center',color:C.black.ink,weight:400});\n});\nfig.legend([120,455,760,34],[['dot','Removed minimum',C.red.ink],['dot','Moving item 10',C.orange.ink],['dot','Children compared',C.teal.ink]],{columns:3,size:16});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 23155,
+ "state": "finished",
+ "totalMs": 32205,
+ "rawOutput": "```json\n{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Extract-Min: Sift the Last Item Down\",\"height\":500,\"program\":\"const C=colors;\\nconst neutral={ink:C.neutral.ink,fill:C.neutral.fill};\\nfunction pos(k,L0){const L=Math.floor(Math.log2(k+1));const i=k-(2**L-1);return [L0+(i+0.5)*310/2**L,140+L*66];}\\nconst states=[\\n {left:15,title:'1  Remove the minimum 2',vals:[2,4,3,8,6,11,13,12,10],tone:{0:C.red,8:C.orange},note:'The last item, 10, must fill the empty root.'},\\n {left:345,title:'2  10 fills the root',vals:[10,4,3,8,6,11,13,12],tone:{0:C.orange,1:C.teal,2:C.teal},note:'Children 4 and 3: smaller is 3.\\\\n3 < 10, so swap 10 with 3.'},\\n {left:675,title:'3  Heap order restored',vals:[3,4,10,8,6,11,13,12],tone:{0:C.blue,2:C.orange,5:C.teal,6:C.teal},note:'Children 11 and 13 are both > 10.\\\\nStop: 10 stays here.'}\\n];\\nstates.forEach((s,si)=>{\\n fig.textBox([s.left,40,310,40],s.title,{size:21,weight:700,align:'center'});\\n const n=s.vals.length;\\n for(let k=1;k<n;k++){const a=pos(k,s.left),b=pos(Math.floor((k-1)/2),s.left);fig.line(a,b,C.neutral.ink,2);}\\n for(let k=0;k<n;k++){const [x,y]=pos(k,s.left);const t=s.tone[k]||neutral;const strong=!!s.tone[k];\\n  draw('circle',{cx:x,cy:y,r:19,fill:t.fill,stroke:t.ink,'stroke-width':strong?3.5:1.5});\\n  fig.text(x,y+7,String(s.vals[k]),19,strong?t.ink:C.black.ink,'middle');}\\n if(si===0){const [x,y]=pos(0,s.left);fig.text(x+30,y+6,'min out',16,C.red.ink,'start');const [x8,y8]=pos(8,s.left);fig.text(x8+28,y8+6,'last item',16,C.orange.ink,'start');}\\n if(si===1){const a=pos(0,s.left),b=pos(2,s.left);fig.arrow([a[0]+22,a[1]+4],[b[0]-6,b[1]-22],C.orange.ink);fig.text(b[0]+28,b[1]+6,'smaller',16,C.teal.ink,'start');}\\n if(si===2){const [x,y]=pos(2,s.left);fig.text(x+28,y-14,'✓',22,C.teal.ink,'start');}\\n fig.textBox([s.left+5,380,300,60],s.note,{size:17,align:'center',color:C.black.ink,weight:400});\\n});\\nfig.legend([120,455,760,34],[['dot','Removed minimum',C.red.ink],['dot','Moving item 10',C.orange.ink],['dot','Children compared',C.teal.ink]],{columns:3,size:16});\"}\n```",
+ "costUsd": 0.0873,
+ "fencesStripped": true,
+ "codeChars": 1900,
+ "helpers": [
+  "arrow",
+  "line",
+  "text",
+  "textBox"
+ ]
+}

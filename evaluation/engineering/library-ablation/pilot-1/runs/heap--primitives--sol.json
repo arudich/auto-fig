@@ -1,0 +1,97 @@
+{
+ "prompt": "heap",
+ "domain": "Algorithms and data structures",
+ "passage": "When the minimum leaves a binary heap, the last item fills its slot. Swapping it with the smaller child repairs the heap order locally until both children are large enough.",
+ "arm": "primitives",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "8f44879bc673",
+ "instructionsSha256": "2bc85a8eeddc4d8e5f2ea2669123383939e72caab23c4d8af5afa62fd4fa52b0",
+ "instructionChars": 2948,
+ "started": "2026-12-02T15:17:09.938844+00:00",
+ "usage": {
+  "input_tokens": 733,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 997,
+  "output_tokens_details": {
+   "reasoning_tokens": 316
+  },
+  "total_tokens": 1730,
+  "attribution": {
+   "items": {
+    "msg_087a6c1d8ecf5467016b103676566087d2890b20d42013f0b0": {
+     "input_tokens": 96,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 96,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_087a6c1d8ecf5467016b1036818ef487d297c3ff2219195017": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 681,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 681
+      }
+     ]
+    },
+    "rs_087a6c1d8ecf5467016b1036818ef887d2a10d0672dc53b75a": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 316
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 635,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Deleting the Minimum: Sift Down in a Binary Heap",
+   "height": 382,
+   "program": "const N=colors.neutral,B=colors.black,O=colors.orange,T=colors.teal,R=colors.red; const centers=[132,377,622,867]; const p=[[0,115],[-54,176],[54,176],[-82,237],[-27,237],[27,237],[82,237],[-103,291]]; const heaps=[[1,3,2,5,7,4,6,9],[9,3,2,5,7,4,6],[2,3,9,5,7,4,6],[2,3,4,5,7,9,6]]; const titles=['1  Before Deletion','2  Fill the Root','3  First Swap','4  Second Swap']; const captions=[['Remove the minimum $1$.','Move the last item $9$ to the root.'],['$2$ is smaller than $3$.','Swap $9$ with $2$.'],['$4$ is smaller than $6$.','Swap $9$ with $4$.'],['$9$ has no children.','Heap order is restored.']]; function node(x,y,label,c,r){fig.circle(x,y,r,c.fill); draw('circle',{cx:x,cy:y,r:r,fill:'none',stroke:c.ink,'stroke-width':1.5}); fig.text(x,y,label,17,c.ink,'middle');} node(39,25,'$9$',O,12); fig.text(59,25,'Last item, tracked through each step',15,B.ink,'start'); node(390,25,'',T,10); fig.text(408,25,'Smaller child chosen for the next swap',15,B.ink,'start'); fig.line([22,49],[978,49],N.fill,2); for(let k=0;k<4;k++){const x=centers[k],a=heaps[k],chosen=k===1?2:k===2?5:-1; fig.text(x,73,titles[k],19,B.ink,'middle'); for(let j=1;j<a.length;j++){const i=Math.floor((j-1)/2); fig.line([x+p[i][0],p[i][1]],[x+p[j][0],p[j][1]],j===chosen?T.ink:N.ink,j===chosen?3:1.4);} for(let j=0;j<a.length;j++){const c=a[j]===9?O:j===chosen?T:a[j]===1?R:N; node(x+p[j][0],p[j][1],'$'+a[j]+'$',c,16);} fig.text(x,332,captions[k][0],15,B.ink,'middle'); fig.text(x,356,captions[k][1],15,B.ink,'middle'); if(k<3)fig.arrow([x+103,115],[x+142,115],N.ink);}",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 11581,
+ "state": "finished",
+ "totalMs": 21753,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Deleting the Minimum: Sift Down in a Binary Heap\",\n  \"height\": 382,\n  \"program\": \"const N=colors.neutral,B=colors.black,O=colors.orange,T=colors.teal,R=colors.red; const centers=[132,377,622,867]; const p=[[0,115],[-54,176],[54,176],[-82,237],[-27,237],[27,237],[82,237],[-103,291]]; const heaps=[[1,3,2,5,7,4,6,9],[9,3,2,5,7,4,6],[2,3,9,5,7,4,6],[2,3,4,5,7,9,6]]; const titles=['1  Before Deletion','2  Fill the Root','3  First Swap','4  Second Swap']; const captions=[['Remove the minimum $1$.','Move the last item $9$ to the root.'],['$2$ is smaller than $3$.','Swap $9$ with $2$.'],['$4$ is smaller than $6$.','Swap $9$ with $4$.'],['$9$ has no children.','Heap order is restored.']]; function node(x,y,label,c,r){fig.circle(x,y,r,c.fill); draw('circle',{cx:x,cy:y,r:r,fill:'none',stroke:c.ink,'stroke-width':1.5}); fig.text(x,y,label,17,c.ink,'middle');} node(39,25,'$9$',O,12); fig.text(59,25,'Last item, tracked through each step',15,B.ink,'start'); node(390,25,'',T,10); fig.text(408,25,'Smaller child chosen for the next swap',15,B.ink,'start'); fig.line([22,49],[978,49],N.fill,2); for(let k=0;k<4;k++){const x=centers[k],a=heaps[k],chosen=k===1?2:k===2?5:-1; fig.text(x,73,titles[k],19,B.ink,'middle'); for(let j=1;j<a.length;j++){const i=Math.floor((j-1)/2); fig.line([x+p[i][0],p[i][1]],[x+p[j][0],p[j][1]],j===chosen?T.ink:N.ink,j===chosen?3:1.4);} for(let j=0;j<a.length;j++){const c=a[j]===9?O:j===chosen?T:a[j]===1?R:N; node(x+p[j][0],p[j][1],'$'+a[j]+'$',c,16);} fig.text(x,332,captions[k][0],15,B.ink,'middle'); fig.text(x,356,captions[k][1],15,B.ink,'middle'); if(k<3)fig.arrow([x+103,115],[x+142,115],N.ink);}\"\n}",
+ "codeChars": 1548,
+ "helpers": [
+  "arrow",
+  "circle",
+  "line",
+  "text"
+ ]
+}

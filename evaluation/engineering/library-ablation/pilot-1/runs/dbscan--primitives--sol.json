@@ -1,0 +1,98 @@
+{
+ "prompt": "dbscan",
+ "domain": "Statistical learning",
+ "passage": "Use a crescent of points and one isolated speck to explain density-based clustering. I want to see what the neighborhood radius does.",
+ "arm": "primitives",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "8f44879bc673",
+ "instructionsSha256": "2bc85a8eeddc4d8e5f2ea2669123383939e72caab23c4d8af5afa62fd4fa52b0",
+ "instructionChars": 2948,
+ "started": "2026-12-02T15:16:54.480115+00:00",
+ "usage": {
+  "input_tokens": 719,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 952,
+  "output_tokens_details": {
+   "reasoning_tokens": 334
+  },
+  "total_tokens": 1671,
+  "attribution": {
+   "items": {
+    "msg_0f7141446c5328b6016b103666dd0c87d2a3492b325a0bc9e9": {
+     "input_tokens": 82,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 82,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0f7141446c5328b6016b103671f68887d2a43e984072322034": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 618,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 618
+      }
+     ]
+    },
+    "rs_0f7141446c5328b6016b103671f68c87d2830a3df6a3869f3c": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 334
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 635,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "A Larger Radius Connects the Crescent",
+   "height": 555,
+   "program": "const pts=Array.from({length:14},(_,i)=>{const a=(55+19*i)*Math.PI/180;return [230+94*Math.cos(a),292-94*Math.sin(a)];}); const p=pts[6]; fig.text(500,34,'DBSCAN: Same points, same scale, two neighborhood radii',22,colors.black.ink,'middle'); function panel(dx,r,connected){const accent=connected?colors.teal:colors.orange; fig.rect({x:32+dx,y:71,width:464,height:386,rx:19,fill:'white',stroke:colors.neutral.ink}); fig.text(58+dx,107,connected?'Larger Radius':'Smaller Radius',25,colors.black.ink,'start'); fig.text(469+dx,107,'$r='+r+'$',24,accent.ink,'end'); fig.line([58+dx,131],[470+dx,131],colors.neutral.fill,2); draw('circle',{cx:p[0]+dx,cy:p[1],r:r,fill:accent.fill,stroke:accent.ink,'stroke-width':2.5,'stroke-dasharray':'5 4'}); if(connected){fig.path(pts.map(([x,y])=>[x+dx,y]),colors.teal.ink,'none',2);} pts.forEach(([x,y],i)=>fig.circle(x+dx,y,i===6?7:5.5,connected?colors.teal.ink:colors.neutral.ink)); fig.line([94+dx,p[1]],[p[0]-r-6+dx,p[1]],accent.ink,1.5); fig.text(83+dx,p[1],'$P$',22,colors.black.ink,'middle'); fig.circle(377+dx,292,5.5,colors.neutral.ink); fig.text(377+dx,269,'Speck',17,colors.neutral.ink,'middle'); fig.rect({x:49+dx,y:405,width:430,height:37,rx:9,fill:accent.fill,stroke:'none'}); fig.text(264+dx,423,connected?'$P$ sees 3 points → 1 crescent cluster':'$P$ sees 1 point → no clusters',20,colors.black.ink,'middle'); } panel(0,23,false); panel(472,39,true); fig.text(500,488,'Dashed circle: $P$’s neighborhood. Count $P$ itself.',19,colors.black.ink,'middle'); fig.text(500,521,'Core points need ≥ 3 points inside their radius. Nearby cores link up; the speck stays noise.',18,colors.black.ink,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 11446,
+ "state": "finished",
+ "totalMs": 22456,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"A Larger Radius Connects the Crescent\",\"height\":555,\"program\":\"const pts=Array.from({length:14},(_,i)=>{const a=(55+19*i)*Math.PI/180;return [230+94*Math.cos(a),292-94*Math.sin(a)];}); const p=pts[6]; fig.text(500,34,'DBSCAN: Same points, same scale, two neighborhood radii',22,colors.black.ink,'middle'); function panel(dx,r,connected){const accent=connected?colors.teal:colors.orange; fig.rect({x:32+dx,y:71,width:464,height:386,rx:19,fill:'white',stroke:colors.neutral.ink}); fig.text(58+dx,107,connected?'Larger Radius':'Smaller Radius',25,colors.black.ink,'start'); fig.text(469+dx,107,'$r='+r+'$',24,accent.ink,'end'); fig.line([58+dx,131],[470+dx,131],colors.neutral.fill,2); draw('circle',{cx:p[0]+dx,cy:p[1],r:r,fill:accent.fill,stroke:accent.ink,'stroke-width':2.5,'stroke-dasharray':'5 4'}); if(connected){fig.path(pts.map(([x,y])=>[x+dx,y]),colors.teal.ink,'none',2);} pts.forEach(([x,y],i)=>fig.circle(x+dx,y,i===6?7:5.5,connected?colors.teal.ink:colors.neutral.ink)); fig.line([94+dx,p[1]],[p[0]-r-6+dx,p[1]],accent.ink,1.5); fig.text(83+dx,p[1],'$P$',22,colors.black.ink,'middle'); fig.circle(377+dx,292,5.5,colors.neutral.ink); fig.text(377+dx,269,'Speck',17,colors.neutral.ink,'middle'); fig.rect({x:49+dx,y:405,width:430,height:37,rx:9,fill:accent.fill,stroke:'none'}); fig.text(264+dx,423,connected?'$P$ sees 3 points → 1 crescent cluster':'$P$ sees 1 point → no clusters',20,colors.black.ink,'middle'); } panel(0,23,false); panel(472,39,true); fig.text(500,488,'Dashed circle: $P$’s neighborhood. Count $P$ itself.',19,colors.black.ink,'middle'); fig.text(500,521,'Core points need ≥ 3 points inside their radius. Nearby cores link up; the speck stays noise.',18,colors.black.ink,'middle');\"}",
+ "codeChars": 1647,
+ "helpers": [
+  "circle",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

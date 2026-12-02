@@ -1,0 +1,121 @@
+{
+ "prompt": "markov",
+ "domain": "Probability and inference",
+ "passage": "Water cycles between two tanks. Each minute a fixed fraction in each tank moves to the other. The total stays constant; the amounts can settle even though water continues to move.",
+ "arm": "current",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "2f5803899374df03210c49aa3b3a8b85bc4eac1246d24ccad51a3c43e461e961",
+ "instructionChars": 11668,
+ "started": "2026-12-02T15:24:03.130209+00:00",
+ "usage": {
+  "input_tokens": 2857,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 836,
+  "output_tokens_details": {
+   "reasoning_tokens": 140
+  },
+  "total_tokens": 3693,
+  "attribution": {
+   "items": {
+    "msg_04e560590b0a059d016b103813994c87d29a2ea9a9ad156dcf": {
+     "input_tokens": 98,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 98,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_04e560590b0a059d016b103817856c87d2b7eb29bc9b4ede55": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 696,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 696
+      }
+     ]
+    },
+    "rs_04e560590b0a059d016b10381771e487d2861224b8de0fbab6": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 140
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 2757,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Tank Levels Settle While Water Keeps Moving",
+   "height": 330,
+   "data": [
+    {
+     "title": "Start",
+     "a": 80,
+     "b": 40,
+     "ab": 40,
+     "ba": 10
+    },
+    {
+     "title": "After 1 Minute",
+     "a": 50,
+     "b": 70,
+     "ab": 25,
+     "ba": 17.5
+    },
+    {
+     "title": "At Balance",
+     "a": 40,
+     "b": 80,
+     "ab": 20,
+     "ba": 20
+    }
+   ],
+   "program": "const blue=colors.blue.ink, teal=colors.teal.ink, ink=colors.black.ink, muted=colors.neutral.ink; fig.textBox([24,5,w-48,32],'Each minute: Tank A sends ½ of its water; Tank B sends ¼.',{size:21,color:ink,weight:700,align:'center'}); fig.text(w/2,61,'120 L in all, at every minute',17,muted,'middle'); const cell=(w-32)/3; function tank(x,v,tone){const y=238, level=y-v*1.16; draw('rect',{x:x+1,y:level,width:60,height:y-level,fill:tone.fill}); fig.line([x+1,level],[x+61,level],tone.ink,2); fig.path([[x,133],[x,y],[x+62,y],[x+62,133]],tone.ink,'none',2); fig.textBox([x,y-36,62,29],v+' L',{size:17,color:tone.ink,weight:700,align:'center'}); } data.forEach((s,i)=>{const left=16+i*cell, mid=left+cell/2, a=left+12, b=left+cell-74; if(i>0) fig.line([left,82],[left,246],colors.neutral.fill,2); fig.textBox([left+8,77,cell-16,30],s.title,{size:21,color:ink,weight:700,align:'center'}); fig.text(a+31,124,'Tank A',16,blue,'middle'); fig.text(b+31,124,'Tank B',16,teal,'middle'); tank(a,s.a,colors.blue); tank(b,s.b,colors.teal); fig.arrow([a+73,160],[b-11,160],blue); fig.text(mid,150,s.ab+' L/min',16,blue,'middle'); fig.arrow([b-11,217],[a+73,217],teal); fig.text(mid,207,s.ba+' L/min',16,teal,'middle'); }); fig.text(w/2,261,'Arrows show what moves in the next minute.',16,muted,'middle'); fig.textBox([24,279,w-48,37],'At balance, each tank sends and receives 20 L per minute, so neither amount changes.',{size:21,color:ink,weight:700,align:'center'});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 4332,
+ "state": "finished",
+ "totalMs": 17991,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Tank Levels Settle While Water Keeps Moving\",\n  \"height\": 330,\n  \"data\": [\n    {\"title\": \"Start\", \"a\": 80, \"b\": 40, \"ab\": 40, \"ba\": 10},\n    {\"title\": \"After 1 Minute\", \"a\": 50, \"b\": 70, \"ab\": 25, \"ba\": 17.5},\n    {\"title\": \"At Balance\", \"a\": 40, \"b\": 80, \"ab\": 20, \"ba\": 20}\n  ],\n  \"program\": \"const blue=colors.blue.ink, teal=colors.teal.ink, ink=colors.black.ink, muted=colors.neutral.ink; fig.textBox([24,5,w-48,32],'Each minute: Tank A sends ½ of its water; Tank B sends ¼.',{size:21,color:ink,weight:700,align:'center'}); fig.text(w/2,61,'120 L in all, at every minute',17,muted,'middle'); const cell=(w-32)/3; function tank(x,v,tone){const y=238, level=y-v*1.16; draw('rect',{x:x+1,y:level,width:60,height:y-level,fill:tone.fill}); fig.line([x+1,level],[x+61,level],tone.ink,2); fig.path([[x,133],[x,y],[x+62,y],[x+62,133]],tone.ink,'none',2); fig.textBox([x,y-36,62,29],v+' L',{size:17,color:tone.ink,weight:700,align:'center'}); } data.forEach((s,i)=>{const left=16+i*cell, mid=left+cell/2, a=left+12, b=left+cell-74; if(i>0) fig.line([left,82],[left,246],colors.neutral.fill,2); fig.textBox([left+8,77,cell-16,30],s.title,{size:21,color:ink,weight:700,align:'center'}); fig.text(a+31,124,'Tank A',16,blue,'middle'); fig.text(b+31,124,'Tank B',16,teal,'middle'); tank(a,s.a,colors.blue); tank(b,s.b,colors.teal); fig.arrow([a+73,160],[b-11,160],blue); fig.text(mid,150,s.ab+' L/min',16,blue,'middle'); fig.arrow([b-11,217],[a+73,217],teal); fig.text(mid,207,s.ba+' L/min',16,teal,'middle'); }); fig.text(w/2,261,'Arrows show what moves in the next minute.',16,muted,'middle'); fig.textBox([24,279,w-48,37],'At balance, each tank sends and receives 20 L per minute, so neither amount changes.',{size:21,color:ink,weight:700,align:'center'});\"\n}",
+ "codeChars": 1454,
+ "helpers": [
+  "arrow",
+  "line",
+  "path",
+  "text",
+  "textBox"
+ ]
+}

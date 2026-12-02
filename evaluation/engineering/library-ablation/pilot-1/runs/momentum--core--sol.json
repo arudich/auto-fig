@@ -1,0 +1,101 @@
+{
+ "prompt": "momentum",
+ "domain": "Numerical optimization",
+ "passage": "A narrow valley causes the steepest-descent direction to alternate across the valley. Momentum carries some previous velocity, so alternating components can cancel while persistent components accumulate.",
+ "arm": "core",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "8f44879bc673",
+ "instructionsSha256": "7daba0de1aea2c2ed55a0cc81406a79c46be5b5ccf2b68a955f1d9d9b323e729",
+ "instructionChars": 4577,
+ "started": "2026-12-02T15:17:19.696044+00:00",
+ "usage": {
+  "input_tokens": 1172,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1223,
+  "output_tokens_details": {
+   "reasoning_tokens": 454
+  },
+  "total_tokens": 2395,
+  "attribution": {
+   "items": {
+    "msg_0c61f2c4ab1c4a0f016b103680140487d2baff094020749d80": {
+     "input_tokens": 92,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 92,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0c61f2c4ab1c4a0f016b10368f68f887d2afd78cc1faf2165c": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 769,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 769
+      }
+     ]
+    },
+    "rs_0c61f2c4ab1c4a0f016b10368f68fc87d283f73d80cbfd6e01": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 454
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1078,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Momentum Dampens the Zigzag",
+   "height": 565,
+   "program": "const N=colors.neutral,K=colors.black,B=colors.blue,T=colors.teal,O=colors.orange; const xa=38,xb=514,W=448,mid=246; function panel(x,beta,C,title,result){fig.rect({x,y:45,width:W,height:324,fill:N.fill,rx:16});fig.textBox([x+24,59,W-48,37],title,{size:24,weight:700,color:C.ink}); const l=x+26,r=x+W-26,s=x+52; fig.rect({x:l,y:141,width:r-l,height:210,fill:'white',rx:8});fig.rect({x:l,y:216,width:r-l,height:60,fill:T.fill});fig.guide([l,mid],[r,mid],T.ink);fig.text(s,124,'Same start',15,K.ink,'middle');let u=0,z=1,du=0,dz=0;const pts=[[s,mid-83]];for(let i=0;i<8;i++){du=1+beta*du;dz=-1.8*z+beta*dz;u+=du;z+=dz;pts.push([s+26*u,mid-83*z]);}fig.path(pts,C.ink,'none',3);pts.forEach((p,i)=>{fig.circle(p[0],p[1],i===0||i===8?6:3.3,C.ink);});fig.text(pts[8][0]-3,pts[8][1]-18,'8',15,C.ink,'end');fig.text(r-8,mid+39,'Valley floor',14,T.ink,'end');fig.textBox([x+24,377,W-48,34],result,{size:19,weight:700,color:C.ink});} panel(xa,0,B,'Steepest Descent','The path keeps crossing the floor.');panel(xb,0.45,T,'Descent With Momentum','The zigzag shrinks; each step goes farther.');fig.text(500,24,'Same valley and gradient scale • Each dot is one update',17,K.ink,'middle');for(const x of [xa,xb]){fig.arrow([x+112,331],[x+209,331],N.ink);fig.text(x+221,331,'Down the valley',14,N.ink,'start');}fig.line([38,422],[962,422],N.ink,1);fig.textBox([38,435,924,34],'Why the second step changes: add 45% of the previous step to the new downhill step.',{size:19,weight:700,color:K.ink});fig.textBox([38,479,448,30],'Across the valley: the directions oppose',{size:18,weight:700,color:O.ink});fig.textBox([514,479,448,30],'Down the valley: the directions agree',{size:18,weight:700,color:T.ink});fig.text(38,532,'$+1.44 - 0.81 = +0.63$  ·  smaller crossing step',17,K.ink,'start');fig.text(514,532,'$1 + 0.45 = 1.45$  ·  larger forward step',17,K.ink,'start');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 15677,
+ "state": "finished",
+ "totalMs": 29737,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Momentum Dampens the Zigzag\",\n  \"height\": 565,\n  \"program\": \"const N=colors.neutral,K=colors.black,B=colors.blue,T=colors.teal,O=colors.orange; const xa=38,xb=514,W=448,mid=246; function panel(x,beta,C,title,result){fig.rect({x,y:45,width:W,height:324,fill:N.fill,rx:16});fig.textBox([x+24,59,W-48,37],title,{size:24,weight:700,color:C.ink}); const l=x+26,r=x+W-26,s=x+52; fig.rect({x:l,y:141,width:r-l,height:210,fill:'white',rx:8});fig.rect({x:l,y:216,width:r-l,height:60,fill:T.fill});fig.guide([l,mid],[r,mid],T.ink);fig.text(s,124,'Same start',15,K.ink,'middle');let u=0,z=1,du=0,dz=0;const pts=[[s,mid-83]];for(let i=0;i<8;i++){du=1+beta*du;dz=-1.8*z+beta*dz;u+=du;z+=dz;pts.push([s+26*u,mid-83*z]);}fig.path(pts,C.ink,'none',3);pts.forEach((p,i)=>{fig.circle(p[0],p[1],i===0||i===8?6:3.3,C.ink);});fig.text(pts[8][0]-3,pts[8][1]-18,'8',15,C.ink,'end');fig.text(r-8,mid+39,'Valley floor',14,T.ink,'end');fig.textBox([x+24,377,W-48,34],result,{size:19,weight:700,color:C.ink});} panel(xa,0,B,'Steepest Descent','The path keeps crossing the floor.');panel(xb,0.45,T,'Descent With Momentum','The zigzag shrinks; each step goes farther.');fig.text(500,24,'Same valley and gradient scale • Each dot is one update',17,K.ink,'middle');for(const x of [xa,xb]){fig.arrow([x+112,331],[x+209,331],N.ink);fig.text(x+221,331,'Down the valley',14,N.ink,'start');}fig.line([38,422],[962,422],N.ink,1);fig.textBox([38,435,924,34],'Why the second step changes: add 45% of the previous step to the new downhill step.',{size:19,weight:700,color:K.ink});fig.textBox([38,479,448,30],'Across the valley: the directions oppose',{size:18,weight:700,color:O.ink});fig.textBox([514,479,448,30],'Down the valley: the directions agree',{size:18,weight:700,color:T.ink});fig.text(38,532,'$+1.44 - 0.81 = +0.63$  ·  smaller crossing step',17,K.ink,'start');fig.text(514,532,'$1 + 0.45 = 1.45$  ·  larger forward step',17,K.ink,'start');\"\n}",
+ "codeChars": 1851,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "line",
+  "path",
+  "rect",
+  "text",
+  "textBox"
+ ]
+}

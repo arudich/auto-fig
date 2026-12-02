@@ -1,0 +1,5 @@
+Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a short Title Case headline, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.
+
+Send one JSON object and stop: {"op":"panel","id":"main","kind":"vector","headline":"Short Title Case Lesson","height":600,"program":"JavaScript"}. Use Unicode in the headline and typeset math with $...$ in body labels.
+
+The program draws on a canvas 1000 units wide and height units tall (180–1800). x increases rightward and y downward. w and h hold the canvas size. Colors: colors.blue, teal, orange, purple, red, neutral and black each have .ink for marks and text and .fill for tinted areas.

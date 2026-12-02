@@ -1,0 +1,53 @@
+{
+ "prompt": "momentum",
+ "domain": "Numerical optimization",
+ "passage": "A narrow valley causes the steepest-descent direction to alternate across the valley. Momentum carries some previous velocity, so alternating components can cancel while persistent components accumulate.",
+ "arm": "current",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "2f5803899374df03210c49aa3b3a8b85bc4eac1246d24ccad51a3c43e461e961",
+ "instructionChars": 11668,
+ "started": "2026-12-02T15:23:27.714670+00:00",
+ "usage": {
+  "input_tokens": 162,
+  "output_tokens": 3562,
+  "cache_creation_input_tokens": 4388,
+  "cache_read_input_tokens": 0
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Momentum Cancels the Zigzag Across a Narrow Valley",
+   "height": 400,
+   "views": [
+    {
+     "label": "Plain gradient descent (learning rate 0.09)",
+     "beta": 0
+    },
+    {
+     "label": "With momentum (same learning rate, β = 0.5)",
+     "beta": 0.5
+    }
+   ],
+   "program": "const a=1,b=20,lr=0.09,beta=view.beta,K=3,N=12;\nlet p=[-10,1.6],v=[0,0];const pts=[p.slice()],info=[];\nfor(let t=0;t<N;t++){const g=[a*p[0],b*p[1]];const carry=[beta*v[0],beta*v[1]];const grad=[-lr*g[0],-lr*g[1]];v=[carry[0]+grad[0],carry[1]+grad[1]];info.push({p:p.slice(),carry,grad});p=[p[0]+v[0],p[1]+v[1]];pts.push(p.slice());}\nconst f=fig.axes([70,10,w-100,h-90],{x:[-11,1.5],y:[-2.5,2.5],xLabel:\"Along the valley (gentle slope)\",yLabel:\"Across (steep)\",xTicks:[-10,-8,-6,-4,-2,0],yTicks:[-2,0,2]});\nfor(const r of [2,4,6,8,10.3]){f.curve(t=>[r*Math.cos(t),r/Math.sqrt(b)*Math.sin(t)],0,2*Math.PI,colors.neutral.ink);}\nf.path(pts,colors.blue.ink,null,3);\nfor(const q of pts){const s=f.at(q[0],q[1]);fig.circle(s[0],s[1],4,colors.blue.ink);}\nconst m=f.at(0,0);fig.symbol(m,'diamond',colors.black.ink,7);fig.callout(m,'Minimum',colors.black.ink);\nconst st=f.at(pts[0][0],pts[0][1]);fig.callout(st,'Start',colors.blue.ink);\nconst I=info[K],P=I.p;\nconst Ps=f.at(P[0],P[1]);fig.circle(Ps[0],Ps[1],7,colors.black.ink);\nif(beta===0){const E=[P[0]+I.grad[0],P[1]+I.grad[1]];f.arrow(P,E,colors.orange.ink);fig.callout(f.at((P[0]+E[0])/2,(P[1]+E[1])/2),'Step 4 = gradient step only: flips across',colors.orange.ink);}\nelse{const C=[P[0]+I.carry[0],P[1]+I.carry[1]];const E=[C[0]+I.grad[0],C[1]+I.grad[1]];f.arrow(P,C,colors.purple.ink);f.arrow(C,E,colors.orange.ink);fig.callout(f.at((P[0]+C[0])/2,(P[1]+C[1])/2),'Step 4: carried velocity β·v',colors.purple.ink);fig.callout(f.at((C[0]+E[0])/2,(C[1]+E[1])/2),'+ gradient step: across parts cancel',colors.orange.ink);}\nconst last=pts[N];const d=Math.hypot(last[0],last[1]);\nfig.textBox([70,h-38,w-100,34],(beta===0?'Across-valley motion flips sign every step; ':'Across-valley motion dies out, along-valley motion builds; ')+'after '+N+' steps: '+d.toFixed(1)+' from the minimum',{size:17,color:beta===0?colors.orange.ink:colors.blue.ink,weight:700,align:'left'});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 24819,
+ "state": "finished",
+ "totalMs": 33931,
+ "rawOutput": "```json\n{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Momentum Cancels the Zigzag Across a Narrow Valley\",\"height\":400,\"views\":[{\"label\":\"Plain gradient descent (learning rate 0.09)\",\"beta\":0},{\"label\":\"With momentum (same learning rate, β = 0.5)\",\"beta\":0.5}],\"program\":\"const a=1,b=20,lr=0.09,beta=view.beta,K=3,N=12;\\nlet p=[-10,1.6],v=[0,0];const pts=[p.slice()],info=[];\\nfor(let t=0;t<N;t++){const g=[a*p[0],b*p[1]];const carry=[beta*v[0],beta*v[1]];const grad=[-lr*g[0],-lr*g[1]];v=[carry[0]+grad[0],carry[1]+grad[1]];info.push({p:p.slice(),carry,grad});p=[p[0]+v[0],p[1]+v[1]];pts.push(p.slice());}\\nconst f=fig.axes([70,10,w-100,h-90],{x:[-11,1.5],y:[-2.5,2.5],xLabel:\\\"Along the valley (gentle slope)\\\",yLabel:\\\"Across (steep)\\\",xTicks:[-10,-8,-6,-4,-2,0],yTicks:[-2,0,2]});\\nfor(const r of [2,4,6,8,10.3]){f.curve(t=>[r*Math.cos(t),r/Math.sqrt(b)*Math.sin(t)],0,2*Math.PI,colors.neutral.ink);}\\nf.path(pts,colors.blue.ink,null,3);\\nfor(const q of pts){const s=f.at(q[0],q[1]);fig.circle(s[0],s[1],4,colors.blue.ink);}\\nconst m=f.at(0,0);fig.symbol(m,'diamond',colors.black.ink,7);fig.callout(m,'Minimum',colors.black.ink);\\nconst st=f.at(pts[0][0],pts[0][1]);fig.callout(st,'Start',colors.blue.ink);\\nconst I=info[K],P=I.p;\\nconst Ps=f.at(P[0],P[1]);fig.circle(Ps[0],Ps[1],7,colors.black.ink);\\nif(beta===0){const E=[P[0]+I.grad[0],P[1]+I.grad[1]];f.arrow(P,E,colors.orange.ink);fig.callout(f.at((P[0]+E[0])/2,(P[1]+E[1])/2),'Step 4 = gradient step only: flips across',colors.orange.ink);}\\nelse{const C=[P[0]+I.carry[0],P[1]+I.carry[1]];const E=[C[0]+I.grad[0],C[1]+I.grad[1]];f.arrow(P,C,colors.purple.ink);f.arrow(C,E,colors.orange.ink);fig.callout(f.at((P[0]+C[0])/2,(P[1]+C[1])/2),'Step 4: carried velocity β·v',colors.purple.ink);fig.callout(f.at((C[0]+E[0])/2,(C[1]+E[1])/2),'+ gradient step: across parts cancel',colors.orange.ink);}\\nconst last=pts[N];const d=Math.hypot(last[0],last[1]);\\nfig.textBox([70,h-38,w-100,34],(beta===0?'Across-valley motion flips sign every step; ':'Across-valley motion dies out, along-valley motion builds; ')+'after '+N+' steps: '+d.toFixed(1)+' from the minimum',{size:17,color:beta===0?colors.orange.ink:colors.blue.ink,weight:700,align:'left'});\"}\n```",
+ "costUsd": 0.0938,
+ "fencesStripped": true,
+ "codeChars": 1910,
+ "helpers": [
+  "axes",
+  "callout",
+  "circle",
+  "symbol"
+ ]
+}

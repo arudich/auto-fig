@@ -1,0 +1,98 @@
+{
+ "prompt": "dbscan",
+ "domain": "Statistical learning",
+ "passage": "Use a crescent of points and one isolated speck to explain density-based clustering. I want to see what the neighborhood radius does.",
+ "arm": "current",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "8f44879bc673",
+ "instructionsSha256": "93e6e3b425fe74f6dcd82be9caaf68b07a16f3d610e31bc6eaca009352a3a754",
+ "instructionChars": 11538,
+ "started": "2026-12-02T15:16:41.659789+00:00",
+ "usage": {
+  "input_tokens": 2811,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1193,
+  "output_tokens_details": {
+   "reasoning_tokens": 498
+  },
+  "total_tokens": 4004,
+  "attribution": {
+   "items": {
+    "msg_00a2308cd9573553016b10365b3db487d2ad08e612eb053180": {
+     "input_tokens": 82,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 82,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_00a2308cd9573553016b10366a5aa887d2979c6b640e610df9": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 695,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 695
+      }
+     ]
+    },
+    "rs_00a2308cd9573553016b10366a442887d2858da6ff568aa377": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 498
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 2727,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "How Radius Connects a Crescent in DBSCAN",
+   "height": 440,
+   "program": "const ink=colors.black.ink, teal=colors.teal.ink, purple=colors.purple.ink, noise='#677586'; const pts=Array.from({length:17},(_,i)=>{const a=(60+15*i)*Math.PI/180;return [200+105*Math.cos(a),184+105*Math.sin(a)];}); fig.text(500,25,'A point is core if its radius contains at least 3 points, including itself.',20,ink,'middle'); for(const [ox,wide] of [[24,false],[514,true]]){const r=wide?36:18;const xy=([x,y])=>[ox+x,y]; const [px,py]=xy(pts[8]); draw('rect',{x:ox,y:47,width:462,height:332,rx:16,fill:'#F8FAFC',stroke:'#D8E1EA'}); fig.textBox([ox+22,57,418,36],wide?'Larger Radius · $ε = 4$':'Smaller Radius · $ε = 2$',{size:23,color:ink,weight:700}); if(wide){for(let i=1;i<pts.length;i++)fig.line(xy(pts[i-1]),xy(pts[i]),teal,2.5);} draw('circle',{cx:px,cy:py,r,fill:colors.purple.fill,'fill-opacity':0.45,stroke:purple,'stroke-width':2}); fig.line([px-r,py],[px,py],purple,2); for(let i=0;i<pts.length;i++){const [x,y]=xy(pts[i]);fig.circle(x,y,i===8?6:(wide&&Math.abs(i-8)===1?5.5:4.5),wide?teal:noise);} draw('circle',{cx:px,cy:py,r:8.5,fill:'none',stroke:purple,'stroke-width':2}); fig.text(px+15,py+6,'P',18,purple,'start'); fig.text(px-r/2,py-6,'$ε$',16,purple,'middle'); fig.circle(ox+375,184,4.5,noise); fig.text(ox+375,164,'Isolated Speck',15,noise,'middle'); fig.line([ox+22,306],[ox+440,306],'#D8E1EA',1); fig.textBox([ox+22,313,418,26],wide?'P sees 3 points → core':'P sees 1 point → not core',{size:20,color:purple,weight:700}); fig.text(ox+22,360,wide?'One crescent cluster; speck stays noise.':'No core points; all points are noise.',18,ink,'start'); } fig.legend([112,393,776,35],[['ring','Neighborhood of P',purple],['line','Linked crescent',teal],['dot','Noise',noise]],{columns:3,size:17});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 16650,
+ "state": "finished",
+ "totalMs": 28122,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"How Radius Connects a Crescent in DBSCAN\",\n  \"height\": 440,\n  \"program\": \"const ink=colors.black.ink, teal=colors.teal.ink, purple=colors.purple.ink, noise='#677586'; const pts=Array.from({length:17},(_,i)=>{const a=(60+15*i)*Math.PI/180;return [200+105*Math.cos(a),184+105*Math.sin(a)];}); fig.text(500,25,'A point is core if its radius contains at least 3 points, including itself.',20,ink,'middle'); for(const [ox,wide] of [[24,false],[514,true]]){const r=wide?36:18;const xy=([x,y])=>[ox+x,y]; const [px,py]=xy(pts[8]); draw('rect',{x:ox,y:47,width:462,height:332,rx:16,fill:'#F8FAFC',stroke:'#D8E1EA'}); fig.textBox([ox+22,57,418,36],wide?'Larger Radius · $ε = 4$':'Smaller Radius · $ε = 2$',{size:23,color:ink,weight:700}); if(wide){for(let i=1;i<pts.length;i++)fig.line(xy(pts[i-1]),xy(pts[i]),teal,2.5);} draw('circle',{cx:px,cy:py,r,fill:colors.purple.fill,'fill-opacity':0.45,stroke:purple,'stroke-width':2}); fig.line([px-r,py],[px,py],purple,2); for(let i=0;i<pts.length;i++){const [x,y]=xy(pts[i]);fig.circle(x,y,i===8?6:(wide&&Math.abs(i-8)===1?5.5:4.5),wide?teal:noise);} draw('circle',{cx:px,cy:py,r:8.5,fill:'none',stroke:purple,'stroke-width':2}); fig.text(px+15,py+6,'P',18,purple,'start'); fig.text(px-r/2,py-6,'$ε$',16,purple,'middle'); fig.circle(ox+375,184,4.5,noise); fig.text(ox+375,164,'Isolated Speck',15,noise,'middle'); fig.line([ox+22,306],[ox+440,306],'#D8E1EA',1); fig.textBox([ox+22,313,418,26],wide?'P sees 3 points → core':'P sees 1 point → not core',{size:20,color:purple,weight:700}); fig.text(ox+22,360,wide?'One crescent cluster; speck stays noise.':'No core points; all points are noise.',18,ink,'start'); } fig.legend([112,393,776,35],[['ring','Neighborhood of P',purple],['line','Linked crescent',teal],['dot','Noise',noise]],{columns:3,size:17});\"\n}",
+ "codeChars": 1715,
+ "helpers": [
+  "circle",
+  "legend",
+  "line",
+  "text",
+  "textBox"
+ ]
+}

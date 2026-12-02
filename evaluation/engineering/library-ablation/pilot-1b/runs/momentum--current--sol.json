@@ -1,0 +1,186 @@
+{
+ "prompt": "momentum",
+ "domain": "Numerical optimization",
+ "passage": "A narrow valley causes the steepest-descent direction to alternate across the valley. Momentum carries some previous velocity, so alternating components can cancel while persistent components accumulate.",
+ "arm": "current",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "2f5803899374df03210c49aa3b3a8b85bc4eac1246d24ccad51a3c43e461e961",
+ "instructionChars": 11668,
+ "started": "2026-12-02T15:23:52.326701+00:00",
+ "usage": {
+  "input_tokens": 2851,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1484,
+  "output_tokens_details": {
+   "reasoning_tokens": 679
+  },
+  "total_tokens": 4335,
+  "attribution": {
+   "items": {
+    "msg_032950b32d298e13016b103808ba5887d2bd182e543213107c": {
+     "input_tokens": 92,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 92,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_032950b32d298e13016b10381ed5cc87d28c24287abc7bce88": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 805,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 805
+      }
+     ]
+    },
+    "rs_032950b32d298e13016b10381a7b8087d28cd3ad14b1923c6c": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_032950b32d298e13016b10381ebf2087d2933731e9255d8730": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 163
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 2757,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "composition",
+   "headline": "Momentum Reduces Zigzags and Speeds Progress Along the Valley",
+   "rows": [
+    [
+     "paths"
+    ],
+    [
+     "components"
+    ]
+   ],
+   "roles": {
+    "descent": [
+     "blue",
+     "Steepest Descent"
+    ],
+    "momentum": [
+     "teal",
+     "With Momentum"
+    ]
+   },
+   "blocks": {
+    "paths": {
+     "kind": "vector",
+     "height": 270,
+     "views": [
+      {
+       "label": "Steepest Descent",
+       "beta": 0,
+       "role": "descent"
+      },
+      {
+       "label": "With Momentum",
+       "beta": 0.35,
+       "role": "momentum"
+      }
+     ],
+     "program": "const ink=colors[view.role].ink, gray=colors.neutral.ink; const f=fig.axes([4,5,w-8,h-9],{x:[-0.55,10.4],y:[-1.35,1.4],xTicks:[0,2,4,6,8,10],yTicks:[-1,0,1],xLabel:'Along the valley →',yLabel:'Across the valley'}); for(const L of [24,54,108,128]){for(const s of [-1,1]){const p=[];for(let i=0;i<=240;i++){const x=-0.55+i*10.95/240;const q=(L-(x-10)**2)/22.5;if(q>=0&&q<=1.35**2)p.push(f.at(x,s*Math.sqrt(q)));}if(p.length>1)fig.path(p,'#dce4eb','none',1.1);}} f.guide([-0.55,0],[10.4,0],gray); const floor=f.at(10.1,0);fig.text(floor[0],floor[1]-9,'Valley floor',13,gray,'end'); let x=0,y=1,dx=0,dy=0;const pts=[[x,y]];for(let i=0;i<8;i++){dx=0.08*(10-x)+view.beta*dx;dy=-1.8*y+view.beta*dy;x+=dx;y+=dy;pts.push([x,y]);} const p=pts.map(q=>f.at(...q));fig.path(p.slice(1),ink,'none',2.5);fig.arrow(p[0],p[1],gray);fig.arrow(p[1],p[2],ink);fig.symbol(p[0],'ring',gray,4.8);fig.symbol(p[1],'dot',gray,3.3);for(let i=2;i<p.length;i++)fig.symbol(p[i],'dot',ink,i===2?5.5:3.2);fig.text(p[0][0]+10,p[0][1]-8,'Start',14,gray,'start');fig.text(p[2][0]+9,p[2][1]-13,'Step 2',14,ink,'start');"
+    },
+    "components": {
+     "kind": "steps",
+     "title": "Step 2: Add 35% of the First Move With Momentum",
+     "style": "compare",
+     "items": [
+      [
+       "Across the Valley",
+       "$1.44 - 0.63 = 0.81$",
+       "orange",
+       "The previous move points the other way, so it reduces the crossing."
+      ],
+      [
+       "Along the Valley",
+       "$0.736 + 0.280 = 1.016$",
+       "@momentum",
+       "The previous move points the same way, so it adds to forward progress."
+      ]
+     ]
+    }
+   },
+   "height": 526,
+   "span": "full",
+   "title": "",
+   "layoutSummary": [
+    {
+     "top": 33,
+     "blocks": [
+      {
+       "id": "paths",
+       "x": 24,
+       "y": 33,
+       "width": 952,
+       "height": 270
+      }
+     ]
+    },
+    {
+     "top": 328,
+     "blocks": [
+      {
+       "id": "components",
+       "x": 24,
+       "y": 328,
+       "width": 952,
+       "height": 173
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 22459,
+ "state": "finished",
+ "totalMs": 34008,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"composition\",\n  \"headline\": \"Momentum Reduces Zigzags and Speeds Progress Along the Valley\",\n  \"rows\": [[\"paths\"], [\"components\"]],\n  \"roles\": {\n    \"descent\": [\"blue\", \"Steepest Descent\"],\n    \"momentum\": [\"teal\", \"With Momentum\"]\n  },\n  \"blocks\": {\n    \"paths\": {\n      \"kind\": \"vector\",\n      \"height\": 270,\n      \"views\": [\n        {\"label\": \"Steepest Descent\", \"beta\": 0, \"role\": \"descent\"},\n        {\"label\": \"With Momentum\", \"beta\": 0.35, \"role\": \"momentum\"}\n      ],\n      \"program\": \"const ink=colors[view.role].ink, gray=colors.neutral.ink; const f=fig.axes([4,5,w-8,h-9],{x:[-0.55,10.4],y:[-1.35,1.4],xTicks:[0,2,4,6,8,10],yTicks:[-1,0,1],xLabel:'Along the valley →',yLabel:'Across the valley'}); for(const L of [24,54,108,128]){for(const s of [-1,1]){const p=[];for(let i=0;i<=240;i++){const x=-0.55+i*10.95/240;const q=(L-(x-10)**2)/22.5;if(q>=0&&q<=1.35**2)p.push(f.at(x,s*Math.sqrt(q)));}if(p.length>1)fig.path(p,'#dce4eb','none',1.1);}} f.guide([-0.55,0],[10.4,0],gray); const floor=f.at(10.1,0);fig.text(floor[0],floor[1]-9,'Valley floor',13,gray,'end'); let x=0,y=1,dx=0,dy=0;const pts=[[x,y]];for(let i=0;i<8;i++){dx=0.08*(10-x)+view.beta*dx;dy=-1.8*y+view.beta*dy;x+=dx;y+=dy;pts.push([x,y]);} const p=pts.map(q=>f.at(...q));fig.path(p.slice(1),ink,'none',2.5);fig.arrow(p[0],p[1],gray);fig.arrow(p[1],p[2],ink);fig.symbol(p[0],'ring',gray,4.8);fig.symbol(p[1],'dot',gray,3.3);for(let i=2;i<p.length;i++)fig.symbol(p[i],'dot',ink,i===2?5.5:3.2);fig.text(p[0][0]+10,p[0][1]-8,'Start',14,gray,'start');fig.text(p[2][0]+9,p[2][1]-13,'Step 2',14,ink,'start');\"\n    },\n    \"components\": {\n      \"kind\": \"steps\",\n      \"title\": \"Step 2: Add 35% of the First Move With Momentum\",\n      \"style\": \"compare\",\n      \"items\": [\n        [\"Across the Valley\", \"$1.44 - 0.63 = 0.81$\", \"orange\", \"The previous move points the other way, so it reduces the crossing.\"],\n        [\"Along the Valley\", \"$0.736 + 0.280 = 1.016$\", \"@momentum\", \"The previous move points the same way, so it adds to forward progress.\"]\n      ]\n    }\n  }\n}",
+ "codeChars": 2185,
+ "helpers": [
+  "arrow",
+  "axes",
+  "path",
+  "symbol",
+  "text"
+ ]
+}

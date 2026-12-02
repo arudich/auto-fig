@@ -1,0 +1,59 @@
+{
+ "prompt": "dbscan",
+ "domain": "Statistical learning",
+ "passage": "Use a crescent of points and one isolated speck to explain density-based clustering. I want to see what the neighborhood radius does.",
+ "arm": "core",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "7daba0de1aea2c2ed55a0cc81406a79c46be5b5ccf2b68a955f1d9d9b323e729",
+ "instructionChars": 4577,
+ "started": "2026-12-02T15:23:27.982569+00:00",
+ "usage": {
+  "input_tokens": 126,
+  "output_tokens": 5626,
+  "cache_creation_input_tokens": 1709,
+  "cache_read_input_tokens": 0
+ },
+ "firstTextMs": 46934,
+ "totalMs": 59940,
+ "rawOutput": "```json\n{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Neighborhood Radius ε Decides What Counts as Dense\",\"height\":600,\"views\":[{\"label\":\"Small radius: ε = 0.45\",\"eps\":0.45,\"note\":\"The gap is wider than ε, so the crescent splits into two clusters.\"},{\"label\":\"Medium radius: ε = 1.0\",\"eps\":1.0,\"note\":\"ε bridges the gap, so the crescent is one cluster and P stays isolated.\"},{\"label\":\"Large radius: ε = 1.5\",\"eps\":1.5,\"note\":\"ε now reaches P, so the speck is pulled into the crescent.\"}],\"program\":\"const eps=view.eps, minPts=3;\\nconst pts=[];\\nconst angs=[];\\nfor(let a=200;a<=255;a+=5)angs.push(a);\\nfor(let a=270;a<=340;a+=5)angs.push(a);\\nangs.forEach((a,i)=>{const r=(i%2===0)?2.85:3.15;const t=a*Math.PI/180;pts.push([r*Math.cos(t),r*Math.sin(t)]);});\\nconst tP=340*Math.PI/180;\\nconst P=[4.3*Math.cos(tP),4.3*Math.sin(tP)];\\npts.push(P);\\nconst pi=pts.length-1;\\nconst n=pts.length;\\nconst d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);\\nconst nb=pts.map((p,i)=>pts.map((q,j)=>j).filter(j=>d(p,pts[j])<=eps));\\nconst core=nb.map(l=>l.length>=minPts);\\nconst lab=new Array(n).fill(-1);\\nlet c=0;\\nfor(let i=0;i<n;i++){if(lab[i]!==-1||!core[i])continue;lab[i]=c;const q=[i];while(q.length){const k=q.shift();if(!core[k])continue;for(const j of nb[k]){if(lab[j]===-1){lab[j]=c;q.push(j);}}}c++;}\\nconst cc=[colors.blue,colors.orange,colors.purple,colors.teal];\\nconst fw=w-30;\\nfig.textBox([15,12,fw,44],'Core point: ≥ 3 points within ε (itself included), minPts = 3',{size:15,color:colors.black.ink,align:'center'});\\nconst fh=fw*0.55;\\nconst f=fig.frame([15,70,fw,fh],[-4,6],[-4.6,0.9]);\\nconst s=f.at(1,0)[0]-f.at(0,0)[0];\\nfor(let i=0;i<n;i++)for(let j=i+1;j<n;j++){if(d(pts[i],pts[j])<=eps&&(core[i]||core[j])&&lab[i]>=0&&lab[i]===lab[j]){f.line(pts[i],pts[j],cc[lab[i]%4].fill,2);}}\\nconst cP=f.at(P[0],P[1]);\\ndraw('circle',{cx:cP[0],cy:cP[1],r:eps*s,fill:'none',stroke:colors.red.ink,'stroke-width':1.5,'stroke-dasharray':'5 4'});\\nconst g=f.at(pts[11][0],pts[11][1]);\\ndraw('circle',{cx:g[0],cy:g[1],r:eps*s,fill:'none',stroke:colors.neutral.ink,'stroke-width':1.2,'stroke-dasharray':'3 4'});\\nfor(let i=0;i<n;i++){const p=f.at(pts[i][0],pts[i][1]);if(lab[i]>=0){fig.symbol(p,'dot',cc[lab[i]%4].ink,core[i]?5:4);}else{fig.symbol(p,'ring',i===pi?colors.red.ink:colors.neutral.ink,5);}}\\nfig.text(cP[0]+8,cP[1]+eps*s+12>70+fh?cP[1]+16:cP[1]+eps*s+12,'P',18,colors.red.ink,'start');\\nconst clusters=c;\\nconst noise=lab.filter(v=>v<0).length;\\nconst pStat=lab[pi]<0?'P is noise':'P joins the cluster';\\nconst y0=70+fh+18;\\nfig.textBox([15,y0,fw,30],clusters+(clusters===1?' cluster':' clusters')+' · '+noise+' noise · '+pStat,{size:18,weight:700,color:lab[pi]<0?colors.red.ink:colors.blue.ink,align:'center'});\\nfig.textBox([15,y0+38,fw,70],view.note,{size:16,color:colors.black.ink,align:'center'});\\nfig.legend([15,h-95,fw,85],[['dot','Clustered point (color = cluster)',colors.blue.ink],['ring','Noise: too few neighbors',colors.neutral.ink],['line','Link within ε of a core point',colors.blue.fill],['ring','Dashed: radius ε around P',colors.red.ink]],{columns:1});\"}\n```",
+ "costUsd": 0.1216,
+ "fencesStripped": true,
+ "codeChars": 3088,
+ "helpers": [
+  "frame",
+  "symbol"
+ ],
+ "replayOf": "dbscan--core--claude.json",
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Neighborhood Radius ε Decides What Counts as Dense",
+   "height": 600,
+   "views": [
+    {
+     "label": "Small radius: ε = 0.45",
+     "eps": 0.45,
+     "note": "The gap is wider than ε, so the crescent splits into two clusters."
+    },
+    {
+     "label": "Medium radius: ε = 1.0",
+     "eps": 1.0,
+     "note": "ε bridges the gap, so the crescent is one cluster and P stays isolated."
+    },
+    {
+     "label": "Large radius: ε = 1.5",
+     "eps": 1.5,
+     "note": "ε now reaches P, so the speck is pulled into the crescent."
+    }
+   ],
+   "program": "const eps=view.eps, minPts=3;\nconst pts=[];\nconst angs=[];\nfor(let a=200;a<=255;a+=5)angs.push(a);\nfor(let a=270;a<=340;a+=5)angs.push(a);\nangs.forEach((a,i)=>{const r=(i%2===0)?2.85:3.15;const t=a*Math.PI/180;pts.push([r*Math.cos(t),r*Math.sin(t)]);});\nconst tP=340*Math.PI/180;\nconst P=[4.3*Math.cos(tP),4.3*Math.sin(tP)];\npts.push(P);\nconst pi=pts.length-1;\nconst n=pts.length;\nconst d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);\nconst nb=pts.map((p,i)=>pts.map((q,j)=>j).filter(j=>d(p,pts[j])<=eps));\nconst core=nb.map(l=>l.length>=minPts);\nconst lab=new Array(n).fill(-1);\nlet c=0;\nfor(let i=0;i<n;i++){if(lab[i]!==-1||!core[i])continue;lab[i]=c;const q=[i];while(q.length){const k=q.shift();if(!core[k])continue;for(const j of nb[k]){if(lab[j]===-1){lab[j]=c;q.push(j);}}}c++;}\nconst cc=[colors.blue,colors.orange,colors.purple,colors.teal];\nconst fw=w-30;\nfig.textBox([15,12,fw,44],'Core point: ≥ 3 points within ε (itself included), minPts = 3',{size:15,color:colors.black.ink,align:'center'});\nconst fh=fw*0.55;\nconst f=fig.frame([15,70,fw,fh],[-4,6],[-4.6,0.9]);\nconst s=f.at(1,0)[0]-f.at(0,0)[0];\nfor(let i=0;i<n;i++)for(let j=i+1;j<n;j++){if(d(pts[i],pts[j])<=eps&&(core[i]||core[j])&&lab[i]>=0&&lab[i]===lab[j]){f.line(pts[i],pts[j],cc[lab[i]%4].fill,2);}}\nconst cP=f.at(P[0],P[1]);\ndraw('circle',{cx:cP[0],cy:cP[1],r:eps*s,fill:'none',stroke:colors.red.ink,'stroke-width':1.5,'stroke-dasharray':'5 4'});\nconst g=f.at(pts[11][0],pts[11][1]);\ndraw('circle',{cx:g[0],cy:g[1],r:eps*s,fill:'none',stroke:colors.neutral.ink,'stroke-width':1.2,'stroke-dasharray':'3 4'});\nfor(let i=0;i<n;i++){const p=f.at(pts[i][0],pts[i][1]);if(lab[i]>=0){fig.symbol(p,'dot',cc[lab[i]%4].ink,core[i]?5:4);}else{fig.symbol(p,'ring',i===pi?colors.red.ink:colors.neutral.ink,5);}}\nfig.text(cP[0]+8,cP[1]+eps*s+12>70+fh?cP[1]+16:cP[1]+eps*s+12,'P',18,colors.red.ink,'start');\nconst clusters=c;\nconst noise=lab.filter(v=>v<0).length;\nconst pStat=lab[pi]<0?'P is noise':'P joins the cluster';\nconst y0=70+fh+18;\nfig.textBox([15,y0,fw,30],clusters+(clusters===1?' cluster':' clusters')+' · '+noise+' noise · '+pStat,{size:18,weight:700,color:lab[pi]<0?colors.red.ink:colors.blue.ink,align:'center'});\nfig.textBox([15,y0+38,fw,70],view.note,{size:16,color:colors.black.ink,align:'center'});\nfig.legend([15,h-95,fw,85],[['dot','Clustered point (color = cluster)',colors.blue.ink],['ring','Noise: too few neighbors',colors.neutral.ink],['line','Link within ε of a core point',colors.blue.fill],['ring','Dashed: radius ε around P',colors.red.ink]],{columns:1});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "state": "finished"
+}

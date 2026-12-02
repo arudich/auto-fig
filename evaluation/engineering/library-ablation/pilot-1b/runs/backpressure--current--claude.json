@@ -1,0 +1,436 @@
+{
+ "prompt": "backpressure",
+ "domain": "Systems and computation",
+ "passage": "What happens when a bounded queue between two services fills?",
+ "arm": "current",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "2f5803899374df03210c49aa3b3a8b85bc4eac1246d24ccad51a3c43e461e961",
+ "instructionChars": 11668,
+ "started": "2026-12-02T15:23:27.715137+00:00",
+ "usage": {
+  "input_tokens": 78,
+  "output_tokens": 2004,
+  "cache_creation_input_tokens": 4388,
+  "cache_read_input_tokens": 0
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "composition",
+   "headline": "A Full Bounded Queue Must Block or Drop",
+   "rows": [
+    [
+     "rates"
+    ],
+    [
+     "chart"
+    ],
+    [
+     "block",
+     "drop"
+    ],
+    [
+     "effects"
+    ]
+   ],
+   "roles": {
+    "queued": [
+     "blue",
+     "Queued request"
+    ],
+    "r9": [
+     "orange",
+     "R9, the tracked request"
+    ],
+    "lost": [
+     "red",
+     "Rejected"
+    ],
+    "waiting": [
+     "purple",
+     "Waiting at producer"
+    ]
+   },
+   "blocks": {
+    "rates": {
+     "kind": "steps",
+     "style": "sequence",
+     "title": "Why it fills",
+     "items": [
+      [
+       "Service A sends",
+       "5 req/s",
+       "neutral"
+      ],
+      [
+       "Service B handles",
+       "3 req/s",
+       "neutral"
+      ],
+      [
+       "Queue grows",
+       "+2 req/s",
+       "blue",
+       "$8 \\div 2 = 4$ s to fill"
+      ],
+      [
+       "Capacity",
+       "8 slots",
+       "black"
+      ]
+     ]
+    },
+    "chart": {
+     "kind": "frames",
+     "title": "Queue depth rises, then stops at capacity",
+     "x": "time (s)",
+     "y": "requests in queue",
+     "limits": [
+      0,
+      8,
+      0,
+      10
+     ],
+     "points": {
+      "R9": [
+       4,
+       8,
+       "orange"
+      ]
+     },
+     "base": [
+      [
+       "guide",
+       [
+        [
+         0,
+         8
+        ],
+        [
+         8,
+         8
+        ]
+       ],
+       "capacity = 8",
+       "black"
+      ],
+      [
+       "path",
+       [
+        [
+         0,
+         0
+        ],
+        [
+         4,
+         8
+        ],
+        [
+         8,
+         8
+        ]
+       ],
+       "depth",
+       "blue"
+      ],
+      [
+       "label",
+       "R9",
+       "R9 arrives at t = 4 s: no free slot",
+       "orange"
+      ]
+     ]
+    },
+    "block": {
+     "kind": "matrix",
+     "title": "Option A — Block (backpressure)",
+     "cols": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "incoming"
+     ],
+     "rows": [
+      "t = 4 s, full",
+      "B takes R1"
+     ],
+     "values": [
+      [
+       [
+        "R1",
+        "blue"
+       ],
+       [
+        "R2",
+        "blue"
+       ],
+       [
+        "R3",
+        "blue"
+       ],
+       [
+        "R4",
+        "blue"
+       ],
+       [
+        "R5",
+        "blue"
+       ],
+       [
+        "R6",
+        "blue"
+       ],
+       [
+        "R7",
+        "blue"
+       ],
+       [
+        "R8",
+        "blue"
+       ],
+       [
+        "R9 waits",
+        "orange"
+       ]
+      ],
+      [
+       [
+        "R2",
+        "blue"
+       ],
+       [
+        "R3",
+        "blue"
+       ],
+       [
+        "R4",
+        "blue"
+       ],
+       [
+        "R5",
+        "blue"
+       ],
+       [
+        "R6",
+        "blue"
+       ],
+       [
+        "R7",
+        "blue"
+       ],
+       [
+        "R8",
+        "blue"
+       ],
+       [
+        "R9",
+        "orange"
+       ],
+       [
+        "R10 waits",
+        "purple"
+       ]
+      ]
+     ]
+    },
+    "drop": {
+     "kind": "matrix",
+     "title": "Option B — Drop (reject)",
+     "cols": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "incoming"
+     ],
+     "rows": [
+      "t = 4 s, full",
+      "B takes R1"
+     ],
+     "values": [
+      [
+       [
+        "R1",
+        "blue"
+       ],
+       [
+        "R2",
+        "blue"
+       ],
+       [
+        "R3",
+        "blue"
+       ],
+       [
+        "R4",
+        "blue"
+       ],
+       [
+        "R5",
+        "blue"
+       ],
+       [
+        "R6",
+        "blue"
+       ],
+       [
+        "R7",
+        "blue"
+       ],
+       [
+        "R8",
+        "blue"
+       ],
+       [
+        "R9 → 503",
+        "red"
+       ]
+      ],
+      [
+       [
+        "R2",
+        "blue"
+       ],
+       [
+        "R3",
+        "blue"
+       ],
+       [
+        "R4",
+        "blue"
+       ],
+       [
+        "R5",
+        "blue"
+       ],
+       [
+        "R6",
+        "blue"
+       ],
+       [
+        "R7",
+        "blue"
+       ],
+       [
+        "R8",
+        "blue"
+       ],
+       [
+        "empty",
+        "neutral"
+       ],
+       [
+        "R10 enters",
+        "blue"
+       ]
+      ]
+     ]
+    },
+    "effects": {
+     "kind": "steps",
+     "style": "compare",
+     "title": "What happens to R9 and to Service A",
+     "items": [
+      [
+       "Block: R9 is delayed, not lost",
+       "A slows to 3 req/s",
+       "orange",
+       "Waiting spreads upstream; A's own callers see higher latency."
+      ],
+      [
+       "Drop: R9 is lost",
+       "2 req/s rejected",
+       "red",
+       "A keeps sending at 5 req/s; the caller must retry or give up."
+      ]
+     ]
+    }
+   },
+   "height": 1414,
+   "span": "full",
+   "title": "",
+   "layoutSummary": [
+    {
+     "top": 33,
+     "blocks": [
+      {
+       "id": "rates",
+       "x": 24,
+       "y": 33,
+       "width": 952,
+       "height": 256
+      }
+     ]
+    },
+    {
+     "top": 314,
+     "blocks": [
+      {
+       "id": "chart",
+       "x": 24,
+       "y": 314,
+       "width": 952,
+       "height": 421
+      }
+     ]
+    },
+    {
+     "top": 760,
+     "blocks": [
+      {
+       "id": "block",
+       "x": 24,
+       "y": 760,
+       "width": 952,
+       "height": 203
+      }
+     ]
+    },
+    {
+     "top": 988,
+     "blocks": [
+      {
+       "id": "drop",
+       "x": 24,
+       "y": 988,
+       "width": 952,
+       "height": 203
+      }
+     ]
+    },
+    {
+     "top": 1216,
+     "blocks": [
+      {
+       "id": "effects",
+       "x": 24,
+       "y": 1216,
+       "width": 952,
+       "height": 173
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 11572,
+ "state": "finished",
+ "totalMs": 19628,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"composition\",\"headline\":\"A Full Bounded Queue Must Block or Drop\",\"rows\":[[\"rates\"],[\"chart\"],[\"block\",\"drop\"],[\"effects\"]],\"roles\":{\"queued\":[\"blue\",\"Queued request\"],\"r9\":[\"orange\",\"R9, the tracked request\"],\"lost\":[\"red\",\"Rejected\"],\"waiting\":[\"purple\",\"Waiting at producer\"]},\"blocks\":{\"rates\":{\"kind\":\"steps\",\"style\":\"sequence\",\"title\":\"Why it fills\",\"items\":[[\"Service A sends\",\"5 req/s\",\"neutral\"],[\"Service B handles\",\"3 req/s\",\"neutral\"],[\"Queue grows\",\"+2 req/s\",\"blue\",\"$8 \\\\div 2 = 4$ s to fill\"],[\"Capacity\",\"8 slots\",\"black\"]]},\"chart\":{\"kind\":\"frames\",\"title\":\"Queue depth rises, then stops at capacity\",\"x\":\"time (s)\",\"y\":\"requests in queue\",\"limits\":[0,8,0,10],\"points\":{\"R9\":[4,8,\"orange\"]},\"base\":[[\"guide\",[[0,8],[8,8]],\"capacity = 8\",\"black\"],[\"path\",[[0,0],[4,8],[8,8]],\"depth\",\"blue\"],[\"label\",\"R9\",\"R9 arrives at t = 4 s: no free slot\",\"orange\"]]},\"block\":{\"kind\":\"matrix\",\"title\":\"Option A — Block (backpressure)\",\"cols\":[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"incoming\"],\"rows\":[\"t = 4 s, full\",\"B takes R1\"],\"values\":[[[\"R1\",\"blue\"],[\"R2\",\"blue\"],[\"R3\",\"blue\"],[\"R4\",\"blue\"],[\"R5\",\"blue\"],[\"R6\",\"blue\"],[\"R7\",\"blue\"],[\"R8\",\"blue\"],[\"R9 waits\",\"orange\"]],[[\"R2\",\"blue\"],[\"R3\",\"blue\"],[\"R4\",\"blue\"],[\"R5\",\"blue\"],[\"R6\",\"blue\"],[\"R7\",\"blue\"],[\"R8\",\"blue\"],[\"R9\",\"orange\"],[\"R10 waits\",\"purple\"]]]},\"drop\":{\"kind\":\"matrix\",\"title\":\"Option B — Drop (reject)\",\"cols\":[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"incoming\"],\"rows\":[\"t = 4 s, full\",\"B takes R1\"],\"values\":[[[\"R1\",\"blue\"],[\"R2\",\"blue\"],[\"R3\",\"blue\"],[\"R4\",\"blue\"],[\"R5\",\"blue\"],[\"R6\",\"blue\"],[\"R7\",\"blue\"],[\"R8\",\"blue\"],[\"R9 → 503\",\"red\"]],[[\"R2\",\"blue\"],[\"R3\",\"blue\"],[\"R4\",\"blue\"],[\"R5\",\"blue\"],[\"R6\",\"blue\"],[\"R7\",\"blue\"],[\"R8\",\"blue\"],[\"empty\",\"neutral\"],[\"R10 enters\",\"blue\"]]]},\"effects\":{\"kind\":\"steps\",\"style\":\"compare\",\"title\":\"What happens to R9 and to Service A\",\"items\":[[\"Block: R9 is delayed, not lost\",\"A slows to 3 req/s\",\"orange\",\"Waiting spreads upstream; A's own callers see higher latency.\"],[\"Drop: R9 is lost\",\"2 req/s rejected\",\"red\",\"A keeps sending at 5 req/s; the caller must retry or give up.\"]]}}}",
+ "costUsd": 0.0623,
+ "codeChars": 2876,
+ "helpers": []
+}

@@ -1,0 +1,50 @@
+{
+ "prompt": "windowing",
+ "domain": "Signals and measurement",
+ "passage": "Taking a finite segment of a sinusoid multiplies it by a window. A tapered window reduces distant spectral sidelobes but broadens the main lobe.",
+ "arm": "current",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "2f5803899374df03210c49aa3b3a8b85bc4eac1246d24ccad51a3c43e461e961",
+ "instructionChars": 11668,
+ "started": "2026-12-02T15:23:27.714608+00:00",
+ "usage": {
+  "input_tokens": 150,
+  "output_tokens": 2796,
+  "cache_creation_input_tokens": 4388,
+  "cache_read_input_tokens": 0
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Tapering Trades a Wider Main Lobe for Lower Leakage",
+   "height": 660,
+   "views": [
+    {
+     "label": "Rectangular window: abrupt cut",
+     "win": "rect"
+    },
+    {
+     "label": "Hann window: tapered ends",
+     "win": "hann"
+    }
+   ],
+   "program": "const hann=view.win==='hann';\nconst c=hann?colors.orange.ink:colors.blue.ink;\nconst sinc=x=>Math.abs(x)<1e-9?1:Math.sin(Math.PI*x)/(Math.PI*x);\nconst W=k=>hann?(0.5*sinc(k)+0.25*sinc(k-1)+0.25*sinc(k+1))/0.5:sinc(k);\nconst db=k=>Math.max(-80,20*Math.log10(Math.abs(W(k))+1e-12));\nconst wt=t=>(t<0||t>1)?0:(hann?0.5-0.5*Math.cos(2*Math.PI*t):1);\nconst tone=t=>Math.sin(2*Math.PI*6*t);\nconst th=h*0.36;\nconst a=fig.axes([0,0,w,th],{x:[-0.15,1.15],y:[-1.2,1.2],title:'Segment = sinusoid × window',xLabel:'time (segment length = 1)',xTicks:[0,0.5,1],yTicks:[-1,0,1],xLabelGap:20});\na.curve(tone,-0.15,1.15,colors.neutral.ink);\na.curve(wt,-0.15,1.15,colors.black.ink);\na.curve(t=>wt(t)*tone(t),-0.15,1.15,c);\nconst s=fig.axes([0,th+24,w,h-th-24],{x:[-8,8],y:[-80,0],title:'Spectrum of the segment',xLabel:'frequency offset from tone (bins)',yLabel:'level (dB)',xTicks:[-8,-4,-2,0,2,4,8],yTicks:[0,-20,-40,-60,-80],xLabelGap:20});\ns.curve(db,-8,8,c);\nconst n=hann?2:1;\ns.gap([-n,-72],[n,-72],hann?'main lobe ±2 bins':'main lobe ±1 bin',c);\nconst p=s.at(6.5,db(6.5));\nfig.symbol(p,'dot',c,6);\nfig.callout(p,hann?'at 6.5 bins: −59 dB':'at 6.5 bins: −26 dB',c);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 18267,
+ "state": "finished",
+ "totalMs": 24371,
+ "rawOutput": "```json\n{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Tapering Trades a Wider Main Lobe for Lower Leakage\",\"height\":660,\"views\":[{\"label\":\"Rectangular window: abrupt cut\",\"win\":\"rect\"},{\"label\":\"Hann window: tapered ends\",\"win\":\"hann\"}],\"program\":\"const hann=view.win==='hann';\\nconst c=hann?colors.orange.ink:colors.blue.ink;\\nconst sinc=x=>Math.abs(x)<1e-9?1:Math.sin(Math.PI*x)/(Math.PI*x);\\nconst W=k=>hann?(0.5*sinc(k)+0.25*sinc(k-1)+0.25*sinc(k+1))/0.5:sinc(k);\\nconst db=k=>Math.max(-80,20*Math.log10(Math.abs(W(k))+1e-12));\\nconst wt=t=>(t<0||t>1)?0:(hann?0.5-0.5*Math.cos(2*Math.PI*t):1);\\nconst tone=t=>Math.sin(2*Math.PI*6*t);\\nconst th=h*0.36;\\nconst a=fig.axes([0,0,w,th],{x:[-0.15,1.15],y:[-1.2,1.2],title:'Segment = sinusoid × window',xLabel:'time (segment length = 1)',xTicks:[0,0.5,1],yTicks:[-1,0,1],xLabelGap:20});\\na.curve(tone,-0.15,1.15,colors.neutral.ink);\\na.curve(wt,-0.15,1.15,colors.black.ink);\\na.curve(t=>wt(t)*tone(t),-0.15,1.15,c);\\nconst s=fig.axes([0,th+24,w,h-th-24],{x:[-8,8],y:[-80,0],title:'Spectrum of the segment',xLabel:'frequency offset from tone (bins)',yLabel:'level (dB)',xTicks:[-8,-4,-2,0,2,4,8],yTicks:[0,-20,-40,-60,-80],xLabelGap:20});\\ns.curve(db,-8,8,c);\\nconst n=hann?2:1;\\ns.gap([-n,-72],[n,-72],hann?'main lobe ±2 bins':'main lobe ±1 bin',c);\\nconst p=s.at(6.5,db(6.5));\\nfig.symbol(p,'dot',c,6);\\nfig.callout(p,hann?'at 6.5 bins: −59 dB':'at 6.5 bins: −26 dB',c);\"}\n```",
+ "costUsd": 0.0785,
+ "fencesStripped": true,
+ "codeChars": 1152,
+ "helpers": [
+  "axes"
+ ]
+}
