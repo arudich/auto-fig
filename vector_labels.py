@@ -221,6 +221,44 @@ def text_box_growth(scope, index, attrs, height):
     return max(h,limit-y)
 
 
+def text_box_reach(scope, index, attrs, width, label):
+    """Wider rectangles a left-aligned text box can take from clear space beside it, inside its view.
+
+    The first uses the space on its right. The second also starts further left, by only as much
+    as one line at the smallest size needs.
+    """
+    x, y, w, h = (attrs[key] for key in ('x','y','width','height'))
+    if attrs['align'] != 'left':
+        return []
+    left, right = 4, width - 4
+    for i, (tag, other, text) in enumerate(scope):
+        if index == i or not isinstance(other, dict):
+            continue
+        if tag in ('textBox', 'rect'):
+            values = [other.get(key) for key in ('x','y','width','height')]
+            if not all(type(v) in (int,float) and math.isfinite(v) for v in values):
+                continue
+            a, top, b, end = values[0], values[1], values[0] + values[2], values[1] + values[3]
+            if tag == 'rect' and a <= x and b >= x + w and top <= y and end >= y + h:
+                left, right = max(left, a + 4), min(right, b - 4)   # The box that holds this text.
+                continue
+        elif tag == 'text' and (bounds := text_box(other, text)):
+            a, top, b, end = bounds
+        else:
+            continue
+        if top < y + h and end > y:
+            if a >= x + w - 1:
+                right = min(right, a - 4)
+            elif b <= x + 1:
+                left = max(left, b + 4)
+    found = [dict(attrs, width=right - x)] if right - x > w else []
+    need = text_width(label, attrs['minSize'], attrs['weight'], family=boxed_font_family(), padding=0) + 5
+    start = min(x, right - need)
+    if left <= start < x:
+        found.append(dict(attrs, x=start, width=right - start))
+    return found
+
+
 def expand_text_boxes(marks, width, height, *, fit_labels=False):
     def expand(scope, w, h):
         result = []
@@ -233,10 +271,17 @@ def expand_text_boxes(marks, width, height, *, fit_labels=False):
             except TextBoxOverflow:
                 if not fit_labels:
                     raise
-                grown = text_box_growth(scope,index,attrs,h)
-                if grown == attrs['height']:
+                grown = dict(attrs,height=text_box_growth(scope,index,attrs,h))
+                for revised in [grown] + text_box_reach(scope,index,attrs,w,text):
+                    if revised == attrs:
+                        continue
+                    try:
+                        result.extend(boxed_text(revised,text,w,h))
+                        break
+                    except TextBoxOverflow:
+                        pass
+                else:
                     raise
-                result.extend(boxed_text(dict(attrs,height=grown),text,w,h))
         return result
 
     return map_viewports(marks,width,height,expand)

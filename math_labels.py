@@ -90,9 +90,14 @@ def prepare_label(value):
             in_math = not in_math
             has_math = True
             parts.append('$')
+            opened, after = len(parts) - 1, value[mark.end():mark.end() + 1]
         cursor = mark.end()
     if in_math:
-        raise ValueError(ERROR)
+        # A label's only dollar sign, with no formula after it, is a currency sign, as in "Cost ($)".
+        if parts.count('$') != 1 or after.isalnum() or re.search(r'[\\^_{]', value[cursor:]):
+            raise ValueError(ERROR)
+        parts[opened] = r'\$'
+        has_math = False
     parts.append(_plain(value[cursor:]))
     text = ''.join(parts)
     return (text if has_math else text.replace(r'\$', '$')), has_math

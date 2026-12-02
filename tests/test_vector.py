@@ -442,7 +442,10 @@ class VectorTests(unittest.TestCase):
             self.assertTrue(40 < float(line.get('y')) < 150)
 
     def test_text_box_reports_when_its_view_cannot_hold_the_label(self):
+        # A short label takes the clear space on its right. A long one still cannot fit.
         panel=dict(kind='vector',height=240,program="fig.textBox([50,20,40,40],'Displacement')")
+        self.assertIn('Displacement',figures.render(panel))
+        panel=dict(kind='vector',height=240,program="fig.textBox([50,20,40,40],'"+'Displacement of the mass '*12+"')")
         with self.assertRaisesRegex(ValueError, 'larger textBox'):
             figures.render(panel)
 
@@ -457,9 +460,13 @@ class VectorTests(unittest.TestCase):
         nodes=ElementTree.fromstring(figures.render(panel)).findall('{*}text')
         self.assertEqual([label.text for label in nodes][-2:],['groups.','Next Label'])
         self.assertGreater(float(nodes[-1].get('y'))-float(nodes[-2].get('y')),18)
+        # With no line free below, the caption takes the clear width left inside its box.
         tighter=program.replace('[42,115,294,25]','[42,104,294,25]')
+        nodes=ElementTree.fromstring(figures.render(dict(panel,program=tighter))).findall('{*}text')
+        self.assertGreater(float(nodes[-1].get('y'))-float(nodes[-2].get('y')),18)
+        # With no room below or beside it, the figure is still refused.
         with self.assertRaisesRegex(ValueError,'larger textBox'):
-            figures.render(dict(panel,program=tighter))
+            figures.render(dict(panel,program=tighter.replace('width:334','width:320')))
 
     def test_label_box_accepts_a_single_line_in_an_ordinary_line_height(self):
         panel=dict(kind='vector',height=240,program="""
@@ -763,6 +770,20 @@ class VectorTests(unittest.TestCase):
         self.assertIn('café A',labels)
         with self.assertRaisesRegex(ValueError,'Vector calculation failed'):
             figures.render(dict(panel,program=r"fig.text(40,60,'plain \u bad',20,'#222','start');"))
+
+    def test_a_lone_dollar_sign_is_currency_and_a_long_chart_title_takes_clear_space(self):
+        # Claude's Pareto chart had the axis label "Cost ($)"; its Fourier chart had a title 3 units too wide.
+        from math_labels import prepare_label
+        self.assertEqual(prepare_label('Cost ($), lower is better'),('Cost ($), lower is better',False))
+        for broken in ('$x^2 and more','$x^2$ costs $ more'):
+            with self.assertRaises(ValueError):
+                prepare_label(broken)
+        from vector_panel import vector_layout
+        panel=dict(kind='vector',height=330,views=[dict(label='One',n=1),dict(label='Three',n=3),dict(label='Nine',n=9)],program="""
+            fig.axes([22,10,w-34,300],{x:[0,1.8],y:[0,1.4],title:'Zoom Near the Jump at x = 0',xLabel:'Cost ($)'});""")
+        svg=vector_layout(panel)[0]
+        self.assertEqual((svg.count('Zoom Near'),svg.count('x = 0')),(3,3))
+        self.assertIn('Cost ($)',svg)
 
     def test_tex_spacing_and_brace_commands_in_math_labels_keep_their_backslash(self):
         # Claude and Sol wrote \, and \; with a single backslash. They were drawn as commas and semicolons.
