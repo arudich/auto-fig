@@ -952,6 +952,7 @@ class VectorTests(unittest.TestCase):
         self.assertTrue(.75<=scale<1)
         found=layout_audit.audit_command(command)
         self.assertEqual((found['outside'],found['overlaps']),([],[]))
+        self.assertEqual(found['shrunk'],[r'$T_h=\sum_{i=0}^{3} T_i\phi_i$'])
 
     def test_a_label_that_crosses_its_card_border_moves_inside_when_the_spot_is_free(self):
         panel=dict(kind='vector',height=260,program="""

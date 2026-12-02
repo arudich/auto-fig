@@ -30,7 +30,7 @@ def _texts(node, dx, dy, clip, out):
                 x, y = float(shift.group(1)) + dx, float(shift.group(2)) + dy
                 sx, sy = (float(scale.group(1)), -float(scale.group(2))) if scale else (1, 1)   # The renderer may draw it smaller.
                 box = (x + sx * min(values[::2]), y - sy * max(values[1::2]), x + sx * max(values[::2]), y - sy * min(values[1::2]))
-            out.append(dict(label=child.get('aria-label', ''), box=box, clip=clip, formula=1))
+            out.append(dict(label=child.get('aria-label', ''), box=box, clip=clip, formula=1, shrunk=bool(scale) and float(scale.group(1)) < 1))
         elif tag == 'g':
             _texts(child, dx, dy, clip, out)
         elif tag == 'rect' and child.get('stroke', 'none') != 'none' and float(child.get('width', 0)) >= 120 and float(child.get('height', 0)) >= 60:
@@ -59,6 +59,7 @@ def audit(svg, headline=''):
     overlaps counts plain labels and typeset formulas. brokenValues lists labels that print NaN or undefined.
     outside lists labels and formulas that lie mostly in a bordered card and cross its border.
     joined lists pairs of labels on one line with no space between them.
+    shrunk lists formulas the renderer drew smaller to keep them inside a card.
 
     slashDivisions lists labels that write a division with a slash beside a bracket, root or norm.
 
@@ -100,7 +101,8 @@ def audit(svg, headline=''):
                 headlineChars=len(headline), longHeadline=len(headline) > HEADLINE_LIMIT,
                 slashDivisions=[item['label'] for item in items if SLASH_DIVISION.search(item['label'])],
                 brokenValues=[item['label'] for item in items if BROKEN_VALUE.search(item['label'])],
-                outside=[item['label'] for item in boxed if leaves(item['box'])], joined=joined)
+                outside=[item['label'] for item in boxed if leaves(item['box'])], joined=joined,
+                shrunk=[item['label'] for item in items if item.get('shrunk')])
 
 
 def audit_command(command):
