@@ -1,0 +1,41 @@
+{
+ "prompt": "cache-stride",
+ "domain": "Systems and computation",
+ "passage": "Trace eight reads through a tiny direct-mapped cache. Choose addresses that keep evicting each other despite unused lines.",
+ "arm": "core2",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "88f271c7774565ffe479a3a5bb122bf8e3b4baa2f3a1459ccd83a0c7f1d9bbcf",
+ "instructionChars": 4602,
+ "started": "2026-12-02T17:55:19.420771+00:00",
+ "usage": {
+  "input_tokens": 130,
+  "output_tokens": 3014,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1686
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Three Addresses Fight Over One Cache Line While Three Lines Sit Empty",
+   "height": 600,
+   "program": "const C={0:colors.orange,16:colors.blue,32:colors.purple};const T={0:0,16:1,32:2};\nconst reads=[0,16,0,16,32,0,16,32];\n// decode strip\nfig.text(40,42,'Cache: 4 lines × 4-byte blocks, so  index = ⌊addr ÷ 4⌋ mod 4,  tag = ⌊addr ÷ 16⌋',16,colors.black.ink,'start',600);\n[0,16,32].forEach((a,i)=>{const x=40+i*310;fig.rect({x:x,y:66,width:290,height:40,fill:C[a].fill,stroke:C[a].ink,rx:8});fig.text(x+145,86,'addr '+a+'  →  index 0, tag '+T[a],16,C[a].ink,'middle',700);});\n// row labels\nconst x0=170,cw=100;\nfig.text(30,245,'Line 0',17,colors.black.ink,'start',700);\nfig.text(30,266,'all 8 reads',12,colors.neutral.ink,'start',500);\n['Line 1','Line 2','Line 3'].forEach((l,i)=>{const y=315+i*50;fig.text(30,y,l,16,colors.neutral.ink,'start',600);fig.rect({x:x0+6,y:y-18,width:8*cw-12,height:36,fill:colors.neutral.fill,stroke:colors.neutral.ink,rx:6});fig.text(x0+4*cw,y,'empty for all 8 reads',14,colors.neutral.ink,'middle',500);});\nfig.text(30,480,'Result',17,colors.black.ink,'start',700);\nlet held=null;\nreads.forEach((a,i)=>{const cx=x0+i*cw+cw/2;const c=C[a];\nfig.text(cx,155,'Read '+(i+1),13,colors.neutral.ink,'middle',600);\nfig.text(cx,180,'addr '+a,16,c.ink,'middle',700);\nfig.arrow([cx,192],[cx,208],c.ink);\nfig.rect({x:cx-44,y:212,width:88,height:66,fill:c.fill,stroke:c.ink,rx:8});\nfig.text(cx,236,'tag '+T[a],17,c.ink,'middle',700);\nfig.text(cx,260,'holds '+a,13,c.ink,'middle',500);\nfig.text(cx,472,'MISS',17,colors.red.ink,'middle',700);\nfig.text(cx,496,held===null?'cold':'evicts '+held,13,held===null?colors.neutral.ink:C[held].ink,'middle',600);\nheld=a;});\nfig.line([x0,450],[x0+8*cw,450],colors.neutral.ink,1);\n// trace addr 0\n[0,2,5].forEach(i=>{const cx=x0+i*cw+cw/2;fig.circle(cx,522,5,colors.orange.ink);});\nfig.line([x0+cw/2,522],[x0+5.5*cw,522],colors.orange.ink,1.5);\nfig.text(x0+5.5*cw+14,522,'addr 0 fetched 3 times',13,colors.orange.ink,'start',600);\nfig.textBox([40,545,920,45],'8 reads → 8 misses, hit rate 0%. Every address has index 0, so each read evicts the block the next read needs — conflict misses, not a lack of capacity.',{size:15,color:colors.black.ink,weight:600,align:'center'});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 20204,
+ "state": "finished",
+ "totalMs": 30485,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Three Addresses Fight Over One Cache Line While Three Lines Sit Empty\",\"height\":600,\"program\":\"const C={0:colors.orange,16:colors.blue,32:colors.purple};const T={0:0,16:1,32:2};\\nconst reads=[0,16,0,16,32,0,16,32];\\n// decode strip\\nfig.text(40,42,'Cache: 4 lines × 4-byte blocks, so  index = ⌊addr ÷ 4⌋ mod 4,  tag = ⌊addr ÷ 16⌋',16,colors.black.ink,'start',600);\\n[0,16,32].forEach((a,i)=>{const x=40+i*310;fig.rect({x:x,y:66,width:290,height:40,fill:C[a].fill,stroke:C[a].ink,rx:8});fig.text(x+145,86,'addr '+a+'  →  index 0, tag '+T[a],16,C[a].ink,'middle',700);});\\n// row labels\\nconst x0=170,cw=100;\\nfig.text(30,245,'Line 0',17,colors.black.ink,'start',700);\\nfig.text(30,266,'all 8 reads',12,colors.neutral.ink,'start',500);\\n['Line 1','Line 2','Line 3'].forEach((l,i)=>{const y=315+i*50;fig.text(30,y,l,16,colors.neutral.ink,'start',600);fig.rect({x:x0+6,y:y-18,width:8*cw-12,height:36,fill:colors.neutral.fill,stroke:colors.neutral.ink,rx:6});fig.text(x0+4*cw,y,'empty for all 8 reads',14,colors.neutral.ink,'middle',500);});\\nfig.text(30,480,'Result',17,colors.black.ink,'start',700);\\nlet held=null;\\nreads.forEach((a,i)=>{const cx=x0+i*cw+cw/2;const c=C[a];\\nfig.text(cx,155,'Read '+(i+1),13,colors.neutral.ink,'middle',600);\\nfig.text(cx,180,'addr '+a,16,c.ink,'middle',700);\\nfig.arrow([cx,192],[cx,208],c.ink);\\nfig.rect({x:cx-44,y:212,width:88,height:66,fill:c.fill,stroke:c.ink,rx:8});\\nfig.text(cx,236,'tag '+T[a],17,c.ink,'middle',700);\\nfig.text(cx,260,'holds '+a,13,c.ink,'middle',500);\\nfig.text(cx,472,'MISS',17,colors.red.ink,'middle',700);\\nfig.text(cx,496,held===null?'cold':'evicts '+held,13,held===null?colors.neutral.ink:C[held].ink,'middle',600);\\nheld=a;});\\nfig.line([x0,450],[x0+8*cw,450],colors.neutral.ink,1);\\n// trace addr 0\\n[0,2,5].forEach(i=>{const cx=x0+i*cw+cw/2;fig.circle(cx,522,5,colors.orange.ink);});\\nfig.line([x0+cw/2,522],[x0+5.5*cw,522],colors.orange.ink,1.5);\\nfig.text(x0+5.5*cw+14,522,'addr 0 fetched 3 times',13,colors.orange.ink,'start',600);\\nfig.textBox([40,545,920,45],'8 reads → 8 misses, hit rate 0%. Every address has index 0, so each read evicts the block the next read needs — conflict misses, not a lack of capacity.',{size:15,color:colors.black.ink,weight:600,align:'center'});\"}",
+ "costUsd": 0.0611,
+ "codeChars": 2123,
+ "helpers": [
+  "circle",
+  "rect",
+  "text"
+ ]
+}

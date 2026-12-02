@@ -1,0 +1,98 @@
+{
+ "prompt": "integrator-windup",
+ "domain": "Dynamics and control",
+ "passage": "A heater is at full power yet measured temperature is still below its target. Integral error keeps growing even though the actuator cannot respond further. Later the stored integral delays recovery.",
+ "arm": "primitives",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "2bc85a8eeddc4d8e5f2ea2669123383939e72caab23c4d8af5afa62fd4fa52b0",
+ "instructionChars": 2948,
+ "started": "2026-12-02T17:56:01.420676+00:00",
+ "usage": {
+  "input_tokens": 733,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1105,
+  "output_tokens_details": {
+   "reasoning_tokens": 223
+  },
+  "total_tokens": 1838,
+  "attribution": {
+   "items": {
+    "msg_0446936a2d112745016b105bb1cd8087d28c5e61602732e3d7": {
+     "input_tokens": 96,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 96,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0446936a2d112745016b105bb9341087d28576207d8557c45a": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 882,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 882
+      }
+     ]
+    },
+    "rs_0446936a2d112745016b105bb9341087d2855774f59e0f5519": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 223
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 635,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Integral Windup Keeps the Heater at Full Power",
+   "height": 650,
+   "program": "const N=colors.neutral.ink,B=colors.black.ink,T=colors.teal.ink,O=colors.orange.ink,P=colors.purple.ink; const left=205,right=948,hit=500,release=702; function curve(d,c,width=4){draw('path',{d,fill:'none',stroke:c,'stroke-width':width,'stroke-linecap':'round','stroke-linejoin':'round'});} function dash(x1,y1,x2,y2,c,opacity){draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':1.5,'stroke-dasharray':'5 6',opacity});} function bold(x,y,label,size,color,anchor='start'){draw('text',{x,y,fill:color,'font-size':size,'font-weight':700,'text-anchor':anchor==='middle'?'middle':'start','dominant-baseline':'central'},label);} fig.text(35,31,'A heater with integral control · schematic traces on one time axis',17,N,'start'); fig.rect({x:hit,y:99,width:release-hit,height:465,fill:colors.orange.fill,rx:0}); bold(hit,75,'Target Reached',17,B,'middle'); bold(release,75,'Power Backs Off',17,B,'middle'); [hit,release].forEach(x=>dash(x,94,x,575,N,0.55)); [267,419].forEach(y=>fig.line([35,y],[right,y],colors.neutral.fill,2)); bold(35,149,'Temperature',20,B); fig.text(35,178,'Measured',16,T,'start'); dash(left,164,right,164,N,0.65); fig.rect({x:878,y:148,width:70,height:29,fill:'white',rx:5}); fig.text(939,163,'Target',16,N,'end'); curve('M205 239 C322 239 402 214 500 164 C573 127 647 109 702 107 C738 105 774 112 806 127 C856 151 905 159 948 161',T); fig.circle(hit,164,5,T); bold(332,192,'Below Target',15,T,'middle'); bold(804,100,'Overshoot',15,T,'start'); bold(35,311,'Integral Term',20,B); fig.text(35,340,'Stored error',16,O,'start'); curve('M205 390 C312 371 426 303 500 303 C569 303 633 317 702 340 C794 370 865 382 948 384',O); fig.circle(hit,303,5,O); bold(329,329,'Stored Error Builds',15,O,'middle'); bold(600,371,'Stored Error Unwinds',15,O,'middle'); bold(35,470,'Heater Power',20,B); fig.text(35,499,'Actual output',16,P,'start'); fig.text(195,468,'100%',16,P,'end'); dash(left,468,right,468,N,0.55); curve('M205 468 H702 C733 468 753 486 784 507 C835 542 891 539 948 536',P); fig.circle(release,468,5,P); bold(350,450,'At Full Power',15,P,'middle'); bold(601,501,'Still at Full Power',15,P,'middle'); fig.line([hit,584],[release,584],O,2); fig.line([hit,578],[hit,590],O,2); fig.line([release,578],[release,590],O,2); bold(601,612,'Stored Error Delays Power Reduction',16,B,'middle'); fig.text(840,612,'Time',16,N,'end'); fig.arrow([853,612],[948,612],N);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 7784,
+ "state": "finished",
+ "totalMs": 23288,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Integral Windup Keeps the Heater at Full Power\",\n  \"height\": 650,\n  \"program\": \"const N=colors.neutral.ink,B=colors.black.ink,T=colors.teal.ink,O=colors.orange.ink,P=colors.purple.ink; const left=205,right=948,hit=500,release=702; function curve(d,c,width=4){draw('path',{d,fill:'none',stroke:c,'stroke-width':width,'stroke-linecap':'round','stroke-linejoin':'round'});} function dash(x1,y1,x2,y2,c,opacity){draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':1.5,'stroke-dasharray':'5 6',opacity});} function bold(x,y,label,size,color,anchor='start'){draw('text',{x,y,fill:color,'font-size':size,'font-weight':700,'text-anchor':anchor==='middle'?'middle':'start','dominant-baseline':'central'},label);} fig.text(35,31,'A heater with integral control · schematic traces on one time axis',17,N,'start'); fig.rect({x:hit,y:99,width:release-hit,height:465,fill:colors.orange.fill,rx:0}); bold(hit,75,'Target Reached',17,B,'middle'); bold(release,75,'Power Backs Off',17,B,'middle'); [hit,release].forEach(x=>dash(x,94,x,575,N,0.55)); [267,419].forEach(y=>fig.line([35,y],[right,y],colors.neutral.fill,2)); bold(35,149,'Temperature',20,B); fig.text(35,178,'Measured',16,T,'start'); dash(left,164,right,164,N,0.65); fig.rect({x:878,y:148,width:70,height:29,fill:'white',rx:5}); fig.text(939,163,'Target',16,N,'end'); curve('M205 239 C322 239 402 214 500 164 C573 127 647 109 702 107 C738 105 774 112 806 127 C856 151 905 159 948 161',T); fig.circle(hit,164,5,T); bold(332,192,'Below Target',15,T,'middle'); bold(804,100,'Overshoot',15,T,'start'); bold(35,311,'Integral Term',20,B); fig.text(35,340,'Stored error',16,O,'start'); curve('M205 390 C312 371 426 303 500 303 C569 303 633 317 702 340 C794 370 865 382 948 384',O); fig.circle(hit,303,5,O); bold(329,329,'Stored Error Builds',15,O,'middle'); bold(600,371,'Stored Error Unwinds',15,O,'middle'); bold(35,470,'Heater Power',20,B); fig.text(35,499,'Actual output',16,P,'start'); fig.text(195,468,'100%',16,P,'end'); dash(left,468,right,468,N,0.55); curve('M205 468 H702 C733 468 753 486 784 507 C835 542 891 539 948 536',P); fig.circle(release,468,5,P); bold(350,450,'At Full Power',15,P,'middle'); bold(601,501,'Still at Full Power',15,P,'middle'); fig.line([hit,584],[release,584],O,2); fig.line([hit,578],[hit,590],O,2); fig.line([release,578],[release,590],O,2); bold(601,612,'Stored Error Delays Power Reduction',16,B,'middle'); fig.text(840,612,'Time',16,N,'end'); fig.arrow([853,612],[948,612],N);\"\n}",
+ "codeChars": 2370,
+ "helpers": [
+  "arrow",
+  "circle",
+  "line",
+  "rect",
+  "text"
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "prompt": "heap",
+ "domain": "Algorithms and data structures",
+ "passage": "When the minimum leaves a binary heap, the last item fills its slot. Swapping it with the smaller child repairs the heap order locally until both children are large enough.",
+ "arm": "primitives",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "2bc85a8eeddc4d8e5f2ea2669123383939e72caab23c4d8af5afa62fd4fa52b0",
+ "instructionChars": 2948,
+ "started": "2026-12-02T17:48:19.604329+00:00",
+ "usage": {
+  "input_tokens": 148,
+  "output_tokens": 3754,
+  "cache_creation_input_tokens": 1013,
+  "cache_read_input_tokens": 0
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Sift-Down After Removing the Minimum",
+   "height": 480,
+   "program": "const C=[170,500,830];const R=22;const Y=[150,230,310,390];\nfunction pos(cx,i){const L=[[cx,Y[0]],[cx-80,Y[1]],[cx+80,Y[1]],[cx-120,Y[2]],[cx-40,Y[2]],[cx+40,Y[2]],[cx+120,Y[2]],[cx-160,Y[3]]];return L[i];}\nfunction tree(cx,vals,style){const n=vals.length;for(let i=1;i<n;i++){const p=pos(cx,Math.floor((i-1)/2)),q=pos(cx,i);fig.line(p,q,colors.neutral.ink,1.5);}\nfor(let i=0;i<n;i++){const [x,y]=pos(cx,i);const s=style[i]||'n';const c=s==='o'?colors.orange:(s==='t'?colors.teal:colors.neutral);draw('circle',{cx:x,cy:y,r:R,fill:c.fill,stroke:c.ink,'stroke-width':s==='n'?1.5:3});fig.text(x,y,String(vals[i]),18,s==='n'?colors.black.ink:c.ink,'middle');}}\nfig.line([335,50],[335,465],colors.neutral.fill,2);fig.line([665,50],[665,465],colors.neutral.fill,2);\nfig.text(C[0],62,'1. Minimum leaves; last item fills root',15,colors.black.ink,'middle');\nfig.text(C[1],62,'2. Compare children, swap with smaller',15,colors.black.ink,'middle');\nfig.text(C[2],62,'3. Both children larger: stop',15,colors.black.ink,'middle');\n// panel 1\nconst c1=C[0];\ntree(c1,[6,4,2,5,9,7,8],{0:'o'});\nconst [lx,ly]=pos(c1,7);fig.line(pos(c1,3),[lx,ly],colors.neutral.ink,1);draw('circle',{cx:lx,cy:ly,r:R,fill:'none',stroke:colors.orange.ink,'stroke-width':2,'stroke-dasharray':'5 4'});fig.text(lx+30,ly,'was last',13,colors.orange.ink,'start');\nfig.path([[lx-10,ly-22],[c1-162,300],[c1-150,200]],colors.orange.ink,'none',2);fig.arrow([c1-150,200],[c1-26,148],colors.orange.ink);\ndraw('circle',{cx:c1+105,cy:110,r:16,fill:'none',stroke:colors.neutral.ink,'stroke-width':1.5,'stroke-dasharray':'3 3'});fig.text(c1+105,110,'1',15,colors.neutral.ink,'middle');fig.text(c1+127,110,'out',13,colors.neutral.ink,'start');fig.arrow([c1+22,142],[c1+88,116],colors.neutral.ink);\nfig.text(c1,435,'Item 6 now sits above smaller keys',14,colors.orange.ink,'middle');\n// panel 2\nconst c2=C[1];\ntree(c2,[6,4,2,5,9,7,8],{0:'o',2:'t'});\nfig.path([[c2+26,140],[c2+70,140],[c2+86,200]],colors.purple.ink,'none',2);fig.arrow([c2+80,186],[c2+84,204],colors.purple.ink);\nfig.text(c2+100,150,'swap',14,colors.purple.ink,'start');\nfig.text(c2,435,'$\\min(4,2)=2<6$ → swap 6 with 2',15,colors.black.ink,'middle');\n// panel 3\nconst c3=C[2];\ntree(c3,[2,4,6,5,9,7,8],{0:'t',2:'o'});\nfig.text(c3+80,272,'7 > 6, 8 > 6 ✓',13,colors.teal.ink,'middle');\nfig.text(c3,435,'$\\min(7,8)=7>6$ → heap order restored',15,colors.black.ink,'middle');\nfig.text(500,465,'Orange = item 6, followed through every step',13,colors.orange.ink,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "thinkingSummary": "I'm working out a sift-down figure after an extract-min, in compact form. I'm trying a heap with 10 moved to the root, comparing its children 4 and 3, then 5 and 8 at the next level, and swapping down at each step.\n\nI'm checking the sift-down example on a few different heaps, looking for one where the moved item stops partway down the tree instead of reaching a leaf. The obvious ones all end at a leaf, so I'm trying a larger heap where the moved value stays above a child that is bigger than it.\n\nI'm settling on a heap where the moved value stops at index 2: the root's smaller child is 2, so 6 swaps with it, and then the next comparison picks up from there.\n\nI'm checking the swap at index 2 and confirming that both children there, 7 and 8, are larger than 6, so the sift-down can stop. I'm planning three side-by-side panels for the figure, each about 320 wide with seven nodes, and placing the panel centers and level heights.\n\nI'm placing the three panels' tree layout: level offsets of about ±80 and ±40 from each parent, with the panel titles along the top and the min-comparison equations as captions underneath. For the first panel I'm also thinking about showing the removed 1 as a faded ghost beside the root, with the moved 6 marked in orange at its original spot.\n\nI'm laying out the arrow path for the moved 6: a curve running along the left outside the tree, passing clear of the nodes at those levels, ending in an arrowhead at the root.\n\nI'm sketching the second and third panels now: the second shows 6 at the root with its children 4 and 2 compared, the smaller 2 highlighted and the swap arrows drawn between them, and the third shows the result after the swap with 6 sitting at index 2.\n\nNow I'm finishing the layout for the third panel, with the tree's horizontal and vertical spacing settled. I'm setting the colors so the moved 6 stands out in orange and the compared children show in teal.\n\nI'm deciding whether to color the moved 2 teal at the root in the last panel, and whether a legend is needed or the captions already explain the orange item 6. Captions look sufficient, so I'll move on to writing the program.\n\n",
+ "firstTextMs": 25982,
+ "state": "finished",
+ "totalMs": 37212,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Sift-Down After Removing the Minimum\",\"height\":480,\"program\":\"const C=[170,500,830];const R=22;const Y=[150,230,310,390];\\nfunction pos(cx,i){const L=[[cx,Y[0]],[cx-80,Y[1]],[cx+80,Y[1]],[cx-120,Y[2]],[cx-40,Y[2]],[cx+40,Y[2]],[cx+120,Y[2]],[cx-160,Y[3]]];return L[i];}\\nfunction tree(cx,vals,style){const n=vals.length;for(let i=1;i<n;i++){const p=pos(cx,Math.floor((i-1)/2)),q=pos(cx,i);fig.line(p,q,colors.neutral.ink,1.5);}\\nfor(let i=0;i<n;i++){const [x,y]=pos(cx,i);const s=style[i]||'n';const c=s==='o'?colors.orange:(s==='t'?colors.teal:colors.neutral);draw('circle',{cx:x,cy:y,r:R,fill:c.fill,stroke:c.ink,'stroke-width':s==='n'?1.5:3});fig.text(x,y,String(vals[i]),18,s==='n'?colors.black.ink:c.ink,'middle');}}\\nfig.line([335,50],[335,465],colors.neutral.fill,2);fig.line([665,50],[665,465],colors.neutral.fill,2);\\nfig.text(C[0],62,'1. Minimum leaves; last item fills root',15,colors.black.ink,'middle');\\nfig.text(C[1],62,'2. Compare children, swap with smaller',15,colors.black.ink,'middle');\\nfig.text(C[2],62,'3. Both children larger: stop',15,colors.black.ink,'middle');\\n// panel 1\\nconst c1=C[0];\\ntree(c1,[6,4,2,5,9,7,8],{0:'o'});\\nconst [lx,ly]=pos(c1,7);fig.line(pos(c1,3),[lx,ly],colors.neutral.ink,1);draw('circle',{cx:lx,cy:ly,r:R,fill:'none',stroke:colors.orange.ink,'stroke-width':2,'stroke-dasharray':'5 4'});fig.text(lx+30,ly,'was last',13,colors.orange.ink,'start');\\nfig.path([[lx-10,ly-22],[c1-162,300],[c1-150,200]],colors.orange.ink,'none',2);fig.arrow([c1-150,200],[c1-26,148],colors.orange.ink);\\ndraw('circle',{cx:c1+105,cy:110,r:16,fill:'none',stroke:colors.neutral.ink,'stroke-width':1.5,'stroke-dasharray':'3 3'});fig.text(c1+105,110,'1',15,colors.neutral.ink,'middle');fig.text(c1+127,110,'out',13,colors.neutral.ink,'start');fig.arrow([c1+22,142],[c1+88,116],colors.neutral.ink);\\nfig.text(c1,435,'Item 6 now sits above smaller keys',14,colors.orange.ink,'middle');\\n// panel 2\\nconst c2=C[1];\\ntree(c2,[6,4,2,5,9,7,8],{0:'o',2:'t'});\\nfig.path([[c2+26,140],[c2+70,140],[c2+86,200]],colors.purple.ink,'none',2);fig.arrow([c2+80,186],[c2+84,204],colors.purple.ink);\\nfig.text(c2+100,150,'swap',14,colors.purple.ink,'start');\\nfig.text(c2,435,'$\\\\min(4,2)=2<6$ → swap 6 with 2',15,colors.black.ink,'middle');\\n// panel 3\\nconst c3=C[2];\\ntree(c3,[2,4,6,5,9,7,8],{0:'t',2:'o'});\\nfig.text(c3+80,272,'7 > 6, 8 > 6 ✓',13,colors.teal.ink,'middle');\\nfig.text(c3,435,'$\\\\min(7,8)=7>6$ → heap order restored',15,colors.black.ink,'middle');\\nfig.text(500,465,'Orange = item 6, followed through every step',13,colors.orange.ink,'middle');\"}",
+ "costUsd": 0.0807,
+ "codeChars": 2480,
+ "helpers": [
+  "arrow",
+  "line",
+  "text"
+ ]
+}

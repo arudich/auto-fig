@@ -1,0 +1,51 @@
+{
+ "prompt": "windowing",
+ "domain": "Signals and measurement",
+ "passage": "Taking a finite segment of a sinusoid multiplies it by a window. A tapered window reduces distant spectral sidelobes but broadens the main lobe.",
+ "arm": "core",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "7daba0de1aea2c2ed55a0cc81406a79c46be5b5ccf2b68a955f1d9d9b323e729",
+ "instructionChars": 4577,
+ "started": "2026-12-02T17:48:19.604227+00:00",
+ "usage": {
+  "input_tokens": 150,
+  "output_tokens": 2698,
+  "cache_creation_input_tokens": 1709,
+  "cache_read_input_tokens": 0
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Tapering a Window Trades a Wider Main Lobe for Lower Sidelobes",
+   "height": 640,
+   "views": [
+    {
+     "label": "Rectangular window (plain cut)"
+    },
+    {
+     "label": "Hann window (tapered)"
+    }
+   ],
+   "program": "const hann = view.label.indexOf('Hann')>=0;\nconst win = t => (t<0||t>1)?0:(hann?0.5-0.5*Math.cos(2*Math.PI*t):1);\nconst ink = hann?colors.teal.ink:colors.blue.ink;\n// time domain\nconst ft = fig.axes([10,6,w-20,200],{x:[-0.15,1.15],y:[-1.25,1.25],title:'Segment = sinusoid × window',xLabel:'time (fraction of segment)',yLabel:'amplitude',xTicks:[0,0.5,1],yTicks:[-1,0,1]});\nconst sp=[],ep=[],en=[];\nfor(let t=-0.15;t<=1.1501;t+=0.0015){sp.push([t,win(t)*Math.sin(2*Math.PI*8*t)]);}\nfor(let t=0;t<=1.0001;t+=0.01){ep.push([t,win(t)]);en.push([t,-win(t)]);}\nft.path(sp,ink,'none',1.6);\nft.path(ep,colors.orange.ink,'none',2.2);\nft.path(en,colors.orange.ink,'none',2.2);\nfig.text(ft.at(0.5,1.1)[0],ft.at(0.5,1.1)[1]-2,'window $w(t)$',13,colors.orange.ink,'middle');\n// spectrum\nconst D=b=>Math.abs(b)<1e-9?1:Math.sin(Math.PI*b)/(Math.PI*b);\nconst W=b=>hann?(0.5*D(b)+0.25*D(b-1)+0.25*D(b+1))/0.5:D(b);\nconst dB=b=>Math.max(-80,20*Math.log10(Math.abs(W(b))+1e-12));\nconst fs = fig.axes([10,228,w-20,h-236],{x:[-8,8],y:[-80,0],title:'Spectrum of the segment',xLabel:'frequency offset from tone (bins)',yLabel:'level (dB re peak)',xTicks:[-8,-4,-2,-1,0,1,2,4,8],yTicks:[-80,-60,-40,-20,0]});\nconst pts=[];for(let b=-8;b<=8.0001;b+=0.01)pts.push([b,dB(b)]);\nfs.path(pts,ink,'none',2);\n// main lobe bracket\nconst m=hann?2:1;\nfs.line([-m,-6],[-m,-14],colors.black.ink,1.5);fs.line([m,-6],[m,-14],colors.black.ink,1.5);\nfs.arrow([0,-10],[m,-10],colors.black.ink);fs.arrow([0,-10],[-m,-10],colors.black.ink);\nconst pl=fs.at(m+0.3,-10);fig.text(pl[0]+4,pl[1],'main lobe ±'+m+' bin'+(m>1?'s':''),14,colors.black.ink,'start');\n// tracked observation: sidelobe 6.5 bins away\nconst v=dB(6.5);\nfs.guide([6.5,0],[6.5,-80],colors.neutral.ink);\nconst p=fs.at(6.5,v);fig.circle(p[0],p[1],6,colors.red.ink);\nfig.callout(p,'sidelobe 6.5 bins away: '+Math.round(v)+' dB',colors.red.ink);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "thinkingSummary": "I'm planning a figure that compares a rectangular window against a Hann window, with a time-domain view on top and a dB spectrum below on matching axes. I want one concrete observation to point out, so I'm considering a sidelobe about six bins off the peak and estimating its level for the rectangular window.\n\nI'm working out the dB level of a sidelobe at 6.5 bins: roughly -26 dB for the rectangular window and much lower, around -60 dB, for Hann. I'm also noting the main lobe half-widths, one bin for rectangular and two for Hann.\n\nI'm laying out each view with the time-domain plot on top and the dB spectrum below, sized to the figure's height and width. The headline will name the trade-off between main-lobe width and sidelobe level, and I'm adding callouts at the key points.\n\nI'm sketching the time-domain plot next: a sinusoid at eight cycles, windowed over the unit interval and drawn with a faint envelope. I'm also starting the Hann check at 6.5 bins, where the sinc term is about 0.049 and its neighbours are near -0.058.\n\nI'm checking the Hann sidelobe numerically: the combined sinc terms work out to roughly -58.6 dB at 6.5 bins, so I'll verify that in code. Next I'm setting the labels: a time-domain title for the windowed sinusoid, a spectrum title noting it's in dB relative to the peak, and an x-axis label for the frequency offset in bins.\n\n",
+ "firstTextMs": 16856,
+ "state": "finished",
+ "totalMs": 25742,
+ "rawOutput": "```json\n{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Tapering a Window Trades a Wider Main Lobe for Lower Sidelobes\",\"height\":640,\"views\":[{\"label\":\"Rectangular window (plain cut)\"},{\"label\":\"Hann window (tapered)\"}],\"program\":\"const hann = view.label.indexOf('Hann')>=0;\\nconst win = t => (t<0||t>1)?0:(hann?0.5-0.5*Math.cos(2*Math.PI*t):1);\\nconst ink = hann?colors.teal.ink:colors.blue.ink;\\n// time domain\\nconst ft = fig.axes([10,6,w-20,200],{x:[-0.15,1.15],y:[-1.25,1.25],title:'Segment = sinusoid × window',xLabel:'time (fraction of segment)',yLabel:'amplitude',xTicks:[0,0.5,1],yTicks:[-1,0,1]});\\nconst sp=[],ep=[],en=[];\\nfor(let t=-0.15;t<=1.1501;t+=0.0015){sp.push([t,win(t)*Math.sin(2*Math.PI*8*t)]);}\\nfor(let t=0;t<=1.0001;t+=0.01){ep.push([t,win(t)]);en.push([t,-win(t)]);}\\nft.path(sp,ink,'none',1.6);\\nft.path(ep,colors.orange.ink,'none',2.2);\\nft.path(en,colors.orange.ink,'none',2.2);\\nfig.text(ft.at(0.5,1.1)[0],ft.at(0.5,1.1)[1]-2,'window $w(t)$',13,colors.orange.ink,'middle');\\n// spectrum\\nconst D=b=>Math.abs(b)<1e-9?1:Math.sin(Math.PI*b)/(Math.PI*b);\\nconst W=b=>hann?(0.5*D(b)+0.25*D(b-1)+0.25*D(b+1))/0.5:D(b);\\nconst dB=b=>Math.max(-80,20*Math.log10(Math.abs(W(b))+1e-12));\\nconst fs = fig.axes([10,228,w-20,h-236],{x:[-8,8],y:[-80,0],title:'Spectrum of the segment',xLabel:'frequency offset from tone (bins)',yLabel:'level (dB re peak)',xTicks:[-8,-4,-2,-1,0,1,2,4,8],yTicks:[-80,-60,-40,-20,0]});\\nconst pts=[];for(let b=-8;b<=8.0001;b+=0.01)pts.push([b,dB(b)]);\\nfs.path(pts,ink,'none',2);\\n// main lobe bracket\\nconst m=hann?2:1;\\nfs.line([-m,-6],[-m,-14],colors.black.ink,1.5);fs.line([m,-6],[m,-14],colors.black.ink,1.5);\\nfs.arrow([0,-10],[m,-10],colors.black.ink);fs.arrow([0,-10],[-m,-10],colors.black.ink);\\nconst pl=fs.at(m+0.3,-10);fig.text(pl[0]+4,pl[1],'main lobe ±'+m+' bin'+(m>1?'s':''),14,colors.black.ink,'start');\\n// tracked observation: sidelobe 6.5 bins away\\nconst v=dB(6.5);\\nfs.guide([6.5,0],[6.5,-80],colors.neutral.ink);\\nconst p=fs.at(6.5,v);fig.circle(p[0],p[1],6,colors.red.ink);\\nfig.callout(p,'sidelobe 6.5 bins away: '+Math.round(v)+' dB',colors.red.ink);\"}\n```",
+ "costUsd": 0.0631,
+ "fencesStripped": true,
+ "codeChars": 1862,
+ "helpers": [
+  "axes",
+  "circle",
+  "text"
+ ]
+}

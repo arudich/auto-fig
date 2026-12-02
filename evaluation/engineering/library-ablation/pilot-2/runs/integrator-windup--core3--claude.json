@@ -1,0 +1,47 @@
+{
+ "prompt": "integrator-windup",
+ "domain": "Dynamics and control",
+ "passage": "A heater is at full power yet measured temperature is still below its target. Integral error keeps growing even though the actuator cannot respond further. Later the stored integral delays recovery.",
+ "arm": "core3",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "432ae7fd5a17e0f3399d44bc850ed0884bd6ca7e52b7a6dd5c16b84ee0f85b29",
+ "instructionChars": 4727,
+ "started": "2026-12-02T17:58:09.635307+00:00",
+ "usage": {
+  "input_tokens": 156,
+  "output_tokens": 4271,
+  "cache_creation_input_tokens": 1724,
+  "cache_read_input_tokens": 0
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Stored Integral Error Keeps the Heater On Past Its Target",
+   "height": 680,
+   "views": [
+    {
+     "label": "Windup: integral keeps growing at full power"
+    },
+    {
+     "label": "With anti-windup: integral frozen while saturated"
+    }
+   ],
+   "program": "const anti = view.label.startsWith('With');\nconst Kp = 3, Ki = 0.2, tau = 40, gain = 0.6, Tamb = 20, target = 60, dt = 0.25, tEnd = 300;\nlet T = Tamb, I = 0;\nconst data = [];\nfor (let t = 0; t <= tEnd + 1e-9; t += dt) {\n  const e = target - T;\n  const v = Kp * e + I;\n  const u = Math.max(0, Math.min(100, v));\n  data.push({t, T, I, u});\n  const sat = (v >= 100 && e > 0) || (v <= 0 && e < 0);\n  if (!anti || !sat) I += Ki * e * dt;\n  T += dt * (-(T - Tamb) + gain * u) / tau;\n}\nlet tA = null;\nfor (const d of data) { if (d.T >= target) { tA = d.t; break; } }\nlet tOff = tA;\nfor (const d of data) { if (d.t >= tA && d.u < 99.9) { tOff = d.t; break; } }\nlet peak = data[0];\nfor (const d of data) if (d.T > peak.T) peak = d;\nlet tSettle = 0;\nfor (const d of data) if (Math.abs(d.T - target) > 2) tSettle = d.t;\nconst IatA = data.find(d => d.t >= tA).I;\n\nconst top = fig.axes([12, 8, w - 24, 280], {x: [0, tEnd], y: [20, 90], title: 'Measured temperature, °C', xLabel: 'time, s', xTicks: [0, 100, 200, 300], yTicks: [20, 40, 60, 80]});\ntop.guide([0, target], [tEnd, target], colors.neutral.ink);\ntop.path(data.map(d => [d.t, d.T]), colors.blue.ink);\nconst tp = top.at(tEnd, target);\nfig.text(tp[0] - 4, tp[1] + 11, 'target 60 °C', 12, colors.neutral.ink, 'end', 600);\nconst aP = top.at(tA, target);\nfig.circle(aP[0], aP[1], 6, colors.red.ink);\nfig.text(aP[0] - 9, aP[1] - 14, 'A', 15, colors.red.ink, 'end', 700);\nconst pk = top.at(peak.t, peak.T);\nfig.circle(pk[0], pk[1], 4, colors.blue.ink);\nfig.text(pk[0] + 8, pk[1] - 12, 'peak ' + peak.T.toFixed(1) + ' °C', 13, colors.blue.ink, 'start', 700);\n\nconst mid = fig.axes([12, 304, w - 24, 250], {x: [0, tEnd], y: [0, 160], title: 'Controller: heater power and integral term, %', xLabel: 'time, s', xTicks: [0, 100, 200, 300], yTicks: [0, 50, 100, 150]});\nmid.guide([0, 100], [tEnd, 100], colors.neutral.ink);\nmid.band(tA, tOff, 0, 160, colors.red.fill);\nmid.path(data.map(d => [d.t, d.u]), colors.orange.ink);\nmid.path(data.map(d => [d.t, Math.min(160, Math.max(0, d.I))]), colors.purple.ink);\nconst lm = mid.at(tEnd, 100);\nfig.text(lm[0] - 4, lm[1] - 10, 'heater max 100%', 12, colors.neutral.ink, 'end', 600);\nconst hp = mid.at(4, 100);\nfig.text(hp[0] + 2, hp[1] - 11, 'heater power', 12, colors.orange.ink, 'start', 700);\nconst iLab = mid.at(tA, Math.min(150, IatA));\nfig.text(iLab[0] + 8, iLab[1] + (anti ? -12 : 14), 'integral I = ' + IatA.toFixed(0) + '% at A', 12, colors.purple.ink, 'start', 700);\nconst aM = mid.at(tA, 0);\nconst aMt = mid.at(tA, 160);\nfig.guide(aMt, aM, colors.red.ink);\nfig.text(aMt[0] - 5, aMt[1] + 12, 'A', 14, colors.red.ink, 'end', 700);\n\nconst lag = tOff - tA;\nconst msg = anti\n  ? 'After A: power drops within ' + lag.toFixed(0) + ' s; peak ' + peak.T.toFixed(1) + ' °C; settles within ±2 °C by ' + tSettle.toFixed(0) + ' s.'\n  : 'After A: stored I holds full power ' + lag.toFixed(0) + ' s longer (red band); peak ' + peak.T.toFixed(1) + ' °C; settles within ±2 °C only by ' + tSettle.toFixed(0) + ' s.';\nfig.rect({x: 16, y: 568, width: w - 32, height: 70, fill: anti ? colors.teal.fill : colors.red.fill, stroke: 'none', rx: 8});\nfig.textBox([26, 570, w - 52, 66], msg, {size: 14, color: colors.black.ink, weight: 600, align: 'left'});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 29718,
+ "state": "finished",
+ "totalMs": 44378,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Stored Integral Error Keeps the Heater On Past Its Target\",\"height\":680,\"views\":[{\"label\":\"Windup: integral keeps growing at full power\"},{\"label\":\"With anti-windup: integral frozen while saturated\"}],\"program\":\"const anti = view.label.startsWith('With');\\nconst Kp = 3, Ki = 0.2, tau = 40, gain = 0.6, Tamb = 20, target = 60, dt = 0.25, tEnd = 300;\\nlet T = Tamb, I = 0;\\nconst data = [];\\nfor (let t = 0; t <= tEnd + 1e-9; t += dt) {\\n  const e = target - T;\\n  const v = Kp * e + I;\\n  const u = Math.max(0, Math.min(100, v));\\n  data.push({t, T, I, u});\\n  const sat = (v >= 100 && e > 0) || (v <= 0 && e < 0);\\n  if (!anti || !sat) I += Ki * e * dt;\\n  T += dt * (-(T - Tamb) + gain * u) / tau;\\n}\\nlet tA = null;\\nfor (const d of data) { if (d.T >= target) { tA = d.t; break; } }\\nlet tOff = tA;\\nfor (const d of data) { if (d.t >= tA && d.u < 99.9) { tOff = d.t; break; } }\\nlet peak = data[0];\\nfor (const d of data) if (d.T > peak.T) peak = d;\\nlet tSettle = 0;\\nfor (const d of data) if (Math.abs(d.T - target) > 2) tSettle = d.t;\\nconst IatA = data.find(d => d.t >= tA).I;\\n\\nconst top = fig.axes([12, 8, w - 24, 280], {x: [0, tEnd], y: [20, 90], title: 'Measured temperature, °C', xLabel: 'time, s', xTicks: [0, 100, 200, 300], yTicks: [20, 40, 60, 80]});\\ntop.guide([0, target], [tEnd, target], colors.neutral.ink);\\ntop.path(data.map(d => [d.t, d.T]), colors.blue.ink);\\nconst tp = top.at(tEnd, target);\\nfig.text(tp[0] - 4, tp[1] + 11, 'target 60 °C', 12, colors.neutral.ink, 'end', 600);\\nconst aP = top.at(tA, target);\\nfig.circle(aP[0], aP[1], 6, colors.red.ink);\\nfig.text(aP[0] - 9, aP[1] - 14, 'A', 15, colors.red.ink, 'end', 700);\\nconst pk = top.at(peak.t, peak.T);\\nfig.circle(pk[0], pk[1], 4, colors.blue.ink);\\nfig.text(pk[0] + 8, pk[1] - 12, 'peak ' + peak.T.toFixed(1) + ' °C', 13, colors.blue.ink, 'start', 700);\\n\\nconst mid = fig.axes([12, 304, w - 24, 250], {x: [0, tEnd], y: [0, 160], title: 'Controller: heater power and integral term, %', xLabel: 'time, s', xTicks: [0, 100, 200, 300], yTicks: [0, 50, 100, 150]});\\nmid.guide([0, 100], [tEnd, 100], colors.neutral.ink);\\nmid.band(tA, tOff, 0, 160, colors.red.fill);\\nmid.path(data.map(d => [d.t, d.u]), colors.orange.ink);\\nmid.path(data.map(d => [d.t, Math.min(160, Math.max(0, d.I))]), colors.purple.ink);\\nconst lm = mid.at(tEnd, 100);\\nfig.text(lm[0] - 4, lm[1] - 10, 'heater max 100%', 12, colors.neutral.ink, 'end', 600);\\nconst hp = mid.at(4, 100);\\nfig.text(hp[0] + 2, hp[1] - 11, 'heater power', 12, colors.orange.ink, 'start', 700);\\nconst iLab = mid.at(tA, Math.min(150, IatA));\\nfig.text(iLab[0] + 8, iLab[1] + (anti ? -12 : 14), 'integral I = ' + IatA.toFixed(0) + '% at A', 12, colors.purple.ink, 'start', 700);\\nconst aM = mid.at(tA, 0);\\nconst aMt = mid.at(tA, 160);\\nfig.guide(aMt, aM, colors.red.ink);\\nfig.text(aMt[0] - 5, aMt[1] + 12, 'A', 14, colors.red.ink, 'end', 700);\\n\\nconst lag = tOff - tA;\\nconst msg = anti\\n  ? 'After A: power drops within ' + lag.toFixed(0) + ' s; peak ' + peak.T.toFixed(1) + ' °C; settles within ±2 °C by ' + tSettle.toFixed(0) + ' s.'\\n  : 'After A: stored I holds full power ' + lag.toFixed(0) + ' s longer (red band); peak ' + peak.T.toFixed(1) + ' °C; settles within ±2 °C only by ' + tSettle.toFixed(0) + ' s.';\\nfig.rect({x: 16, y: 568, width: w - 32, height: 70, fill: anti ? colors.teal.fill : colors.red.fill, stroke: 'none', rx: 8});\\nfig.textBox([26, 570, w - 52, 66], msg, {size: 14, color: colors.black.ink, weight: 600, align: 'left'});\"}",
+ "costUsd": 0.0947,
+ "codeChars": 3218,
+ "helpers": [
+  "axes"
+ ]
+}

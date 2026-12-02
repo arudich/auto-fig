@@ -1,0 +1,97 @@
+{
+ "prompt": "diffusion",
+ "domain": "Physical and computational engineering",
+ "passage": "Start with a hot spot on an insulated rod. Show three profiles at different times, keeping the integral comparable.",
+ "arm": "primitives",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "2bc85a8eeddc4d8e5f2ea2669123383939e72caab23c4d8af5afa62fd4fa52b0",
+ "instructionChars": 2948,
+ "started": "2026-12-02T17:56:43.815964+00:00",
+ "usage": {
+  "input_tokens": 709,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 853,
+  "output_tokens_details": {
+   "reasoning_tokens": 146
+  },
+  "total_tokens": 1562,
+  "attribution": {
+   "items": {
+    "msg_048a60e6009b800d016b105bdc368487d2b5b7ac686f5c496c": {
+     "input_tokens": 72,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 72,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_048a60e6009b800d016b105be201a487d2b0645498727806d0": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 707,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 707
+      }
+     ]
+    },
+    "rs_048a60e6009b800d016b105be1ec0087d2b741a21ffdca95dc": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 146
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 635,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Heat Spreads but Stays in the Insulated Rod",
+   "height": 454,
+   "program": "const C=colors; fig.text(42,32,'Heat Spreads but Stays in the Insulated Rod',32,C.black.ink,'start'); fig.text(43,72,'A hot spot gets lower and wider as heat flows toward the cooler ends.',19,C.neutral.ink,'start'); fig.text(43,107,'Temperature rise above baseline (scaled)',16,C.black.ink,'start'); const panels=[{x:42,title:'Initial hot spot',s:0.065,c:C.orange},{x:356,title:'A little later',s:0.126,c:C.purple},{x:670,title:'Later still',s:0.224,c:C.teal}]; const y0=314,dy=23; for(const p of panels){const l=p.x+33,r=p.x+272; fig.rect({x:p.x,y:126,width:288,height:226,fill:'#ffffff',stroke:'#e0e5eb',rx:12}); fig.text(p.x+144,151,p.title,18,p.c.ink,'middle'); for(const v of [3,6]){const y=y0-v*dy; fig.line([l,y],[r,y],'#e2e7ed',1); fig.text(l-10,y,String(v),12,C.neutral.ink,'end');} const pts=[]; for(let i=0;i<=160;i++){const u=i/160; let q=1; for(let n=1;n<=32;n++){q+=2*Math.exp(-2*Math.PI*Math.PI*n*n*p.s*p.s)*Math.cos(2*Math.PI*n*(u-0.5));} pts.push([l+(r-l)*u,y0-dy*Math.max(0,q)]);} fig.path([[l,y0],...pts,[r,y0]],'none',p.c.fill,0); fig.line([l,167],[l,y0],C.neutral.ink,1.2); fig.line([l,y0],[r,y0],C.neutral.ink,1.2); fig.path(pts,p.c.ink,'none',3); for(const [u,label] of [[0,'0'],[0.5,'$L/2$'],[1,'$L$']]){const x=l+(r-l)*u; fig.line([x,y0],[x,y0+4],C.neutral.ink,1.2); fig.text(x,y0+16,label,13,C.neutral.ink,'middle');}} fig.text(500,373,'Position along the rod  ·  Both ends insulated',16,C.neutral.ink,'middle'); fig.rect({x:42,y:396,width:916,height:39,fill:'#eff3f7',stroke:'none',rx:9}); fig.text(62,416,'Same shaded area',17,C.black.ink,'start'); fig.text(238,416,'$\\\\int_0^L \\\\Delta T(x,t)\\\\,dx$ is constant: no heat leaves the rod.',17,C.black.ink,'start');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 6187,
+ "state": "finished",
+ "totalMs": 18151,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Heat Spreads but Stays in the Insulated Rod\",\n  \"height\": 454,\n  \"program\": \"const C=colors; fig.text(42,32,'Heat Spreads but Stays in the Insulated Rod',32,C.black.ink,'start'); fig.text(43,72,'A hot spot gets lower and wider as heat flows toward the cooler ends.',19,C.neutral.ink,'start'); fig.text(43,107,'Temperature rise above baseline (scaled)',16,C.black.ink,'start'); const panels=[{x:42,title:'Initial hot spot',s:0.065,c:C.orange},{x:356,title:'A little later',s:0.126,c:C.purple},{x:670,title:'Later still',s:0.224,c:C.teal}]; const y0=314,dy=23; for(const p of panels){const l=p.x+33,r=p.x+272; fig.rect({x:p.x,y:126,width:288,height:226,fill:'#ffffff',stroke:'#e0e5eb',rx:12}); fig.text(p.x+144,151,p.title,18,p.c.ink,'middle'); for(const v of [3,6]){const y=y0-v*dy; fig.line([l,y],[r,y],'#e2e7ed',1); fig.text(l-10,y,String(v),12,C.neutral.ink,'end');} const pts=[]; for(let i=0;i<=160;i++){const u=i/160; let q=1; for(let n=1;n<=32;n++){q+=2*Math.exp(-2*Math.PI*Math.PI*n*n*p.s*p.s)*Math.cos(2*Math.PI*n*(u-0.5));} pts.push([l+(r-l)*u,y0-dy*Math.max(0,q)]);} fig.path([[l,y0],...pts,[r,y0]],'none',p.c.fill,0); fig.line([l,167],[l,y0],C.neutral.ink,1.2); fig.line([l,y0],[r,y0],C.neutral.ink,1.2); fig.path(pts,p.c.ink,'none',3); for(const [u,label] of [[0,'0'],[0.5,'$L/2$'],[1,'$L$']]){const x=l+(r-l)*u; fig.line([x,y0],[x,y0+4],C.neutral.ink,1.2); fig.text(x,y0+16,label,13,C.neutral.ink,'middle');}} fig.text(500,373,'Position along the rod  ·  Both ends insulated',16,C.neutral.ink,'middle'); fig.rect({x:42,y:396,width:916,height:39,fill:'#eff3f7',stroke:'none',rx:9}); fig.text(62,416,'Same shaded area',17,C.black.ink,'start'); fig.text(238,416,'$\\\\\\\\int_0^L \\\\\\\\Delta T(x,t)\\\\\\\\,dx$ is constant: no heat leaves the rod.',17,C.black.ink,'start');\"\n}",
+ "codeChars": 1689,
+ "helpers": [
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

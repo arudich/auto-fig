@@ -1,0 +1,54 @@
+{
+ "prompt": "integrator-windup",
+ "domain": "Dynamics and control",
+ "passage": "A heater is at full power yet measured temperature is still below its target. Integral error keeps growing even though the actuator cannot respond further. Later the stored integral delays recovery.",
+ "arm": "core",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "7daba0de1aea2c2ed55a0cc81406a79c46be5b5ccf2b68a955f1d9d9b323e729",
+ "instructionChars": 4577,
+ "started": "2026-12-02T17:57:25.368982+00:00",
+ "usage": {
+  "input_tokens": 156,
+  "output_tokens": 5442,
+  "cache_creation_input_tokens": 1709,
+  "cache_read_input_tokens": 0
+ },
+ "firstTextMs": 40705,
+ "totalMs": 54857,
+ "rawOutput": "```json\n{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Integral Windup: Stored Error Keeps a Saturated Heater On\",\"height\":640,\"views\":[{\"label\":\"No anti-windup\"},{\"label\":\"With integrator clamping\"}],\"program\":\"const wind = view.label.indexOf('No')===0;\\nconst E=Math.exp, PI=Math.PI;\\nfunction temp(t){\\n  if(t<=12 || (wind && t<=20)) return 20+71.5*(1-E(-t/10));\\n  if(wind) return 70+11.8*E(-(t-20)/5)*Math.cos(PI*(t-20)/10);\\n  return 70+0.97*(t-12)*E(-(t-12)/2);\\n}\\nconst reqPts = wind ? [[0,150],[12,250],[20,100],[22,15],[26,30],[30,60],[34,52],[40,55]] : [[0,150],[12,100],[13,60],[15,50],[18,56],[40,55]];\\nfunction req(t){\\n  for(let i=0;i<reqPts.length-1;i++){const a=reqPts[i],b=reqPts[i+1]; if(t>=a[0]&&t<=b[0]) return a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]);}\\n  return reqPts[reqPts.length-1][1];\\n}\\nconst L=60, W=w-80;\\nconst ft = fig.axes([L,10,W,0.40*h],{x:[0,40],y:[20,90],title:'Measured temperature',xLabel:'time (min)',yLabel:'°C',xTicks:[0,10,20,30,40],yTicks:[20,40,60,80]});\\nft.guide([0,70],[40,70],colors.neutral.ink);\\nfig.text(ft.at(39.5,73)[0],ft.at(39.5,73)[1]-4,'target 70 °C',14,colors.neutral.ink,'end');\\nft.guide([12,20],[12,90],colors.purple.ink);\\nconst lab=ft.at(12.6,30);\\nfig.text(lab[0],lab[1],'setpoint reached, $t=12$ min',14,colors.purple.ink,'start');\\nconst tp=[]; for(let t=0;t<=40;t+=0.25) tp.push([t,temp(t)]);\\nft.path(tp,colors.red.ink,'none',3);\\nif(wind){ const p=ft.at(20,81.8); fig.circle(p[0],p[1],5,colors.red.ink); fig.callout(p,'peak 82 °C',colors.red.ink); const s=ft.at(34,temp(34)); fig.circle(s[0],s[1],5,colors.black.ink); fig.callout(s,'settled ≈ 34 min',colors.black.ink);} \\nelse { const p=ft.at(14,temp(14)); fig.circle(p[0],p[1],5,colors.red.ink); fig.callout(p,'peak 71 °C',colors.red.ink); const s=ft.at(17,temp(17)); fig.circle(s[0],s[1],5,colors.black.ink); fig.callout([s[0]+40,s[1]+18],'settled ≈ 16 min',colors.black.ink);} \\nconst fc = fig.axes([L,0.48*h,W,0.38*h],{x:[0,40],y:[0,260],title:'Heater command',xLabel:'time (min)',yLabel:'% power',xTicks:[0,10,20,30,40],yTicks:[0,100,200]});\\nif(wind){ fc.band(0,20,100,req,colors.orange.fill); const b=fc.at(9,165); fig.text(b[0],b[1],'stored integral',14,colors.orange.ink,'middle'); fig.text(b[0],b[1]+17,'keeps growing',14,colors.orange.ink,'middle'); }\\nelse { const b=fc.at(1,128); fig.text(b[0],b[1],'integral frozen while at 100%',14,colors.teal.ink,'start'); }\\nfc.guide([12,0],[12,260],colors.purple.ink);\\nfc.guide([0,100],[40,100],colors.neutral.ink);\\nconst rp=[]; for(let t=0;t<=40;t+=0.25){const q=fc.at(t,req(t)); rp.push(q[0]+','+q[1]);}\\ndraw('polyline',{points:rp.join(' '),fill:'none',stroke:colors.orange.ink,'stroke-width':2.5,'stroke-dasharray':'7 5'});\\nconst ap=[]; for(let t=0;t<=40;t+=0.25) ap.push([t,Math.min(100,req(t))]);\\nfc.path(ap,colors.blue.ink,'none',3.5);\\nconst lg=fc.at(23,255), lg2=fc.at(40,175);\\nfig.legend([lg[0],lg[1],lg2[0]-lg[0],lg2[1]-lg[1]],[['line','actual heater (max 100%)',colors.blue.ink],['line','controller request (dashed)',colors.orange.ink]],{columns:1});\\nfig.textBox([15,0.905*h,w-30,0.09*h], wind ? 'Heater stays at 100% for 8 min past target → overshoot to 82 °C' : 'Heater backs off at the target → peak 71 °C, settles 18 min sooner',{size:16,color:colors.black.ink,weight:700,align:'center'});\"}\n```",
+ "costUsd": 0.118,
+ "fencesStripped": true,
+ "codeChars": 3298,
+ "helpers": [
+  "axes",
+  "callout",
+  "circle",
+  "text"
+ ],
+ "replayOf": "integrator-windup--core--claude.json",
+ "commands": [],
+ "rejected": [
+  {
+   "command": {
+    "op": "panel",
+    "id": "main",
+    "kind": "vector",
+    "headline": "Integral Windup: Stored Error Keeps a Saturated Heater On",
+    "height": 640,
+    "views": [
+     {
+      "label": "No anti-windup"
+     },
+     {
+      "label": "With integrator clamping"
+     }
+    ],
+    "program": "const wind = view.label.indexOf('No')===0;\nconst E=Math.exp, PI=Math.PI;\nfunction temp(t){\n  if(t<=12 || (wind && t<=20)) return 20+71.5*(1-E(-t/10));\n  if(wind) return 70+11.8*E(-(t-20)/5)*Math.cos(PI*(t-20)/10);\n  return 70+0.97*(t-12)*E(-(t-12)/2);\n}\nconst reqPts = wind ? [[0,150],[12,250],[20,100],[22,15],[26,30],[30,60],[34,52],[40,55]] : [[0,150],[12,100],[13,60],[15,50],[18,56],[40,55]];\nfunction req(t){\n  for(let i=0;i<reqPts.length-1;i++){const a=reqPts[i],b=reqPts[i+1]; if(t>=a[0]&&t<=b[0]) return a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]);}\n  return reqPts[reqPts.length-1][1];\n}\nconst L=60, W=w-80;\nconst ft = fig.axes([L,10,W,0.40*h],{x:[0,40],y:[20,90],title:'Measured temperature',xLabel:'time (min)',yLabel:'°C',xTicks:[0,10,20,30,40],yTicks:[20,40,60,80]});\nft.guide([0,70],[40,70],colors.neutral.ink);\nfig.text(ft.at(39.5,73)[0],ft.at(39.5,73)[1]-4,'target 70 °C',14,colors.neutral.ink,'end');\nft.guide([12,20],[12,90],colors.purple.ink);\nconst lab=ft.at(12.6,30);\nfig.text(lab[0],lab[1],'setpoint reached, $t=12$ min',14,colors.purple.ink,'start');\nconst tp=[]; for(let t=0;t<=40;t+=0.25) tp.push([t,temp(t)]);\nft.path(tp,colors.red.ink,'none',3);\nif(wind){ const p=ft.at(20,81.8); fig.circle(p[0],p[1],5,colors.red.ink); fig.callout(p,'peak 82 °C',colors.red.ink); const s=ft.at(34,temp(34)); fig.circle(s[0],s[1],5,colors.black.ink); fig.callout(s,'settled ≈ 34 min',colors.black.ink);} \nelse { const p=ft.at(14,temp(14)); fig.circle(p[0],p[1],5,colors.red.ink); fig.callout(p,'peak 71 °C',colors.red.ink); const s=ft.at(17,temp(17)); fig.circle(s[0],s[1],5,colors.black.ink); fig.callout([s[0]+40,s[1]+18],'settled ≈ 16 min',colors.black.ink);} \nconst fc = fig.axes([L,0.48*h,W,0.38*h],{x:[0,40],y:[0,260],title:'Heater command',xLabel:'time (min)',yLabel:'% power',xTicks:[0,10,20,30,40],yTicks:[0,100,200]});\nif(wind){ fc.band(0,20,100,req,colors.orange.fill); const b=fc.at(9,165); fig.text(b[0],b[1],'stored integral',14,colors.orange.ink,'middle'); fig.text(b[0],b[1]+17,'keeps growing',14,colors.orange.ink,'middle'); }\nelse { const b=fc.at(1,128); fig.text(b[0],b[1],'integral frozen while at 100%',14,colors.teal.ink,'start'); }\nfc.guide([12,0],[12,260],colors.purple.ink);\nfc.guide([0,100],[40,100],colors.neutral.ink);\nconst rp=[]; for(let t=0;t<=40;t+=0.25){const q=fc.at(t,req(t)); rp.push(q[0]+','+q[1]);}\ndraw('polyline',{points:rp.join(' '),fill:'none',stroke:colors.orange.ink,'stroke-width':2.5,'stroke-dasharray':'7 5'});\nconst ap=[]; for(let t=0;t<=40;t+=0.25) ap.push([t,Math.min(100,req(t))]);\nfc.path(ap,colors.blue.ink,'none',3.5);\nconst lg=fc.at(23,255), lg2=fc.at(40,175);\nfig.legend([lg[0],lg[1],lg2[0]-lg[0],lg2[1]-lg[1]],[['line','actual heater (max 100%)',colors.blue.ink],['line','controller request (dashed)',colors.orange.ink]],{columns:1});\nfig.textBox([15,0.905*h,w-30,0.09*h], wind ? 'Heater stays at 100% for 8 min past target → overshoot to 82 °C' : 'Heater backs off at the target → peak 71 °C, settles 18 min sooner',{size:16,color:colors.black.ink,weight:700,align:'center'});"
+   },
+   "message": "Vector calculation failed: Error: Band boundaries must be finite y values.\n    at <anonymous> (<input>:189)\n    at from (native)\n    at band (<input>:191)\n    at <anonymous> (<input>:27)\n    at paintView (<input>:686)\n    at <anonymous> (<input>)\n    at forEach (native)\n    at compare (<input>:697)\n    at <anonymous> (<input>:38)\n    at <anonymous> (<input>:39)\n    at <anonymous> (<input>:39)\n    at <eval> (<input>:40)"
+  }
+ ],
+ "state": "finished"
+}

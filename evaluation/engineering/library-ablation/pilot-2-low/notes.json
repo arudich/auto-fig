@@ -1,0 +1,48 @@
+{
+ "title": "Refined Core at Low Effort: Claude in 11 Seconds",
+ "question": "With the refined core, how much time does Claude save at low effort, and what does the figure lose? Compare with the medium-effort figures in pilot-2.",
+ "findings": [
+  "Claude drew 6 of 6 figures in a median 11 s (medium effort: 26 s; primitives at medium: 31 s). It was faster on 6 of 6 prompts, at 0.42 times the seconds and 0.43 times the output tokens. Mean cost was $0.025 a draw against $0.062.",
+  "The first character arrived after a median 1.5 s, against 16.5 s at medium effort.",
+  "One figure has wrong central evidence: the integral-windup figure draws the same curves with and without the fix. Two others lean on a text card or have labels crossed by lines."
+ ],
+ "limits": [
+  "One draw per prompt on six prompts, Claude only.",
+  "The grades are Claude's reading of reduced images. Your glance scores are not collected yet.",
+  "Medium effort is the setting you chose. This is a measurement, and the default is unchanged."
+ ],
+ "inference": {
+  "bloom": "An absent key can pass the membership test because other keys already set all of its bits.",
+  "integrator-windup": "While the heater is saturated the stored integral keeps growing, and it must drain before the command drops, which causes overshoot.",
+  "voronoi": "The boundary is the set of points at equal distance from both stations: the perpendicular bisector.",
+  "null-space": "Raising one motor command while lowering the other along one direction leaves the measured torque unchanged.",
+  "diffusion": "The hot spot gets lower and wider with time while the total heat stays the same.",
+  "cache-stride": "Addresses that map to the same line evict each other on every read while other lines stay empty."
+ },
+ "grades": {
+  "bloom--core2--claude": {
+   "grade": "clear",
+   "note": "Two inserts and one query point at one bit row. Box labels wrap."
+  },
+  "integrator-windup--core2--claude": {
+   "grade": "missing",
+   "note": "The panels without and with anti-windup show identical curves, both marked “clamped”."
+  },
+  "voronoi--core2--claude": {
+   "grade": "harder",
+   "note": "Equal distances are marked. The boundary line crosses the label for driver P."
+  },
+  "null-space--core2--claude": {
+   "grade": "harder",
+   "note": "The line of commands is clear. The explanation sits in a text card and two labels collide."
+  },
+  "diffusion--core2--claude": {
+   "grade": "clear",
+   "note": "Three profiles on one axis with two short text cards."
+  },
+  "cache-stride--core2--claude": {
+   "grade": "clear",
+   "note": "Eight reads alternate on line 0; three lines stay empty."
+  }
+ }
+}

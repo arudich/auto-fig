@@ -1,0 +1,42 @@
+{
+ "prompt": "bloom",
+ "domain": "Algorithms and data structures",
+ "passage": "Insert two keys into a small Bloom filter. Show one absent key that passes the membership test anyway.",
+ "arm": "core2",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "88f271c7774565ffe479a3a5bb122bf8e3b4baa2f3a1459ccd83a0c7f1d9bbcf",
+ "instructionChars": 4602,
+ "started": "2026-12-02T17:54:09.827839+00:00",
+ "usage": {
+  "input_tokens": 112,
+  "output_tokens": 2432,
+  "cache_creation_input_tokens": 1686,
+  "cache_read_input_tokens": 0
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "A Bloom Filter Can Say “Maybe” to a Key It Never Saw",
+   "height": 600,
+   "program": "const cx=i=>230+60*i;\nconst top=270,ch=60;\nconst owner={1:'cat',3:'dog',4:'both',7:'cat',9:'dog'};\nfig.text(60,95,'1  Insert',20,colors.black,'start',700);\nfig.text(60,495,'2  Query',20,colors.black,'start',700);\nfig.text(185,300,'10-bit array',15,colors.neutral.ink,'end',600);\nfor(let i=0;i<10;i++){\n  const x=200+60*i,o=owner[i];\n  if(o==='both'){\n    fig.rect({x:x,y:top,width:30,height:ch,fill:colors.blue.fill});\n    fig.rect({x:x+30,y:top,width:30,height:ch,fill:colors.teal.fill});\n  } else {\n    const f=o==='cat'?colors.blue.fill:o==='dog'?colors.teal.fill:'#ffffff';\n    fig.rect({x:x,y:top,width:60,height:ch,fill:f});\n  }\n  fig.rect({x:x,y:top,width:60,height:ch,fill:'none',stroke:colors.neutral.ink});\n  fig.text(cx(i),top+30,o?'1':'0',24,o?colors.black:colors.neutral.ink,'middle',o?700:400);\n  fig.text(cx(i),252,String(i),13,colors.neutral.ink,'middle',500);\n}\nconst cat=fig.box([270,60,120,50],'cat',colors.blue);\nfig.text(330,132,'$h(\\\\text{cat}) = 1, 4, 7$',15,colors.blue.ink,'middle',600);\n[1,4,7].forEach(i=>fig.arrow([330,148],[cx(i)-(i===4?8:0),238],colors.blue.ink));\nconst dog=fig.box([610,60,120,50],'dog',colors.teal);\nfig.text(670,132,'$h(\\\\text{dog}) = 3, 4, 9$',15,colors.teal.ink,'middle',600);\n[3,4,9].forEach(i=>fig.arrow([670,148],[cx(i)+(i===4?8:0),238],colors.teal.ink));\nfig.box([440,480,120,50],'fox',colors.orange);\nfig.text(500,456,'$h(\\\\text{fox}) = 1, 3, 9$',15,colors.orange.ink,'middle',600);\n[1,3,9].forEach(i=>fig.arrow([500,440],[cx(i),338],colors.orange.ink));\nfig.textBox([40,525,370,60],'fox never set a bit: cat set 1, dog set 3 and 9.',{size:15,color:colors.neutral.ink,weight:500,align:'left'});\nconst v=fig.box([610,470,350,100],'',colors.red);\nfig.textBox([625,475,320,90],'All 3 bits are 1, so the filter answers “maybe present”: a false positive for fox.',{size:16,color:colors.red.ink,weight:700,align:'left'});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 17150,
+ "state": "finished",
+ "totalMs": 25814,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"A Bloom Filter Can Say “Maybe” to a Key It Never Saw\",\"height\":600,\"program\":\"const cx=i=>230+60*i;\\nconst top=270,ch=60;\\nconst owner={1:'cat',3:'dog',4:'both',7:'cat',9:'dog'};\\nfig.text(60,95,'1  Insert',20,colors.black,'start',700);\\nfig.text(60,495,'2  Query',20,colors.black,'start',700);\\nfig.text(185,300,'10-bit array',15,colors.neutral.ink,'end',600);\\nfor(let i=0;i<10;i++){\\n  const x=200+60*i,o=owner[i];\\n  if(o==='both'){\\n    fig.rect({x:x,y:top,width:30,height:ch,fill:colors.blue.fill});\\n    fig.rect({x:x+30,y:top,width:30,height:ch,fill:colors.teal.fill});\\n  } else {\\n    const f=o==='cat'?colors.blue.fill:o==='dog'?colors.teal.fill:'#ffffff';\\n    fig.rect({x:x,y:top,width:60,height:ch,fill:f});\\n  }\\n  fig.rect({x:x,y:top,width:60,height:ch,fill:'none',stroke:colors.neutral.ink});\\n  fig.text(cx(i),top+30,o?'1':'0',24,o?colors.black:colors.neutral.ink,'middle',o?700:400);\\n  fig.text(cx(i),252,String(i),13,colors.neutral.ink,'middle',500);\\n}\\nconst cat=fig.box([270,60,120,50],'cat',colors.blue);\\nfig.text(330,132,'$h(\\\\\\\\text{cat}) = 1, 4, 7$',15,colors.blue.ink,'middle',600);\\n[1,4,7].forEach(i=>fig.arrow([330,148],[cx(i)-(i===4?8:0),238],colors.blue.ink));\\nconst dog=fig.box([610,60,120,50],'dog',colors.teal);\\nfig.text(670,132,'$h(\\\\\\\\text{dog}) = 3, 4, 9$',15,colors.teal.ink,'middle',600);\\n[3,4,9].forEach(i=>fig.arrow([670,148],[cx(i)+(i===4?8:0),238],colors.teal.ink));\\nfig.box([440,480,120,50],'fox',colors.orange);\\nfig.text(500,456,'$h(\\\\\\\\text{fox}) = 1, 3, 9$',15,colors.orange.ink,'middle',600);\\n[1,3,9].forEach(i=>fig.arrow([500,440],[cx(i),338],colors.orange.ink));\\nfig.textBox([40,525,370,60],'fox never set a bit: cat set 1, dog set 3 and 9.',{size:15,color:colors.neutral.ink,weight:500,align:'left'});\\nconst v=fig.box([610,470,350,100],'',colors.red);\\nfig.textBox([625,475,320,90],'All 3 bits are 1, so the filter answers “maybe present”: a false positive for fox.',{size:16,color:colors.red.ink,weight:700,align:'left'});\"}",
+ "costUsd": 0.0575,
+ "codeChars": 1872,
+ "helpers": [
+  "arrow",
+  "box",
+  "rect",
+  "text"
+ ]
+}

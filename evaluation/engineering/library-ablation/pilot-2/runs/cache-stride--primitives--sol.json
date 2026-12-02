@@ -1,0 +1,98 @@
+{
+ "prompt": "cache-stride",
+ "domain": "Systems and computation",
+ "passage": "Trace eight reads through a tiny direct-mapped cache. Choose addresses that keep evicting each other despite unused lines.",
+ "arm": "primitives",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "2bc85a8eeddc4d8e5f2ea2669123383939e72caab23c4d8af5afa62fd4fa52b0",
+ "instructionChars": 2948,
+ "started": "2026-12-02T17:56:48.092742+00:00",
+ "usage": {
+  "input_tokens": 713,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 999,
+  "output_tokens_details": {
+   "reasoning_tokens": 190
+  },
+  "total_tokens": 1712,
+  "attribution": {
+   "items": {
+    "msg_0a7e01292169ed21016b105be0881887d2913826adf044fb7a": {
+     "input_tokens": 76,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 76,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0a7e01292169ed21016b105be676c887d28c6eeb5b29413120": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 809,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 809
+      }
+     ]
+    },
+    "rs_0a7e01292169ed21016b105be676cc87d2ba1ee7d1053b29ed": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 190
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 635,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Two Addresses Fight for One Cache Line",
+   "height": 524,
+   "program": "const N=colors.neutral,K=colors.black,B=colors.blue,P=colors.purple,O=colors.orange; const txt=(x,y,s,z=19,c=K.ink,a='start')=>fig.text(x,y,s,z,c,a); const bold=(x,y,s,z=18,c=K.ink)=>draw('text',{x,y,fill:c,'font-size':z,'font-weight':700,'dominant-baseline':'central'},s); const box=(x,y,width,height,fill,rx=8)=>fig.rect({x,y,width,height,fill,stroke:'none',rx}); const rule=(y)=>fig.line([46,y],[954,y],N.ink,0.65); const X=i=>294+88*i; bold(46,30,'Direct-Mapped Cache',21); txt(46,58,'4 lines · 4 bytes per block · initially empty',18,N.ink); box(46,82,908,45,N.fill); txt(64,104,'$\\mathrm{line}=\\lfloor\\mathrm{byte\\ address}/4\\rfloor\\bmod 4$',19); txt(544,104,'$\\mathtt{0x04}:\\ 1\\bmod 4=1$',18,B.ink); txt(755,104,'$\\mathtt{0x14}:\\ 5\\bmod 4=1$',18,P.ink); bold(46,151,'Read Order',17); fig.arrow([251,151],[954,151],N.ink); box(46,308,908,45,N.fill); const rows=[[181,'Read #'],[217,'Byte Address'],[254,'Result'],[290,'Block Evicted'],[331,'Line 1 After Read']]; for(const [y,s] of rows) bold(57,y,s,17); rule(197); rule(235); rule(272); for(let i=0;i<8;i++){const x=X(i), even=i%2===0, col=even?B:P; txt(x,181,String(i+1),17,N.ink,'middle'); box(x-34,203,68,28,col.fill,6); txt(x,217,even?'0x04':'0x14',18,col.ink,'middle'); txt(x,254,'Miss',18,O.ink,'middle'); txt(x,290,i===0?'None':even?'5':'1',18,i===0?N.ink:even?P.ink:B.ink,'middle'); txt(x,331,even?'Block 1':'Block 5',17,col.ink,'middle');} fig.path([[X(0)-29,359],[X(0)-29,369],[X(1)+29,369],[X(1)+29,359]],N.ink,'none',1.2); fig.path([[X(2)-29,359],[X(2)-29,369],[X(7)+29,369],[X(7)+29,359]],O.ink,'none',1.5); txt((X(0)+X(1))/2,389,'2 compulsory misses',16,N.ink,'middle'); txt((X(2)+X(7))/2,389,'6 conflict misses',17,O.ink,'middle'); box(46,422,908,74,N.fill,10); bold(66,445,'Line 1 Keeps Changing',19); txt(66,475,'Lines 0, 2, and 3 stay empty: neither block can go there.',18);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 6372,
+ "state": "finished",
+ "totalMs": 21440,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Two Addresses Fight for One Cache Line\",\n  \"height\": 524,\n  \"program\": \"const N=colors.neutral,K=colors.black,B=colors.blue,P=colors.purple,O=colors.orange; const txt=(x,y,s,z=19,c=K.ink,a='start')=>fig.text(x,y,s,z,c,a); const bold=(x,y,s,z=18,c=K.ink)=>draw('text',{x,y,fill:c,'font-size':z,'font-weight':700,'dominant-baseline':'central'},s); const box=(x,y,width,height,fill,rx=8)=>fig.rect({x,y,width,height,fill,stroke:'none',rx}); const rule=(y)=>fig.line([46,y],[954,y],N.ink,0.65); const X=i=>294+88*i; bold(46,30,'Direct-Mapped Cache',21); txt(46,58,'4 lines · 4 bytes per block · initially empty',18,N.ink); box(46,82,908,45,N.fill); txt(64,104,'$\\\\mathrm{line}=\\\\lfloor\\\\mathrm{byte\\\\ address}/4\\\\rfloor\\\\bmod 4$',19); txt(544,104,'$\\\\mathtt{0x04}:\\\\ 1\\\\bmod 4=1$',18,B.ink); txt(755,104,'$\\\\mathtt{0x14}:\\\\ 5\\\\bmod 4=1$',18,P.ink); bold(46,151,'Read Order',17); fig.arrow([251,151],[954,151],N.ink); box(46,308,908,45,N.fill); const rows=[[181,'Read #'],[217,'Byte Address'],[254,'Result'],[290,'Block Evicted'],[331,'Line 1 After Read']]; for(const [y,s] of rows) bold(57,y,s,17); rule(197); rule(235); rule(272); for(let i=0;i<8;i++){const x=X(i), even=i%2===0, col=even?B:P; txt(x,181,String(i+1),17,N.ink,'middle'); box(x-34,203,68,28,col.fill,6); txt(x,217,even?'0x04':'0x14',18,col.ink,'middle'); txt(x,254,'Miss',18,O.ink,'middle'); txt(x,290,i===0?'None':even?'5':'1',18,i===0?N.ink:even?P.ink:B.ink,'middle'); txt(x,331,even?'Block 1':'Block 5',17,col.ink,'middle');} fig.path([[X(0)-29,359],[X(0)-29,369],[X(1)+29,369],[X(1)+29,359]],N.ink,'none',1.2); fig.path([[X(2)-29,359],[X(2)-29,369],[X(7)+29,369],[X(7)+29,359]],O.ink,'none',1.5); txt((X(0)+X(1))/2,389,'2 compulsory misses',16,N.ink,'middle'); txt((X(2)+X(7))/2,389,'6 conflict misses',17,O.ink,'middle'); box(46,422,908,74,N.fill,10); bold(66,445,'Line 1 Keeps Changing',19); txt(66,475,'Lines 0, 2, and 3 stay empty: neither block can go there.',18);\"\n}",
+ "codeChars": 1850,
+ "helpers": [
+  "arrow",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "title": "Refined Core: Six Fresh Prompts, With and Without the Library",
+ "question": "Starting from the short core, does a refined core (bold text, a labeled box and node, edge-to-edge links, up to four matched views with a stated size; no key, symbol or callout helper) keep Claude and Sol faster than primitives only, and does it stop the first-draw rejections?",
+ "findings": [
+  "Claude drew 6 of 6 figures with the refined core. With the earlier short core it drew 4 of 6: one command passed a palette entry where a color string was required, which the refined core now accepts, and one passed a function where a level was required.",
+  "Against primitives only, the refined core took Claude a median 0.82 times the seconds and 0.82 times the output tokens, lower on 5 of 6 prompts (medians 26 s against 31 s). Code was shorter: 1,998 characters against 2,562.",
+  "The refined core and the earlier short core were equally fast for Claude (26 s and 27 s). The 18% saving is less than half of the 45% the full contract gave in pilot-1.",
+  "Sol was flat: 20 s, 20 s and 21 s for refined core, short core and primitives. Its code was 7% shorter with the refined core than with primitives.",
+  "Use of the new calls in 12 refined-core programs: a text weight in 12, box in 2, node in 1, link in 0, matched views in 0.",
+  "A contract line that told the drawer to compute positions and values in the program made both drawers slower and their code longer (Claude 31 s and 3,086 characters; Sol 23 s). It is not adopted.",
+  "The contract costs input tokens: 1,810 against 1,137 for Claude and 1,162 against 711 for Sol."
+ ],
+ "limits": [
+  "One draw per prompt on six prompts. Draw-to-draw variation is large: one primitives draw took 133 s.",
+  "The clarity grades are Claude's reading of reduced images for its own figures only. Sol's figures and the compute-line arm are not graded. Your glance scores are the reader measure and are not collected yet.",
+  "The mechanical audit only finds text drawn over text and text cut by an edge. It misses labels drawn over lines and shapes."
+ ],
+ "inference": {
+  "bloom": "An absent key can pass the membership test because other keys already set all of its bits.",
+  "integrator-windup": "While the heater is saturated the stored integral keeps growing, and it must drain before the command drops, which causes overshoot.",
+  "voronoi": "The boundary is the set of points at equal distance from both stations: the perpendicular bisector.",
+  "null-space": "Raising one motor command while lowering the other along one direction leaves the measured torque unchanged.",
+  "diffusion": "The hot spot gets lower and wider with time while the total heat stays the same.",
+  "cache-stride": "Addresses that map to the same line evict each other on every read while other lines stay empty."
+ },
+ "grades": {
+  "bloom--core2--claude": {
+   "grade": "clear",
+   "note": "Two inserts and one query point at one bit row; the false positive is boxed."
+  },
+  "integrator-windup--core2--claude": {
+   "grade": "harder",
+   "note": "Three stacked charts are correct. A key and three text cards crowd the right side."
+  },
+  "voronoi--core2--claude": {
+   "grade": "clear",
+   "note": "Car P on the boundary with two equal distances."
+  },
+  "null-space--core2--claude": {
+   "grade": "clear",
+   "note": "Three commands on one line, with stacked bars that reach the same torque."
+  },
+  "diffusion--core2--claude": {
+   "grade": "clear",
+   "note": "Three profiles on one axis. One small label is crossed by a curve."
+  },
+  "cache-stride--core2--claude": {
+   "grade": "clear",
+   "note": "Eight reads all land on line 0; three lines stay empty."
+  },
+  "bloom--primitives--claude": {
+   "grade": "clear",
+   "note": "Same structure as the refined-core figure."
+  },
+  "integrator-windup--primitives--claude": {
+   "grade": "clear",
+   "note": "Plain and clamped controllers side by side with the wound-up integral shaded. Text is small."
+  },
+  "voronoi--primitives--claude": {
+   "grade": "clear",
+   "note": "P on the boundary and Q off it, with a short text column."
+  },
+  "null-space--primitives--claude": {
+   "grade": "harder",
+   "note": "The line and the bars are correct. Labels near the axis collide and the text is small."
+  },
+  "diffusion--primitives--claude": {
+   "grade": "clear",
+   "note": "Three profiles with the rod drawn above."
+  },
+  "cache-stride--primitives--claude": {
+   "grade": "clear",
+   "note": "Eight reads on line 0 with the evictions underlined."
+  }
+ }
+}

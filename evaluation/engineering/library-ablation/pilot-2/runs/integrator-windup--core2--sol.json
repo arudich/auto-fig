@@ -1,0 +1,99 @@
+{
+ "prompt": "integrator-windup",
+ "domain": "Dynamics and control",
+ "passage": "A heater is at full power yet measured temperature is still below its target. Integral error keeps growing even though the actuator cannot respond further. Later the stored integral delays recovery.",
+ "arm": "core2",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "88f271c7774565ffe479a3a5bb122bf8e3b4baa2f3a1459ccd83a0c7f1d9bbcf",
+ "instructionChars": 4602,
+ "started": "2026-12-02T17:55:57.613149+00:00",
+ "usage": {
+  "input_tokens": 1184,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1152,
+  "output_tokens_details": {
+   "reasoning_tokens": 258
+  },
+  "total_tokens": 2336,
+  "attribution": {
+   "items": {
+    "msg_0c1e0bf40c2eb094016b105bae352087d2b5ee7881e9c1aa3c": {
+     "input_tokens": 96,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 96,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0c1e0bf40c2eb094016b105bb7bfc887d2bd10c8ff1ece5908": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 894,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 894
+      }
+     ]
+    },
+    "rs_0c1e0bf40c2eb094016b105bb7a98487d2982a5c91931fc27c": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 258
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1086,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Integral Windup Delays Heater Recovery",
+   "height": 600,
+   "program": "const L=222,R=946,C=482,D=719; const n=colors.neutral,b=colors.blue,p=colors.purple,o=colors.orange,k=colors.black; fig.text(40,29,'The controller keeps adding to its integral even when the heater has no power left to give.',19,k,'start',500); fig.rect({x:C,y:102,width:D-C,height:379,fill:o.fill,rx:0}); fig.text((L+C)/2,76,'Below Target',17,b,'middle',700); fig.text((C+D)/2,76,'Above Target, Still at Full Power',16,o,'middle',700); fig.text((D+R)/2,76,'Power Backs Off',17,k,'middle',700); fig.guide([C,102],[C,500],n); fig.guide([D,102],[D,500],n); [222,358].forEach(y=>fig.line([40,y],[R,y],n.fill,2)); fig.text(40,138,'Temperature',20,b,'start',700); fig.text(40,165,'Target − measured',15,n,'start',500); fig.text(40,188,'$=\\\\,$ error',15,n,'start',500); fig.guide([L,152],[R,152],n); fig.text(941,172,'Target',15,n,'end',600); draw('path',{d:'M 222 200 C 323 200 388 192 482 152 C 583 109 662 107 719 112 C 763 116 790 136 837 146 C 870 153 912 152 946 152',fill:'none',stroke:b.ink,'stroke-width':4,'stroke-linecap':'round'}); fig.circle(C,152,5,b); fig.text(40,274,'Stored Integral',20,p,'start',700); fig.text(40,301,'$I=K_i\\\\int e\\\\,dt$',17,n,'start',500); draw('path',{d:'M 222 327 C 312 309 409 254 482 254 C 552 254 639 278 719 301 C 800 324 868 331 946 331',fill:'none',stroke:p.ink,'stroke-width':4,'stroke-linecap':'round'}); fig.circle(C,254,5,p); fig.text(330,253,'Builds up',16,p,'middle',700); fig.text(620,322,'Unwinds',16,p,'middle',700); fig.text(40,405,'Heater Power',20,o,'start',700); fig.text(40,432,'Actual output',15,n,'start',500); fig.guide([L,401],[R,401],n); fig.text(941,387,'100% limit',15,n,'end',600); draw('path',{d:'M 222 401 L 719 401 C 755 412 785 443 826 451 C 864 459 895 454 946 454',fill:'none',stroke:o.ink,'stroke-width':5,'stroke-linecap':'round'}); fig.circle(D,401,5,o); fig.text(348,428,'Pinned at full power',16,o,'middle',700); fig.arrow([L,500],[R,500],n); fig.text(C,524,'Error changes sign',16,k,'middle',700); fig.text(D,524,'Output leaves limit',16,k,'middle',700); fig.text(R,524,'Time',16,n,'end',600); fig.line([C,550],[D,550],o,2); fig.line([C,544],[C,556],o,2); fig.line([D,544],[D,556],o,2); fig.text((C+D)/2,576,'Stored integral delays the power cut',17,o,'middle',700);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 10184,
+ "state": "finished",
+ "totalMs": 24960,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Integral Windup Delays Heater Recovery\",\n  \"height\": 600,\n  \"program\": \"const L=222,R=946,C=482,D=719; const n=colors.neutral,b=colors.blue,p=colors.purple,o=colors.orange,k=colors.black; fig.text(40,29,'The controller keeps adding to its integral even when the heater has no power left to give.',19,k,'start',500); fig.rect({x:C,y:102,width:D-C,height:379,fill:o.fill,rx:0}); fig.text((L+C)/2,76,'Below Target',17,b,'middle',700); fig.text((C+D)/2,76,'Above Target, Still at Full Power',16,o,'middle',700); fig.text((D+R)/2,76,'Power Backs Off',17,k,'middle',700); fig.guide([C,102],[C,500],n); fig.guide([D,102],[D,500],n); [222,358].forEach(y=>fig.line([40,y],[R,y],n.fill,2)); fig.text(40,138,'Temperature',20,b,'start',700); fig.text(40,165,'Target − measured',15,n,'start',500); fig.text(40,188,'$=\\\\\\\\,$ error',15,n,'start',500); fig.guide([L,152],[R,152],n); fig.text(941,172,'Target',15,n,'end',600); draw('path',{d:'M 222 200 C 323 200 388 192 482 152 C 583 109 662 107 719 112 C 763 116 790 136 837 146 C 870 153 912 152 946 152',fill:'none',stroke:b.ink,'stroke-width':4,'stroke-linecap':'round'}); fig.circle(C,152,5,b); fig.text(40,274,'Stored Integral',20,p,'start',700); fig.text(40,301,'$I=K_i\\\\\\\\int e\\\\\\\\,dt$',17,n,'start',500); draw('path',{d:'M 222 327 C 312 309 409 254 482 254 C 552 254 639 278 719 301 C 800 324 868 331 946 331',fill:'none',stroke:p.ink,'stroke-width':4,'stroke-linecap':'round'}); fig.circle(C,254,5,p); fig.text(330,253,'Builds up',16,p,'middle',700); fig.text(620,322,'Unwinds',16,p,'middle',700); fig.text(40,405,'Heater Power',20,o,'start',700); fig.text(40,432,'Actual output',15,n,'start',500); fig.guide([L,401],[R,401],n); fig.text(941,387,'100% limit',15,n,'end',600); draw('path',{d:'M 222 401 L 719 401 C 755 412 785 443 826 451 C 864 459 895 454 946 454',fill:'none',stroke:o.ink,'stroke-width':5,'stroke-linecap':'round'}); fig.circle(D,401,5,o); fig.text(348,428,'Pinned at full power',16,o,'middle',700); fig.arrow([L,500],[R,500],n); fig.text(C,524,'Error changes sign',16,k,'middle',700); fig.text(D,524,'Output leaves limit',16,k,'middle',700); fig.text(R,524,'Time',16,n,'end',600); fig.line([C,550],[D,550],o,2); fig.line([C,544],[C,556],o,2); fig.line([D,544],[D,556],o,2); fig.text((C+D)/2,576,'Stored integral delays the power cut',17,o,'middle',700);\"\n}",
+ "codeChars": 2238,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "line",
+  "rect",
+  "text"
+ ]
+}

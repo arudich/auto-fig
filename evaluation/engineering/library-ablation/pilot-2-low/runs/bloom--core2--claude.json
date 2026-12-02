@@ -1,0 +1,43 @@
+{
+ "prompt": "bloom",
+ "domain": "Algorithms and data structures",
+ "passage": "Insert two keys into a small Bloom filter. Show one absent key that passes the membership test anyway.",
+ "arm": "core2",
+ "model": "claude-opus-5-5",
+ "effort": "low",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "88f271c7774565ffe479a3a5bb122bf8e3b4baa2f3a1459ccd83a0c7f1d9bbcf",
+ "instructionChars": 4602,
+ "started": "2026-12-02T17:59:26.813822+00:00",
+ "usage": {
+  "input_tokens": 112,
+  "output_tokens": 1388,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1686
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "A Bloom Filter Can Say “Maybe” to a Key It Never Saw",
+   "height": 600,
+   "program": "const x0=150,cw=70,top=270,ch=64;const cx=i=>x0+cw*i+cw/2;\nconst cat=[1,4,7],dog=[3,4,8],owl=[1,3,8];\nconst set=new Set([...cat,...dog]);\nfig.text(500,40,'Bit array: $m=10$ bits, $k=3$ hash functions per key',17,colors.neutral.ink,'middle',500);\nconst cb=fig.box([190,75,220,56],'insert “cat” → bits 1, 4, 7',colors.blue);\nconst db=fig.box([590,75,220,56],'insert “dog” → bits 3, 4, 8',colors.teal);\nfor(const i of cat)fig.arrow([300,133],[cx(i)-6,top-30],colors.blue.ink);\nfor(const i of dog)fig.arrow([700,133],[cx(i)+6,top-30],colors.teal.ink);\nfor(let i=0;i<10;i++){const on=set.has(i);fig.rect({x:x0+cw*i,y:top,width:cw,height:ch,fill:on?colors.purple.fill:'#ffffff',stroke:colors.black.ink,rx:3});fig.text(cx(i),top+ch/2,on?'1':'0',24,on?colors.purple.ink:colors.neutral.ink,'middle',700);fig.text(cx(i),top-14,String(i),13,colors.neutral.ink,'middle',500);}\nfig.text(x0-14,top+ch/2,'bits',15,colors.neutral.ink,'end',500);\nconst ob=fig.box([340,440,320,60],'query “owl” (never inserted) → bits 1, 3, 8',colors.orange);\nfor(const i of owl){fig.arrow([500,438],[cx(i),top+ch+6],colors.orange.ink);fig.text(cx(i)+18,top+ch+22,'✓',18,colors.orange.ink,'middle',700);}\nfig.textBox([150,515,700,70],'All three of owl’s bits are already 1 (set by cat and dog), so the test answers “probably present”: a false positive. A 0 at any probed bit would prove a key absent.',{size:16,color:colors.black.ink,weight:500,align:'center'});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 7701,
+ "state": "finished",
+ "totalMs": 14707,
+ "rawOutput": "```json\n{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"A Bloom Filter Can Say “Maybe” to a Key It Never Saw\",\"height\":600,\"program\":\"const x0=150,cw=70,top=270,ch=64;const cx=i=>x0+cw*i+cw/2;\\nconst cat=[1,4,7],dog=[3,4,8],owl=[1,3,8];\\nconst set=new Set([...cat,...dog]);\\nfig.text(500,40,'Bit array: $m=10$ bits, $k=3$ hash functions per key',17,colors.neutral.ink,'middle',500);\\nconst cb=fig.box([190,75,220,56],'insert “cat” → bits 1, 4, 7',colors.blue);\\nconst db=fig.box([590,75,220,56],'insert “dog” → bits 3, 4, 8',colors.teal);\\nfor(const i of cat)fig.arrow([300,133],[cx(i)-6,top-30],colors.blue.ink);\\nfor(const i of dog)fig.arrow([700,133],[cx(i)+6,top-30],colors.teal.ink);\\nfor(let i=0;i<10;i++){const on=set.has(i);fig.rect({x:x0+cw*i,y:top,width:cw,height:ch,fill:on?colors.purple.fill:'#ffffff',stroke:colors.black.ink,rx:3});fig.text(cx(i),top+ch/2,on?'1':'0',24,on?colors.purple.ink:colors.neutral.ink,'middle',700);fig.text(cx(i),top-14,String(i),13,colors.neutral.ink,'middle',500);}\\nfig.text(x0-14,top+ch/2,'bits',15,colors.neutral.ink,'end',500);\\nconst ob=fig.box([340,440,320,60],'query “owl” (never inserted) → bits 1, 3, 8',colors.orange);\\nfor(const i of owl){fig.arrow([500,438],[cx(i),top+ch+6],colors.orange.ink);fig.text(cx(i)+18,top+ch+22,'✓',18,colors.orange.ink,'middle',700);}\\nfig.textBox([150,515,700,70],'All three of owl’s bits are already 1 (set by cat and dog), so the test answers “probably present”: a false positive. A 0 at any probed bit would prove a key absent.',{size:16,color:colors.black.ink,weight:500,align:'center'});\"}\n```",
+ "costUsd": 0.0285,
+ "fencesStripped": true,
+ "codeChars": 1428,
+ "helpers": [
+  "arrow",
+  "box",
+  "rect",
+  "text"
+ ]
+}

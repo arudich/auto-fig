@@ -1,0 +1,105 @@
+{
+ "prompt": "integrator-windup",
+ "domain": "Dynamics and control",
+ "passage": "A heater is at full power yet measured temperature is still below its target. Integral error keeps growing even though the actuator cannot respond further. Later the stored integral delays recovery.",
+ "arm": "core3",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "432ae7fd5a17e0f3399d44bc850ed0884bd6ca7e52b7a6dd5c16b84ee0f85b29",
+ "instructionChars": 4727,
+ "started": "2026-12-02T17:58:36.594203+00:00",
+ "usage": {
+  "input_tokens": 1208,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 2168,
+  "output_tokens_details": {
+   "reasoning_tokens": 956
+  },
+  "total_tokens": 3376,
+  "attribution": {
+   "items": {
+    "msg_0f1c96c0e4069831016b105c4d1bd087d2b16edf9488d8e7dc": {
+     "input_tokens": 96,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 96,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0f1c96c0e4069831016b105c67073887d2a4172b6216896a55": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 1212,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 1212
+      }
+     ]
+    },
+    "rs_0f1c96c0e4069831016b105c5b733887d2b30db864486b7afa": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_0f1c96c0e4069831016b105c66f43887d28a3d87d255d3f3d7": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 440
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1110,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Heater Saturation Causes Integral Windup",
+   "height": 658,
+   "program": "const L=92,R=w-42,W=R-L,end=22,dt=.02,target=60,loadOff=5; let T=54,I=.42,cross=null,release=null; const data=[]; for(let k=0;k<=Math.round(end/dt);k++){const t=k*dt,e=target-T,request=.14*e+I,power=Math.max(0,Math.min(1,request)); if(cross===null&&e<=0)cross=t; if(cross!==null&&release===null&&request<1)release=t; data.push({t,T,I,request,power}); T+=dt*((40-T)/4+6.25*power-(t<loadOff?2.5:0)); I+=dt*.04*e;} const x=t=>L+W*t/end, X=x(cross), Z=x(release); fig.text(L,24,'A temperature controller asks for more heat than the heater can deliver.',19,colors.neutral,'start',500); fig.text(x(loadOff)-9,65,'Heat load eases',15,colors.neutral,'end',600); fig.text(X,65,'Target reached',15,colors.blue,'middle',700); fig.text(Z,65,'Power starts to fall',15,colors.orange,'middle',700); const by=89; fig.line([X,by],[Z,by],colors.orange,2); for(const a of [X,Z])fig.line([a,by-5],[a,by+5],colors.orange,2); const mid=(X+Z)/2; fig.rect({x:mid-74,y:by-10,width:148,height:20,fill:colors.orange.fill,rx:8}); fig.text(mid,by,'Still at 100% power',14,colors.orange,'middle',700); const rows=[{top:134,min:52,max:67,ticks:[55,60,65],title:'Measured Temperature (°C)'},{top:306,min:0,max:250,ticks:[0,100,200],title:'Heater Power (% of Maximum)'},{top:478,min:0,max:200,ticks:[0,100,200],title:'Stored Integral (% of Maximum Power)'}],H=106; const y=(r,v)=>r.top+H*(r.max-v)/(r.max-r.min); const plot=(r,key,c,s=1,width=3.5)=>fig.path(data.map(d=>[x(d.t),y(r,d[key]*s)]),c,'none',width); for(const r of rows){fig.text(L,r.top-16,r.title,19,colors.black,'start',700); fig.rect({x:X,y:r.top,width:Z-X,height:H,fill:colors.orange.fill}); for(const v of r.ticks){fig.line([L,y(r,v)],[R,y(r,v)],colors.neutral.fill,1);fig.text(L-12,y(r,v),String(v),14,colors.neutral,'end',500);} for(const t of [loadOff,cross,release])fig.guide([x(t),r.top],[x(t),r.top+H],t===loadOff?colors.neutral:colors.orange); fig.line([L,r.top],[L,r.top+H],colors.neutral,1);fig.line([L,r.top+H],[R,r.top+H],colors.neutral,1);} const [a,b,c]=rows; fig.guide([L,y(a,target)],[R,y(a,target)],colors.blue); plot(a,'T',colors.blue); fig.circle(X,y(a,target),4.8,colors.blue); fig.text(R-8,y(a,target)+19,`${target} °C target`,14,colors.blue,'end',700); const keyY=b.top-16; for(const [kx,label,col] of [[R-292,'Requested power',colors.purple],[R-133,'Actual power',colors.orange]]){fig.line([kx,keyY],[kx+23,keyY],col,3.5);fig.text(kx+30,keyY,label,15,col,'start',700);} fig.guide([L,y(b,100)],[R,y(b,100)],colors.orange); plot(b,'request',colors.purple,100,4); plot(b,'power',colors.orange,100,3); fig.circle(Z,y(b,100),4.8,colors.orange); fig.text(R-8,y(b,100)-13,'100% ceiling',14,colors.orange,'end',700); plot(c,'I',colors.teal,100); const peak=data[Math.round(cross/dt)]; fig.circle(X,y(c,peak.I*100),4.8,colors.teal); fig.text(R,c.top-16,'Integral grows while temperature is below target',15,colors.teal,'end',600); const base=c.top+H; for(let t=0;t<=end;t+=2){fig.line([x(t),base],[x(t),base+5],colors.neutral,1);fig.text(x(t),base+17,String(t),13,colors.neutral,'middle',500);} fig.text((L+R)/2,base+39,'Time (min) · Illustrative PI response',14,colors.neutral,'middle',500); fig.text((L+R)/2,base+61,'Even above target, the heater stays at full power until the stored integral unwinds enough.',16,colors.black,'middle',600);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 26434,
+ "state": "finished",
+ "totalMs": 44632,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Heater Saturation Causes Integral Windup\",\n  \"height\": 658,\n  \"program\": \"const L=92,R=w-42,W=R-L,end=22,dt=.02,target=60,loadOff=5; let T=54,I=.42,cross=null,release=null; const data=[]; for(let k=0;k<=Math.round(end/dt);k++){const t=k*dt,e=target-T,request=.14*e+I,power=Math.max(0,Math.min(1,request)); if(cross===null&&e<=0)cross=t; if(cross!==null&&release===null&&request<1)release=t; data.push({t,T,I,request,power}); T+=dt*((40-T)/4+6.25*power-(t<loadOff?2.5:0)); I+=dt*.04*e;} const x=t=>L+W*t/end, X=x(cross), Z=x(release); fig.text(L,24,'A temperature controller asks for more heat than the heater can deliver.',19,colors.neutral,'start',500); fig.text(x(loadOff)-9,65,'Heat load eases',15,colors.neutral,'end',600); fig.text(X,65,'Target reached',15,colors.blue,'middle',700); fig.text(Z,65,'Power starts to fall',15,colors.orange,'middle',700); const by=89; fig.line([X,by],[Z,by],colors.orange,2); for(const a of [X,Z])fig.line([a,by-5],[a,by+5],colors.orange,2); const mid=(X+Z)/2; fig.rect({x:mid-74,y:by-10,width:148,height:20,fill:colors.orange.fill,rx:8}); fig.text(mid,by,'Still at 100% power',14,colors.orange,'middle',700); const rows=[{top:134,min:52,max:67,ticks:[55,60,65],title:'Measured Temperature (°C)'},{top:306,min:0,max:250,ticks:[0,100,200],title:'Heater Power (% of Maximum)'},{top:478,min:0,max:200,ticks:[0,100,200],title:'Stored Integral (% of Maximum Power)'}],H=106; const y=(r,v)=>r.top+H*(r.max-v)/(r.max-r.min); const plot=(r,key,c,s=1,width=3.5)=>fig.path(data.map(d=>[x(d.t),y(r,d[key]*s)]),c,'none',width); for(const r of rows){fig.text(L,r.top-16,r.title,19,colors.black,'start',700); fig.rect({x:X,y:r.top,width:Z-X,height:H,fill:colors.orange.fill}); for(const v of r.ticks){fig.line([L,y(r,v)],[R,y(r,v)],colors.neutral.fill,1);fig.text(L-12,y(r,v),String(v),14,colors.neutral,'end',500);} for(const t of [loadOff,cross,release])fig.guide([x(t),r.top],[x(t),r.top+H],t===loadOff?colors.neutral:colors.orange); fig.line([L,r.top],[L,r.top+H],colors.neutral,1);fig.line([L,r.top+H],[R,r.top+H],colors.neutral,1);} const [a,b,c]=rows; fig.guide([L,y(a,target)],[R,y(a,target)],colors.blue); plot(a,'T',colors.blue); fig.circle(X,y(a,target),4.8,colors.blue); fig.text(R-8,y(a,target)+19,`${target} °C target`,14,colors.blue,'end',700); const keyY=b.top-16; for(const [kx,label,col] of [[R-292,'Requested power',colors.purple],[R-133,'Actual power',colors.orange]]){fig.line([kx,keyY],[kx+23,keyY],col,3.5);fig.text(kx+30,keyY,label,15,col,'start',700);} fig.guide([L,y(b,100)],[R,y(b,100)],colors.orange); plot(b,'request',colors.purple,100,4); plot(b,'power',colors.orange,100,3); fig.circle(Z,y(b,100),4.8,colors.orange); fig.text(R-8,y(b,100)-13,'100% ceiling',14,colors.orange,'end',700); plot(c,'I',colors.teal,100); const peak=data[Math.round(cross/dt)]; fig.circle(X,y(c,peak.I*100),4.8,colors.teal); fig.text(R,c.top-16,'Integral grows while temperature is below target',15,colors.teal,'end',600); const base=c.top+H; for(let t=0;t<=end;t+=2){fig.line([x(t),base],[x(t),base+5],colors.neutral,1);fig.text(x(t),base+17,String(t),13,colors.neutral,'middle',500);} fig.text((L+R)/2,base+39,'Time (min) · Illustrative PI response',14,colors.neutral,'middle',500); fig.text((L+R)/2,base+61,'Even above target, the heater stays at full power until the stored integral unwinds enough.',16,colors.black,'middle',600);\"\n}",
+ "codeChars": 3289,
+ "helpers": [
+  "circle",
+  "guide",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

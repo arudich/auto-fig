@@ -113,11 +113,12 @@ CLAUDE_MODEL = os.getenv("AUTOFIG_CLAUDE_MODEL", "claude-opus-5-5")
 
 
 def stream_anthropic(prompt, on_usage=None, *, instructions, model=None, effort="medium",
-                     time_limit=None, output_limit=64000, preview_png=None):
+                     time_limit=None, output_limit=64000, preview_png=None, on_thinking=None):
     """Stream Claude text deltas for the same instructions and input the OpenAI drawer receives.
 
     Thinking is adaptive and its text is not returned; only the visible answer reaches the
     drawing parser. The instructions are a cacheable prefix shared by every draw on a contract.
+    A diagnostic caller can pass on_thinking to receive the summarized thinking text.
     """
     import anthropic
     import claude_auth
@@ -129,6 +130,8 @@ def stream_anthropic(prompt, on_usage=None, *, instructions, model=None, effort=
                    system=[{"type": "text", "text": instructions, "cache_control": {"type": "ephemeral"}}],
                    thinking={"type": "adaptive"}, output_config={"effort": effort},
                    messages=[{"role": "user", "content": prompt}])
+    if on_thinking is not None:
+        request["thinking"]["display"] = "summarized"
     if preview_png is not None:
         # The rendered parent figure follows the text, as it does in the Sol request.
         request["messages"][0]["content"] = [
@@ -142,6 +145,9 @@ def stream_anthropic(prompt, on_usage=None, *, instructions, model=None, effort=
                     raise TimeoutError(f"Claude reached the {time_limit:.0f}-second drawing limit.")
                 if event.type == "content_block_delta" and event.delta.type == "text_delta":
                     yield event.delta.text
+                elif (on_thinking is not None and event.type == "content_block_delta"
+                      and event.delta.type == "thinking_delta"):
+                    on_thinking(event.delta.thinking)
             final = stream.get_final_message()
     except anthropic.AuthenticationError:
         raise ValueError("Anthropic rejected the saved Claude API key.")

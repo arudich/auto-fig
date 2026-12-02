@@ -43,7 +43,7 @@ def cost(usage):
     return sum((usage.get(key) or 0) * price for key, price in PRICE.items()) / 1e6
 
 
-def attempt(study, prompt, arm, model, effort, cap):
+def attempt(study, prompt, arm, model, effort, cap, thinking=False):
     out = study / 'runs' / f"{prompt['id']}--{arm}--{model}.json"
     if out.exists():
         return json.loads(out.read_text())
@@ -59,8 +59,11 @@ def attempt(study, prompt, arm, model, effort, cap):
         with SPEND:
             if spent[0] >= cap:
                 return dict(record, state='skipped', error='Spend cap reached before this draw.')
+        if thinking:  # Diagnostic: keep Claude's summarized thinking beside the draw.
+            record['thinkingSummary'] = []
         chunks = stream_anthropic(context, record['usage'].update, instructions=instructions, model=name,
-                                  effort=effort, time_limit=300)
+                                  effort=effort, time_limit=300,
+                                  on_thinking=record['thinkingSummary'].append if thinking else None)
     else:
         chunks = stream_http('direct', context, record['usage'].update, model=name,
                              instructions_override=instructions, time_limit=300)
@@ -75,6 +78,8 @@ def attempt(study, prompt, arm, model, effort, cap):
     except Exception as error:
         record.update(state='failed', error=str(error) or type(error).__name__)
     record.update(totalMs=round((time.perf_counter() - started) * 1000), rawOutput=''.join(raw))
+    if thinking and 'thinkingSummary' in record:
+        record['thinkingSummary'] = ''.join(record['thinkingSummary'])
     if model == 'claude':
         record['costUsd'] = round(cost(record['usage']), 4)
         with SPEND:
@@ -133,6 +138,8 @@ def main():
     parser.add_argument('--effort', default='medium')
     parser.add_argument('--cap', type=float, default=3.0, help='Stop new Claude draws after this many dollars.')
     parser.add_argument('--workers', type=int, default=6)
+    parser.add_argument('--thinking', action='store_true',
+                        help="Diagnostic: also save Claude's summarized thinking. Keep such runs out of timing claims.")
     args = parser.parse_args()
     if args.replay:
         return replay(args.study)
@@ -142,7 +149,7 @@ def main():
         spent[0] += 0 if saved.get('replayOf') else saved.get('costUsd') or 0
     jobs = [(bank[p], arm, model) for model in args.models for p in args.prompts for arm in args.arms]
     with ThreadPoolExecutor(args.workers) as pool:
-        list(pool.map(lambda job: attempt(args.study, *job, args.effort, args.cap), jobs))
+        list(pool.map(lambda job: attempt(args.study, *job, args.effort, args.cap, args.thinking), jobs))
     print('Claude spend so far: $%.2f' % spent[0])
 
 

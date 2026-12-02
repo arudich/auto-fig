@@ -1,0 +1,39 @@
+{
+ "prompt": "voronoi",
+ "domain": "Geometry and analysis",
+ "passage": "Where does the boundary between two nearest charging stations lie?",
+ "arm": "core2",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "88f271c7774565ffe479a3a5bb122bf8e3b4baa2f3a1459ccd83a0c7f1d9bbcf",
+ "instructionChars": 4602,
+ "started": "2026-12-02T17:54:35.893698+00:00",
+ "usage": {
+  "input_tokens": 84,
+  "output_tokens": 2246,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1686
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "The Boundary Is the Perpendicular Bisector",
+   "height": 600,
+   "program": "const L=40,T=60,R=960,B=560;\nconst top=[400,60], bot=[566.7,560];\nfig.path([[L,T],top,bot,[L,B]],colors.blue.ink,colors.blue.fill,0);\nfig.path([top,[R,T],[R,B],bot],colors.teal.ink,colors.teal.fill,0);\nfig.rect({x:L,y:T,width:R-L,height:B-T,fill:'none',stroke:colors.neutral.ink,rx:6});\nconst A=[300,360], Bs=[660,240], M=[480,300];\n// segment AB with equal-half ticks\nfig.line(A,Bs,colors.neutral.ink,2);\nfor(const c of [[390,330],[570,270]]){fig.line([c[0]-3.2,c[1]-9.5],[c[0]+3.2,c[1]+9.5],colors.neutral.ink,2);}\n// boundary\nfig.line(top,bot,colors.black.ink,3);\n// right angle marker\nfig.path([[493.3,295.6],[497.7,308.9],[484.4,313.3]],colors.black.ink,'none',1.5);\n// car P on boundary\nconst P=[430,150];\nfig.guide(P,A,colors.orange.ink);\nfig.guide(P,Bs,colors.orange.ink);\nfig.text(352,245,'2.5 km',15,colors.orange.ink,'end',600);\nfig.text(562,183,'2.5 km',15,colors.orange.ink,'start',600);\nfig.circle(P[0],P[1],9,colors.orange.ink);\nfig.text(414,128,'Car P',16,colors.orange.ink,'end',700);\nfig.node(A,'A',colors.blue,22);\nfig.node(Bs,'B',colors.teal,22);\nfig.text(300,400,'Station A',15,colors.blue.ink,'middle',700);\nfig.text(660,200,'Station B',15,colors.teal.ink,'middle',700);\nfig.textBox([630,80,310,80],'Car P is on the boundary: $|PA| = |PB|$, so both stations are equally near.',{size:15,color:colors.black.ink,weight:500,align:'left'});\nfig.text(580,468,'Boundary: every point equidistant from A and B',15,colors.black.ink,'start',600);\nfig.text(588,490,'crosses AB at its midpoint, at 90°',14,colors.black.ink,'start',500);\nfig.text(70,535,'Closer to A: drive to A',16,colors.blue.ink,'start',700);\nfig.text(930,535,'Closer to B: drive to B',16,colors.teal.ink,'end',700);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 15842,
+ "state": "finished",
+ "totalMs": 23262,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"The Boundary Is the Perpendicular Bisector\",\"height\":600,\"program\":\"const L=40,T=60,R=960,B=560;\\nconst top=[400,60], bot=[566.7,560];\\nfig.path([[L,T],top,bot,[L,B]],colors.blue.ink,colors.blue.fill,0);\\nfig.path([top,[R,T],[R,B],bot],colors.teal.ink,colors.teal.fill,0);\\nfig.rect({x:L,y:T,width:R-L,height:B-T,fill:'none',stroke:colors.neutral.ink,rx:6});\\nconst A=[300,360], Bs=[660,240], M=[480,300];\\n// segment AB with equal-half ticks\\nfig.line(A,Bs,colors.neutral.ink,2);\\nfor(const c of [[390,330],[570,270]]){fig.line([c[0]-3.2,c[1]-9.5],[c[0]+3.2,c[1]+9.5],colors.neutral.ink,2);}\\n// boundary\\nfig.line(top,bot,colors.black.ink,3);\\n// right angle marker\\nfig.path([[493.3,295.6],[497.7,308.9],[484.4,313.3]],colors.black.ink,'none',1.5);\\n// car P on boundary\\nconst P=[430,150];\\nfig.guide(P,A,colors.orange.ink);\\nfig.guide(P,Bs,colors.orange.ink);\\nfig.text(352,245,'2.5 km',15,colors.orange.ink,'end',600);\\nfig.text(562,183,'2.5 km',15,colors.orange.ink,'start',600);\\nfig.circle(P[0],P[1],9,colors.orange.ink);\\nfig.text(414,128,'Car P',16,colors.orange.ink,'end',700);\\nfig.node(A,'A',colors.blue,22);\\nfig.node(Bs,'B',colors.teal,22);\\nfig.text(300,400,'Station A',15,colors.blue.ink,'middle',700);\\nfig.text(660,200,'Station B',15,colors.teal.ink,'middle',700);\\nfig.textBox([630,80,310,80],'Car P is on the boundary: $|PA| = |PB|$, so both stations are equally near.',{size:15,color:colors.black.ink,weight:500,align:'left'});\\nfig.text(580,468,'Boundary: every point equidistant from A and B',15,colors.black.ink,'start',600);\\nfig.text(588,490,'crosses AB at its midpoint, at 90°',14,colors.black.ink,'start',500);\\nfig.text(70,535,'Closer to A: drive to A',16,colors.blue.ink,'start',700);\\nfig.text(930,535,'Closer to B: drive to B',16,colors.teal.ink,'end',700);\"}",
+ "costUsd": 0.0456,
+ "codeChars": 1694,
+ "helpers": [
+  "line"
+ ]
+}

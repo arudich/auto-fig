@@ -1,0 +1,41 @@
+{
+ "prompt": "null-space",
+ "domain": "Linear algebra",
+ "passage": "Two motors contribute to the same output torque. Increasing one command while decreasing the other can leave that torque unchanged. A whole family of commands gives the same measured output.",
+ "arm": "core",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "7daba0de1aea2c2ed55a0cc81406a79c46be5b5ccf2b68a955f1d9d9b323e729",
+ "instructionChars": 4577,
+ "started": "2026-12-02T17:54:56.471392+00:00",
+ "usage": {
+  "input_tokens": 152,
+  "output_tokens": 2377,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1709
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Many Command Pairs Produce One Torque",
+   "height": 580,
+   "program": "const f=fig.axes([30,50,540,440],{x:[0,4],y:[0,8],title:\"Command space: every point on the line gives 6 N·m\",xLabel:\"Motor 1 command $u_1$\",yLabel:\"Motor 2 command $u_2$\",xTicks:[0,1,2,3,4],yTicks:[0,2,4,6,8]});\nf.guide([0,4],[2,0],colors.neutral.ink);\nf.guide([0,8],[4,0],colors.neutral.ink);\nfig.callout(f.at(0.3,3.4),\"$\\\\tau=4$\",colors.neutral.ink);\nfig.callout(f.at(3.4,1.2),\"$\\\\tau=8$\",colors.neutral.ink);\nf.line([0,6],[3,0],colors.purple.ink,4);\nconst pts=[[\"A\",0.5,5],[\"B\",1.5,3],[\"C\",2.5,1]];\npts.forEach(p=>{const q=f.at(p[1],p[2]);fig.circle(q[0],q[1],9,colors.purple.ink);fig.text(q[0]-16,q[1]-16,p[0],20,colors.purple.ink,\"end\");});\nf.arrow([1.35,4.2],[2.35,2.2],colors.red.ink);\nfig.callout(f.at(2.1,3.4),\"raise $u_1$, lower $u_2$\",colors.red.ink);\nfig.textBox([f.at(2.2,7.8)[0],f.at(2.2,7.8)[1],210,80],\"$\\\\tau = 2u_1 + u_2$\\nPurple line: $\\\\tau = 6$ N·m\",{size:18,color:colors.black.ink,weight:700,align:\"left\"});\nconst g=fig.axes([640,50,340,440],{x:[0,3],y:[0,8],title:\"Measured torque for A, B, C\",xLabel:\"Command pair\",yLabel:\"Torque (N·m)\",xTicks:[],yTicks:[0,2,4,6,8]});\npts.forEach((p,i)=>{const c=0.5+i,a=c-0.28,b=c+0.28,m1=2*p[1];\ng.path([[a,0],[b,0],[b,m1],[a,m1]],colors.blue.ink,colors.blue.fill,2);\ng.path([[a,m1],[b,m1],[b,6],[a,6]],colors.orange.ink,colors.orange.fill,2);\nconst t=g.at(c,6.6);fig.text(t[0],t[1],p[0],20,colors.purple.ink,\"middle\");\nconst s=g.at(c,m1/2);fig.text(s[0],s[1],String(m1),16,colors.blue.ink,\"middle\");\nconst s2=g.at(c,(m1+6)/2);fig.text(s2[0],s2[1],String(6-m1),16,colors.orange.ink,\"middle\");});\ng.guide([0,6],[3,6],colors.purple.ink);\nconst r=g.at(1.5,7.4);fig.text(r[0],r[1],\"all read $\\\\tau = 6$ N·m\",17,colors.purple.ink,\"middle\");\nfig.legend([640,520,340,44],[[\"dot\",\"Motor 1 share $2u_1$\",colors.blue.ink],[\"dot\",\"Motor 2 share $u_2$\",colors.orange.ink]],{columns:2});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 13462,
+ "state": "finished",
+ "totalMs": 22668,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Many Command Pairs Produce One Torque\",\"height\":580,\"program\":\"const f=fig.axes([30,50,540,440],{x:[0,4],y:[0,8],title:\\\"Command space: every point on the line gives 6 N·m\\\",xLabel:\\\"Motor 1 command $u_1$\\\",yLabel:\\\"Motor 2 command $u_2$\\\",xTicks:[0,1,2,3,4],yTicks:[0,2,4,6,8]});\\nf.guide([0,4],[2,0],colors.neutral.ink);\\nf.guide([0,8],[4,0],colors.neutral.ink);\\nfig.callout(f.at(0.3,3.4),\\\"$\\\\\\\\tau=4$\\\",colors.neutral.ink);\\nfig.callout(f.at(3.4,1.2),\\\"$\\\\\\\\tau=8$\\\",colors.neutral.ink);\\nf.line([0,6],[3,0],colors.purple.ink,4);\\nconst pts=[[\\\"A\\\",0.5,5],[\\\"B\\\",1.5,3],[\\\"C\\\",2.5,1]];\\npts.forEach(p=>{const q=f.at(p[1],p[2]);fig.circle(q[0],q[1],9,colors.purple.ink);fig.text(q[0]-16,q[1]-16,p[0],20,colors.purple.ink,\\\"end\\\");});\\nf.arrow([1.35,4.2],[2.35,2.2],colors.red.ink);\\nfig.callout(f.at(2.1,3.4),\\\"raise $u_1$, lower $u_2$\\\",colors.red.ink);\\nfig.textBox([f.at(2.2,7.8)[0],f.at(2.2,7.8)[1],210,80],\\\"$\\\\\\\\tau = 2u_1 + u_2$\\\\nPurple line: $\\\\\\\\tau = 6$ N·m\\\",{size:18,color:colors.black.ink,weight:700,align:\\\"left\\\"});\\nconst g=fig.axes([640,50,340,440],{x:[0,3],y:[0,8],title:\\\"Measured torque for A, B, C\\\",xLabel:\\\"Command pair\\\",yLabel:\\\"Torque (N·m)\\\",xTicks:[],yTicks:[0,2,4,6,8]});\\npts.forEach((p,i)=>{const c=0.5+i,a=c-0.28,b=c+0.28,m1=2*p[1];\\ng.path([[a,0],[b,0],[b,m1],[a,m1]],colors.blue.ink,colors.blue.fill,2);\\ng.path([[a,m1],[b,m1],[b,6],[a,6]],colors.orange.ink,colors.orange.fill,2);\\nconst t=g.at(c,6.6);fig.text(t[0],t[1],p[0],20,colors.purple.ink,\\\"middle\\\");\\nconst s=g.at(c,m1/2);fig.text(s[0],s[1],String(m1),16,colors.blue.ink,\\\"middle\\\");\\nconst s2=g.at(c,(m1+6)/2);fig.text(s2[0],s2[1],String(6-m1),16,colors.orange.ink,\\\"middle\\\");});\\ng.guide([0,6],[3,6],colors.purple.ink);\\nconst r=g.at(1.5,7.4);fig.text(r[0],r[1],\\\"all read $\\\\\\\\tau = 6$ N·m\\\",17,colors.purple.ink,\\\"middle\\\");\\nfig.legend([640,520,340,44],[[\\\"dot\\\",\\\"Motor 1 share $2u_1$\\\",colors.blue.ink],[\\\"dot\\\",\\\"Motor 2 share $u_2$\\\",colors.orange.ink]],{columns:2});\"}",
+ "costUsd": 0.0485,
+ "codeChars": 1834,
+ "helpers": [
+  "axes",
+  "circle",
+  "text"
+ ]
+}

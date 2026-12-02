@@ -1,0 +1,41 @@
+{
+ "prompt": "diffusion",
+ "domain": "Physical and computational engineering",
+ "passage": "Start with a hot spot on an insulated rod. Show three profiles at different times, keeping the integral comparable.",
+ "arm": "primitives",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "2bc85a8eeddc4d8e5f2ea2669123383939e72caab23c4d8af5afa62fd4fa52b0",
+ "instructionChars": 2948,
+ "started": "2026-12-02T17:55:19.248844+00:00",
+ "usage": {
+  "input_tokens": 118,
+  "output_tokens": 4001,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1013
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Heat Spreads Out on an Insulated Rod, but the Total Heat Stays the Same",
+   "height": 600,
+   "program": "const L=120,R=880,base=520,cx=500,ux=76,uy=340;\nconst X=v=>cx+v*ux, Y=u=>base-u*uy;\n// rod\nfig.text(500,24,'Insulated rod: no heat escapes, so $\\\\partial u/\\\\partial x=0$ at both ends',15,colors.black.ink,'middle');\nfig.rect({x:L-14,y:46,width:R-L+28,height:42,fill:colors.neutral.fill,stroke:colors.neutral.ink,rx:8});\nfig.rect({x:L,y:56,width:R-L,height:22,fill:'#ffffff',stroke:colors.neutral.ink,rx:3});\ndraw('ellipse',{cx:500,cy:67,rx:26,ry:10,fill:colors.red.ink,opacity:0.85});\nfig.text(536,106,'hot spot at $t=0$',13,colors.red.ink,'start');\nfig.line([L,90],[L,base],colors.neutral.fill,1);\nfig.line([R,90],[R,base],colors.neutral.fill,1);\n// axes\nfig.line([L,base],[R,base],colors.black.ink,1.5);\nfig.line([L,base],[L,150],colors.black.ink,1.5);\nfig.text(L+8,140,'$u$ = temperature rise above ambient',13,colors.black.ink,'start');\nfig.line([cx,base],[cx,base+6],colors.black.ink,1);\nfig.text(cx,540,'0',12,colors.black.ink,'middle');\nfig.text(L,540,'left end',12,colors.black.ink,'middle');\nfig.text(R,540,'right end',12,colors.black.ink,'middle');\nfig.text(500,568,'position along rod, $x$',14,colors.black.ink,'middle');\n// curves\nconst S=[[0.4,colors.red],[0.9,colors.orange],[1.8,colors.blue]];\nconst f=(x,s)=>Math.exp(-x*x/(2*s*s))/(s*Math.sqrt(2*Math.PI));\nS.forEach(([s,c])=>{const pts=[[X(-5),base]];for(let i=0;i<=200;i++){const x=-5+i*0.05;pts.push([X(x),Y(f(x,s))]);}pts.push([X(5),base]);fig.path(pts,c.ink,c.fill,0);draw('path',{d:'',fill:'none'});});\nS.forEach(([s,c])=>{const pts=[];for(let i=0;i<=200;i++){const x=-5+i*0.05;pts.push([X(x),Y(f(x,s))]);}fig.path(pts,c.ink,'none',2.5);});\n// center dots\nS.forEach(([s,c])=>fig.circle(cx,Y(f(0,s)),5,c.ink));\n// curve labels\nfig.line([526,214],[556,192],colors.red.ink,1);\nfig.text(562,190,'$t_1$ (early): tall and narrow',14,colors.red.ink,'start');\nfig.line([565,414],[612,372],colors.orange.ink,1);\nfig.text(618,366,'$t_2 \\\\approx 5\\\\,t_1$',14,colors.orange.ink,'start');\nfig.line([702,492],[752,432],colors.blue.ink,1);\nfig.text(758,426,'$t_3 \\\\approx 20\\\\,t_1$: low and wide',14,colors.blue.ink,'start');\n// center table\nfig.text(140,178,'Center value $u(0,t)$',14,colors.black.ink,'start');\nconst vals=['1.00','0.44','0.22'],nm=['$t_1$','$t_2$','$t_3$'];\nS.forEach(([s,c],i)=>{const y=206+i*24;fig.circle(148,y,5,c.ink);fig.text(162,y,nm[i]+':  '+vals[i],13,c.ink,'start');});\nfig.text(140,284,'falls like $1/\\\\sqrt{t}$',13,colors.black.ink,'start');\n// area box\nfig.rect({x:650,y:226,width:224,height:96,fill:'#ffffff',stroke:colors.neutral.ink,rx:6});\nfig.text(762,248,'Shaded area is equal',14,colors.black.ink,'middle');\nfig.text(762,272,'$\\\\int u\\\\,dx = Q$ at every time',13,colors.black.ink,'middle');\nfig.text(762,300,'$u=\\\\frac{Q}{\\\\sqrt{4\\\\pi Dt}}\\\\,e^{-x^2/4Dt}$',13,colors.black.ink,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 28445,
+ "state": "finished",
+ "totalMs": 41956,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Heat Spreads Out on an Insulated Rod, but the Total Heat Stays the Same\",\"height\":600,\"program\":\"const L=120,R=880,base=520,cx=500,ux=76,uy=340;\\nconst X=v=>cx+v*ux, Y=u=>base-u*uy;\\n// rod\\nfig.text(500,24,'Insulated rod: no heat escapes, so $\\\\\\\\partial u/\\\\\\\\partial x=0$ at both ends',15,colors.black.ink,'middle');\\nfig.rect({x:L-14,y:46,width:R-L+28,height:42,fill:colors.neutral.fill,stroke:colors.neutral.ink,rx:8});\\nfig.rect({x:L,y:56,width:R-L,height:22,fill:'#ffffff',stroke:colors.neutral.ink,rx:3});\\ndraw('ellipse',{cx:500,cy:67,rx:26,ry:10,fill:colors.red.ink,opacity:0.85});\\nfig.text(536,106,'hot spot at $t=0$',13,colors.red.ink,'start');\\nfig.line([L,90],[L,base],colors.neutral.fill,1);\\nfig.line([R,90],[R,base],colors.neutral.fill,1);\\n// axes\\nfig.line([L,base],[R,base],colors.black.ink,1.5);\\nfig.line([L,base],[L,150],colors.black.ink,1.5);\\nfig.text(L+8,140,'$u$ = temperature rise above ambient',13,colors.black.ink,'start');\\nfig.line([cx,base],[cx,base+6],colors.black.ink,1);\\nfig.text(cx,540,'0',12,colors.black.ink,'middle');\\nfig.text(L,540,'left end',12,colors.black.ink,'middle');\\nfig.text(R,540,'right end',12,colors.black.ink,'middle');\\nfig.text(500,568,'position along rod, $x$',14,colors.black.ink,'middle');\\n// curves\\nconst S=[[0.4,colors.red],[0.9,colors.orange],[1.8,colors.blue]];\\nconst f=(x,s)=>Math.exp(-x*x/(2*s*s))/(s*Math.sqrt(2*Math.PI));\\nS.forEach(([s,c])=>{const pts=[[X(-5),base]];for(let i=0;i<=200;i++){const x=-5+i*0.05;pts.push([X(x),Y(f(x,s))]);}pts.push([X(5),base]);fig.path(pts,c.ink,c.fill,0);draw('path',{d:'',fill:'none'});});\\nS.forEach(([s,c])=>{const pts=[];for(let i=0;i<=200;i++){const x=-5+i*0.05;pts.push([X(x),Y(f(x,s))]);}fig.path(pts,c.ink,'none',2.5);});\\n// center dots\\nS.forEach(([s,c])=>fig.circle(cx,Y(f(0,s)),5,c.ink));\\n// curve labels\\nfig.line([526,214],[556,192],colors.red.ink,1);\\nfig.text(562,190,'$t_1$ (early): tall and narrow',14,colors.red.ink,'start');\\nfig.line([565,414],[612,372],colors.orange.ink,1);\\nfig.text(618,366,'$t_2 \\\\\\\\approx 5\\\\\\\\,t_1$',14,colors.orange.ink,'start');\\nfig.line([702,492],[752,432],colors.blue.ink,1);\\nfig.text(758,426,'$t_3 \\\\\\\\approx 20\\\\\\\\,t_1$: low and wide',14,colors.blue.ink,'start');\\n// center table\\nfig.text(140,178,'Center value $u(0,t)$',14,colors.black.ink,'start');\\nconst vals=['1.00','0.44','0.22'],nm=['$t_1$','$t_2$','$t_3$'];\\nS.forEach(([s,c],i)=>{const y=206+i*24;fig.circle(148,y,5,c.ink);fig.text(162,y,nm[i]+':  '+vals[i],13,c.ink,'start');});\\nfig.text(140,284,'falls like $1/\\\\\\\\sqrt{t}$',13,colors.black.ink,'start');\\n// area box\\nfig.rect({x:650,y:226,width:224,height:96,fill:'#ffffff',stroke:colors.neutral.ink,rx:6});\\nfig.text(762,248,'Shaded area is equal',14,colors.black.ink,'middle');\\nfig.text(762,272,'$\\\\\\\\int u\\\\\\\\,dx = Q$ at every time',13,colors.black.ink,'middle');\\nfig.text(762,300,'$u=\\\\\\\\frac{Q}{\\\\\\\\sqrt{4\\\\\\\\pi Dt}}\\\\\\\\,e^{-x^2/4Dt}$',13,colors.black.ink,'middle');\"}",
+ "costUsd": 0.0807,
+ "codeChars": 2783,
+ "helpers": [
+  "circle",
+  "path",
+  "text"
+ ]
+}

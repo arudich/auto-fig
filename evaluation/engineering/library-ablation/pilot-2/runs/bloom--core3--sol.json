@@ -1,0 +1,96 @@
+{
+ "prompt": "bloom",
+ "domain": "Algorithms and data structures",
+ "passage": "Insert two keys into a small Bloom filter. Show one absent key that passes the membership test anyway.",
+ "arm": "core3",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "432ae7fd5a17e0f3399d44bc850ed0884bd6ca7e52b7a6dd5c16b84ee0f85b29",
+ "instructionChars": 4727,
+ "started": "2026-12-02T17:58:35.276064+00:00",
+ "usage": {
+  "input_tokens": 1180,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1019,
+  "output_tokens_details": {
+   "reasoning_tokens": 246
+  },
+  "total_tokens": 2199,
+  "attribution": {
+   "items": {
+    "msg_0f94eb6d52007488016b105c4baf4887d2b4f8ee9397b76475": {
+     "input_tokens": 68,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 68,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0f94eb6d52007488016b105c531ab887d29d22bb6962110d14": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 773,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 773
+      }
+     ]
+    },
+    "rs_0f94eb6d52007488016b105c531ab887d28084369e3dcbbc62": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 246
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1110,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Why a Bloom Filter Can Say “Maybe”",
+   "height": 500,
+   "program": "const m=6, keys=[13,22], query=19, hashes=k=>[k%m,Math.floor(k/m)%m]; const left=56, x0=452, step=80, size=49, x=i=>x0+i*step; const ys=[136,202,268], qy=360; const bits=Array(m).fill(0), owners=Array(m).fill(colors.neutral), palette=[colors.blue,colors.teal]; fig.text(left,38,'6 bits · 2 hashes per key',22,colors.black,'start',700); fig.text(w-left,38,'$h_1(k)=k\\\\bmod 6,\\\\quad h_2(k)=\\\\lfloor k/6\\\\rfloor\\\\bmod 6$',20,colors.neutral.ink,'end',500); fig.text(left,87,'BUILD THE FILTER',15,colors.neutral.ink,'start',700); for(let i=0;i<m;i++) fig.text(x(i),87,`$${i}$`,16,colors.neutral.ink,'middle',500); fig.text(x0-step/2,87,'Bit index',15,colors.neutral.ink,'end',500); function cell(i,y,value,c,border){fig.rect({x:x(i)-size/2,y:y-size/2,width:size,height:size,rx:9,fill:c.fill,stroke:border.ink});fig.text(x(i),y,`$${value}$`,23,border.ink,'middle',700);} fig.text(left,ys[0],'Start empty',21,colors.black,'start',700); for(let row=0;row<ys.length;row++){if(row>0){const k=keys[row-1], c=palette[row-1], idx=hashes(k); fig.text(left,ys[row]-10,`Insert $${k}$`,21,colors.black,'start',700); fig.text(left,ys[row]+15,`Set bits $${idx[0]}$ and $${idx[1]}$`,17,c.ink,'start',600); for(const i of idx){bits[i]=1;owners[i]=c;}} for(let i=0;i<m;i++) cell(i,ys[row],bits[i],owners[i],owners[i]);} const probe=hashes(query); fig.text(left,qy-10,`Test $${query}$ (never inserted)`,21,colors.black,'start',700); fig.text(left,qy+15,`Check bits $${probe[0]}$ and $${probe[1]}$`,17,colors.purple.ink,'start',600); for(const i of probe){fig.guide([x(i),ys[2]+size/2+3],[x(i),qy-size/2-3],colors.purple.ink);cell(i,qy,bits[i],owners[i],colors.purple);} fig.rect({x:left,y:414,width:w-2*left,height:58,rx:12,fill:colors.purple.fill}); const passes=probe.every(i=>bits[i]===1); if(passes){fig.text(left+21,443,'False Positive',22,colors.purple.ink,'start',700); fig.text(left+216,443,'Both bits are set by other keys, so the filter says “maybe.”',19,colors.black,'start',500);}",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 7833,
+ "state": "finished",
+ "totalMs": 21517,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Why a Bloom Filter Can Say “Maybe”\",\n  \"height\": 500,\n  \"program\": \"const m=6, keys=[13,22], query=19, hashes=k=>[k%m,Math.floor(k/m)%m]; const left=56, x0=452, step=80, size=49, x=i=>x0+i*step; const ys=[136,202,268], qy=360; const bits=Array(m).fill(0), owners=Array(m).fill(colors.neutral), palette=[colors.blue,colors.teal]; fig.text(left,38,'6 bits · 2 hashes per key',22,colors.black,'start',700); fig.text(w-left,38,'$h_1(k)=k\\\\\\\\bmod 6,\\\\\\\\quad h_2(k)=\\\\\\\\lfloor k/6\\\\\\\\rfloor\\\\\\\\bmod 6$',20,colors.neutral.ink,'end',500); fig.text(left,87,'BUILD THE FILTER',15,colors.neutral.ink,'start',700); for(let i=0;i<m;i++) fig.text(x(i),87,`$${i}$`,16,colors.neutral.ink,'middle',500); fig.text(x0-step/2,87,'Bit index',15,colors.neutral.ink,'end',500); function cell(i,y,value,c,border){fig.rect({x:x(i)-size/2,y:y-size/2,width:size,height:size,rx:9,fill:c.fill,stroke:border.ink});fig.text(x(i),y,`$${value}$`,23,border.ink,'middle',700);} fig.text(left,ys[0],'Start empty',21,colors.black,'start',700); for(let row=0;row<ys.length;row++){if(row>0){const k=keys[row-1], c=palette[row-1], idx=hashes(k); fig.text(left,ys[row]-10,`Insert $${k}$`,21,colors.black,'start',700); fig.text(left,ys[row]+15,`Set bits $${idx[0]}$ and $${idx[1]}$`,17,c.ink,'start',600); for(const i of idx){bits[i]=1;owners[i]=c;}} for(let i=0;i<m;i++) cell(i,ys[row],bits[i],owners[i],owners[i]);} const probe=hashes(query); fig.text(left,qy-10,`Test $${query}$ (never inserted)`,21,colors.black,'start',700); fig.text(left,qy+15,`Check bits $${probe[0]}$ and $${probe[1]}$`,17,colors.purple.ink,'start',600); for(const i of probe){fig.guide([x(i),ys[2]+size/2+3],[x(i),qy-size/2-3],colors.purple.ink);cell(i,qy,bits[i],owners[i],colors.purple);} fig.rect({x:left,y:414,width:w-2*left,height:58,rx:12,fill:colors.purple.fill}); const passes=probe.every(i=>bits[i]===1); if(passes){fig.text(left+21,443,'False Positive',22,colors.purple.ink,'start',700); fig.text(left+216,443,'Both bits are set by other keys, so the filter says “maybe.”',19,colors.black,'start',500);}\"\n}",
+ "codeChars": 1969,
+ "helpers": [
+  "guide",
+  "rect",
+  "text"
+ ]
+}

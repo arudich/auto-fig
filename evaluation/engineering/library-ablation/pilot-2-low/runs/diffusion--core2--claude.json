@@ -1,0 +1,40 @@
+{
+ "prompt": "diffusion",
+ "domain": "Physical and computational engineering",
+ "passage": "Start with a hot spot on an insulated rod. Show three profiles at different times, keeping the integral comparable.",
+ "arm": "core2",
+ "model": "claude-opus-5-5",
+ "effort": "low",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "88f271c7774565ffe479a3a5bb122bf8e3b4baa2f3a1459ccd83a0c7f1d9bbcf",
+ "instructionChars": 4602,
+ "started": "2026-12-02T17:59:26.813559+00:00",
+ "usage": {
+  "input_tokens": 118,
+  "output_tokens": 1082,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1686
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Heat Spreads Out but Its Total Stays Fixed",
+   "height": 600,
+   "program": "const f=fig.axes([90,60,620,440],{x:[-5,5],y:[0,1.6],title:'Temperature along an insulated rod',xLabel:'Position along rod, $x$ (cm)',yLabel:'Temperature above ambient, $u$ (°C)',xTicks:[-5,-2.5,0,2.5,5],yTicks:[0,0.4,0.8,1.2,1.6]});\nconst Q=2;\nconst g=t=>x=>Q/Math.sqrt(4*Math.PI*t)*Math.exp(-x*x/(4*t));\nconst ts=[[0.4,colors.red,'$t=0.4$ s'],[1.5,colors.orange,'$t=1.5$ s'],[5,colors.blue,'$t=5$ s']];\nts.forEach(([t,c])=>{f.band(g(t),0,-5,5,c.fill);});\nts.forEach(([t,c])=>{f.curve(g(t),-5,5,c.ink);});\nconst p0=f.at(0,g(0.4)(0));fig.text(p0[0]+12,p0[1],'$t=0.4$ s: tall, narrow',15,colors.red.ink,'start');\nconst p1=f.at(1.3,g(1.5)(1.3));fig.text(p1[0]+12,p1[1]-8,'$t=1.5$ s',15,colors.orange.ink,'start');\nconst p2=f.at(3.4,g(5)(3.4));fig.text(p2[0],p2[1]-18,'$t=5$ s: low, wide',15,colors.blue.ink,'middle');\nconst a=f.at(-4.9,0.05),b=f.at(-4.9,0);\nfig.rect({x:735,y:90,width:240,height:150,fill:colors.neutral.fill,stroke:colors.neutral.ink,rx:8});\nfig.text(755,115,'Same area under each curve',15,colors.black.ink,'start',700);\nfig.textBox([755,130,205,100],'$\\\\int u\\\\,dx = 2$ °C·cm at every time. Insulated ends: no heat escapes, it only redistributes.',{size:14,color:colors.black.ink,align:'left'});\nfig.rect({x:735,y:265,width:240,height:150,fill:colors.purple.fill,stroke:colors.purple.ink,rx:8});\nfig.text(755,290,'How the hot spot evolves',15,colors.purple.ink,'start',700);\nfig.textBox([755,305,205,100],'Peak falls as $1/\\\\sqrt{t}$; width grows as $\\\\sqrt{t}$. Height × width stays constant.',{size:14,color:colors.black.ink,align:'left'});\nfig.textBox([735,440,240,60],'Model: $u_t = u_{xx}$, initial hot spot at $x=0$.',{size:13,color:colors.neutral.ink,align:'left'});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 1442,
+ "state": "finished",
+ "totalMs": 9783,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Heat Spreads Out but Its Total Stays Fixed\",\"height\":600,\"program\":\"const f=fig.axes([90,60,620,440],{x:[-5,5],y:[0,1.6],title:'Temperature along an insulated rod',xLabel:'Position along rod, $x$ (cm)',yLabel:'Temperature above ambient, $u$ (°C)',xTicks:[-5,-2.5,0,2.5,5],yTicks:[0,0.4,0.8,1.2,1.6]});\\nconst Q=2;\\nconst g=t=>x=>Q/Math.sqrt(4*Math.PI*t)*Math.exp(-x*x/(4*t));\\nconst ts=[[0.4,colors.red,'$t=0.4$ s'],[1.5,colors.orange,'$t=1.5$ s'],[5,colors.blue,'$t=5$ s']];\\nts.forEach(([t,c])=>{f.band(g(t),0,-5,5,c.fill);});\\nts.forEach(([t,c])=>{f.curve(g(t),-5,5,c.ink);});\\nconst p0=f.at(0,g(0.4)(0));fig.text(p0[0]+12,p0[1],'$t=0.4$ s: tall, narrow',15,colors.red.ink,'start');\\nconst p1=f.at(1.3,g(1.5)(1.3));fig.text(p1[0]+12,p1[1]-8,'$t=1.5$ s',15,colors.orange.ink,'start');\\nconst p2=f.at(3.4,g(5)(3.4));fig.text(p2[0],p2[1]-18,'$t=5$ s: low, wide',15,colors.blue.ink,'middle');\\nconst a=f.at(-4.9,0.05),b=f.at(-4.9,0);\\nfig.rect({x:735,y:90,width:240,height:150,fill:colors.neutral.fill,stroke:colors.neutral.ink,rx:8});\\nfig.text(755,115,'Same area under each curve',15,colors.black.ink,'start',700);\\nfig.textBox([755,130,205,100],'$\\\\\\\\int u\\\\\\\\,dx = 2$ °C·cm at every time. Insulated ends: no heat escapes, it only redistributes.',{size:14,color:colors.black.ink,align:'left'});\\nfig.rect({x:735,y:265,width:240,height:150,fill:colors.purple.fill,stroke:colors.purple.ink,rx:8});\\nfig.text(755,290,'How the hot spot evolves',15,colors.purple.ink,'start',700);\\nfig.textBox([755,305,205,100],'Peak falls as $1/\\\\\\\\sqrt{t}$; width grows as $\\\\\\\\sqrt{t}$. Height × width stays constant.',{size:14,color:colors.black.ink,align:'left'});\\nfig.textBox([735,440,240,60],'Model: $u_t = u_{xx}$, initial hot spot at $x=0$.',{size:13,color:colors.neutral.ink,align:'left'});\"}",
+ "costUsd": 0.0224,
+ "codeChars": 1690,
+ "helpers": [
+  "axes",
+  "text"
+ ]
+}

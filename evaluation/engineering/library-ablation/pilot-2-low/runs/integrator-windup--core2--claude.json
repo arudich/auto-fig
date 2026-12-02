@@ -1,0 +1,48 @@
+{
+ "prompt": "integrator-windup",
+ "domain": "Dynamics and control",
+ "passage": "A heater is at full power yet measured temperature is still below its target. Integral error keeps growing even though the actuator cannot respond further. Later the stored integral delays recovery.",
+ "arm": "core2",
+ "model": "claude-opus-5-5",
+ "effort": "low",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "88f271c7774565ffe479a3a5bb122bf8e3b4baa2f3a1459ccd83a0c7f1d9bbcf",
+ "instructionChars": 4602,
+ "started": "2026-12-02T17:59:26.813161+00:00",
+ "usage": {
+  "input_tokens": 156,
+  "output_tokens": 1067,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1686
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Integral Windup Delays Heater Recovery",
+   "height": 600,
+   "views": [
+    {
+     "label": "Without anti-windup"
+    },
+    {
+     "label": "With anti-windup (clamped integral)"
+    }
+   ],
+   "program": "const aw=view.label.startsWith('With');\nconst L=55,W=w-75;\nconst T=fig.axes([L,20,W,250],{x:[0,60],y:[20,80],title:'Measured temperature (°C)',xLabel:'time (min)',xTicks:[0,20,40,60],yTicks:[20,50,70]});\nT.guide([0,70],[60,70],colors.neutral.ink);\nfig.text(T.at(2,73)[0],T.at(2,73)[1],'target 70 °C',11,colors.neutral.ink,'start',500);\nconst temp=t=>{if(t<30)return 20+30*(1-Math.exp(-t/8));const t0=50-0.0;const base=20+30*(1-Math.exp(-30/8));const k=t-30;if(aw)return 70-(70-base)*Math.exp(-k/4);const over=12*Math.exp(-Math.pow((k-10)/6,2));return 70-(70-base)*Math.exp(-k/4)+ (k>3?over:0);};\nT.curve(temp,0,60,colors.blue.ink);\nT.band(()=>20,()=>80,0,30,colors.orange.fill);\nfig.text(T.at(15,77)[0],T.at(15,77)[1],'heater saturated',11,colors.orange.ink,'middle',600);\nif(!aw){const p=T.at(40,79);fig.text(p[0],p[1]-4,'overshoot ≈ 80 °C',11,colors.red.ink,'middle',700);}\nelse{const p=T.at(45,74);fig.text(p[0],p[1],'settles at target',11,colors.teal.ink,'middle',700);}\nconst I=fig.axes([L,300,W,250],{x:[0,60],y:[0,100],title:'Stored integral term (%)',xLabel:'time (min)',xTicks:[0,20,40,60],yTicks:[0,50,100]});\nI.band(()=>0,()=>100,0,30,colors.orange.fill);\nconst c=aw?colors.teal.ink:colors.red.ink;\nconst integ=t=>{if(aw)return t<30?Math.min(40,t*3):40-15*(1-Math.exp(-(t-30)/5));if(t<30)return 20+2.6*t;const k=t-30;return Math.max(30,98-4*k);};\nI.curve(integ,0,60,c);\nconst q=I.at(aw?15:22,aw?50:90);\nfig.text(q[0],q[1],aw?'clamped: stops growing':'keeps growing: $\\\\int e\\\\,dt$ ↑',11,c,'middle',700);\nif(!aw){const r=I.at(45,85);fig.text(r[0],r[1],'slow unwind → late recovery',11,c,'middle',600);}",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 1441,
+ "state": "finished",
+ "totalMs": 10472,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Integral Windup Delays Heater Recovery\",\"height\":600,\"views\":[{\"label\":\"Without anti-windup\"},{\"label\":\"With anti-windup (clamped integral)\"}],\"program\":\"const aw=view.label.startsWith('With');\\nconst L=55,W=w-75;\\nconst T=fig.axes([L,20,W,250],{x:[0,60],y:[20,80],title:'Measured temperature (°C)',xLabel:'time (min)',xTicks:[0,20,40,60],yTicks:[20,50,70]});\\nT.guide([0,70],[60,70],colors.neutral.ink);\\nfig.text(T.at(2,73)[0],T.at(2,73)[1],'target 70 °C',11,colors.neutral.ink,'start',500);\\nconst temp=t=>{if(t<30)return 20+30*(1-Math.exp(-t/8));const t0=50-0.0;const base=20+30*(1-Math.exp(-30/8));const k=t-30;if(aw)return 70-(70-base)*Math.exp(-k/4);const over=12*Math.exp(-Math.pow((k-10)/6,2));return 70-(70-base)*Math.exp(-k/4)+ (k>3?over:0);};\\nT.curve(temp,0,60,colors.blue.ink);\\nT.band(()=>20,()=>80,0,30,colors.orange.fill);\\nfig.text(T.at(15,77)[0],T.at(15,77)[1],'heater saturated',11,colors.orange.ink,'middle',600);\\nif(!aw){const p=T.at(40,79);fig.text(p[0],p[1]-4,'overshoot ≈ 80 °C',11,colors.red.ink,'middle',700);}\\nelse{const p=T.at(45,74);fig.text(p[0],p[1],'settles at target',11,colors.teal.ink,'middle',700);}\\nconst I=fig.axes([L,300,W,250],{x:[0,60],y:[0,100],title:'Stored integral term (%)',xLabel:'time (min)',xTicks:[0,20,40,60],yTicks:[0,50,100]});\\nI.band(()=>0,()=>100,0,30,colors.orange.fill);\\nconst c=aw?colors.teal.ink:colors.red.ink;\\nconst integ=t=>{if(aw)return t<30?Math.min(40,t*3):40-15*(1-Math.exp(-(t-30)/5));if(t<30)return 20+2.6*t;const k=t-30;return Math.max(30,98-4*k);};\\nI.curve(integ,0,60,c);\\nconst q=I.at(aw?15:22,aw?50:90);\\nfig.text(q[0],q[1],aw?'clamped: stops growing':'keeps growing: $\\\\\\\\int e\\\\\\\\,dt$ ↑',11,c,'middle',700);\\nif(!aw){const r=I.at(45,85);fig.text(r[0],r[1],'slow unwind → late recovery',11,c,'middle',600);}\"}",
+ "costUsd": 0.0223,
+ "codeChars": 1612,
+ "helpers": [
+  "axes",
+  "text"
+ ]
+}

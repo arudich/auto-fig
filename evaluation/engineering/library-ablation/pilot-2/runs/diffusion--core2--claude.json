@@ -1,0 +1,40 @@
+{
+ "prompt": "diffusion",
+ "domain": "Physical and computational engineering",
+ "passage": "Start with a hot spot on an insulated rod. Show three profiles at different times, keeping the integral comparable.",
+ "arm": "core2",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "88f271c7774565ffe479a3a5bb122bf8e3b4baa2f3a1459ccd83a0c7f1d9bbcf",
+ "instructionChars": 4602,
+ "started": "2026-12-02T17:55:04.839047+00:00",
+ "usage": {
+  "input_tokens": 118,
+  "output_tokens": 2569,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1686
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "A Hot Spot Spreads, But Its Total Heat Stays Fixed",
+   "height": 580,
+   "program": "const D=1,Q=10;\nfunction u(x,t){let s=0;for(const c of [5,-5,15,-15,25]){s+=Q/Math.sqrt(4*Math.PI*D*t)*Math.exp(-(x-c)*(x-c)/(4*D*t));}return s;}\nconst f=fig.axes([80,50,860,400],{x:[0,10],y:[0,10],title:'Temperature along the rod after a hot spot starts at x = 5 cm',xLabel:'Position along rod, x (cm)',yLabel:'Temperature above ambient (°C)',xTicks:[0,1,2,3,4,5,6,7,8,9,10],yTicks:[0,2,4,6,8,10]});\nf.band(x=>u(x,6),0,0,10,colors.blue.fill);\nf.curve(x=>u(x,6),0,10,colors.blue.ink);\nf.curve(x=>u(x,1),0,10,colors.purple.ink);\nf.curve(x=>u(x,0.1),0,10,colors.orange.ink);\nfig.line(f.at(0,0),f.at(0,10),colors.black.ink,6);\nfig.line(f.at(10,0),f.at(10,10),colors.black.ink,6);\nfig.text(f.at(0.15,9.4)[0],f.at(0.15,9.4)[1],'Insulated end',13,colors.black.ink,'start',600);\nfig.text(f.at(0.15,8.8)[0],f.at(0.15,8.8)[1],'no heat escapes',12,colors.neutral.ink,'start',400);\nfig.text(f.at(9.85,9.4)[0],f.at(9.85,9.4)[1],'Insulated end',13,colors.black.ink,'end',600);\nfig.text(f.at(9.85,8.8)[0],f.at(9.85,8.8)[1],'no heat escapes',12,colors.neutral.ink,'end',400);\nlet p=f.at(5.55,8.9);fig.text(p[0],p[1],'t = 0.1 s: peak 8.9 °C',14,colors.orange.ink,'start',700);\np=f.at(6.2,3.2);fig.text(p[0],p[1],'t = 1 s: peak 2.8 °C',14,colors.purple.ink,'start',700);\np=f.at(7.6,1.7);fig.text(p[0],p[1],'t = 6 s: peak 1.2 °C',14,colors.blue.ink,'start',700);\np=f.at(2.0,0.45);fig.text(p[0],p[1],'shaded area = 10 °C·cm',12,colors.blue.ink,'middle',600);\nf.arrow([4.6,8.6],[4.6,3.3],colors.neutral.ink);\np=f.at(4.45,6);fig.text(p[0],p[1],'peak falls, width grows',12,colors.neutral.ink,'end',600);\nfig.textBox([80,490,860,70],'Same heat at every time: $\\\\int_0^{10} u\\\\,dx = 10$ °C·cm for all three curves, so a profile twice as wide is about half as tall. Model: $u_t = D\\\\,u_{xx}$, $D = 1$ cm²/s, with $u_x = 0$ at both ends.',{size:15,color:colors.black.ink,weight:500,align:'center'});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 15939,
+ "state": "finished",
+ "totalMs": 24956,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"A Hot Spot Spreads, But Its Total Heat Stays Fixed\",\"height\":580,\"program\":\"const D=1,Q=10;\\nfunction u(x,t){let s=0;for(const c of [5,-5,15,-15,25]){s+=Q/Math.sqrt(4*Math.PI*D*t)*Math.exp(-(x-c)*(x-c)/(4*D*t));}return s;}\\nconst f=fig.axes([80,50,860,400],{x:[0,10],y:[0,10],title:'Temperature along the rod after a hot spot starts at x = 5 cm',xLabel:'Position along rod, x (cm)',yLabel:'Temperature above ambient (°C)',xTicks:[0,1,2,3,4,5,6,7,8,9,10],yTicks:[0,2,4,6,8,10]});\\nf.band(x=>u(x,6),0,0,10,colors.blue.fill);\\nf.curve(x=>u(x,6),0,10,colors.blue.ink);\\nf.curve(x=>u(x,1),0,10,colors.purple.ink);\\nf.curve(x=>u(x,0.1),0,10,colors.orange.ink);\\nfig.line(f.at(0,0),f.at(0,10),colors.black.ink,6);\\nfig.line(f.at(10,0),f.at(10,10),colors.black.ink,6);\\nfig.text(f.at(0.15,9.4)[0],f.at(0.15,9.4)[1],'Insulated end',13,colors.black.ink,'start',600);\\nfig.text(f.at(0.15,8.8)[0],f.at(0.15,8.8)[1],'no heat escapes',12,colors.neutral.ink,'start',400);\\nfig.text(f.at(9.85,9.4)[0],f.at(9.85,9.4)[1],'Insulated end',13,colors.black.ink,'end',600);\\nfig.text(f.at(9.85,8.8)[0],f.at(9.85,8.8)[1],'no heat escapes',12,colors.neutral.ink,'end',400);\\nlet p=f.at(5.55,8.9);fig.text(p[0],p[1],'t = 0.1 s: peak 8.9 °C',14,colors.orange.ink,'start',700);\\np=f.at(6.2,3.2);fig.text(p[0],p[1],'t = 1 s: peak 2.8 °C',14,colors.purple.ink,'start',700);\\np=f.at(7.6,1.7);fig.text(p[0],p[1],'t = 6 s: peak 1.2 °C',14,colors.blue.ink,'start',700);\\np=f.at(2.0,0.45);fig.text(p[0],p[1],'shaded area = 10 °C·cm',12,colors.blue.ink,'middle',600);\\nf.arrow([4.6,8.6],[4.6,3.3],colors.neutral.ink);\\np=f.at(4.45,6);fig.text(p[0],p[1],'peak falls, width grows',12,colors.neutral.ink,'end',600);\\nfig.textBox([80,490,860,70],'Same heat at every time: $\\\\\\\\int_0^{10} u\\\\\\\\,dx = 10$ °C·cm for all three curves, so a profile twice as wide is about half as tall. Model: $u_t = D\\\\\\\\,u_{xx}$, $D = 1$ cm²/s, with $u_x = 0$ at both ends.',{size:15,color:colors.black.ink,weight:500,align:'center'});\"}",
+ "costUsd": 0.0522,
+ "codeChars": 1874,
+ "helpers": [
+  "axes",
+  "text"
+ ]
+}

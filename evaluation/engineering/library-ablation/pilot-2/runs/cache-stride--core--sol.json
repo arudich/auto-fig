@@ -1,0 +1,98 @@
+{
+ "prompt": "cache-stride",
+ "domain": "Systems and computation",
+ "passage": "Trace eight reads through a tiny direct-mapped cache. Choose addresses that keep evicting each other despite unused lines.",
+ "arm": "core",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "7daba0de1aea2c2ed55a0cc81406a79c46be5b5ccf2b68a955f1d9d9b323e729",
+ "instructionChars": 4577,
+ "started": "2026-12-02T17:56:44.410375+00:00",
+ "usage": {
+  "input_tokens": 1156,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 904,
+  "output_tokens_details": {
+   "reasoning_tokens": 64
+  },
+  "total_tokens": 2060,
+  "attribution": {
+   "items": {
+    "msg_00e0ed42c8ebce88016b105bdccf9887d2987568f18e41727e": {
+     "input_tokens": 76,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 76,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_00e0ed42c8ebce88016b105bdf2a7087d2a080c1f878af6ba3": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 840,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 840
+      }
+     ]
+    },
+    "rs_00e0ed42c8ebce88016b105bdf160887d2aad07c266736f8f8": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 64
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1078,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Two Blocks Fight for One Cache Line",
+   "height": 600,
+   "program": "const N=colors.neutral.ink,K=colors.black.ink,B=colors.blue,O=colors.orange,R=colors.red; const box=(x,y,width,height,fill,stroke,rx=8)=>fig.rect({x,y,width,height,fill,stroke,rx}); const label=(x,y,s,z=18,c=K,a='middle')=>fig.text(x,y,s,z,c,a); const bold=(x,y,width,height,s,c=K,align='left',size=20)=>fig.textBox([x,y,width,height],s,{size,color:c,weight:700,align}); label(34,32,'Direct-mapped cache · 4 lines · 4 bytes per block · initially empty',21,K,'start'); label(34,65,'Line index $= \\\\lfloor\\\\text{byte address}/4\\\\rfloor \\\\bmod 4$',19,N,'start'); const pair=[{x:34,id:'A',addr:'0x00',block:0,c:B},{x:510,id:'B',addr:'0x10',block:4,c:O}]; for(const p of pair){box(p.x,88,456,54,p.c.fill,'none',10); bold(p.x+15,88,40,54,p.id,p.c.ink,'center',22); label(p.x+70,115,p.addr+'  ·  block '+p.block+'  →  line 0',20,p.c.ink,'start');} bold(34,163,141,35,'Read',K,'left',20); fig.arrow([188,196],[966,196],N); const left=184,step=98,cw=90; const ys=[328,372,416,460]; box(30,309,940,42,B.fill,'none',8); for(let r=1;r<4;r++)box(30,ys[r]-19,940,38,colors.neutral.fill,'none',7); bold(34,270,143,30,'Cache After Read',K,'left',16); for(let r=0;r<4;r++)label(44,ys[r],'Line '+r,18,r===0?K:N,'start'); label(34,234,'Block read',17,N,'start'); label(34,271,'Result',17,N,'start'); for(let i=0;i<8;i++){const x=left+i*step,m=x+cw/2,p=pair[i%2]; label(m,177,''+(i+1),18,N); box(x,215,cw,37,p.c.fill,'none',7); bold(x,215,cw,37,p.id,p.c.ink,'center',21); label(m,271,'Miss',17,R.ink); if(i>0){const q=pair[(i-1)%2]; fig.arrow([m,283],[m,309],q.c.ink);} box(x+2,312,cw-4,33,p.c.fill,p.c.ink,6); bold(x+2,312,cw-4,33,p.id,p.c.ink,'center',19); for(let r=1;r<4;r++)label(m,ys[r],'—',19,N); } fig.line([34,493],[966,493],N,1); bold(34,510,200,30,'8 Misses · 0 Hits',R.ink,'left',21); label(252,525,'2 first-touch misses + 6 conflict misses',19,K,'start'); label(34,563,'After read 1, each read evicts the other block from line 0. Lines 1–3 stay empty (—).',19,K,'start');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 2758,
+ "state": "finished",
+ "totalMs": 19202,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Two Blocks Fight for One Cache Line\",\n  \"height\": 600,\n  \"program\": \"const N=colors.neutral.ink,K=colors.black.ink,B=colors.blue,O=colors.orange,R=colors.red; const box=(x,y,width,height,fill,stroke,rx=8)=>fig.rect({x,y,width,height,fill,stroke,rx}); const label=(x,y,s,z=18,c=K,a='middle')=>fig.text(x,y,s,z,c,a); const bold=(x,y,width,height,s,c=K,align='left',size=20)=>fig.textBox([x,y,width,height],s,{size,color:c,weight:700,align}); label(34,32,'Direct-mapped cache · 4 lines · 4 bytes per block · initially empty',21,K,'start'); label(34,65,'Line index $= \\\\\\\\lfloor\\\\\\\\text{byte address}/4\\\\\\\\rfloor \\\\\\\\bmod 4$',19,N,'start'); const pair=[{x:34,id:'A',addr:'0x00',block:0,c:B},{x:510,id:'B',addr:'0x10',block:4,c:O}]; for(const p of pair){box(p.x,88,456,54,p.c.fill,'none',10); bold(p.x+15,88,40,54,p.id,p.c.ink,'center',22); label(p.x+70,115,p.addr+'  ·  block '+p.block+'  →  line 0',20,p.c.ink,'start');} bold(34,163,141,35,'Read',K,'left',20); fig.arrow([188,196],[966,196],N); const left=184,step=98,cw=90; const ys=[328,372,416,460]; box(30,309,940,42,B.fill,'none',8); for(let r=1;r<4;r++)box(30,ys[r]-19,940,38,colors.neutral.fill,'none',7); bold(34,270,143,30,'Cache After Read',K,'left',16); for(let r=0;r<4;r++)label(44,ys[r],'Line '+r,18,r===0?K:N,'start'); label(34,234,'Block read',17,N,'start'); label(34,271,'Result',17,N,'start'); for(let i=0;i<8;i++){const x=left+i*step,m=x+cw/2,p=pair[i%2]; label(m,177,''+(i+1),18,N); box(x,215,cw,37,p.c.fill,'none',7); bold(x,215,cw,37,p.id,p.c.ink,'center',21); label(m,271,'Miss',17,R.ink); if(i>0){const q=pair[(i-1)%2]; fig.arrow([m,283],[m,309],q.c.ink);} box(x+2,312,cw-4,33,p.c.fill,p.c.ink,6); bold(x+2,312,cw-4,33,p.id,p.c.ink,'center',19); for(let r=1;r<4;r++)label(m,ys[r],'—',19,N); } fig.line([34,493],[966,493],N,1); bold(34,510,200,30,'8 Misses · 0 Hits',R.ink,'left',21); label(252,525,'2 first-touch misses + 6 conflict misses',19,K,'start'); label(34,563,'After read 1, each read evicts the other block from line 0. Lines 1–3 stay empty (—).',19,K,'start');\"\n}",
+ "codeChars": 1964,
+ "helpers": [
+  "arrow",
+  "line",
+  "rect",
+  "text",
+  "textBox"
+ ]
+}

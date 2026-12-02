@@ -1,0 +1,43 @@
+{
+ "prompt": "null-space",
+ "domain": "Linear algebra",
+ "passage": "Two motors contribute to the same output torque. Increasing one command while decreasing the other can leave that torque unchanged. A whole family of commands gives the same measured output.",
+ "arm": "core2",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "88f271c7774565ffe479a3a5bb122bf8e3b4baa2f3a1459ccd83a0c7f1d9bbcf",
+ "instructionChars": 4602,
+ "started": "2026-12-02T17:54:51.927470+00:00",
+ "usage": {
+  "input_tokens": 152,
+  "output_tokens": 2902,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1686
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Many Motor Commands Give One Measured Torque",
+   "height": 560,
+   "program": "const L=fig.axes([30,10,560,530],{x:[0,6],y:[0,10],title:'Command plane: one line shares the same torque',xLabel:'Motor 1 command $u_1$',yLabel:'Motor 2 command $u_2$',xTicks:[0,1,2,3,4,5,6],yTicks:[0,2,4,6,8,10]});\nL.line([0,4],[2,0],colors.neutral.ink,1.5);\nL.line([1,10],[6,0],colors.neutral.ink,1.5);\nL.line([0,8],[4,0],colors.purple.ink,4);\nlet q=L.at(2,0);fig.text(q[0]+8,q[1]-14,'$T$ = 4',15,colors.neutral.ink,'start',500);\nq=L.at(5.2,1.6);fig.text(q[0]+10,q[1],'$T$ = 12',15,colors.neutral.ink,'start',500);\nq=L.at(4,0);fig.text(q[0]+10,q[1]-16,'$T$ = 8 N·m',16,colors.purple.ink,'start',700);\nq=L.at(4.1,9.2);fig.text(q[0],q[1],'$T = 2u_1 + u_2$',20,colors.black,'middle',700);\nq=L.at(4.1,8.4);fig.text(q[0],q[1],'(N·m)',14,colors.neutral.ink,'middle',500);\nL.arrow([1.5,6.0],[3.3,2.4],colors.purple.ink);\nq=L.at(2.75,4.9);fig.text(q[0]+12,q[1],'raise $u_1$, lower $u_2$',16,colors.purple.ink,'start',600);\nconst pts=[['A',1,6],['B',2,4],['C',3,2]];\nfor(const [n,x,y] of pts){const p=L.at(x,y);fig.circle(p[0],p[1],8,colors.black);fig.text(p[0]-16,p[1]+4,n+' ('+x+', '+y+')',15,colors.black,'end',700);}\nconst R=fig.axes([650,10,330,530],{x:[0.4,3.6],y:[0,10],title:'Torque from each motor',xLabel:'Command',yLabel:'Torque (N·m)',xTicks:[],yTicks:[0,2,4,6,8,10]});\nfor(const [n,x,y] of pts){const m1=2*x;const a=R.at(x-0.27,m1),b=R.at(x+0.27,0);fig.rect({x:a[0],y:a[1],width:b[0]-a[0],height:b[1]-a[1],fill:colors.blue.fill,stroke:colors.blue.ink});const c=R.at(x-0.27,m1+y),d=R.at(x+0.27,m1);fig.rect({x:c[0],y:c[1],width:d[0]-c[0],height:d[1]-c[1],fill:colors.orange.fill,stroke:colors.orange.ink});fig.text((a[0]+b[0])/2,(a[1]+b[1])/2,String(m1),14,colors.blue.ink,'middle',700);fig.text((c[0]+d[0])/2,(c[1]+d[1])/2,String(y),14,colors.orange.ink,'middle',700);fig.text((a[0]+b[0])/2,b[1]+16,n,16,colors.black,'middle',700);}\nR.guide([0.4,8],[3.6,8],colors.purple.ink);\nq=R.at(2,8);fig.text(q[0],q[1]-14,'measured $T$ = 8 for A, B, C',15,colors.purple.ink,'middle',700);\nq=R.at(0.5,9.6);fig.rect({x:q[0],y:q[1]-7,width:14,height:14,fill:colors.blue.fill,stroke:colors.blue.ink});fig.text(q[0]+20,q[1],'Motor 1: $2u_1$',14,colors.blue.ink,'start',600);\nq=R.at(2.1,9.6);fig.rect({x:q[0],y:q[1]-7,width:14,height:14,fill:colors.orange.fill,stroke:colors.orange.ink});fig.text(q[0]+20,q[1],'Motor 2: $u_2$',14,colors.orange.ink,'start',600);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 15624,
+ "state": "finished",
+ "totalMs": 27132,
+ "rawOutput": "```json\n{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Many Motor Commands Give One Measured Torque\",\"height\":560,\"program\":\"const L=fig.axes([30,10,560,530],{x:[0,6],y:[0,10],title:'Command plane: one line shares the same torque',xLabel:'Motor 1 command $u_1$',yLabel:'Motor 2 command $u_2$',xTicks:[0,1,2,3,4,5,6],yTicks:[0,2,4,6,8,10]});\\nL.line([0,4],[2,0],colors.neutral.ink,1.5);\\nL.line([1,10],[6,0],colors.neutral.ink,1.5);\\nL.line([0,8],[4,0],colors.purple.ink,4);\\nlet q=L.at(2,0);fig.text(q[0]+8,q[1]-14,'$T$ = 4',15,colors.neutral.ink,'start',500);\\nq=L.at(5.2,1.6);fig.text(q[0]+10,q[1],'$T$ = 12',15,colors.neutral.ink,'start',500);\\nq=L.at(4,0);fig.text(q[0]+10,q[1]-16,'$T$ = 8 N·m',16,colors.purple.ink,'start',700);\\nq=L.at(4.1,9.2);fig.text(q[0],q[1],'$T = 2u_1 + u_2$',20,colors.black,'middle',700);\\nq=L.at(4.1,8.4);fig.text(q[0],q[1],'(N·m)',14,colors.neutral.ink,'middle',500);\\nL.arrow([1.5,6.0],[3.3,2.4],colors.purple.ink);\\nq=L.at(2.75,4.9);fig.text(q[0]+12,q[1],'raise $u_1$, lower $u_2$',16,colors.purple.ink,'start',600);\\nconst pts=[['A',1,6],['B',2,4],['C',3,2]];\\nfor(const [n,x,y] of pts){const p=L.at(x,y);fig.circle(p[0],p[1],8,colors.black);fig.text(p[0]-16,p[1]+4,n+' ('+x+', '+y+')',15,colors.black,'end',700);}\\nconst R=fig.axes([650,10,330,530],{x:[0.4,3.6],y:[0,10],title:'Torque from each motor',xLabel:'Command',yLabel:'Torque (N·m)',xTicks:[],yTicks:[0,2,4,6,8,10]});\\nfor(const [n,x,y] of pts){const m1=2*x;const a=R.at(x-0.27,m1),b=R.at(x+0.27,0);fig.rect({x:a[0],y:a[1],width:b[0]-a[0],height:b[1]-a[1],fill:colors.blue.fill,stroke:colors.blue.ink});const c=R.at(x-0.27,m1+y),d=R.at(x+0.27,m1);fig.rect({x:c[0],y:c[1],width:d[0]-c[0],height:d[1]-c[1],fill:colors.orange.fill,stroke:colors.orange.ink});fig.text((a[0]+b[0])/2,(a[1]+b[1])/2,String(m1),14,colors.blue.ink,'middle',700);fig.text((c[0]+d[0])/2,(c[1]+d[1])/2,String(y),14,colors.orange.ink,'middle',700);fig.text((a[0]+b[0])/2,b[1]+16,n,16,colors.black,'middle',700);}\\nR.guide([0.4,8],[3.6,8],colors.purple.ink);\\nq=R.at(2,8);fig.text(q[0],q[1]-14,'measured $T$ = 8 for A, B, C',15,colors.purple.ink,'middle',700);\\nq=R.at(0.5,9.6);fig.rect({x:q[0],y:q[1]-7,width:14,height:14,fill:colors.blue.fill,stroke:colors.blue.ink});fig.text(q[0]+20,q[1],'Motor 1: $2u_1$',14,colors.blue.ink,'start',600);\\nq=R.at(2.1,9.6);fig.rect({x:q[0],y:q[1]-7,width:14,height:14,fill:colors.orange.fill,stroke:colors.orange.ink});fig.text(q[0]+20,q[1],'Motor 2: $u_2$',14,colors.orange.ink,'start',600);\"}\n```",
+ "costUsd": 0.059,
+ "fencesStripped": true,
+ "codeChars": 2350,
+ "helpers": [
+  "axes",
+  "circle",
+  "rect",
+  "text"
+ ]
+}

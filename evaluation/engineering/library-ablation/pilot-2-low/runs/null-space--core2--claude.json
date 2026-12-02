@@ -1,0 +1,40 @@
+{
+ "prompt": "null-space",
+ "domain": "Linear algebra",
+ "passage": "Two motors contribute to the same output torque. Increasing one command while decreasing the other can leave that torque unchanged. A whole family of commands gives the same measured output.",
+ "arm": "core2",
+ "model": "claude-opus-5-5",
+ "effort": "low",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "88f271c7774565ffe479a3a5bb122bf8e3b4baa2f3a1459ccd83a0c7f1d9bbcf",
+ "instructionChars": 4602,
+ "started": "2026-12-02T17:59:26.812724+00:00",
+ "usage": {
+  "input_tokens": 152,
+  "output_tokens": 1192,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1686
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Two Motors, One Torque: A Whole Line of Commands Looks the Same",
+   "height": 600,
+   "program": "const f=fig.axes([90,60,560,480],{x:[0,10],y:[0,10],title:'Command space (motor A vs motor B)',xLabel:'Motor A command $u_A$ (V)',yLabel:'Motor B command $u_B$ (V)',xTicks:[0,2,4,6,8,10],yTicks:[0,2,4,6,8,10]});\nconst L=x=>8-0.8*x;\nf.guide([0,4.8],[7.5,0.0],colors.neutral.ink);\nf.guide([0,11.2],[10,3.2],colors.neutral.ink);\nf.line([0,8],[10,0],colors.blue.ink,4);\nconst pts=[[1,L(1)],[3,L(3)],[5,L(5)],[7,L(7)],[9,L(9)]];\npts.forEach((p,i)=>{const c=f.at(p[0],p[1]);fig.circle(c[0],c[1],i==2?10:6,i==2?colors.orange.ink:colors.blue.ink);});\nconst P=f.at(5,L(5));\nfig.text(P[0]+16,P[1]-22,'Observed: $u_A=5,\\ u_B=4$',15,colors.orange.ink,'start',700);\nf.arrow([5,L(5)],[7,L(7)],colors.orange.ink);\nf.arrow([5,L(5)],[3,L(3)],colors.orange.ink);\nconst Q=f.at(7.4,L(7.4));\nfig.text(Q[0]+10,Q[1]+26,'more A, less B',14,colors.orange.ink,'start',600);\nconst R=f.at(1.2,L(1.2));\nfig.text(R[0]+14,R[1]-14,'$\\tau=12$ N·m',15,colors.blue.ink,'start',700);\nconst G1=f.at(1,4.0),G2=f.at(4.5,8.2);\nfig.text(G1[0]+4,G1[1]+28,'$\\tau=6$',13,colors.neutral.ink,'start',500);\nfig.text(G2[0],G2[1]-12,'$\\tau=18$',13,colors.neutral.ink,'start',500);\nfig.rect({x:680,y:80,width:300,height:440,fill:colors.blue.fill,stroke:colors.blue.ink,rx:10});\nfig.text(830,115,'Measured output',18,colors.black.ink,'middle',700);\nfig.textBox([700,140,260,70],'$\\tau = 1.2\\,u_A + 1.5\\,u_B$',{size:20,color:colors.black.ink,weight:700,align:'center'});\nfig.textBox([700,220,260,110],'The orange point gives $\\tau=1.2\\cdot5+1.5\\cdot4=12$ N·m.',{size:15,color:colors.orange.ink,weight:600,align:'left'});\nfig.textBox([700,335,260,170],'Every blue dot also gives 12 N·m: raising $u_A$ by 1 V while lowering $u_B$ by 0.8 V cancels exactly. The torque sensor cannot tell which point on the line was commanded.',{size:15,color:colors.black.ink,weight:500,align:'left'});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 1444,
+ "state": "finished",
+ "totalMs": 12067,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Two Motors, One Torque: A Whole Line of Commands Looks the Same\",\"height\":600,\"program\":\"const f=fig.axes([90,60,560,480],{x:[0,10],y:[0,10],title:'Command space (motor A vs motor B)',xLabel:'Motor A command $u_A$ (V)',yLabel:'Motor B command $u_B$ (V)',xTicks:[0,2,4,6,8,10],yTicks:[0,2,4,6,8,10]});\\nconst L=x=>8-0.8*x;\\nf.guide([0,4.8],[7.5,0.0],colors.neutral.ink);\\nf.guide([0,11.2],[10,3.2],colors.neutral.ink);\\nf.line([0,8],[10,0],colors.blue.ink,4);\\nconst pts=[[1,L(1)],[3,L(3)],[5,L(5)],[7,L(7)],[9,L(9)]];\\npts.forEach((p,i)=>{const c=f.at(p[0],p[1]);fig.circle(c[0],c[1],i==2?10:6,i==2?colors.orange.ink:colors.blue.ink);});\\nconst P=f.at(5,L(5));\\nfig.text(P[0]+16,P[1]-22,'Observed: $u_A=5,\\\\ u_B=4$',15,colors.orange.ink,'start',700);\\nf.arrow([5,L(5)],[7,L(7)],colors.orange.ink);\\nf.arrow([5,L(5)],[3,L(3)],colors.orange.ink);\\nconst Q=f.at(7.4,L(7.4));\\nfig.text(Q[0]+10,Q[1]+26,'more A, less B',14,colors.orange.ink,'start',600);\\nconst R=f.at(1.2,L(1.2));\\nfig.text(R[0]+14,R[1]-14,'$\\\\tau=12$ N·m',15,colors.blue.ink,'start',700);\\nconst G1=f.at(1,4.0),G2=f.at(4.5,8.2);\\nfig.text(G1[0]+4,G1[1]+28,'$\\\\tau=6$',13,colors.neutral.ink,'start',500);\\nfig.text(G2[0],G2[1]-12,'$\\\\tau=18$',13,colors.neutral.ink,'start',500);\\nfig.rect({x:680,y:80,width:300,height:440,fill:colors.blue.fill,stroke:colors.blue.ink,rx:10});\\nfig.text(830,115,'Measured output',18,colors.black.ink,'middle',700);\\nfig.textBox([700,140,260,70],'$\\\\tau = 1.2\\\\,u_A + 1.5\\\\,u_B$',{size:20,color:colors.black.ink,weight:700,align:'center'});\\nfig.textBox([700,220,260,110],'The orange point gives $\\\\tau=1.2\\\\cdot5+1.5\\\\cdot4=12$ N·m.',{size:15,color:colors.orange.ink,weight:600,align:'left'});\\nfig.textBox([700,335,260,170],'Every blue dot also gives 12 N·m: raising $u_A$ by 1 V while lowering $u_B$ by 0.8 V cancels exactly. The torque sensor cannot tell which point on the line was commanded.',{size:15,color:colors.black.ink,weight:500,align:'left'});\"}",
+ "costUsd": 0.0248,
+ "codeChars": 1830,
+ "helpers": [
+  "axes",
+  "circle"
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "prompt": "cache-stride",
+ "domain": "Systems and computation",
+ "passage": "Trace eight reads through a tiny direct-mapped cache. Choose addresses that keep evicting each other despite unused lines.",
+ "arm": "core2",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "88f271c7774565ffe479a3a5bb122bf8e3b4baa2f3a1459ccd83a0c7f1d9bbcf",
+ "instructionChars": 4602,
+ "started": "2026-12-02T17:56:44.003128+00:00",
+ "usage": {
+  "input_tokens": 1164,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 940,
+  "output_tokens_details": {
+   "reasoning_tokens": 169
+  },
+  "total_tokens": 2104,
+  "attribution": {
+   "items": {
+    "msg_0de8018ba9beeaf4016b105bdc5e7087d2853dce25801d83c0": {
+     "input_tokens": 76,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 76,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0de8018ba9beeaf4016b105be2540887d2b40b459bdfde8cf3": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 771,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 771
+      }
+     ]
+    },
+    "rs_0de8018ba9beeaf4016b105be2540c87d2aeb4a895e721750c": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 169
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1086,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Eight Cache Reads Collide in One Line",
+   "height": 455,
+   "program": "const N=colors.neutral, K=colors.black, A=colors.blue, B=colors.purple, O=colors.orange;\nfunction txt(x,y,s,size,c=K,a='start',wt=600){fig.text(x,y,s,size,c.ink,a,wt);}\nfunction pill(x,y,width,height,s,c,size=17){fig.rect({x:x-width/2,y:y-height/2,width,height,fill:c.fill,rx:7});txt(x,y,s,size,c,'middle',700);}\ntxt(34,26,'Direct-mapped cache · 4 lines · 4 bytes per block · initially empty',19,K,'start',700);\ntxt(34,61,'$\\\\mathrm{line}=\\\\lfloor\\\\mathrm{byte\\\\ address}/4\\\\rfloor\\\\bmod 4$',18,N);\npill(542,61,194,32,'A: 0x00 → block 0',A);\npill(850,61,194,32,'B: 0x10 → block 4',B);\nfig.arrow([648,61],[684,61],N.ink);fig.arrow([744,61],[708,61],N.ink);\ntxt(696,89,'Both map to line 0',15,K,'middle',700);\nfig.line([34,108],[966,108],N.ink,1);\nfig.rect({x:25,y:230,width:950,height:42,fill:O.fill,rx:7});\nfig.rect({x:25,y:278,width:950,height:99,fill:N.fill,rx:7});\nconst ys=[251,297,328,359];\ntxt(37,129,'Read #',16,N);\ntxt(37,163,'Block read',18);\ntxt(37,195,'Miss type',18);\ntxt(37,221,'Evicted',16);\nys.forEach((y,i)=>txt(37,y,'Line '+i,i===0?19:16,i===0?O:N,'start',i===0?700:600));\ntxt(112,251,'after read',14,O);\nfor(let i=0;i<8;i++){\n  const x=250+95*i, isA=i%2===0, s=isA?'A':'B', c=isA?A:B;\n  txt(x,129,String(i+1),16,N,'middle',700);\n  pill(x,163,52,27,s,c);\n  txt(x,195,i<2?'Cold':'Conflict',15,i<2?N:O,'middle',700);\n  txt(x,221,i===0?'—':isA?'B':'A',15,i===0?N:isA?B:A,'middle',700);\n  pill(x,251,52,29,s,c);\n  for(let j=1;j<4;j++) txt(x,ys[j],'empty',14,N,'middle',400);\n}\nfig.line([34,397],[966,397],N.ink,1);\ntxt(34,426,'8 misses · 7 evictions',21,O,'start',700);\ntxt(310,426,'A and B trade places in line 0 while the other three lines stay empty.',18,K,'start',500);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 6325,
+ "state": "finished",
+ "totalMs": 20143,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Eight Cache Reads Collide in One Line\",\n  \"height\": 455,\n  \"program\": \"const N=colors.neutral, K=colors.black, A=colors.blue, B=colors.purple, O=colors.orange;\\nfunction txt(x,y,s,size,c=K,a='start',wt=600){fig.text(x,y,s,size,c.ink,a,wt);}\\nfunction pill(x,y,width,height,s,c,size=17){fig.rect({x:x-width/2,y:y-height/2,width,height,fill:c.fill,rx:7});txt(x,y,s,size,c,'middle',700);}\\ntxt(34,26,'Direct-mapped cache · 4 lines · 4 bytes per block · initially empty',19,K,'start',700);\\ntxt(34,61,'$\\\\\\\\mathrm{line}=\\\\\\\\lfloor\\\\\\\\mathrm{byte\\\\\\\\ address}/4\\\\\\\\rfloor\\\\\\\\bmod 4$',18,N);\\npill(542,61,194,32,'A: 0x00 → block 0',A);\\npill(850,61,194,32,'B: 0x10 → block 4',B);\\nfig.arrow([648,61],[684,61],N.ink);fig.arrow([744,61],[708,61],N.ink);\\ntxt(696,89,'Both map to line 0',15,K,'middle',700);\\nfig.line([34,108],[966,108],N.ink,1);\\nfig.rect({x:25,y:230,width:950,height:42,fill:O.fill,rx:7});\\nfig.rect({x:25,y:278,width:950,height:99,fill:N.fill,rx:7});\\nconst ys=[251,297,328,359];\\ntxt(37,129,'Read #',16,N);\\ntxt(37,163,'Block read',18);\\ntxt(37,195,'Miss type',18);\\ntxt(37,221,'Evicted',16);\\nys.forEach((y,i)=>txt(37,y,'Line '+i,i===0?19:16,i===0?O:N,'start',i===0?700:600));\\ntxt(112,251,'after read',14,O);\\nfor(let i=0;i<8;i++){\\n  const x=250+95*i, isA=i%2===0, s=isA?'A':'B', c=isA?A:B;\\n  txt(x,129,String(i+1),16,N,'middle',700);\\n  pill(x,163,52,27,s,c);\\n  txt(x,195,i<2?'Cold':'Conflict',15,i<2?N:O,'middle',700);\\n  txt(x,221,i===0?'—':isA?'B':'A',15,i===0?N:isA?B:A,'middle',700);\\n  pill(x,251,52,29,s,c);\\n  for(let j=1;j<4;j++) txt(x,ys[j],'empty',14,N,'middle',400);\\n}\\nfig.line([34,397],[966,397],N.ink,1);\\ntxt(34,426,'8 misses · 7 evictions',21,O,'start',700);\\ntxt(310,426,'A and B trade places in line 0 while the other three lines stay empty.',18,K,'start',500);\"\n}",
+ "codeChars": 1686,
+ "helpers": [
+  "arrow",
+  "rect",
+  "text"
+ ]
+}

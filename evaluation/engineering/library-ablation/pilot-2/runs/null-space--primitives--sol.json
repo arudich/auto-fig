@@ -1,0 +1,98 @@
+{
+ "prompt": "null-space",
+ "domain": "Linear algebra",
+ "passage": "Two motors contribute to the same output torque. Increasing one command while decreasing the other can leave that torque unchanged. A whole family of commands gives the same measured output.",
+ "arm": "primitives",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "2bc85a8eeddc4d8e5f2ea2669123383939e72caab23c4d8af5afa62fd4fa52b0",
+ "instructionChars": 2948,
+ "started": "2026-12-02T17:56:23.508789+00:00",
+ "usage": {
+  "input_tokens": 731,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1281,
+  "output_tokens_details": {
+   "reasoning_tokens": 345
+  },
+  "total_tokens": 2012,
+  "attribution": {
+   "items": {
+    "msg_002fd4f797c38678016b105bc7dacc87d287c063c59df4b452": {
+     "input_tokens": 94,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 94,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_002fd4f797c38678016b105bd276c887d2ba130448dabe90da": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 936,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 936
+      }
+     ]
+    },
+    "rs_002fd4f797c38678016b105bd276c887d2855fb4304cb95066": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 345
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 635,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Different Motor Commands, Same Torque",
+   "height": 560,
+   "program": "const n=colors.neutral,b=colors.black,t=colors.teal,p=colors.purple; const x0=142,y0=468,s=44; const X=v=>x0+s*v,Y=v=>y0-s*v; const bold=(x,y,label,size,color)=>draw('text',{x,y,fill:color,'font-size':size,'font-weight':700,'dominant-baseline':'central'},label); fig.text(68,33,'Each motor delivers its commanded torque. The output sensor measures their sum.',22,b.ink,'start'); bold(68,76,'Motor 2 Command',19,b.ink); fig.text(257,76,'(N·m)',17,n.ink,'start'); for(let v=2;v<=8;v+=2){fig.line([X(v),Y(0)],[X(v),Y(8)],n.fill,1.5);fig.line([X(0),Y(v)],[X(8),Y(v)],n.fill,1.5);} fig.line([X(0),Y(8)-10],[X(0),Y(0)],n.ink,2); fig.line([X(0),Y(0)],[X(8)+12,Y(0)],n.ink,2); for(let v=0;v<=8;v+=2){fig.line([X(v),Y(0)],[X(v),Y(0)+6],n.ink,1.5);fig.text(X(v),490,String(v),16,n.ink,'middle');if(v>0){fig.line([X(0)-6,Y(v)],[X(0),Y(v)],n.ink,1.5);fig.text(X(0)-15,Y(v),String(v),16,n.ink,'end');}} bold(190,526,'Motor 1 Command',19,b.ink); fig.text(379,526,'(N·m)',17,n.ink,'start'); fig.line([X(0),Y(8)],[X(8),Y(0)],t.ink,4); fig.arrow([X(2)+9,Y(6)],[X(5),Y(6)],p.ink); fig.arrow([X(5),Y(6)+8],[X(5),Y(3)-10],p.ink); fig.text((X(2)+X(5))/2,Y(6)-19,'$+3$',19,p.ink,'middle'); fig.text(X(5)+15,(Y(6)+Y(3))/2,'$−3$',19,p.ink,'start'); fig.circle(X(2),Y(6),8,t.ink); fig.circle(X(5),Y(3),8,t.ink); bold(X(2)-28,Y(6)+12,'A',20,t.ink); bold(X(5)+16,Y(3)+4,'B',20,t.ink); fig.rect({x:555,y:111,width:392,height:250,fill:n.fill,rx:18}); bold(581,145,'Measured Output Torque',22,b.ink); fig.circle(594,202,14,t.ink); fig.text(594,202,'A',15,'#ffffff','middle'); fig.text(624,202,'$2+6=8\\ \\mathrm{N\\cdot m}$',25,b.ink,'start'); fig.circle(594,253,14,t.ink); fig.text(594,253,'B',15,'#ffffff','middle'); fig.text(624,253,'$5+3=8\\ \\mathrm{N\\cdot m}$',25,b.ink,'start'); fig.line([581,288],[920,288],n.ink,1); fig.text(581,322,'One gain cancels the other loss.',20,b.ink,'start'); fig.line([567,405],[609,405],t.ink,4); bold(624,405,'Every Point on the Line',20,t.ink); fig.text(624,436,'gives the same $8\\ \\mathrm{N\\cdot m}$.',20,b.ink,'start');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 10955,
+ "state": "finished",
+ "totalMs": 27041,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Different Motor Commands, Same Torque\",\n  \"height\": 560,\n  \"program\": \"const n=colors.neutral,b=colors.black,t=colors.teal,p=colors.purple; const x0=142,y0=468,s=44; const X=v=>x0+s*v,Y=v=>y0-s*v; const bold=(x,y,label,size,color)=>draw('text',{x,y,fill:color,'font-size':size,'font-weight':700,'dominant-baseline':'central'},label); fig.text(68,33,'Each motor delivers its commanded torque. The output sensor measures their sum.',22,b.ink,'start'); bold(68,76,'Motor 2 Command',19,b.ink); fig.text(257,76,'(N·m)',17,n.ink,'start'); for(let v=2;v<=8;v+=2){fig.line([X(v),Y(0)],[X(v),Y(8)],n.fill,1.5);fig.line([X(0),Y(v)],[X(8),Y(v)],n.fill,1.5);} fig.line([X(0),Y(8)-10],[X(0),Y(0)],n.ink,2); fig.line([X(0),Y(0)],[X(8)+12,Y(0)],n.ink,2); for(let v=0;v<=8;v+=2){fig.line([X(v),Y(0)],[X(v),Y(0)+6],n.ink,1.5);fig.text(X(v),490,String(v),16,n.ink,'middle');if(v>0){fig.line([X(0)-6,Y(v)],[X(0),Y(v)],n.ink,1.5);fig.text(X(0)-15,Y(v),String(v),16,n.ink,'end');}} bold(190,526,'Motor 1 Command',19,b.ink); fig.text(379,526,'(N·m)',17,n.ink,'start'); fig.line([X(0),Y(8)],[X(8),Y(0)],t.ink,4); fig.arrow([X(2)+9,Y(6)],[X(5),Y(6)],p.ink); fig.arrow([X(5),Y(6)+8],[X(5),Y(3)-10],p.ink); fig.text((X(2)+X(5))/2,Y(6)-19,'$+3$',19,p.ink,'middle'); fig.text(X(5)+15,(Y(6)+Y(3))/2,'$−3$',19,p.ink,'start'); fig.circle(X(2),Y(6),8,t.ink); fig.circle(X(5),Y(3),8,t.ink); bold(X(2)-28,Y(6)+12,'A',20,t.ink); bold(X(5)+16,Y(3)+4,'B',20,t.ink); fig.rect({x:555,y:111,width:392,height:250,fill:n.fill,rx:18}); bold(581,145,'Measured Output Torque',22,b.ink); fig.circle(594,202,14,t.ink); fig.text(594,202,'A',15,'#ffffff','middle'); fig.text(624,202,'$2+6=8\\\\ \\\\mathrm{N\\\\cdot m}$',25,b.ink,'start'); fig.circle(594,253,14,t.ink); fig.text(594,253,'B',15,'#ffffff','middle'); fig.text(624,253,'$5+3=8\\\\ \\\\mathrm{N\\\\cdot m}$',25,b.ink,'start'); fig.line([581,288],[920,288],n.ink,1); fig.text(581,322,'One gain cancels the other loss.',20,b.ink,'start'); fig.line([567,405],[609,405],t.ink,4); bold(624,405,'Every Point on the Line',20,t.ink); fig.text(624,436,'gives the same $8\\\\ \\\\mathrm{N\\\\cdot m}$.',20,b.ink,'start');\"\n}",
+ "codeChars": 2026,
+ "helpers": [
+  "arrow",
+  "circle",
+  "line",
+  "rect",
+  "text"
+ ]
+}

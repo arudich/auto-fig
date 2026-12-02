@@ -1,0 +1,41 @@
+{
+ "prompt": "bloom",
+ "domain": "Algorithms and data structures",
+ "passage": "Insert two keys into a small Bloom filter. Show one absent key that passes the membership test anyway.",
+ "arm": "primitives",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "2bc85a8eeddc4d8e5f2ea2669123383939e72caab23c4d8af5afa62fd4fa52b0",
+ "instructionChars": 2948,
+ "started": "2026-12-02T17:54:09.828850+00:00",
+ "usage": {
+  "input_tokens": 112,
+  "output_tokens": 2469,
+  "cache_creation_input_tokens": 1013,
+  "cache_read_input_tokens": 0
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "A Bloom Filter Can Say “Maybe Present” for a Key Never Inserted",
+   "height": 600,
+   "program": "const B=colors.blue,T=colors.teal,O=colors.orange,R=colors.red,N=colors.neutral,K=colors.black;\nconst cx=i=>170+60*i;\nconst cat=[1,5,9],dog=[3,7,10],owl=[3,5,9];\n// step labels\nfig.text(40,110,'1  Insert',18,K,'start');\nfig.text(40,300,'Bit array',16,K,'start');\nfig.text(40,322,'(12 bits)',13,N.ink,'start');\nfig.text(40,480,'2  Query',18,K,'start');\n// bit array\nfor(let i=0;i<12;i++){\n  let col=null;\n  if(cat.includes(i))col=B; if(dog.includes(i))col=T;\n  fig.rect({x:140+60*i,y:270,width:60,height:60,fill:col?col.fill:'#ffffff',stroke:N.ink,rx:0});\n  fig.text(cx(i),300,col?'1':'0',22,col?col.ink:N.ink,'middle');\n  fig.text(cx(i),344,String(i),12,N.ink,'middle');\n}\n// cat\nfig.rect({x:240,y:88,width:120,height:44,fill:B.fill,stroke:B.ink,rx:8});\nfig.text(300,110,'cat',20,B.ink,'middle');\nfig.text(300,64,'h(cat) = {1, 5, 9}',15,B.ink,'middle');\ncat.forEach(i=>fig.arrow([300,134],[cx(i),264],B.ink));\n// dog\nfig.rect({x:620,y:88,width:120,height:44,fill:T.fill,stroke:T.ink,rx:8});\nfig.text(680,110,'dog',20,T.ink,'middle');\nfig.text(680,64,'h(dog) = {3, 7, 10}',15,T.ink,'middle');\ndog.forEach(i=>fig.arrow([680,134],[cx(i),264],T.ink));\n// owl query\nfig.rect({x:470,y:458,width:120,height:44,fill:O.fill,stroke:O.ink,rx:8});\nfig.text(530,480,'owl',20,O.ink,'middle');\nfig.text(530,526,'h(owl) = {3, 5, 9}',15,O.ink,'middle');\nowl.forEach(i=>fig.arrow([530,456],[cx(i),358],O.ink));\n// result\nfig.text(620,466,'All 3 bits are 1 → test says “maybe in set”',16,K,'start');\nfig.text(620,494,'But owl was never inserted: false positive',16,R.ink,'start');\n// provenance of owl's bits\nfig.text(530,566,'bit 3 was set by dog · bits 5 and 9 were set by cat',14,N.ink,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 18919,
+ "state": "finished",
+ "totalMs": 26874,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"A Bloom Filter Can Say “Maybe Present” for a Key Never Inserted\",\"height\":600,\"program\":\"const B=colors.blue,T=colors.teal,O=colors.orange,R=colors.red,N=colors.neutral,K=colors.black;\\nconst cx=i=>170+60*i;\\nconst cat=[1,5,9],dog=[3,7,10],owl=[3,5,9];\\n// step labels\\nfig.text(40,110,'1  Insert',18,K,'start');\\nfig.text(40,300,'Bit array',16,K,'start');\\nfig.text(40,322,'(12 bits)',13,N.ink,'start');\\nfig.text(40,480,'2  Query',18,K,'start');\\n// bit array\\nfor(let i=0;i<12;i++){\\n  let col=null;\\n  if(cat.includes(i))col=B; if(dog.includes(i))col=T;\\n  fig.rect({x:140+60*i,y:270,width:60,height:60,fill:col?col.fill:'#ffffff',stroke:N.ink,rx:0});\\n  fig.text(cx(i),300,col?'1':'0',22,col?col.ink:N.ink,'middle');\\n  fig.text(cx(i),344,String(i),12,N.ink,'middle');\\n}\\n// cat\\nfig.rect({x:240,y:88,width:120,height:44,fill:B.fill,stroke:B.ink,rx:8});\\nfig.text(300,110,'cat',20,B.ink,'middle');\\nfig.text(300,64,'h(cat) = {1, 5, 9}',15,B.ink,'middle');\\ncat.forEach(i=>fig.arrow([300,134],[cx(i),264],B.ink));\\n// dog\\nfig.rect({x:620,y:88,width:120,height:44,fill:T.fill,stroke:T.ink,rx:8});\\nfig.text(680,110,'dog',20,T.ink,'middle');\\nfig.text(680,64,'h(dog) = {3, 7, 10}',15,T.ink,'middle');\\ndog.forEach(i=>fig.arrow([680,134],[cx(i),264],T.ink));\\n// owl query\\nfig.rect({x:470,y:458,width:120,height:44,fill:O.fill,stroke:O.ink,rx:8});\\nfig.text(530,480,'owl',20,O.ink,'middle');\\nfig.text(530,526,'h(owl) = {3, 5, 9}',15,O.ink,'middle');\\nowl.forEach(i=>fig.arrow([530,456],[cx(i),358],O.ink));\\n// result\\nfig.text(620,466,'All 3 bits are 1 → test says “maybe in set”',16,K,'start');\\nfig.text(620,494,'But owl was never inserted: false positive',16,R.ink,'start');\\n// provenance of owl's bits\\nfig.text(530,566,'bit 3 was set by dog · bits 5 and 9 were set by cat',14,N.ink,'middle');\"}",
+ "costUsd": 0.0549,
+ "codeChars": 1680,
+ "helpers": [
+  "arrow",
+  "rect",
+  "text"
+ ]
+}

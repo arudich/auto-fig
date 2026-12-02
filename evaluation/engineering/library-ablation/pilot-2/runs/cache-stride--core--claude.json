@@ -1,0 +1,42 @@
+{
+ "prompt": "cache-stride",
+ "domain": "Systems and computation",
+ "passage": "Trace eight reads through a tiny direct-mapped cache. Choose addresses that keep evicting each other despite unused lines.",
+ "arm": "core",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "7daba0de1aea2c2ed55a0cc81406a79c46be5b5ccf2b68a955f1d9d9b323e729",
+ "instructionChars": 4577,
+ "started": "2026-12-02T17:55:30.169905+00:00",
+ "usage": {
+  "input_tokens": 130,
+  "output_tokens": 3028,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1709
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Two Addresses, One Cache Line: Every Read Misses",
+   "height": 600,
+   "program": "const C=colors;\nconst cA=C.blue, cB=C.purple;\n// Address breakdown\nfig.text(40,22,'8-bit address, 4 lines × 16-byte blocks',15,C.neutral.ink,'start');\nconst fx=[[260,100,'tag'],[360,100,'index'],[460,200,'offset']];\nfx.forEach(f=>fig.text(f[0]+f[1]/2,22,f[2],15,C.black.ink,'middle'));\nconst rows=[['A = 0x00',['00','00','0000'],cA,58],['B = 0x40',['01','00','0000'],cB,103]];\nrows.forEach(r=>{\n fig.text(240,r[3],r[0],19,r[2].ink,'end');\n fx.forEach((f,i)=>{\n  const isIdx=i==1;\n  fig.rect({x:f[0],y:r[3]-18,width:f[1],height:36,fill:isIdx?C.orange.fill:'white',stroke:isIdx?C.orange.ink:C.neutral.ink,rx:3});\n  fig.text(f[0]+f[1]/2,r[3],r[1][i],18,isIdx?C.orange.ink:(i==0?r[2].ink:C.black.ink),'middle');\n });\n});\nfig.textBox([690,38,290,90],'Same index 00 → both map to line 0.\\nDifferent tags → each read evicts the other.',{size:16,color:C.orange.ink,weight:700,align:'left'});\n// Grid\nconst seq=['A','B','A','B','A','B','A','B'];\nconst cx=i=>230+i*100;\nconst ly=[240,285,330,375];\n// highlight column 3\nfig.rect({x:cx(2)-49,y:152,width:98,height:318,fill:C.red.fill,stroke:C.red.ink,rx:6});\nseq.forEach((s,i)=>{\n fig.text(cx(i),168,'Read '+(i+1),14,C.neutral.ink,'middle');\n fig.text(cx(i),195,s,20,(s=='A'?cA:cB).ink,'middle');\n});\nfig.text(170,195,'Request',15,C.black.ink,'end');\nly.forEach((y,j)=>{\n fig.text(170,y,'Line '+j+' (idx '+['00','01','10','11'][j]+')',15,j==0?C.orange.ink:C.neutral.ink,'end');\n seq.forEach((s,i)=>{\n  if(j==0){\n   const c=s=='A'?cA:cB;\n   fig.rect({x:cx(i)-44,y:y-19,width:88,height:38,fill:c.fill,stroke:c.ink,rx:4});\n   fig.text(cx(i),y,s,18,c.ink,'middle');\n  } else {\n   fig.rect({x:cx(i)-44,y:y-19,width:88,height:38,fill:'white',stroke:C.neutral.fill,rx:4});\n   fig.text(cx(i),y,'empty',13,C.neutral.ink,'middle');\n  }\n });\n});\nfig.text(170,428,'Outcome',15,C.black.ink,'end');\nseq.forEach((s,i)=>{\n fig.text(cx(i),422,'MISS',17,C.red.ink,'middle');\n fig.text(cx(i),446,i==0?'cold':'evicts '+seq[i-1],13,C.red.ink,'middle');\n});\n// eviction arrows along line 0\nfor(let i=0;i<7;i++) fig.arrow([cx(i)+30,262],[cx(i+1)-30,262],C.red.ink);\n// callout for read 3\nfig.arrow([cx(2),492],[cx(2),472],C.red.ink);\nfig.textBox([60,492,880,40],'Read 3 asks for A again: A was loaded at read 1, but B replaced it at read 2, so it misses while lines 1–3 sit empty.',{size:16,color:C.red.ink,weight:700,align:'center'});\nfig.textBox([60,540,880,50],'Result: 8 reads, 0 hits, 8 misses (conflict misses). If B were at 0x50 (index 01), reads 3–8 would hit.',{size:16,color:C.black.ink,weight:400,align:'center'});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 17181,
+ "state": "finished",
+ "totalMs": 28990,
+ "rawOutput": "```json\n{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Two Addresses, One Cache Line: Every Read Misses\",\"height\":600,\"program\":\"const C=colors;\\nconst cA=C.blue, cB=C.purple;\\n// Address breakdown\\nfig.text(40,22,'8-bit address, 4 lines × 16-byte blocks',15,C.neutral.ink,'start');\\nconst fx=[[260,100,'tag'],[360,100,'index'],[460,200,'offset']];\\nfx.forEach(f=>fig.text(f[0]+f[1]/2,22,f[2],15,C.black.ink,'middle'));\\nconst rows=[['A = 0x00',['00','00','0000'],cA,58],['B = 0x40',['01','00','0000'],cB,103]];\\nrows.forEach(r=>{\\n fig.text(240,r[3],r[0],19,r[2].ink,'end');\\n fx.forEach((f,i)=>{\\n  const isIdx=i==1;\\n  fig.rect({x:f[0],y:r[3]-18,width:f[1],height:36,fill:isIdx?C.orange.fill:'white',stroke:isIdx?C.orange.ink:C.neutral.ink,rx:3});\\n  fig.text(f[0]+f[1]/2,r[3],r[1][i],18,isIdx?C.orange.ink:(i==0?r[2].ink:C.black.ink),'middle');\\n });\\n});\\nfig.textBox([690,38,290,90],'Same index 00 → both map to line 0.\\\\nDifferent tags → each read evicts the other.',{size:16,color:C.orange.ink,weight:700,align:'left'});\\n// Grid\\nconst seq=['A','B','A','B','A','B','A','B'];\\nconst cx=i=>230+i*100;\\nconst ly=[240,285,330,375];\\n// highlight column 3\\nfig.rect({x:cx(2)-49,y:152,width:98,height:318,fill:C.red.fill,stroke:C.red.ink,rx:6});\\nseq.forEach((s,i)=>{\\n fig.text(cx(i),168,'Read '+(i+1),14,C.neutral.ink,'middle');\\n fig.text(cx(i),195,s,20,(s=='A'?cA:cB).ink,'middle');\\n});\\nfig.text(170,195,'Request',15,C.black.ink,'end');\\nly.forEach((y,j)=>{\\n fig.text(170,y,'Line '+j+' (idx '+['00','01','10','11'][j]+')',15,j==0?C.orange.ink:C.neutral.ink,'end');\\n seq.forEach((s,i)=>{\\n  if(j==0){\\n   const c=s=='A'?cA:cB;\\n   fig.rect({x:cx(i)-44,y:y-19,width:88,height:38,fill:c.fill,stroke:c.ink,rx:4});\\n   fig.text(cx(i),y,s,18,c.ink,'middle');\\n  } else {\\n   fig.rect({x:cx(i)-44,y:y-19,width:88,height:38,fill:'white',stroke:C.neutral.fill,rx:4});\\n   fig.text(cx(i),y,'empty',13,C.neutral.ink,'middle');\\n  }\\n });\\n});\\nfig.text(170,428,'Outcome',15,C.black.ink,'end');\\nseq.forEach((s,i)=>{\\n fig.text(cx(i),422,'MISS',17,C.red.ink,'middle');\\n fig.text(cx(i),446,i==0?'cold':'evicts '+seq[i-1],13,C.red.ink,'middle');\\n});\\n// eviction arrows along line 0\\nfor(let i=0;i<7;i++) fig.arrow([cx(i)+30,262],[cx(i+1)-30,262],C.red.ink);\\n// callout for read 3\\nfig.arrow([cx(2),492],[cx(2),472],C.red.ink);\\nfig.textBox([60,492,880,40],'Read 3 asks for A again: A was loaded at read 1, but B replaced it at read 2, so it misses while lines 1–3 sit empty.',{size:16,color:C.red.ink,weight:700,align:'center'});\\nfig.textBox([60,540,880,50],'Result: 8 reads, 0 hits, 8 misses (conflict misses). If B were at 0x50 (index 01), reads 3–8 would hit.',{size:16,color:C.black.ink,weight:400,align:'center'});\"}\n```",
+ "costUsd": 0.0614,
+ "fencesStripped": true,
+ "codeChars": 2541,
+ "helpers": [
+  "arrow",
+  "rect",
+  "text"
+ ]
+}

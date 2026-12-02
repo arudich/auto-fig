@@ -1,0 +1,98 @@
+{
+ "prompt": "bloom",
+ "domain": "Algorithms and data structures",
+ "passage": "Insert two keys into a small Bloom filter. Show one absent key that passes the membership test anyway.",
+ "arm": "primitives",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "2bc85a8eeddc4d8e5f2ea2669123383939e72caab23c4d8af5afa62fd4fa52b0",
+ "instructionChars": 2948,
+ "started": "2026-12-02T17:55:52.661208+00:00",
+ "usage": {
+  "input_tokens": 705,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 758,
+  "output_tokens_details": {
+   "reasoning_tokens": 75
+  },
+  "total_tokens": 1463,
+  "attribution": {
+   "items": {
+    "msg_0c7464f633f3dc87016b105ba911fc87d2b07ffff0669f346d": {
+     "input_tokens": 68,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 68,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0c7464f633f3dc87016b105bacd8a487d287421a498ead8848": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 683,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 683
+      }
+     ]
+    },
+    "rs_0c7464f633f3dc87016b105bacc5f887d2b9bdddaa164d238e": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 75
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 635,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "A Bloom Filter Can Say Yes to an Absent Key",
+   "height": 600,
+   "program": "const n=colors.neutral, k=colors.black, b=colors.blue, t=colors.teal, p=colors.purple; const x=i=>324+94*i; const label=(xx,yy,s,size,c=k.ink,a='start')=>fig.text(xx,yy,s,size,c,a); const bold=(xx,yy,s,size,c=k.ink)=>draw('text',{x:xx,y:yy,fill:c,'font-size':size,'font-weight':700,'dominant-baseline':'central'},s); label(46,43,'Start with 7 zero bits. Two hash functions pick two positions per key.',24); label(47,103,'Bit index',20,n.ink); for(let i=0;i<7;i++)label(x(i),103,'$'+i+'$',20,n.ink,'middle'); fig.rect({x:34,y:130,width:932,height:135,rx:16,fill:n.fill,stroke:'none'}); bold(51,164,'Insert CAT',23,b.ink); bold(51,231,'Insert DOG',23,t.ink); fig.line([52,198],[948,198],n.ink,0.65); for(const [y,positions,c] of [[164,[1,4],b],[231,[2,5],t]]){for(const i of positions){fig.circle(x(i),y,18,c.ink);label(x(i),y,'$1$',20,'white','middle');}} bold(51,320,'Stored bits',25); label(51,350,'After both inserts',18,n.ink); for(let i=0;i<7;i++){const c=[1,4].includes(i)?b:[2,5].includes(i)?t:null; fig.rect({x:x(i)-32,y:299,width:64,height:58,rx:10,fill:c?c.fill:'white',stroke:c?c.ink:n.ink}); label(x(i),328,c?'$1$':'$0$',26,c?c.ink:n.ink,'middle');} for(const i of [1,5])fig.arrow([x(i),406],[x(i),366],p.ink); bold(51,430,'Test FOX',25,p.ink); label(51,459,'Never inserted',18,n.ink); for(const i of [1,5]){fig.rect({x:x(i)-43,y:409,width:86,height:40,rx:20,fill:p.fill,stroke:p.ink});label(x(i),429,'Bit $'+i+'$',19,p.ink,'middle');} label(606,429,'Both bits are already $1$.',21,p.ink,'middle'); fig.rect({x:34,y:497,width:932,height:73,rx:16,fill:p.fill,stroke:'none'}); bold(54,533,'False positive',24,p.ink); label(256,533,'FOX passes using bit $1$ from CAT and bit $5$ from DOG.',23);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 4186,
+ "state": "finished",
+ "totalMs": 17637,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"A Bloom Filter Can Say Yes to an Absent Key\",\"height\":600,\"program\":\"const n=colors.neutral, k=colors.black, b=colors.blue, t=colors.teal, p=colors.purple; const x=i=>324+94*i; const label=(xx,yy,s,size,c=k.ink,a='start')=>fig.text(xx,yy,s,size,c,a); const bold=(xx,yy,s,size,c=k.ink)=>draw('text',{x:xx,y:yy,fill:c,'font-size':size,'font-weight':700,'dominant-baseline':'central'},s); label(46,43,'Start with 7 zero bits. Two hash functions pick two positions per key.',24); label(47,103,'Bit index',20,n.ink); for(let i=0;i<7;i++)label(x(i),103,'$'+i+'$',20,n.ink,'middle'); fig.rect({x:34,y:130,width:932,height:135,rx:16,fill:n.fill,stroke:'none'}); bold(51,164,'Insert CAT',23,b.ink); bold(51,231,'Insert DOG',23,t.ink); fig.line([52,198],[948,198],n.ink,0.65); for(const [y,positions,c] of [[164,[1,4],b],[231,[2,5],t]]){for(const i of positions){fig.circle(x(i),y,18,c.ink);label(x(i),y,'$1$',20,'white','middle');}} bold(51,320,'Stored bits',25); label(51,350,'After both inserts',18,n.ink); for(let i=0;i<7;i++){const c=[1,4].includes(i)?b:[2,5].includes(i)?t:null; fig.rect({x:x(i)-32,y:299,width:64,height:58,rx:10,fill:c?c.fill:'white',stroke:c?c.ink:n.ink}); label(x(i),328,c?'$1$':'$0$',26,c?c.ink:n.ink,'middle');} for(const i of [1,5])fig.arrow([x(i),406],[x(i),366],p.ink); bold(51,430,'Test FOX',25,p.ink); label(51,459,'Never inserted',18,n.ink); for(const i of [1,5]){fig.rect({x:x(i)-43,y:409,width:86,height:40,rx:20,fill:p.fill,stroke:p.ink});label(x(i),429,'Bit $'+i+'$',19,p.ink,'middle');} label(606,429,'Both bits are already $1$.',21,p.ink,'middle'); fig.rect({x:34,y:497,width:932,height:73,rx:16,fill:p.fill,stroke:'none'}); bold(54,533,'False positive',24,p.ink); label(256,533,'FOX passes using bit $1$ from CAT and bit $5$ from DOG.',23);\"}",
+ "codeChars": 1702,
+ "helpers": [
+  "arrow",
+  "circle",
+  "line",
+  "rect",
+  "text"
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "prompt": "cache-stride",
+ "domain": "Systems and computation",
+ "passage": "Trace eight reads through a tiny direct-mapped cache. Choose addresses that keep evicting each other despite unused lines.",
+ "arm": "primitives",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "2bc85a8eeddc4d8e5f2ea2669123383939e72caab23c4d8af5afa62fd4fa52b0",
+ "instructionChars": 2948,
+ "started": "2026-12-02T17:55:33.661031+00:00",
+ "usage": {
+  "input_tokens": 130,
+  "output_tokens": 2451,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1013
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Conflict Misses Waste an Empty Cache",
+   "height": 580,
+   "program": "const s=[0,4,0,4,8,0,8,4];\nconst col={0:colors.orange,4:colors.blue,8:colors.purple};\nconst X0=170,CW=95;\nfig.text(500,40,'4-line direct-mapped cache · line index = block address mod 4 · time runs left → right',15,colors.black.ink,'middle');\n// header labels\nfig.text(150,95,'Read',13,colors.neutral.ink,'end');\nfig.text(150,125,'Block address',13,colors.neutral.ink,'end');\nfig.text(150,155,'Index (mod 4)',13,colors.neutral.ink,'end');\nfor(let i=0;i<8;i++){\n const cx=X0+CW/2+i*CW;\n const b=s[i];\n fig.text(cx,95,'#'+(i+1),14,colors.black.ink,'middle');\n fig.text(cx,125,String(b),16,col[b].ink,'middle');\n fig.text(cx,155,b+' mod 4 = 0',12,colors.neutral.ink,'middle');\n}\n// line labels\nconst rows=[{y:180,n:'Line 0'},{y:250,n:'Line 1'},{y:320,n:'Line 2'},{y:390,n:'Line 3'}];\nrows.forEach(r=>fig.text(150,r.y+32,r.n,14,colors.black.ink,'end'));\n// line 0 cells\nfor(let i=0;i<8;i++){\n const x=X0+i*CW+3,b=s[i];\n fig.rect({x:x,y:183,width:CW-6,height:60,fill:col[b].fill,stroke:col[b].ink,rx:6});\n fig.text(x+(CW-6)/2,203,'Block '+b,15,col[b].ink,'middle');\n const prev=i==0?null:s[i-1];\n if(prev===null){fig.text(x+(CW-6)/2,227,'was empty',11,colors.neutral.ink,'middle');}\n else{const c=prev===0?colors.orange.ink:colors.neutral.ink;fig.text(x+(CW-6)/2,227,'evicts '+prev,12,c,'middle');}\n}\n// unused lines\nfig.rect({x:X0+3,y:253,width:8*CW-6,height:197,fill:colors.neutral.fill,stroke:colors.neutral.ink,rx:6});\nfig.text(550,335,'Lines 1–3 stay empty for all 8 reads',18,colors.neutral.ink,'middle');\nfig.text(550,365,'No address in the trace has index 1, 2 or 3',14,colors.neutral.ink,'middle');\n// outcome row\nfig.text(150,480,'Outcome',13,colors.neutral.ink,'end');\nfor(let i=0;i<8;i++){\n const cx=X0+CW/2+i*CW;\n fig.text(cx,480,'MISS',14,colors.red.ink,'middle');\n}\n// eviction marks for block 0\n[1,4,7].forEach(i=>{const cx=X0+CW/2+i*CW;fig.line([cx-30,248],[cx+30,248],colors.orange.ink,3);});\nfig.text(500,525,'8 reads → 8 misses, 0 hits, with 75% of the cache unused.',16,colors.black.ink,'middle');\nfig.text(500,553,'Block 0 is evicted at reads #2, #5 and #8: blocks 0, 4 and 8 all fight over line 0.',14,colors.orange.ink,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 13578,
+ "state": "finished",
+ "totalMs": 23797,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Conflict Misses Waste an Empty Cache\",\"height\":580,\"program\":\"const s=[0,4,0,4,8,0,8,4];\\nconst col={0:colors.orange,4:colors.blue,8:colors.purple};\\nconst X0=170,CW=95;\\nfig.text(500,40,'4-line direct-mapped cache · line index = block address mod 4 · time runs left → right',15,colors.black.ink,'middle');\\n// header labels\\nfig.text(150,95,'Read',13,colors.neutral.ink,'end');\\nfig.text(150,125,'Block address',13,colors.neutral.ink,'end');\\nfig.text(150,155,'Index (mod 4)',13,colors.neutral.ink,'end');\\nfor(let i=0;i<8;i++){\\n const cx=X0+CW/2+i*CW;\\n const b=s[i];\\n fig.text(cx,95,'#'+(i+1),14,colors.black.ink,'middle');\\n fig.text(cx,125,String(b),16,col[b].ink,'middle');\\n fig.text(cx,155,b+' mod 4 = 0',12,colors.neutral.ink,'middle');\\n}\\n// line labels\\nconst rows=[{y:180,n:'Line 0'},{y:250,n:'Line 1'},{y:320,n:'Line 2'},{y:390,n:'Line 3'}];\\nrows.forEach(r=>fig.text(150,r.y+32,r.n,14,colors.black.ink,'end'));\\n// line 0 cells\\nfor(let i=0;i<8;i++){\\n const x=X0+i*CW+3,b=s[i];\\n fig.rect({x:x,y:183,width:CW-6,height:60,fill:col[b].fill,stroke:col[b].ink,rx:6});\\n fig.text(x+(CW-6)/2,203,'Block '+b,15,col[b].ink,'middle');\\n const prev=i==0?null:s[i-1];\\n if(prev===null){fig.text(x+(CW-6)/2,227,'was empty',11,colors.neutral.ink,'middle');}\\n else{const c=prev===0?colors.orange.ink:colors.neutral.ink;fig.text(x+(CW-6)/2,227,'evicts '+prev,12,c,'middle');}\\n}\\n// unused lines\\nfig.rect({x:X0+3,y:253,width:8*CW-6,height:197,fill:colors.neutral.fill,stroke:colors.neutral.ink,rx:6});\\nfig.text(550,335,'Lines 1–3 stay empty for all 8 reads',18,colors.neutral.ink,'middle');\\nfig.text(550,365,'No address in the trace has index 1, 2 or 3',14,colors.neutral.ink,'middle');\\n// outcome row\\nfig.text(150,480,'Outcome',13,colors.neutral.ink,'end');\\nfor(let i=0;i<8;i++){\\n const cx=X0+CW/2+i*CW;\\n fig.text(cx,480,'MISS',14,colors.red.ink,'middle');\\n}\\n// eviction marks for block 0\\n[1,4,7].forEach(i=>{const cx=X0+CW/2+i*CW;fig.line([cx-30,248],[cx+30,248],colors.orange.ink,3);});\\nfig.text(500,525,'8 reads → 8 misses, 0 hits, with 75% of the cache unused.',16,colors.black.ink,'middle');\\nfig.text(500,553,'Block 0 is evicted at reads #2, #5 and #8: blocks 0, 4 and 8 all fight over line 0.',14,colors.orange.ink,'middle');\"}",
+ "costUsd": 0.0497,
+ "codeChars": 2147,
+ "helpers": [
+  "line",
+  "rect",
+  "text"
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "prompt": "cache-stride",
+ "domain": "Systems and computation",
+ "passage": "Trace eight reads through a tiny direct-mapped cache. Choose addresses that keep evicting each other despite unused lines.",
+ "arm": "core2",
+ "model": "claude-opus-5-5",
+ "effort": "low",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "88f271c7774565ffe479a3a5bb122bf8e3b4baa2f3a1459ccd83a0c7f1d9bbcf",
+ "instructionChars": 4602,
+ "started": "2026-12-02T17:59:26.813998+00:00",
+ "usage": {
+  "input_tokens": 130,
+  "output_tokens": 1450,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1686
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Two Addresses Sharing One Cache Line Miss Every Time",
+   "height": 600,
+   "program": "const x0=210,cw=95,y0=150,rh=62;\nconst reads=[0,4,0,4,0,4,0,4];\nfig.text(30,60,'4-line direct-mapped cache: line = address mod 4',20,colors.black.ink,'start',700);\nfig.text(30,92,'Reads alternate A = 0 (binary 0000) and B = 4 (binary 0100). Both have low bits 00, so both map to line 0.',16,colors.neutral.ink,'start',400);\nfig.text(x0-20,y0-30,'Read →',15,colors.neutral.ink,'end',600);\nfor(let i=0;i<8;i++){const a=reads[i],c=a===0?colors.blue:colors.orange;const cx=x0+i*cw+cw/2;\nfig.text(cx,y0-38,'#'+(i+1),14,colors.neutral.ink,'middle',500);\nfig.text(cx,y0-14,(a===0?'A':'B')+' = '+a,16,c.ink,'middle',700);}\nfor(let r=0;r<4;r++){const y=y0+r*rh;fig.text(x0-20,y+rh/2,'line '+r,16,colors.black.ink,'end',600);\nfor(let i=0;i<8;i++){const x=x0+i*cw;\nif(r===0){const a=reads[i],c=a===0?colors.blue:colors.orange;fig.rect({x:x+4,y:y+4,width:cw-8,height:rh-8,fill:c.fill,stroke:c.ink,rx:6});fig.text(x+cw/2,y+rh/2-9,a===0?'A':'B',18,c.ink,'middle',700);fig.text(x+cw/2,y+rh/2+13,i===0?'loaded':'evicts '+(a===0?'B':'A'),12,c.ink,'middle',500);}\nelse{fig.rect({x:x+4,y:y+4,width:cw-8,height:rh-8,fill:'none',stroke:colors.neutral.fill,rx:6});fig.text(x+cw/2,y+rh/2,'empty',13,colors.neutral.ink,'middle',400);}}}\nconst yo=y0+4*rh+34;fig.text(x0-20,yo,'Result',16,colors.black.ink,'end',700);\nfor(let i=0;i<8;i++){fig.text(x0+i*cw+cw/2,yo,'MISS',15,colors.red.ink,'middle',700);}\nfig.text(x0+4*cw,yo+44,'8 reads → 8 misses, 0 hits: a conflict miss pattern',20,colors.red.ink,'middle',700);\nfig.guide([x0,y0+rh],[x0+8*cw,y0+rh],colors.neutral.ink);\nfig.textBox([x0,yo+72,8*cw,60],'Lines 1–3 stay unused the whole time. The cache has room for both A and B, but direct mapping allows only one slot per address, so A and B keep evicting each other.',{size:15,color:colors.neutral.ink,weight:400,align:'center'});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 4629,
+ "state": "finished",
+ "totalMs": 13434,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Two Addresses Sharing One Cache Line Miss Every Time\",\"height\":600,\"program\":\"const x0=210,cw=95,y0=150,rh=62;\\nconst reads=[0,4,0,4,0,4,0,4];\\nfig.text(30,60,'4-line direct-mapped cache: line = address mod 4',20,colors.black.ink,'start',700);\\nfig.text(30,92,'Reads alternate A = 0 (binary 0000) and B = 4 (binary 0100). Both have low bits 00, so both map to line 0.',16,colors.neutral.ink,'start',400);\\nfig.text(x0-20,y0-30,'Read →',15,colors.neutral.ink,'end',600);\\nfor(let i=0;i<8;i++){const a=reads[i],c=a===0?colors.blue:colors.orange;const cx=x0+i*cw+cw/2;\\nfig.text(cx,y0-38,'#'+(i+1),14,colors.neutral.ink,'middle',500);\\nfig.text(cx,y0-14,(a===0?'A':'B')+' = '+a,16,c.ink,'middle',700);}\\nfor(let r=0;r<4;r++){const y=y0+r*rh;fig.text(x0-20,y+rh/2,'line '+r,16,colors.black.ink,'end',600);\\nfor(let i=0;i<8;i++){const x=x0+i*cw;\\nif(r===0){const a=reads[i],c=a===0?colors.blue:colors.orange;fig.rect({x:x+4,y:y+4,width:cw-8,height:rh-8,fill:c.fill,stroke:c.ink,rx:6});fig.text(x+cw/2,y+rh/2-9,a===0?'A':'B',18,c.ink,'middle',700);fig.text(x+cw/2,y+rh/2+13,i===0?'loaded':'evicts '+(a===0?'B':'A'),12,c.ink,'middle',500);}\\nelse{fig.rect({x:x+4,y:y+4,width:cw-8,height:rh-8,fill:'none',stroke:colors.neutral.fill,rx:6});fig.text(x+cw/2,y+rh/2,'empty',13,colors.neutral.ink,'middle',400);}}}\\nconst yo=y0+4*rh+34;fig.text(x0-20,yo,'Result',16,colors.black.ink,'end',700);\\nfor(let i=0;i<8;i++){fig.text(x0+i*cw+cw/2,yo,'MISS',15,colors.red.ink,'middle',700);}\\nfig.text(x0+4*cw,yo+44,'8 reads → 8 misses, 0 hits: a conflict miss pattern',20,colors.red.ink,'middle',700);\\nfig.guide([x0,y0+rh],[x0+8*cw,y0+rh],colors.neutral.ink);\\nfig.textBox([x0,yo+72,8*cw,60],'Lines 1–3 stay unused the whole time. The cache has room for both A and B, but direct mapping allows only one slot per address, so A and B keep evicting each other.',{size:15,color:colors.neutral.ink,weight:400,align:'center'});\"}",
+ "costUsd": 0.0299,
+ "codeChars": 1807,
+ "helpers": [
+  "rect",
+  "text"
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "prompt": "null-space",
+ "domain": "Linear algebra",
+ "passage": "Two motors contribute to the same output torque. Increasing one command while decreasing the other can leave that torque unchanged. A whole family of commands gives the same measured output.",
+ "arm": "core3",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "432ae7fd5a17e0f3399d44bc850ed0884bd6ca7e52b7a6dd5c16b84ee0f85b29",
+ "instructionChars": 4727,
+ "started": "2026-12-02T17:58:41.322011+00:00",
+ "usage": {
+  "input_tokens": 1206,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1124,
+  "output_tokens_details": {
+   "reasoning_tokens": 190
+  },
+  "total_tokens": 2330,
+  "attribution": {
+   "items": {
+    "msg_04b25bf66d70a841016b105c51af0487d299313d08986af70d": {
+     "input_tokens": 94,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 94,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_04b25bf66d70a841016b105c57a56487d29785683ed0b6f932": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 934,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 934
+      }
+     ]
+    },
+    "rs_04b25bf66d70a841016b105c5790a487d28ba592f36f505215": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 190
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1110,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Different Motor Commands, Same Torque",
+   "height": 455,
+   "program": "const L=138,R=535,T=57,D=356,max=8,total=6,a=2,shift=2,b=a+shift; const p=(x,y)=>[L+(R-L)*x/max,D-(D-T)*y/max]; const A=p(a,total-a),B=p(b,total-b),C=p(b,total-a); const unit='\\\\,\\\\mathrm{N}\\\\cdot\\\\mathrm{m}'; const n=colors.neutral,k=colors.black,t=colors.teal,o=colors.orange; fig.text(L,29,'Motor Commands',21,k.ink,'start',700); for(let i=0;i<=max;i+=2){const [x,y]=p(i,i); if(i>0){fig.line([x,T],[x,D],n.fill,1); fig.line([L,y],[R,y],n.fill,1);} fig.line([x,D],[x,D+5],n.ink,1); fig.text(x,D+21,`$${i}$`,16,n.ink,'middle',400); if(i>0){fig.line([L-5,y],[L,y],n.ink,1); fig.text(L-13,y,`$${i}$`,16,n.ink,'end',400);}} fig.arrow([L,D],[R+11,D],n.ink); fig.arrow([L,D],[L,T-8],n.ink); fig.text((L+R)/2,D+55,'Motor 1 command ($u_1$, N·m)',18,k.ink,'middle',500); fig.textBox([14,177,83,67],'Motor 2 command ($u_2$, N·m)',{size:17,color:k.ink,weight:500,align:'center'}); fig.line(p(0,total),p(total,0),t.ink,4); fig.arrow([A[0]+10,A[1]],[C[0],C[1]],o.ink); fig.arrow([C[0],C[1]+3],[B[0],B[1]-10],o.ink); fig.text((A[0]+C[0])/2,A[1]-17,`$+${shift}$`,18,o.ink,'middle',700); fig.text(C[0]+16,(C[1]+B[1])/2,`$-${shift}$`,18,o.ink,'start',700); for(const [label,P,dx,dy] of [['A',A,-17,18],['B',B,18,17]]){fig.circle(P[0],P[1],9,t.ink); fig.text(P[0]+dx,P[1]+dy,label,19,t.ink,'middle',700);} const X=579,Y=57,W=385,H=299; fig.rect({x:X,y:Y,width:W,height:H,fill:t.fill,rx:16}); fig.text(X+26,Y+35,'Same Measured Torque',23,k.ink,'start',700); fig.text(X+26,Y+77,'$\\\\tau=u_1+u_2$',25,k.ink,'start',500); for(const [i,u] of [a,b].entries()){const y=Y+126+i*44; fig.circle(X+40,y,15,t.ink); fig.text(X+40,y,i===0?'A':'B',16,'white','middle',700); fig.text(X+68,y,`$${u}+${total-u}=${total}${unit}$`,22,k.ink,'start',500);} fig.line([X+25,Y+198],[X+W-25,Y+198],t.ink,1); fig.line([X+27,Y+226],[X+62,Y+226],t.ink,4); fig.text(X+73,Y+226,`Every point: $\\\\tau=${total}${unit}$`,18,t.ink,'start',700); fig.textBox([X+26,Y+244,W-52,38],'The torque alone cannot tell you how the motors split the load.',{size:17,color:k.ink,weight:500,align:'left'});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 6318,
+ "state": "finished",
+ "totalMs": 23558,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Different Motor Commands, Same Torque\",\n  \"height\": 455,\n  \"program\": \"const L=138,R=535,T=57,D=356,max=8,total=6,a=2,shift=2,b=a+shift; const p=(x,y)=>[L+(R-L)*x/max,D-(D-T)*y/max]; const A=p(a,total-a),B=p(b,total-b),C=p(b,total-a); const unit='\\\\\\\\,\\\\\\\\mathrm{N}\\\\\\\\cdot\\\\\\\\mathrm{m}'; const n=colors.neutral,k=colors.black,t=colors.teal,o=colors.orange; fig.text(L,29,'Motor Commands',21,k.ink,'start',700); for(let i=0;i<=max;i+=2){const [x,y]=p(i,i); if(i>0){fig.line([x,T],[x,D],n.fill,1); fig.line([L,y],[R,y],n.fill,1);} fig.line([x,D],[x,D+5],n.ink,1); fig.text(x,D+21,`$${i}$`,16,n.ink,'middle',400); if(i>0){fig.line([L-5,y],[L,y],n.ink,1); fig.text(L-13,y,`$${i}$`,16,n.ink,'end',400);}} fig.arrow([L,D],[R+11,D],n.ink); fig.arrow([L,D],[L,T-8],n.ink); fig.text((L+R)/2,D+55,'Motor 1 command ($u_1$, N·m)',18,k.ink,'middle',500); fig.textBox([14,177,83,67],'Motor 2 command ($u_2$, N·m)',{size:17,color:k.ink,weight:500,align:'center'}); fig.line(p(0,total),p(total,0),t.ink,4); fig.arrow([A[0]+10,A[1]],[C[0],C[1]],o.ink); fig.arrow([C[0],C[1]+3],[B[0],B[1]-10],o.ink); fig.text((A[0]+C[0])/2,A[1]-17,`$+${shift}$`,18,o.ink,'middle',700); fig.text(C[0]+16,(C[1]+B[1])/2,`$-${shift}$`,18,o.ink,'start',700); for(const [label,P,dx,dy] of [['A',A,-17,18],['B',B,18,17]]){fig.circle(P[0],P[1],9,t.ink); fig.text(P[0]+dx,P[1]+dy,label,19,t.ink,'middle',700);} const X=579,Y=57,W=385,H=299; fig.rect({x:X,y:Y,width:W,height:H,fill:t.fill,rx:16}); fig.text(X+26,Y+35,'Same Measured Torque',23,k.ink,'start',700); fig.text(X+26,Y+77,'$\\\\\\\\tau=u_1+u_2$',25,k.ink,'start',500); for(const [i,u] of [a,b].entries()){const y=Y+126+i*44; fig.circle(X+40,y,15,t.ink); fig.text(X+40,y,i===0?'A':'B',16,'white','middle',700); fig.text(X+68,y,`$${u}+${total-u}=${total}${unit}$`,22,k.ink,'start',500);} fig.line([X+25,Y+198],[X+W-25,Y+198],t.ink,1); fig.line([X+27,Y+226],[X+62,Y+226],t.ink,4); fig.text(X+73,Y+226,`Every point: $\\\\\\\\tau=${total}${unit}$`,18,t.ink,'start',700); fig.textBox([X+26,Y+244,W-52,38],'The torque alone cannot tell you how the motors split the load.',{size:17,color:k.ink,weight:500,align:'left'});\"\n}",
+ "codeChars": 2038,
+ "helpers": [
+  "arrow",
+  "circle",
+  "line",
+  "rect",
+  "text",
+  "textBox"
+ ]
+}

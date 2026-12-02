@@ -1,0 +1,41 @@
+{
+ "prompt": "diffusion",
+ "domain": "Physical and computational engineering",
+ "passage": "Start with a hot spot on an insulated rod. Show three profiles at different times, keeping the integral comparable.",
+ "arm": "core",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "7daba0de1aea2c2ed55a0cc81406a79c46be5b5ccf2b68a955f1d9d9b323e729",
+ "instructionChars": 4577,
+ "started": "2026-12-02T17:55:05.000126+00:00",
+ "usage": {
+  "input_tokens": 118,
+  "output_tokens": 2923,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1709
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Heat Spreads Along an Insulated Rod but the Total Stays Fixed",
+   "height": 600,
+   "program": "const L=1,x0=0.3,Q=1;\nfunction u(x,s){let v=0;for(let n=-3;n<=3;n++){for(const c of [2*n*L+x0,2*n*L-x0]){v+=Math.exp(-((x-c)*(x-c))/(2*s*s));}}return Q*v/(s*Math.sqrt(2*Math.PI));}\nconst f=fig.axes([70,40,880,400],{x:[0,1],y:[0,9],title:'Temperature rise along the rod at three times (D = 1×10⁻⁴ m²/s)',xLabel:'Position along rod, x (m)',yLabel:'Temperature rise (°C)',xTicks:[0,0.2,0.4,0.6,0.8,1],yTicks:[0,2,4,6,8]});\nconst runs=[{s:0.4,c:colors.blue,t:'t = 800 s'},{s:0.15,c:colors.orange,t:'t = 112 s'},{s:0.05,c:colors.red,t:'t = 12.5 s'}];\nfor(const r of runs){const pts=[[0,0]];for(let i=0;i<=200;i++){const x=i/200;pts.push([x,u(x,r.s)]);}pts.push([1,0]);f.path(pts,'none',r.c.fill,0);}\nfor(const r of runs){f.curve(x=>u(x,r.s),0,1,r.c.ink);}\nconst pr=0.55;\nf.guide([pr,0],[pr,8.6],colors.purple.ink);\nconst a=f.at(pr,8.6);fig.text(a[0]+8,a[1],'Probe P at x = 0.55 m',17,colors.purple.ink,'start');\nconst vals=[];\nfor(const r of runs){const v=u(pr,r.s);vals.push(v);const p=f.at(pr,v);fig.circle(p[0],p[1],6,r.c.ink);}\nlet q=f.at(0.3,u(0.3,0.05));fig.text(q[0]+14,q[1]+4,'t = 12.5 s: sharp hot spot',17,colors.red.ink,'start');\nq=f.at(0.3,u(0.3,0.15));fig.text(q[0]-14,q[1]-12,'t = 112 s: spreading',17,colors.orange.ink,'end');\nq=f.at(0.85,u(0.85,0.4));fig.text(q[0],q[1]-22,'t = 800 s: nearly uniform',17,colors.blue.ink,'middle');\nfig.textBox([640,120,300,150],'P reads '+vals[2].toFixed(2)+' → '+vals[1].toFixed(2)+' → '+vals[0].toFixed(2)+' °C\\n\\nShaded area under every curve:\\n$\\\\int_0^1 u\\,dx = 1.0$ °C·m',{size:17,color:colors.black.ink,weight:400,align:'left'});\nconst l=f.at(0,0)[0],rgt=f.at(1,0)[0];\nconst y0=505;\nfig.rect({x:l,y:y0,width:rgt-l,height:26,fill:colors.neutral.fill,stroke:colors.neutral.ink,rx:4});\nfig.rect({x:l-16,y:y0-8,width:14,height:42,fill:colors.neutral.ink,stroke:colors.neutral.ink,rx:2});\nfig.rect({x:rgt+2,y:y0-8,width:14,height:42,fill:colors.neutral.ink,stroke:colors.neutral.ink,rx:2});\nconst hx=f.at(x0,0)[0];fig.circle(hx,y0+13,10,colors.red.ink);\nfig.text(hx,y0+48,'Initial hot spot at x = 0.3 m',16,colors.red.ink,'middle');\nconst px=f.at(pr,0)[0];fig.circle(px,y0+13,5,colors.purple.ink);fig.text(px,y0+48,'P',16,colors.purple.ink,'middle');\nfig.text(l-10,y0+62,'Insulated end: no heat flux',15,colors.neutral.ink,'start');\nfig.text(rgt+10,y0+62,'Insulated end: no heat flux',15,colors.neutral.ink,'end');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 16792,
+ "state": "finished",
+ "totalMs": 29103,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Heat Spreads Along an Insulated Rod but the Total Stays Fixed\",\"height\":600,\"program\":\"const L=1,x0=0.3,Q=1;\\nfunction u(x,s){let v=0;for(let n=-3;n<=3;n++){for(const c of [2*n*L+x0,2*n*L-x0]){v+=Math.exp(-((x-c)*(x-c))/(2*s*s));}}return Q*v/(s*Math.sqrt(2*Math.PI));}\\nconst f=fig.axes([70,40,880,400],{x:[0,1],y:[0,9],title:'Temperature rise along the rod at three times (D = 1×10⁻⁴ m²/s)',xLabel:'Position along rod, x (m)',yLabel:'Temperature rise (°C)',xTicks:[0,0.2,0.4,0.6,0.8,1],yTicks:[0,2,4,6,8]});\\nconst runs=[{s:0.4,c:colors.blue,t:'t = 800 s'},{s:0.15,c:colors.orange,t:'t = 112 s'},{s:0.05,c:colors.red,t:'t = 12.5 s'}];\\nfor(const r of runs){const pts=[[0,0]];for(let i=0;i<=200;i++){const x=i/200;pts.push([x,u(x,r.s)]);}pts.push([1,0]);f.path(pts,'none',r.c.fill,0);}\\nfor(const r of runs){f.curve(x=>u(x,r.s),0,1,r.c.ink);}\\nconst pr=0.55;\\nf.guide([pr,0],[pr,8.6],colors.purple.ink);\\nconst a=f.at(pr,8.6);fig.text(a[0]+8,a[1],'Probe P at x = 0.55 m',17,colors.purple.ink,'start');\\nconst vals=[];\\nfor(const r of runs){const v=u(pr,r.s);vals.push(v);const p=f.at(pr,v);fig.circle(p[0],p[1],6,r.c.ink);}\\nlet q=f.at(0.3,u(0.3,0.05));fig.text(q[0]+14,q[1]+4,'t = 12.5 s: sharp hot spot',17,colors.red.ink,'start');\\nq=f.at(0.3,u(0.3,0.15));fig.text(q[0]-14,q[1]-12,'t = 112 s: spreading',17,colors.orange.ink,'end');\\nq=f.at(0.85,u(0.85,0.4));fig.text(q[0],q[1]-22,'t = 800 s: nearly uniform',17,colors.blue.ink,'middle');\\nfig.textBox([640,120,300,150],'P reads '+vals[2].toFixed(2)+' → '+vals[1].toFixed(2)+' → '+vals[0].toFixed(2)+' °C\\\\n\\\\nShaded area under every curve:\\\\n$\\\\\\\\int_0^1 u\\\\,dx = 1.0$ °C·m',{size:17,color:colors.black.ink,weight:400,align:'left'});\\nconst l=f.at(0,0)[0],rgt=f.at(1,0)[0];\\nconst y0=505;\\nfig.rect({x:l,y:y0,width:rgt-l,height:26,fill:colors.neutral.fill,stroke:colors.neutral.ink,rx:4});\\nfig.rect({x:l-16,y:y0-8,width:14,height:42,fill:colors.neutral.ink,stroke:colors.neutral.ink,rx:2});\\nfig.rect({x:rgt+2,y:y0-8,width:14,height:42,fill:colors.neutral.ink,stroke:colors.neutral.ink,rx:2});\\nconst hx=f.at(x0,0)[0];fig.circle(hx,y0+13,10,colors.red.ink);\\nfig.text(hx,y0+48,'Initial hot spot at x = 0.3 m',16,colors.red.ink,'middle');\\nconst px=f.at(pr,0)[0];fig.circle(px,y0+13,5,colors.purple.ink);fig.text(px,y0+48,'P',16,colors.purple.ink,'middle');\\nfig.text(l-10,y0+62,'Insulated end: no heat flux',15,colors.neutral.ink,'start');\\nfig.text(rgt+10,y0+62,'Insulated end: no heat flux',15,colors.neutral.ink,'end');\"}",
+ "costUsd": 0.0593,
+ "codeChars": 2360,
+ "helpers": [
+  "axes",
+  "circle",
+  "text"
+ ]
+}

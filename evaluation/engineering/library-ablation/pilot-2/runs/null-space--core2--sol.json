@@ -1,0 +1,96 @@
+{
+ "prompt": "null-space",
+ "domain": "Linear algebra",
+ "passage": "Two motors contribute to the same output torque. Increasing one command while decreasing the other can leave that torque unchanged. A whole family of commands gives the same measured output.",
+ "arm": "core2",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "88f271c7774565ffe479a3a5bb122bf8e3b4baa2f3a1459ccd83a0c7f1d9bbcf",
+ "instructionChars": 4602,
+ "started": "2026-12-02T17:56:22.729603+00:00",
+ "usage": {
+  "input_tokens": 1182,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1209,
+  "output_tokens_details": {
+   "reasoning_tokens": 313
+  },
+  "total_tokens": 2391,
+  "attribution": {
+   "items": {
+    "msg_00e453e17051a6ac016b105bc71ab887d2baecb65bd5dfd3d2": {
+     "input_tokens": 94,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 94,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_00e453e17051a6ac016b105bcf789c87d2b1166e23dde33a89": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 896,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 896
+      }
+     ]
+    },
+    "rs_00e453e17051a6ac016b105bcf78a087d2bc10019c3bbae9f6": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 313
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1086,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Different Motor Commands, Same Torque",
+   "height": 480,
+   "program": "const X=u=>132+42*u, Y=u=>398-42*u;\nfig.text(132,25,'Motor 2 Torque Command (N·m)',20,colors.black,'start',700);\nfor(const t of [2,4,6,8]){fig.line([X(0),Y(t)],[X(8),Y(t)],colors.neutral.fill,1.5);fig.line([X(t),Y(0)],[X(t),Y(8)],colors.neutral.fill,1.5);}\nfig.line([X(0),Y(8)],[X(0),Y(0)],colors.neutral.ink,2);\nfig.line([X(0),Y(0)],[X(8),Y(0)],colors.neutral.ink,2);\nfor(const t of [0,2,4,6,8]){fig.line([X(t),Y(0)],[X(t),Y(0)+5],colors.neutral.ink,1.5);fig.text(X(t),420,String(t),16,colors.neutral.ink,'middle',400);if(t>0){fig.line([X(0)-5,Y(t)],[X(0),Y(t)],colors.neutral.ink,1.5);fig.text(X(0)-13,Y(t),String(t),16,colors.neutral.ink,'end',400);}}\nfig.text(300,452,'Motor 1 Torque Command (N·m)',20,colors.black,'middle',700);\nfig.line([X(0),Y(8)],[X(8),Y(0)],colors.teal.ink,4);\nconst ax=X(2),ay=Y(6),bx=X(6),by=Y(2);\nfig.arrow([ax+11,ay],[bx,ay],colors.blue.ink);\nfig.arrow([bx,ay],[bx,by-11],colors.orange.ink);\nfig.text((ax+bx)/2,ay-20,'$+4$ N·m',17,colors.blue.ink,'middle',700);\nfig.text(bx+13,(ay+by)/2,'$−4$ N·m',17,colors.orange.ink,'start',700);\nfig.circle(ax,ay,8,colors.teal.ink);fig.circle(bx,by,8,colors.teal.ink);\nfig.text(ax-16,ay+18,'A',20,colors.teal.ink,'end',700);\nfig.text(bx+16,by-15,'B',20,colors.teal.ink,'start',700);\nfig.rect({x:548,y:62,width:399,height:336,rx:18,fill:colors.teal.fill});\nfig.text(580,98,'Measured Output Torque',23,colors.black,'start',700);\nfig.text(580,131,'The two motor torques add.',18,colors.black,'start',400);\nfor(const row of [{y:192,k:'A',sum:'$2 + 6 = 8$ N·m'},{y:242,k:'B',sum:'$6 + 2 = 8$ N·m'}]){fig.circle(595,row.y,15,colors.teal.ink);fig.text(595,row.y,row.k,16,'white','middle',700);fig.text(625,row.y,row.sum,24,colors.black,'start',600);}\nfig.line([580,281],[915,281],colors.teal.ink,1);\nfig.line([580,311],[613,311],colors.teal.ink,4);\nfig.text(625,311,'All Commands on the Line',19,colors.teal.ink,'start',700);\nfig.text(580,350,'$u_1 + u_2 = 8$ N·m',23,colors.black,'start',600);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 8741,
+ "state": "finished",
+ "totalMs": 25196,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Different Motor Commands, Same Torque\",\n  \"height\": 480,\n  \"program\": \"const X=u=>132+42*u, Y=u=>398-42*u;\\nfig.text(132,25,'Motor 2 Torque Command (N·m)',20,colors.black,'start',700);\\nfor(const t of [2,4,6,8]){fig.line([X(0),Y(t)],[X(8),Y(t)],colors.neutral.fill,1.5);fig.line([X(t),Y(0)],[X(t),Y(8)],colors.neutral.fill,1.5);}\\nfig.line([X(0),Y(8)],[X(0),Y(0)],colors.neutral.ink,2);\\nfig.line([X(0),Y(0)],[X(8),Y(0)],colors.neutral.ink,2);\\nfor(const t of [0,2,4,6,8]){fig.line([X(t),Y(0)],[X(t),Y(0)+5],colors.neutral.ink,1.5);fig.text(X(t),420,String(t),16,colors.neutral.ink,'middle',400);if(t>0){fig.line([X(0)-5,Y(t)],[X(0),Y(t)],colors.neutral.ink,1.5);fig.text(X(0)-13,Y(t),String(t),16,colors.neutral.ink,'end',400);}}\\nfig.text(300,452,'Motor 1 Torque Command (N·m)',20,colors.black,'middle',700);\\nfig.line([X(0),Y(8)],[X(8),Y(0)],colors.teal.ink,4);\\nconst ax=X(2),ay=Y(6),bx=X(6),by=Y(2);\\nfig.arrow([ax+11,ay],[bx,ay],colors.blue.ink);\\nfig.arrow([bx,ay],[bx,by-11],colors.orange.ink);\\nfig.text((ax+bx)/2,ay-20,'$+4$ N·m',17,colors.blue.ink,'middle',700);\\nfig.text(bx+13,(ay+by)/2,'$−4$ N·m',17,colors.orange.ink,'start',700);\\nfig.circle(ax,ay,8,colors.teal.ink);fig.circle(bx,by,8,colors.teal.ink);\\nfig.text(ax-16,ay+18,'A',20,colors.teal.ink,'end',700);\\nfig.text(bx+16,by-15,'B',20,colors.teal.ink,'start',700);\\nfig.rect({x:548,y:62,width:399,height:336,rx:18,fill:colors.teal.fill});\\nfig.text(580,98,'Measured Output Torque',23,colors.black,'start',700);\\nfig.text(580,131,'The two motor torques add.',18,colors.black,'start',400);\\nfor(const row of [{y:192,k:'A',sum:'$2 + 6 = 8$ N·m'},{y:242,k:'B',sum:'$6 + 2 = 8$ N·m'}]){fig.circle(595,row.y,15,colors.teal.ink);fig.text(595,row.y,row.k,16,'white','middle',700);fig.text(625,row.y,row.sum,24,colors.black,'start',600);}\\nfig.line([580,281],[915,281],colors.teal.ink,1);\\nfig.line([580,311],[613,311],colors.teal.ink,4);\\nfig.text(625,311,'All Commands on the Line',19,colors.teal.ink,'start',700);\\nfig.text(580,350,'$u_1 + u_2 = 8$ N·m',23,colors.black,'start',600);\"\n}",
+ "codeChars": 1954,
+ "helpers": [
+  "circle",
+  "line",
+  "text"
+ ]
+}

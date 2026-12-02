@@ -1,0 +1,97 @@
+{
+ "prompt": "bloom",
+ "domain": "Algorithms and data structures",
+ "passage": "Insert two keys into a small Bloom filter. Show one absent key that passes the membership test anyway.",
+ "arm": "core",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "7daba0de1aea2c2ed55a0cc81406a79c46be5b5ccf2b68a955f1d9d9b323e729",
+ "instructionChars": 4577,
+ "started": "2026-12-02T17:55:50.071489+00:00",
+ "usage": {
+  "input_tokens": 1148,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 822,
+  "output_tokens_details": {
+   "reasoning_tokens": 112
+  },
+  "total_tokens": 1970,
+  "attribution": {
+   "items": {
+    "msg_0217a7a3385f02fd016b105ba681b887d29f1785f05e94f815": {
+     "input_tokens": 68,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 68,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0217a7a3385f02fd016b105ba9f89c87d283887e8edfee6f99": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 710,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 710
+      }
+     ]
+    },
+    "rs_0217a7a3385f02fd016b105ba9e89c87d288011236c437f565": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 112
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1078,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "How a Bloom Filter Gets a False Positive",
+   "height": 520,
+   "program": "const n=colors.neutral, b=colors.blue, t=colors.teal, p=colors.purple, k=colors.black;\nconst xs=[420,515,610,705,800,895];\nfor (const i of [1,5]) fig.rect({x:xs[i]-36,y:57,width:72,height:344,fill:p.fill,stroke:'none',rx:12});\nfig.textBox([48,18,302,32],'BIT INDEX',{size:16,color:n.ink,weight:700});\nxs.forEach((x,i)=>fig.text(x,34,`$${i}$`,18,n.ink,'middle'));\nfig.textBox([48,70,316,33],'Insert Two Keys',{size:24,color:k.ink,weight:700});\nfig.text(48,130,'A hashes to $1,4$',20,b.ink,'start');\nfig.text(48,181,'B hashes to $2,5$',20,t.ink,'start');\nfor (const i of [1,4]) fig.circle(xs[i],130,8,b.ink);\nfor (const i of [2,5]) fig.circle(xs[i],181,8,t.ink);\nfig.line([48,216],[952,216],n.ink,1);\nfig.textBox([48,235,320,32],'Bits After Both Inserts',{size:23,color:k.ink,weight:700});\nfig.text(48,283,'Start at all $0$s; set each hit to $1$.',17,n.ink,'start');\n[0,1,1,0,1,1].forEach((v,i)=>{const x=xs[i], q=i===1||i===5; fig.rect({x:x-28,y:236,width:56,height:56,fill:v?b.fill:'white',stroke:q?p.ink:n.ink,rx:8}); fig.text(x,264,`$${v}$`,25,v?b.ink:n.ink,'middle');});\nfig.textBox([48,324,320,33],'Test an Absent Key',{size:24,color:k.ink,weight:700});\nfig.text(48,377,'C hashes to $1,5$',20,p.ink,'start');\nfor (const i of [1,5]) {fig.arrow([xs[i],351],[xs[i],302],p.ink); fig.text(xs[i],377,'$1$',23,p.ink,'middle');}\nfig.rect({x:48,y:425,width:904,height:66,fill:p.fill,stroke:'none',rx:12});\nfig.textBox([68,438,204,40],'False Positive',{size:24,color:p.ink,weight:700});\nfig.textBox([270,437,650,42],'Both bits are $1$, so C passes even though it was never inserted.',{size:20,color:k.ink,weight:500});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 3898,
+ "state": "finished",
+ "totalMs": 17585,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"How a Bloom Filter Gets a False Positive\",\n  \"height\": 520,\n  \"program\": \"const n=colors.neutral, b=colors.blue, t=colors.teal, p=colors.purple, k=colors.black;\\nconst xs=[420,515,610,705,800,895];\\nfor (const i of [1,5]) fig.rect({x:xs[i]-36,y:57,width:72,height:344,fill:p.fill,stroke:'none',rx:12});\\nfig.textBox([48,18,302,32],'BIT INDEX',{size:16,color:n.ink,weight:700});\\nxs.forEach((x,i)=>fig.text(x,34,`$${i}$`,18,n.ink,'middle'));\\nfig.textBox([48,70,316,33],'Insert Two Keys',{size:24,color:k.ink,weight:700});\\nfig.text(48,130,'A hashes to $1,4$',20,b.ink,'start');\\nfig.text(48,181,'B hashes to $2,5$',20,t.ink,'start');\\nfor (const i of [1,4]) fig.circle(xs[i],130,8,b.ink);\\nfor (const i of [2,5]) fig.circle(xs[i],181,8,t.ink);\\nfig.line([48,216],[952,216],n.ink,1);\\nfig.textBox([48,235,320,32],'Bits After Both Inserts',{size:23,color:k.ink,weight:700});\\nfig.text(48,283,'Start at all $0$s; set each hit to $1$.',17,n.ink,'start');\\n[0,1,1,0,1,1].forEach((v,i)=>{const x=xs[i], q=i===1||i===5; fig.rect({x:x-28,y:236,width:56,height:56,fill:v?b.fill:'white',stroke:q?p.ink:n.ink,rx:8}); fig.text(x,264,`$${v}$`,25,v?b.ink:n.ink,'middle');});\\nfig.textBox([48,324,320,33],'Test an Absent Key',{size:24,color:k.ink,weight:700});\\nfig.text(48,377,'C hashes to $1,5$',20,p.ink,'start');\\nfor (const i of [1,5]) {fig.arrow([xs[i],351],[xs[i],302],p.ink); fig.text(xs[i],377,'$1$',23,p.ink,'middle');}\\nfig.rect({x:48,y:425,width:904,height:66,fill:p.fill,stroke:'none',rx:12});\\nfig.textBox([68,438,204,40],'False Positive',{size:24,color:p.ink,weight:700});\\nfig.textBox([270,437,650,42],'Both bits are $1$, so C passes even though it was never inserted.',{size:20,color:k.ink,weight:500});\"\n}",
+ "codeChars": 1612,
+ "helpers": [
+  "arrow",
+  "circle",
+  "rect",
+  "text"
+ ]
+}

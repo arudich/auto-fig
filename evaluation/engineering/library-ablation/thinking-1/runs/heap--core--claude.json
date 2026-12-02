@@ -1,0 +1,44 @@
+{
+ "prompt": "heap",
+ "domain": "Algorithms and data structures",
+ "passage": "When the minimum leaves a binary heap, the last item fills its slot. Swapping it with the smaller child repairs the heap order locally until both children are large enough.",
+ "arm": "core",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "7daba0de1aea2c2ed55a0cc81406a79c46be5b5ccf2b68a955f1d9d9b323e729",
+ "instructionChars": 4577,
+ "started": "2026-12-02T17:48:19.604314+00:00",
+ "usage": {
+  "input_tokens": 148,
+  "output_tokens": 4940,
+  "cache_creation_input_tokens": 1709,
+  "cache_read_input_tokens": 0
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Heap Delete-Min: The Last Item Sinks Past Smaller Children",
+   "height": 520,
+   "program": "const R=18;const C=colors;\nconst Y=[120,195,270,345];\nfunction pos(cx,i){const t=[[0,0],[-76,1],[76,1],[-116,2],[-36,2],[36,2],[116,2],[-138,3],[-94,3],[-14,3]][i];return [cx+t[0],Y[t[1]]];}\nfunction ring(x,y,r,col,dash,wd){draw('circle',{cx:x,cy:y,r:r,fill:'none',stroke:col,'stroke-width':wd||3,'stroke-dasharray':dash||'none'});}\nfunction tree(cx,vals,mover,cmp,cmpCol,swapTo){\n for(let i=1;i<vals.length;i++){const p=(i-1)>>1;const a=pos(cx,p),b=pos(cx,i);\n  const sw=(swapTo!==undefined&&((p===mover&&i===swapTo)));\n  fig.line(a,b,sw?C.orange.ink:C.neutral.ink,sw?4:1.5);\n  if(sw){const m=[(a[0]+b[0])/2,(a[1]+b[1])/2];fig.text(m[0]+(b[0]<a[0]?-30:30),m[1]-6,'swap',14,C.orange.ink,b[0]<a[0]?'end':'start');}}\n for(let i=0;i<vals.length;i++){const q=pos(cx,i);\n  if(i===mover){fig.circle(q[0],q[1],R,C.orange.ink);fig.text(q[0],q[1],String(vals[i]),17,'#ffffff','middle');}\n  else{draw('circle',{cx:q[0],cy:q[1],r:R,fill:C.neutral.fill,stroke:C.neutral.ink,'stroke-width':1.5});fig.text(q[0],q[1],String(vals[i]),16,C.black.ink,'middle');}}\n (cmp||[]).forEach(i=>{const q=pos(cx,i);ring(q[0],q[1],R+5,cmpCol);});}\nconst cols=[175,500,825];\nconst heads=['1 · Last item 7 fills the root','2 · 7 swaps with child 2','3 · 7 swaps with child 3, stops'];\nconst caps=['Children 2 and 4: smaller is 2 < 7, so swap them.','Children 3 and 6: smaller is 3 < 7, so swap again.','Children 10 and 12 are both > 7: heap order holds.'];\nheads.forEach((t,k)=>{fig.textBox([cols[k]-150,12,300,40],t,{size:17,weight:700,color:C.black.ink,align:'center'});});\n// step 1\nlet cx=cols[0];\ntree(cx,[7,2,4,3,6,8,9,10,12],0,[1],C.blue.ink,1);\nconst e=pos(cx,9);ring(e[0],e[1],R,C.neutral.ink,'4 3',1.5);\nfig.guide([e[0]+1,e[1]-R],[cx-3,Y[0]+R+14],C.orange.ink);\nfig.arrow([cx-3,Y[0]+R+16],[cx-2,Y[0]+R+2],C.orange.ink);\nfig.text(e[0]+24,e[1]+2,'old last slot',13,C.neutral.ink,'start');\nring(cx+70,Y[0]-8,15,C.neutral.ink,'4 3',1.5);fig.text(cx+70,Y[0]-8,'1',15,C.neutral.ink,'middle');\nfig.text(cx+90,Y[0]-8,'min removed',13,C.neutral.ink,'start');\n// step 2\ncx=cols[1];tree(cx,[2,7,4,3,6,8,9,10,12],1,[3],C.blue.ink,3);\n// step 3\ncx=cols[2];tree(cx,[2,3,4,7,6,8,9,10,12],3,[7,8],C.teal.ink);\nfig.text(pos(cx,3)[0]+26,pos(cx,3)[1]-24,'settled',14,C.teal.ink,'start');\n// between-step arrows\nfig.arrow([308,232],[352,232],C.neutral.ink);fig.arrow([633,232],[677,232],C.neutral.ink);\ncaps.forEach((t,k)=>fig.textBox([cols[k]-150,388,300,50],t,{size:15,color:C.black.ink,align:'center'}));\nfig.legend([170,462,660,40],[['dot','moving item 7',C.orange.ink],['ring','smaller child → swap',C.blue.ink],['ring','both children larger → stop',C.teal.ink]],{columns:3});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "thinkingSummary": "I'm sketching a figure for heap extract-min sift-down in compact form, probably a single program showing three small trees in sequence. The example heap is [2, 4, 3, 7, 5, 8, 6, 9]; removing the root 2 lets the last item, 9, move up to the root.\n\nWorking through the sift-down example, the smaller child 3 swaps with 9 and then 9 drops a level. I'm making sure the stopping point is a node whose children are both larger, so I'm building a new 10-node heap and tracing which node the moved item settles at.\n\nNow I'm testing a different heap layout so the moved item ends at a node whose children are both larger, and I'm checking the index paths to see which positions exist in a ten-node heap.\n\nI'm checking the swap sequence on a ten-node heap and seeing that the moved item settles at index 3, where both children are larger. Next I'm weighing whether three side-by-side views, labeled by step, would keep the figure compact enough.\n\nNow I'm laying out the figure's geometry: I'll use one program with three side-by-side columns so I can control the arrows between steps. Each column gets about 300 pixels, with level offsets of roughly 76, 40, and 22 and a node radius of 17, which keeps the deepest nodes from overlapping.\n\nStill working out the figure's layout: I'm setting level spacing and node positions for the tree, and planning to highlight the moved item in orange and the compared children in blue.\n\nStill writing the figure code...\n\nStill writing the figure code...\n\nStill writing the figure code...\n\nStill placing the figure's labels and the removed-min marker around the tree.\n\nI'm laying out the figure's coordinates for each node and the dashed guide from the empty last slot up to the root, then adding the step heading, captions, and a small legend for the moving item and the compared children.\n\nStill laying out the figure's coordinates: the swap edge will be drawn thicker in orange with a \"swap\" label at its midpoint, and I'm planning small arrows between the three columns.\n\nStill writing the figure code...\n\n",
+ "firstTextMs": 35759,
+ "state": "finished",
+ "totalMs": 48349,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Heap Delete-Min: The Last Item Sinks Past Smaller Children\",\"height\":520,\"program\":\"const R=18;const C=colors;\\nconst Y=[120,195,270,345];\\nfunction pos(cx,i){const t=[[0,0],[-76,1],[76,1],[-116,2],[-36,2],[36,2],[116,2],[-138,3],[-94,3],[-14,3]][i];return [cx+t[0],Y[t[1]]];}\\nfunction ring(x,y,r,col,dash,wd){draw('circle',{cx:x,cy:y,r:r,fill:'none',stroke:col,'stroke-width':wd||3,'stroke-dasharray':dash||'none'});}\\nfunction tree(cx,vals,mover,cmp,cmpCol,swapTo){\\n for(let i=1;i<vals.length;i++){const p=(i-1)>>1;const a=pos(cx,p),b=pos(cx,i);\\n  const sw=(swapTo!==undefined&&((p===mover&&i===swapTo)));\\n  fig.line(a,b,sw?C.orange.ink:C.neutral.ink,sw?4:1.5);\\n  if(sw){const m=[(a[0]+b[0])/2,(a[1]+b[1])/2];fig.text(m[0]+(b[0]<a[0]?-30:30),m[1]-6,'swap',14,C.orange.ink,b[0]<a[0]?'end':'start');}}\\n for(let i=0;i<vals.length;i++){const q=pos(cx,i);\\n  if(i===mover){fig.circle(q[0],q[1],R,C.orange.ink);fig.text(q[0],q[1],String(vals[i]),17,'#ffffff','middle');}\\n  else{draw('circle',{cx:q[0],cy:q[1],r:R,fill:C.neutral.fill,stroke:C.neutral.ink,'stroke-width':1.5});fig.text(q[0],q[1],String(vals[i]),16,C.black.ink,'middle');}}\\n (cmp||[]).forEach(i=>{const q=pos(cx,i);ring(q[0],q[1],R+5,cmpCol);});}\\nconst cols=[175,500,825];\\nconst heads=['1 · Last item 7 fills the root','2 · 7 swaps with child 2','3 · 7 swaps with child 3, stops'];\\nconst caps=['Children 2 and 4: smaller is 2 < 7, so swap them.','Children 3 and 6: smaller is 3 < 7, so swap again.','Children 10 and 12 are both > 7: heap order holds.'];\\nheads.forEach((t,k)=>{fig.textBox([cols[k]-150,12,300,40],t,{size:17,weight:700,color:C.black.ink,align:'center'});});\\n// step 1\\nlet cx=cols[0];\\ntree(cx,[7,2,4,3,6,8,9,10,12],0,[1],C.blue.ink,1);\\nconst e=pos(cx,9);ring(e[0],e[1],R,C.neutral.ink,'4 3',1.5);\\nfig.guide([e[0]+1,e[1]-R],[cx-3,Y[0]+R+14],C.orange.ink);\\nfig.arrow([cx-3,Y[0]+R+16],[cx-2,Y[0]+R+2],C.orange.ink);\\nfig.text(e[0]+24,e[1]+2,'old last slot',13,C.neutral.ink,'start');\\nring(cx+70,Y[0]-8,15,C.neutral.ink,'4 3',1.5);fig.text(cx+70,Y[0]-8,'1',15,C.neutral.ink,'middle');\\nfig.text(cx+90,Y[0]-8,'min removed',13,C.neutral.ink,'start');\\n// step 2\\ncx=cols[1];tree(cx,[2,7,4,3,6,8,9,10,12],1,[3],C.blue.ink,3);\\n// step 3\\ncx=cols[2];tree(cx,[2,3,4,7,6,8,9,10,12],3,[7,8],C.teal.ink);\\nfig.text(pos(cx,3)[0]+26,pos(cx,3)[1]-24,'settled',14,C.teal.ink,'start');\\n// between-step arrows\\nfig.arrow([308,232],[352,232],C.neutral.ink);fig.arrow([633,232],[677,232],C.neutral.ink);\\ncaps.forEach((t,k)=>fig.textBox([cols[k]-150,388,300,50],t,{size:15,color:C.black.ink,align:'center'}));\\nfig.legend([170,462,660,40],[['dot','moving item 7',C.orange.ink],['ring','smaller child → swap',C.blue.ink],['ring','both children larger → stop',C.teal.ink]],{columns:3});\"}",
+ "costUsd": 0.1079,
+ "codeChars": 2640,
+ "helpers": [
+  "arrow",
+  "circle",
+  "line",
+  "text",
+  "textBox"
+ ]
+}

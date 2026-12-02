@@ -1,0 +1,42 @@
+{
+ "prompt": "null-space",
+ "domain": "Linear algebra",
+ "passage": "Two motors contribute to the same output torque. Increasing one command while decreasing the other can leave that torque unchanged. A whole family of commands gives the same measured output.",
+ "arm": "primitives",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "0cba73a705d9",
+ "instructionsSha256": "2bc85a8eeddc4d8e5f2ea2669123383939e72caab23c4d8af5afa62fd4fa52b0",
+ "instructionChars": 2948,
+ "started": "2026-12-02T17:54:59.328141+00:00",
+ "usage": {
+  "input_tokens": 152,
+  "output_tokens": 3429,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1013
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Many Motor Commands Produce the Same Measured Torque",
+   "height": 520,
+   "program": "const N=colors.neutral, B=colors.blue, O=colors.orange, K=colors.black, P=colors.purple;\n// command-space axes\nfig.line([100,440],[470,440],K.ink,1.5);\nfig.line([100,440],[100,80],K.ink,1.5);\nfor(let i=0;i<=4;i++){const x=100+90*i;fig.line([x,440],[x,446],K.ink,1);fig.text(x,460,String(i),12,K.ink,'middle');}\nfor(let j=0;j<=7;j++){const y=440-50*j;fig.line([94,y],[100,y],K.ink,1);fig.text(88,y,String(j),12,K.ink,'end');}\nfig.text(285,490,'Motor 1 command $u_1$',14,K.ink,'middle');\nfig.text(100,62,'Motor 2 command $u_2$',14,K.ink,'start');\n// other iso-torque lines\nfig.line([100,240],[280,440],N.ink,1);\nfig.text(268,425,'$\\\\tau=4$',12,N.ink,'end');\nfig.line([145,90],[460,440],N.ink,1);\nfig.text(160,82,'$\\\\tau=8$',12,N.ink,'start');\n// measured iso-torque line\nfig.line([100,140],[370,440],P.ink,3.5);\nfig.text(385,418,'$\\\\tau=6$ N·m',14,P.ink,'start');\nfig.text(385,436,'(measured)',12,P.ink,'start');\n// trade-off arrow\nfig.arrow([202,209],[322,342],K.ink);\nfig.text(300,262,'raise $u_1$, lower $u_2$',13,K.ink,'start');\n// points and guides\nconst pts=[['A',145,190,'0.5','5',1,5],['B',235,290,'1.5','3',3,3],['C',325,390,'2.5','1',5,1]];\nfor(const p of pts){const [n,x,y,a,b,t1,t2]=p;\n draw('line',{x1:x+10,y1:y,x2:585,y2:y,stroke:'#bbbbbb','stroke-width':1,'stroke-dasharray':'3 4'});\n fig.circle(x,y,8,P.ink);\n fig.text(x-14,y-12,n,15,K.ink,'end');\n fig.text(600,y-28,n+':  $u_1='+a+'$,  $u_2='+b+'$',13,K.ink,'start');\n const xb=600+50*t1;\n fig.rect({x:600,y:y-14,width:50*t1,height:28,fill:B.fill,stroke:B.ink});\n fig.rect({x:xb,y:y-14,width:50*t2,height:28,fill:O.fill,stroke:O.ink});\n fig.text(600+25*t1,y,String(t1),13,B.ink,'middle');\n fig.text(xb+25*t2,y,String(t2),13,O.ink,'middle');}\n// torque axis\nfig.line([600,425],[920,425],K.ink,1.2);\nfor(let i=0;i<=6;i++){const x=600+50*i;fig.line([x,425],[x,431],K.ink,1);fig.text(x,445,String(i),12,K.ink,'middle');}\nfig.text(750,470,'Output torque (N·m)',14,K.ink,'middle');\ndraw('line',{x1:900,y1:150,x2:900,y2:425,stroke:P.ink,'stroke-width':2,'stroke-dasharray':'6 4'});\nfig.text(900,140,'same 6 N·m every time',13,P.ink,'middle');\n// equation and key\nfig.text(600,62,'$\\\\tau = 2u_1 + u_2$',18,K.ink,'start');\nfig.rect({x:600,y:92,width:16,height:14,fill:B.fill,stroke:B.ink});\nfig.text(624,99,'Motor 1 share $2u_1$',13,K.ink,'start');\nfig.rect({x:780,y:92,width:16,height:14,fill:O.fill,stroke:O.ink});\nfig.text(804,99,'Motor 2 share $u_2$',13,K.ink,'start');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 22197,
+ "state": "finished",
+ "totalMs": 34142,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Many Motor Commands Produce the Same Measured Torque\",\"height\":520,\"program\":\"const N=colors.neutral, B=colors.blue, O=colors.orange, K=colors.black, P=colors.purple;\\n// command-space axes\\nfig.line([100,440],[470,440],K.ink,1.5);\\nfig.line([100,440],[100,80],K.ink,1.5);\\nfor(let i=0;i<=4;i++){const x=100+90*i;fig.line([x,440],[x,446],K.ink,1);fig.text(x,460,String(i),12,K.ink,'middle');}\\nfor(let j=0;j<=7;j++){const y=440-50*j;fig.line([94,y],[100,y],K.ink,1);fig.text(88,y,String(j),12,K.ink,'end');}\\nfig.text(285,490,'Motor 1 command $u_1$',14,K.ink,'middle');\\nfig.text(100,62,'Motor 2 command $u_2$',14,K.ink,'start');\\n// other iso-torque lines\\nfig.line([100,240],[280,440],N.ink,1);\\nfig.text(268,425,'$\\\\\\\\tau=4$',12,N.ink,'end');\\nfig.line([145,90],[460,440],N.ink,1);\\nfig.text(160,82,'$\\\\\\\\tau=8$',12,N.ink,'start');\\n// measured iso-torque line\\nfig.line([100,140],[370,440],P.ink,3.5);\\nfig.text(385,418,'$\\\\\\\\tau=6$ N·m',14,P.ink,'start');\\nfig.text(385,436,'(measured)',12,P.ink,'start');\\n// trade-off arrow\\nfig.arrow([202,209],[322,342],K.ink);\\nfig.text(300,262,'raise $u_1$, lower $u_2$',13,K.ink,'start');\\n// points and guides\\nconst pts=[['A',145,190,'0.5','5',1,5],['B',235,290,'1.5','3',3,3],['C',325,390,'2.5','1',5,1]];\\nfor(const p of pts){const [n,x,y,a,b,t1,t2]=p;\\n draw('line',{x1:x+10,y1:y,x2:585,y2:y,stroke:'#bbbbbb','stroke-width':1,'stroke-dasharray':'3 4'});\\n fig.circle(x,y,8,P.ink);\\n fig.text(x-14,y-12,n,15,K.ink,'end');\\n fig.text(600,y-28,n+':  $u_1='+a+'$,  $u_2='+b+'$',13,K.ink,'start');\\n const xb=600+50*t1;\\n fig.rect({x:600,y:y-14,width:50*t1,height:28,fill:B.fill,stroke:B.ink});\\n fig.rect({x:xb,y:y-14,width:50*t2,height:28,fill:O.fill,stroke:O.ink});\\n fig.text(600+25*t1,y,String(t1),13,B.ink,'middle');\\n fig.text(xb+25*t2,y,String(t2),13,O.ink,'middle');}\\n// torque axis\\nfig.line([600,425],[920,425],K.ink,1.2);\\nfor(let i=0;i<=6;i++){const x=600+50*i;fig.line([x,425],[x,431],K.ink,1);fig.text(x,445,String(i),12,K.ink,'middle');}\\nfig.text(750,470,'Output torque (N·m)',14,K.ink,'middle');\\ndraw('line',{x1:900,y1:150,x2:900,y2:425,stroke:P.ink,'stroke-width':2,'stroke-dasharray':'6 4'});\\nfig.text(900,140,'same 6 N·m every time',13,P.ink,'middle');\\n// equation and key\\nfig.text(600,62,'$\\\\\\\\tau = 2u_1 + u_2$',18,K.ink,'start');\\nfig.rect({x:600,y:92,width:16,height:14,fill:B.fill,stroke:B.ink});\\nfig.text(624,99,'Motor 1 share $2u_1$',13,K.ink,'start');\\nfig.rect({x:780,y:92,width:16,height:14,fill:O.fill,stroke:O.ink});\\nfig.text(804,99,'Motor 2 share $u_2$',13,K.ink,'start');\"}",
+ "costUsd": 0.0694,
+ "codeChars": 2429,
+ "helpers": [
+  "circle",
+  "line",
+  "rect",
+  "text"
+ ]
+}
