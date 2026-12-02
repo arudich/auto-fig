@@ -1,0 +1,104 @@
+{
+ "prompt": "correlation",
+ "domain": "Probability and inference",
+ "passage": "Give me two scatterplots with near-zero correlation: one independent example and one with an obvious nonlinear relationship.",
+ "arm": "studio",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "e9c61b737b79",
+ "instructionsSha256": "2228d4a344fb449d15837ddee75d8c9fdcc186008db7ea249c3f951480642641",
+ "instructionChars": 5683,
+ "started": "2026-12-02T19:48:18.833532+00:00",
+ "usage": {
+  "input_tokens": 1396,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1331,
+  "output_tokens_details": {
+   "reasoning_tokens": 596
+  },
+  "total_tokens": 2727,
+  "attribution": {
+   "items": {
+    "msg_0135dfa3ca68eefd016b10760350e087d28737c9a23e1871fa": {
+     "input_tokens": 70,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 70,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0135dfa3ca68eefd016b107613ddf887d294505bfffb7bba59": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 735,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 735
+      }
+     ]
+    },
+    "rs_0135dfa3ca68eefd016b107612020487d2844b2c66d80af3ec": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_0135dfa3ca68eefd016b107613ddfc87d29bed383f4220c7dc": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 80
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1324,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Near-Zero Correlation Can Hide Dependence",
+   "height": 490,
+   "program": "fig.circle(45,25,4,colors.neutral.ink); fig.text(58,25,'Each dot is one $(X,Y)$ pair. Both plots use the same $X$ values and axis scales.',17,colors.neutral.ink,'start'); const xs=Array.from({length:51},(_,i)=>(i-25)*0.114); let state=617; function rand(){state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296;} function corr(ys){const m=ys.reduce((a,b)=>a+b,0)/ys.length;let xy=0,xx=0,yy=0;ys.forEach((y,i)=>{const x=xs[i],d=y-m;xy+=x*d;xx+=x*x;yy+=d*d;});return xy/Math.sqrt(xx*yy);} let independent; do{independent=xs.map(()=>9*rand());}while(Math.abs(corr(independent))>0.02); const nonlinear=xs.map(x=>x*x); const panels=[{left:36,title:'Independent Pairs',values:independent,color:colors.blue,note:'$Y$ is drawn independently of $X$.'},{left:512,title:'A Nonlinear Relationship',values:nonlinear,color:colors.purple,note:'$Y=X^2$: each $X$ determines its $Y$.'}]; for(const p of panels){const l=p.left;fig.rect({x:l,y:52,width:452,height:370,fill:'none',stroke:colors.neutral.fill,rx:12});fig.text(l+22,81,p.title,22,colors.black.ink,'start','bold');const r=corr(p.values);const value=Math.abs(r)<0.005?'0.00':r.toFixed(2).replace('-','−');fig.rect({x:l+22,y:102,width:147,height:31,fill:p.color.fill,rx:7});fig.text(l+95.5,117.5,\"Pearson’s $r = \"+value+\"$\",15,p.color.ink,'middle','bold');const ax=fig.axes([l+16,146,420,228],{x:[-3,3],y:[0,9.4],xLabel:'$X$',yLabel:'$Y$',xTicks:[-3,-2,-1,0,1,2,3],yTicks:[0,2,4,6,8]});p.values.forEach((y,i)=>{const pt=ax.at(xs[i],y);fig.circle(pt[0],pt[1],3.1,p.color.ink);});fig.line([l+22,383],[l+430,383],colors.neutral.fill,1.5);fig.text(l+22,402,p.note,17,colors.black.ink,'start');} fig.rect({x:36,y:438,width:928,height:39,fill:colors.neutral.fill,rx:8});fig.text(500,458,'Pearson’s $r$ measures linear association, not all forms of dependence.',18,colors.black.ink,'middle','bold');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 17255,
+ "state": "finished",
+ "totalMs": 27934,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Near-Zero Correlation Can Hide Dependence\",\n  \"height\": 490,\n  \"program\": \"fig.circle(45,25,4,colors.neutral.ink); fig.text(58,25,'Each dot is one $(X,Y)$ pair. Both plots use the same $X$ values and axis scales.',17,colors.neutral.ink,'start'); const xs=Array.from({length:51},(_,i)=>(i-25)*0.114); let state=617; function rand(){state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296;} function corr(ys){const m=ys.reduce((a,b)=>a+b,0)/ys.length;let xy=0,xx=0,yy=0;ys.forEach((y,i)=>{const x=xs[i],d=y-m;xy+=x*d;xx+=x*x;yy+=d*d;});return xy/Math.sqrt(xx*yy);} let independent; do{independent=xs.map(()=>9*rand());}while(Math.abs(corr(independent))>0.02); const nonlinear=xs.map(x=>x*x); const panels=[{left:36,title:'Independent Pairs',values:independent,color:colors.blue,note:'$Y$ is drawn independently of $X$.'},{left:512,title:'A Nonlinear Relationship',values:nonlinear,color:colors.purple,note:'$Y=X^2$: each $X$ determines its $Y$.'}]; for(const p of panels){const l=p.left;fig.rect({x:l,y:52,width:452,height:370,fill:'none',stroke:colors.neutral.fill,rx:12});fig.text(l+22,81,p.title,22,colors.black.ink,'start','bold');const r=corr(p.values);const value=Math.abs(r)<0.005?'0.00':r.toFixed(2).replace('-','−');fig.rect({x:l+22,y:102,width:147,height:31,fill:p.color.fill,rx:7});fig.text(l+95.5,117.5,\\\"Pearson’s $r = \\\"+value+\\\"$\\\",15,p.color.ink,'middle','bold');const ax=fig.axes([l+16,146,420,228],{x:[-3,3],y:[0,9.4],xLabel:'$X$',yLabel:'$Y$',xTicks:[-3,-2,-1,0,1,2,3],yTicks:[0,2,4,6,8]});p.values.forEach((y,i)=>{const pt=ax.at(xs[i],y);fig.circle(pt[0],pt[1],3.1,p.color.ink);});fig.line([l+22,383],[l+430,383],colors.neutral.fill,1.5);fig.text(l+22,402,p.note,17,colors.black.ink,'start');} fig.rect({x:36,y:438,width:928,height:39,fill:colors.neutral.fill,rx:8});fig.text(500,458,'Pearson’s $r$ measures linear association, not all forms of dependence.',18,colors.black.ink,'middle','bold');\"\n}",
+ "codeChars": 1850,
+ "helpers": [
+  "axes",
+  "circle",
+  "line",
+  "rect",
+  "text"
+ ]
+}

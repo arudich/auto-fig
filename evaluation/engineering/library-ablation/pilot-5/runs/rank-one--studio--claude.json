@@ -1,0 +1,40 @@
+{
+ "prompt": "rank-one",
+ "domain": "Linear algebra",
+ "passage": "What can one outer product represent in an image?",
+ "arm": "studio",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "e9c61b737b79",
+ "instructionsSha256": "2228d4a344fb449d15837ddee75d8c9fdcc186008db7ea249c3f951480642641",
+ "instructionChars": 5683,
+ "started": "2026-12-02T19:47:45.262347+00:00",
+ "usage": {
+  "input_tokens": 70,
+  "output_tokens": 3198,
+  "cache_creation_input_tokens": 2032,
+  "cache_read_input_tokens": 0
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "One Outer Product Paints a Separable Pattern",
+   "height": 530,
+   "program": "const u=[0,0.2,1,1,1,1,0.2,0];\nconst v=[0,0.3,0.7,1,1,0.7,0.3,0];\nconst c=40, gx=220, gy=130, ux=150, vy=70;\nconst B=colors.blue.ink, O=colors.orange.ink;\nfunction cell(x,y,val){draw('rect',{x:x,y:y,width:c,height:c,fill:B,'fill-opacity':0.06+0.9*val,stroke:colors.neutral.ink,'stroke-width':0.5});}\n// v row\nfor(let j=0;j<8;j++){cell(gx+j*c,vy,v[j]);fig.text(gx+j*c+c/2,vy-14,v[j].toFixed(1),12,colors.neutral.ink,'middle');}\nfig.text(gx+8*c+14,vy+c/2,'$v^T$: horizontal profile',15,colors.black,'start','bold');\n// u column\nfor(let i=0;i<8;i++){cell(ux,gy+i*c,u[i]);fig.text(ux-8,gy+i*c+c/2,u[i].toFixed(1),12,colors.neutral.ink,'end');}\nfig.text(ux+c/2,gy+8*c+22,'$u$',16,colors.black,'middle','bold');\nfig.text(ux+c/2,gy+8*c+42,'vertical profile',12,colors.neutral.ink,'middle');\n// grid\nfor(let i=0;i<8;i++)for(let j=0;j<8;j++)cell(gx+j*c,gy+i*c,u[i]*v[j]);\nfig.text(gx+4*c,gy-30+0,'',1,colors.black,'middle');\n// highlighted pixel\nconst hi=6,hj=3;\nconst px=gx+hj*c, py=gy+hi*c;\nfig.guide([ux+c,py+c/2],[px,py+c/2],O);\nfig.guide([px+c/2,vy+c],[px+c/2,py],O);\nfor(const r of [[ux,py],[px,vy],[px,py]])fig.rect({x:r[0],y:r[1],width:c,height:c,fill:'none',stroke:O,rx:2});\nfig.arrow([px+c/2,gy+8*c+28],[px+c/2,py+c+3],O);\nfig.text(px-30,gy+8*c+42,'orange pixel $= u_7\\,v_4 = 0.2 \\times 1.0 = 0.2$',14,O,'start','bold');\nfig.text(gx+4*c,gy+8*c+12,'',1,colors.black,'middle');\n// rules\nconst rx=600;\nfig.text(rx,150,'$A = u\\,v^T$, so $A_{ij} = u_i\\,v_j$',17,colors.black,'start','bold');\nfig.text(rx,192,'Every row is a scaled copy of $v^T$',14,colors.black,'start');\nfig.text(rx,218,'Every column is a scaled copy of $u$',14,colors.black,'start');\nfig.line([rx,248],[980,248],colors.neutral.ink,1);\nfig.text(rx,276,'Can paint: bars, rectangles, soft blobs, plaids',14,colors.blue.ink,'start','bold');\nfig.text(rx,300,'— anything that splits into a row profile × a column profile',12,colors.neutral.ink,'start');\n// counterexample\nconst tx=rx,ty=340,s=20;\nfor(let i=0;i<5;i++)for(let j=0;j<5;j++)draw('rect',{x:tx+j*s,y:ty+i*s,width:s,height:s,fill:i===j?colors.purple.ink:colors.purple.fill,stroke:colors.neutral.ink,'stroke-width':0.5});\nfig.textBox([tx+5*s+18,ty,980-(tx+5*s+18),5*s],'Cannot paint a diagonal stroke: its rows are not copies of one profile, so it needs a sum of outer products (rank 5)',{size:13,color:colors.purple.ink,align:'left'});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 20620,
+ "state": "finished",
+ "totalMs": 31829,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"One Outer Product Paints a Separable Pattern\",\"height\":530,\"program\":\"const u=[0,0.2,1,1,1,1,0.2,0];\\nconst v=[0,0.3,0.7,1,1,0.7,0.3,0];\\nconst c=40, gx=220, gy=130, ux=150, vy=70;\\nconst B=colors.blue.ink, O=colors.orange.ink;\\nfunction cell(x,y,val){draw('rect',{x:x,y:y,width:c,height:c,fill:B,'fill-opacity':0.06+0.9*val,stroke:colors.neutral.ink,'stroke-width':0.5});}\\n// v row\\nfor(let j=0;j<8;j++){cell(gx+j*c,vy,v[j]);fig.text(gx+j*c+c/2,vy-14,v[j].toFixed(1),12,colors.neutral.ink,'middle');}\\nfig.text(gx+8*c+14,vy+c/2,'$v^T$: horizontal profile',15,colors.black,'start','bold');\\n// u column\\nfor(let i=0;i<8;i++){cell(ux,gy+i*c,u[i]);fig.text(ux-8,gy+i*c+c/2,u[i].toFixed(1),12,colors.neutral.ink,'end');}\\nfig.text(ux+c/2,gy+8*c+22,'$u$',16,colors.black,'middle','bold');\\nfig.text(ux+c/2,gy+8*c+42,'vertical profile',12,colors.neutral.ink,'middle');\\n// grid\\nfor(let i=0;i<8;i++)for(let j=0;j<8;j++)cell(gx+j*c,gy+i*c,u[i]*v[j]);\\nfig.text(gx+4*c,gy-30+0,'',1,colors.black,'middle');\\n// highlighted pixel\\nconst hi=6,hj=3;\\nconst px=gx+hj*c, py=gy+hi*c;\\nfig.guide([ux+c,py+c/2],[px,py+c/2],O);\\nfig.guide([px+c/2,vy+c],[px+c/2,py],O);\\nfor(const r of [[ux,py],[px,vy],[px,py]])fig.rect({x:r[0],y:r[1],width:c,height:c,fill:'none',stroke:O,rx:2});\\nfig.arrow([px+c/2,gy+8*c+28],[px+c/2,py+c+3],O);\\nfig.text(px-30,gy+8*c+42,'orange pixel $= u_7\\\\,v_4 = 0.2 \\\\times 1.0 = 0.2$',14,O,'start','bold');\\nfig.text(gx+4*c,gy+8*c+12,'',1,colors.black,'middle');\\n// rules\\nconst rx=600;\\nfig.text(rx,150,'$A = u\\\\,v^T$, so $A_{ij} = u_i\\\\,v_j$',17,colors.black,'start','bold');\\nfig.text(rx,192,'Every row is a scaled copy of $v^T$',14,colors.black,'start');\\nfig.text(rx,218,'Every column is a scaled copy of $u$',14,colors.black,'start');\\nfig.line([rx,248],[980,248],colors.neutral.ink,1);\\nfig.text(rx,276,'Can paint: bars, rectangles, soft blobs, plaids',14,colors.blue.ink,'start','bold');\\nfig.text(rx,300,'— anything that splits into a row profile × a column profile',12,colors.neutral.ink,'start');\\n// counterexample\\nconst tx=rx,ty=340,s=20;\\nfor(let i=0;i<5;i++)for(let j=0;j<5;j++)draw('rect',{x:tx+j*s,y:ty+i*s,width:s,height:s,fill:i===j?colors.purple.ink:colors.purple.fill,stroke:colors.neutral.ink,'stroke-width':0.5});\\nfig.textBox([tx+5*s+18,ty,980-(tx+5*s+18),5*s],'Cannot paint a diagonal stroke: its rows are not copies of one profile, so it needs a sum of outer products (rank 5)',{size:13,color:colors.purple.ink,align:'left'});\"}",
+ "costUsd": 0.0744,
+ "codeChars": 2354,
+ "helpers": [
+  "rect",
+  "text"
+ ]
+}

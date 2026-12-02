@@ -1,0 +1,40 @@
+{
+ "prompt": "phase-delay",
+ "domain": "Signals and measurement",
+ "passage": "What is group delay for a narrowband wave packet?",
+ "arm": "studio",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "e9c61b737b79",
+ "instructionsSha256": "2228d4a344fb449d15837ddee75d8c9fdcc186008db7ea249c3f951480642641",
+ "instructionChars": 5683,
+ "started": "2026-12-02T19:47:45.261641+00:00",
+ "usage": {
+  "input_tokens": 78,
+  "output_tokens": 4504,
+  "cache_creation_input_tokens": 2032,
+  "cache_read_input_tokens": 0
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Group Delay Is the Slope of Phase: It Moves the Envelope",
+   "height": 600,
+   "program": "const A=t=>Math.exp(-t*t/(2*1.5*1.5));\nconst w0=6,tg=4,tp=2.5;\n// Left: phase response\nconst L=fig.axes([40,10,420,470],{x:[0,10],y:[-36,3],title:'Filter Phase Response',xLabel:'Frequency ω (rad/ms)',yLabel:'Phase φ(ω) (rad)',xTicks:[0,2,4,6,8,10],yTicks:[-30,-20,-10,0]});\nL.band(-36,3,5,7,colors.orange.fill);\nfig.text(L.at(6,-33)[0],L.at(6,-33)[1],'packet spectrum',13,colors.orange.ink,'middle');\nL.curve(x=>-x-0.25*x*x,0,10,colors.black.ink);\nfig.text(L.at(9.6,-29)[0],L.at(9.6,-29)[1],'φ(ω)',15,colors.black.ink,'end','bold');\nL.line([3,-3],[9,-27],colors.teal.ink,3);\nL.line([0,0],[6,-15],colors.purple.ink,2.5);\nfig.circle(L.at(6,-15)[0],L.at(6,-15)[1],6,colors.black.ink);\nfig.text(L.at(6.35,-14.2)[0],L.at(6.35,-14.2)[1],'ω₀ = 6',14,colors.black.ink,'start','bold');\nfig.text(L.at(7.4,-9)[0],L.at(7.4,-9)[1],'tangent slope = −τ_g',14,colors.teal.ink,'middle','bold');\nfig.text(L.at(7.4,-11.3)[0],L.at(7.4,-11.3)[1],'τ_g = 4 ms',14,colors.teal.ink,'middle');\nfig.text(L.at(0.4,-11)[0],L.at(0.4,-11)[1],'chord slope = −τ_p',14,colors.purple.ink,'start','bold');\nfig.text(L.at(0.4,-13.3)[0],L.at(0.4,-13.3)[1],'τ_p = 2.5 ms',14,colors.purple.ink,'start');\n// Right: packets\nfunction packet(ax,shiftE,shiftC){\n  const pts=[];for(let i=0;i<=900;i++){const t=-4+13*i/900;pts.push([t,A(t-shiftE)*Math.cos(w0*(t-shiftC))]);}\n  ax.path(pts,colors.blue.ink,'none',1.8);\n  ax.curve(t=>A(t-shiftE),-4,9,colors.teal.ink);\n  ax.curve(t=>-A(t-shiftE),-4,9,colors.teal.ink);\n}\nconst T=fig.axes([520,10,450,215],{x:[-4,9],y:[-1.3,1.7],title:'Input Packet x(t)',xTicks:[-4,-2,0,2,4,6,8],yTicks:[-1,0,1]});\npacket(T,0,0);\nT.guide([0,-1.3],[0,1.25],colors.teal.ink);\nfig.text(T.at(0,1.45)[0],T.at(0,1.45)[1],'envelope peak, t = 0',13,colors.teal.ink,'middle','bold');\nfig.circle(T.at(0,1)[0],T.at(0,1)[1],5,colors.purple.ink);\nconst B=fig.axes([520,250,450,230],{x:[-4,9],y:[-1.3,1.7],title:'Output Packet y(t)',xLabel:'Time t (ms)',xTicks:[-4,-2,0,2,4,6,8],yTicks:[-1,0,1]});\npacket(B,tg,tp);\nB.guide([0,-1.3],[0,1.7],colors.neutral.ink);\nB.guide([tg,-1.3],[tg,1.25],colors.teal.ink);\nfig.text(B.at(tg,1.45)[0],B.at(tg,1.45)[1],'envelope peak, t = τ_g = 4',13,colors.teal.ink,'middle','bold');\nB.guide([tp,-1.3],[tp,0.62],colors.purple.ink);\nfig.circle(B.at(tp,A(tp-tg))[0],B.at(tp,A(tp-tg))[1],5,colors.purple.ink);\nfig.text(B.at(tp,-1.15)[0]-6,B.at(tp,-1.15)[1],'carrier crest, t = τ_p',13,colors.purple.ink,'end','bold');\nB.arrow([0,-0.9],[tg,-0.9],colors.teal.ink);\n// Key for marks\nfig.line([530,500],[560,500],colors.blue.ink,2);fig.text(568,500,'carrier',13,colors.blue.ink,'start');\nfig.line([650,500],[680,500],colors.teal.ink,2);fig.text(688,500,'envelope',13,colors.teal.ink,'start');\nfig.circle(790,500,5,colors.purple.ink);fig.text(802,500,'tracked carrier crest',13,colors.purple.ink,'start');\n// Equations\nfig.text(500,540,'Narrowband packet:  y(t) ≈ |H(ω₀)| · A(t − τ_g) · cos(ω₀(t − τ_p))',17,colors.black.ink,'middle','bold');\nfig.text(500,572,'τ_g = −dφ/dω at ω₀  (moves the envelope)        τ_p = −φ(ω₀)/ω₀  (moves the carrier)',15,colors.black.ink,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 25807,
+ "state": "finished",
+ "totalMs": 40310,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Group Delay Is the Slope of Phase: It Moves the Envelope\",\"height\":600,\"program\":\"const A=t=>Math.exp(-t*t/(2*1.5*1.5));\\nconst w0=6,tg=4,tp=2.5;\\n// Left: phase response\\nconst L=fig.axes([40,10,420,470],{x:[0,10],y:[-36,3],title:'Filter Phase Response',xLabel:'Frequency ω (rad/ms)',yLabel:'Phase φ(ω) (rad)',xTicks:[0,2,4,6,8,10],yTicks:[-30,-20,-10,0]});\\nL.band(-36,3,5,7,colors.orange.fill);\\nfig.text(L.at(6,-33)[0],L.at(6,-33)[1],'packet spectrum',13,colors.orange.ink,'middle');\\nL.curve(x=>-x-0.25*x*x,0,10,colors.black.ink);\\nfig.text(L.at(9.6,-29)[0],L.at(9.6,-29)[1],'φ(ω)',15,colors.black.ink,'end','bold');\\nL.line([3,-3],[9,-27],colors.teal.ink,3);\\nL.line([0,0],[6,-15],colors.purple.ink,2.5);\\nfig.circle(L.at(6,-15)[0],L.at(6,-15)[1],6,colors.black.ink);\\nfig.text(L.at(6.35,-14.2)[0],L.at(6.35,-14.2)[1],'ω₀ = 6',14,colors.black.ink,'start','bold');\\nfig.text(L.at(7.4,-9)[0],L.at(7.4,-9)[1],'tangent slope = −τ_g',14,colors.teal.ink,'middle','bold');\\nfig.text(L.at(7.4,-11.3)[0],L.at(7.4,-11.3)[1],'τ_g = 4 ms',14,colors.teal.ink,'middle');\\nfig.text(L.at(0.4,-11)[0],L.at(0.4,-11)[1],'chord slope = −τ_p',14,colors.purple.ink,'start','bold');\\nfig.text(L.at(0.4,-13.3)[0],L.at(0.4,-13.3)[1],'τ_p = 2.5 ms',14,colors.purple.ink,'start');\\n// Right: packets\\nfunction packet(ax,shiftE,shiftC){\\n  const pts=[];for(let i=0;i<=900;i++){const t=-4+13*i/900;pts.push([t,A(t-shiftE)*Math.cos(w0*(t-shiftC))]);}\\n  ax.path(pts,colors.blue.ink,'none',1.8);\\n  ax.curve(t=>A(t-shiftE),-4,9,colors.teal.ink);\\n  ax.curve(t=>-A(t-shiftE),-4,9,colors.teal.ink);\\n}\\nconst T=fig.axes([520,10,450,215],{x:[-4,9],y:[-1.3,1.7],title:'Input Packet x(t)',xTicks:[-4,-2,0,2,4,6,8],yTicks:[-1,0,1]});\\npacket(T,0,0);\\nT.guide([0,-1.3],[0,1.25],colors.teal.ink);\\nfig.text(T.at(0,1.45)[0],T.at(0,1.45)[1],'envelope peak, t = 0',13,colors.teal.ink,'middle','bold');\\nfig.circle(T.at(0,1)[0],T.at(0,1)[1],5,colors.purple.ink);\\nconst B=fig.axes([520,250,450,230],{x:[-4,9],y:[-1.3,1.7],title:'Output Packet y(t)',xLabel:'Time t (ms)',xTicks:[-4,-2,0,2,4,6,8],yTicks:[-1,0,1]});\\npacket(B,tg,tp);\\nB.guide([0,-1.3],[0,1.7],colors.neutral.ink);\\nB.guide([tg,-1.3],[tg,1.25],colors.teal.ink);\\nfig.text(B.at(tg,1.45)[0],B.at(tg,1.45)[1],'envelope peak, t = τ_g = 4',13,colors.teal.ink,'middle','bold');\\nB.guide([tp,-1.3],[tp,0.62],colors.purple.ink);\\nfig.circle(B.at(tp,A(tp-tg))[0],B.at(tp,A(tp-tg))[1],5,colors.purple.ink);\\nfig.text(B.at(tp,-1.15)[0]-6,B.at(tp,-1.15)[1],'carrier crest, t = τ_p',13,colors.purple.ink,'end','bold');\\nB.arrow([0,-0.9],[tg,-0.9],colors.teal.ink);\\n// Key for marks\\nfig.line([530,500],[560,500],colors.blue.ink,2);fig.text(568,500,'carrier',13,colors.blue.ink,'start');\\nfig.line([650,500],[680,500],colors.teal.ink,2);fig.text(688,500,'envelope',13,colors.teal.ink,'start');\\nfig.circle(790,500,5,colors.purple.ink);fig.text(802,500,'tracked carrier crest',13,colors.purple.ink,'start');\\n// Equations\\nfig.text(500,540,'Narrowband packet:  y(t) ≈ |H(ω₀)| · A(t − τ_g) · cos(ω₀(t − τ_p))',17,colors.black.ink,'middle','bold');\\nfig.text(500,572,'τ_g = −dφ/dω at ω₀  (moves the envelope)        τ_p = −φ(ω₀)/ω₀  (moves the carrier)',15,colors.black.ink,'middle');\"}",
+ "costUsd": 0.1006,
+ "codeChars": 3070,
+ "helpers": [
+  "axes",
+  "text"
+ ]
+}

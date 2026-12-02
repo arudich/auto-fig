@@ -1,0 +1,57 @@
+{
+ "title": "Fresh Draws After the Label Mover, the Formula Fix and Four New Standards",
+ "question": "On six development prompts that no study has used, do first draws with the Studio contract invite reading at a glance now that labels move off lines, formulas keep their spacing, and the drawing rules cover compared colors, one meaning per color, smooth computed curves and event labels?",
+ "plan": {
+  "recorded": "2026-12-02, before any draw",
+  "complaints": [
+   "text over a plot (item 3, reported in four rounds)",
+   "red beside orange (item 7)",
+   "one color with several meanings, red that is not bad (item 8)",
+   "under-sampled curve (item 9)",
+   "event label off its moment (item 10)",
+   "semicolons in a formula"
+  ],
+  "layers": "renderer (label mover, TeX spacing), drawing standards (items 7 to 10)",
+  "arms": "studio contract only; Claude Opus 5.5 at medium effort and Sol; one draw per prompt",
+  "prompts": [
+   "fourier-series",
+   "phase-delay",
+   "correlation",
+   "mpc",
+   "pareto",
+   "rank-one"
+  ],
+  "baseline": "No paired baseline on these prompts. The nearest comparison is the Studio arm of pilot-4 on six other prompts: Sol 5.0, Claude 4.33, with text over a plot in 5 of 9 notes.",
+  "criteria": [
+   "figure on first draw",
+   "labels left outlined on a dark stroke, counted by the renderer",
+   "the reader's glance score and note for each figure",
+   "which notes repeat one of the listed complaints"
+  ],
+  "advancement": "This round can show whether the complaints still appear when they have the chance to. It cannot show that the changes raised scores, because there is no paired baseline.",
+  "spendLimit": "$1.00 of Claude draws"
+ },
+ "findings": [
+  "First-draw figures: Sol 6 of 6, Claude 4 of 6. Both refused Claude commands render on offline replay after two renderer fixes, so all 12 figures are shown.",
+  "Claude's two refusals had renderer causes. An axis label “Cost ($)” was read as an unfinished formula; a label's only dollar sign is now a currency sign. A chart title was 3 units wider than its plot; a text box that overflows now takes clear space beside it before the figure is refused.",
+  "Median time: Claude 37 s and 3,696 output tokens; Sol 25 s and 1,117 output tokens. Claude spent $0.52 on the six draws.",
+  "Drawn after the draws, from looking at these figures: a dot under a label gave the label a dark outline (Claude, correlation); a label drawn on another label now moves clear when it can; every move is short, at most two label heights up or down and three sideways.",
+  "Seen by Claude and not fixed: on Sol's Fourier figure the sum formula sits on the legend entry “1 Harmonic”, and the entry “3 Harmonics” moved a little away from its line sample. On Claude's Fourier figure “Gibbs limit 1.18” sits on the dashed limit line and the curve.",
+  "No reader score yet."
+ ],
+ "limits": [
+  "No paired baseline: these prompts were not drawn with the earlier renderer and rules. The round shows whether the listed complaints still appear, not whether scores rose.",
+  "Two of Claude's six figures are offline replays of refused draws.",
+  "One draw per prompt and drawer. The renderer changed after the draws; the figures shown are the final render of the saved commands.",
+  "No figure here is graded by Claude."
+ ],
+ "inference": {
+  "fourier-series": "Odd harmonics with correct amplitudes; Gibbs overshoot persists.",
+  "phase-delay": "Envelope delay linked to negative local phase slope.",
+  "correlation": "Same linear statistic can mask a dependency.",
+  "mpc": "Receding horizon, first control only, reoptimization.",
+  "pareto": "Dominance with objective directions; incomparable alternatives on frontier.",
+  "rank-one": "Separable row and column factors; rank-one patterns and limitation."
+ },
+ "grades": {}
+}

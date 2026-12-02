@@ -1,0 +1,101 @@
+{
+ "prompt": "phase-delay",
+ "domain": "Signals and measurement",
+ "passage": "What is group delay for a narrowband wave packet?",
+ "arm": "studio",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "e9c61b737b79",
+ "instructionsSha256": "2228d4a344fb449d15837ddee75d8c9fdcc186008db7ea249c3f951480642641",
+ "instructionChars": 5683,
+ "started": "2026-12-02T19:48:17.279756+00:00",
+ "usage": {
+  "input_tokens": 1376,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1229,
+  "output_tokens_details": {
+   "reasoning_tokens": 391
+  },
+  "total_tokens": 2605,
+  "attribution": {
+   "items": {
+    "msg_01634e3ccede0d89016b107601c3d887d2907d7c8e6f3cfd12": {
+     "input_tokens": 50,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 50,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_01634e3ccede0d89016b10760f00a087d2a8229aca16c4888b": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 838,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 838
+      }
+     ]
+    },
+    "rs_01634e3ccede0d89016b10760eea1087d290422f53c52b739f": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 391
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1324,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Group Delay Shifts the Packet Envelope",
+   "height": 600,
+   "program": "const B=colors.blue,T=colors.teal,P=colors.purple,N=colors.neutral,K=colors.black; const X=t=>100+100*(t+2.5); const env=u=>Math.exp(-0.5*(u/0.60)**2); const base=132,A=63; fig.text(64,25,'Packet in Time',23,K,'start','bold'); fig.text(X(0),53,'Input Envelope Peak',18,B,'middle','bold'); fig.text(X(3),53,'Output Envelope Peak',18,T,'middle','bold'); for(const [c,col] of [[0,B],[3,T]]){fig.guide([X(c),base-A],[X(c),257],col); const pts=[],upper=[]; for(let i=0;i<=450;i++){const u=-2+4*i/450; pts.push([X(c+u),base-A*env(u)*Math.cos(2*Math.PI*4*u)]);upper.push([X(c+u),base-A*env(u)]);} fig.path(pts,col,'none',1.7); fig.path(upper,col,'none',3.4); fig.circle(X(c),base-A,4.3,col);} fig.arrow([100,208],[920,208],N); fig.text(927,208,'$t$ (ns)',18,K,'start'); for(const t of [0,3]){fig.line([X(t),203],[X(t),213],K,1.6);fig.text(X(t),226,''+t,17,K,'middle');} fig.line([X(0),249],[X(0),263],K,1.7); fig.line([X(3),249],[X(3),263],K,1.7); fig.line([X(0),256],[X(3),256],K,1.7); fig.text(500,278,'Peak-to-Peak Delay: $3$ ns',22,K,'middle','bold'); fig.line([64,306],[936,306],N,1); fig.text(64,336,'Phase Across the Packet’s Band',23,K,'start','bold'); fig.rect({x:224,y:371,width:152,height:152,fill:P.fill,rx:4}); fig.text(300,382,'Packet Band',15,P,'middle','bold'); fig.arrow([113,523],[113,369],N); fig.arrow([113,523],[495,523],N); fig.text(121,358,'$\\\\phi-\\\\phi(\\\\omega_0)$',17,K,'start'); fig.path([[154,392],[446,496]],P,'none',3.5); fig.path([[239,422],[361,422],[361,466]],P,'none',1.5); fig.circle(300,444,4.5,P); fig.guide([300,449],[300,523],N); fig.line([300,518],[300,528],K,1.4); fig.text(300,545,'$\\\\omega_0$',18,K,'middle'); fig.text(482,545,'$\\\\omega$',18,K,'middle'); fig.rect({x:530,y:373,width:406,height:177,fill:N.fill,rx:12}); fig.text(552,399,'Group Delay',22,K,'start','bold'); fig.text(733,441,'$\\\\tau_g=-\\\\left.\\\\frac{d\\\\phi}{d\\\\omega}\\\\right|_{\\\\omega_0}=3\\\\,\\\\mathrm{ns}$',27,P,'middle'); fig.textBox([552,476,362,59],'A nearly constant phase slope and flat gain shift the envelope without appreciably reshaping it.',{size:18,color:K,align:'left'});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 13792,
+ "state": "finished",
+ "totalMs": 28195,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Group Delay Shifts the Packet Envelope\",\"height\":600,\"program\":\"const B=colors.blue,T=colors.teal,P=colors.purple,N=colors.neutral,K=colors.black; const X=t=>100+100*(t+2.5); const env=u=>Math.exp(-0.5*(u/0.60)**2); const base=132,A=63; fig.text(64,25,'Packet in Time',23,K,'start','bold'); fig.text(X(0),53,'Input Envelope Peak',18,B,'middle','bold'); fig.text(X(3),53,'Output Envelope Peak',18,T,'middle','bold'); for(const [c,col] of [[0,B],[3,T]]){fig.guide([X(c),base-A],[X(c),257],col); const pts=[],upper=[]; for(let i=0;i<=450;i++){const u=-2+4*i/450; pts.push([X(c+u),base-A*env(u)*Math.cos(2*Math.PI*4*u)]);upper.push([X(c+u),base-A*env(u)]);} fig.path(pts,col,'none',1.7); fig.path(upper,col,'none',3.4); fig.circle(X(c),base-A,4.3,col);} fig.arrow([100,208],[920,208],N); fig.text(927,208,'$t$ (ns)',18,K,'start'); for(const t of [0,3]){fig.line([X(t),203],[X(t),213],K,1.6);fig.text(X(t),226,''+t,17,K,'middle');} fig.line([X(0),249],[X(0),263],K,1.7); fig.line([X(3),249],[X(3),263],K,1.7); fig.line([X(0),256],[X(3),256],K,1.7); fig.text(500,278,'Peak-to-Peak Delay: $3$ ns',22,K,'middle','bold'); fig.line([64,306],[936,306],N,1); fig.text(64,336,'Phase Across the Packet’s Band',23,K,'start','bold'); fig.rect({x:224,y:371,width:152,height:152,fill:P.fill,rx:4}); fig.text(300,382,'Packet Band',15,P,'middle','bold'); fig.arrow([113,523],[113,369],N); fig.arrow([113,523],[495,523],N); fig.text(121,358,'$\\\\\\\\phi-\\\\\\\\phi(\\\\\\\\omega_0)$',17,K,'start'); fig.path([[154,392],[446,496]],P,'none',3.5); fig.path([[239,422],[361,422],[361,466]],P,'none',1.5); fig.circle(300,444,4.5,P); fig.guide([300,449],[300,523],N); fig.line([300,518],[300,528],K,1.4); fig.text(300,545,'$\\\\\\\\omega_0$',18,K,'middle'); fig.text(482,545,'$\\\\\\\\omega$',18,K,'middle'); fig.rect({x:530,y:373,width:406,height:177,fill:N.fill,rx:12}); fig.text(552,399,'Group Delay',22,K,'start','bold'); fig.text(733,441,'$\\\\\\\\tau_g=-\\\\\\\\left.\\\\\\\\frac{d\\\\\\\\phi}{d\\\\\\\\omega}\\\\\\\\right|_{\\\\\\\\omega_0}=3\\\\\\\\,\\\\\\\\mathrm{ns}$',27,P,'middle'); fig.textBox([552,476,362,59],'A nearly constant phase slope and flat gain shift the envelope without appreciably reshaping it.',{size:18,color:K,align:'left'});\"}",
+ "codeChars": 2082,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "line",
+  "path",
+  "rect",
+  "text",
+  "textBox"
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "prompt": "mpc",
+ "domain": "Dynamics and control",
+ "passage": "Use two consecutive planning instants. Show which control from the first predicted sequence is actually applied and what changes after a new measurement.",
+ "arm": "studio",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "e9c61b737b79",
+ "instructionsSha256": "2228d4a344fb449d15837ddee75d8c9fdcc186008db7ea249c3f951480642641",
+ "instructionChars": 5683,
+ "started": "2026-12-02T19:48:25.527218+00:00",
+ "usage": {
+  "input_tokens": 1406,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 905,
+  "output_tokens_details": {
+   "reasoning_tokens": 188
+  },
+  "total_tokens": 2311,
+  "attribution": {
+   "items": {
+    "msg_034ed5c20e99453f016b10760a1cd487d2be4c08ebbdb4a7cf": {
+     "input_tokens": 80,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 80,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_034ed5c20e99453f016b10761157bc87d2bb29356803008a86": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 717,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 717
+      }
+     ]
+    },
+    "rs_034ed5c20e99453f016b107611408c87d2a6e5477a0936387a": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 188
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1324,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Room Heating: Apply One Move, Then Replan",
+   "height": 480,
+   "program": "const b=colors.blue, p=colors.purple, n=colors.neutral, k=colors.black; const X=[326,513,700,887]; fig.text(36,31,'Heater power (% of maximum)',19,k,'start','bold'); fig.text(963,31,'Room target: 21 °C',19,k,'end'); fig.line([252,77],[958,77],n.ink,1); for(let i=0;i<4;i++){fig.line([X[i],72],[X[i],83],n.ink,1); fig.text(X[i],59,i===0?'$t$':'$t+'+i+'$',18,k,'middle','bold'); fig.guide([X[i],87],[X[i],446],n.ink);} function card(x,y,value,sub,applied){fig.rect({x:x-76,y,width:152,height:66,rx:9,fill:applied?b.fill:n.fill,stroke:applied?b.ink:n.ink}); fig.text(x,y+22,value,25,applied?b:k,'middle','bold'); fig.text(x,y+47,sub,15,applied?b:n,'middle',applied?'bold':'normal');} fig.text(36,158,'First Plan',23,k,'start','bold'); fig.text(36,184,'Computed at $t$',17,n,'start'); fig.rect({x:250,y:100,width:152,height:34,rx:8,fill:p.fill}); fig.text(X[0],117,'Measured: 19.5 °C',15,p,'middle','bold'); card(X[0],144,'40%','Applied at $t$',true); card(X[1],144,'25%','Not applied',false); card(X[2],144,'10%','Not applied',false); fig.line([36,230],[964,230],n.ink,1); fig.rect({x:426,y:251,width:174,height:77,rx:9,fill:p.fill,stroke:p.ink}); fig.text(X[1],271,'New Measurement',16,p,'middle','bold'); fig.text(X[1],301,'19.0 °C',25,p,'middle','bold'); fig.text(624,274,'Forecast for $t+1$: 20.0 °C',17,n,'start'); fig.text(624,304,'Colder than forecast → more heat',18,k,'start','bold'); fig.arrow([X[1],330],[X[1],362],p.ink); fig.text(36,382,'Revised Plan',23,k,'start','bold'); fig.text(36,408,'Computed at $t+1$',17,n,'start'); card(X[1],367,'60%','Applied at $t+1$',true); card(X[2],367,'35%','Planned only',false); card(X[3],367,'15%','Planned only',false); fig.text(X[1],457,'25% planned → 60% applied',17,b,'middle','bold');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 7880,
+ "state": "finished",
+ "totalMs": 19691,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Room Heating: Apply One Move, Then Replan\",\n  \"height\": 480,\n  \"program\": \"const b=colors.blue, p=colors.purple, n=colors.neutral, k=colors.black; const X=[326,513,700,887]; fig.text(36,31,'Heater power (% of maximum)',19,k,'start','bold'); fig.text(963,31,'Room target: 21 °C',19,k,'end'); fig.line([252,77],[958,77],n.ink,1); for(let i=0;i<4;i++){fig.line([X[i],72],[X[i],83],n.ink,1); fig.text(X[i],59,i===0?'$t$':'$t+'+i+'$',18,k,'middle','bold'); fig.guide([X[i],87],[X[i],446],n.ink);} function card(x,y,value,sub,applied){fig.rect({x:x-76,y,width:152,height:66,rx:9,fill:applied?b.fill:n.fill,stroke:applied?b.ink:n.ink}); fig.text(x,y+22,value,25,applied?b:k,'middle','bold'); fig.text(x,y+47,sub,15,applied?b:n,'middle',applied?'bold':'normal');} fig.text(36,158,'First Plan',23,k,'start','bold'); fig.text(36,184,'Computed at $t$',17,n,'start'); fig.rect({x:250,y:100,width:152,height:34,rx:8,fill:p.fill}); fig.text(X[0],117,'Measured: 19.5 °C',15,p,'middle','bold'); card(X[0],144,'40%','Applied at $t$',true); card(X[1],144,'25%','Not applied',false); card(X[2],144,'10%','Not applied',false); fig.line([36,230],[964,230],n.ink,1); fig.rect({x:426,y:251,width:174,height:77,rx:9,fill:p.fill,stroke:p.ink}); fig.text(X[1],271,'New Measurement',16,p,'middle','bold'); fig.text(X[1],301,'19.0 °C',25,p,'middle','bold'); fig.text(624,274,'Forecast for $t+1$: 20.0 °C',17,n,'start'); fig.text(624,304,'Colder than forecast → more heat',18,k,'start','bold'); fig.arrow([X[1],330],[X[1],362],p.ink); fig.text(36,382,'Revised Plan',23,k,'start','bold'); fig.text(36,408,'Computed at $t+1$',17,n,'start'); card(X[1],367,'60%','Applied at $t+1$',true); card(X[2],367,'35%','Planned only',false); card(X[3],367,'15%','Planned only',false); fig.text(X[1],457,'25% planned → 60% applied',17,b,'middle','bold');\"\n}",
+ "codeChars": 1735,
+ "helpers": [
+  "arrow",
+  "guide",
+  "line",
+  "rect",
+  "text"
+ ]
+}

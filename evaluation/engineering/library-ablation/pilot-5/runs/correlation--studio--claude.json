@@ -1,0 +1,50 @@
+{
+ "prompt": "correlation",
+ "domain": "Probability and inference",
+ "passage": "Give me two scatterplots with near-zero correlation: one independent example and one with an obvious nonlinear relationship.",
+ "arm": "studio",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "e9c61b737b79",
+ "instructionsSha256": "2228d4a344fb449d15837ddee75d8c9fdcc186008db7ea249c3f951480642641",
+ "instructionChars": 5683,
+ "started": "2026-12-02T19:47:45.261892+00:00",
+ "usage": {
+  "input_tokens": 122,
+  "output_tokens": 2665,
+  "cache_creation_input_tokens": 2032,
+  "cache_read_input_tokens": 0
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Zero Correlation Doesn't Mean No Relationship",
+   "height": 600,
+   "views": [
+    {
+     "label": "Independent"
+    },
+    {
+     "label": "Nonlinear"
+    }
+   ],
+   "program": "const nl=view.label==='Nonlinear';\nlet s=nl?7:11;\nfunction rnd(){s=(s*16807)%2147483647;return s/2147483647;}\nconst n=41,xs=[],ys=[],nz=[];\nfor(let j=0;j<=20;j++){nz.push(rnd()+rnd()+rnd()-1.5);}\nfor(let i=0;i<n;i++){\n  const x=-2+4*i/(n-1);\n  const k=Math.min(i,n-1-i);\n  const y=nl?x*x+0.6*nz[k]:1.5+(rnd()-0.5)*4.4;\n  xs.push(x);ys.push(y);\n}\nlet sxy=0,sxx=0;\nfor(let i=0;i<n;i++){sxy+=xs[i]*ys[i];sxx+=xs[i]*xs[i];}\nconst b=sxy/sxx;\nfor(let i=0;i<n;i++){ys[i]-=b*xs[i];}\nlet ym=0;for(let i=0;i<n;i++){ym+=ys[i];}ym/=n;\nconst f=fig.axes([55,30,w-80,400],{x:[-2.2,2.2],y:[-1,5],title:nl?'Y Depends Entirely on X':'Y Ignores X',xLabel:'x',yLabel:'y',xTicks:[-2,-1,0,1,2],yTicks:[-1,0,1,2,3,4,5]});\nf.guide([-2.2,ym],[2.2,ym],colors.neutral.ink);\nconst lp=f.at(2.15,ym);\nfig.text(lp[0],lp[1]-13,'best-fit line: slope 0',12,colors.neutral.ink,'end');\nif(nl){\n  f.curve(x=>x*x,-2.2,2.2,colors.orange.ink);\n  const cp=f.at(1.55,2.4);\n  fig.text(cp[0]+12,cp[1]+6,'$y = x^2$',15,colors.orange.ink,'start','bold');\n}\nfor(let i=0;i<n;i++){const p=f.at(xs[i],ys[i]);fig.circle(p[0],p[1],4,colors.blue.ink);}\nfig.text(w/2,478,'$r = 0.00$',22,colors.black,'middle','bold');\nfig.textBox([20,500,w-40,50],nl?'y is fixed by x, but the rise on the right cancels the fall on the left.':'Knowing x tells you nothing about y: no pattern to cancel.',{size:14,color:colors.black,align:'center'});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 19342,
+ "state": "finished",
+ "totalMs": 26424,
+ "rawOutput": "```json\n{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Zero Correlation Doesn't Mean No Relationship\",\"height\":600,\"views\":[{\"label\":\"Independent\"},{\"label\":\"Nonlinear\"}],\"program\":\"const nl=view.label==='Nonlinear';\\nlet s=nl?7:11;\\nfunction rnd(){s=(s*16807)%2147483647;return s/2147483647;}\\nconst n=41,xs=[],ys=[],nz=[];\\nfor(let j=0;j<=20;j++){nz.push(rnd()+rnd()+rnd()-1.5);}\\nfor(let i=0;i<n;i++){\\n  const x=-2+4*i/(n-1);\\n  const k=Math.min(i,n-1-i);\\n  const y=nl?x*x+0.6*nz[k]:1.5+(rnd()-0.5)*4.4;\\n  xs.push(x);ys.push(y);\\n}\\nlet sxy=0,sxx=0;\\nfor(let i=0;i<n;i++){sxy+=xs[i]*ys[i];sxx+=xs[i]*xs[i];}\\nconst b=sxy/sxx;\\nfor(let i=0;i<n;i++){ys[i]-=b*xs[i];}\\nlet ym=0;for(let i=0;i<n;i++){ym+=ys[i];}ym/=n;\\nconst f=fig.axes([55,30,w-80,400],{x:[-2.2,2.2],y:[-1,5],title:nl?'Y Depends Entirely on X':'Y Ignores X',xLabel:'x',yLabel:'y',xTicks:[-2,-1,0,1,2],yTicks:[-1,0,1,2,3,4,5]});\\nf.guide([-2.2,ym],[2.2,ym],colors.neutral.ink);\\nconst lp=f.at(2.15,ym);\\nfig.text(lp[0],lp[1]-13,'best-fit line: slope 0',12,colors.neutral.ink,'end');\\nif(nl){\\n  f.curve(x=>x*x,-2.2,2.2,colors.orange.ink);\\n  const cp=f.at(1.55,2.4);\\n  fig.text(cp[0]+12,cp[1]+6,'$y = x^2$',15,colors.orange.ink,'start','bold');\\n}\\nfor(let i=0;i<n;i++){const p=f.at(xs[i],ys[i]);fig.circle(p[0],p[1],4,colors.blue.ink);}\\nfig.text(w/2,478,'$r = 0.00$',22,colors.black,'middle','bold');\\nfig.textBox([20,500,w-40,50],nl?'y is fixed by x, but the rise on the right cancels the fall on the left.':'Knowing x tells you nothing about y: no pattern to cancel.',{size:14,color:colors.black,align:'center'});\"}\n```",
+ "costUsd": 0.0639,
+ "fencesStripped": true,
+ "codeChars": 1377,
+ "helpers": [
+  "axes",
+  "circle",
+  "text"
+ ]
+}

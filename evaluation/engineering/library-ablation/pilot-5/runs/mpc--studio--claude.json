@@ -1,0 +1,51 @@
+{
+ "prompt": "mpc",
+ "domain": "Dynamics and control",
+ "passage": "Use two consecutive planning instants. Show which control from the first predicted sequence is actually applied and what changes after a new measurement.",
+ "arm": "studio",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "e9c61b737b79",
+ "instructionsSha256": "2228d4a344fb449d15837ddee75d8c9fdcc186008db7ea249c3f951480642641",
+ "instructionChars": 5683,
+ "started": "2026-12-02T19:47:45.262003+00:00",
+ "usage": {
+  "input_tokens": 128,
+  "output_tokens": 5236,
+  "cache_creation_input_tokens": 2032,
+  "cache_read_input_tokens": 0
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Receding Horizon: Apply One Control, Measure, Re-Plan",
+   "height": 620,
+   "views": [
+    {
+     "label": "Plan at k = 0"
+    },
+    {
+     "label": "Plan at k = 1"
+    }
+   ],
+   "program": "const k = view.label.includes('1') ? 1 : 0;\nconst B=colors.blue, O=colors.orange, P=colors.purple, N=colors.neutral;\nconst xr=[0,6.2];\nconst top=fig.axes([10,10,w-20,250],{x:xr,y:[0,1.3],title: k===0?'Predicted State From $x(0)$':'Re-Planned From Measured $x(1)$',xLabel:'time step',yLabel:'state $x$',xTicks:[0,1,2,3,4,5,6],yTicks:[0,0.5,1]});\nconst bot=fig.axes([10,285,w-20,230],{x:xr,y:[0,1.3],title: k===0?'Control Sequence $u_0 \\dots u_4$ Planned at k=0':'New Sequence Planned at k=1',xLabel:'time step',yLabel:'control $u$',xTicks:[0,1,2,3,4,5,6],yTicks:[0,0.5,1]});\n// setpoint\ntop.guide([0,1],[6.2,1],N.ink);\ntop.path([[5.2,1.07]],N.ink,'none');\nfig.text(top.at(6.15,1.07)[0],top.at(6.15,1.07)[1],'setpoint',11,N.ink,'end');\n// now marker\n[top,bot].forEach(f=>{f.guide([k,0],[k,1.3],colors.black.ink);});\nconst nw=top.at(k,1.2); fig.text(nw[0]+4,nw[1],'now, k='+k,12,colors.black.ink,'start','bold');\nconst old=t=>1-0.8*Math.exp(-0.6*t);\nconst nu=t=>1-0.55*Math.exp(-0.6*(t-1));\nconst uOld=[0.9,0.6,0.4,0.3,0.25];\nconst uNew=[1.0,0.65,0.45,0.32,0.27];\nfunction bar(t0,u,fill,stroke){const a=bot.at(t0+0.08,u),b=bot.at(t0+0.92,0);fig.rect({x:a[0],y:a[1],width:b[0]-a[0],height:b[1]-a[1],fill:fill,stroke:stroke,rx:2});}\nif(k===0){\n  top.curve(old,0,5,B.ink);\n  for(let t=1;t<=5;t++){const p=top.at(t,old(t));fig.circle(p[0],p[1],3.5,B.ink);}\n  const m=top.at(0,0.2); fig.circle(m[0],m[1],6,P.ink);\n  const ml=top.at(0.15,0.08); fig.text(ml[0],ml[1],'measured $x(0)$',12,P.ink,'start','bold');\n  const pl=top.at(3.1,0.7); fig.text(pl[0],pl[1],'predicted $\\hat{x}$',12,B.ink,'start');\n  uOld.forEach((u,i)=>bar(i,u,i===0?O.fill:B.fill,i===0?O.ink:B.ink));\n  const al=bot.at(0.08,1.05); fig.text(al[0],al[1],'$u_0$ applied',12,O.ink,'start','bold');\n  const dl=bot.at(2.1,0.72); fig.text(dl[0],dl[1],'$u_1 \\dots u_4$: planned, then discarded',11,B.ink,'start');\n}else{\n  top.guide([0,old(0)],[0.5,old(0.5)],N.ink);\n  for(let t=0;t<5;t+=0.25){top.guide([t,old(t)],[t+0.25,old(t+0.25)],N.ink);}\n  const pr=top.at(1,old(1)); draw('circle',{cx:pr[0],cy:pr[1],r:4.5,fill:'white',stroke:N.ink,'stroke-width':1.5});\n  top.curve(nu,1,6,B.ink);\n  for(let t=2;t<=6;t++){const p=top.at(t,nu(t));fig.circle(p[0],p[1],3.5,B.ink);}\n  const m0=top.at(0,0.2); fig.circle(m0[0],m0[1],4,N.ink);\n  const m=top.at(1,0.45); fig.circle(m[0],m[1],6,P.ink);\n  const ml=top.at(1.2,0.3); fig.text(ml[0],ml[1],'measured $x(1)$ < predicted $\\hat{x}(1)$',12,P.ink,'start','bold');\n  const pl=top.at(3.3,0.68); fig.text(pl[0],pl[1],'new plan; old plan dashed',11,B.ink,'start');\n  bar(0,0.9,N.fill,N.ink);\n  const pa=bot.at(0.5,0.98); fig.text(pa[0],pa[1],'past',11,N.ink,'middle');\n  uOld.slice(1).forEach((u,i)=>{const t=i+1;bot.guide([t+0.08,u],[t+0.92,u],N.ink);});\n  uNew.forEach((u,i)=>bar(i+1,u,i===0?O.fill:B.fill,i===0?O.ink:B.ink));\n  const al=bot.at(1.08,1.15); fig.text(al[0],al[1],'new $u_0$ applied',12,O.ink,'start','bold');\n  const dl=bot.at(3.1,0.72); fig.text(dl[0],dl[1],'larger than old $u_1$ (dashed)',11,B.ink,'start');\n}\nfig.textBox([20,h-58,w-40,50], k===0?'Only the orange $u_0$ reaches the plant; the rest of the plan is provisional.':'Re-planning starts from measured $x(1)$, so the model error is corrected.',{size:13,color:colors.black.ink,align:'center'});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 36732,
+ "state": "finished",
+ "totalMs": 52598,
+ "rawOutput": "```json\n{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Receding Horizon: Apply One Control, Measure, Re-Plan\",\"height\":620,\"views\":[{\"label\":\"Plan at k = 0\"},{\"label\":\"Plan at k = 1\"}],\"program\":\"const k = view.label.includes('1') ? 1 : 0;\\nconst B=colors.blue, O=colors.orange, P=colors.purple, N=colors.neutral;\\nconst xr=[0,6.2];\\nconst top=fig.axes([10,10,w-20,250],{x:xr,y:[0,1.3],title: k===0?'Predicted State From $x(0)$':'Re-Planned From Measured $x(1)$',xLabel:'time step',yLabel:'state $x$',xTicks:[0,1,2,3,4,5,6],yTicks:[0,0.5,1]});\\nconst bot=fig.axes([10,285,w-20,230],{x:xr,y:[0,1.3],title: k===0?'Control Sequence $u_0 \\\\dots u_4$ Planned at k=0':'New Sequence Planned at k=1',xLabel:'time step',yLabel:'control $u$',xTicks:[0,1,2,3,4,5,6],yTicks:[0,0.5,1]});\\n// setpoint\\ntop.guide([0,1],[6.2,1],N.ink);\\ntop.path([[5.2,1.07]],N.ink,'none');\\nfig.text(top.at(6.15,1.07)[0],top.at(6.15,1.07)[1],'setpoint',11,N.ink,'end');\\n// now marker\\n[top,bot].forEach(f=>{f.guide([k,0],[k,1.3],colors.black.ink);});\\nconst nw=top.at(k,1.2); fig.text(nw[0]+4,nw[1],'now, k='+k,12,colors.black.ink,'start','bold');\\nconst old=t=>1-0.8*Math.exp(-0.6*t);\\nconst nu=t=>1-0.55*Math.exp(-0.6*(t-1));\\nconst uOld=[0.9,0.6,0.4,0.3,0.25];\\nconst uNew=[1.0,0.65,0.45,0.32,0.27];\\nfunction bar(t0,u,fill,stroke){const a=bot.at(t0+0.08,u),b=bot.at(t0+0.92,0);fig.rect({x:a[0],y:a[1],width:b[0]-a[0],height:b[1]-a[1],fill:fill,stroke:stroke,rx:2});}\\nif(k===0){\\n  top.curve(old,0,5,B.ink);\\n  for(let t=1;t<=5;t++){const p=top.at(t,old(t));fig.circle(p[0],p[1],3.5,B.ink);}\\n  const m=top.at(0,0.2); fig.circle(m[0],m[1],6,P.ink);\\n  const ml=top.at(0.15,0.08); fig.text(ml[0],ml[1],'measured $x(0)$',12,P.ink,'start','bold');\\n  const pl=top.at(3.1,0.7); fig.text(pl[0],pl[1],'predicted $\\\\hat{x}$',12,B.ink,'start');\\n  uOld.forEach((u,i)=>bar(i,u,i===0?O.fill:B.fill,i===0?O.ink:B.ink));\\n  const al=bot.at(0.08,1.05); fig.text(al[0],al[1],'$u_0$ applied',12,O.ink,'start','bold');\\n  const dl=bot.at(2.1,0.72); fig.text(dl[0],dl[1],'$u_1 \\\\dots u_4$: planned, then discarded',11,B.ink,'start');\\n}else{\\n  top.guide([0,old(0)],[0.5,old(0.5)],N.ink);\\n  for(let t=0;t<5;t+=0.25){top.guide([t,old(t)],[t+0.25,old(t+0.25)],N.ink);}\\n  const pr=top.at(1,old(1)); draw('circle',{cx:pr[0],cy:pr[1],r:4.5,fill:'white',stroke:N.ink,'stroke-width':1.5});\\n  top.curve(nu,1,6,B.ink);\\n  for(let t=2;t<=6;t++){const p=top.at(t,nu(t));fig.circle(p[0],p[1],3.5,B.ink);}\\n  const m0=top.at(0,0.2); fig.circle(m0[0],m0[1],4,N.ink);\\n  const m=top.at(1,0.45); fig.circle(m[0],m[1],6,P.ink);\\n  const ml=top.at(1.2,0.3); fig.text(ml[0],ml[1],'measured $x(1)$ < predicted $\\\\hat{x}(1)$',12,P.ink,'start','bold');\\n  const pl=top.at(3.3,0.68); fig.text(pl[0],pl[1],'new plan; old plan dashed',11,B.ink,'start');\\n  bar(0,0.9,N.fill,N.ink);\\n  const pa=bot.at(0.5,0.98); fig.text(pa[0],pa[1],'past',11,N.ink,'middle');\\n  uOld.slice(1).forEach((u,i)=>{const t=i+1;bot.guide([t+0.08,u],[t+0.92,u],N.ink);});\\n  uNew.forEach((u,i)=>bar(i+1,u,i===0?O.fill:B.fill,i===0?O.ink:B.ink));\\n  const al=bot.at(1.08,1.15); fig.text(al[0],al[1],'new $u_0$ applied',12,O.ink,'start','bold');\\n  const dl=bot.at(3.1,0.72); fig.text(dl[0],dl[1],'larger than old $u_1$ (dashed)',11,B.ink,'start');\\n}\\nfig.textBox([20,h-58,w-40,50], k===0?'Only the orange $u_0$ reaches the plant; the rest of the plan is provisional.':'Re-planning starts from measured $x(1)$, so the model error is corrected.',{size:13,color:colors.black.ink,align:'center'});\"}\n```",
+ "costUsd": 0.1154,
+ "fencesStripped": true,
+ "codeChars": 3261,
+ "helpers": [
+  "axes",
+  "circle",
+  "rect",
+  "text"
+ ]
+}
