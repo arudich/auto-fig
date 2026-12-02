@@ -32,12 +32,17 @@ def _texts(node, dx, dy, clip, out):
             out.append(dict(label=label, box=box, clip=clip))
 
 
+# A slash with a bracketed group, a root or a norm beside it is a division the reader must parse by eye.
+# A slash between two numbers, two symbols or two units is simple.
+SLASH_DIVISION = re.compile(r'[)}\]‖|]\s*/|/\s*(?:[({\[‖|√]|\\(?!,|;|!|\s))')
 HEADLINE_LIMIT = 50   # About 55 characters fit on one line above the figure; the reader asked for one line.
 
 
 def audit(svg, headline=''):
     """Return {'overlaps': [...], 'clipped': [...], 'crossed': [...], 'words': n, 'labels': n, 'longest': n,
-    'headlineChars': n, 'longHeadline': bool}.
+    'headlineChars': n, 'longHeadline': bool, 'slashDivisions': [...]}.
+
+    slashDivisions lists labels that write a division with a slash beside a bracket, root or norm.
 
     crossed lists labels a line or curve runs through; the renderer has outlined them.
     """
@@ -63,7 +68,8 @@ def audit(svg, headline=''):
     crossed = [''.join(node.itertext()) for node in root.iter(SVG + 'text') if node.get('paint-order') == 'stroke']
     return dict(overlaps=overlaps, clipped=clipped, crossed=crossed, labels=len(items),
                 words=sum(counts) + len(headline.split()), longest=max(counts, default=0),
-                headlineChars=len(headline), longHeadline=len(headline) > HEADLINE_LIMIT)
+                headlineChars=len(headline), longHeadline=len(headline) > HEADLINE_LIMIT,
+                slashDivisions=[item['label'] for item in items if SLASH_DIVISION.search(item['label'])])
 
 
 def audit_command(command):

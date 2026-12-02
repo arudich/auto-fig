@@ -13,6 +13,11 @@ class LayoutAuditTests(unittest.TestCase):
         # The reader asked for a headline that fits on one line: the audit flags one over 50 characters.
         self.assertEqual((found['headlineChars'],found['longHeadline']),(9,False))
         self.assertTrue(layout_audit.audit_command(dict(clean,headline='A Headline That Runs On Well Past What One Line Can Hold'))['longHeadline'])
+        # The reader asked for typeset fractions: a slash beside a bracket, root or norm is reported.
+        slashed=dict(clean,program=r"""fig.text(200,40,'$y=(x_1+x_2)/2$',18); fig.text(200,80,'SD $=2/\\sqrt{n}$',18);
+            fig.text(200,120,'6.8/4 = 1.7 W·m/K',18); fig.text(200,160,'$y=\\frac{x_1+x_2}{2}$',18);""")
+        self.assertEqual(layout_audit.audit_command(slashed)['slashDivisions'],['$y=(x_1+x_2)/2$',r'SD $=2/\sqrt{n}$'])
+        self.assertEqual(found['slashDivisions'],[])
         # The renderer moves one of two free labels that collide, so nothing is left to report.
         crowded=dict(clean,program="fig.text(200,60,'Alpha label',18); fig.text(215,66,'Beta label',18);")
         self.assertEqual(layout_audit.audit_command(crowded)['overlaps'],[])

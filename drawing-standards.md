@@ -13,3 +13,4 @@
 - **Put an event label on its moment.** Center a label for a moment on its marker line, or tie it to the line with a tick. Use a bracket for a span.
 - **Keep phrases at reading size.** Write a phrase or sentence at size 14 or larger. A single number or symbol can be smaller.
 - **Keep the headline on one line.** Write a headline of at most 50 characters.
+- **Typeset division as a fraction.** In an equation write $\frac{a}{b}$. Use a slash only between two plain numbers, two single symbols, or units.
