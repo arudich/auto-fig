@@ -1,0 +1,42 @@
+{
+ "prompt": "prefix-scan",
+ "domain": "Systems and computation",
+ "passage": "Compute an exclusive prefix sum on eight values. Make one leaf’s value traceable through the up-sweep and down-sweep.",
+ "arm": "studio",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "e9c61b737b79",
+ "instructionsSha256": "2228d4a344fb449d15837ddee75d8c9fdcc186008db7ea249c3f951480642641",
+ "instructionChars": 5683,
+ "started": "2026-12-02T20:26:30.718273+00:00",
+ "usage": {
+  "input_tokens": 134,
+  "output_tokens": 6643,
+  "cache_creation_input_tokens": 2032,
+  "cache_read_input_tokens": 0
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Exclusive Prefix Sum: Tracing x₄ Through Up-Sweep and Down-Sweep",
+   "height": 800,
+   "program": "const X=i=>260+i*90;\nconst Y=[85,165,245,325,440,520,600,680];\nconst rows=[[3,1,7,0,4,1,6,3],[3,4,7,7,4,5,6,9],[3,4,7,11,4,5,6,14],[3,4,7,11,4,5,6,25],[3,4,7,11,4,5,6,0],[3,4,7,0,4,5,6,11],[3,0,7,4,4,11,6,16],[0,3,4,11,11,15,16,22]];\nconst changed=[[],[1,3,5,7],[3,7],[7],[7],[3,7],[1,3,5,7],[0,1,2,3,4,5,6,7]];\nconst tr=[[4],[4,5],[4,5,7],[4,5,7],[4,5],[4,5],[4,7],[5,6,7]];\nconst labels=['Input','d = 1','d = 2','d = 4','Clear root','d = 4','d = 2','d = 1: Result'];\nfig.text(20,22,'Up-sweep: right ← left + right',16,colors.blue.ink,'start','bold');\nfig.text(20,382,'Down-sweep: left ← parent, right ← left + parent',16,colors.purple.ink,'start','bold');\nfor(let i=0;i<8;i++){fig.text(X(i),55,'x'+'₀₁₂₃₄₅₆₇'[i],15,i===4?colors.orange.ink:colors.neutral.ink,'middle',i===4?'bold':'normal');}\nconst arrows=[];\nfunction add(r1,i,r2,j,base){const on=tr[r1].includes(i);arrows.push({a:[X(i),Y[r1]+21],b:[X(j),Y[r2]-23],c:on?colors.orange.ink:base,on:on});}\nfor(let r=0;r<3;r++){const s=1<<r;for(let j=2*s-1;j<8;j+=2*s){const i=j-s;add(r,i,r+1,j,colors.blue.ink);add(r,j,r+1,j,colors.blue.ink);}}\nfor(let r=4;r<7;r++){const s=4>>(r-4);for(let j=2*s-1;j<8;j+=2*s){const i=j-s;add(r,j,r+1,i,colors.purple.ink);add(r,i,r+1,j,colors.purple.ink);add(r,j,r+1,j,colors.purple.ink);}}\narrows.filter(a=>!a.on).forEach(a=>fig.arrow(a.a,a.b,a.c));\narrows.filter(a=>a.on).forEach(a=>fig.arrow(a.a,a.b,a.c));\nfig.guide([X(7),Y[3]+21],[X(7),Y[4]-23],colors.neutral.ink);\nfig.text(X(7)-14,382,'root total 25 → 0',14,colors.neutral.ink,'end');\nfor(let r=0;r<8;r++){\n fig.text(205,Y[r],labels[r],15,r===7?colors.black.ink:colors.neutral.ink,'end',r===7?'bold':'normal');\n for(let i=0;i<8;i++){\n  const t=tr[r].includes(i), c=changed[r].includes(i);\n  fig.rect({x:X(i)-32,y:Y[r]-20,width:64,height:40,rx:6,fill:t?colors.orange.fill:'white',stroke:t?colors.orange.ink:(c?colors.black.ink:colors.neutral.ink)});\n  fig.text(X(i),Y[r],String(rows[r][i]),18,t?colors.orange.ink:(c?colors.black.ink:colors.neutral.ink),'middle',c||t?'bold':'normal');\n }\n}\nfig.rect({x:230,y:736,width:20,height:18,rx:4,fill:colors.orange.fill,stroke:colors.orange.ink});\nfig.text(258,745,'cell contains x₄ = 4',14,colors.orange.ink,'start');\nfig.arrow([440,745],[480,745],colors.blue.ink);\nfig.text(488,745,'up-sweep add',14,colors.blue.ink,'start');\nfig.arrow([640,745],[680,745],colors.purple.ink);\nfig.text(688,745,'down-sweep copy / add',14,colors.purple.ink,'start');\nfig.text(230,778,'x₄ reaches outputs 5, 6, 7; its own output 11 = 3+1+7+0 excludes it',15,colors.black.ink,'start','bold');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 52325,
+ "state": "finished",
+ "totalMs": 63635,
+ "rawOutput": "```json\n{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Exclusive Prefix Sum: Tracing x₄ Through Up-Sweep and Down-Sweep\",\"height\":800,\"program\":\"const X=i=>260+i*90;\\nconst Y=[85,165,245,325,440,520,600,680];\\nconst rows=[[3,1,7,0,4,1,6,3],[3,4,7,7,4,5,6,9],[3,4,7,11,4,5,6,14],[3,4,7,11,4,5,6,25],[3,4,7,11,4,5,6,0],[3,4,7,0,4,5,6,11],[3,0,7,4,4,11,6,16],[0,3,4,11,11,15,16,22]];\\nconst changed=[[],[1,3,5,7],[3,7],[7],[7],[3,7],[1,3,5,7],[0,1,2,3,4,5,6,7]];\\nconst tr=[[4],[4,5],[4,5,7],[4,5,7],[4,5],[4,5],[4,7],[5,6,7]];\\nconst labels=['Input','d = 1','d = 2','d = 4','Clear root','d = 4','d = 2','d = 1: Result'];\\nfig.text(20,22,'Up-sweep: right ← left + right',16,colors.blue.ink,'start','bold');\\nfig.text(20,382,'Down-sweep: left ← parent, right ← left + parent',16,colors.purple.ink,'start','bold');\\nfor(let i=0;i<8;i++){fig.text(X(i),55,'x'+'₀₁₂₃₄₅₆₇'[i],15,i===4?colors.orange.ink:colors.neutral.ink,'middle',i===4?'bold':'normal');}\\nconst arrows=[];\\nfunction add(r1,i,r2,j,base){const on=tr[r1].includes(i);arrows.push({a:[X(i),Y[r1]+21],b:[X(j),Y[r2]-23],c:on?colors.orange.ink:base,on:on});}\\nfor(let r=0;r<3;r++){const s=1<<r;for(let j=2*s-1;j<8;j+=2*s){const i=j-s;add(r,i,r+1,j,colors.blue.ink);add(r,j,r+1,j,colors.blue.ink);}}\\nfor(let r=4;r<7;r++){const s=4>>(r-4);for(let j=2*s-1;j<8;j+=2*s){const i=j-s;add(r,j,r+1,i,colors.purple.ink);add(r,i,r+1,j,colors.purple.ink);add(r,j,r+1,j,colors.purple.ink);}}\\narrows.filter(a=>!a.on).forEach(a=>fig.arrow(a.a,a.b,a.c));\\narrows.filter(a=>a.on).forEach(a=>fig.arrow(a.a,a.b,a.c));\\nfig.guide([X(7),Y[3]+21],[X(7),Y[4]-23],colors.neutral.ink);\\nfig.text(X(7)-14,382,'root total 25 → 0',14,colors.neutral.ink,'end');\\nfor(let r=0;r<8;r++){\\n fig.text(205,Y[r],labels[r],15,r===7?colors.black.ink:colors.neutral.ink,'end',r===7?'bold':'normal');\\n for(let i=0;i<8;i++){\\n  const t=tr[r].includes(i), c=changed[r].includes(i);\\n  fig.rect({x:X(i)-32,y:Y[r]-20,width:64,height:40,rx:6,fill:t?colors.orange.fill:'white',stroke:t?colors.orange.ink:(c?colors.black.ink:colors.neutral.ink)});\\n  fig.text(X(i),Y[r],String(rows[r][i]),18,t?colors.orange.ink:(c?colors.black.ink:colors.neutral.ink),'middle',c||t?'bold':'normal');\\n }\\n}\\nfig.rect({x:230,y:736,width:20,height:18,rx:4,fill:colors.orange.fill,stroke:colors.orange.ink});\\nfig.text(258,745,'cell contains x₄ = 4',14,colors.orange.ink,'start');\\nfig.arrow([440,745],[480,745],colors.blue.ink);\\nfig.text(488,745,'up-sweep add',14,colors.blue.ink,'start');\\nfig.arrow([640,745],[680,745],colors.purple.ink);\\nfig.text(688,745,'down-sweep copy / add',14,colors.purple.ink,'start');\\nfig.text(230,778,'x₄ reaches outputs 5, 6, 7; its own output 11 = 3+1+7+0 excludes it',15,colors.black.ink,'start','bold');\"}\n```",
+ "costUsd": 0.1436,
+ "fencesStripped": true,
+ "codeChars": 2552,
+ "helpers": [
+  "arrow",
+  "rect",
+  "text"
+ ]
+}

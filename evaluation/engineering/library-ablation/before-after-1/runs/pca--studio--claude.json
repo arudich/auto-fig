@@ -1,0 +1,42 @@
+{
+ "prompt": "pca",
+ "domain": "Statistical learning",
+ "passage": "A cloud of sensor readings has one direction with much more variation than the others. PCA centers the readings, then chooses orthogonal directions of decreasing projected variance. What information survives a one-dimensional encoding?",
+ "arm": "studio",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "e9c61b737b79",
+ "instructionsSha256": "2228d4a344fb449d15837ddee75d8c9fdcc186008db7ea249c3f951480642641",
+ "instructionChars": 5683,
+ "started": "2026-12-02T20:26:30.718480+00:00",
+ "usage": {
+  "input_tokens": 182,
+  "output_tokens": 4107,
+  "cache_creation_input_tokens": 2032,
+  "cache_read_input_tokens": 0
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "A 1‑D PCA Code Keeps Each Reading's Position Along the Main Direction",
+   "height": 570,
+   "program": "const r=i=>{const v=Math.sin(i*12.9898)*43758.5453;return v-Math.floor(v);};\nconst th=Math.PI/6,c=Math.cos(th),s=Math.sin(th);\nconst pts=[];\nfor(let i=1;i<=46;i++){const t=(r(i)+r(i+100)+r(i+200)-1.5)*3.0;const q=(r(i+300)+r(i+400)-1)*1.0;pts.push([t,q]);}\nconst mt=pts.reduce((a,p)=>a+p[0],0)/pts.length,mq=pts.reduce((a,p)=>a+p[1],0)/pts.length;\nconst P=pts.map(p=>[p[0]-mt,p[1]-mq]);\nconst v1=P.reduce((a,p)=>a+p[0]*p[0],0),v2=P.reduce((a,p)=>a+p[1]*p[1],0);\nconst sh1=v1/(v1+v2),sh2=v2/(v1+v2);\nconst xy=(t,q)=>[t*c-q*s,t*s+q*c];\n// Left: sensor space\nfig.text(300,30,'Centered Readings in Sensor Space',17,colors.black,'middle','bold');\nconst f=fig.frame([40,60,520,440],[-4,4],[-3.385,3.385]);\nf.guide([-4,0],[4,0],colors.neutral.ink);f.guide([0,-3.3],[0,3.3],colors.neutral.ink);\nfig.text(555,f.at(0,0)[1]+14,'sensor 1 (centered)',12,colors.neutral.ink,'end');\nfig.text(f.at(0,0)[0]+8,72,'sensor 2 (centered)',12,colors.neutral.ink,'start');\nP.forEach(p=>{const a=f.at(...xy(p[0],p[1]));fig.circle(a[0],a[1],3.5,colors.neutral.ink);});\nf.line(xy(-4.3,0),xy(4.3,0),colors.blue.ink,2);\nconst e1=f.at(...xy(4.3,0));fig.text(e1[0]-4,e1[1]+22,'PC1: most variance',13,colors.blue.ink,'end','bold');\nf.arrow([0,0],xy(0,1.6),colors.teal.ink);\nconst e2=f.at(...xy(0,1.6));fig.text(e2[0]-8,e2[1]-6,'PC2',13,colors.teal.ink,'end','bold');\nconst A=xy(2.2,0.8),Pr=xy(2.2,0);\nf.line([0,0],Pr,colors.orange.ink,5);\nf.guide(A,Pr,colors.red.ink);\nconst a=f.at(...A),pp=f.at(...Pr),o=f.at(0,0);\nfig.circle(a[0],a[1],7,colors.orange.ink);fig.text(a[0]-12,a[1]-10,'A',16,colors.orange.ink,'end','bold');\nfig.circle(pp[0],pp[1],5,colors.orange.ink);\nfig.text((o[0]+pp[0])/2+8,(o[1]+pp[1])/2+20,'kept: $z_A=2.2$',13,colors.orange.ink,'start','bold');\nfig.text((a[0]+pp[0])/2+12,(a[1]+pp[1])/2,'lost: 0.8',13,colors.red.ink,'start','bold');\nfig.text(300,530,'Reconstruction $\\hat{x}_A=\\bar{x}+z_A u_1$ lands on the projection dot',13,colors.black,'middle');\n// Right: 1-D code\nfig.line([590,40],[590,540],colors.neutral.fill,1);\nfig.text(790,30,'The 1‑D Code: One Number per Reading',17,colors.black,'middle','bold');\nconst X=t=>620+(t+4)/8*340,ly=130;\nfig.line([X(-4),ly],[X(4),ly],colors.black,1.5);\n[-4,-2,0,2,4].forEach(t=>{fig.line([X(t),ly],[X(t),ly+7],colors.black,1);fig.text(X(t),ly+20,String(t),11,colors.neutral.ink,'middle');});\nP.forEach(p=>fig.line([X(p[0]),ly-8],[X(p[0]),ly+0],colors.neutral.ink,1.5));\nfig.circle(X(2.2),ly,7,colors.orange.ink);fig.text(X(2.2),ly-24,'A → $z_A=2.2$',13,colors.orange.ink,'middle','bold');\nfig.text(790,ly+42,'coordinate along PC1 (sensor units)',12,colors.neutral.ink,'middle');\nfig.text(620,230,'Share of total variance',14,colors.black,'start','bold');\nfig.rect({x:620,y:252,width:300*sh1,height:24,fill:colors.blue.fill,stroke:colors.blue.ink,rx:3});\nfig.text(620+300*sh1+8,264,'PC1 '+Math.round(sh1*100)+'%',13,colors.blue.ink,'start','bold');\nfig.rect({x:620,y:290,width:Math.max(300*sh2,3),height:24,fill:colors.teal.fill,stroke:colors.teal.ink,rx:3});\nfig.text(620+300*sh2+8,302,'PC2 '+Math.round(sh2*100)+'%',13,colors.teal.ink,'start','bold');\nfig.box([610,360,170,130],'Survives: each reading’s position on PC1, so order and spread along the main direction',colors.blue);\nfig.box([800,360,170,130],'Lost: the PC2 offset, e.g. A’s 0.8 off the line (the least‑varying part)',colors.red);\nfig.text(790,520,'1‑D code keeps '+Math.round(sh1*100)+'% of the variance',13,colors.black,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 21546,
+ "state": "finished",
+ "totalMs": 37892,
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"A 1‑D PCA Code Keeps Each Reading's Position Along the Main Direction\",\"height\":570,\"program\":\"const r=i=>{const v=Math.sin(i*12.9898)*43758.5453;return v-Math.floor(v);};\\nconst th=Math.PI/6,c=Math.cos(th),s=Math.sin(th);\\nconst pts=[];\\nfor(let i=1;i<=46;i++){const t=(r(i)+r(i+100)+r(i+200)-1.5)*3.0;const q=(r(i+300)+r(i+400)-1)*1.0;pts.push([t,q]);}\\nconst mt=pts.reduce((a,p)=>a+p[0],0)/pts.length,mq=pts.reduce((a,p)=>a+p[1],0)/pts.length;\\nconst P=pts.map(p=>[p[0]-mt,p[1]-mq]);\\nconst v1=P.reduce((a,p)=>a+p[0]*p[0],0),v2=P.reduce((a,p)=>a+p[1]*p[1],0);\\nconst sh1=v1/(v1+v2),sh2=v2/(v1+v2);\\nconst xy=(t,q)=>[t*c-q*s,t*s+q*c];\\n// Left: sensor space\\nfig.text(300,30,'Centered Readings in Sensor Space',17,colors.black,'middle','bold');\\nconst f=fig.frame([40,60,520,440],[-4,4],[-3.385,3.385]);\\nf.guide([-4,0],[4,0],colors.neutral.ink);f.guide([0,-3.3],[0,3.3],colors.neutral.ink);\\nfig.text(555,f.at(0,0)[1]+14,'sensor 1 (centered)',12,colors.neutral.ink,'end');\\nfig.text(f.at(0,0)[0]+8,72,'sensor 2 (centered)',12,colors.neutral.ink,'start');\\nP.forEach(p=>{const a=f.at(...xy(p[0],p[1]));fig.circle(a[0],a[1],3.5,colors.neutral.ink);});\\nf.line(xy(-4.3,0),xy(4.3,0),colors.blue.ink,2);\\nconst e1=f.at(...xy(4.3,0));fig.text(e1[0]-4,e1[1]+22,'PC1: most variance',13,colors.blue.ink,'end','bold');\\nf.arrow([0,0],xy(0,1.6),colors.teal.ink);\\nconst e2=f.at(...xy(0,1.6));fig.text(e2[0]-8,e2[1]-6,'PC2',13,colors.teal.ink,'end','bold');\\nconst A=xy(2.2,0.8),Pr=xy(2.2,0);\\nf.line([0,0],Pr,colors.orange.ink,5);\\nf.guide(A,Pr,colors.red.ink);\\nconst a=f.at(...A),pp=f.at(...Pr),o=f.at(0,0);\\nfig.circle(a[0],a[1],7,colors.orange.ink);fig.text(a[0]-12,a[1]-10,'A',16,colors.orange.ink,'end','bold');\\nfig.circle(pp[0],pp[1],5,colors.orange.ink);\\nfig.text((o[0]+pp[0])/2+8,(o[1]+pp[1])/2+20,'kept: $z_A=2.2$',13,colors.orange.ink,'start','bold');\\nfig.text((a[0]+pp[0])/2+12,(a[1]+pp[1])/2,'lost: 0.8',13,colors.red.ink,'start','bold');\\nfig.text(300,530,'Reconstruction $\\\\hat{x}_A=\\\\bar{x}+z_A u_1$ lands on the projection dot',13,colors.black,'middle');\\n// Right: 1-D code\\nfig.line([590,40],[590,540],colors.neutral.fill,1);\\nfig.text(790,30,'The 1‑D Code: One Number per Reading',17,colors.black,'middle','bold');\\nconst X=t=>620+(t+4)/8*340,ly=130;\\nfig.line([X(-4),ly],[X(4),ly],colors.black,1.5);\\n[-4,-2,0,2,4].forEach(t=>{fig.line([X(t),ly],[X(t),ly+7],colors.black,1);fig.text(X(t),ly+20,String(t),11,colors.neutral.ink,'middle');});\\nP.forEach(p=>fig.line([X(p[0]),ly-8],[X(p[0]),ly+0],colors.neutral.ink,1.5));\\nfig.circle(X(2.2),ly,7,colors.orange.ink);fig.text(X(2.2),ly-24,'A → $z_A=2.2$',13,colors.orange.ink,'middle','bold');\\nfig.text(790,ly+42,'coordinate along PC1 (sensor units)',12,colors.neutral.ink,'middle');\\nfig.text(620,230,'Share of total variance',14,colors.black,'start','bold');\\nfig.rect({x:620,y:252,width:300*sh1,height:24,fill:colors.blue.fill,stroke:colors.blue.ink,rx:3});\\nfig.text(620+300*sh1+8,264,'PC1 '+Math.round(sh1*100)+'%',13,colors.blue.ink,'start','bold');\\nfig.rect({x:620,y:290,width:Math.max(300*sh2,3),height:24,fill:colors.teal.fill,stroke:colors.teal.ink,rx:3});\\nfig.text(620+300*sh2+8,302,'PC2 '+Math.round(sh2*100)+'%',13,colors.teal.ink,'start','bold');\\nfig.box([610,360,170,130],'Survives: each reading’s position on PC1, so order and spread along the main direction',colors.blue);\\nfig.box([800,360,170,130],'Lost: the PC2 offset, e.g. A’s 0.8 off the line (the least‑varying part)',colors.red);\\nfig.text(790,520,'1‑D code keeps '+Math.round(sh1*100)+'% of the variance',13,colors.black,'middle');\"}",
+ "costUsd": 0.093,
+ "codeChars": 3430,
+ "helpers": [
+  "circle",
+  "frame",
+  "line",
+  "text"
+ ]
+}
