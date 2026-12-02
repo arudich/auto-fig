@@ -5,10 +5,14 @@
 <section id="intro"><h1>Does a Short Look Make You Want to Read It?</h1>
 <p>Figures appear one at a time. Score your first impression from a short look, out of 5, and add a note when something held it back. The drawer and contract are hidden and the order is shuffled.</p>
 <p><button type="button" id="start">Start</button> <span class="fine" id="count"></span></p></section>
-<section id="stage" hidden><div id="frame"><img id="shot" alt="" hidden><p id="cue">Get ready</p></div>
+<section id="stage" hidden><div id="frame"><img id="shot" alt="" hidden title="Click to magnify"><p id="cue">Get ready</p><button type="button" id="magnify" class="secondary" hidden>Magnify</button></div>
 <div id="answer" hidden><p>From a glance, do you want to read this figure?</p>
 <p class="choices"><span class="end">Would not read</span><button type="button" data-score="1">1</button><button type="button" data-score="2">2</button><button type="button" data-score="3">3</button><button type="button" data-score="4">4</button><button type="button" data-score="5">5</button><span class="end">Want to read</span></p>
-<p class="note"><textarea id="note" rows="2" placeholder="Optional note: what held it back, or a rule you want. Dictation works here."></textarea><button type="button" id="next" disabled>Save and next</button></p>
-<p class="fine">Press 1–5 to choose, then Enter to save. Shift+Enter adds a line to the note.</p></div></section>
+<p class="note"><textarea id="note" rows="2" maxlength="4000" placeholder="Optional note: what held it back, or a rule you want. Type it or dictate it."></textarea></p>
+<p class="actions" id="micActions"><button type="button" id="next" disabled>Save and next</button></p>
+<p class="fine">Press 1–5 to choose, then Enter to save. Shift+Enter adds a line to the note. Press Z or click the figure to magnify it. Once you turn dictation on, it stays on for the next figures.</p>
+<p class="fine" id="status" role="status"></p></div></section>
 <section id="done" hidden><h1>All Figures Scored</h1><p><a id="results" href="ablation.html">See the scores by contract and drawer</a></p></section>
-</main><script type="module" src="glance.js"></script></body></html>
+</main>
+<div id="magnified" role="dialog" aria-label="Magnified figure" hidden><p id="magbar"><button type="button" id="magout" aria-label="Smaller">−</button><span id="maglevel"></span><button type="button" id="magin" aria-label="Larger">+</button><button type="button" id="magclose">Close</button><span class="fine">Scroll to move. Press + or − to resize, Z or Esc to close.</span></p><div id="magscroll"><img id="magshot" alt=""></div></div>
+<script type="module" src="glance.js"></script></body></html>
