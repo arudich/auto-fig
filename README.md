@@ -113,6 +113,14 @@ Open **Compare models** in the studio. Choose Luna, Sol, Astra, or another model
 
 Mark a preferred turn for each model and add review notes before choosing **Export tuning data**. The versioned JSON includes the source passages, shared request groups, per-model inputs, effective harness instructions and context, streamed model output, resolved drawing commands, before/after scenes, errors, timings, available usage counts, notes, and self-contained final and preferred SVGs. Locally resolved edits are identified in the turn context.
 
+### Sol and Claude on approved slides
+
+Open [Model comparison](http://127.0.0.1:8765/models.html). It lists every revision whose latest reader decision is **slide-ready**. For each one, **Draw with both** sends Sol and Claude the identical first-draw request that Review Studio sends for the room's original question: the same instructions and input JSON, compact mode, and the pinned dataset for data-reporting rooms. The approved slide appears beside the two fresh drafts at the same width. It is often the product of several revisions, while each fresh draft is a single first draw.
+
+Paste a Claude API key on the page, or set `ANTHROPIC_API_KEY` before starting the server. A pasted key is checked with one Models API call and stored at `~/.config/auto-fig/anthropic.json` with owner-only permissions. Claude defaults to `claude-opus-5-5` with adaptive thinking and **high** effort. Change either on the page, or set `AUTOFIG_CLAUDE_MODEL`. Both arms share the same 300-second limit and the same parser. Markdown code-fence lines around the JSON are removed for both arms, and the record notes when that happened.
+
+Each attempt, including failures, is saved under `evaluation/model-comparison/runs/ROOM/REVISION/` with its raw output, resolved commands, rejected commands, usage, first-text and first-panel latency, and the hashes of the exact input and instructions (stored once under `inputs/` and `instructions/`). The page also saves the rendered PNG. Reader choices go to `judgments.jsonl` in the same folder, together with the run IDs that were on screen.
+
 ### Engineering prompt bank
 
 The [data-reporting benchmark](evaluation/data_reporting/README.md) pairs fixed datasets with grading references. Run a case with `.venv/bin/python evaluate_drawer.py --data-case penguin-bill-trends --out evaluation/data_reporting/runs`.

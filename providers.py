@@ -109,6 +109,55 @@ def stream_http(provider, prompt, on_usage=None, *, model=None, preview_png=None
     raise ValueError("Responses stream ended before completion.")
 
 
+CLAUDE_MODEL = os.getenv("AUTOFIG_CLAUDE_MODEL", "claude-opus-5-5")
+
+
+def stream_anthropic(prompt, on_usage=None, *, instructions, model=None, effort="high",
+                     time_limit=None, output_limit=64000):
+    """Stream Claude text deltas for the same instructions and input the OpenAI drawer receives.
+
+    Thinking is adaptive and its text is not returned; only the visible answer reaches the
+    drawing parser. The instructions are a cacheable prefix shared by every draw on a contract.
+    """
+    import anthropic
+    import claude_auth
+    deadline = time.monotonic() + time_limit if time_limit is not None else None
+    client = claude_auth.client()
+    if deadline is not None:
+        client = client.with_options(timeout=min(120, time_limit))
+    request = dict(model=model or CLAUDE_MODEL, max_tokens=output_limit,
+                   system=[{"type": "text", "text": instructions, "cache_control": {"type": "ephemeral"}}],
+                   thinking={"type": "adaptive"}, output_config={"effort": effort},
+                   messages=[{"role": "user", "content": prompt}])
+    try:
+        with client.messages.stream(**request) as stream:
+            for event in stream:
+                if deadline is not None and time.monotonic() > deadline:
+                    raise TimeoutError(f"Claude reached the {time_limit:.0f}-second drawing limit.")
+                if event.type == "content_block_delta" and event.delta.type == "text_delta":
+                    yield event.delta.text
+            final = stream.get_final_message()
+    except anthropic.AuthenticationError:
+        raise ValueError("Anthropic rejected the saved Claude API key.")
+    except anthropic.RateLimitError:
+        raise ValueError("Claude API rate limit reached. Try again shortly.")
+    except anthropic.BadRequestError as error:
+        raise ValueError("Claude API rejected the request: " + str(error.message)[:400])
+    except anthropic.APIStatusError as error:
+        raise ValueError(f"Claude API returned HTTP {error.status_code}.")
+    except anthropic.APIConnectionError:
+        raise ValueError("Could not reach the Claude API.")
+    if on_usage:
+        usage = final.usage
+        on_usage({k: getattr(usage, k, None) for k in ("input_tokens", "output_tokens",
+                  "cache_creation_input_tokens", "cache_read_input_tokens")})
+    if final.stop_reason == "refusal":
+        details = getattr(final, "stop_details", None)
+        raise ValueError("Claude declined the request" + (f" ({details.category})." if details and details.category else "."))
+    if final.stop_reason == "max_tokens":
+        raise ValueError("Claude reached the output limit before finishing the drawing.")
+
+
 class Codex:
     """One stdio service and reusable thread per drawing run, including token rotation."""
     def __init__(self, model=MODEL):

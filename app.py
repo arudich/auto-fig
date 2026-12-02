@@ -20,7 +20,9 @@ from evaluation import data_reporting
 import project_exports
 import sqlite3
 import auth
+import claude_auth
 import figures
+import model_compare
 from cohort_view import share_headline
 from partition_view import sampling_headline
 from threshold_view import threshold_headline
@@ -302,6 +304,22 @@ class Handler(SimpleHTTPRequestHandler):
             model_options=json.loads((ROOT/'web/model-options.json').read_text())
             return self.reply(dict(models=list(dict.fromkeys([*model_options,MODEL])),
                                    localModel=os.getenv('AUTOFIG_OLLAMA_MODEL','qwen2.5:7b'),prompts=prompts))
+        if url.path == "/api/compare/approved":
+            try:
+                return self.reply({"figures":model_compare.approved(),"chatgpt":auth.status(),
+                                   "claude":claude_auth.status(),"solModel":MODEL,
+                                   "claudeModel":model_compare.CLAUDE_MODEL,"efforts":model_compare.EFFORTS})
+            except (ValueError,OSError,sqlite3.Error) as exc:
+                return self.reply({'error':str(exc)},400)
+        if url.path in ("/api/compare/runs","/api/compare/png"):
+            query={k:v[0] for k,v in parse_qs(url.query).items()}
+            try:
+                if url.path.endswith('png'):
+                    return self.png(model_compare.run_png(query['room'],query['revision'],query['run']))
+                return self.reply({"runs":model_compare.runs(query['room'],query['revision']),
+                                   "judgments":model_compare.judgments(query['room'],query['revision'])})
+            except (KeyError,ValueError,OSError) as exc:
+                return self.reply({'error':str(exc)},404)
         if url.path == "/api/harness":
             return self.reply(harness.lookup(parse_qs(url.query).get("q", [""])[0]))
         if self.path == "/api/status":
@@ -316,13 +334,34 @@ class Handler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(image)
 
+    def compare_draw(self, data):
+        """Validate before the 200 header so a missing credential arrives as a normal error."""
+        arm=data["arm"]
+        model_compare.find(data["room"],data["revision"])
+        if arm=="claude" and not claude_auth.key():
+            raise ValueError("Connect a Claude API key first.")
+        if arm=="sol" and not auth.status():
+            raise ValueError("Connect ChatGPT first.")
+        stream=model_compare.draw(arm,data["room"],data["revision"],events,effort=data.get("effort","high"),
+                                  claude_model=data.get("model"))
+        self.send_response(200)
+        self.send_header("Content-Type","application/x-ndjson")
+        self.send_header("Cache-Control","no-store")
+        self.end_headers()
+        try:
+            for event in stream:
+                self.wfile.write(json.dumps(event).encode()+b"\n")
+                self.wfile.flush()
+        except (BrokenPipeError,ConnectionResetError):
+            stream.close()
+
     def do_POST(self):
         if not self.allowed():
             return
         if self.headers.get("Origin") != "http://" + self.headers["Host"] or self.headers.get_content_type() != "application/json":
             return self.send_error(403)
         length = int(self.headers.get("Content-Length",0))
-        limit=64000000 if self.path=='/api/exports' else 10000000 if self.path.startswith('/api/reviews/') else 2000000
+        limit=64000000 if self.path=='/api/exports' else 10000000 if self.path.startswith('/api/reviews/') or self.path=='/api/compare/snapshot' else 2000000
         if not 0 < length <= limit:
             return self.send_error(413)
         try:
@@ -362,6 +401,17 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.reply({"revoked":revoked})
             if self.path == "/api/login":
                 return self.reply({"url":auth.login_url()})
+            if self.path == "/api/compare/claude-key":
+                return self.reply(claude_auth.save(data.get("key")))
+            if self.path == "/api/compare/claude-disconnect":
+                return self.reply(claude_auth.disconnect())
+            if self.path == "/api/compare/snapshot":
+                return self.reply(model_compare.save_png(data["room"],data["revision"],data["run"],data["png"]))
+            if self.path == "/api/compare/judge":
+                return self.reply(model_compare.judge(data["room"],data["revision"],data["choice"],
+                                                      data.get("note",""),data.get("runs",{})))
+            if self.path == "/api/compare/draw":
+                return self.compare_draw(data)
             if self.path != "/api/turn":
                 return self.send_error(404)
             provider = data["provider"]

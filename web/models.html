@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Compare drawers on approved slides</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="models.css"></head><body>
+<header><a class="brand" href="./"><img src="mark.svg" alt=""><span>Auto Fig</span></a><nav><a class="nav" href="review.html">Review studio</a><a class="nav selected" href="models.html" aria-current="page">Model comparison</a></nav></header>
+<main class="models">
+<section class="connections" aria-label="Model connections">
+  <div class="connection" id="chatgptBox"><strong>ChatGPT · <span id="solModel">Sol</span></strong> <span id="chatgptState" class="state"></span> <button class="secondary" id="chatgptConnect" hidden>Connect ChatGPT</button></div>
+  <div class="connection" id="claudeBox"><strong>Claude</strong>
+    <input id="claudeModel" aria-label="Claude model ID" size="18" spellcheck="false">
+    <label>effort <select id="effort"></select></label>
+    <span id="claudeState" class="state"></span>
+    <form id="claudeKeyForm" hidden><input id="claudeKey" type="password" autocomplete="off" placeholder="sk-ant-…" aria-label="Claude API key" size="28"><button class="primary">Save key</button></form>
+    <button class="secondary" id="claudeDisconnect" hidden>Forget key</button>
+  </div>
+  <p class="status" id="status" role="status"></p>
+</section>
+<div class="models-layout">
+  <nav class="approved-list" aria-label="Slide-ready figures"><h2>Slide-ready figures <span id="count"></span></h2><ol id="approved"></ol></nav>
+  <section class="comparison" aria-live="polite">
+    <div class="question-row">
+      <div><h1 id="title">Choose an approved figure</h1><p id="question" class="question"></p>
+      <p class="fine">Both drawers receive the identical first-draw request Review Studio sends for this question: the same instructions and input<span id="dataNote"></span>. The approved figure is the reviewed result, often after revisions.</p></div>
+      <div class="draw-actions"><button class="primary" id="drawBoth" disabled>Draw with both</button><button class="secondary" id="prev">← Previous</button><button class="secondary" id="next">Next →</button></div>
+    </div>
+    <div class="triptych">
+      <figure class="column" id="col-approved"><figcaption><strong>Approved slide</strong><span class="meta" id="approvedMeta"></span></figcaption><button class="figure-frame" id="approvedFrame" aria-label="Enlarge approved figure"><img id="approvedImg" alt="Approved figure"></button></figure>
+      <figure class="column" id="col-sol" data-arm="sol"><figcaption><strong>ChatGPT · Sol</strong><select class="runs" aria-label="Sol attempts"></select><button class="secondary small draw-one">Draw</button></figcaption><button class="figure-frame" aria-label="Enlarge Sol figure"><svg xmlns="http://www.w3.org/2000/svg"></svg><span class="empty">No attempt yet</span></button><p class="meta run-meta"></p></figure>
+      <figure class="column" id="col-claude" data-arm="claude"><figcaption><strong>Claude</strong><select class="runs" aria-label="Claude attempts"></select><button class="secondary small draw-one">Draw</button></figcaption><button class="figure-frame" aria-label="Enlarge Claude figure"><svg xmlns="http://www.w3.org/2000/svg"></svg><span class="empty">No attempt yet</span></button><p class="meta run-meta"></p></figure>
+    </div>
+    <form class="judgment" id="judgment">
+      <fieldset><legend>Which figure best answers the question?</legend>
+        <label><input type="radio" name="choice" value="sol"> Sol</label>
+        <label><input type="radio" name="choice" value="claude"> Claude</label>
+        <label><input type="radio" name="choice" value="tie"> About the same</label>
+        <label><input type="radio" name="choice" value="neither"> Neither new draw works</label>
+        <label><input type="radio" name="choice" value="approved"> Only the approved slide works</label>
+      </fieldset>
+      <textarea id="note" rows="2" maxlength="4000" placeholder="What you see: which relationship is clear or missing in each figure (optional)"></textarea>
+      <button class="primary" id="saveJudgment">Save judgment</button><span class="status" id="judgmentStatus"></span>
+    </form>
+  </section>
+</div>
+</main>
+<dialog id="zoom"><button class="secondary" id="closeZoom">Close</button><div id="zoomBody"></div></dialog>
+<script type="module" src="models.js"></script>
+</body></html>
