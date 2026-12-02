@@ -1,0 +1,397 @@
+{
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "harnessRevision": "8f44879bc673",
+ "passage": "Two fixes. Keep everything else the same.\n1. In the timeline, the label \"Switch studio\" runs past both edges of its week-1 bar. Make the bar's label fit inside it, for example \"Switch\".\n2. In \"Where Each Goal Stands\", the library line shows \"17 slides approved slide-ready\", but those slides are the reference set, not library progress. Show the library's real status: \"0 new operations\" with the subline \"17 approved slides to recode from\".",
+ "objective": "Make one clear slide that shows the reader the eight-week plan for Claude to take over Auto Fig, a tool that draws explanatory math and engineering figures. The reader should see at a glance where each goal stands now, what happens week by week, and which decisions are theirs.\n\nStarting point, December 2 2026: Claude Opus 5.5 at medium effort becomes the default drawer and reviewer, and ChatGPT's Sol stays connected for comparison. The reader has approved 17 slides as slide-ready. In 5 side-by-side first draws, the reader preferred Claude twice, Sol twice, and the approved slide alone once. Their complaints about Claude's drafts: words before pictures and busy layouts (4 of 5), undefined equations or jargon (2), lopsided white space (2), and a headline that dropped the subject (1).\n\nThe three goals run in parallel lanes across weeks 1–8 (Dec 2 to Jan 27):\n1. Plotting library. Weeks 2–5: recode 5 approved slides by hand to find the drawing operations they need (step strip, sliding multiply-and-sum, framed sections, headline that names the subject). Check: less code, same or better pixels.\n2. Drawing harness, for slide-ready first draws. Week 1: switch Review Studio to Claude. Weeks 1–2: baseline on about 20 unseen prompts. Weeks 2–6: turn the reader's complaints into rules the reader approves, plus automatic checks for text share, empty space, undefined symbols and overlaps.\n3. Reviewer you can trust. Weeks 3–7: Claude critiques the rendered image. Its predictions are sealed and compared with the reader's held-out judgments for each complaint type.\nWeeks 7–8: blind validation on 20 prompts never used for tuning. Promote the new harness only if it wins more pairs than it loses and adds no new kind of failure.\n\nReader decision points: approve style rules (from week 2), let the reviewer take over specific checks (week 7), accept the new default (week 8).\n\nWeekly rhythm: Monday, Claude runs a batch of at most about 60 draws for about $15. Tuesday to Thursday, the reader reviews about 10 figures. Friday, Claude classifies the notes and proposes one change. Monthly budget: $100 of Claude Max API credits, split $55 experiments, $20 reviewer calibration, $15 everyday drawing, $10 reserve.\n\nThis reader's style: let the picture carry the plan. Use few words, short labels and no paragraphs. Draw the timeline as the main visual with the three lanes, phase bars and marked decision points. Give each section clear visual separation and balance the space. Define any symbol you use. The headline must name the subject and its lesson.",
+ "revises": "evaluation/handoff/claude-takeover/attempt-1.json",
+ "inputSha256": "8643666cf4891a68b209c614b24e43f18fea3ce68a2df7543d3b93f34930f0fd",
+ "instructionsSha256": "af225a1c529bd404f92f260d3766f954c9b91e890895bcdbe716c69b3076044f",
+ "started": "2026-12-02T14:42:24.623043+00:00",
+ "usage": {
+  "input_tokens": 3242,
+  "output_tokens": 1518,
+  "cache_creation_input_tokens": 4656,
+  "cache_read_input_tokens": 0
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "composition",
+   "headline": "Claude Takes Over Auto Fig in 8 Weeks, Promoted Only After a Blind Win",
+   "rows": [
+    [
+     "now",
+     "complaints"
+    ],
+    [
+     "timeline"
+    ],
+    [
+     "rhythm",
+     "budget"
+    ]
+   ],
+   "blocks": {
+    "now": {
+     "kind": "steps",
+     "title": "Where Each Goal Stands · Dec 2",
+     "style": "results",
+     "items": [
+      [
+       "1 Library",
+       "0 new operations",
+       "blue",
+       "17 approved slides to recode from"
+      ],
+      [
+       "2 Harness",
+       "Claude 2 / 5",
+       "teal",
+       "first draws won · Sol 2 · approved alone 1"
+      ],
+      [
+       "3 Reviewer",
+       "0 checks",
+       "purple",
+       "trusted yet · Sol stays for comparison"
+      ]
+     ]
+    },
+    "complaints": {
+     "kind": "steps",
+     "title": "Your Complaints · 5 Claude Drafts",
+     "style": "compare",
+     "items": [
+      [
+       "Words first, busy",
+       "4 / 5",
+       "red"
+      ],
+      [
+       "Undefined symbols",
+       "2 / 5",
+       "orange"
+      ],
+      [
+       "Lopsided space",
+       "2 / 5",
+       "orange"
+      ],
+      [
+       "Subject dropped",
+       "1 / 5",
+       "neutral"
+      ]
+     ]
+    },
+    "timeline": {
+     "kind": "vector",
+     "height": 470,
+     "program": "const L=200,R=w-12,ww=(R-L)/8,X=k=>L+(k-1)*ww;const C=colors;const V={ink:'#333333',fill:'#e4e4e4'};const dates=['Dec 2','Dec 9','Dec 16','Dec 23','Dec 30','Jan 6','Jan 13','Jan 20'];const lanes=[[62,130,'1 Plotting library','less code, same pixels',C.blue],[130,242,'2 Drawing harness','slide-ready first draws',C.teal],[242,306,'3 Trusted reviewer','sealed vs your calls',C.purple],[306,370,'Blind validation','promote: wins > losses',V],[370,466,'Your decisions','',C.orange]];lanes.forEach((l,i)=>{draw('rect',{x:0,y:l[0],width:w,height:l[1]-l[0],fill:i%2?'#ffffff':'#f3f5f8',stroke:'none'});const m=(l[0]+l[1])/2;fig.text(10,m-4,l[2],16,l[4].ink,'start');if(l[3])fig.text(10,m+16,l[3],12,'#666666','start');});fig.symbol([18,434],'diamond',C.orange.ink,7);fig.text(32,439,'= you decide',12,'#666666','start');for(let k=1;k<=8;k++){fig.text(X(k)+ww/2,26,'W'+k,16,'#222222','middle');fig.text(X(k)+ww/2,48,dates[k-1],12,'#777777','middle');fig.line([X(k),58],[X(k),466],'#d4d4d4',1);}fig.line([R,58],[R,466],'#d4d4d4',1);const bar=(a,b,y,c,t)=>{const x0=X(a)+4,x1=X(b+1)-4;draw('rect',{x:x0,y:y-15,width:x1-x0,height:30,rx:7,fill:c.fill,stroke:c.ink,'stroke-width':1.5});fig.text((x0+x1)/2,y+5,t,13,c.ink,'middle');};bar(2,5,96,C.blue,'Recode 5 slides → find missing operations');bar(1,1,168,C.teal,'Switch');bar(2,6,168,C.teal,'Complaints → rules + auto-checks');bar(1,2,210,C.teal,'Baseline ~20 prompts');bar(3,7,274,C.purple,'Critique render · seal predictions');bar(7,8,338,V,'Blind test · 20 fresh');const dy=420;const d2=X(2)+ww/2,d7=X(7)+ww/2,d8=X(8)+ww/2;fig.symbol([d2,dy],'diamond',C.orange.ink,9);fig.guide([d2+14,dy],[X(7)-6,dy],C.orange.ink);fig.text(d2-6,dy-18,'Approve style rules, from W2 →',13,C.orange.ink,'start');fig.symbol([d7,dy],'diamond',C.orange.ink,9);fig.text(d7+10,dy+30,'Hand checks to reviewer',13,C.orange.ink,'end');fig.symbol([d8,dy],'diamond',C.orange.ink,9);fig.text(R-2,dy-18,'Accept new default',13,C.orange.ink,'end');fig.guide([d8,354],[d8,dy-12],'#999999');"
+    },
+    "rhythm": {
+     "kind": "steps",
+     "title": "Every Week",
+     "style": "sequence",
+     "items": [
+      [
+       "Mon",
+       "≤60 draws",
+       "blue",
+       "Claude batch ≈ $15"
+      ],
+      [
+       "Tue–Thu",
+       "~10 figures",
+       "orange",
+       "you review"
+      ],
+      [
+       "Fri",
+       "1 change",
+       "teal",
+       "notes classified, one fix proposed"
+      ]
+     ]
+    },
+    "budget": {
+     "kind": "steps",
+     "title": "Monthly Budget · $100 Claude Credits",
+     "style": "results",
+     "items": [
+      [
+       "Experiments",
+       "$55",
+       "blue"
+      ],
+      [
+       "Reviewer calibration",
+       "$20",
+       "purple"
+      ],
+      [
+       "Everyday drawing",
+       "$15",
+       "teal"
+      ],
+      [
+       "Reserve",
+       "$10",
+       "neutral"
+      ]
+     ]
+    }
+   },
+   "height": 1427,
+   "span": "full",
+   "title": "",
+   "layoutSummary": [
+    {
+     "top": 8,
+     "blocks": [
+      {
+       "id": "now",
+       "x": 24,
+       "y": 8,
+       "width": 463,
+       "height": 406
+      },
+      {
+       "id": "complaints",
+       "x": 513,
+       "y": 8,
+       "width": 463,
+       "height": 396
+      }
+     ]
+    },
+    {
+     "top": 439,
+     "blocks": [
+      {
+       "id": "timeline",
+       "x": 24,
+       "y": 439,
+       "width": 952,
+       "height": 470
+      }
+     ]
+    },
+    {
+     "top": 934,
+     "blocks": [
+      {
+       "id": "rhythm",
+       "x": 24,
+       "y": 934,
+       "width": 463,
+       "height": 401
+      },
+      {
+       "id": "budget",
+       "x": 513,
+       "y": 934,
+       "width": 463,
+       "height": 468
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rejected": [],
+ "firstPanelMs": 11931,
+ "state": "finished",
+ "newCommands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "composition",
+   "headline": "Claude Takes Over Auto Fig in 8 Weeks, Promoted Only After a Blind Win",
+   "rows": [
+    [
+     "now",
+     "complaints"
+    ],
+    [
+     "timeline"
+    ],
+    [
+     "rhythm",
+     "budget"
+    ]
+   ],
+   "blocks": {
+    "now": {
+     "kind": "steps",
+     "title": "Where Each Goal Stands · Dec 2",
+     "style": "results",
+     "items": [
+      [
+       "1 Library",
+       "0 new operations",
+       "blue",
+       "17 approved slides to recode from"
+      ],
+      [
+       "2 Harness",
+       "Claude 2 / 5",
+       "teal",
+       "first draws won · Sol 2 · approved alone 1"
+      ],
+      [
+       "3 Reviewer",
+       "0 checks",
+       "purple",
+       "trusted yet · Sol stays for comparison"
+      ]
+     ]
+    },
+    "complaints": {
+     "kind": "steps",
+     "title": "Your Complaints · 5 Claude Drafts",
+     "style": "compare",
+     "items": [
+      [
+       "Words first, busy",
+       "4 / 5",
+       "red"
+      ],
+      [
+       "Undefined symbols",
+       "2 / 5",
+       "orange"
+      ],
+      [
+       "Lopsided space",
+       "2 / 5",
+       "orange"
+      ],
+      [
+       "Subject dropped",
+       "1 / 5",
+       "neutral"
+      ]
+     ]
+    },
+    "timeline": {
+     "kind": "vector",
+     "height": 470,
+     "program": "const L=200,R=w-12,ww=(R-L)/8,X=k=>L+(k-1)*ww;const C=colors;const V={ink:'#333333',fill:'#e4e4e4'};const dates=['Dec 2','Dec 9','Dec 16','Dec 23','Dec 30','Jan 6','Jan 13','Jan 20'];const lanes=[[62,130,'1 Plotting library','less code, same pixels',C.blue],[130,242,'2 Drawing harness','slide-ready first draws',C.teal],[242,306,'3 Trusted reviewer','sealed vs your calls',C.purple],[306,370,'Blind validation','promote: wins > losses',V],[370,466,'Your decisions','',C.orange]];lanes.forEach((l,i)=>{draw('rect',{x:0,y:l[0],width:w,height:l[1]-l[0],fill:i%2?'#ffffff':'#f3f5f8',stroke:'none'});const m=(l[0]+l[1])/2;fig.text(10,m-4,l[2],16,l[4].ink,'start');if(l[3])fig.text(10,m+16,l[3],12,'#666666','start');});fig.symbol([18,434],'diamond',C.orange.ink,7);fig.text(32,439,'= you decide',12,'#666666','start');for(let k=1;k<=8;k++){fig.text(X(k)+ww/2,26,'W'+k,16,'#222222','middle');fig.text(X(k)+ww/2,48,dates[k-1],12,'#777777','middle');fig.line([X(k),58],[X(k),466],'#d4d4d4',1);}fig.line([R,58],[R,466],'#d4d4d4',1);const bar=(a,b,y,c,t)=>{const x0=X(a)+4,x1=X(b+1)-4;draw('rect',{x:x0,y:y-15,width:x1-x0,height:30,rx:7,fill:c.fill,stroke:c.ink,'stroke-width':1.5});fig.text((x0+x1)/2,y+5,t,13,c.ink,'middle');};bar(2,5,96,C.blue,'Recode 5 slides → find missing operations');bar(1,1,168,C.teal,'Switch');bar(2,6,168,C.teal,'Complaints → rules + auto-checks');bar(1,2,210,C.teal,'Baseline ~20 prompts');bar(3,7,274,C.purple,'Critique render · seal predictions');bar(7,8,338,V,'Blind test · 20 fresh');const dy=420;const d2=X(2)+ww/2,d7=X(7)+ww/2,d8=X(8)+ww/2;fig.symbol([d2,dy],'diamond',C.orange.ink,9);fig.guide([d2+14,dy],[X(7)-6,dy],C.orange.ink);fig.text(d2-6,dy-18,'Approve style rules, from W2 →',13,C.orange.ink,'start');fig.symbol([d7,dy],'diamond',C.orange.ink,9);fig.text(d7+10,dy+30,'Hand checks to reviewer',13,C.orange.ink,'end');fig.symbol([d8,dy],'diamond',C.orange.ink,9);fig.text(R-2,dy-18,'Accept new default',13,C.orange.ink,'end');fig.guide([d8,354],[d8,dy-12],'#999999');"
+    },
+    "rhythm": {
+     "kind": "steps",
+     "title": "Every Week",
+     "style": "sequence",
+     "items": [
+      [
+       "Mon",
+       "≤60 draws",
+       "blue",
+       "Claude batch ≈ $15"
+      ],
+      [
+       "Tue–Thu",
+       "~10 figures",
+       "orange",
+       "you review"
+      ],
+      [
+       "Fri",
+       "1 change",
+       "teal",
+       "notes classified, one fix proposed"
+      ]
+     ]
+    },
+    "budget": {
+     "kind": "steps",
+     "title": "Monthly Budget · $100 Claude Credits",
+     "style": "results",
+     "items": [
+      [
+       "Experiments",
+       "$55",
+       "blue"
+      ],
+      [
+       "Reviewer calibration",
+       "$20",
+       "purple"
+      ],
+      [
+       "Everyday drawing",
+       "$15",
+       "teal"
+      ],
+      [
+       "Reserve",
+       "$10",
+       "neutral"
+      ]
+     ]
+    }
+   },
+   "height": 1427,
+   "span": "full",
+   "title": "",
+   "layoutSummary": [
+    {
+     "top": 8,
+     "blocks": [
+      {
+       "id": "now",
+       "x": 24,
+       "y": 8,
+       "width": 463,
+       "height": 406
+      },
+      {
+       "id": "complaints",
+       "x": 513,
+       "y": 8,
+       "width": 463,
+       "height": 396
+      }
+     ]
+    },
+    {
+     "top": 439,
+     "blocks": [
+      {
+       "id": "timeline",
+       "x": 24,
+       "y": 439,
+       "width": 952,
+       "height": 470
+      }
+     ]
+    },
+    {
+     "top": 934,
+     "blocks": [
+      {
+       "id": "rhythm",
+       "x": 24,
+       "y": 934,
+       "width": 463,
+       "height": 401
+      },
+      {
+       "id": "budget",
+       "x": 513,
+       "y": 934,
+       "width": 463,
+       "height": 468
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "totalMs": 11933,
+ "rawOutput": "```json\n{\"op\":\"editComposition\",\"id\":\"main\",\"blocks\":{\"now\":{\"items\":[[\"1 Library\",\"0 new operations\",\"blue\",\"17 approved slides to recode from\"],[\"2 Harness\",\"Claude 2 / 5\",\"teal\",\"first draws won · Sol 2 · approved alone 1\"],[\"3 Reviewer\",\"0 checks\",\"purple\",\"trusted yet · Sol stays for comparison\"]]},\"timeline\":{\"program\":\"const L=200,R=w-12,ww=(R-L)/8,X=k=>L+(k-1)*ww;const C=colors;const V={ink:'#333333',fill:'#e4e4e4'};const dates=['Dec 2','Dec 9','Dec 16','Dec 23','Dec 30','Jan 6','Jan 13','Jan 20'];const lanes=[[62,130,'1 Plotting library','less code, same pixels',C.blue],[130,242,'2 Drawing harness','slide-ready first draws',C.teal],[242,306,'3 Trusted reviewer','sealed vs your calls',C.purple],[306,370,'Blind validation','promote: wins > losses',V],[370,466,'Your decisions','',C.orange]];lanes.forEach((l,i)=>{draw('rect',{x:0,y:l[0],width:w,height:l[1]-l[0],fill:i%2?'#ffffff':'#f3f5f8',stroke:'none'});const m=(l[0]+l[1])/2;fig.text(10,m-4,l[2],16,l[4].ink,'start');if(l[3])fig.text(10,m+16,l[3],12,'#666666','start');});fig.symbol([18,434],'diamond',C.orange.ink,7);fig.text(32,439,'= you decide',12,'#666666','start');for(let k=1;k<=8;k++){fig.text(X(k)+ww/2,26,'W'+k,16,'#222222','middle');fig.text(X(k)+ww/2,48,dates[k-1],12,'#777777','middle');fig.line([X(k),58],[X(k),466],'#d4d4d4',1);}fig.line([R,58],[R,466],'#d4d4d4',1);const bar=(a,b,y,c,t)=>{const x0=X(a)+4,x1=X(b+1)-4;draw('rect',{x:x0,y:y-15,width:x1-x0,height:30,rx:7,fill:c.fill,stroke:c.ink,'stroke-width':1.5});fig.text((x0+x1)/2,y+5,t,13,c.ink,'middle');};bar(2,5,96,C.blue,'Recode 5 slides → find missing operations');bar(1,1,168,C.teal,'Switch');bar(2,6,168,C.teal,'Complaints → rules + auto-checks');bar(1,2,210,C.teal,'Baseline ~20 prompts');bar(3,7,274,C.purple,'Critique render · seal predictions');bar(7,8,338,V,'Blind test · 20 fresh');const dy=420;const d2=X(2)+ww/2,d7=X(7)+ww/2,d8=X(8)+ww/2;fig.symbol([d2,dy],'diamond',C.orange.ink,9);fig.guide([d2+14,dy],[X(7)-6,dy],C.orange.ink);fig.text(d2-6,dy-18,'Approve style rules, from W2 →',13,C.orange.ink,'start');fig.symbol([d7,dy],'diamond',C.orange.ink,9);fig.text(d7+10,dy+30,'Hand checks to reviewer',13,C.orange.ink,'end');fig.symbol([d8,dy],'diamond',C.orange.ink,9);fig.text(R-2,dy-18,'Accept new default',13,C.orange.ink,'end');fig.guide([d8,354],[d8,dy-12],'#999999');\"}}}\n```",
+ "fencesStripped": true
+}
