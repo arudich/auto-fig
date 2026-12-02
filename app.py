@@ -338,9 +338,9 @@ class Handler(SimpleHTTPRequestHandler):
             claude=claude_auth.status()["connected"]
             drawers=[dict(id=model_compare.CLAUDE_MODEL,name="Claude Opus 5.5",provider="anthropic",connected=claude),
                      dict(id=MODEL,name="Sol",provider="direct",connected=bool(auth.status()))]
-            # Claude draws by default. Sol takes over while no Claude key is connected.
+            # Sol draws by default: the reader chose it after three blind rounds. Claude takes over while Sol is not connected.
             return self.reply({"connected":auth.status(),"name":os.getenv("AUTOFIG_NAME","Auto Fig"),"defaultModel":MODEL,
-                               "drawers":drawers,"defaultDrawer":drawers[0 if claude else 1]["id"]})
+                               "drawers":drawers,"defaultDrawer":drawers[0 if claude and not drawers[1]["connected"] else 1]["id"]})
         super().do_GET()
 
     def png(self,image):

@@ -176,8 +176,12 @@ class ClaudeStudioDrawer(unittest.TestCase):
                         result=[json.loads(line) for line in response]
                     with self.assertRaises(Exception) as mismatch:
                         urlopen(post_turn(origin,model='gpt-6.2-sol'))
-                    with urlopen(Request(origin+'/api/status',headers={'Origin':origin})) as response:
+                    with patch('app.auth.status',return_value={'email':'reader@example.test'}), \
+                            urlopen(Request(origin+'/api/status',headers={'Origin':origin})) as response:
                         status=json.loads(response.read())
+                    with patch('app.auth.status',return_value=None), \
+                            urlopen(Request(origin+'/api/status',headers={'Origin':origin})) as response:
+                        without_sol=json.loads(response.read())
                 finally:
                     server.shutdown()
             self.assertEqual(result[-2]['command'],approved)
@@ -186,7 +190,8 @@ class ClaudeStudioDrawer(unittest.TestCase):
             self.assertEqual(seen['instructions'],harness.for_turn(seen['prompt']))
             self.assertEqual((seen['model'],seen['effort'],seen['time_limit']),('claude-opus-5-5','medium',180))
             self.assertEqual([d['provider'] for d in status['drawers']],['anthropic','direct'])
-            self.assertEqual(status['defaultDrawer'],'claude-opus-5-5')
+            # Sol is the reader's default drawer. Claude draws by default only while Sol is not connected.
+            self.assertEqual((status['defaultDrawer'],without_sol['defaultDrawer']),('gpt-6.2-sol','claude-opus-5-5'))
             with database() as db:
                 attempt=db.execute('SELECT * FROM studio_draws').fetchone()
                 self.assertEqual(json.loads(attempt['stream'])['usage'],{'output_tokens':40})
