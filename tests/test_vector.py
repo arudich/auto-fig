@@ -805,6 +805,23 @@ class VectorTests(unittest.TestCase):
         self.assertEqual((svg.count('Zoom Near'),svg.count('x = 0')),(3,3))
         self.assertIn('Cost ($)',svg)
 
+    def test_matched_captions_share_a_first_line_and_typeset_words_use_the_label_face(self):
+        # The reader: a caption was "not lined up between figures", and a second line was
+        # "smaller ... for no reason" because only the first line held a symbol.
+        from vector_panel import vector_layout
+        import math_labels, vector_labels
+        panel=dict(kind='vector',height=200,views=[dict(label='One',long=False),dict(label='Two',long=True)],program="""
+            fig.textBox([20,100,w-40,60],view.long?'A caption long enough that it must wrap onto a second line in a narrow matched view here.':'Short caption.',{size:15,align:'center'});""")
+        rows={}
+        for node in ElementTree.fromstring(vector_layout(panel)[0]).iter('{http://www.w3.org/2000/svg}text'):
+            if 'aption' in (node.text or '') and node.text[0] in 'AS':
+                rows[node.text[0]]=node.get('y')
+        self.assertEqual(rows['A'],rows['S'])
+        self.assertEqual(math_labels.label_family(),vector_labels.boxed_font_family())
+        plain=vector_labels.text_width('rest of the plan',16,600,family=vector_labels.boxed_font_family(),padding=0)
+        typeset=math_labels.svg_math('rest of the plan $u$',16,600)[1]
+        self.assertLess(abs(typeset-plain-9),6)
+
     def test_tex_spacing_and_brace_commands_in_math_labels_keep_their_backslash(self):
         # Claude and Sol wrote \, and \; with a single backslash. They were drawn as commas and semicolons.
         panel=dict(kind='vector',height=200,program=r"""

@@ -289,11 +289,24 @@ def display_shape(text,font,depth=0):
     return shape,x,bounds.height,max(0,-bounds.y0)
 
 
+@lru_cache(maxsize=1)
+def label_family():
+    """The face the page draws plain labels in, so the words of a typeset label match their neighbors."""
+    from matplotlib.font_manager import findfont
+    for family in ('Arial', 'Liberation Sans'):
+        try:
+            findfont(FontProperties(family=family), fallback_to_default=False)
+        except ValueError:
+            continue
+        return family
+    return 'DejaVu Sans'
+
+
 @lru_cache(maxsize=256)
 def svg_math(text, size, weight):
     """Produce a self-contained glyph path with an advance width in SVG units."""
     with TEXT_LOCK:
-        font = FontProperties(family='DejaVu Sans', size=size, weight=weight)
+        font = FontProperties(family=label_family(), size=size, weight=weight)
         outline, advance, height, depth = display_shape(text,font)
     letters = {Path.MOVETO:'M', Path.LINETO:'L', Path.CURVE3:'Q', Path.CURVE4:'C', Path.CLOSEPOLY:'Z'}
     pieces = []

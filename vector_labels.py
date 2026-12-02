@@ -153,7 +153,7 @@ class TextBoxOverflow(ValueError):
     pass
 
 
-def boxed_text(attrs, label, width, height):
+def boxed_text(attrs, label, width, height, top=False):
     keys = {'x','y','width','height','size','minSize','weight','color','align'}
     if (not isinstance(attrs, dict) or set(attrs) != keys or not isinstance(label, str)
             or not label.strip() or len(label) > 420):
@@ -185,7 +185,7 @@ def boxed_text(attrs, label, width, height):
         if sum(heights)>h+4 or any(measure(line,chosen,weight)>available for line in lines):
             continue
         offset, anchor = anchors[align]
-        cursor = y + (h-sum(heights))/2
+        cursor = y if top else y + (h-sum(heights))/2
         svg = Svg()
         for line, row_height in zip(lines,heights):
             svg.text(x+offset,cursor+row_height/2,line,chosen,attrs['color'],weight,anchor)
@@ -260,14 +260,32 @@ def text_box_reach(scope, index, attrs, width, label):
 
 
 def expand_text_boxes(marks, width, height, *, fit_labels=False):
+    # The same box in matched views can hold one line in one view and two in the next. Start such
+    # boxes at the top, so their first lines share a baseline across the views.
+    place = lambda attrs: tuple(attrs.get(key) for key in ('x','y','width','height')) if isinstance(attrs, dict) else None
+    counts = {}
+
+    def count(scope, w, h):
+        for tag, attrs, text in scope:
+            if tag == 'textBox':
+                try:
+                    counts.setdefault(place(attrs), set()).add(len(boxed_text(attrs,text,w,h)))
+                except (ValueError, TypeError):
+                    pass
+        return scope
+
+    map_viewports(marks,width,height,count)
+    uneven = {key for key, found in counts.items() if len(found) > 1}
+
     def expand(scope, w, h):
         result = []
         for index, (tag, attrs, text) in enumerate(scope):
             if tag != 'textBox':
                 result.append([tag,attrs,text])
                 continue
+            top = place(attrs) in uneven
             try:
-                result.extend(boxed_text(attrs,text,w,h))
+                result.extend(boxed_text(attrs,text,w,h,top))
             except TextBoxOverflow:
                 if not fit_labels:
                     raise
@@ -276,7 +294,7 @@ def expand_text_boxes(marks, width, height, *, fit_labels=False):
                     if revised == attrs:
                         continue
                     try:
-                        result.extend(boxed_text(revised,text,w,h))
+                        result.extend(boxed_text(revised,text,w,h,top))
                         break
                     except TextBoxOverflow:
                         pass
