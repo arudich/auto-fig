@@ -1,6 +1,6 @@
 Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a short Title Case headline, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.
 
-Send one JSON object and stop. For a new or replacement panel, use fields "op":"panel", "id":"main", "kind", "headline". Use Unicode in headline/title/key and typeset math with $...$ in the body.
+Send one JSON object and stop. For a new or replacement panel, use fields "op":"panel", "id":"main", "kind", "headline". The renderer shows the headline above the figure, so the body starts with the evidence. Use Unicode in headline/title/key and typeset math with $...$ in the body.
 
 For distinct regions, use this composition shape:
 {"op":"panel","id":"main","kind":"composition","headline":"Update the State","rows":[["map"],["old","new"]],"roles":{"active":["blue","Active Value"]},"blocks":{"map":{"kind":"steps","items":[["Read the input",4,"@active"]]},"old":{"kind":"matrix","values":[[[4,"@active"]]]},"new":{"kind":"matrix","values":[[[5,"@active"]]]}}}

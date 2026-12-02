@@ -114,6 +114,14 @@ def restore_math_labels(ctx, source, output):
     return json.dumps(marks, ensure_ascii=True, separators=(',', ':'))
 
 
+def same_words(value):
+    """Compare titles without case, spacing, quote style or math delimiters."""
+    if not isinstance(value, str):
+        return ''
+    value = value.replace('’', "'").replace('‘', "'").replace('“', '"').replace('”', '"').replace('$', '')
+    return ' '.join(value.casefold().split())
+
+
 def vector(panel, *, canvas_width=1000, roles=None):
     return vector_layout(panel, canvas_width=canvas_width, roles=roles)[0]
 
@@ -124,7 +132,7 @@ def vector_layout(panel, *, canvas_width=1000, roles=None):
 
     palette = vector_palette(read_roles(panel.get('roles', {})) if roles is None else roles)
     encoded_palette = json.dumps(palette, ensure_ascii=True, separators=(',',':'))
-    keys = ('height','program','views','viewBounds','data','fitLabels')
+    keys = ('height','program','views','viewBounds','data','fitLabels','headline')
     spec = {key:panel[key] for key in keys if key in panel}
     encoded = json.dumps(spec, ensure_ascii=True, allow_nan=False, separators=(',',':'))
     return _vector_layout(encoded, canvas_width, encoded_palette, roles is not None)
@@ -177,6 +185,12 @@ def _vector_layout(encoded, canvas_width, encoded_palette, embedded):
     if type(fit_labels) is not bool:
         raise ValueError('Use true or false for fitLabels.')
     marks = json.loads(proc.stdout)
+    # The page already shows the headline above the panel. A copy drawn in the body is dropped.
+    headline = same_words(panel.get('headline'))
+    if headline:
+        marks = [mark for mark in marks if not (mark[0] in ('text','textBox') and same_words(mark[2]) == headline)]
+        if not marks:
+            raise ValueError('Draw the evidence in the panel. The headline is shown above it.')
     if fit_labels and 'views' in panel:
         from vector_labels import grow_matched_views
         marks, height = grow_matched_views(marks, height)

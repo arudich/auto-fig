@@ -81,6 +81,18 @@ class VectorTests(unittest.TestCase):
         self.assertNotIn(circle.get('stroke'),('orange','#ffffff'))
         self.assertTrue(all(node.get('stroke','#').startswith('#') for node in art.findall('{*}line')))
 
+    def test_a_copy_of_the_headline_drawn_in_the_body_is_dropped(self):
+        figure=dict(kind='vector',headline='Heat Spreads but Stays in the “Insulated” Rod',height=220,program="""
+            fig.text(42,32,'Heat spreads but  stays in the "Insulated" rod',32,colors.black,'start');
+            fig.textBox([40,60,600,40],'Heat Spreads but Stays in the “Insulated” Rod',{size:20});
+            fig.text(42,120,'A hot spot gets lower and wider.',18,colors.neutral,'start');
+        """)
+        art=ElementTree.fromstring(figures.render(figure))
+        self.assertEqual([node.text for node in art.iter('{http://www.w3.org/2000/svg}text')],['A hot spot gets lower and wider.'])
+        only=dict(figure,program="fig.text(42,32,'Heat Spreads but Stays in the “Insulated” Rod',32);")
+        with self.assertRaisesRegex(ValueError,'headline is shown above'):
+            figures.render(only)
+
     def test_four_matched_views_share_the_stated_size(self):
         figure=dict(kind='vector',height=300,views=[{'label':name} for name in 'ABCD'],
                     program="fig.text(w/2,h/2,Math.round(w)+' by '+Math.round(h),16);")
