@@ -141,6 +141,28 @@ class VectorTests(unittest.TestCase):
         self.assertNotEqual(float(label.get('y')),120)
         self.assertEqual(float(label.get('x')),100)
 
+    def test_unicode_subscripts_are_drawn_small_and_low_in_the_page_face(self):
+        # The page's face has no subscript glyphs; a fallback font drew them as specks beside the letter.
+        figure=dict(kind='vector',height=200,program="fig.text(40,60,'a₁ and q₁₂ meet',20,colors.blue,'start'); fig.text(40,120,'No subscripts',20);")
+        art=ElementTree.fromstring(figures.render(figure))
+        ns='{http://www.w3.org/2000/svg}'
+        label=next(node for node in art.iter(ns+'text') if node.text=='a')
+        self.assertEqual([(part.text,part.get('font-size'),part.get('dy')) for part in label],
+                         [('1','14.4','4.4'),(' and q',None,'-4.4'),('12','14.4','4.4'),(' meet',None,'-4.4')])
+        self.assertEqual(len(next(node for node in art.iter(ns+'text') if node.text=='No subscripts')),0)
+
+    def test_a_label_crossed_by_a_ring_is_moved_off_it(self):
+        figure=dict(kind='vector',height=300,program="""
+            draw('circle',{cx:300,cy:150,r:80,fill:'none',stroke:colors.black.ink,'stroke-width':2});
+            fig.text(380,150,'On the ring',18);
+            draw('circle',{cx:600,cy:150,r:5,fill:colors.blue.ink,stroke:colors.black.ink});
+            fig.text(600,150,'On a dot',18);
+        """)
+        art=ElementTree.fromstring(figures.render(figure))
+        place={node.text:(float(node.get('x')),float(node.get('y'))) for node in art.iter('{http://www.w3.org/2000/svg}text')}
+        self.assertNotEqual(place['On the ring'],(380,150))
+        self.assertEqual(place['On a dot'],(600,150))
+
     def test_a_label_crossed_by_a_line_is_outlined_and_the_empty_top_band_is_trimmed(self):
         from vector_panel import vector_layout
         figure=dict(kind='vector',height=300,program="""
@@ -864,3 +886,12 @@ class VectorTests(unittest.TestCase):
         self.assertIn(r'$J(p)=[\,2\;\;-1\,;\;1\;\;2\,]$',labels)
         self.assertIn(r'$\{x\}$ and $a\,b$',labels)
         self.assertIn('a,b in plain text',labels)
+
+    def test_a_square_root_written_without_braces_is_typeset(self):
+        # Claude wrote \\sqrt2 t in a storyboard label; TeX reads one token after \\sqrt.
+        panel=dict(kind='vector',height=200,program=r"""
+            fig.text(40,50,'$x_1=-0.5\\cos\\sqrt2 t$',22,colors.blue,'start');
+            fig.text(40,110,'$\\sqrt\\pi$ and $\\sqrt{ab}$',22,colors.blue,'start');""")
+        root=ElementTree.fromstring(figures.render(panel))
+        labels=[n.get('aria-label') for n in root.iter() if n.get('aria-label')]
+        self.assertEqual(labels,[r'$x_1=-0.5\cos\sqrt{2} t$',r'$\sqrt{\pi}$ and $\sqrt{ab}$'])

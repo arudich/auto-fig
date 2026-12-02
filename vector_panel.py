@@ -151,6 +151,26 @@ def washed_out(color):
 
 
 READING_SIZE = 14
+# The page's face has no subscript glyphs, so a fallback font draws them as specks. Draw the plain
+# character small and low instead.
+SUBSCRIPTS = dict(zip('₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₒₓₕₖₗₘₙₚₛₜᵢⱼᵣᵤᵥ', '0123456789+-=()aeoxhklmnpstijruv'))
+SUBSCRIPT_RUN = re.compile('([' + ''.join(SUBSCRIPTS) + ']+)')
+
+
+def _set_label(node, label):
+    """Put a plain label in a text node, with Unicode subscripts drawn at a readable size."""
+    runs = SUBSCRIPT_RUN.split(label)
+    node.text = runs[0]
+    if len(runs) == 1:
+        return
+    size = float(node.get('font-size', 16))
+    drop = round(.22 * size, 2)
+    for low, normal in zip(runs[1::2], runs[2::2]):
+        SubElement(node, 'tspan', {'font-size': str(round(.72 * size, 2)), 'dy': str(drop)}).text = ''.join(SUBSCRIPTS[c] for c in low)
+        if normal:
+            SubElement(node, 'tspan', {'dy': str(-drop)}).text = normal
+        else:   # Two subscript runs never touch, so only the label's end reaches here.
+            break
 
 
 def readable_text(marks, ink):
@@ -437,6 +457,9 @@ def finish_svg(svg, width, height, *, trim):
                 ry = float(node.get('r', node.get('ry', 0)))
                 tops.append(cy - ry)
                 fills.append((cx - rx, cy - ry, cx + rx, cy + ry, node.get('fill', '#000000')))
+                if stroked(node) and min(rx, ry) >= 12:   # A drawn ring is a stroke; a dot is a marker.
+                    ring = [(cx + rx * math.cos(i * math.pi / 16), cy + ry * math.sin(i * math.pi / 16)) for i in range(33)]
+                    segments.extend((a, b, _pale(node.get('stroke'))) for a, b in zip(ring, ring[1:]))
             elif tag == 'g':  # A typeset math label: its baseline is known, its height is not.
                 shift = re.search(r'translate\(\s*(\S+?)[ ,]+(\S+?)\s*\)', node[0].get('transform', '')) if len(node) else None
                 tops.append(float(shift.group(2)) + dy - 26 if shift else 0)
@@ -622,7 +645,7 @@ def marks_svg(marks, canvas_height, *, canvas_width=1000, fit_labels=False):
             continue
         label, needs_math = prepare_label(value)
         if not needs_math:
-            SubElement(parent, tag, clean).text = label
+            _set_label(SubElement(parent, tag, clean), label)
             continue
         size = float(clean.pop('font-size', 16))
         weight = clean.pop('font-weight', 'normal')

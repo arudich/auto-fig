@@ -17,6 +17,8 @@ DELIMITERS = re.compile(r'\\\((.*?)\\\)|\\\[(.*?)\\\]|\$\$(.*?)\$\$', re.S)
 DOLLAR = re.compile(r'(?<!\\)\$')
 MONEY = re.compile(r'\d[\d,]*(?:\.\d+)?(?:\b|$)')
 UNBRACED_FONT = re.compile(r'\\(mathbf|mathrm|mathit|mathsf|mathtt|mathcal|mathbb|mathfrak|boldsymbol)(?![A-Za-z])\s*([A-Za-z0-9]|\\[A-Za-z]+)')
+# TeX takes one token after \sqrt, as in \sqrt2 or \sqrt\pi. Matplotlib needs the braces.
+UNBRACED_ROOT = re.compile(r'\\sqrt\s*(\\[A-Za-z]+|[0-9A-Za-z])')
 BOLD_ALIAS = re.compile(r'\\bm(?![A-Za-z])')
 FRACTION_ALIAS = re.compile(r'\\[td]frac(?![A-Za-z])')
 COMPACT_FRACTION = re.compile(r'\\frac\s*([0-9])\s*([0-9])')
@@ -37,6 +39,7 @@ def _math(fragment):
     fragment = BOLD_ALIAS.sub(lambda _: r'\boldsymbol', fragment)
     fragment = FRACTION_ALIAS.sub(lambda _: r'\frac', fragment)
     fragment = COMPACT_FRACTION.sub(lambda m: r'\frac{' + m[1] + '}{' + m[2] + '}', fragment)
+    fragment = UNBRACED_ROOT.sub(lambda m: r'\sqrt{' + m[1] + '}', fragment)
     return UNBRACED_FONT.sub(lambda m: '\\' + m[1] + '{' + m[2] + '}', fragment)
 
 
