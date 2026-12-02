@@ -110,6 +110,37 @@ class VectorTests(unittest.TestCase):
         self.assertNotEqual(look['Blue label'][0],dark)
         self.assertEqual(look['1'][0],'#ffffff')
 
+    def test_a_phrase_is_never_smaller_than_the_reading_size(self):
+        figure=dict(kind='vector',height=260,program="""
+            fig.text(40,40,'A small three word note',11,colors.blue,'start');
+            draw('text',{x:40,y:80,'font-size':12},'Raw small phrase here');
+            fig.text(40,120,'A formula note $x^2$',11,colors.blue,'start');
+            fig.text(40,160,'0.25',11,colors.blue,'start'); fig.text(40,200,'two words',11,colors.blue,'start');
+            fig.text(400,40,'Already large enough here',18,colors.blue,'start');
+        """)
+        art=ElementTree.fromstring(figures.render(figure))
+        size={node.text:float(node.get('font-size')) for node in art.iter('{http://www.w3.org/2000/svg}text')}
+        self.assertEqual((size['A small three word note'],size['Raw small phrase here']),(14,14))
+        self.assertEqual((size['0.25'],size['two words'],size['Already large enough here']),(11,11,18))
+        small=dict(figure,program="fig.text(40,120,'A formula note $x^2$',14,colors.blue,'start');")
+        formula=lambda source: next(node for node in ElementTree.fromstring(figures.render(source)).iter('{http://www.w3.org/2000/svg}g')
+                                    if node.get('aria-label'))[0].get('d')
+        self.assertEqual(formula(dict(figure,program="fig.text(40,120,'A formula note $x^2$',11,colors.blue,'start');")),formula(small))
+
+    def test_a_label_moves_past_a_stroke_or_shape_that_only_touches_its_edge(self):
+        # The label starts at the axis line and ends at the edge of a tinted region, as chart notes often do.
+        figure=dict(kind='vector',height=300,program="""
+            fig.line([100,40],[100,260],colors.black,2);
+            fig.rect({x:232,y:60,width:200,height:180,fill:colors.red.fill});
+            fig.path([[100,120],[600,120]],colors.orange,'none',3);
+            fig.text(100,120,'Sits on the line',16,colors.black,'start');
+        """)
+        art=ElementTree.fromstring(figures.render(figure))
+        label=next(node for node in art.iter('{http://www.w3.org/2000/svg}text') if node.text=='Sits on the line')
+        self.assertIsNone(label.get('paint-order'))
+        self.assertNotEqual(float(label.get('y')),120)
+        self.assertEqual(float(label.get('x')),100)
+
     def test_a_label_crossed_by_a_line_is_outlined_and_the_empty_top_band_is_trimmed(self):
         from vector_panel import vector_layout
         figure=dict(kind='vector',height=300,program="""

@@ -150,12 +150,25 @@ def washed_out(color):
     return max(r, g, b) - min(r, g, b) <= 45 and .33 < light < .8
 
 
+READING_SIZE = 14
+
+
 def readable_text(marks, ink):
-    """The reader asked for no light or thin gray text: gray labels take the dark ink at 600 weight or more."""
-    for tag, attrs, *_ in marks:
+    """The reader's text guarantees: no light or thin gray text, and no phrase below the reading size.
+
+    Gray labels take the dark ink at 600 weight or more. A label of three or more words is at least
+    READING_SIZE units tall; a number or a symbol keeps the size it was given.
+    """
+    for tag, attrs, *rest in marks:
         keys = {'text': ('fill', 'font-weight'), 'textBox': ('color', 'weight'), 'callout': ('fill', None)}.get(tag)
         if not keys or not isinstance(attrs, dict):
             continue
+        if tag == 'text' and rest and isinstance(rest[0], str) and len(rest[0].split()) >= 3:
+            try:
+                if float(attrs.get('font-size', 16)) < READING_SIZE:
+                    attrs['font-size'] = READING_SIZE
+            except (TypeError, ValueError):
+                pass
         if washed_out(attrs.get(keys[0])):
             attrs[keys[0]] = ink
         if keys[1]:
@@ -485,12 +498,16 @@ def finish_svg(svg, width, height, *, trim):
             steps = [(0, min(ys) - box[3] - 4), (0, max(ys) - box[1] + 4), (max(xs) - box[0] + 5, 0), (min(xs) - box[2] - 5, 0)] + steps
             steps = sorted((s for s in steps if abs(s[0]) <= 3 * h + 1 and abs(s[1]) <= 2 * h + 1),
                            key=lambda s: s[0] * s[0] + s[1] * s[1])
+            # A move must not put the label on a dark stroke or on the edge of a shape. A stroke or
+            # shape that only touches the label's edge, or a shape already partly under it, does not block the move.
+            under = [f for f in fills if overlap(box, f) and not holds(f, box)]
             for mx, my in steps:
                 moved = (box[0] + mx, box[1] + my, box[2] + mx, box[3] + my)
+                inner = (moved[0] + 2, moved[1] + 2, moved[2] - 2, moved[3] - 2)
                 if (moved[0] < clip[0] + 2 or moved[1] < clip[1] + 2 or moved[2] > clip[2] - 2 or moved[3] > clip[3] - 2
-                        or any(_crosses(a, b, moved) for a, b, pale in near if not pale)
+                        or any(_crosses(a, b, (moved[0] + 1, moved[1] + 1, moved[2] - 1, moved[3] - 1)) for a, b, pale in near if not pale)
                         or any(overlap((moved[0] - 2, moved[1] - 2, moved[2] + 2, moved[3] + 2), other) for other in others)
-                        or any(overlap(moved, f) and not holds(f, moved) for f in fills)):
+                        or any(overlap(inner, f) and not holds(f, moved) and f not in under for f in fills)):
                     continue
                 if formula is None:
                     node.set('x', str(round(float(node.get('x', 0)) + mx, 2)))
@@ -499,7 +516,7 @@ def finish_svg(svg, width, height, *, trim):
                     ink.set('transform', f'translate({round(formula[0] + mx, 2)} {round(formula[1] + my, 2)}) scale(1 -1)')
                 item[1] = moved
                 break
-            if item[1] is not box and not any(_crosses(a, b, item[1]) for a, b, pale in near):
+            if item[1] is not box:
                 continue
         if not crossing:
             continue   # An outline does not help one label that sits on another.
