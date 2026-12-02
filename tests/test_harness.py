@@ -67,3 +67,25 @@ class HarnessTests(unittest.TestCase):
         for context in contexts:
             with self.subTest(context=context):
                 self.assertEqual(for_turn(json.dumps(context)).count(standards), 1)
+
+
+class ReviewRoomContract(unittest.TestCase):
+    def test_new_figures_use_the_core_and_block_figures_keep_their_contract(self):
+        import harness
+        first=harness.for_turn(harness.input_context([],[],'Explain a heap.','Explain a heap.',compact=True))
+        self.assertIn('fig.link',first)
+        self.assertIn('Attach every sentence to what it explains',first)
+        self.assertNotIn('rows lists block IDs',first)
+        self.assertLess(len(first),len(harness.composition_instructions())/2)
+        vector=[dict(op='panel',id='main',kind='vector',height=200,program="fig.text(10,10,'a')")]
+        self.assertIn('fig.link',harness.for_turn(harness.input_context([],vector,'Make it bold.','Explain a heap.',compact=True)))
+        blocks=[dict(op='panel',id='main',kind='composition',rows=[['a']],blocks={'a':dict(kind='steps',items=[['x',1]])})]
+        revised=harness.for_turn(harness.input_context([],blocks,'Shorten it.','Explain a heap.',compact=True))
+        self.assertIn('rows lists block IDs',revised)
+        self.assertNotIn('fig.link',revised)
+
+    def test_a_dataset_turn_adds_the_chart_helpers_its_guides_name(self):
+        import harness
+        self.assertIn('fig.heatmap(rect',harness.core_instructions(True))
+        self.assertIn('fig.mirrorBars(rect',harness.core_instructions(True))
+        self.assertNotIn('fig.heatmap',harness.core_instructions())

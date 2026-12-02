@@ -97,18 +97,20 @@ DATA_READING_GUIDE = """For a two-sided comparison on shared rows, call fig.mirr
 Before showing outcomes of a transformation, give the common input and the meaning of its reference result in the opening visual. Where the main result depends on the subject or population, name what was measured, who was counted and any material scope the source leaves unspecified. Pair unfamiliar event marks with nearby keys. Give central uncertainty its visible scope and supplied method. Place shared settings with the key in the reader's first view of the comparison. Prefer operational units, give color to the evidence it identifies, and omit technical synonyms or raw lists when the picture already conveys their meaning."""
 
 
-def compact_turn(scene):
+def compact_turn(scene, data=False):
+    kinds = {panel.get('kind') for panel in scene or [] if isinstance(panel,dict)}
+    # A figure that already uses typed blocks keeps the contract that describes them.
+    contract = composition_instructions() if kinds & {'composition','frames'} else core_instructions(data)
     if not scene:
-        return composition_instructions()
+        return contract
     edits = [COMPACT_REVISION]
-    kinds = {panel.get('kind') for panel in scene if isinstance(panel,dict)}
     if 'composition' in kinds:
         edits.append(COMPOSITION_REVISION)
     if 'frames' in kinds:
         edits.append(FRAMES_REVISION)
     if 'vector' in kinds:
         edits.append(REVISION_GUIDE)
-    edits.append(composition_instructions())
+    edits.append(contract)
     return '\n\n'.join(edits)
 
 
@@ -118,7 +120,7 @@ def for_turn(prompt):
     except ValueError:
         return instructions()
     if isinstance(context,dict) and context.get('drawing_mode')=='compact':
-        guide = compact_turn(context.get('scene'))
+        guide = compact_turn(context.get('scene'), 'dataset' in context)
         return '\n\n'.join((guide,DATA_REPORT_GUIDE,DATA_PLOT_GUIDE,DATA_READING_GUIDE)) if 'dataset' in context else guide
     if isinstance(context,dict) and context.get('scene'):
         if all(isinstance(p,dict) and p.get('kind')=='composition' for p in context['scene']):
@@ -166,9 +168,21 @@ def composition_instructions():
     return (ROOT/'drawing-composition.md').read_text().rstrip()+'\n\n'+plotting_standards()+'\n'
 
 
+def core_instructions(data=False):
+    """The contract for new figures: one custom drawing program with a few helpers.
+
+    A turn that reports a supplied dataset also gets the chart helpers its guides name.
+    """
+    parts = [(ROOT/'drawing-core.md').read_text().rstrip()]
+    if data:
+        parts.append((ROOT/'drawing-data.md').read_text().rstrip())
+    return '\n\n'.join(parts)+'\n\n'+plotting_standards()+'\n'
+
+
 def revision():
     return hashlib.sha256(instructions().encode() + frames_instructions().encode()
-                          + composition_instructions().encode() + Path(__file__).read_bytes()).hexdigest()[:12]
+                          + composition_instructions().encode() + core_instructions(True).encode()
+                          + Path(__file__).read_bytes()).hexdigest()[:12]
 
 
 def lookup(query=''):

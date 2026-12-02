@@ -71,7 +71,9 @@ class ComparisonTransport(unittest.TestCase):
                     contract = events[0]['instructions']
                     self.assertEqual(inputs[-1]['drawing_mode'],'compact')
                     self.assertEqual(inputs[-1]['originalObjective'],objective)
-                    self.assertIn('fig.strip',contract)
+                    self.assertIn('fig.box',contract)
+                    self.assertNotIn('"kind":"composition"',contract)
+                    self.assertNotIn('fig.heatmap',contract)
                     self.assertEqual('editVector' in contract,bool(scene))
                     event_types = [event['type'] for event in events]
                     self.assertIn('done',event_types)
