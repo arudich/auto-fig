@@ -18,11 +18,12 @@ MIN_EMBEDDED_HEIGHT = 36
 JS_LITERAL = re.compile(r""" //[^\n]* | /\*[\s\S]*?\*/ |
                               (?P<string>"(?:[^"\\\r\n]|\\.)*"|'(?:[^'\\\r\n]|\\.)*') """, re.X)
 MATH_SPAN = re.compile(r'(?<!\\)\$(?:[^$\\\r\n]|\\.)+\$')
-# A TeX control word ends before a subscript or digit. JavaScript character
-# escapes in the same literal must still be interpreted normally.
+# A TeX control word ends before a subscript or digit. TeX spacing and brace commands such as
+# \\, and \\; are one punctuation mark. JavaScript character escapes in the same literal must
+# still be interpreted normally.
 MATH_ESCAPE = re.compile(r'''\\(?:
     \\ | x[0-9A-Fa-f]{2} | u(?:[0-9A-Fa-f]{4}|\{[0-9A-Fa-f]+\}) |
-    (?P<control>[A-Za-z]{2,})(?![A-Za-z])
+    (?P<control>[A-Za-z]{2,}(?![A-Za-z]) | [,;:!{}|])
 )''', re.X)
 PRELUDE = """
 // Older QuickJS builds lack the standard relative array index.
@@ -322,6 +323,50 @@ def _crosses(a, b, box):
     return True
 
 
+def _path_points(d):
+    """The corner points of each subpath of an SVG path, with curves sampled. Arcs are not measured."""
+    tokens = re.findall(r'[A-Za-z]|-?\d*\.?\d+(?:e-?\d+)?', d)
+    paths, points, i, command, at, begin = [], [], 0, '', (0.0, 0.0), (0.0, 0.0)
+    take = lambda n: [float(v) for v in tokens[i:i + n]]
+    while i < len(tokens):
+        if tokens[i].isalpha():
+            command, i = tokens[i], i + 1
+            if command in 'Zz':
+                if points:
+                    paths.append(points + [begin])
+                points, at = [], begin
+            continue
+        low, rel = command.lower(), command.islower()
+        size = {'m': 2, 'l': 2, 'h': 1, 'v': 1, 'c': 6, 's': 4, 'q': 4, 't': 2}.get(low)
+        if not size:
+            raise ValueError('Unmeasured path command.')
+        values, i = take(size), i + size
+        if len(values) < size:
+            raise ValueError('Short path.')
+        if low == 'h':
+            values = [values[0], 0.0 if rel else at[1]]
+        elif low == 'v':
+            values = [0.0 if rel else at[0], values[0]]
+        pairs = [(x + at[0], y + at[1]) if rel else (x, y) for x, y in zip(values[::2], values[1::2])]
+        if low == 'm':
+            if points:
+                paths.append(points)
+            points, begin, command = [pairs[0]], pairs[0], 'l' if rel else 'L'
+        elif low in 'lhvt':
+            points.append(pairs[-1])
+        else:  # A curve: sample its control polygon as a Bezier.
+            control = [at] + pairs
+            for step in range(1, 9):
+                u, line = step / 8, control
+                while len(line) > 1:
+                    line = [((1 - u) * a[0] + u * b[0], (1 - u) * a[1] + u * b[1]) for a, b in zip(line, line[1:])]
+                points.append(line[0])
+        at = pairs[-1]
+    if points:
+        paths.append(points)
+    return paths
+
+
 def _pale(color):
     """A grid-line color: every channel light. The browser's stroke check uses the same threshold."""
     color = (color or '').strip().lower()
@@ -336,8 +381,8 @@ def _pale(color):
 def finish_svg(svg, width, height, *, trim):
     """Keep text readable where a stroke runs through it, and close the empty band under the headline.
 
-    A free label that a dark line or curve crosses moves to the nearest clear spot. A label that
-    cannot move gets an outline in the color behind it. With trim, the view
+    A free label or typeset formula that a dark line or curve crosses moves to the nearest clear
+    spot. A label that cannot move gets an outline in the color behind it. With trim, the view
     starts just above the first mark, so the gap between the headline and the figure is the same
     for every drawing. Shapes the renderer cannot measure leave the view as drawn.
     """
@@ -345,7 +390,8 @@ def finish_svg(svg, width, height, *, trim):
     ElementTree.register_namespace('', SVG_NS)
     root = ElementTree.fromstring(svg)
     number = lambda node, key: float(node.get(key, 0))
-    texts, segments, fills, tops, formulas, measured = [], [], [], [], [], True
+    texts, segments, fills, tops, measured = [], [], [], [], True
+    stroked = lambda node: node.get('stroke', 'none') != 'none'
     for tag, node, dx, dy, clip in _leaves(root):
         try:
             if tag == 'text':
@@ -353,7 +399,7 @@ def finish_svg(svg, width, height, *, trim):
                 box = text_box(node.attrib, label) if label.strip() else None
                 if box:
                     box = (box[0] + 3 + dx, box[1] + 2 + dy, box[2] - 3 + dx, box[3] - 2 + dy)
-                    texts.append([node, box, clip])
+                    texts.append([node, box, clip, None])
                     tops.append(box[1])
             elif tag == 'line':
                 a = (number(node, 'x1') + dx, number(node, 'y1') + dy)
@@ -365,8 +411,9 @@ def finish_svg(svg, width, height, *, trim):
                 points = [(x + dx, y + dy) for x, y in zip(values[::2], values[1::2])]
                 if points:
                     tops.append(min(y for _, y in points))
-                if tag == 'polyline' and node.get('stroke', 'none') != 'none':
-                    segments.extend((a, b, _pale(node.get('stroke'))) for a, b in zip(points, points[1:]))
+                if stroked(node):
+                    ends = points[1:] + points[:1] if tag == 'polygon' else points[1:]
+                    segments.extend((a, b, _pale(node.get('stroke'))) for a, b in zip(points, ends))
             elif tag == 'rect':
                 x, y, w, h = (number(node, key) for key in ('x', 'y', 'width', 'height'))
                 tops.append(y + dy)
@@ -382,17 +429,24 @@ def finish_svg(svg, width, height, *, trim):
                 tops.append(float(shift.group(2)) + dy - 26 if shift else 0)
                 values = [float(v) for v in NUMBER.findall(node[0].get('d', ''))] if shift else []
                 if len(values) > 1:  # The glyph outline is drawn upward from the baseline.
-                    x, y = float(shift.group(1)) + dx, float(shift.group(2)) + dy
-                    formulas.append((x + min(values[::2]), y - max(values[1::2]), x + max(values[::2]), y - min(values[1::2])))
+                    x, y = float(shift.group(1)), float(shift.group(2))
+                    box = (x + dx + min(values[::2]), y + dy - max(values[1::2]),
+                           x + dx + max(values[::2]), y + dy - min(values[1::2]))
+                    texts.append([node, box, clip, (x, y)])
             else:
+                if tag == 'path' and stroked(node) and not node.get('transform'):
+                    pale = _pale(node.get('stroke'))
+                    for points in _path_points(node.get('d', '')):
+                        segments.extend(((a[0] + dx, a[1] + dy), (b[0] + dx, b[1] + dy), pale) for a, b in zip(points, points[1:]))
                 measured = False
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, IndexError):
             measured = False
     overlap = lambda p, q: p[0] < q[2] and q[0] < p[2] and p[1] < q[3] and q[1] < p[3]
     for item in texts:
-        node, box, clip = item
-        crossing = [pale for a, b, pale in segments if _crosses(a, b, box)]
-        if node.get('stroke') or not crossing:
+        node, box, clip, formula = item
+        ink = node if formula is None else node[0]   # The element that carries the glyphs.
+        crossing = [(a, b, pale) for a, b, pale in segments if _crosses(a, b, box)]
+        if ink.get('stroke') or not crossing:
             continue
         cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
         behind = [fill for x0, y0, x1, y1, fill in fills if x0 <= cx <= x1 and y0 <= cy <= y1
@@ -400,30 +454,40 @@ def finish_svg(svg, width, height, *, trim):
         w, h = box[2] - box[0], box[3] - box[1]
         # A free label moves off a dark line to the nearest clear spot. A label inside a shape, one
         # line of a fitted block, or a label that only a pale grid line crosses stays where it is.
-        if not behind and not node.get('font-family') and not all(crossing):
+        if not behind and not node.get('font-family') and not all(pale for a, b, pale in crossing):
             reach = 2.2 * h + .6 * w
             near = [(a, b, pale) for a, b, pale in segments if min(a[0], b[0]) < box[2] + reach and max(a[0], b[0]) > box[0] - reach
                     and min(a[1], b[1]) < box[3] + reach and max(a[1], b[1]) > box[1] - reach]
-            others = [other[1] for other in texts if other is not item] + formulas
+            others = [other[1] for other in texts if other is not item]
             steps = [(0, -.9 * h), (0, .9 * h), (0, -1.4 * h), (0, 1.4 * h), (-.35 * w, 0), (.35 * w, 0),
                      (.6 * w, -.9 * h), (-.6 * w, -.9 * h), (.6 * w, .9 * h), (-.6 * w, .9 * h),
                      (-.6 * w, 0), (.6 * w, 0), (0, -2 * h), (0, 2 * h)]
+            # The shortest straight moves that clear the dark strokes now in the label.
+            dark = [(a, b) for a, b, pale in crossing if not pale]
+            xs = [x for a, b in dark for x in (a[0], b[0])]
+            ys = [y for a, b in dark for y in (a[1], b[1])]
+            steps = [(0, min(ys) - box[3] - 4), (0, max(ys) - box[1] + 4), (max(xs) - box[0] + 5, 0), (min(xs) - box[2] - 5, 0)] + steps
+            steps = sorted((s for s in steps if abs(s[0]) <= .6 * w + 1 and abs(s[1]) <= 2 * h + 1),
+                           key=lambda s: s[0] * s[0] + s[1] * s[1])
             for mx, my in steps:
                 moved = (box[0] + mx, box[1] + my, box[2] + mx, box[3] + my)
                 if (moved[0] < clip[0] + 2 or moved[1] < clip[1] + 2 or moved[2] > clip[2] - 2 or moved[3] > clip[3] - 2
                         or any(_crosses(a, b, moved) for a, b, pale in near if not pale)
                         or any(overlap((moved[0] - 2, moved[1] - 2, moved[2] + 2, moved[3] + 2), other) for other in others)):
                     continue
-                node.set('x', str(round(float(node.get('x', 0)) + mx, 2)))
-                node.set('y', str(round(float(node.get('y', 0)) + my, 2)))
+                if formula is None:
+                    node.set('x', str(round(float(node.get('x', 0)) + mx, 2)))
+                    node.set('y', str(round(float(node.get('y', 0)) + my, 2)))
+                else:
+                    ink.set('transform', f'translate({round(formula[0] + mx, 2)} {round(formula[1] + my, 2)}) scale(1 -1)')
                 item[1] = moved
                 break
             else:
                 behind = ['#ffffff']
             if item[1] is not box and not any(_crosses(a, b, item[1]) for a, b, pale in near):
                 continue
-        node.attrib.update({'stroke': behind[-1] if behind else '#ffffff', 'stroke-width': '4',
-                            'stroke-linejoin': 'round', 'paint-order': 'stroke'})
+        ink.attrib.update({'stroke': behind[-1] if behind else '#ffffff', 'stroke-width': '4',
+                           'stroke-linejoin': 'round', 'paint-order': 'stroke'})
     start = int(min(tops) - 10) if trim and measured and tops else 0
     if start >= 8:
         height -= start

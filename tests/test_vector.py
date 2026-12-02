@@ -139,6 +139,14 @@ class VectorTests(unittest.TestCase):
         grid=dict(kind='vector',height=200,program="fig.line([100,100],[900,100],'#dce5ec',2);fig.text(400,100,'On the grid',20);")
         pale={node.text:node for node in ElementTree.fromstring(vector_layout(grid)[0]).iter('{http://www.w3.org/2000/svg}text')}['On the grid']
         self.assertEqual((pale.get('y'),pale.get('paint-order')),('100','stroke'))
+        # A typeset formula moves off a dark stroke too, here a raw path, by the shortest clear move.
+        typeset=dict(kind='vector',height=260,program="""
+            draw('path',{d:'M420 60 L420 220',stroke:'#253445','stroke-width':2,fill:'none'});
+            fig.text(400,150,'Reset to $0$: nothing precedes it',20,colors.black,'start');
+        """)
+        group=next(node for node in ElementTree.fromstring(vector_layout(typeset)[0]).iter('{http://www.w3.org/2000/svg}g') if node.get('role')=='img')
+        shift=float(group[0].get('transform').split('(')[1].split()[0])
+        self.assertTrue(420<shift<460 and group[0].get('stroke') is None,group[0].get('transform'))
         # A typeset formula is an obstacle: the label does not move onto it.
         formula=dict(kind='vector',height=260,program="""
             fig.line([100,150],[900,150],colors.teal,2);
@@ -755,3 +763,15 @@ class VectorTests(unittest.TestCase):
         self.assertIn('café A',labels)
         with self.assertRaisesRegex(ValueError,'Vector calculation failed'):
             figures.render(dict(panel,program=r"fig.text(40,60,'plain \u bad',20,'#222','start');"))
+
+    def test_tex_spacing_and_brace_commands_in_math_labels_keep_their_backslash(self):
+        # Claude and Sol wrote \, and \; with a single backslash. They were drawn as commas and semicolons.
+        panel=dict(kind='vector',height=200,program=r"""
+            fig.text(40,60,'$J(p)=[\,2\;\;-1\,;\;1\;\;2\,]$',22);
+            fig.text(40,110,'$\{x\}$ and $a\\,b$',22);
+            fig.text(40,160,'a\,b in plain text',20);""")
+        root=ElementTree.fromstring(figures.render(panel))
+        labels=[n.get('aria-label') or n.text for n in root.iter() if n.get('aria-label') or n.text]
+        self.assertIn(r'$J(p)=[\,2\;\;-1\,;\;1\;\;2\,]$',labels)
+        self.assertIn(r'$\{x\}$ and $a\,b$',labels)
+        self.assertIn('a,b in plain text',labels)
