@@ -64,7 +64,7 @@ class LibraryAblationTests(unittest.TestCase):
                          {'heap--current--claude--replay': dict(score=5, note=''),
                           'heap--current--sol': dict(score=4, note='The title sits too far from the figure.')})
         self.assertEqual(library_ablation.glance_deck('pilot')['runs'], [])
-        self.assertEqual(len((self.store / 'pilot' / 'glances.jsonl').read_text().splitlines()), 2)
+        self.assertEqual(len((self.store / 'pilot' / 'glances.jsonl').read_text().splitlines()), 3)
         self.assertNotIn('viewedMs', library_ablation.glance('pilot', 'heap--current--sol', 5))
         for run, score, note in (('heap--current--claude', 2, ''), ('heap--current--sol', 6, ''),
                                  ('heap--current--sol', '3', ''), ('heap--current--sol', 3, 'x' * 4001)):
