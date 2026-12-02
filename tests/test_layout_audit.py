@@ -10,6 +10,9 @@ class LayoutAuditTests(unittest.TestCase):
                    program="fig.text(200,60,'Alpha label',18); fig.text(200,120,'Beta label',18);")
         found=layout_audit.audit_command(clean)
         self.assertEqual((found['overlaps'],found['clipped'],found['words'],found['labels']),([],[],6,2))
+        # The reader asked for a headline that fits on one line: the audit flags one over 50 characters.
+        self.assertEqual((found['headlineChars'],found['longHeadline']),(9,False))
+        self.assertTrue(layout_audit.audit_command(dict(clean,headline='A Headline That Runs On Well Past What One Line Can Hold'))['longHeadline'])
         # The renderer moves one of two free labels that collide, so nothing is left to report.
         crowded=dict(clean,program="fig.text(200,60,'Alpha label',18); fig.text(215,66,'Beta label',18);")
         self.assertEqual(layout_audit.audit_command(crowded)['overlaps'],[])

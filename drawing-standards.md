@@ -11,3 +11,5 @@
 - **Give each color one meaning.** A color names one role in a figure. Text takes that color only when it refers to that mark. Keep red for an error, a loss, or a warning.
 - **Draw computed curves smooth.** Sample a curve from a formula or simulation finely enough that no corner shows. Keep measured data at its own points.
 - **Put an event label on its moment.** Center a label for a moment on its marker line, or tie it to the line with a tick. Use a bracket for a span.
+- **Keep phrases at reading size.** Write a phrase or sentence at size 14 or larger. A single number or symbol can be smaller.
+- **Keep the headline on one line.** Write a headline of at most 50 characters.

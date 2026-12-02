@@ -32,8 +32,12 @@ def _texts(node, dx, dy, clip, out):
             out.append(dict(label=label, box=box, clip=clip))
 
 
+HEADLINE_LIMIT = 50   # About 55 characters fit on one line above the figure; the reader asked for one line.
+
+
 def audit(svg, headline=''):
-    """Return {'overlaps': [...], 'clipped': [...], 'crossed': [...], 'words': n, 'labels': n, 'longest': n}.
+    """Return {'overlaps': [...], 'clipped': [...], 'crossed': [...], 'words': n, 'labels': n, 'longest': n,
+    'headlineChars': n, 'longHeadline': bool}.
 
     crossed lists labels a line or curve runs through; the renderer has outlined them.
     """
@@ -58,7 +62,8 @@ def audit(svg, headline=''):
     counts = [len(re.findall(r"[^\W_]+(?:['’.-][^\W_]+)*", item['label'])) for item in items]
     crossed = [''.join(node.itertext()) for node in root.iter(SVG + 'text') if node.get('paint-order') == 'stroke']
     return dict(overlaps=overlaps, clipped=clipped, crossed=crossed, labels=len(items),
-                words=sum(counts) + len(headline.split()), longest=max(counts, default=0))
+                words=sum(counts) + len(headline.split()), longest=max(counts, default=0),
+                headlineChars=len(headline), longHeadline=len(headline) > HEADLINE_LIMIT)
 
 
 def audit_command(command):

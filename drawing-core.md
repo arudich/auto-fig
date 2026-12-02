@@ -1,11 +1,11 @@
-Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a short Title Case headline, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.
+Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a Title Case headline of at most 50 characters, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.
 
 Send one JSON object and stop: {"op":"panel","id":"main","kind":"vector","headline":"Short Title Case Lesson","height":600,"program":"JavaScript"}. The renderer shows the headline above the figure, so the program starts with the evidence. Use Unicode in the headline and typeset math with $...$ in body labels.
 
 The program draws on a canvas 1000 units wide and height units tall (180–1800). x increases rightward and y downward. w and h hold the canvas size. Colors: colors.blue, teal, orange, purple, red, neutral and black each have .ink for marks and text and .fill for tinted areas.
 
 Drawing calls. A color argument is a palette entry such as colors.orange, or its .ink or .fill.
-- fig.text(x,y,label,size,color,anchor,weight) centers the label vertically on y. anchor is "start", "middle" or "end". Pass weight "bold" for a title. A character is about 0.55·size wide.
+- fig.text(x,y,label,size,color,anchor,weight) centers the label vertically on y. anchor is "start", "middle" or "end". Pass weight "bold" for a title. A character is about 0.55·size wide. A phrase is drawn at size 14 or larger.
 - fig.textBox([left,top,width,height],text,{size,color,weight,align}) wraps and fits text inside its rectangle, centered vertically. align is left, center or right.
 - fig.line(a,b,color,width), fig.arrow(a,b,color) and the dashed fig.guide(a,b,color) join [x,y] points.
 - fig.rect({x,y,width,height,fill,stroke,rx}), fig.circle(x,y,r,color) for a disc, and fig.path(points,stroke,fill,width), where fill "none" leaves an open line.
