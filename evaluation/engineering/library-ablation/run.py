@@ -39,6 +39,8 @@ def contract(study, arm):
     if arm == 'studio':  # What Review Studio sends for a new figure.
         return harness.core_instructions()
     folder = study / 'contracts'
+    if (folder / (arm + '.frozen.md')).exists():   # An earlier contract, kept whole for a control draw.
+        return (folder / (arm + '.frozen.md')).read_text()
     return '\n\n'.join(((folder / 'head.md').read_text().strip(), (folder / (arm + '.md')).read_text().strip(),
                         harness.plotting_standards())) + '\n'
 

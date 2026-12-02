@@ -1,0 +1,112 @@
+{
+ "prompt": "sb-observability",
+ "domain": "Dynamics and control",
+ "passage": "Make a storyboard that explains observability with two carts joined by a spring when only one position is measured. Show two different internal states whose measurements match for all time, why the sensor cannot tell them apart, what the observability test says about it, and how moving or adding a sensor fixes it. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.",
+ "arm": "studio",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "f05403d9d70a",
+ "instructionsSha256": "02338e3035301ffc4868a6a3a15d50ef349bd434749d3ccef6c42f8e3cc839fe",
+ "instructionChars": 6328,
+ "started": "2026-12-02T21:35:07.644285+00:00",
+ "usage": {
+  "input_tokens": 1696,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 3666,
+  "output_tokens_details": {
+   "reasoning_tokens": 1339
+  },
+  "total_tokens": 5362,
+  "attribution": {
+   "items": {
+    "msg_035001787741aafb016b108f0c959087d2b313284219ca9836": {
+     "input_tokens": 216,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 216,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_035001787741aafb016b108f2945f887d281c7b3a8590bc00d": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 2327,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 2327
+      }
+     ]
+    },
+    "rs_035001787741aafb016b108f17ddac87d2849f5974841abd8a": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_035001787741aafb016b108f232dc087d2a840e9f0b3dffc2f": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 518
+    },
+    "rs_035001787741aafb016b108f29330087d2958b9fa890d71706": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 305
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1478,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "When a Spring Hides Cart Motion",
+   "height": 810,
+   "program": "const N=colors.neutral,B=colors.blue,P=colors.purple,T=colors.teal,K=colors.black; const txt=(x,y,s,c=K,n=16,a='start',b)=>fig.text(x,y,s,n,c,a,b); const title=(x,y,s)=>txt(x,y,s,K,20,'start','bold'); const card=(y,hh)=>fig.rect({x:20,y,width:960,height:hh,fill:'#ffffff',stroke:N.fill,rx:14}); const rule=(a,b,x=520)=>fig.line([x,a],[x,b],N.fill,2); card(14,276); card(302,208); card(522,274); rule(29,275); rule(317,495); rule(537,781); const cart=(x,y,c)=>{fig.rect({x:x-23,y:y-13,width:46,height:23,fill:c.fill,stroke:c.ink,rx:5}); for(const dx of [-13,13])fig.circle(x+dx,y+13,3.5,c.ink);}; const spring=(l,r,y,c)=>{const p=[[l,y],[l+8,y]]; for(let j=0;j<20;j++)p.push([l+12+j*(r-l-24)/19,y+(j%2===0?-6:6)]); p.push([r-8,y],[r,y]); fig.path(p,c.ink,'none',1.7);}; const sensor=(x,y)=>{fig.line([x,y-16],[x,y-4],T.ink,1.5); fig.circle(x,y,5,T.ink);}; const rig=(y,l,r,c)=>{fig.line([145,y+17],[446,y+17],N.ink,1); spring(l+23,r-23,y,c); cart(l,y,c); cart(r,y,c);}; title(40,39,'1  Two Starts, One Midpoint Reading'); txt(40,65,'Follow the spring midpoint on two free-sliding carts.'); txt(40,87,'Each cart is 1 kg; the spring is 2 N/m and 4 m at rest.',N,15); rig(126,210,360,B); rig(200,172.5,397.5,P); sensor(285,126); sensor(285,200); fig.guide([285,137],[285,179],T.ink); txt(299,175,'Same midpoint',T,14); txt(42,126,'Start A',B,16,'start','bold'); txt(42,200,'Start B',P,16,'start','bold'); txt(210,152,'$0\\,\\mathrm{m}$',B,15,'middle'); txt(360,152,'$0\\,\\mathrm{m}$',B,15,'middle'); txt(172.5,226,'$-1\\,\\mathrm{m}$',P,15,'middle'); txt(397.5,226,'$+1\\,\\mathrm{m}$',P,15,'middle'); txt(40,252,'Labels show offsets from rest at $t=0$.',N,15); txt(40,274,'In both starts, both carts move right at $0.25\\,\\mathrm{m/s}$.',N,15); const swatch=(x,y,c,dash)=>{if(dash)draw('line',{x1:x,y1:y,x2:x+24,y2:y,stroke:c.ink,'stroke-width':2.7,'stroke-dasharray':'5 4'}); else fig.line([x,y],[x+24,y],c.ink,3.2);}; function graph(dy,move){ const xl=601,xr=949,yt=98+dy,yb=230+dy,end=Math.PI/2; const X=t=>xl+(xr-xl)*t/end; const Y=q=>yb-(q+1.2)*(yb-yt)/2.7; const A=t=>t/4; const D=t=>A(t)-(move?Math.cos(2*t):0); title(544,39+dy,move?'Left-Cart Reading $y=x_L$':'Midpoint Reading $y=c$'); swatch(545,70+dy,B,false); txt(576,70+dy,'A: $t/4$',B,15); swatch(692,70+dy,P,true); txt(723,70+dy,move?'B: $t/4-\\\\cos(2t)$'.replace('\\\\\\\\','\\\\'):'B: $t/4$',P,15); txt(544,94+dy,'$y$ (m)',N,14); for(const q of [-1,0,1]){fig.line([xl,Y(q)],[xr,Y(q)],N.fill,q===0?2:1); txt(xl-10,Y(q),String(q).replace('-','−'),N,14,'end');} for(const [t,s] of [[0,'$0$'],[end/2,'$\\\\frac{\\\\pi}{4}$'],[end,'$\\\\frac{\\\\pi}{2}$']]){fig.line([X(t),yt],[X(t),yb+4],N.fill,1); txt(X(t),244+dy,s,N,15,'middle');} fig.line([xl,yt],[xl,yb],N.ink,1); fig.line([xl,yb],[xr,yb],N.ink,1); txt(775,267+dy,'Time $t$ (s)',N,14,'middle'); const path=f=>Array.from({length:161},(_,i)=>{const t=end*i/160; return [X(t),Y(f(t))];}); fig.path(path(A),B.ink,'none',move?3:5); draw('polyline',{points:path(D).map(p=>p.join(',')).join(' '),fill:'none',stroke:P.ink,'stroke-width':2.7,'stroke-dasharray':'6 4','stroke-linecap':'round'}); if(move){fig.circle(xl,Y(A(0)),4,B.ink); fig.circle(xl,Y(D(0)),4,P.ink);} else {txt(679,191+dy,'Same line for all $t$',K,15); fig.arrow([806,181+dy],[823,Y(A(end*(823-xl)/(xr-xl)))+4],N.ink);} } graph(0,false); title(40,327,'2  Why the Midpoint Cannot Tell'); txt(40,357,'$c=\\\\frac{x_L+x_R}{2}$  midpoint'.replaceAll('\\\\\\\\','\\\\')); txt(257,357,'$d=\\\\frac{x_R-x_L}{2}$  half-gap offset'.replaceAll('\\\\\\\\','\\\\')); txt(40,391,'$\\\\ddot c=0$'.replaceAll('\\\\\\\\','\\\\'),K,18); txt(118,391,'The spring pulls equally in opposite directions.',N,15); txt(40,426,'$\\\\ddot d=-4d$'.replaceAll('\\\\\\\\','\\\\'),K,18); txt(144,426,'The gap can oscillate without moving $c$.',N,15); txt(40,469,'A: $d(t)=0$',B,17); txt(160,469,'B: $d(t)=\\\\cos(2t)$'.replaceAll('\\\\\\\\','\\\\'),P,17); txt(345,469,'Both: $c(t)=t/4$',T,17); title(544,327,'3  The Rank Test Finds a Blind Spot'); txt(544,355,'State order: $(c,\\\\dot c,d,\\\\dot d)$'.replaceAll('\\\\\\\\','\\\\')); txt(544,384,'The rows map the state to $y,\\\\dot y,\\\\ddot y,y^{(3)}$.'.replaceAll('\\\\\\\\','\\\\'),N,15); txt(547,441,'$\\\\mathcal{O}_{\\\\mathrm{mid}}=$'.replaceAll('\\\\\\\\','\\\\'),K,18); const bx=636,by=403; fig.path([[bx+6,by],[bx,by],[bx,by+76],[bx+6,by+76]],K.ink,'none',1.4); fig.path([[bx+103,by],[bx+109,by],[bx+109,by+76],[bx+103,by+76]],K.ink,'none',1.4); [[1,0,0,0],[0,1,0,0],[0,0,0,0],[0,0,0,0]].forEach((r,i)=>r.forEach((v,j)=>txt(bx+18+j*24,by+9+i*19,String(v),j>1?N:K,15,'middle'))); txt(767,421,'Rank $2<4$',K,18,'start','bold'); txt(767,446,'Zero columns: neither $d$',N,15); txt(767,468,'nor $\\\\dot d$ affects the reading.'.replaceAll('\\\\\\\\','\\\\'),N,15); title(40,547,'4  Move the Sensor to the Left Cart'); rig(624,210,360,N); fig.circle(285,624,5,N.fill); fig.guide([285,615],[285,584],T.ink); fig.arrow([280,584],[215,584],T.ink); sensor(210,624); fig.line([210,590],[210,607],T.ink,1.5); txt(298,584,'Midpoint → left cart',T,15); txt(40,663,'$y=c-d$: the gap now changes the reading.',K,17); txt(40,696,'$\\\\ddot y=4d,\\\\quad y^{(3)}=4\\\\dot d$'.replaceAll('\\\\\\\\','\\\\'),K,17); txt(283,696,'Rank $4$: no hidden direction.',T,15,'start','bold'); txt(40,722,'Recover $c=y+d$ and $\\\\dot c=\\\\dot y+\\\\dot d$.'.replaceAll('\\\\\\\\','\\\\'),N,15); fig.line([40,739],[498,739],N.fill,1); txt(40,758,'Or Keep Both Sensors',K,15,'start','bold'); txt(40,780,'Measure $c$ and $x_L$; their difference gives $d$.',N,15); graph(508,true);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 29669,
+ "state": "finished",
+ "totalMs": 74931,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"When a Spring Hides Cart Motion\",\n  \"height\": 810,\n  \"program\": \"const N=colors.neutral,B=colors.blue,P=colors.purple,T=colors.teal,K=colors.black; const txt=(x,y,s,c=K,n=16,a='start',b)=>fig.text(x,y,s,n,c,a,b); const title=(x,y,s)=>txt(x,y,s,K,20,'start','bold'); const card=(y,hh)=>fig.rect({x:20,y,width:960,height:hh,fill:'#ffffff',stroke:N.fill,rx:14}); const rule=(a,b,x=520)=>fig.line([x,a],[x,b],N.fill,2); card(14,276); card(302,208); card(522,274); rule(29,275); rule(317,495); rule(537,781); const cart=(x,y,c)=>{fig.rect({x:x-23,y:y-13,width:46,height:23,fill:c.fill,stroke:c.ink,rx:5}); for(const dx of [-13,13])fig.circle(x+dx,y+13,3.5,c.ink);}; const spring=(l,r,y,c)=>{const p=[[l,y],[l+8,y]]; for(let j=0;j<20;j++)p.push([l+12+j*(r-l-24)/19,y+(j%2===0?-6:6)]); p.push([r-8,y],[r,y]); fig.path(p,c.ink,'none',1.7);}; const sensor=(x,y)=>{fig.line([x,y-16],[x,y-4],T.ink,1.5); fig.circle(x,y,5,T.ink);}; const rig=(y,l,r,c)=>{fig.line([145,y+17],[446,y+17],N.ink,1); spring(l+23,r-23,y,c); cart(l,y,c); cart(r,y,c);}; title(40,39,'1  Two Starts, One Midpoint Reading'); txt(40,65,'Follow the spring midpoint on two free-sliding carts.'); txt(40,87,'Each cart is 1 kg; the spring is 2 N/m and 4 m at rest.',N,15); rig(126,210,360,B); rig(200,172.5,397.5,P); sensor(285,126); sensor(285,200); fig.guide([285,137],[285,179],T.ink); txt(299,175,'Same midpoint',T,14); txt(42,126,'Start A',B,16,'start','bold'); txt(42,200,'Start B',P,16,'start','bold'); txt(210,152,'$0\\\\,\\\\mathrm{m}$',B,15,'middle'); txt(360,152,'$0\\\\,\\\\mathrm{m}$',B,15,'middle'); txt(172.5,226,'$-1\\\\,\\\\mathrm{m}$',P,15,'middle'); txt(397.5,226,'$+1\\\\,\\\\mathrm{m}$',P,15,'middle'); txt(40,252,'Labels show offsets from rest at $t=0$.',N,15); txt(40,274,'In both starts, both carts move right at $0.25\\\\,\\\\mathrm{m/s}$.',N,15); const swatch=(x,y,c,dash)=>{if(dash)draw('line',{x1:x,y1:y,x2:x+24,y2:y,stroke:c.ink,'stroke-width':2.7,'stroke-dasharray':'5 4'}); else fig.line([x,y],[x+24,y],c.ink,3.2);}; function graph(dy,move){ const xl=601,xr=949,yt=98+dy,yb=230+dy,end=Math.PI/2; const X=t=>xl+(xr-xl)*t/end; const Y=q=>yb-(q+1.2)*(yb-yt)/2.7; const A=t=>t/4; const D=t=>A(t)-(move?Math.cos(2*t):0); title(544,39+dy,move?'Left-Cart Reading $y=x_L$':'Midpoint Reading $y=c$'); swatch(545,70+dy,B,false); txt(576,70+dy,'A: $t/4$',B,15); swatch(692,70+dy,P,true); txt(723,70+dy,move?'B: $t/4-\\\\\\\\cos(2t)$'.replace('\\\\\\\\\\\\\\\\','\\\\\\\\'):'B: $t/4$',P,15); txt(544,94+dy,'$y$ (m)',N,14); for(const q of [-1,0,1]){fig.line([xl,Y(q)],[xr,Y(q)],N.fill,q===0?2:1); txt(xl-10,Y(q),String(q).replace('-','−'),N,14,'end');} for(const [t,s] of [[0,'$0$'],[end/2,'$\\\\\\\\frac{\\\\\\\\pi}{4}$'],[end,'$\\\\\\\\frac{\\\\\\\\pi}{2}$']]){fig.line([X(t),yt],[X(t),yb+4],N.fill,1); txt(X(t),244+dy,s,N,15,'middle');} fig.line([xl,yt],[xl,yb],N.ink,1); fig.line([xl,yb],[xr,yb],N.ink,1); txt(775,267+dy,'Time $t$ (s)',N,14,'middle'); const path=f=>Array.from({length:161},(_,i)=>{const t=end*i/160; return [X(t),Y(f(t))];}); fig.path(path(A),B.ink,'none',move?3:5); draw('polyline',{points:path(D).map(p=>p.join(',')).join(' '),fill:'none',stroke:P.ink,'stroke-width':2.7,'stroke-dasharray':'6 4','stroke-linecap':'round'}); if(move){fig.circle(xl,Y(A(0)),4,B.ink); fig.circle(xl,Y(D(0)),4,P.ink);} else {txt(679,191+dy,'Same line for all $t$',K,15); fig.arrow([806,181+dy],[823,Y(A(end*(823-xl)/(xr-xl)))+4],N.ink);} } graph(0,false); title(40,327,'2  Why the Midpoint Cannot Tell'); txt(40,357,'$c=\\\\\\\\frac{x_L+x_R}{2}$  midpoint'.replaceAll('\\\\\\\\\\\\\\\\','\\\\\\\\')); txt(257,357,'$d=\\\\\\\\frac{x_R-x_L}{2}$  half-gap offset'.replaceAll('\\\\\\\\\\\\\\\\','\\\\\\\\')); txt(40,391,'$\\\\\\\\ddot c=0$'.replaceAll('\\\\\\\\\\\\\\\\','\\\\\\\\'),K,18); txt(118,391,'The spring pulls equally in opposite directions.',N,15); txt(40,426,'$\\\\\\\\ddot d=-4d$'.replaceAll('\\\\\\\\\\\\\\\\','\\\\\\\\'),K,18); txt(144,426,'The gap can oscillate without moving $c$.',N,15); txt(40,469,'A: $d(t)=0$',B,17); txt(160,469,'B: $d(t)=\\\\\\\\cos(2t)$'.replaceAll('\\\\\\\\\\\\\\\\','\\\\\\\\'),P,17); txt(345,469,'Both: $c(t)=t/4$',T,17); title(544,327,'3  The Rank Test Finds a Blind Spot'); txt(544,355,'State order: $(c,\\\\\\\\dot c,d,\\\\\\\\dot d)$'.replaceAll('\\\\\\\\\\\\\\\\','\\\\\\\\')); txt(544,384,'The rows map the state to $y,\\\\\\\\dot y,\\\\\\\\ddot y,y^{(3)}$.'.replaceAll('\\\\\\\\\\\\\\\\','\\\\\\\\'),N,15); txt(547,441,'$\\\\\\\\mathcal{O}_{\\\\\\\\mathrm{mid}}=$'.replaceAll('\\\\\\\\\\\\\\\\','\\\\\\\\'),K,18); const bx=636,by=403; fig.path([[bx+6,by],[bx,by],[bx,by+76],[bx+6,by+76]],K.ink,'none',1.4); fig.path([[bx+103,by],[bx+109,by],[bx+109,by+76],[bx+103,by+76]],K.ink,'none',1.4); [[1,0,0,0],[0,1,0,0],[0,0,0,0],[0,0,0,0]].forEach((r,i)=>r.forEach((v,j)=>txt(bx+18+j*24,by+9+i*19,String(v),j>1?N:K,15,'middle'))); txt(767,421,'Rank $2<4$',K,18,'start','bold'); txt(767,446,'Zero columns: neither $d$',N,15); txt(767,468,'nor $\\\\\\\\dot d$ affects the reading.'.replaceAll('\\\\\\\\\\\\\\\\','\\\\\\\\'),N,15); title(40,547,'4  Move the Sensor to the Left Cart'); rig(624,210,360,N); fig.circle(285,624,5,N.fill); fig.guide([285,615],[285,584],T.ink); fig.arrow([280,584],[215,584],T.ink); sensor(210,624); fig.line([210,590],[210,607],T.ink,1.5); txt(298,584,'Midpoint → left cart',T,15); txt(40,663,'$y=c-d$: the gap now changes the reading.',K,17); txt(40,696,'$\\\\\\\\ddot y=4d,\\\\\\\\quad y^{(3)}=4\\\\\\\\dot d$'.replaceAll('\\\\\\\\\\\\\\\\','\\\\\\\\'),K,17); txt(283,696,'Rank $4$: no hidden direction.',T,15,'start','bold'); txt(40,722,'Recover $c=y+d$ and $\\\\\\\\dot c=\\\\\\\\dot y+\\\\\\\\dot d$.'.replaceAll('\\\\\\\\\\\\\\\\','\\\\\\\\'),N,15); fig.line([40,739],[498,739],N.fill,1); txt(40,758,'Or Keep Both Sensors',K,15,'start','bold'); txt(40,780,'Measure $c$ and $x_L$; their difference gives $d$.',N,15); graph(508,true);\"\n}",
+ "codeChars": 5430,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

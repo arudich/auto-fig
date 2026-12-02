@@ -1,0 +1,105 @@
+{
+ "prompt": "sb-qr",
+ "domain": "Linear algebra",
+ "passage": "Make a storyboard that explains QR factorization of a 2×2 matrix by Gram–Schmidt, geometrically. Go step by step: the two original columns as arrows, normalizing the first, removing its shadow from the second, normalizing what is left, reading the entries of R off those steps, and checking that Q times R rebuilds the original columns. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.",
+ "arm": "before-rules",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "f05403d9d70a",
+ "instructionsSha256": "099fb0f0bef44068fbced99fde134e93938877601d3b5e5d2d8a08ec8e7b0f37",
+ "instructionChars": 5949,
+ "started": "2026-12-02T21:54:22.343555+00:00",
+ "usage": {
+  "input_tokens": 1638,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 2379,
+  "output_tokens_details": {
+   "reasoning_tokens": 791
+  },
+  "total_tokens": 4017,
+  "attribution": {
+   "items": {
+    "msg_09a062a529adadfd016b10938f427087d2b4ce761828936aa1": {
+     "input_tokens": 246,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 246,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_09a062a529adadfd016b10939fd78487d2ba8214a5d3c2cda5": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 1588,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 1588
+      }
+     ]
+    },
+    "rs_09a062a529adadfd016b10939a38f887d2a41041de46df48ec": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_09a062a529adadfd016b10939fd29c87d2842472e836c65c96": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 275
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1390,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "QR Turns Shadows Into Matrix Entries",
+   "height": 650,
+   "program": "const N=colors.neutral,B=colors.blue,P=colors.purple,O=colors.orange,T=colors.teal,K=colors.black; const a=[2,2],b=[2,4],s=[3,3],u=[-1,1],z=[0,0],c=1/Math.sqrt(2),q=[c,c],v=[-c,c];\nfunction card(x,y,n,title){fig.rect({x,y,width:316,height:304,fill:'white',stroke:N.fill,rx:13});fig.circle(x+29,y+29,13,N.fill);fig.text(x+29,y+29,String(n).padStart(2,'0'),13,K,'middle','bold');fig.text(x+52,y+29,title,19,K,'start','bold');fig.line([x+17,y+51],[x+299,y+51],N.fill,1);}\nfunction plot(x,y){const at=([i,j])=>[x+102+32*i,y+211-32*j];const line=(a,b,col,width)=>fig.line(at(a),at(b),col,width);const arr=(a,b,col)=>fig.arrow(at(a),at(b),col);line([-2.05,0],[5.7,0],N,1);line([0,-0.34],[0,4.62],N,1);for(let i=-1;i<=5;i++){if(i)line([i,-.055],[i,.055],N,1);}for(let j=1;j<=4;j++)line([-.055,j],[.055,j],N,1);fig.circle(...at(z),2.4,N);return {at,line,arr};}\nfunction txt(x,y,t,col=K,size=15){fig.text(x,y,t,size,col,'start');}\nfunction foot(x,y,first,second,col=K){fig.rect({x:x+12,y:y+237,width:292,height:55,fill:N.fill,rx:8});txt(x+22,y+253,first,col);txt(x+22,y+275,second,K);}\nfunction right(g,p,d,e,col){const f=.18;const a=[p[0]+f*d[0],p[1]+f*d[1]],b=[a[0]+f*e[0],a[1]+f*e[1]],c=[p[0]+f*e[0],p[1]+f*e[1]];g.line(a,b,col,1.4);g.line(b,c,col,1.4);}\nlet x=12,y=10;card(x,y,1,'Start With Two Columns');let g=plot(x,y);g.arr(z,a,B);g.arr(z,b,B);txt(x+178,y+146,'$a_1=(2,2)$',B);txt(x+178,y+80,'$a_2=(2,4)$',B);foot(x,y,'$A=[a_1\\\\;a_2]$','Both arrows start at the origin.');\nx=342;card(x,y,2,'Make the First Arrow Unit');g=plot(x,y);g.arr(z,a,B);g.arr(z,q,P);txt(x+176,y+144,'$a_1$',B);txt(x+130,y+197,'$q_1$',P);foot(x,y,'$r_{11}=\\\\|a_1\\\\|=2\\\\sqrt{2}$','$q_1=a_1/r_{11}=(1,1)/\\\\sqrt{2}$');\nx=672;card(x,y,3,'Subtract the Shadow');g=plot(x,y);fig.guide(g.at(z),g.at(b),B);g.arr(z,s,O);g.arr(s,b,T);right(g,s,[-1,-1],[-1,1],N);txt(x+147,y+72,'$a_2$',B);txt(x+198,y+93,'$u_2=a_2-s$',T);txt(x+207,y+125,'$s=(3,3)$',O);foot(x,y,'$r_{12}=q_1\\\\cdot a_2=3\\\\sqrt{2}$','$s=r_{12}q_1$ is the shadow.');\nx=12;y=330;card(x,y,4,'Make the Remainder Unit');g=plot(x,y);g.arr(z,u,T);g.arr(z,v,T);g.arr(z,q,P);right(g,z,[-1,1],[1,1],N);txt(x+21,y+168,'$u_2$',T);txt(x+48,y+200,'$q_2$',T);txt(x+132,y+185,'$q_1$',P);txt(x+171,y+126,'Unit lengths.',K);txt(x+171,y+149,'Right angle.',K);foot(x,y,'$r_{22}=\\\\|u_2\\\\|=\\\\sqrt{2}$','$q_2=u_2/r_{22}=(-1,1)/\\\\sqrt{2}$');\nx=342;card(x,y,5,'Record the Coefficients');txt(x+22,y+74,'$Q=[q_1\\\\;q_2]$ gives the unit directions.');fig.rect({x:x+17,y:y+89,width:282,height:70,fill:N.fill,rx:8});fig.text(x+158,y+124,'$R=\\\\begin{bmatrix}2\\\\sqrt{2}&3\\\\sqrt{2}\\\\\\\\0&\\\\sqrt{2}\\\\end{bmatrix}$',22,K,'middle');txt(x+22,y+181,'$r_{11}$  First arrow’s length',P);txt(x+22,y+204,'$r_{12}$  Shadow along $q_1$',O);txt(x+22,y+227,'$r_{22}$  Remainder’s length',T);fig.line([x+17,y+245],[x+299,y+245],N.fill,1);txt(x+22,y+268,'$r_{21}=0$: no $q_2$ in the first column.');\nx=672;card(x,y,6,'Rebuild the Two Columns');g=plot(x,y);g.arr(z,s,O);g.arr(z,a,B);g.arr(s,b,T);fig.guide(g.at(z),g.at(b),B);fig.circle(...g.at(b),3.4,B);txt(x+112,y+69,'$a_2=(2,4)$',B);txt(x+166,y+164,'$a_1=(2,2)$',B);txt(x+205,y+124,'Shadow',O);txt(x+200,y+95,'Remainder',T);foot(x,y,'$2\\\\sqrt{2}q_1=(2,2)=a_1$','$3\\\\sqrt{2}q_1+\\\\sqrt{2}q_2=(2,4)=a_2$');fig.text(x+217,y+211,'$QR=A$',17,K,'middle','bold');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 17554,
+ "state": "finished",
+ "totalMs": 49252,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"QR Turns Shadows Into Matrix Entries\",\n  \"height\": 650,\n  \"program\": \"const N=colors.neutral,B=colors.blue,P=colors.purple,O=colors.orange,T=colors.teal,K=colors.black; const a=[2,2],b=[2,4],s=[3,3],u=[-1,1],z=[0,0],c=1/Math.sqrt(2),q=[c,c],v=[-c,c];\\nfunction card(x,y,n,title){fig.rect({x,y,width:316,height:304,fill:'white',stroke:N.fill,rx:13});fig.circle(x+29,y+29,13,N.fill);fig.text(x+29,y+29,String(n).padStart(2,'0'),13,K,'middle','bold');fig.text(x+52,y+29,title,19,K,'start','bold');fig.line([x+17,y+51],[x+299,y+51],N.fill,1);}\\nfunction plot(x,y){const at=([i,j])=>[x+102+32*i,y+211-32*j];const line=(a,b,col,width)=>fig.line(at(a),at(b),col,width);const arr=(a,b,col)=>fig.arrow(at(a),at(b),col);line([-2.05,0],[5.7,0],N,1);line([0,-0.34],[0,4.62],N,1);for(let i=-1;i<=5;i++){if(i)line([i,-.055],[i,.055],N,1);}for(let j=1;j<=4;j++)line([-.055,j],[.055,j],N,1);fig.circle(...at(z),2.4,N);return {at,line,arr};}\\nfunction txt(x,y,t,col=K,size=15){fig.text(x,y,t,size,col,'start');}\\nfunction foot(x,y,first,second,col=K){fig.rect({x:x+12,y:y+237,width:292,height:55,fill:N.fill,rx:8});txt(x+22,y+253,first,col);txt(x+22,y+275,second,K);}\\nfunction right(g,p,d,e,col){const f=.18;const a=[p[0]+f*d[0],p[1]+f*d[1]],b=[a[0]+f*e[0],a[1]+f*e[1]],c=[p[0]+f*e[0],p[1]+f*e[1]];g.line(a,b,col,1.4);g.line(b,c,col,1.4);}\\nlet x=12,y=10;card(x,y,1,'Start With Two Columns');let g=plot(x,y);g.arr(z,a,B);g.arr(z,b,B);txt(x+178,y+146,'$a_1=(2,2)$',B);txt(x+178,y+80,'$a_2=(2,4)$',B);foot(x,y,'$A=[a_1\\\\\\\\;a_2]$','Both arrows start at the origin.');\\nx=342;card(x,y,2,'Make the First Arrow Unit');g=plot(x,y);g.arr(z,a,B);g.arr(z,q,P);txt(x+176,y+144,'$a_1$',B);txt(x+130,y+197,'$q_1$',P);foot(x,y,'$r_{11}=\\\\\\\\|a_1\\\\\\\\|=2\\\\\\\\sqrt{2}$','$q_1=a_1/r_{11}=(1,1)/\\\\\\\\sqrt{2}$');\\nx=672;card(x,y,3,'Subtract the Shadow');g=plot(x,y);fig.guide(g.at(z),g.at(b),B);g.arr(z,s,O);g.arr(s,b,T);right(g,s,[-1,-1],[-1,1],N);txt(x+147,y+72,'$a_2$',B);txt(x+198,y+93,'$u_2=a_2-s$',T);txt(x+207,y+125,'$s=(3,3)$',O);foot(x,y,'$r_{12}=q_1\\\\\\\\cdot a_2=3\\\\\\\\sqrt{2}$','$s=r_{12}q_1$ is the shadow.');\\nx=12;y=330;card(x,y,4,'Make the Remainder Unit');g=plot(x,y);g.arr(z,u,T);g.arr(z,v,T);g.arr(z,q,P);right(g,z,[-1,1],[1,1],N);txt(x+21,y+168,'$u_2$',T);txt(x+48,y+200,'$q_2$',T);txt(x+132,y+185,'$q_1$',P);txt(x+171,y+126,'Unit lengths.',K);txt(x+171,y+149,'Right angle.',K);foot(x,y,'$r_{22}=\\\\\\\\|u_2\\\\\\\\|=\\\\\\\\sqrt{2}$','$q_2=u_2/r_{22}=(-1,1)/\\\\\\\\sqrt{2}$');\\nx=342;card(x,y,5,'Record the Coefficients');txt(x+22,y+74,'$Q=[q_1\\\\\\\\;q_2]$ gives the unit directions.');fig.rect({x:x+17,y:y+89,width:282,height:70,fill:N.fill,rx:8});fig.text(x+158,y+124,'$R=\\\\\\\\begin{bmatrix}2\\\\\\\\sqrt{2}&3\\\\\\\\sqrt{2}\\\\\\\\\\\\\\\\0&\\\\\\\\sqrt{2}\\\\\\\\end{bmatrix}$',22,K,'middle');txt(x+22,y+181,'$r_{11}$  First arrow’s length',P);txt(x+22,y+204,'$r_{12}$  Shadow along $q_1$',O);txt(x+22,y+227,'$r_{22}$  Remainder’s length',T);fig.line([x+17,y+245],[x+299,y+245],N.fill,1);txt(x+22,y+268,'$r_{21}=0$: no $q_2$ in the first column.');\\nx=672;card(x,y,6,'Rebuild the Two Columns');g=plot(x,y);g.arr(z,s,O);g.arr(z,a,B);g.arr(s,b,T);fig.guide(g.at(z),g.at(b),B);fig.circle(...g.at(b),3.4,B);txt(x+112,y+69,'$a_2=(2,4)$',B);txt(x+166,y+164,'$a_1=(2,2)$',B);txt(x+205,y+124,'Shadow',O);txt(x+200,y+95,'Remainder',T);foot(x,y,'$2\\\\\\\\sqrt{2}q_1=(2,2)=a_1$','$3\\\\\\\\sqrt{2}q_1+\\\\\\\\sqrt{2}q_2=(2,4)=a_2$');fig.text(x+217,y+211,'$QR=A$',17,K,'middle','bold');\"\n}",
+ "codeChars": 3280,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "line",
+  "rect",
+  "text"
+ ]
+}

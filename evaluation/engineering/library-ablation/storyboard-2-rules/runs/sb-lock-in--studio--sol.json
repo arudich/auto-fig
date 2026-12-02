@@ -1,0 +1,106 @@
+{
+ "prompt": "sb-lock-in",
+ "domain": "Signals and measurement",
+ "passage": "Make a storyboard that explains how a lock-in amplifier recovers a weak periodic signal buried in much larger noise. Go step by step: the noisy input, multiplying by the reference, the low-pass filter, and what happens to a component at another frequency or at the wrong phase. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.",
+ "arm": "studio",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "f05403d9d70a",
+ "instructionsSha256": "02338e3035301ffc4868a6a3a15d50ef349bd434749d3ccef6c42f8e3cc839fe",
+ "instructionChars": 6328,
+ "started": "2026-12-02T21:35:07.643512+00:00",
+ "usage": {
+  "input_tokens": 1688,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 2252,
+  "output_tokens_details": {
+   "reasoning_tokens": 655
+  },
+  "total_tokens": 3940,
+  "attribution": {
+   "items": {
+    "msg_0f90445476d80915016b108f0c833887d29fc9af0b9f320d62": {
+     "input_tokens": 208,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 208,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0f90445476d80915016b108f1ca67887d2afae73f0a0de8fcf": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 1597,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 1597
+      }
+     ]
+    },
+    "rs_0f90445476d80915016b108f18eed087d29dcfca6359eae2ec": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_0f90445476d80915016b108f1ca67c87d29efb2152d04e1f91": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 139
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1478,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "How a Lock-In Amplifier Finds a Signal",
+   "height": 712,
+   "program": "const B=colors.blue, N=colors.neutral, K=colors.black, T=colors.teal, P=colors.purple;\nconst xs=[18,345,672], cw=310, tau=2*Math.PI;\nfunction txt(x,y,s,color=K,size=16,anchor='start',weight){fig.text(x,y,s,size,color,anchor,weight);}\nfunction card(x,y,ht){fig.rect({x,y,width:cw,height:ht,fill:'#ffffff',stroke:N.fill,rx:13});}\nfunction heading(x,y,no,s){fig.circle(x+27,y,12,N.fill);txt(x+27,y,no,K,14,'middle','bold');txt(x+48,y,s,K,19,'start','bold');}\nfunction swatch(x,y,color,s){fig.line([x,y],[x+22,y],color,2.5);txt(x+30,y,s,color,14);}\nfunction plot(x,y,ht,lim){const l=x+48,r=x+290,b=y+ht,m=(y+b)/2; const at=(t,v)=>[l+(r-l)*t,m-v*ht/(2*lim)]; txt(x+17,y-15,'mV',N,14); for(const v of [-lim,0,lim]){const yy=at(0,v)[1];fig.line([l,yy],[r,yy],N.fill,v===0?1.8:1);txt(l-7,yy,String(v).replace('-','−'),N,13,'end');} for(const t of [0,0.5,1]){const xx=at(t,0)[0];fig.line([xx,y],[xx,b],N.fill,1);txt(xx,b+16,t===1?'1 s':String(t),N,13,'middle');} return {curve(fn,c,wd){let a=[];for(let i=0;i<=960;i++){const t=i/960;a.push(at(t,fn(t)));}fig.path(a,c,'none',wd);},mean(v){fig.guide(at(0,v),at(1,v),P);}};}\nconst ref=t=>Math.cos(tau*10*t), target=ref;\nconst noise=t=>6*Math.cos(tau*13*t+0.6)+4*Math.cos(tau*17*t-0.8)+3*Math.cos(tau*23*t+1.1);\nconst input=t=>target(t)+noise(t);\ntxt(20,23,'Follow a 1 mV, 10 Hz tone buried under much larger interference.',K,19,'start','bold');\nswatch(21,51,B,'10 Hz tone’s contribution');swatch(274,51,K,'Full signal');swatch(421,51,P,'Low-pass output or mean');\nxs.forEach(x=>card(x,75,311));\nheading(xs[0],101,'1','Start With the Noisy Input');heading(xs[1],101,'2','Multiply by the Reference');heading(xs[2],101,'3','Keep the Slow Part');\nfig.arrow([329,101],[343,101],N);fig.arrow([656,101],[670,101],N);\ntxt(xs[0]+17,130,'The black trace is what you measure.',K,15);\ntxt(xs[1]+17,130,'Use a unit-amplitude 10 Hz reference.',T,15);\ntxt(xs[2]+17,130,'Low-pass: take a 1 s moving average.',K,15);\nlet g=plot(xs[0],161,98,14);g.curve(input,K,1.65);g.curve(target,B,2.35);\ng=plot(xs[1],161,98,14);g.curve(t=>input(t)*ref(t),K,1.65);g.curve(t=>target(t)*ref(t),B,2.35);\ng=plot(xs[2],161,98,1);g.curve(()=>0.5,P,3);txt(xs[2]+282,173,'Scale Zoomed',N,14,'end');\nlet x=xs[0];txt(x+17,299,'Interference in this example:',K,15,'start','bold');txt(x+17,323,'6 mV at 13 Hz · 4 mV at 17 Hz',K,15);txt(x+17,346,'3 mV at 23 Hz',K,15);txt(x+17,369,'All three have larger amplitudes.',K,15);\nx=xs[1];txt(x+17,299,'$r(t)=\\\\cos(2\\\\pi\\\\cdot10t)$',T,16);txt(x+17,324,'Tone × reference =',B,15,'start','bold');txt(x+17,347,'$[0.5+0.5\\\\cos(2\\\\pi\\\\cdot20t)]\\\\,\\\\mathrm{mV}$',B,16);txt(x+17,370,'The tone now has a DC part.',B,15);\nx=xs[2];txt(x+17,299,'Every ripple makes whole cycles in 1 s.',K,15);txt(x+17,323,'The ripples average to zero.',K,15);txt(x+17,348,'DC survives: 0.5 mV',P,17,'start','bold');txt(x+17,370,'Double it to recover the 1 mV peak.',K,15);\nfig.line([19,404],[981,404],N.fill,1.5);\ntxt(20,427,'Which Tones Leave a Mean?',K,20,'start','bold');\ntxt(20,452,'Change only the 1 mV tone. Below: its product with the same 10 Hz reference, shown without interference.',K,15);\nconst cases=[{title:'Same Frequency, Same Phase',desc:'10 Hz · 0° shift',f:t=>ref(t)*ref(t),avg:0.5,note:'20 Hz ripple rides on a DC offset.'},{title:'Different Frequency',desc:'13 Hz · 0° shift',f:t=>Math.cos(tau*13*t)*ref(t),avg:0,note:'3 Hz and 23 Hz ripples cancel on average.'},{title:'Same Frequency, Wrong Phase',desc:'10 Hz · 90° shift',f:t=>Math.cos(tau*10*t+Math.PI/2)*ref(t),avg:0,note:'Only a 20 Hz ripple; no in-phase DC.'}];\ncases.forEach((d,i)=>{const x=xs[i];card(x,475,217);txt(x+16,500,d.title,K,17,'start','bold');txt(x+48,525,d.desc,B,15);const q=plot(x,552,68,1);q.curve(d.f,B,1.8);q.mean(d.avg);txt(x+17,651,'1 s mean: '+d.avg+' mV',P,16,'start','bold');txt(x+17,674,d.note,K,14);});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 17118,
+ "state": "finished",
+ "totalMs": 46526,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"How a Lock-In Amplifier Finds a Signal\",\n  \"height\": 712,\n  \"program\": \"const B=colors.blue, N=colors.neutral, K=colors.black, T=colors.teal, P=colors.purple;\\nconst xs=[18,345,672], cw=310, tau=2*Math.PI;\\nfunction txt(x,y,s,color=K,size=16,anchor='start',weight){fig.text(x,y,s,size,color,anchor,weight);}\\nfunction card(x,y,ht){fig.rect({x,y,width:cw,height:ht,fill:'#ffffff',stroke:N.fill,rx:13});}\\nfunction heading(x,y,no,s){fig.circle(x+27,y,12,N.fill);txt(x+27,y,no,K,14,'middle','bold');txt(x+48,y,s,K,19,'start','bold');}\\nfunction swatch(x,y,color,s){fig.line([x,y],[x+22,y],color,2.5);txt(x+30,y,s,color,14);}\\nfunction plot(x,y,ht,lim){const l=x+48,r=x+290,b=y+ht,m=(y+b)/2; const at=(t,v)=>[l+(r-l)*t,m-v*ht/(2*lim)]; txt(x+17,y-15,'mV',N,14); for(const v of [-lim,0,lim]){const yy=at(0,v)[1];fig.line([l,yy],[r,yy],N.fill,v===0?1.8:1);txt(l-7,yy,String(v).replace('-','−'),N,13,'end');} for(const t of [0,0.5,1]){const xx=at(t,0)[0];fig.line([xx,y],[xx,b],N.fill,1);txt(xx,b+16,t===1?'1 s':String(t),N,13,'middle');} return {curve(fn,c,wd){let a=[];for(let i=0;i<=960;i++){const t=i/960;a.push(at(t,fn(t)));}fig.path(a,c,'none',wd);},mean(v){fig.guide(at(0,v),at(1,v),P);}};}\\nconst ref=t=>Math.cos(tau*10*t), target=ref;\\nconst noise=t=>6*Math.cos(tau*13*t+0.6)+4*Math.cos(tau*17*t-0.8)+3*Math.cos(tau*23*t+1.1);\\nconst input=t=>target(t)+noise(t);\\ntxt(20,23,'Follow a 1 mV, 10 Hz tone buried under much larger interference.',K,19,'start','bold');\\nswatch(21,51,B,'10 Hz tone’s contribution');swatch(274,51,K,'Full signal');swatch(421,51,P,'Low-pass output or mean');\\nxs.forEach(x=>card(x,75,311));\\nheading(xs[0],101,'1','Start With the Noisy Input');heading(xs[1],101,'2','Multiply by the Reference');heading(xs[2],101,'3','Keep the Slow Part');\\nfig.arrow([329,101],[343,101],N);fig.arrow([656,101],[670,101],N);\\ntxt(xs[0]+17,130,'The black trace is what you measure.',K,15);\\ntxt(xs[1]+17,130,'Use a unit-amplitude 10 Hz reference.',T,15);\\ntxt(xs[2]+17,130,'Low-pass: take a 1 s moving average.',K,15);\\nlet g=plot(xs[0],161,98,14);g.curve(input,K,1.65);g.curve(target,B,2.35);\\ng=plot(xs[1],161,98,14);g.curve(t=>input(t)*ref(t),K,1.65);g.curve(t=>target(t)*ref(t),B,2.35);\\ng=plot(xs[2],161,98,1);g.curve(()=>0.5,P,3);txt(xs[2]+282,173,'Scale Zoomed',N,14,'end');\\nlet x=xs[0];txt(x+17,299,'Interference in this example:',K,15,'start','bold');txt(x+17,323,'6 mV at 13 Hz · 4 mV at 17 Hz',K,15);txt(x+17,346,'3 mV at 23 Hz',K,15);txt(x+17,369,'All three have larger amplitudes.',K,15);\\nx=xs[1];txt(x+17,299,'$r(t)=\\\\\\\\cos(2\\\\\\\\pi\\\\\\\\cdot10t)$',T,16);txt(x+17,324,'Tone × reference =',B,15,'start','bold');txt(x+17,347,'$[0.5+0.5\\\\\\\\cos(2\\\\\\\\pi\\\\\\\\cdot20t)]\\\\\\\\,\\\\\\\\mathrm{mV}$',B,16);txt(x+17,370,'The tone now has a DC part.',B,15);\\nx=xs[2];txt(x+17,299,'Every ripple makes whole cycles in 1 s.',K,15);txt(x+17,323,'The ripples average to zero.',K,15);txt(x+17,348,'DC survives: 0.5 mV',P,17,'start','bold');txt(x+17,370,'Double it to recover the 1 mV peak.',K,15);\\nfig.line([19,404],[981,404],N.fill,1.5);\\ntxt(20,427,'Which Tones Leave a Mean?',K,20,'start','bold');\\ntxt(20,452,'Change only the 1 mV tone. Below: its product with the same 10 Hz reference, shown without interference.',K,15);\\nconst cases=[{title:'Same Frequency, Same Phase',desc:'10 Hz · 0° shift',f:t=>ref(t)*ref(t),avg:0.5,note:'20 Hz ripple rides on a DC offset.'},{title:'Different Frequency',desc:'13 Hz · 0° shift',f:t=>Math.cos(tau*13*t)*ref(t),avg:0,note:'3 Hz and 23 Hz ripples cancel on average.'},{title:'Same Frequency, Wrong Phase',desc:'10 Hz · 90° shift',f:t=>Math.cos(tau*10*t+Math.PI/2)*ref(t),avg:0,note:'Only a 20 Hz ripple; no in-phase DC.'}];\\ncases.forEach((d,i)=>{const x=xs[i];card(x,475,217);txt(x+16,500,d.title,K,17,'start','bold');txt(x+48,525,d.desc,B,15);const q=plot(x,552,68,1);q.curve(d.f,B,1.8);q.mean(d.avg);txt(x+17,651,'1 s mean: '+d.avg+' mV',P,16,'start','bold');txt(x+17,674,d.note,K,14);});\"\n}",
+ "codeChars": 3815,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

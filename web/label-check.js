@@ -102,6 +102,8 @@ export function measureLabels(entries, {strokes=false}={}) {
       })).filter(label => label.text.trim() && label.box.width && label.box.height);
       const panel = {id:spec.id, labelCount:labels.length, clipped:[], overlaps:[], overlapCount:0};
       panel.covered=coveredLabels(root,labels);
+      // A value the program failed to compute, printed where a number belongs.
+      panel.broken=labels.map(label=>label.text).filter(text=>/NaN\s*[%°\d]|\d\s*NaN\b|\[object Object\]|\bundefined\s*%/.test(text));
       panels.push(panel);
       for (const {text,box,viewport} of labels) {
         if (!frames.has(viewport)) frames.set(viewport,viewportBounds(viewport,root));
@@ -144,6 +146,7 @@ export function checkPanelLayout(spec, art) {
   }
   if (panel.clipped.length) problems.push(quoted(panel.clipped[0]) + ' runs outside the panel');
   if (panel.covered.length) problems.push(quoted(panel.covered[0]) + ' is covered by later artwork');
+  if (panel.broken.length) problems.push(quoted(panel.broken[0]) + ' prints a value that was not computed');
   if (problems.length)
     throw Error('Label layout: ' + problems.join('. ') + '.');
 }

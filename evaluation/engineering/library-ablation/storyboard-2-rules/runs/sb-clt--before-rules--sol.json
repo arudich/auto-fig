@@ -1,0 +1,105 @@
+{
+ "prompt": "sb-clt",
+ "domain": "Probability and inference",
+ "passage": "Make a storyboard that explains the central limit theorem with skewed sensor errors. Start from single errors, then show how the distribution of batch means changes as the batch grows, why the skew fades, how fast the spread shrinks, and what stays skewed no matter how large the batch is. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.",
+ "arm": "before-rules",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "f05403d9d70a",
+ "instructionsSha256": "099fb0f0bef44068fbced99fde134e93938877601d3b5e5d2d8a08ec8e7b0f37",
+ "instructionChars": 5949,
+ "started": "2026-12-02T21:54:22.343203+00:00",
+ "usage": {
+  "input_tokens": 1606,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 2588,
+  "output_tokens_details": {
+   "reasoning_tokens": 897
+  },
+  "total_tokens": 4194,
+  "attribution": {
+   "items": {
+    "msg_03387f44f32aef4c016b10938f32dc87d288feca889cf11b9c": {
+     "input_tokens": 214,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 214,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_03387f44f32aef4c016b1093a6441087d285870007579dbc50": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 1691,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 1691
+      }
+     ]
+    },
+    "rs_03387f44f32aef4c016b10939c68a087d2b9ddc190104f7e87": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_03387f44f32aef4c016b1093a6324087d2aa269808ab01efd0": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 381
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1390,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Sensor Averages Lose Their Skew",
+   "height": 914,
+   "program": "const B=colors.blue,O=colors.orange,N=colors.neutral,K=colors.black; const txt=(x,y,s,z=16,c=K,a='start',bold=false)=>fig.text(x,y,s,z,c,a,bold?'bold':undefined); const card=(x,y,width,height,fill=N.fill)=>fig.rect({x,y,width,height,fill,rx:12}); const section=(y,i,title)=>{fig.circle(38,y,13,B);txt(38,y,i,14,'white','middle',true);txt(61,y,title,22,K,'start',true);};\ncard(22,12,956,81);txt(40,34,'One Sensor, One Fixed Reference',19,K,'start',true);txt(40,65,'Each independent reading has error $E=D-2$ ms; $D$ is exponential with mean 2 ms.',16);fig.line([675,24],[675,79],N,1);fig.circle(698,35,5,O);txt(712,35,'Spike S: One +6 ms Error',17,O,'start',true);txt(695,64,'Track S with the other errors netting to zero.',14);\nconst ns=[1,4,36], xs=[22,344,666], W=312; const logF=n=>{let a=0;for(let k=1;k<n;k++)a+=Math.log(k);return a;};\nfunction density(n,x,L){const t=n*(x+2)/2;if(t<0)return 0;if(n===1)return Math.exp(-t)/2;if(t===0)return 0;return n/2*Math.exp((n-1)*Math.log(t)-t-L);}\nfunction plot(n,x,top,base,width,std,mini=false){const lo=std?-3:-3,hi=std?5:8, ymax=mini?.56:std?1.08:1.30, sd=2/Math.sqrt(n), L=logF(n);const X=v=>x+(v-lo)*width/(hi-lo),Y=v=>base-(base-top)*v/ymax;const ticks=std?[-2,0,2,4]:mini?[-2,0,6]:[-2,0,2,4,6,8];if(!mini){for(const t of [.5,1]){fig.line([x,Y(t)],[x+width,Y(t)],N,0.55);txt(x-7,Y(t),String(t),12,N,'end');}}fig.guide([X(0),top],[X(0),base],N);const start=Math.max(lo,std?-Math.sqrt(n):-2), pts=[];for(let i=0;i<=240;i++){let v=start+(hi-start)*i/240;pts.push([X(v),Y(std?sd*density(n,sd*v,L):density(n,v,L))]);}fig.path([[X(start),base],...pts,[X(hi),base],[X(start),base]],'none',B.fill,0);if(std){const g=v=>Math.exp(-v*v/2)/Math.sqrt(2*Math.PI);for(let i=0;i<56;i+=2){const a=lo+(hi-lo)*i/56,b=lo+(hi-lo)*(i+1)/56;fig.line([X(a),Y(g(a))],[X(b),Y(g(b))],N.ink,1.45);}}fig.path(n===1?[[X(start),base],...pts]:pts,B.ink,'none',2.4);fig.line([x,base],[x+width,base],K,1);for(const t of ticks){fig.line([X(t),base],[X(t),base+4],K,1);txt(X(t),base+14,String(t).replace('-','−'),12,K,'middle');}const m=std?3/Math.sqrt(n):6/n;fig.circle(X(m),base,4.8,O);}\nsection(119,'1','Repeat Batches, Then Plot Their Means');txt(975,119,'Density  ·  Shared Error Scale in ms',15,N,'end');\nfor(let i=0;i<3;i++){const x=xs[i],n=ns[i];card(x,140,W,222);txt(x+17,162,['One Reading','$n=4$ Readings','$n=36$ Readings'][i],18,K,'start',true);txt(x+W-17,162,['$n=1$','Mean of 4','Mean of 36'][i],14,N,'end');plot(n,x+42,183,293,251,false);txt(x+17,326,['SD: 2 ms','SD: 1 ms','SD: ⅓ ms'][i],15,B,'start',true);fig.circle(x+22,347,4,O);txt(x+34,347,['S Alone: +6 ms','With S: +1.5 ms','With S: +⅙ ms'][i],15,O);}\nsection(390,'2','Remove the Shrinkage to Compare Shapes');fig.guide([775,390],[810,390],N.ink);txt(821,390,'Standard Normal',15,N);txt(61,414,'Same batches, measured in their own standard deviations:  $z=\\bar E/(2/\\sqrt n)$.',16);\nfor(let i=0;i<3;i++){const x=xs[i],n=ns[i];card(x,433,W,205);txt(x+17,455,['One Reading','$n=4$ Readings','$n=36$ Readings'][i],18,K,'start',true);plot(n,x+42,476,569,251,true);txt(x+17,603,['Skewness: 2','Skewness: 1','Skewness: ⅓'][i],15,B,'start',true);fig.circle(x+22,623,4,O);txt(x+34,623,['S Alone: $z=+3$','With S: $z=+1.5$','With S: $z=+0.5$'][i],15,O);}\nsection(666,'3','Separate What Changes From What Stays');\ncard(22,689,560,201);txt(40,714,'Why Spread and Skew Fade',18,K,'start',true);txt(40,742,'Independent errors add variance. Dividing the sum by $n$ gives',15);txt(40,765,'$\\mathrm{SD}(\\bar E)=2/\\sqrt n$ ms.  Four times the readings halve the spread.',15,B);fig.line([40,785],[559,785],N,1);txt(40,807,'Third moments about zero add too. After scaling to unit SD,',15);txt(40,830,'$\\mathrm{Skew}(\\bar E)=2/\\sqrt n$.',16,B);txt(40,856,'The CLT says the whole standardized shape tends to normal.',15);\ncard(594,689,384,201);txt(612,714,'Individual Errors Stay Skewed',18,K,'start',true);txt(612,739,'Even in a huge batch, one reading has',15);txt(612,759,'the original right tail (skewness 2).',15);plot(1,623,776,830,326,false,true);fig.circle(623,867,4,O);txt(635,867,'S is still +6 ms as an individual error.',15,O);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 23958,
+ "state": "finished",
+ "totalMs": 53375,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Sensor Averages Lose Their Skew\",\n  \"height\": 914,\n  \"program\": \"const B=colors.blue,O=colors.orange,N=colors.neutral,K=colors.black; const txt=(x,y,s,z=16,c=K,a='start',bold=false)=>fig.text(x,y,s,z,c,a,bold?'bold':undefined); const card=(x,y,width,height,fill=N.fill)=>fig.rect({x,y,width,height,fill,rx:12}); const section=(y,i,title)=>{fig.circle(38,y,13,B);txt(38,y,i,14,'white','middle',true);txt(61,y,title,22,K,'start',true);};\\ncard(22,12,956,81);txt(40,34,'One Sensor, One Fixed Reference',19,K,'start',true);txt(40,65,'Each independent reading has error $E=D-2$ ms; $D$ is exponential with mean 2 ms.',16);fig.line([675,24],[675,79],N,1);fig.circle(698,35,5,O);txt(712,35,'Spike S: One +6 ms Error',17,O,'start',true);txt(695,64,'Track S with the other errors netting to zero.',14);\\nconst ns=[1,4,36], xs=[22,344,666], W=312; const logF=n=>{let a=0;for(let k=1;k<n;k++)a+=Math.log(k);return a;};\\nfunction density(n,x,L){const t=n*(x+2)/2;if(t<0)return 0;if(n===1)return Math.exp(-t)/2;if(t===0)return 0;return n/2*Math.exp((n-1)*Math.log(t)-t-L);}\\nfunction plot(n,x,top,base,width,std,mini=false){const lo=std?-3:-3,hi=std?5:8, ymax=mini?.56:std?1.08:1.30, sd=2/Math.sqrt(n), L=logF(n);const X=v=>x+(v-lo)*width/(hi-lo),Y=v=>base-(base-top)*v/ymax;const ticks=std?[-2,0,2,4]:mini?[-2,0,6]:[-2,0,2,4,6,8];if(!mini){for(const t of [.5,1]){fig.line([x,Y(t)],[x+width,Y(t)],N,0.55);txt(x-7,Y(t),String(t),12,N,'end');}}fig.guide([X(0),top],[X(0),base],N);const start=Math.max(lo,std?-Math.sqrt(n):-2), pts=[];for(let i=0;i<=240;i++){let v=start+(hi-start)*i/240;pts.push([X(v),Y(std?sd*density(n,sd*v,L):density(n,v,L))]);}fig.path([[X(start),base],...pts,[X(hi),base],[X(start),base]],'none',B.fill,0);if(std){const g=v=>Math.exp(-v*v/2)/Math.sqrt(2*Math.PI);for(let i=0;i<56;i+=2){const a=lo+(hi-lo)*i/56,b=lo+(hi-lo)*(i+1)/56;fig.line([X(a),Y(g(a))],[X(b),Y(g(b))],N.ink,1.45);}}fig.path(n===1?[[X(start),base],...pts]:pts,B.ink,'none',2.4);fig.line([x,base],[x+width,base],K,1);for(const t of ticks){fig.line([X(t),base],[X(t),base+4],K,1);txt(X(t),base+14,String(t).replace('-','−'),12,K,'middle');}const m=std?3/Math.sqrt(n):6/n;fig.circle(X(m),base,4.8,O);}\\nsection(119,'1','Repeat Batches, Then Plot Their Means');txt(975,119,'Density  ·  Shared Error Scale in ms',15,N,'end');\\nfor(let i=0;i<3;i++){const x=xs[i],n=ns[i];card(x,140,W,222);txt(x+17,162,['One Reading','$n=4$ Readings','$n=36$ Readings'][i],18,K,'start',true);txt(x+W-17,162,['$n=1$','Mean of 4','Mean of 36'][i],14,N,'end');plot(n,x+42,183,293,251,false);txt(x+17,326,['SD: 2 ms','SD: 1 ms','SD: ⅓ ms'][i],15,B,'start',true);fig.circle(x+22,347,4,O);txt(x+34,347,['S Alone: +6 ms','With S: +1.5 ms','With S: +⅙ ms'][i],15,O);}\\nsection(390,'2','Remove the Shrinkage to Compare Shapes');fig.guide([775,390],[810,390],N.ink);txt(821,390,'Standard Normal',15,N);txt(61,414,'Same batches, measured in their own standard deviations:  $z=\\\\bar E/(2/\\\\sqrt n)$.',16);\\nfor(let i=0;i<3;i++){const x=xs[i],n=ns[i];card(x,433,W,205);txt(x+17,455,['One Reading','$n=4$ Readings','$n=36$ Readings'][i],18,K,'start',true);plot(n,x+42,476,569,251,true);txt(x+17,603,['Skewness: 2','Skewness: 1','Skewness: ⅓'][i],15,B,'start',true);fig.circle(x+22,623,4,O);txt(x+34,623,['S Alone: $z=+3$','With S: $z=+1.5$','With S: $z=+0.5$'][i],15,O);}\\nsection(666,'3','Separate What Changes From What Stays');\\ncard(22,689,560,201);txt(40,714,'Why Spread and Skew Fade',18,K,'start',true);txt(40,742,'Independent errors add variance. Dividing the sum by $n$ gives',15);txt(40,765,'$\\\\mathrm{SD}(\\\\bar E)=2/\\\\sqrt n$ ms.  Four times the readings halve the spread.',15,B);fig.line([40,785],[559,785],N,1);txt(40,807,'Third moments about zero add too. After scaling to unit SD,',15);txt(40,830,'$\\\\mathrm{Skew}(\\\\bar E)=2/\\\\sqrt n$.',16,B);txt(40,856,'The CLT says the whole standardized shape tends to normal.',15);\\ncard(594,689,384,201);txt(612,714,'Individual Errors Stay Skewed',18,K,'start',true);txt(612,739,'Even in a huge batch, one reading has',15);txt(612,759,'the original right tail (skewness 2).',15);plot(1,623,776,830,326,false,true);fig.circle(623,867,4,O);txt(635,867,'S is still +6 ms as an individual error.',15,O);\"\n}",
+ "codeChars": 4108,
+ "helpers": [
+  "circle",
+  "guide",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

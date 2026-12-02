@@ -1,0 +1,46 @@
+{
+ "title": "Same Storyboards After the Fraction and Plain-Words Rules: Sol, With a Control",
+ "question": "With the two rules added after storyboard-1 in the contract, does Sol stop writing divisions with a slash, and does it state the worked example in plain words, on the same six prompts?",
+ "plan": {
+  "recorded": "2026-12-02, before any draw",
+  "complaints": [
+   "division written with a slash (item 13, two notes)",
+   "setup text that is hard to understand (item 14, two notes)"
+  ],
+  "layer": "drawing standards, read by the drawer in the contract",
+  "arms": "studio contract of commit 66d0efe; Sol only (the default drawer); one draw per prompt",
+  "prompts": "The six prompts of storyboard-1, unchanged.",
+  "baseline": "Sol's six figures in storyboard-1: 6 labels with a slash division in 4 of 6 figures.",
+  "criteria": [
+   "labels with a slash division, counted by the layout audit",
+   "typeset fractions in the command, counted",
+   "figure on first draw, phrases below 14, headline length, overlaps and cut text",
+   "the setup text of each figure, quoted, with Claude's reading of whether it follows item 14"
+  ],
+  "advancement": "A mechanical count can show that the drawer follows the fraction rule. It cannot show that the reader finds the equations easier. The plain-words reading is Claude's and is not a reader judgment.",
+  "reader": "These are redraws of prompts the reader has scored. They are not shown for a score unless Claude judges a change major.",
+  "spendLimit": "No Claude draws.",
+  "control": {
+   "recorded": "2026-12-02, after the six draws under the rules were inspected and before any control draw",
+   "why": "The six draws under the rules showed one rejected command, one figure with black cards and one with a value printed as NaN. One draw per prompt cannot tell a rule effect from run-to-run variation.",
+   "arm": "before-rules: the contract of commit 2500471 (the contract storyboard-1 used, sha256 099fb0f0bef44068...), kept whole in contracts/before-rules.frozen.md; Sol; one draw per prompt; renderer of commit 8b9b87a for both arms.",
+   "criteria": "The same counts as the rules arm: figure on first draw, audit flags (overlaps, crossed, broken values), slash divisions, and Claude's reading of the pixels for missing or incorrect central evidence.",
+   "limit": "Two draws per prompt across storyboard-1 and this control, against one draw under the rules. A difference of one or two figures is within what variation can produce."
+  }
+ },
+ "findings": [
+  "Fraction rule. Labels that write a division with a slash: storyboard-1 6 in 4 of 6 figures; control (old contract, drawn now) 7 in 3 of 6; under the rules 0 in 6. Typeset fractions in the command: 0 in both old-contract sets; 20 under the rules, in 4 of 6 commands (clt 5, em 5, observability 4, qr 6). The other two figures show no division.",
+  "Plain-words rule, Claude's reading and not a reader judgment. Under the rules all six figures open with a sentence that names the thing and what to follow: 'Follow a 1 mV, 10 Hz tone buried under much larger interference.'; 'Seven points on a line. Follow point P at x = 3 through both methods.'; 'A 3 m rod at steady state, with no heat generated inside. Follow node 1 from the mesh to its solved temperature.'; 'Start with a matrix whose columns are (3,4) and (2,6). Follow the second column's shadow.'; 'Follow the spring midpoint on two free-sliding carts. Each cart is 1 kg; the spring is 2 N/m and 4 m at rest.'; 'Each ping has an independent timing error: subtract 2 ms from a right-skewed wait that averages 2 ms. The wait is exponential. Errors average 0 ms; follow one reading that is +4 ms late.' The control opens three of six with symbols, for example 'Each independent reading has error E = D − 2 ms; D is exponential with mean 2 ms.' and 'Let x1, x2 be displacements from the rest positions −2, +2 m. Midpoint M = (x1+x2)/2; ...'. The clt setup under the rules is still the densest of the six.",
+  "First draw under the rules, with the renderer of 66d0efe. No figure: qr (a matrix written in raw TeX lost its row break and the command was rejected). Unreadable: fem (six cards drawn solid black; Sol gave the card rectangle an outline and no fill). Incorrect central evidence: em (the worked point's split is printed 'NaN% Blue NaN% Orange' in two frames; the program passed the wrong value). Harder to read: lock-in (a unit label moved onto the top grid line), clt (a key bar runs through a caption), em (a tall fraction of sums touches the line above). Clear: observability.",
+  "Control, same renderer question asked of the commands: 6 of 6 commands accepted, no printed NaN, no audit flag. Its fem command also has one rectangle with an outline and no fill, so the black fill is not an effect of the rules. No saved Sol command in pilot-4, pilot-5 or storyboard-1 has one.",
+  "Renderer repairs in 8b9b87a, each with a test: a raw-TeX matrix keeps its rows (qr renders on replay); an outlined rectangle is not filled; a sentence that runs just past its card is fitted inside it (qr); stacked lines that only share a strip of their boxes keep their places (lock-in); a formula's box counts as ink for the label mover (em). Across all 174 saved ablation commands the audit's overlaps fall from 8 to 6 and no figure gains one; two older figures each have one more label outlined over a pale grid line.",
+  "Still wrong after the repairs: em prints NaN (the studio's label check now reports it; nothing repairs it); em has one line on a card border; clt has a key bar through a caption; fem has a formula touching the next label and two brackets that abut.",
+  "Time and size, six draws each: rules median 61 s and 3,000 output tokens; control median 53 s and 2,830; storyboard-1 median 55 s and 2,712. The contract is 88 tokens longer. No phrase below 14 and no headline over 39 characters in any set."
+ ],
+ "limits": [
+  "One draw per prompt in each arm. The rejection and the NaN each happened once; six draws cannot tell a rule effect from variation.",
+  "The plain-words reading is Claude's. No reader has seen these figures.",
+  "Typeset fractions are drawn at about 70% of the label size. Whether the reader finds them large enough is unknown."
+ ],
+ "inference": "Both rules change what Sol draws in the direction the reader asked for: no slash divisions, and a setup sentence that says what to follow. The round also shows that Sol's first draws are not free of serious defects: three of six needed a repair or are wrong, against none noticed in the eighteen figures the reader scored. Two of the three causes were renderer traps and are closed. A wrong computed value is now reported in the studio and is not repaired."
+}

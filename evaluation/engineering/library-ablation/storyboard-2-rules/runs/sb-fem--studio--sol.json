@@ -1,0 +1,104 @@
+{
+ "prompt": "sb-fem",
+ "domain": "Physical and computational engineering",
+ "passage": "Make a storyboard that explains how the finite element method turns heat conduction in a rod into a matrix equation. Go step by step: split the rod into elements, the hat functions, one element's small stiffness matrix, assembling the elements into the global matrix through shared nodes, applying the end temperatures, and the solved temperature profile. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.",
+ "arm": "studio",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "f05403d9d70a",
+ "instructionsSha256": "02338e3035301ffc4868a6a3a15d50ef349bd434749d3ccef6c42f8e3cc839fe",
+ "instructionChars": 6328,
+ "started": "2026-12-02T21:35:07.644416+00:00",
+ "usage": {
+  "input_tokens": 1706,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 3159,
+  "output_tokens_details": {
+   "reasoning_tokens": 718
+  },
+  "total_tokens": 4865,
+  "attribution": {
+   "items": {
+    "msg_0a152d13e647b9ba016b108f0c808087d290097b39d26a0fc6": {
+     "input_tokens": 226,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 226,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0a152d13e647b9ba016b108f1cf4cc87d2ab4f1ccf0ae2b972": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 2441,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 2441
+      }
+     ]
+    },
+    "rs_0a152d13e647b9ba016b108f18690887d29c47a0229228198a": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_0a152d13e647b9ba016b108f1ce1fc87d29ff2aa2a7bee6071": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 202
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1478,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "How Rod Heat Flow Becomes a Matrix",
+   "height": 826,
+   "program": "const C=colors, B=C.black, G=C.neutral, T=C.teal, O=C.orange, U=C.blue;\nconst X=[72,183,294,405];\nfunction card(x,y,height,n,title){fig.rect({x,y,width:470,height,stroke:G.fill,rx:12});fig.rect({x:x+17,y:y+15,width:30,height:30,fill:G.fill,rx:7});fig.text(x+32,y+30,n,15,B,'middle','bold');fig.text(x+59,y+30,title,21,B,'start','bold');fig.line([x+17,y+51],[x+453,y+51],G.fill,1);return {x,y};}\nfunction text(p,x,y,s,size=15,c=B,a='start',weight){fig.text(p.x+x,p.y+y,s,size,c,a,weight);}\nfunction line(p,x,y,u,v,c=G,d=1){fig.line([p.x+x,p.y+y],[p.x+u,p.y+v],c,d);}\nfunction dot(p,x,y,r,c){fig.circle(p.x+x,p.y+y,r,c);}\nfunction shade(p,x,y,w,h,c){fig.rect({x:p.x+x,y:p.y+y,width:w,height:h,fill:c.fill,rx:6});}\nfunction matrix(p,x,y,rows,dx,dy,hot){const r=rows.length,c=rows[0].length,L=x-dx/2,R=x+(c-.5)*dx,top=y-14,bot=y+(r-1)*dy+14;for(const [a,b] of [[L,L+7],[R,R-7]]){line(p,b,top,a,top,B,1.5);line(p,a,top,a,bot,B,1.5);line(p,a,bot,b,bot,B,1.5);}rows.forEach((row,i)=>row.forEach((v,j)=>{const on=hot&&hot(i,j);if(on)shade(p,x+j*dx-15,y+i*dy-12,30,24,T);text(p,x+j*dx,y+i*dy,'$'+v+'$',18,on?T:B,'middle',on?'bold':undefined);}));}\n\nconst a=card(20,10,224,'01','Split the Rod');\ntext(a,22,71,'A 3 m rod at steady state, with no heat generated inside.');\ntext(a,22,94,'Follow node 1 from the mesh to its solved temperature.',15,T);\nshade(a,X[0],131,X[3]-X[0],16,G);\nfor(let i=0;i<3;i++){line(a,X[i],139,X[i+1],139,B,2);text(a,(X[i]+X[i+1])/2,119,'Element '+(i+1),14,B,'middle');}\nX.forEach((x,i)=>{const c=i===1?T:i===0||i===3?O:B;dot(a,x,139,5,c);text(a,x,164,'Node '+i,14,c,'middle',i===1?'bold':undefined);text(a,x,187,i+' m',14,G,'middle');});\ntext(a,72,209,'90 °C',15,O,'middle','bold');text(a,405,209,'30 °C',15,O,'middle','bold');text(a,238,209,'Each element is 1 m long.',14,B,'middle');\n\nconst b=card(510,10,224,'02','Give Each Node a Hat');\ntext(b,22,71,'Each hat is 1 at its own node and 0 at the others.');\nline(b,54,157,426,157,G,1.4);text(b,49,157,'0',13,G,'end');text(b,49,103,'1',13,G,'end');\nfig.guide([b.x+56,b.y+103],[b.x+420,b.y+103],G);\nline(b,X[0],103,X[1],157,G,2);line(b,X[1],157,X[2],103,G,2);line(b,X[2],103,X[3],157,G,2);line(b,X[2],157,X[3],103,G,2);\nline(b,X[0],157,X[1],103,T,3.5);line(b,X[1],103,X[2],157,T,3.5);\nX.forEach((x,i)=>{dot(b,x,157,3,i===1?T:G);text(b,x,175,''+i,13,i===1?T:G,'middle');text(b,x,90,'$N_'+i+'$',15,i===1?T:G,'middle');});\ntext(b,427,175,'Node',13,G,'start');\ntext(b,22,201,'$T(x)=T_0N_0+T_1N_1+T_2N_2+T_3N_3$',16,B);\ntext(b,449,201,'$N_1$ spans both neighbors.',14,T,'end');\n\nconst c=card(20,248,280,'03','Build One Element Matrix');\ntext(c,22,72,String.raw`Element 1: $L_e=1\\,\\mathrm{m}$ and $kA=2\\,\\mathrm{W\\,m/K}$.`);\nline(c,72,105,294,105,U,3);dot(c,72,105,5,O);dot(c,294,105,5,T);text(c,72,123,'Node 0',14,O,'middle');text(c,294,123,'Node 1',14,T,'middle');\ntext(c,183,93,'1 m',14,U,'middle');\ntext(c,22,148,String.raw`The two hat slopes here are $-1$ and $+1\\,\\mathrm{m}^{-1}$.`,15,B);\ntext(c,22,191,String.raw`$K^{(1)}_{ij}=\\int_e kA\\,N'_iN'_j\\,dx$`,17,B);\ntext(c,236,191,'$=$',19,B,'middle');\nmatrix(c,281,177,[['2','-2'],['-2','2']],49,29,(i,j)=>i===1&&j===1);\ntext(c,371,191,'W/K',14,G);\ntext(c,22,238,'Slope products couple the two end temperatures.',15,B);\ntext(c,22,260,'Same length and material → same matrix for all 3 elements.',14,B);\n\nconst d=card(510,248,280,'04','Add at Shared Nodes');\ntext(d,22,72,'Place each small matrix at its two global node numbers:');\ntext(d,22,94,'$(0,1)$   +   $(1,2)$   +   $(2,3)$',16,B);\nfor(let i=0;i<4;i++){text(d,159+i*52,119,''+i,13,i===1?T:G,'middle');text(d,115,142+i*27,''+i,13,i===1?T:G,'middle');}\ntext(d,63,183,'$K=$',20,B,'middle');\nmatrix(d,159,142,[['2','-2','0','0'],['-2','4','-2','0'],['0','-2','4','-2'],['0','0','-2','2']],52,27,(i,j)=>i===1&&j===1);\ntext(d,354,183,'W/K',14,G);\ntext(d,22,249,'Node 1 gets $K_{11}=2+2=4$ from elements 1 and 2.',15,T);\n\nconst e=card(20,542,270,'05','Apply the End Temperatures');\ntext(e,22,72,'Fix $T_0=90$ °C and $T_3=30$ °C.',16,O);\ntext(e,22,97,'Keep the two interior heat-balance rows.',15,B);\ntext(e,22,124,'Node 1: $-2(90)+4T_1-2T_2=0$',16,T);\ntext(e,22,152,'Move known terms to the right:',15,B);\nmatrix(e,71,180,[['4','-2'],['-2','4']],51,28,(i,j)=>i===0&&j===0);\nmatrix(e,156,180,[['T_1'],['T_2']],50,28,(i,j)=>i===0);\ntext(e,201,194,'$=$',19,B,'middle');\nmatrix(e,258,180,[['180'],['60']],67,28);\ntext(e,311,194,'$=$',19,B,'middle');\nmatrix(e,386,180,[['2(90)'],['2(30)']],101,28);\ntext(e,22,246,'Only the two interior temperatures are unknown.',15,B);\n\nconst f=card(510,542,270,'06','Read the Solved Profile');\ntext(f,22,72,'Solving gives $T_1=70$ °C and $T_2=50$ °C.',16,B);\ntext(f,23,93,'$T$ (°C)',14,B);\nconst yy=[111,145,179,213];\nline(f,72,101,72,225,G,1.4);line(f,72,225,424,225,G,1.4);\nyy.forEach((y,i)=>{line(f,68,y,72,y,G,1);text(f,61,y,''+(90-20*i),13,i===1?T:G,'end');if(i>0)fig.guide([f.x+73,f.y+y],[f.x+X[i],f.y+y],i===1?T:G);});\nX.forEach((x,i)=>{line(f,x,225,x,230,G,1);text(f,x,241,''+i,13,i===1?T:G,'middle');});\nline(f,X[0],yy[0],X[3],yy[3],U,3);\nX.forEach((x,i)=>dot(f,x,yy[i],i===1?6:4.5,i===1?T:i===0||i===3?O:B));\ntext(f,199,133,'Node 1: 70 °C',14,T,'start','bold');text(f,445,241,'$x$ (m)',14,B,'end');\ntext(f,237,257,'The temperature drops 20 °C across each element.',14,B,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 17328,
+ "state": "finished",
+ "totalMs": 64828,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"How Rod Heat Flow Becomes a Matrix\",\n  \"height\": 826,\n  \"program\": \"const C=colors, B=C.black, G=C.neutral, T=C.teal, O=C.orange, U=C.blue;\\nconst X=[72,183,294,405];\\nfunction card(x,y,height,n,title){fig.rect({x,y,width:470,height,stroke:G.fill,rx:12});fig.rect({x:x+17,y:y+15,width:30,height:30,fill:G.fill,rx:7});fig.text(x+32,y+30,n,15,B,'middle','bold');fig.text(x+59,y+30,title,21,B,'start','bold');fig.line([x+17,y+51],[x+453,y+51],G.fill,1);return {x,y};}\\nfunction text(p,x,y,s,size=15,c=B,a='start',weight){fig.text(p.x+x,p.y+y,s,size,c,a,weight);}\\nfunction line(p,x,y,u,v,c=G,d=1){fig.line([p.x+x,p.y+y],[p.x+u,p.y+v],c,d);}\\nfunction dot(p,x,y,r,c){fig.circle(p.x+x,p.y+y,r,c);}\\nfunction shade(p,x,y,w,h,c){fig.rect({x:p.x+x,y:p.y+y,width:w,height:h,fill:c.fill,rx:6});}\\nfunction matrix(p,x,y,rows,dx,dy,hot){const r=rows.length,c=rows[0].length,L=x-dx/2,R=x+(c-.5)*dx,top=y-14,bot=y+(r-1)*dy+14;for(const [a,b] of [[L,L+7],[R,R-7]]){line(p,b,top,a,top,B,1.5);line(p,a,top,a,bot,B,1.5);line(p,a,bot,b,bot,B,1.5);}rows.forEach((row,i)=>row.forEach((v,j)=>{const on=hot&&hot(i,j);if(on)shade(p,x+j*dx-15,y+i*dy-12,30,24,T);text(p,x+j*dx,y+i*dy,'$'+v+'$',18,on?T:B,'middle',on?'bold':undefined);}));}\\n\\nconst a=card(20,10,224,'01','Split the Rod');\\ntext(a,22,71,'A 3 m rod at steady state, with no heat generated inside.');\\ntext(a,22,94,'Follow node 1 from the mesh to its solved temperature.',15,T);\\nshade(a,X[0],131,X[3]-X[0],16,G);\\nfor(let i=0;i<3;i++){line(a,X[i],139,X[i+1],139,B,2);text(a,(X[i]+X[i+1])/2,119,'Element '+(i+1),14,B,'middle');}\\nX.forEach((x,i)=>{const c=i===1?T:i===0||i===3?O:B;dot(a,x,139,5,c);text(a,x,164,'Node '+i,14,c,'middle',i===1?'bold':undefined);text(a,x,187,i+' m',14,G,'middle');});\\ntext(a,72,209,'90 °C',15,O,'middle','bold');text(a,405,209,'30 °C',15,O,'middle','bold');text(a,238,209,'Each element is 1 m long.',14,B,'middle');\\n\\nconst b=card(510,10,224,'02','Give Each Node a Hat');\\ntext(b,22,71,'Each hat is 1 at its own node and 0 at the others.');\\nline(b,54,157,426,157,G,1.4);text(b,49,157,'0',13,G,'end');text(b,49,103,'1',13,G,'end');\\nfig.guide([b.x+56,b.y+103],[b.x+420,b.y+103],G);\\nline(b,X[0],103,X[1],157,G,2);line(b,X[1],157,X[2],103,G,2);line(b,X[2],103,X[3],157,G,2);line(b,X[2],157,X[3],103,G,2);\\nline(b,X[0],157,X[1],103,T,3.5);line(b,X[1],103,X[2],157,T,3.5);\\nX.forEach((x,i)=>{dot(b,x,157,3,i===1?T:G);text(b,x,175,''+i,13,i===1?T:G,'middle');text(b,x,90,'$N_'+i+'$',15,i===1?T:G,'middle');});\\ntext(b,427,175,'Node',13,G,'start');\\ntext(b,22,201,'$T(x)=T_0N_0+T_1N_1+T_2N_2+T_3N_3$',16,B);\\ntext(b,449,201,'$N_1$ spans both neighbors.',14,T,'end');\\n\\nconst c=card(20,248,280,'03','Build One Element Matrix');\\ntext(c,22,72,String.raw`Element 1: $L_e=1\\\\,\\\\mathrm{m}$ and $kA=2\\\\,\\\\mathrm{W\\\\,m/K}$.`);\\nline(c,72,105,294,105,U,3);dot(c,72,105,5,O);dot(c,294,105,5,T);text(c,72,123,'Node 0',14,O,'middle');text(c,294,123,'Node 1',14,T,'middle');\\ntext(c,183,93,'1 m',14,U,'middle');\\ntext(c,22,148,String.raw`The two hat slopes here are $-1$ and $+1\\\\,\\\\mathrm{m}^{-1}$.`,15,B);\\ntext(c,22,191,String.raw`$K^{(1)}_{ij}=\\\\int_e kA\\\\,N'_iN'_j\\\\,dx$`,17,B);\\ntext(c,236,191,'$=$',19,B,'middle');\\nmatrix(c,281,177,[['2','-2'],['-2','2']],49,29,(i,j)=>i===1&&j===1);\\ntext(c,371,191,'W/K',14,G);\\ntext(c,22,238,'Slope products couple the two end temperatures.',15,B);\\ntext(c,22,260,'Same length and material → same matrix for all 3 elements.',14,B);\\n\\nconst d=card(510,248,280,'04','Add at Shared Nodes');\\ntext(d,22,72,'Place each small matrix at its two global node numbers:');\\ntext(d,22,94,'$(0,1)$   +   $(1,2)$   +   $(2,3)$',16,B);\\nfor(let i=0;i<4;i++){text(d,159+i*52,119,''+i,13,i===1?T:G,'middle');text(d,115,142+i*27,''+i,13,i===1?T:G,'middle');}\\ntext(d,63,183,'$K=$',20,B,'middle');\\nmatrix(d,159,142,[['2','-2','0','0'],['-2','4','-2','0'],['0','-2','4','-2'],['0','0','-2','2']],52,27,(i,j)=>i===1&&j===1);\\ntext(d,354,183,'W/K',14,G);\\ntext(d,22,249,'Node 1 gets $K_{11}=2+2=4$ from elements 1 and 2.',15,T);\\n\\nconst e=card(20,542,270,'05','Apply the End Temperatures');\\ntext(e,22,72,'Fix $T_0=90$ °C and $T_3=30$ °C.',16,O);\\ntext(e,22,97,'Keep the two interior heat-balance rows.',15,B);\\ntext(e,22,124,'Node 1: $-2(90)+4T_1-2T_2=0$',16,T);\\ntext(e,22,152,'Move known terms to the right:',15,B);\\nmatrix(e,71,180,[['4','-2'],['-2','4']],51,28,(i,j)=>i===0&&j===0);\\nmatrix(e,156,180,[['T_1'],['T_2']],50,28,(i,j)=>i===0);\\ntext(e,201,194,'$=$',19,B,'middle');\\nmatrix(e,258,180,[['180'],['60']],67,28);\\ntext(e,311,194,'$=$',19,B,'middle');\\nmatrix(e,386,180,[['2(90)'],['2(30)']],101,28);\\ntext(e,22,246,'Only the two interior temperatures are unknown.',15,B);\\n\\nconst f=card(510,542,270,'06','Read the Solved Profile');\\ntext(f,22,72,'Solving gives $T_1=70$ °C and $T_2=50$ °C.',16,B);\\ntext(f,23,93,'$T$ (°C)',14,B);\\nconst yy=[111,145,179,213];\\nline(f,72,101,72,225,G,1.4);line(f,72,225,424,225,G,1.4);\\nyy.forEach((y,i)=>{line(f,68,y,72,y,G,1);text(f,61,y,''+(90-20*i),13,i===1?T:G,'end');if(i>0)fig.guide([f.x+73,f.y+y],[f.x+X[i],f.y+y],i===1?T:G);});\\nX.forEach((x,i)=>{line(f,x,225,x,230,G,1);text(f,x,241,''+i,13,i===1?T:G,'middle');});\\nline(f,X[0],yy[0],X[3],yy[3],U,3);\\nX.forEach((x,i)=>dot(f,x,yy[i],i===1?6:4.5,i===1?T:i===0||i===3?O:B));\\ntext(f,199,133,'Node 1: 70 °C',14,T,'start','bold');text(f,445,241,'$x$ (m)',14,B,'end');\\ntext(f,237,257,'The temperature drops 20 °C across each element.',14,B,'middle');\"\n}",
+ "codeChars": 5281,
+ "helpers": [
+  "circle",
+  "guide",
+  "line",
+  "rect",
+  "text"
+ ]
+}
