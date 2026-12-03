@@ -1,6 +1,8 @@
 """Read library-ablation studies for the results page: one record per attempt, plus the reader's notes."""
 import json
 import re
+
+import defect_marks
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -24,12 +26,26 @@ def _tokens(usage):
                 output=read('output_tokens'))
 
 
+def _marks(folder, run):
+    """What the machine check found in one exported figure, or None when it was not checked or its PNG is older than the renderer."""
+    path = folder / 'figures' / (run + '.marks.json')
+    found = json.loads(path.read_text()) if path.exists() else None
+    return found if found and not found.get('stale') else None
+
+
 def study(name):
     folder = _study(name)
     runs = []
     for path in sorted((folder / 'runs').glob('*.json')):
         r = json.loads(path.read_text())
+        found, first = _marks(folder, path.stem), _marks(folder, Path(r.get('retryOf') or '').stem)
         runs.append(dict(
+            # The check's findings with their boxes on the PNG; for a redraw, what became of each finding of its first draw.
+            marks=found and [{k: d[k] for k in ('level', 'kind', 'message', 'box')} for d in found['defects']],
+            plateHeight=found and found['height'],
+            outcome=defect_marks.outcome(first, found) if found and first else None,
+            retryOf=Path(r['retryOf']).stem if r.get('retryOf') else None,
+            reported=(r.get('defects') or []) + (r.get('softDefects') or []) if r.get('retryOf') else None,
             run=path.stem, prompt=r['prompt'], domain=r.get('domain'), passage=r['passage'], arm=r['arm'],
             model='claude' if r['model'].startswith('claude') else 'sol', modelId=r['model'], effort=r.get('effort'),
             state=r.get('state'), error=r.get('error'), figure=bool(r.get('commands')),

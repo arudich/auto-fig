@@ -42,7 +42,8 @@ def _texts(node, dx, dy, clip, out):
             box = text_box(child.attrib, label) if label.strip() else None
             if box:
                 box = (box[0] + PAD[0] + dx, box[1] + PAD[1] + dy, box[2] - PAD[0] + dx, box[3] - PAD[1] + dy)
-            out.append(dict(label=label, box=box, clip=clip, size=float(child.get('font-size') or 0)))
+            out.append(dict(label=label, box=box, clip=clip, size=float(child.get('font-size') or 0),
+                            crossed=child.get('paint-order') == 'stroke'))
 
 
 # A slash with a bracketed group, a root or a norm beside it is a division the reader must parse by eye.
@@ -85,13 +86,16 @@ def audit(svg, headline=''):
         return {edge: round(amount) for edge, amount in past.items() if amount > 2}
     clipped = [item['label'] for item in boxed if cut(item)]
     overlaps, joined, soft = [], [], []
-    soft += [dict(kind='clipped', label=item['label'], past=cut(item)) for item in boxed if cut(item)]
+    place = lambda *boxes: [round(v, 1) for v in (min(b[0] for b in boxes), min(b[1] for b in boxes),
+                                                  max(b[2] for b in boxes), max(b[3] for b in boxes))]
+    at = lambda item: place(item['box']) if item['box'] else None
+    soft += [dict(kind='clipped', label=item['label'], past=cut(item), box=at(item)) for item in boxed if cut(item)]
     wordless = lambda label: not any(ch.isalpha() for ch in label)   # Digits and separators, as in 00|01.
     for i, a in enumerate(boxed):
         for b in boxed[i + 1:]:
             if labels_run_together(a['box'], b['box']) and not (wordless(a['label']) and wordless(b['label'])):
                 joined.append([a['label'], b['label']])
-                soft.append(dict(kind='joined', labels=[a['label'], b['label']],
+                soft.append(dict(kind='joined', labels=[a['label'], b['label']], box=place(a['box'], b['box']),
                                  gap=round(max(a['box'][0], b['box'][0]) - min(a['box'][2], b['box'][2]))))
             w = min(a['box'][2], b['box'][2]) - max(a['box'][0], b['box'][0])
             h = min(a['box'][3], b['box'][3]) - max(a['box'][1], b['box'][1])
@@ -101,7 +105,7 @@ def audit(svg, headline=''):
             formulas = a.get('formula', 0) + b.get('formula', 0)
             if (formulas or w * h > .12 * smaller) and labels_collide(a['box'], b['box'], formulas):
                 overlaps.append([a['label'], b['label']])
-                soft.append(dict(kind='overlap', labels=[a['label'], b['label']], across=round(w), down=round(h)))
+                soft.append(dict(kind='overlap', labels=[a['label'], b['label']], across=round(w), down=round(h), box=place(a['box'], b['box'])))
     def leaves(box):   # The bordered card the label mostly lies in and crosses, if there is one.
         area = (box[2] - box[0]) * (box[3] - box[1])
         return next((c for c in cards if min(box[2], c[2]) > max(box[0], c[0]) and (c[2] - c[0]) * (c[3] - c[1]) >= 6 * area
@@ -110,19 +114,19 @@ def audit(svg, headline=''):
     def measured(item):   # What a drawer needs to repair it: the label's size, the room it has, and how far it sticks out.
         box, c = item['box'], leaves(item['box'])
         past = dict(left=c[0] - box[0], top=c[1] - box[1], right=box[2] - c[2], bottom=box[3] - c[3])
-        return dict(label=item['label'], width=round(box[2] - box[0]), height=round(box[3] - box[1]),
+        return dict(label=item['label'], box=at(item), width=round(box[2] - box[0]), height=round(box[3] - box[1]),
                     frameWidth=round(c[2] - c[0]), frameHeight=round(c[3] - c[1]),
                     room=round(c[2] - 6 - box[0]) if past['right'] > 1 else round(box[2] - c[0] - 6) if past['left'] > 1 else None,
                     past={edge: round(amount) for edge, amount in past.items() if amount > 1})
     counts = [len(re.findall(r"[^\W_]+(?:['’.-][^\W_]+)*", item['label'])) for item in items]
     crossed = [''.join(node.itertext()) for node in root.iter(SVG + 'text') if node.get('paint-order') == 'stroke']
-    soft += [dict(kind='crossed', label=label) for label in crossed]
-    soft += [dict(kind='shrunk', label=item['label'], percent=round(100 * item['shrunk']),
+    soft += [dict(kind='crossed', label=item['label'], box=at(item)) for item in items if item.get('crossed')]
+    soft += [dict(kind='shrunk', label=item['label'], percent=round(100 * item['shrunk']), box=at(item),
                   width=round((item['box'][2] - item['box'][0]) / item['shrunk']), height=round((item['box'][3] - item['box'][1]) / item['shrunk']))
              for item in items if item.get('shrunk') and item['shrunk'] < VISIBLE_SHRINK and item['box']]
-    soft += [dict(kind='small', label=item['label'], size=round(item['size'], 1)) for item, count in zip(items, counts)
+    soft += [dict(kind='small', label=item['label'], size=round(item['size'], 1), box=at(item)) for item, count in zip(items, counts)
              if count >= 3 and 0 < item.get('size', 0) < READING_SIZE]
-    soft += [dict(kind='slash', label=item['label']) for item in items if SLASH_DIVISION.search(item['label'])]
+    soft += [dict(kind='slash', label=item['label'], box=at(item)) for item in items if SLASH_DIVISION.search(item['label'])]
     if len(headline) > HEADLINE_LIMIT:
         soft.append(dict(kind='headline', label=headline, chars=len(headline)))
     return dict(overlaps=overlaps, clipped=clipped, crossed=crossed, labels=len(items),
@@ -130,6 +134,9 @@ def audit(svg, headline=''):
                 headlineChars=len(headline), longHeadline=len(headline) > HEADLINE_LIMIT,
                 slashDivisions=[item['label'] for item in items if SLASH_DIVISION.search(item['label'])],
                 brokenValues=[item['label'] for item in items if BROKEN_VALUE.search(item['label'])],
+                brokenMeasured=[dict(label=item['label'], box=at(item)) for item in items if BROKEN_VALUE.search(item['label'])],
+                view=[left, top, *(view[2:] if len(view) == 4 else (width, height))],
+                places=[[item['label'], at(item)] for item in boxed],
                 outside=[item['label'] for item in boxed if leaves(item['box'])], joined=joined,
                 outsideMeasured=[measured(item) for item in boxed if leaves(item['box'])], soft=soft,
                 shrunk=[item['label'] for item in items if item.get('shrunk')])
@@ -156,10 +163,17 @@ def hard_defects(command=None, rejection=None):
     if rejection is not None:
         reason = ' '.join(str(rejection).split())[:300]
         return ['The renderer could not draw the program, so there is no figure. Reason: ' + reason]
-    found = audit_command(command) or {}
+    return [item['message'] for item in _hard(audit_command(command) or {})]
+
+
+def _hard(found):
     quoted = lambda label: '"' + ' '.join(label.split())[:90] + '"'
-    messages = ['The label ' + quoted(label) + ' shows a value that the program did not compute. Compute the value and write the number.'
-                for label in dict.fromkeys(found.get('brokenValues', []))]
+    seen, defects = set(), []
+    for item in found.get('brokenMeasured', []):
+        if item['label'] not in seen:
+            seen.add(item['label'])
+            defects.append(dict(level='hard', kind='value', labels=[item['label']], box=item['box'], message='The label ' + quoted(item['label'])
+                                + ' shows a value that the program did not compute. Compute the value and write the number.'))
     seen = set()
     for item in found.get('outsideMeasured', []):
         if item['label'] in seen:
@@ -174,8 +188,8 @@ def hard_defects(command=None, rejection=None):
                      'Make the text that short, or put it on two lines inside the frame.')
         else:
             text += ' Move the label inside the frame, or give the frame the room.'
-        messages.append(text)
-    return messages
+        defects.append(dict(level='hard', kind='outside', labels=[item['label']], box=item['box'], message=text))
+    return defects
 
 
 SOFT_LIMIT = 8   # A long list hides the defects that matter; the rest are counted.
@@ -187,17 +201,24 @@ def soft_defects(command=None, found=None):
     These do not fail a figure. The drawer gets them so that it can adjust the figure in the same retry.
     FOUND is an audit result, for a caller that has one already.
     """
-    found = found if found is not None else audit_command(command) or {}
+    defects = _soft(found if found is not None else audit_command(command) or {})
+    messages = [item['message'] for item in defects[:SOFT_LIMIT]]
+    if len(defects) > SOFT_LIMIT:
+        messages.append(f'{len(defects) - SOFT_LIMIT} more defects of these kinds are in the figure.')
+    return messages
+
+
+def _soft(found):
     quoted = lambda label: '"' + ' '.join(label.split())[:70] + '"'
     edges = lambda past: ' and '.join(f'the {edge} edge of its drawing area by {amount} units' for edge, amount in past.items())
     outside = set(found.get('outside', []))
-    messages = []
+    defects = {}
     for item in found.get('soft', []):
         kind, label = item['kind'], quoted(item.get('label', ''))
         pair = ' and '.join(quoted(l) for l in item.get('labels', []))
         if item.get('label') in outside and kind in ('clipped', 'shrunk'):
             continue   # The hard message already gives this label's measurements.
-        messages.append(dict(
+        message = dict(
             overlap=lambda: f"The labels {pair} overlap by {item['across']} units across and {item['down']} units down. Move one of them clear of the other.",
             joined=lambda: f"The labels {pair} are on one line with a gap of {item['gap']} units. Leave 8 units or more between them.",
             clipped=lambda: f"The label {label} is cut off. It passes {edges(item['past'])}. Move it inside or make it shorter.",
@@ -206,8 +227,22 @@ def soft_defects(command=None, found=None):
                             f"frame, so the renderer drew it at {item['percent']}% of its size. Give the formula that room and keep its size."),
             small=lambda: f"The phrase {label} is at size {item['size']:g}. Write a phrase at size {READING_SIZE} or larger.",
             slash=lambda: f"The label {label} writes a division with a slash. Typeset it as a fraction.",
-            headline=lambda: f"The headline has {item['chars']} characters. One line holds {HEADLINE_LIMIT}. Make it shorter.")[kind]())
-    messages = list(dict.fromkeys(messages))
-    if len(messages) > SOFT_LIMIT:
-        messages = messages[:SOFT_LIMIT] + [f'{len(messages) - SOFT_LIMIT} more defects of these kinds are in the figure.']
-    return messages
+            headline=lambda: f"The headline has {item['chars']} characters. One line holds {HEADLINE_LIMIT}. Make it shorter.")[kind]()
+        # Two marks with one sentence are one defect to the drawer; the first one's place stands for both.
+        defects.setdefault(message, dict(level='soft', kind=kind, labels=item.get('labels') or [item.get('label', '')],
+                                         box=item.get('box'), message=message))
+    return list(defects.values())
+
+
+def report(command=None, found=None):
+    """Every defect the check finds in one figure, hard ones first, each with the place it concerns.
+
+    Each entry has level ('hard' or 'soft'), kind, labels, message (the sentence the drawer gets) and
+    box, the canvas rectangle [x0, y0, x1, y1] around the labels. A long headline has no box in the
+    canvas. The result also gives the canvas view and the box of every label, so that a later draw of
+    the same figure can be searched for the same labels.
+    """
+    found = found if found is not None else audit_command(command)
+    if not found:
+        return None
+    return dict(defects=_hard(found) + _soft(found), view=found['view'], places=found['places'])

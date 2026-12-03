@@ -51,7 +51,7 @@ def report_art(panel, images):
     return ET.tostring(root,encoding='unicode')
 
 
-def export(report, output, first=False, *, layout=None, stroke_audit=False):
+def export(report, output, first=False, *, layout=None, stroke_audit=False, placement=None):
     scene={}
     for command in report['commands']:
         if command['op']=='panel':
@@ -106,6 +106,20 @@ audit.content = btoa(Array.from(new TextEncoder().encode(JSON.stringify(measureL
 document.head.append(audit);
 """.replace('AUDIT_OPTIONS',json.dumps({'strokes':stroke_audit}))
             code = code.replace("plate.download('figure','png');", probe + "\nplate.download('figure','png');")
+        if placement is not None:
+            # Where the plate put the headline and each panel, in its own units. The plate is 1000 units wide.
+            probe = """
+const placed = document.createElement('meta');
+placed.name = 'autofig-placement';
+const rows = [...document.querySelectorAll('svg > g > text')].filter(t => t.getAttribute('font-weight') === '700' &&
+  Number(t.getAttribute('font-size')) >= 30 && t.getAttribute('x') === '38').map(t => t.getBBox());
+placed.content = btoa(JSON.stringify({height: plate.height,
+  images: [...document.querySelectorAll('svg image')].map(i => ['x','y','width','height'].map(k => Number(i.getAttribute(k)))),
+  headline: rows.length ? [Math.min(...rows.map(b => b.x)), Math.min(...rows.map(b => b.y)),
+                           Math.max(...rows.map(b => b.x + b.width)), Math.max(...rows.map(b => b.y + b.height))] : null}));
+document.head.append(placed);
+"""
+            code = code.replace("plate.download('figure','png');", probe + "\nplate.download('figure','png');")
         page=tmp/'figure.html'
         page.write_text('<meta charset="utf-8"><body><svg></svg><script>'+code+'</script>')
         dom=tmp/'rendered.html'
@@ -149,6 +163,11 @@ document.head.append(audit);
             if not audit:
                 raise ValueError('Browser did not return label measurements.')
             layout.update(method='vector label bounds v1', panels=json.loads(base64.b64decode(audit[1])))
+        if placement is not None:
+            placed = re.search(rb'<meta name="autofig-placement" content="([A-Za-z0-9+/=]+)">',dom.read_bytes())
+            if not placed:
+                raise ValueError('Browser did not return the figure placement.')
+            placement.update(json.loads(base64.b64decode(placed[1])))
         output.write_bytes(base64.b64decode(match[1],validate=True))
 
 
