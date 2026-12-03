@@ -50,6 +50,7 @@ def _texts(node, dx, dy, clip, out):
 SLASH_DIVISION = re.compile(r'[)}\]‖|]\s*/|/\s*(?:[({\[‖|√]|\\(?!,|;|!|\s))')
 # A value the program failed to compute, printed as it is.
 BROKEN_VALUE = re.compile(r'\bNaN|\bundefined\b|\[object ')
+VISIBLE_SHRINK = .9   # A formula drawn at 90% or more of its size reads the same; a redraw for it made the formula smaller.
 READING_SIZE = 14     # The standards ask for a phrase at this size or larger.
 HEADLINE_LIMIT = 50   # About 55 characters fit on one line above the figure; the reader asked for one line.
 
@@ -118,7 +119,7 @@ def audit(svg, headline=''):
     soft += [dict(kind='crossed', label=label) for label in crossed]
     soft += [dict(kind='shrunk', label=item['label'], percent=round(100 * item['shrunk']),
                   width=round((item['box'][2] - item['box'][0]) / item['shrunk']), height=round((item['box'][3] - item['box'][1]) / item['shrunk']))
-             for item in items if item.get('shrunk') and item['box']]
+             for item in items if item.get('shrunk') and item['shrunk'] < VISIBLE_SHRINK and item['box']]
     soft += [dict(kind='small', label=item['label'], size=round(item['size'], 1)) for item, count in zip(items, counts)
              if count >= 3 and 0 < item.get('size', 0) < READING_SIZE]
     soft += [dict(kind='slash', label=item['label']) for item in items if SLASH_DIVISION.search(item['label'])]
@@ -202,7 +203,7 @@ def soft_defects(command=None, found=None):
             clipped=lambda: f"The label {label} is cut off. It passes {edges(item['past'])}. Move it inside or make it shorter.",
             crossed=lambda: f"A line or curve passes through the label {label}. Move the label off the line.",
             shrunk=lambda: (f"The formula {label} is {item['width']} units wide and {item['height']} units high at its size. That was too wide for its "
-                            f"frame, so the renderer drew it at {item['percent']}% of its size. Give it that room, or write it at a smaller size."),
+                            f"frame, so the renderer drew it at {item['percent']}% of its size. Give the formula that room and keep its size."),
             small=lambda: f"The phrase {label} is at size {item['size']:g}. Write a phrase at size {READING_SIZE} or larger.",
             slash=lambda: f"The label {label} writes a division with a slash. Typeset it as a fraction.",
             headline=lambda: f"The headline has {item['chars']} characters. One line holds {HEADLINE_LIMIT}. Make it shorter.")[kind]())

@@ -86,5 +86,14 @@ class LayoutAuditTests(unittest.TestCase):
         box=text_box({'x':'40','y':'210','transform':'rotate(-90 40 210)','text-anchor':'middle','dominant-baseline':'middle','font-size':'15'},'Across the Valley')
         self.assertLess(box[2]-box[0],30);self.assertGreater(box[3]-box[1],100)
 
+    def test_a_formula_drawn_slightly_smaller_is_not_reported_and_a_visible_shrink_is(self):
+        # A live redraw answered a report of 94% by writing the formula at 87%. Only a shrink a reader can see is reported.
+        svg=lambda scale:('<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="200"><g role="img" aria-label="$a+b$">'
+                          f'<path d="M0 0L200 0L200 20Z" transform="translate(40 80) scale({scale} -{scale})"/></g></svg>')
+        self.assertEqual(layout_audit.soft_defects(found=layout_audit.audit(svg(.94))),[])
+        found=layout_audit.soft_defects(found=layout_audit.audit(svg(.8)))
+        self.assertEqual(found,['The formula "$a+b$" is 200 units wide and 20 units high at its size. That was too wide for its frame, '
+                                'so the renderer drew it at 80% of its size. Give the formula that room and keep its size.'])
+
 if __name__=='__main__':
     unittest.main()
