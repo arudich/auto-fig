@@ -920,6 +920,8 @@ class VectorTests(unittest.TestCase):
         lines=[n for n in root.iter() if n.tag.endswith('text')]
         self.assertEqual(' '.join(''.join(n.itertext()) for n in lines),'Subtract the shadow from the second column: the leftover is perpendicular.')
         self.assertEqual(len(lines),2)
+        # The second-line code once replaced the figure's width, and the trimmed figure got a viewBox no browser can read.
+        self.assertRegex(root.get('viewBox'),r'^0 \d+ 1000 \d+$')
         for n in lines:
             self.assertLessEqual(text_box(n.attrib,''.join(n.itertext()))[2]-3,332-5)
             self.assertGreaterEqual(float(n.get('font-size')),14)

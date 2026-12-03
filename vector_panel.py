@@ -521,12 +521,12 @@ def finish_svg(svg, width, height, *, trim):
             continue
         card = min(held, key=lambda c: (c[2] - c[0]) * (c[3] - c[1]))
         room = card[2] - 6 - left
-        def width(text, at):
+        def span(text, at):
             measured = text_box(dict(node.attrib, **{'font-size': str(at)}), text)
             return measured[2] - measured[0] - 6
         for at in dict.fromkeys((size, max(min(size, READING_SIZE), size * .9))):
-            first = next((i for i in range(len(words) - 1, 0, -1) if width(' '.join(words[:i]), at) <= room), 0)
-            if first and width(' '.join(words[first:]), at) <= room:
+            first = next((i for i in range(len(words) - 1, 0, -1) if span(' '.join(words[:i]), at) <= room), 0)
+            if first and span(' '.join(words[first:]), at) <= room:
                 break
         else:
             continue
@@ -535,7 +535,7 @@ def finish_svg(svg, width, height, *, trim):
         middle = (box[1] + box[3]) / 2
         under = [f for f in fills if overlap(box, f)]
         for up, down in ((-pitch / 2, pitch / 2), (0, pitch), (-pitch, 0)):
-            boxes = [(left, middle + shift - tall / 2, left + width(line, at), middle + shift + tall / 2) for line, shift in zip(lines, (up, down))]
+            boxes = [(left, middle + shift - tall / 2, left + span(line, at), middle + shift + tall / 2) for line, shift in zip(lines, (up, down))]
             block = (left, boxes[0][1], max(boxes[0][2], boxes[1][2]), boxes[1][3])
             inner = (block[0] + 2, block[1] + 2, block[2] - 2, block[3] - 2)
             if (card[1] <= block[1] and block[3] <= card[3]
