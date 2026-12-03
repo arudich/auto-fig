@@ -3,6 +3,9 @@ const $=id=>document.getElementById(id);
 const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n;};
 const ARMS={studio:'Studio contract (refined core + approved rules)',current:'Block contract',core3:'Refined core + compute line',core2:'Refined core',core:'Short core',primitives:'Primitives only'};
 const MODELS={claude:'Claude',sol:'Sol'};
+// A study can draw an arm of its own, such as a frozen earlier contract. It is shown under the study's label or its own name.
+const armName=a=>data?.notes?.armLabels?.[a]||ARMS[a]||a;
+const armsOf=runs=>[...new Set([...Object.keys(ARMS),...runs.map(r=>r.arm)])].filter(a=>runs.some(r=>r.arm===a));
 const GRADES={clear:'clear',harder:'harder to read',missing:'missing evidence',none:'no figure'};
 const median=v=>{const s=[...v].sort((a,b)=>a-b);return s.length?(s[(s.length-1)>>1]+s[s.length>>1])/2:null;};
 const fmt=n=>n==null?'—':Math.round(n).toLocaleString('en-US');
@@ -32,7 +35,7 @@ async function load(study){
 
 function summary(){
   const live=data.runs.filter(r=>!r.replayOf), grades=data.notes.grades||{};
-  const arms=Object.keys(ARMS).filter(a=>live.some(r=>r.arm===a));
+  const arms=armsOf(live);
   const rows=[];
   for(const model of Object.keys(MODELS))for(const arm of arms){
     const v=live.filter(r=>r.model===model&&r.arm===arm);if(!v.length)continue;
@@ -49,7 +52,7 @@ function summary(){
   const bar=(row,k,text)=>{const td=el('td',{className:'num'});td.append(el('span',{className:'bar'}),text);td.firstChild.style.width=Math.round(90*(row[k]||0)/max(k))+'px';return td;};
   const head=el('tr',{},...['Drawer','Contract','Figure on first draw','After renderer fixes (offline replay)','Clear (my reading)','Your glance score (out of 5)','Seconds','Output tokens','Input tokens','Code characters','Claude cost per draw'].map(t=>el('th',{textContent:t})));
   $('summary').replaceChildren(head,...rows.map((r,i)=>el('tr',{className:r.model+(i&&rows[i-1].model!==r.model?' gap':'')},
-    el('td',{textContent:MODELS[r.model]}),el('td',{textContent:ARMS[r.arm]}),
+    el('td',{textContent:MODELS[r.model]}),el('td',{textContent:armName(r.arm)}),
     el('td',{className:'num',textContent:`${r.figures} of ${r.n}`}),
     el('td',{className:'num',textContent:r.replayed?`${r.figures+r.replayed} of ${r.n}`:'—'}),
     el('td',{className:'num',textContent:r.graded?`${r.clear} of ${r.graded}`:'not graded'}),
@@ -68,7 +71,7 @@ function figure(run,label){
 function cell(run,replay){
   const box=el('div',{className:'cell'}), grades=data.notes.grades||{};
   if(!run)return el('div',{className:'cell'},el('div',{className:'nofig',textContent:'Not run'}));
-  const label=`${MODELS[run.model]}, ${ARMS[run.arm]}, ${run.prompt}`;
+  const label=`${MODELS[run.model]}, ${armName(run.arm)}, ${run.prompt}`;
   box.append(run.hasPng?figure(run,label):el('div',{className:'nofig',textContent:'No figure. '+why(run)}));
   const g=grades[run.run], meta=el('div',{className:'meta'});
   if(run.replayOf)meta.append('Renderer replay of the saved command in '+run.replayOf+'. The numbers below are from the original draw.',el('br'));
@@ -91,7 +94,7 @@ function cell(run,replay){
 function prompts(){
   // A replay whose source draw is in another study is shown as its own figure.
   const live=data.runs.filter(r=>!r.replayOf||!data.runs.some(s=>s.run+'.json'===r.replayOf));
-  const arms=Object.keys(ARMS).filter(a=>live.some(r=>r.arm===a));
+  const arms=armsOf(live);
   const ids=[...new Set(live.map(r=>r.prompt))];
   $('prompts').replaceChildren(...ids.map(id=>{
     const mine=live.filter(r=>r.prompt===id), first=mine[0];
@@ -110,7 +113,7 @@ function prompts(){
       return section;
     }
     grid.style.setProperty('--arms',arms.length);
-    grid.append(el('span'),...arms.map(a=>el('span',{className:'head',textContent:ARMS[a].toUpperCase()})));
+    grid.append(el('span'),...arms.map(a=>el('span',{className:'head',textContent:armName(a).toUpperCase()})));
     for(const model of models){
       grid.append(el('span',{className:'side',textContent:MODELS[model]}),...arms.map(arm=>{
         return pair(mine.find(r=>r.model===model&&r.arm===arm));
@@ -123,13 +126,13 @@ function prompts(){
 
 function judge(id,runs){
   const select=el('select',{ariaLabel:'Best figure'},el('option',{value:'',textContent:'Best figure (optional)'}),
-    ...runs.filter(r=>r.hasPng).map(r=>el('option',{value:r.run,textContent:`${MODELS[r.model]} · ${ARMS[r.arm]}`})),
+    ...runs.filter(r=>r.hasPng).map(r=>el('option',{value:r.run,textContent:`${MODELS[r.model]} · ${armName(r.arm)}`})),
     el('option',{value:'none',textContent:'None of them works'}));
   const note=el('textarea',{rows:2,maxLength:4000,placeholder:'Your notes on these figures, in your own words'});
   const status=el('span',{className:'status'}), saved=el('div',{className:'saved'});
   const show=()=>saved.replaceChildren(...data.judgments.filter(j=>j.prompt===id).map(j=>{
     const run=runs.find(r=>r.run===j.choice);
-    return el('p',{},el('b',{textContent:(run?`${MODELS[run.model]} · ${ARMS[run.arm]}`:j.choice==='none'?'None works':'Note')+': '}),j.note);
+    return el('p',{},el('b',{textContent:(run?`${MODELS[run.model]} · ${armName(run.arm)}`:j.choice==='none'?'None works':'Note')+': '}),j.note);
   }));
   const form=el('form',{className:'judge'},select,note,el('button',{className:'primary',textContent:'Save note'}),status);
   form.onsubmit=async event=>{
