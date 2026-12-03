@@ -111,3 +111,26 @@ def audit_command(command):
         return None
     from vector_panel import vector
     return audit(vector(command), str(command.get('headline', '')))
+
+
+RETRY_REQUEST = ('The machine check found the defects listed in recent. Correct them and send the complete figure again. '
+                 'Keep the parts that work.')
+
+
+def hard_defects(command=None, rejection=None):
+    """The defects that justify one more draw, each as a sentence the drawer can act on.
+
+    A rejected command has no figure. A drawn command is checked for a printed NaN and for a
+    label that still crosses its frame after the renderer's repairs.
+    """
+    if rejection is not None:
+        reason = ' '.join(str(rejection).split())[:300]
+        return ['The renderer could not draw the program, so there is no figure. Reason: ' + reason]
+    found = audit_command(command) or {}
+    quoted = lambda label: '"' + ' '.join(label.split())[:90] + '"'
+    return (['The label ' + quoted(label) + ' shows a value that the program did not compute. Compute the value and write the number.'
+             for label in dict.fromkeys(found.get('brokenValues', []))]
+            + ['The label ' + quoted(label) + ' is too long for its frame and crosses the frame border. '
+               'Make the text shorter, or put it on two lines inside the frame.'
+               for label in dict.fromkeys(found.get('outside', []))])
+

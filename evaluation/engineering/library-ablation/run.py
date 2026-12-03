@@ -49,18 +49,18 @@ def cost(usage):
     return sum((usage.get(key) or 0) * price for key, price in PRICE.items()) / 1e6
 
 
-def attempt(study, prompt, arm, model, effort, cap, thinking=False):
+def attempt(study, prompt, arm, model, effort, cap, thinking=False, context=None, extra=None):
     out = study / 'runs' / f"{prompt['id']}--{arm}--{model}.json"
     if out.exists():
         return json.loads(out.read_text())
-    context = harness.input_context([], [], prompt['prompt'], prompt['prompt'], compact=True)
-    instructions = contract(study, arm)
+    context = context or harness.input_context([], [], prompt['prompt'], prompt['prompt'], compact=True)
+    instructions = contract(study, 'studio' if extra else arm)
     name = CLAUDE_MODEL if model == 'claude' else DEFAULT_MODEL
     record = dict(prompt=prompt['id'], domain=prompt['domain'], passage=prompt['prompt'], arm=arm, model=name,
                   effort=effort if model == 'claude' else 'default', harnessRevision=harness.revision(),
                   instructionsSha256=hashlib.sha256(instructions.encode()).hexdigest(),
                   instructionChars=len(instructions), started=datetime.now(timezone.utc).isoformat(),
-                  usage={}, commands=[], rejected=[])
+                  usage={}, commands=[], rejected=[], **(extra or {}))
     if model == 'claude':
         with SPEND:
             if spent[0] >= cap:
@@ -134,6 +134,55 @@ def replay(study):
               [r['message'][:160] for r in record['rejected']], flush=True)
 
 
+def render(raw):
+    """Draw a saved model reply with today's renderer: (commands, rejection messages)."""
+    commands, rejected = [], []
+    with RENDER:
+        try:
+            for event in app.events(iter([raw]), scene=[], recover_commands=True):
+                if event['type'] == 'command':
+                    commands.append(event['command'])
+                elif event['type'] == 'rejected':
+                    rejected.append(event['message'])
+        except Exception as error:
+            rejected.append(str(error) or type(error).__name__)
+    return commands, rejected
+
+
+def retry(study, repeats, workers):
+    """Draw each case in STUDY/cases.json again, with the machine check's defects as the only added message.
+
+    A case names a saved first draw. Its defects come from today's renderer, or, for a case marked
+    recordedRejection, from the rejection the draw received when it was made.
+    """
+    import layout_audit
+    jobs = []
+    for case in json.loads((study / 'cases.json').read_text()):
+        source = json.loads((study.parent / case['study'] / 'runs' / (case['run'] + '.json')).read_text())
+        commands, rejected = render(source['rawOutput'])
+        if case.get('recordedRejection'):
+            defects = layout_audit.hard_defects(rejection=source['rejected'][0]['message'])
+            scene, recent = [], defects + ['The rejected command: ' + json.dumps(source['rejected'][0]['command'], ensure_ascii=False)]
+            shown = dict(commands=[], rejected=source['rejected'])
+        else:
+            defects = layout_audit.hard_defects(commands[0]) if commands else layout_audit.hard_defects(rejection=(rejected or ['No command.'])[0])
+            scene, recent = commands, defects
+            shown = dict(commands=commands, rejected=[dict(command={}, message=m) for m in rejected] if not commands else [])
+        first = study / 'runs' / f"{case['id']}--first--sol.json"
+        first.parent.mkdir(parents=True, exist_ok=True)
+        first.write_text(json.dumps(dict(source, prompt=case['id'], arm='first', copiedFrom=case['study'] + '/' + case['run'],
+                                         defects=defects, checkedWith=harness.revision(), **shown), ensure_ascii=False, indent=1))
+        if not defects:
+            print(case['id'], 'has no defect with this renderer; not retried', flush=True)
+            continue
+        context = harness.input_context(recent, scene, layout_audit.RETRY_REQUEST, source['passage'], compact=True)
+        prompt = dict(id=case['id'], domain=source.get('domain'), prompt=source['passage'])
+        for letter in 'abcdef'[:repeats]:
+            jobs.append((prompt, 'retry-' + letter, context, dict(retryOf=first.name, defects=defects)))
+    with ThreadPoolExecutor(workers) as pool:
+        list(pool.map(lambda job: attempt(study, job[0], job[1], 'sol', 'default', 0, context=job[2], extra=job[3]), jobs))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('study', type=Path)
@@ -144,11 +193,14 @@ def main():
     parser.add_argument('--effort', default='medium')
     parser.add_argument('--cap', type=float, default=3.0, help='Stop new Claude draws after this many dollars.')
     parser.add_argument('--workers', type=int, default=6)
+    parser.add_argument('--retry', type=int, metavar='N', help='Redraw the cases in STUDY/cases.json N times each with the machine check\'s defects. Sol only.')
     parser.add_argument('--thinking', action='store_true',
                         help="Diagnostic: also save Claude's summarized thinking. Keep such runs out of timing claims.")
     args = parser.parse_args()
     if args.replay:
         return replay(args.study)
+    if args.retry:
+        return retry(args.study, args.retry, args.workers)
     # A study can carry its own prompts, such as storyboard versions of bank topics.
     local = args.study / 'prompts.json'
     bank = {p['id']: p for p in json.loads((local if local.exists() else ROOT / 'evaluation/engineering/prompts.json').read_text())}

@@ -1,0 +1,29 @@
+{
+ "title": "One Automatic Retry After a Hard Defect: Sol",
+ "question": "The drawer writes one program and never sees the result. When the machine check finds a hard defect, does one more draw that carries the check's exact message give a correct figure, and what does it cost?",
+ "armLabels": {
+  "first": "First draw, as saved",
+  "retry-a": "Retry A",
+  "retry-b": "Retry B"
+ },
+ "plan": {
+  "recorded": "2026-12-03, before any retry draw",
+  "readerApproval": "yes let's test it.  That should be much faster than a reviewer right?",
+  "difficulty": "A figure with no picture, a value printed as NaN, or a sentence that runs out of its frame fails the reader before anything else matters. The drawer cannot see any of the three.",
+  "layer": "drawing harness: one more draw after the renderer and its repairs, only when the machine check reports a hard defect",
+  "trigger": "no figure; a label that prints NaN or undefined; a label or formula still across its frame border after the renderer's repairs",
+  "triggerRate": "With the renderer of bfb4b9d, 6 of 102 saved Sol first draws trigger: 3 of 16 in equations-1, 1 of 12 in storyboard-2-rules, 1 of 6 in storyboard-1, 1 of 17 in pilot-1, none in 51 others. No saved Sol draw is without a figure under this renderer.",
+  "cases": "All six saved Sol first draws that trigger today (one printed NaN, five labels across a frame border). Two more, reported apart: the two commands that were rejected when drawn, retried with the rejection they received then. Today's renderer draws both, so they test whether Sol repairs a program from an error message, not a present defect.",
+  "retry": "Today's studio contract. The request holds the original question, the first drawing as the scene (for a rejection, the rejected command), and one sentence for each defect. Sol, two retries for each case, to see variation.",
+  "criteria": [
+   "a figure is drawn",
+   "each defect named in the message is gone (audit)",
+   "no new hard defect",
+   "overlaps and crossed labels before and after",
+   "Claude's reading: the central evidence of the first draw is kept; what else changed",
+   "seconds and output tokens of the retry"
+  ],
+  "advancement": "Propose the retry as part of the default draw if at least two thirds of the retries end with no hard defect and none loses central evidence. The reader decides. Sixteen retries on eight cases support a first estimate only.",
+  "cost": "No Claude draws. Each retry is one more Sol draw."
+ }
+}

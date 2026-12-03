@@ -42,5 +42,21 @@ class LayoutAuditTests(unittest.TestCase):
         self.assertEqual(found['overlaps'],[['Orange mean 4.75 and width 1.06','$\\mu_k$']])
         self.assertEqual(found['brokenValues'],['P: NaN% Blue'])
 
+    def test_hard_defects_are_sentences_the_drawer_can_act_on(self):
+        command=dict(kind='vector',height=260,headline='Split One Point',program="""
+            fig.rect({x:20,y:20,width:300,height:200,stroke:colors.neutral.ink,fill:'none'});
+            fig.rect({x:330,y:20,width:300,height:200,stroke:colors.neutral.ink,fill:'none'});
+            fig.text(40,60,'P: NaN% Blue',18,colors.blue,'start','bold');
+            fig.text(40,100,'First unit arrow',16,colors.black,'start');
+            fig.text(40,125,'Divide by the length and keep the direction of the column.',16,colors.black,'start');
+            fig.text(40,150,'Second unit arrow',16,colors.black,'start');""")
+        found=layout_audit.hard_defects(command)
+        self.assertEqual(len(found),2)
+        self.assertIn('"P: NaN% Blue" shows a value that the program did not compute',found[0])
+        self.assertIn('is too long for its frame and crosses the frame border',found[1])
+        clean=dict(kind='vector',height=200,headline='Split One Point',program="fig.text(40,60,'P: 33% Blue',18,colors.blue,'start','bold');")
+        self.assertEqual(layout_audit.hard_defects(clean),[])
+        self.assertIn('no figure',layout_audit.hard_defects(rejection='ParseException: Expected end of text')[0])
+
 if __name__=='__main__':
     unittest.main()
