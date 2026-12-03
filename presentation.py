@@ -1,5 +1,6 @@
 """Apply a compact presentation edit against the displayed scene."""
 import json
+import re
 
 from figures import TONES, words
 from evidence_frames import FRAME_VIEW_FIELDS
@@ -77,6 +78,35 @@ def edit_composition(panel, command):
     return dict(updated, blocks=blocks)
 
 
+ESCAPED_BACKSLASH = re.compile(r'\\u005[cC]')   # A backslash that the drawer wrote as its escape.
+BACKSLASHES = re.compile(r'\\+')
+
+
+def as_written(program, find, put):
+    """Return an edit anchor and its replacement in the form the program uses for backslashes.
+
+    A drawer copies a formula as it reads, or escapes its backslashes once more than the program does.
+    When the anchor is absent, but one place in the program differs from it only in the number of
+    backslashes, by one factor in every run, that place is the anchor. A replacement written the same
+    way as the anchor gets the same change.
+    """
+    if find in program or '\\' not in find:
+        return find, put
+    plain = ESCAPED_BACKSLASH.sub(lambda _: '\\', find)
+    places = list(re.finditer(r'(\\+)'.join(re.escape(part) for part in BACKSLASHES.split(plain)), program))
+    if len(places) != 1:
+        return find, put
+    factors = {len(there) / len(here) for here, there in zip(BACKSLASHES.findall(plain), places[0].groups())}
+    if len(factors) != 1:
+        return find, put
+    factor = factors.pop()
+    if plain == find and factor != 1:
+        if any(len(run) * factor % 1 for run in BACKSLASHES.findall(put)):
+            return find, put
+        put = BACKSLASHES.sub(lambda m: '\\' * int(len(m[0]) * factor), put)
+    return places[0][0], put
+
+
 def edited_panels(command, scene, previous_vector_edit=None):
     target = command.get('id', '*')
     panels = [p for p in scene.values() if p.get('op') == 'panel' and target in ('*', p['id'])]
@@ -107,10 +137,7 @@ def edited_panels(command, scene, previous_vector_edit=None):
                 raise ValueError('Each vector edit needs a nonempty find string and a replacement string.')
             if edit['find'] not in program and (edit['find'],edit['put']) in acknowledged:
                 continue
-            find,put=edit['find'],edit['put']
-            if find not in program and '\\' in find and program.count(find.replace('\\','\\\\'))==1:
-                # The drawer copied a formula as it reads. The program holds each of its backslashes escaped.
-                find,put=find.replace('\\','\\\\'),put.replace('\\','\\\\')
+            find,put=as_written(program,edit['find'],edit['put'])
             if program.count(find)!=1:
                 shown=find if len(find)<=80 else find[:77]+'...'
                 raise ValueError(f'Vector edit anchor must occur exactly once in the current program. The anchor {json.dumps(shown,ensure_ascii=False)} '

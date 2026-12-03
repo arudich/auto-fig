@@ -26,6 +26,16 @@ class VisualRevisionTests(unittest.TestCase):
         raw=dict(panel,program="fig.text(40,60,String.raw`$\\frac{a}{b}$`,18);")
         kept=edited_panels(dict(op='editVector',id='a',edits=[dict(find='\\frac{a}{b}',put='\\frac{b}{a}')]),{'a':raw})[0]
         self.assertEqual(kept['program'],"fig.text(40,60,String.raw`$\\frac{b}{a}$`,18);")
+        # retry-3, cache-stride-headline-slash head-c: the anchor wrote each backslash as \; its replacement was plain.
+        cache=dict(panel,program="fig.text(16,58,`Line index = $\\\\lfloor \\\\mathrm{address}/${n}\\\\rfloor$`,16);")
+        escaped=dict(op='editVector',id='a',edits=[dict(find='$\\u005c\\u005clfloor \\u005c\\u005cmathrm{address}/${n}\\u005c\\u005crfloor$',
+                                                         put='$\\\\left\\\\lfloor \\\\frac{\\\\mathrm{address}}{${n}}\\\\right\\\\rfloor$')])
+        self.assertEqual(edited_panels(escaped,{'a':cache})[0]['program'],
+                         "fig.text(16,58,`Line index = $\\\\left\\\\lfloor \\\\frac{\\\\mathrm{address}}{${n}}\\\\right\\\\rfloor$`,16);")
+        # Runs that differ by different factors are not one way of writing the same text.
+        mixed=dict(panel,program="fig.text(16,58,'$\\\\alpha\\\\\\\\beta$',16);")
+        with self.assertRaisesRegex(ValueError,'occurs 0 times'):
+            edited_panels(dict(op='editVector',id='a',edits=[dict(find='\\alpha\\beta',put='x')]),{'a':mixed})
         # A rejected anchor is named with its count, so that the drawer can copy a longer one.
         with self.assertRaisesRegex(ValueError,r'The anchor "\$x\$" occurs 2 times\. Copy a longer fragment that occurs once\.'):
             edited_panels(dict(op='editVector',id='a',edits=[dict(find='$x$',put='$y$')]),{'a':panel})
