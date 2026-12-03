@@ -910,6 +910,21 @@ class VectorTests(unittest.TestCase):
                          [r'Line index = $\left\lfloor \frac{\mathrm{address}}{4}\right\rfloor \;\mathrm{mod}\; 4$'])
         self.assertIn('Plain 4 and 4',[''.join(n.itertext()) for n in nodes if n.tag.endswith('text')])
 
+    def test_a_formula_whose_program_put_back_only_some_backslashes_keeps_every_tex_command(self):
+        # retry-2 and retry-3: Sol wrote one backslash before each command, then put the backslash back only where
+        # JavaScript reads a control character (\f, \r, \b). The figure showed "lfloor", "mathrm", "sum" and "Delta" as letters.
+        panel=dict(kind='vector',height=260,data=dict(n=4,m=4),program=r"""
+            const n=data.n,m=data.m;
+            fig.text(40,60,`Line index = $\lfloor \frac{\mathrm{address}}{${n}}\rfloor \bmod ${m}$`.replaceAll('\f','\\f').replaceAll('\r','\\r').replaceAll('\b','\\b'),16);
+            fig.text(40,120,'$S_N(x)=\frac{4}{\pi}\sum_{k=0}^{N-1}\frac{\sin((2k+1)x)}{2k+1}$'.replace(/\f/g,'\\f'),20);
+            const ratio='\frac{\Delta T}{\overline{\Delta T}}'.replace(/\f/,'\\f');
+            fig.text(40,190,'$'+ratio+'=1$',20);""")
+        nodes=list(ElementTree.fromstring(figures.render(panel)).iter())
+        self.assertEqual([n.get('aria-label') for n in nodes if n.get('aria-label')],
+                         [r'Line index = $\lfloor \frac{\mathrm{address}}{4}\rfloor \;\mathrm{mod}\; 4$',
+                          r'$S_N(x)=\frac{4}{\pi}\sum_{k=0}^{N-1}\frac{\sin((2k+1)x)}{2k+1}$',
+                          r'$\frac{\Delta T}{\overline{\Delta T}}=1$'])
+
     def test_tex_spacing_and_brace_commands_in_math_labels_keep_their_backslash(self):
         # Claude and Sol wrote \, and \; with a single backslash. They were drawn as commas and semicolons.
         panel=dict(kind='vector',height=200,program=r"""

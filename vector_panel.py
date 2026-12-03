@@ -162,6 +162,15 @@ def repair_math_escapes(source):
     return JS_LITERAL.sub(literal, source)
 
 
+CONTROL = {'\x0c': 'f', '\r': 'r', '\x08': 'b', '\t': 't', '\n': 'n', '\x0b': 'v'}   # What JavaScript reads \f, \r, ... as.
+
+
+def as_repaired(text):
+    """A pattern for TEXT that also matches where a control character is written again as its backslash and letter."""
+    return ''.join('(?:' + re.escape(ch) + '|' + re.escape('\\' + CONTROL[ch]) + ')' if ch in CONTROL else re.escape(ch)
+                   for ch in text)
+
+
 def restore_math_labels(ctx, source, output):
     """Restore single TeX backslashes consumed by ordinary JavaScript string literals."""
     if '$' not in source or '\\' not in source:
@@ -220,8 +229,14 @@ def restore_math_labels(ctx, source, output):
                 raise ValueError('Use escaped backslashes or String.raw in ambiguous math labels.')
             mark[2] = next(iter(corrections))
         elif '$' in mark[2]:
+            # The program can put one backslash back itself, as in '$\frac{1}{\pi}$'.replace(/\f/g,'\\f').
+            whole = [fixed for label, fixed in replacements.items()
+                     if CONTROL.keys() & set(label) and re.fullmatch(as_repaired(label), mark[2])]
+            if len(whole) == 1 and len(whole[0]) == 1:
+                mark[2] = next(iter(whole[0]))
+                continue
             for piece, fixed in pieces:   # The piece as JavaScript read it, where no backslash stands before it.
-                mark[2] = re.sub(r'(?<!\\)' + re.escape(piece), lambda m: fixed, mark[2])
+                mark[2] = re.sub(r'(?<!\\)' + as_repaired(piece), lambda m: fixed, mark[2])
     return json.dumps(marks, ensure_ascii=True, separators=(',', ':'))
 
 
