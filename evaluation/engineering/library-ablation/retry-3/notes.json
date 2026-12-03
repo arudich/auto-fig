@@ -1,0 +1,39 @@
+{
+ "title": "Why a Redraw Took as Long as a First Draw, and What an Edit Costs: Sol",
+ "question": "A redraw after the machine check took 30 to 48 s in the two retry studies, almost as long as a first draw. The reader asked why. Each redraw starts from the first draw; the columns are separate tries, not rounds.",
+ "armLabels": {
+  "first": "First draw, as saved",
+  "whole-a": "Redraw, new-figure instructions, try A",
+  "whole-b": "Redraw, new-figure instructions, try B",
+  "edit-a": "Redraw, room instructions, try A",
+  "edit-b": "Redraw, room instructions, try B",
+  "short-a": "Redraw, room instructions, reworded request, try A",
+  "short-b": "Redraw, room instructions, reworded request, try B"
+ },
+ "plan": {
+  "recorded": "2026-12-03, before any draw of this study",
+  "readerRequest": [
+   "And I'm seeing that each subsequent iteration seems to take a full amount of time to update. Like the first takes 54 seconds, and then 3 more that hardly change the plot at all take 44 seconds. So first of all, I'm wondering why the follow-ups need to take that long.",
+   "When I come back, I expect you'll have a good answer for why the model takes so long to respond to review changes."
+  ],
+  "whatTheRecordsShow": "In retry-1 and retry-2, Sol waited 4 to 9 s before its first text and then wrote about 57 tokens a second. A redraw sent a whole program of the same length as the first draw (median 4,850 characters against 4,849 in retry-1). So the time of a redraw was the time to write the figure again. The study runner sent the instructions for a new figure, which have no command to edit a displayed program. The review room sends the revision instructions, which have one (editVector). The two redraws made through the room took 8 s and 22 s and were edits.",
+  "difficulty": "The reader waits for the corrected figure. A redraw that writes every line again also changes lines that had no defect, so the reader must look at the whole figure again.",
+  "layer": "study runner (which instructions a redraw gets); drawing harness (the sentence that asks for the correction)",
+  "arms": {
+   "whole": "The instructions for a new figure, as in retry-1 and retry-2, with today's check and messages. The matched baseline.",
+   "edit": "What a review-room turn sends for a displayed vector figure: the revision instructions with the edit command. The request is the current one, which says 'send the complete figure again'.",
+   "short": "The same instructions. The request says: 'Correct each one with the smallest change that works. Leave the rest of the figure as it is.'"
+  },
+  "cases": "The fourteen cases of retry-1 and retry-2 whose first draw has a figure: five with a hard defect and nine with softer defects only (the momentum case of retry-1 now has a long headline only). The two rejected first draws are left out; with no figure there is nothing to edit. Each arm draws each case twice. The message lists hard and softer defects, as the room does.",
+  "prediction": "With the edit command, most redraws are an edit of a few hundred output tokens and take under 20 s. Fewer lines change that had no defect. Some edits may fail to apply because their anchor text does not match; in the room the first figure then stays.",
+  "criteria": [
+   "a figure is drawn (an edit must apply)",
+   "the reply is an edit or a whole panel",
+   "seconds to the first text and in total; output tokens",
+   "flagged places fixed, left and new, by today's check",
+   "Claude's reading of the cut-outs: is each flagged place better, the same or worse; what else changed"
+  ],
+  "advancement": "The study runner sends room instructions for a redraw from now on, because that is what the room sends. The request sentence changes only if the reworded arm draws at least as many figures, fixes at least as many flagged places, adds no more new ones, and is faster at the median than the current sentence with the same instructions. Otherwise it stays.",
+  "cost": "No Claude draws. 84 Sol draws."
+ }
+}

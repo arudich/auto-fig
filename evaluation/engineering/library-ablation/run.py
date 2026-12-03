@@ -49,12 +49,13 @@ def cost(usage):
     return sum((usage.get(key) or 0) * price for key, price in PRICE.items()) / 1e6
 
 
-def attempt(study, prompt, arm, model, effort, cap, thinking=False, context=None, extra=None):
+def attempt(study, prompt, arm, model, effort, cap, thinking=False, context=None, extra=None, scene=None):
     out = study / 'runs' / f"{prompt['id']}--{arm}--{model}.json"
     if out.exists():
         return json.loads(out.read_text())
     context = context or harness.input_context([], [], prompt['prompt'], prompt['prompt'], compact=True)
-    instructions = contract(study, 'studio' if extra else arm)
+    # SCENE is the displayed figure of a review-room turn. Such a turn gets what the room sends, which offers edits of the program.
+    instructions = harness.for_turn(context) if scene else contract(study, 'studio' if extra else arm)
     name = CLAUDE_MODEL if model == 'claude' else DEFAULT_MODEL
     record = dict(prompt=prompt['id'], domain=prompt['domain'], passage=prompt['prompt'], arm=arm, model=name,
                   effort=effort if model == 'claude' else 'default', harnessRevision=harness.revision(),
@@ -93,7 +94,7 @@ def attempt(study, prompt, arm, model, effort, cap, thinking=False, context=None
     note = {}
     with RENDER:  # Matplotlib text measurement is not thread-safe.
         try:
-            for event in app.events(strip_fences(iter([record['rawOutput']]), note), scene=[], recover_commands=True):
+            for event in app.events(strip_fences(iter([record['rawOutput']]), note), scene=scene or [], recover_commands=True):
                 if event['type'] == 'command':
                     record['commands'].append(event['command'])
                 elif event['type'] == 'rejected':
@@ -101,7 +102,8 @@ def attempt(study, prompt, arm, model, effort, cap, thinking=False, context=None
         except Exception as error:
             record.setdefault('error', str(error) or type(error).__name__)
             record['state'] = 'failed'
-    record.update(note, codeChars=sum(len(c.get('program') or json.dumps(c)) for c in record['commands'])
+    reply = re.search(r'"op"\s*:\s*"(\w+)"', record['rawOutput'])
+    record.update(note, replyOp=reply and reply.group(1), replyChars=len(record['rawOutput']), codeChars=sum(len(c.get('program') or json.dumps(c)) for c in record['commands'])
                   or len(record['rawOutput']),
                   helpers=sorted(set(HELPER.findall(record['rawOutput']))))
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -149,12 +151,14 @@ def render(raw):
     return commands, rejected
 
 
-def retry(study, repeats, workers, letters='abcdef', soft=False):
+def retry(study, repeats, workers, letters='abcdef', soft=False, name='retry', room=False, request=None):
     """Draw each case in STUDY/cases.json again, with the machine check's defects as the only added message.
 
     A case names a saved first draw. Its defects come from today's renderer, or, for a case marked
     recordedRejection, from the rejection the draw received when it was made. With SOFT the message
     also lists the defects that leave a readable figure, and one of those is enough for a retry.
+    With ROOM the redraw gets the instructions of a review-room turn, with the first figure displayed, so it
+    can answer with an edit of the program. REQUEST replaces the sentence that asks for the correction.
     """
     import layout_audit
     jobs = []
@@ -178,12 +182,13 @@ def retry(study, repeats, workers, letters='abcdef', soft=False):
         if not defects and not softer:
             print(case['id'], 'has no defect with this renderer; not retried', flush=True)
             continue
-        context = harness.input_context(recent, scene, layout_audit.RETRY_REQUEST, source['passage'], compact=True)
+        context = harness.input_context(recent, scene, request or layout_audit.RETRY_REQUEST, source['passage'], compact=True)
         prompt = dict(id=case['id'], domain=source.get('domain'), prompt=source['passage'])
         for letter in letters[:repeats]:
-            jobs.append((prompt, 'retry-' + letter, context, dict(retryOf=first.name, defects=defects, softDefects=softer)))
+            jobs.append((prompt, name + '-' + letter, context, dict(retryOf=first.name, defects=defects, softDefects=softer,
+                                                                    **(dict(request=request) if request else {})), scene if room else None))
     with ThreadPoolExecutor(workers) as pool:
-        list(pool.map(lambda job: attempt(study, job[0], job[1], 'sol', 'default', 0, context=job[2], extra=job[3]), jobs))
+        list(pool.map(lambda job: attempt(study, job[0], job[1], 'sol', 'default', 0, context=job[2], extra=job[3], scene=job[4]), jobs))
 
 
 def main():
@@ -198,6 +203,9 @@ def main():
     parser.add_argument('--workers', type=int, default=6)
     parser.add_argument('--soft', action='store_true', help='With --retry: also report the defects that leave a readable figure.')
     parser.add_argument('--letters', default='abcdef', help='Names for the retry arms, one letter each.')
+    parser.add_argument('--name', default='retry', help='With --retry: the first part of the arm names.')
+    parser.add_argument('--room', action='store_true', help='With --retry: send what a review-room turn sends, which offers edits of the displayed program.')
+    parser.add_argument('--request', type=Path, help='With --retry: a file with the sentence that asks for the correction.')
     parser.add_argument('--retry', type=int, metavar='N', help='Redraw the cases in STUDY/cases.json N times each with the machine check\'s defects. Sol only.')
     parser.add_argument('--thinking', action='store_true',
                         help="Diagnostic: also save Claude's summarized thinking. Keep such runs out of timing claims.")
@@ -205,7 +213,8 @@ def main():
     if args.replay:
         return replay(args.study)
     if args.retry:
-        return retry(args.study, args.retry, args.workers, args.letters, args.soft)
+        return retry(args.study, args.retry, args.workers, args.letters, args.soft, args.name, args.room,
+                     args.request.read_text().strip() if args.request else None)
     # A study can carry its own prompts, such as storyboard versions of bank topics.
     local = args.study / 'prompts.json'
     bank = {p['id']: p for p in json.loads((local if local.exists() else ROOT / 'evaluation/engineering/prompts.json').read_text())}
