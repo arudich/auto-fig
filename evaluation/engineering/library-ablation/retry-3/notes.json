@@ -8,7 +8,9 @@
   "edit-a": "Redraw, room instructions, try A",
   "edit-b": "Redraw, room instructions, try B",
   "short-a": "Redraw, room instructions, reworded request, try A",
-  "short-b": "Redraw, room instructions, reworded request, try B"
+  "short-b": "Redraw, room instructions, reworded request, try B",
+  "head-a": "Redraw, edit command can set the headline, try A",
+  "head-b": "Redraw, edit command can set the headline, try B"
  },
  "plan": {
   "recorded": "2026-12-03, before any draw of this study",
@@ -34,6 +36,21 @@
    "Claude's reading of the cut-outs: is each flagged place better, the same or worse; what else changed"
   ],
   "advancement": "The study runner sends room instructions for a redraw from now on, because that is what the room sends. The request sentence changes only if the reworded arm draws at least as many figures, fixes at least as many flagged places, adds no more new ones, and is faster at the median than the current sentence with the same instructions. Otherwise it stays.",
-  "cost": "No Claude draws. 84 Sol draws."
+  "cost": "No Claude draws. 84 Sol draws.",
+  "followUp": {
+   "recorded": "2026-12-03, after the three arms were counted and before any draw of the head arms or of the six added cases",
+   "observation": "With room instructions, 48 of 56 redraws were an edit (median 5 s). All 8 redraws of the two long-headline cases sent the whole panel again (19 to 33 s). The edit command can change the program, the panel title and the height, but not the headline, and the room instructions name a caption command without its form.",
+   "difficulty": "The reader waits half a minute for a shorter headline, and a whole new program can change parts that had no defect.",
+   "layer": "drawing API (the editVector command), revision instructions",
+   "change": "editVector takes an optional headline, and its edits can be left out when only the headline, title or height changes.",
+   "cases": "Six more saved Sol first draws with a long headline: four with another finding too (crossed labels or a slash division) and two with the headline alone. With the two long-headline cases already in the study that makes eight.",
+   "arms": "edit (the current instructions) is drawn for the six added cases as their baseline. head (the changed command and instructions) is drawn for all twenty cases, twice each, so the twelve cases with no long headline show whether anything is lost.",
+   "criteria": [
+    "long-headline cases: the reply is an edit; seconds; places fixed and new",
+    "other cases: figures drawn, places fixed and new, seconds, against the edit arm"
+   ],
+   "advancement": "Keep the change if most long-headline redraws are edits, their places are fixed as often as in the edit arm, and the other twelve cases lose no figure and no fixed place.",
+   "cost": "No Claude draws. 12 Sol draws for the baseline and 40 for the head arm."
+  }
  }
 }
