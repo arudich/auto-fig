@@ -877,6 +877,19 @@ class VectorTests(unittest.TestCase):
         typeset=math_labels.svg_math('rest of the plan $u$',16,600)[1]
         self.assertLess(abs(typeset-plain-9),6)
 
+    def test_a_formula_joined_from_string_pieces_keeps_its_tex_commands(self):
+        # Sol's retry wrote '$\frac{2}{'+n+'}$' with one backslash. JavaScript read a form feed and rac, and the figure was lost.
+        panel=dict(kind='vector',height=200,program=r"""
+            const n=3;
+            fig.text(40,60,'$q(x)\sin '+n+'x$  ·  Each lobe has area $\frac{2}{'+n+'}$',20);
+            fig.text(40,110,'$b_'+n+'=2\cdot\frac{4}{'+n+'\cdot 2\pi}=\frac{4}{'+n+'\pi}$',20);
+            fig.text(40,160,'First line\nnot a formula',20);""".replace(chr(92)*2,chr(92)))
+        import vector_panel
+        self.assertEqual(vector_panel.TEX_WORDS,vector_panel.tex_words())   # The stored list is the typesetter's list.
+        labels=[n.get('aria-label') for n in ElementTree.fromstring(figures.render(panel)).iter() if n.get('aria-label')]
+        self.assertEqual(labels,[r'$q(x)\sin 3x$  ·  Each lobe has area $\frac{2}{3}$'.replace(chr(92)*2,chr(92)),
+                                 r'$b_3=2\cdot\frac{4}{3\cdot 2\pi}=\frac{4}{3\pi}$'.replace(chr(92)*2,chr(92))])
+
     def test_tex_spacing_and_brace_commands_in_math_labels_keep_their_backslash(self):
         # Claude and Sol wrote \, and \; with a single backslash. They were drawn as commas and semicolons.
         panel=dict(kind='vector',height=200,program=r"""

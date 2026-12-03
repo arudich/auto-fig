@@ -26,6 +26,75 @@ MATH_ESCAPE = re.compile(r'''\\(?:
     \\ | x[0-9A-Fa-f]{2} | u(?:[0-9A-Fa-f]{4}|\{[0-9A-Fa-f]+\}) |
     (?P<control>[A-Za-z]{2,}(?![A-Za-z]) | [,;:!{}|])
 )''', re.X)
+# A single backslash and a word in a string literal: \frac, which JavaScript reads as a form feed and rac.
+TEX_NAME = re.compile(r'(?<!\\)\\([A-Za-z]{2,})(?![A-Za-z])')
+# The command names the formula typesetter knows, stored so that a draw does not load the typesetter
+# for them. The child process that runs a program can import nothing from this folder.
+# tests/test_vector.py keeps the list equal to tex_words().
+TEX_MORE = ('frac dfrac tfrac sqrt binom genfrac text mathrm mathbf mathit mathcal mathbb mathsf mathtt boldsymbol '
+        'operatorname overline underline hat bar vec tilde dot ddot widehat widetilde left right begin end quad qquad '
+        'displaystyle textstyle substack overset underset')
+
+
+def tex_words():
+    from matplotlib._mathtext import Parser
+    from matplotlib._mathtext_data import tex2uni
+    return frozenset(word for word in (*tex2uni, *Parser._function_names, *TEX_MORE.split()) if word.isalpha() and len(word) > 1)
+
+
+TEX_WORDS = frozenset("""
+AA AE BbbC BbbN BbbP BbbQ BbbR BbbZ Bumpeq Cap Colon Cup DH Delta Doteq Downarrow Equiv Finv Game Gamma Im Join Lambda
+Ldsh Leftarrow Leftrightarrow Lleftarrow Longleftarrow Longleftrightarrow Longrightarrow Lsh Nearrow Nwarrow OE Omega
+Phi Pi Pr Psi QED Rdsh Re Rightarrow Rrightarrow Rsh Searrow Sigma Subset Supset Swarrow Theta Thorn Uparrow
+Updownarrow Upsilon Vdash Vert Vvdash Xi aa ac acute acwopencirclearrow adots ae aleph alpha amalg angle approx
+approxeq approxident arccos arceq arcsin arctan arg ast asterisk asymp backcong backepsilon backprime backsim
+backsimeq backslash bagmember bar barleftarrow barvee barwedge because begin beta beth between bigcap bigcirc bigcup
+bigodot bigoplus bigotimes bigsqcup bigstar bigtriangledown bigtriangleup biguplus bigvee bigwedge binom blacksquare
+blacktriangle blacktriangledown blacktriangleleft blacktriangleright boldsymbol bot bowtie boxbar boxdot boxminus
+boxplus boxtimes breve bullet bumpeq candra cap carriagereturn cdot cdotp cdots cent check checkmark chi circ circeq
+circlearrowleft circlearrowright circledR circledS circledast circledcirc circleddash circumflexaccent clubsuit
+clubsuitopen colon coloneq combiningacuteaccent combiningbreve combiningdiaeresis combiningdotabove
+combiningfourdotsabove combininggraveaccent combiningoverline combiningrightarrowabove combiningthreedotsabove
+combiningtilde complement cong coprod copyright cos cosh cot coth csc cup cupdot cupleftarrow curlyeqprec curlyeqsucc
+curlyvee curlywedge curvearrowleft curvearrowright cwopencirclearrow dag dagger daleth danger dashleftarrow
+dashrightarrow dashv ddag ddagger ddddot dddot ddot ddots deg degree delta det dfrac dh diamond diamondsuit digamma
+dim disin displaystyle div divideontimes dot doteq doteqdot dotminus dotplus dots dotsminusdots doublebarwedge
+downarrow downdownarrows downharpoonleft downharpoonright downzigzagarrow ell emdash emptyset end endash epsilon
+eqcirc eqcolon eqdef eqgtr eqless eqsim eqslantgtr eqslantless equal equalparallel equiv eta eth exists exp
+fallingdotseq flat forall frac frakC frakZ frown gamma gcd genfrac geq geqq geqslant gg ggg gimel gnapprox gneqq gnsim
+grave greater gtrapprox gtrdot gtreqless gtreqqless gtrless gtrsim guillemotleft guillemotright guilsinglleft
+guilsinglright hat hbar heartsuit hermitmatrix hom hookleftarrow hookrightarrow hslash iiiint iiint iint imageof imath
+in increment inf infty int intercal invnot iota isinE isindot isinobar isins isinvb jmath kappa ker kernelcontraction
+lambda lambdabar langle lasp lbrace lbrack lceil ldots leadsto left leftarrow leftarrowtail leftbrace
+leftharpoonaccent leftharpoondown leftharpoonup leftleftarrows leftparen leftrightarrow leftrightarrows
+leftrightharpoons leftrightsquigarrow leftsquigarrow leftthreetimes leq leqq leqslant less lessapprox lessdot
+lesseqgtr lesseqqgtr lessgtr lesssim lfloor lg lgroup lhd lim liminf limsup ll llcorner lll ln lnapprox lneqq lnsim
+log longleftarrow longleftrightarrow longmapsto longrightarrow looparrowleft looparrowright lq lrcorner ltimes macron
+maltese mapsdown mapsfrom mapsto mapsup mathbb mathbf mathcal mathit mathrm mathsf mathtt max measeq measuredangle
+measuredrightangle merge mho mid min minus minuscolon models mp mu multimap nLeftarrow nLeftrightarrow nRightarrow
+nVDash nVdash nabla napprox natural ncong ne nearrow neg neq nequiv nexists ngeq ngtr ngtrless ngtrsim ni niobar nis
+nisd nleftarrow nleftrightarrow nleq nless nlessgtr nlesssim nmid not notin notsmallowns nparallel nprec npreccurlyeq
+nrightarrow nsim nsimeq nsqsubseteq nsqsupseteq nsubset nsubseteq nsucc nsucccurlyeq nsupset nsupseteq ntriangleleft
+ntrianglelefteq ntriangleright ntrianglerighteq nu nvDash nvdash nwarrow obar ocirc odot oe oequal oiiint oiint oint
+omega ominus operatorname oplus origof oslash otimes overarc overleftarrow overleftrightarrow overline overset
+parallel partial perp perthousand phi pi pitchfork plus pm prec precapprox preccurlyeq preceq precnapprox precnsim
+precsim prime prod propto prurel psi qquad quad questeq rangle rasp ratio rbrace rbrack rceil rfloor rgroup rhd rho
+right rightModels rightangle rightarrow rightarrowbar rightarrowtail rightassert rightbrace rightharpoonaccent
+rightharpoondown rightharpoonup rightleftarrows rightleftharpoons rightparen rightrightarrows rightsquigarrow
+rightthreetimes rightzigzagarrow ring risingdotseq rq rtimes scrB scrE scrF scrH scrI scrL scrM scrR scre scrg scro
+scurel searrow sec setminus sharp sigma sim simeq simneqq sin sinewave sinh slash smallin smallintclockwise
+smallointctrcclockwise smallowns smallsetminus smallvarointclockwise smile solbar spadesuit spadesuitopen
+sphericalangle sqcap sqcup sqrt sqsubset sqsubseteq sqsubsetneq sqsupset sqsupseteq sqsupsetneq ss star stareq
+sterling subset subseteq subseteqq subsetneq subsetneqq substack succ succapprox succcurlyeq succeq succnapprox
+succnsim succsim sum sup supset supseteq supseteqq supsetneq supsetneqq swarrow tan tanh tau text textasciiacute
+textasciicircum textasciigrave textasciitilde textexclamdown textquestiondown textquotedblleft textquotedblright
+textstyle tfrac therefore theta thickspace thorn tilde times to top triangle triangledown triangleeq triangleleft
+trianglelefteq triangleq triangleright trianglerighteq turnednot twoheaddownarrow twoheadleftarrow twoheadrightarrow
+twoheaduparrow ulcorner underbar underline underset unlhd unrhd uparrow updownarrow updownarrowbar updownarrows
+upharpoonleft upharpoonright uplus upsilon upuparrows urcorner vDash varepsilon varisinobar varisins varkappa
+varlrtriangle varniobar varnis varnothing varphi varpi varpropto varrho varsigma vartheta vartriangle vartriangleleft
+vartriangleright vdash vdots vec vee veebar veeeq vert wedge wedgeq widebar widehat widetilde wp wr xi yen zeta
+""".split())
 # An author who writes \begin with one backslash is writing raw TeX, where \\ ends a row.
 RAW_ENVIRONMENT = re.compile(r'(?<!\\)\\begin\{')
 PRELUDE = """
@@ -103,11 +172,21 @@ def restore_math_labels(ctx, source, output):
         return MATH_ESCAPE.sub(lambda m: '\\' + m[0] if m['control'] else m[0] * 2 if rows and m[0] == '\\\\' else m[0],
                                span[0])
 
+    # A formula built from several literals, as in '$\frac{2}{' + n + '}$', has no whole span in any
+    # one of them. There a backslash before the name of a TeX command is restored wherever it stands.
+    named = lambda literal: TEX_NAME.sub(lambda m: '\\' + m[0] if m[1] in TEX_WORDS else m[0], literal)
+    pieces = {}
+
     for match in JS_LITERAL.finditer(source):
         literal = match['string']
         if not literal:
             continue
         repaired = MATH_SPAN.sub(restore, literal)
+        if named(repaired) != repaired:
+            try:
+                pieces.setdefault(ctx.eval('(' + literal + ')'), set()).add(ctx.eval('(' + named(repaired) + ')'))
+            except JSException:
+                pass
         if repaired != literal:
             try:
                 label = ctx.eval('(' + literal + ')')
@@ -115,15 +194,22 @@ def restore_math_labels(ctx, source, output):
             except JSException:
                 continue
             replacements.setdefault(label, set()).add(corrected)
-    if not replacements:
+    pieces = sorted(((piece, next(iter(fixed))) for piece, fixed in pieces.items() if len(fixed) == 1 and len(piece) > 2),
+                    key=lambda pair: -len(pair[0]))
+    if not replacements and not pieces:
         return output
     marks = json.loads(output)
     for mark in marks:
-        if mark[0] in ('text','callout','textBox') and mark[2] in replacements:
+        if mark[0] not in ('text','callout','textBox') or not isinstance(mark[2], str):
+            continue
+        if mark[2] in replacements:
             corrections = replacements[mark[2]]
             if len(corrections) != 1:
                 raise ValueError('Use escaped backslashes or String.raw in ambiguous math labels.')
             mark[2] = next(iter(corrections))
+        elif '$' in mark[2]:
+            for piece, fixed in pieces:   # The piece as JavaScript read it, where no backslash stands before it.
+                mark[2] = re.sub(r'(?<!\\)' + re.escape(piece), lambda m: fixed, mark[2])
     return json.dumps(marks, ensure_ascii=True, separators=(',', ':'))
 
 
