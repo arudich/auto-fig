@@ -1,7 +1,9 @@
+import re
 import unittest
 
 import figures
 import layout_audit
+from vector_labels import text_box
 
 
 class LayoutAuditTests(unittest.TestCase):
@@ -53,10 +55,36 @@ class LayoutAuditTests(unittest.TestCase):
         found=layout_audit.hard_defects(command)
         self.assertEqual(len(found),2)
         self.assertIn('"P: NaN% Blue" shows a value that the program did not compute',found[0])
-        self.assertIn('is too long for its frame and crosses the frame border',found[1])
+        # The reader: "it should provide enough info about the error.  How long the text was that exceeded the figure, etc."
+        self.assertRegex(found[1],r'is \d+ units wide and \d+ units high\. Its frame is 300 units wide and 200 units high\. The label crosses the right border by \d+ units\. From where the label starts, the frame has room for 274 units, about \d+ characters')
         clean=dict(kind='vector',height=200,headline='Split One Point',program="fig.text(40,60,'P: 33% Blue',18,colors.blue,'start','bold');")
         self.assertEqual(layout_audit.hard_defects(clean),[])
         self.assertIn('no figure',layout_audit.hard_defects(rejection='ParseException: Expected end of text')[0])
+
+    def test_softer_defects_carry_their_measurements(self):
+        # The reader: "if we detect defects that aren't strong enough to fail outright, we should still report them back".
+        svg=('<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="260" viewBox="0 40 1000 260">'
+             '<text x="40" y="100" font-size="18">Blue arrows show the first step</text>'
+             '<text x="60" y="104" font-size="18">Orange dots mark each sample</text>'
+             '<text x="800" y="200" font-size="18">This sentence passes the right edge</text>'
+             '<text x="40" y="290" font-size="16">Rate = (a+b)/(c+d)</text></svg>')
+        found=layout_audit.soft_defects(found=layout_audit.audit(svg,'A Headline That Runs Far Past the Fifty Characters One Line Holds'))
+        self.assertEqual(len(found),4,found)
+        self.assertRegex(found[0],r'^The label "This sentence passes the right edge" is cut off\. It passes the right edge of its drawing area by \d+ units\.')
+        self.assertRegex(found[1],r'^The labels "Blue arrows show the first step" and "Orange dots mark each sample" overlap by \d+ units across and \d+ units down\.')
+        self.assertIn('writes a division with a slash',found[2])
+        self.assertEqual(found[3],'The headline has 65 characters. One line holds 50. Make it shorter.')
+
+    def test_turned_axis_title_is_measured_as_turned(self):
+        # Measured as a horizontal label, this title reached across the chart frame and caused a retry that shortened it.
+        command=dict(kind='vector',height=420,headline='Momentum',program="""
+            fig.rect({x:60,y:20,width:400,height:380,stroke:colors.neutral.ink,fill:'none'});
+            draw('text',{x:40,y:210,transform:'rotate(-90 40 210)','text-anchor':'middle','dominant-baseline':'middle','font-size':15},'Across the Valley');""")
+        found=layout_audit.audit_command(command)
+        self.assertEqual((found['outside'],found['crossed'],found['clipped']),([],[],[]))
+        self.assertEqual(layout_audit.hard_defects(command)+layout_audit.soft_defects(command),[])
+        box=text_box({'x':'40','y':'210','transform':'rotate(-90 40 210)','text-anchor':'middle','dominant-baseline':'middle','font-size':'15'},'Across the Valley')
+        self.assertLess(box[2]-box[0],30);self.assertGreater(box[3]-box[1],100)
 
 if __name__=='__main__':
     unittest.main()

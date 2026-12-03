@@ -30,7 +30,8 @@ def _texts(node, dx, dy, clip, out):
                 x, y = float(shift.group(1)) + dx, float(shift.group(2)) + dy
                 sx, sy = (float(scale.group(1)), -float(scale.group(2))) if scale else (1, 1)   # The renderer may draw it smaller.
                 box = (x + sx * min(values[::2]), y - sy * max(values[1::2]), x + sx * max(values[::2]), y - sy * min(values[1::2]))
-            out.append(dict(label=child.get('aria-label', ''), box=box, clip=clip, formula=1, shrunk=bool(scale) and float(scale.group(1)) < 1))
+            out.append(dict(label=child.get('aria-label', ''), box=box, clip=clip, formula=1,
+                            shrunk=float(scale.group(1)) if scale and float(scale.group(1)) < 1 else 0))
         elif tag == 'g':
             _texts(child, dx, dy, clip, out)
         elif tag == 'rect' and child.get('stroke', 'none') != 'none' and float(child.get('width', 0)) >= 120 and float(child.get('height', 0)) >= 60:
@@ -41,7 +42,7 @@ def _texts(node, dx, dy, clip, out):
             box = text_box(child.attrib, label) if label.strip() else None
             if box:
                 box = (box[0] + PAD[0] + dx, box[1] + PAD[1] + dy, box[2] - PAD[0] + dx, box[3] - PAD[1] + dy)
-            out.append(dict(label=label, box=box, clip=clip))
+            out.append(dict(label=label, box=box, clip=clip, size=float(child.get('font-size') or 0)))
 
 
 # A slash with a bracketed group, a root or a norm beside it is a division the reader must parse by eye.
@@ -49,6 +50,7 @@ def _texts(node, dx, dy, clip, out):
 SLASH_DIVISION = re.compile(r'[)}\]‖|]\s*/|/\s*(?:[({\[‖|√]|\\(?!,|;|!|\s))')
 # A value the program failed to compute, printed as it is.
 BROKEN_VALUE = re.compile(r'\bNaN|\bundefined\b|\[object ')
+READING_SIZE = 14     # The standards ask for a phrase at this size or larger.
 HEADLINE_LIMIT = 50   # About 55 characters fit on one line above the figure; the reader asked for one line.
 
 
@@ -57,9 +59,11 @@ def audit(svg, headline=''):
     'headlineChars': n, 'longHeadline': bool, 'slashDivisions': [...], 'brokenValues': [...]}.
 
     overlaps counts plain labels and typeset formulas. brokenValues lists labels that print NaN or undefined.
-    outside lists labels and formulas that lie mostly in a bordered card and cross its border.
+    outside lists labels and formulas that lie mostly in a bordered card and cross its border;
+    outsideMeasured gives each one's size, the room its frame has, and how far it crosses each border, in canvas units.
     joined lists pairs of labels on one line with no space between them.
     shrunk lists formulas the renderer drew smaller to keep them inside a card.
+    soft lists every defect that leaves a readable figure, each with its kind and its measurements.
 
     slashDivisions lists labels that write a division with a slash beside a bracket, root or norm.
 
@@ -68,19 +72,26 @@ def audit(svg, headline=''):
     root = ElementTree.fromstring(svg)
     width, height = float(root.get('width')), float(root.get('height'))
     items = []
-    _texts(root, 0, 0, (0, 0, width, height), items)
+    view = [float(v) for v in root.get('viewBox', '').split()]   # A trimmed figure starts below zero's row.
+    left, top = view[:2] if len(view) == 4 else (0, 0)
+    _texts(root, 0, 0, (left, top, left + width, top + height), items)
     cards = [item['card'] for item in items if item.get('card')]
     items = [item for item in items if not item.get('card')]
     boxed = [item for item in items if item['box']]
-    clipped = [item['label'] for item in boxed
-               if item['box'][0] < item['clip'][0] - 2 or item['box'][1] < item['clip'][1] - 2
-               or item['box'][2] > item['clip'][2] + 2 or item['box'][3] > item['clip'][3] + 2]
-    overlaps, joined = [], []
+    def cut(item):   # How far the label passes each edge of the area that shows it.
+        box, clip = item['box'], item['clip']
+        past = dict(left=clip[0] - box[0], top=clip[1] - box[1], right=box[2] - clip[2], bottom=box[3] - clip[3])
+        return {edge: round(amount) for edge, amount in past.items() if amount > 2}
+    clipped = [item['label'] for item in boxed if cut(item)]
+    overlaps, joined, soft = [], [], []
+    soft += [dict(kind='clipped', label=item['label'], past=cut(item)) for item in boxed if cut(item)]
     wordless = lambda label: not any(ch.isalpha() for ch in label)   # Digits and separators, as in 00|01.
     for i, a in enumerate(boxed):
         for b in boxed[i + 1:]:
             if labels_run_together(a['box'], b['box']) and not (wordless(a['label']) and wordless(b['label'])):
                 joined.append([a['label'], b['label']])
+                soft.append(dict(kind='joined', labels=[a['label'], b['label']],
+                                 gap=round(max(a['box'][0], b['box'][0]) - min(a['box'][2], b['box'][2]))))
             w = min(a['box'][2], b['box'][2]) - max(a['box'][0], b['box'][0])
             h = min(a['box'][3], b['box'][3]) - max(a['box'][1], b['box'][1])
             if w <= 0 or h <= 0:
@@ -89,19 +100,37 @@ def audit(svg, headline=''):
             formulas = a.get('formula', 0) + b.get('formula', 0)
             if (formulas or w * h > .12 * smaller) and labels_collide(a['box'], b['box'], formulas):
                 overlaps.append([a['label'], b['label']])
-    def leaves(box):   # Mostly inside a bordered card, and across its border.
+                soft.append(dict(kind='overlap', labels=[a['label'], b['label']], across=round(w), down=round(h)))
+    def leaves(box):   # The bordered card the label mostly lies in and crosses, if there is one.
         area = (box[2] - box[0]) * (box[3] - box[1])
-        return any(min(box[2], c[2]) > max(box[0], c[0]) and (c[2] - c[0]) * (c[3] - c[1]) >= 6 * area
-                   and (min(box[2], c[2]) - max(box[0], c[0])) * (min(box[3], c[3]) - max(box[1], c[1])) >= .5 * area
-                   and (box[0] < c[0] - 1 or box[1] < c[1] - 1 or box[2] > c[2] + 1 or box[3] > c[3] + 1) for c in cards)
+        return next((c for c in cards if min(box[2], c[2]) > max(box[0], c[0]) and (c[2] - c[0]) * (c[3] - c[1]) >= 6 * area
+                     and (min(box[2], c[2]) - max(box[0], c[0])) * (min(box[3], c[3]) - max(box[1], c[1])) >= .5 * area
+                     and (box[0] < c[0] - 1 or box[1] < c[1] - 1 or box[2] > c[2] + 1 or box[3] > c[3] + 1)), None)
+    def measured(item):   # What a drawer needs to repair it: the label's size, the room it has, and how far it sticks out.
+        box, c = item['box'], leaves(item['box'])
+        past = dict(left=c[0] - box[0], top=c[1] - box[1], right=box[2] - c[2], bottom=box[3] - c[3])
+        return dict(label=item['label'], width=round(box[2] - box[0]), height=round(box[3] - box[1]),
+                    frameWidth=round(c[2] - c[0]), frameHeight=round(c[3] - c[1]),
+                    room=round(c[2] - 6 - box[0]) if past['right'] > 1 else round(box[2] - c[0] - 6) if past['left'] > 1 else None,
+                    past={edge: round(amount) for edge, amount in past.items() if amount > 1})
     counts = [len(re.findall(r"[^\W_]+(?:['’.-][^\W_]+)*", item['label'])) for item in items]
     crossed = [''.join(node.itertext()) for node in root.iter(SVG + 'text') if node.get('paint-order') == 'stroke']
+    soft += [dict(kind='crossed', label=label) for label in crossed]
+    soft += [dict(kind='shrunk', label=item['label'], percent=round(100 * item['shrunk']),
+                  width=round((item['box'][2] - item['box'][0]) / item['shrunk']), height=round((item['box'][3] - item['box'][1]) / item['shrunk']))
+             for item in items if item.get('shrunk') and item['box']]
+    soft += [dict(kind='small', label=item['label'], size=round(item['size'], 1)) for item, count in zip(items, counts)
+             if count >= 3 and 0 < item.get('size', 0) < READING_SIZE]
+    soft += [dict(kind='slash', label=item['label']) for item in items if SLASH_DIVISION.search(item['label'])]
+    if len(headline) > HEADLINE_LIMIT:
+        soft.append(dict(kind='headline', label=headline, chars=len(headline)))
     return dict(overlaps=overlaps, clipped=clipped, crossed=crossed, labels=len(items),
                 words=sum(counts) + len(headline.split()), longest=max(counts, default=0),
                 headlineChars=len(headline), longHeadline=len(headline) > HEADLINE_LIMIT,
                 slashDivisions=[item['label'] for item in items if SLASH_DIVISION.search(item['label'])],
                 brokenValues=[item['label'] for item in items if BROKEN_VALUE.search(item['label'])],
                 outside=[item['label'] for item in boxed if leaves(item['box'])], joined=joined,
+                outsideMeasured=[measured(item) for item in boxed if leaves(item['box'])], soft=soft,
                 shrunk=[item['label'] for item in items if item.get('shrunk')])
 
 
@@ -128,9 +157,56 @@ def hard_defects(command=None, rejection=None):
         return ['The renderer could not draw the program, so there is no figure. Reason: ' + reason]
     found = audit_command(command) or {}
     quoted = lambda label: '"' + ' '.join(label.split())[:90] + '"'
-    return (['The label ' + quoted(label) + ' shows a value that the program did not compute. Compute the value and write the number.'
-             for label in dict.fromkeys(found.get('brokenValues', []))]
-            + ['The label ' + quoted(label) + ' is too long for its frame and crosses the frame border. '
-               'Make the text shorter, or put it on two lines inside the frame.'
-               for label in dict.fromkeys(found.get('outside', []))])
+    messages = ['The label ' + quoted(label) + ' shows a value that the program did not compute. Compute the value and write the number.'
+                for label in dict.fromkeys(found.get('brokenValues', []))]
+    seen = set()
+    for item in found.get('outsideMeasured', []):
+        if item['label'] in seen:
+            continue
+        seen.add(item['label'])
+        crossed = ' and '.join(f'the {edge} border by {amount} units' for edge, amount in item['past'].items())
+        text = (f"The label {quoted(item['label'])} is {item['width']} units wide and {item['height']} units high. "
+                f"Its frame is {item['frameWidth']} units wide and {item['frameHeight']} units high. The label crosses {crossed}.")
+        if item['room'] and item['room'] < item['width']:
+            keep = max(1, int(len(' '.join(item['label'].split())) * item['room'] / item['width']))
+            text += (f" From where the label starts, the frame has room for {item['room']} units, about {keep} characters at this size. "
+                     'Make the text that short, or put it on two lines inside the frame.')
+        else:
+            text += ' Move the label inside the frame, or give the frame the room.'
+        messages.append(text)
+    return messages
 
+
+SOFT_LIMIT = 8   # A long list hides the defects that matter; the rest are counted.
+
+
+def soft_defects(command=None, found=None):
+    """The defects that leave a readable figure, each as a sentence with its measurements.
+
+    These do not fail a figure. The drawer gets them so that it can adjust the figure in the same retry.
+    FOUND is an audit result, for a caller that has one already.
+    """
+    found = found if found is not None else audit_command(command) or {}
+    quoted = lambda label: '"' + ' '.join(label.split())[:70] + '"'
+    edges = lambda past: ' and '.join(f'the {edge} edge of its drawing area by {amount} units' for edge, amount in past.items())
+    outside = set(found.get('outside', []))
+    messages = []
+    for item in found.get('soft', []):
+        kind, label = item['kind'], quoted(item.get('label', ''))
+        pair = ' and '.join(quoted(l) for l in item.get('labels', []))
+        if item.get('label') in outside and kind in ('clipped', 'shrunk'):
+            continue   # The hard message already gives this label's measurements.
+        messages.append(dict(
+            overlap=lambda: f"The labels {pair} overlap by {item['across']} units across and {item['down']} units down. Move one of them clear of the other.",
+            joined=lambda: f"The labels {pair} are on one line with a gap of {item['gap']} units. Leave 8 units or more between them.",
+            clipped=lambda: f"The label {label} is cut off. It passes {edges(item['past'])}. Move it inside or make it shorter.",
+            crossed=lambda: f"A line or curve passes through the label {label}. Move the label off the line.",
+            shrunk=lambda: (f"The formula {label} is {item['width']} units wide and {item['height']} units high at its size. That was too wide for its "
+                            f"frame, so the renderer drew it at {item['percent']}% of its size. Give it that room, or write it at a smaller size."),
+            small=lambda: f"The phrase {label} is at size {item['size']:g}. Write a phrase at size {READING_SIZE} or larger.",
+            slash=lambda: f"The label {label} writes a division with a slash. Typeset it as a fraction.",
+            headline=lambda: f"The headline has {item['chars']} characters. One line holds {HEADLINE_LIMIT}. Make it shorter.")[kind]())
+    messages = list(dict.fromkeys(messages))
+    if len(messages) > SOFT_LIMIT:
+        messages = messages[:SOFT_LIMIT] + [f'{len(messages) - SOFT_LIMIT} more defects of these kinds are in the figure.']
+    return messages

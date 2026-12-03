@@ -149,11 +149,12 @@ def render(raw):
     return commands, rejected
 
 
-def retry(study, repeats, workers):
+def retry(study, repeats, workers, letters='abcdef', soft=False):
     """Draw each case in STUDY/cases.json again, with the machine check's defects as the only added message.
 
     A case names a saved first draw. Its defects come from today's renderer, or, for a case marked
-    recordedRejection, from the rejection the draw received when it was made.
+    recordedRejection, from the rejection the draw received when it was made. With SOFT the message
+    also lists the defects that leave a readable figure, and one of those is enough for a retry.
     """
     import layout_audit
     jobs = []
@@ -168,17 +169,19 @@ def retry(study, repeats, workers):
             defects = layout_audit.hard_defects(commands[0]) if commands else layout_audit.hard_defects(rejection=(rejected or ['No command.'])[0])
             scene, recent = commands, defects
             shown = dict(commands=commands, rejected=[dict(command={}, message=m) for m in rejected] if not commands else [])
+        softer = layout_audit.soft_defects(commands[0]) if soft and commands and not case.get('recordedRejection') else []
+        recent = recent + softer
         first = study / 'runs' / f"{case['id']}--first--sol.json"
         first.parent.mkdir(parents=True, exist_ok=True)
         first.write_text(json.dumps(dict(source, prompt=case['id'], arm='first', copiedFrom=case['study'] + '/' + case['run'],
-                                         defects=defects, checkedWith=harness.revision(), **shown), ensure_ascii=False, indent=1))
-        if not defects:
+                                         defects=defects, softDefects=softer, checkedWith=harness.revision(), **shown), ensure_ascii=False, indent=1))
+        if not defects and not softer:
             print(case['id'], 'has no defect with this renderer; not retried', flush=True)
             continue
         context = harness.input_context(recent, scene, layout_audit.RETRY_REQUEST, source['passage'], compact=True)
         prompt = dict(id=case['id'], domain=source.get('domain'), prompt=source['passage'])
-        for letter in 'abcdef'[:repeats]:
-            jobs.append((prompt, 'retry-' + letter, context, dict(retryOf=first.name, defects=defects)))
+        for letter in letters[:repeats]:
+            jobs.append((prompt, 'retry-' + letter, context, dict(retryOf=first.name, defects=defects, softDefects=softer)))
     with ThreadPoolExecutor(workers) as pool:
         list(pool.map(lambda job: attempt(study, job[0], job[1], 'sol', 'default', 0, context=job[2], extra=job[3]), jobs))
 
@@ -193,6 +196,8 @@ def main():
     parser.add_argument('--effort', default='medium')
     parser.add_argument('--cap', type=float, default=3.0, help='Stop new Claude draws after this many dollars.')
     parser.add_argument('--workers', type=int, default=6)
+    parser.add_argument('--soft', action='store_true', help='With --retry: also report the defects that leave a readable figure.')
+    parser.add_argument('--letters', default='abcdef', help='Names for the retry arms, one letter each.')
     parser.add_argument('--retry', type=int, metavar='N', help='Redraw the cases in STUDY/cases.json N times each with the machine check\'s defects. Sol only.')
     parser.add_argument('--thinking', action='store_true',
                         help="Diagnostic: also save Claude's summarized thinking. Keep such runs out of timing claims.")
@@ -200,7 +205,7 @@ def main():
     if args.replay:
         return replay(args.study)
     if args.retry:
-        return retry(args.study, args.retry, args.workers)
+        return retry(args.study, args.retry, args.workers, args.letters, args.soft)
     # A study can carry its own prompts, such as storyboard versions of bank topics.
     local = args.study / 'prompts.json'
     bank = {p['id']: p for p in json.loads((local if local.exists() else ROOT / 'evaluation/engineering/prompts.json').read_text())}
