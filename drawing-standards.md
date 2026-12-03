@@ -15,3 +15,4 @@
 - **Keep the headline on one line.** Write a headline of at most 50 characters.
 - **Typeset division as a fraction.** In an equation write $\frac{a}{b}$. Use a slash only between two plain numbers, two single symbols, or units.
 - **State the worked example in plain words.** Say first what the thing is and what the reader will follow. Put each number on the part of the picture it belongs to. Keep a definition that needs symbols for the frame that uses it.
+- **Keep each equation whole and inside its frame.** Give an equation its own line inside its frame. Leave room above and below a sum, an integral or a fraction. Keep it typeset.
