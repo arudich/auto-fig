@@ -877,6 +877,13 @@ class VectorTests(unittest.TestCase):
         typeset=math_labels.svg_math('rest of the plan $u$',16,600)[1]
         self.assertLess(abs(typeset-plain-9),6)
 
+    def test_a_textbox_that_is_too_small_says_what_the_label_needs(self):
+        # The reader: "it should provide enough info about the error.  How long the text was that exceeded the figure, etc."
+        # Sol set a sum with limits in a textBox 32 units high and lost the figure twice with no number to act on.
+        panel=dict(kind='vector',height=300,program=r"fig.textBox([40,40,424,32],'$T_h=\\sum_{i=0}^{3} T_i\\phi_i$',{size:17,align:'center'});fig.text(40,84,'Each hat is 1 at its node and 0 at the others.',15);")
+        with self.assertRaisesRegex(ValueError,r'The textBox is 424 units wide and 32 units high\. At size \d+, the smallest it permits, the label is 1 line and needs \d+ units of height\.'):
+            figures.render(panel)
+
     def test_a_formula_joined_from_string_pieces_keeps_its_tex_commands(self):
         # Sol's retry wrote '$\frac{2}{'+n+'}$' with one backslash. JavaScript read a form feed and rac, and the figure was lost.
         panel=dict(kind='vector',height=200,program=r"""

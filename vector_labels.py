@@ -221,7 +221,13 @@ def boxed_text(attrs, label, width, height, top=False):
             svg.marks[-1][1]['font-family'] = family + ', Arial, sans-serif'
             cursor += row_height
         return svg.marks
-    raise TextBoxOverflow(f'Give {label[:64]!r} a larger textBox or shorten the label.')
+    # Say what the label needs, so that the author can give it that room.
+    widest, tall = max(measure(line,minimum,weight) for line in lines), sum(heights)
+    need = ' and '.join(part for part in (f'{math.ceil(widest+4)} units of width' if widest>available else '',
+                                            f'{math.ceil(tall-4)} units of height' if tall>h+4 else '') if part)
+    raise TextBoxOverflow(f'Give {label[:64]!r} a larger textBox or shorten the label. The textBox is {w:g} units wide and '
+                          f'{h:g} units high. At size {minimum}, the smallest it permits, the label is {len(lines)} '
+                          f"line{'s' if len(lines)>1 else ''} and needs {need}.")
 
 
 def text_box_growth(scope, index, attrs, height):
