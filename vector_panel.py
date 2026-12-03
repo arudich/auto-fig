@@ -499,7 +499,7 @@ def finish_svg(svg, width, height, *, trim):
     parents = {child: parent for parent in root.iter() for child in parent}
     for item in list(texts):
         node, box, clip, formula = item[:4]
-        if formula is not None or node.get('font-family') or node.get('text-anchor', 'start') != 'start' or len(node):
+        if formula is not None or node.get('font-family') or node.get('text-anchor', 'start') != 'start' or len(node) or node.get('transform'):
             continue
         left, right, h = box[0], box[2], box[3] - box[1]
         near = [f for f in frames if f[0] <= left and f[1] <= box[1] and box[3] <= f[3] and left < f[2] - 2 < right
@@ -577,7 +577,8 @@ def finish_svg(svg, width, height, *, trim):
         roomy = home is None or (home[3] - home[1] > 3.5 * h and home[2] - home[0] > 1.5 * w)
         # A free label moves off a dark line to the nearest clear spot. One line of a fitted block,
         # or a label that only a pale grid line crosses, stays where it is.
-        if roomy and not node.get('font-family') and (clash or not all(pale for a, b, pale in crossing)):
+        # A turned label keeps its place: it is measured, and other labels move away from it.
+        if roomy and not node.get('font-family') and not node.get('transform') and (clash or not all(pale for a, b, pale in crossing)):
             if home:
                 clip = (max(clip[0], home[0]), max(clip[1], home[1]), min(clip[2], home[2]), min(clip[3], home[3]))
             reach = 3.2 * h
@@ -642,7 +643,7 @@ def finish_svg(svg, width, height, *, trim):
     # Digits and separators set side by side, as in 00|01, are one written value.
     wordless = lambda item: not any(ch.isalpha() for ch in (item[0].get('aria-label') if item[3] else ''.join(item[0].itertext())) or '')
     # Two labels on one line with no space between them read as one. One of them steps aside.
-    row = sorted((item for item in texts if not item[0].get('font-family')), key=lambda item: item[1][0])
+    row = sorted((item for item in texts if not item[0].get('font-family') and not item[0].get('transform')), key=lambda item: item[1][0])
     for i, a in enumerate(row):
         for b in row[i + 1:]:
             if not labels_run_together(a[1], b[1]) or (wordless(a) and wordless(b)):
@@ -657,6 +658,8 @@ def finish_svg(svg, width, height, *, trim):
                     break
     for item in texts:
         node, box, clip, formula, (ox, oy) = item
+        if node.get('transform'):
+            continue
         w, h = box[2] - box[0], box[3] - box[1]
         for c in cards:
             shared = (min(box[2], c[2]) - max(box[0], c[0])) * (min(box[3], c[3]) - max(box[1], c[1]))

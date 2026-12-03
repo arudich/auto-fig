@@ -42,7 +42,17 @@ def text_box(attrs, label):
         return None
     left = x - {'middle':.5,'end':1}.get(attrs.get('text-anchor'),0)*width
     top = y-height/2 if attrs.get('dominant-baseline') in ('middle','central') else y-height
-    return left-3,top-2,left+width+3,top+height+2
+    box = left-3,top-2,left+width+3,top+height+2
+    if not attrs.get('transform'):
+        return box
+    # A turned label, such as the title of a vertical axis: the box of the turned rectangle.
+    turn = re.fullmatch(r'\s*rotate\(\s*(-?[\d.]+)(?:[\s,]+(-?[\d.]+)[\s,]+(-?[\d.]+))?\s*\)\s*',attrs['transform'])
+    if not turn:
+        return None   # Any other transform puts the label where this cannot measure it.
+    angle,cx,cy = math.radians(float(turn.group(1))),float(turn.group(2) or 0),float(turn.group(3) or 0)
+    corners = [(cx+(px-cx)*math.cos(angle)-(py-cy)*math.sin(angle),cy+(px-cx)*math.sin(angle)+(py-cy)*math.cos(angle))
+               for px in box[::2] for py in box[1::2]]
+    return min(c[0] for c in corners),min(c[1] for c in corners),max(c[0] for c in corners),max(c[1] for c in corners)
 
 
 def shape_box(tag, attrs, area):
