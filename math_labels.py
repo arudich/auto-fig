@@ -26,6 +26,8 @@ COMPACT_FRACTION = re.compile(r'\\frac\s*([0-9A-Za-z]|\\[A-Za-z]+)\s*([0-9A-Za-z
 HALF_BRACED_FRACTION = re.compile(r'\\frac\s*([0-9A-Za-z]|\\[A-Za-z]+)\s*(?=\{)')
 RELATION_ALIAS = re.compile(r'\\(le|ge|ne)(?![A-Za-z])')
 MODULO_ALIAS = re.compile(r'\\bmod(?![A-Za-z])|\\pmod\{([^{}]+)\}')
+# The typesetter sets every formula in one style, so a request for a style has nothing to change.
+STYLE_COMMAND = re.compile(r'\\(?:display|text|script|scriptscript)style(?![A-Za-z])\s*')
 RELATION_NAMES = {'le': 'leq', 'ge': 'geq', 'ne': 'neq'}
 ERROR = 'Use balanced $...$ for a body equation, or write the label in Unicode.'
 MATRIX = re.compile(r'\\begin\{(pmatrix|bmatrix|Bmatrix|vmatrix|Vmatrix|matrix)\}(.*?)\\end\{\1\}',re.S)
@@ -48,6 +50,7 @@ def _math(fragment):
     fragment = MODULO_ALIAS.sub(lambda m: r'\;(\mathrm{mod}\;' + m[1] + ')' if m[1]
                                else r'\;\mathrm{mod}\;', fragment)
     fragment = BOLD_ALIAS.sub(lambda _: r'\boldsymbol', fragment)
+    fragment = STYLE_COMMAND.sub('', fragment)
     fragment = FRACTION_ALIAS.sub(lambda _: r'\frac', fragment)
     fragment = COMPACT_FRACTION.sub(lambda m: r'\frac{' + m[1] + '}{' + m[2] + '}', fragment)
     fragment = HALF_BRACED_FRACTION.sub(lambda m: r'\frac{' + m[1] + '}', fragment)

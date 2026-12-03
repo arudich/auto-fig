@@ -897,6 +897,19 @@ class VectorTests(unittest.TestCase):
         self.assertEqual(labels,[r'$q(x)\sin 3x$  ·  Each lobe has area $\frac{2}{3}$'.replace(chr(92)*2,chr(92)),
                                  r'$b_3=2\cdot\frac{4}{3\cdot 2\pi}=\frac{4}{3\pi}$'.replace(chr(92)*2,chr(92))])
 
+    def test_a_formula_in_a_template_literal_with_values_keeps_its_tex_commands(self):
+        # retry-3, cache-stride-headline-slash edit-a: Sol wrote the formula in a template literal with ${...} values and one
+        # backslash before each command. JavaScript read \f, \r and \b as control characters, and the figure was lost.
+        panel=dict(kind='vector',height=200,data=dict(n=4,m=4),program=r"""
+            const n=data.n,m=data.m;
+            fig.text(40,60,`Line index = $\displaystyle\left\lfloor \frac{\mathrm{address}}{${n}}\right\rfloor \bmod ${m}$`,16);
+            fig.text(40,110,`Plain ${n} and ${m}`,16);""")
+        nodes=list(ElementTree.fromstring(figures.render(panel)).iter())
+        # The typesetter has one style, so \displaystyle is dropped; \bmod is its own alias.
+        self.assertEqual([n.get('aria-label') for n in nodes if n.get('aria-label')],
+                         [r'Line index = $\left\lfloor \frac{\mathrm{address}}{4}\right\rfloor \;\mathrm{mod}\; 4$'])
+        self.assertIn('Plain 4 and 4',[''.join(n.itertext()) for n in nodes if n.tag.endswith('text')])
+
     def test_tex_spacing_and_brace_commands_in_math_labels_keep_their_backslash(self):
         # Claude and Sol wrote \, and \; with a single backslash. They were drawn as commas and semicolons.
         panel=dict(kind='vector',height=200,program=r"""

@@ -17,7 +17,9 @@ ATTRS = set('d points x y x1 y1 x2 y2 cx cy r rx ry width height transform fill 
 TEXT_ATTRS = ATTRS | {'letter-spacing'}
 MIN_EMBEDDED_HEIGHT = 36
 JS_LITERAL = re.compile(r""" //[^\n]* | /\*[\s\S]*?\*/ |
-                              (?P<string>"(?:[^"\\\r\n]|\\.)*"|'(?:[^'\\\r\n]|\\.)*') """, re.X)
+                              (?P<string>"(?:[^"\\\r\n]|\\.)*"|'(?:[^'\\\r\n]|\\.)*') |
+                              (?P<template>`(?:[^`\\]|\\.)*`) """, re.X)
+TEMPLATE_VALUE = re.compile(r'\$\{[^{}]*\}')   # A value put into a template literal, as in `${n}`.
 MATH_SPAN = re.compile(r'(?<!\\)\$(?:[^$\\\r\n]|\\.)+\$')
 # A TeX control word ends before a subscript or digit. TeX spacing and brace commands such as
 # \\, and \\; are one punctuation mark. JavaScript character escapes in the same literal must
@@ -33,7 +35,7 @@ TEX_NAME = re.compile(r'(?<!\\)\\([A-Za-z]{2,})(?![A-Za-z])')
 # tests/test_vector.py keeps the list equal to tex_words().
 TEX_MORE = ('frac dfrac tfrac sqrt binom genfrac text mathrm mathbf mathit mathcal mathbb mathsf mathtt boldsymbol '
         'operatorname overline underline hat bar vec tilde dot ddot widehat widetilde left right begin end quad qquad '
-        'displaystyle textstyle substack overset underset')
+        'displaystyle textstyle scriptstyle scriptscriptstyle substack overset underset bm bmod pmod underbrace overbrace le ge')
 
 
 def tex_words():
@@ -50,9 +52,9 @@ Updownarrow Upsilon Vdash Vert Vvdash Xi aa ac acute acwopencirclearrow adots ae
 approxeq approxident arccos arceq arcsin arctan arg ast asterisk asymp backcong backepsilon backprime backsim
 backsimeq backslash bagmember bar barleftarrow barvee barwedge because begin beta beth between bigcap bigcirc bigcup
 bigodot bigoplus bigotimes bigsqcup bigstar bigtriangledown bigtriangleup biguplus bigvee bigwedge binom blacksquare
-blacktriangle blacktriangledown blacktriangleleft blacktriangleright boldsymbol bot bowtie boxbar boxdot boxminus
-boxplus boxtimes breve bullet bumpeq candra cap carriagereturn cdot cdotp cdots cent check checkmark chi circ circeq
-circlearrowleft circlearrowright circledR circledS circledast circledcirc circleddash circumflexaccent clubsuit
+blacktriangle blacktriangledown blacktriangleleft blacktriangleright bm bmod boldsymbol bot bowtie boxbar boxdot
+boxminus boxplus boxtimes breve bullet bumpeq candra cap carriagereturn cdot cdotp cdots cent check checkmark chi circ
+circeq circlearrowleft circlearrowright circledR circledS circledast circledcirc circleddash circumflexaccent clubsuit
 clubsuitopen colon coloneq combiningacuteaccent combiningbreve combiningdiaeresis combiningdotabove
 combiningfourdotsabove combininggraveaccent combiningoverline combiningrightarrowabove combiningthreedotsabove
 combiningtilde complement cong coprod copyright cos cosh cot coth csc cup cupdot cupleftarrow curlyeqprec curlyeqsucc
@@ -61,11 +63,11 @@ dashrightarrow dashv ddag ddagger ddddot dddot ddot ddots deg degree delta det d
 dim disin displaystyle div divideontimes dot doteq doteqdot dotminus dotplus dots dotsminusdots doublebarwedge
 downarrow downdownarrows downharpoonleft downharpoonright downzigzagarrow ell emdash emptyset end endash epsilon
 eqcirc eqcolon eqdef eqgtr eqless eqsim eqslantgtr eqslantless equal equalparallel equiv eta eth exists exp
-fallingdotseq flat forall frac frakC frakZ frown gamma gcd genfrac geq geqq geqslant gg ggg gimel gnapprox gneqq gnsim
-grave greater gtrapprox gtrdot gtreqless gtreqqless gtrless gtrsim guillemotleft guillemotright guilsinglleft
+fallingdotseq flat forall frac frakC frakZ frown gamma gcd ge genfrac geq geqq geqslant gg ggg gimel gnapprox gneqq
+gnsim grave greater gtrapprox gtrdot gtreqless gtreqqless gtrless gtrsim guillemotleft guillemotright guilsinglleft
 guilsinglright hat hbar heartsuit hermitmatrix hom hookleftarrow hookrightarrow hslash iiiint iiint iint imageof imath
 in increment inf infty int intercal invnot iota isinE isindot isinobar isins isinvb jmath kappa ker kernelcontraction
-lambda lambdabar langle lasp lbrace lbrack lceil ldots leadsto left leftarrow leftarrowtail leftbrace
+lambda lambdabar langle lasp lbrace lbrack lceil ldots le leadsto left leftarrow leftarrowtail leftbrace
 leftharpoonaccent leftharpoondown leftharpoonup leftleftarrows leftparen leftrightarrow leftrightarrows
 leftrightharpoons leftrightsquigarrow leftsquigarrow leftthreetimes leq leqq leqslant less lessapprox lessdot
 lesseqgtr lesseqqgtr lessgtr lesssim lfloor lg lgroup lhd lim liminf limsup ll llcorner lll ln lnapprox lneqq lnsim
@@ -76,24 +78,25 @@ nVDash nVdash nabla napprox natural ncong ne nearrow neg neq nequiv nexists ngeq
 nisd nleftarrow nleftrightarrow nleq nless nlessgtr nlesssim nmid not notin notsmallowns nparallel nprec npreccurlyeq
 nrightarrow nsim nsimeq nsqsubseteq nsqsupseteq nsubset nsubseteq nsucc nsucccurlyeq nsupset nsupseteq ntriangleleft
 ntrianglelefteq ntriangleright ntrianglerighteq nu nvDash nvdash nwarrow obar ocirc odot oe oequal oiiint oiint oint
-omega ominus operatorname oplus origof oslash otimes overarc overleftarrow overleftrightarrow overline overset
-parallel partial perp perthousand phi pi pitchfork plus pm prec precapprox preccurlyeq preceq precnapprox precnsim
-precsim prime prod propto prurel psi qquad quad questeq rangle rasp ratio rbrace rbrack rceil rfloor rgroup rhd rho
-right rightModels rightangle rightarrow rightarrowbar rightarrowtail rightassert rightbrace rightharpoonaccent
+omega ominus operatorname oplus origof oslash otimes overarc overbrace overleftarrow overleftrightarrow overline
+overset parallel partial perp perthousand phi pi pitchfork plus pm pmod prec precapprox preccurlyeq preceq precnapprox
+precnsim precsim prime prod propto prurel psi qquad quad questeq rangle rasp ratio rbrace rbrack rceil rfloor rgroup
+rhd rho right rightModels rightangle rightarrow rightarrowbar rightarrowtail rightassert rightbrace rightharpoonaccent
 rightharpoondown rightharpoonup rightleftarrows rightleftharpoons rightparen rightrightarrows rightsquigarrow
-rightthreetimes rightzigzagarrow ring risingdotseq rq rtimes scrB scrE scrF scrH scrI scrL scrM scrR scre scrg scro
-scurel searrow sec setminus sharp sigma sim simeq simneqq sin sinewave sinh slash smallin smallintclockwise
-smallointctrcclockwise smallowns smallsetminus smallvarointclockwise smile solbar spadesuit spadesuitopen
-sphericalangle sqcap sqcup sqrt sqsubset sqsubseteq sqsubsetneq sqsupset sqsupseteq sqsupsetneq ss star stareq
-sterling subset subseteq subseteqq subsetneq subsetneqq substack succ succapprox succcurlyeq succeq succnapprox
+rightthreetimes rightzigzagarrow ring risingdotseq rq rtimes scrB scrE scrF scrH scrI scrL scrM scrR scre scrg
+scriptscriptstyle scriptstyle scro scurel searrow sec setminus sharp sigma sim simeq simneqq sin sinewave sinh slash
+smallin smallintclockwise smallointctrcclockwise smallowns smallsetminus smallvarointclockwise smile solbar spadesuit
+spadesuitopen sphericalangle sqcap sqcup sqrt sqsubset sqsubseteq sqsubsetneq sqsupset sqsupseteq sqsupsetneq ss star
+stareq sterling subset subseteq subseteqq subsetneq subsetneqq substack succ succapprox succcurlyeq succeq succnapprox
 succnsim succsim sum sup supset supseteq supseteqq supsetneq supsetneqq swarrow tan tanh tau text textasciiacute
 textasciicircum textasciigrave textasciitilde textexclamdown textquestiondown textquotedblleft textquotedblright
 textstyle tfrac therefore theta thickspace thorn tilde times to top triangle triangledown triangleeq triangleleft
 trianglelefteq triangleq triangleright trianglerighteq turnednot twoheaddownarrow twoheadleftarrow twoheadrightarrow
-twoheaduparrow ulcorner underbar underline underset unlhd unrhd uparrow updownarrow updownarrowbar updownarrows
-upharpoonleft upharpoonright uplus upsilon upuparrows urcorner vDash varepsilon varisinobar varisins varkappa
-varlrtriangle varniobar varnis varnothing varphi varpi varpropto varrho varsigma vartheta vartriangle vartriangleleft
-vartriangleright vdash vdots vec vee veebar veeeq vert wedge wedgeq widebar widehat widetilde wp wr xi yen zeta
+twoheaduparrow ulcorner underbar underbrace underline underset unlhd unrhd uparrow updownarrow updownarrowbar
+updownarrows upharpoonleft upharpoonright uplus upsilon upuparrows urcorner vDash varepsilon varisinobar varisins
+varkappa varlrtriangle varniobar varnis varnothing varphi varpi varpropto varrho varsigma vartheta vartriangle
+vartriangleleft vartriangleright vdash vdots vec vee veebar veeeq vert wedge wedgeq widebar widehat widetilde wp wr xi
+yen zeta
 """.split())
 # An author who writes \begin with one backslash is writing raw TeX, where \\ ends a row.
 RAW_ENVIRONMENT = re.compile(r'(?<!\\)\\begin\{')
@@ -178,8 +181,17 @@ def restore_math_labels(ctx, source, output):
     pieces = {}
 
     for match in JS_LITERAL.finditer(source):
-        literal = match['string']
+        literal = match['string'] or match['template']
         if not literal:
+            continue
+        if match['template'] and TEMPLATE_VALUE.search(literal):
+            # `$\frac{a}{${n}}$` cannot be read without its values. Each part between them is a piece.
+            for part in TEMPLATE_VALUE.split(literal[1:-1]):
+                if named(part) != part:
+                    try:
+                        pieces.setdefault(ctx.eval('`' + part + '`'), set()).add(ctx.eval('`' + named(part) + '`'))
+                    except JSException:
+                        pass
             continue
         repaired = MATH_SPAN.sub(restore, literal)
         if named(repaired) != repaired:
