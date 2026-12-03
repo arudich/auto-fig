@@ -28,7 +28,7 @@ async function load(study){
   if(n.summary){
     const src=`api/ablation/png?study=${encodeURIComponent(data.study)}&run=${encodeURIComponent(n.summary.run)}`;
     $('summaryImg').src=src;$('summaryCaption').textContent=n.summary.caption||'';
-    $('summaryButton').onclick=()=>{$('zoomImg').src=src;$('zoomLink').href=src;$('zoom').showModal();};
+    $('summaryButton').onclick=()=>enlarge(el('img',{src,alt:'Summary of the study'}),src);
   }
   summary();prompts();
 }
@@ -61,11 +61,65 @@ function summary(){
     el('td',{className:'num',textContent:r.cost==null?'—':'$'+r.cost.toFixed(3)}))));
 }
 
+const pngOf=run=>`api/ablation/png?study=${encodeURIComponent(data.study)}&run=${encodeURIComponent(run.run)}`;
+const firstOf=run=>run.retryOf&&data.runs.find(r=>r.run===run.retryOf);
+
+// The places to outline on one figure. A first draw shows what the machine check flagged, numbered.
+// A redraw shows the same numbers where those labels are now: fixed, still flagged, or new.
+function marksOf(run){
+  const first=firstOf(run), out=[];
+  if(run.outcome&&first?.marks){
+    run.outcome.then.forEach((t,i)=>t.box&&out.push({box:t.box,tag:i+1,state:t.status,loose:t.how==='place'}));
+    run.outcome.new.forEach(j=>run.marks[j].box&&out.push({box:run.marks[j].box,tag:'+',state:'new'}));
+  }else (run.marks||[]).forEach((d,i)=>d.box&&out.push({box:d.box,tag:i+1,state:'flagged'}));
+  return out;
+}
+
+// One figure, or the part of it inside VIEW ([x, y, width, height] in plate units), with its outlines.
+// The outlines show only while the page has them switched on.
+function shot(run,label,view,only){
+  const tall=run.plateHeight||1, layer=el('div',{className:'marks'}), seen={};
+  for(const m of marksOf(run).filter(m=>only==null||m.tag===only)){
+    const [x0,y0,x1,y1]=m.box, px=5/1000, py=5/tall;
+    const mark=el('div',{className:'mark '+m.state+(m.loose?' loose':'')+(y0*tall<26?' under':'')},el('b',{textContent:m.state==='fixed'?m.tag+' ✓':m.tag}));
+    Object.assign(mark.style,{left:100*(x0-px)+'%',top:100*(y0-py)+'%',width:100*(x1-x0+2*px)+'%',height:100*(y1-y0+2*py)+'%'});
+    // Two outlines that start at one corner keep their numbers side by side.
+    const corner=Math.round(x0*60)+','+Math.round(y0*60), at=seen[corner]=(seen[corner]??-1)+1;
+    mark.firstChild.style.marginLeft=at*26+'px';
+    layer.append(mark);
+  }
+  const sheet=el('div',{className:'sheet'},el('img',{src:pngOf(run),loading:'lazy',alt:label}),layer);
+  const box=el('div',{className:'shot'},sheet);
+  if(view){
+    const [x,y,w,h]=view;
+    box.classList.add('crop');box.style.aspectRatio=w+'/'+h;
+    Object.assign(sheet.style,{width:100000/w+'%',left:-100*x/w+'%',top:-100*y/h+'%'});
+  }
+  return box;
+}
+
+function enlarge(node,href){
+  $('zoomShot').replaceChildren(node);$('zoomLink').href=href;$('zoom').showModal();
+}
+
 function figure(run,label){
-  const src=`api/ablation/png?study=${encodeURIComponent(data.study)}&run=${encodeURIComponent(run.run)}`;
-  const button=el('button',{type:'button',title:'Enlarge'},el('img',{src,loading:'lazy',alt:label}));
-  button.onclick=()=>{$('zoomImg').src=src;$('zoomLink').href=src;$('zoom').showModal();};
+  const button=el('button',{type:'button',ariaLabel:'Enlarge '+label},shot(run,label));
+  button.onclick=()=>enlarge(shot(run,label),pngOf(run));
   return button;
+}
+
+// What the machine check says about one figure, in one line.
+function checked(run){
+  if(!run.marks)return null;
+  const line=el('div',{className:'check'}), first=firstOf(run);
+  if(run.outcome&&first?.marks){
+    const fixed=run.outcome.then.filter(t=>t.status==='fixed').length, all=run.outcome.then.length, extra=run.outcome.new.length;
+    line.append(el('span',{className:'tag '+(fixed===all&&!extra?'fixed':'left'),textContent:`${fixed} of ${all} fixed`}),
+      [all-fixed?`${all-fixed} still flagged`:'',extra?`${extra} new`:''].filter(Boolean).join(' · ')||'nothing else flagged');
+  }else if(run.marks.length){
+    line.append(el('span',{className:'tag left',textContent:`${run.marks.length} flagged`}),'by the machine check');
+  }else line.append('Machine check: nothing flagged');
+  return line;
 }
 
 function cell(run,replay){
@@ -77,6 +131,7 @@ function cell(run,replay){
   if(run.replayOf)meta.append('Renderer replay of the saved command in '+run.replayOf+'. The numbers below are from the original draw.',el('br'));
   if(g)meta.append(el('span',{className:'tag '+g.grade,textContent:GRADES[g.grade]}),g.note,el('br'));
   const look=data.glances[run.run];
+  const check=checked(run);if(check)meta.append(check);
   if(look)meta.append(el('span',{className:'tag glance'+look.score,textContent:`Your glance: ${look.score} of 5`}),look.note?'“'+look.note+'”':'',el('br'));
   meta.append(`${(run.totalMs/1000).toFixed(0)} s · ${fmt(run.tokens.output)} output tokens · ${fmt(run.codeChars)} code characters`+(run.costUsd!=null?` · $${run.costUsd.toFixed(3)}`:''),
     el('br'),run.helpers.length?'Helpers: '+run.helpers.join(', '):'No helper calls');
@@ -94,10 +149,9 @@ function cell(run,replay){
 function prompts(){
   // A replay whose source draw is in another study is shown as its own figure.
   const live=data.runs.filter(r=>!r.replayOf||!data.runs.some(s=>s.run+'.json'===r.replayOf));
-  const arms=armsOf(live);
   const ids=[...new Set(live.map(r=>r.prompt))];
   $('prompts').replaceChildren(...ids.map(id=>{
-    const mine=live.filter(r=>r.prompt===id), first=mine[0];
+    const mine=live.filter(r=>r.prompt===id), first=mine[0], arms=armsOf(mine);
     const section=el('article',{className:'prompt'},el('h2',{textContent:`${id} · ${first.domain||''}`}),
       el('p',{className:'ask',textContent:first.passage}),
       el('p',{className:'infer',textContent:data.notes.inference?.[id]?'The reader should see: '+data.notes.inference[id]:''}));
@@ -119,9 +173,65 @@ function prompts(){
         return pair(mine.find(r=>r.model===model&&r.arm===arm));
       }));
     }
-    section.append(grid,judge(id,mine));
+    section.append(grid,models.length===1?places(arms,mine):'',judge(id,mine));
     return section;
   }));
+}
+
+// For one prompt whose redraws answer a first draw: each flagged place, cut from the first draw and from every redraw.
+function places(arms,mine){
+  const col=arm=>mine.find(r=>r.arm===arm&&!r.replayOf)||mine.find(r=>r.arm===arm);
+  const shown=arms.map(col).map(run=>run&&!run.hasPng?data.runs.find(r=>r.replayOf===run.run+'.json'&&r.hasPng)||run:run);
+  const first=shown.find(run=>run?.marks&&shown.some(r=>r?.retryOf===run.run));
+  if(!first||!first.marks.length)return '';
+  const grid=el('div',{className:'grid places'});grid.style.setProperty('--arms',arms.length);
+  const units=(run,box)=>[box[0]*1000,box[1]*run.plateHeight,(box[2]-box[0])*1000,(box[3]-box[1])*run.plateHeight];
+  // One window size for a row, so that the first draw and the redraws are at the same magnification.
+  const windows=entries=>{
+    const sizes=entries.map(([run,box])=>units(run,box));
+    let w=Math.min(1000,Math.max(300,...sizes.map(u=>u[2]+90))), h=Math.max(w*.24,...sizes.map(u=>u[3]+60));
+    if(h>w*.8)w=Math.min(1000,h/.8);
+    return entries.map(([run,box],i)=>{
+      const [x,y,bw,bh]=sizes[i], tall=Math.min(h,run.plateHeight);
+      return [Math.max(0,Math.min(1000-w,x+bw/2-w/2)),Math.max(0,Math.min(run.plateHeight-tall,y+bh/2-tall/2)),w,tall];
+    });
+  };
+  const how={label:'',reworded:'Label rewritten',place:'Label removed; the same place is shown',defect:''};
+  first.marks.forEach((defect,i)=>{
+    const cells=shown.map(run=>{
+      if(!run)return null;
+      if(run===first)return {run,box:defect.box,note:defect.message};
+      const then=run.retryOf===first.run&&run.outcome?.then[i];
+      if(!then)return {run,text:run.hasPng?'':'No figure'};
+      return {run,box:then.box,status:then.status,note:how[then.how]};
+    });
+    const cut=windows(cells.filter(c=>c?.box).map(c=>[c.run,c.box]));
+    grid.append(el('span',{className:'side number',textContent:i+1}),...cells.map(c=>{
+      const cell=el('div',{className:'place'});
+      if(!c)return cell;
+      if(c.box)cell.append(shot(c.run,'Flagged place '+(i+1),cut.shift(),i+1));
+      else if(c.run===first)cell.append(el('p',{className:'whole',textContent:'This finding is about the whole figure.'}));
+      const line=el('p');
+      if(c.status)line.append(el('span',{className:'tag '+c.status,textContent:c.status==='fixed'?'Fixed':'Still flagged'}));
+      line.append(c.note||c.text||'');cell.append(line);
+      return cell;
+    }));
+  });
+  // What a redraw added that the first draw did not have.
+  const added=shown.map(run=>run?.retryOf===first.run&&run.outcome?run.outcome.new.map(j=>run.marks[j]):[]);
+  for(let k=0;k<Math.max(...added.map(a=>a.length));k++){
+    grid.append(el('span',{className:'side number new',textContent:'+'}),...shown.map((run,j)=>{
+      const cell=el('div',{className:'place'}), defect=added[j][k];
+      if(!defect)return cell;
+      if(defect.box)cell.append(shot(run,'New flagged place',windows([[run,defect.box]])[0],'+'));
+      cell.append(el('p',{},el('span',{className:'tag new',textContent:'New'}),defect.message));
+      return cell;
+    }));
+  }
+  const told=shown.find(run=>run?.retryOf===first.run&&run.reported?.length)?.reported;
+  return el('div',{className:'placesbox'},el('h3',{textContent:'Flagged places: first draw, then each redraw'}),
+    el('p',{className:'fine',textContent:'Each redraw was made from the first draw alone; the redraws are separate tries, not rounds. A place is “fixed” when today’s machine check no longer flags the same labels. Whether it reads better is for you to judge.'}),
+    grid,told?el('details',{},el('summary',{textContent:'The sentences the drawer got'}),el('ol',{},...told.map(t=>el('li',{textContent:t})))):'');
 }
 
 function judge(id,runs){
@@ -146,5 +256,18 @@ function judge(id,runs){
   return el('div',{},form,saved);
 }
 
+// Outlines of the flagged places: one switch for the page, kept between visits.
+function outline(on){
+  document.body.classList.toggle('outlined',on);localStorage.setItem('autofig-outlines',on?'on':'off');
+  for(const button of document.querySelectorAll('.outline-switch')){button.setAttribute('aria-pressed',on);button.textContent=on?'Hide outlines':'Show outlines';}
+}
+for(const button of document.querySelectorAll('.outline-switch'))button.onclick=()=>outline(!document.body.classList.contains('outlined'));
+outline(localStorage.getItem('autofig-outlines')!=='off');
+addEventListener('keydown',event=>{
+  if(event.key.toLowerCase()!=='o'||event.metaKey||event.ctrlKey||event.altKey||event.target.closest?.('input,textarea,select'))return;
+  outline(!document.body.classList.contains('outlined'));
+});
+// A click on the enlarged picture, or beside it, closes it.
+$('zoom').onclick=event=>{if(!event.target.closest('form'))$('zoom').close();};
 $('study').onchange=()=>load($('study').value);
 load(new URLSearchParams(location.search).get('study'));

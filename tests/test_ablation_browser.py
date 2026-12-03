@@ -27,48 +27,108 @@ const frame=document.getElementById('f'),wait=ms=>new Promise(r=>setTimeout(r,ms
 </script>"""
 
 
+MARKED="""<!doctype html><meta charset=utf-8><iframe id=f src="/ablation.html?study=pilot" width=1500 height=900></iframe><script>
+const frame=document.getElementById('f'),wait=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{try{
+ let doc;
+ for(let i=0;i<200;i++){doc=frame.contentDocument;if(doc?.querySelectorAll('.prompt .cell img').length)break;await wait(50);}
+ const all=q=>[...doc.querySelectorAll(q)], text=q=>all(q).map(n=>n.textContent), shown=()=>frame.contentWindow.getComputedStyle(doc.querySelector('.cell .marks')).display;
+ const found={hover:all('[title]').map(n=>n.title).filter(t=>/enlarge|magnif|zoom/i.test(t)),shownAtStart:shown(),
+   first:all('.cell')[0].querySelectorAll('.mark.flagged').length,firstTags:[...all('.cell')[0].querySelectorAll('.mark b')].map(n=>n.textContent),
+   redraw:[...all('.cell')[1].querySelectorAll('.mark')].map(n=>n.className+' '+n.textContent),checks:text('.check'),
+   rows:text('.places .number'),crops:all('.places .place').map(n=>n.querySelectorAll('.shot.crop .mark').length),notes:text('.places .place p'),
+   told:text('.placesbox details li')};
+ doc.querySelector('.outline-switch.floating').click();
+ found.afterSwitch=[shown(),doc.querySelector('.outline-switch.floating').getAttribute('aria-pressed')];
+ frame.contentWindow.dispatchEvent(new (frame.contentWindow.KeyboardEvent)('keydown',{key:'o',bubbles:true}));
+ found.afterKey=shown();
+ all('.cell button')[0].click();
+ found.zoomed=[doc.getElementById('zoom').open,doc.querySelectorAll('#zoomShot .mark').length];
+ doc.querySelector('#zoomShot img').click();
+ found.afterPictureClick=doc.getElementById('zoom').open;
+ await fetch('/finished',{method:'POST',body:JSON.stringify(found)});
+}catch(e){await fetch('/finished',{method:'POST',body:JSON.stringify({error:e.message})})}})();
+</script>"""
+
+
+def browse(page,build):
+    """Open PAGE beside a study store that BUILD fills, and return what the page reports."""
+    finished=threading.Event();outcome=[]
+    class Fixture(Handler):
+        def log_message(self,*args):pass
+        def do_GET(self):
+            if self.path=='/fixture':
+                self.send_response(200);self.send_header('Content-Type','text/html');self.end_headers();self.wfile.write(page.encode());return
+            return super().do_GET()
+        def do_POST(self):
+            if self.path=='/finished':
+                outcome.append(self.rfile.read(int(self.headers['Content-Length'])).decode())
+                self.send_response(204);self.end_headers();finished.set();return
+            return super().do_POST()
+    with TemporaryDirectory() as tmp:
+        store=Path(tmp)/'store'
+        for folder in ('runs','figures'):
+            (store/'pilot'/folder).mkdir(parents=True)
+        build(store/'pilot')
+        with patch.object(library_ablation,'STORE',store),ThreadingHTTPServer(('127.0.0.1',0),Fixture) as server:
+            thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+            proc=subprocess.Popen([BROWSER,'--headless','--disable-gpu','--no-first-run','--use-mock-keychain',
+                   '--disable-extensions','--disable-background-networking','--user-data-dir='+tmp+'/profile',
+                   'http://127.0.0.1:'+str(server.server_port)+'/fixture'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+            try:
+                if not finished.wait(40):
+                    raise AssertionError('Browser did not finish')
+                return json.loads(outcome[0])
+            finally:
+                proc.terminate()
+                try:proc.wait(timeout=4)
+                except subprocess.TimeoutExpired:proc.kill();proc.wait()
+                server.shutdown();thread.join()
+
+
+def save(study,arm,marks=None,**more):
+    name='heap--'+arm+'--sol'
+    (study/'runs'/(name+'.json')).write_text(json.dumps(dict(prompt='heap',passage='Delete the root of a heap.',arm=arm,model='gpt-6.2-sol',
+        commands=[{'op':'panel','kind':'vector','program':''}],rejected=[],totalMs=1000,usage={'output_tokens':10},**more)))
+    (study/'figures'/(name+'.png')).write_bytes(PNG)
+    if marks:
+        (study/'figures'/(name+'.marks.json')).write_text(json.dumps(marks))
+
+
 @unittest.skipUnless(BROWSER,browser_unavailable())
 class AblationBrowserTests(unittest.TestCase):
     def test_an_arm_without_a_built_in_name_is_shown_beside_the_others(self):
         # The reader: "I only see one of each figure". The page dropped the arm drawn with the proposed rule.
-        finished=threading.Event();outcome=[]
-        class Fixture(Handler):
-            def log_message(self,*args):pass
-            def do_GET(self):
-                if self.path=='/fixture':
-                    self.send_response(200);self.send_header('Content-Type','text/html');self.end_headers();self.wfile.write(PAGE.encode());return
-                return super().do_GET()
-            def do_POST(self):
-                if self.path=='/finished':
-                    outcome.append(self.rfile.read(int(self.headers['Content-Length'])).decode())
-                    self.send_response(204);self.end_headers();finished.set();return
-                return super().do_POST()
-        with TemporaryDirectory() as tmp:
-            store=Path(tmp)/'store'
-            for folder in ('runs','figures'):
-                (store/'pilot'/folder).mkdir(parents=True)
-            (store/'pilot'/'notes.json').write_text(json.dumps(dict(armLabels={'equation-rule':'With the equation rule'})))
+        def build(study):
+            (study/'notes.json').write_text(json.dumps(dict(armLabels={'equation-rule':'With the equation rule'})))
             for arm in ('studio','equation-rule','before-rules'):
-                name='heap--'+arm+'--sol'
-                (store/'pilot'/'runs'/(name+'.json')).write_text(json.dumps(dict(prompt='heap',passage='Delete the root of a heap.',arm=arm,model='gpt-6.2-sol',
-                    commands=[{'op':'panel','kind':'vector','program':''}],rejected=[],totalMs=1000,usage={'output_tokens':10})))
-                (store/'pilot'/'figures'/(name+'.png')).write_bytes(PNG)
-            with patch.object(library_ablation,'STORE',store),ThreadingHTTPServer(('127.0.0.1',0),Fixture) as server:
-                thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
-                proc=subprocess.Popen([BROWSER,'--headless','--disable-gpu','--no-first-run','--use-mock-keychain',
-                       '--disable-extensions','--disable-background-networking','--user-data-dir='+tmp+'/profile',
-                       'http://127.0.0.1:'+str(server.server_port)+'/fixture'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-                try:
-                    self.assertTrue(finished.wait(40),'Browser did not finish')
-                    found=json.loads(outcome[0])
-                    self.assertEqual(found.get('figures'),3,found)
-                    self.assertEqual(found['heads'][1:],['BEFORE-RULES','WITH THE EQUATION RULE'])
-                    self.assertIn('With the equation rule',found['summary'])
-                finally:
-                    proc.terminate()
-                    try:proc.wait(timeout=4)
-                    except subprocess.TimeoutExpired:proc.kill();proc.wait()
-                    server.shutdown();thread.join()
+                save(study,arm)
+        found=browse(PAGE,build)
+        self.assertEqual(found.get('figures'),3,found)
+        self.assertEqual(found['heads'][1:],['BEFORE-RULES','WITH THE EQUATION RULE'])
+        self.assertIn('With the equation rule',found['summary'])
+
+    def test_flagged_places_are_outlined_and_followed_into_the_redraw(self):
+        # The reader: "it's hard for me to tell what defect was flagged and what defect was fixed", "I want to be able to view
+        # with and without the outline", "get rid of the hover text" and "let me zoom out with just a click anywhere on the picture".
+        flag=lambda kind,label,box:dict(level='soft',kind=kind,labels=[label],box=box,message='The label "'+label+'" is flagged.')
+        def build(study):
+            save(study,'first',dict(defects=[flag('crossed','Shadow',[.1,.2,.3,.3]),flag('slash','a/(b)',[.5,.5,.7,.6])],places=[],headline=None,height=600))
+            save(study,'retry-a',dict(defects=[flag('slash','a/(b)',[.5,.6,.7,.7]),flag('small','A new note',[.2,.8,.4,.9])],
+                                      places=[['Shadow',[.1,.4,.3,.5]]],headline=None,height=600),
+                 retryOf='heap--first--sol.json',defects=[],softDefects=['The label "Shadow" is flagged.','The label "a/(b)" is flagged.'])
+        found=browse(MARKED,build)
+        self.assertNotIn('error',found)
+        self.assertEqual((found['hover'],found['shownAtStart']),([],'block'))
+        self.assertEqual((found['first'],found['firstTags']),(2,['1','2']))
+        self.assertEqual(found['redraw'],['mark fixed 1 ✓','mark left 2','mark new +'])
+        self.assertEqual(found['checks'],['2 flaggedby the machine check','1 of 2 fixed1 still flagged · 1 new'])
+        # One row for each flagged place and one for the place the redraw added; each cut-out outlines its own place only.
+        self.assertEqual((found['rows'],found['crops']),(['1','2','+'],[1,1,1,1,0,1]))
+        self.assertEqual(found['notes'],['The label "Shadow" is flagged.','Fixed','The label "a/(b)" is flagged.','Still flagged','NewThe label "A new note" is flagged.'])
+        self.assertEqual(found['told'],['The label "Shadow" is flagged.','The label "a/(b)" is flagged.'])
+        self.assertEqual((found['afterSwitch'],found['afterKey']),(['none','false'],'block'))
+        self.assertEqual((found['zoomed'],found['afterPictureClick']),([True,2],False))
 
 
 if __name__=='__main__':
