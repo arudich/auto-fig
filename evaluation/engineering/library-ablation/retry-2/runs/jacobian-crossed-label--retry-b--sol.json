@@ -1,0 +1,103 @@
+{
+ "prompt": "jacobian-crossed-label",
+ "domain": "Geometry and analysis",
+ "passage": "Map a small square near a point through a nonlinear transformation. Compare the true boundary and the parallelogram predicted by the Jacobian.",
+ "arm": "retry-b",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "e0d84603e55a",
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "instructionChars": 6507,
+ "started": "2026-12-03T03:59:44.089115+00:00",
+ "usage": {
+  "input_tokens": 2843,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1480,
+  "output_tokens_details": {
+   "reasoning_tokens": 248
+  },
+  "total_tokens": 4323,
+  "attribution": {
+   "items": {
+    "msg_0d567ff1221387c9016b10e930e0b087d29816dcc833c7cd0c": {
+     "input_tokens": 1322,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 1322,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0d567ff1221387c9016b10e939cb2487d2b7042b70afccbb36": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 1232,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 1232
+      }
+     ]
+    },
+    "rs_0d567ff1221387c9016b10e939cb2887d2b52dbfbb2e17dc2c": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 248
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "The Jacobian Keeps the Tilt, Not the Bend",
+   "height": 547,
+   "program": "const N=colors.neutral, K=colors.black, B=colors.blue, T=colors.teal, O=colors.orange, G=colors.purple;\nfig.text(28,24,'Follow the orange corner $q$ of a unit square centered at $p=(0,0)$.',19,K,'start');\nfig.rect({x:28,y:53,width:300,height:409,fill:N.fill,rx:12});\nfig.rect({x:350,y:53,width:622,height:409,fill:N.fill,rx:12});\nfig.text(48,76,'Input Square',19,K,'start','bold');\nfig.text(372,76,'Two Boundaries in the Output Plane',19,K,'start','bold');\nconst S=168, A=(x,y)=>[173+S*x,287-S*y], C=(u,v)=>[584+S*u,287-S*v];\nconst L=(x,y)=>[x,y+0.5*x], F=(x,y)=>[x,y+0.5*x+1.5*x*x];\nconst poly=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5],[-.5,-.5]];\nconst pred=poly.map(p=>C(...L(...p)));\nconst exact=[];\nfor(let j=0;j<4;j++){for(let i=0;i<=80;i++){const t=i/80,a=poly[j],b=poly[j+1];exact.push(C(...F(a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]))));}}\nfig.path(poly.map(p=>A(...p)),N.ink,'white',2);\nfig.path(exact,'none',B.fill,0);\nfunction axes(f,xLab,yLab,left,right,top,bottom){fig.arrow(f(left,0),f(right,0),N);fig.arrow(f(0,bottom),f(0,top),N);const p=f(right,0), q=f(0,top);fig.text(p[0],p[1]+17,xLab,16,K,'middle');fig.text(q[0]+13,q[1],yLab,16,K,'start');}\naxes(A,'$x$','$y$',-.73,.76,.83,-.66);\naxes(C,'$u$','$v$',-.90,1.07,1.05,-.69);\nfunction dashed(points,color,width){draw('polyline',{points:points.map(p=>p.join(',')).join(' '),fill:'none',stroke:color.ink,'stroke-width':width,'stroke-dasharray':'8 6','stroke-linejoin':'round','stroke-linecap':'round'});}\nfig.path(exact,B.ink,'none',3);\ndashed(pred,T,3);\nconst a=A(0,0), c=C(0,0), q=A(.5,.5), end=C(...F(.5,.5)), est=C(...L(.5,.5));\nfig.circle(...a,4,K); fig.circle(...c,4,K);\nfig.text(a[0]-9,a[1]+16,'$p$',16,K,'end');\nfig.text(c[0]-9,c[1]+17,'$F(p)$',16,K,'end');\nfig.circle(...q,5.5,O); fig.circle(...end,5.5,O); fig.circle(...est,5.5,O);\nfig.text(q[0]+2,q[1]-16,'$q=(0.5,0.5)$',17,O,'end','bold');\nconst bx=704, yu=end[1], yl=est[1], mid=(yu+yl)/2;\nfig.guide([end[0]+8,yu],[bx-6,yu],G); fig.guide([est[0]+8,yl],[bx-6,yl],G);\nfig.line([bx,yu],[bx,yl],G,1.6); fig.line([bx-5,yu],[bx+5,yu],G,1.6); fig.line([bx-5,yl],[bx+5,yl],G,1.6);\nfig.text(720,mid-10,'Corner Gap',16,G,'start','bold');\nfig.text(720,mid+12,'$\\Delta v=0.375$',18,G,'start');\nfig.line([402,441],[439,441],B,3); fig.text(450,441,'True Boundary',17,B,'start','bold');\ndashed([[647,441],[684,441]],T,3); fig.text(695,441,'Jacobian Parallelogram',17,T,'start','bold');\nfig.line([28,480],[972,480],N,1);\nfig.text(48,502,'Nonlinear Map',15,B,'start','bold');\nfig.text(48,526,'$F(x,y)=(x,\\ y+0.5x+1.5x^2)$',20,B,'start');\nfig.text(521,502,'Jacobian Map at $p$',15,T,'start','bold');\nfig.text(521,526,'$L(x,y)=DF(p)(x,y)=(x,\\ y+0.5x)$',20,T,'start');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "retryOf": "jacobian-crossed-label--first--sol.json",
+ "defects": [],
+ "softDefects": [
+  "A line or curve passes through the label \"True Boundary\". Move the label off the line."
+ ],
+ "firstTextMs": 9693,
+ "state": "finished",
+ "totalMs": 31436,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"The Jacobian Keeps the Tilt, Not the Bend\",\n  \"height\": 547,\n  \"program\": \"const N=colors.neutral, K=colors.black, B=colors.blue, T=colors.teal, O=colors.orange, G=colors.purple;\\nfig.text(28,24,'Follow the orange corner $q$ of a unit square centered at $p=(0,0)$.',19,K,'start');\\nfig.rect({x:28,y:53,width:300,height:409,fill:N.fill,rx:12});\\nfig.rect({x:350,y:53,width:622,height:409,fill:N.fill,rx:12});\\nfig.text(48,76,'Input Square',19,K,'start','bold');\\nfig.text(372,76,'Two Boundaries in the Output Plane',19,K,'start','bold');\\nconst S=168, A=(x,y)=>[173+S*x,287-S*y], C=(u,v)=>[584+S*u,287-S*v];\\nconst L=(x,y)=>[x,y+0.5*x], F=(x,y)=>[x,y+0.5*x+1.5*x*x];\\nconst poly=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5],[-.5,-.5]];\\nconst pred=poly.map(p=>C(...L(...p)));\\nconst exact=[];\\nfor(let j=0;j<4;j++){for(let i=0;i<=80;i++){const t=i/80,a=poly[j],b=poly[j+1];exact.push(C(...F(a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]))));}}\\nfig.path(poly.map(p=>A(...p)),N.ink,'white',2);\\nfig.path(exact,'none',B.fill,0);\\nfunction axes(f,xLab,yLab,left,right,top,bottom){fig.arrow(f(left,0),f(right,0),N);fig.arrow(f(0,bottom),f(0,top),N);const p=f(right,0), q=f(0,top);fig.text(p[0],p[1]+17,xLab,16,K,'middle');fig.text(q[0]+13,q[1],yLab,16,K,'start');}\\naxes(A,'$x$','$y$',-.73,.76,.83,-.66);\\naxes(C,'$u$','$v$',-.90,1.07,1.05,-.69);\\nfunction dashed(points,color,width){draw('polyline',{points:points.map(p=>p.join(',')).join(' '),fill:'none',stroke:color.ink,'stroke-width':width,'stroke-dasharray':'8 6','stroke-linejoin':'round','stroke-linecap':'round'});}\\nfig.path(exact,B.ink,'none',3);\\ndashed(pred,T,3);\\nconst a=A(0,0), c=C(0,0), q=A(.5,.5), end=C(...F(.5,.5)), est=C(...L(.5,.5));\\nfig.circle(...a,4,K); fig.circle(...c,4,K);\\nfig.text(a[0]-9,a[1]+16,'$p$',16,K,'end');\\nfig.text(c[0]-9,c[1]+17,'$F(p)$',16,K,'end');\\nfig.circle(...q,5.5,O); fig.circle(...end,5.5,O); fig.circle(...est,5.5,O);\\nfig.text(q[0]+2,q[1]-16,'$q=(0.5,0.5)$',17,O,'end','bold');\\nconst bx=704, yu=end[1], yl=est[1], mid=(yu+yl)/2;\\nfig.guide([end[0]+8,yu],[bx-6,yu],G); fig.guide([est[0]+8,yl],[bx-6,yl],G);\\nfig.line([bx,yu],[bx,yl],G,1.6); fig.line([bx-5,yu],[bx+5,yu],G,1.6); fig.line([bx-5,yl],[bx+5,yl],G,1.6);\\nfig.text(720,mid-10,'Corner Gap',16,G,'start','bold');\\nfig.text(720,mid+12,'$\\\\Delta v=0.375$',18,G,'start');\\nfig.line([402,441],[439,441],B,3); fig.text(450,441,'True Boundary',17,B,'start','bold');\\ndashed([[647,441],[684,441]],T,3); fig.text(695,441,'Jacobian Parallelogram',17,T,'start','bold');\\nfig.line([28,480],[972,480],N,1);\\nfig.text(48,502,'Nonlinear Map',15,B,'start','bold');\\nfig.text(48,526,'$F(x,y)=(x,\\\\ y+0.5x+1.5x^2)$',20,B,'start');\\nfig.text(521,502,'Jacobian Map at $p$',15,T,'start','bold');\\nfig.text(521,526,'$L(x,y)=DF(p)(x,y)=(x,\\\\ y+0.5x)$',20,T,'start');\"\n}",
+ "codeChars": 2667,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "line",
+  "text"
+ ]
+}

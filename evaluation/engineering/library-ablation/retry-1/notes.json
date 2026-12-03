@@ -3,8 +3,10 @@
  "question": "The drawer writes one program and never sees the result. When the machine check finds a hard defect, does one more draw that carries the check's exact message give a correct figure, and what does it cost?",
  "armLabels": {
   "first": "First draw, as saved",
-  "retry-a": "Retry A",
-  "retry-b": "Retry B"
+  "retry-a": "Retry A, plain message",
+  "retry-b": "Retry B, plain message",
+  "retry-c": "Retry C, measured message",
+  "retry-d": "Retry D, measured message"
  },
  "plan": {
   "recorded": "2026-12-03, before any retry draw",
@@ -24,6 +26,44 @@
    "seconds and output tokens of the retry"
   ],
   "advancement": "Propose the retry as part of the default draw if at least two thirds of the retries end with no hard defect and none loses central evidence. The reader decides. Sixteen retries on eight cases support a first estimate only.",
-  "cost": "No Claude draws. Each retry is one more Sol draw."
+  "cost": "No Claude draws. Each retry is one more Sol draw.",
+  "measuredMessage": {
+   "recorded": "2026-12-03, after retries A and B were counted and before retries C and D",
+   "readerRequest": "In cases where the library can't easily fix the figure, it should provide enough info about the error.  How long the text was that exceeded the figure, etc.",
+   "change": "For a label across its frame border the message now gives the label's width and height, the frame's width and height, how far the label crosses each border, the room from where the label starts, and about how many characters fit. Units are canvas units. The NaN and rejection messages are unchanged.",
+   "arms": "Retries C and D on the same eight cases with the measured message. Only the five cases with a label across a border get a different message; the other three repeat the plain message and add two more draws each.",
+   "criteria": "The same as for A and B. Plus: does the retry choose a repair that fits the stated room."
+  }
+ },
+ "findings": [
+  "Every retry drew a figure: 32 of 32 (16 with the plain message, 16 with the measured message).",
+  "One of the eight cases was a false report. The check measured the turned title of a vertical axis ('Across the Valley') as a horizontal label, so it seemed to cross the chart frame. The first figure had no such defect. Three of its four retries shortened or moved a correct axis title. The check now measures a turned label as turned (41fc882) and reports nothing for this figure. The case is counted apart below.",
+  "Seven real cases, 28 retries. Plain message: 13 of 14 end with no hard defect; one (quadratic-rejected-fraction, retry A) has a step label across its card border, a defect the message did not name because the first command was rejected. Measured message: 14 of 14 end with no hard defect.",
+  "The measured message changes the repair in the cases with a label across a border. Completing the square: with the plain message the retries wrapped the named label and left the same kind of label in the next card against its border; with the measured message both retries put all the step labels on two lines inside their cards. Lock-in: both retries shortened the filter note to fit its card ('Passband in all views: 0 ≤ f < 1 Hz', 'Passband: 0 ≤ f < 1 Hz').",
+  "The two rejected commands (QR matrix, quadratic fraction): 8 of 8 retries drew a complete figure from the rejection message and the rejected command.",
+  "The retry edits locally. The retried program is 90% to 100% the same text as the first (median 99%). The headline is unchanged in 26 of the 28 real retries; two retries of the rejected quadratic command chose a new headline.",
+  "Unrequested changes seen in the pixels: the lock-in retries reworded one key entry, and retry D removed the line sample beside 'Interference', a series the top chart does not draw alone. No retry lost the central evidence (Claude's reading of the pixels, not a reader judgment).",
+  "Cost of one retry: median 48.0 s with the plain message and 46.4 s with the measured one; about 2,100 output tokens and 3,650 input tokens. A first draw of these figures took a median of 53 to 58 s and 2,600 to 2,800 output tokens, so a retry costs almost as much as a first draw: Sol writes the whole program again.",
+  "How often: with today's check 4 of 100 saved Sol first draws have a hard defect (3 of the 20 drawn under the current contract). A draw with no defect pays nothing."
+ ],
+ "limits": [
+  "Eight cases, seven real, all found in saved figures; two retries for each message. A first estimate only.",
+  "The reader has not judged any retried figure. 'Central evidence kept' is Claude's reading.",
+  "No reviewer pass was timed in this test. A reviewer pass needs an export of the figure, a review call, and then this same redraw.",
+  "The retry was run by the study runner. It is not part of the studio's draw path."
+ ],
+ "inference": "One retry with the machine check's message repairs a hard defect in these cases, and the measured message repairs it more completely. The cost is one more draw of nearly full length for about one draw in 25 to one in 7. A false report costs a retry and can damage a correct label, so each kind of report must be checked in pixels before it may cause a retry.",
+ "modification": {
+  "date": "2026-12-03 UTC",
+  "complaint": [
+   "In cases where the library can't easily fix the figure, it should provide enough info about the error.  How long the text was that exceeded the figure, etc."
+  ],
+  "difficulty": "The drawer cannot see the figure. Told only that a label is too long, it cannot tell how much shorter the label must be.",
+  "layer": "machine check (layout_audit.hard_defects) and the renderer's textBox rejection",
+  "change": "A label across its frame border is reported with its width and height, the frame's width and height, how far it crosses each border, the room from where it starts and about how many characters fit. A textBox that is too small is reported with its size and the width or height the label needs.",
+  "check": "hard defects left after one retry, same eight cases, plain message against measured message",
+  "baseline": "plain message: 13 of 14 real retries end with no hard defect",
+  "result": "measured message: 14 of 14; in the completing-the-square figure the retry also repairs the neighbouring label of the same kind",
+  "readerSeen": false
  }
 }

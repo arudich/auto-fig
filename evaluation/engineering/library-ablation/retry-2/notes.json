@@ -1,0 +1,74 @@
+{
+ "title": "Report the Softer Defects to the Drawer Too: Sol",
+ "question": "The machine check also finds defects that leave a readable figure. When the drawer gets those with their measurements and draws once more, does the figure get better, and what does it cost?",
+ "armLabels": {
+  "first": "First draw, as saved",
+  "retry-a": "Retry A, softer defects reported",
+  "retry-b": "Retry B, softer defects reported",
+  "retry-a--replay": "Retry A, redrawn offline with the later renderer",
+  "retry-c": "Retry C, after the two repairs",
+  "retry-d": "Retry D, after the two repairs"
+ },
+ "plan": {
+  "recorded": "2026-12-03 UTC, before any retry draw of this study",
+  "readerRequest": "And if we detect defects that aren't strong enough to fail outright, we should still report them back and let the model adjust it",
+  "difficulty": "Two labels that overlap, a label a line runs through, a formula drawn smaller to fit, a division written with a slash, or a headline on two lines each cost the reader effort. The drawer cannot see any of them.",
+  "layer": "drawing harness: the retry message; machine check: one sentence with measurements for each softer defect",
+  "softDefects": "labels that overlap (how far across and down); labels on one line with no space (the gap); a label cut off at the edge of its drawing area (how far); a label a line or curve passes through; a formula the renderer drew smaller to fit (the percent); a phrase below size 14; a division written with a slash; a headline over 50 characters. At most eight sentences; the rest are counted.",
+  "triggerRate": "With today's check, 45 of 100 saved Sol first draws have a defect: 4 hard and 41 softer only (figures with each kind: slash 17, crossed 17, headline 9, overlap 2, shrunk 2, cut off 1). Most are from contracts before the fraction and headline rules. Of the 20 first draws under the current contract (equations-1 and the rules arm of storyboard-2-rules), 3 have a hard defect and 3 a softer defect only.",
+  "cases": "Eight saved Sol first draws with softer defects only, chosen to cover each kind that occurs: the three under the current contract (a slash division, two crossed labels) and five older ones (a long headline, crossed labels, two overlaps, a formula drawn smaller).",
+  "retry": "Today's studio contract. The request holds the original question, the first drawing as the scene, and one sentence for each defect. Sol, two retries for each case.",
+  "criteria": [
+   "a figure is drawn",
+   "was each reported defect real in the pixels of the first draw (Claude's reading)",
+   "reported softer defects left after the retry",
+   "new hard or softer defects",
+   "Claude's reading of the pixels: is the reported place better, the same or worse; is the central evidence kept; what else changed",
+   "seconds and output tokens"
+  ],
+  "advancement": "Propose a retry on softer defects alone only if at least two thirds of the retries remove every reported defect, none adds a hard defect or loses central evidence, and most reported defects were real. Otherwise propose that softer defects go in the message only when a hard defect already causes a retry, and name the kinds whose reports were false. The reader decides.",
+  "cost": "No Claude draws. Sixteen Sol draws.",
+  "secondSample": {
+   "recorded": "2026-12-03 UTC, after retries A and B were counted and before retries C and D",
+   "why": "Three of the sixteen first retries ended with no figure. One wrote a formula in string pieces with single backslashes; the renderer now restores those commands (9c5d636). Two set a sum with limits in a textBox 32 and 30 units high; the rejection now says how much height the label needs (fd89ce4), and the message for a formula drawn smaller now gives the formula's full width and height in place of 'give it its own line'.",
+   "arms": "Retries C and D on the same eight cases, with the renderer and messages of ced4b62.",
+   "criteria": "The same. The question is whether any retry still ends with no figure."
+  }
+ },
+ "findings": [
+  "Were the reports real? Claude looked at the first figure of each case. Seven of eight were plainly real: a dashed line through a key label (jacobian), a key bar through a caption (central limit), 'Heater power' on '100%' (windup), an integral pressed against its title and two slash divisions (diffusion), a headline of 62 characters on two lines (Fourier series), a slash inside a fraction (Fourier coefficient), a sum drawn at 79% of its size at the end of a sentence (heat flow). One was marginal: a pale grid line behind the one-letter labels A and C (Pareto).",
+  "First sample (retries A and B, renderer of 41fc882): 13 of 16 drew a figure. Three ended with no figure, from figures that were readable before. One wrote a formula in string pieces with single backslashes ('$\\frac{2}{'+n+'}$'); two set a sum with limits in a textBox 32 and 30 units high after the message said 'give it a wider frame or its own line'.",
+  "Of the 13 drawn, 12 had no reported defect left and no new one. One headline went from 62 to 51 characters, one over the limit.",
+  "Both causes of a lost figure were repaired before the second sample. The renderer restores TeX commands in a formula joined from string pieces (9c5d636); the lost retry now draws with no defect on replay. The textBox rejection says how much height the label needs (fd89ce4), and the message for a formula drawn smaller gives its full width and height.",
+  "Second sample (retries C and D, renderer and messages of ced4b62): 16 of 16 drew a figure, and 16 of 16 have no hard defect and no softer defect.",
+  "Pixels, Claude's reading of first, A and B in five cases and of C and D for heat flow: the reported place is better in every retry viewed, and the central evidence is kept. The heat-flow sum now has its own line at full size.",
+  "Unrequested changes seen: panel titles set in Title Case (windup, diffusion), which the standards ask for; 'Purchase Cost (1000 s)' became 'Purchase Cost (Thousands of Dollars)', which corrects a dollar sign the first draw lost; a red gap marker became purple (jacobian B); one side note was rewritten into three smaller lines (Pareto B), which is worse; slash divisions became small typeset fractions (diffusion).",
+  "Cost of one retry: median 30 s, about 1,570 output tokens and 3,120 input tokens. These figures are smaller than the equation figures of retry-1.",
+  "How often: 45 of 100 saved Sol first draws have a hard or softer defect with today's check, most from older contracts. Under the current contract 6 of 20: 3 hard and 3 softer only."
+ ],
+ "limits": [
+  "Eight cases chosen to cover the kinds of defect; five come from older contracts, and the retry used today's contract, so a retry also applies newer standards.",
+  "The repairs between the samples were made after seeing the first sample's failures. The second sample shows that those failures are gone on these cases, not that no retry will lose a figure.",
+  "The reader has not judged any retried figure.",
+  "A retry in the study runner replaces nothing. In a draw path it must keep the first figure when the retry is rejected or has more defects."
+ ],
+ "inference": "By the rule recorded before the draws, the first sample fails: three retries lost the figure. After two repairs the second sample passes on every criterion. A retry on softer defects is useful only with the guarantee that the first figure is kept when the retry is not better.",
+ "advancementOutcome": {
+  "firstSample": "12 of 16 removed every reported defect (the rule asks for two thirds: met). 3 of 16 lost the figure (the rule asks for none: not met). 7 of 8 reports real (met).",
+  "secondSample": "16 of 16 removed every reported defect; none lost the figure or gained a defect.",
+  "decision": "The reader decides. Claude's recommendation is in the handoff of 2026-12-03 UTC."
+ },
+ "modification": {
+  "date": "2026-12-03 UTC",
+  "complaint": [
+   "And if we detect defects that aren't strong enough to fail outright, we should still report them back and let the model adjust it"
+  ],
+  "difficulty": "An overlap, a crossed label, a shrunk formula, a slash division or a two-line headline costs the reader effort, and the drawer cannot see any of them.",
+  "layer": "machine check (layout_audit.soft_defects), retry message",
+  "change": "One measured sentence for each softer defect, at most eight, added to the retry message.",
+  "check": "reported defects left, new defects and lost figures after one retry, eight cases, two samples of two retries",
+  "baseline": "first draws: 13 reported softer defects in 8 figures",
+  "result": "first sample 12 of 16 clean and 3 lost figures; second sample, after two renderer and message repairs, 16 of 16 clean",
+  "readerSeen": false
+ }
+}

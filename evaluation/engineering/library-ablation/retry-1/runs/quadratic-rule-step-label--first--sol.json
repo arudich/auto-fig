@@ -1,0 +1,104 @@
+{
+ "prompt": "quadratic-rule-step-label",
+ "domain": "Algebra and geometry",
+ "passage": "Make a storyboard that derives the quadratic formula by completing the square with areas. Start from x² + bx = c as a square and a rectangle, rearrange the pieces, add the missing corner, and solve for x. Then show where the general formula for ax² + bx + c = 0 comes from. Use as many frames and rows as the story needs. Give each equation a picture that shows why it is true, and make each frame show what changed and why it matters. Carry one worked example with concrete numbers beside the general symbols.",
+ "arm": "first",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "f05403d9d70a",
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "instructionChars": 6507,
+ "started": "2026-12-02T22:26:07.162031+00:00",
+ "usage": {
+  "input_tokens": 1771,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 2675,
+  "output_tokens_details": {
+   "reasoning_tokens": 479
+  },
+  "total_tokens": 4446,
+  "attribution": {
+   "items": {
+    "msg_0e95af632f1bc320016b109b008f9087d2a9452cbb8c887eb0": {
+     "input_tokens": 250,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 250,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0e95af632f1bc320016b109b0d257c87d2af7b610e39aa0d72": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 2196,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 2196
+      }
+     ]
+    },
+    "rs_0e95af632f1bc320016b109b0d258087d2a27443526637cf40": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 479
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Complete the Square to Solve a Quadratic",
+   "height": 924,
+   "program": "const N=colors.neutral,K=colors.black,B=colors.blue,T=colors.teal,O=colors.orange,P=colors.purple; const M=s=>'$'+s.replaceAll('@',String.fromCharCode(92))+'$'; const tx=(x,y,s,z=16,c=K,a='middle',b='normal')=>fig.text(x,y,s,z,c.ink,a,b); const eq=(x,y,s,z=19,c=K)=>tx(x,y,M(s),z,c); const rect=(x,y,width,height,c,rx=0)=>fig.rect({x,y,width,height,fill:c.fill,stroke:c.ink,rx}); const card=(x,y,width,height,title)=>{fig.rect({x,y,width,height,fill:'none',stroke:N.ink,rx:13});tx(x+16,y+23,title,18,K,'start','bold');}; const rule=(x,y,width)=>fig.line([x,y],[x+width,y],N.ink,1); const dim=(x1,x2,y,s,c=K)=>{fig.line([x1,y],[x2,y],c.ink,1);for(const x of [x1,x2])fig.line([x,y-4],[x,y+4],c.ink,1);eq((x1+x2)/2,y-13,s,15,c);}; const tile=(x,y,d,e,c,s,z=17)=>{rect(x,y,d,e,c);if(s)eq(x+d/2,y+e/2,s,z,c);}; const X=[20,347,674],W=306; tx(20,15,'Worked example: a square and a six-unit-wide strip have total area 7.',16,K,'start','bold'); tx(980,15,'Area sketches are not to scale.',14,N,'end');\ncard(X[0],39,W,273,'1  Start With Two Pieces'); dim(48,120,103,'x');dim(170,258,103,'b');tile(48,111,72,72,B,'x^2');tile(170,111,88,72,T,'bx');fig.guide([214,112],[214,182],T.ink);tx(145,147,'+',23);eq(84,199,'x=1',15,B);eq(214,199,'b=6',15,T);eq(173,229,'x^2+bx=c');eq(173,260,'x^2+6x=7',18);tx(173,292,'Split the strip into equal halves.',14,N);\ncard(X[1],39,W,273,'2  Move One Half'); const pieces=(x,y)=>{tile(x,y,72,72,B,'x^2');tile(x+72,y,44,72,T,'');tile(x,y+72,72,44,T,'');eq(x+94,y+36,'@frac{bx}{2}',15,T);eq(x+36,y+94,'@frac{bx}{2}',15,T);}; pieces(414,91); fig.rect({x:486,y:163,width:44,height:44,fill:'none',stroke:N.ink});fig.guide([488,165],[528,205],N.ink); fig.arrow([579,128],[538,128],T.ink);eq(594,111,'@frac b2=3',16,T);tx(580,176,'Gap',15,N);fig.line([557,178],[532,184],N.ink,1);eq(500,233,'x^2+@frac{bx}{2}+@frac{bx}{2}=c',18);eq(500,264,'x^2+3x+3x=7',18);tx(500,292,'The pieces move; the area stays 7.',14,N);\ncard(X[2],39,W,273,'3  Fill the Missing Corner'); pieces(744,103);tile(816,175,44,44,O,'');eq(838,197,'(@frac b2)^2',14,O);dim(744,860,94,'x+@frac b2');fig.arrow([908,195],[864,195],O.ink);eq(925,177,'3^2=9',16,O);eq(827,245,'(x+@frac b2)^2=c+(@frac b2)^2',18);eq(827,276,'(x+3)^2=7+9=16',18);tx(827,298,'The corner adds the same area to both sides.',14,N);\nfig.arrow([327,173],[345,173],N.ink);fig.arrow([654,173],[672,173],N.ink);\ncard(20,328,960,214,'4  Read Both Signs From the Completed Square'); tile(49,382,78,78,B,'16',22);dim(49,127,374,'4');tx(150,405,'The side length is 4.',15,K,'start');tx(150,431,'The expression can be ±4.',15,K,'start');tx(49,482,'The area sketch uses nonnegative lengths.',14,N,'start');tx(49,503,'The equation also allows a negative root.',14,N,'start'); fig.line([411,425],[935,425],N.ink,1); const tick=(x,y,c)=>fig.line([x,y-6],[x,y+6],c.ink,1);tick(674,425,N);fig.arrow([674,425],[473,425],P.ink);fig.arrow([674,425],[875,425],P.ink);fig.circle(473,425,4,P.ink);fig.circle(875,425,4,P.ink);eq(674,448,'0',16,N);eq(473,448,'-4',17,P);eq(875,448,'4',17,P);eq(674,380,'x+@frac b2=@pm@sqrt{c+(@frac b2)^2}',19);eq(674,405,'x+3=@pm4',17,P);eq(473,487,'x=-4-3=-7',18);eq(875,487,'x=4-3=1',18);eq(674,518,'x=-@frac b2@pm@sqrt{c+(@frac b2)^2}',18);\ncard(X[0],560,W,344,'5  Match the Area Template');eq(173,617,'ax^2+bx+c=0,@quad a@ne0',19);fig.arrow([173,635],[173,671],N.ink);tx(187,652,'Move the constant; divide by '+M('a')+'.',14,N,'start');eq(173,696,'x^2+@frac ba x=-@frac ca',20); tile(47,738,54,48,B,'x^2',17);tx(116,762,'+',20);tile(131,738,81,48,T,'@frac ba x',17);tx(228,762,'=',20);rect(244,738,60,48,N);eq(274,762,'-@frac ca',17);eq(173,822,'2x^2+12x-14=0',18);eq(173,855,'x^2+6x=7',18);tx(173,882,'Same pieces as in Frame 1.',14,N);\ncard(X[1],560,W,344,'6  Use the Same Corner');const qx=370,qy=617;tile(qx,qy,48,48,B,'');tile(qx+48,qy,27,48,T,'');tile(qx,qy+48,48,27,T,'');tile(qx+48,qy+48,27,27,O,'');fig.line([446,681],[470,649],O.ink,1);eq(544,633,'@text{Corner: }(@frac{b}{2a})^2',17,O);eq(500,726,'(x+@frac{b}{2a})^2=-@frac ca+(@frac{b}{2a})^2',17);fig.arrow([500,746],[500,778],N.ink);tx(514,762,'Multiply by '+M('4a^2')+'.',14,N,'start');eq(500,803,'(2ax+b)^2=b^2-4ac',18);eq(500,851,'(4x+12)^2=256',18);tx(500,881,'The corner clears the way to a single square.',14,N);\ncard(X[2],560,W,344,'7  Solve the Two Branches');eq(827,617,'D=b^2-4ac',18);fig.line([711,663],[944,663],N.ink,1);tick(827,663,N);fig.arrow([827,663],[729,663],P.ink);fig.arrow([827,663],[925,663],P.ink);eq(729,644,'-@sqrt D',16,P);eq(925,644,'@sqrt D',16,P);eq(827,686,'2ax+b=@pm@sqrt D',18);rect(694,711,266,56,N,8);eq(827,739,'x=@frac{-b@pm@sqrt{b^2-4ac}}{2a}',21);eq(827,797,'x=@frac{-12@pm16}{4}',19);eq(827,828,'x=-7@quad@text{or}@quad x=1',18);rule(698,852,258);tx(827,871,'At '+M('D=0')+', the branches meet.',14,N);tx(827,890,'If '+M('D<0')+', there are no real roots.',14,N);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 13990,
+ "state": "finished",
+ "totalMs": 55502,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Complete the Square to Solve a Quadratic\",\n  \"height\": 924,\n  \"program\": \"const N=colors.neutral,K=colors.black,B=colors.blue,T=colors.teal,O=colors.orange,P=colors.purple; const M=s=>'$'+s.replaceAll('@',String.fromCharCode(92))+'$'; const tx=(x,y,s,z=16,c=K,a='middle',b='normal')=>fig.text(x,y,s,z,c.ink,a,b); const eq=(x,y,s,z=19,c=K)=>tx(x,y,M(s),z,c); const rect=(x,y,width,height,c,rx=0)=>fig.rect({x,y,width,height,fill:c.fill,stroke:c.ink,rx}); const card=(x,y,width,height,title)=>{fig.rect({x,y,width,height,fill:'none',stroke:N.ink,rx:13});tx(x+16,y+23,title,18,K,'start','bold');}; const rule=(x,y,width)=>fig.line([x,y],[x+width,y],N.ink,1); const dim=(x1,x2,y,s,c=K)=>{fig.line([x1,y],[x2,y],c.ink,1);for(const x of [x1,x2])fig.line([x,y-4],[x,y+4],c.ink,1);eq((x1+x2)/2,y-13,s,15,c);}; const tile=(x,y,d,e,c,s,z=17)=>{rect(x,y,d,e,c);if(s)eq(x+d/2,y+e/2,s,z,c);}; const X=[20,347,674],W=306; tx(20,15,'Worked example: a square and a six-unit-wide strip have total area 7.',16,K,'start','bold'); tx(980,15,'Area sketches are not to scale.',14,N,'end');\\ncard(X[0],39,W,273,'1  Start With Two Pieces'); dim(48,120,103,'x');dim(170,258,103,'b');tile(48,111,72,72,B,'x^2');tile(170,111,88,72,T,'bx');fig.guide([214,112],[214,182],T.ink);tx(145,147,'+',23);eq(84,199,'x=1',15,B);eq(214,199,'b=6',15,T);eq(173,229,'x^2+bx=c');eq(173,260,'x^2+6x=7',18);tx(173,292,'Split the strip into equal halves.',14,N);\\ncard(X[1],39,W,273,'2  Move One Half'); const pieces=(x,y)=>{tile(x,y,72,72,B,'x^2');tile(x+72,y,44,72,T,'');tile(x,y+72,72,44,T,'');eq(x+94,y+36,'@frac{bx}{2}',15,T);eq(x+36,y+94,'@frac{bx}{2}',15,T);}; pieces(414,91); fig.rect({x:486,y:163,width:44,height:44,fill:'none',stroke:N.ink});fig.guide([488,165],[528,205],N.ink); fig.arrow([579,128],[538,128],T.ink);eq(594,111,'@frac b2=3',16,T);tx(580,176,'Gap',15,N);fig.line([557,178],[532,184],N.ink,1);eq(500,233,'x^2+@frac{bx}{2}+@frac{bx}{2}=c',18);eq(500,264,'x^2+3x+3x=7',18);tx(500,292,'The pieces move; the area stays 7.',14,N);\\ncard(X[2],39,W,273,'3  Fill the Missing Corner'); pieces(744,103);tile(816,175,44,44,O,'');eq(838,197,'(@frac b2)^2',14,O);dim(744,860,94,'x+@frac b2');fig.arrow([908,195],[864,195],O.ink);eq(925,177,'3^2=9',16,O);eq(827,245,'(x+@frac b2)^2=c+(@frac b2)^2',18);eq(827,276,'(x+3)^2=7+9=16',18);tx(827,298,'The corner adds the same area to both sides.',14,N);\\nfig.arrow([327,173],[345,173],N.ink);fig.arrow([654,173],[672,173],N.ink);\\ncard(20,328,960,214,'4  Read Both Signs From the Completed Square'); tile(49,382,78,78,B,'16',22);dim(49,127,374,'4');tx(150,405,'The side length is 4.',15,K,'start');tx(150,431,'The expression can be ±4.',15,K,'start');tx(49,482,'The area sketch uses nonnegative lengths.',14,N,'start');tx(49,503,'The equation also allows a negative root.',14,N,'start'); fig.line([411,425],[935,425],N.ink,1); const tick=(x,y,c)=>fig.line([x,y-6],[x,y+6],c.ink,1);tick(674,425,N);fig.arrow([674,425],[473,425],P.ink);fig.arrow([674,425],[875,425],P.ink);fig.circle(473,425,4,P.ink);fig.circle(875,425,4,P.ink);eq(674,448,'0',16,N);eq(473,448,'-4',17,P);eq(875,448,'4',17,P);eq(674,380,'x+@frac b2=@pm@sqrt{c+(@frac b2)^2}',19);eq(674,405,'x+3=@pm4',17,P);eq(473,487,'x=-4-3=-7',18);eq(875,487,'x=4-3=1',18);eq(674,518,'x=-@frac b2@pm@sqrt{c+(@frac b2)^2}',18);\\ncard(X[0],560,W,344,'5  Match the Area Template');eq(173,617,'ax^2+bx+c=0,@quad a@ne0',19);fig.arrow([173,635],[173,671],N.ink);tx(187,652,'Move the constant; divide by '+M('a')+'.',14,N,'start');eq(173,696,'x^2+@frac ba x=-@frac ca',20); tile(47,738,54,48,B,'x^2',17);tx(116,762,'+',20);tile(131,738,81,48,T,'@frac ba x',17);tx(228,762,'=',20);rect(244,738,60,48,N);eq(274,762,'-@frac ca',17);eq(173,822,'2x^2+12x-14=0',18);eq(173,855,'x^2+6x=7',18);tx(173,882,'Same pieces as in Frame 1.',14,N);\\ncard(X[1],560,W,344,'6  Use the Same Corner');const qx=370,qy=617;tile(qx,qy,48,48,B,'');tile(qx+48,qy,27,48,T,'');tile(qx,qy+48,48,27,T,'');tile(qx+48,qy+48,27,27,O,'');fig.line([446,681],[470,649],O.ink,1);eq(544,633,'@text{Corner: }(@frac{b}{2a})^2',17,O);eq(500,726,'(x+@frac{b}{2a})^2=-@frac ca+(@frac{b}{2a})^2',17);fig.arrow([500,746],[500,778],N.ink);tx(514,762,'Multiply by '+M('4a^2')+'.',14,N,'start');eq(500,803,'(2ax+b)^2=b^2-4ac',18);eq(500,851,'(4x+12)^2=256',18);tx(500,881,'The corner clears the way to a single square.',14,N);\\ncard(X[2],560,W,344,'7  Solve the Two Branches');eq(827,617,'D=b^2-4ac',18);fig.line([711,663],[944,663],N.ink,1);tick(827,663,N);fig.arrow([827,663],[729,663],P.ink);fig.arrow([827,663],[925,663],P.ink);eq(729,644,'-@sqrt D',16,P);eq(925,644,'@sqrt D',16,P);eq(827,686,'2ax+b=@pm@sqrt D',18);rect(694,711,266,56,N,8);eq(827,739,'x=@frac{-b@pm@sqrt{b^2-4ac}}{2a}',21);eq(827,797,'x=@frac{-12@pm16}{4}',19);eq(827,828,'x=-7@quad@text{or}@quad x=1',18);rule(698,852,258);tx(827,871,'At '+M('D=0')+', the branches meet.',14,N);tx(827,890,'If '+M('D<0')+', there are no real roots.',14,N);\"\n}",
+ "codeChars": 4992,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "line",
+  "rect",
+  "text"
+ ],
+ "copiedFrom": "equations-1/eq-quadratic--equation-rule--sol",
+ "defects": [
+  "The label \"Move the constant; divide by $a$.\" is 207 units wide and 13 units high. Its frame is 306 units wide and 344 units high. The label crosses the right border by 69 units. From where the label starts, the frame has room for 132 units, about 21 characters at this size. Make the text that short, or put it on two lines inside the frame."
+ ],
+ "checkedWith": "e0d84603e55a"
+}

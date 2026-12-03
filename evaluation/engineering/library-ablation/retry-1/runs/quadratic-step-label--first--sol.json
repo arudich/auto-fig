@@ -1,0 +1,110 @@
+{
+ "prompt": "quadratic-step-label",
+ "domain": "Algebra and geometry",
+ "passage": "Make a storyboard that derives the quadratic formula by completing the square with areas. Start from x² + bx = c as a square and a rectangle, rearrange the pieces, add the missing corner, and solve for x. Then show where the general formula for ax² + bx + c = 0 comes from. Use as many frames and rows as the story needs. Give each equation a picture that shows why it is true, and make each frame show what changed and why it matters. Carry one worked example with concrete numbers beside the general symbols.",
+ "arm": "first",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "f05403d9d70a",
+ "instructionsSha256": "02338e3035301ffc4868a6a3a15d50ef349bd434749d3ccef6c42f8e3cc839fe",
+ "instructionChars": 6328,
+ "started": "2026-12-02T22:26:07.162478+00:00",
+ "usage": {
+  "input_tokens": 1730,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 2798,
+  "output_tokens_details": {
+   "reasoning_tokens": 619
+  },
+  "total_tokens": 4528,
+  "attribution": {
+   "items": {
+    "msg_0f8da61a5e40ded7016b109b007f2887d28f0ccf278d8128ff": {
+     "input_tokens": 250,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 250,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0f8da61a5e40ded7016b109b0f740c87d29d342d43ad89aafd": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 2179,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 2179
+      }
+     ]
+    },
+    "rs_0f8da61a5e40ded7016b109b0cfe6487d2a6052b15f9c8563d": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_0f8da61a5e40ded7016b109b0f63b887d2ae5a64de6b74c4c4": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 103
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1478,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Derive the Quadratic Formula With Areas",
+   "height": 956,
+   "program": "const {blue,teal,orange,purple,neutral,black}=colors;\nconst M=String.raw;\nconst t=(x,y,s,z=17,c=black,a='middle',b)=>fig.text(x,y,s,z,c,a,b);\nconst title=(x,y,s)=>t(x,y,s,19,black,'start','bold');\nconst box=(x,y,width,height)=>fig.rect({x,y,width,height,fill:'none',stroke:neutral.ink,rx:12});\nconst tile=(x,y,width,height,c)=>fig.rect({x,y,width,height,fill:c.fill,stroke:c.ink});\nconst down=(x,y)=>fig.arrow([x,y],[x,y+21],neutral.ink);\nconst tick=(x,y)=>fig.line([x,y-6],[x,y+6],black.ink,1.5);\nconst span=(l,r,y,c)=>{fig.line([l,y],[r,y],c.ink,1.4);fig.line([l,y-4],[l,y+4],c.ink,1.4);fig.line([r,y-4],[r,y+4],c.ink,1.4);};\nt(20,19,M`Follow a square of side 2 and a strip of width 6. Their combined area is 16.`,17,black,'start');\n[16,346,676].forEach(x=>box(x,42,308,288));\ntitle(32,64,'1  Start With Two Pieces');\ntitle(362,64,'2  Split and Rearrange');\ntitle(692,64,'3  Add the Missing Corner');\nfig.arrow([326,171],[342,171],neutral.ink);\nfig.arrow([656,171],[672,171],neutral.ink);\n// The same 27 units per length unit in all three area drawings.\nconst y=125;\ntile(65,y,54,54,blue);tile(119,y,162,54,teal);\nfig.guide([200,y],[200,y+54],teal.ink);\nt(92,108,M`$x=2$`,15,blue);t(200,108,M`$b=6$`,15,teal);\nt(92,152,M`$x^2$`,19,blue);t(200,152,M`$bx$`,19,teal);\nt(173,207,'The dashed line marks the cut.',15,neutral);\nt(170,280,M`$x^2+bx=c$`,23);t(170,311,M`$4+12=16$`,18);\nfunction pieces(x){tile(x,y,54,54,blue);tile(x+54,y,81,54,teal);tile(x,y+54,54,81,teal);t(x+27,y+27,M`$x^2$`,17,blue);t(x+94.5,y+27,M`$x\\cdot\\frac{b}{2}$`,17,teal);t(x+27,y+94.5,M`$x\\cdot\\frac{b}{2}$`,16,teal);}\npieces(432);\nt(526.5,105,M`$\\frac{b}{2}=3$`,15,teal);\nfig.guide([486,260],[567,260],orange.ink);fig.guide([567,179],[567,260],orange.ink);\nt(526.5,219,M`$3\\times3$`,17,orange);\nt(500,280,M`$x^2+2\\left(x\\cdot\\frac{b}{2}\\right)=c$`,20);t(500,311,M`$4+6+6=16$`,18);\npieces(762);tile(816,179,81,81,orange);\nt(856.5,209,M`$\\left(\\frac{b}{2}\\right)^2$`,19,orange);t(856.5,238,M`$9$`,17,orange);\nspan(762,897,117,neutral);t(829.5,99,M`$x+\\frac{b}{2}=5$`,16);\nt(830,280,M`$\\left(x+\\frac{b}{2}\\right)^2=c+\\left(\\frac{b}{2}\\right)^2$`,20);t(830,311,M`$5^2=16+9=25$`,18);\n// The completed area fixes a distance, not a sign.\nbox(16,345,968,253);\ntitle(32,370,'4  Read the Two Roots');\nt(32,395,M`The square shows a positive side length. Algebra lets $x+\\frac{b}{2}$ have either sign.`,16,black,'start');\nt(500,425,M`$x+\\frac{b}{2}=\\pm\\sqrt{c+\\left(\\frac{b}{2}\\right)^2}$`,21);\nfig.arrow([102,501],[902,501],neutral.ink);t(914,501,M`$x$`,16,neutral,'start');\nfig.arrow([491,501],[260,501],purple.ink);fig.arrow([509,501],[740,501],purple.ink);\nt(380,474,M`$\\sqrt{c+\\left(\\frac{b}{2}\\right)^2}=5$`,17,purple);t(620,474,M`$\\sqrt{c+\\left(\\frac{b}{2}\\right)^2}=5$`,17,purple);\n[250,500,750].forEach(x=>tick(x,501));fig.circle(250,501,5,purple.ink);fig.circle(750,501,5,purple.ink);\nt(250,532,M`$-\\frac{b}{2}-\\sqrt{c+\\left(\\frac{b}{2}\\right)^2}$`,19);t(500,532,M`$-\\frac{b}{2}$`,19);t(750,532,M`$-\\frac{b}{2}+\\sqrt{c+\\left(\\frac{b}{2}\\right)^2}$`,19);\nt(250,568,M`$-3-5=-8$`,18,purple);t(500,568,M`$-3$`,18);t(750,568,M`$-3+5=2$`,18,purple);\n// Translate the same corner and the same two branches to general coefficients.\ntitle(20,627,'5  Apply the Same Corner to Any Quadratic');\nt(20,652,M`Here $c$ is the constant on the left. After dividing by $a$, the area equation has $-\\frac{c}{a}$ on the right.`,16,black,'start');\n[16,346,676].forEach(x=>box(x,676,308,231));\ntitle(32,700,'Normalize');title(362,700,'Complete the Square');title(692,700,'Take Both Signs');\nfig.arrow([326,796],[342,796],neutral.ink);fig.arrow([656,796],[672,796],neutral.ink);\nt(170,734,M`$ax^2+bx+c=0,\\quad a\\ne 0$`,20);\nt(170,763,M`$2x^2+12x-32=0$`,17);\ndown(170,781);t(182,792,M`Divide by $a$; move the constant`,14,neutral,'start');\nt(170,835,M`$x^2+\\frac{b}{a}x=-\\frac{c}{a}$`,20);\nt(170,874,M`$x^2+6x=16$`,18);\nt(500,734,M`$\\left(x+\\frac{b}{2a}\\right)^2=-\\frac{c}{a}+\\left(\\frac{b}{2a}\\right)^2$`,20);\nt(500,763,M`Add the corner: $\\left(\\frac{b}{2a}\\right)^2$`,16,orange);\ndown(500,781);t(512,792,M`Multiply by $4a^2$`,14,neutral,'start');\nt(500,835,M`$(2ax+b)^2=b^2-4ac$`,21);\nt(500,874,M`$(4x+12)^2=400$`,18);\nt(830,734,M`$2ax+b=\\pm\\sqrt{b^2-4ac}$`,20);\nt(830,763,M`$4x+12=\\pm20$`,17);\ndown(830,781);t(842,792,M`Subtract $b$; divide by $2a$`,14,neutral,'start');\nfig.rect({x:700,y:811,width:260,height:47,fill:purple.fill,stroke:purple.ink,rx:8});\nt(830,835,M`$x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}$`,23,purple);\nt(830,874,M`$x=\\frac{-12\\pm20}{4}=2\\;\\mathrm{or}\\;-8$`,18,purple);\nt(20,931,M`The area drawing uses positive lengths. In the algebra, $b^2-4ac$ gives two, one, or no real roots as it is positive, zero, or negative.`,15,neutral,'start');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 16285,
+ "state": "finished",
+ "totalMs": 58182,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Derive the Quadratic Formula With Areas\",\n  \"height\": 956,\n  \"program\": \"const {blue,teal,orange,purple,neutral,black}=colors;\\nconst M=String.raw;\\nconst t=(x,y,s,z=17,c=black,a='middle',b)=>fig.text(x,y,s,z,c,a,b);\\nconst title=(x,y,s)=>t(x,y,s,19,black,'start','bold');\\nconst box=(x,y,width,height)=>fig.rect({x,y,width,height,fill:'none',stroke:neutral.ink,rx:12});\\nconst tile=(x,y,width,height,c)=>fig.rect({x,y,width,height,fill:c.fill,stroke:c.ink});\\nconst down=(x,y)=>fig.arrow([x,y],[x,y+21],neutral.ink);\\nconst tick=(x,y)=>fig.line([x,y-6],[x,y+6],black.ink,1.5);\\nconst span=(l,r,y,c)=>{fig.line([l,y],[r,y],c.ink,1.4);fig.line([l,y-4],[l,y+4],c.ink,1.4);fig.line([r,y-4],[r,y+4],c.ink,1.4);};\\nt(20,19,M`Follow a square of side 2 and a strip of width 6. Their combined area is 16.`,17,black,'start');\\n[16,346,676].forEach(x=>box(x,42,308,288));\\ntitle(32,64,'1  Start With Two Pieces');\\ntitle(362,64,'2  Split and Rearrange');\\ntitle(692,64,'3  Add the Missing Corner');\\nfig.arrow([326,171],[342,171],neutral.ink);\\nfig.arrow([656,171],[672,171],neutral.ink);\\n// The same 27 units per length unit in all three area drawings.\\nconst y=125;\\ntile(65,y,54,54,blue);tile(119,y,162,54,teal);\\nfig.guide([200,y],[200,y+54],teal.ink);\\nt(92,108,M`$x=2$`,15,blue);t(200,108,M`$b=6$`,15,teal);\\nt(92,152,M`$x^2$`,19,blue);t(200,152,M`$bx$`,19,teal);\\nt(173,207,'The dashed line marks the cut.',15,neutral);\\nt(170,280,M`$x^2+bx=c$`,23);t(170,311,M`$4+12=16$`,18);\\nfunction pieces(x){tile(x,y,54,54,blue);tile(x+54,y,81,54,teal);tile(x,y+54,54,81,teal);t(x+27,y+27,M`$x^2$`,17,blue);t(x+94.5,y+27,M`$x\\\\cdot\\\\frac{b}{2}$`,17,teal);t(x+27,y+94.5,M`$x\\\\cdot\\\\frac{b}{2}$`,16,teal);}\\npieces(432);\\nt(526.5,105,M`$\\\\frac{b}{2}=3$`,15,teal);\\nfig.guide([486,260],[567,260],orange.ink);fig.guide([567,179],[567,260],orange.ink);\\nt(526.5,219,M`$3\\\\times3$`,17,orange);\\nt(500,280,M`$x^2+2\\\\left(x\\\\cdot\\\\frac{b}{2}\\\\right)=c$`,20);t(500,311,M`$4+6+6=16$`,18);\\npieces(762);tile(816,179,81,81,orange);\\nt(856.5,209,M`$\\\\left(\\\\frac{b}{2}\\\\right)^2$`,19,orange);t(856.5,238,M`$9$`,17,orange);\\nspan(762,897,117,neutral);t(829.5,99,M`$x+\\\\frac{b}{2}=5$`,16);\\nt(830,280,M`$\\\\left(x+\\\\frac{b}{2}\\\\right)^2=c+\\\\left(\\\\frac{b}{2}\\\\right)^2$`,20);t(830,311,M`$5^2=16+9=25$`,18);\\n// The completed area fixes a distance, not a sign.\\nbox(16,345,968,253);\\ntitle(32,370,'4  Read the Two Roots');\\nt(32,395,M`The square shows a positive side length. Algebra lets $x+\\\\frac{b}{2}$ have either sign.`,16,black,'start');\\nt(500,425,M`$x+\\\\frac{b}{2}=\\\\pm\\\\sqrt{c+\\\\left(\\\\frac{b}{2}\\\\right)^2}$`,21);\\nfig.arrow([102,501],[902,501],neutral.ink);t(914,501,M`$x$`,16,neutral,'start');\\nfig.arrow([491,501],[260,501],purple.ink);fig.arrow([509,501],[740,501],purple.ink);\\nt(380,474,M`$\\\\sqrt{c+\\\\left(\\\\frac{b}{2}\\\\right)^2}=5$`,17,purple);t(620,474,M`$\\\\sqrt{c+\\\\left(\\\\frac{b}{2}\\\\right)^2}=5$`,17,purple);\\n[250,500,750].forEach(x=>tick(x,501));fig.circle(250,501,5,purple.ink);fig.circle(750,501,5,purple.ink);\\nt(250,532,M`$-\\\\frac{b}{2}-\\\\sqrt{c+\\\\left(\\\\frac{b}{2}\\\\right)^2}$`,19);t(500,532,M`$-\\\\frac{b}{2}$`,19);t(750,532,M`$-\\\\frac{b}{2}+\\\\sqrt{c+\\\\left(\\\\frac{b}{2}\\\\right)^2}$`,19);\\nt(250,568,M`$-3-5=-8$`,18,purple);t(500,568,M`$-3$`,18);t(750,568,M`$-3+5=2$`,18,purple);\\n// Translate the same corner and the same two branches to general coefficients.\\ntitle(20,627,'5  Apply the Same Corner to Any Quadratic');\\nt(20,652,M`Here $c$ is the constant on the left. After dividing by $a$, the area equation has $-\\\\frac{c}{a}$ on the right.`,16,black,'start');\\n[16,346,676].forEach(x=>box(x,676,308,231));\\ntitle(32,700,'Normalize');title(362,700,'Complete the Square');title(692,700,'Take Both Signs');\\nfig.arrow([326,796],[342,796],neutral.ink);fig.arrow([656,796],[672,796],neutral.ink);\\nt(170,734,M`$ax^2+bx+c=0,\\\\quad a\\\\ne 0$`,20);\\nt(170,763,M`$2x^2+12x-32=0$`,17);\\ndown(170,781);t(182,792,M`Divide by $a$; move the constant`,14,neutral,'start');\\nt(170,835,M`$x^2+\\\\frac{b}{a}x=-\\\\frac{c}{a}$`,20);\\nt(170,874,M`$x^2+6x=16$`,18);\\nt(500,734,M`$\\\\left(x+\\\\frac{b}{2a}\\\\right)^2=-\\\\frac{c}{a}+\\\\left(\\\\frac{b}{2a}\\\\right)^2$`,20);\\nt(500,763,M`Add the corner: $\\\\left(\\\\frac{b}{2a}\\\\right)^2$`,16,orange);\\ndown(500,781);t(512,792,M`Multiply by $4a^2$`,14,neutral,'start');\\nt(500,835,M`$(2ax+b)^2=b^2-4ac$`,21);\\nt(500,874,M`$(4x+12)^2=400$`,18);\\nt(830,734,M`$2ax+b=\\\\pm\\\\sqrt{b^2-4ac}$`,20);\\nt(830,763,M`$4x+12=\\\\pm20$`,17);\\ndown(830,781);t(842,792,M`Subtract $b$; divide by $2a$`,14,neutral,'start');\\nfig.rect({x:700,y:811,width:260,height:47,fill:purple.fill,stroke:purple.ink,rx:8});\\nt(830,835,M`$x=\\\\frac{-b\\\\pm\\\\sqrt{b^2-4ac}}{2a}$`,23,purple);\\nt(830,874,M`$x=\\\\frac{-12\\\\pm20}{4}=2\\\\;\\\\mathrm{or}\\\\;-8$`,18,purple);\\nt(20,931,M`The area drawing uses positive lengths. In the algebra, $b^2-4ac$ gives two, one, or no real roots as it is positive, zero, or negative.`,15,neutral,'start');\"\n}",
+ "codeChars": 4701,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "line",
+  "rect",
+  "text"
+ ],
+ "copiedFrom": "equations-1/eq-quadratic--studio--sol",
+ "defects": [
+  "The label \"Divide by $a$; move the constant\" is 206 units wide and 13 units high. Its frame is 308 units wide and 231 units high. The label crosses the right border by 65 units. From where the label starts, the frame has room for 135 units, about 20 characters at this size. Make the text that short, or put it on two lines inside the frame."
+ ],
+ "checkedWith": "e0d84603e55a"
+}

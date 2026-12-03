@@ -1,0 +1,106 @@
+{
+ "prompt": "pareto-crossed-labels",
+ "domain": "Numerical optimization",
+ "passage": "What is a Pareto frontier in an engineering trade-off?",
+ "arm": "retry-c",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "e0d84603e55a",
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "instructionChars": 6507,
+ "started": "2026-12-03T04:18:50.683520+00:00",
+ "usage": {
+  "input_tokens": 2373,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 808,
+  "output_tokens_details": {
+   "reasoning_tokens": 74
+  },
+  "total_tokens": 3181,
+  "attribution": {
+   "items": {
+    "msg_0a67fd3ea92e26cd016b10edab185c87d29056b6bee13c3270": {
+     "input_tokens": 852,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 852,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0a67fd3ea92e26cd016b10edae048887d2b5f23a2e97f70a93": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 734,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 734
+      }
+     ]
+    },
+    "rs_0a67fd3ea92e26cd016b10edadee2087d294e9e072ce0701da": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 74
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "The Pareto Frontier for Pump Designs",
+   "height": 455,
+   "program": "const t=colors.teal,n=colors.neutral,k=colors.black; const p=(x,y)=>[98+51*x,360-28*y]; fig.text(98,37,'Daily Electricity (kWh) ↓',20,k,'start','bold'); fig.text(608,37,'Four Pumps, Same Output',16,n,'end'); for(const v of [0,2,4,6,8,10]){const a=p(0,v),b=p(v,0); if(v>0){fig.line(a,p(10,v),n.fill,1.5);if(v<10)fig.line(b,p(v,10),n.fill,1.5);}fig.text(78,a[1],String(v),15,n,'end');fig.text(b[0],381,String(v),15,n,'middle');} fig.line(p(0,0),p(10,0),n.ink,1.5);fig.line(p(0,0),p(0,10),n.ink,1.5);fig.text(353,416,'Purchase Cost (Thousands of Dollars) ↓',20,k,'middle','bold'); const A=p(2,8),B=p(4,5),C=p(8,2),D=p(7,7); fig.guide([D[0]-13,D[1]],[B[0],D[1]],n.ink);fig.arrow([B[0],D[1]],[B[0],B[1]-13],n.ink);for(const q of [A,B,C])fig.circle(q[0],q[1],9,t.ink);fig.circle(D[0],D[1],8,n.ink);fig.text(A[0]+16,A[1]-23,'A',21,t,'start','bold');fig.text(B[0]-17,B[1]+2,'B',21,t,'end','bold');fig.text(C[0]+16,C[1]-23,'C',21,t,'start','bold');fig.text(D[0]+16,D[1]-4,'D',21,n,'start','bold');fig.rect({x:645,y:67,width:320,height:306,fill:n.fill,rx:15});fig.circle(672,100,8,t.ink);fig.text(692,100,'Frontier: A, B, C',22,t,'start','bold');fig.textBox([666,124,277,57],'No available pump improves one metric without worsening the other.',{size:17,color:k,align:'left'});fig.textBox([666,186,277,57],'From B, A costs less but uses more electricity; C does the reverse.',{size:17,color:k,align:'left'});fig.line([666,255],[944,255],n.ink,1);fig.circle(672,283,7,n.ink);fig.text(692,283,'Dominated: D',21,n,'start','bold');fig.textBox([666,306,277,49],'B beats D on both: 3,000 dollars less upfront and 2 kWh less per day.',{size:17,color:k,align:'left'});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "retryOf": "pareto-crossed-labels--first--sol.json",
+ "defects": [],
+ "softDefects": [
+  "A line or curve passes through the label \"A\". Move the label off the line.",
+  "A line or curve passes through the label \"C\". Move the label off the line."
+ ],
+ "firstTextMs": 3369,
+ "state": "finished",
+ "totalMs": 17319,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"The Pareto Frontier for Pump Designs\",\n  \"height\": 455,\n  \"program\": \"const t=colors.teal,n=colors.neutral,k=colors.black; const p=(x,y)=>[98+51*x,360-28*y]; fig.text(98,37,'Daily Electricity (kWh) ↓',20,k,'start','bold'); fig.text(608,37,'Four Pumps, Same Output',16,n,'end'); for(const v of [0,2,4,6,8,10]){const a=p(0,v),b=p(v,0); if(v>0){fig.line(a,p(10,v),n.fill,1.5);if(v<10)fig.line(b,p(v,10),n.fill,1.5);}fig.text(78,a[1],String(v),15,n,'end');fig.text(b[0],381,String(v),15,n,'middle');} fig.line(p(0,0),p(10,0),n.ink,1.5);fig.line(p(0,0),p(0,10),n.ink,1.5);fig.text(353,416,'Purchase Cost (Thousands of Dollars) ↓',20,k,'middle','bold'); const A=p(2,8),B=p(4,5),C=p(8,2),D=p(7,7); fig.guide([D[0]-13,D[1]],[B[0],D[1]],n.ink);fig.arrow([B[0],D[1]],[B[0],B[1]-13],n.ink);for(const q of [A,B,C])fig.circle(q[0],q[1],9,t.ink);fig.circle(D[0],D[1],8,n.ink);fig.text(A[0]+16,A[1]-23,'A',21,t,'start','bold');fig.text(B[0]-17,B[1]+2,'B',21,t,'end','bold');fig.text(C[0]+16,C[1]-23,'C',21,t,'start','bold');fig.text(D[0]+16,D[1]-4,'D',21,n,'start','bold');fig.rect({x:645,y:67,width:320,height:306,fill:n.fill,rx:15});fig.circle(672,100,8,t.ink);fig.text(692,100,'Frontier: A, B, C',22,t,'start','bold');fig.textBox([666,124,277,57],'No available pump improves one metric without worsening the other.',{size:17,color:k,align:'left'});fig.textBox([666,186,277,57],'From B, A costs less but uses more electricity; C does the reverse.',{size:17,color:k,align:'left'});fig.line([666,255],[944,255],n.ink,1);fig.circle(672,283,7,n.ink);fig.text(692,283,'Dominated: D',21,n,'start','bold');fig.textBox([666,306,277,49],'B beats D on both: 3,000 dollars less upfront and 2 kWh less per day.',{size:17,color:k,align:'left'});\"\n}",
+ "codeChars": 1649,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "line",
+  "rect",
+  "text",
+  "textBox"
+ ]
+}
