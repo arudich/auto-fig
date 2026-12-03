@@ -91,9 +91,10 @@ def edited_panels(command, scene, previous_vector_edit=None):
     if command['op'] == 'editVector':
         if target=='*' or panels[0].get('kind')!='vector':
             raise ValueError('Select one displayed vector panel to edit.')
-        edits=command.get('edits')
-        if not isinstance(edits,list) or not 1<=len(edits)<=24:
-            raise ValueError('Supply 1–24 exact program replacements.')
+        # A change of the headline, title or height alone needs no program replacement.
+        edits=command.get('edits',[] if any(field in command for field in ('headline','title','height')) else None)
+        if not isinstance(edits,list) or not (0 if any(field in command for field in ('headline','title','height')) else 1)<=len(edits)<=24:
+            raise ValueError('Supply 1–24 exact program replacements, or a new headline, title or height.')
         panel=dict(panels[0])
         program=panel['program']
         acknowledged=set()
@@ -114,6 +115,11 @@ def edited_panels(command, scene, previous_vector_edit=None):
             words(title,80)
             panel['title']=title
             if not title:panel.pop('titleRole',None)
+        if 'headline' in command:
+            headline=command['headline']
+            if not isinstance(headline,str) or not headline.strip():raise ValueError('Expected a headline.')
+            words(headline,120)
+            panel['headline']=headline
         if 'height' in command:panel['height']=command['height']
         return [panel]
     if command['op'] == 'caption':

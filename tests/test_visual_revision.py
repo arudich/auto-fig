@@ -13,6 +13,28 @@ from evaluation.human import capture
 
 
 class VisualRevisionTests(unittest.TestCase):
+    def test_an_edit_can_set_the_headline_with_or_without_a_program_change(self):
+        # A long headline made Sol send the whole program again (19 to 33 s in retry-3): the edit command could not change it.
+        panel=dict(op='panel',id='a',kind='vector',height=200,headline='A Headline That Runs Far Past the Fifty Characters One Line Holds',
+                   program="fig.text(40,30,'Input');")
+        only=dict(op='editVector',id='a',headline='Weighted Samples')
+        result=next(e for e in events([json.dumps(only)],scene=[panel]) if e['type']=='command')['command']
+        self.assertEqual((result['headline'],result['program'],result['height']),('Weighted Samples',panel['program'],200))
+        both=dict(only,edits=[dict(find="'Input'",put="'Signal'")],height=240)
+        result=next(e for e in events([json.dumps(both)],scene=[panel]) if e['type']=='command')['command']
+        self.assertEqual((result['headline'],result['program'],result['height']),('Weighted Samples',"fig.text(40,30,'Signal');",240))
+        from presentation import edited_panels
+        for bad,reason in ((dict(op='editVector',id='a'),'Supply 1–24 exact program replacements, or a new headline, title or height.'),
+                           (dict(op='editVector',id='a',edits=[]),'Supply 1–24 exact program replacements, or a new headline, title or height.'),
+                           (dict(op='editVector',id='a',headline='  '),'Expected a headline.'),
+                           (dict(op='editVector',id='a',headline=7),'Expected a headline.')):
+            with self.assertRaisesRegex(ValueError,reason):
+                edited_panels(bad,{'a':panel})
+        import harness
+        guide=harness.for_turn(harness.input_context([],[panel],'Make the headline shorter.','Show the input.',compact=True))
+        self.assertIn('"headline":"New Headline"',guide)
+        self.assertIn('To change only the headline, title or height, omit edits.',guide)
+
     def test_atomic_body_edit_uses_existing_data_and_clears_subtitle(self):
         panel=dict(op='panel',id='a',kind='vector',height=200,headline='Weighted Samples',
                    title='Read These Steps',titleRole='subtitle',data={'sample':43},

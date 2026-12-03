@@ -91,7 +91,7 @@ def command_events(command, displayed, vector_edits, vector_data, dataset):
             # Validate the panel data first. A discarded draft headline is never displayed.
             event['svg']=figures.render(dict(resolved,headline='') if builder else resolved)
             if command['op']=='editVector':
-                vector_edits[resolved['id']]=(resolved['program'],{(e['find'],e['put']) for e in command['edits']})
+                vector_edits[resolved['id']]=(resolved['program'],{(e['find'],e['put']) for e in command.get('edits',[])})
             elif prior.get('program')!=resolved.get('program'):
                 vector_edits.pop(resolved['id'],None)
             event['renderMs']=(time.perf_counter()-started)*1000

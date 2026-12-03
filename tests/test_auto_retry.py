@@ -14,6 +14,7 @@ from unittest.mock import patch
 from urllib.request import Request, urlopen
 
 from app import Handler
+import harness
 import layout_audit
 from review_studio import database
 
@@ -81,6 +82,14 @@ class AutoRetryTests(unittest.TestCase):
         self.assertEqual(result[2]['soft'], ['The headline has 65 characters. One line holds 50. Make it shorter.'])
         self.assertEqual((result[2]['hard'], result[-2]['kept']), ([], 'retry'))
         self.assertEqual(result[-3]['command']['headline'], 'Split One Point')
+
+    def test_a_redraw_can_be_an_edit_that_sets_only_the_headline(self):
+        result, prompts, _ = turn([LONG, dict(op='editVector', id='main', headline='Split One Point')])
+        self.assertIn('"headline":"New Headline"', harness.for_turn(json.dumps(prompts[1])))   # What the redraw was offered.
+        redrawn = result[-3]
+        self.assertEqual((redrawn['type'], redrawn['redraw'], redrawn['command']['op']), ('command', True, 'panel'))
+        self.assertEqual((redrawn['command']['headline'], redrawn['command']['program']), ('Split One Point', LONG['program']))
+        self.assertEqual((result[-2]['kept'], result[-2]['after']), ('retry', dict(hard=0, soft=0)))
 
     def test_the_first_figure_stays_when_the_redraw_is_no_better_fails_or_is_rejected(self):
         for second, reason in ((BROKEN, 'not better by the machine check'), (RuntimeError('Provider stopped.'), 'Provider stopped.'),
