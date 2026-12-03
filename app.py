@@ -13,6 +13,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlencode, urlsplit
 
 import harness
+import layout_audit
 import mic_bridge
 import review_studio
 from evaluation.feedback.report import collect as reader_feedback
@@ -173,6 +174,95 @@ def events(chunks, report_progress=False, scene=(), *, vector_data=None, payload
         raise ValueError("The model did not finish a valid drawing command.")
     elapsed = time.perf_counter() - first
     yield {"type":"done","charsPerSecond":round(chars / elapsed) if elapsed > .001 else None}
+
+
+RETRY_START_LIMIT = 100   # Seconds. The page stops a draw at 180; a redraw takes up to about 60.
+RETRY_END_LIMIT = 165
+
+
+def retry_events(scene, drawn, refused, objective, call, started, *, dataset=None, recover_commands=False, capture=False):
+    """One more draw when the machine check finds a defect in the figure just drawn.
+
+    The drawer writes one program and never sees the picture. This sends it the check's report,
+    each defect with its measurements, and asks for the complete figure again. The new figure
+    replaces the first only when the check finds it better: fewer hard defects, or as many and
+    fewer softer ones. A redraw that fails, is rejected or is no better leaves the first figure.
+
+    DRAWN maps panel id to the commands this turn accepted; REFUSED lists its rejected events.
+    CALL(prompt, on_usage) returns the model's text stream. Yields the events to send.
+    """
+    panels = list(drawn.values())
+    try:
+        if len(panels) == 1 and panels[0].get('kind') == 'vector':
+            first = panels[0]
+            hard, soft = layout_audit.hard_defects(first), layout_audit.soft_defects(first)
+            report, before = hard + soft, (len(hard), len(soft))
+            after_first = [p for p in scene if p.get('id') != first.get('id')] + [first]
+        elif not panels and refused:
+            first, soft = None, []
+            hard = layout_audit.hard_defects(rejection=refused[0].get('message', ''))
+            report = hard + ['The rejected command: ' + json.dumps(refused[0].get('command', {}), ensure_ascii=False)]
+            before, after_first = (float('inf'), 0), list(scene)
+        else:
+            return
+    except Exception:   # A figure the check cannot read is left as drawn.
+        return
+    if not hard and not soft:
+        return
+    summary = dict(type='retry', hard=hard, soft=soft)
+    if time.monotonic() - started > RETRY_START_LIMIT:
+        yield dict(summary, state='skipped', kept='first', reason='The first draw left no time for a second.')
+        return
+    yield dict(summary, state='started')
+    prompt = harness.input_context(report, after_first, layout_audit.RETRY_REQUEST, objective, compact=True)
+    usage, output, held, reason = {}, [], [], ''
+
+    def timed(stream):
+        for delta in stream:
+            if time.monotonic() - started > RETRY_END_LIMIT:
+                raise TimeoutError('The redraw did not finish in time.')
+            output.append(delta)
+            yield delta
+
+    chunks = None
+    try:
+        chunks = call(prompt, usage.update)
+        for event in events(timed(chunks), report_progress=True, scene=after_first, dataset=dataset,
+                            recover_commands=recover_commands):
+            if event['type'] == 'modelText':
+                yield event
+            elif event['type'] in ('command', 'rejected'):
+                held.append(event)
+    except Exception as error:
+        reason = str(error) or type(error).__name__
+    finally:
+        if hasattr(chunks, 'close'):
+            chunks.close()
+    redrawn = [e for e in held if e['type'] == 'command' and e['command'].get('op') == 'panel' and e['command'].get('kind') == 'vector']
+    after = None
+    if redrawn and not reason:
+        try:
+            second = redrawn[-1]['command']
+            after = (len(layout_audit.hard_defects(second)), len(layout_audit.soft_defects(second)))
+        except Exception as error:
+            reason = str(error) or type(error).__name__
+    if not reason and after is None:
+        reason = next((e.get('message', '') for e in held if e['type'] == 'rejected'), '') or 'The redraw gave no figure.'
+    better = after is not None and after < before
+    if better:
+        for event in held:
+            if event['type'] == 'command':
+                yield dict(event, redraw=True)   # The page drops what it held against the first draw.
+    elif not reason:
+        reason = 'The redraw was not better by the machine check.'
+    result = dict(summary, state='finished', kept='retry' if better else 'first', usage=usage,
+                  before=None if first is None else dict(hard=before[0], soft=before[1]),
+                  after=None if after is None else dict(hard=after[0], soft=after[1]))
+    if reason and not better:
+        result['reason'] = reason[:600]
+    if capture:
+        result.update(prompt=prompt, output=''.join(output))
+    yield result
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -480,6 +570,16 @@ class Handler(SimpleHTTPRequestHandler):
         stream_error=''
         observed=[]
         usage={}
+        began=time.monotonic()
+        def model_stream(text, on_usage, **extra):
+            if provider == "codex":
+                return session(data["session"],model).stream(text, isolated=data.get("isolated") is True,**extra)
+            if provider == "anthropic":
+                return model_compare.strip_fences(stream_anthropic(
+                    text,on_usage,instructions=harness.for_turn(text),model=model,
+                    effort=model_compare.DEFAULT_EFFORT,time_limit=180 if data.get("reviewRoom") else None,**extra),{})
+            limits = {"time_limit": 180} if data.get("reviewRoom") and provider == "direct" else {}
+            return stream_http(provider,text,on_usage,model=model,**extra,**limits)
         def fail_attempt(reason):
             if data.get('reviewRoom'):
                 review_studio.stream_error(data['reviewRoom'],data['session'],reason)
@@ -496,26 +596,39 @@ class Handler(SimpleHTTPRequestHandler):
             if local_edit:
                 chunks=[json.dumps(local_edit)]
             else:
-                if provider == "codex":
-                    chunks = session(data["session"],model).stream(prompt, isolated=data.get("isolated") is True,**preview)
-                elif provider == "anthropic":
-                    chunks = model_compare.strip_fences(stream_anthropic(
-                        prompt,usage.update,instructions=harness.for_turn(prompt),model=model,
-                        effort=model_compare.DEFAULT_EFFORT,time_limit=180 if data.get("reviewRoom") else None,**preview),{})
-                else:
-                    limits = {"time_limit": 180} if data.get("reviewRoom") and provider == "direct" else {}
-                    chunks = stream_http(provider,prompt,usage.update,model=model,**preview,**limits)
+                chunks = model_stream(prompt,usage.update,**preview)
             output=[]
             def recorded(stream):
                 for delta in stream:
                     output.append(delta)
                     yield delta
             try:
+                # A review-room draw gets one automatic redraw when the machine check finds a defect.
+                redraw=bool(room) and not local_edit and not reporting_case and data.get('autoRetry') is not False
+                drawn,refused,finished={},[],None
+                def note(event):
+                    if studio and len(observed)<32 and event['type'] in ('command','rejected','retry'):
+                        observed.append({k:event[k] for k in ('type','command','message','renderMs','state','kept','hard','soft',
+                                                              'before','after','reason','usage') if k in event})
                 for event in events(recorded(chunks) if capture else chunks, report_progress=not local_edit,
                                     scene=data["scene"],dataset=dataset,recover_commands=studio):
-                    if studio and len(observed)<32 and event['type'] in ('command','rejected'):
-                        observed.append({k:event[k] for k in ('type','command','message','renderMs') if k in event})
+                    note(event)
+                    if event['type']=='command' and event['command'].get('op')=='panel':
+                        drawn[event['command']['id']]=event['command']
+                    elif event['type']=='command':
+                        redraw=False   # A delete or a no-change answer is not a figure to check.
+                    elif event['type']=='rejected':
+                        refused.append(event)
+                    if event['type']=='done' and redraw:
+                        finished=event   # Held until the redraw ends, so the page keeps the turn open.
+                        continue
                     emit(event)
+                if finished:
+                    for event in retry_events(data["scene"],drawn,refused,data.get('originalObjective') or data['text'],
+                                              model_stream,began,dataset=dataset,recover_commands=studio,capture=capture):
+                        note(event)
+                        emit(event)
+                    emit(finished)
                 stream_state='finished'
             finally:
                 if hasattr(chunks, 'close'):

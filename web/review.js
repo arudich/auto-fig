@@ -363,7 +363,7 @@ async function drawFigure({first=false,repair=''}={}){
         recent:recent.length?recent.join('\n').slice(-48000).split('\n'):[],
         originalObjective:first?text:data.originalObjective||data.prompt,scene:before,preview},signal);
       const reader=res.body.pipeThrough(new TextDecoderStream()).getReader();
-      let tail='',done=false;
+      let tail='',done=false,correcting='';
       try{
         while(!done){
           const part=await reader.read();
@@ -379,12 +379,22 @@ async function drawFigure({first=false,repair=''}={}){
               reject(event.command,event.message);
               continue;
             }
+            if(event.type==='retry'){
+              // The machine check found defects in the figure on screen. One redraw is under way.
+              if(event.state==='started'){
+                const n=event.hard.length+event.soft.length;
+                correcting=`The machine check found ${n} defect${n===1?'':'s'}. Sol is drawing the figure once more…`;
+                job.message=correcting;render();report(job.message);
+              }
+              continue;
+            }
             if(event.type==='modelText'){
-              job.message='Sol is generating a drawing…';
+              job.message=correcting||'Sol is generating a drawing…';
               render();report(job.message);
             }
             if(event.type==='command'){
               sawCommand=true;
+              if(event.redraw&&correcting){rejected.clear();correcting='';}
               try{checkPanelLayout(event.command,event.svg);}
               catch(error){
                 if(!error?.message?.startsWith('Label layout:'))throw error;

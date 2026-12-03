@@ -4,7 +4,7 @@
 
 The products are a drawer that can explain an unfamiliar mathematical or engineering idea and a reviewer that can tell, from the rendered picture, whether that explanation works. The user’s reviewed figures are evidence about the reader. Keep the reader’s words and case-specific repairs in the review record. A request to improve the harness calls for a change in how future figures are drawn, rendered, or judged.
 
-Use a single draw by default, by Sol 6.2 when it is connected and by Claude Opus 5.5 at medium effort otherwise. Use the code-minimizing Compact contract for review-room draws, including revisions. Keep visual review, headline review, and Sol self-review available on demand, with automation and training using explicitly selected review passes. Preserve recorded model choices for existing comparisons.
+Use a single draw by default, by Sol 6.2 when it is connected and by Claude Opus 5.5 at medium effort otherwise. A review-room draw gets one automatic redraw when the machine check finds a hard or softer defect; the first figure shows at once and stays unless the redraw is better by the check. Use the code-minimizing Compact contract for review-room draws, including revisions. Keep visual review, headline review, and Sol self-review available on demand, with automation and training using explicitly selected review passes. Preserve recorded model choices for existing comparisons.
 
 Use Firefox when opening Auto Fig review rooms and figures for the user. Include the direct localhost link in the reply.
 
