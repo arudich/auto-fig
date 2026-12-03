@@ -1,0 +1,93 @@
+{
+ "prompt": "windowing-headline",
+ "domain": "Signals and measurement",
+ "passage": "Taking a finite segment of a sinusoid multiplies it by a window. A tapered window reduces distant spectral sidelobes but broadens the main lobe.",
+ "arm": "head-h",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "instructionsSha256": "6dfce76aa6183ed46f2e81320a4ccaed52ed9628c483922197ccf72e4793b6c9",
+ "instructionChars": 8130,
+ "started": "2026-12-03T16:08:06.390249+00:00",
+ "usage": {
+  "input_tokens": 2890,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 31,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "total_tokens": 2921,
+  "attribution": {
+   "items": {
+    "msg_019eab5f3a5ccdee016b1193e6c8bc87d2b421effb63fda4b3": {
+     "input_tokens": 1040,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 1040,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_019eab5f3a5ccdee016b1193e7cab887d2a8397a489dc0e167": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 31,
+     "content": [
+      {
+       "input_tokens": 2,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 31
+      }
+     ]
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1848,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Tapering Widens the Peak and Lowers Sidelobes",
+   "height": 630,
+   "program": "const N=colors.neutral.ink,K=colors.black.ink;\nfig.text(500,24,'Same 12-cycle cosine, same duration $T$: multiply by two different windows.',23,K,'middle');\nfig.legend([310,44,380,30],[['line','Window height',N],['line','Windowed tone',K]],{columns:2});\nconst sinc=x=>Math.abs(x)<1e-10?1:Math.sin(Math.PI*x)/(Math.PI*x);\nconst hann=x=>sinc(x)+0.5*(sinc(x-1)+sinc(x+1));\nfunction panel(x,taper,c){\n const C=c.ink;\n fig.textBox([x,80,456,32],taper?'Hann Window':'Rectangular Window',{size:25,color:C,weight:700,align:'center'});\n const a=fig.axes([x,118,456,161],{x:[-.65,.65],y:[-1.12,1.12],xLabel:'Time $t/T$',xTicks:[-.5,0,.5],yTicks:[-1,0,1]});\n const win=t=>taper?0.5+0.5*Math.cos(2*Math.PI*t):1;\n const env=[],sig=[];\n for(let i=0;i<=480;i++){const t=i/480-.5;env.push([t,win(t)]);sig.push([t,win(t)*Math.cos(24*Math.PI*t)]);}\n a.path([[-.65,0],[-.5,0],...env,[.5,0],[.65,0]],N,'none',2);\n a.path([[-.65,0],[-.5,0],...sig,[.5,0],[.65,0]],K,'none',1.8);\n const b=fig.axes([x,328,456,225],{x:[-8,8],y:[-75,0],xLabel:'Offset from tone $(f-f_0)T$',yLabel:'dB',xTicks:[-8,-4,0,4,8],yTicks:[-60,-40,-20,0]});\n const W=taper?hann:sinc;\n const db=u=>20*Math.log10(Math.abs((W(u)+W(u+24))/(W(0)+W(24))));\n const nullAt=taper?2:1;\n b.band(0,-75,-nullAt,nullAt,c.fill);\n b.guide([5.5,-75],[5.5,0],N);\n const spectrum=[];\n for(let i=0;i<=1600;i++){const u=-8+i/100;spectrum.push([u,Math.max(-75,Math.min(0,db(u)))]);}\n b.path(spectrum,C,'none',2.6);\n const point=b.at(5.5,db(5.5));fig.circle(point[0],point[1],5,C);\n fig.rect({x:x+18,y:566,width:420,height:50,fill:c.fill,rx:10});\n fig.text(x+122,582,'Main Lobe',16,C,'middle');\n fig.text(x+122,601,(2*nullAt)+' bins, null to null',16,K,'middle');\n fig.text(x+329,582,'At +5.5 Bins',16,C,'middle');\n fig.text(x+329,601,Math.round(db(5.5)).toString().replace('-','−')+' dB',16,K,'middle');\n}\npanel(30,false,colors.blue);panel(514,true,colors.teal);\nfig.textBox([80,285,840,26],'Spectrum Around the Same Tone, $f_0=12/T$',{size:22,color:K,weight:700,align:'center'});\nfig.text(500,314,'Each peak is 0 dB · Shading spans the main lobe · One bin is $1/T$',16,N,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "retryOf": "windowing-headline--first--sol.json",
+ "defects": [],
+ "softDefects": [
+  "The headline has 54 characters. One line holds 50. Make it shorter."
+ ],
+ "firstTextMs": 1534,
+ "state": "finished",
+ "totalMs": 1880,
+ "rawOutput": "{\"op\":\"editVector\",\"id\":\"main\",\"headline\":\"Tapering Widens the Peak and Lowers Sidelobes\"}",
+ "replyOp": "editVector",
+ "replyChars": 90,
+ "codeChars": 2109,
+ "helpers": []
+}

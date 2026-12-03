@@ -1,0 +1,107 @@
+{
+ "prompt": "diffusion-overlap-slash",
+ "domain": "Physical and computational engineering",
+ "passage": "Start with a hot spot on an insulated rod. Show three profiles at different times, keeping the integral comparable.",
+ "arm": "whole-b",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "e0d84603e55a",
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "instructionChars": 6507,
+ "started": "2026-12-03T15:36:55.851173+00:00",
+ "usage": {
+  "input_tokens": 2600,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1002,
+  "output_tokens_details": {
+   "reasoning_tokens": 127
+  },
+  "total_tokens": 3602,
+  "attribution": {
+   "items": {
+    "msg_078724518454b68f016b118c98424487d28f7e7b40b0331a9e": {
+     "input_tokens": 1079,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 1079,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_078724518454b68f016b118c9bdf2887d28367051414b4c9e7": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 875,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 875
+      }
+     ]
+    },
+    "rs_078724518454b68f016b118c9bc9fc87d29037c52aafdce575": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 127
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Heat Spreads but Stays in the Insulated Rod",
+   "height": 522,
+   "program": "const ink=colors.black.ink, muted=colors.neutral.ink;\nfig.text(500,31,'A hot spot starts at the center. Neither end lets heat escape.',21,ink,'middle');\nfig.text(46,72,'Temperature rise relative to its average along the rod, $\\frac{\\Delta T}{\\overline{\\Delta T}}$',17,muted,'start');\nconst stages=[{name:'Initial',note:'Narrow, tall hot spot',t:0,c:colors.orange},{name:'Later',note:'Wider, lower hot spot',t:0.22,c:colors.teal},{name:'Much Later',note:'Nearly uniform warmth',t:2.1,c:colors.blue}];\nconst coeff=[1584,990,440,132,24,2].map(a=>a/924);\nfor(let i=0;i<3;i++){\n  const s=stages[i], x=68+320*i, y=151, W=254, H=183;\n  fig.textBox([x,96,W,23],s.name,{size:16,color:s.c.ink,weight:700,align:'center'});\n  fig.text(x+W/2,132,s.note,17,ink,'middle');\n  const f=fig.frame([x,y,W,H],[0,1],[0,4.8]);\n  const profile=u=>Math.max(0,1+coeff.reduce((sum,a,j)=>{const k=j+1;return sum+a*Math.cos(2*Math.PI*k*(u-0.5))*Math.exp(-k*k*s.t);},0));\n  f.band(profile,0,0,1,s.c.fill);\n  for(const v of [2,4]) f.guide([0,v],[1,v],muted);\n  f.line([0,0],[0,4.8],muted,1.2); f.line([0,0],[1,0],muted,1.4);\n  const pts=Array.from({length:161},(_,j)=>[j/160,profile(j/160)]);\n  f.path(pts,s.c.ink,'none',3.5);\n  for(const v of [0,2,4]){const p=f.at(0,v);fig.line([p[0]-5,p[1]],p,muted,1.2);fig.text(p[0]-11,p[1],String(v),14,muted,'end');}\n  for(const [u,label] of [[0,'0'],[0.5,'½'],[1,'1']]){const p=f.at(u,0);fig.line(p,[p[0],p[1]+5],muted,1.2);fig.text(p[0],p[1]+18,label,14,muted,'middle');}\n  if(i<2) fig.arrow([x+W+11,245],[x+W+38,245],muted);\n}\nfig.text(500,381,'Position along the rod, $x/L$',17,muted,'middle');\nfig.rect({x:132,y:406,width:736,height:100,fill:colors.neutral.fill,rx:12});\nfig.text(500,426,'Same Shaded Area in Every Profile',19,ink,'middle','bold');\nfig.text(500,459,'$\\int_0^1 \\frac{\\Delta T}{\\overline{\\Delta T}}\\,\\mathrm{d}\\!\\left(\\frac{x}{L}\\right)=1$',18,ink,'middle');\nfig.text(500,490,'The rod keeps the same total excess heat.',17,ink,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "retryOf": "diffusion-overlap-slash--first--sol.json",
+ "defects": [],
+ "softDefects": [
+  "The labels \"Same shaded area in every profile\" and \"$\\int_0^1 (\\Delta T/\\overline{\\Delta T})\\,d(x/L)=1$ · The rod keeps th\" overlap by 307 units across and 6 units down. Move one of them clear of the other.",
+  "The label \"Temperature rise above the starting background, $\\Delta T/\\overline{\\D\" writes a division with a slash. Typeset it as a fraction.",
+  "The label \"$\\int_0^1 (\\Delta T/\\overline{\\Delta T})\\,d(x/L)=1$ · The rod keeps th\" writes a division with a slash. Typeset it as a fraction."
+ ],
+ "firstTextMs": 4000,
+ "state": "finished",
+ "totalMs": 21254,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Heat Spreads but Stays in the Insulated Rod\",\n  \"height\": 522,\n  \"program\": \"const ink=colors.black.ink, muted=colors.neutral.ink;\\nfig.text(500,31,'A hot spot starts at the center. Neither end lets heat escape.',21,ink,'middle');\\nfig.text(46,72,'Temperature rise relative to its average along the rod, $\\\\frac{\\\\Delta T}{\\\\overline{\\\\Delta T}}$',17,muted,'start');\\nconst stages=[{name:'Initial',note:'Narrow, tall hot spot',t:0,c:colors.orange},{name:'Later',note:'Wider, lower hot spot',t:0.22,c:colors.teal},{name:'Much Later',note:'Nearly uniform warmth',t:2.1,c:colors.blue}];\\nconst coeff=[1584,990,440,132,24,2].map(a=>a/924);\\nfor(let i=0;i<3;i++){\\n  const s=stages[i], x=68+320*i, y=151, W=254, H=183;\\n  fig.textBox([x,96,W,23],s.name,{size:16,color:s.c.ink,weight:700,align:'center'});\\n  fig.text(x+W/2,132,s.note,17,ink,'middle');\\n  const f=fig.frame([x,y,W,H],[0,1],[0,4.8]);\\n  const profile=u=>Math.max(0,1+coeff.reduce((sum,a,j)=>{const k=j+1;return sum+a*Math.cos(2*Math.PI*k*(u-0.5))*Math.exp(-k*k*s.t);},0));\\n  f.band(profile,0,0,1,s.c.fill);\\n  for(const v of [2,4]) f.guide([0,v],[1,v],muted);\\n  f.line([0,0],[0,4.8],muted,1.2); f.line([0,0],[1,0],muted,1.4);\\n  const pts=Array.from({length:161},(_,j)=>[j/160,profile(j/160)]);\\n  f.path(pts,s.c.ink,'none',3.5);\\n  for(const v of [0,2,4]){const p=f.at(0,v);fig.line([p[0]-5,p[1]],p,muted,1.2);fig.text(p[0]-11,p[1],String(v),14,muted,'end');}\\n  for(const [u,label] of [[0,'0'],[0.5,'½'],[1,'1']]){const p=f.at(u,0);fig.line(p,[p[0],p[1]+5],muted,1.2);fig.text(p[0],p[1]+18,label,14,muted,'middle');}\\n  if(i<2) fig.arrow([x+W+11,245],[x+W+38,245],muted);\\n}\\nfig.text(500,381,'Position along the rod, $x/L$',17,muted,'middle');\\nfig.rect({x:132,y:406,width:736,height:100,fill:colors.neutral.fill,rx:12});\\nfig.text(500,426,'Same Shaded Area in Every Profile',19,ink,'middle','bold');\\nfig.text(500,459,'$\\\\int_0^1 \\\\frac{\\\\Delta T}{\\\\overline{\\\\Delta T}}\\\\,\\\\mathrm{d}\\\\!\\\\left(\\\\frac{x}{L}\\\\right)=1$',18,ink,'middle');\\nfig.text(500,490,'The rod keeps the same total excess heat.',17,ink,'middle');\"\n}",
+ "replyOp": "panel",
+ "replyChars": 2155,
+ "codeChars": 1966,
+ "helpers": [
+  "arrow",
+  "frame",
+  "line",
+  "text",
+  "textBox"
+ ]
+}

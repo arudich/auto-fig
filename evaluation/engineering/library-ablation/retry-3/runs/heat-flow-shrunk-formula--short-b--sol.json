@@ -1,0 +1,102 @@
+{
+ "prompt": "heat-flow-shrunk-formula",
+ "domain": "Physical and computational engineering",
+ "passage": "Make a storyboard that explains how the finite element method turns heat conduction in a rod into a matrix equation. Go step by step: split the rod into elements, the hat functions, one element's small stiffness matrix, assembling the elements into the global matrix through shared nodes, applying the end temperatures, and the solved temperature profile. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.",
+ "arm": "short-b",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "e0d84603e55a",
+ "instructionsSha256": "5a954876e4eaf69e865631d1080239fe5f147c5a07f4a1b607b545bb44530035",
+ "instructionChars": 8036,
+ "started": "2026-12-03T15:39:34.063644+00:00",
+ "usage": {
+  "input_tokens": 4278,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 364,
+  "output_tokens_details": {
+   "reasoning_tokens": 242
+  },
+  "total_tokens": 4642,
+  "attribution": {
+   "items": {
+    "msg_0e0016dd2c627b4c016b118d3679d887d2968b8b072682c19f": {
+     "input_tokens": 2449,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 2449,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0e0016dd2c627b4c016b118d3ec03087d296386b806dfa0fcb": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 122,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 122
+      }
+     ]
+    },
+    "rs_0e0016dd2c627b4c016b118d3ea8f487d2a434d1c7c934bfd6": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 242
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1827,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "From Rod Heat Flow to a Matrix Equation",
+   "height": 880,
+   "program": "const N=colors.neutral,B=colors.black,T=colors.teal,P=colors.purple,U=colors.blue;\nconst txt=(x,y,s,z=16,c=B,a='start',bold=false)=>fig.text(x,y,s,z,c.ink,a,bold?'bold':undefined);\nconst line=(x,y,X,Y,c=N,z=1)=>fig.line([x,y],[X,Y],c.ink,z);\nfunction card(x,y,H,n,title){fig.rect({x,y,width:464,height:H,stroke:N.ink,rx:12});fig.rect({x:x+16,y:y+14,width:34,height:27,fill:N.fill,rx:6});txt(x+33,y+28,n,15,B,'middle',true);txt(x+62,y+28,title,20,B,'start',true);line(x+16,y+50,x+448,y+50);}\nfunction matrix(x,y,rows,dx,dy,hot=-1){const W=rows[0].length*dx+12,H=rows.length*dy+4;if(hot>=0)fig.rect({x:x+4,y:y+2+hot*dy,width:W-8,height:dy,fill:T.fill,rx:4});for(const s of [1,-1]){const X=s===1?x:x+W;fig.path([[X+s*6,y],[X,y],[X,y+H],[X+s*6,y+H]],B.ink,'none',1.5);}rows.forEach((r,i)=>r.forEach((v,j)=>txt(x+6+dx*(j+.5),y+2+dy*(i+.5),'$'+v+'$',17,i===hot?T:B,'middle')));}\nfunction gapArrow(y){fig.arrow([492,y],[507,y],N.ink);}\ncard(24,16,249,'01','Split the Rod');card(512,16,249,'02','Build the Hat Functions');gapArrow(140);\ncard(24,286,275,'03','Compute One Element Matrix');card(512,286,275,'04','Assemble at Shared Nodes');gapArrow(423);\ncard(24,582,279,'05','Apply the End Temperatures');card(512,582,279,'06','Read the Temperature Profile');gapArrow(721);\nconst r=[76,196,316,436];\ntxt(44,86,'Steady conduction, no internal heat source',15);txt(44,108,'$L=3$ m, uniform $kA=2$ W·m/K',15);\nfig.rect({x:r[0],y:151,width:360,height:16,fill:N.fill,rx:7});line(r[0],159,r[3],159,N,2);\n['$e_0$','$e_1$','$e_2$'].forEach((s,i)=>txt((r[i]+r[i+1])/2,141,s,16,N,'middle'));\ntxt(r[0],133,'100 °C',16,P,'middle',true);txt(r[3],133,'10 °C',16,P,'middle',true);\nr.forEach((x,i)=>{const c=i===1?T:i===0||i===3?P:N;fig.circle(x,159,5,c.ink);txt(x,187,'Node '+i,14,c,'middle',i===1);txt(x,207,i+' m',14,N,'middle');});\ntxt(44,240,'Three 1 m elements; Node 1 joins $e_0$ and $e_1$.',15);\nconst q=[568,684,800,916],base=199,top=108;\nline(553,base,941,base,N);fig.arrow([941,base],[950,base],N.ink);line(q[0],base,q[0],top-7,N);txt(553,top,'$1$',14,N,'middle');txt(546,base,'$0$',14,N,'middle');\nq.forEach((x,i)=>{line(x,base,x,base+5,N);txt(x,base+16,'$'+i+'$',14,i===1?T:N,'middle');});txt(953,215,'$x$ (m)',14,N,'end');\nfig.path([[q[0],top],[q[1],base]],N.ink,'none',2);fig.path([[q[1],base],[q[2],top],[q[3],base]],N.ink,'none',2);fig.path([[q[2],base],[q[3],top]],N.ink,'none',2);fig.path([[q[0],base],[q[1],top],[q[2],base],[q[3],base]],T.ink,'none',3);fig.circle(q[1],top,4,T.ink);\n['$\\\\phi_0$','$\\\\phi_1$','$\\\\phi_2$','$\\\\phi_3$'].forEach((s,i)=>txt(q[i],92,s,17,i===1?T:N,'middle',i===1));\ntxt(532,241,'Each hat is 1 at its node and 0 at the others.',15);fig.textBox([875,216,100,48],'$T_h=\\\\sum_{i=0}^{3} T_i\\\\phi_i$',{size:17,color:B.ink,align:'center'});\nline(85,367,232,367,N,3);fig.circle(85,367,5,P.ink);fig.circle(232,367,5,T.ink);txt(85,388,'Node 0',14,P,'middle');txt(232,388,'Node 1',14,T,'middle',true);txt(158,351,'$e_0$: 1 m',15,N,'middle');\ntxt(263,356,'On $e_0$, the two hat slopes are',14);txt(263,379,'$\\\\phi_0^\\\\prime=-1$,  $\\\\phi_1^\\\\prime=+1$  (1/m)',16);\ntxt(44,418,'$(K^{(0)})_{ij}=kA\\\\int_0^1\\\\phi_i^\\\\prime\\\\phi_j^\\\\prime\\\\,dx$',18);\ntxt(75,475,'$K^{(0)}=2$',20);matrix(167,449,[[1,'-1'],['-1',1]],34,24);txt(262,475,'$=$',20);matrix(287,449,[[2,'-2'],['-2',2]],34,24);txt(384,475,'W/K',15,N);\ntxt(44,533,'The off-diagonal entries couple the two temperatures.',15);\ntxt(532,357,'All three elements use the same 2 × 2 block.',15);\ntxt(539,440,'$K=$',20);matrix(583,389,[[2,'-2',0,0],['-2',4,'-2',0],[0,'-2',4,'-2'],[0,0,'-2',2]],34,24,1);\nmatrix(753,389,[['T_0'],['T_1'],['T_2'],['T_3']],38,24,1);txt(820,440,'$=$',20);matrix(843,389,[['r_0'],[0],[0],['r_3']],40,24,1);\ntxt(532,515,'Node 1: $K_{11}=2+2=4$ from $e_0$ and $e_1$.',16,T);txt(532,539,'Interior loads are zero; $r_0,r_3$ are end heat rates.',15);\ntxt(44,656,'Fix $T_0=100$ °C and $T_3=10$ °C.',17,P);txt(44,682,'Keep the two interior rows. Move known terms right.',15);\nmatrix(51,711,[[4,'-2'],['-2',4]],34,27,0);matrix(143,711,[['T_1'],['T_2']],33,27,0);txt(200,740,'$=$',18);matrix(217,711,[['2(100)'],['2(10)']],70,27,0);txt(316,740,'$=$',18);matrix(335,711,[[200],[20]],48,27,0);\nfig.rect({x:44,y:799,width:424,height:40,fill:T.fill,rx:6});txt(256,819,'Solve:  $T_1=70$ °C,   $T_2=40$ °C',18,T,'middle',true);\nconst px=[572,687,802,917],py=[668,709,750,791];\ntxt(532,650,'$T$ (°C)',14,N);line(553,804,947,804,N);line(553,804,553,665,N);fig.arrow([947,804],[957,804],N.ink);\npx.forEach((x,i)=>{fig.guide([x,py[i]],[x,804],N.ink);line(x,804,x,809,N);txt(x,820,'$'+i+'$',14,i===1?T:N,'middle');});txt(959,820,'$x$ (m)',14,N,'end');\nfig.path(px.map((x,i)=>[x,py[i]]),U.ink,'none',3);\npx.forEach((x,i)=>{const c=i===1?T:i===2?U:P;fig.circle(x,py[i],5,c.ink);txt(x+5,py[i]-16,['100','70','40','10'][i],16,c,'middle',true);});\ntxt(532,844,'The hats connect the nodal values: a 30 °C drop per meter.',15);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "retryOf": "heat-flow-shrunk-formula--first--sol.json",
+ "defects": [],
+ "softDefects": [
+  "The formula \"$T_h=\\sum_{i=0}^{3} T_i\\phi_i$\" is 93 units wide and 46 units high at its size. That was too wide for its frame, so the renderer drew it at 79% of its size. Give the formula that room and keep its size."
+ ],
+ "request": "The machine check found the defects listed in recent. Correct each one with the smallest change that works. Leave the rest of the figure as it is.",
+ "firstTextMs": 8705,
+ "state": "finished",
+ "totalMs": 10287,
+ "rawOutput": "{\n  \"op\": \"editVector\",\n  \"id\": \"main\",\n  \"edits\": [\n    {\n      \"find\": \"txt(954,240,'$T_h=\\\\\\\\sum_{i=0}^{3} T_i\\\\\\\\phi_i$',17,B,'end');\",\n      \"put\": \"fig.textBox([875,216,100,48],'$T_h=\\\\\\\\sum_{i=0}^{3} T_i\\\\\\\\phi_i$',{size:17,color:B.ink,align:'center'});\"\n    }\n  ]\n}",
+ "replyOp": "editVector",
+ "replyChars": 273,
+ "codeChars": 4884,
+ "helpers": [
+  "textBox"
+ ]
+}

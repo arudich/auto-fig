@@ -1,0 +1,100 @@
+{
+ "prompt": "clt-crossed-label",
+ "domain": "Probability and inference",
+ "passage": "Make a storyboard that explains the central limit theorem with skewed sensor errors. Start from single errors, then show how the distribution of batch means changes as the batch grows, why the skew fades, how fast the spread shrinks, and what stays skewed no matter how large the batch is. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.",
+ "arm": "short-b",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "e0d84603e55a",
+ "instructionsSha256": "5a954876e4eaf69e865631d1080239fe5f147c5a07f4a1b607b545bb44530035",
+ "instructionChars": 8036,
+ "started": "2026-12-03T15:39:11.986268+00:00",
+ "usage": {
+  "input_tokens": 3861,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 419,
+  "output_tokens_details": {
+   "reasoning_tokens": 355
+  },
+  "total_tokens": 4280,
+  "attribution": {
+   "items": {
+    "msg_0483ba5986fd8c88016b118d20808487d2a31c9c02837cfd53": {
+     "input_tokens": 2032,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 2032,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0483ba5986fd8c88016b118d2acec087d2bf559d856654d0a0": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 64,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 64
+      }
+     ]
+    },
+    "rs_0483ba5986fd8c88016b118d2acec487d29816f3408b45b7b2": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 355
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1827,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Averaging Tames Skewed Sensor Errors",
+   "height": 1045,
+   "program": "const B=colors.blue,T=colors.teal,O=colors.orange,N=colors.neutral,K=colors.black;\nfunction txt(x,y,s,z=16,c=K,a='start',b){fig.text(x,y,s,z,c,a,b);}\nfunction bold(x,y,s,z=18,c=K){txt(x,y,s,z,c,'start','bold');}\nfunction box(x,y,width,height,fill){fig.rect({x,y,width,height,fill,rx:10});}\nfunction diamond(x,y,r){fig.path([[x,y-r],[x+r,y],[x,y+r],[x-r,y],[x,y-r]],O.ink,O.fill,2);}\nbox(20,10,960,84,N.fill);\nbold(38,32,'One Timing Sensor, One Late Ping',20);\ntxt(38,57,'Each ping has an independent timing error: subtract 2 ms from a right-skewed wait that averages 2 ms.',16);\ntxt(38,78,'The wait is exponential. Errors average 0 ms; follow one reading that is +4 ms late.',16);\nconst L=270,R=722,X=v=>L+(v+2.5)*(R-L)/8.5;\nconst Y=(v,base)=>base-58*v;\nfunction density(v,n,lg){const t=n*(v+2)/2;if(t<0)return 0;if(t===0)return n===1?0.5:0;return (n/2)*Math.exp((n-1)*Math.log(t)-t-lg);}\nfunction curve(n,base){let lg=0;for(let k=1;k<n;k++)lg+=Math.log(k);const p=[[X(-2),base]];for(let i=0;i<=680;i++){const v=-2+8*i/680;p.push([X(v),Y(density(v,n,lg),base)]);}p.push([R,base]);fig.path(p,'none',B.fill,0);fig.path(p.slice(0,-1),B.ink,'none',2.6);}\nfunction whisker(s,y){fig.line([X(-s),y],[X(s),y],T.ink,3);for(const q of [-s,s])fig.line([X(q),y-4],[X(q),y+4],T.ink,2);}\nfunction ticks(base,dy){for(const v of [-2,0,2,4,6]){const x=X(v);fig.line([x,base],[x,base+5],N.ink,1);txt(x,base+dy,v>0?'+'+v:v===-2?'−2':'0',14,N,'middle');}}\nbold(37,118,'From One Reading to a Batch Mean',20);\ntxt(37,145,'Probability density · same scales in all four rows',14,B);\nwhisker(.19,145);txt(X(.19)+10,145,'±1 SD',14,T);\ndiamond(762,145,5);bold(776,145,'Late Ping’s Share',16,O);\nconst rows=[\n {n:1,y:240,t:'01   One Reading',s:2,sd:'2',g:'2',p:'+4',a:'The reading is the mean.',b:'Most errors sit left of 0.'},\n {n:4,y:360,t:'02   Mean of 4',s:1,sd:'1',g:'1',p:'+1',a:'The long right tail recedes.',b:'The spread halves.'},\n {n:16,y:480,t:'03   Mean of 16',s:.5,sd:'0.5',g:'0.5',p:'+0.25',a:'The peak moves toward 0.',b:'The spread halves again.'},\n {n:64,y:600,t:'04   Mean of 64',s:.25,sd:'0.25',g:'0.25',p:'+0.0625',a:'The mean is nearly bell-shaped.',b:'Another halving of spread.'}\n];\nfor(const [i,d] of rows.entries()){\n const y=d.y;\n if(i>0)fig.line([34,y-88],[240,y-88],N.fill,1.5);\n bold(37,y-54,d.t,18);\n txt(37,y-27,'SD  $'+d.sd+'$ ms',16,T);\n txt(37,y-4,'Skewness  $'+d.g+'$',16,B);\n fig.guide([X(0),y-98],[X(0),y+18],N.ink);\n curve(d.n,y);\n fig.line([L,y],[R,y],N.ink,1);\n whisker(d.s,y+13);\n diamond(X(4/d.n),y,5);\n bold(753,y-58,'$'+d.p+'$ ms',21,O);\n txt(753,y-32,d.a,14);\n txt(753,y-12,d.b,14);\n}\nticks(600,33);\ntxt((L+R)/2,657,'Batch mean error (ms) · dashed line = zero bias',15,N,'middle');\ntxt(753,628,'Diamonds mark $\\\\frac{+4}{n}$ ms,',14,O);\ntxt(753,648,'not the whole batch mean.',14);\nbox(20,683,960,155,N.fill);\nfig.line([502,700],[502,803],N.ink,1);\nbold(38,710,'05   Why the Skew Fades',19);\ntxt(38,737,'For independent errors centered at 0, cubed deviations',15);\ntxt(38,758,'add in expectation; mixed terms cancel.',15);\ntxt(38,785,'Skewness: $\\\\frac{2}{\\\\sqrt{n}}$ → $\\\\frac{2}{8}=0.25$ at $n=64$',17,B);\nbold(525,710,'06   Why the Spread Shrinks',19);\ntxt(525,737,'Independent variances add in the sum.',15);\ntxt(525,758,'Dividing the sum by $n$ gives the mean.',15);\ntxt(525,785,'SD: $\\\\frac{2}{\\\\sqrt{n}}$ ms → $\\\\frac{2}{8}=0.25$ ms at $n=64$',17,T);\ntxt(38,817,'Central limit theorem: measured in its own SDs, the batch mean approaches a standard normal.',15,K);\nfig.line([25,856],[975,856],N.ink,1);\nbold(37,882,'07   Raw Errors Stay Skewed',20);\ntxt(37,914,'Even in a batch of 64,',16);\ntxt(37,936,'each raw error still has',16);\ntxt(37,958,'skewness 2.',16,B);\ntxt(L,889,'Raw error density · same scale',14,B);\nconst y=975;\nfig.guide([X(0),905],[X(0),y],N.ink);\ncurve(1,y);\nconst tail=[[X(4),y]];for(let i=0;i<=100;i++){const v=4+i/50;tail.push([X(v),Y(density(v,1,0),y)]);}tail.push([R,y]);fig.path(tail,O.ink,O.fill,1.3);\nfig.line([L,y],[R,y],N.ink,1);ticks(y,20);\ndiamond(X(4),y,5);\nfig.line([X(4),y-8],[X(4),923],O.ink,1.4);fig.line([X(4),923],[738,923],O.ink,1.4);\nbold(753,923,'+4 ms or Later',17,O);\ntxt(753,949,'Still about 5% of raw readings:',14);\ntxt(753,971,'$P(E\\\\geq 4)=e^{-3}\\\\approx 0.050$',16,O);\ntxt((L+R)/2,1018,'Single-reading error (ms)',15,N,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "retryOf": "clt-crossed-label--first--sol.json",
+ "defects": [],
+ "softDefects": [
+  "A line or curve passes through the label \"Probability density · same scales in all four rows\". Move the label off the line."
+ ],
+ "request": "The machine check found the defects listed in recent. Correct each one with the smallest change that works. Leave the rest of the figure as it is.",
+ "firstTextMs": 10818,
+ "state": "finished",
+ "totalMs": 11698,
+ "rawOutput": "{\"op\":\"editVector\",\"id\":\"main\",\"edits\":[{\"find\":\"txt(L,145,'Probability density · same scales in all four rows',14,B);\",\"put\":\"txt(37,145,'Probability density · same scales in all four rows',14,B);\"}]}",
+ "replyOp": "editVector",
+ "replyChars": 201,
+ "codeChars": 4303,
+ "helpers": []
+}

@@ -1,0 +1,99 @@
+{
+ "prompt": "heat-flow-side-note",
+ "domain": "Physical and computational engineering",
+ "passage": "Make a storyboard that explains how the finite element method turns heat conduction in a rod into a matrix equation. Go step by step: split the rod into elements, the hat functions, one element's small stiffness matrix, assembling the elements into the global matrix through shared nodes, applying the end temperatures, and the solved temperature profile. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.",
+ "arm": "head-c",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "instructionsSha256": "6dfce76aa6183ed46f2e81320a4ccaed52ed9628c483922197ccf72e4793b6c9",
+ "instructionChars": 8130,
+ "started": "2026-12-03T15:49:29.646391+00:00",
+ "usage": {
+  "input_tokens": 4564,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 150,
+  "output_tokens_details": {
+   "reasoning_tokens": 39
+  },
+  "total_tokens": 4714,
+  "attribution": {
+   "items": {
+    "msg_07d3baea5a57916c016b118f8a0dd087d2969a3d04f2175581": {
+     "input_tokens": 2714,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 2714,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_07d3baea5a57916c016b118f8beba487d2ac957b64d1c12c0c": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 111,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 111
+      }
+     ]
+    },
+    "rs_07d3baea5a57916c016b118f8bd69887d2b196ff27b0095cca": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 39
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1848,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "From Heat Conduction to a Matrix",
+   "height": 838,
+   "program": "const B=colors.blue,P=colors.purple,T=colors.teal,N=colors.neutral,K=colors.black; const txt=(x,y,s,z=16,c=K,a='start',b)=>fig.text(x,y,s,z,c.ink,a,b); const line=(x,y,u,v,c=N,z=1)=>fig.line([x,y],[u,v],c.ink,z); const dot=(x,y,r,c)=>fig.circle(x,y,r,c.ink); const rect=(x,y,width,height,fill,stroke,rx=8)=>fig.rect({x,y,width,height,fill,stroke,rx}); const X=[67,173,279,385]; const role=i=>i===1?P:(i===0||i===3?T:B); const card=(x,y,n,title)=>{rect(x,y,464,244,'none',N.fill,12);rect(x+14,y+12,33,25,B.fill,'none',6);txt(x+30.5,y+25,n,14,B,'middle','bold');txt(x+58,y+25,title,20,K,'start','bold');line(x+15,y+44,x+449,y+44,N);return {t:(u,v,s,z,c,a,b)=>txt(x+u,y+v,s,z,c,a,b),l:(u,v,p,q,c,z)=>line(x+u,y+v,x+p,y+q,c,z),d:(u,v,r,c)=>dot(x+u,y+v,r,c),r:(u,v,w,h,f,s,rx)=>rect(x+u,y+v,w,h,f,s,rx),g:(u,v,p,q,c=N)=>fig.guide([x+u,y+v],[x+p,y+q],c.ink)};}; const mat=(a,cx,cy,dx,dy,A,opt={})=>{const w=dx*A[0].length,h=dy*A.length;for(let i=0;i<A.length;i++){if(opt.row===i)a.r(cx-w/2+2,cy+dy*(i-(A.length-1)/2)-dy/2+1,w-4,dy-2,P.fill,'none',3);for(let j=0;j<A[i].length;j++){const selected=opt.cell&&opt.cell[0]===i&&opt.cell[1]===j;const u=cx+dx*(j-(A[i].length-1)/2),v=cy+dy*(i-(A.length-1)/2);if(selected)a.r(u-dx/2+2,v-dy/2+1,dx-4,dy-2,P.fill,'none',3);a.t(u,v,A[i][j],opt.size||17,selected||opt.row===i?P:K,'middle',selected?'bold':undefined);}}for(const sign of [-1,1]){const ex=cx+sign*(w/2+3);a.l(ex,cy-h/2,ex,cy+h/2,K,1.3);a.l(ex,cy-h/2,ex-sign*6,cy-h/2,K,1.3);a.l(ex,cy+h/2,ex-sign*6,cy+h/2,K,1.3);}}; rect(24,5,952,52,B.fill,'none',9);txt(40,21,'A 3 m rod conducts heat steadily, with no heat generated inside.',17,K,'start','bold');txt(40,42,'Constant conductance factor: $kA=2\\,\\mathrm{W\\,m/^{\\circ}C}$. Follow shared node 1 from the mesh to its temperature.',15,K);dot(951,31,6,P);\nconst a=card(24,68,'01','Split the Rod Into Elements'); for(let i=0;i<3;i++){a.r(X[i],102,106,24,i%2===0?B.fill:'none',B.ink,0);a.t((X[i]+X[i+1])/2,114,'$e_'+(i+1)+'$',17,B,'middle');} X.forEach((u,i)=>{a.d(u,114,5.5,role(i));a.t(u,148,'Node '+i,15,role(i),'middle',i===1?'bold':undefined);a.t(u,172,String(i)+' m',15,N,'middle');});a.t(X[0],78,'20 °C',17,T,'middle','bold');a.t(X[3],78,'80 °C',17,T,'middle','bold');a.t(232,210,'Three 1 m elements; neighbors use the same node.',16,K,'middle');\nconst b=card(512,68,'02','Build the Hat Functions'); const base=150,peak=85; b.l(X[0],base,X[3],base,N,1.2); b.t(49,peak,'1',14,N,'end');b.t(49,base,'0',14,N,'end');X.forEach((u,i)=>{b.g(u,peak,u,base);b.t(u,172,i+' m',14,i===1?P:N,'middle');b.t(u,69,'$\\\\phi_'+i+'$',17,i===1?P:N,'middle',i===1?'bold':undefined);});for(const i of [0,2,3,1]){for(const j of [i-1,i+1])if(j>=0&&j<4)b.l(X[i],peak,X[j],base,i===1?P:N,i===1?3.4:1.8);}b.d(X[1],peak,4.5,P);b.t(232,200,'$T_h(x)=T_0\\\\phi_0+T_1\\\\phi_1+T_2\\\\phi_2+T_3\\\\phi_3$',18,K,'middle');b.t(232,224,'Each hat is 1 at its own node and 0 at the others.',15,K,'middle');\nconst c=card(24,322,'03','Compute One Element Matrix'); c.l(72,82,178,82,B,5);c.d(72,82,5,T);c.d(178,82,5,P);c.t(72,105,'Node 0',14,T,'middle');c.t(178,105,'Node 1',14,P,'middle');c.t(125,66,'$e_1$: 1 m',15,B,'middle');c.t(221,77,'Hat slopes on this element:',15,K);c.t(221,103,'$\\\\phi_0\\prime=-1\\,\\\\mathrm{m}^{-1},\\quad \\\\phi_1\\prime=+1\\,\\\\mathrm{m}^{-1}$',16,K);c.t(36,151,'$K^{(1)}_{ij}=kA\\\\,\\\\ell\\\\,\\\\phi_i\\prime\\\\phi_j\\prime$',19,K);c.t(245,151,'$\\\\Rightarrow$',19,B,'middle');mat(c,347,153,50,27,[['2','−2'],['−2','2']],{cell:[1,1]});c.t(232,203,'Multiply the slopes, then scale by $kA\\\\ell=2$.',16,K,'middle');c.t(232,225,'All three elements have this same matrix.',15,K,'middle');\nconst d=card(512,322,'04','Assemble Through Shared Nodes');d.t(29,120,'$K=$',18,K);mat(d,171,122,42,23,[['2','−2','0','0'],['−2','4','−2','0'],['0','−2','4','−2'],['0','0','−2','2']],{cell:[1,1]});for(let i=0;i<4;i++){d.t(108+42*i,61,String(i),13,i===1?P:N,'middle');d.t(73,87.5+23*i,String(i),13,i===1?P:N,'end');}d.t(281,87,'Add each block at its',15,K);d.t(281,108,'two global node indices.',15,K);d.t(281,137,'At node 1: $2+2=4$',16,P,'start','bold');d.t(281,159,'from $e_1$ and $e_2$.',15,P);d.t(232,200,'$(0,1),\\\\ (1,2),\\\\ (2,3)$ are the three node pairs.',16,K,'middle');d.t(232,223,'The assembled matrix couples neighboring nodes.',15,K,'middle');\nconst e=card(24,576,'05','Apply the End Temperatures'); e.t(232,65,'Set $T_0=20$ °C and $T_3=80$ °C; keep rows 1 and 2.',16,T,'middle');e.t(232,93,'Node 1: $-2(20)+4T_1-2T_2=0$',17,P,'middle');mat(e,89,146,46,28,[['4','−2'],['−2','4']],{row:0});mat(e,177,146,40,28,[['$T_1$'],['$T_2$']]);e.t(232,146,'=',20,K,'middle');mat(e,296,146,65,28,[['$2(20)$'],['$2(80)$']],{row:0});e.t(355,146,'=',20,K,'middle');mat(e,410,146,47,28,[['40'],['160']],{row:0});e.t(232,201,'No heat is generated, so the interior balances start at zero.',15,K,'middle');e.t(232,224,'Move the known end terms to the right.',15,K,'middle');\nconst f=card(512,576,'06','Solve and Rebuild the Profile');const Y=[176,143,110,77];f.t(31,63,'$T$ (°C)',14,N);f.l(X[0],72,X[0],181,N);f.l(X[0],181,418,181,N);Y.forEach((v,i)=>{f.g(X[0],v,X[3],v);f.t(55,v,String(20+20*i),14,N,'end');f.g(X[i],v,X[i],181);f.t(X[i],195,String(i),14,i===1?P:N,'middle');});f.t(433,195,'$x$ (m)',14,N,'end');f.l(X[0],Y[0],X[3],Y[3],B,3);X.forEach((u,i)=>f.d(u,Y[i],i===1?6:4.5,role(i)));f.t(186,153,'Node 1: 40 °C',15,P,'start','bold');f.t(289,122,'60 °C',14,B);f.t(232,225,'The hats join the nodal values with straight segments.',15,K,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "retryOf": "heat-flow-side-note--first--sol.json",
+ "defects": [
+  "The label \"at its two global node indices.\" is 213 units wide and 20 units high. Its frame is 464 units wide and 244 units high. The label crosses the right border by 30 units. From where the label starts, the frame has room for 177 units, about 25 characters at this size. Make the text that short, or put it on two lines inside the frame."
+ ],
+ "softDefects": [],
+ "firstTextMs": 2242,
+ "state": "finished",
+ "totalMs": 4083,
+ "rawOutput": "{\n  \"op\": \"editVector\",\n  \"id\": \"main\",\n  \"edits\": [\n    {\n      \"find\": \"d.t(281,87,'Each element adds its block',15,K);d.t(281,108,'at its two global node indices.',15,K);\",\n      \"put\": \"d.t(281,87,'Add each block at its',15,K);d.t(281,108,'two global node indices.',15,K);\"\n    }\n  ]\n}",
+ "replyOp": "editVector",
+ "replyChars": 289,
+ "codeChars": 5437,
+ "helpers": []
+}

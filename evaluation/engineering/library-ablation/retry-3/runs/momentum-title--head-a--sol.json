@@ -1,0 +1,93 @@
+{
+ "prompt": "momentum-title",
+ "domain": "Numerical optimization",
+ "passage": "A narrow valley causes the steepest-descent direction to alternate across the valley. Momentum carries some previous velocity, so alternating components can cancel while persistent components accumulate.",
+ "arm": "head-a",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "instructionsSha256": "6dfce76aa6183ed46f2e81320a4ccaed52ed9628c483922197ccf72e4793b6c9",
+ "instructionChars": 8130,
+ "started": "2026-12-03T15:46:38.468664+00:00",
+ "usage": {
+  "input_tokens": 2844,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 28,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "total_tokens": 2872,
+  "attribution": {
+   "items": {
+    "msg_0a01e1038ce55ca5016b118edef51087d2b19ceee61f5fec42": {
+     "input_tokens": 994,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 994,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0a01e1038ce55ca5016b118edfdb3887d2a96124c77dc2fee4": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 28,
+     "content": [
+      {
+       "input_tokens": 2,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 28
+      }
+     ]
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1848,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Momentum Damps Zigzags and Speeds Descent",
+   "height": 560,
+   "program": "const n=colors.neutral.ink,k=colors.black.ink; const dash=(a,b,y)=>draw('line',{x1:a,y1:y,x2:b,y2:y,stroke:n,'stroke-width':1.5,'stroke-dasharray':'5 5'}); dash(260,296,25); fig.text(306,25,'Valley floor',16,n,'start'); fig.circle(474,25,4,n); fig.text(487,25,'One dot per iterate · same start and step size',16,n,'start'); function panel(left,title,sub,c,beta,result){ const x0=left+69,x1=left+434,y0=238,base=343; const X=s=>x0+(x1-x0)*s/1.8,Y=t=>y0-90*t; fig.rect({x:left,y:51,width:469,height:406,rx:12,fill:'none',stroke:colors.neutral.fill}); fig.text(left+234.5,76,title,24,k,'middle'); fig.text(left+234.5,103,sub,16,n,'middle'); fig.line([x0,139],[x0,base],n,1.1); fig.line([x0,base],[x1,base],n,1.1); dash(x0,x1,y0); for(const t of [1,0,-1]){const y=Y(t);fig.line([x0-5,y],[x0,y],n,1);fig.text(x0-11,y,t===-1?'−1':String(t),14,n,'end');} draw('text',{x:left+21,y:238,transform:'rotate(-90 '+(left+21)+' 238)','text-anchor':'middle','dominant-baseline':'middle','font-size':15,fill:n},'Across the Valley'); for(const s of [0,0.6,1.2,1.8]){const x=X(s);fig.line([x,base],[x,base+5],n,1);fig.text(x,base+18,String(s),14,n,'middle');} fig.text((x0+x1)/2,388,'Down the Valley →',16,n,'middle'); let s=0,t=1,ds=0,dt=0;const pts=[[X(s),Y(t)]];for(let i=0;i<8;i++){ds=0.11+beta*ds;dt=-1.9*t+beta*dt;s+=ds;t+=dt;pts.push([X(s),Y(t)]);} fig.path(pts,c.ink,'none',2.8); pts.forEach(([x,y],i)=>fig.circle(x,y,i===8?6.8:i===0?5:3.5,c.ink)); fig.circle(pts[8][0],pts[8][1],2.8,'white'); fig.text(x0+17,132,'Start',15,k,'start'); fig.rect({x:left+16,y:408,width:437,height:36,rx:7,fill:c.fill,stroke:'none'}); fig.text(left+234.5,426,result,16,k,'middle'); } panel(22,'Steepest Descent','Uses only the current downhill step',colors.orange,0,'After 8 steps: 0.43 from floor · 0.88 down valley'); panel(509,'Descent With Momentum','Adds half the previous velocity',colors.teal,0.5,'After 8 steps: 0.09 from floor · 1.54 down valley'); fig.rect({x:22,y:474,width:956,height:67,rx:10,fill:colors.neutral.fill,stroke:'none'}); fig.text(45,494,'Why Momentum Helps',17,k,'start'); fig.text(45,520,'Across the valley, opposing components partly cancel. Down the valley, aligned components add.',17,k,'start');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "retryOf": "momentum-title--first--sol.json",
+ "defects": [],
+ "softDefects": [
+  "The headline has 58 characters. One line holds 50. Make it shorter."
+ ],
+ "firstTextMs": 1374,
+ "state": "finished",
+ "totalMs": 1782,
+ "rawOutput": "{\"op\":\"editVector\",\"id\":\"main\",\"headline\":\"Momentum Damps Zigzags and Speeds Descent\"}",
+ "replyOp": "editVector",
+ "replyChars": 86,
+ "codeChars": 2196,
+ "helpers": []
+}

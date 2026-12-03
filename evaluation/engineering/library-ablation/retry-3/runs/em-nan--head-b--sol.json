@@ -1,0 +1,100 @@
+{
+ "prompt": "em-nan",
+ "domain": "Statistical learning",
+ "passage": "Make a storyboard that explains expectation–maximization for a two-component Gaussian mixture on a handful of points on a line, and contrast it with k-means. Follow one ambiguous point through the steps: initial guesses, responsibilities, updated means and widths, a second round, and where k-means would have put the same point. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.",
+ "arm": "head-b",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "instructionsSha256": "6dfce76aa6183ed46f2e81320a4ccaed52ed9628c483922197ccf72e4793b6c9",
+ "instructionChars": 8130,
+ "started": "2026-12-03T15:46:32.531571+00:00",
+ "usage": {
+  "input_tokens": 4020,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 119,
+  "output_tokens_details": {
+   "reasoning_tokens": 40
+  },
+  "total_tokens": 4139,
+  "attribution": {
+   "items": {
+    "msg_08b885800da85dca016b118ed9370087d2916d308f229ed56e": {
+     "input_tokens": 2170,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 2170,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_08b885800da85dca016b118edbf6cc87d2b0ef992ec88a5a4a": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 79,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 79
+      }
+     ]
+    },
+    "rs_08b885800da85dca016b118edb91d487d2a6c7c93aea4a6676": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 40
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1848,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "EM Splits What K-Means Assigns",
+   "height": 965,
+   "program": "const B=colors.blue,O=colors.orange,P=colors.purple,N=colors.neutral,K=colors.black;\nconst xs=[-2,0,2,3,4,5,6], j=3;\nconst init=[{m:0,s:2.5,p:.5},{m:5,s:1,p:.5}];\nconst density=(x,c)=>c.p*Math.exp(-.5*((x-c.m)/c.s)**2)/(c.s*Math.sqrt(2*Math.PI));\nconst expect=cs=>xs.map(x=>{const b=density(x,cs[0]),o=density(x,cs[1]);return b/(b+o);});\nconst fit=rs=>[0,1].map(k=>{const a=rs.map(r=>k?1-r:r), t=a.reduce((s,r)=>s+r,0); const m=xs.reduce((s,x,i)=>s+a[i]*x,0)/t; return {m,s:Math.sqrt(xs.reduce((s,x,i)=>s+a[i]*(x-m)**2,0)/t),p:t/xs.length};});\nconst r1=expect(init), c1=fit(r1), r2=expect(c1), c2=fit(r2);\nconst X=x=>60+(x+4)*40, L=581;\nconst t=(x,y,s,z=16,c=K,a='start',b)=>fig.text(x,y,s,z,c,a,b);\nconst pct=n=>Math.round(100*n)+'%';\nconst num=n=>n.toFixed(2);\nfunction panel(y,h,n,title){fig.rect({x:24,y,width:952,height:h,fill:'none',stroke:N.fill,rx:11});fig.rect({x:42,y:y+10,width:34,height:25,fill:N.fill,rx:5});t(59,y+23,n,14,K,'middle','bold');t(90,y+23,title,18,K,'start','bold');fig.line([554,y+42],[554,y+h-17],N.fill,1);}\nfunction strip(y0,y1){fig.rect({x:X(3)-12,y:y0,width:24,height:y1-y0,fill:P.fill,rx:5});}\nfunction axis(y,assigned=false){fig.line([X(-4),y],[X(8),y],N.ink,1); xs.forEach((x,i)=>{const c=assigned?(x<2.5?B:O):(i===j?P:N);if(i===j&&assigned)fig.circle(X(x),y,9,P);if(i===j&&assigned)fig.circle(X(x),y,6,P.fill);fig.circle(X(x),y,i===j?(assigned?4:5):3.5,c);t(X(x),y+17,String(x).replace('-','−'),14,i===j?P:K,'middle',i===j?'bold':undefined);});t(538,y+17,'$x$',14,K,'middle');}\nfunction triangle(x,y,c){fig.path([[x,y-5],[x-5.5,y+4],[x+5.5,y+4],[x,y-5]],c,c.ink,1);}\nfunction curves(y,cs){strip(y-59,y+26);cs.forEach((c,i)=>{const col=i?O:B;const pts=Array.from({length:193},(_,k)=>{const x=-4+k/16;return [X(x),y-265*density(x,c)];});fig.path(pts,col,'none',2.7);const yy=y-265*density(c.m,c);fig.guide([X(c.m),yy+5],[X(c.m),y-3],col);triangle(X(c.m),yy,col);});axis(y);}\nfunction params(y,cs){cs.forEach((c,i)=>{const col=i?O:B, yy=y+23*i; triangle(L+5,yy,col);t(L+19,yy,(i?'Orange':'Blue')+String.raw`   $\\mu=${num(c.m)},\\quad \\sigma=${num(c.s)},\\quad \\pi=${num(c.p)}$`,16,col);});}\nfunction bars(y,rs){strip(y-58,y+26);rs.forEach((r,i)=>{const x=X(xs[i]), w=i===j?16:12; const bh=53*r;fig.rect({x:x-w/2,y:y-53,width:w,height:53-bh,fill:O.ink});fig.rect({x:x-w/2,y:y-bh,width:w,height:bh,fill:B.ink});});axis(y);}\nfunction split(y,r){t(L,y,'P:',17,P,'start','bold');t(L+29,y,pct(r)+' Blue',19,B,'start','bold');t(L+129,y,pct(1-r)+' Orange',19,O,'start','bold');}\nfunction eMath(y,cs){const a=density(3,cs[0]).toFixed(4),b=density(3,cs[1]).toFixed(4);t(L,y,String.raw`At P: $r_B=\\frac{f_B(3)}{f_B(3)+f_O(3)}\\approx\\frac{${a}}{${a}+${b}}$`,16,K);}\n\nt(42,23,'Seven points on a line. Follow point P at x = 3 through both methods.',19,K,'start','bold');\nfig.circle(49,51,5,P);t(63,51,'Point P',15,P);fig.line([160,51],[183,51],B,3);t(193,51,'Blue component',15,B);fig.line([345,51],[368,51],O,3);t(378,51,'Orange component',15,O);\n\npanel(73,135,'01','Start With Two Guesses');curves(171,init);params(125,init);\nt(L,174,String.raw`$\\mu$: mean (▲)     $\\sigma$: width     $\\pi$: mixture weight`,15,K);\nt(L,194,String.raw`Curve height: $f_k(x)=\\pi_k\\,\\mathcal{N}(x;\\mu_k,\\sigma_k^2)$`,15,K);\n\npanel(218,132,'02','E-Step 1: Split Each Point’s Weight');bars(316,r1);\nt(L,264,'Each bar splits one point’s weight (100%).',15,K);eMath(291,init);split(323,r1[j]);\n\npanel(360,145,'03','M-Step 1: Refit With Those Weights');curves(458,c1);params(409,c1);\nt(L,463,String.raw`$\\mu_k=\\frac{\\sum_i r_{ik}x_i}{\\sum_i r_{ik}},\\quad \\sigma_k^2=\\frac{\\sum_i r_{ik}(x_i-\\mu_k)^2}{\\sum_i r_{ik}}$`,16,K);\nt(L,491,String.raw`$\\pi_k=\\frac{\\sum_i r_{ik}}{7}$     P pulls on both fits.`,15,K);\n\npanel(515,132,'04','E-Step 2: Resplit With the New Curves');bars(613,r2);\neMath(567,c1);split(597,r2[j]);t(L,626,'P leans less Blue but still counts in both.',15,K);\n\npanel(657,132,'05','M-Step 2: Refit Again');curves(755,c2);params(706,c2);\nt(L,756,'Use the round-two weights to refit again.',15,K);\n\npanel(799,149,'06','K-Means: Give P to the Nearest Center');\nconst ay=897;strip(ay-56,ay+26);const cut=X(2.5);fig.guide([cut,ay-41],[cut,ay+5],N.ink);t(cut,ay-49,'Cut: 2.5',14,K,'middle');\n[0,5].forEach((x,i)=>{const c=i?O:B;triangle(X(x),ay-23,c);fig.guide([X(x),ay-16],[X(x),ay-5],c);});axis(ay,true);\nt(L,849,'Same starting centers: 0 and 5. No widths.',15,K);\nt(L,873,'P is 3 from Blue and 2 from Orange.',16,K);\nt(L,898,'P: 100% Orange',18,O,'start','bold');\nt(L,925,'Centers move to 0 and 4.5; P stays Orange.',15,K);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "retryOf": "em-nan--first--sol.json",
+ "defects": [
+  "The label \"NaN% Blue\" shows a value that the program did not compute. Compute the value and write the number.",
+  "The label \"NaN% Orange\" shows a value that the program did not compute. Compute the value and write the number."
+ ],
+ "softDefects": [],
+ "firstTextMs": 3672,
+ "state": "finished",
+ "totalMs": 4536,
+ "rawOutput": "{\n  \"op\": \"editVector\",\n  \"id\": \"main\",\n  \"edits\": [\n    {\"find\": \"split(323,r1);\", \"put\": \"split(323,r1[j]);\"},\n    {\"find\": \"split(597,r2);\", \"put\": \"split(597,r2[j]);\"}\n  ]\n}",
+ "replyOp": "editVector",
+ "replyChars": 177,
+ "codeChars": 4529,
+ "helpers": []
+}

@@ -1,0 +1,102 @@
+{
+ "prompt": "cache-stride-headline-slash",
+ "domain": "Systems and computation",
+ "passage": "Trace eight reads through a tiny direct-mapped cache. Choose addresses that keep evicting each other despite unused lines.",
+ "arm": "head-d",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "instructionsSha256": "6dfce76aa6183ed46f2e81320a4ccaed52ed9628c483922197ccf72e4793b6c9",
+ "instructionChars": 8130,
+ "started": "2026-12-03T15:50:03.334425+00:00",
+ "usage": {
+  "input_tokens": 3019,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 424,
+  "output_tokens_details": {
+   "reasoning_tokens": 118
+  },
+  "total_tokens": 3443,
+  "attribution": {
+   "items": {
+    "msg_0feef8520d062439016b118fabb80c87d29745a3b3c8e3572d": {
+     "input_tokens": 1169,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 1169,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0feef8520d062439016b118fafe39487d2be9bd5b9c259e7bd": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 306,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 306
+      }
+     ]
+    },
+    "rs_0feef8520d062439016b118fafe39487d29da5ddfdc4287213": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 118
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1848,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "One Cache Line Thrashes, Three Stay Empty",
+   "height": 466,
+   "program": "const nLines=4, blockBytes=4, nReads=8, addresses=[0,nLines*blockBytes]; const idx=a=>Math.floor(a/blockBytes)%nLines; const hex=a=>'0x'+a.toString(16).toUpperCase().padStart(2,'0'); const left=40, start=190, right=w-40, cw=(right-start)/nReads; const cx=i=>start+(i+0.5)*cw; const palette=[colors.blue,colors.purple]; const tone=a=>palette[addresses.indexOf(a)]; const cache=Array(nLines).fill(null); const trace=Array.from({length:nReads},(_,i)=>{const a=addresses[i%addresses.length], line=idx(a), old=cache[line], hit=old===a; cache[line]=a; return {a,hit,evicted:hit?null:old,state:cache.slice()};}); const label=(y,s)=>fig.text(left,y,s,16,colors.black,'start',700); const cell=(i,y,a)=>{const c=tone(a); fig.rect({x:cx(i)-32,y:y-13,width:64,height:26,rx:6,fill:c.fill}); fig.text(cx(i),y,hex(a),16,c.ink,'middle',700);}; fig.rect({x:left,y:12,width:right-left,height:78,rx:10,fill:colors.neutral.fill}); fig.text(left+16,27,`${nLines} cache lines · ${blockBytes} bytes per block · cache starts empty`,17,colors.black,'start',700); fig.text(left+16,49,`Line index = $\\\\left\\\\lfloor \\\\frac{\\\\mathrm{address}}{${blockBytes}}\\\\right\\\\rfloor \\\\bmod ${nLines}$`,16,colors.black,'start',500); fig.text(left+16,74,`Both ${hex(addresses[0])} and ${hex(addresses[1])} map to line ${idx(addresses[0])}.`,16,colors.black,'start',500); label(105,'Read →'); label(135,'Byte address'); label(165,'Result'); label(195,'Evicted block'); fig.line([left,118],[right,118],colors.neutral.ink,1); fig.line([left,216],[right,216],colors.neutral.ink,1); fig.text(left,237,'Cache After Each Read',17,colors.black,'start',700); fig.text(right,237,'Cells show block start addresses; — means empty',14,colors.black,'end',500); const top=253, rh=34; fig.rect({x:left,y:top,width:right-left,height:rh,rx:7,fill:colors.orange.fill}); fig.rect({x:left,y:top+rh,width:right-left,height:rh*(nLines-1),rx:7,fill:colors.neutral.fill}); for(let j=0;j<nLines;j++){const y=top+(j+0.5)*rh; label(y,`Line ${j}`); if(j>1)fig.line([left+12,top+j*rh],[right-12,top+j*rh],colors.neutral.ink,0.5);} trace.forEach((r,i)=>{const x=cx(i); fig.text(x,105,`${i+1}`,16,colors.black,'middle',700); cell(i,135,r.a); fig.text(x,165,r.hit?'Hit':'Miss',16,colors.orange.ink,'middle',700); if(r.evicted===null)fig.text(x,195,'None',15,colors.neutral.ink,'middle',500); else fig.text(x,195,hex(r.evicted),16,tone(r.evicted).ink,'middle',700); r.state.forEach((a,j)=>{const y=top+(j+0.5)*rh; if(a===null)fig.text(x,y,'—',16,colors.neutral.ink,'middle',500); else cell(i,y,a);});}); const cold=trace.filter(r=>!r.hit&&r.evicted===null).length, conflicts=trace.filter(r=>r.evicted!==null).length, unused=trace[trace.length-1].state.filter(a=>a===null).length; fig.rect({x:left,y:409,width:right-left,height:41,rx:8,fill:colors.orange.fill}); fig.text(left+16,430,`${cold} cold miss, then ${conflicts} conflict misses`,18,colors.orange.ink,'start',700); fig.text(right-16,430,`${unused} lines stay empty for all ${nReads} reads.`,17,colors.black,'end',600);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "retryOf": "cache-stride-headline-slash--first--sol.json",
+ "defects": [],
+ "softDefects": [
+  "The label \"Line index = $\\lfloor \\mathrm{address}/4\\rfloor \\;\\mathrm{mod}\\; 4$. B\" writes a division with a slash. Typeset it as a fraction.",
+  "The headline has 60 characters. One line holds 50. Make it shorter."
+ ],
+ "firstTextMs": 4530,
+ "state": "finished",
+ "totalMs": 10185,
+ "rawOutput": "{\n  \"op\": \"editVector\",\n  \"id\": \"main\",\n  \"headline\": \"One Cache Line Thrashes, Three Stay Empty\",\n  \"edits\": [\n    {\n      \"find\": \"height:67,rx:10\",\n      \"put\": \"height:78,rx:10\"\n    },\n    {\n      \"find\": \"fig.text(left+16,32,\",\n      \"put\": \"fig.text(left+16,27,\"\n    },\n    {\n      \"find\": \"fig.text(left+16,58,`Line index = $\\\\\\\\lfloor \\\\\\\\mathrm{address}/${blockBytes}\\\\\\\\rfloor \\\\\\\\bmod ${nLines}$. Both ${hex(addresses[0])} and ${hex(addresses[1])} map to line ${idx(addresses[0])}.`,16,colors.black,'start',500);\",\n      \"put\": \"fig.text(left+16,49,`Line index = $\\\\\\\\left\\\\\\\\lfloor \\\\\\\\frac{\\\\\\\\mathrm{address}}{${blockBytes}}\\\\\\\\right\\\\\\\\rfloor \\\\\\\\bmod ${nLines}$`,16,colors.black,'start',500); fig.text(left+16,74,`Both ${hex(addresses[0])} and ${hex(addresses[1])} map to line ${idx(addresses[0])}.`,16,colors.black,'start',500);\"\n    }\n  ]\n}",
+ "replyOp": "editVector",
+ "replyChars": 858,
+ "codeChars": 3001,
+ "helpers": [
+  "text"
+ ]
+}

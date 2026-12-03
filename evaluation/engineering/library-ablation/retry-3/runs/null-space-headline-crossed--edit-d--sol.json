@@ -1,0 +1,107 @@
+{
+ "prompt": "null-space-headline-crossed",
+ "domain": "Linear algebra",
+ "passage": "Two motors contribute to the same output torque. Increasing one command while decreasing the other can leave that torque unchanged. A whole family of commands gives the same measured output.",
+ "arm": "edit-d",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "instructionsSha256": "5a954876e4eaf69e865631d1080239fe5f147c5a07f4a1b607b545bb44530035",
+ "instructionChars": 8036,
+ "started": "2026-12-03T16:02:51.221342+00:00",
+ "usage": {
+  "input_tokens": 2807,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1331,
+  "output_tokens_details": {
+   "reasoning_tokens": 497
+  },
+  "total_tokens": 4138,
+  "attribution": {
+   "items": {
+    "msg_099049b1bc7d05ed016b1192abaafc87d2865a1febdb71a738": {
+     "input_tokens": 978,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 978,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_099049b1bc7d05ed016b1192b9dc7c87d2ba25a52563376cbf": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 834,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 834
+      }
+     ]
+    },
+    "rs_099049b1bc7d05ed016b1192b9c4e487d2af616d745b437de6": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 497
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1827,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Different Motor Commands, Same Output Torque",
+   "height": 560,
+   "program": "const n=colors.neutral.ink,k=colors.black.ink,t=colors.teal.ink,b=colors.blue.ink,o=colors.orange.ink; fig.textBox([55,22,425,34],'Command Pairs',{size:24,color:k,weight:700}); fig.textBox([547,22,410,34],'Measured Output Torque',{size:24,color:k,weight:700}); fig.text(55,76,'Motor 2 torque command (N·m)',19,o,'start'); const X=118,Y=416,S=75; for(let i=0;i<=4;i++){const x=X+i*S,y=Y-i*S; if(i>0){fig.line([x,Y],[x,Y-4*S],colors.neutral.fill,1.5);fig.line([X,y],[X+4*S,y],colors.neutral.fill,1.5);fig.text(X-17,y,String(i),16,n,'end');} fig.text(x,Y+21,String(i),16,n,'middle');} fig.line([X,Y],[X+4*S+16,Y],n,1.5); fig.line([X,Y],[X,Y-4*S-12],n,1.5); fig.text(X+2*S,466,'Motor 1 torque command (N·m)',19,b,'middle'); fig.line([X,Y-4*S],[X+4*S,Y],t,4); const pairs=[[1,3,'A'],[2,2,'B'],[3,1,'C']]; for(const [u,v,label] of pairs){const x=X+u*S,y=Y-v*S;fig.circle(x,y,10,'white');fig.circle(x,y,6,t);fig.textBox([x+12,y-34,32,25],label,{size:18,color:t,weight:700,align:'center'});} fig.textBox([305,241,195,55],'Every point on the line gives 4 N·m.',{size:19,color:t,weight:700}); fig.line([511,24],[511,465],colors.neutral.fill,2); fig.text(547,76,'The two motor torques add directly.',19,n,'start'); fig.text(643,126,'Motor 1',17,b,'middle'); fig.text(745,126,'Motor 2',17,o,'middle'); fig.text(884,126,'Output',17,t,'middle'); pairs.forEach(([u,v,label],i)=>{const y=177+i*69;fig.rect({x:547,y:y-26,width:410,height:52,fill:colors.neutral.fill,rx:10});fig.circle(577,y,15,t);fig.text(577,y,label,16,'white','middle');fig.text(643,y,String(u),24,b,'middle');fig.text(694,y,'+',21,n,'middle');fig.text(745,y,String(v),24,o,'middle');fig.text(802,y,'=',21,n,'middle');fig.textBox([821,y-22,126,44],'4 N·m',{size:23,color:t,weight:700,align:'center'});}); fig.text(547,378,'All torque values are in N·m.',17,n,'start'); fig.rect({x:55,y:497,width:902,height:45,fill:colors.teal.fill,rx:10}); fig.textBox([69,498,874,43],'From A to C: Motor 1 adds 2 N·m, Motor 2 drops 2 N·m, and the output stays at 4 N·m.',{size:19,color:t,weight:700,align:'center'});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "retryOf": "null-space-headline-crossed--first--sol.json",
+ "defects": [],
+ "softDefects": [
+  "A line or curve passes through the label \"Every point on the\". Move the label off the line.",
+  "A line or curve passes through the label \"line gives 4 N·m.\". Move the label off the line.",
+  "The headline has 56 characters. One line holds 50. Make it shorter."
+ ],
+ "firstTextMs": 14743,
+ "state": "finished",
+ "totalMs": 28247,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Different Motor Commands, Same Output Torque\",\n  \"height\": 560,\n  \"program\": \"const n=colors.neutral.ink,k=colors.black.ink,t=colors.teal.ink,b=colors.blue.ink,o=colors.orange.ink; fig.textBox([55,22,425,34],'Command Pairs',{size:24,color:k,weight:700}); fig.textBox([547,22,410,34],'Measured Output Torque',{size:24,color:k,weight:700}); fig.text(55,76,'Motor 2 torque command (N·m)',19,o,'start'); const X=118,Y=416,S=75; for(let i=0;i<=4;i++){const x=X+i*S,y=Y-i*S; if(i>0){fig.line([x,Y],[x,Y-4*S],colors.neutral.fill,1.5);fig.line([X,y],[X+4*S,y],colors.neutral.fill,1.5);fig.text(X-17,y,String(i),16,n,'end');} fig.text(x,Y+21,String(i),16,n,'middle');} fig.line([X,Y],[X+4*S+16,Y],n,1.5); fig.line([X,Y],[X,Y-4*S-12],n,1.5); fig.text(X+2*S,466,'Motor 1 torque command (N·m)',19,b,'middle'); fig.line([X,Y-4*S],[X+4*S,Y],t,4); const pairs=[[1,3,'A'],[2,2,'B'],[3,1,'C']]; for(const [u,v,label] of pairs){const x=X+u*S,y=Y-v*S;fig.circle(x,y,10,'white');fig.circle(x,y,6,t);fig.textBox([x+12,y-34,32,25],label,{size:18,color:t,weight:700,align:'center'});} fig.textBox([305,241,195,55],'Every point on the line gives 4 N·m.',{size:19,color:t,weight:700}); fig.line([511,24],[511,465],colors.neutral.fill,2); fig.text(547,76,'The two motor torques add directly.',19,n,'start'); fig.text(643,126,'Motor 1',17,b,'middle'); fig.text(745,126,'Motor 2',17,o,'middle'); fig.text(884,126,'Output',17,t,'middle'); pairs.forEach(([u,v,label],i)=>{const y=177+i*69;fig.rect({x:547,y:y-26,width:410,height:52,fill:colors.neutral.fill,rx:10});fig.circle(577,y,15,t);fig.text(577,y,label,16,'white','middle');fig.text(643,y,String(u),24,b,'middle');fig.text(694,y,'+',21,n,'middle');fig.text(745,y,String(v),24,o,'middle');fig.text(802,y,'=',21,n,'middle');fig.textBox([821,y-22,126,44],'4 N·m',{size:23,color:t,weight:700,align:'center'});}); fig.text(547,378,'All torque values are in N·m.',17,n,'start'); fig.rect({x:55,y:497,width:902,height:45,fill:colors.teal.fill,rx:10}); fig.textBox([69,498,874,43],'From A to C: Motor 1 adds 2 N·m, Motor 2 drops 2 N·m, and the output stays at 4 N·m.',{size:19,color:t,weight:700,align:'center'});\"\n}",
+ "replyOp": "panel",
+ "replyChars": 2204,
+ "codeChars": 2053,
+ "helpers": [
+  "circle",
+  "line",
+  "rect",
+  "text",
+  "textBox"
+ ]
+}

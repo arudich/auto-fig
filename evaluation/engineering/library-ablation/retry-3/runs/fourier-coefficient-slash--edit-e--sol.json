@@ -1,0 +1,99 @@
+{
+ "prompt": "fourier-coefficient-slash",
+ "domain": "Signals and measurement",
+ "passage": "Make a storyboard that derives the size of the first sine wave inside a square wave. Show why multiplying the square wave by a sine and averaging picks out one frequency, why the other sines average to zero, and arrive at the coefficient 4/π. Then show the third and fifth harmonics with their coefficients. Use as many frames and rows as the story needs. Give each equation a picture that shows why it is true, and make each frame show what changed and why it matters.",
+ "arm": "edit-e",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "instructionsSha256": "5a954876e4eaf69e865631d1080239fe5f147c5a07f4a1b607b545bb44530035",
+ "instructionChars": 8036,
+ "started": "2026-12-03T16:05:28.490351+00:00",
+ "usage": {
+  "input_tokens": 4304,
+  "input_tokens_details": {
+   "cached_tokens": 4224,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 336,
+  "output_tokens_details": {
+   "reasoning_tokens": 103
+  },
+  "total_tokens": 4640,
+  "attribution": {
+   "items": {
+    "msg_07e141362a388be5016b119348f20c87d28fbeeb7c14c760d3": {
+     "input_tokens": 2475,
+     "cached_tokens": 2475,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 2475,
+       "cached_tokens": 2475,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_07e141362a388be5016b11934d067087d2a0133250aa0f34ec": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 233,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 233
+      }
+     ]
+    },
+    "rs_07e141362a388be5016b11934d067487d28e1509a0ca5a3bd0": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 103
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1827,
+     "cached_tokens": 1749,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "How a Square Wave Yields 4⁄π",
+   "height": 1125,
+   "program": "const P=Math.PI,B=colors.blue,V=colors.purple,T=colors.teal,O=colors.orange,N=colors.neutral,K=colors.black; const txt=(x,y,s,z=16,c=K,a='start',b)=>fig.text(x,y,s,z,c,a,b); const mid=(x,y,s,z=16,c=K)=>txt(x,y,s,z,c,'middle'); const rule=y=>fig.line([40,y],[960,y],N.fill,2); const title=(y,n,s)=>{fig.rect({x:40,y:y-12,width:29,height:24,fill:N.fill,rx:5});mid(54.5,y,n,14);txt(82,y,s,20,K,'start','bold');}; const box=(x,y,width,height)=>fig.rect({x,y,width,height,fill:N.fill,rx:8}); const avg='\\\\langle'; const end='\\\\rangle'; function plot(l,r,y,s){const X=x=>l+(r-l)*x/(2*P),Y=v=>y-s*v; const pts=(fn,a,b)=>Array.from({length:Math.max(12,Math.ceil(360*(b-a)/(2*P)))+1},(_,i,arr)=>[0,0]); function sample(fn,a,b){const n=Math.max(12,Math.ceil(360*(b-a)/(2*P)));return Array.from({length:n+1},(_,i)=>{const x=a+(b-a)*i/n;return [X(x),Y(fn(x))];});} return {X,Y,axis:(ty)=>{fig.line([l,y],[r,y],N.ink,1);for(const [x,label] of [[0,'$0$'],[P,'$\\\\pi$'],[2*P,'$2\\\\pi$']]){fig.line([X(x),y-3],[X(x),y+3],N.ink,1);if(ty)mid(X(x),ty,label,13,N.ink);}},curve:(fn,c=K,a=0,b=2*P)=>fig.path(sample(fn,a,b),c,'none',2.2),area:(fn,a,b)=>{const c=fn((a+b)/2)>=0?T:O;fig.path([[X(a),y],...sample(fn,a,b),[X(b),y]],'none',c.fill,0);}};} const sin=Math.sin,cos=Math.cos; const prod=(n,x)=>(x<P?1:-1)*sin(n*x); function lobes(p,n,labels=false){for(let j=0;j<2*n;j++){const a=j*P/n,b=(j+1)*P/n;p.area(x=>prod(n,x),a,b);}p.axis();p.curve(x=>prod(n,x));if(labels)for(let j=0;j<2*n;j++){const x=(j+.5)*P/n,sign=prod(n,x)>0;mid(p.X(x),p.Y(sign?.51:-.51),sign?'+':'−',15,sign?T:O);}} \n title(22,'1','Multiply Over One Cycle'); txt(960,22,'Follow the signed area: teal adds, orange subtracts.',15,N,'end'); const a=plot(52,302,125,42),b=plot(375,625,125,42),c=plot(698,948,125,42); mid(177,53,'Unit Square Wave  $q(x)$',17,B); mid(500,53,'First Sine  $\\\\sin x$',17,V); mid(823,53,'Product  $q(x)\\\\sin x=|\\\\sin x|$',17); a.axis(184); b.axis(184); lobes(c,1); c.axis(184); fig.path([[a.X(0),a.Y(1)],[a.X(P),a.Y(1)],[a.X(P),a.Y(-1)],[a.X(2*P),a.Y(-1)]],B,'none',3); mid(a.X(P/2),a.Y(1)-13,'$+1$',13,B);mid(a.X(1.5*P),a.Y(-1)+12,'$-1$',13,B); b.curve(sin,V);mid(338,125,'×',27,N);mid(661,125,'=',25,N);for(const x of [P/2,1.5*P])mid(c.X(x),c.Y(.48),'$+2$',16,T); box(40,202,920,45); txt(58,224,'Each lobe has area $[-\\\\cos x]_0^\\\\pi=2$.',16);txt(942,224,'Mean product = signed area ÷ cycle length  $=\\\\frac{2+2}{2\\\\pi}=\\\\frac{2}{\\\\pi}$',17,T,'end');\n rule(262); title(284,'2','Compare A Match With A Mismatch'); const L=plot(65,455,383,49),R=plot(545,935,383,49); mid(260,316,'Match  $\\\\sin x\\\\,\\\\sin x$',17);mid(740,316,'Mismatch  $\\\\sin x\\\\,\\\\sin 3x$',17); for(let j=0;j<2;j++)L.area(x=>sin(x)**2,j*P,(j+1)*P); const cross=x=>sin(x)*sin(3*x); for(let j=0;j<6;j++)R.area(cross,j*P/3,(j+1)*P/3);L.axis(445);R.axis(445);L.curve(x=>sin(x)**2);R.curve(cross);fig.guide([65,L.Y(.5)],[455,L.Y(.5)],T);mid(260,349,'Mean $\\\\frac{1}{2}$',14,T);mid(740,349,'Mean $0$',14,N); mid(260,473,'$\\\\sin^2 x=\\\\frac{1}{2}-\\\\frac{1}{2}\\\\cos 2x$',19);mid(740,473,'$\\\\sin x\\\\sin 3x=\\\\frac{1}{2}\\\\cos 2x-\\\\frac{1}{2}\\\\cos 4x$',19); const dc=plot(88,218,523,25),m=plot(301,431,523,35),u=plot(568,698,523,35),v=plot(781,911,523,35); dc.area(()=>.5,0,2*P);dc.axis();dc.curve(()=>.5,T);for(const [p,n,k] of [[m,2,-.5],[u,2,.5],[v,4,-.5]]){const f=x=>k*cos(n*x);for(let j=0;j<=2*n;j++){const d=P/n;p.area(f,Math.max(0,(j-.5)*d),Math.min(2*P,(j+.5)*d));}p.axis();p.curve(f);}mid(260,523,'+',18,N);mid(740,523,'+',18,N);mid(153,554,'Constant Stays',14,T);mid(366,554,'Cosine Cancels',14,N);mid(633,554,'Cosine Cancels',14,N);mid(846,554,'Cosine Cancels',14,N);box(40,573,920,42);mid(500,594,'Over one cycle, the product gives cosines at $m-n$ and $m+n$. Only $m=n$ gives a constant.',17);\n rule(629);title(652,'3','Turn The Mean Into An Amplitude'); txt(52,688,'Measured:  $\\\\langle q\\\\sin x\\\\rangle$',16);txt(52,723,'Unit match:  $\\\\langle\\\\sin^2 x\\\\rangle$',16); const bx=265,scale=320;fig.line([bx,675],[bx,742],N.ink,1);for(const [y,val,lab] of [[688,2/P,'$\\\\frac{2}{\\\\pi}$'],[723,.5,'$\\\\frac{1}{2}$']]){fig.rect({x:bx,y:y-7,width:scale*val,height:14,fill:T.fill,rx:3});fig.line([bx+scale*val,y-8],[bx+scale*val,y+8],T,2);txt(bx+scale*val+11,y,lab,16,T);} box(530,674,430,80);mid(745,692,'All other harmonics drop out of the mean.',16);mid(745,727,'$b_1=\\\\frac{\\\\langle q\\\\sin x\\\\rangle}{\\\\langle\\\\sin^2 x\\\\rangle}=\\\\frac{\\\\frac{2}{\\\\pi}}{\\\\frac{1}{2}}=\\\\frac{4}{\\\\pi}$',21,V);\n rule(764);title(787,'4','Repeat With The Third And Fifth');for(const [n,l,r,label] of [[3,65,455,'Third Harmonic'],[5,545,935,'Fifth Harmonic']]){const x=(l+r)/2;mid(x,820,label,17);mid(x,842,'$q(x)\\\\sin '+n+'x$  ·  Each lobe has area $\\\\frac{2}{'+n+'}$',15);const p=plot(l,r,887,32);lobes(p,n,true);p.axis(929);mid(x,953,'One extra + lobe per half-cycle  →  net area $\\\\frac{4}{'+n+'}$',15,T);mid(x,983,'$b_'+n+'=2\\\\cdot\\\\frac{4}{'+n+'\\\\cdot 2\\\\pi}=\\\\frac{4}{'+n+'\\\\pi}$',20,V);const out=plot(l,r,1036,52);out.axis(1073);out.curve(t=>4/(n*P)*sin(n*t),V);}box(40,1086,920,29);mid(500,1100,'Even sine probes cancel between half-cycles. The square wave is odd, so its mean and cosine coefficients are zero.',14,N);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "retryOf": "fourier-coefficient-slash--first--sol.json",
+ "defects": [],
+ "softDefects": [
+  "The label \"$b_1=\\frac{\\langle q\\sin x\\rangle}{\\langle\\sin^2 x\\rangle}=\\frac{2/\\pi\" writes a division with a slash. Typeset it as a fraction."
+ ],
+ "firstTextMs": 4526,
+ "state": "finished",
+ "totalMs": 8265,
+ "rawOutput": "{\n  \"op\": \"editVector\",\n  \"id\": \"main\",\n  \"edits\": [\n    {\n      \"find\": \"box(530,674,430,72);mid(745,695,'All other harmonics drop out of the mean.',16);mid(745,724,'$b_1=\\\\frac{\\\\langle q\\\\sin x\\\\rangle}{\\\\langle\\\\sin^2 x\\\\rangle}=\\\\frac{2/\\\\pi}{1/2}=\\\\frac{4}{\\\\pi}$',22,V);\",\n      \"put\": \"box(530,674,430,80);mid(745,692,'All other harmonics drop out of the mean.',16);mid(745,727,'$b_1=\\\\frac{\\\\langle q\\\\sin x\\\\rangle}{\\\\langle\\\\sin^2 x\\\\rangle}=\\\\frac{\\\\frac{2}{\\\\pi}}{\\\\frac{1}{2}}=\\\\frac{4}{\\\\pi}$',21,V);\"\n    }\n  ]\n}",
+ "replyOp": "editVector",
+ "replyChars": 528,
+ "codeChars": 5140,
+ "helpers": []
+}

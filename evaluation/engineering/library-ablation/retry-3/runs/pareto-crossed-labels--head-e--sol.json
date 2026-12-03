@@ -1,0 +1,96 @@
+{
+ "prompt": "pareto-crossed-labels",
+ "domain": "Numerical optimization",
+ "passage": "What is a Pareto frontier in an engineering trade-off?",
+ "arm": "head-e",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "instructionsSha256": "6dfce76aa6183ed46f2e81320a4ccaed52ed9628c483922197ccf72e4793b6c9",
+ "instructionChars": 8130,
+ "started": "2026-12-03T16:00:17.077289+00:00",
+ "usage": {
+  "input_tokens": 2702,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 149,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "total_tokens": 2851,
+  "attribution": {
+   "items": {
+    "msg_0f8d9060bce821c1016b119211856c87d2b2e4d9fa7e897f2a": {
+     "input_tokens": 852,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 852,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0f8d9060bce821c1016b11921271a087d2bfc0a090f7cbb189": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 149,
+     "content": [
+      {
+       "input_tokens": 2,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 149
+      }
+     ]
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1848,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "The Pareto Frontier for Pump Designs",
+   "height": 455,
+   "program": "const t=colors.teal,n=colors.neutral,k=colors.black; const p=(x,y)=>[98+51*x,360-28*y]; fig.text(98,37,'Daily Electricity (kWh) ↓',20,k,'start','bold'); fig.text(608,37,'Four Pumps, Same Output',16,n,'end'); for(const v of [0,2,4,6,8,10]){const a=p(0,v),b=p(v,0); if(v>0){fig.line(a,p(10,v),n.fill,1.5);if(v<10)fig.line(b,p(v,10),n.fill,1.5);}fig.text(78,a[1],String(v),15,n,'end');fig.text(b[0],381,String(v),15,n,'middle');} fig.line(p(0,0),p(10,0),n.ink,1.5);fig.line(p(0,0),p(0,10),n.ink,1.5);fig.text(353,416,'Purchase Cost ($1,000s) ↓'.replace('$1,000s','$1000$ s'),20,k,'middle','bold'); const A=p(2,8),B=p(4,5),C=p(8,2),D=p(7,7); fig.guide([D[0]-13,D[1]],[B[0],D[1]],n.ink);fig.arrow([B[0],D[1]],[B[0],B[1]-13],n.ink);for(const q of [A,B,C])fig.circle(q[0],q[1],9,t.ink);fig.circle(D[0],D[1],8,n.ink);fig.text(A[0]+16,A[1]-22,'A',21,t,'start','bold');fig.text(B[0]-17,B[1]+2,'B',21,t,'end','bold');fig.text(C[0]+16,C[1]-22,'C',21,t,'start','bold');fig.text(D[0]+16,D[1]-4,'D',21,n,'start','bold');fig.rect({x:645,y:67,width:320,height:306,fill:n.fill,rx:15});fig.circle(672,100,8,t.ink);fig.text(692,100,'Frontier: A, B, C',22,t,'start','bold');fig.textBox([666,124,277,57],'No available pump improves one metric without worsening the other.',{size:17,color:k,align:'left'});fig.textBox([666,186,277,57],'From B, A costs less but uses more power; C does the reverse.',{size:17,color:k,align:'left'});fig.line([666,255],[944,255],n.ink,1);fig.circle(672,283,7,n.ink);fig.text(692,283,'Dominated: D',21,n,'start','bold');fig.textBox([666,306,277,49],'B beats D on both: $3,000 less upfront and 2 kWh less per day.'.replace('$3,000','3,000 dollars'),{size:17,color:k,align:'left'});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "retryOf": "pareto-crossed-labels--first--sol.json",
+ "defects": [],
+ "softDefects": [
+  "A line or curve passes through the label \"A\". Move the label off the line.",
+  "A line or curve passes through the label \"C\". Move the label off the line."
+ ],
+ "firstTextMs": 1370,
+ "state": "finished",
+ "totalMs": 4189,
+ "rawOutput": "{\n  \"op\": \"editVector\",\n  \"id\": \"main\",\n  \"edits\": [\n    {\n      \"find\": \"fig.text(A[0]+16,A[1]-3,'A',21,t,'start','bold')\",\n      \"put\": \"fig.text(A[0]+16,A[1]-22,'A',21,t,'start','bold')\"\n    },\n    {\n      \"find\": \"fig.text(C[0]+16,C[1]-3,'C',21,t,'start','bold')\",\n      \"put\": \"fig.text(C[0]+16,C[1]-22,'C',21,t,'start','bold')\"\n    }\n  ]\n}",
+ "replyOp": "editVector",
+ "replyChars": 345,
+ "codeChars": 1687,
+ "helpers": [
+  "text"
+ ]
+}

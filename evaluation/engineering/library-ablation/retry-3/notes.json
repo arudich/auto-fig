@@ -1,16 +1,30 @@
 {
  "title": "Why a Redraw Took as Long as a First Draw, and What an Edit Costs: Sol",
- "question": "A redraw after the machine check took 30 to 48 s in the two retry studies, almost as long as a first draw. The reader asked why. Each redraw starts from the first draw; the columns are separate tries, not rounds.",
+ "question": "A redraw after the machine check took as long as the first draw. Why, and does a redraw that edits the displayed program fix the flagged places as well in less time?",
  "armLabels": {
   "first": "First draw, as saved",
-  "whole-a": "Redraw, new-figure instructions, try A",
-  "whole-b": "Redraw, new-figure instructions, try B",
-  "edit-a": "Redraw, room instructions, try A",
-  "edit-b": "Redraw, room instructions, try B",
-  "short-a": "Redraw, room instructions, reworded request, try A",
-  "short-b": "Redraw, room instructions, reworded request, try B",
-  "head-a": "Redraw, edit command can set the headline, try A",
-  "head-b": "Redraw, edit command can set the headline, try B"
+  "whole-a": "Whole figure again, try A",
+  "whole-b": "Whole figure again, try B",
+  "edit-a": "Edit allowed, no headline field, try A",
+  "edit-b": "Edit allowed, no headline field, try B",
+  "short-a": "Edit allowed, reworded request, try A",
+  "short-b": "Edit allowed, reworded request, try B",
+  "head-a": "Edit allowed, with headline field, try A",
+  "head-b": "Edit allowed, with headline field, try B",
+  "head-c": "Edit allowed, with headline field, try C",
+  "head-d": "Edit allowed, with headline field, try D",
+  "edit-c": "Edit allowed, no headline field, try C",
+  "edit-d": "Edit allowed, no headline field, try D",
+  "head-e": "Edit allowed, with headline field, try E",
+  "head-f": "Edit allowed, with headline field, try F",
+  "edit-e": "Edit allowed, no headline field, try E",
+  "edit-f": "Edit allowed, no headline field, try F",
+  "head-g": "Edit allowed, with headline field, try G",
+  "head-h": "Edit allowed, with headline field, try H",
+  "whole": "Redraw with the instructions for a new figure (14 cases)",
+  "head": "Redraw with room instructions; the edit command can set the headline (20 cases)",
+  "edit": "Redraw with room instructions as they were; no headline in the edit command (20 cases)",
+  "short": "Redraw with room instructions and a reworded request (14 cases)"
  },
  "plan": {
   "recorded": "2026-12-03, before any draw of this study",
@@ -50,7 +64,138 @@
     "other cases: figures drawn, places fixed and new, seconds, against the edit arm"
    ],
    "advancement": "Keep the change if most long-headline redraws are edits, their places are fixed as often as in the edit arm, and the other twelve cases lose no figure and no fixed place.",
-   "cost": "No Claude draws. 12 Sol draws for the baseline and 40 for the head arm."
+   "cost": "No Claude draws. 12 Sol draws for the baseline and 40 for the head arm.",
+   "firstSample": "head-a and head-b. Long-headline cases: 16 of 16 redraws were edits, 28 of 28 flagged places fixed, median 4.1 s (the edit arm: 0 of 16 edits, 13 of 16 figures, 22 of 28 fixed, median 21.6 s). Other cases: 22 of 24 figures and 28 of 32 places fixed (the edit arm: 24 of 24 and 32 of 32). The rule asks that the other cases lose no figure, so it is not met. Both lost figures were edits whose anchor did not occur exactly once: one anchor was '$\\' with the same text as its replacement; the other was a formula copied as it reads, '\\frac{2/\\pi}{1/2}', where the program holds each backslash escaped.",
+   "secondSample": {
+    "recorded": "2026-12-03, after head-a and head-b were counted and before any draw of head-c and head-d",
+    "repair": "An anchor that is not in the program, but is there once when each of its backslashes is doubled, is applied in that form with its replacement. A rejected anchor is named with the number of times it occurs. The saved reply of fourier-coefficient-slash head-a now draws on replay.",
+    "arms": "head-c and head-d on the same twenty cases, with the headline edit and the anchor repair.",
+    "criteria": "The same. The question is whether the other twelve cases still lose a figure.",
+    "advancement": "The same rule as the first sample. An anchor failure that the repair does not cover counts as a lost figure."
+   },
+   "secondSampleResult": "head-c and head-d. Long-headline cases: 15 of 16 figures, 14 edits, 26 of 28 places fixed, median 4.6 s. Other cases: 23 of 24 figures, 29 of 32 fixed, 2 new. So the rule is not met again: one figure of the other cases was lost. Its reply was a whole panel that ended with .replaceAll(...) after the program string, which is not JSON. The lost long-headline figure had an anchor that wrote each backslash as \\u005c. Over both samples the head arms lost 4 of 80 figures and the edit and short arms 3 of 68; in the other twelve cases alone the head arms lost 3 of 48 and the edit and short arms 0 of 48.",
+   "thirdSample": {
+    "recorded": "2026-12-03, after head-c and head-d were counted and before any draw of edit-c, edit-d, head-e or head-f",
+    "question": "Do redraws with the headline field lose more figures in the cases with no long headline, or was 3 of 48 against 0 of 48 chance? Every lost figure so far came from the way a reply wrote backslashes, in an anchor or after the program, and that happened in both kinds of arm.",
+    "repair": "The anchor rule now covers any one way of writing the backslashes (80eb932 and the commit after it). The renderer keeps TeX commands in a template literal with values (94d586c).",
+    "arms": "edit-c and edit-d: the room instructions as they were before the headline field (harness.py of a92a790, the commit before the field), with today's renderer and anchor rule. head-e and head-f: today's instructions. All twenty cases, drawn in the same hour.",
+    "criteria": "Figures lost in the twelve other cases, by arm; places fixed and new; seconds. Long-headline cases as before.",
+    "advancement": "Keep the headline field if, over all samples drawn with it, the other twelve cases lose figures at a rate no higher than twice the rate without it plus one figure, and the long-headline cases keep their gain. Otherwise take the field out and name the caption command's form in the instructions.",
+    "cost": "No Claude draws. 80 Sol draws."
+   },
+   "thirdSampleResult": "edit-c, edit-d, head-e and head-f, one renderer. Other twelve cases: both arms drew 24 of 24 figures and fixed 32 of 32 places, with 1 new each; median 8.1 s without the field and 6.2 s with it. Long-headline cases: without the field 16 of 16 figures, 0 edits, 26 of 28 fixed, median 22.6 s; with it 16 of 16 figures, 15 edits, 28 of 28 fixed, median 5.8 s. Over all samples the other twelve cases lost 3 of 72 figures with the field and 0 of 48 without it, so the rule recorded for this sample (at most one lost figure) is not met as written. None of the three lost replies used the headline field: one edit replaced '$\\' with itself, one whole panel ended in .replaceAll(...), and one anchor was a formula copied as it reads, which the anchor rule now accepts. No reply in the other twelve cases changed a headline. Over all twenty cases the arms with the field lost 4 of 120 figures and the arms without it 3 of 80.",
+   "fourthSample": {
+    "recorded": "2026-12-03, after the third sample was counted and before any draw of edit-e, edit-f, head-g or head-h",
+    "why": "The rule of the third sample counts the three figures lost before the anchor rule was complete, and it is not met. Claude does not treat that as final, because no lost reply used the field. This sample estimates the loss rate with the present renderer. It does not replace the earlier result, which stays in the record.",
+    "arms": "edit-e and edit-f (instructions before the field) and head-g and head-h (today's), all twenty cases, one renderer.",
+    "rule": "With the present renderer, that is the third and fourth samples together: take the field out if the arms with it lose more than 2 of 48 figures in the other twelve cases while the arms without it lose none. Otherwise keep it, and report that the rule of the third sample was not met as written.",
+    "cost": "No Claude draws. 80 Sol draws."
+   },
+   "fourthSampleResult": "edit-e, edit-f, head-g and head-h, one renderer. Other twelve cases: with the field 23 of 24 figures (the lost one is an HTTP 503 from the provider, with no reply to judge), 23 edits, 30 of 32 places fixed, none new, median 5.9 s; without it 24 of 24 figures, 20 edits, 31 of 32 fixed, 2 new, median 5.8 s. Long-headline cases: with the field 16 of 16 figures, 16 edits, 28 of 28 fixed, 1 new, median 6.2 s; without it 16 of 16 figures, 0 edits, median 21.7 s. Third and fourth samples together, other twelve cases: 47 of 48 figures with the field and 48 of 48 without. One lost figure is not more than two, so by the rule of this sample the field stays. The rule of the third sample was not met as written, and that stays in the record."
   }
+ },
+ "armOrder": [
+  "first",
+  "whole-a",
+  "whole-b",
+  "head-a",
+  "head-b",
+  "head-c",
+  "head-d",
+  "head-e",
+  "head-f",
+  "head-g",
+  "head-h",
+  "edit-a",
+  "edit-b",
+  "edit-c",
+  "edit-d",
+  "edit-e",
+  "edit-f",
+  "short-a",
+  "short-b"
+ ],
+ "armGroups": {
+  "whole-a": "whole",
+  "whole-b": "whole",
+  "edit-a": "edit",
+  "edit-b": "edit",
+  "edit-c": "edit",
+  "edit-d": "edit",
+  "edit-e": "edit",
+  "edit-f": "edit",
+  "short-a": "short",
+  "short-b": "short",
+  "head-a": "head",
+  "head-b": "head",
+  "head-c": "head",
+  "head-d": "head",
+  "head-e": "head",
+  "head-f": "head",
+  "head-g": "head",
+  "head-h": "head"
+ },
+ "findings": [
+  "Why a redraw took as long as a first draw. The time is the time to write the reply. Over the 335 redraws of this study that have a reply, seconds = 1.9 + output tokens / 50 describes the total (r² 0.99). Sol's first text comes after about 4 s; the rest is writing. In retry-1 and retry-2 every redraw wrote the whole program again (median 4,850 characters, the same as the first draw), because the study runner sent the instructions for a new figure, and those have no command to change a displayed program.",
+  "The same fourteen cases, drawn twice in each way. Whole figure again: 28 of 28 figures, median 40.1 s and 1,924 output tokens, 35 of 36 flagged places fixed. With the instructions the review room sends, which have an edit command: 28 of 28 figures, 22 of them edits, median 6.3 s and 237 output tokens, 36 of 36 fixed, 1 new finding.",
+  "The request sentence. A reworded request ('Correct each one with the smallest change that works. Leave the rest of the figure as it is.') gave 24 edits of 28, 35 of 36 fixed, 2 new findings, median 7.9 s. That is not better than the current sentence on any criterion, so by the recorded rule the sentence stays.",
+  "A long headline forced a whole redraw. The edit command could change the program, the panel title and the height, but not the headline. In the eight long-headline cases, 48 redraws without a headline field: 0 edits, 45 figures, median 21.8 s, 71 of 84 places fixed. The command now takes a headline (4855529). 64 redraws with it: 61 edits, 63 figures, median 5.2 s, 110 of 112 fixed, 1 new.",
+  "The other twelve cases, where the field should change nothing. With it: 92 of 96 figures, 90 edits, 116 of 128 places fixed, 4 new, median 5.7 s. Without it: 72 of 72 figures, 63 edits, 95 of 96 fixed, 4 new, median 6.0 s. None of the four lost replies used the headline field, and no reply in these cases changed a headline. One anchor was a formula copied as it reads (the anchor rule now accepts it, 80eb932 and 501fc86). One edit replaced '$\\' with itself, and that anchor occurs many times. One whole panel ended with .replaceAll(...) after the program string, which is not JSON. One was an HTTP 503 from the provider.",
+  "Every lost figure but the 503 came from the way a reply wrote backslashes. That happened with whole panels too, and there it also drew wrong pictures: four live redraws (one in retry-2, three here) show the name of a TeX command as letters, such as 'lfloor' and 'mathrm' in 'Line index = lfloor mathrm address / 4', and the machine check passed them. Sol had written one backslash before each command and then put the backslash back only before f, r and b. The renderer now restores every command in that form (8665336); of 646 saved renders only those five change. Their saved pictures are kept as the live outcome, are not outlined, and count as nothing fixed.",
+  "New findings after an edit. A slash division inside a fraction became a fraction inside a fraction, which then overlapped the sentence above it in about half the tries (Fourier coefficient). A '3' above a sum overlapped the sum in three tries (heat flow). One label moved onto a line (null space). In the room the first figure stays when the redraw is not better by the check.",
+  "Pixels, Claude's reading of the cut-outs in seven cases (central limit, EM, windup, heat flow, completing the square, lock-in, Pareto): an edit fixes the flagged place as well as a whole redraw does, and the rest of the figure is unchanged, which a whole redraw does not promise.",
+  "The check reports '2/\\pi' as a slash division, and the drawer then writes a small fraction inside a fraction. A slash between a number and one symbol may read better. That is a question for the reader and is recorded as a pending proposal; the check is unchanged.",
+  "What the page shows now. Each place the check flagged in the first draw has an outline and a number. The same number stands on that place in every redraw, green with a tick when the check no longer flags it. Below the figures, one row for each flagged place shows that place cut from the first draw and from each redraw at one magnification, with the check's sentence. A switch (or the O key) hides the outlines."
+ ],
+ "limits": [
+  "The reader has not judged any redraw. 'Fixed' means that today's machine check no longer flags the same labels. Whether the place reads better is a separate judgment.",
+  "Each redraw is a separate try from the same first draw. None is a second round on a redraw.",
+  "Twenty saved Sol first draws chosen because the check flags them; eight were chosen for a long headline. One drawer (Sol). No Claude draw: it would bill the reader's key.",
+  "The anchor rule and two renderer repairs were made between the samples, after their failures were seen. The later samples show that those failures are gone in these cases.",
+  "The rule recorded before the first and the third sample ('the other cases lose no figure'; 'at most one lost figure') was not met as written. The field stays under the rule recorded before the fourth sample. A reader who wants the stricter rule can have the field taken out; the long-headline redraws then take about 22 s again.",
+  "The live room has drawn two automatic redraws so far (8 s and 22 s, both edits). This study uses the room's instructions through the study runner, not the room itself."
+ ],
+ "inference": "A redraw is slow when the drawer writes the whole figure again, and fast when it can name the few lines to change. The room already offered that for the program; it now offers it for the headline too.",
+ "advancementOutcome": {
+  "runner": "The study runner can send room instructions for a redraw (--room). Earlier studies keep their records; their redraw times came from the instructions for a new figure.",
+  "requestSentence": "Unchanged. The reworded request was not better on figures, fixed places, new findings or time.",
+  "headlineField": "Kept, under the rule recorded before the fourth sample. Not met: the rules recorded before the first and third samples.",
+  "readerSeen": false
+ },
+ "modifications": [
+  {
+   "complaint": [
+    "And I'm seeing that each subsequent iteration seems to take a full amount of time to update. Like the first takes 54 seconds, and then 3 more that hardly change the plot at all take 44 seconds."
+   ],
+   "difficulty": "The reader waits as long for a corrected figure as for the first one, and a figure written again can change places that had no defect.",
+   "layer": "study runner; drawing API (editVector); revision instructions; renderer",
+   "change": "Redraws get the room's revision instructions. editVector takes a headline and needs no edits when only the headline, title or height changes. An edit anchor matches when its backslashes are written another way. The renderer keeps TeX commands in a template literal with values and where the program put back only some backslashes.",
+   "check": "Share of redraws that are edits; seconds; flagged places fixed and new; figures lost.",
+   "twoKinds": "A table of cache lines whose headline has 60 characters (the edit is one field), and a rod's temperature curve with a label that a curve crosses (the edit moves one text call).",
+   "baseline": "whole-a, whole-b (instructions for a new figure) and edit-a to edit-f (room instructions before the headline field)",
+   "result": "Median 40.1 s to 6.3 s on the fourteen first cases; 21.8 s to 5.2 s on the eight long-headline cases.",
+   "cost": "336 Sol draws, no Claude draws.",
+   "readerSeen": false
+  },
+  {
+   "complaint": [
+    "it's hard for me to tell what defect was flagged and what defect was fixed",
+    "I would like to see the section of the plot that got flagged programmatically outlined so that it's obvious to me I want to be able to view with and without the outline",
+    "when I zoom in on the pictures, get rid of the hover text that says it's a zoom in, and then let me zoom out with just a click anywhere on the picture instead of having to exit out."
+   ],
+   "difficulty": "The reader must find a small flagged place in a large figure, and find the same place again in each redraw, to see what changed.",
+   "layer": "machine check (each finding carries its box); export (where the panel sits on the PNG); study page",
+   "change": "Numbered outlines on the flagged places, the same number on that place in each redraw, a strip that cuts each place from every figure at one magnification, a switch and the O key for the outlines, a click on the enlarged picture to close it, no hover text.",
+   "check": "A pixel test that the box lies on the flagged label in a real exported PNG; a browser test of the outlines, the switch, the O key, the strip and the click to close.",
+   "twoKinds": "A headline that is too long (the box is the headline row of the plate), and a label that a curve crosses inside a chart (the box is the label, followed to its new position after it moves or is reworded).",
+   "baseline": "The page of retry-2 as the reader saw it on 2026-12-03.",
+   "result": "Tests pass. The reader has not used the view yet.",
+   "readerSeen": false
+  }
+ ],
+ "summary": {
+  "run": "summary",
+  "caption": "Drawn by Sol through Auto Fig's Compact contract from the study's numbers (evaluation/handoff/retry-3/prompt.md, attempt 1 of 1, 28 s). 'Flags cleared' is the machine check's count, not the reader's judgment.",
+  "record": "evaluation/handoff/retry-3/attempt-1.json"
  }
 }

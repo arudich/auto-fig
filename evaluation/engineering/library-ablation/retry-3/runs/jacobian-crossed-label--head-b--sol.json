@@ -1,0 +1,102 @@
+{
+ "prompt": "jacobian-crossed-label",
+ "domain": "Geometry and analysis",
+ "passage": "Map a small square near a point through a nonlinear transformation. Compare the true boundary and the parallelogram predicted by the Jacobian.",
+ "arm": "head-b",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "instructionsSha256": "6dfce76aa6183ed46f2e81320a4ccaed52ed9628c483922197ccf72e4793b6c9",
+ "instructionChars": 8130,
+ "started": "2026-12-03T15:46:42.902919+00:00",
+ "usage": {
+  "input_tokens": 3172,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 501,
+  "output_tokens_details": {
+   "reasoning_tokens": 390
+  },
+  "total_tokens": 3673,
+  "attribution": {
+   "items": {
+    "msg_0c4bd0ad76a2c5cf016b118ee3490487d2ae48c4ba8e66c306": {
+     "input_tokens": 1322,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 1322,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0c4bd0ad76a2c5cf016b118ef1c62487d298806d0f9015b943": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 111,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 111
+      }
+     ]
+    },
+    "rs_0c4bd0ad76a2c5cf016b118ef1b00087d2a6ed4defd344fb84": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 390
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1848,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "The Jacobian Keeps the Tilt, Not the Bend",
+   "height": 496,
+   "program": "const N=colors.neutral, K=colors.black, B=colors.blue, T=colors.teal, O=colors.orange, R=colors.red;\nfig.text(28,24,'Follow the orange corner $q$ of a unit square centered at $p=(0,0)$.',19,K,'start');\nfig.rect({x:28,y:53,width:300,height:357,fill:N.fill,rx:12});\nfig.rect({x:350,y:53,width:622,height:357,fill:N.fill,rx:12});\nfig.text(48,76,'Input Square',19,K,'start','bold');\nfig.text(372,76,'Two Boundaries in the Output Plane',19,K,'start','bold');\nconst S=168, A=(x,y)=>[173+S*x,273-S*y], C=(u,v)=>[584+S*u,273-S*v];\nconst L=(x,y)=>[x,y+0.5*x], F=(x,y)=>[x,y+0.5*x+1.5*x*x];\nconst poly=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5],[-.5,-.5]];\nconst pred=poly.map(p=>C(...L(...p)));\nconst exact=[];\nfor(let j=0;j<4;j++){for(let i=0;i<=80;i++){const t=i/80,a=poly[j],b=poly[j+1];exact.push(C(...F(a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]))));}}\nfig.path(poly.map(p=>A(...p)),N.ink,'white',2);\nfig.path(exact,'none',B.fill,0);\nfunction axes(f,xLab,yLab,left,right,top,bottom){fig.arrow(f(left,0),f(right,0),N);fig.arrow(f(0,bottom),f(0,top),N);const p=f(right,0), q=f(0,top);fig.text(p[0],p[1]+17,xLab,16,K,'middle');fig.text(q[0]+13,q[1],yLab,16,K,'start');}\naxes(A,'$x$','$y$',-.73,.76,.83,-.66);\naxes(C,'$u$','$v$',-.90,1.07,1.05,-.69);\nfunction dashed(points,color,width){draw('polyline',{points:points.map(p=>p.join(',')).join(' '),fill:'none',stroke:color.ink,'stroke-width':width,'stroke-dasharray':'8 6','stroke-linejoin':'round','stroke-linecap':'round'});}\nfig.path(exact,B.ink,'none',3);\ndashed(pred,T,3);\nconst a=A(0,0), c=C(0,0), q=A(.5,.5), end=C(...F(.5,.5)), est=C(...L(.5,.5));\nfig.circle(...a,4,K); fig.circle(...c,4,K);\nfig.text(a[0]-9,a[1]+16,'$p$',16,K,'end');\nfig.text(c[0]-9,c[1]+17,'$F(p)$',16,K,'end');\nfig.circle(...q,5.5,O); fig.circle(...end,5.5,O); fig.circle(...est,5.5,O);\nfig.text(q[0]+2,q[1]-16,'$q=(0.5,0.5)$',17,O,'end','bold');\nconst bx=704, yu=end[1], yl=est[1], mid=(yu+yl)/2;\nfig.guide([end[0]+8,yu],[bx-6,yu],R); fig.guide([est[0]+8,yl],[bx-6,yl],R);\nfig.line([bx,yu],[bx,yl],R,1.6); fig.line([bx-5,yu],[bx+5,yu],R,1.6); fig.line([bx-5,yl],[bx+5,yl],R,1.6);\nfig.text(720,mid-10,'Corner Gap',16,R,'start','bold');\nfig.text(720,mid+12,'$\\\\Delta v=0.375$',18,R,'start');\nfig.line([647,360],[684,360],B,3); fig.text(695,360,'True Boundary',17,B,'start','bold');\ndashed([[647,387],[684,387]],T,3); fig.text(695,387,'Jacobian Parallelogram',17,T,'start','bold');\nfig.line([28,429],[972,429],N,1);\nfig.text(48,451,'Nonlinear Map',15,B,'start','bold');\nfig.text(48,475,'$F(x,y)=(x,\\\\ y+0.5x+1.5x^2)$',20,B,'start');\nfig.text(521,451,'Jacobian Map at $p$',15,T,'start','bold');\nfig.text(521,475,'$L(x,y)=DF(p)(x,y)=(x,\\\\ y+0.5x)$',20,T,'start');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "retryOf": "jacobian-crossed-label--first--sol.json",
+ "defects": [],
+ "softDefects": [
+  "A line or curve passes through the label \"True Boundary\". Move the label off the line."
+ ],
+ "firstTextMs": 14982,
+ "state": "finished",
+ "totalMs": 16210,
+ "rawOutput": "{\n  \"op\": \"editVector\",\n  \"id\": \"main\",\n  \"edits\": [\n    {\n      \"find\": \"fig.line([402,387],[439,387],B,3); fig.text(450,387,'True Boundary',17,B,'start','bold');\",\n      \"put\": \"fig.line([647,360],[684,360],B,3); fig.text(695,360,'True Boundary',17,B,'start','bold');\"\n    }\n  ]\n}",
+ "replyOp": "editVector",
+ "replyChars": 282,
+ "codeChars": 2667,
+ "helpers": [
+  "line",
+  "text"
+ ]
+}

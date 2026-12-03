@@ -1,0 +1,104 @@
+{
+ "prompt": "diffusion-headline-crossed",
+ "domain": "Physical and computational engineering",
+ "passage": "Start with a hot spot on an insulated rod. Show three profiles at different times, keeping the integral comparable.",
+ "arm": "edit-f",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "instructionsSha256": "5a954876e4eaf69e865631d1080239fe5f147c5a07f4a1b607b545bb44530035",
+ "instructionChars": 8036,
+ "started": "2026-12-03T16:06:25.454605+00:00",
+ "usage": {
+  "input_tokens": 2718,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 883,
+  "output_tokens_details": {
+   "reasoning_tokens": 106
+  },
+  "total_tokens": 3601,
+  "attribution": {
+   "items": {
+    "msg_05f1f6a566bb39b4016b119381cd6487d2a1c9e070819c14e2": {
+     "input_tokens": 889,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 889,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_05f1f6a566bb39b4016b119385f4a087d2b0c782e2dff28bfc": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 777,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 777
+      }
+     ]
+    },
+    "rs_05f1f6a566bb39b4016b119385f4a087d296a612ef3c0d12ac": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 106
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1827,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Heat Spreads but Stays in the Rod",
+   "height": 460,
+   "program": "fig.text(500,37,'Both ends are insulated, so no heat leaves the rod.',20,colors.neutral,'middle',500);\nfig.text(97,67,'Excess temperature (scaled)',16,colors.neutral,'start',600);\nconst panels=[{x:97,s:0.075,label:'Initial Hot Spot',c:colors.orange},{x:399,s:0.16,label:'Later',c:colors.teal},{x:701,s:0.32,label:'Much Later',c:colors.blue}];\nconst W=247,Y=314,H=192,M=5.6;\nfunction profile(x,s){let sum=0;for(let k=-4;k<=4;k++){const z=(x-0.5-k)/s;sum+=Math.exp(-0.5*z*z);}return sum/(s*Math.sqrt(2*Math.PI));}\nfor(const p of panels){const X=x=>p.x+W*x;const V=u=>Y-H*u/M;\nfig.text(X(0.5),94,p.label,23,p.c,'middle',700);\nfig.rect({x:X(0),y:V(M),width:W,height:H,fill:'#F8FAFC',rx:5});\nfor(const v of [2,4])fig.line([X(0),V(v)],[X(1),V(v)],'#DCE3EA',1);\nconst points=[];for(let i=0;i<=180;i++){const x=i/180;points.push([X(x),V(profile(x,p.s))]);}\nfig.path([[X(0),Y],...points,[X(1),Y]],'none',p.c.fill,0);\nfig.path(points,p.c.ink,'none',3.5);\nfig.line([X(0),Y],[X(1),Y],colors.neutral,1.5);\nfig.line([X(0),V(M)],[X(0),Y],colors.neutral,1.5);\nfor(const v of [0,2,4]){fig.line([X(0)-5,V(v)],[X(0),V(v)],colors.neutral,1);fig.text(X(0)-10,V(v),String(v),13,colors.neutral,'end',500);}\nfor(const [u,label] of [[0,'0'],[0.5,'$L/2$'],[1,'$L$']]){fig.line([X(u),Y],[X(u),Y+5],colors.neutral,1);fig.text(X(u),Y+17,label,14,colors.neutral,'middle',500);}}\nfor(const x of [371,673])fig.arrow([x-11,94],[x+11,94],colors.neutral);\nfig.text(523,358,'Position Along the Rod',17,colors.neutral,'middle',600);\nfig.rect({x:97,y:385,width:851,height:56,fill:'#F1F5F9',rx:12});\nfig.text(120,413,'Same Shaded Area',21,colors.black,'start',700);\nfig.text(338,413,'$\\int_0^L \\Delta T(x,t)\\,dx$ stays constant as the peak falls and the profile widens.',17,colors.neutral,'start',500);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "retryOf": "diffusion-headline-crossed--first--sol.json",
+ "defects": [],
+ "softDefects": [
+  "A line or curve passes through the label \"Excess temperature (scaled)\". Move the label off the line.",
+  "The headline has 52 characters. One line holds 50. Make it shorter."
+ ],
+ "firstTextMs": 4488,
+ "state": "finished",
+ "totalMs": 18935,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Heat Spreads but Stays in the Rod\",\n  \"height\": 460,\n  \"program\": \"fig.text(500,37,'Both ends are insulated, so no heat leaves the rod.',20,colors.neutral,'middle',500);\\nfig.text(97,67,'Excess temperature (scaled)',16,colors.neutral,'start',600);\\nconst panels=[{x:97,s:0.075,label:'Initial Hot Spot',c:colors.orange},{x:399,s:0.16,label:'Later',c:colors.teal},{x:701,s:0.32,label:'Much Later',c:colors.blue}];\\nconst W=247,Y=314,H=192,M=5.6;\\nfunction profile(x,s){let sum=0;for(let k=-4;k<=4;k++){const z=(x-0.5-k)/s;sum+=Math.exp(-0.5*z*z);}return sum/(s*Math.sqrt(2*Math.PI));}\\nfor(const p of panels){const X=x=>p.x+W*x;const V=u=>Y-H*u/M;\\nfig.text(X(0.5),94,p.label,23,p.c,'middle',700);\\nfig.rect({x:X(0),y:V(M),width:W,height:H,fill:'#F8FAFC',rx:5});\\nfor(const v of [2,4])fig.line([X(0),V(v)],[X(1),V(v)],'#DCE3EA',1);\\nconst points=[];for(let i=0;i<=180;i++){const x=i/180;points.push([X(x),V(profile(x,p.s))]);}\\nfig.path([[X(0),Y],...points,[X(1),Y]],'none',p.c.fill,0);\\nfig.path(points,p.c.ink,'none',3.5);\\nfig.line([X(0),Y],[X(1),Y],colors.neutral,1.5);\\nfig.line([X(0),V(M)],[X(0),Y],colors.neutral,1.5);\\nfor(const v of [0,2,4]){fig.line([X(0)-5,V(v)],[X(0),V(v)],colors.neutral,1);fig.text(X(0)-10,V(v),String(v),13,colors.neutral,'end',500);}\\nfor(const [u,label] of [[0,'0'],[0.5,'$L/2$'],[1,'$L$']]){fig.line([X(u),Y],[X(u),Y+5],colors.neutral,1);fig.text(X(u),Y+17,label,14,colors.neutral,'middle',500);}}\\nfor(const x of [371,673])fig.arrow([x-11,94],[x+11,94],colors.neutral);\\nfig.text(523,358,'Position Along the Rod',17,colors.neutral,'middle',600);\\nfig.rect({x:97,y:385,width:851,height:56,fill:'#F1F5F9',rx:12});\\nfig.text(120,413,'Same Shaded Area',21,colors.black,'start',700);\\nfig.text(338,413,'$\\\\int_0^L \\\\Delta T(x,t)\\\\,dx$ stays constant as the peak falls and the profile widens.',17,colors.neutral,'start',500);\"\n}",
+ "replyOp": "panel",
+ "replyChars": 1926,
+ "codeChars": 1763,
+ "helpers": [
+  "arrow",
+  "line",
+  "text"
+ ]
+}

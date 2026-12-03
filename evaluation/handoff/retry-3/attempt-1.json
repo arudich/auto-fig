@@ -1,0 +1,87 @@
+{
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "passage": "Show why a corrected figure took as long as the first one, and what changes when the drawing model may edit.\n\nA drawing model writes a program that draws a figure. A machine check finds defects in the picture, and the model is asked to correct them. Measured on 335 corrections by one model: the time of a reply in seconds is 1.9 + output tokens / 50. The model starts to write after about 4 s; the rest of the time is writing.\n\nMedians, fourteen figures, two tries each:\n- The model writes the whole figure again: 1,924 output tokens, 40.1 s. The check no longer flags 35 of 36 places.\n- The model edits the displayed program: 237 output tokens, 6.3 s. The check no longer flags 36 of 36 places.\n\nMedians, eight figures whose defect was a headline that was too long:\n- The edit command had no headline field, so the model wrote the whole figure again: 1,020 output tokens, 21.8 s.\n- The edit command has a headline field: 200 output tokens, 5.2 s.\n\nMake the reader see that the time follows the amount the model writes, and that an edit fixes the flagged places as often as a whole new figure.",
+ "objective": "Show why a corrected figure took as long as the first one, and what changes when the drawing model may edit.\n\nA drawing model writes a program that draws a figure. A machine check finds defects in the picture, and the model is asked to correct them. Measured on 335 corrections by one model: the time of a reply in seconds is 1.9 + output tokens / 50. The model starts to write after about 4 s; the rest of the time is writing.\n\nMedians, fourteen figures, two tries each:\n- The model writes the whole figure again: 1,924 output tokens, 40.1 s. The check no longer flags 35 of 36 places.\n- The model edits the displayed program: 237 output tokens, 6.3 s. The check no longer flags 36 of 36 places.\n\nMedians, eight figures whose defect was a headline that was too long:\n- The edit command had no headline field, so the model wrote the whole figure again: 1,020 output tokens, 21.8 s.\n- The edit command has a headline field: 200 output tokens, 5.2 s.\n\nMake the reader see that the time follows the amount the model writes, and that an edit fixes the flagged places as often as a whole new figure.",
+ "inputSha256": "48b7f7b1d3f4e224426460a598fb02d278d1741a4f0612841bab8559d3cf8295",
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "started": "2026-12-03T16:25:56.803858+00:00",
+ "usage": {
+  "input_tokens": 2115,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1209,
+  "output_tokens_details": {
+   "reasoning_tokens": 398
+  },
+  "total_tokens": 3324,
+  "attribution": {
+   "items": {
+    "msg_03ff344e65daad15016b119815c4e887d2b01578ba60898e0b": {
+     "input_tokens": 594,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 594,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_03ff344e65daad15016b119823e84c87d2af93e886ea7df79d": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 811,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 811
+      }
+     ]
+    },
+    "rs_03ff344e65daad15016b119823d0f087d28300cc49960c2abc": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 398
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Figure Edits Cut Writing Time",
+   "height": 480,
+   "program": "const B=colors.blue,T=colors.teal,N=colors.neutral,K=colors.black; const x0=404, sx=9.2; const x=t=>x0+sx*t; const txt=(a,b,s,z=16,c=K.ink,j='start',v)=>fig.text(a,b,s,z,c,j,v); const rule=(y)=>fig.line([34,y],[966,y],N.ink,0.65); fig.rect({x:24,y:82,width:952,height:115,fill:N.fill,rx:10}); fig.rect({x:24,y:215,width:952,height:115,fill:N.fill,rx:10}); txt(34,25,'Correction Method',15,N.ink,'start','bold'); txt(354,25,'Output Tokens',15,N.ink,'end','bold'); txt(404,25,'Median Reply Time (s)',15,N.ink,'start','bold'); txt(920,25,'Flags Cleared',15,N.ink,'middle','bold'); for(const t of [0,10,20,30,40]){txt(x(t),54,String(t),14,N.ink,'middle'); fig.line([x(t),65],[x(t),76],N.ink,1); for(const [a,b] of [[113,190],[246,323]])fig.line([x(t),a],[x(t),b],N.ink,t===0?1:0.45);} fig.line([x(0),70],[x(40),70],N.ink,1); txt(40,100,'Figure Corrections',18,K.ink,'start','bold'); txt(222,100,'14 figures · 2 tries each',14,N.ink); txt(40,233,'Overlong Headlines',18,K.ink,'start','bold'); txt(222,233,'8 figures',14,N.ink); function row(y,label,tokens,seconds,cleared,c){txt(40,y,label,17,c.ink,'start','bold'); txt(354,y,tokens,17,K.ink,'end'); fig.rect({x:x0,y:y-8,width:sx*seconds,height:16,fill:c.ink,rx:3}); txt(x(seconds)+10,y,seconds.toFixed(1)+' s',16,c.ink,'start','bold'); if(cleared)txt(920,y,cleared,17,c.ink,'middle','bold');} row(135,'Rewrite the whole program','1,924',40.1,'35 of 36',B); row(174,'Edit the displayed program','237',6.3,'36 of 36',T); row(268,'No headline field → rewrite','1,020',21.8,'',B); row(307,'Headline field → edit','200',5.2,'',T); rule(351); txt(40,375,'Why Reply Time Follows Output',18,K.ink,'start','bold'); txt(40,402,'Timing fit: 335 corrections by one model',15,N.ink); txt(40,438,'$\\\\mathrm{Reply\\\\ time\\\\ (s)} = 1.9 + \\\\frac{\\\\mathrm{output\\\\ tokens}}{50}$',20,K.ink); fig.line([520,376],[520,453],N.ink,0.65); txt(549,399,'The model starts writing after about 4 s.',17,K.ink); txt(549,432,'A full rewrite spends the rest generating the figure again.',15,N.ink);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "state": "finished",
+ "totalMs": 28174,
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Figure Edits Cut Writing Time\",\n  \"height\": 480,\n  \"program\": \"const B=colors.blue,T=colors.teal,N=colors.neutral,K=colors.black; const x0=404, sx=9.2; const x=t=>x0+sx*t; const txt=(a,b,s,z=16,c=K.ink,j='start',v)=>fig.text(a,b,s,z,c,j,v); const rule=(y)=>fig.line([34,y],[966,y],N.ink,0.65); fig.rect({x:24,y:82,width:952,height:115,fill:N.fill,rx:10}); fig.rect({x:24,y:215,width:952,height:115,fill:N.fill,rx:10}); txt(34,25,'Correction Method',15,N.ink,'start','bold'); txt(354,25,'Output Tokens',15,N.ink,'end','bold'); txt(404,25,'Median Reply Time (s)',15,N.ink,'start','bold'); txt(920,25,'Flags Cleared',15,N.ink,'middle','bold'); for(const t of [0,10,20,30,40]){txt(x(t),54,String(t),14,N.ink,'middle'); fig.line([x(t),65],[x(t),76],N.ink,1); for(const [a,b] of [[113,190],[246,323]])fig.line([x(t),a],[x(t),b],N.ink,t===0?1:0.45);} fig.line([x(0),70],[x(40),70],N.ink,1); txt(40,100,'Figure Corrections',18,K.ink,'start','bold'); txt(222,100,'14 figures · 2 tries each',14,N.ink); txt(40,233,'Overlong Headlines',18,K.ink,'start','bold'); txt(222,233,'8 figures',14,N.ink); function row(y,label,tokens,seconds,cleared,c){txt(40,y,label,17,c.ink,'start','bold'); txt(354,y,tokens,17,K.ink,'end'); fig.rect({x:x0,y:y-8,width:sx*seconds,height:16,fill:c.ink,rx:3}); txt(x(seconds)+10,y,seconds.toFixed(1)+' s',16,c.ink,'start','bold'); if(cleared)txt(920,y,cleared,17,c.ink,'middle','bold');} row(135,'Rewrite the whole program','1,924',40.1,'35 of 36',B); row(174,'Edit the displayed program','237',6.3,'36 of 36',T); row(268,'No headline field → rewrite','1,020',21.8,'',B); row(307,'Headline field → edit','200',5.2,'',T); rule(351); txt(40,375,'Why Reply Time Follows Output',18,K.ink,'start','bold'); txt(40,402,'Timing fit: 335 corrections by one model',15,N.ink); txt(40,438,'$\\\\\\\\mathrm{Reply\\\\\\\\ time\\\\\\\\ (s)} = 1.9 + \\\\\\\\frac{\\\\\\\\mathrm{output\\\\\\\\ tokens}}{50}$',20,K.ink); fig.line([520,376],[520,453],N.ink,0.65); txt(549,399,'The model starts writing after about 4 s.',17,K.ink); txt(549,432,'A full rewrite spends the rest generating the figure again.',15,N.ink);\"\n}"
+}

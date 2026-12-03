@@ -1,0 +1,101 @@
+{
+ "prompt": "lock-in-filter-note",
+ "domain": "Signals and measurement",
+ "passage": "Make a storyboard that explains how a lock-in amplifier recovers a weak periodic signal buried in much larger noise. Go step by step: the noisy input, multiplying by the reference, the low-pass filter, and what happens to a component at another frequency or at the wrong phase. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.",
+ "arm": "head-d",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "instructionsSha256": "6dfce76aa6183ed46f2e81320a4ccaed52ed9628c483922197ccf72e4793b6c9",
+ "instructionChars": 8130,
+ "started": "2026-12-03T15:49:30.523922+00:00",
+ "usage": {
+  "input_tokens": 3579,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 347,
+  "output_tokens_details": {
+   "reasoning_tokens": 212
+  },
+  "total_tokens": 3926,
+  "attribution": {
+   "items": {
+    "msg_0a5d7ab65f44c253016b118f8b004887d286134f85b6ebf229": {
+     "input_tokens": 1729,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 1729,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0a5d7ab65f44c253016b118f91903887d2a4ccc6bebcbe9fa5": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 135,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 135
+      }
+     ]
+    },
+    "rs_0a5d7ab65f44c253016b118f9176e087d2919253929fa2ab60": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 212
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1848,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "How a Lock-In Amplifier Finds a Weak Tone",
+   "height": 668,
+   "program": "const B=colors.blue,O=colors.orange,P=colors.purple,T=colors.teal,N=colors.neutral,K=colors.black; const txt=(x,y,s,c=K,size=15,a='start',bold=false)=>fig.text(x,y,s,size,c,a,bold?'bold':undefined); const rule=y=>fig.line([24,y],[976,y],N,1); const co=(f,t)=>Math.cos(2*Math.PI*f*t); const si=(f,t)=>Math.sin(2*Math.PI*f*t); const C=f=>'$c_{'+f+'}$'; txt(24,22,'01   Noisy Input',K,20,'start',true); const tr=fig.frame([65,53,565,120],[0,1],[-10,10]); tr.guide([0,0],[1,0],N); tr.line([0,-10],[0,10],N,1); tr.line([0,-10],[1,-10],N,1); for(const v of [-10,0,10]){const p=tr.at(0,v);txt(p[0]-8,p[1],String(v),N,14,'end');} for(const v of [0,0.5,1]){const p=tr.at(v,-10);fig.line(p,[p[0],p[1]+5],N,1);txt(p[0],p[1]+15,String(v),N,14,'middle');} txt(25,43,'mV',N,14);txt(630,190,'Time (s)',N,14,'end'); const curve=(fun,col,ww)=>tr.path(Array.from({length:701},(_,i)=>[i/700,fun(i/700)]),col,'none',ww); curve(t=>co(10,t)+8*co(13,t),K,2);curve(t=>co(10,t),B,2); fig.line([655,60],[679,60],K,2);txt(688,60,'Measured: $v=c_{10}+8c_{13}$ mV',K,16);fig.line([655,90],[679,90],B,2);txt(688,90,'Target: 1 mV at 10 Hz (shown for comparison)',B,14);fig.line([655,120],[679,120],O,3);txt(688,120,'Interference: 8 mV at 13 Hz',O,15);txt(655,153,'$c_f=\\\\cos(2\\\\pi ft)$;  $s_f=\\\\sin(2\\\\pi ft)$',N,16);txt(655,177,'$f$ in Hz, $t$ in seconds',N,14); rule(207); txt(24,228,'02   Multiply by the 10 Hz Reference',K,20,'start',true);txt(24,258,'$r=c_{10}$ (unit amplitude). Multiplication makes sum and difference frequencies; a matched tone can make DC.',K,16);txt(976,282,'Product line magnitude (mV)  ·  same scale in all three views',N,14,'end'); const cards=[{x:24,c:B,title:'10 Hz, In Phase',input:'Input term: $c_{10}$ mV',eq:'$c_{10}r=0.5+0.5c_{20}$',peaks:[[0,.5],[20,.5]],out:'$+0.50$ mV DC',why:'The 10 Hz target survives.'},{x:348,c:O,title:'13 Hz Interference',input:'Input term: $8c_{13}$ mV',eq:'$8c_{13}r=4c_3+4c_{23}$',peaks:[[3,4],[23,4]],out:'$0$ mV DC',why:'The 3 Hz beat is above cutoff.'},{x:672,c:P,title:'10 Hz, 90° Out of Phase',input:'If the target were $s_{10}$ mV',eq:'$s_{10}r=0.5s_{20}$',peaks:[[20,.5]],out:'$0$ mV DC',why:'No DC in the cosine channel.'}]; for(const d of cards){const x=d.x;fig.rect({x,y:299,width:304,height:321,fill:'none',stroke:N.fill,rx:10});txt(x+15,321,d.title,d.c,18,'start',true);txt(x+15,348,d.input,K,15);txt(x+15,375,d.eq,d.c,18);const L=x+41,R=x+284,Y=480,H=80;const xx=f=>L+f*(R-L)/25;fig.rect({x:L-4,y:Y-H-3,width:xx(1)-L+4,height:H+3,fill:T.fill});for(const v of [0,2,4]){const y=Y-v*H/4;fig.line([L,y],[R,y],N.fill,1);txt(L-10,y,String(v),N,14,'end');}fig.line([L,Y],[R,Y],N,1);for(const f of [0,3,10,20,23]){fig.line([xx(f),Y],[xx(f),Y+4],N,1);txt(xx(f),Y+14,String(f),N,14,'middle');}txt(R,Y+33,'Frequency (Hz)',N,14,'end');for(const [f,a] of d.peaks){const y=Y-a*H/4;fig.line([xx(f),Y],[xx(f),y],d.c,3);fig.circle(xx(f),y,4,d.c);}fig.rect({x:x+8,y:545,width:288,height:66,fill:T.fill,rx:7});txt(x+20,568,d.out,d.c,22,'start',true);txt(x+20,594,d.why,K,15);} txt(24,532,'03   Low-Pass Filter',K,18,'start',true);fig.rect({x:211,y:523,width:12,height:14,fill:T.fill});txt(230,532,'$0\\\\le f<1$ Hz',T,15);rule(631);txt(24,650,'Recovered From the Noisy Input',K,16,'start',true);txt(327,650,'$2\\\\times(0.50+0)=1.00$ mV',B,18,'start',true);txt(590,650,'The factor of 2 undoes the mixer’s half-gain.',N,15);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "retryOf": "lock-in-filter-note--first--sol.json",
+ "defects": [
+  "The label \"Ideal filter passes only the shaded band: $0\\leq f<1$ Hz\" is 376 units wide and 15 units high. Its frame is 304 units wide and 321 units high. The label crosses the left border by 72 units. From where the label starts, the frame has room for 298 units, about 44 characters at this size. Make the text that short, or put it on two lines inside the frame."
+ ],
+ "softDefects": [],
+ "firstTextMs": 7024,
+ "state": "finished",
+ "totalMs": 8685,
+ "rawOutput": "{\n  \"op\": \"editVector\",\n  \"id\": \"main\",\n  \"edits\": [\n    {\n      \"find\": \"fig.rect({x:256,y:523,width:12,height:14,fill:T.fill});txt(275,532,'Ideal filter passes only the shaded band: $0\\\\\\\\le f<1$ Hz',T,15);\",\n      \"put\": \"fig.rect({x:211,y:523,width:12,height:14,fill:T.fill});txt(230,532,'$0\\\\\\\\le f<1$ Hz',T,15);\"\n    }\n  ]\n}",
+ "replyOp": "editVector",
+ "replyChars": 330,
+ "codeChars": 3348,
+ "helpers": [
+  "rect"
+ ]
+}

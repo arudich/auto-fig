@@ -1,0 +1,103 @@
+{
+ "prompt": "windowing-headline-crossed",
+ "domain": "Signals and measurement",
+ "passage": "Taking a finite segment of a sinusoid multiplies it by a window. A tapered window reduces distant spectral sidelobes but broadens the main lobe.",
+ "arm": "head-e",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "instructionsSha256": "6dfce76aa6183ed46f2e81320a4ccaed52ed9628c483922197ccf72e4793b6c9",
+ "instructionChars": 8130,
+ "started": "2026-12-03T16:00:22.831097+00:00",
+ "usage": {
+  "input_tokens": 3712,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 469,
+  "output_tokens_details": {
+   "reasoning_tokens": 224
+  },
+  "total_tokens": 4181,
+  "attribution": {
+   "items": {
+    "msg_0bdfbb758cf1c4e2016b1192177d1c87d2bac96e6cf0fee8b2": {
+     "input_tokens": 1862,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 1862,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0bdfbb758cf1c4e2016b11921f294487d2b8c37e79113671d9": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 245,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 245
+      }
+     ]
+    },
+    "rs_0bdfbb758cf1c4e2016b11921f0f6487d29c91f554720e57d6": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 224
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1848,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Tapering Cuts Leakage but Widens the Peak",
+   "height": 674,
+   "program": "const N=colors.neutral.ink, K=colors.black.ink, B=colors.blue.ink, G=colors.teal.ink;\nconst bold=(x,y,s,size=19,c=K)=>draw('text',{x,y,fill:c,'font-size':size,'font-weight':700,'dominant-baseline':'central'},s);\nconst line=(x1,y1,x2,y2,c=N,b=1)=>fig.line([x1,y1],[x2,y2],c,b);\nconst dash=(x1,y1,x2,y2,c=N)=>draw('line',{x1,y1,x2,y2,stroke:c,'stroke-width':1.2,'stroke-dasharray':'5 4',opacity:.75});\nconst tx=t=>51+(t+.15)*348/1.3;\nconst sx=q=>523+(q+5.5)*438/11;\nconst tone=t=>Math.cos(20*Math.PI*(t-.5));\nfunction curve(a,b,n,fn,c,width){const p=[];for(let i=0;i<=n;i++)p.push(fn(a+(b-a)*i/n));fig.path(p,c,'none',width);}\nfig.rect({x:30,y:16,width:940,height:93,fill:colors.neutral.fill,rx:11});\nfig.rect({x:tx(0),y:47,width:tx(1)-tx(0),height:47,fill:colors.blue.fill,rx:4});\nbold(50,33,'Start With One Sinusoid',17);\ncurve(-.15,1.15,650,t=>[tx(t),71-15*tone(t)],N,1.5);\nbold(435,45,'Keep the same 10-cycle interval.',20);\nfig.text(435,77,'Multiply by a window: $x(t)=s(t)w(t)$. Outside the interval, $w(t)=0$.',17,K,'start');\nbold(50,137,'Windowed Sinusoid');\ndash(248,137,276,137);fig.text(284,137,'Window envelope',14,N,'start');\nbold(523,137,'Spectrum');fig.text(628,137,'dB relative to each peak',15,N,'start');\nfig.rect({x:823,y:129,width:15,height:15,fill:colors.neutral.fill,rx:2});fig.text(846,137,'Far from tone',14,N,'start');\nconst sinc=q=>Math.abs(q)<1e-10?1:Math.sin(Math.PI*q)/(Math.PI*q);\nconst winSpec=(q,taper)=>taper?.5*sinc(q)+.25*(sinc(q-1)+sinc(q+1)):sinc(q);\nfunction row(d,taper,c){\n const top=215+d, bot=345+d, mid=280+d, amp=46;\n const wy=t=>taper?.5-.5*Math.cos(2*Math.PI*t):1;\n bold(50,(taper?182:178)+d,taper?'Hann Taper':'Rectangular Cut',20,c);\n fig.text(50,202+d,taper?'Fades in and out':'Keeps full amplitude',15,N,'start');\n line(51,mid,399,mid,N,1);\n for(const sign of [-1,1]){\n   if(taper){const p=[];for(let i=0;i<=100;i++){const t=i/100;p.push(tx(t)+','+(mid-sign*amp*wy(t)));}draw('polyline',{points:p.join(' '),fill:'none',stroke:N,'stroke-width':1.2,'stroke-dasharray':'5 4',opacity:.75});}\n   else {dash(tx(0),mid-sign*amp,tx(1),mid-sign*amp);}\n }\n if(!taper)for(const t of [0,1])dash(tx(t),mid-amp,tx(t),mid+amp);\n curve(0,1,680,t=>[tx(t),mid-amp*tone(t)*wy(t)],c,2.2);\n if(!taper)for(const t of [0,1]){fig.circle(tx(t),mid-amp,3,c);}\n line(51,bot,399,bot,N,1);\n for(const t of [0,1]){line(tx(t),bot,tx(t),bot+5);fig.text(tx(t),bot+18,t?'$T$':'$0$',14,N,'middle');}\n fig.text(399,bot+18,'Time',14,N,'end');\n fig.rect({x:sx(-5.5),y:top,width:sx(-3)-sx(-5.5),height:bot-top,fill:colors.neutral.fill});\n fig.rect({x:sx(3),y:top,width:sx(5.5)-sx(3),height:bot-top,fill:colors.neutral.fill});\n const sy=db=>top-db*(bot-top)/60;\n for(const db of [0,-20,-40,-60]){const y=sy(db);draw('line',{x1:sx(-5.5),y1:y,x2:sx(5.5),y2:y,stroke:N,'stroke-width':.8,opacity:db===-60?.7:.24});fig.text(513,y,String(db).replace('-','−'),14,N,'end');}\n line(sx(-5.5),top,sx(-5.5),bot,N,1);\n dash(sx(0),top,sx(0),bot);\n for(const q of [-5,-3,-1,0,1,3,5]){line(sx(q),bot,sx(q),bot+5);fig.text(sx(q),bot+18,q>0?'+'+q:String(q).replace('-','−'),14,N,'middle');}\n const n=taper?2:1, yb=195+d;\n fig.text(sx(0),(taper?179:176)+d,taper?'4 bins between first nulls':'2 bins between first nulls',17,c,'middle');\n line(sx(-n),yb,sx(n),yb,c,1.8);\n for(const q of [-n,n]){line(sx(q),yb-4,sx(q),yb+5,c,1.8);dash(sx(q),yb+6,sx(q),top-2,c);}\n const spec=q=>winSpec(q,taper)+winSpec(q+20,taper), peak=spec(0);\n let p=[];\n for(let i=0;i<=2200;i++){const q=-5.5+i/200;const db=20*Math.log10(Math.abs(spec(q)/peak));if(db>=-60){p.push([sx(q),sy(Math.min(0,db))]);}else if(p.length){if(p.length>1)fig.path(p,c,'none',2.15);p=[];}}\n if(p.length>1)fig.path(p,c,'none',2.15);\n}\nrow(0,false,B);\nline(36,377,964,377,colors.neutral.fill,2);\nrow(213,true,G);\nfig.text(742,606,'Offset from the tone (bins of width $1/T$)',16,N,'middle');\nfig.rect({x:30,y:631,width:940,height:32,fill:colors.teal.fill,rx:8});\nfig.text(500,647,'The Hann taper puts less energy into distant sidelobes, but nearby tones are harder to separate.',17,K,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "retryOf": "windowing-headline-crossed--first--sol.json",
+ "defects": [],
+ "softDefects": [
+  "A line or curve passes through the label \"Hann Taper\". Move the label off the line.",
+  "A line or curve passes through the label \"4 bins between first nulls\". Move the label off the line.",
+  "The headline has 55 characters. One line holds 50. Make it shorter."
+ ],
+ "firstTextMs": 8319,
+ "state": "finished",
+ "totalMs": 11634,
+ "rawOutput": "{\n  \"op\": \"editVector\",\n  \"id\": \"main\",\n  \"headline\": \"Tapering Cuts Leakage but Widens the Peak\",\n  \"edits\": [\n    {\n      \"find\": \"line(36,386,964,386,colors.neutral.fill,2);\",\n      \"put\": \"line(36,377,964,377,colors.neutral.fill,2);\"\n    },\n    {\n      \"find\": \"bold(50,178+d,taper?'Hann Taper':'Rectangular Cut',20,c);\",\n      \"put\": \"bold(50,(taper?182:178)+d,taper?'Hann Taper':'Rectangular Cut',20,c);\"\n    },\n    {\n      \"find\": \"fig.text(sx(0),176+d,taper?'4 bins between first nulls':'2 bins between first nulls',17,c,'middle');\",\n      \"put\": \"fig.text(sx(0),(taper?179:176)+d,taper?'4 bins between first nulls':'2 bins between first nulls',17,c,'middle');\"\n    }\n  ]\n}",
+ "replyOp": "editVector",
+ "replyChars": 681,
+ "codeChars": 4034,
+ "helpers": [
+  "text"
+ ]
+}
