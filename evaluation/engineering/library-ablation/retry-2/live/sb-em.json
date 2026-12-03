@@ -1,0 +1,228 @@
+{
+ "prompt": "sb-em",
+ "passage": "Make a storyboard that explains expectation–maximization for a two-component Gaussian mixture on a handful of points on a line, and contrast it with k-means. Follow one ambiguous point through the steps: initial guesses, responsibilities, updated means and widths, a second round, and where k-means would have put the same point. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.",
+ "events": [
+  {
+   "type": "context",
+   "provider": "direct",
+   "model": "gpt-6.2-sol",
+   "revision": "e0d84603e55a",
+   "prompt": "{\"recent\": [], \"scene\": [], \"text\": \"Make a storyboard that explains expectation–maximization for a two-component Gaussian mixture on a handful of points on a line, and contrast it with k-means. Follow one ambiguous point through the steps: initial guesses, responsibilities, updated means and widths, a second round, and where k-means would have put the same point. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.\", \"drawing_mode\": \"compact\"}",
+   "instructions": "Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a Title Case headline of at most 50 characters, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.\n\nSend one JSON object and stop: {\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Short Title Case Lesson\",\"height\":600,\"program\":\"JavaScript\"}. The renderer shows the headline above the figure, so the program starts with the evidence. Use Unicode in the headline and typeset math with $...$ in body labels.\n\nThe program draws on a canvas 1000 units wide and height units tall (180–1800). x increases rightward and y downward. w and h hold the canvas size. Colors: colors.blue, teal, orange, purple, red, neutral and black each have .ink for marks and text and .fill for tinted areas.\n\nDrawing calls. A color argument is a palette entry such as colors.orange, or its .ink or .fill.\n- fig.text(x,y,label,size,color,anchor,weight) centers the label vertically on y. anchor is \"start\", \"middle\" or \"end\". Pass weight \"bold\" for a title. A character is about 0.55·size wide. A phrase is drawn at size 14 or larger.\n- fig.textBox([left,top,width,height],text,{size,color,weight,align}) wraps and fits text inside its rectangle, centered vertically. align is left, center or right.\n- fig.line(a,b,color,width), fig.arrow(a,b,color) and the dashed fig.guide(a,b,color) join [x,y] points.\n- fig.rect({x,y,width,height,fill,stroke,rx}), fig.circle(x,y,r,color) for a disc, and fig.path(points,stroke,fill,width), where fill \"none\" leaves an open line.\n- const a=fig.box([left,top,width,height],label,color) draws a tinted rounded box with the label fitted inside, and const n=fig.node([x,y],label,color,r) a labeled circle. fig.link(a,b,color,label) draws an arrow between two boxes, nodes or points that stops at their edges, with an optional label beside it.\n- draw(tag,attrs,label) emits one literal SVG shape: path, polygon, polyline, rect, circle, ellipse, line or text.\n\nCharts: const f=fig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],title,xLabel,yLabel,xTicks,yTicks}) draws the heading, grid, ticks and axis labels inside its rectangle, which is at least 180 wide and 135 tall. It returns drawing in data coordinates: f.at(x,y) is the canvas point; f.line, f.arrow, f.guide and f.path take data points; f.curve(fn,lo,hi,color) plots a function; f.step(points,color) holds a value between events; f.band(a,b,lo,hi,fill) shades between two functions or levels. fig.frame([left,top,width,height],[xmin,xmax],[ymin,ymax]) returns the same drawing without axes.\n\nMatched views: add \"views\":[{\"label\":\"Before\"},{\"label\":\"After\"}] with two to four entries to run the program once per view, side by side under each label. Inside the program, view is the current entry, and w and h are the size of one view: w is 446, 288 or 209 for two, three or four views and h is height−36. Place every mark relative to w and h.\n\n3D: const p=fig.space3d([left,top,width,height],[[xmin,ymin,zmin],[xmax,ymax,zmax]]) is an equal-scale projection with p.at(point), p.line(a,b,color,width), p.arrow(a,b,color), p.path(points,stroke,fill) and p.label(point,text,color).\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Match key symbols to the drawing.** When a key explains unfamiliar marks, place each mark beside its short meaning. Give the key a distinct place and use consistent treatment for equivalent entries.\n- **Keep extra annotations that add evidence.** Use one shared explanation when the headings, scale, or marks already show the relationship. Add a repeated label, bracket, or inset when it helps answer an important question that the main view leaves unclear.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n- **Attach every sentence to what it explains.** Put text beside its mark, or inside one framed region with a heading. Keep a text block to two short lines. Leave no paragraph floating in open space.\n- **Give panel titles Title Case and separation.** Write each panel or chart title in Title Case. Separate neighboring titles with a frame, a rule, or clear space. Let text use the room it has.\n- **Keep compared colors far apart.** Give series or states that the reader compares clearly different colors. Never pair red with orange.\n- **Give each color one meaning.** A color names one role in a figure. Text takes that color only when it refers to that mark. Keep red for an error, a loss, or a warning.\n- **Draw computed curves smooth.** Sample a curve from a formula or simulation finely enough that no corner shows. Keep measured data at its own points.\n- **Put an event label on its moment.** Center a label for a moment on its marker line, or tie it to the line with a tick. Use a bracket for a span.\n- **Keep phrases at reading size.** Write a phrase or sentence at size 14 or larger. A single number or symbol can be smaller.\n- **Keep the headline on one line.** Write a headline of at most 50 characters.\n- **Typeset division as a fraction.** In an equation write $\\frac{a}{b}$. Use a slash only between two plain numbers, two single symbols, or units.\n- **State the worked example in plain words.** Say first what the thing is and what the reader will follow. Put each number on the part of the picture it belongs to. Keep a definition that needs symbols for the frame that uses it.\n- **Keep each equation whole and inside its frame.** Give an equation its own line inside its frame. Leave room above and below a sum, an integral or a fraction. Keep it typeset.\n",
+   "local": false,
+   "atSeconds": 0.0
+  },
+  {
+   "type": "modelText",
+   "atSeconds": 34.5
+  },
+  {
+   "type": "command",
+   "command": {
+    "op": "panel",
+    "id": "main",
+    "kind": "vector",
+    "headline": "Gaussian EM Shares What K-Means Assigns",
+    "height": 1090,
+    "program": "const D=[-2,-1,0,2,4,7,9], q=3; const A=colors.blue,B=colors.orange,Q=colors.purple,N=colors.neutral,K=colors.black; const p0=[{m:-0.5,s:1.15,p:0.5},{m:5.5,s:3,p:0.5}]; const g=(x,c)=>c.p/(Math.sqrt(2*Math.PI)*c.s)*Math.exp(-0.5*((x-c.m)/c.s)**2); const soft=p=>D.map(x=>g(x,p[1])/(g(x,p[0])+g(x,p[1]))); const hard=p=>D.map(x=>+(Math.abs(x-p[1].m)<Math.abs(x-p[0].m))); const stats=(r,j)=>{const a=r.map(v=>j?v:1-v), n=a.reduce((s,v)=>s+v,0), t=D.reduce((s,x,i)=>s+x*a[i],0), m=t/n; return {m,n,t,p:n/D.length,s:Math.sqrt(D.reduce((s,x,i)=>s+a[i]*(x-m)**2,0)/n)};}; const fit=r=>[stats(r,0),stats(r,1)]; const r1=soft(p0),p1=fit(r1),r2=soft(p1),p2=fit(r2),k1=hard(p0),c1=fit(k1),k2=hard(c1),c2=fit(k2); const f=v=>v.toFixed(2).replace('-','−'), pct=v=>Math.round(v*100)+'%'; const L=28,R=514,W=458; const text=(x,y,s,z=15,c=K,a='start',b)=>fig.text(x,y,s,z,c.ink,a,b); const bold=(x,y,s,z=16,c=K,a='start')=>text(x,y,s,z,c,a,'bold'); const axisX=(l,v)=>l+30+(v+3)*398/13; const dot=(x,y,i)=>fig.circle(x,y,i===q?5.5:3.6,i===q?Q.ink:N.ink); const card=(l,y,h,title)=>{fig.rect({x:l,y,width:W,height:h,fill:'white',stroke:N.fill,rx:12}); bold(l+18,y+22,title,17);}; const axis=(l,y)=>{fig.line([axisX(l,-3),y],[axisX(l,10),y],N.ink,1); D.forEach((v,i)=>dot(axisX(l,v),y,i));}; const mu=(l,y,p)=>p.forEach((c,i)=>{const x=axisX(l,c.m), col=i?B:A; fig.path([[x-5,y+9],[x+5,y+9],[x,y+1],[x-5,y+9]],col.ink,col.ink,1);}); const pars=(l,y,p)=>{p.forEach((c,i)=>text(l+18+220*i,y,(i?'B':'A')+'   $\\\\mu='+f(c.m)+',\\\\ \\\\sigma='+f(c.s)+',\\\\ \\\\pi='+f(c.p)+'$',15,i?B:A));}; const centers=(l,y,p)=>p.forEach((c,i)=>text(l+18+220*i,y,(i?'B':'A')+'   $\\\\mu='+f(c.m)+'$',15,i?B:A)); const curves=(l,y,p)=>{const X=x=>axisX(l,x),Y=v=>y-340*v; fig.guide([X(2),y-68],[X(2),y],Q.ink); p.forEach((c,i)=>{const col=i?B:A; const points=Array.from({length:261},(_,j)=>{const x=-3+j/20;return [X(x),Y(g(x,c))];}); fig.path(points,col.ink,'none',2.6); fig.circle(X(2),Y(g(2,c)),4,col.ink);}); axis(l,y); mu(l,y,p);}; const distances=(l,y,p)=>{const x=axisX(l,2); fig.guide([x,y-66],[x,y],Q.ink); p.forEach((c,i)=>{const col=i?B:A, a=axisX(l,c.m), t=y-(i?27:52); fig.line([a,t],[x,t],col.ink,2); for(const u of [a,x])fig.line([u,t-4],[u,t+4],col.ink,1.5); text((a+x)/2,t-11,f(Math.abs(c.m-2)),14,col,'middle');}); axis(l,y); mu(l,y,p);}; const bars=(l,y,r)=>{const H=32; D.forEach((v,i)=>{const x=axisX(l,v),b=r[i]*H; if(i===q)fig.rect({x:x-10,y:y-4,width:20,height:H+8,stroke:Q.ink,fill:'none',rx:3}); if(b>0)fig.rect({x:x-6,y,width:12,height:b,fill:B.ink}); if(b<H)fig.rect({x:x-6,y:y+b,width:12,height:H-b,fill:A.ink}); dot(x,y+H+12,i);});}; const qResult=(l,y,r)=>{bold(l+18,y,'Q',15,Q); text(l+43,y,pct(1-r[q])+' A',16,A); text(l+126,y,pct(r[q])+' B',16,B);}; const strip=(x,y,col,label)=>{fig.rect({x,y:y-5,width:12,height:10,fill:col.ink,rx:2});text(x+19,y,label,14,col);};\nfig.rect({x:28,y:10,width:944,height:114,fill:N.fill,rx:12}); bold(48,33,'Seven Points on a Line',17); text(48,57,'Follow Q at $x=2$ through both methods.',16); strip(48,83,A,'Component A'); strip(179,83,B,'Component B'); fig.path([[48,112],[58,112],[53,103],[48,112]],N.ink,N.ink,1);text(67,108,'Mean',14,N); const sx=v=>485+(v+3)*453/13; fig.line([sx(-3),77],[sx(10),77],N.ink,1.2); D.forEach((v,i)=>{dot(sx(v),77,i);text(sx(v),100,String(v).replace('-','−'),15,i===q?Q:K,'middle');}); bold(sx(2),53,'Q',16,Q,'middle'); text(945,77,'$x$',15,N); \nfig.line([500,136],[500,1015],N.fill,2); bold(L+2,147,'Gaussian Mixture · Soft Assignment',21); bold(R+2,147,'K-Means · Hard Assignment',21);\ncard(L,171,174,'1  ·  Guess Two Gaussians'); card(R,171,174,'1  ·  Use the Same Starting Means'); pars(L,220,p0); centers(R,220,p0); curves(L,309,p0); distances(R,309,p0); text(L+18,331,'$\\\\sigma$: width    $\\\\pi$: mixture share    Curves: weighted density',14); text(R+18,331,'Only distance to each mean counts.',14);\ncard(L,355,152,'2  ·  E-Step: Split Each Point'); card(R,355,152,'2  ·  Assign Each Point to One Mean'); bars(L,397,r1); bars(R,397,k1); qResult(L,461,r1); qResult(R,461,k1); text(L+18,486,'$r_B(x)=\\\\frac{h_B(x)}{h_A(x)+h_B(x)}$     $h_A,h_B$: curve heights at $x$',15); text(R+18,486,'Q is closer to A: '+f(2-p0[0].m)+' vs. '+f(p0[1].m-2)+'.',15);\ncard(L,517,188,'3  ·  M-Step: Refit With Those Shares'); card(R,517,188,'3  ·  Average the Assigned Points'); pars(L,562,p1); centers(R,562,c1); curves(L,651,p1); distances(R,651,c1); text(L+18,685,'$\\\\mu_B=\\\\frac{'+f(p1[1].t)+'}{'+f(p1[1].n)+'}='+f(p1[1].m)+'$   Width uses the same weights.',15); text(R+18,685,'$\\\\mu_A=\\\\frac{-2-1+0+2}{4}=-0.25$   Q counts in full.',15);\ncard(L,715,136,'4  ·  Round Two: Recompute Shares'); card(R,715,136,'4  ·  Round Two: Check the Nearest Mean'); bars(L,755,r2); bars(R,755,k2); qResult(L,826,r2); qResult(R,826,k2); text(L+221,826,'B gains '+(Math.round(r2[q]*100)-Math.round(r1[q]*100))+' percentage points.',14,B); text(R+221,826,'Q is still closer to A.',14,A);\ncard(L,861,152,'5  ·  Refit Again'); card(R,861,152,'5  ·  Means Stay Put'); pars(L,905,p2); centers(R,905,c2); curves(L,992,p2); distances(R,992,c2);\nfig.rect({x:28,y:1025,width:944,height:48,fill:Q.fill,rx:11}); bold(48,1049,'One Point, Two Outcomes',17,Q); text(293,1049,'EM lets Q count more toward the wider B. K-means gives Q entirely to the nearer A.',16);",
+    "title": ""
+   },
+   "renderMs": 361.69312500000217,
+   "atSeconds": 72.7
+  },
+  {
+   "type": "retry",
+   "hard": [],
+   "soft": [
+    "The formula \"B $\\mu=5.50,\\ \\sigma=3.00,\\ \\pi=0.50$\" is 230 units wide and 14 units high at its size. That was too wide for its frame, so the renderer drew it at 94% of its size. Give it that room, or write it at a smaller size."
+   ],
+   "state": "started",
+   "atSeconds": 72.7
+  },
+  {
+   "type": "modelText",
+   "atSeconds": 79.1
+  },
+  {
+   "type": "command",
+   "command": {
+    "op": "panel",
+    "id": "main",
+    "kind": "vector",
+    "headline": "Gaussian EM Shares What K-Means Assigns",
+    "height": 1090,
+    "program": "const D=[-2,-1,0,2,4,7,9], q=3; const A=colors.blue,B=colors.orange,Q=colors.purple,N=colors.neutral,K=colors.black; const p0=[{m:-0.5,s:1.15,p:0.5},{m:5.5,s:3,p:0.5}]; const g=(x,c)=>c.p/(Math.sqrt(2*Math.PI)*c.s)*Math.exp(-0.5*((x-c.m)/c.s)**2); const soft=p=>D.map(x=>g(x,p[1])/(g(x,p[0])+g(x,p[1]))); const hard=p=>D.map(x=>+(Math.abs(x-p[1].m)<Math.abs(x-p[0].m))); const stats=(r,j)=>{const a=r.map(v=>j?v:1-v), n=a.reduce((s,v)=>s+v,0), t=D.reduce((s,x,i)=>s+x*a[i],0), m=t/n; return {m,n,t,p:n/D.length,s:Math.sqrt(D.reduce((s,x,i)=>s+a[i]*(x-m)**2,0)/n)};}; const fit=r=>[stats(r,0),stats(r,1)]; const r1=soft(p0),p1=fit(r1),r2=soft(p1),p2=fit(r2),k1=hard(p0),c1=fit(k1),k2=hard(c1),c2=fit(k2); const f=v=>v.toFixed(2).replace('-','−'), pct=v=>Math.round(v*100)+'%'; const L=28,R=514,W=458; const text=(x,y,s,z=15,c=K,a='start',b)=>fig.text(x,y,s,z,c.ink,a,b); const bold=(x,y,s,z=16,c=K,a='start')=>text(x,y,s,z,c,a,'bold'); const axisX=(l,v)=>l+30+(v+3)*398/13; const dot=(x,y,i)=>fig.circle(x,y,i===q?5.5:3.6,i===q?Q.ink:N.ink); const card=(l,y,h,title)=>{fig.rect({x:l,y,width:W,height:h,fill:'white',stroke:N.fill,rx:12}); bold(l+18,y+22,title,17);}; const axis=(l,y)=>{fig.line([axisX(l,-3),y],[axisX(l,10),y],N.ink,1); D.forEach((v,i)=>dot(axisX(l,v),y,i));}; const mu=(l,y,p)=>p.forEach((c,i)=>{const x=axisX(l,c.m), col=i?B:A; fig.path([[x-5,y+9],[x+5,y+9],[x,y+1],[x-5,y+9]],col.ink,col.ink,1);}); const pars=(l,y,p)=>{p.forEach((c,i)=>text(l+18+220*i,y,(i?'B':'A')+'   $\\\\mu='+f(c.m)+',\\\\ \\\\sigma='+f(c.s)+',\\\\ \\\\pi='+f(c.p)+'$',13,i?B:A));}; const centers=(l,y,p)=>p.forEach((c,i)=>text(l+18+220*i,y,(i?'B':'A')+'   $\\\\mu='+f(c.m)+'$',15,i?B:A)); const curves=(l,y,p)=>{const X=x=>axisX(l,x),Y=v=>y-340*v; fig.guide([X(2),y-68],[X(2),y],Q.ink); p.forEach((c,i)=>{const col=i?B:A; const points=Array.from({length:261},(_,j)=>{const x=-3+j/20;return [X(x),Y(g(x,c))];}); fig.path(points,col.ink,'none',2.6); fig.circle(X(2),Y(g(2,c)),4,col.ink);}); axis(l,y); mu(l,y,p);}; const distances=(l,y,p)=>{const x=axisX(l,2); fig.guide([x,y-66],[x,y],Q.ink); p.forEach((c,i)=>{const col=i?B:A, a=axisX(l,c.m), t=y-(i?27:52); fig.line([a,t],[x,t],col.ink,2); for(const u of [a,x])fig.line([u,t-4],[u,t+4],col.ink,1.5); text((a+x)/2,t-11,f(Math.abs(c.m-2)),14,col,'middle');}); axis(l,y); mu(l,y,p);}; const bars=(l,y,r)=>{const H=32; D.forEach((v,i)=>{const x=axisX(l,v),b=r[i]*H; if(i===q)fig.rect({x:x-10,y:y-4,width:20,height:H+8,stroke:Q.ink,fill:'none',rx:3}); if(b>0)fig.rect({x:x-6,y,width:12,height:b,fill:B.ink}); if(b<H)fig.rect({x:x-6,y:y+b,width:12,height:H-b,fill:A.ink}); dot(x,y+H+12,i);});}; const qResult=(l,y,r)=>{bold(l+18,y,'Q',15,Q); text(l+43,y,pct(1-r[q])+' A',16,A); text(l+126,y,pct(r[q])+' B',16,B);}; const strip=(x,y,col,label)=>{fig.rect({x,y:y-5,width:12,height:10,fill:col.ink,rx:2});text(x+19,y,label,14,col);};\nfig.rect({x:28,y:10,width:944,height:114,fill:N.fill,rx:12}); bold(48,33,'Seven Points on a Line',17); text(48,57,'Follow Q at $x=2$ through both methods.',16); strip(48,83,A,'Component A'); strip(179,83,B,'Component B'); fig.path([[48,112],[58,112],[53,103],[48,112]],N.ink,N.ink,1);text(67,108,'Mean',14,N); const sx=v=>485+(v+3)*453/13; fig.line([sx(-3),77],[sx(10),77],N.ink,1.2); D.forEach((v,i)=>{dot(sx(v),77,i);text(sx(v),100,String(v).replace('-','−'),15,i===q?Q:K,'middle');}); bold(sx(2),53,'Q',16,Q,'middle'); text(945,77,'$x$',15,N); \nfig.line([500,136],[500,1015],N.fill,2); bold(L+2,147,'Gaussian Mixture · Soft Assignment',21); bold(R+2,147,'K-Means · Hard Assignment',21);\ncard(L,171,174,'1  ·  Guess Two Gaussians'); card(R,171,174,'1  ·  Use the Same Starting Means'); pars(L,220,p0); centers(R,220,p0); curves(L,309,p0); distances(R,309,p0); text(L+18,331,'$\\\\sigma$: width    $\\\\pi$: mixture share    Curves: weighted density',14); text(R+18,331,'Only distance to each mean counts.',14);\ncard(L,355,152,'2  ·  E-Step: Split Each Point'); card(R,355,152,'2  ·  Assign Each Point to One Mean'); bars(L,397,r1); bars(R,397,k1); qResult(L,461,r1); qResult(R,461,k1); text(L+18,486,'$r_B(x)=\\\\frac{h_B(x)}{h_A(x)+h_B(x)}$     $h_A,h_B$: curve heights at $x$',15); text(R+18,486,'Q is closer to A: '+f(2-p0[0].m)+' vs. '+f(p0[1].m-2)+'.',15);\ncard(L,517,188,'3  ·  M-Step: Refit With Those Shares'); card(R,517,188,'3  ·  Average the Assigned Points'); pars(L,562,p1); centers(R,562,c1); curves(L,651,p1); distances(R,651,c1); text(L+18,685,'$\\\\mu_B=\\\\frac{'+f(p1[1].t)+'}{'+f(p1[1].n)+'}='+f(p1[1].m)+'$   Width uses the same weights.',15); text(R+18,685,'$\\\\mu_A=\\\\frac{-2-1+0+2}{4}=-0.25$   Q counts in full.',15);\ncard(L,715,136,'4  ·  Round Two: Recompute Shares'); card(R,715,136,'4  ·  Round Two: Check the Nearest Mean'); bars(L,755,r2); bars(R,755,k2); qResult(L,826,r2); qResult(R,826,k2); text(L+221,826,'B gains '+(Math.round(r2[q]*100)-Math.round(r1[q]*100))+' percentage points.',14,B); text(R+221,826,'Q is still closer to A.',14,A);\ncard(L,861,152,'5  ·  Refit Again'); card(R,861,152,'5  ·  Means Stay Put'); pars(L,905,p2); centers(R,905,c2); curves(L,992,p2); distances(R,992,c2);\nfig.rect({x:28,y:1025,width:944,height:48,fill:Q.fill,rx:11}); bold(48,1049,'One Point, Two Outcomes',17,Q); text(293,1049,'EM lets Q count more toward the wider B. K-means gives Q entirely to the nearer A.',16);",
+    "title": ""
+   },
+   "renderMs": 274.4559169999974,
+   "redraw": true,
+   "atSeconds": 80.2
+  },
+  {
+   "type": "retry",
+   "hard": [],
+   "soft": [
+    "The formula \"B $\\mu=5.50,\\ \\sigma=3.00,\\ \\pi=0.50$\" is 230 units wide and 14 units high at its size. That was too wide for its frame, so the renderer drew it at 94% of its size. Give it that room, or write it at a smaller size."
+   ],
+   "state": "finished",
+   "kept": "retry",
+   "usage": {
+    "input_tokens": 4322,
+    "input_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "cache_write_tokens_details": {
+      "ttl_30m_tokens": 0,
+      "ttl_12h_tokens": 0
+     }
+    },
+    "output_tokens": 254,
+    "output_tokens_details": {
+     "reasoning_tokens": 186
+    },
+    "total_tokens": 4576,
+    "attribution": {
+     "items": {
+      "msg_041469458287db20016b1167cf677c87d28b5c10fca2b71a61": {
+       "input_tokens": 2493,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0,
+       "content": [
+        {
+         "input_tokens": 2493,
+         "cached_tokens": 0,
+         "cache_write_tokens": 0,
+         "output_tokens": 0
+        }
+       ]
+      },
+      "msg_041469458287db20016b1167d57b0887d290eba9ff51ef12d9": {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 68,
+       "content": [
+        {
+         "input_tokens": 0,
+         "cached_tokens": 0,
+         "cache_write_tokens": 0,
+         "output_tokens": 68
+        }
+       ]
+      },
+      "rs_041469458287db20016b1167d57b0887d29266289dec031f32": {
+       "input_tokens": 2,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 186
+      }
+     },
+     "request_fields": {
+      "instructions": {
+       "input_tokens": 1827,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     }
+    }
+   },
+   "before": {
+    "hard": 0,
+    "soft": 1
+   },
+   "after": {
+    "hard": 0,
+    "soft": 0
+   },
+   "prompt": "{\"recent\": [\"The formula \\\"B $\\\\mu=5.50,\\\\ \\\\sigma=3.00,\\\\ \\\\pi=0.50$\\\" is 230 units wide and 14 units high at its size. That was too wide for its frame, so the renderer drew it at 94% of its size. Give it that room, or write it at a smaller size.\"], \"scene\": [{\"op\": \"panel\", \"id\": \"main\", \"kind\": \"vector\", \"headline\": \"Gaussian EM Shares What K-Means Assigns\", \"height\": 1090, \"program\": \"const D=[-2,-1,0,2,4,7,9], q=3; const A=colors.blue,B=colors.orange,Q=colors.purple,N=colors.neutral,K=colors.black; const p0=[{m:-0.5,s:1.15,p:0.5},{m:5.5,s:3,p:0.5}]; const g=(x,c)=>c.p/(Math.sqrt(2*Math.PI)*c.s)*Math.exp(-0.5*((x-c.m)/c.s)**2); const soft=p=>D.map(x=>g(x,p[1])/(g(x,p[0])+g(x,p[1]))); const hard=p=>D.map(x=>+(Math.abs(x-p[1].m)<Math.abs(x-p[0].m))); const stats=(r,j)=>{const a=r.map(v=>j?v:1-v), n=a.reduce((s,v)=>s+v,0), t=D.reduce((s,x,i)=>s+x*a[i],0), m=t/n; return {m,n,t,p:n/D.length,s:Math.sqrt(D.reduce((s,x,i)=>s+a[i]*(x-m)**2,0)/n)};}; const fit=r=>[stats(r,0),stats(r,1)]; const r1=soft(p0),p1=fit(r1),r2=soft(p1),p2=fit(r2),k1=hard(p0),c1=fit(k1),k2=hard(c1),c2=fit(k2); const f=v=>v.toFixed(2).replace('-','−'), pct=v=>Math.round(v*100)+'%'; const L=28,R=514,W=458; const text=(x,y,s,z=15,c=K,a='start',b)=>fig.text(x,y,s,z,c.ink,a,b); const bold=(x,y,s,z=16,c=K,a='start')=>text(x,y,s,z,c,a,'bold'); const axisX=(l,v)=>l+30+(v+3)*398/13; const dot=(x,y,i)=>fig.circle(x,y,i===q?5.5:3.6,i===q?Q.ink:N.ink); const card=(l,y,h,title)=>{fig.rect({x:l,y,width:W,height:h,fill:'white',stroke:N.fill,rx:12}); bold(l+18,y+22,title,17);}; const axis=(l,y)=>{fig.line([axisX(l,-3),y],[axisX(l,10),y],N.ink,1); D.forEach((v,i)=>dot(axisX(l,v),y,i));}; const mu=(l,y,p)=>p.forEach((c,i)=>{const x=axisX(l,c.m), col=i?B:A; fig.path([[x-5,y+9],[x+5,y+9],[x,y+1],[x-5,y+9]],col.ink,col.ink,1);}); const pars=(l,y,p)=>{p.forEach((c,i)=>text(l+18+220*i,y,(i?'B':'A')+'   $\\\\\\\\mu='+f(c.m)+',\\\\\\\\ \\\\\\\\sigma='+f(c.s)+',\\\\\\\\ \\\\\\\\pi='+f(c.p)+'$',15,i?B:A));}; const centers=(l,y,p)=>p.forEach((c,i)=>text(l+18+220*i,y,(i?'B':'A')+'   $\\\\\\\\mu='+f(c.m)+'$',15,i?B:A)); const curves=(l,y,p)=>{const X=x=>axisX(l,x),Y=v=>y-340*v; fig.guide([X(2),y-68],[X(2),y],Q.ink); p.forEach((c,i)=>{const col=i?B:A; const points=Array.from({length:261},(_,j)=>{const x=-3+j/20;return [X(x),Y(g(x,c))];}); fig.path(points,col.ink,'none',2.6); fig.circle(X(2),Y(g(2,c)),4,col.ink);}); axis(l,y); mu(l,y,p);}; const distances=(l,y,p)=>{const x=axisX(l,2); fig.guide([x,y-66],[x,y],Q.ink); p.forEach((c,i)=>{const col=i?B:A, a=axisX(l,c.m), t=y-(i?27:52); fig.line([a,t],[x,t],col.ink,2); for(const u of [a,x])fig.line([u,t-4],[u,t+4],col.ink,1.5); text((a+x)/2,t-11,f(Math.abs(c.m-2)),14,col,'middle');}); axis(l,y); mu(l,y,p);}; const bars=(l,y,r)=>{const H=32; D.forEach((v,i)=>{const x=axisX(l,v),b=r[i]*H; if(i===q)fig.rect({x:x-10,y:y-4,width:20,height:H+8,stroke:Q.ink,fill:'none',rx:3}); if(b>0)fig.rect({x:x-6,y,width:12,height:b,fill:B.ink}); if(b<H)fig.rect({x:x-6,y:y+b,width:12,height:H-b,fill:A.ink}); dot(x,y+H+12,i);});}; const qResult=(l,y,r)=>{bold(l+18,y,'Q',15,Q); text(l+43,y,pct(1-r[q])+' A',16,A); text(l+126,y,pct(r[q])+' B',16,B);}; const strip=(x,y,col,label)=>{fig.rect({x,y:y-5,width:12,height:10,fill:col.ink,rx:2});text(x+19,y,label,14,col);};\\nfig.rect({x:28,y:10,width:944,height:114,fill:N.fill,rx:12}); bold(48,33,'Seven Points on a Line',17); text(48,57,'Follow Q at $x=2$ through both methods.',16); strip(48,83,A,'Component A'); strip(179,83,B,'Component B'); fig.path([[48,112],[58,112],[53,103],[48,112]],N.ink,N.ink,1);text(67,108,'Mean',14,N); const sx=v=>485+(v+3)*453/13; fig.line([sx(-3),77],[sx(10),77],N.ink,1.2); D.forEach((v,i)=>{dot(sx(v),77,i);text(sx(v),100,String(v).replace('-','−'),15,i===q?Q:K,'middle');}); bold(sx(2),53,'Q',16,Q,'middle'); text(945,77,'$x$',15,N); \\nfig.line([500,136],[500,1015],N.fill,2); bold(L+2,147,'Gaussian Mixture · Soft Assignment',21); bold(R+2,147,'K-Means · Hard Assignment',21);\\ncard(L,171,174,'1  ·  Guess Two Gaussians'); card(R,171,174,'1  ·  Use the Same Starting Means'); pars(L,220,p0); centers(R,220,p0); curves(L,309,p0); distances(R,309,p0); text(L+18,331,'$\\\\\\\\sigma$: width    $\\\\\\\\pi$: mixture share    Curves: weighted density',14); text(R+18,331,'Only distance to each mean counts.',14);\\ncard(L,355,152,'2  ·  E-Step: Split Each Point'); card(R,355,152,'2  ·  Assign Each Point to One Mean'); bars(L,397,r1); bars(R,397,k1); qResult(L,461,r1); qResult(R,461,k1); text(L+18,486,'$r_B(x)=\\\\\\\\frac{h_B(x)}{h_A(x)+h_B(x)}$     $h_A,h_B$: curve heights at $x$',15); text(R+18,486,'Q is closer to A: '+f(2-p0[0].m)+' vs. '+f(p0[1].m-2)+'.',15);\\ncard(L,517,188,'3  ·  M-Step: Refit With Those Shares'); card(R,517,188,'3  ·  Average the Assigned Points'); pars(L,562,p1); centers(R,562,c1); curves(L,651,p1); distances(R,651,c1); text(L+18,685,'$\\\\\\\\mu_B=\\\\\\\\frac{'+f(p1[1].t)+'}{'+f(p1[1].n)+'}='+f(p1[1].m)+'$   Width uses the same weights.',15); text(R+18,685,'$\\\\\\\\mu_A=\\\\\\\\frac{-2-1+0+2}{4}=-0.25$   Q counts in full.',15);\\ncard(L,715,136,'4  ·  Round Two: Recompute Shares'); card(R,715,136,'4  ·  Round Two: Check the Nearest Mean'); bars(L,755,r2); bars(R,755,k2); qResult(L,826,r2); qResult(R,826,k2); text(L+221,826,'B gains '+(Math.round(r2[q]*100)-Math.round(r1[q]*100))+' percentage points.',14,B); text(R+221,826,'Q is still closer to A.',14,A);\\ncard(L,861,152,'5  ·  Refit Again'); card(R,861,152,'5  ·  Means Stay Put'); pars(L,905,p2); centers(R,905,c2); curves(L,992,p2); distances(R,992,c2);\\nfig.rect({x:28,y:1025,width:944,height:48,fill:Q.fill,rx:11}); bold(48,1049,'One Point, Two Outcomes',17,Q); text(293,1049,'EM lets Q count more toward the wider B. K-means gives Q entirely to the nearer A.',16);\", \"title\": \"\"}], \"text\": \"The machine check found the defects listed in recent. Correct them and send the complete figure again. Keep the parts that work.\", \"originalObjective\": \"Make a storyboard that explains expectation–maximization for a two-component Gaussian mixture on a handful of points on a line, and contrast it with k-means. Follow one ambiguous point through the steps: initial guesses, responsibilities, updated means and widths, a second round, and where k-means would have put the same point. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.\", \"drawing_mode\": \"compact\"}",
+   "output": "{\n  \"op\": \"editVector\",\n  \"id\": \"main\",\n  \"edits\": [\n    {\n      \"find\": \"$',15,i?B:A));}; const centers=\",\n      \"put\": \"$',13,i?B:A));}; const centers=\"\n    }\n  ]\n}",
+   "atSeconds": 80.2
+  },
+  {
+   "type": "done",
+   "charsPerSecond": 143,
+   "atSeconds": 80.2
+  },
+  {
+   "type": "record",
+   "output": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Gaussian EM Shares What K-Means Assigns\",\"height\":1090,\"program\":\"const D=[-2,-1,0,2,4,7,9], q=3; const A=colors.blue,B=colors.orange,Q=colors.purple,N=colors.neutral,K=colors.black; const p0=[{m:-0.5,s:1.15,p:0.5},{m:5.5,s:3,p:0.5}]; const g=(x,c)=>c.p/(Math.sqrt(2*Math.PI)*c.s)*Math.exp(-0.5*((x-c.m)/c.s)**2); const soft=p=>D.map(x=>g(x,p[1])/(g(x,p[0])+g(x,p[1]))); const hard=p=>D.map(x=>+(Math.abs(x-p[1].m)<Math.abs(x-p[0].m))); const stats=(r,j)=>{const a=r.map(v=>j?v:1-v), n=a.reduce((s,v)=>s+v,0), t=D.reduce((s,x,i)=>s+x*a[i],0), m=t/n; return {m,n,t,p:n/D.length,s:Math.sqrt(D.reduce((s,x,i)=>s+a[i]*(x-m)**2,0)/n)};}; const fit=r=>[stats(r,0),stats(r,1)]; const r1=soft(p0),p1=fit(r1),r2=soft(p1),p2=fit(r2),k1=hard(p0),c1=fit(k1),k2=hard(c1),c2=fit(k2); const f=v=>v.toFixed(2).replace('-','−'), pct=v=>Math.round(v*100)+'%'; const L=28,R=514,W=458; const text=(x,y,s,z=15,c=K,a='start',b)=>fig.text(x,y,s,z,c.ink,a,b); const bold=(x,y,s,z=16,c=K,a='start')=>text(x,y,s,z,c,a,'bold'); const axisX=(l,v)=>l+30+(v+3)*398/13; const dot=(x,y,i)=>fig.circle(x,y,i===q?5.5:3.6,i===q?Q.ink:N.ink); const card=(l,y,h,title)=>{fig.rect({x:l,y,width:W,height:h,fill:'white',stroke:N.fill,rx:12}); bold(l+18,y+22,title,17);}; const axis=(l,y)=>{fig.line([axisX(l,-3),y],[axisX(l,10),y],N.ink,1); D.forEach((v,i)=>dot(axisX(l,v),y,i));}; const mu=(l,y,p)=>p.forEach((c,i)=>{const x=axisX(l,c.m), col=i?B:A; fig.path([[x-5,y+9],[x+5,y+9],[x,y+1],[x-5,y+9]],col.ink,col.ink,1);}); const pars=(l,y,p)=>{p.forEach((c,i)=>text(l+18+220*i,y,(i?'B':'A')+'   $\\\\\\\\mu='+f(c.m)+',\\\\\\\\ \\\\\\\\sigma='+f(c.s)+',\\\\\\\\ \\\\\\\\pi='+f(c.p)+'$',15,i?B:A));}; const centers=(l,y,p)=>p.forEach((c,i)=>text(l+18+220*i,y,(i?'B':'A')+'   $\\\\\\\\mu='+f(c.m)+'$',15,i?B:A)); const curves=(l,y,p)=>{const X=x=>axisX(l,x),Y=v=>y-340*v; fig.guide([X(2),y-68],[X(2),y],Q.ink); p.forEach((c,i)=>{const col=i?B:A; const points=Array.from({length:261},(_,j)=>{const x=-3+j/20;return [X(x),Y(g(x,c))];}); fig.path(points,col.ink,'none',2.6); fig.circle(X(2),Y(g(2,c)),4,col.ink);}); axis(l,y); mu(l,y,p);}; const distances=(l,y,p)=>{const x=axisX(l,2); fig.guide([x,y-66],[x,y],Q.ink); p.forEach((c,i)=>{const col=i?B:A, a=axisX(l,c.m), t=y-(i?27:52); fig.line([a,t],[x,t],col.ink,2); for(const u of [a,x])fig.line([u,t-4],[u,t+4],col.ink,1.5); text((a+x)/2,t-11,f(Math.abs(c.m-2)),14,col,'middle');}); axis(l,y); mu(l,y,p);}; const bars=(l,y,r)=>{const H=32; D.forEach((v,i)=>{const x=axisX(l,v),b=r[i]*H; if(i===q)fig.rect({x:x-10,y:y-4,width:20,height:H+8,stroke:Q.ink,fill:'none',rx:3}); if(b>0)fig.rect({x:x-6,y,width:12,height:b,fill:B.ink}); if(b<H)fig.rect({x:x-6,y:y+b,width:12,height:H-b,fill:A.ink}); dot(x,y+H+12,i);});}; const qResult=(l,y,r)=>{bold(l+18,y,'Q',15,Q); text(l+43,y,pct(1-r[q])+' A',16,A); text(l+126,y,pct(r[q])+' B',16,B);}; const strip=(x,y,col,label)=>{fig.rect({x,y:y-5,width:12,height:10,fill:col.ink,rx:2});text(x+19,y,label,14,col);};\\nfig.rect({x:28,y:10,width:944,height:114,fill:N.fill,rx:12}); bold(48,33,'Seven Points on a Line',17); text(48,57,'Follow Q at $x=2$ through both methods.',16); strip(48,83,A,'Component A'); strip(179,83,B,'Component B'); fig.path([[48,112],[58,112],[53,103],[48,112]],N.ink,N.ink,1);text(67,108,'Mean',14,N); const sx=v=>485+(v+3)*453/13; fig.line([sx(-3),77],[sx(10),77],N.ink,1.2); D.forEach((v,i)=>{dot(sx(v),77,i);text(sx(v),100,String(v).replace('-','−'),15,i===q?Q:K,'middle');}); bold(sx(2),53,'Q',16,Q,'middle'); text(945,77,'$x$',15,N); \\nfig.line([500,136],[500,1015],N.fill,2); bold(L+2,147,'Gaussian Mixture · Soft Assignment',21); bold(R+2,147,'K-Means · Hard Assignment',21);\\ncard(L,171,174,'1  ·  Guess Two Gaussians'); card(R,171,174,'1  ·  Use the Same Starting Means'); pars(L,220,p0); centers(R,220,p0); curves(L,309,p0); distances(R,309,p0); text(L+18,331,'$\\\\\\\\sigma$: width    $\\\\\\\\pi$: mixture share    Curves: weighted density',14); text(R+18,331,'Only distance to each mean counts.',14);\\ncard(L,355,152,'2  ·  E-Step: Split Each Point'); card(R,355,152,'2  ·  Assign Each Point to One Mean'); bars(L,397,r1); bars(R,397,k1); qResult(L,461,r1); qResult(R,461,k1); text(L+18,486,'$r_B(x)=\\\\\\\\frac{h_B(x)}{h_A(x)+h_B(x)}$     $h_A,h_B$: curve heights at $x$',15); text(R+18,486,'Q is closer to A: '+f(2-p0[0].m)+' vs. '+f(p0[1].m-2)+'.',15);\\ncard(L,517,188,'3  ·  M-Step: Refit With Those Shares'); card(R,517,188,'3  ·  Average the Assigned Points'); pars(L,562,p1); centers(R,562,c1); curves(L,651,p1); distances(R,651,c1); text(L+18,685,'$\\\\\\\\mu_B=\\\\\\\\frac{'+f(p1[1].t)+'}{'+f(p1[1].n)+'}='+f(p1[1].m)+'$   Width uses the same weights.',15); text(R+18,685,'$\\\\\\\\mu_A=\\\\\\\\frac{-2-1+0+2}{4}=-0.25$   Q counts in full.',15);\\ncard(L,715,136,'4  ·  Round Two: Recompute Shares'); card(R,715,136,'4  ·  Round Two: Check the Nearest Mean'); bars(L,755,r2); bars(R,755,k2); qResult(L,826,r2); qResult(R,826,k2); text(L+221,826,'B gains '+(Math.round(r2[q]*100)-Math.round(r1[q]*100))+' percentage points.',14,B); text(R+221,826,'Q is still closer to A.',14,A);\\ncard(L,861,152,'5  ·  Refit Again'); card(R,861,152,'5  ·  Means Stay Put'); pars(L,905,p2); centers(R,905,c2); curves(L,992,p2); distances(R,992,c2);\\nfig.rect({x:28,y:1025,width:944,height:48,fill:Q.fill,rx:11}); bold(48,1049,'One Point, Two Outcomes',17,Q); text(293,1049,'EM lets Q count more toward the wider B. K-means gives Q entirely to the nearer A.',16);\"}",
+   "usage": {
+    "input_tokens": 1645,
+    "input_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "cache_write_tokens_details": {
+      "ttl_30m_tokens": 0,
+      "ttl_12h_tokens": 0
+     }
+    },
+    "output_tokens": 3399,
+    "output_tokens_details": {
+     "reasoning_tokens": 1147
+    },
+    "total_tokens": 5044,
+    "attribution": {
+     "items": {
+      "msg_001985e7124a1fdb016b116787aba887d2896fdd013a07d678": {
+       "input_tokens": 124,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0,
+       "content": [
+        {
+         "input_tokens": 124,
+         "cached_tokens": 0,
+         "cache_write_tokens": 0,
+         "output_tokens": 0
+        }
+       ]
+      },
+      "msg_001985e7124a1fdb016b1167a8dc8087d2b5976308963c0354": {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 2252,
+       "content": [
+        {
+         "input_tokens": 0,
+         "cached_tokens": 0,
+         "cache_write_tokens": 0,
+         "output_tokens": 2252
+        }
+       ]
+      },
+      "rs_001985e7124a1fdb016b116795e6b087d29980dcd15c8ef6cb": {
+       "input_tokens": 2,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 516
+      },
+      "rs_001985e7124a1fdb016b1167a5dbf087d2b140092a994d99a8": {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 518
+      },
+      "rs_001985e7124a1fdb016b1167a8c6c487d2a04dddb4c7ace24a": {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 113
+      }
+     },
+     "request_fields": {
+      "instructions": {
+       "input_tokens": 1519,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     }
+    }
+   },
+   "atSeconds": 80.2
+  }
+ ]
+}

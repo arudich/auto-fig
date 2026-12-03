@@ -1,0 +1,118 @@
+{
+ "prompt": "eq-quadratic",
+ "passage": "Make a storyboard that derives the quadratic formula by completing the square with areas. Start from x² + bx = c as a square and a rectangle, rearrange the pieces, add the missing corner, and solve for x. Then show where the general formula for ax² + bx + c = 0 comes from. Use as many frames and rows as the story needs. Give each equation a picture that shows why it is true, and make each frame show what changed and why it matters. Carry one worked example with concrete numbers beside the general symbols.",
+ "events": [
+  {
+   "type": "context",
+   "provider": "direct",
+   "model": "gpt-6.2-sol",
+   "revision": "e0d84603e55a",
+   "prompt": "{\"recent\": [], \"scene\": [], \"text\": \"Make a storyboard that derives the quadratic formula by completing the square with areas. Start from x² + bx = c as a square and a rectangle, rearrange the pieces, add the missing corner, and solve for x. Then show where the general formula for ax² + bx + c = 0 comes from. Use as many frames and rows as the story needs. Give each equation a picture that shows why it is true, and make each frame show what changed and why it matters. Carry one worked example with concrete numbers beside the general symbols.\", \"drawing_mode\": \"compact\"}",
+   "instructions": "Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a Title Case headline of at most 50 characters, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.\n\nSend one JSON object and stop: {\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Short Title Case Lesson\",\"height\":600,\"program\":\"JavaScript\"}. The renderer shows the headline above the figure, so the program starts with the evidence. Use Unicode in the headline and typeset math with $...$ in body labels.\n\nThe program draws on a canvas 1000 units wide and height units tall (180–1800). x increases rightward and y downward. w and h hold the canvas size. Colors: colors.blue, teal, orange, purple, red, neutral and black each have .ink for marks and text and .fill for tinted areas.\n\nDrawing calls. A color argument is a palette entry such as colors.orange, or its .ink or .fill.\n- fig.text(x,y,label,size,color,anchor,weight) centers the label vertically on y. anchor is \"start\", \"middle\" or \"end\". Pass weight \"bold\" for a title. A character is about 0.55·size wide. A phrase is drawn at size 14 or larger.\n- fig.textBox([left,top,width,height],text,{size,color,weight,align}) wraps and fits text inside its rectangle, centered vertically. align is left, center or right.\n- fig.line(a,b,color,width), fig.arrow(a,b,color) and the dashed fig.guide(a,b,color) join [x,y] points.\n- fig.rect({x,y,width,height,fill,stroke,rx}), fig.circle(x,y,r,color) for a disc, and fig.path(points,stroke,fill,width), where fill \"none\" leaves an open line.\n- const a=fig.box([left,top,width,height],label,color) draws a tinted rounded box with the label fitted inside, and const n=fig.node([x,y],label,color,r) a labeled circle. fig.link(a,b,color,label) draws an arrow between two boxes, nodes or points that stops at their edges, with an optional label beside it.\n- draw(tag,attrs,label) emits one literal SVG shape: path, polygon, polyline, rect, circle, ellipse, line or text.\n\nCharts: const f=fig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],title,xLabel,yLabel,xTicks,yTicks}) draws the heading, grid, ticks and axis labels inside its rectangle, which is at least 180 wide and 135 tall. It returns drawing in data coordinates: f.at(x,y) is the canvas point; f.line, f.arrow, f.guide and f.path take data points; f.curve(fn,lo,hi,color) plots a function; f.step(points,color) holds a value between events; f.band(a,b,lo,hi,fill) shades between two functions or levels. fig.frame([left,top,width,height],[xmin,xmax],[ymin,ymax]) returns the same drawing without axes.\n\nMatched views: add \"views\":[{\"label\":\"Before\"},{\"label\":\"After\"}] with two to four entries to run the program once per view, side by side under each label. Inside the program, view is the current entry, and w and h are the size of one view: w is 446, 288 or 209 for two, three or four views and h is height−36. Place every mark relative to w and h.\n\n3D: const p=fig.space3d([left,top,width,height],[[xmin,ymin,zmin],[xmax,ymax,zmax]]) is an equal-scale projection with p.at(point), p.line(a,b,color,width), p.arrow(a,b,color), p.path(points,stroke,fill) and p.label(point,text,color).\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Match key symbols to the drawing.** When a key explains unfamiliar marks, place each mark beside its short meaning. Give the key a distinct place and use consistent treatment for equivalent entries.\n- **Keep extra annotations that add evidence.** Use one shared explanation when the headings, scale, or marks already show the relationship. Add a repeated label, bracket, or inset when it helps answer an important question that the main view leaves unclear.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n- **Attach every sentence to what it explains.** Put text beside its mark, or inside one framed region with a heading. Keep a text block to two short lines. Leave no paragraph floating in open space.\n- **Give panel titles Title Case and separation.** Write each panel or chart title in Title Case. Separate neighboring titles with a frame, a rule, or clear space. Let text use the room it has.\n- **Keep compared colors far apart.** Give series or states that the reader compares clearly different colors. Never pair red with orange.\n- **Give each color one meaning.** A color names one role in a figure. Text takes that color only when it refers to that mark. Keep red for an error, a loss, or a warning.\n- **Draw computed curves smooth.** Sample a curve from a formula or simulation finely enough that no corner shows. Keep measured data at its own points.\n- **Put an event label on its moment.** Center a label for a moment on its marker line, or tie it to the line with a tick. Use a bracket for a span.\n- **Keep phrases at reading size.** Write a phrase or sentence at size 14 or larger. A single number or symbol can be smaller.\n- **Keep the headline on one line.** Write a headline of at most 50 characters.\n- **Typeset division as a fraction.** In an equation write $\\frac{a}{b}$. Use a slash only between two plain numbers, two single symbols, or units.\n- **State the worked example in plain words.** Say first what the thing is and what the reader will follow. Put each number on the part of the picture it belongs to. Keep a definition that needs symbols for the frame that uses it.\n- **Keep each equation whole and inside its frame.** Give an equation its own line inside its frame. Leave room above and below a sum, an integral or a fraction. Keep it typeset.\n",
+   "local": false,
+   "atSeconds": 0.0
+  },
+  {
+   "type": "modelText",
+   "atSeconds": 46.6
+  },
+  {
+   "type": "command",
+   "command": {
+    "op": "panel",
+    "id": "main",
+    "kind": "vector",
+    "headline": "Complete the Square to Find the Roots",
+    "height": 1045,
+    "program": "const {blue,teal,orange,purple,neutral,black}=colors; const m=String.raw; const t=(x,y,s,z=16,c=black,a='start',b)=>fig.text(x,y,s,z,c.ink,a,b); const mid=(x,y,s,z=16,c=black)=>t(x,y,s,z,c,'middle'); const box=(x,y,width,height,c)=>fig.rect({x,y,width,height,fill:c.fill,stroke:c.ink,rx:0}); const card=(x,y,hh,s)=>{fig.rect({x,y,width:308,height:hh,fill:'none',stroke:neutral.ink,rx:12});t(x+16,y+24,s,17,black,'start','bold');}; const foot=(x,y,s,c=neutral)=>mid(x+154,y,s,14,c); const X=[20,346,672];\nt(20,21,'Worked Example',15,black,'start','bold'); t(153,21,'A square plus six times its side has area 16. Brackets show the example’s lengths.',16); t(20,44,'Follow the missing corner: its area completes the square; its width sets the shift.',15,orange);\ncard(X[0],64,295,'01   Cut the Rectangle');card(X[1],64,295,'02   Move One Strip');card(X[2],64,295,'03   Add the Missing Corner');\nmid(174,112,m`$x^2+bx=c$`,20);mid(174,141,m`$x^2+6x=16$`,17);\nmid(500,112,m`$x^2+\\frac{bx}{2}+\\frac{bx}{2}=c$`,19);mid(500,141,m`$4+6+6=16$`,17);\nmid(826,112,m`$\\left(x+\\frac b2\\right)^2=c+\\left(\\frac b2\\right)^2$`,19);mid(826,141,m`$(2+3)^2=16+9$`,17);\nconst y=189; const tile=(x,y,w,h,c,expr,num)=>{box(x,y,w,h,c);mid(x+w/2,y+h/2-9,expr,15,c);mid(x+w/2,y+h/2+11,num,14,c);};\nconst s=61; tile(s,y,54,54,blue,m`$x^2$`,'4');tile(s+54,y,81,54,teal,m`$\\frac{bx}{2}$`,'6');tile(s+135,y,81,54,teal,m`$\\frac{bx}{2}$`,'6');fig.guide([s+135,y-8],[s+135,y+62],black.ink);\nmid(s+27,173,m`$x$ [2]`,15);mid(s+135,173,m`$b$ [6]`,15,teal);t(s-7,y+27,m`$x$ [2]`,14,blue,'end');\nfig.line([s+56,258],[s+214,258],teal.ink,1);fig.line([s+56,253],[s+56,263],teal.ink,1);fig.line([s+214,253],[s+214,263],teal.ink,1);mid(s+135,279,m`Two widths of $\\frac b2$ [3]`,15,teal);\nconst pieces=(x,corner)=>{tile(x,y,54,54,blue,m`$x^2$`,'4');tile(x+54,y,81,54,teal,m`$\\frac{bx}{2}$`,'6');tile(x,y+54,54,81,teal,m`$\\frac{bx}{2}$`,'6');mid(x+27,171,m`$x$ [2]`,15);mid(x+94.5,171,m`$\\frac b2$ [3]`,15);if(corner){tile(x+54,y+54,81,81,orange,m`$\\left(\\frac b2\\right)^2$`,'9');fig.rect({x,y,width:135,height:135,fill:'none',stroke:black.ink,rx:0});}else{fig.guide([x+54,y+135],[x+135,y+135],orange.ink);fig.guide([x+135,y+54],[x+135,y+135],orange.ink);mid(x+94.5,y+95,'Gap',15,orange);}};\npieces(430,false);pieces(744,true);fig.path([[405,211],[388,211],[388,281]],teal.ink,'none',1.5);fig.arrow([388,281],[425,281],teal.ink);fig.arrow([333,215],[342,215],neutral.ink);fig.arrow([659,215],[668,215],neutral.ink);\nfoot(20,339,'Cut the width in half; keep the area.');foot(346,339,'Turn one strip and slide it below.');foot(672,339,'Add the corner’s area to both sides.',orange);\nfig.rect({x:20,y:377,width:960,height:224,fill:'none',stroke:neutral.ink,rx:12});t(36,402,'04   Take Both Square Roots',17,black,'start','bold');\nt(40,437,m`$r=\\sqrt{c+\\left(\\frac b2\\right)^2}$`,21);t(40,469,m`Here $r=\\sqrt{25}=5$.`,17);t(40,510,m`$x=-\\frac b2\\pm r$`,21);t(40,543,m`$x=-3\\pm5$: $x=-8$ or $x=2$.`,17);\nfig.line([334,418],[334,572],neutral.ink,1);t(356,428,m`The square gives $r$; the signed side can be $-r$ or $r$.`,16);t(357,486,m`$x+\\frac b2$`,18);t(357,528,m`$x$`,18);fig.arrow([443,506],[942,506],neutral.ink);\nconst ticks=[477,690,903]; const up=[m`$-r$ [−5]`,m`$0$ [0]`,m`$r$ [5]`]; const down=[m`$-\\frac b2-r$ [−8]`,m`$-\\frac b2$ [−3]`,m`$-\\frac b2+r$ [2]`];ticks.forEach((p,i)=>{fig.line([p,498],[p,514],i===1?orange.ink:purple.ink,2);if(i!==1)fig.circle(p,506,4,purple.ink);mid(p,483,up[i],16,i===1?orange:purple);mid(p,534,down[i],16,i===1?orange:purple);});mid(690,570,m`Subtract the corner width $\\frac b2$ from each signed value.`,15,orange);\nt(20,630,'From Any Quadratic',20,black,'start','bold');t(239,630,m`$a\\ne0$`,17);\ncard(X[0],650,340,'05   Make the Leading Coefficient 1');card(X[1],650,340,'06   Add the Same Missing Corner');card(X[2],650,340,'07   Scale and Solve');\nmid(174,708,m`$ax^2+bx+c=0$`,20);const chip=(x,y,w,label,c)=>{fig.rect({x,y,width:w,height:40,fill:c.fill,stroke:c.ink,rx:5});mid(x+w/2,y+20,label,17,c);};\nchip(37,736,61,m`$ax^2$`,blue);chip(119,736,68,m`$bx$`,teal);chip(210,736,61,m`$c$`,neutral);mid(109,756,'+',15);mid(199,756,'+',15);mid(292,756,m`$=0$`,15);\n[67.5,153,240.5].forEach(p=>fig.arrow([p,782],[p,829],neutral.ink));mid(111,806,m`$\\div a$`,14);mid(203,806,m`$\\div a$`,14);mid(279,806,'move',14);\nchip(37,833,61,m`$x^2$`,blue);chip(119,833,68,m`$\\frac ba x$`,teal);chip(210,833,61,m`$-\\frac ca$`,neutral);mid(109,853,'+',15);mid(199,853,'=',15);\nmid(174,897,m`$x^2+\\frac ba x=-\\frac ca$`,19);foot(20,933,m`$2x^2+12x-32=0$`);foot(20,960,m`$x^2+6x=16$`);\nmid(500,708,m`Corner area: $\\left(\\frac{b}{2a}\\right)^2$`,17,orange);\nconst u=388,v=755;box(u,v,42,42,blue);box(u+42,v,54,42,teal);box(u,v+42,42,54,teal);box(u+42,v+42,54,54,orange);mid(u+21,v+21,m`$x^2$`,15,blue);mid(u+21,v-13,m`$x$`,15);mid(u+69,v-13,m`$\\frac{b}{2a}$`,15,orange);mid(u+69,v+69,'9',15,orange);fig.arrow([493,806],[521,806],neutral.ink);mid(579,789,'New Area',14);mid(579,819,m`$-\\frac ca+\\left(\\frac{b}{2a}\\right)^2$`,17);\nmid(500,886,m`$\\left(x+\\frac{b}{2a}\\right)^2=\\frac{b^2-4ac}{4a^2}$`,19);foot(346,924,m`$(x+3)^2=16+9=25$`);foot(346,958,'The corner width still sets the shift.',orange);\nmid(826,706,m`Multiply both areas by $4a^2$.`,15);mid(826,736,m`$(2ax+b)^2=\\Delta,\\quad \\Delta=b^2-4ac$`,18);mid(826,774,m`$2ax+b$`,17);fig.arrow([808,788],[766,809],purple.ink);fig.arrow([844,788],[886,809],purple.ink);mid(752,829,m`$-\\sqrt{\\Delta}$`,18,purple);mid(900,829,m`$+\\sqrt{\\Delta}$`,18,purple);\nfig.rect({x:692,y:854,width:268,height:53,fill:purple.fill,stroke:purple.ink,rx:8});mid(826,880,m`$x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}$`,22,purple);mid(826,927,m`$x=\\frac{-12\\pm20}{4}$`,18);mid(826,959,m`$x=-8$ or $x=2$`,17);\nt(21,1018,m`The tiles show a positive corner width. The square identity holds for either sign; if $\\Delta<0$, there are no real roots.`,15,neutral);",
+    "title": ""
+   },
+   "renderMs": 443.48320900000715,
+   "atSeconds": 95.8
+  },
+  {
+   "type": "done",
+   "charsPerSecond": 124,
+   "atSeconds": 95.8
+  },
+  {
+   "type": "record",
+   "output": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Complete the Square to Find the Roots\",\n  \"height\": 1045,\n  \"program\": \"const {blue,teal,orange,purple,neutral,black}=colors; const m=String.raw; const t=(x,y,s,z=16,c=black,a='start',b)=>fig.text(x,y,s,z,c.ink,a,b); const mid=(x,y,s,z=16,c=black)=>t(x,y,s,z,c,'middle'); const box=(x,y,width,height,c)=>fig.rect({x,y,width,height,fill:c.fill,stroke:c.ink,rx:0}); const card=(x,y,hh,s)=>{fig.rect({x,y,width:308,height:hh,fill:'none',stroke:neutral.ink,rx:12});t(x+16,y+24,s,17,black,'start','bold');}; const foot=(x,y,s,c=neutral)=>mid(x+154,y,s,14,c); const X=[20,346,672];\\nt(20,21,'Worked Example',15,black,'start','bold'); t(153,21,'A square plus six times its side has area 16. Brackets show the example’s lengths.',16); t(20,44,'Follow the missing corner: its area completes the square; its width sets the shift.',15,orange);\\ncard(X[0],64,295,'01   Cut the Rectangle');card(X[1],64,295,'02   Move One Strip');card(X[2],64,295,'03   Add the Missing Corner');\\nmid(174,112,m`$x^2+bx=c$`,20);mid(174,141,m`$x^2+6x=16$`,17);\\nmid(500,112,m`$x^2+\\\\frac{bx}{2}+\\\\frac{bx}{2}=c$`,19);mid(500,141,m`$4+6+6=16$`,17);\\nmid(826,112,m`$\\\\left(x+\\\\frac b2\\\\right)^2=c+\\\\left(\\\\frac b2\\\\right)^2$`,19);mid(826,141,m`$(2+3)^2=16+9$`,17);\\nconst y=189; const tile=(x,y,w,h,c,expr,num)=>{box(x,y,w,h,c);mid(x+w/2,y+h/2-9,expr,15,c);mid(x+w/2,y+h/2+11,num,14,c);};\\nconst s=61; tile(s,y,54,54,blue,m`$x^2$`,'4');tile(s+54,y,81,54,teal,m`$\\\\frac{bx}{2}$`,'6');tile(s+135,y,81,54,teal,m`$\\\\frac{bx}{2}$`,'6');fig.guide([s+135,y-8],[s+135,y+62],black.ink);\\nmid(s+27,173,m`$x$ [2]`,15);mid(s+135,173,m`$b$ [6]`,15,teal);t(s-7,y+27,m`$x$ [2]`,14,blue,'end');\\nfig.line([s+56,258],[s+214,258],teal.ink,1);fig.line([s+56,253],[s+56,263],teal.ink,1);fig.line([s+214,253],[s+214,263],teal.ink,1);mid(s+135,279,m`Two widths of $\\\\frac b2$ [3]`,15,teal);\\nconst pieces=(x,corner)=>{tile(x,y,54,54,blue,m`$x^2$`,'4');tile(x+54,y,81,54,teal,m`$\\\\frac{bx}{2}$`,'6');tile(x,y+54,54,81,teal,m`$\\\\frac{bx}{2}$`,'6');mid(x+27,171,m`$x$ [2]`,15);mid(x+94.5,171,m`$\\\\frac b2$ [3]`,15);if(corner){tile(x+54,y+54,81,81,orange,m`$\\\\left(\\\\frac b2\\\\right)^2$`,'9');fig.rect({x,y,width:135,height:135,fill:'none',stroke:black.ink,rx:0});}else{fig.guide([x+54,y+135],[x+135,y+135],orange.ink);fig.guide([x+135,y+54],[x+135,y+135],orange.ink);mid(x+94.5,y+95,'Gap',15,orange);}};\\npieces(430,false);pieces(744,true);fig.path([[405,211],[388,211],[388,281]],teal.ink,'none',1.5);fig.arrow([388,281],[425,281],teal.ink);fig.arrow([333,215],[342,215],neutral.ink);fig.arrow([659,215],[668,215],neutral.ink);\\nfoot(20,339,'Cut the width in half; keep the area.');foot(346,339,'Turn one strip and slide it below.');foot(672,339,'Add the corner’s area to both sides.',orange);\\nfig.rect({x:20,y:377,width:960,height:224,fill:'none',stroke:neutral.ink,rx:12});t(36,402,'04   Take Both Square Roots',17,black,'start','bold');\\nt(40,437,m`$r=\\\\sqrt{c+\\\\left(\\\\frac b2\\\\right)^2}$`,21);t(40,469,m`Here $r=\\\\sqrt{25}=5$.`,17);t(40,510,m`$x=-\\\\frac b2\\\\pm r$`,21);t(40,543,m`$x=-3\\\\pm5$: $x=-8$ or $x=2$.`,17);\\nfig.line([334,418],[334,572],neutral.ink,1);t(356,428,m`The square gives $r$; the signed side can be $-r$ or $r$.`,16);t(357,486,m`$x+\\\\frac b2$`,18);t(357,528,m`$x$`,18);fig.arrow([443,506],[942,506],neutral.ink);\\nconst ticks=[477,690,903]; const up=[m`$-r$ [−5]`,m`$0$ [0]`,m`$r$ [5]`]; const down=[m`$-\\\\frac b2-r$ [−8]`,m`$-\\\\frac b2$ [−3]`,m`$-\\\\frac b2+r$ [2]`];ticks.forEach((p,i)=>{fig.line([p,498],[p,514],i===1?orange.ink:purple.ink,2);if(i!==1)fig.circle(p,506,4,purple.ink);mid(p,483,up[i],16,i===1?orange:purple);mid(p,534,down[i],16,i===1?orange:purple);});mid(690,570,m`Subtract the corner width $\\\\frac b2$ from each signed value.`,15,orange);\\nt(20,630,'From Any Quadratic',20,black,'start','bold');t(239,630,m`$a\\\\ne0$`,17);\\ncard(X[0],650,340,'05   Make the Leading Coefficient 1');card(X[1],650,340,'06   Add the Same Missing Corner');card(X[2],650,340,'07   Scale and Solve');\\nmid(174,708,m`$ax^2+bx+c=0$`,20);const chip=(x,y,w,label,c)=>{fig.rect({x,y,width:w,height:40,fill:c.fill,stroke:c.ink,rx:5});mid(x+w/2,y+20,label,17,c);};\\nchip(37,736,61,m`$ax^2$`,blue);chip(119,736,68,m`$bx$`,teal);chip(210,736,61,m`$c$`,neutral);mid(109,756,'+',15);mid(199,756,'+',15);mid(292,756,m`$=0$`,15);\\n[67.5,153,240.5].forEach(p=>fig.arrow([p,782],[p,829],neutral.ink));mid(111,806,m`$\\\\div a$`,14);mid(203,806,m`$\\\\div a$`,14);mid(279,806,'move',14);\\nchip(37,833,61,m`$x^2$`,blue);chip(119,833,68,m`$\\\\frac ba x$`,teal);chip(210,833,61,m`$-\\\\frac ca$`,neutral);mid(109,853,'+',15);mid(199,853,'=',15);\\nmid(174,897,m`$x^2+\\\\frac ba x=-\\\\frac ca$`,19);foot(20,933,m`$2x^2+12x-32=0$`);foot(20,960,m`$x^2+6x=16$`);\\nmid(500,708,m`Corner area: $\\\\left(\\\\frac{b}{2a}\\\\right)^2$`,17,orange);\\nconst u=388,v=755;box(u,v,42,42,blue);box(u+42,v,54,42,teal);box(u,v+42,42,54,teal);box(u+42,v+42,54,54,orange);mid(u+21,v+21,m`$x^2$`,15,blue);mid(u+21,v-13,m`$x$`,15);mid(u+69,v-13,m`$\\\\frac{b}{2a}$`,15,orange);mid(u+69,v+69,'9',15,orange);fig.arrow([493,806],[521,806],neutral.ink);mid(579,789,'New Area',14);mid(579,819,m`$-\\\\frac ca+\\\\left(\\\\frac{b}{2a}\\\\right)^2$`,17);\\nmid(500,886,m`$\\\\left(x+\\\\frac{b}{2a}\\\\right)^2=\\\\frac{b^2-4ac}{4a^2}$`,19);foot(346,924,m`$(x+3)^2=16+9=25$`);foot(346,958,'The corner width still sets the shift.',orange);\\nmid(826,706,m`Multiply both areas by $4a^2$.`,15);mid(826,736,m`$(2ax+b)^2=\\\\Delta,\\\\quad \\\\Delta=b^2-4ac$`,18);mid(826,774,m`$2ax+b$`,17);fig.arrow([808,788],[766,809],purple.ink);fig.arrow([844,788],[886,809],purple.ink);mid(752,829,m`$-\\\\sqrt{\\\\Delta}$`,18,purple);mid(900,829,m`$+\\\\sqrt{\\\\Delta}$`,18,purple);\\nfig.rect({x:692,y:854,width:268,height:53,fill:purple.fill,stroke:purple.ink,rx:8});mid(826,880,m`$x=\\\\frac{-b\\\\pm\\\\sqrt{b^2-4ac}}{2a}$`,22,purple);mid(826,927,m`$x=\\\\frac{-12\\\\pm20}{4}$`,18);mid(826,959,m`$x=-8$ or $x=2$`,17);\\nt(21,1018,m`The tiles show a positive corner width. The square identity holds for either sign; if $\\\\Delta<0$, there are no real roots.`,15,neutral);\"\n}",
+   "usage": {
+    "input_tokens": 1655,
+    "input_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "cache_write_tokens_details": {
+      "ttl_30m_tokens": 0,
+      "ttl_12h_tokens": 0
+     }
+    },
+    "output_tokens": 4082,
+    "output_tokens_details": {
+     "reasoning_tokens": 1385
+    },
+    "total_tokens": 5737,
+    "attribution": {
+     "items": {
+      "msg_06ef7f303d641bd8016b116787a19487d2bc2ed6b47107ea65": {
+       "input_tokens": 134,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0,
+       "content": [
+        {
+         "input_tokens": 134,
+         "cached_tokens": 0,
+         "cache_write_tokens": 0,
+         "output_tokens": 0
+        }
+       ]
+      },
+      "msg_06ef7f303d641bd8016b1167b4e8d887d28023d8b1e11d88de": {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 2697,
+       "content": [
+        {
+         "input_tokens": 0,
+         "cached_tokens": 0,
+         "cache_write_tokens": 0,
+         "output_tokens": 2697
+        }
+       ]
+      },
+      "rs_06ef7f303d641bd8016b116799de8c87d2b5c7a18d33846876": {
+       "input_tokens": 2,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 516
+      },
+      "rs_06ef7f303d641bd8016b1167aa177087d2b69f6e90d9547121": {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 518
+      },
+      "rs_06ef7f303d641bd8016b1167b4cee887d28cf2cdd2349fbb03": {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 351
+      }
+     },
+     "request_fields": {
+      "instructions": {
+       "input_tokens": 1519,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     }
+    }
+   },
+   "atSeconds": 95.8
+  }
+ ]
+}

@@ -7,7 +7,8 @@
   "retry-b": "Retry B, softer defects reported",
   "retry-a--replay": "Retry A, redrawn offline with the later renderer",
   "retry-c": "Retry C, after the two repairs",
-  "retry-d": "Retry D, after the two repairs"
+  "retry-d": "Retry D, after the two repairs",
+  "retry-live": "Automatic redraw in the live draw path"
  },
  "plan": {
   "recorded": "2026-12-03 UTC, before any retry draw of this study",
@@ -78,5 +79,21 @@
   "answer": "Hard and softer (Recommended)",
   "meaning": "One automatic redraw for no figure, a printed NaN or a label across its frame border, and also for overlaps, crossed labels, shrunk formulas, slash divisions and long headlines. The first figure shows at the usual time and is replaced only when the redraw is better by the check.",
   "notJudged": "The reader has not judged any retried figure."
+ },
+ "liveCheck": {
+  "date": "2026-12-03",
+  "what": "Four first draws sent through the running server's review-room turn (1dc41c7), Sol, with the prompts eq-quadratic, sb-em, sb-fem and sb-qr. Each event stream is in live/.",
+  "result": [
+   "Two draws had no defect and were not redrawn (55 s and 96 s).",
+   "sb-em: one softer defect (a formula drawn at 94% of its size). The redraw took 7.5 s and 254 output tokens; no defect left; kept.",
+   "sb-fem: three softer defects (a sum on a sentence and on two tick labels). The redraw took 21.7 s and 1,004 output tokens; no defect left; kept.",
+   "In this path Sol answered both reports with an edit of the program (editVector, one and several find-and-put pairs), not a whole new program. The first draws took 73 s and 67 s and about 3,000 to 3,400 output tokens."
+  ],
+  "limit": "Four draws. The study runner's retries (30 to 48 s) sent whole programs; the live path permits edits, so its redraws were shorter. Two cases do not fix a typical time.",
+  "pixels": [
+   "sb-fem, Claude's reading: in the first figure the lower limit of the sum lies on the sentence under it and its upper limit touches the axis numbers. In the redraw the chart is shorter, the sum has its own room and the sentence is clear below it. Better.",
+   "sb-em, Claude's reading: no visible gain. The renderer had drawn one formula at 94% of its size. Sol answered by writing it at size 13 in place of 15, which is 87%. The check then found nothing, because the renderer no longer shrank it. The figure is not worse to read, but the report caused a smaller formula."
+  ],
+  "change": "After this case a formula drawn at 90% or more of its size is not reported, and the message for a visible shrink says to give the formula room and keep its size (it had offered 'or write it at a smaller size')."
  }
 }

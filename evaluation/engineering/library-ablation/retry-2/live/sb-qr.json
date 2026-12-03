@@ -1,0 +1,112 @@
+{
+ "prompt": "sb-qr",
+ "passage": "Make a storyboard that explains QR factorization of a 2×2 matrix by Gram–Schmidt, geometrically. Go step by step: the two original columns as arrows, normalizing the first, removing its shadow from the second, normalizing what is left, reading the entries of R off those steps, and checking that Q times R rebuilds the original columns. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.",
+ "events": [
+  {
+   "type": "context",
+   "provider": "direct",
+   "model": "gpt-6.2-sol",
+   "revision": "e0d84603e55a",
+   "prompt": "{\"recent\": [], \"scene\": [], \"text\": \"Make a storyboard that explains QR factorization of a 2×2 matrix by Gram–Schmidt, geometrically. Go step by step: the two original columns as arrows, normalizing the first, removing its shadow from the second, normalizing what is left, reading the entries of R off those steps, and checking that Q times R rebuilds the original columns. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.\", \"drawing_mode\": \"compact\"}",
+   "instructions": "Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a Title Case headline of at most 50 characters, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.\n\nSend one JSON object and stop: {\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Short Title Case Lesson\",\"height\":600,\"program\":\"JavaScript\"}. The renderer shows the headline above the figure, so the program starts with the evidence. Use Unicode in the headline and typeset math with $...$ in body labels.\n\nThe program draws on a canvas 1000 units wide and height units tall (180–1800). x increases rightward and y downward. w and h hold the canvas size. Colors: colors.blue, teal, orange, purple, red, neutral and black each have .ink for marks and text and .fill for tinted areas.\n\nDrawing calls. A color argument is a palette entry such as colors.orange, or its .ink or .fill.\n- fig.text(x,y,label,size,color,anchor,weight) centers the label vertically on y. anchor is \"start\", \"middle\" or \"end\". Pass weight \"bold\" for a title. A character is about 0.55·size wide. A phrase is drawn at size 14 or larger.\n- fig.textBox([left,top,width,height],text,{size,color,weight,align}) wraps and fits text inside its rectangle, centered vertically. align is left, center or right.\n- fig.line(a,b,color,width), fig.arrow(a,b,color) and the dashed fig.guide(a,b,color) join [x,y] points.\n- fig.rect({x,y,width,height,fill,stroke,rx}), fig.circle(x,y,r,color) for a disc, and fig.path(points,stroke,fill,width), where fill \"none\" leaves an open line.\n- const a=fig.box([left,top,width,height],label,color) draws a tinted rounded box with the label fitted inside, and const n=fig.node([x,y],label,color,r) a labeled circle. fig.link(a,b,color,label) draws an arrow between two boxes, nodes or points that stops at their edges, with an optional label beside it.\n- draw(tag,attrs,label) emits one literal SVG shape: path, polygon, polyline, rect, circle, ellipse, line or text.\n\nCharts: const f=fig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],title,xLabel,yLabel,xTicks,yTicks}) draws the heading, grid, ticks and axis labels inside its rectangle, which is at least 180 wide and 135 tall. It returns drawing in data coordinates: f.at(x,y) is the canvas point; f.line, f.arrow, f.guide and f.path take data points; f.curve(fn,lo,hi,color) plots a function; f.step(points,color) holds a value between events; f.band(a,b,lo,hi,fill) shades between two functions or levels. fig.frame([left,top,width,height],[xmin,xmax],[ymin,ymax]) returns the same drawing without axes.\n\nMatched views: add \"views\":[{\"label\":\"Before\"},{\"label\":\"After\"}] with two to four entries to run the program once per view, side by side under each label. Inside the program, view is the current entry, and w and h are the size of one view: w is 446, 288 or 209 for two, three or four views and h is height−36. Place every mark relative to w and h.\n\n3D: const p=fig.space3d([left,top,width,height],[[xmin,ymin,zmin],[xmax,ymax,zmax]]) is an equal-scale projection with p.at(point), p.line(a,b,color,width), p.arrow(a,b,color), p.path(points,stroke,fill) and p.label(point,text,color).\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Match key symbols to the drawing.** When a key explains unfamiliar marks, place each mark beside its short meaning. Give the key a distinct place and use consistent treatment for equivalent entries.\n- **Keep extra annotations that add evidence.** Use one shared explanation when the headings, scale, or marks already show the relationship. Add a repeated label, bracket, or inset when it helps answer an important question that the main view leaves unclear.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n- **Attach every sentence to what it explains.** Put text beside its mark, or inside one framed region with a heading. Keep a text block to two short lines. Leave no paragraph floating in open space.\n- **Give panel titles Title Case and separation.** Write each panel or chart title in Title Case. Separate neighboring titles with a frame, a rule, or clear space. Let text use the room it has.\n- **Keep compared colors far apart.** Give series or states that the reader compares clearly different colors. Never pair red with orange.\n- **Give each color one meaning.** A color names one role in a figure. Text takes that color only when it refers to that mark. Keep red for an error, a loss, or a warning.\n- **Draw computed curves smooth.** Sample a curve from a formula or simulation finely enough that no corner shows. Keep measured data at its own points.\n- **Put an event label on its moment.** Center a label for a moment on its marker line, or tie it to the line with a tick. Use a bracket for a span.\n- **Keep phrases at reading size.** Write a phrase or sentence at size 14 or larger. A single number or symbol can be smaller.\n- **Keep the headline on one line.** Write a headline of at most 50 characters.\n- **Typeset division as a fraction.** In an equation write $\\frac{a}{b}$. Use a slash only between two plain numbers, two single symbols, or units.\n- **State the worked example in plain words.** Say first what the thing is and what the reader will follow. Put each number on the part of the picture it belongs to. Keep a definition that needs symbols for the frame that uses it.\n- **Keep each equation whole and inside its frame.** Give an equation its own line inside its frame. Leave room above and below a sum, an integral or a fraction. Keep it typeset.\n",
+   "local": false,
+   "atSeconds": 0.0
+  },
+  {
+   "type": "modelText",
+   "atSeconds": 25.5
+  },
+  {
+   "type": "command",
+   "command": {
+    "op": "panel",
+    "id": "main",
+    "kind": "vector",
+    "headline": "QR Factorization: Follow the Shadow",
+    "height": 688,
+    "program": "const B=colors.blue,T=colors.teal,O=colors.orange,N=colors.neutral,K=colors.black; const A=[3,4], C=[-1,7], U=[-4,3], e=[0.6,0.8], f=[-0.8,0.6], zero=[0,0]; function card(i,title,sub){const x=18+325*(i%3), y=8+338*Math.floor(i/3);fig.rect({x,y,width:314,height:326,fill:'#ffffff',stroke:N.fill,rx:12});const t=(a,b,s,z=16,c=K,anchor='start',weight)=>fig.text(x+a,y+b,s,z,c,anchor,weight);t(15,23,String(i+1).padStart(2,'0'),14,N,'start','bold');t(46,23,title,19,K,'start','bold');t(15,49,sub,14);return {x,y,t};} function plane(c){const {x,y,t}=c;const p=([a,b])=>[x+143+23*a,y+238-23*b];fig.line([x+24,y+238],[x+289,y+238],N.fill,1.5);fig.line([x+143,y+62],[x+143,y+250],N.fill,1.5);for(let i=-5;i<=6;i++){if(i)fig.line([x+143+23*i,y+235],[x+143+23*i,y+241],N.fill,1);}for(let j=1;j<=7;j++)fig.line([x+140,y+238-23*j],[x+146,y+238-23*j],N.fill,1);t(291,247,'$x$',13,N,'end');t(134,67,'$y$',13,N,'end');t(136,249,'$0$',12,N,'end');fig.circle(...p(zero),2.5,K);return {p,arr:(a,b,col)=>fig.arrow(p(a),p(b),col),dash:(a,b,col=N)=>fig.guide(p(a),p(b),col)};} function foot(c,s1,s2,col=K){fig.line([c.x+14,c.y+261],[c.x+300,c.y+261],N.fill,1);c.t(157,281,s1,17,col,'middle');c.t(157,307,s2,14,K,'middle');} function corner(g){const p=g.p(A);fig.path([[p[0]-6,p[1]+8],[p[0]-14,p[1]+2],[p[0]-8,p[1]-6]],T,'none',1.5);} {const c=card(0,'Start With Two Columns','Draw both columns from the origin.');const g=plane(c);g.arr(zero,A,B);g.arr(zero,C,O);c.t(116,78,'$a_2=(-1,7)$',16,O,'end');c.t(221,145,'$a_1=(3,4)$',16,B);foot(c,'$A=\\\\begin{bmatrix}3&-1\\\\\\\\4&7\\\\end{bmatrix}$','The first column sets the first direction.');} {const c=card(1,'Normalize the First Column','Keep its direction; make its length 1.');const g=plane(c);g.arr(zero,C,O);g.dash(e,A,B);g.arr(zero,e,B);c.t(113,78,'$a_2$',16,O,'end');c.t(219,145,'$a_1$',16,B);c.t(169,216,'$q_1$',17,B);foot(c,'$q_1=\\\\frac{a_1}{5}=(\\\\frac{3}{5},\\\\frac{4}{5})$','The length we divided out is 5.',B);} {const c=card(2,'Remove the Shadow','Project onto the first direction, then subtract.');const g=plane(c);g.arr(zero,C,O);g.arr(zero,A,B);g.arr(A,C,T);corner(g);c.t(114,78,'$a_2$',16,O,'end');c.t(219,147,'$5q_1$',17,B);c.t(183,106,'Leftover',14,T);c.t(215,168,'Shadow',14,B);foot(c,'$u=a_2-5q_1=(-4,3)$','$q_1\\\\cdot a_2=5$ gives the shadow length.',T);} {const c=card(3,'Normalize the Leftover','Move it to the origin, then make it unit length.');const g=plane(c);g.dash(U,C);g.dash(f,U,T);g.arr(A,C,T);g.arr(zero,f,T);g.arr(zero,e,B);c.t(49,159,'$u$',16,T,'end');c.t(177,100,'Same leftover',14,T);c.t(116,219,'$q_2$',16,T,'end');c.t(166,217,'$q_1$',16,B);foot(c,'$q_2=\\\\frac{u}{5}=(-\\\\frac{4}{5},\\\\frac{3}{5})$','$q_1$ and $q_2$ are unit arrows at right angles.',T);} {const c=card(4,'Read Off the Factors','Q holds directions; R holds their weights.');const t=c.t;t(157,89,'$Q=[q_1\\\\;q_2]=\\\\frac{1}{5}\\\\begin{bmatrix}3&-4\\\\\\\\4&3\\\\end{bmatrix}$',19,K,'middle');fig.line([c.x+14,c.y+118],[c.x+300,c.y+118],N.fill,1);t(157,154,'$R=\\\\begin{bmatrix}5&5\\\\\\\\0&5\\\\end{bmatrix}$',22,K,'middle');t(183,194,'Column 1',14,K,'middle','bold');t(257,194,'Column 2',14,K,'middle','bold');t(17,226,'Along $q_1$',16,B);t(183,226,'5 (length)',14,B,'middle');t(257,226,'5 (shadow)',14,B,'middle');t(17,254,'Along $q_2$',16,T);t(183,254,'0',16,T,'middle');t(257,254,'5 (leftover)',14,T,'middle');fig.line([c.x+14,c.y+276],[c.x+300,c.y+276],N.fill,1);t(157,300,'Column 1 needs no $q_2$ component.',14,K,'middle');} {const c=card(5,'Rebuild the Columns','Use each column of R as a recipe.');const g=plane(c);g.arr(zero,C,O);g.arr(zero,A,B);g.arr(A,C,T);c.t(109,78,'$a_2$',16,O,'end');c.t(217,145,'$a_1=5q_1$',16,B);c.t(178,106,'$5q_2$',17,T);c.t(214,173,'Same shadow',14,B);fig.line([c.x+14,c.y+261],[c.x+300,c.y+261],N.fill,1);c.t(157,280,'$5q_1+0q_2=(3,4)=a_1$',17,K,'middle');c.t(157,306,'$5q_1+5q_2=(-1,7)=a_2$',17,K,'middle');}",
+    "title": ""
+   },
+   "renderMs": 390.5507919999991,
+   "atSeconds": 54.9
+  },
+  {
+   "type": "done",
+   "charsPerSecond": 137,
+   "atSeconds": 55.0
+  },
+  {
+   "type": "record",
+   "output": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"QR Factorization: Follow the Shadow\",\n  \"height\": 688,\n  \"program\": \"const B=colors.blue,T=colors.teal,O=colors.orange,N=colors.neutral,K=colors.black; const A=[3,4], C=[-1,7], U=[-4,3], e=[0.6,0.8], f=[-0.8,0.6], zero=[0,0]; function card(i,title,sub){const x=18+325*(i%3), y=8+338*Math.floor(i/3);fig.rect({x,y,width:314,height:326,fill:'#ffffff',stroke:N.fill,rx:12});const t=(a,b,s,z=16,c=K,anchor='start',weight)=>fig.text(x+a,y+b,s,z,c,anchor,weight);t(15,23,String(i+1).padStart(2,'0'),14,N,'start','bold');t(46,23,title,19,K,'start','bold');t(15,49,sub,14);return {x,y,t};} function plane(c){const {x,y,t}=c;const p=([a,b])=>[x+143+23*a,y+238-23*b];fig.line([x+24,y+238],[x+289,y+238],N.fill,1.5);fig.line([x+143,y+62],[x+143,y+250],N.fill,1.5);for(let i=-5;i<=6;i++){if(i)fig.line([x+143+23*i,y+235],[x+143+23*i,y+241],N.fill,1);}for(let j=1;j<=7;j++)fig.line([x+140,y+238-23*j],[x+146,y+238-23*j],N.fill,1);t(291,247,'$x$',13,N,'end');t(134,67,'$y$',13,N,'end');t(136,249,'$0$',12,N,'end');fig.circle(...p(zero),2.5,K);return {p,arr:(a,b,col)=>fig.arrow(p(a),p(b),col),dash:(a,b,col=N)=>fig.guide(p(a),p(b),col)};} function foot(c,s1,s2,col=K){fig.line([c.x+14,c.y+261],[c.x+300,c.y+261],N.fill,1);c.t(157,281,s1,17,col,'middle');c.t(157,307,s2,14,K,'middle');} function corner(g){const p=g.p(A);fig.path([[p[0]-6,p[1]+8],[p[0]-14,p[1]+2],[p[0]-8,p[1]-6]],T,'none',1.5);} {const c=card(0,'Start With Two Columns','Draw both columns from the origin.');const g=plane(c);g.arr(zero,A,B);g.arr(zero,C,O);c.t(116,78,'$a_2=(-1,7)$',16,O,'end');c.t(221,145,'$a_1=(3,4)$',16,B);foot(c,'$A=\\\\\\\\begin{bmatrix}3&-1\\\\\\\\\\\\\\\\4&7\\\\\\\\end{bmatrix}$','The first column sets the first direction.');} {const c=card(1,'Normalize the First Column','Keep its direction; make its length 1.');const g=plane(c);g.arr(zero,C,O);g.dash(e,A,B);g.arr(zero,e,B);c.t(113,78,'$a_2$',16,O,'end');c.t(219,145,'$a_1$',16,B);c.t(169,216,'$q_1$',17,B);foot(c,'$q_1=\\\\\\\\frac{a_1}{5}=(\\\\\\\\frac{3}{5},\\\\\\\\frac{4}{5})$','The length we divided out is 5.',B);} {const c=card(2,'Remove the Shadow','Project onto the first direction, then subtract.');const g=plane(c);g.arr(zero,C,O);g.arr(zero,A,B);g.arr(A,C,T);corner(g);c.t(114,78,'$a_2$',16,O,'end');c.t(219,147,'$5q_1$',17,B);c.t(183,106,'Leftover',14,T);c.t(215,168,'Shadow',14,B);foot(c,'$u=a_2-5q_1=(-4,3)$','$q_1\\\\\\\\cdot a_2=5$ gives the shadow length.',T);} {const c=card(3,'Normalize the Leftover','Move it to the origin, then make it unit length.');const g=plane(c);g.dash(U,C);g.dash(f,U,T);g.arr(A,C,T);g.arr(zero,f,T);g.arr(zero,e,B);c.t(49,159,'$u$',16,T,'end');c.t(177,100,'Same leftover',14,T);c.t(116,219,'$q_2$',16,T,'end');c.t(166,217,'$q_1$',16,B);foot(c,'$q_2=\\\\\\\\frac{u}{5}=(-\\\\\\\\frac{4}{5},\\\\\\\\frac{3}{5})$','$q_1$ and $q_2$ are unit arrows at right angles.',T);} {const c=card(4,'Read Off the Factors','Q holds directions; R holds their weights.');const t=c.t;t(157,89,'$Q=[q_1\\\\\\\\;q_2]=\\\\\\\\frac{1}{5}\\\\\\\\begin{bmatrix}3&-4\\\\\\\\\\\\\\\\4&3\\\\\\\\end{bmatrix}$',19,K,'middle');fig.line([c.x+14,c.y+118],[c.x+300,c.y+118],N.fill,1);t(157,154,'$R=\\\\\\\\begin{bmatrix}5&5\\\\\\\\\\\\\\\\0&5\\\\\\\\end{bmatrix}$',22,K,'middle');t(183,194,'Column 1',14,K,'middle','bold');t(257,194,'Column 2',14,K,'middle','bold');t(17,226,'Along $q_1$',16,B);t(183,226,'5 (length)',14,B,'middle');t(257,226,'5 (shadow)',14,B,'middle');t(17,254,'Along $q_2$',16,T);t(183,254,'0',16,T,'middle');t(257,254,'5 (leftover)',14,T,'middle');fig.line([c.x+14,c.y+276],[c.x+300,c.y+276],N.fill,1);t(157,300,'Column 1 needs no $q_2$ component.',14,K,'middle');} {const c=card(5,'Rebuild the Columns','Use each column of R as a recipe.');const g=plane(c);g.arr(zero,C,O);g.arr(zero,A,B);g.arr(A,C,T);c.t(109,78,'$a_2$',16,O,'end');c.t(217,145,'$a_1=5q_1$',16,B);c.t(178,106,'$5q_2$',17,T);c.t(214,173,'Same shadow',14,B);fig.line([c.x+14,c.y+261],[c.x+300,c.y+261],N.fill,1);c.t(157,280,'$5q_1+0q_2=(3,4)=a_1$',17,K,'middle');c.t(157,306,'$5q_1+5q_2=(-1,7)=a_2$',17,K,'middle');}\"\n}",
+   "usage": {
+    "input_tokens": 1653,
+    "input_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "cache_write_tokens_details": {
+      "ttl_30m_tokens": 0,
+      "ttl_12h_tokens": 0
+     }
+    },
+    "output_tokens": 2469,
+    "output_tokens_details": {
+     "reasoning_tokens": 724
+    },
+    "total_tokens": 4122,
+    "attribution": {
+     "items": {
+      "msg_017e3e1894a11fc5016b11678823d487d2aeb91a0ea5d6dc90": {
+       "input_tokens": 132,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0,
+       "content": [
+        {
+         "input_tokens": 132,
+         "cached_tokens": 0,
+         "cache_write_tokens": 0,
+         "output_tokens": 0
+        }
+       ]
+      },
+      "msg_017e3e1894a11fc5016b11679fd12887d29cb185c2732465ea": {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 1745,
+       "content": [
+        {
+         "input_tokens": 0,
+         "cached_tokens": 0,
+         "cache_write_tokens": 0,
+         "output_tokens": 1745
+        }
+       ]
+      },
+      "rs_017e3e1894a11fc5016b1167998bc087d2aacc8ad4ee6fae5b": {
+       "input_tokens": 2,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 516
+      },
+      "rs_017e3e1894a11fc5016b11679fd12c87d2a8e74683a1f2e30b": {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 208
+      }
+     },
+     "request_fields": {
+      "instructions": {
+       "input_tokens": 1519,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     }
+    }
+   },
+   "atSeconds": 55.0
+  }
+ ]
+}
