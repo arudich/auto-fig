@@ -5,7 +5,10 @@ const ARMS={studio:'Studio contract (refined core + approved rules)',current:'Bl
 const MODELS={claude:'Claude',sol:'Sol'};
 // A study can draw an arm of its own, such as a frozen earlier contract. It is shown under the study's label or its own name.
 const armName=a=>data?.notes?.armLabels?.[a]||ARMS[a]||a;
-const armsOf=runs=>[...new Set([...Object.keys(ARMS),...runs.map(r=>r.arm)])].filter(a=>runs.some(r=>r.arm===a));
+// Arms in the order the study's notes give, if they give one, then the built-in ones, then any other.
+const armsOf=runs=>[...new Set([...(data?.notes?.armOrder||[]),...Object.keys(ARMS),...runs.map(r=>r.arm)])].filter(a=>runs.some(r=>r.arm===a));
+// The summary can count several arms as one row, such as the tries of one redraw arm.
+const groupOf=arm=>data?.notes?.armGroups?.[arm]||arm;
 const GRADES={clear:'clear',harder:'harder to read',missing:'missing evidence',none:'no figure'};
 const median=v=>{const s=[...v].sort((a,b)=>a-b);return s.length?(s[(s.length-1)>>1]+s[s.length>>1])/2:null;};
 const fmt=n=>n==null?'—':Math.round(n).toLocaleString('en-US');
@@ -35,11 +38,11 @@ async function load(study){
 
 function summary(){
   const live=data.runs.filter(r=>!r.replayOf), grades=data.notes.grades||{};
-  const arms=armsOf(live);
+  const arms=[...new Set(armsOf(live).map(groupOf))];
   const rows=[];
   for(const model of Object.keys(MODELS))for(const arm of arms){
-    const v=live.filter(r=>r.model===model&&r.arm===arm);if(!v.length)continue;
-    const replayed=data.runs.filter(r=>r.replayOf&&r.model===model&&r.arm===arm&&r.figure).length;
+    const v=live.filter(r=>r.model===model&&groupOf(r.arm)===arm);if(!v.length)continue;
+    const replayed=data.runs.filter(r=>r.replayOf&&r.model===model&&groupOf(r.arm)===arm&&r.figure).length;
     const cost=v.filter(r=>r.costUsd!=null).map(r=>r.costUsd);
     rows.push({model,arm,n:v.length,figures:v.filter(r=>r.figure).length,replayed,
       clear:v.filter(r=>grades[r.run]?.grade==='clear').length,graded:v.filter(r=>grades[r.run]).length,
@@ -61,7 +64,7 @@ function summary(){
   const head=el('tr',{},...['Drawer','Contract','Figure drawn',...(redrawn?['Flagged places fixed (machine check)']:[]),...(edited?['Answered with an edit']:[]),'After renderer fixes (offline replay)','Clear (my reading)','Your glance score (out of 5)','Seconds','Output tokens','Input tokens','Code characters','Claude cost per draw'].map(t=>el('th',{textContent:t})));
   const fixed=r=>r.redraws?`${r.fixed} of ${r.asked}`+(r.added?` · ${r.added} new`:''):r.checked?`${r.flagged} flagged`:'—';
   $('summary').replaceChildren(head,...rows.map((r,i)=>el('tr',{className:r.model+(i&&rows[i-1].model!==r.model?' gap':'')},
-    el('td',{textContent:MODELS[r.model]}),el('td',{textContent:armName(r.arm)}),
+    el('td',{textContent:MODELS[r.model]}),el('td',{textContent:data.notes.armLabels?.[r.arm]||ARMS[r.arm]||r.arm}),
     el('td',{className:'num',textContent:`${r.figures} of ${r.n}`}),
     ...(redrawn?[el('td',{className:'num',textContent:fixed(r)})]:[]),
     ...(edited?[el('td',{className:'num',textContent:r.redraws||r.edits?`${r.edits} of ${r.figures}`:'—'})]:[]),
@@ -178,19 +181,24 @@ function prompts(){
       return section;
     }
     grid.style.setProperty('--arms',arms.length);
-    grid.append(el('span'),...arms.map(a=>el('span',{className:'head',textContent:armName(a).toUpperCase()})));
+    // With many redraws the row scrolls sideways and the first draw stays in view beside them.
+    const pinned=mine.find(r=>mine.some(q=>q.retryOf===r.run))?.arm;
+    const pin=(node,arm)=>{if(arm===pinned)node.classList.add('pin');return node;};
+    grid.append(el('span',{className:'side'}),...arms.map(a=>pin(el('span',{className:'head',textContent:armName(a).toUpperCase()}),a)));
     for(const model of models){
       grid.append(el('span',{className:'side',textContent:MODELS[model]}),...arms.map(arm=>{
-        return pair(mine.find(r=>r.model===model&&r.arm===arm));
+        return pin(pair(mine.find(r=>r.model===model&&r.arm===arm)),arm);
       }));
     }
-    section.append(grid,models.length===1?places(arms,mine):'',judge(id,mine));
+    const strip=models.length===1?places(arms,mine,pinned):'';
+    const wide=el('div',{className:'scroller'+(arms.length>5?' many':'')},grid,strip);
+    section.append(wide,judge(id,mine));
     return section;
   }));
 }
 
 // For one prompt whose redraws answer a first draw: each flagged place, cut from the first draw and from every redraw.
-function places(arms,mine){
+function places(arms,mine,pinned){
   const col=arm=>mine.find(r=>r.arm===arm&&!r.replayOf)||mine.find(r=>r.arm===arm);
   const shown=arms.map(col).map(run=>run&&!run.hasPng?data.runs.find(r=>r.replayOf===run.run+'.json'&&r.hasPng)||run:run);
   const first=shown.find(run=>run?.marks&&shown.some(r=>r?.retryOf===run.run));
@@ -217,8 +225,8 @@ function places(arms,mine){
       return {run,box:then.box,status:then.status,note:how[then.how]};
     });
     const cut=windows(cells.filter(c=>c?.box).map(c=>[c.run,c.box]));
-    grid.append(el('span',{className:'side number',textContent:i+1}),...cells.map(c=>{
-      const cell=el('div',{className:'place'});
+    grid.append(el('span',{className:'side'},el('b',{className:'number',textContent:i+1})),...cells.map(c=>{
+      const cell=el('div',{className:'place'+(c?.run===first?' pin':'')});
       if(!c)return cell;
       if(c.box)cell.append(shot(c.run,'Flagged place '+(i+1),cut.shift(),i+1));
       else if(c.run===first)cell.append(el('p',{className:'whole',textContent:'This finding is about the whole figure.'}));
@@ -231,8 +239,8 @@ function places(arms,mine){
   // What a redraw added that the first draw did not have.
   const added=shown.map(run=>run?.retryOf===first.run&&run.outcome?run.outcome.new.map(j=>run.marks[j]):[]);
   for(let k=0;k<Math.max(...added.map(a=>a.length));k++){
-    grid.append(el('span',{className:'side number new',textContent:'+'}),...shown.map((run,j)=>{
-      const cell=el('div',{className:'place'}), defect=added[j][k];
+    grid.append(el('span',{className:'side'},el('b',{className:'number',textContent:'+'})),...shown.map((run,j)=>{
+      const cell=el('div',{className:'place'+(run===first?' pin':'')}), defect=added[j][k];
       if(!defect)return cell;
       if(defect.box)cell.append(shot(run,'New flagged place',windows([[run,defect.box]])[0],'+'));
       cell.append(el('p',{},el('span',{className:'tag new',textContent:'New'}),defect.message));

@@ -37,7 +37,7 @@ const frame=document.getElementById('f'),wait=ms=>new Promise(r=>setTimeout(r,ms
    first:all('.cell')[0].querySelectorAll('.mark.flagged').length,firstTags:[...all('.cell')[0].querySelectorAll('.mark b')].map(n=>n.textContent),
    redraw:[...all('.cell')[1].querySelectorAll('.mark')].map(n=>n.className+' '+n.textContent),checks:text('.check'),
    rows:text('.places .number'),crops:all('.places .place').map(n=>n.querySelectorAll('.shot.crop .mark').length),notes:text('.places .place p'),
-   told:text('.placesbox details li'),summary:all('#summary tr').map(row=>[...row.children].slice(1,4).map(n=>n.textContent))};
+   told:text('.placesbox details li'),pinned:all('.cell').map(n=>n.classList.contains('pin')),summary:all('#summary tr').map(row=>[...row.children].slice(1,4).map(n=>n.textContent))};
  doc.querySelector('.outline-switch.floating').click();
  found.afterSwitch=[shown(),doc.querySelector('.outline-switch.floating').getAttribute('aria-pressed')];
  frame.contentWindow.dispatchEvent(new (frame.contentWindow.KeyboardEvent)('keydown',{key:'o',bubbles:true}));
@@ -113,8 +113,10 @@ class AblationBrowserTests(unittest.TestCase):
         # with and without the outline", "get rid of the hover text" and "let me zoom out with just a click anywhere on the picture".
         flag=lambda kind,label,box:dict(level='soft',kind=kind,labels=[label],box=box,message='The label "'+label+'" is flagged.')
         def build(study):
+            # The notes put the first draw first and count the tries of the redraw as one summary row.
+            (study/'notes.json').write_text(json.dumps(dict(armOrder=['first','again-b'],armGroups={'again-b':'again'},armLabels={'again':'All redraws'})))
             save(study,'first',dict(defects=[flag('crossed','Shadow',[.1,.2,.3,.3]),flag('slash','a/(b)',[.5,.5,.7,.6])],places=[],headline=None,height=600))
-            save(study,'retry-a',dict(defects=[flag('slash','a/(b)',[.5,.6,.7,.7]),flag('small','A new note',[.2,.8,.4,.9])],
+            save(study,'again-b',dict(defects=[flag('slash','a/(b)',[.5,.6,.7,.7]),flag('small','A new note',[.2,.8,.4,.9])],
                                       places=[['Shadow',[.1,.4,.3,.5]]],headline=None,height=600),
                  retryOf='heap--first--sol.json',defects=[],softDefects=['The label "Shadow" is flagged.','The label "a/(b)" is flagged.'])
         found=browse(MARKED,build)
@@ -127,7 +129,8 @@ class AblationBrowserTests(unittest.TestCase):
         self.assertEqual((found['rows'],found['crops']),(['1','2','+'],[1,1,1,1,0,1]))
         self.assertEqual(found['notes'],['The label "Shadow" is flagged.','Fixed','The label "a/(b)" is flagged.','Still flagged','NewThe label "A new note" is flagged.'])
         self.assertEqual(found['told'],['The label "Shadow" is flagged.','The label "a/(b)" is flagged.'])
-        self.assertEqual(found['summary'],[['Contract','Figure drawn','Flagged places fixed (machine check)'],['first','1 of 1','2 flagged'],['retry-a','1 of 1','1 of 2 · 1 new']])
+        self.assertEqual(found['summary'],[['Contract','Figure drawn','Flagged places fixed (machine check)'],['first','1 of 1','2 flagged'],['All redraws','1 of 1','1 of 2 · 1 new']])
+        self.assertEqual(found['pinned'],[True,False])   # The first draw stays in view when the redraws scroll.
         self.assertEqual((found['afterSwitch'],found['afterKey']),(['none','false'],'block'))
         self.assertEqual((found['zoomed'],found['afterPictureClick']),([True,2],False))
 
