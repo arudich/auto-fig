@@ -6,6 +6,7 @@ import json
 from xml.etree import ElementTree
 import math
 from pathlib import Path
+import copy
 import re
 import subprocess
 import sys
@@ -492,26 +493,71 @@ def finish_svg(svg, width, height, *, trim):
         return (labels_collide(p, q, (a[3] is not None) + (b[3] is not None))
                 and max(abs(p[0] - q[0]), abs(p[1] - q[1]), abs(p[2] - q[2]), abs(p[3] - q[3])) > 3)
     area = lambda item: (item[1][2] - item[1][0]) * (item[1][3] - item[1][1])
-    # A sentence that starts in a card and runs a little past its right edge is fitted inside it:
-    # first a smaller size, no smaller than the reading size, then letters set slightly closer.
-    for item in texts:
+    # A sentence that starts in a card and runs past its right edge is fitted inside it: first a
+    # smaller size, no smaller than the reading size, then letters set slightly closer. A sentence
+    # too long for that gets a second line, where the card has free room for one.
+    parents = {child: parent for parent in root.iter() for child in parent}
+    for item in list(texts):
         node, box, clip, formula = item[:4]
         if formula is not None or node.get('font-family') or node.get('text-anchor', 'start') != 'start' or len(node):
             continue
         left, right, h = box[0], box[2], box[3] - box[1]
-        homes = [f for f in frames if f[0] <= left and f[1] <= box[1] and box[3] <= f[3] and left < f[2] - 2 < right
-                 and f[3] - f[1] > 3.5 * h and right - f[2] < .12 * (right - left)]
-        if not homes:
-            continue
+        near = [f for f in frames if f[0] <= left and f[1] <= box[1] and box[3] <= f[3] and left < f[2] - 2 < right
+                and f[3] - f[1] > 3.5 * h]
+        homes = [f for f in near if right - f[2] < .12 * (right - left)]
         size = float(node.get('font-size', 16))
-        factor = (max(f[2] for f in homes) - 6 - left) / (right - left)
-        fitted = max(min(size, READING_SIZE), size * factor)
-        if factor * size / fitted < .94:
-            continue   # Too long to fit without harm. The audit reports it.
-        node.set('font-size', str(round(fitted, 2)))
-        if factor * size / fitted < .999:
-            node.attrib.update({'textLength': str(round((right - left) * factor, 2)), 'lengthAdjust': 'spacingAndGlyphs'})
-        item[1] = (box[0], box[1], left + (right - left) * factor, box[3])
+        if homes:
+            factor = (max(f[2] for f in homes) - 6 - left) / (right - left)
+            fitted = max(min(size, READING_SIZE), size * factor)
+            if factor * size / fitted >= .94:
+                node.set('font-size', str(round(fitted, 2)))
+                if factor * size / fitted < .999:
+                    node.attrib.update({'textLength': str(round((right - left) * factor, 2)), 'lengthAdjust': 'spacingAndGlyphs'})
+                item[1] = (box[0], box[1], left + (right - left) * factor, box[3])
+                continue
+        words = ''.join(node.itertext()).split()
+        held = [c for c in cards if c in near and c[2] - left >= .5 * (right - left)]
+        if not held or len(words) < 2 or node.get('textLength'):
+            continue
+        card = min(held, key=lambda c: (c[2] - c[0]) * (c[3] - c[1]))
+        room = card[2] - 6 - left
+        def width(text, at):
+            measured = text_box(dict(node.attrib, **{'font-size': str(at)}), text)
+            return measured[2] - measured[0] - 6
+        for at in dict.fromkeys((size, max(min(size, READING_SIZE), size * .9))):
+            first = next((i for i in range(len(words) - 1, 0, -1) if width(' '.join(words[:i]), at) <= room), 0)
+            if first and width(' '.join(words[first:]), at) <= room:
+                break
+        else:
+            continue
+        lines = (' '.join(words[:first]), ' '.join(words[first:]))
+        pitch, tall = 1.2 * at, h * at / size
+        middle = (box[1] + box[3]) / 2
+        under = [f for f in fills if overlap(box, f)]
+        for up, down in ((-pitch / 2, pitch / 2), (0, pitch), (-pitch, 0)):
+            boxes = [(left, middle + shift - tall / 2, left + width(line, at), middle + shift + tall / 2) for line, shift in zip(lines, (up, down))]
+            block = (left, boxes[0][1], max(boxes[0][2], boxes[1][2]), boxes[1][3])
+            inner = (block[0] + 2, block[1] + 2, block[2] - 2, block[3] - 2)
+            if (card[1] <= block[1] and block[3] <= card[3]
+                    and not any(overlap(block, other[1]) for other in texts if other is not item)
+                    and not any(_crosses(p, q, block) for p, q, pale in segments if not pale)
+                    and not any(overlap(inner, f) and f not in under and not (f[0] <= block[0] and f[1] <= block[1] and block[2] <= f[2] and block[3] <= f[3])
+                                for f in fills)):
+                break
+        else:
+            continue
+        second = copy.deepcopy(node)
+        for line, shift, element in zip(lines, (up, down), (node, second)):
+            element.text = line
+            element.set('font-size', str(round(at, 2)))
+            element.set('y', str(round(float(node.get('y', 0)) + shift, 2)) if element is second else element.get('y'))
+        second.tail = node.tail
+        home = parents[node]
+        home.insert(list(home).index(node) + 1, second)
+        node.set('y', str(round(float(node.get('y', 0)) + up, 2)))
+        item[1] = boxes[0]
+        texts.append([second, boxes[1], clip, None, item[4]])
+        tops.append(boxes[0][1])
     for item in sorted(texts, key=area):   # Of two labels that collide, the smaller one moves.
         node, box, clip, formula = item[:4]
         ink = node if formula is None else node[0]   # The element that carries the glyphs.

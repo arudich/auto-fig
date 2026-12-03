@@ -911,10 +911,23 @@ class VectorTests(unittest.TestCase):
         node,box=drawn('Now both arrows are unit and perpendicular.')
         self.assertLessEqual(box[2]-3,332-5)
         self.assertGreaterEqual(float(node.get('font-size')),14)
-        # A much longer sentence cannot be fitted without harm, so it stays as drawn for the audit to report.
-        node,box=drawn('Now both arrows are unit and perpendicular to each other.')
-        self.assertEqual(node.get('font-size'),'15')
-        self.assertIsNone(node.get('textLength'))
+        # The reader: "Text leaving figure on section 3". A much longer sentence gets a second line inside the card.
+        panel=dict(kind='vector',height=320,program="""
+            fig.rect({x:20,y:20,width:312,height:280,stroke:colors.neutral.fill,fill:'none',rx:12});
+            fig.rect({x:344,y:20,width:312,height:280,stroke:colors.neutral.fill,fill:'none',rx:12});
+            fig.text(38,200,'Subtract the shadow from the second column: the leftover is perpendicular.',15,colors.black,'start','bold');""")
+        root=ElementTree.fromstring(figures.render(panel))
+        lines=[n for n in root.iter() if n.tag.endswith('text')]
+        self.assertEqual(' '.join(''.join(n.itertext()) for n in lines),'Subtract the shadow from the second column: the leftover is perpendicular.')
+        self.assertEqual(len(lines),2)
+        for n in lines:
+            self.assertLessEqual(text_box(n.attrib,''.join(n.itertext()))[2]-3,332-5)
+            self.assertGreaterEqual(float(n.get('font-size')),14)
+        self.assertGreater(float(lines[1].get('y')),float(lines[0].get('y')))
+        # With no free room for a second line the sentence stays as drawn, for the audit to report.
+        panel['program']+="fig.text(38,182,'The first arrow keeps its direction.',15,colors.black,'start');fig.text(38,218,'The second arrow loses its shadow.',15,colors.black,'start');"
+        root=ElementTree.fromstring(figures.render(panel))
+        self.assertEqual(sum(1 for n in root.iter() if n.tag.endswith('text')),3)
 
     def test_stacked_lines_that_only_share_a_strip_keep_their_places(self):
         # A unit label 16 units under a sentence was moved onto the chart's top grid line.
