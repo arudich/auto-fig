@@ -8,6 +8,7 @@ from pathlib import Path
 
 STORE = Path(__file__).resolve().parent / 'evaluation/engineering/library-ablation'
 NAME = re.compile(r'[A-Za-z0-9][A-Za-z0-9._-]{0,80}')
+OP = re.compile(r'"op"\s*:\s*"(\w+)"')   # The command the drawer answered with: a whole panel or an edit.
 
 
 def _study(name):
@@ -45,6 +46,7 @@ def study(name):
             plateHeight=found and found['height'],
             outcome=defect_marks.outcome(first, found) if found and first else None,
             retryOf=Path(r['retryOf']).stem if r.get('retryOf') else None,
+            replyOp=r.get('replyOp') or (OP.search(r.get('rawOutput') or '') or [None, None])[1],
             reported=(r.get('defects') or []) + (r.get('softDefects') or []) if r.get('retryOf') else None,
             run=path.stem, prompt=r['prompt'], domain=r.get('domain'), passage=r['passage'], arm=r['arm'],
             model='claude' if r['model'].startswith('claude') else 'sol', modelId=r['model'], effort=r.get('effort'),

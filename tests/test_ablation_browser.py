@@ -37,7 +37,7 @@ const frame=document.getElementById('f'),wait=ms=>new Promise(r=>setTimeout(r,ms
    first:all('.cell')[0].querySelectorAll('.mark.flagged').length,firstTags:[...all('.cell')[0].querySelectorAll('.mark b')].map(n=>n.textContent),
    redraw:[...all('.cell')[1].querySelectorAll('.mark')].map(n=>n.className+' '+n.textContent),checks:text('.check'),
    rows:text('.places .number'),crops:all('.places .place').map(n=>n.querySelectorAll('.shot.crop .mark').length),notes:text('.places .place p'),
-   told:text('.placesbox details li')};
+   told:text('.placesbox details li'),summary:all('#summary tr').map(row=>[...row.children].slice(1,4).map(n=>n.textContent))};
  doc.querySelector('.outline-switch.floating').click();
  found.afterSwitch=[shown(),doc.querySelector('.outline-switch.floating').getAttribute('aria-pressed')];
  frame.contentWindow.dispatchEvent(new (frame.contentWindow.KeyboardEvent)('keydown',{key:'o',bubbles:true}));
@@ -127,6 +127,7 @@ class AblationBrowserTests(unittest.TestCase):
         self.assertEqual((found['rows'],found['crops']),(['1','2','+'],[1,1,1,1,0,1]))
         self.assertEqual(found['notes'],['The label "Shadow" is flagged.','Fixed','The label "a/(b)" is flagged.','Still flagged','NewThe label "A new note" is flagged.'])
         self.assertEqual(found['told'],['The label "Shadow" is flagged.','The label "a/(b)" is flagged.'])
+        self.assertEqual(found['summary'],[['Contract','Figure drawn','Flagged places fixed (machine check)'],['first','1 of 1','2 flagged'],['retry-a','1 of 1','1 of 2 · 1 new']])
         self.assertEqual((found['afterSwitch'],found['afterKey']),(['none','false'],'block'))
         self.assertEqual((found['zoomed'],found['afterPictureClick']),([True,2],False))
 

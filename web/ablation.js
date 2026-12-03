@@ -46,14 +46,25 @@ function summary(){
       input:median(v.map(r=>r.tokens.input)),output:median(v.map(r=>r.tokens.output)),
       seconds:median(v.map(r=>r.totalMs/1000)),code:median(v.map(r=>r.codeChars)),
       cost:cost.length?cost.reduce((a,b)=>a+b,0)/cost.length:null,
-      glance:v.map(r=>(data.glances[r.run]||data.glances[r.run+'--replay'])?.score).filter(Boolean)});
+      glance:v.map(r=>(data.glances[r.run]||data.glances[r.run+'--replay'])?.score).filter(Boolean),
+      // For a redraw arm: what became of the places flagged in the first draws. For a first-draw arm: how many were flagged.
+      // A redraw with no figure fixed nothing: its first draw's places still count.
+      redraws:v.filter(r=>firstOf(r)?.marks).length,asked:v.reduce((n,r)=>n+(firstOf(r)?.marks?.length||0),0),
+      fixed:v.reduce((n,r)=>n+(r.outcome?.then.filter(t=>t.status==='fixed').length||0),0),added:v.reduce((n,r)=>n+(r.outcome?.new.length||0),0),
+      flagged:v.reduce((n,r)=>n+(r.marks?.length||0),0),checked:v.filter(r=>r.marks).length,
+      edits:v.filter(r=>r.figure&&r.replyOp?.startsWith('edit')).length});
   }
   const max=k=>Math.max(...rows.map(r=>r[k]||0));
   const bar=(row,k,text)=>{const td=el('td',{className:'num'});td.append(el('span',{className:'bar'}),text);td.firstChild.style.width=Math.round(90*(row[k]||0)/max(k))+'px';return td;};
-  const head=el('tr',{},...['Drawer','Contract','Figure on first draw','After renderer fixes (offline replay)','Clear (my reading)','Your glance score (out of 5)','Seconds','Output tokens','Input tokens','Code characters','Claude cost per draw'].map(t=>el('th',{textContent:t})));
+  // A study of redraws also says what the machine check finds before and after, and how the drawer answered.
+  const redrawn=rows.some(r=>r.redraws), edited=rows.some(r=>r.edits);
+  const head=el('tr',{},...['Drawer','Contract','Figure drawn',...(redrawn?['Flagged places fixed (machine check)']:[]),...(edited?['Answered with an edit']:[]),'After renderer fixes (offline replay)','Clear (my reading)','Your glance score (out of 5)','Seconds','Output tokens','Input tokens','Code characters','Claude cost per draw'].map(t=>el('th',{textContent:t})));
+  const fixed=r=>r.redraws?`${r.fixed} of ${r.asked}`+(r.added?` · ${r.added} new`:''):r.checked?`${r.flagged} flagged`:'—';
   $('summary').replaceChildren(head,...rows.map((r,i)=>el('tr',{className:r.model+(i&&rows[i-1].model!==r.model?' gap':'')},
     el('td',{textContent:MODELS[r.model]}),el('td',{textContent:armName(r.arm)}),
     el('td',{className:'num',textContent:`${r.figures} of ${r.n}`}),
+    ...(redrawn?[el('td',{className:'num',textContent:fixed(r)})]:[]),
+    ...(edited?[el('td',{className:'num',textContent:r.redraws||r.edits?`${r.edits} of ${r.figures}`:'—'})]:[]),
     el('td',{className:'num',textContent:r.replayed?`${r.figures+r.replayed} of ${r.n}`:'—'}),
     el('td',{className:'num',textContent:r.graded?`${r.clear} of ${r.graded}`:'not graded'}),
     el('td',{className:'num',textContent:r.glance.length?`${(r.glance.reduce((a,b)=>a+b,0)/r.glance.length).toFixed(1)} mean · ${r.glance.filter(s=>s===5).length} of ${r.glance.length} scored 5`:'not scored'}),
