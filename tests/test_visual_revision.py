@@ -13,6 +13,25 @@ from evaluation.human import capture
 
 
 class VisualRevisionTests(unittest.TestCase):
+    def test_an_anchor_copied_as_the_formula_reads_matches_the_escaped_program(self):
+        # retry-3, fourier-coefficient-slash head-a: Sol sent find '\frac{2/\pi}{1/2}'. The program holds '\\frac{2/\\pi}{1/2}'.
+        from presentation import edited_panels
+        panel=dict(op='panel',id='a',kind='vector',height=200,headline='One Coefficient',
+                   program="fig.text(40,60,'$b_1=\\\\frac{2/\\\\pi}{1/2}$',18);fig.text(40,120,'$x$ and $x$',18);")
+        change=dict(op='editVector',id='a',edits=[dict(find='\\frac{2/\\pi}{1/2}',put='\\frac{\\frac{2}{\\pi}}{\\frac{1}{2}}')])
+        result=next(e for e in events([json.dumps(change)],scene=[panel]) if e['type']=='command')
+        self.assertIn("'$b_1=\\\\frac{\\\\frac{2}{\\\\pi}}{\\\\frac{1}{2}}$'",result['command']['program'])
+        self.assertIn('aria-label="$b_1=\\frac{\\frac{2}{\\pi}}{\\frac{1}{2}}$"',result['svg'])
+        # An anchor that is in the program as written is used as written.
+        raw=dict(panel,program="fig.text(40,60,String.raw`$\\frac{a}{b}$`,18);")
+        kept=edited_panels(dict(op='editVector',id='a',edits=[dict(find='\\frac{a}{b}',put='\\frac{b}{a}')]),{'a':raw})[0]
+        self.assertEqual(kept['program'],"fig.text(40,60,String.raw`$\\frac{b}{a}$`,18);")
+        # A rejected anchor is named with its count, so that the drawer can copy a longer one.
+        with self.assertRaisesRegex(ValueError,r'The anchor "\$x\$" occurs 2 times\. Copy a longer fragment that occurs once\.'):
+            edited_panels(dict(op='editVector',id='a',edits=[dict(find='$x$',put='$y$')]),{'a':panel})
+        with self.assertRaisesRegex(ValueError,r'The anchor "\\\\frac\{9\}" occurs 0 times\.'):
+            edited_panels(dict(op='editVector',id='a',edits=[dict(find='\\frac{9}',put='')]),{'a':panel})
+
     def test_an_edit_can_set_the_headline_with_or_without_a_program_change(self):
         # A long headline made Sol send the whole program again (19 to 33 s in retry-3): the edit command could not change it.
         panel=dict(op='panel',id='a',kind='vector',height=200,headline='A Headline That Runs Far Past the Fifty Characters One Line Holds',

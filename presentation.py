@@ -1,4 +1,6 @@
 """Apply a compact presentation edit against the displayed scene."""
+import json
+
 from figures import TONES, words
 from evidence_frames import FRAME_VIEW_FIELDS
 
@@ -105,9 +107,15 @@ def edited_panels(command, scene, previous_vector_edit=None):
                 raise ValueError('Each vector edit needs a nonempty find string and a replacement string.')
             if edit['find'] not in program and (edit['find'],edit['put']) in acknowledged:
                 continue
-            if program.count(edit['find'])!=1:
-                raise ValueError('Vector edit anchor must occur exactly once in the current program.')
-            program=program.replace(edit['find'],edit['put'],1)
+            find,put=edit['find'],edit['put']
+            if find not in program and '\\' in find and program.count(find.replace('\\','\\\\'))==1:
+                # The drawer copied a formula as it reads. The program holds each of its backslashes escaped.
+                find,put=find.replace('\\','\\\\'),put.replace('\\','\\\\')
+            if program.count(find)!=1:
+                shown=find if len(find)<=80 else find[:77]+'...'
+                raise ValueError(f'Vector edit anchor must occur exactly once in the current program. The anchor {json.dumps(shown,ensure_ascii=False)} '
+                                 f'occurs {program.count(find)} times. Copy a longer fragment that occurs once.')
+            program=program.replace(find,put,1)
         panel['program']=program
         if 'title' in command:
             title=command['title']
