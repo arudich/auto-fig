@@ -1,0 +1,212 @@
+[
+ {
+  "type": "context",
+  "provider": "direct",
+  "model": "gpt-6.2-sol",
+  "revision": "d86094b411f3",
+  "prompt": "{\"recent\": [], \"scene\": [], \"text\": \"Show soft thresholding for the absolute-value penalty, including what happens to a small negative input and a large positive one.\", \"drawing_mode\": \"compact\"}",
+  "instructions": "Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a Title Case headline of at most 50 characters, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.\n\nSend one JSON object and stop: {\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Short Title Case Lesson\",\"height\":600,\"program\":\"JavaScript\"}. The renderer shows the headline above the figure, so the program starts with the evidence. Use Unicode in the headline and typeset math with $...$ in body labels.\n\nThe program draws on a canvas 1000 units wide and height units tall (180–1800). x increases rightward and y downward. w and h hold the canvas size. Colors: colors.blue, teal, orange, purple, red, neutral and black each have .ink for marks and text and .fill for tinted areas.\n\nDrawing calls. A color argument is a palette entry such as colors.orange, or its .ink or .fill.\n- fig.text(x,y,label,size,color,anchor,weight) centers the label vertically on y. anchor is \"start\", \"middle\" or \"end\". Pass weight \"bold\" for a title. A character is about 0.55·size wide. A phrase is drawn at size 14 or larger.\n- fig.textBox([left,top,width,height],text,{size,color,weight,align}) wraps and fits text inside its rectangle, centered vertically. align is left, center or right.\n- fig.line(a,b,color,width), fig.arrow(a,b,color) and the dashed fig.guide(a,b,color) join [x,y] points.\n- fig.rect({x,y,width,height,fill,stroke,rx}), fig.circle(x,y,r,color) for a disc, and fig.path(points,stroke,fill,width), where fill \"none\" leaves an open line.\n- const a=fig.box([left,top,width,height],label,color) draws a tinted rounded box with the label fitted inside, and const n=fig.node([x,y],label,color,r) a labeled circle. fig.link(a,b,color,label) draws an arrow between two boxes, nodes or points that stops at their edges, with an optional label beside it.\n- draw(tag,attrs,label) emits one literal SVG shape: path, polygon, polyline, rect, circle, ellipse, line or text.\n\nCharts: const f=fig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],title,xLabel,yLabel,xTicks,yTicks}) draws the heading, grid, ticks and axis labels inside its rectangle, which is at least 180 wide and 135 tall. It returns drawing in data coordinates: f.at(x,y) is the canvas point; f.line, f.arrow, f.guide and f.path take data points; f.curve(fn,lo,hi,color) plots a function; f.step(points,color) holds a value between events; f.band(a,b,lo,hi,fill) shades between two functions or levels. fig.frame([left,top,width,height],[xmin,xmax],[ymin,ymax]) returns the same drawing without axes.\n\nMatched views: add \"views\":[{\"label\":\"Before\"},{\"label\":\"After\"}] with two to four entries to run the program once per view, side by side under each label. Inside the program, view is the current entry, and w and h are the size of one view: w is 446, 288 or 209 for two, three or four views and h is height−36. Place every mark relative to w and h.\n\n3D: const p=fig.space3d([left,top,width,height],[[xmin,ymin,zmin],[xmax,ymax,zmax]]) is an equal-scale projection with p.at(point), p.line(a,b,color,width), p.arrow(a,b,color), p.path(points,stroke,fill) and p.label(point,text,color).\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Match key symbols to the drawing.** When a key explains unfamiliar marks, place each mark beside its short meaning. Give the key a distinct place and use consistent treatment for equivalent entries.\n- **Keep extra annotations that add evidence.** Use one shared explanation when the headings, scale, or marks already show the relationship. Add a repeated label, bracket, or inset when it helps answer an important question that the main view leaves unclear.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n- **Attach every sentence to what it explains.** Put text beside its mark, or inside one framed region with a heading. Keep a text block to two short lines. Leave no paragraph floating in open space.\n- **Give panel titles Title Case and separation.** Write each panel or chart title in Title Case. Separate neighboring titles with a frame, a rule, or clear space. Let text use the room it has.\n- **Keep compared colors far apart.** Give series or states that the reader compares clearly different colors. Never pair red with orange.\n- **Give each color one meaning.** A color names one role in a figure. Text takes that color only when it refers to that mark. Keep red for an error, a loss, or a warning.\n- **Draw computed curves smooth.** Sample a curve from a formula or simulation finely enough that no corner shows. Keep measured data at its own points.\n- **Put an event label on its moment.** Center a label for a moment on its marker line, or tie it to the line with a tick. Use a bracket for a span.\n- **Keep phrases at reading size.** Write a phrase or sentence at size 14 or larger. A single number or symbol can be smaller.\n- **Keep the headline on one line.** Write a headline of at most 50 characters.\n- **Typeset division as a fraction.** In an equation write $\\frac{a}{b}$. Use a slash only between two plain numbers, two single symbols, or units.\n- **State the worked example in plain words.** Say first what the thing is and what the reader will follow. Put each number on the part of the picture it belongs to. Keep a definition that needs symbols for the frame that uses it.\n- **Keep each equation whole and inside its frame.** Give an equation its own line inside its frame. Leave room above and below a sum, an integral or a fraction. Keep it typeset.\n",
+  "local": false,
+  "atMs": 2
+ },
+ {
+  "type": "modelText",
+  "atMs": 8870
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Soft Thresholding Shrinks Toward Zero",
+   "height": 510,
+   "program": "fig.text(66,26,'Follow two inputs through an absolute-value penalty of strength $\\\\lambda=1$.',21,colors.black,'start'); const f=fig.frame([120,88,690,272],[-4,5],[-3,4]); const P=(x,y)=>f.at(x,y); const a=P(-0.5,0), b=P(4,3), lo=P(-1,4), hi=P(1,-3); fig.rect({x:lo[0],y:lo[1],width:hi[0]-lo[0],height:hi[1]-lo[1],fill:colors.teal.fill,rx:6}); fig.text(120,68,'Output $z^*$',17,colors.black,'start','bold'); f.line([-4,0],[5,0],colors.neutral,1); f.line([0,-3],[0,4],colors.neutral,1); f.line([-4,-3],[5,-3],colors.neutral,1); f.guide([4,-3],[4,3],colors.purple); f.guide([0,3],[4,3],colors.purple); f.guide([-0.5,-3],[-0.5,0],colors.orange); f.path([[-4,-3],[-1,0],[1,0],[5,4]],colors.teal,'none',5); for(const t of [-1,0,1,4]){const p=P(t,-3); fig.line([p[0],p[1]],[p[0],p[1]+6],colors.neutral,1); fig.text(p[0],p[1]+19,'$'+t+'$',16,t===4?colors.purple:colors.black,'middle');} const q=P(0,3); fig.text(q[0]-11,q[1],'$3$',16,colors.purple,'end'); fig.text(465,405,'Input $x$',17,colors.black,'middle','bold'); fig.text(433,326,'Zero Zone',17,colors.teal,'middle','bold'); fig.text(153,168,'A  ·  Small Negative',19,colors.orange,'start','bold'); fig.text(153,195,'$x=-0.5$ becomes $0$',18,colors.orange,'start'); fig.line([327,198],[355,198],colors.orange,1.5); fig.line([355,198],[a[0],a[1]],colors.orange,1.5); fig.line([b[0],b[1]],[761,b[1]],colors.purple,1.5); fig.text(771,105,'B  ·  Large Positive',19,colors.purple,'start','bold'); fig.text(771,132,'$x=4$ becomes $3$',18,colors.purple,'start'); fig.circle(a[0],a[1],9,'white'); fig.circle(a[0],a[1],6,colors.orange); fig.circle(b[0],b[1],9,'white'); fig.circle(b[0],b[1],6,colors.purple); fig.rect({x:66,y:430,width:868,height:65,fill:colors.neutral.fill,rx:10}); fig.text(86,462,'Penalty and Fit',16,colors.black,'start','bold'); fig.text(229,462,'$z^*=\\\\arg\\\\min_z\\\\left\\\\{\\\\frac{1}{2}(z-x)^2+\\\\lambda|z|\\\\right\\\\}$',19,colors.black,'start'); fig.line([530,442],[530,483],colors.neutral,1); fig.text(550,462,'Soft Threshold',16,colors.teal,'start','bold'); fig.text(695,462,'$z^*=\\\\mathrm{sgn}(x)\\\\max(|x|-\\\\lambda,0)$',19,colors.teal,'start');",
+   "title": ""
+  },
+  "renderMs": 200.8957919999972,
+  "atMs": 26299
+ },
+ {
+  "type": "retry",
+  "hard": [],
+  "soft": [
+   "A line or curve passes through the label \"Zero Zone\". Move the label off the line."
+  ],
+  "state": "started",
+  "atMs": 26306
+ },
+ {
+  "type": "modelText",
+  "atMs": 31596
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Soft Thresholding Shrinks Toward Zero",
+   "height": 510,
+   "program": "fig.text(66,26,'Follow two inputs through an absolute-value penalty of strength $\\\\lambda=1$.',21,colors.black,'start'); const f=fig.frame([120,88,690,272],[-4,5],[-3,4]); const P=(x,y)=>f.at(x,y); const a=P(-0.5,0), b=P(4,3), lo=P(-1,4), hi=P(1,-3); fig.rect({x:lo[0],y:lo[1],width:hi[0]-lo[0],height:hi[1]-lo[1],fill:colors.teal.fill,rx:6}); fig.text(120,68,'Output $z^*$',17,colors.black,'start','bold'); f.line([-4,0],[5,0],colors.neutral,1); f.line([0,-3],[0,4],colors.neutral,1); f.line([-4,-3],[5,-3],colors.neutral,1); f.guide([4,-3],[4,3],colors.purple); f.guide([0,3],[4,3],colors.purple); f.guide([-0.5,-3],[-0.5,0],colors.orange); f.path([[-4,-3],[-1,0],[1,0],[5,4]],colors.teal,'none',5); for(const t of [-1,0,1,4]){const p=P(t,-3); fig.line([p[0],p[1]],[p[0],p[1]+6],colors.neutral,1); fig.text(p[0],p[1]+19,'$'+t+'$',16,t===4?colors.purple:colors.black,'middle');} const q=P(0,3); fig.text(q[0]-11,q[1],'$3$',16,colors.purple,'end'); fig.text(465,405,'Input $x$',17,colors.black,'middle','bold'); fig.text(465,326,'Zero Zone',15,colors.teal,'middle','bold'); fig.text(153,168,'A  ·  Small Negative',19,colors.orange,'start','bold'); fig.text(153,195,'$x=-0.5$ becomes $0$',18,colors.orange,'start'); fig.line([327,198],[355,198],colors.orange,1.5); fig.line([355,198],[a[0],a[1]],colors.orange,1.5); fig.line([b[0],b[1]],[761,b[1]],colors.purple,1.5); fig.text(771,105,'B  ·  Large Positive',19,colors.purple,'start','bold'); fig.text(771,132,'$x=4$ becomes $3$',18,colors.purple,'start'); fig.circle(a[0],a[1],9,'white'); fig.circle(a[0],a[1],6,colors.orange); fig.circle(b[0],b[1],9,'white'); fig.circle(b[0],b[1],6,colors.purple); fig.rect({x:66,y:430,width:868,height:65,fill:colors.neutral.fill,rx:10}); fig.text(86,462,'Penalty and Fit',16,colors.black,'start','bold'); fig.text(229,462,'$z^*=\\\\arg\\\\min_z\\\\left\\\\{\\\\frac{1}{2}(z-x)^2+\\\\lambda|z|\\\\right\\\\}$',19,colors.black,'start'); fig.line([530,442],[530,483],colors.neutral,1); fig.text(550,462,'Soft Threshold',16,colors.teal,'start','bold'); fig.text(695,462,'$z^*=\\\\mathrm{sgn}(x)\\\\max(|x|-\\\\lambda,0)$',19,colors.teal,'start');",
+   "title": ""
+  },
+  "renderMs": 158.90179199999466,
+  "redraw": true,
+  "atMs": 33380
+ },
+ {
+  "type": "retry",
+  "hard": [],
+  "soft": [
+   "A line or curve passes through the label \"Zero Zone\". Move the label off the line."
+  ],
+  "state": "finished",
+  "kept": "retry",
+  "usage": {
+   "input_tokens": 2833,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 289,
+   "output_tokens_details": {
+    "reasoning_tokens": 202
+   },
+   "total_tokens": 3122,
+   "attribution": {
+    "items": {
+     "msg_053f7d882def7e0c016b12da1946c487d2835b240bde7b2a95": {
+      "input_tokens": 983,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 983,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_053f7d882def7e0c016b12da1e001887d2b22bd5e1c3cdca44": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 87,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 87
+       }
+      ]
+     },
+     "rs_053f7d882def7e0c016b12da1de15887d2850ef75b19e349bc": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 202
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1848,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "before": {
+   "hard": 0,
+   "soft": 1
+  },
+  "after": {
+   "hard": 0,
+   "soft": 0
+  },
+  "prompt": "{\"recent\": [\"A line or curve passes through the label \\\"Zero Zone\\\". Move the label off the line.\"], \"scene\": [{\"op\": \"panel\", \"id\": \"main\", \"kind\": \"vector\", \"headline\": \"Soft Thresholding Shrinks Toward Zero\", \"height\": 510, \"program\": \"fig.text(66,26,'Follow two inputs through an absolute-value penalty of strength $\\\\\\\\lambda=1$.',21,colors.black,'start'); const f=fig.frame([120,88,690,272],[-4,5],[-3,4]); const P=(x,y)=>f.at(x,y); const a=P(-0.5,0), b=P(4,3), lo=P(-1,4), hi=P(1,-3); fig.rect({x:lo[0],y:lo[1],width:hi[0]-lo[0],height:hi[1]-lo[1],fill:colors.teal.fill,rx:6}); fig.text(120,68,'Output $z^*$',17,colors.black,'start','bold'); f.line([-4,0],[5,0],colors.neutral,1); f.line([0,-3],[0,4],colors.neutral,1); f.line([-4,-3],[5,-3],colors.neutral,1); f.guide([4,-3],[4,3],colors.purple); f.guide([0,3],[4,3],colors.purple); f.guide([-0.5,-3],[-0.5,0],colors.orange); f.path([[-4,-3],[-1,0],[1,0],[5,4]],colors.teal,'none',5); for(const t of [-1,0,1,4]){const p=P(t,-3); fig.line([p[0],p[1]],[p[0],p[1]+6],colors.neutral,1); fig.text(p[0],p[1]+19,'$'+t+'$',16,t===4?colors.purple:colors.black,'middle');} const q=P(0,3); fig.text(q[0]-11,q[1],'$3$',16,colors.purple,'end'); fig.text(465,405,'Input $x$',17,colors.black,'middle','bold'); fig.text(433,326,'Zero Zone',17,colors.teal,'middle','bold'); fig.text(153,168,'A  ·  Small Negative',19,colors.orange,'start','bold'); fig.text(153,195,'$x=-0.5$ becomes $0$',18,colors.orange,'start'); fig.line([327,198],[355,198],colors.orange,1.5); fig.line([355,198],[a[0],a[1]],colors.orange,1.5); fig.line([b[0],b[1]],[761,b[1]],colors.purple,1.5); fig.text(771,105,'B  ·  Large Positive',19,colors.purple,'start','bold'); fig.text(771,132,'$x=4$ becomes $3$',18,colors.purple,'start'); fig.circle(a[0],a[1],9,'white'); fig.circle(a[0],a[1],6,colors.orange); fig.circle(b[0],b[1],9,'white'); fig.circle(b[0],b[1],6,colors.purple); fig.rect({x:66,y:430,width:868,height:65,fill:colors.neutral.fill,rx:10}); fig.text(86,462,'Penalty and Fit',16,colors.black,'start','bold'); fig.text(229,462,'$z^*=\\\\\\\\arg\\\\\\\\min_z\\\\\\\\left\\\\\\\\{\\\\\\\\frac{1}{2}(z-x)^2+\\\\\\\\lambda|z|\\\\\\\\right\\\\\\\\}$',19,colors.black,'start'); fig.line([530,442],[530,483],colors.neutral,1); fig.text(550,462,'Soft Threshold',16,colors.teal,'start','bold'); fig.text(695,462,'$z^*=\\\\\\\\mathrm{sgn}(x)\\\\\\\\max(|x|-\\\\\\\\lambda,0)$',19,colors.teal,'start');\", \"title\": \"\"}], \"text\": \"The machine check found the defects listed in recent. Correct them and send the complete figure again. Keep the parts that work.\", \"originalObjective\": \"Show soft thresholding for the absolute-value penalty, including what happens to a small negative input and a large positive one.\", \"drawing_mode\": \"compact\"}",
+  "output": "{\n  \"op\": \"editVector\",\n  \"id\": \"main\",\n  \"edits\": [\n    {\n      \"find\": \"fig.text(433,326,'Zero Zone',17,colors.teal,'middle','bold');\",\n      \"put\": \"fig.text(465,326,'Zero Zone',15,colors.teal,'middle','bold');\"\n    }\n  ]\n}",
+  "atMs": 33380
+ },
+ {
+  "type": "done",
+  "charsPerSecond": 130,
+  "atMs": 33380
+ },
+ {
+  "type": "record",
+  "output": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Soft Thresholding Shrinks Toward Zero\",\n  \"height\": 510,\n  \"program\": \"fig.text(66,26,'Follow two inputs through an absolute-value penalty of strength $\\\\\\\\lambda=1$.',21,colors.black,'start'); const f=fig.frame([120,88,690,272],[-4,5],[-3,4]); const P=(x,y)=>f.at(x,y); const a=P(-0.5,0), b=P(4,3), lo=P(-1,4), hi=P(1,-3); fig.rect({x:lo[0],y:lo[1],width:hi[0]-lo[0],height:hi[1]-lo[1],fill:colors.teal.fill,rx:6}); fig.text(120,68,'Output $z^*$',17,colors.black,'start','bold'); f.line([-4,0],[5,0],colors.neutral,1); f.line([0,-3],[0,4],colors.neutral,1); f.line([-4,-3],[5,-3],colors.neutral,1); f.guide([4,-3],[4,3],colors.purple); f.guide([0,3],[4,3],colors.purple); f.guide([-0.5,-3],[-0.5,0],colors.orange); f.path([[-4,-3],[-1,0],[1,0],[5,4]],colors.teal,'none',5); for(const t of [-1,0,1,4]){const p=P(t,-3); fig.line([p[0],p[1]],[p[0],p[1]+6],colors.neutral,1); fig.text(p[0],p[1]+19,'$'+t+'$',16,t===4?colors.purple:colors.black,'middle');} const q=P(0,3); fig.text(q[0]-11,q[1],'$3$',16,colors.purple,'end'); fig.text(465,405,'Input $x$',17,colors.black,'middle','bold'); fig.text(433,326,'Zero Zone',17,colors.teal,'middle','bold'); fig.text(153,168,'A  ·  Small Negative',19,colors.orange,'start','bold'); fig.text(153,195,'$x=-0.5$ becomes $0$',18,colors.orange,'start'); fig.line([327,198],[355,198],colors.orange,1.5); fig.line([355,198],[a[0],a[1]],colors.orange,1.5); fig.line([b[0],b[1]],[761,b[1]],colors.purple,1.5); fig.text(771,105,'B  ·  Large Positive',19,colors.purple,'start','bold'); fig.text(771,132,'$x=4$ becomes $3$',18,colors.purple,'start'); fig.circle(a[0],a[1],9,'white'); fig.circle(a[0],a[1],6,colors.orange); fig.circle(b[0],b[1],9,'white'); fig.circle(b[0],b[1],6,colors.purple); fig.rect({x:66,y:430,width:868,height:65,fill:colors.neutral.fill,rx:10}); fig.text(86,462,'Penalty and Fit',16,colors.black,'start','bold'); fig.text(229,462,'$z^*=\\\\\\\\arg\\\\\\\\min_z\\\\\\\\left\\\\\\\\{\\\\\\\\frac{1}{2}(z-x)^2+\\\\\\\\lambda|z|\\\\\\\\right\\\\\\\\}$',19,colors.black,'start'); fig.line([530,442],[530,483],colors.neutral,1); fig.text(550,462,'Soft Threshold',16,colors.teal,'start','bold'); fig.text(695,462,'$z^*=\\\\\\\\mathrm{sgn}(x)\\\\\\\\max(|x|-\\\\\\\\lambda,0)$',19,colors.teal,'start');\"\n}",
+  "usage": {
+   "input_tokens": 1568,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 1252,
+   "output_tokens_details": {
+    "reasoning_tokens": 357
+   },
+   "total_tokens": 2820,
+   "attribution": {
+    "items": {
+     "msg_053a4bb25729b2b3016b12d9fed67887d2aa0e3459f32607e0": {
+      "input_tokens": 47,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 47,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_053a4bb25729b2b3016b12da073be487d2b23759b9669751fa": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 895,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 895
+       }
+      ]
+     },
+     "rs_053a4bb25729b2b3016b12da073be887d2a0ef9831f59a9079": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 357
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1519,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "atMs": 33380
+ }
+]

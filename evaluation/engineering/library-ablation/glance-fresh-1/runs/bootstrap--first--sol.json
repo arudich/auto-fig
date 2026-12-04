@@ -1,0 +1,101 @@
+{
+ "prompt": "bootstrap",
+ "domain": "Statistical learning",
+ "passage": "I have one observed sample and want uncertainty on its median. Bootstrap resamples have the original sample size, but sampling with replacement lets some observations repeat and others disappear.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T15:22:31.911905+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1577,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1144,
+  "output_tokens_details": {
+   "reasoning_tokens": 356
+  },
+  "total_tokens": 2721,
+  "attribution": {
+   "items": {
+    "msg_087bb93b14f60da9016b12daa037ac87d280e8cabb3501bec9": {
+     "input_tokens": 56,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 56,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_087bb93b14f60da9016b12daa8474487d2aefdd61b3dea687f": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 788,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 788
+      }
+     ]
+    },
+    "rs_087bb93b14f60da9016b12daa8474487d2b920f5823a705b7d": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 356
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Bootstrapping the Median",
+   "height": 600,
+   "program": "const B=colors.blue,O=colors.orange,N=colors.neutral,K=colors.black; const xs=[350,460,570,680,790], vals=[2,4,6,8,10]; fig.text(44,28,'Five observed response times',22,K,'start','bold'); fig.text(44,55,'Follow the 4 ms observation as we draw five times with replacement.',17,N,'start'); xs.forEach(x=>fig.guide([x,82],[x,332],N)); function row(y,title,counts,med){fig.text(44,y-8,title,19,K,'start','bold'); fig.text(44,y+17,'Median: '+vals[med]+' ms',16,O,'start'); counts.forEach((n,i)=>{for(let j=0;j<n;j++)fig.circle(xs[i],y-13*j,5.5,i===1?B:N);}); const x=xs[med]; fig.path([[x,y+10],[x-6,y+19],[x+6,y+19],[x,y+10]],O,O.fill,1.5); const n=counts[1]; fig.text(950,y,'4 ms: '+n+(n===1?' copy':' copies'),16,B,'end','bold'); if(n===0){draw('circle',{cx:xs[1],cy:y,r:5.5,fill:'none',stroke:B.ink,'stroke-width':1.6,'stroke-dasharray':'2 2'});}} row(109,'Observed Sample',[1,1,1,1,1],2); fig.line([44,151],[956,151],N.fill,2); fig.text(44,171,'Two Example Resamples',16,N,'start','bold'); row(215,'Resample A',[1,2,0,1,1],1); row(289,'Resample B',[1,0,1,2,1],3); fig.line([324,333],[816,333],N,1); xs.forEach((x,i)=>{fig.line([x,333],[x,339],N,1);fig.text(x,354,String(vals[i]),15,K,'middle');}); fig.text(835,354,'Time (ms)',15,N,'start'); fig.rect({x:32,y:381,width:936,height:190,fill:N.fill,rx:12}); fig.text(52,406,'Bootstrap Median Distribution',19,K,'start','bold'); fig.text(52,432,'Share of all $5^5$ possible ordered resamples',16,N,'start'); const p=[5.792,25.952,36.512,25.952,5.792]; const base=525; fig.line([324,base],[816,base],N,1); xs.forEach((x,i)=>{const ht=p[i]*1.62;fig.rect({x:x-19,y:base-ht,width:38,height:ht,fill:O.fill,stroke:O.ink,rx:2});fig.text(x,base-ht-12,p[i].toFixed(1)+'%',14,O,'middle','bold');fig.text(x,543,String(vals[i]),15,K,'middle');}); fig.text(835,543,'Median (ms)',15,N,'start'); fig.text(52,494,'The spread estimates',16,K,'start'); fig.text(52,518,'uncertainty in the median.',16,K,'start');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 8973,
+ "totalMs": 24496,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Bootstrapping the Median\",\n  \"height\": 600,\n  \"program\": \"const B=colors.blue,O=colors.orange,N=colors.neutral,K=colors.black; const xs=[350,460,570,680,790], vals=[2,4,6,8,10]; fig.text(44,28,'Five observed response times',22,K,'start','bold'); fig.text(44,55,'Follow the 4 ms observation as we draw five times with replacement.',17,N,'start'); xs.forEach(x=>fig.guide([x,82],[x,332],N)); function row(y,title,counts,med){fig.text(44,y-8,title,19,K,'start','bold'); fig.text(44,y+17,'Median: '+vals[med]+' ms',16,O,'start'); counts.forEach((n,i)=>{for(let j=0;j<n;j++)fig.circle(xs[i],y-13*j,5.5,i===1?B:N);}); const x=xs[med]; fig.path([[x,y+10],[x-6,y+19],[x+6,y+19],[x,y+10]],O,O.fill,1.5); const n=counts[1]; fig.text(950,y,'4 ms: '+n+(n===1?' copy':' copies'),16,B,'end','bold'); if(n===0){draw('circle',{cx:xs[1],cy:y,r:5.5,fill:'none',stroke:B.ink,'stroke-width':1.6,'stroke-dasharray':'2 2'});}} row(109,'Observed Sample',[1,1,1,1,1],2); fig.line([44,151],[956,151],N.fill,2); fig.text(44,171,'Two Example Resamples',16,N,'start','bold'); row(215,'Resample A',[1,2,0,1,1],1); row(289,'Resample B',[1,0,1,2,1],3); fig.line([324,333],[816,333],N,1); xs.forEach((x,i)=>{fig.line([x,333],[x,339],N,1);fig.text(x,354,String(vals[i]),15,K,'middle');}); fig.text(835,354,'Time (ms)',15,N,'start'); fig.rect({x:32,y:381,width:936,height:190,fill:N.fill,rx:12}); fig.text(52,406,'Bootstrap Median Distribution',19,K,'start','bold'); fig.text(52,432,'Share of all $5^5$ possible ordered resamples',16,N,'start'); const p=[5.792,25.952,36.512,25.952,5.792]; const base=525; fig.line([324,base],[816,base],N,1); xs.forEach((x,i)=>{const ht=p[i]*1.62;fig.rect({x:x-19,y:base-ht,width:38,height:ht,fill:O.fill,stroke:O.ink,rx:2});fig.text(x,base-ht-12,p[i].toFixed(1)+'%',14,O,'middle','bold');fig.text(x,543,String(vals[i]),15,K,'middle');}); fig.text(835,543,'Median (ms)',15,N,'start'); fig.text(52,494,'The spread estimates',16,K,'start'); fig.text(52,518,'uncertainty in the median.',16,K,'start');\"\n}",
+ "replyOp": "panel",
+ "replyChars": 2071,
+ "codeChars": 1940,
+ "helpers": [
+  "circle",
+  "guide",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "prompt": "poisson-surface",
+ "domain": "Physical and computational engineering",
+ "passage": "Pressure projection removes the divergent component of a provisional incompressible velocity field. A pressure solve couples distant cells, while the final correction uses local pressure differences.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T15:20:34.399020+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1575,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1665,
+  "output_tokens_details": {
+   "reasoning_tokens": 516
+  },
+  "total_tokens": 3240,
+  "attribution": {
+   "items": {
+    "msg_050ed50f79c4a797016b12da20442487d2bfd4972eabf85972": {
+     "input_tokens": 54,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 54,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_050ed50f79c4a797016b12da2b45f487d2bec96eb00bb3e64d": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 1149,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 1149
+      }
+     ]
+    },
+    "rs_050ed50f79c4a797016b12da2b270087d2a780f0055734bfe3": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Pressure Projection: Global Solve, Local Fix",
+   "height": 608,
+   "program": "const N=colors.neutral,B=colors.blue,P=colors.purple,O=colors.orange,K=colors.black; const X=312,D=104,F=i=>X+i*D,C=i=>F(i)+D/2,A=F(2); const txt=(x,y,s,z=16,c=K,a='start',b)=>fig.text(x,y,s,z,c.ink,a,b); const card=(y,hh)=>fig.rect({x:20,y,width:960,height:hh,fill:'#ffffff',stroke:N.fill,rx:12}); const grid=(top,bot)=>{for(let i=0;i<=6;i++)fig.line([F(i),top],[F(i),bot],N.fill,(i===0||i===6)?3:1.5);}; const track=(top,bot)=>fig.guide([A,top],[A,bot],N.ink); const vel=(i,u,y)=>{const d=7+7*u;fig.arrow([F(i)-d,y],[F(i)+d,y],B.ink);};\n txt(30,23,'Six cells in a row, with flow fixed at 1 at both ends.',19,K,'start','bold'); txt(30,48,'Follow Face A. Cell spacing and the pressure-correction factor are both 1.',16,N);\n card(72,148); card(232,176); card(420,166);\n txt(36,100,'1   Provisional Flow',21,K,'start','bold'); txt(36,134,'Face velocities $u^*$',16,B); txt(36,184,'Net outflow per cell',16,O); txt(36,203,'Right face − left face',14,N);\n grid(104,207); track(98,159); txt(A,87,'Face A',15,K,'middle','bold'); const us=[1,3,3,2,2,1,1], div=[2,0,-1,0,-1,0]; us.forEach((u,i)=>{txt(F(i),116,'$'+u+'$',17,B,'middle',i===2?'bold':undefined);vel(i,u,140);}); fig.line([F(0),160],[F(6),160],N.fill,1.5); div.forEach((d,i)=>{if(d)fig.rect({x:C(i)-25,y:170,width:50,height:29,rx:7,fill:O.fill}); txt(C(i),185,d>0?'$+2$':d<0?'$-1$':'$0$',17,d?O:N,'middle',d?'bold':undefined);});\n txt(36,260,'2   Global Pressure Solve',21,K,'start','bold'); txt(36,293,'Solve for all cells together.',16,K); txt(36,322,'$\\\\nabla_h^2 p=\\\\nabla_h\\\\!\\\\cdot u^*$',19,P); txt(36,358,'Zero pressure slope at the ends',14,N); txt(36,380,'Set the first pressure to 0.',14,N);\n grid(273,382); track(273,382); const ps=[0,2,4,5,6,6]; const py=p=>366-12*p; const pts=ps.map((p,i)=>[C(i),py(p)]); fig.path([[F(0),py(0)],...pts,[F(6),py(6)]],P.ink,'none',3); pts.forEach(([x,y],i)=>{fig.circle(x,y,5,P.ink);txt(x,y-20,'$'+ps[i]+'$',17,P,'middle',(i===1||i===2)?'bold':undefined);}); fig.line([C(1),380],[C(2),380],P.ink,2); for(const i of [1,2])fig.line([C(i),374],[C(i),385],P.ink,2); txt(A,396,'Pressure Pair at Face A',14,P,'middle','bold'); txt(928,396,'Cell pressures $p$',14,P,'end');\n txt(36,450,'3   Local Face Correction',21,K,'start','bold'); txt(36,482,'Subtract the pressure jump.',16,K); txt(36,514,'$u=u^*-(p_R-p_L)$',19,K); txt(36,554,'Corrected face velocities $u$',16,B);\n fig.rect({x:A-91,y:436,width:182,height:51,rx:8,fill:P.fill}); txt(A,448,'Face A',14,K,'middle','bold'); txt(A,471,'$3-(4-2)=1$',20,K,'middle','bold'); grid(497,558); track(490,548); for(let i=0;i<=6;i++){txt(F(i),509,'$1$',17,B,'middle',i===2?'bold':undefined);vel(i,1,534);} txt(624,571,'Same inflow and outflow in every cell',16,K,'middle','bold');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 11573,
+ "totalMs": 34577,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Pressure Projection: Global Solve, Local Fix\",\n  \"height\": 608,\n  \"program\": \"const N=colors.neutral,B=colors.blue,P=colors.purple,O=colors.orange,K=colors.black; const X=312,D=104,F=i=>X+i*D,C=i=>F(i)+D/2,A=F(2); const txt=(x,y,s,z=16,c=K,a='start',b)=>fig.text(x,y,s,z,c.ink,a,b); const card=(y,hh)=>fig.rect({x:20,y,width:960,height:hh,fill:'#ffffff',stroke:N.fill,rx:12}); const grid=(top,bot)=>{for(let i=0;i<=6;i++)fig.line([F(i),top],[F(i),bot],N.fill,(i===0||i===6)?3:1.5);}; const track=(top,bot)=>fig.guide([A,top],[A,bot],N.ink); const vel=(i,u,y)=>{const d=7+7*u;fig.arrow([F(i)-d,y],[F(i)+d,y],B.ink);};\\n txt(30,23,'Six cells in a row, with flow fixed at 1 at both ends.',19,K,'start','bold'); txt(30,48,'Follow Face A. Cell spacing and the pressure-correction factor are both 1.',16,N);\\n card(72,148); card(232,176); card(420,166);\\n txt(36,100,'1   Provisional Flow',21,K,'start','bold'); txt(36,134,'Face velocities $u^*$',16,B); txt(36,184,'Net outflow per cell',16,O); txt(36,203,'Right face − left face',14,N);\\n grid(104,207); track(98,159); txt(A,87,'Face A',15,K,'middle','bold'); const us=[1,3,3,2,2,1,1], div=[2,0,-1,0,-1,0]; us.forEach((u,i)=>{txt(F(i),116,'$'+u+'$',17,B,'middle',i===2?'bold':undefined);vel(i,u,140);}); fig.line([F(0),160],[F(6),160],N.fill,1.5); div.forEach((d,i)=>{if(d)fig.rect({x:C(i)-25,y:170,width:50,height:29,rx:7,fill:O.fill}); txt(C(i),185,d>0?'$+2$':d<0?'$-1$':'$0$',17,d?O:N,'middle',d?'bold':undefined);});\\n txt(36,260,'2   Global Pressure Solve',21,K,'start','bold'); txt(36,293,'Solve for all cells together.',16,K); txt(36,322,'$\\\\\\\\nabla_h^2 p=\\\\\\\\nabla_h\\\\\\\\!\\\\\\\\cdot u^*$',19,P); txt(36,358,'Zero pressure slope at the ends',14,N); txt(36,380,'Set the first pressure to 0.',14,N);\\n grid(273,382); track(273,382); const ps=[0,2,4,5,6,6]; const py=p=>366-12*p; const pts=ps.map((p,i)=>[C(i),py(p)]); fig.path([[F(0),py(0)],...pts,[F(6),py(6)]],P.ink,'none',3); pts.forEach(([x,y],i)=>{fig.circle(x,y,5,P.ink);txt(x,y-20,'$'+ps[i]+'$',17,P,'middle',(i===1||i===2)?'bold':undefined);}); fig.line([C(1),380],[C(2),380],P.ink,2); for(const i of [1,2])fig.line([C(i),374],[C(i),385],P.ink,2); txt(A,396,'Pressure Pair at Face A',14,P,'middle','bold'); txt(928,396,'Cell pressures $p$',14,P,'end');\\n txt(36,450,'3   Local Face Correction',21,K,'start','bold'); txt(36,482,'Subtract the pressure jump.',16,K); txt(36,514,'$u=u^*-(p_R-p_L)$',19,K); txt(36,554,'Corrected face velocities $u$',16,B);\\n fig.rect({x:A-91,y:436,width:182,height:51,rx:8,fill:P.fill}); txt(A,448,'Face A',14,K,'middle','bold'); txt(A,471,'$3-(4-2)=1$',20,K,'middle','bold'); grid(497,558); track(490,548); for(let i=0;i<=6;i++){txt(F(i),509,'$1$',17,B,'middle',i===2?'bold':undefined);vel(i,1,534);} txt(624,571,'Same inflow and outflow in every cell',16,K,'middle','bold');\"\n}",
+ "replyOp": "panel",
+ "replyChars": 2883,
+ "codeChars": 2716,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

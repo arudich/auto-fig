@@ -1,0 +1,100 @@
+{
+ "prompt": "proximal",
+ "domain": "Numerical optimization",
+ "passage": "Show soft thresholding for the absolute-value penalty, including what happens to a small negative input and a large positive one.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T15:19:59.810824+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1568,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1252,
+  "output_tokens_details": {
+   "reasoning_tokens": 357
+  },
+  "total_tokens": 2820,
+  "attribution": {
+   "items": {
+    "msg_053a4bb25729b2b3016b12d9fed67887d2aa0e3459f32607e0": {
+     "input_tokens": 47,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 47,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_053a4bb25729b2b3016b12da073be487d2b23759b9669751fa": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 895,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 895
+      }
+     ]
+    },
+    "rs_053a4bb25729b2b3016b12da073be887d2a0ef9831f59a9079": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 357
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Soft Thresholding Shrinks Toward Zero",
+   "height": 510,
+   "program": "fig.text(66,26,'Follow two inputs through an absolute-value penalty of strength $\\\\lambda=1$.',21,colors.black,'start'); const f=fig.frame([120,88,690,272],[-4,5],[-3,4]); const P=(x,y)=>f.at(x,y); const a=P(-0.5,0), b=P(4,3), lo=P(-1,4), hi=P(1,-3); fig.rect({x:lo[0],y:lo[1],width:hi[0]-lo[0],height:hi[1]-lo[1],fill:colors.teal.fill,rx:6}); fig.text(120,68,'Output $z^*$',17,colors.black,'start','bold'); f.line([-4,0],[5,0],colors.neutral,1); f.line([0,-3],[0,4],colors.neutral,1); f.line([-4,-3],[5,-3],colors.neutral,1); f.guide([4,-3],[4,3],colors.purple); f.guide([0,3],[4,3],colors.purple); f.guide([-0.5,-3],[-0.5,0],colors.orange); f.path([[-4,-3],[-1,0],[1,0],[5,4]],colors.teal,'none',5); for(const t of [-1,0,1,4]){const p=P(t,-3); fig.line([p[0],p[1]],[p[0],p[1]+6],colors.neutral,1); fig.text(p[0],p[1]+19,'$'+t+'$',16,t===4?colors.purple:colors.black,'middle');} const q=P(0,3); fig.text(q[0]-11,q[1],'$3$',16,colors.purple,'end'); fig.text(465,405,'Input $x$',17,colors.black,'middle','bold'); fig.text(433,326,'Zero Zone',17,colors.teal,'middle','bold'); fig.text(153,168,'A  ·  Small Negative',19,colors.orange,'start','bold'); fig.text(153,195,'$x=-0.5$ becomes $0$',18,colors.orange,'start'); fig.line([327,198],[355,198],colors.orange,1.5); fig.line([355,198],[a[0],a[1]],colors.orange,1.5); fig.line([b[0],b[1]],[761,b[1]],colors.purple,1.5); fig.text(771,105,'B  ·  Large Positive',19,colors.purple,'start','bold'); fig.text(771,132,'$x=4$ becomes $3$',18,colors.purple,'start'); fig.circle(a[0],a[1],9,'white'); fig.circle(a[0],a[1],6,colors.orange); fig.circle(b[0],b[1],9,'white'); fig.circle(b[0],b[1],6,colors.purple); fig.rect({x:66,y:430,width:868,height:65,fill:colors.neutral.fill,rx:10}); fig.text(86,462,'Penalty and Fit',16,colors.black,'start','bold'); fig.text(229,462,'$z^*=\\\\arg\\\\min_z\\\\left\\\\{\\\\frac{1}{2}(z-x)^2+\\\\lambda|z|\\\\right\\\\}$',19,colors.black,'start'); fig.line([530,442],[530,483],colors.neutral,1); fig.text(550,462,'Soft Threshold',16,colors.teal,'start','bold'); fig.text(695,462,'$z^*=\\\\mathrm{sgn}(x)\\\\max(|x|-\\\\lambda,0)$',19,colors.teal,'start');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 8870,
+ "totalMs": 26299,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Soft Thresholding Shrinks Toward Zero\",\n  \"height\": 510,\n  \"program\": \"fig.text(66,26,'Follow two inputs through an absolute-value penalty of strength $\\\\\\\\lambda=1$.',21,colors.black,'start'); const f=fig.frame([120,88,690,272],[-4,5],[-3,4]); const P=(x,y)=>f.at(x,y); const a=P(-0.5,0), b=P(4,3), lo=P(-1,4), hi=P(1,-3); fig.rect({x:lo[0],y:lo[1],width:hi[0]-lo[0],height:hi[1]-lo[1],fill:colors.teal.fill,rx:6}); fig.text(120,68,'Output $z^*$',17,colors.black,'start','bold'); f.line([-4,0],[5,0],colors.neutral,1); f.line([0,-3],[0,4],colors.neutral,1); f.line([-4,-3],[5,-3],colors.neutral,1); f.guide([4,-3],[4,3],colors.purple); f.guide([0,3],[4,3],colors.purple); f.guide([-0.5,-3],[-0.5,0],colors.orange); f.path([[-4,-3],[-1,0],[1,0],[5,4]],colors.teal,'none',5); for(const t of [-1,0,1,4]){const p=P(t,-3); fig.line([p[0],p[1]],[p[0],p[1]+6],colors.neutral,1); fig.text(p[0],p[1]+19,'$'+t+'$',16,t===4?colors.purple:colors.black,'middle');} const q=P(0,3); fig.text(q[0]-11,q[1],'$3$',16,colors.purple,'end'); fig.text(465,405,'Input $x$',17,colors.black,'middle','bold'); fig.text(433,326,'Zero Zone',17,colors.teal,'middle','bold'); fig.text(153,168,'A  ·  Small Negative',19,colors.orange,'start','bold'); fig.text(153,195,'$x=-0.5$ becomes $0$',18,colors.orange,'start'); fig.line([327,198],[355,198],colors.orange,1.5); fig.line([355,198],[a[0],a[1]],colors.orange,1.5); fig.line([b[0],b[1]],[761,b[1]],colors.purple,1.5); fig.text(771,105,'B  ·  Large Positive',19,colors.purple,'start','bold'); fig.text(771,132,'$x=4$ becomes $3$',18,colors.purple,'start'); fig.circle(a[0],a[1],9,'white'); fig.circle(a[0],a[1],6,colors.orange); fig.circle(b[0],b[1],9,'white'); fig.circle(b[0],b[1],6,colors.purple); fig.rect({x:66,y:430,width:868,height:65,fill:colors.neutral.fill,rx:10}); fig.text(86,462,'Penalty and Fit',16,colors.black,'start','bold'); fig.text(229,462,'$z^*=\\\\\\\\arg\\\\\\\\min_z\\\\\\\\left\\\\\\\\{\\\\\\\\frac{1}{2}(z-x)^2+\\\\\\\\lambda|z|\\\\\\\\right\\\\\\\\}$',19,colors.black,'start'); fig.line([530,442],[530,483],colors.neutral,1); fig.text(550,462,'Soft Threshold',16,colors.teal,'start','bold'); fig.text(695,462,'$z^*=\\\\\\\\mathrm{sgn}(x)\\\\\\\\max(|x|-\\\\\\\\lambda,0)$',19,colors.teal,'start');\"\n}",
+ "replyOp": "panel",
+ "replyChars": 2274,
+ "codeChars": 2106,
+ "helpers": [
+  "circle",
+  "frame",
+  "line",
+  "rect",
+  "text"
+ ]
+}

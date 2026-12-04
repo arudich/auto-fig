@@ -1,0 +1,101 @@
+{
+ "prompt": "quat-double-cover",
+ "domain": "Dynamics and control",
+ "passage": "Why can q and −q describe the same rotation?",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T15:18:46.008080+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1555,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 668,
+  "output_tokens_details": {
+   "reasoning_tokens": 57
+  },
+  "total_tokens": 2223,
+  "attribution": {
+   "items": {
+    "msg_0291225af6cc66aa016b12d9c7852887d2a522a205b606022e": {
+     "input_tokens": 34,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 34,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0291225af6cc66aa016b12d9c9356087d291b0d42c979e5303": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 611,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 611
+      }
+     ]
+    },
+    "rs_0291225af6cc66aa016b12d9c9356487d2b6486a983114228a": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 57
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Why Do q and −q Give the Same Rotation?",
+   "height": 444,
+   "program": "const n=colors.neutral,b=colors.black,t=colors.teal,u=colors.blue,p=colors.purple; fig.text(500,25,'Follow the tip of an arrow through a quarter-turn about the $z$-axis.',21,b,'middle'); function panel(x,neg){const c=neg?p:u; fig.rect({x,y:51,width:450,height:261,fill:n.fill,rx:16}); fig.text(x+225,79,neg?'Quaternion $-q$':'Quaternion $q$',23,c,'middle','bold'); fig.text(x+225,115,neg?'$-q=-\\\\frac{1+k}{\\\\sqrt{2}}$':'$q=\\\\frac{1+k}{\\\\sqrt{2}}$',22,c,'middle'); const ox=x+188,oy=257,r=70; fig.arrow([ox-36,oy],[ox+156,oy],n); fig.arrow([ox,oy+22],[ox,oy-115],n); fig.text(ox+161,oy-13,'$x$',17,n,'middle'); fig.text(ox-16,oy-111,'$y$',17,n,'middle'); fig.line([ox,oy],[ox+r,oy],n,3); fig.line([ox,oy],[ox,oy-r],t,4); const arc=[]; for(let i=0;i<=48;i++){const a=i*Math.PI/96;arc.push([ox+r*Math.cos(a),oy-r*Math.sin(a)]);} fig.path(arc,t,'none',2.5); fig.arrow(arc[32],arc[39],t); fig.circle(ox+r,oy,5,n); fig.circle(ox,oy-r,6,t); fig.text(ox+r+15,oy+22,'Start Tip',17,b,'start'); fig.text(ox-16,oy-r,'End Tip',17,t,'end','bold'); fig.text(ox+62,oy-62,'90°',19,t,'start','bold'); fig.circle(ox,oy,4,b); } panel(35,false); panel(515,true); fig.rect({x:35,y:325,width:930,height:103,fill:t.fill,rx:16}); fig.text(500,348,'Both Signs Cancel',20,b,'middle','bold'); fig.text(500,382,'$(-q)\\\\,v\\\\,(-q)^{-1}=(-q)\\\\,v\\\\,(-q^{-1})=q\\\\,v\\\\,q^{-1}$',25,b,'middle'); fig.text(500,413,'The two minus signs cancel for any input vector $v$, not just this tip.',18,b,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 2164,
+ "totalMs": 14911,
+ "state": "finished",
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Why Do q and −q Give the Same Rotation?\",\"height\":444,\"program\":\"const n=colors.neutral,b=colors.black,t=colors.teal,u=colors.blue,p=colors.purple; fig.text(500,25,'Follow the tip of an arrow through a quarter-turn about the $z$-axis.',21,b,'middle'); function panel(x,neg){const c=neg?p:u; fig.rect({x,y:51,width:450,height:261,fill:n.fill,rx:16}); fig.text(x+225,79,neg?'Quaternion $-q$':'Quaternion $q$',23,c,'middle','bold'); fig.text(x+225,115,neg?'$-q=-\\\\\\\\frac{1+k}{\\\\\\\\sqrt{2}}$':'$q=\\\\\\\\frac{1+k}{\\\\\\\\sqrt{2}}$',22,c,'middle'); const ox=x+188,oy=257,r=70; fig.arrow([ox-36,oy],[ox+156,oy],n); fig.arrow([ox,oy+22],[ox,oy-115],n); fig.text(ox+161,oy-13,'$x$',17,n,'middle'); fig.text(ox-16,oy-111,'$y$',17,n,'middle'); fig.line([ox,oy],[ox+r,oy],n,3); fig.line([ox,oy],[ox,oy-r],t,4); const arc=[]; for(let i=0;i<=48;i++){const a=i*Math.PI/96;arc.push([ox+r*Math.cos(a),oy-r*Math.sin(a)]);} fig.path(arc,t,'none',2.5); fig.arrow(arc[32],arc[39],t); fig.circle(ox+r,oy,5,n); fig.circle(ox,oy-r,6,t); fig.text(ox+r+15,oy+22,'Start Tip',17,b,'start'); fig.text(ox-16,oy-r,'End Tip',17,t,'end','bold'); fig.text(ox+62,oy-62,'90°',19,t,'start','bold'); fig.circle(ox,oy,4,b); } panel(35,false); panel(515,true); fig.rect({x:35,y:325,width:930,height:103,fill:t.fill,rx:16}); fig.text(500,348,'Both Signs Cancel',20,b,'middle','bold'); fig.text(500,382,'$(-q)\\\\\\\\,v\\\\\\\\,(-q)^{-1}=(-q)\\\\\\\\,v\\\\\\\\,(-q^{-1})=q\\\\\\\\,v\\\\\\\\,q^{-1}$',25,b,'middle'); fig.text(500,413,'The two minus signs cancel for any input vector $v$, not just this tip.',18,b,'middle');\"}",
+ "replyOp": "panel",
+ "replyChars": 1606,
+ "codeChars": 1465,
+ "helpers": [
+  "arrow",
+  "circle",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

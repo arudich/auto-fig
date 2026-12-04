@@ -1,0 +1,108 @@
+{
+ "prompt": "wavelets",
+ "domain": "Signals and measurement",
+ "passage": "A short high-frequency burst interrupts a slow oscillation. A wavelet transform uses short supports at fine scales and longer ones at coarse scales, retaining when an event occurred.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T15:22:07.409220+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1578,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 2013,
+  "output_tokens_details": {
+   "reasoning_tokens": 701
+  },
+  "total_tokens": 3591,
+  "attribution": {
+   "items": {
+    "msg_08cde8da2f857630016b12da764a9487d2b73bc449b97d563c": {
+     "input_tokens": 57,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 57,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_08cde8da2f857630016b12da84d53087d2aeba0774db5e77e6": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 1312,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 1312
+      }
+     ]
+    },
+    "rs_08cde8da2f857630016b12da81034887d2b4f9dd4cc278048e": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_08cde8da2f857630016b12da84d53487d2baa0dcd56ddd9304": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 185
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Wavelets Pinpoint a Brief Burst",
+   "height": 572,
+   "program": "const L=190,R=948,W=R-L,T=6.1; const X=t=>L+W*t/10; const burst=colors.orange, map=colors.teal, wave=colors.purple, sig=colors.blue, n=colors.neutral; const signal=t=>0.59*Math.sin(2*Math.PI*.38*t)+.84*Math.exp(-.5*((t-T)/.23)**2)*Math.cos(2*Math.PI*6*(t-T)); const series=(a,b,N,fn)=>Array.from({length:N+1},(_,i)=>fn(a+(b-a)*i/N)); const bx=X(T); fig.text(L,23,'Signal: A Burst in a Slow Oscillation',22,colors.black,'start','bold'); fig.rect({x:X(T-.45),y:59,width:X(.9)-L,height:84,fill:burst.fill,rx:4}); fig.line([L,101],[R,101],n.ink,1); fig.path(series(0,10,1500,t=>[X(t),101-31*signal(t)]),sig.ink,'none',2.6); fig.text(bx,48,'Burst',16,burst.ink,'middle','bold'); fig.line([bx,57],[bx,63],burst.ink,1.5); fig.guide([bx,144],[bx,193],burst.ink); fig.text(L,174,'Wavelet Response',22,colors.black,'start','bold'); fig.text(758,174,'Match strength',15,map.ink,'end'); for(let j=0;j<6;j++){draw('rect',{x:771+j*15,y:166,width:15,height:15,fill:map.ink,opacity:.10+.17*j});} fig.text(873,174,'Stronger',14,map.ink,'start'); const top=194,H=147,nx=183,ny=42,fhi=9,flo=.27; const FY=f=>top+H*Math.log(fhi/f)/Math.log(fhi/flo); fig.rect({x:L,y:top,width:W,height:H,fill:map.fill,rx:0}); const Z=series(-3.6,3.6,80,z=>z); const G=Z.map(z=>Math.exp(-z*z/2)); const C=Z.map((z,i)=>G[i]*Math.cos(2*Math.PI*.65*z)); const S=Z.map((z,i)=>G[i]*Math.sin(2*Math.PI*.65*z)); const norm=G.reduce((a,b)=>a+b,0); for(let j=0;j<ny;j++){const f=fhi*(flo/fhi)**((j+.5)/ny);const s=.65/f; for(let i=0;i<nx;i++){const t=(i+.5)*10/nx;let re=0,im=0;for(let k=0;k<Z.length;k++){const v=signal(t+s*Z[k]);re+=v*C[k];im+=v*S[k];}const q=Math.min(1,Math.hypot(re,im)/(norm*.315));if(q>.025)draw('rect',{x:L+i*W/nx,y:top+j*H/ny,width:W/nx+.08,height:H/ny+.08,fill:map.ink,opacity:q**1.2});}} fig.rect({x:L,y:top,width:W,height:H,fill:'none',stroke:n.ink,rx:0}); for(const [f,txt] of [[6,'Fine · 6 Hz'],[.38,'Coarse · 0.38 Hz']]){fig.text(L-15,FY(f),txt,15,colors.black,'end');fig.line([L-8,FY(f)],[L,FY(f)],n.ink,1.5);} const py=FY(6); fig.circle(bx,py,4,burst.ink); fig.line([bx+5,py],[bx+39,py],burst.ink,1.7); fig.rect({x:bx+39,y:py-13,width:165,height:26,fill:burst.fill,rx:5}); fig.text(bx+50,py,'Burst at fine scales',15,burst.ink,'start','bold'); fig.guide([bx,342],[bx,502],burst.ink); fig.text(L,369,'Wavelets Centered on the Burst',20,colors.black,'start','bold'); function support(y,f,label){const s=.65/f,a=X(T-2*s),b=X(T+2*s);fig.text(L-15,y,label,16,wave.ink,'end','bold');fig.rect({x:a,y:y-19,width:b-a,height:38,fill:wave.fill,rx:3});fig.line([a,y],[b,y],wave.ink,.8);fig.path(series(-2,2,500,z=>[X(T+s*z),y-16*Math.exp(-z*z/2)*Math.cos(2*Math.PI*.65*z)]),wave.ink,'none',2.3);fig.line([a,y+23],[b,y+23],wave.ink,1.6);fig.line([a,y+19],[a,y+27],wave.ink,1.6);fig.line([b,y+19],[b,y+27],wave.ink,1.6);} support(407,6,'Short Support'); support(468,.38,'Long Support'); fig.arrow([L,522],[R+8,522],n.ink); for(let t=0;t<=10;t+=2){fig.line([X(t),518],[X(t),527],n.ink,1.3);fig.text(X(t),539,String(t),14,n.ink,'middle');} fig.text((L+R)/2,559,'Time (s)',16,colors.black,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 15024,
+ "totalMs": 41479,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Wavelets Pinpoint a Brief Burst\",\n  \"height\": 572,\n  \"program\": \"const L=190,R=948,W=R-L,T=6.1; const X=t=>L+W*t/10; const burst=colors.orange, map=colors.teal, wave=colors.purple, sig=colors.blue, n=colors.neutral; const signal=t=>0.59*Math.sin(2*Math.PI*.38*t)+.84*Math.exp(-.5*((t-T)/.23)**2)*Math.cos(2*Math.PI*6*(t-T)); const series=(a,b,N,fn)=>Array.from({length:N+1},(_,i)=>fn(a+(b-a)*i/N)); const bx=X(T); fig.text(L,23,'Signal: A Burst in a Slow Oscillation',22,colors.black,'start','bold'); fig.rect({x:X(T-.45),y:59,width:X(.9)-L,height:84,fill:burst.fill,rx:4}); fig.line([L,101],[R,101],n.ink,1); fig.path(series(0,10,1500,t=>[X(t),101-31*signal(t)]),sig.ink,'none',2.6); fig.text(bx,48,'Burst',16,burst.ink,'middle','bold'); fig.line([bx,57],[bx,63],burst.ink,1.5); fig.guide([bx,144],[bx,193],burst.ink); fig.text(L,174,'Wavelet Response',22,colors.black,'start','bold'); fig.text(758,174,'Match strength',15,map.ink,'end'); for(let j=0;j<6;j++){draw('rect',{x:771+j*15,y:166,width:15,height:15,fill:map.ink,opacity:.10+.17*j});} fig.text(873,174,'Stronger',14,map.ink,'start'); const top=194,H=147,nx=183,ny=42,fhi=9,flo=.27; const FY=f=>top+H*Math.log(fhi/f)/Math.log(fhi/flo); fig.rect({x:L,y:top,width:W,height:H,fill:map.fill,rx:0}); const Z=series(-3.6,3.6,80,z=>z); const G=Z.map(z=>Math.exp(-z*z/2)); const C=Z.map((z,i)=>G[i]*Math.cos(2*Math.PI*.65*z)); const S=Z.map((z,i)=>G[i]*Math.sin(2*Math.PI*.65*z)); const norm=G.reduce((a,b)=>a+b,0); for(let j=0;j<ny;j++){const f=fhi*(flo/fhi)**((j+.5)/ny);const s=.65/f; for(let i=0;i<nx;i++){const t=(i+.5)*10/nx;let re=0,im=0;for(let k=0;k<Z.length;k++){const v=signal(t+s*Z[k]);re+=v*C[k];im+=v*S[k];}const q=Math.min(1,Math.hypot(re,im)/(norm*.315));if(q>.025)draw('rect',{x:L+i*W/nx,y:top+j*H/ny,width:W/nx+.08,height:H/ny+.08,fill:map.ink,opacity:q**1.2});}} fig.rect({x:L,y:top,width:W,height:H,fill:'none',stroke:n.ink,rx:0}); for(const [f,txt] of [[6,'Fine · 6 Hz'],[.38,'Coarse · 0.38 Hz']]){fig.text(L-15,FY(f),txt,15,colors.black,'end');fig.line([L-8,FY(f)],[L,FY(f)],n.ink,1.5);} const py=FY(6); fig.circle(bx,py,4,burst.ink); fig.line([bx+5,py],[bx+39,py],burst.ink,1.7); fig.rect({x:bx+39,y:py-13,width:165,height:26,fill:burst.fill,rx:5}); fig.text(bx+50,py,'Burst at fine scales',15,burst.ink,'start','bold'); fig.guide([bx,342],[bx,502],burst.ink); fig.text(L,369,'Wavelets Centered on the Burst',20,colors.black,'start','bold'); function support(y,f,label){const s=.65/f,a=X(T-2*s),b=X(T+2*s);fig.text(L-15,y,label,16,wave.ink,'end','bold');fig.rect({x:a,y:y-19,width:b-a,height:38,fill:wave.fill,rx:3});fig.line([a,y],[b,y],wave.ink,.8);fig.path(series(-2,2,500,z=>[X(T+s*z),y-16*Math.exp(-z*z/2)*Math.cos(2*Math.PI*.65*z)]),wave.ink,'none',2.3);fig.line([a,y+23],[b,y+23],wave.ink,1.6);fig.line([a,y+19],[a,y+27],wave.ink,1.6);fig.line([b,y+19],[b,y+27],wave.ink,1.6);} support(407,6,'Short Support'); support(468,.38,'Long Support'); fig.arrow([L,522],[R+8,522],n.ink); for(let t=0;t<=10;t+=2){fig.line([X(t),518],[X(t),527],n.ink,1.3);fig.text(X(t),539,String(t),14,n.ink,'middle');} fig.text((L+R)/2,559,'Time (s)',16,colors.black,'middle');\"\n}",
+ "replyOp": "panel",
+ "replyChars": 3206,
+ "codeChars": 3068,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

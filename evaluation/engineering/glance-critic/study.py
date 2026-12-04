@@ -2,6 +2,7 @@
 
 study.py run VERSION dev|held      ask the reviewer, with instructions/VERSION.txt; replies go to responses/VERSION-SPLIT/
 study.py score VERSION dev|held    compare the saved replies with the reader's scores and with the two baselines
+study.py seal VERSION STUDY        before the reader looks: save the reviewer's reply for each figure in STUDY's glance deck, in STUDY/critic/
 """
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
@@ -60,6 +61,29 @@ def run(version, name):
 
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(one, split(name)))
+
+
+def seal(version, name):
+    """The reviewer's prediction for each figure the reader is about to score. Saved with the picture's hash and the time."""
+    from datetime import datetime, timezone
+    import glance_review
+    import library_ablation
+    instructions = (HERE / 'instructions' / (version + '.txt')).read_text()
+    out = BANK / name / 'critic'
+    out.mkdir(exist_ok=True)
+    if library_ablation.glances(name):
+        raise SystemExit('The reader has scored figures of this study. A prediction made now is not sealed.')
+    for stem in library_ablation.glance_deck(name)['runs']:
+        path, png = out / (stem + '.json'), BANK / name / 'figures' / (stem + '.png')
+        if path.exists() and json.loads(path.read_text()).get('result'):
+            continue
+        record = dict(figure=stem, instruction=version, pngSha256=hashlib.sha256(png.read_bytes()).hexdigest(), sealed=datetime.now(timezone.utc).isoformat())
+        try:
+            record['result'] = glance_review.review(png.read_bytes(), record, instructions)
+        except Exception as error:
+            record['error'] = f'{type(error).__name__}: {error}'[:500]
+        path.write_text(json.dumps(record, ensure_ascii=False, indent=1) + '\n')
+        print(stem, record.get('result', {}).get('score'), record.get('error', ''), flush=True)
 
 
 def words(row):
@@ -136,6 +160,9 @@ def word_limit():
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 4 or sys.argv[1] not in ('run', 'score') or sys.argv[3] not in ('dev', 'held'):
+    if len(sys.argv) == 4 and sys.argv[1] == 'seal':
+        seal(sys.argv[2], sys.argv[3])
+    elif len(sys.argv) != 4 or sys.argv[1] not in ('run', 'score') or sys.argv[3] not in ('dev', 'held'):
         sys.exit(__doc__)
-    (run if sys.argv[1] == 'run' else score)(sys.argv[2], sys.argv[3])
+    else:
+        (run if sys.argv[1] == 'run' else score)(sys.argv[2], sys.argv[3])
