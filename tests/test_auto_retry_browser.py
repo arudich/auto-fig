@@ -14,6 +14,7 @@ from unittest.mock import patch
 
 from app import Handler
 from browser_runtime import browser_executable, browser_unavailable
+import draw_history
 import review_studio
 
 BROWSER = browser_executable()
@@ -122,6 +123,22 @@ class AutoRetryBrowserTests(unittest.TestCase):
                 for events in draws:
                     self.assertEqual([event['type'] for event in events], ['command', 'retry', 'command', 'retry'])
                     self.assertEqual(events[-1]['kept'], 'retry')
+                # The reader: "I should always have the option of seeing the history of the ... auto development of a particular image".
+                with review_studio.database() as db:
+                    room = db.execute('SELECT room FROM studio_draws').fetchone()['room']
+                with patch.object(draw_history, 'CACHE', Path(temp) / 'history'):
+                    told = draw_history.study(room)
+                    steps = told['runs']
+                    self.assertEqual([(r['prompt'], r['arm'], r['figure'], r['hasPng'], r['kept']) for r in steps],
+                                     [('Figure 1', 'first', True, True, None), ('Figure 1', 'auto', True, True, True),
+                                      ('Figure 2', 'first', True, True, None), ('Figure 2', 'auto', True, True, True)])
+                    self.assertEqual(draw_history.png(steps[0]['png'])[:8], b'\x89PNG\r\n\x1a\n')
+                # Figure 1: the long headline is outlined in the first draw and counted as fixed in the redraw.
+                self.assertEqual(([m['kind'] for m in steps[0]['marks']], [t['status'] for t in steps[1]['outcome']['then']], steps[1]['outcome']['new']),
+                                 (['headline'], ['fixed'], []))
+                self.assertEqual(steps[1]['reported'], ['The headline has 65 characters. One line holds 50. Make it shorter.'])
+                self.assertEqual((steps[2]['passage'], [m['kind'] for m in steps[2]['marks']], steps[3]['marks']), ('Revise as described.', ['value'], []))
+                self.assertTrue(told['history'] and told['notes']['fixedArms'] == ['first', 'auto'])
             finally:
                 proc.terminate()
                 try:

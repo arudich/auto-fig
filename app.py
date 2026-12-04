@@ -23,6 +23,7 @@ import sqlite3
 import auth
 import claude_auth
 import figures
+import draw_history
 import library_ablation
 import model_compare
 from cohort_view import share_headline
@@ -311,6 +312,8 @@ def retry_events(scene, drawn, refused, objective, call, started, *, dataset=Non
                   after=None if after is None else dict(hard=after[0], soft=after[1]))
     if reason and not better:
         result['reason'] = reason[:600]
+    if redrawn and not better:
+        result['redrawn'] = redrawn[-1]['command']   # The room's record shows what was drawn and set aside.
     if capture:
         result.update(prompt=prompt, output=''.join(output))
     yield result
@@ -472,6 +475,14 @@ class Handler(SimpleHTTPRequestHandler):
                     return self.reply(library_ablation.glance_deck(name))
                 return self.reply(library_ablation.study(name))
             except (IndexError,ValueError,OSError) as exc:
+                return self.reply({'error':str(exc)},404)
+        if url.path in ("/api/history","/api/history/png"):
+            query={k:v[0] for k,v in parse_qs(url.query).items()}
+            try:
+                if url.path.endswith('png'):
+                    return self.png(draw_history.png(query.get('figure')))
+                return self.reply(draw_history.study(query.get('room')))
+            except (KeyError,TypeError,ValueError,OSError,sqlite3.Error) as exc:
                 return self.reply({'error':str(exc)},404)
         if url.path == "/api/harness":
             return self.reply(harness.lookup(parse_qs(url.query).get("q", [""])[0]))
@@ -659,8 +670,10 @@ class Handler(SimpleHTTPRequestHandler):
                 drawn,refused,finished={},[],None
                 def note(event):
                     if studio and len(observed)<32 and event['type'] in ('command','rejected','retry'):
-                        observed.append({k:event[k] for k in ('type','command','message','renderMs','state','kept','hard','soft',
-                                                              'before','after','reason','usage') if k in event})
+                        # MS is when the event came, from the start of the turn. REDRAWN is a redraw that was not kept.
+                        observed.append(dict({k:event[k] for k in ('type','command','message','renderMs','state','kept','hard','soft',
+                                                                   'before','after','reason','usage','redrawn') if k in event},
+                                             ms=round((time.monotonic()-began)*1000)))
                 for event in events(recorded(chunks) if capture else chunks, report_progress=not local_edit,
                                     scene=data["scene"],dataset=dataset,recover_commands=studio):
                     note(event)

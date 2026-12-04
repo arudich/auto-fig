@@ -95,8 +95,11 @@ class AutoRetryTests(unittest.TestCase):
         for second, reason in ((BROKEN, 'not better by the machine check'), (RuntimeError('Provider stopped.'), 'Provider stopped.'),
                                (UNREADABLE, 'ParseSyntaxException'), ('not a command', 'Expected a JSON drawing command.')):
             # A redraw that is drawn but no better ends the turn. One that gives no figure is asked for once more.
-            result, prompts, _ = turn([BROKEN, second, second])
+            result, prompts, saved = turn([BROKEN, second, second])
             self.assertEqual(len(prompts), 2 if second is BROKEN else 3, reason)
+            # The room's record keeps a redraw that was drawn and set aside, and when each step came.
+            self.assertEqual(saved['events'][-1].get('redrawn', {}).get('program'), BROKEN['program'] if second is BROKEN else None)
+            self.assertTrue(all(type(e['ms']) is int for e in saved['events']))
             self.assertEqual([e['type'] for e in result if e['type'] in ('command', 'error', 'done')], ['command', 'done'], reason)
             self.assertEqual(result[-2]['kept'], 'first')
             self.assertIn(reason, result[-2]['reason'])

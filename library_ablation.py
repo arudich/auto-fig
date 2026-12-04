@@ -48,6 +48,9 @@ def study(name):
             retryOf=Path(r['retryOf']).stem if r.get('retryOf') else None,
             replyOp=r.get('replyOp') or (OP.search(r.get('rawOutput') or '') or [None, None])[1],
             reported=(r.get('defects') or []) + (r.get('softDefects') or []) if r.get('retryOf') else None,
+            # A draw turn keeps the redraw or the first figure. An answer that gave no figure was asked for once more.
+            kept=None if r.get('kept') is None else r['kept'] == 'retry', keptReason=r.get('keptReason'),
+            lostAttempts=[a['reason'] for a in r.get('attempts', [])],
             run=path.stem, prompt=r['prompt'], domain=r.get('domain'), passage=r['passage'], arm=r['arm'],
             model='claude' if r['model'].startswith('claude') else 'sol', modelId=r['model'], effort=r.get('effort'),
             state=r.get('state'), error=r.get('error'), figure=bool(r.get('commands')),

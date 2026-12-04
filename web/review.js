@@ -20,6 +20,8 @@ async function api(path,data,signal=AbortSignal.timeout(15000)){
 }
 const params=new URLSearchParams(location.search),room=params.get('room')||'graph-diffusion';
 const endpoint='reviews?room='+encodeURIComponent(room);
+// The first draw, what the machine check flagged, the redraw and which was kept, for every figure of this room.
+const historyUrl=id=>'ablation.html?room='+encodeURIComponent(room)+(id?'#'+encodeURIComponent(id):'');
 const {finishDictation,addMicrophone}=dictationControls(make,api,status);
 let data,selected,busy=false,drawing=null;
 // The drawer is chosen in the header. The visual reviewer stays on Sol until its Claude path exists.
@@ -119,6 +121,7 @@ function render(){
     const b=pick($('versions'),String(number(r.id)),r===selected,()=>select(r.id));
     b.setAttribute('aria-label','View revision '+number(r.id));b.title=r.parent?'From revision '+number(r.parent):'Starting figure';
   }
+  $('drawHistory').href=historyUrl(selected.id);
   const records=(data.machineEvents||[]).map(f=>({...JSON.parse(f.value),eventId:f.id,kind:f.kind,revision:f.revision}));
   const suggestion=records.filter(e=>e.kind==='machine-design-end'&&e.revision===selected.id).at(-1);
   const designBox=$('designReview');designBox.replaceChildren();

@@ -67,6 +67,21 @@ const frame=document.getElementById('f'),wait=ms=>new Promise(r=>setTimeout(r,ms
 </script>"""
 
 
+HISTORY="""<!doctype html><meta charset=utf-8><iframe id=f src="/ablation.html?room=demo#rev-2" width=1500 height=900></iframe><script>
+const frame=document.getElementById('f'),wait=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{try{
+ let doc;
+ for(let i=0;i<200;i++){doc=frame.contentDocument;if(doc?.querySelectorAll('.prompt .cell img').length)break;await wait(50);}
+ const all=q=>[...doc.querySelectorAll(q)], text=q=>all(q).map(n=>n.textContent), hidden=id=>doc.getElementById(id).hidden;
+ const found={title:doc.getElementById('title').textContent,context:doc.getElementById('context').textContent,back:doc.querySelector('#context a').getAttribute('href'),
+   hidden:[hidden('summarySection'),hidden('reading')],sections:all('.prompt').map(n=>n.id+': '+n.querySelector('h2').textContent),heads:text('.prompt .head'),
+   cells:all('.cell').map(n=>n.querySelector('img')?'figure':n.textContent),kept:text('.cell .check').filter(t=>/^(Kept|Set aside|Asked twice)/.test(t)),
+   pictures:all('.cell img').map(n=>n.getAttribute('src')),judge:all('.judge').length,strip:text('.places .place p')};
+ await fetch('/finished',{method:'POST',body:JSON.stringify(found)});
+}catch(e){await fetch('/finished',{method:'POST',body:JSON.stringify({error:e.message})})}})();
+</script>"""
+
+
 def browse(page,build):
     """Open PAGE beside a study store that BUILD fills, and return what the page reports."""
     finished=threading.Event();outcome=[]
@@ -172,6 +187,36 @@ class AblationBrowserTests(unittest.TestCase):
         self.assertIn('Edit4 of 43 of 4',found['summary'][1])   # The summary counts every try: four figures, three with the place fixed.
         self.assertEqual(found['allHeads'],['FIRST','EDIT-A','EDIT-B','EDIT-C','EDIT-D','WHOLE-A'])
         self.assertEqual((found['allTold'],found['again']),(['All 5 redraws are shown. Show one for each result'],4))
+
+    def test_the_drawing_history_of_a_room_shows_each_figure_from_first_draw_to_the_one_kept(self):
+        # The reader: "I should always have the option of seeing the history of the development of a particular image".
+        flag=dict(level='soft',kind='crossed',message='The label "Shadow" is flagged.',box=[.1,.2,.3,.3])
+        step=lambda run,arm,title,**more:dict(dict(run=run,png='a'*40,prompt=title,domain='',passage='Draw a heap.',arm=arm,model='sol',modelId='gpt-6.2-sol',
+            figure=True,hasPng=True,rejected=[],error=None,replayOf=None,helpers=[],marks=[],plateHeight=600,tokens=dict(input=0,output=0),totalMs=6000),**more)
+        told=dict(study='demo',history=True,studies=[],glances={},judgments=[],
+                  notes=dict(title='How Each Figure in This Room Was Drawn',question='Room: Demo.',armLabels=dict(first='First draw',auto='Automatic redraw'),
+                             armOrder=['first','auto'],fixedArms=['first','auto'],missingCell='No redraw: the machine check found nothing in the first draw.'),
+                  runs=[step('initial--first','first','Figure 1',totalMs=41000),
+                        step('rev-2--first','first','Figure 2',marks=[flag]),
+                        step('rev-2--auto','auto','Figure 2',retryOf='rev-2--first',kept=True,reported=['The label "Shadow" is flagged.'],lostAttempts=['Vector edit anchor must occur exactly once.'],
+                             outcome=dict(then=[dict(status='fixed',box=[.1,.4,.3,.5],how='label')],new=[])),
+                        step('rev-3--first','first','Figure 3',marks=[flag]),
+                        step('rev-3--auto','auto','Figure 3',retryOf='rev-3--first',kept=False,keptReason='The redraw was not better by the machine check.',marks=[flag],
+                             outcome=dict(then=[dict(status='left',box=[.1,.2,.3,.3],how='defect',now=0)],new=[]))])
+        with patch('draw_history.study',return_value=told) as asked,patch('draw_history.png',return_value=PNG):
+            found=browse(HISTORY,lambda study:None)
+            asked.assert_called_with('demo')
+        self.assertNotIn('error',found)
+        self.assertEqual((found['title'],found['context'],found['back']),('How Each Figure in This Room Was Drawn','DRAWING HISTORY · Back to the room','review.html?room=demo'))
+        self.assertEqual((found['hidden'],found['judge']),([True,True],0))   # No study table and no forms: this is a record, not a comparison.
+        self.assertEqual(found['sections'],['initial: Figure 1','rev-2: Figure 2','rev-3: Figure 3'])
+        self.assertEqual(found['heads'],['FIRST DRAW','AUTOMATIC REDRAW']*3)   # The same two columns for every figure.
+        self.assertEqual(found['cells'],['figure','No redraw: the machine check found nothing in the first draw.','figure','figure','figure','figure'])
+        self.assertEqual(found['kept'],['Set asideThe redraw replaced it.','KeptThis is the figure the reader gets.',
+                                        'Asked twiceThe first answer gave no figure: Vector edit anchor must occur exactly once.',
+                                        'KeptThis is the figure the reader gets.','Set asideThe redraw was not better by the machine check.'])
+        self.assertEqual(set(found['pictures']),{'api/history/png?figure='+'a'*40})
+        self.assertEqual(found['strip'],['The label "Shadow" is flagged.','Fixed','The label "Shadow" is flagged.','Still flagged'])
 
 
 if __name__=='__main__':

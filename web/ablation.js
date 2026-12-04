@@ -30,13 +30,21 @@ const fmt=n=>n==null?'—':Math.round(n).toLocaleString('en-US');
 const why=run=>(run.rejected[0]||run.error||'').split('\n')[0];
 let data;
 
+// With ?room=ID the page shows how each figure of a review room was drawn, in place of a study.
+const ROOM=new URLSearchParams(location.search).get('room');
 async function load(study){
   const query=study?'?study='+encodeURIComponent(study):'';
-  data=await (await fetch('api/ablation'+query)).json();
+  data=await (await fetch(ROOM?'api/history?room='+encodeURIComponent(ROOM):'api/ablation'+query)).json();
   if(data.error){$('title').textContent=data.error;return;}
-  history.replaceState(null,'','?study='+encodeURIComponent(data.study));
-  $('glanceLink').href='glance.html?study='+encodeURIComponent(data.study);
-  $('study').replaceChildren(...data.studies.map(s=>el('option',{value:s,textContent:s,selected:s===data.study})));
+  document.body.classList.toggle('history',!!data.history);
+  if(data.history){
+    document.title='Drawing history';
+    $('context').replaceChildren('DRAWING HISTORY · ',el('a',{href:'review.html?room='+encodeURIComponent(ROOM),textContent:'Back to the room'}));
+  }else history.replaceState(null,'','?study='+encodeURIComponent(data.study));
+  if(!data.history){
+    $('glanceLink').href='glance.html?study='+encodeURIComponent(data.study);
+    $('study').replaceChildren(...data.studies.map(s=>el('option',{value:s,textContent:s,selected:s===data.study})));
+  }
   const n=data.notes;
   $('title').textContent=n.title||data.study;
   $('question').textContent=n.question||'';
@@ -48,7 +56,12 @@ async function load(study){
     $('summaryImg').src=src;$('summaryCaption').textContent=n.summary.caption||'';
     $('summaryButton').onclick=()=>enlarge(el('img',{src,alt:'Summary of the study'}),src);
   }
-  summary();prompts();
+  $('reading').hidden=!(n.findings?.length||n.limits?.length);
+  $('summarySection').hidden=!!data.history;
+  if(!data.history)summary();
+  prompts();
+  if(data.history&&!data.runs.length)$('prompts').append(el('p',{className:'fine',textContent:'This room has no drawing record yet. Each figure drawn from now on keeps one.'}));
+  if(location.hash)document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
 }
 
 function summary(){
@@ -90,7 +103,7 @@ function summary(){
     el('td',{className:'num',textContent:r.cost==null?'—':'$'+r.cost.toFixed(3)}))));
 }
 
-const pngOf=run=>`api/ablation/png?study=${encodeURIComponent(data.study)}&run=${encodeURIComponent(run.run)}`;
+const pngOf=run=>data.history?'api/history/png?figure='+run.png:`api/ablation/png?study=${encodeURIComponent(data.study)}&run=${encodeURIComponent(run.run)}`;
 const firstOf=run=>run.retryOf&&data.runs.find(r=>r.run===run.retryOf);
 
 // The places to outline on one figure. A first draw shows what the machine check flagged, numbered.
@@ -153,7 +166,7 @@ function checked(run){
 
 function cell(run,replay){
   const box=el('div',{className:'cell'}), grades=data.notes.grades||{};
-  if(!run)return el('div',{className:'cell'},el('div',{className:'nofig',textContent:'Not run'}));
+  if(!run)return el('div',{className:'cell'},el('div',{className:data.notes.missingCell?'nofig calm':'nofig',textContent:data.notes.missingCell||'Not run'}));
   const label=`${MODELS[run.model]}, ${armName(run.arm)}, ${run.prompt}`;
   box.append(run.hasPng?figure(run,label):el('div',{className:'nofig',textContent:'No figure. '+why(run)}));
   const g=grades[run.run], meta=el('div',{className:'meta'});
@@ -161,8 +174,16 @@ function cell(run,replay){
   if(g)meta.append(el('span',{className:'tag '+g.grade,textContent:GRADES[g.grade]}),g.note,el('br'));
   const look=data.glances[run.run];
   const check=checked(run);if(check)meta.append(check);
+  // The draw turn keeps one figure: the redraw when the check finds it better, the first draw otherwise.
+  const redo=data.runs.find(r=>r.retryOf===run.run&&r.kept!=null), kept=run.retryOf?run.kept:redo?!redo.kept:null;
+  if(kept!=null)
+    meta.append(el('div',{className:'check'},el('span',{className:'tag '+(kept?'fixed':'aside'),textContent:kept?'Kept':'Set aside'}),
+      kept?'This is the figure the reader gets.':run.retryOf?(run.keptReason||'The first draw was kept.'):'The redraw replaced it.'));
+  for(const reason of run.lostAttempts||[])meta.append(el('div',{className:'check'},el('span',{className:'tag left',textContent:'Asked twice'}),
+    'The first answer gave no figure: '+reason.split('\n')[0]));
   if(look)meta.append(el('span',{className:'tag glance'+look.score,textContent:`Your glance: ${look.score} of 5`}),look.note?'“'+look.note+'”':'',el('br'));
-  meta.append(`${(run.totalMs/1000).toFixed(0)} s · ${fmt(run.tokens.output)} output tokens · ${fmt(run.codeChars)} code characters`+(run.costUsd!=null?` · $${run.costUsd.toFixed(3)}`:''),
+  if(data.history)meta.append(run.totalMs?`${(run.totalMs/1000).toFixed(0)} s`+(run.tokens.output?` · ${fmt(run.tokens.output)} output tokens`:''):'');
+  else meta.append(`${(run.totalMs/1000).toFixed(0)} s · ${fmt(run.tokens.output)} output tokens · ${fmt(run.codeChars)} code characters`+(run.costUsd!=null?` · $${run.costUsd.toFixed(3)}`:''),
     el('br'),run.helpers.length?'Helpers: '+run.helpers.join(', '):'No helper calls');
   box.append(meta);
   if(replay){
@@ -180,8 +201,10 @@ function prompts(){
   const live=data.runs.filter(r=>!r.replayOf||!data.runs.some(s=>s.run+'.json'===r.replayOf));
   const ids=[...new Set(live.map(r=>r.prompt))];
   $('prompts').replaceChildren(...ids.map(id=>{
-    const mine=live.filter(r=>r.prompt===id), first=mine[0], arms=armsOf(mine);
-    const section=el('article',{className:'prompt'},el('h2',{textContent:`${id} · ${first.domain||''}`}),
+    const mine=live.filter(r=>r.prompt===id), first=mine[0];
+    // A study can ask for the same columns in every row. A missing step then says why it is missing.
+    const fixed=data.notes.fixedArms||[], arms=[...fixed,...armsOf(mine).filter(a=>!fixed.includes(a))];
+    const section=el('article',{className:'prompt',id:first.run.split('--')[0]},el('h2',{textContent:[id,first.domain].filter(Boolean).join(' · ')}),
       el('p',{className:'ask',textContent:first.passage}),
       el('p',{className:'infer',textContent:data.notes.inference?.[id]?'The reader should see: '+data.notes.inference[id]:''}));
     const grid=el('div',{className:'grid'});
@@ -192,7 +215,7 @@ function prompts(){
       grid.style.setProperty('--arms',models.length);
       grid.append(el('span'),...models.map(m=>el('span',{className:'head',textContent:MODELS[m].toUpperCase()})),
         el('span'),...models.map(m=>pair(mine.find(r=>r.model===m))));
-      section.append(grid,judge(id,mine));
+      section.append(grid,data.history?'':judge(id,mine));
       return section;
     }
     // One drawer and several tries of each way of redrawing: one figure for each different result.
@@ -223,7 +246,7 @@ function prompts(){
     }
     const strip=models.length===1?places(arms,mine,pinned):'';
     const wide=el('div',{className:'scroller'+(arms.length>5?' many':'')},grid,strip);
-    section.append(tries,wide,judge(id,mine));
+    section.append(tries,wide,data.history?'':judge(id,mine));
     return section;
   }));
 }
