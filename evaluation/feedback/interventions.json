@@ -1254,5 +1254,23 @@
       "evaluation/engineering/library-ablation/pipeline-2/notes.json",
       "evaluation/feedback/style-proposals/2026-12-02-glance.md"
     ]
+  },
+  {
+    "id": "glance-critic",
+    "themes": [
+      "process",
+      "story",
+      "legibility"
+    ],
+    "layer": "Reviewer (glance_review.py)",
+    "change": "A reviewer sees only the picture and predicts the reader's glance score, with at most two visible causes.",
+    "sample": "The 112 figures the reader has glance-scored, split by topic: 70 for development, 42 held out.",
+    "signal": "Held out: the call 'below 5' against the reader's; balanced accuracy 0.70 or more, sensitivity and specificity 0.60 or more, above the machine-check and word-count baselines.",
+    "result": "Not met. Balanced accuracy 0.68; sensitivity 10 of 11; specificity 14 of 31; rank correlation 0.43. Baselines: machine check 0.58, word count 0.41.",
+    "decision": "Not used in the draw turn. Kept on demand. Its prediction is saved before each fresh glance score.",
+    "sources": [
+      "evaluation/engineering/glance-critic/plan.json",
+      "evaluation/engineering/glance-critic/result.json"
+    ]
   }
 ]

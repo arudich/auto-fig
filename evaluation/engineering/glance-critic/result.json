@@ -1,0 +1,80 @@
+{
+ "recorded": "2026-12-04",
+ "development": {
+  "v1": {
+   "critic": {
+    "sensitivity": "34 of 37",
+    "specificity": "11 of 33",
+    "balanced": 0.63
+   },
+   "spearman": 0.45
+  },
+  "v2": {
+   "critic": {
+    "sensitivity": "4 of 37",
+    "specificity": "31 of 33",
+    "balanced": 0.52
+   },
+   "spearman": 0.05
+  },
+  "v3": {
+   "critic": {
+    "sensitivity": "36 of 37",
+    "specificity": "6 of 33",
+    "balanced": 0.58
+   },
+   "spearman": 0.39
+  }
+ },
+ "developmentBaselines": {
+  "flags": {
+   "sensitivity": "26 of 37",
+   "specificity": "20 of 33",
+   "balanced": 0.65
+  },
+  "words": {
+   "sensitivity": "33 of 37",
+   "specificity": "16 of 33",
+   "balanced": 0.69,
+   "limit": 45
+  }
+ },
+ "frozen": "v1. It had the best development result of the three. The plan said 'freeze the last instruction'; Claude read that as the instruction chosen from development results only.",
+ "heldOut": {
+  "critic": {
+   "sensitivity": "10 of 11",
+   "specificity": "14 of 31",
+   "balanced": 0.68
+  },
+  "flags": {
+   "sensitivity": "7 of 11",
+   "specificity": "16 of 31",
+   "balanced": 0.58
+  },
+  "words": {
+   "sensitivity": "8 of 11",
+   "specificity": "3 of 31",
+   "balanced": 0.41,
+   "limit": 45
+  },
+  "spearman": 0.43,
+  "noReply": []
+ },
+ "rule": "Not met. Held out, the critic's balanced accuracy is 0.68 (needed 0.70) and its specificity is 14 of 31 (needed 0.60). Its sensitivity is 10 of 11, and it is above both baselines (flags 0.58, words 0.41).",
+ "findings": [
+  "The critic finds nearly every figure the reader scored below 5 (10 of 11 held out, 34 of 37 in development). It also scores below 5 more than half of the figures the reader scored 5 (17 of 31 held out, 22 of 33 in development). It can name a visible defect in most figures, and the reader does not mind most of those at a glance.",
+  "The critic's score follows the reader's score weakly: rank correlation 0.45 in development and 0.43 held out.",
+  "An instruction that tells the critic to judge the whole impression (v2) gives 5 to almost every figure (rank correlation 0.05). An instruction with a list of things to count (v3) gives 3 to most figures. The signal is in the defects it finds, not in an impression.",
+  "The word-count baseline does not carry over to other topics: a limit of 45 words set in development calls 28 of the 31 held-out figures scored 5 'below 5'.",
+  "Claude's reading of the 9 held-out figures that have a reader note: the critic names the same visible thing in 3 (a line through label B; an arrow through a sentence; a circle under text), part of it in 3, and another thing in 3 (a small subtitle, small text, unequal text size).",
+  "Seen after the comparison, so a hypothesis only: when the critic gives 3 or less (it names two obvious things), the reader scored below 5 in 19 of 24 figures (14 of 17 in development, 5 of 7 held out). That call misses most low figures (19 of 48)."
+ ],
+ "limits": [
+  "One reader, 112 figures, 11 held-out figures below 5. All figures were seen by Claude before.",
+  "One reply for each figure. Sol's replies can change between calls.",
+  "The figures come from older harness versions, before the automatic redraw.",
+  "The reader's 4 and 5 can differ by one small thing. A critic that cannot tell them apart may still tell 3 from 5."
+ ],
+ "decision": "The critic does not go into the draw turn and no decision is delegated to it. It stays an on-demand tool. From now on, its prediction is saved for each fresh figure before the reader scores it, so the 'two obvious things' call gets a test that costs the reader nothing more.",
+ "cost": "252 Sol reviewer calls, median about 3 s each. No Claude calls. No reader time."
+}
