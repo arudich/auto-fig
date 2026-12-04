@@ -23,6 +23,7 @@ import sqlite3
 import auth
 import claude_auth
 import figures
+import dev_links
 import draw_history
 import library_ablation
 import model_compare
@@ -373,6 +374,11 @@ class Handler(SimpleHTTPRequestHandler):
         url = urlsplit(self.path)
         if self.redirect_to_studio(url):
             return
+        if url.path == "/api/slots":
+            return self.reply(dev_links.slots())
+        if re.fullmatch(r"/[1-9]", url.path):   # A fixed link: the tab stays open and the page behind it changes.
+            self.path = "/slot.html"
+            return super().do_GET()
         if url.path == "/api/feedback/preferences":
             from evaluation.learning.preferences import preference_report
             return self.reply(preference_report())

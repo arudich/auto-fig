@@ -6,7 +6,7 @@ The products are a drawer that can explain an unfamiliar mathematical or enginee
 
 Use a single draw by default, by Sol 6.2 when it is connected and by Claude Opus 5.5 at medium effort otherwise. A review-room draw gets one automatic redraw when the machine check finds a hard or softer defect; the first figure shows at once and stays unless the redraw is better by the check. Use the code-minimizing Compact contract for review-room draws, including revisions. Keep visual review, headline review, and Sol self-review available on demand, with automation and training using explicitly selected review passes. Preserve recorded model choices for existing comparisons.
 
-Use Firefox when opening Auto Fig review rooms and figures for the user. Include the direct localhost link in the reply.
+Use Firefox when opening Auto Fig review rooms and figures for the user. The reader keeps a few tabs open at the fixed links `/1`, `/2` and `/3`. Show a new page by pointing one of them at it with `dev_links.py`; an open tab changes by itself, so do not open a new tab for it. Replace the page the reader is least likely to want again. Give the fixed localhost link in the reply.
 
 Use Claude Opus 5.5 at medium effort or Sol 6.2 for new live project evaluations, including drawer, reviewer, library, and latency studies. Each is a valid test of the harness and the plotting library. When Claude credit runs out, continue with Sol. Use archived observations for historical comparisons and offline replays. Wait for the user to accept the drawing quality of these two before revisiting weaker models.
 

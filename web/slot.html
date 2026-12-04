@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auto Fig</title>
+<link rel="icon" href="mark.svg">
+<style>
+  html,body{height:100%;margin:0}
+  body{display:flex;flex-direction:column;font:13px/1.2 system-ui,sans-serif;color:#222;background:#fff}
+  #bar{display:flex;gap:4px;align-items:center;padding:3px 8px;background:#f3f1ec;border-bottom:1px solid #d9d5cc;white-space:nowrap;overflow:hidden}
+  #bar a{color:#555;text-decoration:none;padding:2px 8px;border-radius:4px;overflow:hidden;text-overflow:ellipsis}
+  #bar a b{margin-right:5px}
+  #bar a:hover{background:#e6e2d9}
+  #bar a.here{color:#111;background:#fff;box-shadow:0 0 0 1px #d9d5cc}
+  #newer{margin-left:auto;color:#7a4b00}
+  #newer button{font:inherit;margin-left:6px;cursor:pointer}
+  #view{flex:1;border:0;width:100%}
+  #empty{padding:40px;color:#555}
+</style>
+<nav id="bar"><span id="links"></span><span id="newer" hidden></span></nav>
+<iframe id="view" title="Page" allow="microphone; clipboard-write" hidden></iframe>
+<p id="empty" hidden>No page is set for this link yet.</p>
+<script type="module">
+// A fixed link. The tab stays; the page behind it changes when the link is pointed elsewhere.
+const slot=location.pathname.slice(1), $=id=>document.getElementById(id), view=$('view'), key='auto-fig-link-'+slot;
+let shown=null;   // The 'set' stamp of the page in the frame.
+const place=()=>{try{const at=view.contentWindow.location;return at.pathname+at.search+at.hash;}catch{return null;}};
+// Text that the reader typed and that the page did not write itself.
+const typing=()=>{try{return [...view.contentDocument.querySelectorAll('textarea,input[type=text],input:not([type])')].some(n=>n.value&&n.value!==n.defaultValue);}catch{return false;}};
+const remember=()=>{const at=place();if(shown&&at&&at!=='about:blank')sessionStorage.setItem(key,JSON.stringify({set:shown,at}));};
+function show(mine){
+  shown=mine.set;$('newer').hidden=true;view.hidden=false;$('empty').hidden=true;
+  // A reload of the tab returns to where the reader was in this page, not to its start.
+  let kept=null;try{kept=JSON.parse(sessionStorage.getItem(key));}catch{}
+  view.src=kept?.set===mine.set&&kept.at?.startsWith('/')&&!kept.at.startsWith('//')?kept.at:'/'+mine.target;
+}
+async function check(){
+  let all;try{all=await(await fetch('/api/slots',{cache:'no-store'})).json();}catch{return;}
+  const mine=all[slot];
+  $('links').replaceChildren(...Object.keys(all).sort().map(n=>{
+    const a=document.createElement('a'),b=document.createElement('b');
+    a.href='/'+n;a.className=n===slot?'here':'';b.textContent=n;a.append(b,all[n].label);return a;}));
+  document.title=mine?slot+' · '+mine.label:'Auto Fig '+slot;
+  if(!mine){view.hidden=true;$('empty').hidden=false;return;}
+  if(mine.set===shown)return;
+  if(shown&&typing()){   // Do not take a page away from under the reader's words.
+    const button=document.createElement('button');button.textContent='Show it';button.onclick=()=>show(mine);
+    $('newer').replaceChildren('Newer page: '+mine.label,button);$('newer').hidden=false;return;
+  }
+  show(mine);
+}
+view.addEventListener('load',remember);
+addEventListener('pagehide',remember);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
+setInterval(()=>{if(!document.hidden)check();},2000);
+check();
+</script>
+</html>
