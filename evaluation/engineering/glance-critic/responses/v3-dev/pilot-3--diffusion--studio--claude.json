@@ -1,0 +1,91 @@
+{
+ "figure": "pilot-3--diffusion--studio--claude",
+ "png": "evaluation/engineering/library-ablation/pilot-3/figures/diffusion--studio--claude.png",
+ "pngSha256": "633e662f496206ffa4a3bb551041b5716cca2562ef923c9bf0242196abd16d47",
+ "model": "gpt-6.2-sol",
+ "prompt": "Give the glance score for this figure.",
+ "instructions": "You see one figure that explains a mathematical or engineering idea. Look at it as a reader does for one to three seconds, before the reader reads a sentence. Decide if that look makes the reader want to read the figure.\n\nThese things put this reader off in the first look. Count each one that is obvious:\n- a main title that is much too large for the figure, or a large blank area between the title and the figure;\n- a label that a curve or a line runs through, so that its letters are harder to read;\n- text that lies on other text;\n- text that is cut by an edge or that leaves its frame;\n- a sentence or an equation that stands alone, with no frame and no mark next to it;\n- a part of the figure that is crowded with text or marks;\n- small, thin or pale text in an important place;\n- no clear place to start, or no visible order.\n\nThese things do not put this reader off. Do not count them:\n- two items that are near each other but do not touch;\n- a label that touches a line at its end and stays easy to read;\n- a small defect that you find only when you search.\n\nGive one score.\n5: You counted nothing.\n4: You counted one thing.\n3: You counted two or more things.\n2: The figure looks chaotic or hard to read as a whole.\n1: The reader would not read it.\n\nDo not judge if the mathematics is correct.\n\nReply with one JSON object and stop: {\"score\": 4, \"causes\": [{\"what\": \"the visible thing that puts the reader off\", \"where\": \"its place in the figure\"}]}. At score 5, causes is an empty list. Give at most two causes. Each cause names a mark or a label that is in the picture.\n\nWrite all reviewer prose in ASD-STE100 Simplified Technical English, Issue 9.\nUse approved words in their approved meanings and consistent terms for the same feature.\nKeep necessary technical names, values, symbols and exact quotations from the figure.\nUse active sentences. Limit descriptions to 25 words per sentence.\nUse commands with one action per sentence for instructions. Limit these sentences to 20 words.\nUse short steps in their working order. Keep JSON field names and decision values unchanged.\nIf a replacement headline is required, use a short Title Case phrase.",
+ "usage": {
+  "input_tokens": 5095,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 153,
+  "output_tokens_details": {
+   "reasoning_tokens": 59
+  },
+  "total_tokens": 5248,
+  "attribution": {
+   "items": {
+    "msg_0b572fb9685429ba016b12d897cc1087d28e7a4a5c655f8310": {
+     "input_tokens": 4603,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 11,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 4592,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0b572fb9685429ba016b12d899edb487d2af93447356534f17": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 94,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 94
+      }
+     ]
+    },
+    "rs_0b572fb9685429ba016b12d899c4c887d2a2352e6bdd53171a": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 59
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 490,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "raw": "{\n  \"score\": 3,\n  \"causes\": [\n    {\n      \"what\": \"The main title is too large for the figure.\",\n      \"where\": \"Across the top of the figure\"\n    },\n    {\n      \"what\": \"The brown curve crosses the “long-time limit: uniform u = Q/L” label.\",\n      \"where\": \"Near the lower left of the graph\"\n    }\n  ]\n}",
+ "ms": 4437,
+ "result": {
+  "score": 3,
+  "causes": [
+   {
+    "what": "The main title is too large for the figure.",
+    "where": "Across the top of the figure"
+   },
+   {
+    "what": "The brown curve crosses the “long-time limit: uniform u = Q/L” label.",
+    "where": "Near the lower left of the graph"
+   }
+  ]
+ }
+}

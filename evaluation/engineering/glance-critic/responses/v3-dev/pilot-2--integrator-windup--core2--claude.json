@@ -1,0 +1,85 @@
+{
+ "figure": "pilot-2--integrator-windup--core2--claude",
+ "png": "evaluation/engineering/library-ablation/pilot-2/figures/integrator-windup--core2--claude.png",
+ "pngSha256": "faad3a316fdbf6bb1cc75d5d9cb964da5180d329d4f1032b4bcd82632c2f6930",
+ "model": "gpt-6.2-sol",
+ "prompt": "Give the glance score for this figure.",
+ "instructions": "You see one figure that explains a mathematical or engineering idea. Look at it as a reader does for one to three seconds, before the reader reads a sentence. Decide if that look makes the reader want to read the figure.\n\nThese things put this reader off in the first look. Count each one that is obvious:\n- a main title that is much too large for the figure, or a large blank area between the title and the figure;\n- a label that a curve or a line runs through, so that its letters are harder to read;\n- text that lies on other text;\n- text that is cut by an edge or that leaves its frame;\n- a sentence or an equation that stands alone, with no frame and no mark next to it;\n- a part of the figure that is crowded with text or marks;\n- small, thin or pale text in an important place;\n- no clear place to start, or no visible order.\n\nThese things do not put this reader off. Do not count them:\n- two items that are near each other but do not touch;\n- a label that touches a line at its end and stays easy to read;\n- a small defect that you find only when you search.\n\nGive one score.\n5: You counted nothing.\n4: You counted one thing.\n3: You counted two or more things.\n2: The figure looks chaotic or hard to read as a whole.\n1: The reader would not read it.\n\nDo not judge if the mathematics is correct.\n\nReply with one JSON object and stop: {\"score\": 4, \"causes\": [{\"what\": \"the visible thing that puts the reader off\", \"where\": \"its place in the figure\"}]}. At score 5, causes is an empty list. Give at most two causes. Each cause names a mark or a label that is in the picture.\n\nWrite all reviewer prose in ASD-STE100 Simplified Technical English, Issue 9.\nUse approved words in their approved meanings and consistent terms for the same feature.\nKeep necessary technical names, values, symbols and exact quotations from the figure.\nUse active sentences. Limit descriptions to 25 words per sentence.\nUse commands with one action per sentence for instructions. Limit these sentences to 20 words.\nUse short steps in their working order. Keep JSON field names and decision values unchanged.\nIf a replacement headline is required, use a short Title Case phrase.",
+ "usage": {
+  "input_tokens": 5815,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 99,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "total_tokens": 5914,
+  "attribution": {
+   "items": {
+    "msg_0ffb28f3223fb388016b12d887bc4087d2ae9675d237480cd6": {
+     "input_tokens": 5323,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 11,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 5312,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0ffb28f3223fb388016b12d888cb6087d2b0bee9eb8d6899fd": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 99,
+     "content": [
+      {
+       "input_tokens": 2,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 99
+      }
+     ]
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 490,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "raw": "{\n  \"score\": 3,\n  \"causes\": [\n    {\n      \"what\": \"A large blank area separates the main title from the first graph.\",\n      \"where\": \"Above the “Measured temperature (°C)” graph\"\n    },\n    {\n      \"what\": \"The green dashed line goes through the red “still full power while” label.\",\n      \"where\": \"In the red area of the heater command graph\"\n    }\n  ]\n}",
+ "ms": 3417,
+ "result": {
+  "score": 3,
+  "causes": [
+   {
+    "what": "A large blank area separates the main title from the first graph.",
+    "where": "Above the “Measured temperature (°C)” graph"
+   },
+   {
+    "what": "The green dashed line goes through the red “still full power while” label.",
+    "where": "In the red area of the heater command graph"
+   }
+  ]
+ }
+}

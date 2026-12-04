@@ -1,0 +1,91 @@
+{
+ "figure": "pilot-2--bloom--primitives--claude",
+ "png": "evaluation/engineering/library-ablation/pilot-2/figures/bloom--primitives--claude.png",
+ "pngSha256": "76acf47385e31cc2bd995c05c1289cf8394c0a140f8bc36d98e8812c660377f8",
+ "model": "gpt-6.2-sol",
+ "prompt": "Give the glance score for this figure.",
+ "instructions": "You see one figure that explains a mathematical or engineering idea. Look at it as a reader does for one to three seconds, before the reader reads a sentence. Decide if that look makes the reader want to read the figure.\n\nThese things put this reader off in the first look. Count each one that is obvious:\n- a main title that is much too large for the figure, or a large blank area between the title and the figure;\n- a label that a curve or a line runs through, so that its letters are harder to read;\n- text that lies on other text;\n- text that is cut by an edge or that leaves its frame;\n- a sentence or an equation that stands alone, with no frame and no mark next to it;\n- a part of the figure that is crowded with text or marks;\n- small, thin or pale text in an important place;\n- no clear place to start, or no visible order.\n\nThese things do not put this reader off. Do not count them:\n- two items that are near each other but do not touch;\n- a label that touches a line at its end and stays easy to read;\n- a small defect that you find only when you search.\n\nGive one score.\n5: You counted nothing.\n4: You counted one thing.\n3: You counted two or more things.\n2: The figure looks chaotic or hard to read as a whole.\n1: The reader would not read it.\n\nDo not judge if the mathematics is correct.\n\nReply with one JSON object and stop: {\"score\": 4, \"causes\": [{\"what\": \"the visible thing that puts the reader off\", \"where\": \"its place in the figure\"}]}. At score 5, causes is an empty list. Give at most two causes. Each cause names a mark or a label that is in the picture.\n\nWrite all reviewer prose in ASD-STE100 Simplified Technical English, Issue 9.\nUse approved words in their approved meanings and consistent terms for the same feature.\nKeep necessary technical names, values, symbols and exact quotations from the figure.\nUse active sentences. Limit descriptions to 25 words per sentence.\nUse commands with one action per sentence for instructions. Limit these sentences to 20 words.\nUse short steps in their working order. Keep JSON field names and decision values unchanged.\nIf a replacement headline is required, use a short Title Case phrase.",
+ "usage": {
+  "input_tokens": 5545,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 134,
+  "output_tokens_details": {
+   "reasoning_tokens": 24
+  },
+  "total_tokens": 5679,
+  "attribution": {
+   "items": {
+    "msg_0688792a19576155016b12d8749b0487d2b9f399cb364aa52a": {
+     "input_tokens": 5053,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 11,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 5042,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0688792a19576155016b12d876546c87d2b36328f1c1f7a5cb": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 110,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 110
+      }
+     ]
+    },
+    "rs_0688792a19576155016b12d8763ff087d2ae1ebc89abd77bfc": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 24
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 490,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "raw": "{\n  \"score\": 3,\n  \"causes\": [\n    {\n      \"what\": \"A large blank area separates the title from the diagram.\",\n      \"where\": \"Between the main title and the cat and dog labels\"\n    },\n    {\n      \"what\": \"The note about bits 3, 5, and 9 has no frame or mark next to it.\",\n      \"where\": \"Below h(owl) = {3, 5, 9}\"\n    }\n  ]\n}",
+ "ms": 4287,
+ "result": {
+  "score": 3,
+  "causes": [
+   {
+    "what": "A large blank area separates the title from the diagram.",
+    "where": "Between the main title and the cat and dog labels"
+   },
+   {
+    "what": "The note about bits 3, 5, and 9 has no frame or mark next to it.",
+    "where": "Below h(owl) = {3, 5, 9}"
+   }
+  ]
+ }
+}

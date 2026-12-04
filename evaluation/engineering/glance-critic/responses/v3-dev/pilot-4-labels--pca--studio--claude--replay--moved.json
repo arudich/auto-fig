@@ -1,0 +1,85 @@
+{
+ "figure": "pilot-4-labels--pca--studio--claude--replay--moved",
+ "png": "evaluation/engineering/library-ablation/pilot-4-labels/figures/pca--studio--claude--replay--moved.png",
+ "pngSha256": "906118879ae6738e26d0d4575f3dc231551bb77bc6a4bf4b3fd2babc12470e52",
+ "model": "gpt-6.2-sol",
+ "prompt": "Give the glance score for this figure.",
+ "instructions": "You see one figure that explains a mathematical or engineering idea. Look at it as a reader does for one to three seconds, before the reader reads a sentence. Decide if that look makes the reader want to read the figure.\n\nThese things put this reader off in the first look. Count each one that is obvious:\n- a main title that is much too large for the figure, or a large blank area between the title and the figure;\n- a label that a curve or a line runs through, so that its letters are harder to read;\n- text that lies on other text;\n- text that is cut by an edge or that leaves its frame;\n- a sentence or an equation that stands alone, with no frame and no mark next to it;\n- a part of the figure that is crowded with text or marks;\n- small, thin or pale text in an important place;\n- no clear place to start, or no visible order.\n\nThese things do not put this reader off. Do not count them:\n- two items that are near each other but do not touch;\n- a label that touches a line at its end and stays easy to read;\n- a small defect that you find only when you search.\n\nGive one score.\n5: You counted nothing.\n4: You counted one thing.\n3: You counted two or more things.\n2: The figure looks chaotic or hard to read as a whole.\n1: The reader would not read it.\n\nDo not judge if the mathematics is correct.\n\nReply with one JSON object and stop: {\"score\": 4, \"causes\": [{\"what\": \"the visible thing that puts the reader off\", \"where\": \"its place in the figure\"}]}. At score 5, causes is an empty list. Give at most two causes. Each cause names a mark or a label that is in the picture.\n\nWrite all reviewer prose in ASD-STE100 Simplified Technical English, Issue 9.\nUse approved words in their approved meanings and consistent terms for the same feature.\nKeep necessary technical names, values, symbols and exact quotations from the figure.\nUse active sentences. Limit descriptions to 25 words per sentence.\nUse commands with one action per sentence for instructions. Limit these sentences to 20 words.\nUse short steps in their working order. Keep JSON field names and decision values unchanged.\nIf a replacement headline is required, use a short Title Case phrase.",
+ "usage": {
+  "input_tokens": 4735,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 91,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "total_tokens": 4826,
+  "attribution": {
+   "items": {
+    "msg_001a0bcae42263f4016b12d8aa28c487d2880e398ab2430dce": {
+     "input_tokens": 4243,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 11,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 4232,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_001a0bcae42263f4016b12d8ab137087d280bb26be76374d36": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 91,
+     "content": [
+      {
+       "input_tokens": 2,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 91
+      }
+     ]
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 490,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "raw": "{\n  \"score\": 3,\n  \"causes\": [\n    {\n      \"what\": \"The main title is too large.\",\n      \"where\": \"Above the two panels.\"\n    },\n    {\n      \"what\": \"The PC1 line runs through the red “lost: 0.6 along PC2” label.\",\n      \"where\": \"Near the upper right of the left panel.\"\n    }\n  ]\n}",
+ "ms": 3429,
+ "result": {
+  "score": 3,
+  "causes": [
+   {
+    "what": "The main title is too large.",
+    "where": "Above the two panels."
+   },
+   {
+    "what": "The PC1 line runs through the red “lost: 0.6 along PC2” label.",
+    "where": "Near the upper right of the left panel."
+   }
+  ]
+ }
+}
