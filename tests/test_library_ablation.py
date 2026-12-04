@@ -46,6 +46,23 @@ class LibraryAblationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 library_ablation.judge('pilot', prompt, choice, note)
 
+    def test_glance_deck_shows_one_figure_for_a_draw_turn_the_one_it_ended_with(self):
+        # The reader scores each figure once. A turn with an automatic redraw has two pictures and ends with one of them.
+        runs, figures = self.store / 'turns' / 'runs', self.store / 'turns' / 'figures'
+        runs.mkdir(parents=True)
+        figures.mkdir()
+        save = lambda name, **more: ((runs / (name + '.json')).write_text(json.dumps(dict(prompt=name.split('--')[0], **more))),
+                                     (figures / (name + '.png')).write_bytes(b'png'))
+        save('clean--first--sol', arm='first')
+        save('fixed--first--sol', arm='first')
+        save('fixed--auto--sol', arm='auto', retryOf='fixed--first--sol.json', kept='retry')
+        save('same--first--sol', arm='first')
+        save('same--auto--sol', arm='auto', retryOf='same--first--sol.json', kept='first')
+        (runs / 'lost--first--sol.json').write_text(json.dumps(dict(prompt='lost', arm='first')))   # Rejected: no picture.
+        save('lost--auto--sol', arm='auto', retryOf='lost--first--sol.json', kept='retry')
+        self.assertEqual(library_ablation.glance_deck('turns')['runs'],
+                         ['clean--first--sol', 'fixed--auto--sol', 'lost--auto--sol', 'same--first--sol'])
+
     def test_glance_deck_hides_scored_figures_and_replays_and_keeps_the_latest_score(self):
         figures = self.store / 'pilot' / 'figures'
         figures.mkdir()

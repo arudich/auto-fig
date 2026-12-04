@@ -105,17 +105,24 @@ def glances(name):
 def glance_deck(name):
     """Figures the reader has not scored yet: each first draw, or its offline replay when the draw was rejected.
 
+    For a draw turn with an automatic redraw, only the figure the turn ended with.
+
     The page shuffles them and hides their source.
     """
     folder, scored = _study(name), glances(name)
     runs = []
     has_png = lambda name: (folder / 'figures' / (name + '.png')).exists()
-    for path in sorted((folder / 'runs').glob('*.json')):
-        source = json.loads(path.read_text()).get('replayOf')
+    records = {path.stem: json.loads(path.read_text()) for path in sorted((folder / 'runs').glob('*.json'))}
+    # A draw turn ends with one figure: the redraw when it was kept, and the first draw when it was not.
+    replaced = {Path(r['retryOf']).stem for r in records.values() if r.get('retryOf') and r.get('kept') == 'retry'}
+    for stem, record in records.items():
+        source = record.get('replayOf')
         # A replay stands in only when the live draw it repeats gave no figure.
-        if path.stem in scored or not has_png(path.stem) or (source and has_png(Path(source).stem)):
+        if stem in scored or not has_png(stem) or (source and has_png(Path(source).stem)):
             continue
-        runs.append(path.stem)
+        if stem in replaced or (record.get('retryOf') and record.get('kept') == 'first'):
+            continue
+        runs.append(stem)
     return dict(study=name, studies=studies(), runs=runs, scored=len(scored), scale=GLANCE)
 
 
