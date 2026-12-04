@@ -156,7 +156,9 @@ function checked(run){
   const line=el('div',{className:'check'}), first=firstOf(run);
   if(run.outcome&&first?.marks){
     const fixed=run.outcome.then.filter(t=>t.status==='fixed').length, all=run.outcome.then.length, extra=run.outcome.new.length;
-    line.append(el('span',{className:'tag '+(fixed===all&&!extra?'fixed':'left'),textContent:`${fixed} of ${all} fixed`}),
+    // The check can change after a draw. A redraw then answers reports that today's check no longer makes.
+    if(!all&&!extra&&run.reported?.length)line.append(`This redraw answered ${run.reported.length} report${run.reported.length===1?'':'s'} of the check as it was then. Today’s check flags nothing in the first draw.`);
+    else line.append(el('span',{className:'tag '+(fixed===all&&!extra?'fixed':'left'),textContent:`${fixed} of ${all} fixed`}),
       [all-fixed?`${all-fixed} still flagged`:'',extra?`${extra} new`:''].filter(Boolean).join(' · ')||'nothing else flagged');
   }else if(run.marks.length){
     line.append(el('span',{className:'tag left',textContent:`${run.marks.length} flagged`}),'by the machine check');
@@ -302,8 +304,9 @@ function places(arms,mine,pinned){
     }));
   }
   const told=shown.find(run=>run?.retryOf===first.run&&run.reported?.length)?.reported;
-  return el('div',{className:'placesbox'},el('h3',{textContent:'Flagged places: first draw, then each redraw'}),
-    el('p',{className:'fine',textContent:'Each redraw was made from the first draw alone; the redraws are separate tries, not rounds. A place is “fixed” when today’s machine check no longer flags the same labels. Whether it reads better is for you to judge.'}),
+  const one=!!data.notes.fixedArms;   // A draw turn has one redraw. A comparison study has several tries.
+  return el('div',{className:'placesbox'},el('h3',{textContent:one?'Flagged places: first draw, then the redraw':'Flagged places: first draw, then each redraw'}),
+    el('p',{className:'fine',textContent:(one?'':'Each redraw was made from the first draw alone; the redraws are separate tries, not rounds. ')+'A place is “fixed” when today’s machine check no longer flags the same labels. Whether it reads better is for you to judge.'}),
     grid,told?el('details',{},el('summary',{textContent:'The sentences the drawer got'}),el('ol',{},...told.map(t=>el('li',{textContent:t})))):'');
 }
 
