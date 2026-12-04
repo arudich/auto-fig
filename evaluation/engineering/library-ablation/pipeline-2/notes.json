@@ -1,0 +1,40 @@
+{
+ "title": "The Draw Turn After the Check Stopped Reporting Lines That Cannot Be Seen",
+ "question": "With the repairs that followed the first end-to-end sample, how often is a first draw flagged and redrawn, and does every turn still end with a figure?",
+ "armLabels": {
+  "first": "First draw",
+  "auto": "Automatic redraw"
+ },
+ "armOrder": [
+  "first",
+  "auto"
+ ],
+ "fixedArms": [
+  "first",
+  "auto"
+ ],
+ "missingCell": "No redraw: the machine check found nothing in the first draw.",
+ "plan": {
+  "recorded": "2026-12-04, after pipeline-1 was counted and before any draw of this study",
+  "readerRequest": [
+   "I'm still seeing pictures that look basically the same to me across different redraw versions.",
+   "all of the places no figure got drawn at all. That seems like it's an issue to focus on."
+  ],
+  "whatChanged": "Since pipeline-1: a formula with a doubled backslash before a command or a bare percent sign is typeset (f19388b), which were the two rejected first draws. The check reports a line through a label only when the line can be seen (7a7a660): in pipeline-1, 20 of its 21 such reports were a pale grid line or a stroke under an opaque shape, and their redraws looked the same as the first draw.",
+  "difficulty": "A redraw for a finding that cannot be seen costs the reader a wait and shows a second figure that looks the same.",
+  "layer": "renderer (which strokes cross a label), machine check, the whole draw turn",
+  "cases": "The same 34 prompts as pipeline-1, each drawn once more from the prompt through the room's own turn. These are new draws, so the figures differ from pipeline-1.",
+  "prediction": "About 3 of 34 first draws are flagged, against 11 of 32 in pipeline-1, and no first draw is rejected for the two repaired causes.",
+  "criteria": [
+   "the turn ends with a figure",
+   "the first draw is rejected (no first figure)",
+   "the check flags the first draw (hard, softer)",
+   "the redraw step: an edit or a whole panel; a second attempt was needed; it gave no figure; kept the redraw or the first figure, and why",
+   "defects by the check before and after",
+   "seconds to the first figure and for the whole turn",
+   "for each flagged place, Claude's reading of the cut-out: can the defect be seen"
+  ],
+  "rule": "The same rule as pipeline-1: 34 of 34 turns end with a figure, and at most one redraw step ends with no redraw figure after its second attempt. In addition, every place the check flags must be a defect that can be seen in the cut-out; one that cannot is a new false report to repair.",
+  "cost": "No Claude draws. 34 Sol first draws and their redraws."
+ }
+}
