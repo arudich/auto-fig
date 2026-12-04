@@ -137,6 +137,8 @@ def edited_panels(command, scene, previous_vector_edit=None):
                 raise ValueError('Each vector edit needs a nonempty find string and a replacement string.')
             if edit['find'] not in program and (edit['find'],edit['put']) in acknowledged:
                 continue
+            if edit['find']==edit['put']:
+                continue   # It changes nothing wherever it stands, so its anchor need not be one place.
             find,put=as_written(program,edit['find'],edit['put'])
             if program.count(find)!=1:
                 shown=find if len(find)<=80 else find[:77]+'...'

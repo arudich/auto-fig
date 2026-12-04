@@ -385,6 +385,10 @@ async function drawFigure({first=false,repair=''}={}){
                 const n=event.hard.length+event.soft.length;
                 correcting=`The machine check found ${n} defect${n===1?'':'s'}. Sol is drawing the figure once more…`;
                 job.message=correcting;render();report(job.message);
+              }else if(event.state==='again'){
+                // The redraw gave no figure. The first figure stays on screen while Sol tries once more.
+                correcting='The redraw could not be drawn. Sol is trying once more…';
+                job.message=correcting;render();report(job.message);
               }
               continue;
             }

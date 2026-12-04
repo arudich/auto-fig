@@ -104,6 +104,40 @@ def command_events(command, displayed, vector_edits, vector_data, dataset):
         yield event
 
 
+STRING_CALL = re.compile(r'\s*\.\s*(replaceAll|replace)\s*\(\s*("(?:[^"\\]|\\.)*")\s*,\s*("(?:[^"\\]|\\.)*")\s*\)')
+
+
+def with_string_calls(buffer, at):
+    """Return BUFFER with a string value that is followed by JavaScript string calls replaced by their result.
+
+    A drawer can end a program string with .replace("a","b") or .replaceAll("a","b"), as it would in JavaScript.
+    JSON has no calls, so the command could not be read. AT is where the JSON reader stopped. None: nothing to repair.
+    """
+    end = len(buffer[:at].rstrip())
+    calls, after = [], end
+    while True:
+        call = STRING_CALL.match(buffer, after)
+        if not call:
+            break
+        calls.append(call)
+        after = call.end()
+    if not calls or end < 2 or buffer[end - 1] != '"':
+        return None
+    start = end - 2
+    while start >= 0 and not (buffer[start] == '"' and (start - len(buffer[:start].rstrip('\\'))) % 2 == 0):
+        start -= 1   # A quote inside the string has an odd number of backslashes before it.
+    if start < 0:
+        return None
+    try:
+        value = json.loads(buffer[start:end])
+        for call in calls:
+            find, put = json.loads(call[2]), json.loads(call[3])
+            value = value.replace(find, put) if call[1] == 'replaceAll' else value.replace(find, put, 1)
+    except ValueError:
+        return None
+    return buffer[:start] + json.dumps(value) + buffer[after:]
+
+
 def events(chunks, report_progress=False, scene=(), *, vector_data=None, payload_kind=None, dataset=None, recover_commands=False):
     displayed={p["id"]:p for p in scene}
     vector_edits={}
@@ -128,7 +162,11 @@ def events(chunks, report_progress=False, scene=(), *, vector_data=None, payload
                                  else "Expected a JSON drawing command.")
             try:
                 command, end = decoder.raw_decode(buffer)
-            except json.JSONDecodeError:
+            except json.JSONDecodeError as error:
+                repaired = with_string_calls(buffer, error.pos) if recover_commands else None
+                if repaired is not None:
+                    buffer = repaired
+                    continue
                 if len(buffer) > 65536:
                     raise ValueError("Drawing command exceeded the stream limit.")
                 break
@@ -187,6 +225,7 @@ def retry_events(scene, drawn, refused, objective, call, started, *, dataset=Non
     each defect with its measurements, and asks for the complete figure again. The new figure
     replaces the first only when the check finds it better: fewer hard defects, or as many and
     fewer softer ones. A redraw that fails, is rejected or is no better leaves the first figure.
+    A redraw that gives no figure at all is asked for once more, with the reason.
 
     DRAWN maps panel id to the commands this turn accepted; REFUSED lists its rejected events.
     CALL(prompt, on_usage) returns the model's text stream. Yields the events to send.
@@ -214,40 +253,52 @@ def retry_events(scene, drawn, refused, objective, call, started, *, dataset=Non
         yield dict(summary, state='skipped', kept='first', reason='The first draw left no time for a second.')
         return
     yield dict(summary, state='started')
-    prompt = harness.input_context(report, after_first, layout_audit.RETRY_REQUEST, objective, compact=True)
-    usage, output, held, reason = {}, [], [], ''
+    told = report
+    for attempt in (1, 2):
+        prompt = harness.input_context(told, after_first, layout_audit.RETRY_REQUEST, objective, compact=True)
+        usage, output, held, reason, heard = {}, [], [], '', True
 
-    def timed(stream):
-        for delta in stream:
-            if time.monotonic() - started > RETRY_END_LIMIT:
-                raise TimeoutError('The redraw did not finish in time.')
-            output.append(delta)
-            yield delta
+        def timed(stream):
+            for delta in stream:
+                if time.monotonic() - started > RETRY_END_LIMIT:
+                    raise TimeoutError('The redraw did not finish in time.')
+                output.append(delta)
+                yield delta
 
-    chunks = None
-    try:
-        chunks = call(prompt, usage.update)
-        for event in events(timed(chunks), report_progress=True, scene=after_first, dataset=dataset,
-                            recover_commands=recover_commands):
-            if event['type'] == 'modelText':
-                yield event
-            elif event['type'] in ('command', 'rejected'):
-                held.append(event)
-    except Exception as error:
-        reason = str(error) or type(error).__name__
-    finally:
-        if hasattr(chunks, 'close'):
-            chunks.close()
-    redrawn = [e for e in held if e['type'] == 'command' and e['command'].get('op') == 'panel' and e['command'].get('kind') == 'vector']
-    after = None
-    if redrawn and not reason:
+        chunks = None
         try:
-            second = redrawn[-1]['command']
-            after = (len(layout_audit.hard_defects(second)), len(layout_audit.soft_defects(second)))
-        except Exception as error:
+            chunks = call(prompt, usage.update)
+            for event in events(timed(chunks), report_progress=True, scene=after_first, dataset=dataset,
+                                recover_commands=recover_commands):
+                if event['type'] == 'modelText':
+                    yield event
+                elif event['type'] in ('command', 'rejected'):
+                    held.append(event)
+        except ValueError as error:   # The answer was not a drawing command.
             reason = str(error) or type(error).__name__
-    if not reason and after is None:
-        reason = next((e.get('message', '') for e in held if e['type'] == 'rejected'), '') or 'The redraw gave no figure.'
+        except Exception as error:    # The provider or the connection failed. The drawer has nothing to correct.
+            reason, heard = str(error) or type(error).__name__, False
+        finally:
+            if hasattr(chunks, 'close'):
+                chunks.close()
+        redrawn = [e for e in held if e['type'] == 'command' and e['command'].get('op') == 'panel' and e['command'].get('kind') == 'vector']
+        after = None
+        if redrawn and not reason:
+            try:
+                second = redrawn[-1]['command']
+                after = (len(layout_audit.hard_defects(second)), len(layout_audit.soft_defects(second)))
+            except Exception as error:
+                reason = str(error) or type(error).__name__
+        if not reason and after is None:
+            reason = next((e.get('message', '') for e in held if e['type'] == 'rejected'), '') or 'The redraw gave no figure.'
+        # An answer that gives no figure repairs nothing. It gets one more attempt, with the reason, while there is time.
+        if after is not None or attempt == 2 or time.monotonic() - started > RETRY_START_LIMIT:
+            break
+        yield dict(summary, state='again', reason=reason[:600], usage=usage, **(dict(prompt=prompt, output=''.join(output)) if capture else {}))
+        if heard:
+            answer = next((e.get('command') for e in held if e['type'] == 'rejected'), None)
+            told = report + ['Your last answer gave no figure. Reason: ' + reason[:900]] + (
+                ['That answer: ' + json.dumps(answer, ensure_ascii=False)] if answer else [])
     better = after is not None and after < before
     if better:
         for event in held:

@@ -18,12 +18,22 @@ DEFAULT_MODEL = "gpt-6.2-sol"
 MODEL = os.getenv("AUTOFIG_MODEL", DEFAULT_MODEL)
 
 
+OVERLOAD_WAIT = 1.5   # Seconds before the one repeated request.
+
+
 def post(url, body, key=None, *, timeout=100):
     headers = {"Content-Type": "application/json"}
     if key:
         headers["Authorization"] = "Bearer " + key
     req = urllib.request.Request(url, json.dumps(body).encode(), headers)
-    return urllib.request.urlopen(req, timeout=timeout)
+    try:
+        return urllib.request.urlopen(req, timeout=timeout)
+    except urllib.error.HTTPError as error:
+        # 502, 503 and 504 say that the provider is briefly overloaded. No text has come, so one more request loses nothing.
+        if error.code not in (502, 503, 504):
+            raise
+        time.sleep(OVERLOAD_WAIT)
+        return urllib.request.urlopen(req, timeout=timeout)
 
 
 def _bounded_lines(response, deadline):

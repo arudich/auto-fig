@@ -94,11 +94,45 @@ class AutoRetryTests(unittest.TestCase):
     def test_the_first_figure_stays_when_the_redraw_is_no_better_fails_or_is_rejected(self):
         for second, reason in ((BROKEN, 'not better by the machine check'), (RuntimeError('Provider stopped.'), 'Provider stopped.'),
                                (UNREADABLE, 'ParseSyntaxException'), ('not a command', 'Expected a JSON drawing command.')):
-            result, prompts, _ = turn([BROKEN, second])
-            self.assertEqual(len(prompts), 2)
+            # A redraw that is drawn but no better ends the turn. One that gives no figure is asked for once more.
+            result, prompts, _ = turn([BROKEN, second, second])
+            self.assertEqual(len(prompts), 2 if second is BROKEN else 3, reason)
             self.assertEqual([e['type'] for e in result if e['type'] in ('command', 'error', 'done')], ['command', 'done'], reason)
             self.assertEqual(result[-2]['kept'], 'first')
             self.assertIn(reason, result[-2]['reason'])
+
+    def test_a_redraw_that_gives_no_figure_is_asked_for_once_more_with_the_reason(self):
+        # The reader: "all of the places no figure got drawn at all. That seems like it's an issue to focus on."
+        lost_edit = dict(op='editVector', id='main', edits=[dict(find='no such text', put='x')])
+        result, prompts, saved = turn([BROKEN, lost_edit, CLEAN])
+        self.assertEqual([(e['type'], e.get('state')) for e in result if e['type'] in ('command', 'retry', 'done')],
+                         [('command', None), ('retry', 'started'), ('retry', 'again'), ('command', None), ('retry', 'finished'), ('done', None)])
+        again = next(e for e in result if e.get('state') == 'again')
+        self.assertIn('occurs 0 times', again['reason'])
+        # The drawer gets the check's report again, then why its answer gave no figure, then that answer.
+        self.assertEqual(prompts[2]['recent'][:-2], prompts[1]['recent'])
+        self.assertIn('Your last answer gave no figure. Reason: Vector edit anchor must occur exactly once', prompts[2]['recent'][-2])
+        self.assertIn('"find": "no such text"', prompts[2]['recent'][-1])
+        self.assertEqual(prompts[2]['scene'][0]['program'], BROKEN['program'])
+        self.assertEqual((result[-2]['kept'], result[-2]['after']), ('retry', dict(hard=0, soft=0)))
+        self.assertEqual([e.get('state') for e in saved['events'] if e['type'] == 'retry'], ['started', 'again', 'finished'])
+        # A provider failure tells the drawer nothing to correct: the same request goes out again.
+        result, prompts, _ = turn([BROKEN, RuntimeError('Provider stopped.'), CLEAN])
+        self.assertEqual((prompts[2]['recent'], result[-2]['kept']), (prompts[1]['recent'], 'retry'))
+
+    def test_a_reply_with_a_string_call_after_the_program_is_read(self):
+        # retry-3: Sol ended the program string with .replaceAll("a","b"), which JSON cannot hold. Two redraws were lost.
+        answer = json.dumps(CLEAN).replace('33% Blue', '33% Bleu').replace('"}', '".replaceAll("Bleu", "Blue") .replace("P:","Q:")}')
+        self.assertNotIn('"}', answer)
+        result, prompts, _ = turn([BROKEN, answer])
+        self.assertEqual((len(prompts), result[-2]['kept']), (2, 'retry'))
+        self.assertIn("'Q: 33% Blue'", result[-3]['command']['program'])
+
+    def test_an_edit_that_changes_nothing_is_passed_over(self):
+        # retry-3: Sol sent {"find":"$\\","put":"$\\"} beside a new height. The anchor occurs twice, and the redraw was lost.
+        edit = dict(op='editVector', id='main', headline='Split One Point', edits=[dict(find='fig.', put='fig.')])
+        result, prompts, _ = turn([LONG, edit])
+        self.assertEqual((len(prompts), result[-2]['kept'], result[-3]['command']['program']), (2, 'retry', LONG['program']))
 
     def test_a_clean_figure_and_an_opted_out_turn_draw_once(self):
         result, prompts, _ = turn([CLEAN])

@@ -124,3 +124,20 @@ class PresentationEdits(unittest.TestCase):
         self.assertEqual(first['headline'],'Inverse Transform Sampling · 0.48 → Interactive')
         at_cut=next(events([json.dumps(dict(first,draw=.49))],scene=[first]))['command']
         self.assertEqual(at_cut['headline'],'Inverse Transform Sampling · 0.49 → Retry')
+
+
+class OverloadTests(unittest.TestCase):
+    def test_a_brief_overload_gets_one_more_request(self):
+        # retry-3, pareto head-h: HTTP 503 before any text, and the redraw was lost.
+        import urllib.error
+        import providers
+        busy = lambda code: urllib.error.HTTPError('https://example.invalid', code, 'Service Unavailable', {}, io.BytesIO())
+        with patch.object(providers, 'OVERLOAD_WAIT', 0), patch('urllib.request.urlopen', side_effect=[busy(503), 'the stream']) as opened:
+            self.assertEqual(providers.post('https://example.invalid', {}), 'the stream')
+            self.assertEqual(opened.call_count, 2)
+        # A second overload, or an error that a repeat cannot help, goes to the caller.
+        with patch.object(providers, 'OVERLOAD_WAIT', 0), patch('urllib.request.urlopen', side_effect=[busy(503), busy(503)]):
+            self.assertRaises(urllib.error.HTTPError, providers.post, 'https://example.invalid', {})
+        with patch('urllib.request.urlopen', side_effect=[busy(401), 'unused']) as opened:
+            self.assertRaises(urllib.error.HTTPError, providers.post, 'https://example.invalid', {})
+            self.assertEqual(opened.call_count, 1)
