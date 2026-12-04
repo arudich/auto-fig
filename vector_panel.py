@@ -543,7 +543,14 @@ def finish_svg(svg, width, height, *, trim):
     number = lambda node, key: float(node.get(key, 0))
     texts, segments, fills, frames, cards, tops, measured = [], [], [], [], [], [], True
     stroked = lambda node: node.get('stroke', 'none') != 'none'
-    for tag, node, dx, dy, clip in _leaves(root):
+    # The order in which marks are painted. A stroke under an opaque shape is not seen on that shape:
+    # an edge drawn to the centre of a tree node does not run through the number in the node.
+    painted, covers, shown, index = [], [], {}, -1
+    opaque = lambda node: (node.get('fill', '#000000') not in ('none', 'transparent') and 'rgba' not in node.get('fill', '')
+                           and float(node.get('fill-opacity', 1)) > .99 and float(node.get('opacity', 1)) > .99)
+    for index, (tag, node, dx, dy, clip) in enumerate(_leaves(root)):
+        shown[id(node)] = index
+        painted.extend([index - 1] * (len(segments) - len(painted)))   # The strokes of the mark before this one.
         try:
             if tag == 'text':
                 label = ''.join(node.itertext())
@@ -569,6 +576,8 @@ def finish_svg(svg, width, height, *, trim):
                 x, y, w, h = (number(node, key) for key in ('x', 'y', 'width', 'height'))
                 tops.append(y + dy)
                 fills.append((x + dx, y + dy, x + dx + w, y + dy + h, node.get('fill', '#000000')))
+                if opaque(node):
+                    covers.append((fills[-1][:4], index))
                 frames.append(fills[-1][:4])
                 if stroked(node) and w >= 120 and h >= 60:   # A bordered card or chart frame.
                     cards.append(fills[-1][:4])
@@ -578,6 +587,8 @@ def finish_svg(svg, width, height, *, trim):
                 ry = float(node.get('r', node.get('ry', 0)))
                 tops.append(cy - ry)
                 fills.append((cx - rx, cy - ry, cx + rx, cy + ry, node.get('fill', '#000000')))
+                if opaque(node):
+                    covers.append((fills[-1][:4], index))
                 if stroked(node) and min(rx, ry) >= 12:   # A drawn ring is a stroke; a dot is a marker.
                     ring = [(cx + rx * math.cos(i * math.pi / 16), cy + ry * math.sin(i * math.pi / 16)) for i in range(33)]
                     segments.extend((a, b, _pale(node.get('stroke'))) for a, b in zip(ring, ring[1:]))
@@ -599,6 +610,7 @@ def finish_svg(svg, width, height, *, trim):
         except (TypeError, ValueError, IndexError):
             measured = False
     overlap = lambda p, q: p[0] < q[2] and q[0] < p[2] and p[1] < q[3] and q[1] < p[3]
+    painted.extend([index] * (len(segments) - len(painted)))
     fills = [f for f in fills if f[4] not in ('none', 'transparent')]
     # Two labels drawn over each other: their boxes share more than a sliver, and they are not copies.
     def over(a, b):
@@ -674,7 +686,11 @@ def finish_svg(svg, width, height, *, trim):
     for item in sorted(texts, key=area):   # Of two labels that collide, the smaller one moves.
         node, box, clip, formula = item[:4]
         ink = node if formula is None else node[0]   # The element that carries the glyphs.
-        crossing = [(a, b, pale) for a, b, pale in segments if _crosses(a, b, box)]
+        # A stroke crosses the label unless an opaque shape that holds the label was painted between the two.
+        last = shown.get(id(node), -1)
+        hidden = lambda at: any(at < k < last and f[0] - 2 <= box[0] and box[2] <= f[2] + 2 and f[1] - 2 <= box[1] and box[3] <= f[3] + 2
+                                for f, k in covers)
+        crossing = [seg for at, seg in zip(painted, segments) if _crosses(seg[0], seg[1], box) and not hidden(at)]
         # A number is a tick or a data value: it keeps its place when another label lands on it.
         words = node.get('aria-label') if formula else ''.join(node.itertext())
         clash = [] if re.fullmatch(r'[\s$+−\-.,\d%π/]*', words or '') else [other[1] for other in texts if other is not item and over(item, other)]
@@ -735,6 +751,8 @@ def finish_svg(svg, width, height, *, trim):
             continue   # An outline does not help one label that sits on another.
         ink.attrib.update({'stroke': behind[-1] if behind else '#ffffff', 'stroke-width': '4',
                            'stroke-linejoin': 'round', 'paint-order': 'stroke'})
+        if all(pale for a, b, pale in crossing):
+            ink.set('data-crossing', 'pale')   # Only a grid line: the outline is enough, and the check does not report it.
     # A label that lies mostly in a bordered card and crosses its border is brought back inside. It
     # moves when the spot is free. A formula with no free spot is drawn smaller, not below 75%.
     def shift(item, mx, my):

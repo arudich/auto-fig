@@ -43,7 +43,7 @@ def _texts(node, dx, dy, clip, out):
             if box:
                 box = (box[0] + PAD[0] + dx, box[1] + PAD[1] + dy, box[2] - PAD[0] + dx, box[3] - PAD[1] + dy)
             out.append(dict(label=label, box=box, clip=clip, size=float(child.get('font-size') or 0),
-                            crossed=child.get('paint-order') == 'stroke'))
+                            crossed=child.get('paint-order') == 'stroke' and child.get('data-crossing') != 'pale'))
 
 
 # A slash with a bracketed group, a root or a norm beside it is a division the reader must parse by eye.
@@ -119,7 +119,9 @@ def audit(svg, headline=''):
                     room=round(c[2] - 6 - box[0]) if past['right'] > 1 else round(box[2] - c[0] - 6) if past['left'] > 1 else None,
                     past={edge: round(amount) for edge, amount in past.items() if amount > 1})
     counts = [len(re.findall(r"[^\W_]+(?:['’.-][^\W_]+)*", item['label'])) for item in items]
-    crossed = [''.join(node.itertext()) for node in root.iter(SVG + 'text') if node.get('paint-order') == 'stroke']
+    # The renderer outlines a label that a stroke crosses. A label that only a pale grid line crosses is not a finding.
+    crossed = [''.join(node.itertext()) for node in root.iter(SVG + 'text')
+               if node.get('paint-order') == 'stroke' and node.get('data-crossing') != 'pale']
     soft += [dict(kind='crossed', label=item['label'], box=at(item)) for item in items if item.get('crossed')]
     soft += [dict(kind='shrunk', label=item['label'], percent=round(100 * item['shrunk']), box=at(item),
                   width=round((item['box'][2] - item['box'][0]) / item['shrunk']), height=round((item['box'][3] - item['box'][1]) / item['shrunk']))

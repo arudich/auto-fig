@@ -165,6 +165,29 @@ class VectorTests(unittest.TestCase):
         self.assertNotEqual(place['On the ring'],(380,150))
         self.assertEqual(place['On a dot'],(600,150))
 
+    def test_a_stroke_that_cannot_be_seen_through_a_label_is_not_a_finding(self):
+        # pipeline-1: the check reported 21 labels with a line through them. In 20 the line could not be seen: an edge drawn to
+        # the centre of a tree node under the node's circle, or a pale grid line. The redraws for them looked the same to the reader.
+        from vector_panel import vector_layout
+        import layout_audit
+        svg,_=vector_layout(dict(kind='vector',height=300,program="""
+            fig.line([100,80],[300,80],colors.neutral.ink,2);
+            fig.circle(200,80,18,colors.orange);
+            fig.text(200,86,'12',16,colors.black,'middle');
+            fig.circle(500,80,18,colors.orange);
+            fig.line([400,80],[600,80],colors.neutral.ink,2);
+            fig.text(500,86,'13',16,colors.black,'middle');
+            fig.rect({x:100,y:160,width:300,height:40,fill:colors.blue.fill});
+            fig.line([250,140],[250,220],'#e5e7eb',1);
+            fig.text(250,186,'5 pts',16,colors.black,'middle');
+        """))
+        look={node.text:node for node in ElementTree.fromstring(svg).iter('{http://www.w3.org/2000/svg}text')}
+        # Under its node the edge is hidden: the label is left as drawn. Over the node it is seen: outlined and reported.
+        self.assertEqual((look['12'].get('paint-order'),look['13'].get('paint-order')),(None,'stroke'))
+        # A pale grid line: the label keeps its outline, and the check does not report it.
+        self.assertEqual((look['5 pts'].get('paint-order'),look['5 pts'].get('data-crossing')),('stroke','pale'))
+        self.assertEqual(layout_audit.audit(svg)['crossed'],['13'])
+
     def test_a_label_crossed_by_a_line_is_outlined_and_the_empty_top_band_is_trimmed(self):
         from vector_panel import vector_layout
         figure=dict(kind='vector',height=300,program="""
