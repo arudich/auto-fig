@@ -1,0 +1,101 @@
+{
+ "prompt": "pca",
+ "domain": "Statistical learning",
+ "passage": "A cloud of sensor readings has one direction with much more variation than the others. PCA centers the readings, then chooses orthogonal directions of decreasing projected variance. What information survives a one-dimensional encoding?",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:32:54.390156+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1583,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1384,
+  "output_tokens_details": {
+   "reasoning_tokens": 516
+  },
+  "total_tokens": 2967,
+  "attribution": {
+   "items": {
+    "msg_0075b396dc898e91016b12c0e9f37887d2b4201642e7af6864": {
+     "input_tokens": 62,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 62,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0075b396dc898e91016b12c0f4f81887d28af13e2d49d3593b": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 868,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 868
+      }
+     ]
+    },
+    "rs_0075b396dc898e91016b12c0f4d94c87d286b875d62c57f6de": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "What One-Dimensional PCA Keeps",
+   "height": 471,
+   "program": "const N=colors.neutral,K=colors.black,B=colors.blue,P=colors.purple,R=colors.red; const cx=490,cy=168,sx=690,sy=334; fig.rect({x:46,y:12,width:908,height:248,fill:N.fill,rx:16}); fig.text(69,35,'Centered Sensor Readings',19,K.ink,'start','bold'); fig.text(69,58,'Each dot is one reading from two sensors.',15,N.ink,'start'); fig.guide([sx,104],[sx,232],P.ink); fig.arrow([107,cy],[904,cy],B.ink); fig.arrow([cx,248],[cx,77],N.ink); fig.text(507,83,'PC2 · Less Variance',15,N.ink,'start'); fig.text(902,145,'PC1 · Most Variance',16,B.ink,'end','bold'); const pairs=[[323,9],[281,-12],[253,23],[225,-33],[200,64],[174,24],[140,-15],[117,34],[83,-26],[61,12],[32,19]]; for(const [dx,dy] of pairs){for(const a of [-1,1]){for(const b of [-1,1]){if(dx===200&&a===1)continue;fig.circle(cx+a*dx,cy+b*dy,3.8,N.ink);}}} fig.circle(cx,cy,4,K.ink); fig.text(cx+11,cy+24,'Mean',14,K.ink,'start'); for(const [y,name] of [[104,'Reading A'],[232,'Reading B']]){fig.circle(sx,y,7,P.ink);fig.text(sx+15,y,name,16,P.ink,'start','bold');} fig.circle(sx,cy,9,N.fill); fig.circle(sx,cy,5.5,B.ink); fig.guide([sx,245],[sx,sy],B.ink); fig.text(69,287,'One-Dimensional Encoding',19,K.ink,'start','bold'); fig.text(69,309,'One score per reading',15,N.ink,'start'); fig.arrow([107,sy],[904,sy],B.ink); for(let i=-3;i<=3;i++){const x=cx+100*i;fig.line([x,sy-5],[x,sy+5],B.ink,1);fig.text(x,sy+23,i>0?'+'+i:String(i).replace('-','−'),14,B.ink,'middle',i===2?'bold':undefined);} for(const [dx] of pairs){for(const a of [-1,1]){if(dx===200&&a===1)continue;fig.circle(cx+a*dx,sy,3,B.ink);}} fig.circle(sx,sy,11,colors.blue.fill); fig.circle(sx,sy,6,B.ink); fig.text(sx+16,308,'A and B: Same Score',16,B.ink,'start','bold'); fig.text(903,sy+23,'PC1 score',14,B.ink,'end'); fig.rect({x:46,y:389,width:443,height:67,fill:B.fill,rx:12}); fig.rect({x:511,y:389,width:443,height:67,fill:R.fill,rx:12}); fig.text(65,409,'Kept',17,B.ink,'start','bold'); fig.text(65,433,'Signed position along PC1. A and B both score +2.',16,K.ink,'start'); fig.text(530,409,'Lost',17,R.ink,'start','bold'); fig.text(530,433,'The PC2 difference that told A and B apart.',16,K.ink,'start');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 12836,
+ "totalMs": 30236,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"What One-Dimensional PCA Keeps\",\n  \"height\": 471,\n  \"program\": \"const N=colors.neutral,K=colors.black,B=colors.blue,P=colors.purple,R=colors.red; const cx=490,cy=168,sx=690,sy=334; fig.rect({x:46,y:12,width:908,height:248,fill:N.fill,rx:16}); fig.text(69,35,'Centered Sensor Readings',19,K.ink,'start','bold'); fig.text(69,58,'Each dot is one reading from two sensors.',15,N.ink,'start'); fig.guide([sx,104],[sx,232],P.ink); fig.arrow([107,cy],[904,cy],B.ink); fig.arrow([cx,248],[cx,77],N.ink); fig.text(507,83,'PC2 · Less Variance',15,N.ink,'start'); fig.text(902,145,'PC1 · Most Variance',16,B.ink,'end','bold'); const pairs=[[323,9],[281,-12],[253,23],[225,-33],[200,64],[174,24],[140,-15],[117,34],[83,-26],[61,12],[32,19]]; for(const [dx,dy] of pairs){for(const a of [-1,1]){for(const b of [-1,1]){if(dx===200&&a===1)continue;fig.circle(cx+a*dx,cy+b*dy,3.8,N.ink);}}} fig.circle(cx,cy,4,K.ink); fig.text(cx+11,cy+24,'Mean',14,K.ink,'start'); for(const [y,name] of [[104,'Reading A'],[232,'Reading B']]){fig.circle(sx,y,7,P.ink);fig.text(sx+15,y,name,16,P.ink,'start','bold');} fig.circle(sx,cy,9,N.fill); fig.circle(sx,cy,5.5,B.ink); fig.guide([sx,245],[sx,sy],B.ink); fig.text(69,287,'One-Dimensional Encoding',19,K.ink,'start','bold'); fig.text(69,309,'One score per reading',15,N.ink,'start'); fig.arrow([107,sy],[904,sy],B.ink); for(let i=-3;i<=3;i++){const x=cx+100*i;fig.line([x,sy-5],[x,sy+5],B.ink,1);fig.text(x,sy+23,i>0?'+'+i:String(i).replace('-','−'),14,B.ink,'middle',i===2?'bold':undefined);} for(const [dx] of pairs){for(const a of [-1,1]){if(dx===200&&a===1)continue;fig.circle(cx+a*dx,sy,3,B.ink);}} fig.circle(sx,sy,11,colors.blue.fill); fig.circle(sx,sy,6,B.ink); fig.text(sx+16,308,'A and B: Same Score',16,B.ink,'start','bold'); fig.text(903,sy+23,'PC1 score',14,B.ink,'end'); fig.rect({x:46,y:389,width:443,height:67,fill:B.fill,rx:12}); fig.rect({x:511,y:389,width:443,height:67,fill:R.fill,rx:12}); fig.text(65,409,'Kept',17,B.ink,'start','bold'); fig.text(65,433,'Signed position along PC1. A and B both score +2.',16,K.ink,'start'); fig.text(530,409,'Lost',17,R.ink,'start','bold'); fig.text(530,433,'The PC2 difference that told A and B apart.',16,K.ink,'start');\"\n}",
+ "replyOp": "panel",
+ "replyChars": 2269,
+ "codeChars": 2132,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "line",
+  "rect",
+  "text"
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "prompt": "bode",
+ "domain": "Dynamics and control",
+ "passage": "A first-order low-pass filter barely attenuates slow inputs. Far above its corner its gain decreases by about 20 dB per decade and phase approaches minus 90 degrees.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:35:29.018511+00:00",
+ "arm": "auto",
+ "retryOf": "bode--first--sol.json",
+ "defects": [],
+ "softDefects": [
+  "A line or curve passes through the label \"Almost No Attenuation\". Move the label off the line.",
+  "A line or curve passes through the label \"Almost No Phase Lag\". Move the label off the line."
+ ],
+ "usage": {
+  "input_tokens": 2982,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 290,
+  "output_tokens_details": {
+   "reasoning_tokens": 147
+  },
+  "total_tokens": 3272,
+  "attribution": {
+   "items": {
+    "msg_00ff94888b7675b1016b12c1999bd487d2959e6a9ace6508df": {
+     "input_tokens": 1132,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 1132,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_00ff94888b7675b1016b12c19e14cc87d285bbf902bcd22b34": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 143,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 143
+      }
+     ]
+    },
+    "rs_00ff94888b7675b1016b12c19e14d087d2b84284b2f64f0232": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 147
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1848,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "A Low-Pass Filter Favors Slow Signals",
+   "height": 594,
+   "program": "fig.text(52,29,'Sweep a sine wave through a first-order RC low-pass filter.',22,colors.black,'start','bold'); fig.text(52,59,'Read the output gain and phase at the same input frequency.',17,colors.neutral,'start'); const L=144,R=932,T=121,B=299,U=372,V=515; const x=t=>L+(t+2)*(R-L)/4; const gy=d=>T+(5-d)*(B-T)/49; const py=d=>U+(10-d)*(V-U)/110; const g=t=>-10*Math.log10(1+10**(2*t)); const p=t=>-Math.atan(10**t)*180/Math.PI; fig.rect({x:L,y:T,width:R-L,height:B-T,fill:colors.blue.fill,rx:5}); fig.rect({x:L,y:U,width:R-L,height:V-U,fill:colors.teal.fill,rx:5}); for(let t=-2;t<=2;t++){if(t===0)continue; fig.line([x(t),T],[x(t),B],colors.neutral.fill,1.5); fig.line([x(t),U],[x(t),V],colors.neutral.fill,1.5);} for(const d of [0,-20,-40]){fig.line([L,gy(d)],[R,gy(d)],colors.neutral.fill,1.5); fig.text(L-13,gy(d),String(d).replace('-','−'),15,colors.neutral,'end');} for(const d of [0,-45,-90]){fig.line([L,py(d)],[R,py(d)],colors.neutral.fill,1.5); fig.text(L-13,py(d),String(d).replace('-','−')+'°',15,colors.neutral,'end');} fig.guide([x(0),111],[x(0),V],colors.purple); fig.text(x(0),96,'100 Hz Corner',17,colors.purple,'middle','bold'); fig.text(L,96,'Gain (dB)',20,colors.blue,'start','bold'); fig.text(L,350,'Phase (°)',20,colors.teal,'start','bold'); const gain=[],phase=[]; for(let i=0;i<=400;i++){const t=-2+i/100; gain.push([x(t),gy(g(t))]); phase.push([x(t),py(p(t))]);} fig.path(gain,colors.blue,'none',3.5); fig.path(phase,colors.teal,'none',3.5); fig.circle(x(0),gy(g(0)),5.5,colors.purple); fig.circle(x(0),py(p(0)),5.5,colors.purple); fig.text(x(0)-16,gy(g(0))+16,'−3 dB',17,colors.purple,'end','bold'); fig.text(x(0)-16,py(-45)+15,'−45°',17,colors.purple,'end','bold'); fig.text(154,171,'Almost No Attenuation',15,colors.blue,'start'); fig.text(154,413,'Almost No Phase Lag',15,colors.teal,'start'); const xa=x(1),xb=x(2),ya=gy(g(1)),yb=gy(g(2)); fig.guide([xa,ya],[xb,ya],colors.blue); fig.guide([xb,ya],[xb,yb],colors.blue); fig.circle(xa,ya,4,colors.blue); fig.circle(xb,yb,4,colors.blue); fig.text((xa+xb)/2,ya-15,'≈ −20 dB per decade',17,colors.blue,'middle','bold'); fig.text(906,468,'Approaches −90°',17,colors.teal,'end','bold'); fig.line([L,V],[R,V],colors.neutral,1); const ticks=['1','10','100','1k','10k']; for(let i=0;i<5;i++){const xx=x(i-2); fig.line([xx,V],[xx,V+6],i===2?colors.purple:colors.neutral,1.5); fig.text(xx,540,ticks[i],16,i===2?colors.purple:colors.neutral,'middle',i===2?'bold':undefined);} fig.text((L+R)/2,571,'Input Frequency (Hz, Log Scale)',17,colors.black,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "kept": "retry",
+ "keptReason": null,
+ "before": {
+  "hard": 0,
+  "soft": 2
+ },
+ "after": {
+  "hard": 0,
+  "soft": 0
+ },
+ "instructionChars": 8130,
+ "attempts": [],
+ "totalMs": 7708,
+ "turnMs": 33814,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"editVector\",\n  \"id\": \"main\",\n  \"edits\": [\n    {\n      \"find\": \"fig.text(168,169,'Almost No Attenuation',17,colors.blue,'start');\",\n      \"put\": \"fig.text(154,171,'Almost No Attenuation',15,colors.blue,'start');\"\n    },\n    {\n      \"find\": \"fig.text(168,409,'Almost No Phase Lag',17,colors.teal,'start');\",\n      \"put\": \"fig.text(154,413,'Almost No Phase Lag',15,colors.teal,'start');\"\n    }\n  ]\n}",
+ "replyOp": "editVector",
+ "replyChars": 407,
+ "codeChars": 2527,
+ "helpers": [
+  "text"
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "prompt": "sb-observability",
+ "domain": "Dynamics and control",
+ "passage": "Make a storyboard that explains observability with two carts joined by a spring when only one position is measured. Show two different internal states whose measurements match for all time, why the sensor cannot tell them apart, what the observability test says about it, and how moving or adding a sensor fixes it. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:35:24.106229+00:00",
+ "arm": "auto",
+ "retryOf": "sb-observability--first--sol.json",
+ "defects": [],
+ "softDefects": [
+  "A line or curve passes through the label \"Time (s)\". Move the label off the line."
+ ],
+ "usage": {
+  "input_tokens": 3853,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 201,
+  "output_tokens_details": {
+   "reasoning_tokens": 136
+  },
+  "total_tokens": 4054,
+  "attribution": {
+   "items": {
+    "msg_06530b77405b8e1c016b12c197129087d2bf463afd82b1166f": {
+     "input_tokens": 2003,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 2003,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_06530b77405b8e1c016b12c19aa7ec87d2aa95398ac202c315": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 65,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 65
+      }
+     ]
+    },
+    "rs_06530b77405b8e1c016b12c19aa7f087d2ac32ef858d0b770a": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 136
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1848,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "What a Spring-Cart Sensor Can See",
+   "height": 1060,
+   "program": "const N=colors.neutral,K=colors.black,B=colors.blue,O=colors.orange,T=colors.teal; const m=String.raw; const txt=(x,y,s,z=16,c=K,a='start',wt)=>fig.text(x,y,s,z,c,a,wt); const bold=(x,y,s,z=21,c=K)=>txt(x,y,s,z,c,'start','bold'); const panel=(x,y,ww,hh)=>fig.rect({x,y,width:ww,height:hh,fill:'white',stroke:N.fill,rx:14}); const rule=(x,y,ww)=>fig.line([x,y],[x+ww,y],N.fill,2); const badge=(x,y,ww,s,c)=>{fig.rect({x,y,width:ww,height:28,fill:c.fill,rx:6});txt(x+ww/2,y+14,s,15,c,'middle','bold');};\nfunction rig(y,d,c,title){const l=389+d,r=611-d; bold(43,y-7,title,18,c); fig.line([274,y+25],[726,y+25],N.ink,1); const pts=[[l+25,y],[l+39,y]];const a=l+39,b=r-39;for(let i=1;i<16;i++)pts.push([a+(b-a)*i/16,y+(i%2?7:-7)]);pts.push([b,y],[r-25,y]);fig.path(pts,N.ink,'none',2); for(const x of [l,r]){fig.rect({x:x-25,y:y-15,width:50,height:28,fill:c.fill,stroke:c.ink,rx:4});fig.circle(x-13,y+19,5,c.ink);fig.circle(x+13,y+19,5,c.ink);} fig.circle(500,y,6,T.ink);txt(l,y+43,m`$x_1=${d<0?'−1':'+1'}$ m`,16,c,'middle');txt(r,y+43,m`$x_2=${d<0?'+1':'−1'}$ m`,16,c,'middle');}\npanel(20,12,960,269);bold(42,36,'1  ·  Two Starts, One Midpoint Sensor');txt(42,65,'Two 1 kg carts roll on a frictionless track, joined by a 0.5 N/m spring.');txt(42,88,m`Each $x_i$ is measured from its cart’s mark when the spring is relaxed.`);fig.guide([500,104],[500,244],T.ink);rig(126,-30,B,'A  ·  Stretched');rig(210,30,O,'B  ·  Compressed');badge(744,112,209,'Midpoint Sensor',T);txt(757,157,m`$c=\\frac{x_1+x_2}{2}=0$ m`,18,T);txt(757,188,'Same initial reading.');txt(757,214,'All carts start moving right');txt(757,237,'at 0.25 m/s.');\nfunction chart(x,y,ww,series){const l=x+47, r=x+ww-17, top=y+25, bot=y+152;const X=t=>l+(r-l)*t/(2*Math.PI),Y=v=>bot-(bot-top)*(v+1.25)/4.5;txt(x+9,y+6,'Readout (m)',14,N);for(const v of [-1,0,1,2,3]){fig.line([l,Y(v)],[r,Y(v)],v===0?N.ink:N.fill,1);txt(l-9,Y(v),String(v),14,N,'end');}for(const [t,s] of [[0,'0'],[Math.PI/2,m`$\\frac{\\pi}{2}$`],[Math.PI,m`$\\pi$`],[3*Math.PI/2,m`$\\frac{3\\pi}{2}$`],[2*Math.PI,m`$2\\pi$`]]){fig.line([X(t),top],[X(t),bot],N.fill,1);txt(X(t),bot+16,s,14,N,'middle');}fig.line([l,top],[l,bot],N.ink,1);fig.line([l,bot],[r,bot],N.ink,1);for(const [fn,c] of series){const p=[];for(let i=0;i<=160;i++){const t=2*Math.PI*i/160;p.push([X(t),Y(fn(t))]);}fig.path(p,c.ink,'none',3);fig.circle(l,Y(fn(0)),4,c.ink);}txt((l+r)/2,bot+36,'Time (s)',14,N,'middle');}\nfunction key(x,y,c,s){fig.line([x,y],[x+23,y],c.ink,3);txt(x+31,y,s,15,c);}\nconst mid=t=>t/4, leftA=t=>t/4-Math.cos(t), leftB=t=>t/4+Math.cos(t);\npanel(20,299,470,319); panel(510,299,470,319);bold(42,325,'2  ·  The Midpoint Traces Overlap');key(43,355,T,'Midpoint Trace: A and B');chart(40,379,430,[[mid,T]]);txt(43,596,m`Both read $c(t)=0.25t$ for all time.`,17,T);\nbold(532,325,'3  ·  The Rank Test Finds a Hidden Mode');txt(532,357,m`Let $r=\\frac{x_2-x_1}{2}$ be half the spring’s extension.`,17);txt(532,393,m`The spring gives $\\ddot r=-r$; the midpoint has $\\ddot c=0$.`,16);txt(532,421,m`Here $r_A(t)=\\cos t$ and $r_B(t)=-\\cos t$.`,17);rule(532,446,426);txt(532,471,m`State: $(c,\\dot c,r,\\dot r)$`,17);txt(532,505,m`Readout and derivatives: $(y,\\dot y,\\ddot y,y^{(3)})=(c,\\dot c,0,0)$`,16);badge(532,530,137,'Rank 2 of 4',T);txt(532,585,'Neither spring extension nor its rate reaches the sensor.',16);\nfunction outcome(x,title,act,keep){panel(x,636,470,405);bold(x+22,663,title);txt(x+22,693,act,16);key(x+22,725,B,m`A: Left Cart $x_1$`);key(x+195,725,O,m`B: Left Cart $x_1$`);if(keep)key(x+22,753,T,m`Midpoint Trace $c$: A and B`);else txt(x+22,753,'The midpoint trace is no longer measured.',15,T);chart(x+20,778,430,keep?[[mid,T],[leftA,B],[leftB,O]]:[[leftA,B],[leftB,O]]);}\noutcome(20,'4A  ·  Move the Sensor',m`Measure the left cart instead: $y=x_1=c-r$.`,false);outcome(510,'4B  ·  Add a Sensor',m`Keep the midpoint sensor and also measure $x_1$.`,true);\nrule(42,987,426);rule(532,987,426);txt(42,1005,m`$(y,\\dot y,\\ddot y,y^{(3)})=(c-r,\\dot c-\\dot r,r,\\dot r)$`,16);txt(42,1027,'Rank 4 of 4: the left-cart trace reveals the full state.',15);txt(532,1005,m`$r=c-x_1$ and $\\dot r=\\dot c-\\dot x_1$.`,17);txt(532,1027,'Rank 4 of 4: the two traces reveal the full state.',15);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "kept": "retry",
+ "keptReason": null,
+ "before": {
+  "hard": 0,
+  "soft": 1
+ },
+ "after": {
+  "hard": 0,
+  "soft": 0
+ },
+ "instructionChars": 8130,
+ "attempts": [],
+ "totalMs": 5521,
+ "turnMs": 59531,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"editVector\",\n  \"id\": \"main\",\n  \"edits\": [\n    {\n      \"find\": \"top=y+25, bot=y+164;\",\n      \"put\": \"top=y+25, bot=y+152;\"\n    }\n  ]\n}",
+ "replyOp": "editVector",
+ "replyChars": 144,
+ "codeChars": 4188,
+ "helpers": []
+}

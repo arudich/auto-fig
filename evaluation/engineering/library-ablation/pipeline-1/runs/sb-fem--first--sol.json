@@ -1,0 +1,101 @@
+{
+ "prompt": "sb-fem",
+ "domain": "Physical and computational engineering",
+ "passage": "Make a storyboard that explains how the finite element method turns heat conduction in a rod into a matrix equation. Go step by step: split the rod into elements, the hat functions, one element's small stiffness matrix, assembling the elements into the global matrix through shared nodes, applying the end temperatures, and the solved temperature profile. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:34:16.446460+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1643,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 2716,
+  "output_tokens_details": {
+   "reasoning_tokens": 511
+  },
+  "total_tokens": 4359,
+  "attribution": {
+   "items": {
+    "msg_0ed9d604ac45faa3016b12c120fce087d283236b3162625c96": {
+     "input_tokens": 122,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 122,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0ed9d604ac45faa3016b12c130b2dc87d288a169aff1c65889": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 2205,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 2205
+      }
+     ]
+    },
+    "rs_0ed9d604ac45faa3016b12c130b2e087d2aad8e0553f7826a0": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 511
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "From Rod Heat Flow to a Matrix Equation",
+   "height": 998,
+   "program": "const B=colors.blue,O=colors.orange,N=colors.neutral,K=colors.black; const cards=[[24,16],[512,16],[24,342],[512,342],[24,668],[512,668]]; function panel(i,title){const [x,y]=cards[i]; fig.rect({x,y,width:464,height:306,fill:'#ffffff',stroke:N.fill,rx:14}); fig.rect({x:x+16,y:y+15,width:33,height:30,fill:B.fill,rx:7}); fig.text(x+32.5,y+30,'0'+(i+1),14,B.ink,'middle','bold'); fig.text(x+61,y+30,title,21,K.ink,'start','bold'); fig.line([x+16,y+54],[x+448,y+54],N.fill,1.5); return {t:(a,b,s,z=16,c=K,al='start',wt)=>fig.text(x+a,y+b,s,z,c.ink,al,wt),l:(a,b,d,e,c=N,z=1.5)=>fig.line([x+a,y+b],[x+d,y+e],c.ink,z),g:(a,b,d,e,c=N)=>fig.guide([x+a,y+b],[x+d,y+e],c.ink),dot:(a,b,r,c)=>fig.circle(x+a,y+b,r,c.ink),r:(a,b,ww,hh,c)=>fig.rect({x:x+a,y:y+b,width:ww,height:hh,fill:c.fill,rx:7}),a:(a,b,d,e,c)=>fig.arrow([x+a,y+b],[x+d,y+e],c.ink)};}\nconst p=panel(0,'Split the Rod'); p.t(22,74,'A 2 m rod at steady state, with no heat generated.'); p.t(22,98,String.raw`$kA=2\\,\\mathrm{W\\,m/K}$ throughout. Follow shared node 1.`); p.r(62,146,340,20,B); p.l(62,156,402,156,B,4); [62,232,402].forEach((x,i)=>{p.dot(x,156,6,i===1?O:B); p.t(x,183,'Node '+i,15,i===1?O:K,'middle',i===1?'bold':undefined); p.t(x,205,['0 m','1 m','2 m'][i],14,N,'middle');}); p.t(62,130,String.raw`$20^\\circ\\mathrm{C}$`,17,B,'middle'); p.t(402,130,String.raw`$80^\\circ\\mathrm{C}$`,17,B,'middle'); [[62,232],[232,402]].forEach(([a,b],i)=>{p.l(a,224,b,224); p.l(a,219,a,229); p.l(b,219,b,229); p.t((a+b)/2,244,'Element '+(i+1)+' · 1 m',15,K,'middle');}); p.t(22,280,'The two elements share one temperature at node 1.',16,O);\nconst q=panel(1,'Build the Hat Functions'); q.t(22,76,'Each hat is 1 at its own node and 0 at the others.'); q.g(62,125,402,125); q.g(232,125,232,210,O); q.l(62,210,402,210,N); q.l(62,125,62,210,N); q.t(48,125,'1',14,N,'end'); q.t(48,210,'0',14,N,'end'); q.l(62,125,232,210,B,3); q.l(232,210,402,125,B,3); q.l(62,210,232,125,O,3); q.l(232,125,402,210,O,3); q.t(75,117,'$N_0$',18,B); q.t(232,109,'$N_1$',18,O,'middle','bold'); q.t(389,117,'$N_2$',18,B,'end'); [62,232,402].forEach((x,i)=>{q.dot(x,210,3,i===1?O:B); q.t(x,229,['0 m','1 m','2 m'][i],14,N,'middle');}); q.t(232,255,'$T_h(x)=T_0N_0(x)+T_1N_1(x)+T_2N_2(x)$',19,K,'middle'); q.t(22,282,'The hat at node 1 carries its temperature into both elements.',15,O);\nconst r=panel(2,'Compute One Element Matrix'); r.t(22,76,'Element 1 uses nodes 0 and 1, in that order.'); r.t(22,105,String.raw`$N_0'=-1\\,\\mathrm{m}^{-1},\\qquad N_1'=+1\\,\\mathrm{m}^{-1}$`,18); r.t(232,147,String.raw`$K^{(1)}_{ij}=\\int_{0}^{1\\,\\mathrm{m}} kA\\,N_i'N_j'\\,dx$`,22,K,'middle'); r.t(232,204,String.raw`$K^{(1)}=\\frac{2}{1}\\begin{bmatrix}1&-1\\\\-1&1\\end{bmatrix}=\\begin{bmatrix}2&-2\\\\-2&2\\end{bmatrix}\\;\\mathrm{W/K}$`,22,K,'middle'); r.t(22,255,'Element 2 has the same matrix, on nodes 1 and 2.',16); r.t(22,282,'Each element contributes 2 W/K to the node 1 diagonal.',15,O);\nconst s=panel(3,'Assemble by Shared Node'); s.t(22,76,'Add each entry at its global row and column.'); s.t(22,104,'Element 1 → (0, 1)     Element 2 → (1, 2)',16); const cx=[214,260,306],cy=[159,194,229]; s.r(239,177,42,34,O); s.t(75,194,'$K=$',23); s.t(355,194,'W/K',16,N); cx.forEach((x,i)=>s.t(x,130,''+i,14,i===1?O:N,'middle','bold')); cy.forEach((y,i)=>s.t(175,y,''+i,14,i===1?O:N,'middle','bold')); s.l(199,142,192,142,K); s.l(192,142,192,246,K); s.l(192,246,199,246,K); s.l(321,142,328,142,K); s.l(328,142,328,246,K); s.l(328,246,321,246,K); [[2,'−2',0],['−2',4,'−2'],[0,'−2',2]].forEach((row,i)=>row.forEach((v,j)=>s.t(cx[j],cy[i],''+v,20,i===1&&j===1?O:K,'middle',i===1&&j===1?'bold':undefined))); s.t(22,280,'Shared node 1: its diagonal adds to $2+2=4$ W/K.',16,O);\nconst u=panel(4,'Apply the End Temperatures'); u.t(22,77,'Only node 1 is free. With no source, its heat balance is zero.',15); u.r(22,98,420,46,O); u.t(232,121,'$-2T_0+4T_1-2T_2=0$',24,O,'middle'); u.t(22,167,String.raw`Set $T_0=20^\\circ\\mathrm{C}$ and $T_2=80^\\circ\\mathrm{C}$.`,17); u.t(232,203,'$4T_1=2(20)+2(80)=200$',22,K,'middle'); u.r(110,229,244,44,O); u.t(232,251,String.raw`$T_1=50^\\circ\\mathrm{C}$`,23,O,'middle','bold'); u.t(22,288,'The fixed ends leave one equation for the shared node.',15);\nconst v=panel(5,'Read the Temperature Profile'); v.t(22,76,'The hats join the solved temperatures with straight segments.',15); v.t(22,103,String.raw`$T_h\\ ({}^\\circ\\mathrm{C})$`,15,N); const xx=[62,232,402], yy=[218,169,120]; yy.forEach((y,i)=>{v.g(62,y,402,y); v.t(49,y,['20','50','80'][i],14,i===1?O:N,'end');}); v.l(62,112,62,236,N); v.l(62,236,402,236,N); v.g(232,169,232,236,O); v.g(402,120,402,236,N); v.l(62,218,232,169,B,3); v.l(232,169,402,120,B,3); xx.forEach((x,i)=>{v.dot(x,yy[i],6,i===1?O:B); v.t(x,253,['0 m','1 m','2 m'][i],14,N,'middle');}); v.t(242,151,'Node 1',15,O,'start','bold'); v.t(22,282,'Both segments rise 30 °C per meter, with no kink at node 1.',15);\n[169,495,821].forEach(y=>fig.arrow([491,y],[509,y],N.ink));",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 16219,
+ "totalMs": 55766,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"From Rod Heat Flow to a Matrix Equation\",\n  \"height\": 998,\n  \"program\": \"const B=colors.blue,O=colors.orange,N=colors.neutral,K=colors.black; const cards=[[24,16],[512,16],[24,342],[512,342],[24,668],[512,668]]; function panel(i,title){const [x,y]=cards[i]; fig.rect({x,y,width:464,height:306,fill:'#ffffff',stroke:N.fill,rx:14}); fig.rect({x:x+16,y:y+15,width:33,height:30,fill:B.fill,rx:7}); fig.text(x+32.5,y+30,'0'+(i+1),14,B.ink,'middle','bold'); fig.text(x+61,y+30,title,21,K.ink,'start','bold'); fig.line([x+16,y+54],[x+448,y+54],N.fill,1.5); return {t:(a,b,s,z=16,c=K,al='start',wt)=>fig.text(x+a,y+b,s,z,c.ink,al,wt),l:(a,b,d,e,c=N,z=1.5)=>fig.line([x+a,y+b],[x+d,y+e],c.ink,z),g:(a,b,d,e,c=N)=>fig.guide([x+a,y+b],[x+d,y+e],c.ink),dot:(a,b,r,c)=>fig.circle(x+a,y+b,r,c.ink),r:(a,b,ww,hh,c)=>fig.rect({x:x+a,y:y+b,width:ww,height:hh,fill:c.fill,rx:7}),a:(a,b,d,e,c)=>fig.arrow([x+a,y+b],[x+d,y+e],c.ink)};}\\nconst p=panel(0,'Split the Rod'); p.t(22,74,'A 2 m rod at steady state, with no heat generated.'); p.t(22,98,String.raw`$kA=2\\\\,\\\\mathrm{W\\\\,m/K}$ throughout. Follow shared node 1.`); p.r(62,146,340,20,B); p.l(62,156,402,156,B,4); [62,232,402].forEach((x,i)=>{p.dot(x,156,6,i===1?O:B); p.t(x,183,'Node '+i,15,i===1?O:K,'middle',i===1?'bold':undefined); p.t(x,205,['0 m','1 m','2 m'][i],14,N,'middle');}); p.t(62,130,String.raw`$20^\\\\circ\\\\mathrm{C}$`,17,B,'middle'); p.t(402,130,String.raw`$80^\\\\circ\\\\mathrm{C}$`,17,B,'middle'); [[62,232],[232,402]].forEach(([a,b],i)=>{p.l(a,224,b,224); p.l(a,219,a,229); p.l(b,219,b,229); p.t((a+b)/2,244,'Element '+(i+1)+' · 1 m',15,K,'middle');}); p.t(22,280,'The two elements share one temperature at node 1.',16,O);\\nconst q=panel(1,'Build the Hat Functions'); q.t(22,76,'Each hat is 1 at its own node and 0 at the others.'); q.g(62,125,402,125); q.g(232,125,232,210,O); q.l(62,210,402,210,N); q.l(62,125,62,210,N); q.t(48,125,'1',14,N,'end'); q.t(48,210,'0',14,N,'end'); q.l(62,125,232,210,B,3); q.l(232,210,402,125,B,3); q.l(62,210,232,125,O,3); q.l(232,125,402,210,O,3); q.t(75,117,'$N_0$',18,B); q.t(232,109,'$N_1$',18,O,'middle','bold'); q.t(389,117,'$N_2$',18,B,'end'); [62,232,402].forEach((x,i)=>{q.dot(x,210,3,i===1?O:B); q.t(x,229,['0 m','1 m','2 m'][i],14,N,'middle');}); q.t(232,255,'$T_h(x)=T_0N_0(x)+T_1N_1(x)+T_2N_2(x)$',19,K,'middle'); q.t(22,282,'The hat at node 1 carries its temperature into both elements.',15,O);\\nconst r=panel(2,'Compute One Element Matrix'); r.t(22,76,'Element 1 uses nodes 0 and 1, in that order.'); r.t(22,105,String.raw`$N_0'=-1\\\\,\\\\mathrm{m}^{-1},\\\\qquad N_1'=+1\\\\,\\\\mathrm{m}^{-1}$`,18); r.t(232,147,String.raw`$K^{(1)}_{ij}=\\\\int_{0}^{1\\\\,\\\\mathrm{m}} kA\\\\,N_i'N_j'\\\\,dx$`,22,K,'middle'); r.t(232,204,String.raw`$K^{(1)}=\\\\frac{2}{1}\\\\begin{bmatrix}1&-1\\\\\\\\-1&1\\\\end{bmatrix}=\\\\begin{bmatrix}2&-2\\\\\\\\-2&2\\\\end{bmatrix}\\\\;\\\\mathrm{W/K}$`,22,K,'middle'); r.t(22,255,'Element 2 has the same matrix, on nodes 1 and 2.',16); r.t(22,282,'Each element contributes 2 W/K to the node 1 diagonal.',15,O);\\nconst s=panel(3,'Assemble by Shared Node'); s.t(22,76,'Add each entry at its global row and column.'); s.t(22,104,'Element 1 → (0, 1)     Element 2 → (1, 2)',16); const cx=[214,260,306],cy=[159,194,229]; s.r(239,177,42,34,O); s.t(75,194,'$K=$',23); s.t(355,194,'W/K',16,N); cx.forEach((x,i)=>s.t(x,130,''+i,14,i===1?O:N,'middle','bold')); cy.forEach((y,i)=>s.t(175,y,''+i,14,i===1?O:N,'middle','bold')); s.l(199,142,192,142,K); s.l(192,142,192,246,K); s.l(192,246,199,246,K); s.l(321,142,328,142,K); s.l(328,142,328,246,K); s.l(328,246,321,246,K); [[2,'−2',0],['−2',4,'−2'],[0,'−2',2]].forEach((row,i)=>row.forEach((v,j)=>s.t(cx[j],cy[i],''+v,20,i===1&&j===1?O:K,'middle',i===1&&j===1?'bold':undefined))); s.t(22,280,'Shared node 1: its diagonal adds to $2+2=4$ W/K.',16,O);\\nconst u=panel(4,'Apply the End Temperatures'); u.t(22,77,'Only node 1 is free. With no source, its heat balance is zero.',15); u.r(22,98,420,46,O); u.t(232,121,'$-2T_0+4T_1-2T_2=0$',24,O,'middle'); u.t(22,167,String.raw`Set $T_0=20^\\\\circ\\\\mathrm{C}$ and $T_2=80^\\\\circ\\\\mathrm{C}$.`,17); u.t(232,203,'$4T_1=2(20)+2(80)=200$',22,K,'middle'); u.r(110,229,244,44,O); u.t(232,251,String.raw`$T_1=50^\\\\circ\\\\mathrm{C}$`,23,O,'middle','bold'); u.t(22,288,'The fixed ends leave one equation for the shared node.',15);\\nconst v=panel(5,'Read the Temperature Profile'); v.t(22,76,'The hats join the solved temperatures with straight segments.',15); v.t(22,103,String.raw`$T_h\\\\ ({}^\\\\circ\\\\mathrm{C})$`,15,N); const xx=[62,232,402], yy=[218,169,120]; yy.forEach((y,i)=>{v.g(62,y,402,y); v.t(49,y,['20','50','80'][i],14,i===1?O:N,'end');}); v.l(62,112,62,236,N); v.l(62,236,402,236,N); v.g(232,169,232,236,O); v.g(402,120,402,236,N); v.l(62,218,232,169,B,3); v.l(232,169,402,120,B,3); xx.forEach((x,i)=>{v.dot(x,yy[i],6,i===1?O:B); v.t(x,253,['0 m','1 m','2 m'][i],14,N,'middle');}); v.t(242,151,'Node 1',15,O,'start','bold'); v.t(22,282,'Both segments rise 30 °C per meter, with no kink at node 1.',15);\\n[169,495,821].forEach(y=>fig.arrow([491,y],[509,y],N.ink));\"\n}",
+ "replyOp": "panel",
+ "replyChars": 5104,
+ "codeChars": 4914,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "line",
+  "rect",
+  "text"
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "prompt": "clt",
+ "domain": "Probability and inference",
+ "passage": "Make a storyboard that explains the central limit theorem with skewed sensor errors. Start from single errors, then show how the distribution of batch means changes as the batch grows, why the skew fades, how fast the spread shrinks, and what stays skewed no matter how large the batch is. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:38:03.565752+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1637,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 2293,
+  "output_tokens_details": {
+   "reasoning_tokens": 536
+  },
+  "total_tokens": 3930,
+  "attribution": {
+   "items": {
+    "msg_0d55c213cbd97c1b016b12c20d07fc87d2885f4445d652b148": {
+     "input_tokens": 116,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 116,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0d55c213cbd97c1b016b12c21844f887d29df13553f148c75d": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 1757,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 1757
+      }
+     ]
+    },
+    "rs_0d55c213cbd97c1b016b12c217bbd087d28af7b95f214003e3": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_0d55c213cbd97c1b016b12c2183be487d299c32d722e4fdf63": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 20
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Averaging Makes Skewed Sensor Errors Bell-Shaped",
+   "height": 906,
+   "program": "const ink=colors.black.ink, gray=colors.neutral.ink, pale=colors.neutral.fill, teal=colors.teal.ink, tint=colors.teal.fill, orange=colors.orange.ink;\nconst t=(x,y,s,z=16,c=ink,a='start',b='normal')=>fig.text(x,y,s,z,c,a,b);\nconst rule=y=>fig.line([30,y],[970,y],gray,1);\nconst card=(x,y,width,height)=>fig.rect({x,y,width,height,fill:pale,rx:12});\nfunction density(z,n){const s=1+z/Math.sqrt(n);if(s<0 || (s===0&&n>1))return 0;if(n===1)return Math.exp(-s);let logF=0;for(let j=2;j<n;j++)logF+=Math.log(j);return Math.exp((n-0.5)*Math.log(n)+(n-1)*Math.log(s)-n*s-logF);}\nfunction shape(x,y,width,height,n,raw=false){const lo=raw?-6:-3,hi=raw?9:4.5, ymax=raw?0.53:1.06;const f=fig.frame([x,y,width,height],[lo,hi],[0,ymax]);f.line([lo,0],[hi,0],gray,1);f.guide([0,0],[0,ymax],gray);const start=raw?-2:-Math.sqrt(n);const a=Math.max(lo,start);const pdf=u=>raw?density(u/2,1)/2:density(u,n);if(!raw){const ref=[];for(let i=0;i<=240;i++){const z=lo+(hi-lo)*i/240;ref.push(f.at(z,Math.exp(-z*z/2)/Math.sqrt(2*Math.PI)));}fig.path(ref,gray,'none',1.4);}const p=[f.at(a,0)];for(let i=0;i<=260;i++){const z=a+(hi-a)*i/260;p.push(f.at(z,pdf(z)));}fig.path([...p,f.at(hi,0)],'none',tint,0);fig.path(p,teal,'none',2.8);for(const v of (raw?[-6,-2,0,4,8]:[-3,-1,0,2,4])){const [px,py]=f.at(v,0);fig.line([px,py],[px,py+4],gray,1);t(px,py+15,String(v).replace('-','−'),12,gray,'middle');}if(n===1){const v=raw?4:2;const [px,py]=f.at(v,pdf(v));fig.line([px,py],[px,f.at(v,0)[1]],orange,2);fig.circle(px,py,4.5,orange);t(px+9,py-9,'+4 mV spike',14,orange);}return f;}\n\nt(30,27,'01   Start With One Sensor Reading',21,ink,'start','bold');\nt(30,57,'A calibrated sensor has independent errors with a mean of 0 mV and a standard deviation of 2 mV.',17);\nt(30,81,'Model: exponential with mean 2 mV, shifted left by 2 mV. Follow one +4 mV spike through the averages.',16);\nrule(102);\n\nt(30,127,'02   Watch the Shape of the Batch Mean',21,ink,'start','bold');\nfig.line([712,127],[739,127],teal,3);t(747,127,'Exact density',14,teal);fig.line([856,127],[883,127],gray,1.4);t(891,127,'Normal',14,gray);\nt(30,153,'Each curve uses its own standard deviation as the unit, so you can compare shape without comparing spread.',16);\nconst ns=[1,4,36], xx=[30,348,666];\nconst captions=['A hard left edge and a long right tail','A shorter right tail on this scale','Nearly matches the normal curve'];\nns.forEach((n,i)=>{const x=xx[i];card(x,174,304,202);t(x+15,195,n===1?'One Reading':n+' Readings per Batch',17,ink,'start','bold');t(x+15,219,'Skewness: '+['2','1','0.33'][i],15,teal);shape(x+20,235,263,92,n);t(x+15,359,captions[i],14);});\nt(500,396,'Batch Mean in Standard Deviations From Zero',15,ink,'middle','bold');\nfig.rect({x:30,y:416,width:940,height:57,fill:tint,rx:10});\nt(47,436,'Why the Skew Fades',16,ink,'start','bold');\nt(47,457,'Independent, centered errors have no mixed third-moment terms.',15);\nt(730,444,'$\\\\mathrm{Skew}(\\\\bar E_n)=\\\\frac{2}{\\\\sqrt{n}}$',21,teal,'middle');\n\nrule(493);\nt(30,519,'03   Put the Spread Back in Millivolts',21,ink,'start','bold');\nt(30,549,'One Standard Deviation on Either Side of Zero',16,ink,'start','bold');\nt(682,549,'Contribution of One +4 mV Spike',16,orange,'start','bold');\nfig.line([656,540],[656,705],gray,1);\nconst sx=v=>352+93*v;\nfig.guide([sx(0),563],[sx(0),673],gray);\nns.forEach((n,i)=>{const y=578+37*i,d=2/Math.sqrt(n);t(32,y,'$n='+n+'$',16);fig.line([sx(-d),y],[sx(d),y],teal,5);for(const v of [-d,d])fig.line([sx(v),y-6],[sx(v),y+6],teal,2);t(617,y,['2.00','1.00','0.33'][i]+' mV',16,teal,'end');t(682,y,['+4.00 mV','+1.00 mV','+0.11 mV'][i],16,orange);});\nfor(const v of [-2,0,2])t(sx(v),682,String(v).replace('-','−'),13,gray,'middle');\nt(32,713,'$\\\\mathrm{SD}(\\\\bar E_n)=\\\\frac{2}{\\\\sqrt{n}}$ mV',18,teal);\nt(335,713,'4× as many readings → half the spread',15);\nt(682,687,'Compared with a zero-error reading,',14);\nt(682,707,'with all other readings unchanged.',14);\n\nrule(742);\nt(30,769,'04   The Individual Errors Stay Skewed',21,ink,'start','bold');\nt(30,800,'Pick one reading from any batch. Its error still has',16);\nt(30,824,'the original right tail, even in a batch of 36.',16);\nt(30,858,'A bell-shaped average does not make spikes disappear.',16,ink,'start','bold');\ncard(550,757,420,138);\nt(570,776,'One Reading From a Batch of 36',16,ink,'start','bold');\nshape(575,793,371,50,1,true);\nt(760,879,'Individual Error (mV)',14,ink,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 11592,
+ "totalMs": 46843,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Averaging Makes Skewed Sensor Errors Bell-Shaped\",\n  \"height\": 906,\n  \"program\": \"const ink=colors.black.ink, gray=colors.neutral.ink, pale=colors.neutral.fill, teal=colors.teal.ink, tint=colors.teal.fill, orange=colors.orange.ink;\\nconst t=(x,y,s,z=16,c=ink,a='start',b='normal')=>fig.text(x,y,s,z,c,a,b);\\nconst rule=y=>fig.line([30,y],[970,y],gray,1);\\nconst card=(x,y,width,height)=>fig.rect({x,y,width,height,fill:pale,rx:12});\\nfunction density(z,n){const s=1+z/Math.sqrt(n);if(s<0 || (s===0&&n>1))return 0;if(n===1)return Math.exp(-s);let logF=0;for(let j=2;j<n;j++)logF+=Math.log(j);return Math.exp((n-0.5)*Math.log(n)+(n-1)*Math.log(s)-n*s-logF);}\\nfunction shape(x,y,width,height,n,raw=false){const lo=raw?-6:-3,hi=raw?9:4.5, ymax=raw?0.53:1.06;const f=fig.frame([x,y,width,height],[lo,hi],[0,ymax]);f.line([lo,0],[hi,0],gray,1);f.guide([0,0],[0,ymax],gray);const start=raw?-2:-Math.sqrt(n);const a=Math.max(lo,start);const pdf=u=>raw?density(u/2,1)/2:density(u,n);if(!raw){const ref=[];for(let i=0;i<=240;i++){const z=lo+(hi-lo)*i/240;ref.push(f.at(z,Math.exp(-z*z/2)/Math.sqrt(2*Math.PI)));}fig.path(ref,gray,'none',1.4);}const p=[f.at(a,0)];for(let i=0;i<=260;i++){const z=a+(hi-a)*i/260;p.push(f.at(z,pdf(z)));}fig.path([...p,f.at(hi,0)],'none',tint,0);fig.path(p,teal,'none',2.8);for(const v of (raw?[-6,-2,0,4,8]:[-3,-1,0,2,4])){const [px,py]=f.at(v,0);fig.line([px,py],[px,py+4],gray,1);t(px,py+15,String(v).replace('-','−'),12,gray,'middle');}if(n===1){const v=raw?4:2;const [px,py]=f.at(v,pdf(v));fig.line([px,py],[px,f.at(v,0)[1]],orange,2);fig.circle(px,py,4.5,orange);t(px+9,py-9,'+4 mV spike',14,orange);}return f;}\\n\\nt(30,27,'01   Start With One Sensor Reading',21,ink,'start','bold');\\nt(30,57,'A calibrated sensor has independent errors with a mean of 0 mV and a standard deviation of 2 mV.',17);\\nt(30,81,'Model: exponential with mean 2 mV, shifted left by 2 mV. Follow one +4 mV spike through the averages.',16);\\nrule(102);\\n\\nt(30,127,'02   Watch the Shape of the Batch Mean',21,ink,'start','bold');\\nfig.line([712,127],[739,127],teal,3);t(747,127,'Exact density',14,teal);fig.line([856,127],[883,127],gray,1.4);t(891,127,'Normal',14,gray);\\nt(30,153,'Each curve uses its own standard deviation as the unit, so you can compare shape without comparing spread.',16);\\nconst ns=[1,4,36], xx=[30,348,666];\\nconst captions=['A hard left edge and a long right tail','A shorter right tail on this scale','Nearly matches the normal curve'];\\nns.forEach((n,i)=>{const x=xx[i];card(x,174,304,202);t(x+15,195,n===1?'One Reading':n+' Readings per Batch',17,ink,'start','bold');t(x+15,219,'Skewness: '+['2','1','0.33'][i],15,teal);shape(x+20,235,263,92,n);t(x+15,359,captions[i],14);});\\nt(500,396,'Batch Mean in Standard Deviations From Zero',15,ink,'middle','bold');\\nfig.rect({x:30,y:416,width:940,height:57,fill:tint,rx:10});\\nt(47,436,'Why the Skew Fades',16,ink,'start','bold');\\nt(47,457,'Independent, centered errors have no mixed third-moment terms.',15);\\nt(730,444,'$\\\\\\\\mathrm{Skew}(\\\\\\\\bar E_n)=\\\\\\\\frac{2}{\\\\\\\\sqrt{n}}$',21,teal,'middle');\\n\\nrule(493);\\nt(30,519,'03   Put the Spread Back in Millivolts',21,ink,'start','bold');\\nt(30,549,'One Standard Deviation on Either Side of Zero',16,ink,'start','bold');\\nt(682,549,'Contribution of One +4 mV Spike',16,orange,'start','bold');\\nfig.line([656,540],[656,705],gray,1);\\nconst sx=v=>352+93*v;\\nfig.guide([sx(0),563],[sx(0),673],gray);\\nns.forEach((n,i)=>{const y=578+37*i,d=2/Math.sqrt(n);t(32,y,'$n='+n+'$',16);fig.line([sx(-d),y],[sx(d),y],teal,5);for(const v of [-d,d])fig.line([sx(v),y-6],[sx(v),y+6],teal,2);t(617,y,['2.00','1.00','0.33'][i]+' mV',16,teal,'end');t(682,y,['+4.00 mV','+1.00 mV','+0.11 mV'][i],16,orange);});\\nfor(const v of [-2,0,2])t(sx(v),682,String(v).replace('-','−'),13,gray,'middle');\\nt(32,713,'$\\\\\\\\mathrm{SD}(\\\\\\\\bar E_n)=\\\\\\\\frac{2}{\\\\\\\\sqrt{n}}$ mV',18,teal);\\nt(335,713,'4× as many readings → half the spread',15);\\nt(682,687,'Compared with a zero-error reading,',14);\\nt(682,707,'with all other readings unchanged.',14);\\n\\nrule(742);\\nt(30,769,'04   The Individual Errors Stay Skewed',21,ink,'start','bold');\\nt(30,800,'Pick one reading from any batch. Its error still has',16);\\nt(30,824,'the original right tail, even in a batch of 36.',16);\\nt(30,858,'A bell-shaped average does not make spikes disappear.',16,ink,'start','bold');\\ncard(550,757,420,138);\\nt(570,776,'One Reading From a Batch of 36',16,ink,'start','bold');\\nshape(575,793,371,50,1,true);\\nt(760,879,'Individual Error (mV)',14,ink,'middle');\"\n}",
+ "replyOp": "panel",
+ "replyChars": 4601,
+ "codeChars": 4384,
+ "helpers": [
+  "circle",
+  "frame",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

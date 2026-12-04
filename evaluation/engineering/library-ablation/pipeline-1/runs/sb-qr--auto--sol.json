@@ -1,0 +1,119 @@
+{
+ "prompt": "sb-qr",
+ "domain": "Linear algebra",
+ "passage": "Make a storyboard that explains QR factorization of a 2×2 matrix by Gram–Schmidt, geometrically. Go step by step: the two original columns as arrows, normalizing the first, removing its shadow from the second, normalizing what is left, reading the entries of R off those steps, and checking that Q times R rebuilds the original columns. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:35:29.073899+00:00",
+ "arm": "auto",
+ "retryOf": "sb-qr--first--sol.json",
+ "defects": [
+  "The label \"$Q=[q_1, q_2]$ has perpendicular unit columns.\" is 316 units wide and 14 units high. Its frame is 312 units wide and 288 units high. The label crosses the left border by 2 units and the right border by 2 units. From where the label starts, the frame has room for 308 units, about 44 characters at this size. Make the text that short, or put it on two lines inside the frame."
+ ],
+ "softDefects": [
+  "A line or curve passes through the label \"Shadow\". Move the label off the line."
+ ],
+ "usage": {
+  "input_tokens": 3936,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1036,
+  "output_tokens_details": {
+   "reasoning_tokens": 696
+  },
+  "total_tokens": 4972,
+  "attribution": {
+   "items": {
+    "msg_09f8b9b3ec9b0b16016b12c18b342c87d2b871eb629bd7a93e": {
+     "input_tokens": 2086,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 2086,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_09f8b9b3ec9b0b16016b12c19a359887d2b76ed74fa06b6ac2": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 340,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 340
+      }
+     ]
+    },
+    "rs_09f8b9b3ec9b0b16016b12c1967d6c87d2821cf00c8de6d0db": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_09f8b9b3ec9b0b16016b12c19a359c87d2b4ce7a0e1ff24e05": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 180
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1848,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "QR Factorization by Gram–Schmidt",
+   "height": 666,
+   "program": "const B=colors.blue,P=colors.purple,S=colors.orange,K=colors.black,N=colors.neutral; const T=(x,y,s,n=16,c=K,a='start',b)=>fig.text(x,y,s,n,c,a,b); T(19,21,'Factor the matrix with columns $(2,2)$ and $(1,5)$.',19,K,'start','bold'); T(19,45,'Follow the second column’s shadow: remove it to find a new direction, then put it back to rebuild the column.',15,N); const W=312,H=288; const cards=[[20,65],[344,65],[668,65],[20,365],[344,365],[668,365]]; const titles=['Draw the Columns','Normalize the First Column','Remove the Shadow','Normalize the Remainder','Read the Entries of R','Rebuild Both Columns']; cards.forEach(([x,y],i)=>{fig.rect({x,y,width:W,height:H,fill:'none',stroke:N.fill,rx:12}); fig.circle(x+23,y+25,12,N.fill); T(x+23,y+25,''+(i+1),14,K,'middle','bold'); T(x+43,y+25,titles[i],17,K,'start','bold'); fig.line([x+13,y+45],[x+W-13,y+45],N.fill,1);}); const O=[0,0], A=[2,2], D=[1,5], F=[3,3], U=[-2,2], t=Math.SQRT1_2; const Q1=[t,t],Q2=[-t,t]; function plane(i){const [x,y]=cards[i]; const at=([a,b])=>[x+143+26*a,y+210-26*b]; for(let j=-4;j<=5;j++){if((i===2||i===5)&&j>=4){fig.line(at([j,-.45]),at([j,2.1]),N.fill,.8);fig.line(at([j,2.9]),at([j,5.65]),N.fill,.8);}else fig.line(at([j,-.45]),at([j,5.65]),N.fill,.8);} for(let j=1;j<=5;j++)fig.line(at([-4.35,j]),at([5.45,j]),N.fill,0.8); fig.arrow(at([-4.4,0]),at([5.45,0]),N); fig.arrow(at([0,-0.46]),at([0,5.65]),N); T(x+289,y+210,'$x$',13,N); T(x+151,y+63,'$y$',13,N); T(x+134,y+220,'$0$',12,N,'end'); return {a:(u,v,c)=>fig.arrow(at(u),at(v),c),g:(u,v,c)=>fig.guide(at(u),at(v),c),d:(u,c,r=3)=>fig.circle(...at(u),r,c),right:(u,v,z)=>{const p=[u[0]+v[0],u[1]+v[1]],q=[p[0]+z[0],p[1]+z[1]],r=[u[0]+z[0],u[1]+z[1]]; fig.path([at(p),at(q),at(r)],P,'none',1.4);}};} const L=(i,x,y,s,c=K,n=15,a='start')=>T(cards[i][0]+x,cards[i][1]+y,s,n,c,a); const C=(i,y,s,c=K,n=16)=>L(i,W/2,y,s,c,n,'middle'); const raw=String.raw; let p=plane(0); p.a(O,A,B); p.a(O,D,K); L(0,201,156,'$a_1=(2,2)$',B); L(0,180,79,'$a_2=(1,5)$'); C(0,245,'Each column is an arrow'); C(0,269,'from the same origin.'); p=plane(1); p.g(O,D,N); p.g(O,A,B); p.d(A,B); p.a(O,Q1,B); L(1,201,156,'$a_1$',B); L(1,172,188,'$q_1$',B); L(1,180,79,'$a_2$',N); C(1,241,raw`$r_{11}=\\|a_1\\|=2\\sqrt{2}\\qquad q_1=\\frac{a_1}{2\\sqrt{2}}$`,B,17); C(1,272,'Same direction, now one unit long.'); p=plane(2); p.a(O,D,K); p.a(O,F,S); p.a(F,D,P); p.right(F,[-.30,-.30],[-.30,.30]); L(2,130,77,'$a_2$'); L(2,204,94,'$u_2$',P); L(2,225,128,'$(3,3)$',S); L(2,232,145,'Shadow',S); C(2,239,raw`$r_{12}=q_1^\\top a_2=3\\sqrt{2}$`,S,17); C(2,267,'$u_2=(1,5)-(3,3)=(-2,2)$',P,17); p=plane(3); p.g(O,U,P); p.d(U,P); p.g(O,A,B); p.a(O,Q1,B); p.a(O,Q2,P); p.right(O,[.22,.22],[-.22,.22]); L(3,78,145,'$u_2=(-2,2)$',P,15,'end'); L(3,112,183,'$q_2$',P,16,'end'); L(3,170,183,'$q_1$',B,16); C(3,239,raw`$r_{22}=\\|u_2\\|=2\\sqrt{2}\\qquad q_2=\\frac{u_2}{2\\sqrt{2}}$`,P,17); C(3,271,'$Q=[q_1,q_2]$: unit and perpendicular.',K,15); const [lx,ly]=cards[4]; const rows=[['$r_{11}$','First column length',raw`$2\\sqrt{2}$`,B],['$r_{12}$','Shadow along $q_1$',raw`$3\\sqrt{2}$`,S],['$r_{22}$','Remainder length',raw`$2\\sqrt{2}$`,P]]; rows.forEach(([sym,label,val,c],i)=>{const y=ly+62+36*i;fig.rect({x:lx+14,y,width:284,height:29,rx:5,fill:c.fill}); T(lx+25,y+15,sym,16,c); T(lx+72,y+15,label,15,c); T(lx+285,y+15,val,17,c,'end');}); C(4,213,raw`$R=\\begin{pmatrix}2\\sqrt{2}&3\\sqrt{2}\\\\0&2\\sqrt{2}\\end{pmatrix}$`,K,20); C(4,266,'$r_{21}=0$: the first column needs no $q_2$.',K,15); p=plane(5); p.a(O,F,S); p.a(O,A,B); p.a(F,D,P); p.g(O,D,K); p.d(D,K,3.5); p.right(F,[-.30,-.30],[-.30,.30]); L(5,201,164,'$a_1$',B); L(5,129,77,'$a_2$'); L(5,232,145,'Shadow',S); C(5,239,raw`$r_{11}q_1=(2,2)=a_1$`,B,17); C(5,269,'$r_{12}q_1+r_{22}q_2=(3,3)+(-2,2)=(1,5)=a_2$',K,14);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "kept": "retry",
+ "keptReason": null,
+ "before": {
+  "hard": 1,
+  "soft": 1
+ },
+ "after": {
+  "hard": 0,
+  "soft": 0
+ },
+ "instructionChars": 8130,
+ "attempts": [],
+ "totalMs": 22295,
+ "turnMs": 76489,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"editVector\",\n  \"id\": \"main\",\n  \"edits\": [\n    {\n      \"find\": \"for(let j=-4;j<=5;j++)fig.line(at([j,-0.45]),at([j,5.65]),N.fill,0.8);\",\n      \"put\": \"for(let j=-4;j<=5;j++){if((i===2||i===5)&&j>=4){fig.line(at([j,-.45]),at([j,2.1]),N.fill,.8);fig.line(at([j,2.9]),at([j,5.65]),N.fill,.8);}else fig.line(at([j,-.45]),at([j,5.65]),N.fill,.8);}\"\n    },\n    {\n      \"find\": \"L(2,213,161,'Shadow',S);\",\n      \"put\": \"L(2,232,145,'Shadow',S);\"\n    },\n    {\n      \"find\": \"L(5,224,128,'Shadow',S);\",\n      \"put\": \"L(5,232,145,'Shadow',S);\"\n    },\n    {\n      \"find\": \"C(3,271,'$Q=[q_1\\\\;q_2]$ has perpendicular unit columns.'.replace('q_1;q_2','q_1, q_2'),K,15);\",\n      \"put\": \"C(3,271,'$Q=[q_1,q_2]$: unit and perpendicular.',K,15);\"\n    }\n  ]\n}",
+ "replyOp": "editVector",
+ "replyChars": 751,
+ "codeChars": 3746,
+ "helpers": [
+  "line"
+ ]
+}

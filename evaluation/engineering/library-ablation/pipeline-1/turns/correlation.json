@@ -1,0 +1,102 @@
+[
+ {
+  "type": "context",
+  "provider": "direct",
+  "model": "gpt-6.2-sol",
+  "revision": "d86094b411f3",
+  "prompt": "{\"recent\": [], \"scene\": [], \"text\": \"Give me two scatterplots with near-zero correlation: one independent example and one with an obvious nonlinear relationship.\", \"drawing_mode\": \"compact\"}",
+  "instructions": "Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a Title Case headline of at most 50 characters, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.\n\nSend one JSON object and stop: {\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Short Title Case Lesson\",\"height\":600,\"program\":\"JavaScript\"}. The renderer shows the headline above the figure, so the program starts with the evidence. Use Unicode in the headline and typeset math with $...$ in body labels.\n\nThe program draws on a canvas 1000 units wide and height units tall (180–1800). x increases rightward and y downward. w and h hold the canvas size. Colors: colors.blue, teal, orange, purple, red, neutral and black each have .ink for marks and text and .fill for tinted areas.\n\nDrawing calls. A color argument is a palette entry such as colors.orange, or its .ink or .fill.\n- fig.text(x,y,label,size,color,anchor,weight) centers the label vertically on y. anchor is \"start\", \"middle\" or \"end\". Pass weight \"bold\" for a title. A character is about 0.55·size wide. A phrase is drawn at size 14 or larger.\n- fig.textBox([left,top,width,height],text,{size,color,weight,align}) wraps and fits text inside its rectangle, centered vertically. align is left, center or right.\n- fig.line(a,b,color,width), fig.arrow(a,b,color) and the dashed fig.guide(a,b,color) join [x,y] points.\n- fig.rect({x,y,width,height,fill,stroke,rx}), fig.circle(x,y,r,color) for a disc, and fig.path(points,stroke,fill,width), where fill \"none\" leaves an open line.\n- const a=fig.box([left,top,width,height],label,color) draws a tinted rounded box with the label fitted inside, and const n=fig.node([x,y],label,color,r) a labeled circle. fig.link(a,b,color,label) draws an arrow between two boxes, nodes or points that stops at their edges, with an optional label beside it.\n- draw(tag,attrs,label) emits one literal SVG shape: path, polygon, polyline, rect, circle, ellipse, line or text.\n\nCharts: const f=fig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],title,xLabel,yLabel,xTicks,yTicks}) draws the heading, grid, ticks and axis labels inside its rectangle, which is at least 180 wide and 135 tall. It returns drawing in data coordinates: f.at(x,y) is the canvas point; f.line, f.arrow, f.guide and f.path take data points; f.curve(fn,lo,hi,color) plots a function; f.step(points,color) holds a value between events; f.band(a,b,lo,hi,fill) shades between two functions or levels. fig.frame([left,top,width,height],[xmin,xmax],[ymin,ymax]) returns the same drawing without axes.\n\nMatched views: add \"views\":[{\"label\":\"Before\"},{\"label\":\"After\"}] with two to four entries to run the program once per view, side by side under each label. Inside the program, view is the current entry, and w and h are the size of one view: w is 446, 288 or 209 for two, three or four views and h is height−36. Place every mark relative to w and h.\n\n3D: const p=fig.space3d([left,top,width,height],[[xmin,ymin,zmin],[xmax,ymax,zmax]]) is an equal-scale projection with p.at(point), p.line(a,b,color,width), p.arrow(a,b,color), p.path(points,stroke,fill) and p.label(point,text,color).\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Match key symbols to the drawing.** When a key explains unfamiliar marks, place each mark beside its short meaning. Give the key a distinct place and use consistent treatment for equivalent entries.\n- **Keep extra annotations that add evidence.** Use one shared explanation when the headings, scale, or marks already show the relationship. Add a repeated label, bracket, or inset when it helps answer an important question that the main view leaves unclear.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n- **Attach every sentence to what it explains.** Put text beside its mark, or inside one framed region with a heading. Keep a text block to two short lines. Leave no paragraph floating in open space.\n- **Give panel titles Title Case and separation.** Write each panel or chart title in Title Case. Separate neighboring titles with a frame, a rule, or clear space. Let text use the room it has.\n- **Keep compared colors far apart.** Give series or states that the reader compares clearly different colors. Never pair red with orange.\n- **Give each color one meaning.** A color names one role in a figure. Text takes that color only when it refers to that mark. Keep red for an error, a loss, or a warning.\n- **Draw computed curves smooth.** Sample a curve from a formula or simulation finely enough that no corner shows. Keep measured data at its own points.\n- **Put an event label on its moment.** Center a label for a moment on its marker line, or tie it to the line with a tick. Use a bracket for a span.\n- **Keep phrases at reading size.** Write a phrase or sentence at size 14 or larger. A single number or symbol can be smaller.\n- **Keep the headline on one line.** Write a headline of at most 50 characters.\n- **Typeset division as a fraction.** In an equation write $\\frac{a}{b}$. Use a slash only between two plain numbers, two single symbols, or units.\n- **State the worked example in plain words.** Say first what the thing is and what the reader will follow. Put each number on the part of the picture it belongs to. Keep a definition that needs symbols for the frame that uses it.\n- **Keep each equation whole and inside its frame.** Give an equation its own line inside its frame. Leave room above and below a sum, an integral or a fraction. Keep it typeset.\n",
+  "local": false,
+  "atMs": 3
+ },
+ {
+  "type": "modelText",
+  "atMs": 7921
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Near-Zero Correlation Can Hide a Pattern",
+   "height": 490,
+   "program": "function pearson(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b,0)/n,my=y.reduce((a,b)=>a+b,0)/n;let xy=0,xx=0,yy=0;for(let i=0;i<n;i++){const a=x[i]-mx,b=y[i]-my;xy+=a*b;xx+=a*a;yy+=b*b;}return xy/Math.sqrt(xx*yy);}let seed=14671;function u(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;}let x,a,b,ra,rb;for(let k=0;k<5000;k++){x=[];a=[];b=[];for(let i=0;i<96;i++){const t=4*u()-2;x.push(t);a.push(4.2*u());b.push(t*t+0.45*(u()-0.5));}ra=pearson(x,a);rb=pearson(x,b);if(Math.abs(ra)<0.035&&Math.abs(rb)<0.035&&a.some((v,i)=>Math.abs(x[i])<0.4&&v<0.6)&&a.some((v,i)=>Math.abs(x[i])<0.4&&v>3.5))break;}fig.line([500,51],[500,406],colors.neutral.fill,2);function panel(left,title,y,r,c,note){const L=left+57,T=65,W=389,H=262;const px=t=>L+W*(t+2.2)/4.4,py=t=>T+H*(4.5-t)/5;fig.text(left+24,24,title,23,colors.black,'start','bold');fig.text(left+446,24,'$r = '+r.toFixed(2).replace('-','−')+'$',19,c,'end','bold');fig.rect({x:px(-0.4),y:T,width:px(0.4)-px(-0.4),height:H,fill:colors.orange.fill});for(const v of [0,1,2,3,4]){fig.line([L,py(v)],[L+W,py(v)],colors.neutral.fill,1.4);fig.text(L-11,py(v),String(v),14,colors.neutral,'end');}for(const t of [-2,-1,0,1,2]){fig.line([px(t),T+H],[px(t),T+H+5],colors.neutral,1);fig.text(px(t),T+H+17,String(t).replace('-','−'),14,colors.neutral,'middle');}fig.line([L,T],[L,T+H],colors.neutral,1.4);fig.line([L,T+H],[L+W,T+H],colors.neutral,1.4);fig.text(L-30,T+7,'$Y$',17,colors.black,'middle');fig.text(L+W+18,T+H+17,'$X$',17,colors.black,'middle');for(let i=0;i<x.length;i++)draw('circle',{cx:px(x[i]),cy:py(y[i]),r:3.6,fill:c.ink,opacity:0.80});fig.rect({x:left+24,y:371,width:422,height:42,fill:colors.orange.fill,rx:8});fig.text(left+39,392,'Near $X=0$:',16,colors.black,'start','bold');fig.text(left+146,392,note,16,colors.black,'start');}panel(22,'Independent Variables',a,ra,colors.blue,'$Y$ spans much of its range');panel(522,'Nonlinear Relationship',b,rb,colors.purple,'$Y$ stays close to zero');fig.line([46,435],[968,435],colors.neutral.fill,2);fig.text(46,457,'Simulated data · 96 pairs per plot',15,colors.neutral,'start');fig.text(968,457,'Pearson’s $r$ measures linear association.',17,colors.black,'end','bold');",
+   "title": ""
+  },
+  "renderMs": 150.48312499999383,
+  "atMs": 26810
+ },
+ {
+  "type": "done",
+  "charsPerSecond": 124,
+  "atMs": 26818
+ },
+ {
+  "type": "record",
+  "output": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Near-Zero Correlation Can Hide a Pattern\",\n  \"height\": 490,\n  \"program\": \"function pearson(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b,0)/n,my=y.reduce((a,b)=>a+b,0)/n;let xy=0,xx=0,yy=0;for(let i=0;i<n;i++){const a=x[i]-mx,b=y[i]-my;xy+=a*b;xx+=a*a;yy+=b*b;}return xy/Math.sqrt(xx*yy);}let seed=14671;function u(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;}let x,a,b,ra,rb;for(let k=0;k<5000;k++){x=[];a=[];b=[];for(let i=0;i<96;i++){const t=4*u()-2;x.push(t);a.push(4.2*u());b.push(t*t+0.45*(u()-0.5));}ra=pearson(x,a);rb=pearson(x,b);if(Math.abs(ra)<0.035&&Math.abs(rb)<0.035&&a.some((v,i)=>Math.abs(x[i])<0.4&&v<0.6)&&a.some((v,i)=>Math.abs(x[i])<0.4&&v>3.5))break;}fig.line([500,51],[500,406],colors.neutral.fill,2);function panel(left,title,y,r,c,note){const L=left+57,T=65,W=389,H=262;const px=t=>L+W*(t+2.2)/4.4,py=t=>T+H*(4.5-t)/5;fig.text(left+24,24,title,23,colors.black,'start','bold');fig.text(left+446,24,'$r = '+r.toFixed(2).replace('-','−')+'$',19,c,'end','bold');fig.rect({x:px(-0.4),y:T,width:px(0.4)-px(-0.4),height:H,fill:colors.orange.fill});for(const v of [0,1,2,3,4]){fig.line([L,py(v)],[L+W,py(v)],colors.neutral.fill,1.4);fig.text(L-11,py(v),String(v),14,colors.neutral,'end');}for(const t of [-2,-1,0,1,2]){fig.line([px(t),T+H],[px(t),T+H+5],colors.neutral,1);fig.text(px(t),T+H+17,String(t).replace('-','−'),14,colors.neutral,'middle');}fig.line([L,T],[L,T+H],colors.neutral,1.4);fig.line([L,T+H],[L+W,T+H],colors.neutral,1.4);fig.text(L-30,T+7,'$Y$',17,colors.black,'middle');fig.text(L+W+18,T+H+17,'$X$',17,colors.black,'middle');for(let i=0;i<x.length;i++)draw('circle',{cx:px(x[i]),cy:py(y[i]),r:3.6,fill:c.ink,opacity:0.80});fig.rect({x:left+24,y:371,width:422,height:42,fill:colors.orange.fill,rx:8});fig.text(left+39,392,'Near $X=0$:',16,colors.black,'start','bold');fig.text(left+146,392,note,16,colors.black,'start');}panel(22,'Independent Variables',a,ra,colors.blue,'$Y$ spans much of its range');panel(522,'Nonlinear Relationship',b,rb,colors.purple,'$Y$ stays close to zero');fig.line([46,435],[968,435],colors.neutral.fill,2);fig.text(46,457,'Simulated data · 96 pairs per plot',15,colors.neutral,'start');fig.text(968,457,'Pearson’s $r$ measures linear association.',17,colors.black,'end','bold');\"\n}",
+  "usage": {
+   "input_tokens": 1565,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 1287,
+   "output_tokens_details": {
+    "reasoning_tokens": 344
+   },
+   "total_tokens": 2852,
+   "attribution": {
+    "items": {
+     "msg_010f512e7dbf4a1b016b12c1da227c87d2be58c3cedba9f3d1": {
+      "input_tokens": 44,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 44,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_010f512e7dbf4a1b016b12c1e1a4c487d28f892f0d711147f3": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 943,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 943
+       }
+      ]
+     },
+     "rs_010f512e7dbf4a1b016b12c1e1860087d293d9a98e3a7fc997": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 344
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1519,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "atMs": 26818
+ }
+]

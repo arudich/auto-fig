@@ -1,0 +1,101 @@
+{
+ "prompt": "integrator-windup",
+ "domain": "Dynamics and control",
+ "passage": "A heater is at full power yet measured temperature is still below its target. Integral error keeps growing even though the actuator cannot respond further. Later the stored integral delays recovery.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:36:02.406657+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1578,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1149,
+  "output_tokens_details": {
+   "reasoning_tokens": 462
+  },
+  "total_tokens": 2727,
+  "attribution": {
+   "items": {
+    "msg_021779b0d785e975016b12c1aacf6887d2a86b69e0453318e2": {
+     "input_tokens": 57,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 57,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_021779b0d785e975016b12c1b4f69c87d2b1859cb3af3032ab": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 687,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 687
+      }
+     ]
+    },
+    "rs_021779b0d785e975016b12c1b4ea8487d2a950c81f51a3f8af": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 462
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Integral Windup Keeps the Heater On High",
+   "height": 485,
+   "program": "const B=colors.blue, P=colors.purple, T=colors.teal, N=colors.neutral, K=colors.black; const L=178, R=944, C=470, D=720; fig.rect({x:C,y:52,width:D-C,height:345,fill:P.fill,stroke:'none'}); fig.text(C,30,'Temperature Reaches Target',16,K,'middle','bold'); fig.text(D,30,'Power Starts to Fall',16,K,'middle','bold'); for(const x of [C,D]) fig.guide([x,48],[x,400],N.ink); for(const y of [175,298]) fig.line([28,y],[R,y],N.fill,2); fig.text(28,106,'Temperature',18,K,'start','bold'); fig.text(28,237,'Stored Integral',18,K,'start','bold'); fig.text(28,351,'Heater Power',18,K,'start','bold'); fig.guide([L,105],[R,105],N.ink); fig.text(187,91,'Target',15,N.ink,'start','normal'); function trace(d,c){draw('path',{d,fill:'none',stroke:c.ink,'stroke-width':4,'stroke-linecap':'round'});} trace('M178 151 C290 148 397 129 470 105 C561 75 645 65 720 62 C750 61 775 59 795 63 C847 73 883 94 944 101',B); fig.text(192,126,'Measured: Below Target',15,B,'start','bold'); fig.text(819,57,'Overshoot',15,B,'start','bold'); fig.circle(C,105,5,B); trace('M178 280 C272 235 383 205 470 205 C558 205 637 220 720 237 C796 252 862 266 944 269',P); fig.text(213,222,'Builds While Below Target',15,P,'start','bold'); fig.circle(C,205,5,P); fig.text(540,192,'Unwinds Above Target',15,P,'start','bold'); fig.guide([L,333],[R,333],N.ink); fig.text(187,318,'100% · Power Limit',15,T,'start','bold'); trace('M178 333 L720 333 C759 333 797 352 842 366 C874 376 908 378 944 376',T); fig.circle(D,333,5,T); fig.line([C,401],[C,412],P,2); fig.line([C,412],[D,412],P,2); fig.line([D,401],[D,412],P,2); fig.text((C+D)/2,431,'Stored Integral Keeps Power at 100%',16,P,'middle','bold'); fig.arrow([L,458],[R,458],N.ink); fig.text(28,458,'Time',15,N.ink,'start','bold');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 10527,
+ "totalMs": 23944,
+ "state": "finished",
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Integral Windup Keeps the Heater On High\",\"height\":485,\"program\":\"const B=colors.blue, P=colors.purple, T=colors.teal, N=colors.neutral, K=colors.black; const L=178, R=944, C=470, D=720; fig.rect({x:C,y:52,width:D-C,height:345,fill:P.fill,stroke:'none'}); fig.text(C,30,'Temperature Reaches Target',16,K,'middle','bold'); fig.text(D,30,'Power Starts to Fall',16,K,'middle','bold'); for(const x of [C,D]) fig.guide([x,48],[x,400],N.ink); for(const y of [175,298]) fig.line([28,y],[R,y],N.fill,2); fig.text(28,106,'Temperature',18,K,'start','bold'); fig.text(28,237,'Stored Integral',18,K,'start','bold'); fig.text(28,351,'Heater Power',18,K,'start','bold'); fig.guide([L,105],[R,105],N.ink); fig.text(187,91,'Target',15,N.ink,'start','normal'); function trace(d,c){draw('path',{d,fill:'none',stroke:c.ink,'stroke-width':4,'stroke-linecap':'round'});} trace('M178 151 C290 148 397 129 470 105 C561 75 645 65 720 62 C750 61 775 59 795 63 C847 73 883 94 944 101',B); fig.text(192,126,'Measured: Below Target',15,B,'start','bold'); fig.text(819,57,'Overshoot',15,B,'start','bold'); fig.circle(C,105,5,B); trace('M178 280 C272 235 383 205 470 205 C558 205 637 220 720 237 C796 252 862 266 944 269',P); fig.text(213,222,'Builds While Below Target',15,P,'start','bold'); fig.circle(C,205,5,P); fig.text(540,192,'Unwinds Above Target',15,P,'start','bold'); fig.guide([L,333],[R,333],N.ink); fig.text(187,318,'100% · Power Limit',15,T,'start','bold'); trace('M178 333 L720 333 C759 333 797 352 842 366 C874 376 908 378 944 376',T); fig.circle(D,333,5,T); fig.line([C,401],[C,412],P,2); fig.line([C,412],[D,412],P,2); fig.line([D,401],[D,412],P,2); fig.text((C+D)/2,431,'Stored Integral Keeps Power at 100%',16,P,'middle','bold'); fig.arrow([L,458],[R,458],N.ink); fig.text(28,458,'Time',15,N.ink,'start','bold');\"}",
+ "replyOp": "panel",
+ "replyChars": 1858,
+ "codeChars": 1736,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "line",
+  "rect",
+  "text"
+ ]
+}

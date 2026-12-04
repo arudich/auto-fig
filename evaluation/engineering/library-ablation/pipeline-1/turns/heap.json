@@ -1,0 +1,224 @@
+[
+ {
+  "type": "context",
+  "provider": "direct",
+  "model": "gpt-6.2-sol",
+  "revision": "d86094b411f3",
+  "prompt": "{\"recent\": [], \"scene\": [], \"text\": \"When the minimum leaves a binary heap, the last item fills its slot. Swapping it with the smaller child repairs the heap order locally until both children are large enough.\", \"drawing_mode\": \"compact\"}",
+  "instructions": "Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a Title Case headline of at most 50 characters, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.\n\nSend one JSON object and stop: {\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Short Title Case Lesson\",\"height\":600,\"program\":\"JavaScript\"}. The renderer shows the headline above the figure, so the program starts with the evidence. Use Unicode in the headline and typeset math with $...$ in body labels.\n\nThe program draws on a canvas 1000 units wide and height units tall (180–1800). x increases rightward and y downward. w and h hold the canvas size. Colors: colors.blue, teal, orange, purple, red, neutral and black each have .ink for marks and text and .fill for tinted areas.\n\nDrawing calls. A color argument is a palette entry such as colors.orange, or its .ink or .fill.\n- fig.text(x,y,label,size,color,anchor,weight) centers the label vertically on y. anchor is \"start\", \"middle\" or \"end\". Pass weight \"bold\" for a title. A character is about 0.55·size wide. A phrase is drawn at size 14 or larger.\n- fig.textBox([left,top,width,height],text,{size,color,weight,align}) wraps and fits text inside its rectangle, centered vertically. align is left, center or right.\n- fig.line(a,b,color,width), fig.arrow(a,b,color) and the dashed fig.guide(a,b,color) join [x,y] points.\n- fig.rect({x,y,width,height,fill,stroke,rx}), fig.circle(x,y,r,color) for a disc, and fig.path(points,stroke,fill,width), where fill \"none\" leaves an open line.\n- const a=fig.box([left,top,width,height],label,color) draws a tinted rounded box with the label fitted inside, and const n=fig.node([x,y],label,color,r) a labeled circle. fig.link(a,b,color,label) draws an arrow between two boxes, nodes or points that stops at their edges, with an optional label beside it.\n- draw(tag,attrs,label) emits one literal SVG shape: path, polygon, polyline, rect, circle, ellipse, line or text.\n\nCharts: const f=fig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],title,xLabel,yLabel,xTicks,yTicks}) draws the heading, grid, ticks and axis labels inside its rectangle, which is at least 180 wide and 135 tall. It returns drawing in data coordinates: f.at(x,y) is the canvas point; f.line, f.arrow, f.guide and f.path take data points; f.curve(fn,lo,hi,color) plots a function; f.step(points,color) holds a value between events; f.band(a,b,lo,hi,fill) shades between two functions or levels. fig.frame([left,top,width,height],[xmin,xmax],[ymin,ymax]) returns the same drawing without axes.\n\nMatched views: add \"views\":[{\"label\":\"Before\"},{\"label\":\"After\"}] with two to four entries to run the program once per view, side by side under each label. Inside the program, view is the current entry, and w and h are the size of one view: w is 446, 288 or 209 for two, three or four views and h is height−36. Place every mark relative to w and h.\n\n3D: const p=fig.space3d([left,top,width,height],[[xmin,ymin,zmin],[xmax,ymax,zmax]]) is an equal-scale projection with p.at(point), p.line(a,b,color,width), p.arrow(a,b,color), p.path(points,stroke,fill) and p.label(point,text,color).\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Match key symbols to the drawing.** When a key explains unfamiliar marks, place each mark beside its short meaning. Give the key a distinct place and use consistent treatment for equivalent entries.\n- **Keep extra annotations that add evidence.** Use one shared explanation when the headings, scale, or marks already show the relationship. Add a repeated label, bracket, or inset when it helps answer an important question that the main view leaves unclear.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n- **Attach every sentence to what it explains.** Put text beside its mark, or inside one framed region with a heading. Keep a text block to two short lines. Leave no paragraph floating in open space.\n- **Give panel titles Title Case and separation.** Write each panel or chart title in Title Case. Separate neighboring titles with a frame, a rule, or clear space. Let text use the room it has.\n- **Keep compared colors far apart.** Give series or states that the reader compares clearly different colors. Never pair red with orange.\n- **Give each color one meaning.** A color names one role in a figure. Text takes that color only when it refers to that mark. Keep red for an error, a loss, or a warning.\n- **Draw computed curves smooth.** Sample a curve from a formula or simulation finely enough that no corner shows. Keep measured data at its own points.\n- **Put an event label on its moment.** Center a label for a moment on its marker line, or tie it to the line with a tick. Use a bracket for a span.\n- **Keep phrases at reading size.** Write a phrase or sentence at size 14 or larger. A single number or symbol can be smaller.\n- **Keep the headline on one line.** Write a headline of at most 50 characters.\n- **Typeset division as a fraction.** In an equation write $\\frac{a}{b}$. Use a slash only between two plain numbers, two single symbols, or units.\n- **State the worked example in plain words.** Say first what the thing is and what the reader will follow. Put each number on the part of the picture it belongs to. Keep a definition that needs symbols for the frame that uses it.\n- **Keep each equation whole and inside its frame.** Give an equation its own line inside its frame. Leave room above and below a sum, an integral or a fraction. Keep it typeset.\n",
+  "local": false,
+  "atMs": 2
+ },
+ {
+  "type": "modelText",
+  "atMs": 7137
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Sift Down After Removing the Minimum",
+   "height": 374,
+   "program": "const N=colors.neutral,B=colors.black,O=colors.orange,T=colors.teal; fig.rect({x:18,y:8,width:964,height:43,rx:10,fill:N.fill}); fig.text(35,29,'Remove the minimum from this binary min-heap.',17,B,'start','bold'); fig.circle(583,29,14,O.fill); fig.text(583,29,'12',14,O.ink,'middle','bold'); fig.text(606,29,'Last item: follow it down',16,B,'start'); fig.line([833,29],[853,29],T.ink,4); fig.text(863,29,'Smaller child',15,T.ink,'start'); const panels=[{title:'Original Heap',a:[2,4,6,7,9,8,12],note:'Remove the minimum',detail:'$2$ leaves the root'},{title:'Fill the Root',a:[12,4,6,7,9,8],pick:1,note:'Swap $12$ With $4$',detail:'$4<6$ and $12>4$'},{title:'After One Swap',a:[4,12,6,7,9,8],pick:3,note:'Swap $12$ With $7$',detail:'$7<9$ and $12>7$'},{title:'Heap Restored',a:[4,7,6,12,9,8],note:'Stop at the Leaf',detail:'$12$ has no children'}]; const dx=[0,-52,52,-78,-26,26,78], yy=[136,195,254,254,254,254,254]; yy[2]=195; for(let k=0;k<4;k++){const p=panels[k],x=18+248*k,c=x+110; fig.rect({x,y:67,width:220,height:290,rx:12,fill:'white',stroke:N.fill}); fig.text(c,91,p.title,18,B,'middle','bold'); const pt=i=>[c+dx[i],yy[i]]; for(let i=1;i<p.a.length;i++){const chosen=i===p.pick; fig.line(pt(Math.floor((i-1)/2)),pt(i),chosen?T.ink:N.ink,chosen?4:1.5);} for(let i=0;i<p.a.length;i++){const v=p.a[i],q=pt(i),cl=v===12?O:i===p.pick?T:N; draw('circle',{cx:q[0],cy:q[1],r:17,fill:cl.fill,stroke:cl.ink,'stroke-width':v===12||i===p.pick?2:1}); fig.text(q[0],q[1],String(v),17,v===12||i===p.pick?cl.ink:B,'middle','bold');} fig.rect({x:x+9,y:286,width:202,height:62,rx:8,fill:N.fill}); fig.text(c,305,p.note,16,B,'middle','bold'); fig.text(c,330,p.detail,16,p.pick!==undefined?T.ink:B,'middle'); if(k<3)fig.arrow([x+224,136],[x+244,136],N.ink);}",
+   "title": ""
+  },
+  "renderMs": 209.67087500000048,
+  "atMs": 21910
+ },
+ {
+  "type": "retry",
+  "hard": [],
+  "soft": [
+   "A line or curve passes through the label \"2\". Move the label off the line.",
+   "A line or curve passes through the label \"4\". Move the label off the line.",
+   "A line or curve passes through the label \"6\". Move the label off the line.",
+   "A line or curve passes through the label \"7\". Move the label off the line.",
+   "A line or curve passes through the label \"9\". Move the label off the line.",
+   "A line or curve passes through the label \"8\". Move the label off the line.",
+   "A line or curve passes through the label \"12\". Move the label off the line."
+  ],
+  "state": "started",
+  "atMs": 21917
+ },
+ {
+  "type": "modelText",
+  "atMs": 24021
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Sift Down After Removing the Minimum",
+   "height": 374,
+   "program": "const N=colors.neutral,B=colors.black,O=colors.orange,T=colors.teal; fig.rect({x:18,y:8,width:964,height:43,rx:10,fill:N.fill}); fig.text(35,29,'Remove the minimum from this binary min-heap.',17,B,'start','bold'); fig.circle(583,29,14,O.fill); fig.text(583,29,'12',14,O.ink,'middle','bold'); fig.text(606,29,'Last item: follow it down',16,B,'start'); fig.line([833,29],[853,29],T.ink,4); fig.text(863,29,'Smaller child',15,T.ink,'start'); const panels=[{title:'Original Heap',a:[2,4,6,7,9,8,12],note:'Remove the minimum',detail:'$2$ leaves the root'},{title:'Fill the Root',a:[12,4,6,7,9,8],pick:1,note:'Swap $12$ With $4$',detail:'$4<6$ and $12>4$'},{title:'After One Swap',a:[4,12,6,7,9,8],pick:3,note:'Swap $12$ With $7$',detail:'$7<9$ and $12>7$'},{title:'Heap Restored',a:[4,7,6,12,9,8],note:'Stop at the Leaf',detail:'$12$ has no children'}]; const dx=[0,-52,52,-78,-26,26,78], yy=[136,195,254,254,254,254,254]; yy[2]=195; for(let k=0;k<4;k++){const p=panels[k],x=18+248*k,c=x+110; fig.rect({x,y:67,width:220,height:290,rx:12,fill:'white',stroke:N.fill}); fig.text(c,91,p.title,18,B,'middle','bold'); const pt=i=>[c+dx[i],yy[i]]; for(let i=1;i<p.a.length;i++){const chosen=i===p.pick; const [ax,ay]=pt(Math.floor((i-1)/2)),[bx,by]=pt(i),f=17/Math.hypot(bx-ax,by-ay),u=(bx-ax)*f,v=(by-ay)*f; fig.line([ax+u,ay+v],[bx-u,by-v],chosen?T.ink:N.ink,chosen?4:1.5);} for(let i=0;i<p.a.length;i++){const v=p.a[i],q=pt(i),cl=v===12?O:i===p.pick?T:N; draw('circle',{cx:q[0],cy:q[1],r:17,fill:cl.fill,stroke:cl.ink,'stroke-width':v===12||i===p.pick?2:1}); fig.text(q[0],q[1],String(v),17,v===12||i===p.pick?cl.ink:B,'middle','bold');} fig.rect({x:x+9,y:286,width:202,height:62,rx:8,fill:N.fill}); fig.text(c,305,p.note,16,B,'middle','bold'); fig.text(c,330,p.detail,16,p.pick!==undefined?T.ink:B,'middle'); if(k<3)fig.arrow([x+224,136],[x+244,136],N.ink);}",
+   "title": ""
+  },
+  "renderMs": 187.751416999987,
+  "redraw": true,
+  "atMs": 27424
+ },
+ {
+  "type": "retry",
+  "hard": [],
+  "soft": [
+   "A line or curve passes through the label \"2\". Move the label off the line.",
+   "A line or curve passes through the label \"4\". Move the label off the line.",
+   "A line or curve passes through the label \"6\". Move the label off the line.",
+   "A line or curve passes through the label \"7\". Move the label off the line.",
+   "A line or curve passes through the label \"9\". Move the label off the line.",
+   "A line or curve passes through the label \"8\". Move the label off the line.",
+   "A line or curve passes through the label \"12\". Move the label off the line."
+  ],
+  "state": "finished",
+  "kept": "retry",
+  "usage": {
+   "input_tokens": 2820,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 213,
+   "output_tokens_details": {
+    "reasoning_tokens": 46
+   },
+   "total_tokens": 3033,
+   "attribution": {
+    "items": {
+     "msg_02e6509c15b3ce68016b12c1b25d7487d2ad402c2270e19581": {
+      "input_tokens": 970,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 970,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_02e6509c15b3ce68016b12c1b41b0887d2a8cc3d9c1bbd17bf": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 167,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 167
+       }
+      ]
+     },
+     "rs_02e6509c15b3ce68016b12c1b415e487d2a1e68dc0b598ba34": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 46
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1848,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "before": {
+   "hard": 0,
+   "soft": 7
+  },
+  "after": {
+   "hard": 0,
+   "soft": 0
+  },
+  "prompt": "{\"recent\": [\"A line or curve passes through the label \\\"2\\\". Move the label off the line.\", \"A line or curve passes through the label \\\"4\\\". Move the label off the line.\", \"A line or curve passes through the label \\\"6\\\". Move the label off the line.\", \"A line or curve passes through the label \\\"7\\\". Move the label off the line.\", \"A line or curve passes through the label \\\"9\\\". Move the label off the line.\", \"A line or curve passes through the label \\\"8\\\". Move the label off the line.\", \"A line or curve passes through the label \\\"12\\\". Move the label off the line.\"], \"scene\": [{\"op\": \"panel\", \"id\": \"main\", \"kind\": \"vector\", \"headline\": \"Sift Down After Removing the Minimum\", \"height\": 374, \"program\": \"const N=colors.neutral,B=colors.black,O=colors.orange,T=colors.teal; fig.rect({x:18,y:8,width:964,height:43,rx:10,fill:N.fill}); fig.text(35,29,'Remove the minimum from this binary min-heap.',17,B,'start','bold'); fig.circle(583,29,14,O.fill); fig.text(583,29,'12',14,O.ink,'middle','bold'); fig.text(606,29,'Last item: follow it down',16,B,'start'); fig.line([833,29],[853,29],T.ink,4); fig.text(863,29,'Smaller child',15,T.ink,'start'); const panels=[{title:'Original Heap',a:[2,4,6,7,9,8,12],note:'Remove the minimum',detail:'$2$ leaves the root'},{title:'Fill the Root',a:[12,4,6,7,9,8],pick:1,note:'Swap $12$ With $4$',detail:'$4<6$ and $12>4$'},{title:'After One Swap',a:[4,12,6,7,9,8],pick:3,note:'Swap $12$ With $7$',detail:'$7<9$ and $12>7$'},{title:'Heap Restored',a:[4,7,6,12,9,8],note:'Stop at the Leaf',detail:'$12$ has no children'}]; const dx=[0,-52,52,-78,-26,26,78], yy=[136,195,254,254,254,254,254]; yy[2]=195; for(let k=0;k<4;k++){const p=panels[k],x=18+248*k,c=x+110; fig.rect({x,y:67,width:220,height:290,rx:12,fill:'white',stroke:N.fill}); fig.text(c,91,p.title,18,B,'middle','bold'); const pt=i=>[c+dx[i],yy[i]]; for(let i=1;i<p.a.length;i++){const chosen=i===p.pick; fig.line(pt(Math.floor((i-1)/2)),pt(i),chosen?T.ink:N.ink,chosen?4:1.5);} for(let i=0;i<p.a.length;i++){const v=p.a[i],q=pt(i),cl=v===12?O:i===p.pick?T:N; draw('circle',{cx:q[0],cy:q[1],r:17,fill:cl.fill,stroke:cl.ink,'stroke-width':v===12||i===p.pick?2:1}); fig.text(q[0],q[1],String(v),17,v===12||i===p.pick?cl.ink:B,'middle','bold');} fig.rect({x:x+9,y:286,width:202,height:62,rx:8,fill:N.fill}); fig.text(c,305,p.note,16,B,'middle','bold'); fig.text(c,330,p.detail,16,p.pick!==undefined?T.ink:B,'middle'); if(k<3)fig.arrow([x+224,136],[x+244,136],N.ink);}\", \"title\": \"\"}], \"text\": \"The machine check found the defects listed in recent. Correct them and send the complete figure again. Keep the parts that work.\", \"originalObjective\": \"When the minimum leaves a binary heap, the last item fills its slot. Swapping it with the smaller child repairs the heap order locally until both children are large enough.\", \"drawing_mode\": \"compact\"}",
+  "output": "{\n  \"op\": \"editVector\",\n  \"id\": \"main\",\n  \"edits\": [\n    {\n      \"find\": \"fig.line(pt(Math.floor((i-1)/2)),pt(i),chosen?T.ink:N.ink,chosen?4:1.5);\",\n      \"put\": \"const [ax,ay]=pt(Math.floor((i-1)/2)),[bx,by]=pt(i),f=17/Math.hypot(bx-ax,by-ay),u=(bx-ax)*f,v=(by-ay)*f; fig.line([ax+u,ay+v],[bx-u,by-v],chosen?T.ink:N.ink,chosen?4:1.5);\"\n    }\n  ]\n}",
+  "atMs": 27424
+ },
+ {
+  "type": "done",
+  "charsPerSecond": 126,
+  "atMs": 27424
+ },
+ {
+  "type": "record",
+  "output": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Sift Down After Removing the Minimum\",\"height\":374,\"program\":\"const N=colors.neutral,B=colors.black,O=colors.orange,T=colors.teal; fig.rect({x:18,y:8,width:964,height:43,rx:10,fill:N.fill}); fig.text(35,29,'Remove the minimum from this binary min-heap.',17,B,'start','bold'); fig.circle(583,29,14,O.fill); fig.text(583,29,'12',14,O.ink,'middle','bold'); fig.text(606,29,'Last item: follow it down',16,B,'start'); fig.line([833,29],[853,29],T.ink,4); fig.text(863,29,'Smaller child',15,T.ink,'start'); const panels=[{title:'Original Heap',a:[2,4,6,7,9,8,12],note:'Remove the minimum',detail:'$2$ leaves the root'},{title:'Fill the Root',a:[12,4,6,7,9,8],pick:1,note:'Swap $12$ With $4$',detail:'$4<6$ and $12>4$'},{title:'After One Swap',a:[4,12,6,7,9,8],pick:3,note:'Swap $12$ With $7$',detail:'$7<9$ and $12>7$'},{title:'Heap Restored',a:[4,7,6,12,9,8],note:'Stop at the Leaf',detail:'$12$ has no children'}]; const dx=[0,-52,52,-78,-26,26,78], yy=[136,195,254,254,254,254,254]; yy[2]=195; for(let k=0;k<4;k++){const p=panels[k],x=18+248*k,c=x+110; fig.rect({x,y:67,width:220,height:290,rx:12,fill:'white',stroke:N.fill}); fig.text(c,91,p.title,18,B,'middle','bold'); const pt=i=>[c+dx[i],yy[i]]; for(let i=1;i<p.a.length;i++){const chosen=i===p.pick; fig.line(pt(Math.floor((i-1)/2)),pt(i),chosen?T.ink:N.ink,chosen?4:1.5);} for(let i=0;i<p.a.length;i++){const v=p.a[i],q=pt(i),cl=v===12?O:i===p.pick?T:N; draw('circle',{cx:q[0],cy:q[1],r:17,fill:cl.fill,stroke:cl.ink,'stroke-width':v===12||i===p.pick?2:1}); fig.text(q[0],q[1],String(v),17,v===12||i===p.pick?cl.ink:B,'middle','bold');} fig.rect({x:x+9,y:286,width:202,height:62,rx:8,fill:N.fill}); fig.text(c,305,p.note,16,B,'middle','bold'); fig.text(c,330,p.detail,16,p.pick!==undefined?T.ink:B,'middle'); if(k<3)fig.arrow([x+224,136],[x+244,136],N.ink);}\"}",
+  "usage": {
+   "input_tokens": 1578,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 1037,
+   "output_tokens_details": {
+    "reasoning_tokens": 303
+   },
+   "total_tokens": 2615,
+   "attribution": {
+    "items": {
+     "msg_006bb6825169392b016b12c19c843087d2a8c18f6bac9e107d": {
+      "input_tokens": 57,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 57,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_006bb6825169392b016b12c1a33a6487d28e5c3c00a6499fec": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 734,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 734
+       }
+      ]
+     },
+     "rs_006bb6825169392b016b12c1a33a6887d29d94c10214aed8eb": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 303
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1519,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "atMs": 27424
+ }
+]

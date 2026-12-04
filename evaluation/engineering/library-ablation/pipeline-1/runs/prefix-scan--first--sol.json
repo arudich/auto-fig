@@ -1,0 +1,105 @@
+{
+ "prompt": "prefix-scan",
+ "domain": "Systems and computation",
+ "passage": "Compute an exclusive prefix sum on eight values. Make one leaf’s value traceable through the up-sweep and down-sweep.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:33:00.808216+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1570,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1706,
+  "output_tokens_details": {
+   "reasoning_tokens": 730
+  },
+  "total_tokens": 3276,
+  "attribution": {
+   "items": {
+    "msg_0d2a6828d6c52f4e016b12c0ea047487d2afc71597ba9eaf1c": {
+     "input_tokens": 49,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 49,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0d2a6828d6c52f4e016b12c0f91fdc87d28ca1deae51cf4236": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 976,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 976
+      }
+     ]
+    },
+    "rs_0d2a6828d6c52f4e016b12c0f4b99887d290a39a457c989d50": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_0d2a6828d6c52f4e016b12c0f91fe087d28f56f175270d373a": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 214
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "How an Exclusive Prefix Sum Builds",
+   "height": 606,
+   "program": "const xs=[205,305,405,505,605,705,805,905]; const a=[3,1,4,2,5,2,6,1]; const O=colors.orange,N=colors.neutral,K=colors.black; const up=[a], down=[]; for(let l=1;l<=3;l++) up[l]=Array.from({length:8>>l},(_,j)=>up[l-1][2*j]+up[l-1][2*j+1]); down[3]=[0]; for(let l=2;l>=0;l--) down[l]=Array.from({length:8>>l},(_,j)=>down[l+1][j>>1]+(j%2?up[l][j-1]:0)); const U=[96,155,214,273],D=[532,473,414,355]; const X=(l,j)=>205+100*((j+0.5)*2**l-0.5); const trackedUp=(l,j)=>j===2>>l; const trackedDown=(l,j)=>j*2**l>2; function node(x,y,v,hot){const c=hot?O:N;fig.rect({x:x-25,y:y-16,width:50,height:32,fill:c.fill,stroke:c.ink,rx:7});fig.text(x,y,'$'+v+'$',18,hot?O:K,'middle','bold');} fig.text(28,26,'Follow the 4 at index 2 through both sweeps.',18,K,'start','bold'); fig.line([734,26],[761,26],O,3); fig.text(772,26,'Contains the tracked 4',15,O,'start'); fig.text(28,65,'Index',14,N,'start'); xs.forEach((x,j)=>fig.text(x,65,'$'+j+'$',14,N,'middle')); fig.text(28,96,'Input',16,K,'start','bold'); fig.text(28,155,'Up-Sweep',19,K,'start','bold'); fig.text(28,182,'Add child sums.',15,N,'start'); fig.text(28,273,'Total',16,K,'start','bold'); fig.text(28,414,'Down-Sweep',19,K,'start','bold'); fig.text(28,441,'Left: copy carry.',15,N,'start'); fig.text(28,464,'Right: add left sum.',15,N,'start'); fig.text(28,532,'Exclusive Sum',16,K,'start','bold'); for(let l=0;l<3;l++){for(let j=0;j<up[l].length;j++){const p=X(l+1,j>>1),side=j%2?1:-1;fig.arrow([X(l,j),U[l]-17],[p+side*8,U[l+1]+17],trackedUp(l,j)?O:N);}} for(let l=2;l>=0;l--){for(let j=0;j<down[l].length;j++){const p=X(l+1,j>>1),x=X(l,j),right=j%2===1,y0=D[l+1]+17,y1=D[l]-17;fig.arrow([p+(right?8:-8),y0],[x,y1],trackedDown(l,j)?O:N);if(right){const hot=trackedUp(l,j-1);fig.text((p+x)/2+16,(y0+y1)/2-8,'$+'+up[l][j-1]+'$',15,hot?O:K,'start',hot?'bold':undefined);}}} fig.line([28,314],[518,314],N,1); fig.line([838,314],[972,314],N,1); fig.arrow([555,291],[555,337],N); fig.text(579,314,'Reset the root to 0; keep the subtree sums.',14,K,'start'); for(let l=0;l<4;l++){up[l].forEach((v,j)=>node(X(l,j),U[l],v,trackedUp(l,j)));down[l].forEach((v,j)=>node(X(l,j),D[l],v,trackedDown(l,j)));} fig.rect({x:179,y:558,width:753,height:34,fill:N.fill,rx:8}); fig.text(555,575,'Each output sums only the inputs to its left. The tracked 4 first contributes at index 3.',15,K,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 16993,
+ "totalMs": 36648,
+ "state": "finished",
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"How an Exclusive Prefix Sum Builds\",\"height\":606,\"program\":\"const xs=[205,305,405,505,605,705,805,905]; const a=[3,1,4,2,5,2,6,1]; const O=colors.orange,N=colors.neutral,K=colors.black; const up=[a], down=[]; for(let l=1;l<=3;l++) up[l]=Array.from({length:8>>l},(_,j)=>up[l-1][2*j]+up[l-1][2*j+1]); down[3]=[0]; for(let l=2;l>=0;l--) down[l]=Array.from({length:8>>l},(_,j)=>down[l+1][j>>1]+(j%2?up[l][j-1]:0)); const U=[96,155,214,273],D=[532,473,414,355]; const X=(l,j)=>205+100*((j+0.5)*2**l-0.5); const trackedUp=(l,j)=>j===2>>l; const trackedDown=(l,j)=>j*2**l>2; function node(x,y,v,hot){const c=hot?O:N;fig.rect({x:x-25,y:y-16,width:50,height:32,fill:c.fill,stroke:c.ink,rx:7});fig.text(x,y,'$'+v+'$',18,hot?O:K,'middle','bold');} fig.text(28,26,'Follow the 4 at index 2 through both sweeps.',18,K,'start','bold'); fig.line([734,26],[761,26],O,3); fig.text(772,26,'Contains the tracked 4',15,O,'start'); fig.text(28,65,'Index',14,N,'start'); xs.forEach((x,j)=>fig.text(x,65,'$'+j+'$',14,N,'middle')); fig.text(28,96,'Input',16,K,'start','bold'); fig.text(28,155,'Up-Sweep',19,K,'start','bold'); fig.text(28,182,'Add child sums.',15,N,'start'); fig.text(28,273,'Total',16,K,'start','bold'); fig.text(28,414,'Down-Sweep',19,K,'start','bold'); fig.text(28,441,'Left: copy carry.',15,N,'start'); fig.text(28,464,'Right: add left sum.',15,N,'start'); fig.text(28,532,'Exclusive Sum',16,K,'start','bold'); for(let l=0;l<3;l++){for(let j=0;j<up[l].length;j++){const p=X(l+1,j>>1),side=j%2?1:-1;fig.arrow([X(l,j),U[l]-17],[p+side*8,U[l+1]+17],trackedUp(l,j)?O:N);}} for(let l=2;l>=0;l--){for(let j=0;j<down[l].length;j++){const p=X(l+1,j>>1),x=X(l,j),right=j%2===1,y0=D[l+1]+17,y1=D[l]-17;fig.arrow([p+(right?8:-8),y0],[x,y1],trackedDown(l,j)?O:N);if(right){const hot=trackedUp(l,j-1);fig.text((p+x)/2+16,(y0+y1)/2-8,'$+'+up[l][j-1]+'$',15,hot?O:K,'start',hot?'bold':undefined);}}} fig.line([28,314],[518,314],N,1); fig.line([838,314],[972,314],N,1); fig.arrow([555,291],[555,337],N); fig.text(579,314,'Reset the root to 0; keep the subtree sums.',14,K,'start'); for(let l=0;l<4;l++){up[l].forEach((v,j)=>node(X(l,j),U[l],v,trackedUp(l,j)));down[l].forEach((v,j)=>node(X(l,j),D[l],v,trackedDown(l,j)));} fig.rect({x:179,y:558,width:753,height:34,fill:N.fill,rx:8}); fig.text(555,575,'Each output sums only the inputs to its left. The tracked 4 first contributes at index 3.',15,K,'middle');\"}",
+ "replyOp": "panel",
+ "replyChars": 2444,
+ "codeChars": 2328,
+ "helpers": [
+  "arrow",
+  "line",
+  "rect",
+  "text"
+ ]
+}

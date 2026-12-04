@@ -1,0 +1,101 @@
+{
+ "prompt": "eq-fourier-coefficient",
+ "domain": "Signals and measurement",
+ "passage": "Make a storyboard that derives the size of the first sine wave inside a square wave. Show why multiplying the square wave by a sine and averaging picks out one frequency, why the other sines average to zero, and arrive at the coefficient 4/π. Then show the third and fifth harmonics with their coefficients. Use as many frames and rows as the story needs. Give each equation a picture that shows why it is true, and make each frame show what changed and why it matters.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:33:20.658729+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1643,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 2617,
+  "output_tokens_details": {
+   "reasoning_tokens": 378
+  },
+  "total_tokens": 4260,
+  "attribution": {
+   "items": {
+    "msg_01a976ee45ead9c7016b12c0ea0e1487d29ae125e3f874ba7a": {
+     "input_tokens": 122,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 122,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_01a976ee45ead9c7016b12c0f2e23887d2b1ee844e558f1091": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 2239,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 2239
+      }
+     ]
+    },
+    "rs_01a976ee45ead9c7016b12c0f2e23887d2bbe086e5f34a5437": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 378
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Finding the Sines in a Square Wave",
+   "height": 1150,
+   "program": "const N=colors.neutral,K=colors.black,B=colors.blue,T=colors.teal,P=colors.purple,O=colors.orange; const pi=Math.PI, end=2*pi; const s=(n,x)=>Math.sin(n*x); const q=x=>x<pi?1:-1; const avg=g=>'$\\\\langle '+g+'\\\\rangle$'; const tx=(x,y,t,size=17,c=K,anchor='start',weight)=>fig.text(x,y,t,size,c.ink,anchor,weight); const mid=(x,y,t,size=17,c=K)=>tx(x,y,t,size,c,'middle'); const title=(y,n,t)=>{fig.circle(44,y,15,K.ink);fig.text(44,y,n,15,'white','middle','bold');tx(69,y,t,22,K,'start','bold');}; const card=(x,y,width,height)=>fig.rect({x,y,width,height,fill:'white',stroke:N.fill,rx:12}); const rule=y=>fig.line([30,y],[970,y],N.fill,2); function graph(x,y,W,H,max=1.15,labels=true){const f=fig.frame([x,y,W,H],[0,end],[-max,max]);[0,pi,end].forEach((v,i)=>{f.guide([v,-max*.91],[v,max*.91],N.fill); const p=f.at(v,0);fig.line([p[0],p[1]-3],[p[0],p[1]+3],N.ink,1);if(labels)mid(p[0],y+H+12,['$0$','$\\\\pi$','$2\\\\pi$'][i],14,N);});f.line([0,0],[end,0],N.ink,1);return f;} function trace(f,fn,c,width=2.7,a=0,b=end){const pts=[];for(let j=0;j<=360;j++){let x=a+(b-a)*j/360;pts.push([x,fn(x)]);}f.path(pts,c.ink,'none',width);} function patch(f,fn,a,b,c){const pts=[f.at(a,0)];for(let j=0;j<=90;j++){let x=a+(b-a)*j/90;pts.push(f.at(x,fn(x)));}pts.push(f.at(b,0));fig.path(pts,c.fill,c.fill,0);} function key(x,y,c,t){fig.rect({x,y:y-6,width:16,height:12,fill:c.fill,stroke:c.ink,rx:2});tx(x+23,y,t,14,N);} const L=30,R=510,W=460, gx=34,gw=392;\n title(25,'1','Turn the First Sine Into Signed Area');tx(69,54,'Start with a square wave of height $\\\\pm1$. Track the net shaded area over one period.',17,N);\n card(L,73,W,207);card(R,73,W,207);tx(L+19,96,'Square Wave',18,K,'start','bold');tx(R+19,96,'Multiply by the First Sine',18,K,'start','bold');\n let f=graph(L+gx,116,gw,102);f.path([[0,1],[pi,1],[pi,-1],[end,-1]],B.ink,'none',3);tx(L+gx+7,f.at(0,1)[1]-9,'$+1$',14,B);tx(L+gx+gw-7,f.at(end,-1)[1]+10,'$-1$',14,B,'end');mid(L+W/2,256,'$q(x)=1$ on the first half, $-1$ on the second',16,B);\n f=graph(R+gx,116,gw,102);patch(f,x=>s(1,x),0,pi,T);patch(f,x=>-s(1,x),pi,end,T);trace(f,x=>Math.abs(s(1,x)),T);mid(f.at(pi/2,0)[0],f.at(0,0)[1]-18,'$2$',16,T);mid(f.at(3*pi/2,0)[0],f.at(0,0)[1]-18,'$2$',16,T);mid(R+W/2,256,'$q(x)\\\\sin x=|\\\\sin x|,\\\\qquad \\\\langle q\\\\sin x\\\\rangle=\\\\frac{2+2}{2\\\\pi}=\\\\frac{2}{\\\\pi}$',18);\n rule(294);title(320,'2','See Why Only the Matching Sine Survives');tx(69,348,'Test with the same sine: its own product has net area; products with other frequencies cancel.',17,N);\n card(L,365,W,173);card(R,365,W,173);tx(L+19,387,'Matching Frequencies',18,K,'start','bold');tx(R+19,387,'Different Frequencies',18,K,'start','bold');\n f=graph(L+gx,400,gw,79);const same=x=>s(1,x)**2;patch(f,same,0,pi,T);patch(f,same,pi,end,T); f.guide([0,.5],[end,.5],N.ink);trace(f,same,T);mid(L+W/2,518,'$\\\\sin^2 x=\\\\frac{1-\\\\cos 2x}{2}\\\\quad\\\\Rightarrow\\\\quad\\\\langle\\\\sin^2 x\\\\rangle=\\\\frac{1}{2}$',18);\n f=graph(R+gx,400,gw,79);const diff=x=>s(1,x)*s(3,x);for(let j=0;j<6;j++)patch(f,diff,j*pi/3,(j+1)*pi/3,[0,2,3,5].includes(j)?T:O);trace(f,diff,K,2.2);mid(R+W/2,518,'$\\\\sin x\\\\sin 3x=\\\\frac{\\\\cos 2x-\\\\cos 4x}{2}\\\\quad\\\\Rightarrow\\\\quad\\\\langle\\\\sin x\\\\sin 3x\\\\rangle=0$',18);\n card(30,550,940,113);const cf=fig.frame([60,575,178,66],[0,end],[-1.2,1.2]);cf.line([0,0],[end,0],N.ink,1);patch(cf,Math.cos,0,pi/2,T);patch(cf,Math.cos,pi/2,3*pi/2,O);patch(cf,Math.cos,3*pi/2,end,T);trace(cf,Math.cos,K,1.8);mid(149,650,'One Cosine Cycle',14,N);\n tx(263,572,'Each complete cosine cycle has equal area above and below zero.',16);tx(263,607,'$\\\\sin mx\\\\sin nx=\\\\frac{\\\\cos((m-n)x)-\\\\cos((m+n)x)}{2}$',21);tx(263,641,'For positive integers $m,n$, only $m=n$ leaves a constant: $\\\\cos 0=1$.',16);\n fig.rect({x:30,y:674,width:940,height:67,fill:N.fill,rx:10});tx(48,694,'Read the Coefficient',17,K,'start','bold');tx(48,721,'Only the matching term remains.',15,N);mid(621,708,'$\\\\langle q\\\\sin nx\\\\rangle=b_n\\\\langle\\\\sin^2 nx\\\\rangle=\\\\frac{b_n}{2}\\\\quad\\\\Rightarrow\\\\quad b_n=2\\\\langle q\\\\sin nx\\\\rangle$',22);\n rule(755);title(781,'3','Read Off the First, Third, and Fifth Harmonics');tx(69,811,'Each lobe of $q(x)\\\\sin nx$ has area magnitude $2/n$: it is a sine half-wave squeezed by $n$.',16,N);key(725,839,T,'Positive Area');key(852,839,O,'Negative Area');\n const ns=[1,3,5],xs=[30,348,666];ns.forEach((n,i)=>{const x=xs[i],cw=304,cx=x+cw/2;card(x,855,cw,275);tx(x+15,875,['First Harmonic','Third Harmonic','Fifth Harmonic'][i],17,K,'start','bold');tx(x+289,875,'$q(x)\\\\sin '+(n===1?'x':n+'x')+'$',15,N,'end');let f=graph(x+24,887,256,62);for(let j=0;j<2*n;j++){const a=j*pi/n,b=(j+1)*pi/n,sign=(j<n?1:-1)*(j%2===0?1:-1);const fn=z=>(j<n?1:-1)*s(n,z);patch(f,fn,a,b,sign>0?T:O);trace(f,fn,sign>0?T:O,2,a,b);}const pos=n+1,neg=n-1;mid(cx,981,neg?'$'+pos+'- '+neg+'=2$ more positive lobes':'$2$ positive lobes',15,N);mid(cx,1014,'$b_'+n+'=2\\\\cdot\\\\frac{2'+(n===1?'\\\\cdot 2':'\\\\cdot\\\\frac{2}{'+n+'}')+'}{2\\\\pi}=\\\\frac{4}{'+(n===1?'':n)+'\\\\pi}$',20,P);let f2=graph(x+24,1033,256,59,1.38);trace(f2,z=>4/(n*pi)*s(n,z),P,2.7);mid(cx,1118,'$\\\\frac{4}{'+(n===1?'':n)+'\\\\pi}\\\\sin '+(n===1?'x':n+'x')+'$',17,P);});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 10759,
+ "totalMs": 56477,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Finding the Sines in a Square Wave\",\n  \"height\": 1150,\n  \"program\": \"const N=colors.neutral,K=colors.black,B=colors.blue,T=colors.teal,P=colors.purple,O=colors.orange; const pi=Math.PI, end=2*pi; const s=(n,x)=>Math.sin(n*x); const q=x=>x<pi?1:-1; const avg=g=>'$\\\\\\\\langle '+g+'\\\\\\\\rangle$'; const tx=(x,y,t,size=17,c=K,anchor='start',weight)=>fig.text(x,y,t,size,c.ink,anchor,weight); const mid=(x,y,t,size=17,c=K)=>tx(x,y,t,size,c,'middle'); const title=(y,n,t)=>{fig.circle(44,y,15,K.ink);fig.text(44,y,n,15,'white','middle','bold');tx(69,y,t,22,K,'start','bold');}; const card=(x,y,width,height)=>fig.rect({x,y,width,height,fill:'white',stroke:N.fill,rx:12}); const rule=y=>fig.line([30,y],[970,y],N.fill,2); function graph(x,y,W,H,max=1.15,labels=true){const f=fig.frame([x,y,W,H],[0,end],[-max,max]);[0,pi,end].forEach((v,i)=>{f.guide([v,-max*.91],[v,max*.91],N.fill); const p=f.at(v,0);fig.line([p[0],p[1]-3],[p[0],p[1]+3],N.ink,1);if(labels)mid(p[0],y+H+12,['$0$','$\\\\\\\\pi$','$2\\\\\\\\pi$'][i],14,N);});f.line([0,0],[end,0],N.ink,1);return f;} function trace(f,fn,c,width=2.7,a=0,b=end){const pts=[];for(let j=0;j<=360;j++){let x=a+(b-a)*j/360;pts.push([x,fn(x)]);}f.path(pts,c.ink,'none',width);} function patch(f,fn,a,b,c){const pts=[f.at(a,0)];for(let j=0;j<=90;j++){let x=a+(b-a)*j/90;pts.push(f.at(x,fn(x)));}pts.push(f.at(b,0));fig.path(pts,c.fill,c.fill,0);} function key(x,y,c,t){fig.rect({x,y:y-6,width:16,height:12,fill:c.fill,stroke:c.ink,rx:2});tx(x+23,y,t,14,N);} const L=30,R=510,W=460, gx=34,gw=392;\\n title(25,'1','Turn the First Sine Into Signed Area');tx(69,54,'Start with a square wave of height $\\\\\\\\pm1$. Track the net shaded area over one period.',17,N);\\n card(L,73,W,207);card(R,73,W,207);tx(L+19,96,'Square Wave',18,K,'start','bold');tx(R+19,96,'Multiply by the First Sine',18,K,'start','bold');\\n let f=graph(L+gx,116,gw,102);f.path([[0,1],[pi,1],[pi,-1],[end,-1]],B.ink,'none',3);tx(L+gx+7,f.at(0,1)[1]-9,'$+1$',14,B);tx(L+gx+gw-7,f.at(end,-1)[1]+10,'$-1$',14,B,'end');mid(L+W/2,256,'$q(x)=1$ on the first half, $-1$ on the second',16,B);\\n f=graph(R+gx,116,gw,102);patch(f,x=>s(1,x),0,pi,T);patch(f,x=>-s(1,x),pi,end,T);trace(f,x=>Math.abs(s(1,x)),T);mid(f.at(pi/2,0)[0],f.at(0,0)[1]-18,'$2$',16,T);mid(f.at(3*pi/2,0)[0],f.at(0,0)[1]-18,'$2$',16,T);mid(R+W/2,256,'$q(x)\\\\\\\\sin x=|\\\\\\\\sin x|,\\\\\\\\qquad \\\\\\\\langle q\\\\\\\\sin x\\\\\\\\rangle=\\\\\\\\frac{2+2}{2\\\\\\\\pi}=\\\\\\\\frac{2}{\\\\\\\\pi}$',18);\\n rule(294);title(320,'2','See Why Only the Matching Sine Survives');tx(69,348,'Test with the same sine: its own product has net area; products with other frequencies cancel.',17,N);\\n card(L,365,W,173);card(R,365,W,173);tx(L+19,387,'Matching Frequencies',18,K,'start','bold');tx(R+19,387,'Different Frequencies',18,K,'start','bold');\\n f=graph(L+gx,400,gw,79);const same=x=>s(1,x)**2;patch(f,same,0,pi,T);patch(f,same,pi,end,T); f.guide([0,.5],[end,.5],N.ink);trace(f,same,T);mid(L+W/2,518,'$\\\\\\\\sin^2 x=\\\\\\\\frac{1-\\\\\\\\cos 2x}{2}\\\\\\\\quad\\\\\\\\Rightarrow\\\\\\\\quad\\\\\\\\langle\\\\\\\\sin^2 x\\\\\\\\rangle=\\\\\\\\frac{1}{2}$',18);\\n f=graph(R+gx,400,gw,79);const diff=x=>s(1,x)*s(3,x);for(let j=0;j<6;j++)patch(f,diff,j*pi/3,(j+1)*pi/3,[0,2,3,5].includes(j)?T:O);trace(f,diff,K,2.2);mid(R+W/2,518,'$\\\\\\\\sin x\\\\\\\\sin 3x=\\\\\\\\frac{\\\\\\\\cos 2x-\\\\\\\\cos 4x}{2}\\\\\\\\quad\\\\\\\\Rightarrow\\\\\\\\quad\\\\\\\\langle\\\\\\\\sin x\\\\\\\\sin 3x\\\\\\\\rangle=0$',18);\\n card(30,550,940,113);const cf=fig.frame([60,575,178,66],[0,end],[-1.2,1.2]);cf.line([0,0],[end,0],N.ink,1);patch(cf,Math.cos,0,pi/2,T);patch(cf,Math.cos,pi/2,3*pi/2,O);patch(cf,Math.cos,3*pi/2,end,T);trace(cf,Math.cos,K,1.8);mid(149,650,'One Cosine Cycle',14,N);\\n tx(263,572,'Each complete cosine cycle has equal area above and below zero.',16);tx(263,607,'$\\\\\\\\sin mx\\\\\\\\sin nx=\\\\\\\\frac{\\\\\\\\cos((m-n)x)-\\\\\\\\cos((m+n)x)}{2}$',21);tx(263,641,'For positive integers $m,n$, only $m=n$ leaves a constant: $\\\\\\\\cos 0=1$.',16);\\n fig.rect({x:30,y:674,width:940,height:67,fill:N.fill,rx:10});tx(48,694,'Read the Coefficient',17,K,'start','bold');tx(48,721,'Only the matching term remains.',15,N);mid(621,708,'$\\\\\\\\langle q\\\\\\\\sin nx\\\\\\\\rangle=b_n\\\\\\\\langle\\\\\\\\sin^2 nx\\\\\\\\rangle=\\\\\\\\frac{b_n}{2}\\\\\\\\quad\\\\\\\\Rightarrow\\\\\\\\quad b_n=2\\\\\\\\langle q\\\\\\\\sin nx\\\\\\\\rangle$',22);\\n rule(755);title(781,'3','Read Off the First, Third, and Fifth Harmonics');tx(69,811,'Each lobe of $q(x)\\\\\\\\sin nx$ has area magnitude $2/n$: it is a sine half-wave squeezed by $n$.',16,N);key(725,839,T,'Positive Area');key(852,839,O,'Negative Area');\\n const ns=[1,3,5],xs=[30,348,666];ns.forEach((n,i)=>{const x=xs[i],cw=304,cx=x+cw/2;card(x,855,cw,275);tx(x+15,875,['First Harmonic','Third Harmonic','Fifth Harmonic'][i],17,K,'start','bold');tx(x+289,875,'$q(x)\\\\\\\\sin '+(n===1?'x':n+'x')+'$',15,N,'end');let f=graph(x+24,887,256,62);for(let j=0;j<2*n;j++){const a=j*pi/n,b=(j+1)*pi/n,sign=(j<n?1:-1)*(j%2===0?1:-1);const fn=z=>(j<n?1:-1)*s(n,z);patch(f,fn,a,b,sign>0?T:O);trace(f,fn,sign>0?T:O,2,a,b);}const pos=n+1,neg=n-1;mid(cx,981,neg?'$'+pos+'- '+neg+'=2$ more positive lobes':'$2$ positive lobes',15,N);mid(cx,1014,'$b_'+n+'=2\\\\\\\\cdot\\\\\\\\frac{2'+(n===1?'\\\\\\\\cdot 2':'\\\\\\\\cdot\\\\\\\\frac{2}{'+n+'}')+'}{2\\\\\\\\pi}=\\\\\\\\frac{4}{'+(n===1?'':n)+'\\\\\\\\pi}$',20,P);let f2=graph(x+24,1033,256,59,1.38);trace(f2,z=>4/(n*pi)*s(n,z),P,2.7);mid(cx,1118,'$\\\\\\\\frac{4}{'+(n===1?'':n)+'\\\\\\\\pi}\\\\\\\\sin '+(n===1?'x':n+'x')+'$',17,P);});\"\n}",
+ "replyOp": "panel",
+ "replyChars": 5396,
+ "codeChars": 5103,
+ "helpers": [
+  "circle",
+  "frame",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

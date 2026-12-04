@@ -1,0 +1,102 @@
+[
+ {
+  "type": "context",
+  "provider": "direct",
+  "model": "gpt-6.2-sol",
+  "revision": "d86094b411f3",
+  "prompt": "{\"recent\": [], \"scene\": [], \"text\": \"Make a storyboard that explains how the finite element method turns heat conduction in a rod into a matrix equation. Go step by step: split the rod into elements, the hat functions, one element's small stiffness matrix, assembling the elements into the global matrix through shared nodes, applying the end temperatures, and the solved temperature profile. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.\", \"drawing_mode\": \"compact\"}",
+  "instructions": "Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a Title Case headline of at most 50 characters, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.\n\nSend one JSON object and stop: {\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Short Title Case Lesson\",\"height\":600,\"program\":\"JavaScript\"}. The renderer shows the headline above the figure, so the program starts with the evidence. Use Unicode in the headline and typeset math with $...$ in body labels.\n\nThe program draws on a canvas 1000 units wide and height units tall (180–1800). x increases rightward and y downward. w and h hold the canvas size. Colors: colors.blue, teal, orange, purple, red, neutral and black each have .ink for marks and text and .fill for tinted areas.\n\nDrawing calls. A color argument is a palette entry such as colors.orange, or its .ink or .fill.\n- fig.text(x,y,label,size,color,anchor,weight) centers the label vertically on y. anchor is \"start\", \"middle\" or \"end\". Pass weight \"bold\" for a title. A character is about 0.55·size wide. A phrase is drawn at size 14 or larger.\n- fig.textBox([left,top,width,height],text,{size,color,weight,align}) wraps and fits text inside its rectangle, centered vertically. align is left, center or right.\n- fig.line(a,b,color,width), fig.arrow(a,b,color) and the dashed fig.guide(a,b,color) join [x,y] points.\n- fig.rect({x,y,width,height,fill,stroke,rx}), fig.circle(x,y,r,color) for a disc, and fig.path(points,stroke,fill,width), where fill \"none\" leaves an open line.\n- const a=fig.box([left,top,width,height],label,color) draws a tinted rounded box with the label fitted inside, and const n=fig.node([x,y],label,color,r) a labeled circle. fig.link(a,b,color,label) draws an arrow between two boxes, nodes or points that stops at their edges, with an optional label beside it.\n- draw(tag,attrs,label) emits one literal SVG shape: path, polygon, polyline, rect, circle, ellipse, line or text.\n\nCharts: const f=fig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],title,xLabel,yLabel,xTicks,yTicks}) draws the heading, grid, ticks and axis labels inside its rectangle, which is at least 180 wide and 135 tall. It returns drawing in data coordinates: f.at(x,y) is the canvas point; f.line, f.arrow, f.guide and f.path take data points; f.curve(fn,lo,hi,color) plots a function; f.step(points,color) holds a value between events; f.band(a,b,lo,hi,fill) shades between two functions or levels. fig.frame([left,top,width,height],[xmin,xmax],[ymin,ymax]) returns the same drawing without axes.\n\nMatched views: add \"views\":[{\"label\":\"Before\"},{\"label\":\"After\"}] with two to four entries to run the program once per view, side by side under each label. Inside the program, view is the current entry, and w and h are the size of one view: w is 446, 288 or 209 for two, three or four views and h is height−36. Place every mark relative to w and h.\n\n3D: const p=fig.space3d([left,top,width,height],[[xmin,ymin,zmin],[xmax,ymax,zmax]]) is an equal-scale projection with p.at(point), p.line(a,b,color,width), p.arrow(a,b,color), p.path(points,stroke,fill) and p.label(point,text,color).\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Match key symbols to the drawing.** When a key explains unfamiliar marks, place each mark beside its short meaning. Give the key a distinct place and use consistent treatment for equivalent entries.\n- **Keep extra annotations that add evidence.** Use one shared explanation when the headings, scale, or marks already show the relationship. Add a repeated label, bracket, or inset when it helps answer an important question that the main view leaves unclear.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n- **Attach every sentence to what it explains.** Put text beside its mark, or inside one framed region with a heading. Keep a text block to two short lines. Leave no paragraph floating in open space.\n- **Give panel titles Title Case and separation.** Write each panel or chart title in Title Case. Separate neighboring titles with a frame, a rule, or clear space. Let text use the room it has.\n- **Keep compared colors far apart.** Give series or states that the reader compares clearly different colors. Never pair red with orange.\n- **Give each color one meaning.** A color names one role in a figure. Text takes that color only when it refers to that mark. Keep red for an error, a loss, or a warning.\n- **Draw computed curves smooth.** Sample a curve from a formula or simulation finely enough that no corner shows. Keep measured data at its own points.\n- **Put an event label on its moment.** Center a label for a moment on its marker line, or tie it to the line with a tick. Use a bracket for a span.\n- **Keep phrases at reading size.** Write a phrase or sentence at size 14 or larger. A single number or symbol can be smaller.\n- **Keep the headline on one line.** Write a headline of at most 50 characters.\n- **Typeset division as a fraction.** In an equation write $\\frac{a}{b}$. Use a slash only between two plain numbers, two single symbols, or units.\n- **State the worked example in plain words.** Say first what the thing is and what the reader will follow. Put each number on the part of the picture it belongs to. Keep a definition that needs symbols for the frame that uses it.\n- **Keep each equation whole and inside its frame.** Give an equation its own line inside its frame. Leave room above and below a sum, an integral or a fraction. Keep it typeset.\n",
+  "local": false,
+  "atMs": 2
+ },
+ {
+  "type": "modelText",
+  "atMs": 16219
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "From Rod Heat Flow to a Matrix Equation",
+   "height": 998,
+   "program": "const B=colors.blue,O=colors.orange,N=colors.neutral,K=colors.black; const cards=[[24,16],[512,16],[24,342],[512,342],[24,668],[512,668]]; function panel(i,title){const [x,y]=cards[i]; fig.rect({x,y,width:464,height:306,fill:'#ffffff',stroke:N.fill,rx:14}); fig.rect({x:x+16,y:y+15,width:33,height:30,fill:B.fill,rx:7}); fig.text(x+32.5,y+30,'0'+(i+1),14,B.ink,'middle','bold'); fig.text(x+61,y+30,title,21,K.ink,'start','bold'); fig.line([x+16,y+54],[x+448,y+54],N.fill,1.5); return {t:(a,b,s,z=16,c=K,al='start',wt)=>fig.text(x+a,y+b,s,z,c.ink,al,wt),l:(a,b,d,e,c=N,z=1.5)=>fig.line([x+a,y+b],[x+d,y+e],c.ink,z),g:(a,b,d,e,c=N)=>fig.guide([x+a,y+b],[x+d,y+e],c.ink),dot:(a,b,r,c)=>fig.circle(x+a,y+b,r,c.ink),r:(a,b,ww,hh,c)=>fig.rect({x:x+a,y:y+b,width:ww,height:hh,fill:c.fill,rx:7}),a:(a,b,d,e,c)=>fig.arrow([x+a,y+b],[x+d,y+e],c.ink)};}\nconst p=panel(0,'Split the Rod'); p.t(22,74,'A 2 m rod at steady state, with no heat generated.'); p.t(22,98,String.raw`$kA=2\\,\\mathrm{W\\,m/K}$ throughout. Follow shared node 1.`); p.r(62,146,340,20,B); p.l(62,156,402,156,B,4); [62,232,402].forEach((x,i)=>{p.dot(x,156,6,i===1?O:B); p.t(x,183,'Node '+i,15,i===1?O:K,'middle',i===1?'bold':undefined); p.t(x,205,['0 m','1 m','2 m'][i],14,N,'middle');}); p.t(62,130,String.raw`$20^\\circ\\mathrm{C}$`,17,B,'middle'); p.t(402,130,String.raw`$80^\\circ\\mathrm{C}$`,17,B,'middle'); [[62,232],[232,402]].forEach(([a,b],i)=>{p.l(a,224,b,224); p.l(a,219,a,229); p.l(b,219,b,229); p.t((a+b)/2,244,'Element '+(i+1)+' · 1 m',15,K,'middle');}); p.t(22,280,'The two elements share one temperature at node 1.',16,O);\nconst q=panel(1,'Build the Hat Functions'); q.t(22,76,'Each hat is 1 at its own node and 0 at the others.'); q.g(62,125,402,125); q.g(232,125,232,210,O); q.l(62,210,402,210,N); q.l(62,125,62,210,N); q.t(48,125,'1',14,N,'end'); q.t(48,210,'0',14,N,'end'); q.l(62,125,232,210,B,3); q.l(232,210,402,125,B,3); q.l(62,210,232,125,O,3); q.l(232,125,402,210,O,3); q.t(75,117,'$N_0$',18,B); q.t(232,109,'$N_1$',18,O,'middle','bold'); q.t(389,117,'$N_2$',18,B,'end'); [62,232,402].forEach((x,i)=>{q.dot(x,210,3,i===1?O:B); q.t(x,229,['0 m','1 m','2 m'][i],14,N,'middle');}); q.t(232,255,'$T_h(x)=T_0N_0(x)+T_1N_1(x)+T_2N_2(x)$',19,K,'middle'); q.t(22,282,'The hat at node 1 carries its temperature into both elements.',15,O);\nconst r=panel(2,'Compute One Element Matrix'); r.t(22,76,'Element 1 uses nodes 0 and 1, in that order.'); r.t(22,105,String.raw`$N_0'=-1\\,\\mathrm{m}^{-1},\\qquad N_1'=+1\\,\\mathrm{m}^{-1}$`,18); r.t(232,147,String.raw`$K^{(1)}_{ij}=\\int_{0}^{1\\,\\mathrm{m}} kA\\,N_i'N_j'\\,dx$`,22,K,'middle'); r.t(232,204,String.raw`$K^{(1)}=\\frac{2}{1}\\begin{bmatrix}1&-1\\\\-1&1\\end{bmatrix}=\\begin{bmatrix}2&-2\\\\-2&2\\end{bmatrix}\\;\\mathrm{W/K}$`,22,K,'middle'); r.t(22,255,'Element 2 has the same matrix, on nodes 1 and 2.',16); r.t(22,282,'Each element contributes 2 W/K to the node 1 diagonal.',15,O);\nconst s=panel(3,'Assemble by Shared Node'); s.t(22,76,'Add each entry at its global row and column.'); s.t(22,104,'Element 1 → (0, 1)     Element 2 → (1, 2)',16); const cx=[214,260,306],cy=[159,194,229]; s.r(239,177,42,34,O); s.t(75,194,'$K=$',23); s.t(355,194,'W/K',16,N); cx.forEach((x,i)=>s.t(x,130,''+i,14,i===1?O:N,'middle','bold')); cy.forEach((y,i)=>s.t(175,y,''+i,14,i===1?O:N,'middle','bold')); s.l(199,142,192,142,K); s.l(192,142,192,246,K); s.l(192,246,199,246,K); s.l(321,142,328,142,K); s.l(328,142,328,246,K); s.l(328,246,321,246,K); [[2,'−2',0],['−2',4,'−2'],[0,'−2',2]].forEach((row,i)=>row.forEach((v,j)=>s.t(cx[j],cy[i],''+v,20,i===1&&j===1?O:K,'middle',i===1&&j===1?'bold':undefined))); s.t(22,280,'Shared node 1: its diagonal adds to $2+2=4$ W/K.',16,O);\nconst u=panel(4,'Apply the End Temperatures'); u.t(22,77,'Only node 1 is free. With no source, its heat balance is zero.',15); u.r(22,98,420,46,O); u.t(232,121,'$-2T_0+4T_1-2T_2=0$',24,O,'middle'); u.t(22,167,String.raw`Set $T_0=20^\\circ\\mathrm{C}$ and $T_2=80^\\circ\\mathrm{C}$.`,17); u.t(232,203,'$4T_1=2(20)+2(80)=200$',22,K,'middle'); u.r(110,229,244,44,O); u.t(232,251,String.raw`$T_1=50^\\circ\\mathrm{C}$`,23,O,'middle','bold'); u.t(22,288,'The fixed ends leave one equation for the shared node.',15);\nconst v=panel(5,'Read the Temperature Profile'); v.t(22,76,'The hats join the solved temperatures with straight segments.',15); v.t(22,103,String.raw`$T_h\\ ({}^\\circ\\mathrm{C})$`,15,N); const xx=[62,232,402], yy=[218,169,120]; yy.forEach((y,i)=>{v.g(62,y,402,y); v.t(49,y,['20','50','80'][i],14,i===1?O:N,'end');}); v.l(62,112,62,236,N); v.l(62,236,402,236,N); v.g(232,169,232,236,O); v.g(402,120,402,236,N); v.l(62,218,232,169,B,3); v.l(232,169,402,120,B,3); xx.forEach((x,i)=>{v.dot(x,yy[i],6,i===1?O:B); v.t(x,253,['0 m','1 m','2 m'][i],14,N,'middle');}); v.t(242,151,'Node 1',15,O,'start','bold'); v.t(22,282,'Both segments rise 30 °C per meter, with no kink at node 1.',15);\n[169,495,821].forEach(y=>fig.arrow([491,y],[509,y],N.ink));",
+   "title": ""
+  },
+  "renderMs": 281.794416000011,
+  "atMs": 55766
+ },
+ {
+  "type": "done",
+  "charsPerSecond": 129,
+  "atMs": 55785
+ },
+ {
+  "type": "record",
+  "output": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"From Rod Heat Flow to a Matrix Equation\",\n  \"height\": 998,\n  \"program\": \"const B=colors.blue,O=colors.orange,N=colors.neutral,K=colors.black; const cards=[[24,16],[512,16],[24,342],[512,342],[24,668],[512,668]]; function panel(i,title){const [x,y]=cards[i]; fig.rect({x,y,width:464,height:306,fill:'#ffffff',stroke:N.fill,rx:14}); fig.rect({x:x+16,y:y+15,width:33,height:30,fill:B.fill,rx:7}); fig.text(x+32.5,y+30,'0'+(i+1),14,B.ink,'middle','bold'); fig.text(x+61,y+30,title,21,K.ink,'start','bold'); fig.line([x+16,y+54],[x+448,y+54],N.fill,1.5); return {t:(a,b,s,z=16,c=K,al='start',wt)=>fig.text(x+a,y+b,s,z,c.ink,al,wt),l:(a,b,d,e,c=N,z=1.5)=>fig.line([x+a,y+b],[x+d,y+e],c.ink,z),g:(a,b,d,e,c=N)=>fig.guide([x+a,y+b],[x+d,y+e],c.ink),dot:(a,b,r,c)=>fig.circle(x+a,y+b,r,c.ink),r:(a,b,ww,hh,c)=>fig.rect({x:x+a,y:y+b,width:ww,height:hh,fill:c.fill,rx:7}),a:(a,b,d,e,c)=>fig.arrow([x+a,y+b],[x+d,y+e],c.ink)};}\\nconst p=panel(0,'Split the Rod'); p.t(22,74,'A 2 m rod at steady state, with no heat generated.'); p.t(22,98,String.raw`$kA=2\\\\,\\\\mathrm{W\\\\,m/K}$ throughout. Follow shared node 1.`); p.r(62,146,340,20,B); p.l(62,156,402,156,B,4); [62,232,402].forEach((x,i)=>{p.dot(x,156,6,i===1?O:B); p.t(x,183,'Node '+i,15,i===1?O:K,'middle',i===1?'bold':undefined); p.t(x,205,['0 m','1 m','2 m'][i],14,N,'middle');}); p.t(62,130,String.raw`$20^\\\\circ\\\\mathrm{C}$`,17,B,'middle'); p.t(402,130,String.raw`$80^\\\\circ\\\\mathrm{C}$`,17,B,'middle'); [[62,232],[232,402]].forEach(([a,b],i)=>{p.l(a,224,b,224); p.l(a,219,a,229); p.l(b,219,b,229); p.t((a+b)/2,244,'Element '+(i+1)+' · 1 m',15,K,'middle');}); p.t(22,280,'The two elements share one temperature at node 1.',16,O);\\nconst q=panel(1,'Build the Hat Functions'); q.t(22,76,'Each hat is 1 at its own node and 0 at the others.'); q.g(62,125,402,125); q.g(232,125,232,210,O); q.l(62,210,402,210,N); q.l(62,125,62,210,N); q.t(48,125,'1',14,N,'end'); q.t(48,210,'0',14,N,'end'); q.l(62,125,232,210,B,3); q.l(232,210,402,125,B,3); q.l(62,210,232,125,O,3); q.l(232,125,402,210,O,3); q.t(75,117,'$N_0$',18,B); q.t(232,109,'$N_1$',18,O,'middle','bold'); q.t(389,117,'$N_2$',18,B,'end'); [62,232,402].forEach((x,i)=>{q.dot(x,210,3,i===1?O:B); q.t(x,229,['0 m','1 m','2 m'][i],14,N,'middle');}); q.t(232,255,'$T_h(x)=T_0N_0(x)+T_1N_1(x)+T_2N_2(x)$',19,K,'middle'); q.t(22,282,'The hat at node 1 carries its temperature into both elements.',15,O);\\nconst r=panel(2,'Compute One Element Matrix'); r.t(22,76,'Element 1 uses nodes 0 and 1, in that order.'); r.t(22,105,String.raw`$N_0'=-1\\\\,\\\\mathrm{m}^{-1},\\\\qquad N_1'=+1\\\\,\\\\mathrm{m}^{-1}$`,18); r.t(232,147,String.raw`$K^{(1)}_{ij}=\\\\int_{0}^{1\\\\,\\\\mathrm{m}} kA\\\\,N_i'N_j'\\\\,dx$`,22,K,'middle'); r.t(232,204,String.raw`$K^{(1)}=\\\\frac{2}{1}\\\\begin{bmatrix}1&-1\\\\\\\\-1&1\\\\end{bmatrix}=\\\\begin{bmatrix}2&-2\\\\\\\\-2&2\\\\end{bmatrix}\\\\;\\\\mathrm{W/K}$`,22,K,'middle'); r.t(22,255,'Element 2 has the same matrix, on nodes 1 and 2.',16); r.t(22,282,'Each element contributes 2 W/K to the node 1 diagonal.',15,O);\\nconst s=panel(3,'Assemble by Shared Node'); s.t(22,76,'Add each entry at its global row and column.'); s.t(22,104,'Element 1 → (0, 1)     Element 2 → (1, 2)',16); const cx=[214,260,306],cy=[159,194,229]; s.r(239,177,42,34,O); s.t(75,194,'$K=$',23); s.t(355,194,'W/K',16,N); cx.forEach((x,i)=>s.t(x,130,''+i,14,i===1?O:N,'middle','bold')); cy.forEach((y,i)=>s.t(175,y,''+i,14,i===1?O:N,'middle','bold')); s.l(199,142,192,142,K); s.l(192,142,192,246,K); s.l(192,246,199,246,K); s.l(321,142,328,142,K); s.l(328,142,328,246,K); s.l(328,246,321,246,K); [[2,'−2',0],['−2',4,'−2'],[0,'−2',2]].forEach((row,i)=>row.forEach((v,j)=>s.t(cx[j],cy[i],''+v,20,i===1&&j===1?O:K,'middle',i===1&&j===1?'bold':undefined))); s.t(22,280,'Shared node 1: its diagonal adds to $2+2=4$ W/K.',16,O);\\nconst u=panel(4,'Apply the End Temperatures'); u.t(22,77,'Only node 1 is free. With no source, its heat balance is zero.',15); u.r(22,98,420,46,O); u.t(232,121,'$-2T_0+4T_1-2T_2=0$',24,O,'middle'); u.t(22,167,String.raw`Set $T_0=20^\\\\circ\\\\mathrm{C}$ and $T_2=80^\\\\circ\\\\mathrm{C}$.`,17); u.t(232,203,'$4T_1=2(20)+2(80)=200$',22,K,'middle'); u.r(110,229,244,44,O); u.t(232,251,String.raw`$T_1=50^\\\\circ\\\\mathrm{C}$`,23,O,'middle','bold'); u.t(22,288,'The fixed ends leave one equation for the shared node.',15);\\nconst v=panel(5,'Read the Temperature Profile'); v.t(22,76,'The hats join the solved temperatures with straight segments.',15); v.t(22,103,String.raw`$T_h\\\\ ({}^\\\\circ\\\\mathrm{C})$`,15,N); const xx=[62,232,402], yy=[218,169,120]; yy.forEach((y,i)=>{v.g(62,y,402,y); v.t(49,y,['20','50','80'][i],14,i===1?O:N,'end');}); v.l(62,112,62,236,N); v.l(62,236,402,236,N); v.g(232,169,232,236,O); v.g(402,120,402,236,N); v.l(62,218,232,169,B,3); v.l(232,169,402,120,B,3); xx.forEach((x,i)=>{v.dot(x,yy[i],6,i===1?O:B); v.t(x,253,['0 m','1 m','2 m'][i],14,N,'middle');}); v.t(242,151,'Node 1',15,O,'start','bold'); v.t(22,282,'Both segments rise 30 °C per meter, with no kink at node 1.',15);\\n[169,495,821].forEach(y=>fig.arrow([491,y],[509,y],N.ink));\"\n}",
+  "usage": {
+   "input_tokens": 1643,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 2716,
+   "output_tokens_details": {
+    "reasoning_tokens": 511
+   },
+   "total_tokens": 4359,
+   "attribution": {
+    "items": {
+     "msg_0ed9d604ac45faa3016b12c120fce087d283236b3162625c96": {
+      "input_tokens": 122,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 122,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_0ed9d604ac45faa3016b12c130b2dc87d288a169aff1c65889": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 2205,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 2205
+       }
+      ]
+     },
+     "rs_0ed9d604ac45faa3016b12c130b2e087d2aad8e0553f7826a0": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 511
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1519,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "atMs": 55785
+ }
+]

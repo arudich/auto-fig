@@ -1,0 +1,214 @@
+[
+ {
+  "type": "context",
+  "provider": "direct",
+  "model": "gpt-6.2-sol",
+  "revision": "d86094b411f3",
+  "prompt": "{\"recent\": [], \"scene\": [], \"text\": \"A first-order low-pass filter barely attenuates slow inputs. Far above its corner its gain decreases by about 20 dB per decade and phase approaches minus 90 degrees.\", \"drawing_mode\": \"compact\"}",
+  "instructions": "Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a Title Case headline of at most 50 characters, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.\n\nSend one JSON object and stop: {\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Short Title Case Lesson\",\"height\":600,\"program\":\"JavaScript\"}. The renderer shows the headline above the figure, so the program starts with the evidence. Use Unicode in the headline and typeset math with $...$ in body labels.\n\nThe program draws on a canvas 1000 units wide and height units tall (180–1800). x increases rightward and y downward. w and h hold the canvas size. Colors: colors.blue, teal, orange, purple, red, neutral and black each have .ink for marks and text and .fill for tinted areas.\n\nDrawing calls. A color argument is a palette entry such as colors.orange, or its .ink or .fill.\n- fig.text(x,y,label,size,color,anchor,weight) centers the label vertically on y. anchor is \"start\", \"middle\" or \"end\". Pass weight \"bold\" for a title. A character is about 0.55·size wide. A phrase is drawn at size 14 or larger.\n- fig.textBox([left,top,width,height],text,{size,color,weight,align}) wraps and fits text inside its rectangle, centered vertically. align is left, center or right.\n- fig.line(a,b,color,width), fig.arrow(a,b,color) and the dashed fig.guide(a,b,color) join [x,y] points.\n- fig.rect({x,y,width,height,fill,stroke,rx}), fig.circle(x,y,r,color) for a disc, and fig.path(points,stroke,fill,width), where fill \"none\" leaves an open line.\n- const a=fig.box([left,top,width,height],label,color) draws a tinted rounded box with the label fitted inside, and const n=fig.node([x,y],label,color,r) a labeled circle. fig.link(a,b,color,label) draws an arrow between two boxes, nodes or points that stops at their edges, with an optional label beside it.\n- draw(tag,attrs,label) emits one literal SVG shape: path, polygon, polyline, rect, circle, ellipse, line or text.\n\nCharts: const f=fig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],title,xLabel,yLabel,xTicks,yTicks}) draws the heading, grid, ticks and axis labels inside its rectangle, which is at least 180 wide and 135 tall. It returns drawing in data coordinates: f.at(x,y) is the canvas point; f.line, f.arrow, f.guide and f.path take data points; f.curve(fn,lo,hi,color) plots a function; f.step(points,color) holds a value between events; f.band(a,b,lo,hi,fill) shades between two functions or levels. fig.frame([left,top,width,height],[xmin,xmax],[ymin,ymax]) returns the same drawing without axes.\n\nMatched views: add \"views\":[{\"label\":\"Before\"},{\"label\":\"After\"}] with two to four entries to run the program once per view, side by side under each label. Inside the program, view is the current entry, and w and h are the size of one view: w is 446, 288 or 209 for two, three or four views and h is height−36. Place every mark relative to w and h.\n\n3D: const p=fig.space3d([left,top,width,height],[[xmin,ymin,zmin],[xmax,ymax,zmax]]) is an equal-scale projection with p.at(point), p.line(a,b,color,width), p.arrow(a,b,color), p.path(points,stroke,fill) and p.label(point,text,color).\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Match key symbols to the drawing.** When a key explains unfamiliar marks, place each mark beside its short meaning. Give the key a distinct place and use consistent treatment for equivalent entries.\n- **Keep extra annotations that add evidence.** Use one shared explanation when the headings, scale, or marks already show the relationship. Add a repeated label, bracket, or inset when it helps answer an important question that the main view leaves unclear.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n- **Attach every sentence to what it explains.** Put text beside its mark, or inside one framed region with a heading. Keep a text block to two short lines. Leave no paragraph floating in open space.\n- **Give panel titles Title Case and separation.** Write each panel or chart title in Title Case. Separate neighboring titles with a frame, a rule, or clear space. Let text use the room it has.\n- **Keep compared colors far apart.** Give series or states that the reader compares clearly different colors. Never pair red with orange.\n- **Give each color one meaning.** A color names one role in a figure. Text takes that color only when it refers to that mark. Keep red for an error, a loss, or a warning.\n- **Draw computed curves smooth.** Sample a curve from a formula or simulation finely enough that no corner shows. Keep measured data at its own points.\n- **Put an event label on its moment.** Center a label for a moment on its marker line, or tie it to the line with a tick. Use a bracket for a span.\n- **Keep phrases at reading size.** Write a phrase or sentence at size 14 or larger. A single number or symbol can be smaller.\n- **Keep the headline on one line.** Write a headline of at most 50 characters.\n- **Typeset division as a fraction.** In an equation write $\\frac{a}{b}$. Use a slash only between two plain numbers, two single symbols, or units.\n- **State the worked example in plain words.** Say first what the thing is and what the reader will follow. Put each number on the part of the picture it belongs to. Keep a definition that needs symbols for the frame that uses it.\n- **Keep each equation whole and inside its frame.** Give an equation its own line inside its frame. Leave room above and below a sum, an integral or a fraction. Keep it typeset.\n",
+  "local": false,
+  "atMs": 2
+ },
+ {
+  "type": "modelText",
+  "atMs": 6361
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "A Low-Pass Filter Favors Slow Signals",
+   "height": 594,
+   "program": "fig.text(52,29,'Sweep a sine wave through a first-order RC low-pass filter.',22,colors.black,'start','bold'); fig.text(52,59,'Read the output gain and phase at the same input frequency.',17,colors.neutral,'start'); const L=144,R=932,T=121,B=299,U=372,V=515; const x=t=>L+(t+2)*(R-L)/4; const gy=d=>T+(5-d)*(B-T)/49; const py=d=>U+(10-d)*(V-U)/110; const g=t=>-10*Math.log10(1+10**(2*t)); const p=t=>-Math.atan(10**t)*180/Math.PI; fig.rect({x:L,y:T,width:R-L,height:B-T,fill:colors.blue.fill,rx:5}); fig.rect({x:L,y:U,width:R-L,height:V-U,fill:colors.teal.fill,rx:5}); for(let t=-2;t<=2;t++){if(t===0)continue; fig.line([x(t),T],[x(t),B],colors.neutral.fill,1.5); fig.line([x(t),U],[x(t),V],colors.neutral.fill,1.5);} for(const d of [0,-20,-40]){fig.line([L,gy(d)],[R,gy(d)],colors.neutral.fill,1.5); fig.text(L-13,gy(d),String(d).replace('-','−'),15,colors.neutral,'end');} for(const d of [0,-45,-90]){fig.line([L,py(d)],[R,py(d)],colors.neutral.fill,1.5); fig.text(L-13,py(d),String(d).replace('-','−')+'°',15,colors.neutral,'end');} fig.guide([x(0),111],[x(0),V],colors.purple); fig.text(x(0),96,'100 Hz Corner',17,colors.purple,'middle','bold'); fig.text(L,96,'Gain (dB)',20,colors.blue,'start','bold'); fig.text(L,350,'Phase (°)',20,colors.teal,'start','bold'); const gain=[],phase=[]; for(let i=0;i<=400;i++){const t=-2+i/100; gain.push([x(t),gy(g(t))]); phase.push([x(t),py(p(t))]);} fig.path(gain,colors.blue,'none',3.5); fig.path(phase,colors.teal,'none',3.5); fig.circle(x(0),gy(g(0)),5.5,colors.purple); fig.circle(x(0),py(p(0)),5.5,colors.purple); fig.text(x(0)-16,gy(g(0))+16,'−3 dB',17,colors.purple,'end','bold'); fig.text(x(0)-16,py(-45)+15,'−45°',17,colors.purple,'end','bold'); fig.text(168,169,'Almost No Attenuation',17,colors.blue,'start'); fig.text(168,409,'Almost No Phase Lag',17,colors.teal,'start'); const xa=x(1),xb=x(2),ya=gy(g(1)),yb=gy(g(2)); fig.guide([xa,ya],[xb,ya],colors.blue); fig.guide([xb,ya],[xb,yb],colors.blue); fig.circle(xa,ya,4,colors.blue); fig.circle(xb,yb,4,colors.blue); fig.text((xa+xb)/2,ya-15,'≈ −20 dB per decade',17,colors.blue,'middle','bold'); fig.text(906,468,'Approaches −90°',17,colors.teal,'end','bold'); fig.line([L,V],[R,V],colors.neutral,1); const ticks=['1','10','100','1k','10k']; for(let i=0;i<5;i++){const xx=x(i-2); fig.line([xx,V],[xx,V+6],i===2?colors.purple:colors.neutral,1.5); fig.text(xx,540,ticks[i],16,i===2?colors.purple:colors.neutral,'middle',i===2?'bold':undefined);} fig.text((L+R)/2,571,'Input Frequency (Hz, Log Scale)',17,colors.black,'middle');",
+   "title": ""
+  },
+  "renderMs": 169.15666699998155,
+  "atMs": 26103
+ },
+ {
+  "type": "retry",
+  "hard": [],
+  "soft": [
+   "A line or curve passes through the label \"Almost No Attenuation\". Move the label off the line.",
+   "A line or curve passes through the label \"Almost No Phase Lag\". Move the label off the line."
+  ],
+  "state": "started",
+  "atMs": 26106
+ },
+ {
+  "type": "modelText",
+  "atMs": 30901
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "A Low-Pass Filter Favors Slow Signals",
+   "height": 594,
+   "program": "fig.text(52,29,'Sweep a sine wave through a first-order RC low-pass filter.',22,colors.black,'start','bold'); fig.text(52,59,'Read the output gain and phase at the same input frequency.',17,colors.neutral,'start'); const L=144,R=932,T=121,B=299,U=372,V=515; const x=t=>L+(t+2)*(R-L)/4; const gy=d=>T+(5-d)*(B-T)/49; const py=d=>U+(10-d)*(V-U)/110; const g=t=>-10*Math.log10(1+10**(2*t)); const p=t=>-Math.atan(10**t)*180/Math.PI; fig.rect({x:L,y:T,width:R-L,height:B-T,fill:colors.blue.fill,rx:5}); fig.rect({x:L,y:U,width:R-L,height:V-U,fill:colors.teal.fill,rx:5}); for(let t=-2;t<=2;t++){if(t===0)continue; fig.line([x(t),T],[x(t),B],colors.neutral.fill,1.5); fig.line([x(t),U],[x(t),V],colors.neutral.fill,1.5);} for(const d of [0,-20,-40]){fig.line([L,gy(d)],[R,gy(d)],colors.neutral.fill,1.5); fig.text(L-13,gy(d),String(d).replace('-','−'),15,colors.neutral,'end');} for(const d of [0,-45,-90]){fig.line([L,py(d)],[R,py(d)],colors.neutral.fill,1.5); fig.text(L-13,py(d),String(d).replace('-','−')+'°',15,colors.neutral,'end');} fig.guide([x(0),111],[x(0),V],colors.purple); fig.text(x(0),96,'100 Hz Corner',17,colors.purple,'middle','bold'); fig.text(L,96,'Gain (dB)',20,colors.blue,'start','bold'); fig.text(L,350,'Phase (°)',20,colors.teal,'start','bold'); const gain=[],phase=[]; for(let i=0;i<=400;i++){const t=-2+i/100; gain.push([x(t),gy(g(t))]); phase.push([x(t),py(p(t))]);} fig.path(gain,colors.blue,'none',3.5); fig.path(phase,colors.teal,'none',3.5); fig.circle(x(0),gy(g(0)),5.5,colors.purple); fig.circle(x(0),py(p(0)),5.5,colors.purple); fig.text(x(0)-16,gy(g(0))+16,'−3 dB',17,colors.purple,'end','bold'); fig.text(x(0)-16,py(-45)+15,'−45°',17,colors.purple,'end','bold'); fig.text(154,171,'Almost No Attenuation',15,colors.blue,'start'); fig.text(154,413,'Almost No Phase Lag',15,colors.teal,'start'); const xa=x(1),xb=x(2),ya=gy(g(1)),yb=gy(g(2)); fig.guide([xa,ya],[xb,ya],colors.blue); fig.guide([xb,ya],[xb,yb],colors.blue); fig.circle(xa,ya,4,colors.blue); fig.circle(xb,yb,4,colors.blue); fig.text((xa+xb)/2,ya-15,'≈ −20 dB per decade',17,colors.blue,'middle','bold'); fig.text(906,468,'Approaches −90°',17,colors.teal,'end','bold'); fig.line([L,V],[R,V],colors.neutral,1); const ticks=['1','10','100','1k','10k']; for(let i=0;i<5;i++){const xx=x(i-2); fig.line([xx,V],[xx,V+6],i===2?colors.purple:colors.neutral,1.5); fig.text(xx,540,ticks[i],16,i===2?colors.purple:colors.neutral,'middle',i===2?'bold':undefined);} fig.text((L+R)/2,571,'Input Frequency (Hz, Log Scale)',17,colors.black,'middle');",
+   "title": ""
+  },
+  "renderMs": 165.51333399999635,
+  "redraw": true,
+  "atMs": 33814
+ },
+ {
+  "type": "retry",
+  "hard": [],
+  "soft": [
+   "A line or curve passes through the label \"Almost No Attenuation\". Move the label off the line.",
+   "A line or curve passes through the label \"Almost No Phase Lag\". Move the label off the line."
+  ],
+  "state": "finished",
+  "kept": "retry",
+  "usage": {
+   "input_tokens": 2982,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 290,
+   "output_tokens_details": {
+    "reasoning_tokens": 147
+   },
+   "total_tokens": 3272,
+   "attribution": {
+    "items": {
+     "msg_00ff94888b7675b1016b12c1999bd487d2959e6a9ace6508df": {
+      "input_tokens": 1132,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 1132,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_00ff94888b7675b1016b12c19e14cc87d285bbf902bcd22b34": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 143,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 143
+       }
+      ]
+     },
+     "rs_00ff94888b7675b1016b12c19e14d087d2b84284b2f64f0232": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 147
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1848,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "before": {
+   "hard": 0,
+   "soft": 2
+  },
+  "after": {
+   "hard": 0,
+   "soft": 0
+  },
+  "prompt": "{\"recent\": [\"A line or curve passes through the label \\\"Almost No Attenuation\\\". Move the label off the line.\", \"A line or curve passes through the label \\\"Almost No Phase Lag\\\". Move the label off the line.\"], \"scene\": [{\"op\": \"panel\", \"id\": \"main\", \"kind\": \"vector\", \"headline\": \"A Low-Pass Filter Favors Slow Signals\", \"height\": 594, \"program\": \"fig.text(52,29,'Sweep a sine wave through a first-order RC low-pass filter.',22,colors.black,'start','bold'); fig.text(52,59,'Read the output gain and phase at the same input frequency.',17,colors.neutral,'start'); const L=144,R=932,T=121,B=299,U=372,V=515; const x=t=>L+(t+2)*(R-L)/4; const gy=d=>T+(5-d)*(B-T)/49; const py=d=>U+(10-d)*(V-U)/110; const g=t=>-10*Math.log10(1+10**(2*t)); const p=t=>-Math.atan(10**t)*180/Math.PI; fig.rect({x:L,y:T,width:R-L,height:B-T,fill:colors.blue.fill,rx:5}); fig.rect({x:L,y:U,width:R-L,height:V-U,fill:colors.teal.fill,rx:5}); for(let t=-2;t<=2;t++){if(t===0)continue; fig.line([x(t),T],[x(t),B],colors.neutral.fill,1.5); fig.line([x(t),U],[x(t),V],colors.neutral.fill,1.5);} for(const d of [0,-20,-40]){fig.line([L,gy(d)],[R,gy(d)],colors.neutral.fill,1.5); fig.text(L-13,gy(d),String(d).replace('-','−'),15,colors.neutral,'end');} for(const d of [0,-45,-90]){fig.line([L,py(d)],[R,py(d)],colors.neutral.fill,1.5); fig.text(L-13,py(d),String(d).replace('-','−')+'°',15,colors.neutral,'end');} fig.guide([x(0),111],[x(0),V],colors.purple); fig.text(x(0),96,'100 Hz Corner',17,colors.purple,'middle','bold'); fig.text(L,96,'Gain (dB)',20,colors.blue,'start','bold'); fig.text(L,350,'Phase (°)',20,colors.teal,'start','bold'); const gain=[],phase=[]; for(let i=0;i<=400;i++){const t=-2+i/100; gain.push([x(t),gy(g(t))]); phase.push([x(t),py(p(t))]);} fig.path(gain,colors.blue,'none',3.5); fig.path(phase,colors.teal,'none',3.5); fig.circle(x(0),gy(g(0)),5.5,colors.purple); fig.circle(x(0),py(p(0)),5.5,colors.purple); fig.text(x(0)-16,gy(g(0))+16,'−3 dB',17,colors.purple,'end','bold'); fig.text(x(0)-16,py(-45)+15,'−45°',17,colors.purple,'end','bold'); fig.text(168,169,'Almost No Attenuation',17,colors.blue,'start'); fig.text(168,409,'Almost No Phase Lag',17,colors.teal,'start'); const xa=x(1),xb=x(2),ya=gy(g(1)),yb=gy(g(2)); fig.guide([xa,ya],[xb,ya],colors.blue); fig.guide([xb,ya],[xb,yb],colors.blue); fig.circle(xa,ya,4,colors.blue); fig.circle(xb,yb,4,colors.blue); fig.text((xa+xb)/2,ya-15,'≈ −20 dB per decade',17,colors.blue,'middle','bold'); fig.text(906,468,'Approaches −90°',17,colors.teal,'end','bold'); fig.line([L,V],[R,V],colors.neutral,1); const ticks=['1','10','100','1k','10k']; for(let i=0;i<5;i++){const xx=x(i-2); fig.line([xx,V],[xx,V+6],i===2?colors.purple:colors.neutral,1.5); fig.text(xx,540,ticks[i],16,i===2?colors.purple:colors.neutral,'middle',i===2?'bold':undefined);} fig.text((L+R)/2,571,'Input Frequency (Hz, Log Scale)',17,colors.black,'middle');\", \"title\": \"\"}], \"text\": \"The machine check found the defects listed in recent. Correct them and send the complete figure again. Keep the parts that work.\", \"originalObjective\": \"A first-order low-pass filter barely attenuates slow inputs. Far above its corner its gain decreases by about 20 dB per decade and phase approaches minus 90 degrees.\", \"drawing_mode\": \"compact\"}",
+  "output": "{\n  \"op\": \"editVector\",\n  \"id\": \"main\",\n  \"edits\": [\n    {\n      \"find\": \"fig.text(168,169,'Almost No Attenuation',17,colors.blue,'start');\",\n      \"put\": \"fig.text(154,171,'Almost No Attenuation',15,colors.blue,'start');\"\n    },\n    {\n      \"find\": \"fig.text(168,409,'Almost No Phase Lag',17,colors.teal,'start');\",\n      \"put\": \"fig.text(154,413,'Almost No Phase Lag',15,colors.teal,'start');\"\n    }\n  ]\n}",
+  "atMs": 33814
+ },
+ {
+  "type": "done",
+  "charsPerSecond": 134,
+  "atMs": 33814
+ },
+ {
+  "type": "record",
+  "output": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"A Low-Pass Filter Favors Slow Signals\",\"height\":594,\"program\":\"fig.text(52,29,'Sweep a sine wave through a first-order RC low-pass filter.',22,colors.black,'start','bold'); fig.text(52,59,'Read the output gain and phase at the same input frequency.',17,colors.neutral,'start'); const L=144,R=932,T=121,B=299,U=372,V=515; const x=t=>L+(t+2)*(R-L)/4; const gy=d=>T+(5-d)*(B-T)/49; const py=d=>U+(10-d)*(V-U)/110; const g=t=>-10*Math.log10(1+10**(2*t)); const p=t=>-Math.atan(10**t)*180/Math.PI; fig.rect({x:L,y:T,width:R-L,height:B-T,fill:colors.blue.fill,rx:5}); fig.rect({x:L,y:U,width:R-L,height:V-U,fill:colors.teal.fill,rx:5}); for(let t=-2;t<=2;t++){if(t===0)continue; fig.line([x(t),T],[x(t),B],colors.neutral.fill,1.5); fig.line([x(t),U],[x(t),V],colors.neutral.fill,1.5);} for(const d of [0,-20,-40]){fig.line([L,gy(d)],[R,gy(d)],colors.neutral.fill,1.5); fig.text(L-13,gy(d),String(d).replace('-','−'),15,colors.neutral,'end');} for(const d of [0,-45,-90]){fig.line([L,py(d)],[R,py(d)],colors.neutral.fill,1.5); fig.text(L-13,py(d),String(d).replace('-','−')+'°',15,colors.neutral,'end');} fig.guide([x(0),111],[x(0),V],colors.purple); fig.text(x(0),96,'100 Hz Corner',17,colors.purple,'middle','bold'); fig.text(L,96,'Gain (dB)',20,colors.blue,'start','bold'); fig.text(L,350,'Phase (°)',20,colors.teal,'start','bold'); const gain=[],phase=[]; for(let i=0;i<=400;i++){const t=-2+i/100; gain.push([x(t),gy(g(t))]); phase.push([x(t),py(p(t))]);} fig.path(gain,colors.blue,'none',3.5); fig.path(phase,colors.teal,'none',3.5); fig.circle(x(0),gy(g(0)),5.5,colors.purple); fig.circle(x(0),py(p(0)),5.5,colors.purple); fig.text(x(0)-16,gy(g(0))+16,'−3 dB',17,colors.purple,'end','bold'); fig.text(x(0)-16,py(-45)+15,'−45°',17,colors.purple,'end','bold'); fig.text(168,169,'Almost No Attenuation',17,colors.blue,'start'); fig.text(168,409,'Almost No Phase Lag',17,colors.teal,'start'); const xa=x(1),xb=x(2),ya=gy(g(1)),yb=gy(g(2)); fig.guide([xa,ya],[xb,ya],colors.blue); fig.guide([xb,ya],[xb,yb],colors.blue); fig.circle(xa,ya,4,colors.blue); fig.circle(xb,yb,4,colors.blue); fig.text((xa+xb)/2,ya-15,'≈ −20 dB per decade',17,colors.blue,'middle','bold'); fig.text(906,468,'Approaches −90°',17,colors.teal,'end','bold'); fig.line([L,V],[R,V],colors.neutral,1); const ticks=['1','10','100','1k','10k']; for(let i=0;i<5;i++){const xx=x(i-2); fig.line([xx,V],[xx,V+6],i===2?colors.purple:colors.neutral,1.5); fig.text(xx,540,ticks[i],16,i===2?colors.purple:colors.neutral,'middle',i===2?'bold':undefined);} fig.text((L+R)/2,571,'Input Frequency (Hz, Log Scale)',17,colors.black,'middle');\"}",
+  "usage": {
+   "input_tokens": 1580,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 1238,
+   "output_tokens_details": {
+    "reasoning_tokens": 251
+   },
+   "total_tokens": 2818,
+   "attribution": {
+    "items": {
+     "msg_0d2cffbc0abf10a4016b12c17f989c87d280a39d4c3e996927": {
+      "input_tokens": 59,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 59,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_0d2cffbc0abf10a4016b12c18580b887d2834508e0e1d5d06c": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 987,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 987
+       }
+      ]
+     },
+     "rs_0d2cffbc0abf10a4016b12c18580bc87d2980da2ca9410df23": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 251
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1519,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "atMs": 33814
+ }
+]

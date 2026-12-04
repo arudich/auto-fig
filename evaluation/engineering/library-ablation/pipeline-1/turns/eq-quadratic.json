@@ -1,0 +1,114 @@
+[
+ {
+  "type": "context",
+  "provider": "direct",
+  "model": "gpt-6.2-sol",
+  "revision": "d86094b411f3",
+  "prompt": "{\"recent\": [], \"scene\": [], \"text\": \"Make a storyboard that derives the quadratic formula by completing the square with areas. Start from x² + bx = c as a square and a rectangle, rearrange the pieces, add the missing corner, and solve for x. Then show where the general formula for ax² + bx + c = 0 comes from. Use as many frames and rows as the story needs. Give each equation a picture that shows why it is true, and make each frame show what changed and why it matters. Carry one worked example with concrete numbers beside the general symbols.\", \"drawing_mode\": \"compact\"}",
+  "instructions": "Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a Title Case headline of at most 50 characters, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.\n\nSend one JSON object and stop: {\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Short Title Case Lesson\",\"height\":600,\"program\":\"JavaScript\"}. The renderer shows the headline above the figure, so the program starts with the evidence. Use Unicode in the headline and typeset math with $...$ in body labels.\n\nThe program draws on a canvas 1000 units wide and height units tall (180–1800). x increases rightward and y downward. w and h hold the canvas size. Colors: colors.blue, teal, orange, purple, red, neutral and black each have .ink for marks and text and .fill for tinted areas.\n\nDrawing calls. A color argument is a palette entry such as colors.orange, or its .ink or .fill.\n- fig.text(x,y,label,size,color,anchor,weight) centers the label vertically on y. anchor is \"start\", \"middle\" or \"end\". Pass weight \"bold\" for a title. A character is about 0.55·size wide. A phrase is drawn at size 14 or larger.\n- fig.textBox([left,top,width,height],text,{size,color,weight,align}) wraps and fits text inside its rectangle, centered vertically. align is left, center or right.\n- fig.line(a,b,color,width), fig.arrow(a,b,color) and the dashed fig.guide(a,b,color) join [x,y] points.\n- fig.rect({x,y,width,height,fill,stroke,rx}), fig.circle(x,y,r,color) for a disc, and fig.path(points,stroke,fill,width), where fill \"none\" leaves an open line.\n- const a=fig.box([left,top,width,height],label,color) draws a tinted rounded box with the label fitted inside, and const n=fig.node([x,y],label,color,r) a labeled circle. fig.link(a,b,color,label) draws an arrow between two boxes, nodes or points that stops at their edges, with an optional label beside it.\n- draw(tag,attrs,label) emits one literal SVG shape: path, polygon, polyline, rect, circle, ellipse, line or text.\n\nCharts: const f=fig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],title,xLabel,yLabel,xTicks,yTicks}) draws the heading, grid, ticks and axis labels inside its rectangle, which is at least 180 wide and 135 tall. It returns drawing in data coordinates: f.at(x,y) is the canvas point; f.line, f.arrow, f.guide and f.path take data points; f.curve(fn,lo,hi,color) plots a function; f.step(points,color) holds a value between events; f.band(a,b,lo,hi,fill) shades between two functions or levels. fig.frame([left,top,width,height],[xmin,xmax],[ymin,ymax]) returns the same drawing without axes.\n\nMatched views: add \"views\":[{\"label\":\"Before\"},{\"label\":\"After\"}] with two to four entries to run the program once per view, side by side under each label. Inside the program, view is the current entry, and w and h are the size of one view: w is 446, 288 or 209 for two, three or four views and h is height−36. Place every mark relative to w and h.\n\n3D: const p=fig.space3d([left,top,width,height],[[xmin,ymin,zmin],[xmax,ymax,zmax]]) is an equal-scale projection with p.at(point), p.line(a,b,color,width), p.arrow(a,b,color), p.path(points,stroke,fill) and p.label(point,text,color).\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Match key symbols to the drawing.** When a key explains unfamiliar marks, place each mark beside its short meaning. Give the key a distinct place and use consistent treatment for equivalent entries.\n- **Keep extra annotations that add evidence.** Use one shared explanation when the headings, scale, or marks already show the relationship. Add a repeated label, bracket, or inset when it helps answer an important question that the main view leaves unclear.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n- **Attach every sentence to what it explains.** Put text beside its mark, or inside one framed region with a heading. Keep a text block to two short lines. Leave no paragraph floating in open space.\n- **Give panel titles Title Case and separation.** Write each panel or chart title in Title Case. Separate neighboring titles with a frame, a rule, or clear space. Let text use the room it has.\n- **Keep compared colors far apart.** Give series or states that the reader compares clearly different colors. Never pair red with orange.\n- **Give each color one meaning.** A color names one role in a figure. Text takes that color only when it refers to that mark. Keep red for an error, a loss, or a warning.\n- **Draw computed curves smooth.** Sample a curve from a formula or simulation finely enough that no corner shows. Keep measured data at its own points.\n- **Put an event label on its moment.** Center a label for a moment on its marker line, or tie it to the line with a tick. Use a bracket for a span.\n- **Keep phrases at reading size.** Write a phrase or sentence at size 14 or larger. A single number or symbol can be smaller.\n- **Keep the headline on one line.** Write a headline of at most 50 characters.\n- **Typeset division as a fraction.** In an equation write $\\frac{a}{b}$. Use a slash only between two plain numbers, two single symbols, or units.\n- **State the worked example in plain words.** Say first what the thing is and what the reader will follow. Put each number on the part of the picture it belongs to. Keep a definition that needs symbols for the frame that uses it.\n- **Keep each equation whole and inside its frame.** Give an equation its own line inside its frame. Leave room above and below a sum, an integral or a fraction. Keep it typeset.\n",
+  "local": false,
+  "atMs": 2
+ },
+ {
+  "type": "modelText",
+  "atMs": 23463
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "From Square Areas to the Quadratic Formula",
+   "height": 1300,
+   "program": "const B=colors.blue,E=colors.teal,O=colors.orange,P=colors.purple,N=colors.neutral,K=colors.black; const R=String.raw;\nconst T=(x,y,s,z=16,c=K,a='middle',bold=false)=>fig.text(x,y,s,z,c.ink,a,bold?'bold':undefined); const M=(x,y,s,z=19,c=K,a='middle')=>T(x,y,'$'+s+'$',z,c,a); const rect=(x,y,width,height,c,rx=0)=>fig.rect({x,y,width,height,fill:c.fill,stroke:c.ink,rx});\nfunction row(y,h,n,title,note){fig.rect({x:24,y,width:952,height:h,fill:'#ffffff',stroke:N.fill,rx:10});fig.line([25,y+34],[975,y+34],N.fill,1);fig.line([500,y+35],[500,y+h-1],N.fill,1);T(43,y+17,n,15,P,'start',true);T(76,y+17,title,17,K,'start',true);if(note)T(954,y+17,note,14,N,'end');}\nfunction br(x,y,l,label){fig.line([x,y],[x+l,y],N.ink,1);fig.line([x,y-3],[x,y+3],N.ink,1);fig.line([x+l,y-3],[x+l,y+3],N.ink,1);M(x+l/2,y-9,label,14);}\nT(42,19,'General Areas',19,K,'start',true);T(42,42,'Draw positive lengths first; then solve algebraically.',14,N,'start');T(520,19,'Worked Example',19,K,'start',true);T(520,42,'Follow a square and a strip with total area 7.',14,N,'start');\nrow(58,151,'01','Start With Two Pieces','Area = side × side');\nfunction start(x,y,s,q,ex){rect(x,y,s,s,B);rect(x+s,y,2*q,s,E);br(x,y-5,s,ex?'1':'x');br(x+s,y-5,2*q,ex?'6':'b');M(x-10,y+s/2,ex?'1':'x',14,K,'end');M(x+s/2,y+s/2,ex?'1':'x^2',16,B);M(x+s+q,y+s/2,ex?'6':'bx',16,E);}\nstart(187,130,49,33,false);start(663,136,23,69,true);M(262,192,'x^2+bx=c');M(738,192,'x^2+6x=7');\nrow(218,151,'02','Split, Turn, and Slide','Moving a piece does not change its area.');\nfunction L(x,y,s,q,ex,add){rect(x,y,s,s,B);rect(x+s,y,q,s,E);rect(x,y+s,s,q,E);if(add){rect(x+s,y+s,q,q,O);}else{fig.guide([x+s+q,y+s],[x+s+q,y+s+q],O.ink);fig.guide([x+s,y+s+q],[x+s+q,y+s+q],O.ink);} M(x+s/2,y+s/2,ex?'1':'x^2',15,B);if(ex){M(x+s+q/2,y+s/2,'3',15,E);M(x+s/2,y+s+q/2,'3',15,E);} }\nfunction split(x,y,s,q,ex){L(x,y,s,q,ex,false);br(x+s,y-4,q,ex?'3':R`\\frac b2`);const sx=x+s+2*q;fig.rect({x:x+s+q,y,width:q,height:s,fill:'none',stroke:E.ink,rx:0});fig.path([[sx+5,y+s/2],[sx+14,y+s/2],[sx+14,y+s+q+11],[x+s/2,y+s+q+11]],E.ink,'none',1.4);fig.arrow([x+s/2,y+s+q+11],[x+s/2,y+s+q+1],E.ink);}\nsplit(77,288,43,28,false);split(543,280,20,53,true);M(355,307,R`x^2+2(x\\cdot\\frac b2)=c`,17);M(829,307,R`1+3+3=7`,18);T(355,337,'Two equal strip halves',14,E);T(829,337,'Two pieces of area 3',14,E);\nrow(378,181,'03','Add the Missing Corner','Add the same area to both sides.');\nfunction complete(x,y,s,q,ex,center){L(x,y,s,q,ex,true);br(x,y-5,s+q,ex?'x+3':R`x+\\frac b2`);M(x+s+q/2,y+s+q/2,ex?'9':R`(\\frac b2)^2`,ex?17:14,O);fig.arrow([x+s+q+36,y+s+q/2],[x+s+q+4,y+s+q/2],O.ink);T(x+s+q+43,y+s+q/2,'Missing Corner',14,O,'start',true);M(center,536,ex?'(x+3)^2=7+9=16':R`(x+\\frac b2)^2=c+(\\frac b2)^2`,19);}\ncomplete(132,445,44,29,false,262);complete(603,438,23,69,true,738);\nrow(568,161,'04','Take Both Square Roots','Two signed shifts can have the same square.');\nfunction axis(l,y,r,mid,lo,hi,span){const c=(l+r)/2;fig.arrow([l,y],[r,y],N.ink);for(const x of [c-span,c,c+span])fig.line([x,y-5],[x,y+5],N.ink,1.2);fig.arrow([c-5,y-13],[c-span,y-13],P.ink);fig.arrow([c+5,y-13],[c+span,y-13],P.ink);fig.circle(c-span,y,4,P.ink);fig.circle(c+span,y,4,P.ink);M(c,y+16,mid,15);M(c-span,y+16,lo,15,P);M(c+span,y+16,hi,15,P);}\nM(262,616,R`r=\\sqrt{c+(\\frac b2)^2}`,16,P);M(738,616,R`r=\\sqrt{16}=4`,16,P);axis(82,654,442,R`-\\frac b2`,R`-\\frac b2-r`,R`-\\frac b2+r`,104);axis(558,654,918,'-3','-7','1',104);M(262,706,R`x=-\\frac b2\\pm\\sqrt{c+(\\frac b2)^2}`,19);M(738,706,R`x=-3\\pm4\\quad\\Rightarrow\\quad x=-7\\;\\mathrm{or}\\;1`,19);\nrow(738,153,'05','Put Any Quadratic in Area Form','From here on, a ≠ 0.');\nfunction norm(c,ex){M(c,788,ex?'2x^2+12x-14=0':'ax^2+bx+c=0',20);fig.arrow([c,803],[c,841],P.ink);T(c+16,814,'Move the constant right',14,P,'start');T(c+16,833,ex?'Divide by 2':'Divide by a',14,P,'start');M(c,865,ex?'x^2+6x=7':R`x^2+\\frac ba x=-\\frac ca`,20);}\nnorm(262,false);norm(738,true);\nrow(900,193,'06','Use the Same Missing Corner','Then multiply the square equation to clear fractions.');\nfunction scale(c,ex){const x=c-150,y=949;rect(x,y+13,33,33,B);rect(x+23,y+36,10,10,O);rect(x+243,y,58,58,B);rect(x+283,y+40,18,18,O);fig.arrow([x+46,y+30],[x+230,y+30],P.ink);M(x+138,y+16,ex?R`\\times16`:R`\\times4a^2`,16,P);M(x+16,y+73,ex?'x+3':R`x+\\frac{b}{2a}`,15);M(x+272,y+73,ex?'4x+12':'2ax+b',15);M(c,1049,ex?R`(x+3)^2=7+9`:R`(x+\\frac{b}{2a})^2=-\\frac ca+\\frac{b^2}{4a^2}`,18);M(c,1077,ex?R`(4x+12)^2=144+112=256`:R`(2ax+b)^2=b^2-4ac`,20);}\nscale(262,false);scale(738,true);\nrow(1102,181,'07','Read Off the Quadratic Formula','Both signs solve the square equation.');\nM(262,1151,R`u=2ax+b,\\quad D=b^2-4ac`,17);M(738,1151,R`u=4x+12,\\quad D=256`,17);axis(82,1183,442,'0',R`-\\sqrt D`,R`+\\sqrt D`,104);axis(558,1183,918,'0','-16','+16',104);M(450,1183,'u',14,N);M(926,1183,'u',14,N);M(262,1230,R`x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}`,23);M(738,1230,R`x=\\frac{-12\\pm16}{4}=-7\\;\\mathrm{or}\\;1`,21);T(262,1265,'D = 0: one real root.  D < 0: no real roots.',14,N);T(738,1265,'The area picture shows 1; the other sign gives −7.',14,N);",
+   "title": ""
+  },
+  "renderMs": 350.27629200000376,
+  "atMs": 71745
+ },
+ {
+  "type": "done",
+  "charsPerSecond": 109,
+  "atMs": 71772
+ },
+ {
+  "type": "record",
+  "output": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"From Square Areas to the Quadratic Formula\",\n  \"height\": 1300,\n  \"program\": \"const B=colors.blue,E=colors.teal,O=colors.orange,P=colors.purple,N=colors.neutral,K=colors.black; const R=String.raw;\\nconst T=(x,y,s,z=16,c=K,a='middle',bold=false)=>fig.text(x,y,s,z,c.ink,a,bold?'bold':undefined); const M=(x,y,s,z=19,c=K,a='middle')=>T(x,y,'$'+s+'$',z,c,a); const rect=(x,y,width,height,c,rx=0)=>fig.rect({x,y,width,height,fill:c.fill,stroke:c.ink,rx});\\nfunction row(y,h,n,title,note){fig.rect({x:24,y,width:952,height:h,fill:'#ffffff',stroke:N.fill,rx:10});fig.line([25,y+34],[975,y+34],N.fill,1);fig.line([500,y+35],[500,y+h-1],N.fill,1);T(43,y+17,n,15,P,'start',true);T(76,y+17,title,17,K,'start',true);if(note)T(954,y+17,note,14,N,'end');}\\nfunction br(x,y,l,label){fig.line([x,y],[x+l,y],N.ink,1);fig.line([x,y-3],[x,y+3],N.ink,1);fig.line([x+l,y-3],[x+l,y+3],N.ink,1);M(x+l/2,y-9,label,14);}\\nT(42,19,'General Areas',19,K,'start',true);T(42,42,'Draw positive lengths first; then solve algebraically.',14,N,'start');T(520,19,'Worked Example',19,K,'start',true);T(520,42,'Follow a square and a strip with total area 7.',14,N,'start');\\nrow(58,151,'01','Start With Two Pieces','Area = side × side');\\nfunction start(x,y,s,q,ex){rect(x,y,s,s,B);rect(x+s,y,2*q,s,E);br(x,y-5,s,ex?'1':'x');br(x+s,y-5,2*q,ex?'6':'b');M(x-10,y+s/2,ex?'1':'x',14,K,'end');M(x+s/2,y+s/2,ex?'1':'x^2',16,B);M(x+s+q,y+s/2,ex?'6':'bx',16,E);}\\nstart(187,130,49,33,false);start(663,136,23,69,true);M(262,192,'x^2+bx=c');M(738,192,'x^2+6x=7');\\nrow(218,151,'02','Split, Turn, and Slide','Moving a piece does not change its area.');\\nfunction L(x,y,s,q,ex,add){rect(x,y,s,s,B);rect(x+s,y,q,s,E);rect(x,y+s,s,q,E);if(add){rect(x+s,y+s,q,q,O);}else{fig.guide([x+s+q,y+s],[x+s+q,y+s+q],O.ink);fig.guide([x+s,y+s+q],[x+s+q,y+s+q],O.ink);} M(x+s/2,y+s/2,ex?'1':'x^2',15,B);if(ex){M(x+s+q/2,y+s/2,'3',15,E);M(x+s/2,y+s+q/2,'3',15,E);} }\\nfunction split(x,y,s,q,ex){L(x,y,s,q,ex,false);br(x+s,y-4,q,ex?'3':R`\\\\frac b2`);const sx=x+s+2*q;fig.rect({x:x+s+q,y,width:q,height:s,fill:'none',stroke:E.ink,rx:0});fig.path([[sx+5,y+s/2],[sx+14,y+s/2],[sx+14,y+s+q+11],[x+s/2,y+s+q+11]],E.ink,'none',1.4);fig.arrow([x+s/2,y+s+q+11],[x+s/2,y+s+q+1],E.ink);}\\nsplit(77,288,43,28,false);split(543,280,20,53,true);M(355,307,R`x^2+2(x\\\\cdot\\\\frac b2)=c`,17);M(829,307,R`1+3+3=7`,18);T(355,337,'Two equal strip halves',14,E);T(829,337,'Two pieces of area 3',14,E);\\nrow(378,181,'03','Add the Missing Corner','Add the same area to both sides.');\\nfunction complete(x,y,s,q,ex,center){L(x,y,s,q,ex,true);br(x,y-5,s+q,ex?'x+3':R`x+\\\\frac b2`);M(x+s+q/2,y+s+q/2,ex?'9':R`(\\\\frac b2)^2`,ex?17:14,O);fig.arrow([x+s+q+36,y+s+q/2],[x+s+q+4,y+s+q/2],O.ink);T(x+s+q+43,y+s+q/2,'Missing Corner',14,O,'start',true);M(center,536,ex?'(x+3)^2=7+9=16':R`(x+\\\\frac b2)^2=c+(\\\\frac b2)^2`,19);}\\ncomplete(132,445,44,29,false,262);complete(603,438,23,69,true,738);\\nrow(568,161,'04','Take Both Square Roots','Two signed shifts can have the same square.');\\nfunction axis(l,y,r,mid,lo,hi,span){const c=(l+r)/2;fig.arrow([l,y],[r,y],N.ink);for(const x of [c-span,c,c+span])fig.line([x,y-5],[x,y+5],N.ink,1.2);fig.arrow([c-5,y-13],[c-span,y-13],P.ink);fig.arrow([c+5,y-13],[c+span,y-13],P.ink);fig.circle(c-span,y,4,P.ink);fig.circle(c+span,y,4,P.ink);M(c,y+16,mid,15);M(c-span,y+16,lo,15,P);M(c+span,y+16,hi,15,P);}\\nM(262,616,R`r=\\\\sqrt{c+(\\\\frac b2)^2}`,16,P);M(738,616,R`r=\\\\sqrt{16}=4`,16,P);axis(82,654,442,R`-\\\\frac b2`,R`-\\\\frac b2-r`,R`-\\\\frac b2+r`,104);axis(558,654,918,'-3','-7','1',104);M(262,706,R`x=-\\\\frac b2\\\\pm\\\\sqrt{c+(\\\\frac b2)^2}`,19);M(738,706,R`x=-3\\\\pm4\\\\quad\\\\Rightarrow\\\\quad x=-7\\\\;\\\\mathrm{or}\\\\;1`,19);\\nrow(738,153,'05','Put Any Quadratic in Area Form','From here on, a ≠ 0.');\\nfunction norm(c,ex){M(c,788,ex?'2x^2+12x-14=0':'ax^2+bx+c=0',20);fig.arrow([c,803],[c,841],P.ink);T(c+16,814,'Move the constant right',14,P,'start');T(c+16,833,ex?'Divide by 2':'Divide by a',14,P,'start');M(c,865,ex?'x^2+6x=7':R`x^2+\\\\frac ba x=-\\\\frac ca`,20);}\\nnorm(262,false);norm(738,true);\\nrow(900,193,'06','Use the Same Missing Corner','Then multiply the square equation to clear fractions.');\\nfunction scale(c,ex){const x=c-150,y=949;rect(x,y+13,33,33,B);rect(x+23,y+36,10,10,O);rect(x+243,y,58,58,B);rect(x+283,y+40,18,18,O);fig.arrow([x+46,y+30],[x+230,y+30],P.ink);M(x+138,y+16,ex?R`\\\\times16`:R`\\\\times4a^2`,16,P);M(x+16,y+73,ex?'x+3':R`x+\\\\frac{b}{2a}`,15);M(x+272,y+73,ex?'4x+12':'2ax+b',15);M(c,1049,ex?R`(x+3)^2=7+9`:R`(x+\\\\frac{b}{2a})^2=-\\\\frac ca+\\\\frac{b^2}{4a^2}`,18);M(c,1077,ex?R`(4x+12)^2=144+112=256`:R`(2ax+b)^2=b^2-4ac`,20);}\\nscale(262,false);scale(738,true);\\nrow(1102,181,'07','Read Off the Quadratic Formula','Both signs solve the square equation.');\\nM(262,1151,R`u=2ax+b,\\\\quad D=b^2-4ac`,17);M(738,1151,R`u=4x+12,\\\\quad D=256`,17);axis(82,1183,442,'0',R`-\\\\sqrt D`,R`+\\\\sqrt D`,104);axis(558,1183,918,'0','-16','+16',104);M(450,1183,'u',14,N);M(926,1183,'u',14,N);M(262,1230,R`x=\\\\frac{-b\\\\pm\\\\sqrt{b^2-4ac}}{2a}`,23);M(738,1230,R`x=\\\\frac{-12\\\\pm16}{4}=-7\\\\;\\\\mathrm{or}\\\\;1`,21);T(262,1265,'D = 0: one real root.  D < 0: no real roots.',14,N);T(738,1265,'The area picture shows 1; the other sign gives −7.',14,N);\"\n}",
+  "usage": {
+   "input_tokens": 1655,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 3496,
+   "output_tokens_details": {
+    "reasoning_tokens": 1093
+   },
+   "total_tokens": 5151,
+   "attribution": {
+    "items": {
+     "msg_0572f8c1e2ea5407016b12c10d2ff487d2a22d8cfa60f58c03": {
+      "input_tokens": 134,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 134,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_0572f8c1e2ea5407016b12c1243c2487d2b9b56b8244b6f62a": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 2403,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 2403
+       }
+      ]
+     },
+     "rs_0572f8c1e2ea5407016b12c118931887d2b051bb03dd1949ac": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 516
+     },
+     "rs_0572f8c1e2ea5407016b12c122ef1c87d29cf0f5fc428160f2": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 518
+     },
+     "rs_0572f8c1e2ea5407016b12c1241d4087d28cb6f0131a885bf3": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 59
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1519,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "atMs": 71772
+ }
+]

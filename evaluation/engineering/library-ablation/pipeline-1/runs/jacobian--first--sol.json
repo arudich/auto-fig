@@ -1,0 +1,101 @@
+{
+ "prompt": "jacobian",
+ "domain": "Geometry and analysis",
+ "passage": "Map a small square near a point through a nonlinear transformation. Compare the true boundary and the parallelogram predicted by the Jacobian.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:33:35.346837+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1571,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1361,
+  "output_tokens_details": {
+   "reasoning_tokens": 326
+  },
+  "total_tokens": 2932,
+  "attribution": {
+   "items": {
+    "msg_029a7455cc488fec016b12c113510487d2870939e3dfdff61e": {
+     "input_tokens": 50,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 50,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_029a7455cc488fec016b12c11b961487d2bb0060d6b0ced1b1": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 1035,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 1035
+      }
+     ]
+    },
+    "rs_029a7455cc488fec016b12c11b961887d2a9034b1813383f9a": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 326
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "The Jacobian Straightens a Mapped Square",
+   "height": 600,
+   "program": "const N=colors.neutral,K=colors.black,T=colors.teal,V=colors.purple,B=colors.blue,R=colors.red; const s=215; const at=(cx,x,y)=>[cx+s*x,322-s*y]; const P=(x,y)=>at(190,x,y), Q=(x,y)=>at(716,x,y); const corners=[[-.4,-.4],[.4,-.4],[.4,.4],[-.4,.4],[-.4,-.4]]; const F=(x,y)=>Q(x,y+x+2*x*x), L=(x,y)=>Q(x,y+x); fig.text(190,34,'Input Square',23,K,'middle','bold'); fig.text(716,34,'Overlaid Boundaries',23,K,'middle','bold'); fig.path(corners.map(([x,y])=>P(x,y)),B.ink,B.fill,3); const edge=[]; for(let j=0;j<4;j++){const a=corners[j],b=corners[j+1];for(let i=0;i<64;i++){const t=i/64;edge.push(F(a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])));}} edge.push(edge[0]); fig.path(edge,T.ink,T.fill,3); function axes(cx,dx,low,high,u,v){fig.arrow([cx-dx,322],[cx+dx,322],N);fig.arrow([cx,low],[cx,high],N);fig.text(cx+dx+11,322,u,16,N,'start');fig.text(cx+10,high+6,v,16,N,'start');} axes(190,125,457,135,'$x$','$y$'); axes(716,126,500,76,'$u$','$v$'); const lin=corners.map(([x,y])=>L(x,y)); for(let j=0;j<4;j++){const [x1,y1]=lin[j],[x2,y2]=lin[j+1];draw('line',{x1,y1,x2,y2,stroke:V.ink,'stroke-width':3,'stroke-dasharray':'8 6'});} fig.circle(...P(0,0),4,K);fig.text(181,338,'$p$',18,K,'end');fig.circle(...Q(0,0),4,K);fig.text(706,338,'$F(p)$',18,K,'end');fig.circle(...P(.4,.4),5,B);fig.text(286,224,'$A$',20,B,'start','bold');fig.text(190,485,'$p=(0,0),\\quad A=(0.4,0.4)$',18,B,'middle'); fig.text(442,247,'Map Every Edge',18,K,'middle','bold');fig.text(442,275,'$F(x,y)=(x,\\,y+x+2x^2)$',18,K,'middle');fig.arrow([366,303],[519,303],K);fig.text(442,361,'Jacobian at $p$',18,V,'middle','bold');fig.text(442,390,'$J_p(x,y)=(x,\\,y+x)$',18,V,'middle'); const a=F(.4,.4),b=L(.4,.4);fig.circle(...a,5,T);fig.circle(...b,5,V);fig.line(a,[823,a[1]],T,1.5);fig.line(b,[823,b[1]],V,1.5);fig.line([823,a[1]],[823,b[1]],R,1.5);fig.text(834,a[1],'$F(A)$',18,T,'start');fig.text(834,b[1],'$J_p A$',18,V,'start');fig.text(834,(a[1]+b[1])/2,'$0.32$ higher',16,R,'start'); fig.line([545,522],[586,522],T,3);fig.text(597,522,'True Boundary',17,T,'start');draw('line',{x1:747,y1:522,x2:788,y2:522,stroke:V.ink,'stroke-width':3,'stroke-dasharray':'8 6'});fig.text(799,522,'Jacobian Parallelogram',16,V,'start');fig.rect({x:218,y:550,width:564,height:38,fill:N.fill,rx:8});fig.text(500,569,'Vertical gap: $2x^2$. Half the square’s width, and the gap at $A$ is one quarter as large.',15,K,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 8629,
+ "totalMs": 28362,
+ "state": "finished",
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"The Jacobian Straightens a Mapped Square\",\"height\":600,\"program\":\"const N=colors.neutral,K=colors.black,T=colors.teal,V=colors.purple,B=colors.blue,R=colors.red; const s=215; const at=(cx,x,y)=>[cx+s*x,322-s*y]; const P=(x,y)=>at(190,x,y), Q=(x,y)=>at(716,x,y); const corners=[[-.4,-.4],[.4,-.4],[.4,.4],[-.4,.4],[-.4,-.4]]; const F=(x,y)=>Q(x,y+x+2*x*x), L=(x,y)=>Q(x,y+x); fig.text(190,34,'Input Square',23,K,'middle','bold'); fig.text(716,34,'Overlaid Boundaries',23,K,'middle','bold'); fig.path(corners.map(([x,y])=>P(x,y)),B.ink,B.fill,3); const edge=[]; for(let j=0;j<4;j++){const a=corners[j],b=corners[j+1];for(let i=0;i<64;i++){const t=i/64;edge.push(F(a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])));}} edge.push(edge[0]); fig.path(edge,T.ink,T.fill,3); function axes(cx,dx,low,high,u,v){fig.arrow([cx-dx,322],[cx+dx,322],N);fig.arrow([cx,low],[cx,high],N);fig.text(cx+dx+11,322,u,16,N,'start');fig.text(cx+10,high+6,v,16,N,'start');} axes(190,125,457,135,'$x$','$y$'); axes(716,126,500,76,'$u$','$v$'); const lin=corners.map(([x,y])=>L(x,y)); for(let j=0;j<4;j++){const [x1,y1]=lin[j],[x2,y2]=lin[j+1];draw('line',{x1,y1,x2,y2,stroke:V.ink,'stroke-width':3,'stroke-dasharray':'8 6'});} fig.circle(...P(0,0),4,K);fig.text(181,338,'$p$',18,K,'end');fig.circle(...Q(0,0),4,K);fig.text(706,338,'$F(p)$',18,K,'end');fig.circle(...P(.4,.4),5,B);fig.text(286,224,'$A$',20,B,'start','bold');fig.text(190,485,'$p=(0,0),\\\\quad A=(0.4,0.4)$',18,B,'middle'); fig.text(442,247,'Map Every Edge',18,K,'middle','bold');fig.text(442,275,'$F(x,y)=(x,\\\\,y+x+2x^2)$',18,K,'middle');fig.arrow([366,303],[519,303],K);fig.text(442,361,'Jacobian at $p$',18,V,'middle','bold');fig.text(442,390,'$J_p(x,y)=(x,\\\\,y+x)$',18,V,'middle'); const a=F(.4,.4),b=L(.4,.4);fig.circle(...a,5,T);fig.circle(...b,5,V);fig.line(a,[823,a[1]],T,1.5);fig.line(b,[823,b[1]],V,1.5);fig.line([823,a[1]],[823,b[1]],R,1.5);fig.text(834,a[1],'$F(A)$',18,T,'start');fig.text(834,b[1],'$J_p A$',18,V,'start');fig.text(834,(a[1]+b[1])/2,'$0.32$ higher',16,R,'start'); fig.line([545,522],[586,522],T,3);fig.text(597,522,'True Boundary',17,T,'start');draw('line',{x1:747,y1:522,x2:788,y2:522,stroke:V.ink,'stroke-width':3,'stroke-dasharray':'8 6'});fig.text(799,522,'Jacobian Parallelogram',16,V,'start');fig.rect({x:218,y:550,width:564,height:38,fill:N.fill,rx:8});fig.text(500,569,'Vertical gap: $2x^2$. Half the square’s width, and the gap at $A$ is one quarter as large.',15,K,'middle');\"}",
+ "replyOp": "panel",
+ "replyChars": 2496,
+ "codeChars": 2371,
+ "helpers": [
+  "arrow",
+  "circle",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

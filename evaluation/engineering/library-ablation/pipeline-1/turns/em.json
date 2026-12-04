@@ -1,0 +1,230 @@
+[
+ {
+  "type": "context",
+  "provider": "direct",
+  "model": "gpt-6.2-sol",
+  "revision": "d86094b411f3",
+  "prompt": "{\"recent\": [], \"scene\": [], \"text\": \"Make a storyboard that explains expectation–maximization for a two-component Gaussian mixture on a handful of points on a line, and contrast it with k-means. Follow one ambiguous point through the steps: initial guesses, responsibilities, updated means and widths, a second round, and where k-means would have put the same point. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.\", \"drawing_mode\": \"compact\"}",
+  "instructions": "Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a Title Case headline of at most 50 characters, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.\n\nSend one JSON object and stop: {\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Short Title Case Lesson\",\"height\":600,\"program\":\"JavaScript\"}. The renderer shows the headline above the figure, so the program starts with the evidence. Use Unicode in the headline and typeset math with $...$ in body labels.\n\nThe program draws on a canvas 1000 units wide and height units tall (180–1800). x increases rightward and y downward. w and h hold the canvas size. Colors: colors.blue, teal, orange, purple, red, neutral and black each have .ink for marks and text and .fill for tinted areas.\n\nDrawing calls. A color argument is a palette entry such as colors.orange, or its .ink or .fill.\n- fig.text(x,y,label,size,color,anchor,weight) centers the label vertically on y. anchor is \"start\", \"middle\" or \"end\". Pass weight \"bold\" for a title. A character is about 0.55·size wide. A phrase is drawn at size 14 or larger.\n- fig.textBox([left,top,width,height],text,{size,color,weight,align}) wraps and fits text inside its rectangle, centered vertically. align is left, center or right.\n- fig.line(a,b,color,width), fig.arrow(a,b,color) and the dashed fig.guide(a,b,color) join [x,y] points.\n- fig.rect({x,y,width,height,fill,stroke,rx}), fig.circle(x,y,r,color) for a disc, and fig.path(points,stroke,fill,width), where fill \"none\" leaves an open line.\n- const a=fig.box([left,top,width,height],label,color) draws a tinted rounded box with the label fitted inside, and const n=fig.node([x,y],label,color,r) a labeled circle. fig.link(a,b,color,label) draws an arrow between two boxes, nodes or points that stops at their edges, with an optional label beside it.\n- draw(tag,attrs,label) emits one literal SVG shape: path, polygon, polyline, rect, circle, ellipse, line or text.\n\nCharts: const f=fig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],title,xLabel,yLabel,xTicks,yTicks}) draws the heading, grid, ticks and axis labels inside its rectangle, which is at least 180 wide and 135 tall. It returns drawing in data coordinates: f.at(x,y) is the canvas point; f.line, f.arrow, f.guide and f.path take data points; f.curve(fn,lo,hi,color) plots a function; f.step(points,color) holds a value between events; f.band(a,b,lo,hi,fill) shades between two functions or levels. fig.frame([left,top,width,height],[xmin,xmax],[ymin,ymax]) returns the same drawing without axes.\n\nMatched views: add \"views\":[{\"label\":\"Before\"},{\"label\":\"After\"}] with two to four entries to run the program once per view, side by side under each label. Inside the program, view is the current entry, and w and h are the size of one view: w is 446, 288 or 209 for two, three or four views and h is height−36. Place every mark relative to w and h.\n\n3D: const p=fig.space3d([left,top,width,height],[[xmin,ymin,zmin],[xmax,ymax,zmax]]) is an equal-scale projection with p.at(point), p.line(a,b,color,width), p.arrow(a,b,color), p.path(points,stroke,fill) and p.label(point,text,color).\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Match key symbols to the drawing.** When a key explains unfamiliar marks, place each mark beside its short meaning. Give the key a distinct place and use consistent treatment for equivalent entries.\n- **Keep extra annotations that add evidence.** Use one shared explanation when the headings, scale, or marks already show the relationship. Add a repeated label, bracket, or inset when it helps answer an important question that the main view leaves unclear.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n- **Attach every sentence to what it explains.** Put text beside its mark, or inside one framed region with a heading. Keep a text block to two short lines. Leave no paragraph floating in open space.\n- **Give panel titles Title Case and separation.** Write each panel or chart title in Title Case. Separate neighboring titles with a frame, a rule, or clear space. Let text use the room it has.\n- **Keep compared colors far apart.** Give series or states that the reader compares clearly different colors. Never pair red with orange.\n- **Give each color one meaning.** A color names one role in a figure. Text takes that color only when it refers to that mark. Keep red for an error, a loss, or a warning.\n- **Draw computed curves smooth.** Sample a curve from a formula or simulation finely enough that no corner shows. Keep measured data at its own points.\n- **Put an event label on its moment.** Center a label for a moment on its marker line, or tie it to the line with a tick. Use a bracket for a span.\n- **Keep phrases at reading size.** Write a phrase or sentence at size 14 or larger. A single number or symbol can be smaller.\n- **Keep the headline on one line.** Write a headline of at most 50 characters.\n- **Typeset division as a fraction.** In an equation write $\\frac{a}{b}$. Use a slash only between two plain numbers, two single symbols, or units.\n- **State the worked example in plain words.** Say first what the thing is and what the reader will follow. Put each number on the part of the picture it belongs to. Keep a definition that needs symbols for the frame that uses it.\n- **Keep each equation whole and inside its frame.** Give an equation its own line inside its frame. Leave room above and below a sum, an integral or a fraction. Keep it typeset.\n",
+  "local": false,
+  "atMs": 2
+ },
+ {
+  "type": "modelText",
+  "atMs": 35424
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Gaussian EM Shares What K-Means Assigns",
+   "height": 978,
+   "program": "const A=colors.blue,B=colors.orange,Q=colors.purple,N=colors.neutral,K=colors.black;\nconst xs=[-4,-3,-2,0,1,2,3], q=3;\nconst t=(x,y,s,n=15,c=K.ink,a='start',b)=>fig.text(x,y,s,n,c,a,b);\nconst fmt=(v,n=2)=>v.toFixed(n).replace('-','−');\nconst pct=v=>Math.round(100*v)+'%';\nconst g=(x,p)=>p.w*Math.exp(-0.5*((x-p.m)/p.s)**2)/(p.s*Math.sqrt(2*Math.PI));\nconst e=p=>xs.map(x=>{const a=g(x,p[0]),b=g(x,p[1]);return [a/(a+b),b/(a+b)];});\nconst m=r=>[0,1].map(k=>{const z=r.reduce((s,v)=>s+v[k],0);const mu=xs.reduce((s,x,i)=>s+r[i][k]*x,0)/z;return {w:z/xs.length,m:mu,s:Math.sqrt(xs.reduce((s,x,i)=>s+r[i][k]*(x-mu)**2,0)/z)};});\nconst p0=[{w:.5,m:-3,s:2},{w:.5,m:2,s:1}],r1=e(p0),p1=m(r1),r2=e(p1),p2=m(r2);\nconst L=24,R=510,W=466,H=286,Y=[72,373,674];\nt(25,19,'Seven points on a line. Follow Q at 0 through two EM rounds, then try k-means from the same starting means.',17,K.ink,'start','bold');\nfig.line([26,48],[51,48],A.ink,3);t(60,48,'Component A',15,A.ink);\nfig.line([189,48],[214,48],B.ink,3);t(223,48,'Component B',15,B.ink);\nfig.circle(354,48,5,Q.ink);t(367,48,'Q, the ambiguous point',15,Q.ink);\nt(975,48,'All six number lines use the same scale.',15,N.ink,'end');\nfunction card(l,y,n,title,sub){fig.rect({x:l,y,width:W,height:H,rx:13,fill:'#ffffff',stroke:N.fill});fig.rect({x:l+15,y:y+13,width:27,height:25,rx:7,fill:N.fill});t(l+28.5,y+25.5,n,14,K.ink,'middle','bold');t(l+53,y+26,title,20,K.ink,'start','bold');t(l+19,y+52,sub,15,N.ink);}\nfunction plot(l,y,type,r){const x=v=>l+33+(v+5.2)*400/9.4, base=y+155;fig.guide([x(0),y+67],[x(0),base+5],Q.ink);fig.line([x(-5.2),base],[x(4.2),base],N.ink,1);xs.forEach((v,i)=>{const k=i===q;const c=k?Q.ink:type==='km'?(v<-.5?A.ink:B.ink):N.ink;fig.circle(x(v),base,k?6:3.7,c);t(x(v),y+175,k?'Q = 0':fmt(v,0),k?14:13,c,'middle',k?'bold':undefined);});return {x,base};}\nfunction curves(l,y,p){const {x,base}=plot(l,y,'density');const yy=v=>base-v*332;p.forEach((d,j)=>{const c=[A,B][j],pts=[];for(let i=0;i<=240;i++){const v=-5.2+9.4*i/240;pts.push([x(v),yy(g(v,d))]);}fig.path([[x(-5.2),base],...pts,[x(4.2),base]],'none',c.fill,0);});p.forEach((d,j)=>{const c=[A,B][j],pts=[];for(let i=0;i<=240;i++){const v=-5.2+9.4*i/240;pts.push([x(v),yy(g(v,d))]);}fig.path(pts,c.ink,'none',2.5);fig.circle(x(d.m),yy(g(d.m,d)),3.5,c.ink);});xs.forEach((v,i)=>fig.circle(x(v),base,i===q?6:3.7,i===q?Q.ink:N.ink));\nconst cc=[l+149,l+262,l+383];['Mixing Share','Mean','Width (SD)'].forEach((s,i)=>t(cc[i],y+197,s,14,N.ink,'middle'));p.forEach((d,j)=>{const c=[A,B][j].ink, row=y+217+j*19;t(l+28,row,['A','B'][j],15,c,'start','bold');[pct(d.w),fmt(d.m),fmt(d.s)].forEach((s,i)=>t(cc[i],row,s,15,c,'middle','bold'));});}\nfunction resp(l,y,p,r){const {x}=plot(l,y,'resp');xs.forEach((v,i)=>{const k=i===q,xx=x(v),hh=56,top=y+84,sw=k?24:18,ha=hh*r[i][0];fig.rect({x:xx-sw/2,y:top,width:sw,height:hh,fill:B.ink});if(ha>.05)fig.rect({x:xx-sw/2,y:top+hh-ha,width:sw,height:ha,fill:A.ink});if(k)fig.rect({x:xx-sw/2-3,y:top-3,width:sw+6,height:hh+6,rx:3,fill:'none',stroke:Q.ink});t(xx,y+72,pct(r[i][0]),k?14:12,k?Q.ink:A.ink,'middle',k?'bold':undefined);});const a=g(0,p[0]),b=g(0,p[1]);fig.line([l+19,y+190],[l+W-19,y+190],N.fill,1);t(l+20,y+207,'At Q, weighted density:',15,Q.ink,'start','bold');t(l+211,y+207,'A  '+fmt(a,4),15,A.ink,'start','bold');t(l+332,y+207,'B  '+fmt(b,4),15,B.ink,'start','bold');t(l+W/2,y+234,'$r_{QA}=\\\\frac{'+fmt(a,4)+'}{'+fmt(a,4)+'+'+fmt(b,4)+'}\\\\approx '+pct(r[q][0]).replace('%','\\\\%')+'$',16,A.ink,'middle');t(l+W/2,y+266,pct(r[q][0])+' to A  ·  '+pct(r[q][1])+' to B'+(r[q][0]>.5?'  —  Q leans A.':'  —  Q now leans B.'),16,Q.ink,'middle','bold');}\ncard(L,Y[0],'1','Start With Two Guesses','Curves show mixing share × Gaussian density.');curves(L,Y[0],p0);t(L+19,Y[0]+266,'Q is nearer B’s mean, but wider A is taller at Q.',15,Q.ink);\ncard(R,Y[0],'2','First E-Step: Share Each Point','Each bar totals 100%. The number above is A’s share.');resp(R,Y[0],p0,r1);\ncard(L,Y[1],'3','First M-Step: Refit Both Curves','Each point counts in proportion to its responsibility.');curves(L,Y[1],p1);t(L+108,Y[1]+264,'$\\\\mu_k^{\\\\prime}=\\\\frac{\\\\sum_i r_{ik}x_i}{\\\\sum_i r_{ik}}$',16,K.ink,'middle');t(L+218,Y[1]+255,'Width = weighted standard deviation',14,N.ink);t(L+218,Y[1]+274,'Mixing share = average responsibility',14,N.ink);\ncard(R,Y[1],'4','Second E-Step: Recheck Q','The refitted curves give Q new responsibilities.');resp(R,Y[1],p1,r2);\ncard(L,Y[2],'5','Second M-Step: Refit Again','Use the new responsibilities, not the original ones.');curves(L,Y[2],p2);t(L+19,Y[2]+266,'Q still helps fit both curves, now giving B more weight.',15,Q.ink);\ncard(R,Y[2],'↳','K-Means: Give Q One Group','Restart from the same means: A at −3 and B at 2.');{\nconst l=R,y=Y[2],{x}=plot(l,y,'km');const bracket=(a,b,yy,c,s)=>{fig.line([x(a),yy],[x(b),yy],c.ink,2);[a,b].forEach(v=>fig.line([x(v),yy-4],[x(v),yy+4],c.ink,2));t((x(a)+x(b))/2,yy-12,s,14,c.ink,'middle','bold');};bracket(-3,0,y+108,A,'3 units');bracket(0,2,y+108,B,'2 units');const split=x(-.5);fig.guide([split,y+128],[split,y+155],N.ink);t(split-7,y+133,'Split at −0.5',14,N.ink,'end');\nfig.line([l+19,y+190],[l+W-19,y+190],N.fill,1);t(l+20,y+210,'A takes −4, −3, −2',15,A.ink,'start','bold');t(l+231,y+210,'B takes 0, 1, 2, 3',15,B.ink,'start','bold');t(l+20,y+234,'New mean: −3',15,A.ink);t(l+231,y+234,'New mean: 1.5',15,B.ink);t(l+20,y+266,'Q goes entirely to B and stays there after the update.',15,Q.ink,'start','bold');}\nY.slice(0,2).forEach(y=>fig.arrow([493,y+26],[507,y+26],N.ink));",
+   "title": ""
+  },
+  "renderMs": 318.2836249999923,
+  "atMs": 83918
+ },
+ {
+  "type": "retry",
+  "hard": [
+   "The label \"$\\mu_k^{\\prime}=\\frac{\\sum_i r_{ik}x_i}{\\sum_i r_{ik}}$\" is 68 units wide and 50 units high. Its frame is 466 units wide and 286 units high. The label crosses the bottom border by 14 units. Move the label inside the frame, or give the frame the room."
+  ],
+  "soft": [],
+  "state": "started",
+  "atMs": 83947
+ },
+ {
+  "type": "modelText",
+  "atMs": 91281
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Gaussian EM Shares What K-Means Assigns",
+   "height": 1000,
+   "program": "const A=colors.blue,B=colors.orange,Q=colors.purple,N=colors.neutral,K=colors.black;\nconst xs=[-4,-3,-2,0,1,2,3], q=3;\nconst t=(x,y,s,n=15,c=K.ink,a='start',b)=>fig.text(x,y,s,n,c,a,b);\nconst fmt=(v,n=2)=>v.toFixed(n).replace('-','−');\nconst pct=v=>Math.round(100*v)+'%';\nconst g=(x,p)=>p.w*Math.exp(-0.5*((x-p.m)/p.s)**2)/(p.s*Math.sqrt(2*Math.PI));\nconst e=p=>xs.map(x=>{const a=g(x,p[0]),b=g(x,p[1]);return [a/(a+b),b/(a+b)];});\nconst m=r=>[0,1].map(k=>{const z=r.reduce((s,v)=>s+v[k],0);const mu=xs.reduce((s,x,i)=>s+r[i][k]*x,0)/z;return {w:z/xs.length,m:mu,s:Math.sqrt(xs.reduce((s,x,i)=>s+r[i][k]*(x-mu)**2,0)/z)};});\nconst p0=[{w:.5,m:-3,s:2},{w:.5,m:2,s:1}],r1=e(p0),p1=m(r1),r2=e(p1),p2=m(r2);\nconst L=24,R=510,W=466,H=286,Y=[72,373,696];\nt(25,19,'Seven points on a line. Follow Q at 0 through two EM rounds, then try k-means from the same starting means.',17,K.ink,'start','bold');\nfig.line([26,48],[51,48],A.ink,3);t(60,48,'Component A',15,A.ink);\nfig.line([189,48],[214,48],B.ink,3);t(223,48,'Component B',15,B.ink);\nfig.circle(354,48,5,Q.ink);t(367,48,'Q, the ambiguous point',15,Q.ink);\nt(975,48,'All six number lines use the same scale.',15,N.ink,'end');\nfunction card(l,y,n,title,sub){fig.rect({x:l,y,width:W,height:H+(y===Y[1]?22:0),rx:13,fill:'#ffffff',stroke:N.fill});fig.rect({x:l+15,y:y+13,width:27,height:25,rx:7,fill:N.fill});t(l+28.5,y+25.5,n,14,K.ink,'middle','bold');t(l+53,y+26,title,20,K.ink,'start','bold');t(l+19,y+52,sub,15,N.ink);}\nfunction plot(l,y,type,r){const x=v=>l+33+(v+5.2)*400/9.4, base=y+155;fig.guide([x(0),y+67],[x(0),base+5],Q.ink);fig.line([x(-5.2),base],[x(4.2),base],N.ink,1);xs.forEach((v,i)=>{const k=i===q;const c=k?Q.ink:type==='km'?(v<-.5?A.ink:B.ink):N.ink;fig.circle(x(v),base,k?6:3.7,c);t(x(v),y+175,k?'Q = 0':fmt(v,0),k?14:13,c,'middle',k?'bold':undefined);});return {x,base};}\nfunction curves(l,y,p){const {x,base}=plot(l,y,'density');const yy=v=>base-v*332;p.forEach((d,j)=>{const c=[A,B][j],pts=[];for(let i=0;i<=240;i++){const v=-5.2+9.4*i/240;pts.push([x(v),yy(g(v,d))]);}fig.path([[x(-5.2),base],...pts,[x(4.2),base]],'none',c.fill,0);});p.forEach((d,j)=>{const c=[A,B][j],pts=[];for(let i=0;i<=240;i++){const v=-5.2+9.4*i/240;pts.push([x(v),yy(g(v,d))]);}fig.path(pts,c.ink,'none',2.5);fig.circle(x(d.m),yy(g(d.m,d)),3.5,c.ink);});xs.forEach((v,i)=>fig.circle(x(v),base,i===q?6:3.7,i===q?Q.ink:N.ink));\nconst cc=[l+149,l+262,l+383];['Mixing Share','Mean','Width (SD)'].forEach((s,i)=>t(cc[i],y+197,s,14,N.ink,'middle'));p.forEach((d,j)=>{const c=[A,B][j].ink, row=y+217+j*19;t(l+28,row,['A','B'][j],15,c,'start','bold');[pct(d.w),fmt(d.m),fmt(d.s)].forEach((s,i)=>t(cc[i],row,s,15,c,'middle','bold'));});}\nfunction resp(l,y,p,r){const {x}=plot(l,y,'resp');xs.forEach((v,i)=>{const k=i===q,xx=x(v),hh=56,top=y+84,sw=k?24:18,ha=hh*r[i][0];fig.rect({x:xx-sw/2,y:top,width:sw,height:hh,fill:B.ink});if(ha>.05)fig.rect({x:xx-sw/2,y:top+hh-ha,width:sw,height:ha,fill:A.ink});if(k)fig.rect({x:xx-sw/2-3,y:top-3,width:sw+6,height:hh+6,rx:3,fill:'none',stroke:Q.ink});t(xx,y+72,pct(r[i][0]),k?14:12,k?Q.ink:A.ink,'middle',k?'bold':undefined);});const a=g(0,p[0]),b=g(0,p[1]);fig.line([l+19,y+190],[l+W-19,y+190],N.fill,1);t(l+20,y+207,'At Q, weighted density:',15,Q.ink,'start','bold');t(l+211,y+207,'A  '+fmt(a,4),15,A.ink,'start','bold');t(l+332,y+207,'B  '+fmt(b,4),15,B.ink,'start','bold');t(l+W/2,y+234,'$r_{QA}=\\\\frac{'+fmt(a,4)+'}{'+fmt(a,4)+'+'+fmt(b,4)+'}\\\\approx '+pct(r[q][0]).replace('%','\\\\%')+'$',16,A.ink,'middle');t(l+W/2,y+266,pct(r[q][0])+' to A  ·  '+pct(r[q][1])+' to B'+(r[q][0]>.5?'  —  Q leans A.':'  —  Q now leans B.'),16,Q.ink,'middle','bold');}\ncard(L,Y[0],'1','Start With Two Guesses','Curves show mixing share × Gaussian density.');curves(L,Y[0],p0);t(L+19,Y[0]+266,'Q is nearer B’s mean, but wider A is taller at Q.',15,Q.ink);\ncard(R,Y[0],'2','First E-Step: Share Each Point','Each bar totals 100%. The number above is A’s share.');resp(R,Y[0],p0,r1);\ncard(L,Y[1],'3','First M-Step: Refit Both Curves','Each point counts in proportion to its responsibility.');curves(L,Y[1],p1);t(L+108,Y[1]+264,'$\\\\mu_k^{\\\\prime}=\\\\frac{\\\\sum_i r_{ik}x_i}{\\\\sum_i r_{ik}}$',16,K.ink,'middle');t(L+218,Y[1]+255,'Width = weighted standard deviation',14,N.ink);t(L+218,Y[1]+274,'Mixing share = average responsibility',14,N.ink);\ncard(R,Y[1],'4','Second E-Step: Recheck Q','The refitted curves give Q new responsibilities.');resp(R,Y[1],p1,r2);\ncard(L,Y[2],'5','Second M-Step: Refit Again','Use the new responsibilities, not the original ones.');curves(L,Y[2],p2);t(L+19,Y[2]+266,'Q still helps fit both curves, now giving B more weight.',15,Q.ink);\ncard(R,Y[2],'↳','K-Means: Give Q One Group','Restart from the same means: A at −3 and B at 2.');{\nconst l=R,y=Y[2],{x}=plot(l,y,'km');const bracket=(a,b,yy,c,s)=>{fig.line([x(a),yy],[x(b),yy],c.ink,2);[a,b].forEach(v=>fig.line([x(v),yy-4],[x(v),yy+4],c.ink,2));t((x(a)+x(b))/2,yy-12,s,14,c.ink,'middle','bold');};bracket(-3,0,y+108,A,'3 units');bracket(0,2,y+108,B,'2 units');const split=x(-.5);fig.guide([split,y+128],[split,y+155],N.ink);t(split-7,y+133,'Split at −0.5',14,N.ink,'end');\nfig.line([l+19,y+190],[l+W-19,y+190],N.fill,1);t(l+20,y+210,'A takes −4, −3, −2',15,A.ink,'start','bold');t(l+231,y+210,'B takes 0, 1, 2, 3',15,B.ink,'start','bold');t(l+20,y+234,'New mean: −3',15,A.ink);t(l+231,y+234,'New mean: 1.5',15,B.ink);t(l+20,y+266,'Q goes entirely to B and stays there after the update.',15,Q.ink,'start','bold');}\nY.slice(0,2).forEach(y=>fig.arrow([493,y+26],[507,y+26],N.ink));",
+   "title": ""
+  },
+  "renderMs": 291.2482499999669,
+  "redraw": true,
+  "atMs": 94901
+ },
+ {
+  "type": "retry",
+  "hard": [
+   "The label \"$\\mu_k^{\\prime}=\\frac{\\sum_i r_{ik}x_i}{\\sum_i r_{ik}}$\" is 68 units wide and 50 units high. Its frame is 466 units wide and 286 units high. The label crosses the bottom border by 14 units. Move the label inside the frame, or give the frame the room."
+  ],
+  "soft": [],
+  "state": "finished",
+  "kept": "retry",
+  "usage": {
+   "input_tokens": 4492,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 472,
+   "output_tokens_details": {
+    "reasoning_tokens": 301
+   },
+   "total_tokens": 4964,
+   "attribution": {
+    "items": {
+     "msg_0e554ef0a3776649016b12c240057087d2a9f65458e680c1fd": {
+      "input_tokens": 2642,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 2642,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_0e554ef0a3776649016b12c246fde887d29899dc61a0bdd34f": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 171,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 171
+       }
+      ]
+     },
+     "rs_0e554ef0a3776649016b12c246f39487d2aac26c43eeb5defb": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 301
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1848,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "before": {
+   "hard": 1,
+   "soft": 0
+  },
+  "after": {
+   "hard": 0,
+   "soft": 0
+  },
+  "prompt": "{\"recent\": [\"The label \\\"$\\\\mu_k^{\\\\prime}=\\\\frac{\\\\sum_i r_{ik}x_i}{\\\\sum_i r_{ik}}$\\\" is 68 units wide and 50 units high. Its frame is 466 units wide and 286 units high. The label crosses the bottom border by 14 units. Move the label inside the frame, or give the frame the room.\"], \"scene\": [{\"op\": \"panel\", \"id\": \"main\", \"kind\": \"vector\", \"headline\": \"Gaussian EM Shares What K-Means Assigns\", \"height\": 978, \"program\": \"const A=colors.blue,B=colors.orange,Q=colors.purple,N=colors.neutral,K=colors.black;\\nconst xs=[-4,-3,-2,0,1,2,3], q=3;\\nconst t=(x,y,s,n=15,c=K.ink,a='start',b)=>fig.text(x,y,s,n,c,a,b);\\nconst fmt=(v,n=2)=>v.toFixed(n).replace('-','−');\\nconst pct=v=>Math.round(100*v)+'%';\\nconst g=(x,p)=>p.w*Math.exp(-0.5*((x-p.m)/p.s)**2)/(p.s*Math.sqrt(2*Math.PI));\\nconst e=p=>xs.map(x=>{const a=g(x,p[0]),b=g(x,p[1]);return [a/(a+b),b/(a+b)];});\\nconst m=r=>[0,1].map(k=>{const z=r.reduce((s,v)=>s+v[k],0);const mu=xs.reduce((s,x,i)=>s+r[i][k]*x,0)/z;return {w:z/xs.length,m:mu,s:Math.sqrt(xs.reduce((s,x,i)=>s+r[i][k]*(x-mu)**2,0)/z)};});\\nconst p0=[{w:.5,m:-3,s:2},{w:.5,m:2,s:1}],r1=e(p0),p1=m(r1),r2=e(p1),p2=m(r2);\\nconst L=24,R=510,W=466,H=286,Y=[72,373,674];\\nt(25,19,'Seven points on a line. Follow Q at 0 through two EM rounds, then try k-means from the same starting means.',17,K.ink,'start','bold');\\nfig.line([26,48],[51,48],A.ink,3);t(60,48,'Component A',15,A.ink);\\nfig.line([189,48],[214,48],B.ink,3);t(223,48,'Component B',15,B.ink);\\nfig.circle(354,48,5,Q.ink);t(367,48,'Q, the ambiguous point',15,Q.ink);\\nt(975,48,'All six number lines use the same scale.',15,N.ink,'end');\\nfunction card(l,y,n,title,sub){fig.rect({x:l,y,width:W,height:H,rx:13,fill:'#ffffff',stroke:N.fill});fig.rect({x:l+15,y:y+13,width:27,height:25,rx:7,fill:N.fill});t(l+28.5,y+25.5,n,14,K.ink,'middle','bold');t(l+53,y+26,title,20,K.ink,'start','bold');t(l+19,y+52,sub,15,N.ink);}\\nfunction plot(l,y,type,r){const x=v=>l+33+(v+5.2)*400/9.4, base=y+155;fig.guide([x(0),y+67],[x(0),base+5],Q.ink);fig.line([x(-5.2),base],[x(4.2),base],N.ink,1);xs.forEach((v,i)=>{const k=i===q;const c=k?Q.ink:type==='km'?(v<-.5?A.ink:B.ink):N.ink;fig.circle(x(v),base,k?6:3.7,c);t(x(v),y+175,k?'Q = 0':fmt(v,0),k?14:13,c,'middle',k?'bold':undefined);});return {x,base};}\\nfunction curves(l,y,p){const {x,base}=plot(l,y,'density');const yy=v=>base-v*332;p.forEach((d,j)=>{const c=[A,B][j],pts=[];for(let i=0;i<=240;i++){const v=-5.2+9.4*i/240;pts.push([x(v),yy(g(v,d))]);}fig.path([[x(-5.2),base],...pts,[x(4.2),base]],'none',c.fill,0);});p.forEach((d,j)=>{const c=[A,B][j],pts=[];for(let i=0;i<=240;i++){const v=-5.2+9.4*i/240;pts.push([x(v),yy(g(v,d))]);}fig.path(pts,c.ink,'none',2.5);fig.circle(x(d.m),yy(g(d.m,d)),3.5,c.ink);});xs.forEach((v,i)=>fig.circle(x(v),base,i===q?6:3.7,i===q?Q.ink:N.ink));\\nconst cc=[l+149,l+262,l+383];['Mixing Share','Mean','Width (SD)'].forEach((s,i)=>t(cc[i],y+197,s,14,N.ink,'middle'));p.forEach((d,j)=>{const c=[A,B][j].ink, row=y+217+j*19;t(l+28,row,['A','B'][j],15,c,'start','bold');[pct(d.w),fmt(d.m),fmt(d.s)].forEach((s,i)=>t(cc[i],row,s,15,c,'middle','bold'));});}\\nfunction resp(l,y,p,r){const {x}=plot(l,y,'resp');xs.forEach((v,i)=>{const k=i===q,xx=x(v),hh=56,top=y+84,sw=k?24:18,ha=hh*r[i][0];fig.rect({x:xx-sw/2,y:top,width:sw,height:hh,fill:B.ink});if(ha>.05)fig.rect({x:xx-sw/2,y:top+hh-ha,width:sw,height:ha,fill:A.ink});if(k)fig.rect({x:xx-sw/2-3,y:top-3,width:sw+6,height:hh+6,rx:3,fill:'none',stroke:Q.ink});t(xx,y+72,pct(r[i][0]),k?14:12,k?Q.ink:A.ink,'middle',k?'bold':undefined);});const a=g(0,p[0]),b=g(0,p[1]);fig.line([l+19,y+190],[l+W-19,y+190],N.fill,1);t(l+20,y+207,'At Q, weighted density:',15,Q.ink,'start','bold');t(l+211,y+207,'A  '+fmt(a,4),15,A.ink,'start','bold');t(l+332,y+207,'B  '+fmt(b,4),15,B.ink,'start','bold');t(l+W/2,y+234,'$r_{QA}=\\\\\\\\frac{'+fmt(a,4)+'}{'+fmt(a,4)+'+'+fmt(b,4)+'}\\\\\\\\approx '+pct(r[q][0]).replace('%','\\\\\\\\%')+'$',16,A.ink,'middle');t(l+W/2,y+266,pct(r[q][0])+' to A  ·  '+pct(r[q][1])+' to B'+(r[q][0]>.5?'  —  Q leans A.':'  —  Q now leans B.'),16,Q.ink,'middle','bold');}\\ncard(L,Y[0],'1','Start With Two Guesses','Curves show mixing share × Gaussian density.');curves(L,Y[0],p0);t(L+19,Y[0]+266,'Q is nearer B’s mean, but wider A is taller at Q.',15,Q.ink);\\ncard(R,Y[0],'2','First E-Step: Share Each Point','Each bar totals 100%. The number above is A’s share.');resp(R,Y[0],p0,r1);\\ncard(L,Y[1],'3','First M-Step: Refit Both Curves','Each point counts in proportion to its responsibility.');curves(L,Y[1],p1);t(L+108,Y[1]+264,'$\\\\\\\\mu_k^{\\\\\\\\prime}=\\\\\\\\frac{\\\\\\\\sum_i r_{ik}x_i}{\\\\\\\\sum_i r_{ik}}$',16,K.ink,'middle');t(L+218,Y[1]+255,'Width = weighted standard deviation',14,N.ink);t(L+218,Y[1]+274,'Mixing share = average responsibility',14,N.ink);\\ncard(R,Y[1],'4','Second E-Step: Recheck Q','The refitted curves give Q new responsibilities.');resp(R,Y[1],p1,r2);\\ncard(L,Y[2],'5','Second M-Step: Refit Again','Use the new responsibilities, not the original ones.');curves(L,Y[2],p2);t(L+19,Y[2]+266,'Q still helps fit both curves, now giving B more weight.',15,Q.ink);\\ncard(R,Y[2],'↳','K-Means: Give Q One Group','Restart from the same means: A at −3 and B at 2.');{\\nconst l=R,y=Y[2],{x}=plot(l,y,'km');const bracket=(a,b,yy,c,s)=>{fig.line([x(a),yy],[x(b),yy],c.ink,2);[a,b].forEach(v=>fig.line([x(v),yy-4],[x(v),yy+4],c.ink,2));t((x(a)+x(b))/2,yy-12,s,14,c.ink,'middle','bold');};bracket(-3,0,y+108,A,'3 units');bracket(0,2,y+108,B,'2 units');const split=x(-.5);fig.guide([split,y+128],[split,y+155],N.ink);t(split-7,y+133,'Split at −0.5',14,N.ink,'end');\\nfig.line([l+19,y+190],[l+W-19,y+190],N.fill,1);t(l+20,y+210,'A takes −4, −3, −2',15,A.ink,'start','bold');t(l+231,y+210,'B takes 0, 1, 2, 3',15,B.ink,'start','bold');t(l+20,y+234,'New mean: −3',15,A.ink);t(l+231,y+234,'New mean: 1.5',15,B.ink);t(l+20,y+266,'Q goes entirely to B and stays there after the update.',15,Q.ink,'start','bold');}\\nY.slice(0,2).forEach(y=>fig.arrow([493,y+26],[507,y+26],N.ink));\", \"title\": \"\"}], \"text\": \"The machine check found the defects listed in recent. Correct them and send the complete figure again. Keep the parts that work.\", \"originalObjective\": \"Make a storyboard that explains expectation–maximization for a two-component Gaussian mixture on a handful of points on a line, and contrast it with k-means. Follow one ambiguous point through the steps: initial guesses, responsibilities, updated means and widths, a second round, and where k-means would have put the same point. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.\", \"drawing_mode\": \"compact\"}",
+  "output": "{\n  \"op\": \"editVector\",\n  \"id\": \"main\",\n  \"height\": 1000,\n  \"edits\": [\n    {\n      \"find\": \"const L=24,R=510,W=466,H=286,Y=[72,373,674];\",\n      \"put\": \"const L=24,R=510,W=466,H=286,Y=[72,373,696];\"\n    },\n    {\n      \"find\": \"fig.rect({x:l,y,width:W,height:H,rx:13,fill:'#ffffff',stroke:N.fill});\",\n      \"put\": \"fig.rect({x:l,y,width:W,height:H+(y===Y[1]?22:0),rx:13,fill:'#ffffff',stroke:N.fill});\"\n    }\n  ]\n}",
+  "atMs": 94901
+ },
+ {
+  "type": "done",
+  "charsPerSecond": 117,
+  "atMs": 94901
+ },
+ {
+  "type": "record",
+  "output": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Gaussian EM Shares What K-Means Assigns\",\n  \"height\": 978,\n  \"program\": \"const A=colors.blue,B=colors.orange,Q=colors.purple,N=colors.neutral,K=colors.black;\\nconst xs=[-4,-3,-2,0,1,2,3], q=3;\\nconst t=(x,y,s,n=15,c=K.ink,a='start',b)=>fig.text(x,y,s,n,c,a,b);\\nconst fmt=(v,n=2)=>v.toFixed(n).replace('-','−');\\nconst pct=v=>Math.round(100*v)+'%';\\nconst g=(x,p)=>p.w*Math.exp(-0.5*((x-p.m)/p.s)**2)/(p.s*Math.sqrt(2*Math.PI));\\nconst e=p=>xs.map(x=>{const a=g(x,p[0]),b=g(x,p[1]);return [a/(a+b),b/(a+b)];});\\nconst m=r=>[0,1].map(k=>{const z=r.reduce((s,v)=>s+v[k],0);const mu=xs.reduce((s,x,i)=>s+r[i][k]*x,0)/z;return {w:z/xs.length,m:mu,s:Math.sqrt(xs.reduce((s,x,i)=>s+r[i][k]*(x-mu)**2,0)/z)};});\\nconst p0=[{w:.5,m:-3,s:2},{w:.5,m:2,s:1}],r1=e(p0),p1=m(r1),r2=e(p1),p2=m(r2);\\nconst L=24,R=510,W=466,H=286,Y=[72,373,674];\\nt(25,19,'Seven points on a line. Follow Q at 0 through two EM rounds, then try k-means from the same starting means.',17,K.ink,'start','bold');\\nfig.line([26,48],[51,48],A.ink,3);t(60,48,'Component A',15,A.ink);\\nfig.line([189,48],[214,48],B.ink,3);t(223,48,'Component B',15,B.ink);\\nfig.circle(354,48,5,Q.ink);t(367,48,'Q, the ambiguous point',15,Q.ink);\\nt(975,48,'All six number lines use the same scale.',15,N.ink,'end');\\nfunction card(l,y,n,title,sub){fig.rect({x:l,y,width:W,height:H,rx:13,fill:'#ffffff',stroke:N.fill});fig.rect({x:l+15,y:y+13,width:27,height:25,rx:7,fill:N.fill});t(l+28.5,y+25.5,n,14,K.ink,'middle','bold');t(l+53,y+26,title,20,K.ink,'start','bold');t(l+19,y+52,sub,15,N.ink);}\\nfunction plot(l,y,type,r){const x=v=>l+33+(v+5.2)*400/9.4, base=y+155;fig.guide([x(0),y+67],[x(0),base+5],Q.ink);fig.line([x(-5.2),base],[x(4.2),base],N.ink,1);xs.forEach((v,i)=>{const k=i===q;const c=k?Q.ink:type==='km'?(v<-.5?A.ink:B.ink):N.ink;fig.circle(x(v),base,k?6:3.7,c);t(x(v),y+175,k?'Q = 0':fmt(v,0),k?14:13,c,'middle',k?'bold':undefined);});return {x,base};}\\nfunction curves(l,y,p){const {x,base}=plot(l,y,'density');const yy=v=>base-v*332;p.forEach((d,j)=>{const c=[A,B][j],pts=[];for(let i=0;i<=240;i++){const v=-5.2+9.4*i/240;pts.push([x(v),yy(g(v,d))]);}fig.path([[x(-5.2),base],...pts,[x(4.2),base]],'none',c.fill,0);});p.forEach((d,j)=>{const c=[A,B][j],pts=[];for(let i=0;i<=240;i++){const v=-5.2+9.4*i/240;pts.push([x(v),yy(g(v,d))]);}fig.path(pts,c.ink,'none',2.5);fig.circle(x(d.m),yy(g(d.m,d)),3.5,c.ink);});xs.forEach((v,i)=>fig.circle(x(v),base,i===q?6:3.7,i===q?Q.ink:N.ink));\\nconst cc=[l+149,l+262,l+383];['Mixing Share','Mean','Width (SD)'].forEach((s,i)=>t(cc[i],y+197,s,14,N.ink,'middle'));p.forEach((d,j)=>{const c=[A,B][j].ink, row=y+217+j*19;t(l+28,row,['A','B'][j],15,c,'start','bold');[pct(d.w),fmt(d.m),fmt(d.s)].forEach((s,i)=>t(cc[i],row,s,15,c,'middle','bold'));});}\\nfunction resp(l,y,p,r){const {x}=plot(l,y,'resp');xs.forEach((v,i)=>{const k=i===q,xx=x(v),hh=56,top=y+84,sw=k?24:18,ha=hh*r[i][0];fig.rect({x:xx-sw/2,y:top,width:sw,height:hh,fill:B.ink});if(ha>.05)fig.rect({x:xx-sw/2,y:top+hh-ha,width:sw,height:ha,fill:A.ink});if(k)fig.rect({x:xx-sw/2-3,y:top-3,width:sw+6,height:hh+6,rx:3,fill:'none',stroke:Q.ink});t(xx,y+72,pct(r[i][0]),k?14:12,k?Q.ink:A.ink,'middle',k?'bold':undefined);});const a=g(0,p[0]),b=g(0,p[1]);fig.line([l+19,y+190],[l+W-19,y+190],N.fill,1);t(l+20,y+207,'At Q, weighted density:',15,Q.ink,'start','bold');t(l+211,y+207,'A  '+fmt(a,4),15,A.ink,'start','bold');t(l+332,y+207,'B  '+fmt(b,4),15,B.ink,'start','bold');t(l+W/2,y+234,'$r_{QA}=\\\\\\\\frac{'+fmt(a,4)+'}{'+fmt(a,4)+'+'+fmt(b,4)+'}\\\\\\\\approx '+pct(r[q][0]).replace('%','\\\\\\\\%')+'$',16,A.ink,'middle');t(l+W/2,y+266,pct(r[q][0])+' to A  ·  '+pct(r[q][1])+' to B'+(r[q][0]>.5?'  —  Q leans A.':'  —  Q now leans B.'),16,Q.ink,'middle','bold');}\\ncard(L,Y[0],'1','Start With Two Guesses','Curves show mixing share × Gaussian density.');curves(L,Y[0],p0);t(L+19,Y[0]+266,'Q is nearer B’s mean, but wider A is taller at Q.',15,Q.ink);\\ncard(R,Y[0],'2','First E-Step: Share Each Point','Each bar totals 100%. The number above is A’s share.');resp(R,Y[0],p0,r1);\\ncard(L,Y[1],'3','First M-Step: Refit Both Curves','Each point counts in proportion to its responsibility.');curves(L,Y[1],p1);t(L+108,Y[1]+264,'$\\\\\\\\mu_k^{\\\\\\\\prime}=\\\\\\\\frac{\\\\\\\\sum_i r_{ik}x_i}{\\\\\\\\sum_i r_{ik}}$',16,K.ink,'middle');t(L+218,Y[1]+255,'Width = weighted standard deviation',14,N.ink);t(L+218,Y[1]+274,'Mixing share = average responsibility',14,N.ink);\\ncard(R,Y[1],'4','Second E-Step: Recheck Q','The refitted curves give Q new responsibilities.');resp(R,Y[1],p1,r2);\\ncard(L,Y[2],'5','Second M-Step: Refit Again','Use the new responsibilities, not the original ones.');curves(L,Y[2],p2);t(L+19,Y[2]+266,'Q still helps fit both curves, now giving B more weight.',15,Q.ink);\\ncard(R,Y[2],'↳','K-Means: Give Q One Group','Restart from the same means: A at −3 and B at 2.');{\\nconst l=R,y=Y[2],{x}=plot(l,y,'km');const bracket=(a,b,yy,c,s)=>{fig.line([x(a),yy],[x(b),yy],c.ink,2);[a,b].forEach(v=>fig.line([x(v),yy-4],[x(v),yy+4],c.ink,2));t((x(a)+x(b))/2,yy-12,s,14,c.ink,'middle','bold');};bracket(-3,0,y+108,A,'3 units');bracket(0,2,y+108,B,'2 units');const split=x(-.5);fig.guide([split,y+128],[split,y+155],N.ink);t(split-7,y+133,'Split at −0.5',14,N.ink,'end');\\nfig.line([l+19,y+190],[l+W-19,y+190],N.fill,1);t(l+20,y+210,'A takes −4, −3, −2',15,A.ink,'start','bold');t(l+231,y+210,'B takes 0, 1, 2, 3',15,B.ink,'start','bold');t(l+20,y+234,'New mean: −3',15,A.ink);t(l+231,y+234,'New mean: 1.5',15,B.ink);t(l+20,y+266,'Q goes entirely to B and stays there after the update.',15,Q.ink,'start','bold');}\\nY.slice(0,2).forEach(y=>fig.arrow([493,y+26],[507,y+26],N.ink));\"\n}",
+  "usage": {
+   "input_tokens": 1645,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 4137,
+   "output_tokens_details": {
+    "reasoning_tokens": 1721
+   },
+   "total_tokens": 5782,
+   "attribution": {
+    "items": {
+     "msg_0e1d51b9585fb051016b12c1ec186887d2a32d73aadac2836e": {
+      "input_tokens": 124,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 124,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_0e1d51b9585fb051016b12c20f1a4887d2b1231650bf3a95df": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 2416,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 2416
+       }
+      ]
+     },
+     "rs_0e1d51b9585fb051016b12c1f6e1d487d29ec875e63f996ee2": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 516
+     },
+     "rs_0e1d51b9585fb051016b12c2013e3c87d29cb2fd7a893b1f11": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 518
+     },
+     "rs_0e1d51b9585fb051016b12c20b9a4887d295c0c4fc1d0abaf0": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 518
+     },
+     "rs_0e1d51b9585fb051016b12c20f1a4c87d285d51315674a8176": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 169
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1519,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "atMs": 94901
+ }
+]

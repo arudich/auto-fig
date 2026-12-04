@@ -1,0 +1,112 @@
+{
+ "prompt": "phase-delay",
+ "domain": "Signals and measurement",
+ "passage": "What is group delay for a narrowband wave packet?",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:37:16.710922+00:00",
+ "arm": "auto",
+ "retryOf": "phase-delay--first--sol.json",
+ "defects": [],
+ "softDefects": [
+  "A line or curve passes through the label \"2 ms\". Move the label off the line."
+ ],
+ "usage": {
+  "input_tokens": 2711,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 134,
+  "output_tokens_details": {
+   "reasoning_tokens": 25
+  },
+  "total_tokens": 2845,
+  "attribution": {
+   "items": {
+    "msg_00adc3fe937a0bb7016b12c208e34c87d290c2e54989c2e28c": {
+     "input_tokens": 861,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 861,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_00adc3fe937a0bb7016b12c20a67a487d29e907858fc335329": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 109,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 109
+      }
+     ]
+    },
+    "rs_00adc3fe937a0bb7016b12c20a627487d288d2435d766f714c": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 25
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1848,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Group Delay Follows the Envelope Peak",
+   "height": 432,
+   "program": "fig.text(44,24,'A narrowband pulse through a filter: follow the envelope peak.',21,colors.black,'start','bold'); const x0=401,x1=581,L=207,R=928,y0=101,y1=199,A=39,s=73; const env=(x,c)=>A*Math.exp(-0.5*((x-c)/s)**2); function packet(y,c,phase,col){fig.line([L,y],[R,y],colors.neutral,1); const top=[],bot=[],wave=[]; for(let x=L;x<=R;x++){const a=env(x,c);top.push([x,y-a]);bot.push([x,y+a]);wave.push([x,y-a*Math.cos((x-c)*2*Math.PI/27+phase)]);} fig.path(top.concat(bot.slice().reverse(),[top[0]]),'none',col.fill,0); fig.path(wave,col.ink,'none',1.35); fig.path(top,col.ink,'none',2.5); fig.path(bot,col.ink,'none',2.5); } fig.text(44,y0,'Input',19,colors.blue,'start','bold'); fig.text(44,y1,'Output',19,colors.orange,'start','bold'); packet(y0,x0,0.5,colors.blue); packet(y1,x1,2.4,colors.orange); fig.guide([x0,y0-A],[x0,289],colors.blue); fig.guide([x1,y1-A],[x1,289],colors.orange); fig.circle(x0,y0-A,5,colors.blue); fig.circle(x1,y1-A,5,colors.orange); fig.text(x0+16,y0-A-7,'Envelope peak',16,colors.blue,'start'); fig.text(x1+16,y1-A-7,'Envelope peak',16,colors.orange,'start'); fig.line([x0,254],[x1,254],colors.black,1.7); for(const x of [x0,x1]) fig.line([x,248],[x,260],colors.black,1.7); fig.text(491,271,'2 ms',17,colors.black,'middle','bold'); fig.arrow([L,289],[928,289],colors.black); for(const [x,label] of [[x0,'0'],[x1,'2']]){fig.line([x,284],[x,294],colors.black,1.5);fig.text(x,309,label,16,colors.black,'middle');} fig.text(928,309,'Time (ms)',16,colors.black,'end'); fig.rect({x:44,y:333,width:912,height:81,fill:colors.neutral.fill,rx:12}); fig.text(63,355,'Group delay is the envelope’s time shift.',18,colors.black,'start','bold'); fig.text(63,384,'For a narrow band with little distortion, use the phase slope at its center.',15,colors.black,'start'); fig.text(779,356,'$\\\\tau_g(\\\\omega_0)=-\\\\left.\\\\frac{d\\\\phi}{d\\\\omega}\\\\right|_{\\\\omega_0}$',22,colors.black,'middle'); fig.text(779,392,'$\\\\phi$: filter phase using $e^{i\\\\omega t}$',15,colors.black,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "kept": "retry",
+ "keptReason": null,
+ "before": {
+  "hard": 0,
+  "soft": 1
+ },
+ "after": {
+  "hard": 0,
+  "soft": 0
+ },
+ "instructionChars": 8130,
+ "attempts": [],
+ "totalMs": 4194,
+ "turnMs": 24128,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"editVector\",\n  \"id\": \"main\",\n  \"edits\": [\n    {\n      \"find\": \"fig.rect({x:453,y:242,width:76,height:24,fill:'#ffffff',rx:5}); fig.text(491,254,'2 ms',17,colors.black,'middle','bold');\",\n      \"put\": \"fig.text(491,271,'2 ms',17,colors.black,'middle','bold');\"\n    }\n  ]\n}",
+ "replyOp": "editVector",
+ "replyChars": 282,
+ "codeChars": 1995,
+ "helpers": [
+  "rect",
+  "text"
+ ]
+}

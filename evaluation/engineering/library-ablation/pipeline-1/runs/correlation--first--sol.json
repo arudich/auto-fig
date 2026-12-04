@@ -1,0 +1,98 @@
+{
+ "prompt": "correlation",
+ "domain": "Probability and inference",
+ "passage": "Give me two scatterplots with near-zero correlation: one independent example and one with an obvious nonlinear relationship.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:36:52.580742+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1565,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1287,
+  "output_tokens_details": {
+   "reasoning_tokens": 344
+  },
+  "total_tokens": 2852,
+  "attribution": {
+   "items": {
+    "msg_010f512e7dbf4a1b016b12c1da227c87d2be58c3cedba9f3d1": {
+     "input_tokens": 44,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 44,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_010f512e7dbf4a1b016b12c1e1a4c487d28f892f0d711147f3": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 943,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 943
+      }
+     ]
+    },
+    "rs_010f512e7dbf4a1b016b12c1e1860087d293d9a98e3a7fc997": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 344
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Near-Zero Correlation Can Hide a Pattern",
+   "height": 490,
+   "program": "function pearson(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b,0)/n,my=y.reduce((a,b)=>a+b,0)/n;let xy=0,xx=0,yy=0;for(let i=0;i<n;i++){const a=x[i]-mx,b=y[i]-my;xy+=a*b;xx+=a*a;yy+=b*b;}return xy/Math.sqrt(xx*yy);}let seed=14671;function u(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;}let x,a,b,ra,rb;for(let k=0;k<5000;k++){x=[];a=[];b=[];for(let i=0;i<96;i++){const t=4*u()-2;x.push(t);a.push(4.2*u());b.push(t*t+0.45*(u()-0.5));}ra=pearson(x,a);rb=pearson(x,b);if(Math.abs(ra)<0.035&&Math.abs(rb)<0.035&&a.some((v,i)=>Math.abs(x[i])<0.4&&v<0.6)&&a.some((v,i)=>Math.abs(x[i])<0.4&&v>3.5))break;}fig.line([500,51],[500,406],colors.neutral.fill,2);function panel(left,title,y,r,c,note){const L=left+57,T=65,W=389,H=262;const px=t=>L+W*(t+2.2)/4.4,py=t=>T+H*(4.5-t)/5;fig.text(left+24,24,title,23,colors.black,'start','bold');fig.text(left+446,24,'$r = '+r.toFixed(2).replace('-','−')+'$',19,c,'end','bold');fig.rect({x:px(-0.4),y:T,width:px(0.4)-px(-0.4),height:H,fill:colors.orange.fill});for(const v of [0,1,2,3,4]){fig.line([L,py(v)],[L+W,py(v)],colors.neutral.fill,1.4);fig.text(L-11,py(v),String(v),14,colors.neutral,'end');}for(const t of [-2,-1,0,1,2]){fig.line([px(t),T+H],[px(t),T+H+5],colors.neutral,1);fig.text(px(t),T+H+17,String(t).replace('-','−'),14,colors.neutral,'middle');}fig.line([L,T],[L,T+H],colors.neutral,1.4);fig.line([L,T+H],[L+W,T+H],colors.neutral,1.4);fig.text(L-30,T+7,'$Y$',17,colors.black,'middle');fig.text(L+W+18,T+H+17,'$X$',17,colors.black,'middle');for(let i=0;i<x.length;i++)draw('circle',{cx:px(x[i]),cy:py(y[i]),r:3.6,fill:c.ink,opacity:0.80});fig.rect({x:left+24,y:371,width:422,height:42,fill:colors.orange.fill,rx:8});fig.text(left+39,392,'Near $X=0$:',16,colors.black,'start','bold');fig.text(left+146,392,note,16,colors.black,'start');}panel(22,'Independent Variables',a,ra,colors.blue,'$Y$ spans much of its range');panel(522,'Nonlinear Relationship',b,rb,colors.purple,'$Y$ stays close to zero');fig.line([46,435],[968,435],colors.neutral.fill,2);fig.text(46,457,'Simulated data · 96 pairs per plot',15,colors.neutral,'start');fig.text(968,457,'Pearson’s $r$ measures linear association.',17,colors.black,'end','bold');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 7921,
+ "totalMs": 26810,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Near-Zero Correlation Can Hide a Pattern\",\n  \"height\": 490,\n  \"program\": \"function pearson(x,y){const n=x.length,mx=x.reduce((a,b)=>a+b,0)/n,my=y.reduce((a,b)=>a+b,0)/n;let xy=0,xx=0,yy=0;for(let i=0;i<n;i++){const a=x[i]-mx,b=y[i]-my;xy+=a*b;xx+=a*a;yy+=b*b;}return xy/Math.sqrt(xx*yy);}let seed=14671;function u(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;}let x,a,b,ra,rb;for(let k=0;k<5000;k++){x=[];a=[];b=[];for(let i=0;i<96;i++){const t=4*u()-2;x.push(t);a.push(4.2*u());b.push(t*t+0.45*(u()-0.5));}ra=pearson(x,a);rb=pearson(x,b);if(Math.abs(ra)<0.035&&Math.abs(rb)<0.035&&a.some((v,i)=>Math.abs(x[i])<0.4&&v<0.6)&&a.some((v,i)=>Math.abs(x[i])<0.4&&v>3.5))break;}fig.line([500,51],[500,406],colors.neutral.fill,2);function panel(left,title,y,r,c,note){const L=left+57,T=65,W=389,H=262;const px=t=>L+W*(t+2.2)/4.4,py=t=>T+H*(4.5-t)/5;fig.text(left+24,24,title,23,colors.black,'start','bold');fig.text(left+446,24,'$r = '+r.toFixed(2).replace('-','−')+'$',19,c,'end','bold');fig.rect({x:px(-0.4),y:T,width:px(0.4)-px(-0.4),height:H,fill:colors.orange.fill});for(const v of [0,1,2,3,4]){fig.line([L,py(v)],[L+W,py(v)],colors.neutral.fill,1.4);fig.text(L-11,py(v),String(v),14,colors.neutral,'end');}for(const t of [-2,-1,0,1,2]){fig.line([px(t),T+H],[px(t),T+H+5],colors.neutral,1);fig.text(px(t),T+H+17,String(t).replace('-','−'),14,colors.neutral,'middle');}fig.line([L,T],[L,T+H],colors.neutral,1.4);fig.line([L,T+H],[L+W,T+H],colors.neutral,1.4);fig.text(L-30,T+7,'$Y$',17,colors.black,'middle');fig.text(L+W+18,T+H+17,'$X$',17,colors.black,'middle');for(let i=0;i<x.length;i++)draw('circle',{cx:px(x[i]),cy:py(y[i]),r:3.6,fill:c.ink,opacity:0.80});fig.rect({x:left+24,y:371,width:422,height:42,fill:colors.orange.fill,rx:8});fig.text(left+39,392,'Near $X=0$:',16,colors.black,'start','bold');fig.text(left+146,392,note,16,colors.black,'start');}panel(22,'Independent Variables',a,ra,colors.blue,'$Y$ spans much of its range');panel(522,'Nonlinear Relationship',b,rb,colors.purple,'$Y$ stays close to zero');fig.line([46,435],[968,435],colors.neutral.fill,2);fig.text(46,457,'Simulated data · 96 pairs per plot',15,colors.neutral,'start');fig.text(968,457,'Pearson’s $r$ measures linear association.',17,colors.black,'end','bold');\"\n}",
+ "replyOp": "panel",
+ "replyChars": 2340,
+ "codeChars": 2193,
+ "helpers": [
+  "line",
+  "rect",
+  "text"
+ ]
+}

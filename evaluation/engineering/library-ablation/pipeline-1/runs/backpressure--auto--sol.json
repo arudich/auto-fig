@@ -1,0 +1,112 @@
+{
+ "prompt": "backpressure",
+ "domain": "Systems and computation",
+ "passage": "What happens when a bounded queue between two services fills?",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:33:55.694432+00:00",
+ "arm": "auto",
+ "retryOf": "backpressure--first--sol.json",
+ "defects": [],
+ "softDefects": [
+  "A line or curve passes through the label \"4\". Move the label off the line."
+ ],
+ "usage": {
+  "input_tokens": 2558,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 272,
+  "output_tokens_details": {
+   "reasoning_tokens": 133
+  },
+  "total_tokens": 2830,
+  "attribution": {
+   "items": {
+    "msg_0b630e22d0baa7e4016b12c13d7b3487d295761d166ac8ba44": {
+     "input_tokens": 708,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 708,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0b630e22d0baa7e4016b12c140d22487d2b0b47a102d1891d0": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 139,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 139
+      }
+     ]
+    },
+    "rs_0b630e22d0baa7e4016b12c140d22487d2ae83b658aa61fcbc": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 133
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1848,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "A Full Queue Forces a Choice",
+   "height": 382,
+   "program": "const N=colors.neutral,B=colors.blue,T=colors.teal,P=colors.purple,R=colors.red,K=colors.black; fig.text(500,25,'Service A sends requests to Service B. Follow request ④.',23,K,'middle','bold'); const a=fig.box([42,86,145,56],'Service A',N); const b=fig.box([812,86,145,56],'Service B',N); fig.arrow([189,114],[385,114],P); fig.circle(283,84,21,P); fig.text(283,51,'New Request',16,P.ink,'middle','bold'); fig.text(283,84,'4',20,'white','middle','bold'); fig.rect({x:393,y:81,width:214,height:66,fill:B.fill,stroke:B.ink,rx:10}); [3,2,1].forEach((n,i)=>{const x=425+70*i;fig.rect({x:x-25,y:91,width:50,height:46,fill:B.ink,rx:6});fig.text(x,114,String(n),21,'white','middle','bold');}); fig.text(500,62,'Full Queue: 3 of 3 Slots',18,B.ink,'middle','bold'); fig.arrow([613,114],[805,114],N); fig.text(708,76,'Oldest Leaves First',16,N.ink,'middle'); fig.line([500,147],[500,166],N,2); fig.line([250,166],[750,166],N,2); fig.arrow([250,166],[250,197],N); fig.arrow([750,166],[750,197],N); const card=(x,title,c,verb,result)=>{fig.rect({x,y:204,width:416,height:126,fill:c.fill,stroke:c.ink,rx:12});fig.text(x+208,228,title,20,c.ink,'middle','bold');fig.circle(x+48,268,17,P);fig.text(x+48,268,'4',17,'white','middle','bold');fig.arrow([x+70,268],[x+112,268],c);fig.text(x+127,268,verb,18,c.ink,'start','bold');fig.text(x+208,304,result,16,K,'middle');}; card(42,'Wait for Space',T,'Waits at the sender','A can enqueue it after B takes request 1.'); card(542,'Reject the New Request',R,'Is turned away','A gets a queue-full error; ④ never enters.'); fig.text(500,355,'The queue policy decides. Either way, B can keep draining the queue.',18,K,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "kept": "retry",
+ "keptReason": null,
+ "before": {
+  "hard": 0,
+  "soft": 1
+ },
+ "after": {
+  "hard": 0,
+  "soft": 0
+ },
+ "instructionChars": 8130,
+ "attempts": [],
+ "totalMs": 6694,
+ "turnMs": 20345,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"editVector\",\n  \"id\": \"main\",\n  \"edits\": [\n    {\n      \"find\": \"fig.circle(283,114,21,P); fig.text(283,76,'New Request',16,P.ink,'middle','bold'); fig.text(283,114,'4',20,'white','middle','bold');\",\n      \"put\": \"fig.circle(283,84,21,P); fig.text(283,51,'New Request',16,P.ink,'middle','bold'); fig.text(283,84,'4',20,'white','middle','bold');\"\n    }\n  ]\n}",
+ "replyOp": "editVector",
+ "replyChars": 366,
+ "codeChars": 1649,
+ "helpers": [
+  "circle",
+  "text"
+ ]
+}

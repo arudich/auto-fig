@@ -1,0 +1,114 @@
+{
+ "prompt": "dynamic-programming",
+ "domain": "Algorithms and data structures",
+ "passage": "A machine may accept nonoverlapping jobs with different payouts. Sorted by finish time, taking a job leaves the best compatible prefix; skipping it leaves the previous prefix.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:37:17.612722+00:00",
+ "arm": "auto",
+ "retryOf": "dynamic-programming--first--sol.json",
+ "defects": [],
+ "softDefects": [
+  "A line or curve passes through the label \"A · 4\". Move the label off the line.",
+  "A line or curve passes through the label \"B · 5\". Move the label off the line.",
+  "A line or curve passes through the label \"D · 6\". Move the label off the line.",
+  "A line or curve passes through the label \"C · 12\". Move the label off the line."
+ ],
+ "usage": {
+  "input_tokens": 2916,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 201,
+  "output_tokens_details": {
+   "reasoning_tokens": 76
+  },
+  "total_tokens": 3117,
+  "attribution": {
+   "items": {
+    "msg_073a120a8628c09d016b12c2089c8487d2a87d48be86aabf47": {
+     "input_tokens": 1066,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 1066,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_073a120a8628c09d016b12c20b0cfc87d28bd2212233449a7b": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 125,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 125
+      }
+     ]
+    },
+    "rs_073a120a8628c09d016b12c20af88087d29e719a234eb670b6": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 76
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1848,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Job Scheduling: Compare Taking and Skipping",
+   "height": 586,
+   "program": "const N=colors.neutral,K=colors.black,B=colors.blue,P=colors.purple,T=colors.teal; const x=t=>244+68*t; const bar=(s,e,y,label,c)=>{fig.rect({x:x(s),y:y-14,width:x(e)-x(s),height:28,fill:c.fill,stroke:c.ink,rx:5});fig.text((x(s)+x(e))/2,y,label,17,c.ink,'middle','bold');}; const txt=(a,b,s,z,c=K,anchor='start',weight)=>fig.text(a,b,s,z,c.ink,anchor,weight); txt(40,24,'Four Jobs, One Machine',23,K,'start','bold'); txt(40,53,'Jobs are listed by finish time. Each bar shows when the machine is busy and how many points the job pays.',17,N); txt(40,95,'Job',15,N,'start','bold'); txt(x(4),79,'D Starts Here',15,T,'middle','bold'); txt(838,110,'Time',15,N); fig.line([x(0),110],[x(8),110],N.ink,1); for(let t=0;t<=8;t++){fig.line([x(t),106],[x(t),114],N.ink,1);txt(x(t),96,String(t),14,t===4?T:N,'middle');} fig.guide([x(4),115],[x(4),281],T.ink); const jobs=[['A',0,2,4,B],['B',2,4,5,B],['C',1,6,12,P],['D',4,8,6,T]]; jobs.forEach(([j,s,e,v,c],i)=>{const y=140+i*42;txt(40,y,j,20,c,'start','bold');bar(s,e,y,v+' pts',c);}); fig.line([40,294],[960,294],N.ink,1); txt(40,320,'Two Choices for Job D',22,K,'start','bold'); txt(40,349,'At D’s start (time 4), A and B are finished, but C is not.',17,N); txt(918,376,'Total Points',14,N,'middle','bold'); fig.line([x(0),474],[x(1),474],N.ink,1); fig.line([x(6),474],[x(8),474],N.ink,1); fig.guide([x(4),382],[x(4),500],T.ink); txt(40,401,'Take D',20,T,'start','bold'); txt(40,425,'Best through time 4',15,N); bar(0,2,409,'A · 4',B);bar(2,4,409,'B · 5',B);bar(4,8,409,'D · 6',T); fig.rect({x:858,y:389,width:120,height:40,fill:T.fill,stroke:T.ink,rx:7});txt(918,409,'15  ·  Best',18,T,'middle','bold'); txt(40,466,'Skip D',20,P,'start','bold'); txt(40,490,'Best of A–C',15,N);bar(1,6,474,'C · 12',P);txt(918,474,'12',21,P,'middle','bold'); fig.rect({x:40,y:523,width:938,height:47,fill:N.fill,rx:7}); txt(58,546,'Rule',16,K,'start','bold'); txt(117,546,'$\\mathrm{Best}[j] = \\max(\\mathrm{payout}_j + \\mathrm{Best}[p(j)],\\;\\mathrm{Best}[j-1])$',19,K); txt(955,546,'$p(j)$: last job finished by the start of $j$',15,N,'end');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "kept": "retry",
+ "keptReason": null,
+ "before": {
+  "hard": 0,
+  "soft": 4
+ },
+ "after": {
+  "hard": 0,
+  "soft": 0
+ },
+ "instructionChars": 8130,
+ "attempts": [],
+ "totalMs": 5491,
+ "turnMs": 30198,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"editVector\",\n  \"id\": \"main\",\n  \"edits\": [\n    {\n      \"find\": \"const lane=(y)=>{fig.line([x(0),y],[x(8),y],N.ink,1);}; lane(409); lane(474);\",\n      \"put\": \"fig.line([x(0),474],[x(1),474],N.ink,1); fig.line([x(6),474],[x(8),474],N.ink,1);\"\n    }\n  ]\n}",
+ "replyOp": "editVector",
+ "replyChars": 262,
+ "codeChars": 2064,
+ "helpers": [
+  "line"
+ ]
+}

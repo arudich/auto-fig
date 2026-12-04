@@ -1,0 +1,110 @@
+{
+ "prompt": "eq-normal-equations",
+ "domain": "Linear algebra",
+ "passage": "Make a storyboard that derives the normal equations of least squares from a projection. Fit a line to three points that do not lie on a line. Show the vector of measurements, the plane of everything the line can produce, the closest point in that plane, and why the leftover is perpendicular to the plane. Arrive at AᵀA x = Aᵀb and solve it. Use as many frames and rows as the story needs. Give each equation a picture that shows why it is true, and make each frame show what changed and why it matters. Carry the same three points through every frame.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:34:24.572762+00:00",
+ "arm": "auto",
+ "retryOf": "eq-normal-equations--first--sol.json",
+ "defects": [],
+ "softDefects": [
+  "The labels \"$t$\" and \"Middle reading: $5-3=2$\" are on one line with a gap of 3 units. Leave 8 units or more between them.",
+  "A line or curve passes through the label \"Prediction plane\". Move the label off the line."
+ ],
+ "usage": {
+  "input_tokens": 5016,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 567,
+  "output_tokens_details": {
+   "reasoning_tokens": 426
+  },
+  "total_tokens": 5583,
+  "attribution": {
+   "items": {
+    "msg_0a96f6dbd1cf4663016b12c154734087d28fa6e240bccc9c9d": {
+     "input_tokens": 3166,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 3166,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0a96f6dbd1cf4663016b12c15da50487d2b296bbf556ee00e0": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 141,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 141
+      }
+     ]
+    },
+    "rs_0a96f6dbd1cf4663016b12c15da50887d2bce53c73c78c563c": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 426
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1848,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Least Squares Is a Projection",
+   "height": 1036,
+   "program": "const B=colors.blue,T=colors.teal,P=colors.purple,R=colors.red,N=colors.neutral,K=colors.black;const X=[20,510],Y=[8,351,694],W=470,H=332;function panel(c,r,num,title,sub){const x=X[c],y=Y[r];fig.rect({x,y,width:W,height:H,stroke:N.fill,fill:'white',rx:13});const t=(a,b,s,z=16,col=K,an='start',wt)=>fig.text(x+a,y+b,s,z,col,an,wt),pt=(a,b)=>[x+a,y+b],ln=(a,b,col,z)=>fig.line(pt(...a),pt(...b),col,z),ar=(a,b,col)=>fig.arrow(pt(...a),pt(...b),col),gd=(a,b,col)=>fig.guide(pt(...a),pt(...b),col),dot=(a,b,z,col)=>fig.circle(x+a,y+b,z,col),shape=(pts,col,fill,z)=>fig.path(pts.map(v=>pt(...v)),col,fill,z),box=(a,b,w,h,fill)=>fig.rect({x:x+a,y:y+b,width:w,height:h,fill,rx:7});box(14,13,29,27,N.fill);t(28.5,27,num,15,K,'middle','bold');t(55,27,title,22,K,'start','bold');t(20,56,sub,15);return {t,pt,ln,ar,gd,dot,shape,box};}function samples(f,fit){const {t,ln,ar,gd,dot,pt}=f;const xp=i=>86+83*i,yp=y=>268-31*y;for(let j=1;j<=5;j++){ln([57,yp(j)],[286,yp(j)],N.fill,1);t(47,yp(j),String(j),13,N,'end');}ln([57,268],[286,268],N.ink,1.2);ln([57,268],[57,97],N.ink,1.2);t(51,85,'$y$',15,N);t(291,268,'$t$',15,N);[-1,0,1].forEach((v,i)=>{ln([xp(i),268],[xp(i),273],N,1);t(xp(i),285,'$'+v+'$',14,N,'middle');});if(fit){ln([63,yp(1.72)],[276,yp(4.29)],T,2.6);[1,5,3].forEach((v,i)=>{dot(xp(i),yp(i+2),4.5,T);ar([xp(i),yp(i+2)],[xp(i),yp(v)],R);});}else{[1,5,3].forEach((v,i)=>gd([xp(i),yp(v)],[xp(i),268],B));}const q=pt(xp(1),yp(5));draw('circle',{cx:q[0],cy:q[1],r:10,fill:'none',stroke:B.ink,'stroke-width':1.6});[1,5,3].forEach((v,i)=>dot(xp(i),yp(v),5,B));t(86,yp(1)+15,'$1$',14,B,'middle');t(169,yp(5)-19,'$5$',14,B,'middle');t(250,yp(3)+17,'$3$',14,B,'middle');}const f1=panel(0,0,'1','Stack the Measurements','Fit a line to three points. Follow the middle reading, 5.');samples(f1,false);f1.ln([180,111],[304,111],B,1.4);f1.t(315,111,'Middle reading',15,B,'start','bold');f1.t(373,148,'$\\\\mathbf{b}$ stacks the heights',15,B,'middle');f1.t(373,207,'$\\\\mathbf{b}=\\\\begin{bmatrix}1\\\\\\\\5\\\\\\\\3\\\\end{bmatrix}$',19,B,'middle');f1.t(20,313,'Order the readings by input: $t=-1,\\\\ 0,\\\\ 1$.',15);function space(f){const {t,shape,ar,ln,dot}=f;const s=(a,m,n=0)=>[157+62*a+37*m,233-19*a+32*m-48*n];const o=s(0,0);const corners=[s(-.55,-1.45),s(3.65,-1.45),s(3.65,1.45),s(-.55,1.45)];shape([...corners,corners[0]],T.ink,T.fill,1.3);for(const a of [0,1,2,3])ln(s(a,-1.45),s(a,1.45),T.ink,.55);for(const m of [-1,0,1])ln(s(-.55,m),s(3.65,m),T.ink,.55);dot(...o,3,K);t(o[0]-12,o[1]+10,'$0$',13,K,'end');return s;}const f2=panel(1,0,'2','Build the Prediction Plane','A line $y=a+mt$ predicts three heights at the same inputs.');f2.t(235,99,'$A\\\\mathbf{x}=\\\\begin{bmatrix}1&-1\\\\\\\\1&0\\\\\\\\1&1\\\\end{bmatrix}\\\\begin{bmatrix}a\\\\\\\\m\\\\end{bmatrix}=a\\\\mathbf{u}+m\\\\mathbf{v}$',18,K,'middle');const s2=space(f2);f2.ar(s2(0,0),s2(1,0),T);f2.ar(s2(0,0),s2(0,1),P);f2.t(225,205,'$\\\\mathbf{u}$',17,T);f2.t(201,272,'$\\\\mathbf{v}$',17,P);f2.t(355,270,'Prediction plane',15,T,'middle','bold');f2.t(236,313,'The two columns of $A$ span all possible predictions.',15,K,'middle');const f3=panel(0,1,'3','Drop to the Closest Point','The measured vector is off the plane. Compare two fits.');const s3=space(f3),p=s3(3,1),b=s3(3,1,1),q=s3(2.15,-1.16);f3.ar(s3(0,0),b,B);f3.ln(q,b,N.ink,1.7);f3.ln(q,p,T.ink,2.3);f3.ar(p,b,R);const d=[(q[0]-p[0])*.11,(q[1]-p[1])*.11];f3.shape([[p[0]+d[0],p[1]+d[1]],[p[0]+d[0],p[1]+d[1]-12],[p[0],p[1]-12]],K,'none',1.3);f3.dot(...q,4.5,T);f3.dot(...p,5,T);f3.dot(...b,5,B);f3.t(q[0]-9,q[1]-10,'$A\\\\mathbf{x}$',15,T,'end');f3.t(b[0]-3,b[1]-17,'$\\\\mathbf{b}$',17,B,'middle');f3.t(p[0]+13,p[1]-21,'$\\\\mathbf{r}$',17,R);f3.t(p[0]+13,p[1]+7,'$\\\\hat{\\\\mathbf{b}}$',17,T);f3.t(20,89,'At the minimum, a step in any plane direction',15);f3.t(20,109,'has no component toward $\\\\mathbf{b}$.',15);f3.t(235,291,'$\\\\|\\\\mathbf{b}-A\\\\mathbf{x}\\\\|^2=\\\\|\\\\mathbf{r}\\\\|^2+\\\\|\\\\hat{\\\\mathbf{b}}-A\\\\mathbf{x}\\\\|^2$',17,K,'middle');f3.t(235,316,'Any move from the foot adds a squared distance.',15,K,'middle');const f4=panel(1,1,'4','Test Both Plane Directions','Perpendicular to the plane means zero dot product with each column.');f4.box(19,78,432,103,N.fill);f4.t(23,96,'Direction',14,N);f4.t(250,96,'Products with $\\\\mathbf{r}$',14,R,'middle');f4.t(409,96,'Sum',14,N,'middle');f4.t(46,127,'$\\\\mathbf{u}$',18,T);f4.t(46,159,'$\\\\mathbf{v}$',18,P);const cols=[150,244,335];['$1r_1$','$1r_2$','$1r_3$'].forEach((v,i)=>f4.t(cols[i],127,v,17,T,'middle'));['$-r_1$','$0r_2$','$1r_3$'].forEach((v,i)=>f4.t(cols[i],159,v,17,P,'middle'));f4.t(409,127,'$0$',17,K,'middle');f4.t(409,159,'$0$',17,K,'middle');f4.ln([19,113],[451,113],N.ink,.6);f4.ln([19,143],[451,143],N.ink,.6);f4.t(235,211,'$A^\\\\mathsf{T}\\\\mathbf{r}=\\\\mathbf{0}$',20,K,'middle');f4.t(235,243,'$A^\\\\mathsf{T}(\\\\mathbf{b}-A\\\\hat{\\\\mathbf{x}})=\\\\mathbf{0}$',20,K,'middle');f4.box(80,267,310,48,T.fill);f4.t(235,291,'$A^\\\\mathsf{T}A\\\\hat{\\\\mathbf{x}}=A^\\\\mathsf{T}\\\\mathbf{b}$',23,T,'middle','bold');const f5=panel(0,2,'5','Solve for Intercept and Slope','Take dot products of the columns with each other and the data.');f5.box(71,81,152,102,T.fill);f5.box(234,81,165,102,B.fill);f5.t(147,98,'Column × Column',15,T,'middle','bold');f5.t(317,98,'Column × Data',15,B,'middle','bold');f5.t(147,128,'$\\\\mathbf{u}\\\\cdot\\\\mathbf{u}=3$',16,T,'middle');f5.t(147,155,'$\\\\mathbf{v}\\\\cdot\\\\mathbf{v}=2$',16,P,'middle');f5.t(317,128,'$1+5+3=9$',16,B,'middle');f5.t(317,155,'$-1+0+3=2$',16,B,'middle');f5.t(235,205,'$\\\\mathbf{u}\\\\cdot\\\\mathbf{v}=-1+0+1=0$ leaves no cross-terms.',16,K,'middle');f5.ar([147,183],[147,191],T);f5.ar([317,183],[317,191],B);f5.t(235,246,'$\\\\begin{bmatrix}3&0\\\\\\\\0&2\\\\end{bmatrix}\\\\begin{bmatrix}a\\\\\\\\m\\\\end{bmatrix}=\\\\begin{bmatrix}9\\\\\\\\2\\\\end{bmatrix}$',20,K,'middle');f5.box(56,285,358,32,T.fill);f5.t(235,301,'$3a=9,\\\\quad 2m=2\\\\quad \\\\Rightarrow\\\\quad a=3,\\\\ m=1$',18,T,'middle');const f6=panel(1,2,'6','Read the Fit Back on the Plot','Return to the same inputs. The vertical arrows are the leftovers.');samples(f6,true);f6.t(310,90,'Fitted line',15,T,'start','bold');f6.t(310,117,'$y=3+t$',19,T);f6.t(310,157,'Predictions',15,T,'start','bold');f6.t(310,183,'$\\\\hat{\\\\mathbf{b}}=(2,3,4)^\\\\mathsf{T}$',16,T);f6.t(310,219,'Residuals',15,R,'start','bold');f6.t(310,245,'$\\\\mathbf{r}=(-1,2,-1)^\\\\mathsf{T}$',16,R);f6.t(310,285,'Middle reading: $5-3=2$',14,R);f6.t(235,313,'The leftovers sum to zero and have zero dot product with the inputs.',14,K,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "kept": "retry",
+ "keptReason": null,
+ "before": {
+  "hard": 0,
+  "soft": 2
+ },
+ "after": {
+  "hard": 0,
+  "soft": 0
+ },
+ "instructionChars": 8130,
+ "attempts": [],
+ "totalMs": 12448,
+ "turnMs": 90180,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"editVector\",\n  \"id\": \"main\",\n  \"edits\": [\n    {\n      \"find\": \"f2.t(297,171,'Prediction plane',15,T,'middle','bold');\",\n      \"put\": \"f2.t(355,270,'Prediction plane',15,T,'middle','bold');\"\n    },\n    {\n      \"find\": \"f6.t(310,274,'Middle reading: $5-3=2$',14,R);\",\n      \"put\": \"f6.t(310,285,'Middle reading: $5-3=2$',14,R);\"\n    }\n  ]\n}",
+ "replyOp": "editVector",
+ "replyChars": 349,
+ "codeChars": 6405,
+ "helpers": []
+}

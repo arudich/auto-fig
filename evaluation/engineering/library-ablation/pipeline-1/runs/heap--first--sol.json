@@ -1,0 +1,100 @@
+{
+ "prompt": "heap",
+ "domain": "Algorithms and data structures",
+ "passage": "When the minimum leaves a binary heap, the last item fills its slot. Swapping it with the smaller child repairs the heap order locally until both children are large enough.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:35:51.532811+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1578,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1037,
+  "output_tokens_details": {
+   "reasoning_tokens": 303
+  },
+  "total_tokens": 2615,
+  "attribution": {
+   "items": {
+    "msg_006bb6825169392b016b12c19c843087d2a8c18f6bac9e107d": {
+     "input_tokens": 57,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 57,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_006bb6825169392b016b12c1a33a6487d28e5c3c00a6499fec": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 734,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 734
+      }
+     ]
+    },
+    "rs_006bb6825169392b016b12c1a33a6887d29d94c10214aed8eb": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 303
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Sift Down After Removing the Minimum",
+   "height": 374,
+   "program": "const N=colors.neutral,B=colors.black,O=colors.orange,T=colors.teal; fig.rect({x:18,y:8,width:964,height:43,rx:10,fill:N.fill}); fig.text(35,29,'Remove the minimum from this binary min-heap.',17,B,'start','bold'); fig.circle(583,29,14,O.fill); fig.text(583,29,'12',14,O.ink,'middle','bold'); fig.text(606,29,'Last item: follow it down',16,B,'start'); fig.line([833,29],[853,29],T.ink,4); fig.text(863,29,'Smaller child',15,T.ink,'start'); const panels=[{title:'Original Heap',a:[2,4,6,7,9,8,12],note:'Remove the minimum',detail:'$2$ leaves the root'},{title:'Fill the Root',a:[12,4,6,7,9,8],pick:1,note:'Swap $12$ With $4$',detail:'$4<6$ and $12>4$'},{title:'After One Swap',a:[4,12,6,7,9,8],pick:3,note:'Swap $12$ With $7$',detail:'$7<9$ and $12>7$'},{title:'Heap Restored',a:[4,7,6,12,9,8],note:'Stop at the Leaf',detail:'$12$ has no children'}]; const dx=[0,-52,52,-78,-26,26,78], yy=[136,195,254,254,254,254,254]; yy[2]=195; for(let k=0;k<4;k++){const p=panels[k],x=18+248*k,c=x+110; fig.rect({x,y:67,width:220,height:290,rx:12,fill:'white',stroke:N.fill}); fig.text(c,91,p.title,18,B,'middle','bold'); const pt=i=>[c+dx[i],yy[i]]; for(let i=1;i<p.a.length;i++){const chosen=i===p.pick; fig.line(pt(Math.floor((i-1)/2)),pt(i),chosen?T.ink:N.ink,chosen?4:1.5);} for(let i=0;i<p.a.length;i++){const v=p.a[i],q=pt(i),cl=v===12?O:i===p.pick?T:N; draw('circle',{cx:q[0],cy:q[1],r:17,fill:cl.fill,stroke:cl.ink,'stroke-width':v===12||i===p.pick?2:1}); fig.text(q[0],q[1],String(v),17,v===12||i===p.pick?cl.ink:B,'middle','bold');} fig.rect({x:x+9,y:286,width:202,height:62,rx:8,fill:N.fill}); fig.text(c,305,p.note,16,B,'middle','bold'); fig.text(c,330,p.detail,16,p.pick!==undefined?T.ink:B,'middle'); if(k<3)fig.arrow([x+224,136],[x+244,136],N.ink);}",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 7137,
+ "totalMs": 21910,
+ "state": "finished",
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Sift Down After Removing the Minimum\",\"height\":374,\"program\":\"const N=colors.neutral,B=colors.black,O=colors.orange,T=colors.teal; fig.rect({x:18,y:8,width:964,height:43,rx:10,fill:N.fill}); fig.text(35,29,'Remove the minimum from this binary min-heap.',17,B,'start','bold'); fig.circle(583,29,14,O.fill); fig.text(583,29,'12',14,O.ink,'middle','bold'); fig.text(606,29,'Last item: follow it down',16,B,'start'); fig.line([833,29],[853,29],T.ink,4); fig.text(863,29,'Smaller child',15,T.ink,'start'); const panels=[{title:'Original Heap',a:[2,4,6,7,9,8,12],note:'Remove the minimum',detail:'$2$ leaves the root'},{title:'Fill the Root',a:[12,4,6,7,9,8],pick:1,note:'Swap $12$ With $4$',detail:'$4<6$ and $12>4$'},{title:'After One Swap',a:[4,12,6,7,9,8],pick:3,note:'Swap $12$ With $7$',detail:'$7<9$ and $12>7$'},{title:'Heap Restored',a:[4,7,6,12,9,8],note:'Stop at the Leaf',detail:'$12$ has no children'}]; const dx=[0,-52,52,-78,-26,26,78], yy=[136,195,254,254,254,254,254]; yy[2]=195; for(let k=0;k<4;k++){const p=panels[k],x=18+248*k,c=x+110; fig.rect({x,y:67,width:220,height:290,rx:12,fill:'white',stroke:N.fill}); fig.text(c,91,p.title,18,B,'middle','bold'); const pt=i=>[c+dx[i],yy[i]]; for(let i=1;i<p.a.length;i++){const chosen=i===p.pick; fig.line(pt(Math.floor((i-1)/2)),pt(i),chosen?T.ink:N.ink,chosen?4:1.5);} for(let i=0;i<p.a.length;i++){const v=p.a[i],q=pt(i),cl=v===12?O:i===p.pick?T:N; draw('circle',{cx:q[0],cy:q[1],r:17,fill:cl.fill,stroke:cl.ink,'stroke-width':v===12||i===p.pick?2:1}); fig.text(q[0],q[1],String(v),17,v===12||i===p.pick?cl.ink:B,'middle','bold');} fig.rect({x:x+9,y:286,width:202,height:62,rx:8,fill:N.fill}); fig.text(c,305,p.note,16,B,'middle','bold'); fig.text(c,330,p.detail,16,p.pick!==undefined?T.ink:B,'middle'); if(k<3)fig.arrow([x+224,136],[x+244,136],N.ink);}\"}",
+ "replyOp": "panel",
+ "replyChars": 1868,
+ "codeChars": 1750,
+ "helpers": [
+  "arrow",
+  "circle",
+  "line",
+  "rect",
+  "text"
+ ]
+}

@@ -1,0 +1,102 @@
+[
+ {
+  "type": "context",
+  "provider": "direct",
+  "model": "gpt-6.2-sol",
+  "revision": "d86094b411f3",
+  "prompt": "{\"recent\": [], \"scene\": [], \"text\": \"Make a storyboard that derives Euler's identity, e^(iπ) + 1 = 0, with pictures that motivate each step. Start from what multiplying by i does to a point on the complex plane, show why e^(iθ) moves around the unit circle, and arrive at θ = π. Use as many frames and rows as the story needs. Give each equation a picture that shows why it is true, and make each frame show what changed and why it matters.\", \"drawing_mode\": \"compact\"}",
+  "instructions": "Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a Title Case headline of at most 50 characters, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.\n\nSend one JSON object and stop: {\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Short Title Case Lesson\",\"height\":600,\"program\":\"JavaScript\"}. The renderer shows the headline above the figure, so the program starts with the evidence. Use Unicode in the headline and typeset math with $...$ in body labels.\n\nThe program draws on a canvas 1000 units wide and height units tall (180–1800). x increases rightward and y downward. w and h hold the canvas size. Colors: colors.blue, teal, orange, purple, red, neutral and black each have .ink for marks and text and .fill for tinted areas.\n\nDrawing calls. A color argument is a palette entry such as colors.orange, or its .ink or .fill.\n- fig.text(x,y,label,size,color,anchor,weight) centers the label vertically on y. anchor is \"start\", \"middle\" or \"end\". Pass weight \"bold\" for a title. A character is about 0.55·size wide. A phrase is drawn at size 14 or larger.\n- fig.textBox([left,top,width,height],text,{size,color,weight,align}) wraps and fits text inside its rectangle, centered vertically. align is left, center or right.\n- fig.line(a,b,color,width), fig.arrow(a,b,color) and the dashed fig.guide(a,b,color) join [x,y] points.\n- fig.rect({x,y,width,height,fill,stroke,rx}), fig.circle(x,y,r,color) for a disc, and fig.path(points,stroke,fill,width), where fill \"none\" leaves an open line.\n- const a=fig.box([left,top,width,height],label,color) draws a tinted rounded box with the label fitted inside, and const n=fig.node([x,y],label,color,r) a labeled circle. fig.link(a,b,color,label) draws an arrow between two boxes, nodes or points that stops at their edges, with an optional label beside it.\n- draw(tag,attrs,label) emits one literal SVG shape: path, polygon, polyline, rect, circle, ellipse, line or text.\n\nCharts: const f=fig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],title,xLabel,yLabel,xTicks,yTicks}) draws the heading, grid, ticks and axis labels inside its rectangle, which is at least 180 wide and 135 tall. It returns drawing in data coordinates: f.at(x,y) is the canvas point; f.line, f.arrow, f.guide and f.path take data points; f.curve(fn,lo,hi,color) plots a function; f.step(points,color) holds a value between events; f.band(a,b,lo,hi,fill) shades between two functions or levels. fig.frame([left,top,width,height],[xmin,xmax],[ymin,ymax]) returns the same drawing without axes.\n\nMatched views: add \"views\":[{\"label\":\"Before\"},{\"label\":\"After\"}] with two to four entries to run the program once per view, side by side under each label. Inside the program, view is the current entry, and w and h are the size of one view: w is 446, 288 or 209 for two, three or four views and h is height−36. Place every mark relative to w and h.\n\n3D: const p=fig.space3d([left,top,width,height],[[xmin,ymin,zmin],[xmax,ymax,zmax]]) is an equal-scale projection with p.at(point), p.line(a,b,color,width), p.arrow(a,b,color), p.path(points,stroke,fill) and p.label(point,text,color).\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Match key symbols to the drawing.** When a key explains unfamiliar marks, place each mark beside its short meaning. Give the key a distinct place and use consistent treatment for equivalent entries.\n- **Keep extra annotations that add evidence.** Use one shared explanation when the headings, scale, or marks already show the relationship. Add a repeated label, bracket, or inset when it helps answer an important question that the main view leaves unclear.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n- **Attach every sentence to what it explains.** Put text beside its mark, or inside one framed region with a heading. Keep a text block to two short lines. Leave no paragraph floating in open space.\n- **Give panel titles Title Case and separation.** Write each panel or chart title in Title Case. Separate neighboring titles with a frame, a rule, or clear space. Let text use the room it has.\n- **Keep compared colors far apart.** Give series or states that the reader compares clearly different colors. Never pair red with orange.\n- **Give each color one meaning.** A color names one role in a figure. Text takes that color only when it refers to that mark. Keep red for an error, a loss, or a warning.\n- **Draw computed curves smooth.** Sample a curve from a formula or simulation finely enough that no corner shows. Keep measured data at its own points.\n- **Put an event label on its moment.** Center a label for a moment on its marker line, or tie it to the line with a tick. Use a bracket for a span.\n- **Keep phrases at reading size.** Write a phrase or sentence at size 14 or larger. A single number or symbol can be smaller.\n- **Keep the headline on one line.** Write a headline of at most 50 characters.\n- **Typeset division as a fraction.** In an equation write $\\frac{a}{b}$. Use a slash only between two plain numbers, two single symbols, or units.\n- **State the worked example in plain words.** Say first what the thing is and what the reader will follow. Put each number on the part of the picture it belongs to. Keep a definition that needs symbols for the frame that uses it.\n- **Keep each equation whole and inside its frame.** Give an equation its own line inside its frame. Leave room above and below a sum, an integral or a fraction. Keep it typeset.\n",
+  "local": false,
+  "atMs": 11
+ },
+ {
+  "type": "modelText",
+  "atMs": 10510
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Euler’s Identity Is a Half Turn",
+   "height": 660,
+   "program": "const B=colors.blue,T=colors.teal,O=colors.orange,N=colors.neutral,K=colors.black; const title=(x,y,s)=>fig.text(x,y,s,19,K,'start','bold'); const text=(x,y,s,c=K,n=16)=>fig.text(x,y,s,n,c,'middle'); const card=(x,y,k,s)=>{fig.rect({x,y,width:478,height:310,fill:N.fill,rx:14});fig.circle(x+26,y+26,13,K.ink);text(x+26,y+26,k,'white',14);title(x+48,y+26,s);fig.line([x+18,y+48],[x+460,y+48],N.ink,0.65);}; const axes=(x,y)=>{fig.arrow([x-128,y],[x+132,y],N);fig.arrow([x,y+45],[x,y-100],N);text(x+151,y,'Re',N,14);text(x,y-111,'Im',N,14);}; const pt=(x,y,r,a)=>[x+r*Math.cos(a),y-r*Math.sin(a)]; const arc=(x,y,r,a,b,c,head=true)=>{let p=[];for(let j=0;j<=64;j++)p.push(pt(x,y,r,a+(b-a)*j/64));fig.path(p,c,'none',2.5);if(head)fig.arrow(p[59],p[64],c);}; const dot=(p,c)=>fig.circle(p[0],p[1],4.8,c.ink); const label=(p,dx,dy,s,c=K,n=16)=>text(p[0]+dx,p[1]+dy,s,c,n); const foot=(x,y,s)=>{fig.line([x+18,y],[x+460,y],N.ink,0.65);}; card(14,10,'1','Multiplying by $i$ Turns a Point'); card(508,10,'2','The Quarter Turn Gives the Velocity'); card(14,340,'3','The Angle Tracks the Input'); card(508,340,'4','At $\\pi$, the Point Reaches $-1$');\n{\nconst x=249,y=171,p=[x+77,y-43],q=[x-43,y-77];axes(x,y);for(const u of [p,q]){fig.guide(u,[u[0],y],N);fig.guide(u,[x,u[1]],N);}fig.arrow([x,y],p,B);fig.arrow([x,y],q,T);dot(p,B);dot(q,T);label(p,49,0,'$(a,b)$',B);label(q,-54,0,'$(-b,a)$',T);arc(x,y,44,0.51,0.51+Math.PI/2,T);text(x+18,y-60,'$90^\\circ$',T,15);label(p,0,57,'$a$',B);label(q,0,91,'$-b$',T);foot(14,227);text(253,250,'$i(a+bi)=-b+ai$',K,22);text(253,285,'Switch coordinates and negate the new real part.');\n}\n{\nconst x=743,y=171,r=77,a=0.53,p=pt(x,y,r,a),v=[-Math.sin(a),-Math.cos(a)],u=[-Math.cos(a),Math.sin(a)],tip=[p[0]+61*v[0],p[1]+61*v[1]];axes(x,y);fig.arrow([x,y],p,B);fig.arrow(p,tip,T);dot(p,B);label(p,20,16,'$z$',B,19);label(tip,31,5,'$iz$',T,19);const m=11;fig.path([[p[0]+m*u[0],p[1]+m*u[1]],[p[0]+m*(u[0]+v[0]),p[1]+m*(u[1]+v[1])],[p[0]+m*v[0],p[1]+m*v[1]]],T,'none',1.5);foot(508,227);text(747,248,'$z(\\theta)=e^{i\\theta},\\qquad z(0)=1,\\qquad z\\prime(\\theta)=iz(\\theta)$',K,19);text(747,279,'The derivative is a quarter turn from the radius.');text(747,300,'No radial motion: the distance from $0$ stays $1$.');\n}\n{\nconst x=249,y=518,r=73,a=2.02,p=pt(x,y,r,a),start=pt(x,y,r,0);axes(x,y);arc(x,y,r,0,Math.PI*2,N,false);fig.line([x,y],p,B,2.4);fig.line([x,y],start,B,2.4);arc(x,y,r,0,a,T);arc(x,y,29,0,a,T,false);dot(start,B);dot(p,B);label(start,0,18,'$1$',B);label(p,-44,-17,'$e^{i\\theta}$',B,18);text(x+28,y-29,'$\\theta$',T,17);text(x+102,y-58,'Distance Along Arc',T,14);text(x+102,y-36,'$s=\\theta$',T,19);fig.line([x+62,y-40],[x+75,y-51],T,1);foot(14,565);text(253,585,'$|z\\prime(\\theta)|=|iz(\\theta)|=1$',K,20);text(253,610,'At unit speed, arc length from $1$ equals the input $\\theta$.');text(253,632,'On a unit circle, that arc length is the angle in radians.');\n}\n{\nconst x=743,y=518,r=73,l=pt(x,y,r,Math.PI),s=pt(x,y,r,0);axes(x,y);arc(x,y,r,0,2*Math.PI,N,false);arc(x,y,r,0,Math.PI,T);dot(s,B);dot(l,B);label(s,0,18,'$1$',B);label(l,-21,21,'$-1$',B);text(x-88,y-70,'Half Turn',T,15);text(x-88,y-49,'$\\theta=\\pi$',T,18);fig.guide([l[0],y+5],[l[0],y+31],N);fig.guide([x,y+4],[x,y+31],N);fig.arrow([l[0],y+29],[x,y+29],O);text(x-35,y+44,'$+1$',O,16);text(x+12,y+22,'$0$',K,15);foot(508,573);text(747,593,'$e^{i\\pi}=-1$',B,20);fig.rect({x:648,y:609,width:198,height:34,fill:O.fill,rx:7});text(747,626,'$e^{i\\pi}+1=0$',K,24);\n}",
+   "title": ""
+  },
+  "renderMs": 297.4281660000031,
+  "atMs": 42812
+ },
+ {
+  "type": "done",
+  "charsPerSecond": 111,
+  "atMs": 42824
+ },
+ {
+  "type": "record",
+  "output": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Euler’s Identity Is a Half Turn\",\"height\":660,\"program\":\"const B=colors.blue,T=colors.teal,O=colors.orange,N=colors.neutral,K=colors.black; const title=(x,y,s)=>fig.text(x,y,s,19,K,'start','bold'); const text=(x,y,s,c=K,n=16)=>fig.text(x,y,s,n,c,'middle'); const card=(x,y,k,s)=>{fig.rect({x,y,width:478,height:310,fill:N.fill,rx:14});fig.circle(x+26,y+26,13,K.ink);text(x+26,y+26,k,'white',14);title(x+48,y+26,s);fig.line([x+18,y+48],[x+460,y+48],N.ink,0.65);}; const axes=(x,y)=>{fig.arrow([x-128,y],[x+132,y],N);fig.arrow([x,y+45],[x,y-100],N);text(x+151,y,'Re',N,14);text(x,y-111,'Im',N,14);}; const pt=(x,y,r,a)=>[x+r*Math.cos(a),y-r*Math.sin(a)]; const arc=(x,y,r,a,b,c,head=true)=>{let p=[];for(let j=0;j<=64;j++)p.push(pt(x,y,r,a+(b-a)*j/64));fig.path(p,c,'none',2.5);if(head)fig.arrow(p[59],p[64],c);}; const dot=(p,c)=>fig.circle(p[0],p[1],4.8,c.ink); const label=(p,dx,dy,s,c=K,n=16)=>text(p[0]+dx,p[1]+dy,s,c,n); const foot=(x,y,s)=>{fig.line([x+18,y],[x+460,y],N.ink,0.65);}; card(14,10,'1','Multiplying by $i$ Turns a Point'); card(508,10,'2','The Quarter Turn Gives the Velocity'); card(14,340,'3','The Angle Tracks the Input'); card(508,340,'4','At $\\\\pi$, the Point Reaches $-1$');\\n{\\nconst x=249,y=171,p=[x+77,y-43],q=[x-43,y-77];axes(x,y);for(const u of [p,q]){fig.guide(u,[u[0],y],N);fig.guide(u,[x,u[1]],N);}fig.arrow([x,y],p,B);fig.arrow([x,y],q,T);dot(p,B);dot(q,T);label(p,49,0,'$(a,b)$',B);label(q,-54,0,'$(-b,a)$',T);arc(x,y,44,0.51,0.51+Math.PI/2,T);text(x+18,y-60,'$90^\\\\circ$',T,15);label(p,0,57,'$a$',B);label(q,0,91,'$-b$',T);foot(14,227);text(253,250,'$i(a+bi)=-b+ai$',K,22);text(253,285,'Switch coordinates and negate the new real part.');\\n}\\n{\\nconst x=743,y=171,r=77,a=0.53,p=pt(x,y,r,a),v=[-Math.sin(a),-Math.cos(a)],u=[-Math.cos(a),Math.sin(a)],tip=[p[0]+61*v[0],p[1]+61*v[1]];axes(x,y);fig.arrow([x,y],p,B);fig.arrow(p,tip,T);dot(p,B);label(p,20,16,'$z$',B,19);label(tip,31,5,'$iz$',T,19);const m=11;fig.path([[p[0]+m*u[0],p[1]+m*u[1]],[p[0]+m*(u[0]+v[0]),p[1]+m*(u[1]+v[1])],[p[0]+m*v[0],p[1]+m*v[1]]],T,'none',1.5);foot(508,227);text(747,248,'$z(\\\\theta)=e^{i\\\\theta},\\\\qquad z(0)=1,\\\\qquad z\\\\prime(\\\\theta)=iz(\\\\theta)$',K,19);text(747,279,'The derivative is a quarter turn from the radius.');text(747,300,'No radial motion: the distance from $0$ stays $1$.');\\n}\\n{\\nconst x=249,y=518,r=73,a=2.02,p=pt(x,y,r,a),start=pt(x,y,r,0);axes(x,y);arc(x,y,r,0,Math.PI*2,N,false);fig.line([x,y],p,B,2.4);fig.line([x,y],start,B,2.4);arc(x,y,r,0,a,T);arc(x,y,29,0,a,T,false);dot(start,B);dot(p,B);label(start,0,18,'$1$',B);label(p,-44,-17,'$e^{i\\\\theta}$',B,18);text(x+28,y-29,'$\\\\theta$',T,17);text(x+102,y-58,'Distance Along Arc',T,14);text(x+102,y-36,'$s=\\\\theta$',T,19);fig.line([x+62,y-40],[x+75,y-51],T,1);foot(14,565);text(253,585,'$|z\\\\prime(\\\\theta)|=|iz(\\\\theta)|=1$',K,20);text(253,610,'At unit speed, arc length from $1$ equals the input $\\\\theta$.');text(253,632,'On a unit circle, that arc length is the angle in radians.');\\n}\\n{\\nconst x=743,y=518,r=73,l=pt(x,y,r,Math.PI),s=pt(x,y,r,0);axes(x,y);arc(x,y,r,0,2*Math.PI,N,false);arc(x,y,r,0,Math.PI,T);dot(s,B);dot(l,B);label(s,0,18,'$1$',B);label(l,-21,21,'$-1$',B);text(x-88,y-70,'Half Turn',T,15);text(x-88,y-49,'$\\\\theta=\\\\pi$',T,18);fig.guide([l[0],y+5],[l[0],y+31],N);fig.guide([x,y+4],[x,y+31],N);fig.arrow([l[0],y+29],[x,y+29],O);text(x-35,y+44,'$+1$',O,16);text(x+12,y+22,'$0$',K,15);foot(508,573);text(747,593,'$e^{i\\\\pi}=-1$',B,20);fig.rect({x:648,y:609,width:198,height:34,fill:O.fill,rx:7});text(747,626,'$e^{i\\\\pi}+1=0$',K,24);\\n}\"}",
+  "usage": {
+   "input_tokens": 1642,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 2008,
+   "output_tokens_details": {
+    "reasoning_tokens": 396
+   },
+   "total_tokens": 3650,
+   "attribution": {
+    "items": {
+     "msg_0352c466bd5a4f85016b12c0e9ee3487d2bf6f6f486388e71c": {
+      "input_tokens": 121,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 121,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_0352c466bd5a4f85016b12c0f292a487d2b46457d750f0b941": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1612,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 1612
+       }
+      ]
+     },
+     "rs_0352c466bd5a4f85016b12c0f2698887d2b04b2c24cba6a6a8": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 396
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1519,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "atMs": 42824
+ }
+]

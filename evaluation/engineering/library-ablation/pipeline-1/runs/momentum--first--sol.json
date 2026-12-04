@@ -1,0 +1,106 @@
+{
+ "prompt": "momentum",
+ "domain": "Numerical optimization",
+ "passage": "A narrow valley causes the steepest-descent direction to alternate across the valley. Momentum carries some previous velocity, so alternating components can cancel while persistent components accumulate.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:34:31.467710+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1576,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1676,
+  "output_tokens_details": {
+   "reasoning_tokens": 741
+  },
+  "total_tokens": 3252,
+  "attribution": {
+   "items": {
+    "msg_066265dbde7fec7a016b12c14425e487d2b89b3ab4646215a0": {
+     "input_tokens": 55,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 55,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_066265dbde7fec7a016b12c154b45487d283bf55d30a202884": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 935,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 935
+      }
+     ]
+    },
+    "rs_066265dbde7fec7a016b12c15015b887d2abff4a67e57806cb": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_066265dbde7fec7a016b12c15495cc87d2a7630e189e2478bc": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 225
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Momentum Tames the Valley Zigzag",
+   "height": 580,
+   "program": "fig.rect({x:26,y:18,width:948,height:185,fill:colors.neutral.fill,rx:18});\nfig.text(48,49,'Four Downhill Pushes',23,colors.black,'start','bold');\nfig.text(48,88,'Each push goes 1 unit along',17,colors.black,'start');\nfig.text(48,112,'the valley and 1 unit across.',17,colors.black,'start');\nfig.text(48,155,'Only the across direction flips.',17,colors.blue.ink,'start','bold');\nfig.rect({x:337,y:57,width:608,height:132,fill:colors.blue.fill,rx:66});\nfig.rect({x:351,y:80,width:580,height:86,fill:colors.neutral.fill,rx:43});\nfig.rect({x:366,y:103,width:550,height:40,fill:colors.blue.fill,rx:20});\nfig.guide([376,123],[918,123],colors.neutral.ink);\nfig.text(924,108,'Valley floor',14,colors.neutral.ink,'end');\nconst pts=[[426,88],[496,158],[566,88],[636,158],[706,88]];\nfig.text(418,69,'Start',15,colors.black,'middle','bold');\nfor(let i=0;i<4;i++){fig.arrow(pts[i],pts[i+1],colors.blue.ink);fig.text(461+70*i,i%2?140:106,String(i+1),15,colors.blue.ink,'middle','bold');}\nfig.circle(426,88,4,colors.blue.ink);\nfig.rect({x:26,y:218,width:948,height:55,fill:colors.purple.fill,rx:12});\nfig.text(48,245,'Start from rest. Compare the velocity on push 4.',18,colors.black,'start','bold');\nfig.text(949,245,'$v_t = g_t + 0.8v_{t-1}$',23,colors.purple.ink,'end');\nfunction card(x,m){\n const c=m?colors.purple:colors.blue;\n fig.rect({x,y:289,width:464,height:271,fill:'none',stroke:colors.neutral.ink,rx:16});\n fig.text(x+22,317,m?'With Momentum':'Without Momentum',23,colors.black,'start','bold');\n fig.text(x+22,344,m?'New push + 80% of the last velocity':'New push only',16,c.ink,'start');\n const ox=x+94,oy=470,s=78;\n fig.arrow([ox,oy],[x+402,oy],colors.neutral.ink);\n fig.arrow([ox,oy],[ox,376],colors.neutral.ink);\n fig.text(ox-10,380,'Across',14,colors.neutral.ink,'end');\n fig.text(x+404,470,'Along',14,colors.neutral.ink,'start');\n const a=m?2.952:1,b=m?0.328:1, tx=ox+s*a,ty=oy-s*b;\n fig.guide([tx,ty],[tx,oy],colors.neutral.ink);\n fig.guide([ox,ty],[tx,ty],colors.neutral.ink);\n fig.arrow([ox,oy],[tx,ty],c.ink);\n fig.circle(ox,oy,3,c.ink);\n fig.rect({x:x+16,y:504,width:432,height:40,fill:c.fill,rx:9});\n fig.text(x+117,524,m?'Across: 0.33 units':'Across: 1 unit',17,c.ink,'middle','bold');\n fig.text(x+345,524,m?'Along: 2.95 units':'Along: 1 unit',17,c.ink,'middle','bold');\n}\ncard(26,false);card(510,true);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 17028,
+ "totalMs": 35768,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Momentum Tames the Valley Zigzag\",\n  \"height\": 580,\n  \"program\": \"fig.rect({x:26,y:18,width:948,height:185,fill:colors.neutral.fill,rx:18});\\nfig.text(48,49,'Four Downhill Pushes',23,colors.black,'start','bold');\\nfig.text(48,88,'Each push goes 1 unit along',17,colors.black,'start');\\nfig.text(48,112,'the valley and 1 unit across.',17,colors.black,'start');\\nfig.text(48,155,'Only the across direction flips.',17,colors.blue.ink,'start','bold');\\nfig.rect({x:337,y:57,width:608,height:132,fill:colors.blue.fill,rx:66});\\nfig.rect({x:351,y:80,width:580,height:86,fill:colors.neutral.fill,rx:43});\\nfig.rect({x:366,y:103,width:550,height:40,fill:colors.blue.fill,rx:20});\\nfig.guide([376,123],[918,123],colors.neutral.ink);\\nfig.text(924,108,'Valley floor',14,colors.neutral.ink,'end');\\nconst pts=[[426,88],[496,158],[566,88],[636,158],[706,88]];\\nfig.text(418,69,'Start',15,colors.black,'middle','bold');\\nfor(let i=0;i<4;i++){fig.arrow(pts[i],pts[i+1],colors.blue.ink);fig.text(461+70*i,i%2?140:106,String(i+1),15,colors.blue.ink,'middle','bold');}\\nfig.circle(426,88,4,colors.blue.ink);\\nfig.rect({x:26,y:218,width:948,height:55,fill:colors.purple.fill,rx:12});\\nfig.text(48,245,'Start from rest. Compare the velocity on push 4.',18,colors.black,'start','bold');\\nfig.text(949,245,'$v_t = g_t + 0.8v_{t-1}$',23,colors.purple.ink,'end');\\nfunction card(x,m){\\n const c=m?colors.purple:colors.blue;\\n fig.rect({x,y:289,width:464,height:271,fill:'none',stroke:colors.neutral.ink,rx:16});\\n fig.text(x+22,317,m?'With Momentum':'Without Momentum',23,colors.black,'start','bold');\\n fig.text(x+22,344,m?'New push + 80% of the last velocity':'New push only',16,c.ink,'start');\\n const ox=x+94,oy=470,s=78;\\n fig.arrow([ox,oy],[x+402,oy],colors.neutral.ink);\\n fig.arrow([ox,oy],[ox,376],colors.neutral.ink);\\n fig.text(ox-10,380,'Across',14,colors.neutral.ink,'end');\\n fig.text(x+404,470,'Along',14,colors.neutral.ink,'start');\\n const a=m?2.952:1,b=m?0.328:1, tx=ox+s*a,ty=oy-s*b;\\n fig.guide([tx,ty],[tx,oy],colors.neutral.ink);\\n fig.guide([ox,ty],[tx,ty],colors.neutral.ink);\\n fig.arrow([ox,oy],[tx,ty],c.ink);\\n fig.circle(ox,oy,3,c.ink);\\n fig.rect({x:x+16,y:504,width:432,height:40,fill:c.fill,rx:9});\\n fig.text(x+117,524,m?'Across: 0.33 units':'Across: 1 unit',17,c.ink,'middle','bold');\\n fig.text(x+345,524,m?'Along: 2.95 units':'Along: 1 unit',17,c.ink,'middle','bold');\\n}\\ncard(26,false);card(510,true);\"\n}",
+ "replyOp": "panel",
+ "replyChars": 2489,
+ "codeChars": 2314,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "rect",
+  "text"
+ ]
+}

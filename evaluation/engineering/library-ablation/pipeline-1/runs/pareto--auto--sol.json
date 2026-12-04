@@ -1,0 +1,105 @@
+{
+ "prompt": "pareto",
+ "domain": "Numerical optimization",
+ "passage": "What is a Pareto frontier in an engineering trade-off?",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:37:45.629661+00:00",
+ "arm": "auto",
+ "retryOf": "pareto--first--sol.json",
+ "defects": [],
+ "softDefects": [
+  "A line or curve passes through the label \"D\". Move the label off the line."
+ ],
+ "usage": {
+  "input_tokens": 2608,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 85,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "total_tokens": 2693,
+  "attribution": {
+   "items": {
+    "msg_0ff52c9a7e849cca016b12c2274acc87d2a9020e65ce20f29a": {
+     "input_tokens": 758,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 758,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0ff52c9a7e849cca016b12c227d72887d2984fdd171c7a773f": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 85,
+     "content": [
+      {
+       "input_tokens": 2,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 85
+      }
+     ]
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1848,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "The Pareto Frontier for Batteries",
+   "height": 480,
+   "program": "fig.text(50,30,'Four battery designs for the same device',22,colors.black,'start','bold'); fig.text(50,68,'Runtime (h) · Longer Is Better',16,colors.neutral.ink,'start','bold'); const xs=[202,375,548], ys=[300,210,120]; ys.forEach((y,i)=>{fig.line([115,y],[625,y],colors.neutral.fill,1.5); fig.text(100,y,String(4+2*i),16,colors.neutral.ink,'end');}); xs.forEach((x,i)=>{fig.line([x,92],[x,345],colors.neutral.fill,1.5); fig.text(x,367,String(100+50*i),16,colors.neutral.ink,'middle');}); fig.line([115,345],[625,345],colors.neutral.ink,1.5); fig.line([115,345],[115,92],colors.neutral.ink,1.5); fig.text(370,397,'Battery Mass (g) · Lighter Is Better',16,colors.neutral.ink,'middle','bold'); fig.arrow([535,293],[388,217],colors.neutral.ink); [[202,300,'A'],[375,210,'B'],[548,120,'C']].forEach(([x,y,s])=>{fig.circle(x,y,15,colors.teal.fill); fig.circle(x,y,7,colors.teal.ink); fig.text(x+21,y-16,s,20,colors.teal.ink,'start','bold');}); fig.circle(548,300,7,colors.orange.ink); fig.text(569,284,'D',20,colors.orange.ink,'start','bold'); fig.rect({x:662,y:92,width:292,height:253,fill:colors.neutral.fill,rx:15}); fig.text(684,122,'Compare With Design B',19,colors.black,'start','bold'); fig.text(684,162,'D → B: A Clear Upgrade',17,colors.black,'start','bold'); fig.text(684,190,'50 g lighter and 2 h longer',17,colors.black,'start'); fig.line([684,219],[930,219],colors.neutral.ink,1); fig.text(684,251,'B → C: A Trade-Off',17,colors.black,'start','bold'); fig.text(684,279,'2 h longer, but 50 g heavier',17,colors.black,'start'); fig.rect({x:50,y:420,width:904,height:45,fill:colors.teal.fill,rx:10}); fig.circle(72,443,7,colors.teal.ink); fig.text(91,443,'Pareto Frontier: A, B, C',18,colors.teal.ink,'start','bold'); fig.text(320,443,'No other design improves one measure without worsening the other.',17,colors.black,'start');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "kept": "retry",
+ "keptReason": null,
+ "before": {
+  "hard": 0,
+  "soft": 1
+ },
+ "after": {
+  "hard": 0,
+  "soft": 0
+ },
+ "instructionChars": 8130,
+ "attempts": [],
+ "totalMs": 2666,
+ "turnMs": 28014,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"editVector\",\n  \"id\": \"main\",\n  \"edits\": [\n    {\n      \"find\": \"fig.text(566,300,'D',20,colors.orange.ink,'start','bold');\",\n      \"put\": \"fig.text(569,284,'D',20,colors.orange.ink,'start','bold');\"\n    }\n  ]\n}",
+ "replyOp": "editVector",
+ "replyChars": 220,
+ "codeChars": 1833,
+ "helpers": [
+  "text"
+ ]
+}

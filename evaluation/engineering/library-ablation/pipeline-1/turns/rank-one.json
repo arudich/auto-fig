@@ -1,0 +1,208 @@
+[
+ {
+  "type": "context",
+  "provider": "direct",
+  "model": "gpt-6.2-sol",
+  "revision": "d86094b411f3",
+  "prompt": "{\"recent\": [], \"scene\": [], \"text\": \"What can one outer product represent in an image?\", \"drawing_mode\": \"compact\"}",
+  "instructions": "Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a Title Case headline of at most 50 characters, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.\n\nSend one JSON object and stop: {\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Short Title Case Lesson\",\"height\":600,\"program\":\"JavaScript\"}. The renderer shows the headline above the figure, so the program starts with the evidence. Use Unicode in the headline and typeset math with $...$ in body labels.\n\nThe program draws on a canvas 1000 units wide and height units tall (180–1800). x increases rightward and y downward. w and h hold the canvas size. Colors: colors.blue, teal, orange, purple, red, neutral and black each have .ink for marks and text and .fill for tinted areas.\n\nDrawing calls. A color argument is a palette entry such as colors.orange, or its .ink or .fill.\n- fig.text(x,y,label,size,color,anchor,weight) centers the label vertically on y. anchor is \"start\", \"middle\" or \"end\". Pass weight \"bold\" for a title. A character is about 0.55·size wide. A phrase is drawn at size 14 or larger.\n- fig.textBox([left,top,width,height],text,{size,color,weight,align}) wraps and fits text inside its rectangle, centered vertically. align is left, center or right.\n- fig.line(a,b,color,width), fig.arrow(a,b,color) and the dashed fig.guide(a,b,color) join [x,y] points.\n- fig.rect({x,y,width,height,fill,stroke,rx}), fig.circle(x,y,r,color) for a disc, and fig.path(points,stroke,fill,width), where fill \"none\" leaves an open line.\n- const a=fig.box([left,top,width,height],label,color) draws a tinted rounded box with the label fitted inside, and const n=fig.node([x,y],label,color,r) a labeled circle. fig.link(a,b,color,label) draws an arrow between two boxes, nodes or points that stops at their edges, with an optional label beside it.\n- draw(tag,attrs,label) emits one literal SVG shape: path, polygon, polyline, rect, circle, ellipse, line or text.\n\nCharts: const f=fig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],title,xLabel,yLabel,xTicks,yTicks}) draws the heading, grid, ticks and axis labels inside its rectangle, which is at least 180 wide and 135 tall. It returns drawing in data coordinates: f.at(x,y) is the canvas point; f.line, f.arrow, f.guide and f.path take data points; f.curve(fn,lo,hi,color) plots a function; f.step(points,color) holds a value between events; f.band(a,b,lo,hi,fill) shades between two functions or levels. fig.frame([left,top,width,height],[xmin,xmax],[ymin,ymax]) returns the same drawing without axes.\n\nMatched views: add \"views\":[{\"label\":\"Before\"},{\"label\":\"After\"}] with two to four entries to run the program once per view, side by side under each label. Inside the program, view is the current entry, and w and h are the size of one view: w is 446, 288 or 209 for two, three or four views and h is height−36. Place every mark relative to w and h.\n\n3D: const p=fig.space3d([left,top,width,height],[[xmin,ymin,zmin],[xmax,ymax,zmax]]) is an equal-scale projection with p.at(point), p.line(a,b,color,width), p.arrow(a,b,color), p.path(points,stroke,fill) and p.label(point,text,color).\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Match key symbols to the drawing.** When a key explains unfamiliar marks, place each mark beside its short meaning. Give the key a distinct place and use consistent treatment for equivalent entries.\n- **Keep extra annotations that add evidence.** Use one shared explanation when the headings, scale, or marks already show the relationship. Add a repeated label, bracket, or inset when it helps answer an important question that the main view leaves unclear.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n- **Attach every sentence to what it explains.** Put text beside its mark, or inside one framed region with a heading. Keep a text block to two short lines. Leave no paragraph floating in open space.\n- **Give panel titles Title Case and separation.** Write each panel or chart title in Title Case. Separate neighboring titles with a frame, a rule, or clear space. Let text use the room it has.\n- **Keep compared colors far apart.** Give series or states that the reader compares clearly different colors. Never pair red with orange.\n- **Give each color one meaning.** A color names one role in a figure. Text takes that color only when it refers to that mark. Keep red for an error, a loss, or a warning.\n- **Draw computed curves smooth.** Sample a curve from a formula or simulation finely enough that no corner shows. Keep measured data at its own points.\n- **Put an event label on its moment.** Center a label for a moment on its marker line, or tie it to the line with a tick. Use a bracket for a span.\n- **Keep phrases at reading size.** Write a phrase or sentence at size 14 or larger. A single number or symbol can be smaller.\n- **Keep the headline on one line.** Write a headline of at most 50 characters.\n- **Typeset division as a fraction.** In an equation write $\\frac{a}{b}$. Use a slash only between two plain numbers, two single symbols, or units.\n- **State the worked example in plain words.** Say first what the thing is and what the reader will follow. Put each number on the part of the picture it belongs to. Keep a definition that needs symbols for the frame that uses it.\n- **Keep each equation whole and inside its frame.** Give an equation its own line inside its frame. Leave room above and below a sum, an integral or a fraction. Keep it typeset.\n",
+  "local": false,
+  "atMs": 2
+ },
+ {
+  "type": "modelText",
+  "atMs": 7964
+ },
+ {
+  "type": "rejected",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "An Outer Product Makes a Spot",
+   "height": 560,
+   "program": "const n=colors.neutral,k=colors.black,t=colors.teal,o=colors.orange; const x=390,y=174,s=58; const a=[20,50,100,50,20],b=[10,50,100,50,10]; fig.text(62,35,'Build a bright spot from two 1D brightness profiles.',24,k,'start','bold'); fig.text(62,67,'Follow the 50% row to see how the two profiles combine.',18,n,'start'); fig.text(x+145,104,'Horizontal Profile  $b$',19,t,'middle','bold'); fig.text(66,152,'Vertical Profile  $a$',19,o,'start','bold'); for(let j=0;j<5;j++){const cx=x+(j+.5)*s; fig.rect({x:cx-15,y:142-0.22*b[j],width:30,height:0.22*b[j],fill:t.ink,rx:2}); fig.text(cx,155,b[j]+'%',14,t,'middle',j===1?'bold':undefined);} for(let i=0;i<5;i++){const cy=y+(i+.5)*s; fig.text(280,cy,a[i]+'%',16,o,'end',i===1?'bold':undefined); fig.rect({x:365-0.68*a[i],y:cy-5,width:0.68*a[i],height:10,fill:o.ink,rx:3}); for(let j=0;j<5;j++){const g=Math.round(255*a[i]*b[j]/10000); draw('rect',{x:x+j*s,y:y+i*s,width:s,height:s,fill:'rgb('+g+','+g+','+g+')',stroke:'#78828b','stroke-width':1});}} draw('rect',{x:x-3,y:y+s,width:5*s+6,height:s,fill:'none',stroke:o.ink,'stroke-width':3}); fig.text(x+1.5*s,y+1.5*s,'25%',17,'#ffffff','middle','bold'); fig.arrow([x+1.5*s,y-8],[x+1.5*s,y+s-5],t); fig.line([x+5*s+3,y+1.5*s],[722,y+1.5*s],o,2); fig.text(738,238,'50% Row',19,o,'start','bold'); fig.text(738,269,'$50\\%\\times50\\%=25\\%$',22,k,'start'); fig.text(738,299,'of full brightness',16,n,'start'); fig.rect({x:62,y:487,width:876,height:48,fill:n.fill,rx:9}); fig.text(82,511,'$I_{ij}=a_i b_j$',22,k,'start','bold'); fig.text(270,511,'Every row has the same horizontal shape, scaled by its row value.',18,k,'start');"
+  },
+  "message": "\n$50%\\times50%=25%$\n^\nParseException: Expected end of text, found '$'  (at char 0), (line:1, col:1)",
+  "atMs": 21149
+ },
+ {
+  "type": "retry",
+  "hard": [
+   "The renderer could not draw the program, so there is no figure. Reason: $50%\\times50%=25%$ ^ ParseException: Expected end of text, found '$' (at char 0), (line:1, col:1)"
+  ],
+  "soft": [],
+  "state": "started",
+  "atMs": 21150
+ },
+ {
+  "type": "modelText",
+  "atMs": 25379
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "An Outer Product Makes a Bright Spot",
+   "height": 560,
+   "program": "const n=colors.neutral,k=colors.black,t=colors.teal,o=colors.orange; const x=390,y=174,s=58; const a=[20,50,100,50,20],b=[10,50,100,50,10]; fig.text(62,35,'Build a bright spot from two 1D brightness profiles.',24,k,'start','bold'); fig.text(62,67,'Follow the 50% row to see how the profiles combine.',18,n,'start'); fig.text(x+145,104,'Horizontal Profile  $b$',19,t,'middle','bold'); fig.text(66,152,'Vertical Profile  $a$',19,o,'start','bold'); for(let j=0;j<5;j++){const cx=x+(j+.5)*s; fig.rect({x:cx-15,y:142-0.22*b[j],width:30,height:0.22*b[j],fill:t.ink,rx:2}); fig.text(cx,155,b[j]+'%',14,t,'middle',j===1?'bold':undefined);} for(let i=0;i<5;i++){const cy=y+(i+.5)*s; fig.text(280,cy,a[i]+'%',16,o,'end',i===1?'bold':undefined); fig.rect({x:365-0.68*a[i],y:cy-5,width:0.68*a[i],height:10,fill:o.ink,rx:3}); for(let j=0;j<5;j++){const g=Math.round(255*a[i]*b[j]/10000); draw('rect',{x:x+j*s,y:y+i*s,width:s,height:s,fill:'rgb('+g+','+g+','+g+')',stroke:'#78828b','stroke-width':1});}} draw('rect',{x:x-3,y:y+s,width:5*s+6,height:s,fill:'none',stroke:o.ink,'stroke-width':3}); fig.text(x+1.5*s,y+1.5*s,'25%',17,'#ffffff','middle','bold'); fig.text(x+2.5*s,y+2.5*s,'100%',16,k,'middle','bold'); fig.arrow([x+1.5*s,y-8],[x+1.5*s,y+s-5],t); fig.line([x+5*s+3,y+1.5*s],[722,y+1.5*s],o,2); fig.text(738,238,'50% Row',19,o,'start','bold'); fig.text(738,269,'50% × 50% = 25%',21,k,'start'); fig.text(738,299,'of full brightness',16,n,'start'); fig.rect({x:62,y:487,width:876,height:48,fill:n.fill,rx:9}); fig.text(82,511,'$I_{ij}=a_i b_j$',22,k,'start','bold'); fig.text(270,511,'Every row has the same horizontal shape, scaled by its row value.',18,k,'start');",
+   "title": ""
+  },
+  "renderMs": 151.6709169999899,
+  "redraw": true,
+  "atMs": 39311
+ },
+ {
+  "type": "retry",
+  "hard": [
+   "The renderer could not draw the program, so there is no figure. Reason: $50%\\times50%=25%$ ^ ParseException: Expected end of text, found '$' (at char 0), (line:1, col:1)"
+  ],
+  "soft": [],
+  "state": "finished",
+  "kept": "retry",
+  "usage": {
+   "input_tokens": 2314,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 855,
+   "output_tokens_details": {
+    "reasoning_tokens": 151
+   },
+   "total_tokens": 3169,
+   "attribution": {
+    "items": {
+     "msg_01f84c887515d677016b12c1ec209887d28f9f66db2da655df": {
+      "input_tokens": 793,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 793,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_01f84c887515d677016b12c1efb9f087d289cdd6cc35d4d923": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 704,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 704
+       }
+      ]
+     },
+     "rs_01f84c887515d677016b12c1efb9f487d2b17fa9fdddb281d0": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 151
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1519,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "before": null,
+  "after": {
+   "hard": 0,
+   "soft": 0
+  },
+  "prompt": "{\"recent\": [\"The renderer could not draw the program, so there is no figure. Reason: $50%\\\\times50%=25%$ ^ ParseException: Expected end of text, found '$' (at char 0), (line:1, col:1)\", \"The rejected command: {\\\"op\\\": \\\"panel\\\", \\\"id\\\": \\\"main\\\", \\\"kind\\\": \\\"vector\\\", \\\"headline\\\": \\\"An Outer Product Makes a Spot\\\", \\\"height\\\": 560, \\\"program\\\": \\\"const n=colors.neutral,k=colors.black,t=colors.teal,o=colors.orange; const x=390,y=174,s=58; const a=[20,50,100,50,20],b=[10,50,100,50,10]; fig.text(62,35,'Build a bright spot from two 1D brightness profiles.',24,k,'start','bold'); fig.text(62,67,'Follow the 50% row to see how the two profiles combine.',18,n,'start'); fig.text(x+145,104,'Horizontal Profile  $b$',19,t,'middle','bold'); fig.text(66,152,'Vertical Profile  $a$',19,o,'start','bold'); for(let j=0;j<5;j++){const cx=x+(j+.5)*s; fig.rect({x:cx-15,y:142-0.22*b[j],width:30,height:0.22*b[j],fill:t.ink,rx:2}); fig.text(cx,155,b[j]+'%',14,t,'middle',j===1?'bold':undefined);} for(let i=0;i<5;i++){const cy=y+(i+.5)*s; fig.text(280,cy,a[i]+'%',16,o,'end',i===1?'bold':undefined); fig.rect({x:365-0.68*a[i],y:cy-5,width:0.68*a[i],height:10,fill:o.ink,rx:3}); for(let j=0;j<5;j++){const g=Math.round(255*a[i]*b[j]/10000); draw('rect',{x:x+j*s,y:y+i*s,width:s,height:s,fill:'rgb('+g+','+g+','+g+')',stroke:'#78828b','stroke-width':1});}} draw('rect',{x:x-3,y:y+s,width:5*s+6,height:s,fill:'none',stroke:o.ink,'stroke-width':3}); fig.text(x+1.5*s,y+1.5*s,'25%',17,'#ffffff','middle','bold'); fig.arrow([x+1.5*s,y-8],[x+1.5*s,y+s-5],t); fig.line([x+5*s+3,y+1.5*s],[722,y+1.5*s],o,2); fig.text(738,238,'50% Row',19,o,'start','bold'); fig.text(738,269,'$50\\\\\\\\%\\\\\\\\times50\\\\\\\\%=25\\\\\\\\%$',22,k,'start'); fig.text(738,299,'of full brightness',16,n,'start'); fig.rect({x:62,y:487,width:876,height:48,fill:n.fill,rx:9}); fig.text(82,511,'$I_{ij}=a_i b_j$',22,k,'start','bold'); fig.text(270,511,'Every row has the same horizontal shape, scaled by its row value.',18,k,'start');\\\"}\"], \"scene\": [], \"text\": \"The machine check found the defects listed in recent. Correct them and send the complete figure again. Keep the parts that work.\", \"originalObjective\": \"What can one outer product represent in an image?\", \"drawing_mode\": \"compact\"}",
+  "output": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"An Outer Product Makes a Bright Spot\",\n  \"height\": 560,\n  \"program\": \"const n=colors.neutral,k=colors.black,t=colors.teal,o=colors.orange; const x=390,y=174,s=58; const a=[20,50,100,50,20],b=[10,50,100,50,10]; fig.text(62,35,'Build a bright spot from two 1D brightness profiles.',24,k,'start','bold'); fig.text(62,67,'Follow the 50% row to see how the profiles combine.',18,n,'start'); fig.text(x+145,104,'Horizontal Profile  $b$',19,t,'middle','bold'); fig.text(66,152,'Vertical Profile  $a$',19,o,'start','bold'); for(let j=0;j<5;j++){const cx=x+(j+.5)*s; fig.rect({x:cx-15,y:142-0.22*b[j],width:30,height:0.22*b[j],fill:t.ink,rx:2}); fig.text(cx,155,b[j]+'%',14,t,'middle',j===1?'bold':undefined);} for(let i=0;i<5;i++){const cy=y+(i+.5)*s; fig.text(280,cy,a[i]+'%',16,o,'end',i===1?'bold':undefined); fig.rect({x:365-0.68*a[i],y:cy-5,width:0.68*a[i],height:10,fill:o.ink,rx:3}); for(let j=0;j<5;j++){const g=Math.round(255*a[i]*b[j]/10000); draw('rect',{x:x+j*s,y:y+i*s,width:s,height:s,fill:'rgb('+g+','+g+','+g+')',stroke:'#78828b','stroke-width':1});}} draw('rect',{x:x-3,y:y+s,width:5*s+6,height:s,fill:'none',stroke:o.ink,'stroke-width':3}); fig.text(x+1.5*s,y+1.5*s,'25%',17,'#ffffff','middle','bold'); fig.text(x+2.5*s,y+2.5*s,'100%',16,k,'middle','bold'); fig.arrow([x+1.5*s,y-8],[x+1.5*s,y+s-5],t); fig.line([x+5*s+3,y+1.5*s],[722,y+1.5*s],o,2); fig.text(738,238,'50% Row',19,o,'start','bold'); fig.text(738,269,'50% × 50% = 25%',21,k,'start'); fig.text(738,299,'of full brightness',16,n,'start'); fig.rect({x:62,y:487,width:876,height:48,fill:n.fill,rx:9}); fig.text(82,511,'$I_{ij}=a_i b_j$',22,k,'start','bold'); fig.text(270,511,'Every row has the same horizontal shape, scaled by its row value.',18,k,'start');\"\n}",
+  "atMs": 39311
+ },
+ {
+  "type": "done",
+  "charsPerSecond": 131,
+  "atMs": 39311
+ },
+ {
+  "type": "record",
+  "output": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"An Outer Product Makes a Spot\",\"height\":560,\"program\":\"const n=colors.neutral,k=colors.black,t=colors.teal,o=colors.orange; const x=390,y=174,s=58; const a=[20,50,100,50,20],b=[10,50,100,50,10]; fig.text(62,35,'Build a bright spot from two 1D brightness profiles.',24,k,'start','bold'); fig.text(62,67,'Follow the 50% row to see how the two profiles combine.',18,n,'start'); fig.text(x+145,104,'Horizontal Profile  $b$',19,t,'middle','bold'); fig.text(66,152,'Vertical Profile  $a$',19,o,'start','bold'); for(let j=0;j<5;j++){const cx=x+(j+.5)*s; fig.rect({x:cx-15,y:142-0.22*b[j],width:30,height:0.22*b[j],fill:t.ink,rx:2}); fig.text(cx,155,b[j]+'%',14,t,'middle',j===1?'bold':undefined);} for(let i=0;i<5;i++){const cy=y+(i+.5)*s; fig.text(280,cy,a[i]+'%',16,o,'end',i===1?'bold':undefined); fig.rect({x:365-0.68*a[i],y:cy-5,width:0.68*a[i],height:10,fill:o.ink,rx:3}); for(let j=0;j<5;j++){const g=Math.round(255*a[i]*b[j]/10000); draw('rect',{x:x+j*s,y:y+i*s,width:s,height:s,fill:'rgb('+g+','+g+','+g+')',stroke:'#78828b','stroke-width':1});}} draw('rect',{x:x-3,y:y+s,width:5*s+6,height:s,fill:'none',stroke:o.ink,'stroke-width':3}); fig.text(x+1.5*s,y+1.5*s,'25%',17,'#ffffff','middle','bold'); fig.arrow([x+1.5*s,y-8],[x+1.5*s,y+s-5],t); fig.line([x+5*s+3,y+1.5*s],[722,y+1.5*s],o,2); fig.text(738,238,'50% Row',19,o,'start','bold'); fig.text(738,269,'$50\\\\%\\\\times50\\\\%=25\\\\%$',22,k,'start'); fig.text(738,299,'of full brightness',16,n,'start'); fig.rect({x:62,y:487,width:876,height:48,fill:n.fill,rx:9}); fig.text(82,511,'$I_{ij}=a_i b_j$',22,k,'start','bold'); fig.text(270,511,'Every row has the same horizontal shape, scaled by its row value.',18,k,'start');\"}",
+  "usage": {
+   "input_tokens": 1554,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 1012,
+   "output_tokens_details": {
+    "reasoning_tokens": 348
+   },
+   "total_tokens": 2566,
+   "attribution": {
+    "items": {
+     "msg_0c46d544b27325cc016b12c1d6f68887d2a20cbd17ffef3ab1": {
+      "input_tokens": 33,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 33,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_0c46d544b27325cc016b12c1de7a9087d2bfd297b6709d842c": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 664,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 664
+       }
+      ]
+     },
+     "rs_0c46d544b27325cc016b12c1de51d887d2a5be52be948e2679": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 348
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1519,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "atMs": 39311
+ }
+]

@@ -1,0 +1,102 @@
+[
+ {
+  "type": "context",
+  "provider": "direct",
+  "model": "gpt-6.2-sol",
+  "revision": "d86094b411f3",
+  "prompt": "{\"recent\": [], \"scene\": [], \"text\": \"Trace eight reads through a tiny direct-mapped cache. Choose addresses that keep evicting each other despite unused lines.\", \"drawing_mode\": \"compact\"}",
+  "instructions": "Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a Title Case headline of at most 50 characters, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.\n\nSend one JSON object and stop: {\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Short Title Case Lesson\",\"height\":600,\"program\":\"JavaScript\"}. The renderer shows the headline above the figure, so the program starts with the evidence. Use Unicode in the headline and typeset math with $...$ in body labels.\n\nThe program draws on a canvas 1000 units wide and height units tall (180–1800). x increases rightward and y downward. w and h hold the canvas size. Colors: colors.blue, teal, orange, purple, red, neutral and black each have .ink for marks and text and .fill for tinted areas.\n\nDrawing calls. A color argument is a palette entry such as colors.orange, or its .ink or .fill.\n- fig.text(x,y,label,size,color,anchor,weight) centers the label vertically on y. anchor is \"start\", \"middle\" or \"end\". Pass weight \"bold\" for a title. A character is about 0.55·size wide. A phrase is drawn at size 14 or larger.\n- fig.textBox([left,top,width,height],text,{size,color,weight,align}) wraps and fits text inside its rectangle, centered vertically. align is left, center or right.\n- fig.line(a,b,color,width), fig.arrow(a,b,color) and the dashed fig.guide(a,b,color) join [x,y] points.\n- fig.rect({x,y,width,height,fill,stroke,rx}), fig.circle(x,y,r,color) for a disc, and fig.path(points,stroke,fill,width), where fill \"none\" leaves an open line.\n- const a=fig.box([left,top,width,height],label,color) draws a tinted rounded box with the label fitted inside, and const n=fig.node([x,y],label,color,r) a labeled circle. fig.link(a,b,color,label) draws an arrow between two boxes, nodes or points that stops at their edges, with an optional label beside it.\n- draw(tag,attrs,label) emits one literal SVG shape: path, polygon, polyline, rect, circle, ellipse, line or text.\n\nCharts: const f=fig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],title,xLabel,yLabel,xTicks,yTicks}) draws the heading, grid, ticks and axis labels inside its rectangle, which is at least 180 wide and 135 tall. It returns drawing in data coordinates: f.at(x,y) is the canvas point; f.line, f.arrow, f.guide and f.path take data points; f.curve(fn,lo,hi,color) plots a function; f.step(points,color) holds a value between events; f.band(a,b,lo,hi,fill) shades between two functions or levels. fig.frame([left,top,width,height],[xmin,xmax],[ymin,ymax]) returns the same drawing without axes.\n\nMatched views: add \"views\":[{\"label\":\"Before\"},{\"label\":\"After\"}] with two to four entries to run the program once per view, side by side under each label. Inside the program, view is the current entry, and w and h are the size of one view: w is 446, 288 or 209 for two, three or four views and h is height−36. Place every mark relative to w and h.\n\n3D: const p=fig.space3d([left,top,width,height],[[xmin,ymin,zmin],[xmax,ymax,zmax]]) is an equal-scale projection with p.at(point), p.line(a,b,color,width), p.arrow(a,b,color), p.path(points,stroke,fill) and p.label(point,text,color).\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Match key symbols to the drawing.** When a key explains unfamiliar marks, place each mark beside its short meaning. Give the key a distinct place and use consistent treatment for equivalent entries.\n- **Keep extra annotations that add evidence.** Use one shared explanation when the headings, scale, or marks already show the relationship. Add a repeated label, bracket, or inset when it helps answer an important question that the main view leaves unclear.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n- **Attach every sentence to what it explains.** Put text beside its mark, or inside one framed region with a heading. Keep a text block to two short lines. Leave no paragraph floating in open space.\n- **Give panel titles Title Case and separation.** Write each panel or chart title in Title Case. Separate neighboring titles with a frame, a rule, or clear space. Let text use the room it has.\n- **Keep compared colors far apart.** Give series or states that the reader compares clearly different colors. Never pair red with orange.\n- **Give each color one meaning.** A color names one role in a figure. Text takes that color only when it refers to that mark. Keep red for an error, a loss, or a warning.\n- **Draw computed curves smooth.** Sample a curve from a formula or simulation finely enough that no corner shows. Keep measured data at its own points.\n- **Put an event label on its moment.** Center a label for a moment on its marker line, or tie it to the line with a tick. Use a bracket for a span.\n- **Keep phrases at reading size.** Write a phrase or sentence at size 14 or larger. A single number or symbol can be smaller.\n- **Keep the headline on one line.** Write a headline of at most 50 characters.\n- **Typeset division as a fraction.** In an equation write $\\frac{a}{b}$. Use a slash only between two plain numbers, two single symbols, or units.\n- **State the worked example in plain words.** Say first what the thing is and what the reader will follow. Put each number on the part of the picture it belongs to. Keep a definition that needs symbols for the frame that uses it.\n- **Keep each equation whole and inside its frame.** Give an equation its own line inside its frame. Leave room above and below a sum, an integral or a fraction. Keep it typeset.\n",
+  "local": false,
+  "atMs": 2
+ },
+ {
+  "type": "modelText",
+  "atMs": 4599
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Two Reads Can Thrash a Direct-Mapped Cache",
+   "height": 490,
+   "program": "const N=colors.neutral,K=colors.black,B=colors.blue,P=colors.purple,R=colors.red; const text=(x,y,s,z=17,c=K,a='start',b)=>fig.text(x,y,s,z,c,a,b); const rect=(x,y,width,height,fill,rx=0)=>fig.rect({x,y,width,height,fill,rx}); const rule=(y)=>fig.line([32,y],[968,y],N.ink,0.7); rect(32,16,936,74,N.fill,12); text(50,38,'Start with an empty 4-line cache. Each block is 1 byte.',20,K,'start','bold'); text(50,66,'Alternate byte addresses 0 and 4.',17); text(395,66,'$\\\\mathrm{line}=\\\\mathrm{address}\\\\bmod 4$',19,K,'middle'); text(555,66,'Both addresses can use only line 0.',17,K,'start','bold'); text(48,118,'Read Number',16,K,'start','bold'); fig.arrow([191,134],[950,134],N.ink); const xs=Array.from({length:8},(_,i)=>237+i*96); xs.forEach((x,i)=>text(x,117,String(i+1),16,K,'middle','bold')); text(48,161,'Address Read',16,K,'start','bold'); rect(32,190,936,160,N.fill,10); text(48,209,'Cache After Each Read',15,K,'start','bold'); for(let j=0;j<4;j++) text(48,240+j*29,'Line '+j,16,j===0?K:N.ink,'start',j===0?'bold':undefined); xs.forEach((x,i)=>{const a=i%2===0?'0':'4'; const c=i%2===0?B:P; rect(x-29,146,58,30,c.fill,7); text(x,161,a,20,c.ink,'middle','bold'); rect(x-35,226,70,27,c.fill,6); text(x,240,a,19,c.ink,'middle','bold'); for(let j=1;j<4;j++)text(x,240+j*29,'—',16,N.ink,'middle');}); text(48,375,'Block Evicted',16,K,'start','bold'); xs.forEach((x,i)=>text(x,375,i===0?'—':i%2===0?'4':'0',18,i===0?N.ink:R.ink,'middle')); rule(394); text(48,413,'Result',16,K,'start','bold'); xs.forEach((x,i)=>text(x,413,'Miss',16,i<2?K:R.ink,'middle',i<2?undefined:'bold')); const span=(i,j,y,c,label)=>{const a=xs[i]-36,b=xs[j]+36; fig.path([[a,y-5],[a,y],[b,y],[b,y-5]],c,'none',1.3); text((a+b)/2,y+19,label,16,c,'middle','bold');}; span(0,1,437,N.ink,'2 first-read misses'); span(2,7,437,R.ink,'6 conflict misses while lines 1–3 stay empty'); text(48,456,'—  None',15,N.ink);",
+   "title": ""
+  },
+  "renderMs": 171.88233400000286,
+  "atMs": 19938
+ },
+ {
+  "type": "done",
+  "charsPerSecond": 128,
+  "atMs": 20553
+ },
+ {
+  "type": "record",
+  "output": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Two Reads Can Thrash a Direct-Mapped Cache\",\n  \"height\": 490,\n  \"program\": \"const N=colors.neutral,K=colors.black,B=colors.blue,P=colors.purple,R=colors.red; const text=(x,y,s,z=17,c=K,a='start',b)=>fig.text(x,y,s,z,c,a,b); const rect=(x,y,width,height,fill,rx=0)=>fig.rect({x,y,width,height,fill,rx}); const rule=(y)=>fig.line([32,y],[968,y],N.ink,0.7); rect(32,16,936,74,N.fill,12); text(50,38,'Start with an empty 4-line cache. Each block is 1 byte.',20,K,'start','bold'); text(50,66,'Alternate byte addresses 0 and 4.',17); text(395,66,'$\\\\\\\\mathrm{line}=\\\\\\\\mathrm{address}\\\\\\\\bmod 4$',19,K,'middle'); text(555,66,'Both addresses can use only line 0.',17,K,'start','bold'); text(48,118,'Read Number',16,K,'start','bold'); fig.arrow([191,134],[950,134],N.ink); const xs=Array.from({length:8},(_,i)=>237+i*96); xs.forEach((x,i)=>text(x,117,String(i+1),16,K,'middle','bold')); text(48,161,'Address Read',16,K,'start','bold'); rect(32,190,936,160,N.fill,10); text(48,209,'Cache After Each Read',15,K,'start','bold'); for(let j=0;j<4;j++) text(48,240+j*29,'Line '+j,16,j===0?K:N.ink,'start',j===0?'bold':undefined); xs.forEach((x,i)=>{const a=i%2===0?'0':'4'; const c=i%2===0?B:P; rect(x-29,146,58,30,c.fill,7); text(x,161,a,20,c.ink,'middle','bold'); rect(x-35,226,70,27,c.fill,6); text(x,240,a,19,c.ink,'middle','bold'); for(let j=1;j<4;j++)text(x,240+j*29,'—',16,N.ink,'middle');}); text(48,375,'Block Evicted',16,K,'start','bold'); xs.forEach((x,i)=>text(x,375,i===0?'—':i%2===0?'4':'0',18,i===0?N.ink:R.ink,'middle')); rule(394); text(48,413,'Result',16,K,'start','bold'); xs.forEach((x,i)=>text(x,413,'Miss',16,i<2?K:R.ink,'middle',i<2?undefined:'bold')); const span=(i,j,y,c,label)=>{const a=xs[i]-36,b=xs[j]+36; fig.path([[a,y-5],[a,y],[b,y],[b,y-5]],c,'none',1.3); text((a+b)/2,y+19,label,16,c,'middle','bold');}; span(0,1,437,N.ink,'2 first-read misses'); span(2,7,437,R.ink,'6 conflict misses while lines 1–3 stay empty'); text(48,456,'—  None',15,N.ink);\"\n}",
+  "usage": {
+   "input_tokens": 1568,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 900,
+   "output_tokens_details": {
+    "reasoning_tokens": 115
+   },
+   "total_tokens": 2468,
+   "attribution": {
+    "items": {
+     "msg_036d98666b31ea4d016b12c1b6d97487d2937b2d2769844687": {
+      "input_tokens": 47,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 47,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_036d98666b31ea4d016b12c1ba7ab487d2a80ed88e3af58428": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 785,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 785
+       }
+      ]
+     },
+     "rs_036d98666b31ea4d016b12c1ba7abc87d28522be796f8ecc3a": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 115
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1519,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "atMs": 20553
+ }
+]

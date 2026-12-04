@@ -1,0 +1,108 @@
+[
+ {
+  "type": "context",
+  "provider": "direct",
+  "model": "gpt-6.2-sol",
+  "revision": "d86094b411f3",
+  "prompt": "{\"recent\": [], \"scene\": [], \"text\": \"Make a storyboard that explains the central limit theorem with skewed sensor errors. Start from single errors, then show how the distribution of batch means changes as the batch grows, why the skew fades, how fast the spread shrinks, and what stays skewed no matter how large the batch is. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.\", \"drawing_mode\": \"compact\"}",
+  "instructions": "Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a Title Case headline of at most 50 characters, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.\n\nSend one JSON object and stop: {\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Short Title Case Lesson\",\"height\":600,\"program\":\"JavaScript\"}. The renderer shows the headline above the figure, so the program starts with the evidence. Use Unicode in the headline and typeset math with $...$ in body labels.\n\nThe program draws on a canvas 1000 units wide and height units tall (180–1800). x increases rightward and y downward. w and h hold the canvas size. Colors: colors.blue, teal, orange, purple, red, neutral and black each have .ink for marks and text and .fill for tinted areas.\n\nDrawing calls. A color argument is a palette entry such as colors.orange, or its .ink or .fill.\n- fig.text(x,y,label,size,color,anchor,weight) centers the label vertically on y. anchor is \"start\", \"middle\" or \"end\". Pass weight \"bold\" for a title. A character is about 0.55·size wide. A phrase is drawn at size 14 or larger.\n- fig.textBox([left,top,width,height],text,{size,color,weight,align}) wraps and fits text inside its rectangle, centered vertically. align is left, center or right.\n- fig.line(a,b,color,width), fig.arrow(a,b,color) and the dashed fig.guide(a,b,color) join [x,y] points.\n- fig.rect({x,y,width,height,fill,stroke,rx}), fig.circle(x,y,r,color) for a disc, and fig.path(points,stroke,fill,width), where fill \"none\" leaves an open line.\n- const a=fig.box([left,top,width,height],label,color) draws a tinted rounded box with the label fitted inside, and const n=fig.node([x,y],label,color,r) a labeled circle. fig.link(a,b,color,label) draws an arrow between two boxes, nodes or points that stops at their edges, with an optional label beside it.\n- draw(tag,attrs,label) emits one literal SVG shape: path, polygon, polyline, rect, circle, ellipse, line or text.\n\nCharts: const f=fig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],title,xLabel,yLabel,xTicks,yTicks}) draws the heading, grid, ticks and axis labels inside its rectangle, which is at least 180 wide and 135 tall. It returns drawing in data coordinates: f.at(x,y) is the canvas point; f.line, f.arrow, f.guide and f.path take data points; f.curve(fn,lo,hi,color) plots a function; f.step(points,color) holds a value between events; f.band(a,b,lo,hi,fill) shades between two functions or levels. fig.frame([left,top,width,height],[xmin,xmax],[ymin,ymax]) returns the same drawing without axes.\n\nMatched views: add \"views\":[{\"label\":\"Before\"},{\"label\":\"After\"}] with two to four entries to run the program once per view, side by side under each label. Inside the program, view is the current entry, and w and h are the size of one view: w is 446, 288 or 209 for two, three or four views and h is height−36. Place every mark relative to w and h.\n\n3D: const p=fig.space3d([left,top,width,height],[[xmin,ymin,zmin],[xmax,ymax,zmax]]) is an equal-scale projection with p.at(point), p.line(a,b,color,width), p.arrow(a,b,color), p.path(points,stroke,fill) and p.label(point,text,color).\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Match key symbols to the drawing.** When a key explains unfamiliar marks, place each mark beside its short meaning. Give the key a distinct place and use consistent treatment for equivalent entries.\n- **Keep extra annotations that add evidence.** Use one shared explanation when the headings, scale, or marks already show the relationship. Add a repeated label, bracket, or inset when it helps answer an important question that the main view leaves unclear.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n- **Attach every sentence to what it explains.** Put text beside its mark, or inside one framed region with a heading. Keep a text block to two short lines. Leave no paragraph floating in open space.\n- **Give panel titles Title Case and separation.** Write each panel or chart title in Title Case. Separate neighboring titles with a frame, a rule, or clear space. Let text use the room it has.\n- **Keep compared colors far apart.** Give series or states that the reader compares clearly different colors. Never pair red with orange.\n- **Give each color one meaning.** A color names one role in a figure. Text takes that color only when it refers to that mark. Keep red for an error, a loss, or a warning.\n- **Draw computed curves smooth.** Sample a curve from a formula or simulation finely enough that no corner shows. Keep measured data at its own points.\n- **Put an event label on its moment.** Center a label for a moment on its marker line, or tie it to the line with a tick. Use a bracket for a span.\n- **Keep phrases at reading size.** Write a phrase or sentence at size 14 or larger. A single number or symbol can be smaller.\n- **Keep the headline on one line.** Write a headline of at most 50 characters.\n- **Typeset division as a fraction.** In an equation write $\\frac{a}{b}$. Use a slash only between two plain numbers, two single symbols, or units.\n- **State the worked example in plain words.** Say first what the thing is and what the reader will follow. Put each number on the part of the picture it belongs to. Keep a definition that needs symbols for the frame that uses it.\n- **Keep each equation whole and inside its frame.** Give an equation its own line inside its frame. Leave room above and below a sum, an integral or a fraction. Keep it typeset.\n",
+  "local": false,
+  "atMs": 2
+ },
+ {
+  "type": "modelText",
+  "atMs": 11592
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Averaging Makes Skewed Sensor Errors Bell-Shaped",
+   "height": 906,
+   "program": "const ink=colors.black.ink, gray=colors.neutral.ink, pale=colors.neutral.fill, teal=colors.teal.ink, tint=colors.teal.fill, orange=colors.orange.ink;\nconst t=(x,y,s,z=16,c=ink,a='start',b='normal')=>fig.text(x,y,s,z,c,a,b);\nconst rule=y=>fig.line([30,y],[970,y],gray,1);\nconst card=(x,y,width,height)=>fig.rect({x,y,width,height,fill:pale,rx:12});\nfunction density(z,n){const s=1+z/Math.sqrt(n);if(s<0 || (s===0&&n>1))return 0;if(n===1)return Math.exp(-s);let logF=0;for(let j=2;j<n;j++)logF+=Math.log(j);return Math.exp((n-0.5)*Math.log(n)+(n-1)*Math.log(s)-n*s-logF);}\nfunction shape(x,y,width,height,n,raw=false){const lo=raw?-6:-3,hi=raw?9:4.5, ymax=raw?0.53:1.06;const f=fig.frame([x,y,width,height],[lo,hi],[0,ymax]);f.line([lo,0],[hi,0],gray,1);f.guide([0,0],[0,ymax],gray);const start=raw?-2:-Math.sqrt(n);const a=Math.max(lo,start);const pdf=u=>raw?density(u/2,1)/2:density(u,n);if(!raw){const ref=[];for(let i=0;i<=240;i++){const z=lo+(hi-lo)*i/240;ref.push(f.at(z,Math.exp(-z*z/2)/Math.sqrt(2*Math.PI)));}fig.path(ref,gray,'none',1.4);}const p=[f.at(a,0)];for(let i=0;i<=260;i++){const z=a+(hi-a)*i/260;p.push(f.at(z,pdf(z)));}fig.path([...p,f.at(hi,0)],'none',tint,0);fig.path(p,teal,'none',2.8);for(const v of (raw?[-6,-2,0,4,8]:[-3,-1,0,2,4])){const [px,py]=f.at(v,0);fig.line([px,py],[px,py+4],gray,1);t(px,py+15,String(v).replace('-','−'),12,gray,'middle');}if(n===1){const v=raw?4:2;const [px,py]=f.at(v,pdf(v));fig.line([px,py],[px,f.at(v,0)[1]],orange,2);fig.circle(px,py,4.5,orange);t(px+9,py-9,'+4 mV spike',14,orange);}return f;}\n\nt(30,27,'01   Start With One Sensor Reading',21,ink,'start','bold');\nt(30,57,'A calibrated sensor has independent errors with a mean of 0 mV and a standard deviation of 2 mV.',17);\nt(30,81,'Model: exponential with mean 2 mV, shifted left by 2 mV. Follow one +4 mV spike through the averages.',16);\nrule(102);\n\nt(30,127,'02   Watch the Shape of the Batch Mean',21,ink,'start','bold');\nfig.line([712,127],[739,127],teal,3);t(747,127,'Exact density',14,teal);fig.line([856,127],[883,127],gray,1.4);t(891,127,'Normal',14,gray);\nt(30,153,'Each curve uses its own standard deviation as the unit, so you can compare shape without comparing spread.',16);\nconst ns=[1,4,36], xx=[30,348,666];\nconst captions=['A hard left edge and a long right tail','A shorter right tail on this scale','Nearly matches the normal curve'];\nns.forEach((n,i)=>{const x=xx[i];card(x,174,304,202);t(x+15,195,n===1?'One Reading':n+' Readings per Batch',17,ink,'start','bold');t(x+15,219,'Skewness: '+['2','1','0.33'][i],15,teal);shape(x+20,235,263,92,n);t(x+15,359,captions[i],14);});\nt(500,396,'Batch Mean in Standard Deviations From Zero',15,ink,'middle','bold');\nfig.rect({x:30,y:416,width:940,height:57,fill:tint,rx:10});\nt(47,436,'Why the Skew Fades',16,ink,'start','bold');\nt(47,457,'Independent, centered errors have no mixed third-moment terms.',15);\nt(730,444,'$\\\\mathrm{Skew}(\\\\bar E_n)=\\\\frac{2}{\\\\sqrt{n}}$',21,teal,'middle');\n\nrule(493);\nt(30,519,'03   Put the Spread Back in Millivolts',21,ink,'start','bold');\nt(30,549,'One Standard Deviation on Either Side of Zero',16,ink,'start','bold');\nt(682,549,'Contribution of One +4 mV Spike',16,orange,'start','bold');\nfig.line([656,540],[656,705],gray,1);\nconst sx=v=>352+93*v;\nfig.guide([sx(0),563],[sx(0),673],gray);\nns.forEach((n,i)=>{const y=578+37*i,d=2/Math.sqrt(n);t(32,y,'$n='+n+'$',16);fig.line([sx(-d),y],[sx(d),y],teal,5);for(const v of [-d,d])fig.line([sx(v),y-6],[sx(v),y+6],teal,2);t(617,y,['2.00','1.00','0.33'][i]+' mV',16,teal,'end');t(682,y,['+4.00 mV','+1.00 mV','+0.11 mV'][i],16,orange);});\nfor(const v of [-2,0,2])t(sx(v),682,String(v).replace('-','−'),13,gray,'middle');\nt(32,713,'$\\\\mathrm{SD}(\\\\bar E_n)=\\\\frac{2}{\\\\sqrt{n}}$ mV',18,teal);\nt(335,713,'4× as many readings → half the spread',15);\nt(682,687,'Compared with a zero-error reading,',14);\nt(682,707,'with all other readings unchanged.',14);\n\nrule(742);\nt(30,769,'04   The Individual Errors Stay Skewed',21,ink,'start','bold');\nt(30,800,'Pick one reading from any batch. Its error still has',16);\nt(30,824,'the original right tail, even in a batch of 36.',16);\nt(30,858,'A bell-shaped average does not make spikes disappear.',16,ink,'start','bold');\ncard(550,757,420,138);\nt(570,776,'One Reading From a Batch of 36',16,ink,'start','bold');\nshape(575,793,371,50,1,true);\nt(760,879,'Individual Error (mV)',14,ink,'middle');",
+   "title": ""
+  },
+  "renderMs": 269.27024999997684,
+  "atMs": 46843
+ },
+ {
+  "type": "done",
+  "charsPerSecond": 131,
+  "atMs": 46852
+ },
+ {
+  "type": "record",
+  "output": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Averaging Makes Skewed Sensor Errors Bell-Shaped\",\n  \"height\": 906,\n  \"program\": \"const ink=colors.black.ink, gray=colors.neutral.ink, pale=colors.neutral.fill, teal=colors.teal.ink, tint=colors.teal.fill, orange=colors.orange.ink;\\nconst t=(x,y,s,z=16,c=ink,a='start',b='normal')=>fig.text(x,y,s,z,c,a,b);\\nconst rule=y=>fig.line([30,y],[970,y],gray,1);\\nconst card=(x,y,width,height)=>fig.rect({x,y,width,height,fill:pale,rx:12});\\nfunction density(z,n){const s=1+z/Math.sqrt(n);if(s<0 || (s===0&&n>1))return 0;if(n===1)return Math.exp(-s);let logF=0;for(let j=2;j<n;j++)logF+=Math.log(j);return Math.exp((n-0.5)*Math.log(n)+(n-1)*Math.log(s)-n*s-logF);}\\nfunction shape(x,y,width,height,n,raw=false){const lo=raw?-6:-3,hi=raw?9:4.5, ymax=raw?0.53:1.06;const f=fig.frame([x,y,width,height],[lo,hi],[0,ymax]);f.line([lo,0],[hi,0],gray,1);f.guide([0,0],[0,ymax],gray);const start=raw?-2:-Math.sqrt(n);const a=Math.max(lo,start);const pdf=u=>raw?density(u/2,1)/2:density(u,n);if(!raw){const ref=[];for(let i=0;i<=240;i++){const z=lo+(hi-lo)*i/240;ref.push(f.at(z,Math.exp(-z*z/2)/Math.sqrt(2*Math.PI)));}fig.path(ref,gray,'none',1.4);}const p=[f.at(a,0)];for(let i=0;i<=260;i++){const z=a+(hi-a)*i/260;p.push(f.at(z,pdf(z)));}fig.path([...p,f.at(hi,0)],'none',tint,0);fig.path(p,teal,'none',2.8);for(const v of (raw?[-6,-2,0,4,8]:[-3,-1,0,2,4])){const [px,py]=f.at(v,0);fig.line([px,py],[px,py+4],gray,1);t(px,py+15,String(v).replace('-','−'),12,gray,'middle');}if(n===1){const v=raw?4:2;const [px,py]=f.at(v,pdf(v));fig.line([px,py],[px,f.at(v,0)[1]],orange,2);fig.circle(px,py,4.5,orange);t(px+9,py-9,'+4 mV spike',14,orange);}return f;}\\n\\nt(30,27,'01   Start With One Sensor Reading',21,ink,'start','bold');\\nt(30,57,'A calibrated sensor has independent errors with a mean of 0 mV and a standard deviation of 2 mV.',17);\\nt(30,81,'Model: exponential with mean 2 mV, shifted left by 2 mV. Follow one +4 mV spike through the averages.',16);\\nrule(102);\\n\\nt(30,127,'02   Watch the Shape of the Batch Mean',21,ink,'start','bold');\\nfig.line([712,127],[739,127],teal,3);t(747,127,'Exact density',14,teal);fig.line([856,127],[883,127],gray,1.4);t(891,127,'Normal',14,gray);\\nt(30,153,'Each curve uses its own standard deviation as the unit, so you can compare shape without comparing spread.',16);\\nconst ns=[1,4,36], xx=[30,348,666];\\nconst captions=['A hard left edge and a long right tail','A shorter right tail on this scale','Nearly matches the normal curve'];\\nns.forEach((n,i)=>{const x=xx[i];card(x,174,304,202);t(x+15,195,n===1?'One Reading':n+' Readings per Batch',17,ink,'start','bold');t(x+15,219,'Skewness: '+['2','1','0.33'][i],15,teal);shape(x+20,235,263,92,n);t(x+15,359,captions[i],14);});\\nt(500,396,'Batch Mean in Standard Deviations From Zero',15,ink,'middle','bold');\\nfig.rect({x:30,y:416,width:940,height:57,fill:tint,rx:10});\\nt(47,436,'Why the Skew Fades',16,ink,'start','bold');\\nt(47,457,'Independent, centered errors have no mixed third-moment terms.',15);\\nt(730,444,'$\\\\\\\\mathrm{Skew}(\\\\\\\\bar E_n)=\\\\\\\\frac{2}{\\\\\\\\sqrt{n}}$',21,teal,'middle');\\n\\nrule(493);\\nt(30,519,'03   Put the Spread Back in Millivolts',21,ink,'start','bold');\\nt(30,549,'One Standard Deviation on Either Side of Zero',16,ink,'start','bold');\\nt(682,549,'Contribution of One +4 mV Spike',16,orange,'start','bold');\\nfig.line([656,540],[656,705],gray,1);\\nconst sx=v=>352+93*v;\\nfig.guide([sx(0),563],[sx(0),673],gray);\\nns.forEach((n,i)=>{const y=578+37*i,d=2/Math.sqrt(n);t(32,y,'$n='+n+'$',16);fig.line([sx(-d),y],[sx(d),y],teal,5);for(const v of [-d,d])fig.line([sx(v),y-6],[sx(v),y+6],teal,2);t(617,y,['2.00','1.00','0.33'][i]+' mV',16,teal,'end');t(682,y,['+4.00 mV','+1.00 mV','+0.11 mV'][i],16,orange);});\\nfor(const v of [-2,0,2])t(sx(v),682,String(v).replace('-','−'),13,gray,'middle');\\nt(32,713,'$\\\\\\\\mathrm{SD}(\\\\\\\\bar E_n)=\\\\\\\\frac{2}{\\\\\\\\sqrt{n}}$ mV',18,teal);\\nt(335,713,'4× as many readings → half the spread',15);\\nt(682,687,'Compared with a zero-error reading,',14);\\nt(682,707,'with all other readings unchanged.',14);\\n\\nrule(742);\\nt(30,769,'04   The Individual Errors Stay Skewed',21,ink,'start','bold');\\nt(30,800,'Pick one reading from any batch. Its error still has',16);\\nt(30,824,'the original right tail, even in a batch of 36.',16);\\nt(30,858,'A bell-shaped average does not make spikes disappear.',16,ink,'start','bold');\\ncard(550,757,420,138);\\nt(570,776,'One Reading From a Batch of 36',16,ink,'start','bold');\\nshape(575,793,371,50,1,true);\\nt(760,879,'Individual Error (mV)',14,ink,'middle');\"\n}",
+  "usage": {
+   "input_tokens": 1637,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 2293,
+   "output_tokens_details": {
+    "reasoning_tokens": 536
+   },
+   "total_tokens": 3930,
+   "attribution": {
+    "items": {
+     "msg_0d55c213cbd97c1b016b12c20d07fc87d2885f4445d652b148": {
+      "input_tokens": 116,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 116,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_0d55c213cbd97c1b016b12c21844f887d29df13553f148c75d": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1757,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 1757
+       }
+      ]
+     },
+     "rs_0d55c213cbd97c1b016b12c217bbd087d28af7b95f214003e3": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 516
+     },
+     "rs_0d55c213cbd97c1b016b12c2183be487d299c32d722e4fdf63": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 20
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1519,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "atMs": 46852
+ }
+]

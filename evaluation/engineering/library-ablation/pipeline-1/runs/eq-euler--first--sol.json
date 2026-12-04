@@ -1,0 +1,102 @@
+{
+ "prompt": "eq-euler",
+ "domain": "Complex numbers",
+ "passage": "Make a storyboard that derives Euler's identity, e^(iπ) + 1 = 0, with pictures that motivate each step. Start from what multiplying by i does to a point on the complex plane, show why e^(iθ) moves around the unit circle, and arrive at θ = π. Use as many frames and rows as the story needs. Give each equation a picture that shows why it is true, and make each frame show what changed and why it matters.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:33:06.975701+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1642,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 2008,
+  "output_tokens_details": {
+   "reasoning_tokens": 396
+  },
+  "total_tokens": 3650,
+  "attribution": {
+   "items": {
+    "msg_0352c466bd5a4f85016b12c0e9ee3487d2bf6f6f486388e71c": {
+     "input_tokens": 121,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 121,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0352c466bd5a4f85016b12c0f292a487d2b46457d750f0b941": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 1612,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 1612
+      }
+     ]
+    },
+    "rs_0352c466bd5a4f85016b12c0f2698887d2b04b2c24cba6a6a8": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 396
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Euler’s Identity Is a Half Turn",
+   "height": 660,
+   "program": "const B=colors.blue,T=colors.teal,O=colors.orange,N=colors.neutral,K=colors.black; const title=(x,y,s)=>fig.text(x,y,s,19,K,'start','bold'); const text=(x,y,s,c=K,n=16)=>fig.text(x,y,s,n,c,'middle'); const card=(x,y,k,s)=>{fig.rect({x,y,width:478,height:310,fill:N.fill,rx:14});fig.circle(x+26,y+26,13,K.ink);text(x+26,y+26,k,'white',14);title(x+48,y+26,s);fig.line([x+18,y+48],[x+460,y+48],N.ink,0.65);}; const axes=(x,y)=>{fig.arrow([x-128,y],[x+132,y],N);fig.arrow([x,y+45],[x,y-100],N);text(x+151,y,'Re',N,14);text(x,y-111,'Im',N,14);}; const pt=(x,y,r,a)=>[x+r*Math.cos(a),y-r*Math.sin(a)]; const arc=(x,y,r,a,b,c,head=true)=>{let p=[];for(let j=0;j<=64;j++)p.push(pt(x,y,r,a+(b-a)*j/64));fig.path(p,c,'none',2.5);if(head)fig.arrow(p[59],p[64],c);}; const dot=(p,c)=>fig.circle(p[0],p[1],4.8,c.ink); const label=(p,dx,dy,s,c=K,n=16)=>text(p[0]+dx,p[1]+dy,s,c,n); const foot=(x,y,s)=>{fig.line([x+18,y],[x+460,y],N.ink,0.65);}; card(14,10,'1','Multiplying by $i$ Turns a Point'); card(508,10,'2','The Quarter Turn Gives the Velocity'); card(14,340,'3','The Angle Tracks the Input'); card(508,340,'4','At $\\pi$, the Point Reaches $-1$');\n{\nconst x=249,y=171,p=[x+77,y-43],q=[x-43,y-77];axes(x,y);for(const u of [p,q]){fig.guide(u,[u[0],y],N);fig.guide(u,[x,u[1]],N);}fig.arrow([x,y],p,B);fig.arrow([x,y],q,T);dot(p,B);dot(q,T);label(p,49,0,'$(a,b)$',B);label(q,-54,0,'$(-b,a)$',T);arc(x,y,44,0.51,0.51+Math.PI/2,T);text(x+18,y-60,'$90^\\circ$',T,15);label(p,0,57,'$a$',B);label(q,0,91,'$-b$',T);foot(14,227);text(253,250,'$i(a+bi)=-b+ai$',K,22);text(253,285,'Switch coordinates and negate the new real part.');\n}\n{\nconst x=743,y=171,r=77,a=0.53,p=pt(x,y,r,a),v=[-Math.sin(a),-Math.cos(a)],u=[-Math.cos(a),Math.sin(a)],tip=[p[0]+61*v[0],p[1]+61*v[1]];axes(x,y);fig.arrow([x,y],p,B);fig.arrow(p,tip,T);dot(p,B);label(p,20,16,'$z$',B,19);label(tip,31,5,'$iz$',T,19);const m=11;fig.path([[p[0]+m*u[0],p[1]+m*u[1]],[p[0]+m*(u[0]+v[0]),p[1]+m*(u[1]+v[1])],[p[0]+m*v[0],p[1]+m*v[1]]],T,'none',1.5);foot(508,227);text(747,248,'$z(\\theta)=e^{i\\theta},\\qquad z(0)=1,\\qquad z\\prime(\\theta)=iz(\\theta)$',K,19);text(747,279,'The derivative is a quarter turn from the radius.');text(747,300,'No radial motion: the distance from $0$ stays $1$.');\n}\n{\nconst x=249,y=518,r=73,a=2.02,p=pt(x,y,r,a),start=pt(x,y,r,0);axes(x,y);arc(x,y,r,0,Math.PI*2,N,false);fig.line([x,y],p,B,2.4);fig.line([x,y],start,B,2.4);arc(x,y,r,0,a,T);arc(x,y,29,0,a,T,false);dot(start,B);dot(p,B);label(start,0,18,'$1$',B);label(p,-44,-17,'$e^{i\\theta}$',B,18);text(x+28,y-29,'$\\theta$',T,17);text(x+102,y-58,'Distance Along Arc',T,14);text(x+102,y-36,'$s=\\theta$',T,19);fig.line([x+62,y-40],[x+75,y-51],T,1);foot(14,565);text(253,585,'$|z\\prime(\\theta)|=|iz(\\theta)|=1$',K,20);text(253,610,'At unit speed, arc length from $1$ equals the input $\\theta$.');text(253,632,'On a unit circle, that arc length is the angle in radians.');\n}\n{\nconst x=743,y=518,r=73,l=pt(x,y,r,Math.PI),s=pt(x,y,r,0);axes(x,y);arc(x,y,r,0,2*Math.PI,N,false);arc(x,y,r,0,Math.PI,T);dot(s,B);dot(l,B);label(s,0,18,'$1$',B);label(l,-21,21,'$-1$',B);text(x-88,y-70,'Half Turn',T,15);text(x-88,y-49,'$\\theta=\\pi$',T,18);fig.guide([l[0],y+5],[l[0],y+31],N);fig.guide([x,y+4],[x,y+31],N);fig.arrow([l[0],y+29],[x,y+29],O);text(x-35,y+44,'$+1$',O,16);text(x+12,y+22,'$0$',K,15);foot(508,573);text(747,593,'$e^{i\\pi}=-1$',B,20);fig.rect({x:648,y:609,width:198,height:34,fill:O.fill,rx:7});text(747,626,'$e^{i\\pi}+1=0$',K,24);\n}",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 10510,
+ "totalMs": 42812,
+ "state": "finished",
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Euler’s Identity Is a Half Turn\",\"height\":660,\"program\":\"const B=colors.blue,T=colors.teal,O=colors.orange,N=colors.neutral,K=colors.black; const title=(x,y,s)=>fig.text(x,y,s,19,K,'start','bold'); const text=(x,y,s,c=K,n=16)=>fig.text(x,y,s,n,c,'middle'); const card=(x,y,k,s)=>{fig.rect({x,y,width:478,height:310,fill:N.fill,rx:14});fig.circle(x+26,y+26,13,K.ink);text(x+26,y+26,k,'white',14);title(x+48,y+26,s);fig.line([x+18,y+48],[x+460,y+48],N.ink,0.65);}; const axes=(x,y)=>{fig.arrow([x-128,y],[x+132,y],N);fig.arrow([x,y+45],[x,y-100],N);text(x+151,y,'Re',N,14);text(x,y-111,'Im',N,14);}; const pt=(x,y,r,a)=>[x+r*Math.cos(a),y-r*Math.sin(a)]; const arc=(x,y,r,a,b,c,head=true)=>{let p=[];for(let j=0;j<=64;j++)p.push(pt(x,y,r,a+(b-a)*j/64));fig.path(p,c,'none',2.5);if(head)fig.arrow(p[59],p[64],c);}; const dot=(p,c)=>fig.circle(p[0],p[1],4.8,c.ink); const label=(p,dx,dy,s,c=K,n=16)=>text(p[0]+dx,p[1]+dy,s,c,n); const foot=(x,y,s)=>{fig.line([x+18,y],[x+460,y],N.ink,0.65);}; card(14,10,'1','Multiplying by $i$ Turns a Point'); card(508,10,'2','The Quarter Turn Gives the Velocity'); card(14,340,'3','The Angle Tracks the Input'); card(508,340,'4','At $\\\\pi$, the Point Reaches $-1$');\\n{\\nconst x=249,y=171,p=[x+77,y-43],q=[x-43,y-77];axes(x,y);for(const u of [p,q]){fig.guide(u,[u[0],y],N);fig.guide(u,[x,u[1]],N);}fig.arrow([x,y],p,B);fig.arrow([x,y],q,T);dot(p,B);dot(q,T);label(p,49,0,'$(a,b)$',B);label(q,-54,0,'$(-b,a)$',T);arc(x,y,44,0.51,0.51+Math.PI/2,T);text(x+18,y-60,'$90^\\\\circ$',T,15);label(p,0,57,'$a$',B);label(q,0,91,'$-b$',T);foot(14,227);text(253,250,'$i(a+bi)=-b+ai$',K,22);text(253,285,'Switch coordinates and negate the new real part.');\\n}\\n{\\nconst x=743,y=171,r=77,a=0.53,p=pt(x,y,r,a),v=[-Math.sin(a),-Math.cos(a)],u=[-Math.cos(a),Math.sin(a)],tip=[p[0]+61*v[0],p[1]+61*v[1]];axes(x,y);fig.arrow([x,y],p,B);fig.arrow(p,tip,T);dot(p,B);label(p,20,16,'$z$',B,19);label(tip,31,5,'$iz$',T,19);const m=11;fig.path([[p[0]+m*u[0],p[1]+m*u[1]],[p[0]+m*(u[0]+v[0]),p[1]+m*(u[1]+v[1])],[p[0]+m*v[0],p[1]+m*v[1]]],T,'none',1.5);foot(508,227);text(747,248,'$z(\\\\theta)=e^{i\\\\theta},\\\\qquad z(0)=1,\\\\qquad z\\\\prime(\\\\theta)=iz(\\\\theta)$',K,19);text(747,279,'The derivative is a quarter turn from the radius.');text(747,300,'No radial motion: the distance from $0$ stays $1$.');\\n}\\n{\\nconst x=249,y=518,r=73,a=2.02,p=pt(x,y,r,a),start=pt(x,y,r,0);axes(x,y);arc(x,y,r,0,Math.PI*2,N,false);fig.line([x,y],p,B,2.4);fig.line([x,y],start,B,2.4);arc(x,y,r,0,a,T);arc(x,y,29,0,a,T,false);dot(start,B);dot(p,B);label(start,0,18,'$1$',B);label(p,-44,-17,'$e^{i\\\\theta}$',B,18);text(x+28,y-29,'$\\\\theta$',T,17);text(x+102,y-58,'Distance Along Arc',T,14);text(x+102,y-36,'$s=\\\\theta$',T,19);fig.line([x+62,y-40],[x+75,y-51],T,1);foot(14,565);text(253,585,'$|z\\\\prime(\\\\theta)|=|iz(\\\\theta)|=1$',K,20);text(253,610,'At unit speed, arc length from $1$ equals the input $\\\\theta$.');text(253,632,'On a unit circle, that arc length is the angle in radians.');\\n}\\n{\\nconst x=743,y=518,r=73,l=pt(x,y,r,Math.PI),s=pt(x,y,r,0);axes(x,y);arc(x,y,r,0,2*Math.PI,N,false);arc(x,y,r,0,Math.PI,T);dot(s,B);dot(l,B);label(s,0,18,'$1$',B);label(l,-21,21,'$-1$',B);text(x-88,y-70,'Half Turn',T,15);text(x-88,y-49,'$\\\\theta=\\\\pi$',T,18);fig.guide([l[0],y+5],[l[0],y+31],N);fig.guide([x,y+4],[x,y+31],N);fig.arrow([l[0],y+29],[x,y+29],O);text(x-35,y+44,'$+1$',O,16);text(x+12,y+22,'$0$',K,15);foot(508,573);text(747,593,'$e^{i\\\\pi}=-1$',B,20);fig.rect({x:648,y:609,width:198,height:34,fill:O.fill,rx:7});text(747,626,'$e^{i\\\\pi}+1=0$',K,24);\\n}\"}",
+ "replyOp": "panel",
+ "replyChars": 3598,
+ "codeChars": 3453,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

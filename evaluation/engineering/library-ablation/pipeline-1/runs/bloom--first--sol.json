@@ -1,0 +1,99 @@
+{
+ "prompt": "bloom",
+ "domain": "Algorithms and data structures",
+ "passage": "Insert two keys into a small Bloom filter. Show one absent key that passes the membership test anyway.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:36:06.442282+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1564,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 698,
+  "output_tokens_details": {
+   "reasoning_tokens": 138
+  },
+  "total_tokens": 2262,
+  "attribution": {
+   "items": {
+    "msg_0bd9f3226d9e321a016b12c1b7d82487d2958738761c8b8ef2": {
+     "input_tokens": 43,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 43,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0bd9f3226d9e321a016b12c1bb405887d2b87ea4b73c4f387d": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 560,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 560
+      }
+     ]
+    },
+    "rs_0bd9f3226d9e321a016b12c1bb176487d28ad45244fbae52d0": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 138
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Bloom Filters Can Say Maybe to Absent Keys",
+   "height": 350,
+   "program": "const C=colors, xs=[350,452,554,656,758,860]; const txt=(x,y,s,z=18,c=C.black,a='start',b)=>fig.text(x,y,s,z,c.ink,a,b); txt(49,25,'Start with six 0 bits. Each key hashes to two positions.',19); txt(284,63,'Bit',15,C.neutral,'end','bold'); xs.forEach((x,i)=>txt(x,63,`$${i}$`,17,C.neutral,'middle')); function row(y,key,detail,vals){txt(49,y-8,key,21,C.black,'start','bold');txt(49,y+15,detail,16,C.neutral); vals.forEach((v,i)=>{const c=v||C.neutral;fig.rect({x:xs[i]-34,y:y-21,width:68,height:42,rx:8,fill:c.fill,stroke:v?c.ink:'none'});txt(xs[i],y,v?'$1$':'$0$',22,c,'middle','bold');});} row(105,'Insert A','Set bits $1$ and $4$',[null,C.blue,null,null,C.blue,null]); row(169,'Insert B','Set bits $2$ and $5$',[null,C.blue,C.teal,null,C.blue,C.teal]); fig.line([49,207],[924,207],C.neutral.fill,2); txt(49,244,'Test C',21,C.black,'start','bold'); txt(49,267,'Never inserted; check bits $1$ and $5$',16,C.neutral); [[1,'Set by A'],[5,'Set by B']].forEach(([i,s])=>{const x=xs[i];fig.arrow([x,191],[x,226],C.purple.ink);fig.rect({x:x-55,y:230,width:110,height:47,rx:8,fill:C.purple.fill,stroke:C.purple.ink});txt(x,243,'$1$',19,C.purple,'middle','bold');txt(x,263,s,14,C.purple,'middle');}); fig.rect({x:49,y:296,width:875,height:43,rx:10,fill:C.red.fill}); txt(68,317,'False Positive',18,C.red,'start','bold'); txt(222,317,'Both checked bits are $1$, so the filter says “possibly present” for C.',18);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 3734,
+ "totalMs": 14899,
+ "state": "finished",
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Bloom Filters Can Say Maybe to Absent Keys\",\"height\":350,\"program\":\"const C=colors, xs=[350,452,554,656,758,860]; const txt=(x,y,s,z=18,c=C.black,a='start',b)=>fig.text(x,y,s,z,c.ink,a,b); txt(49,25,'Start with six 0 bits. Each key hashes to two positions.',19); txt(284,63,'Bit',15,C.neutral,'end','bold'); xs.forEach((x,i)=>txt(x,63,`$${i}$`,17,C.neutral,'middle')); function row(y,key,detail,vals){txt(49,y-8,key,21,C.black,'start','bold');txt(49,y+15,detail,16,C.neutral); vals.forEach((v,i)=>{const c=v||C.neutral;fig.rect({x:xs[i]-34,y:y-21,width:68,height:42,rx:8,fill:c.fill,stroke:v?c.ink:'none'});txt(xs[i],y,v?'$1$':'$0$',22,c,'middle','bold');});} row(105,'Insert A','Set bits $1$ and $4$',[null,C.blue,null,null,C.blue,null]); row(169,'Insert B','Set bits $2$ and $5$',[null,C.blue,C.teal,null,C.blue,C.teal]); fig.line([49,207],[924,207],C.neutral.fill,2); txt(49,244,'Test C',21,C.black,'start','bold'); txt(49,267,'Never inserted; check bits $1$ and $5$',16,C.neutral); [[1,'Set by A'],[5,'Set by B']].forEach(([i,s])=>{const x=xs[i];fig.arrow([x,191],[x,226],C.purple.ink);fig.rect({x:x-55,y:230,width:110,height:47,rx:8,fill:C.purple.fill,stroke:C.purple.ink});txt(x,243,'$1$',19,C.purple,'middle','bold');txt(x,263,s,14,C.purple,'middle');}); fig.rect({x:49,y:296,width:875,height:43,rx:10,fill:C.red.fill}); txt(68,317,'False Positive',18,C.red,'start','bold'); txt(222,317,'Both checked bits are $1$, so the filter says “possibly present” for C.',18);\"}",
+ "replyOp": "panel",
+ "replyChars": 1528,
+ "codeChars": 1404,
+ "helpers": [
+  "arrow",
+  "line",
+  "rect",
+  "text"
+ ]
+}

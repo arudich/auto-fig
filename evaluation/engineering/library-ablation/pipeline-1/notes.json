@@ -31,5 +31,28 @@
   "rule": "Robust enough to stop the comparisons: 34 of 34 turns end with a figure, and at most one redraw step ends with no redraw figure after its second attempt. If the rule is not met, each failure is diagnosed and repaired, and the failed prompts are drawn again together with a fresh draw of every other prompt.",
   "limit": "One draw for each prompt and one drawer. The check counts defects; the reader has not judged these figures.",
   "cost": "No Claude draws. 34 Sol first draws and their redraws."
+ },
+ "fixedArms": [
+  "first",
+  "auto"
+ ],
+ "findings": [
+  "Every turn ended with a figure: 34 of 34. By today's machine check, none of the 34 final figures has a flagged place.",
+  "First draws: 32 of 34 gave a figure (median 29 s to the first figure). Two were rejected, and the redraw from the rejection drew both (25 s and 18 s more). Their causes are now repaired in the renderer: a formula written as '$\\\\sin x$' with a doubled backslash, and '$50%\\times50%=25%$' with a bare percent sign (f19388b). On replay both first draws give a figure with no flag.",
+  "The check flagged 11 of the 32 first figures: a line or curve through a label in 10, a label outside its frame in 2, two labels joined in 1.",
+  "Redraw steps: 13 (the 11 flagged figures and the 2 rejected draws). All 13 gave a figure at the first attempt, and all 13 were kept. No redraw needed its second attempt. The 11 redraws of a flagged figure were edits: median 6.7 s, and every flagged place was fixed with no new one.",
+  "Time: the whole turn took 35 s at the median. A turn with a redraw waits about 7 s more for the corrected figure, with the first figure on screen meanwhile.",
+  "The rule recorded before the draws is met: 34 of 34 turns end with a figure, and no redraw step ended with no figure.",
+  "Added after the cut-outs were read: 20 of the 21 reports of a line through a label could not be seen (a pale grid line, or a stroke under a filled shape), and their redraws looked the same as the first draw. The check no longer makes those reports (7a7a660). By today's check 3 of the 32 first figures are flagged, so the counts on this page differ from finding 3, which is the check as it was during the draws."
+ ],
+ "limits": [
+  "One draw for each prompt, one drawer (Sol), and prompts that were seen before. A lost answer at a rate below about 1 in 30 would not show in this sample.",
+  "The second attempt after an answer with no figure was not needed here, so this sample does not test it live. It is tested with saved answers (tests/test_auto_retry.py).",
+  "'No flagged place' is the machine check's result. The reader has not judged these figures.",
+  "The redraw answers the check's findings only. It does not make a figure whose idea is wrong better."
+ ],
+ "advancementOutcome": {
+  "rule": "Met: 34 of 34 turns end with a figure; 0 of 13 redraw steps gave no figure.",
+  "decision": "The automatic redraw stays in the room's draw turn, with one more attempt when an answer gives no figure. No further comparison study of redraw arms is planned. Each room keeps the record of every draw; the room's link 'How each figure was drawn' shows it."
  }
 }

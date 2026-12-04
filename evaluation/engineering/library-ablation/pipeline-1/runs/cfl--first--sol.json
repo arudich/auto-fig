@@ -1,0 +1,101 @@
+{
+ "prompt": "cfl",
+ "domain": "Physical and computational engineering",
+ "passage": "Why can an explicit advection solver need a smaller time step on a finer grid?",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:36:25.288236+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1561,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1097,
+  "output_tokens_details": {
+   "reasoning_tokens": 316
+  },
+  "total_tokens": 2658,
+  "attribution": {
+   "items": {
+    "msg_0e3e832f6ecd7a87016b12c1c2c45087d2a276d2510e14d396": {
+     "input_tokens": 40,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 40,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0e3e832f6ecd7a87016b12c1c9b72487d2b7a9d7666e0d2994": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 781,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 781
+      }
+     ]
+    },
+    "rs_0e3e832f6ecd7a87016b12c1c9b72887d2aeed15e64ccf0247": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 316
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Why Finer Advection Grids Need Shorter Steps",
+   "height": 438,
+   "program": "const B=colors.blue,T=colors.teal,N=colors.neutral,K=colors.black,R=colors.red; const x0=110,x1=440,src=522.5,mid=605,dst=770; fig.text(36,24,'Follow the upstream source of a dye signal arriving at the same point on both grids.',19,K,'start'); fig.text(36,59,'Flow: $u=1$ m/s to the right',17,B,'start'); fig.text(src,59,'Source',16,B,'end','bold'); fig.arrow([src+12,59],[dst-12,59],B); fig.text((src+dst)/2,44,'0.75 m in 0.75 s',16,B,'middle'); fig.text(dst,59,'Arrival',16,B,'start','bold'); function row(y,fine){ const left=fine?mid:x1; const nodes=fine?[x0,275,x1,mid,dst]:[x0,x1,dst]; fig.rect({x:30,y:y-22,width:940,height:123,fill:N.fill,rx:12}); fig.text(49,y,' '+(fine?'Fine Grid':'Coarse Grid')+' ',20,K,'start','bold'); fig.text((left+dst)/2,y,'One-Cell Upwind Reach',16,T,'middle','bold'); fig.rect({x:left,y:y+17,width:dst-left,height:33,fill:T.fill,stroke:T.ink,rx:2}); fig.line([x0,y+34],[dst,y+34],N.ink,1.5); for(const x of nodes){fig.line([x,y+23],[x,y+45],N.ink,2);} fig.guide([src,y+12],[src,y+57],B.ink); fig.circle(src,y+34,7,B.ink); fig.circle(dst,y+34,6,B.ink); fig.line([left,y+62],[dst,y+62],T.ink,1.5); for(const x of [left,dst])fig.line([x,y+57],[x,y+67],T.ink,1.5); fig.text((left+dst)/2,y+82,fine?'$\\\\Delta x = 0.50$ m':'$\\\\Delta x = 1.00$ m',17,T,'middle'); fig.text(795,y+27,fine?'Source Outside':'Source Inside',17,fine?R:T,'start','bold'); fig.text(795,y+53,fine?'Step too long':'Step within limit',16,fine?R:T,'start'); } row(107,false); row(242,true); fig.rect({x:30,y:358,width:940,height:68,fill:T.fill,rx:12}); fig.text(51,378,'Explicit Upwind CFL Limit',18,K,'start','bold'); fig.text(51,405,'$|u|\\\\Delta t \\\\leq \\\\Delta x$',21,K,'start'); fig.line([386,370],[386,414],T.ink,1); fig.text(409,378,'At the same speed, halving the cell width halves the time-step limit.',17,K,'start'); fig.text(409,405,'Fine grid: shorten the step from 0.75 s to 0.50 s or less.',17,K,'start','bold');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 7332,
+ "totalMs": 22875,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Why Finer Advection Grids Need Shorter Steps\",\n  \"height\": 438,\n  \"program\": \"const B=colors.blue,T=colors.teal,N=colors.neutral,K=colors.black,R=colors.red; const x0=110,x1=440,src=522.5,mid=605,dst=770; fig.text(36,24,'Follow the upstream source of a dye signal arriving at the same point on both grids.',19,K,'start'); fig.text(36,59,'Flow: $u=1$ m/s to the right',17,B,'start'); fig.text(src,59,'Source',16,B,'end','bold'); fig.arrow([src+12,59],[dst-12,59],B); fig.text((src+dst)/2,44,'0.75 m in 0.75 s',16,B,'middle'); fig.text(dst,59,'Arrival',16,B,'start','bold'); function row(y,fine){ const left=fine?mid:x1; const nodes=fine?[x0,275,x1,mid,dst]:[x0,x1,dst]; fig.rect({x:30,y:y-22,width:940,height:123,fill:N.fill,rx:12}); fig.text(49,y,' '+(fine?'Fine Grid':'Coarse Grid')+' ',20,K,'start','bold'); fig.text((left+dst)/2,y,'One-Cell Upwind Reach',16,T,'middle','bold'); fig.rect({x:left,y:y+17,width:dst-left,height:33,fill:T.fill,stroke:T.ink,rx:2}); fig.line([x0,y+34],[dst,y+34],N.ink,1.5); for(const x of nodes){fig.line([x,y+23],[x,y+45],N.ink,2);} fig.guide([src,y+12],[src,y+57],B.ink); fig.circle(src,y+34,7,B.ink); fig.circle(dst,y+34,6,B.ink); fig.line([left,y+62],[dst,y+62],T.ink,1.5); for(const x of [left,dst])fig.line([x,y+57],[x,y+67],T.ink,1.5); fig.text((left+dst)/2,y+82,fine?'$\\\\\\\\Delta x = 0.50$ m':'$\\\\\\\\Delta x = 1.00$ m',17,T,'middle'); fig.text(795,y+27,fine?'Source Outside':'Source Inside',17,fine?R:T,'start','bold'); fig.text(795,y+53,fine?'Step too long':'Step within limit',16,fine?R:T,'start'); } row(107,false); row(242,true); fig.rect({x:30,y:358,width:940,height:68,fill:T.fill,rx:12}); fig.text(51,378,'Explicit Upwind CFL Limit',18,K,'start','bold'); fig.text(51,405,'$|u|\\\\\\\\Delta t \\\\\\\\leq \\\\\\\\Delta x$',21,K,'start'); fig.line([386,370],[386,414],T.ink,1); fig.text(409,378,'At the same speed, halving the cell width halves the time-step limit.',17,K,'start'); fig.text(409,405,'Fine grid: shorten the step from 0.75 s to 0.50 s or less.',17,K,'start','bold');\"\n}",
+ "replyOp": "panel",
+ "replyChars": 2084,
+ "codeChars": 1923,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "line",
+  "rect",
+  "text"
+ ]
+}

@@ -1,0 +1,208 @@
+[
+ {
+  "type": "context",
+  "provider": "direct",
+  "model": "gpt-6.2-sol",
+  "revision": "d86094b411f3",
+  "prompt": "{\"recent\": [], \"scene\": [], \"text\": \"Build a square wave from one, three, and nine nonzero Fourier harmonics. Zoom near a jump so I can compare what gets narrower and what persists.\", \"drawing_mode\": \"compact\"}",
+  "instructions": "Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a Title Case headline of at most 50 characters, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.\n\nSend one JSON object and stop: {\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Short Title Case Lesson\",\"height\":600,\"program\":\"JavaScript\"}. The renderer shows the headline above the figure, so the program starts with the evidence. Use Unicode in the headline and typeset math with $...$ in body labels.\n\nThe program draws on a canvas 1000 units wide and height units tall (180–1800). x increases rightward and y downward. w and h hold the canvas size. Colors: colors.blue, teal, orange, purple, red, neutral and black each have .ink for marks and text and .fill for tinted areas.\n\nDrawing calls. A color argument is a palette entry such as colors.orange, or its .ink or .fill.\n- fig.text(x,y,label,size,color,anchor,weight) centers the label vertically on y. anchor is \"start\", \"middle\" or \"end\". Pass weight \"bold\" for a title. A character is about 0.55·size wide. A phrase is drawn at size 14 or larger.\n- fig.textBox([left,top,width,height],text,{size,color,weight,align}) wraps and fits text inside its rectangle, centered vertically. align is left, center or right.\n- fig.line(a,b,color,width), fig.arrow(a,b,color) and the dashed fig.guide(a,b,color) join [x,y] points.\n- fig.rect({x,y,width,height,fill,stroke,rx}), fig.circle(x,y,r,color) for a disc, and fig.path(points,stroke,fill,width), where fill \"none\" leaves an open line.\n- const a=fig.box([left,top,width,height],label,color) draws a tinted rounded box with the label fitted inside, and const n=fig.node([x,y],label,color,r) a labeled circle. fig.link(a,b,color,label) draws an arrow between two boxes, nodes or points that stops at their edges, with an optional label beside it.\n- draw(tag,attrs,label) emits one literal SVG shape: path, polygon, polyline, rect, circle, ellipse, line or text.\n\nCharts: const f=fig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],title,xLabel,yLabel,xTicks,yTicks}) draws the heading, grid, ticks and axis labels inside its rectangle, which is at least 180 wide and 135 tall. It returns drawing in data coordinates: f.at(x,y) is the canvas point; f.line, f.arrow, f.guide and f.path take data points; f.curve(fn,lo,hi,color) plots a function; f.step(points,color) holds a value between events; f.band(a,b,lo,hi,fill) shades between two functions or levels. fig.frame([left,top,width,height],[xmin,xmax],[ymin,ymax]) returns the same drawing without axes.\n\nMatched views: add \"views\":[{\"label\":\"Before\"},{\"label\":\"After\"}] with two to four entries to run the program once per view, side by side under each label. Inside the program, view is the current entry, and w and h are the size of one view: w is 446, 288 or 209 for two, three or four views and h is height−36. Place every mark relative to w and h.\n\n3D: const p=fig.space3d([left,top,width,height],[[xmin,ymin,zmin],[xmax,ymax,zmax]]) is an equal-scale projection with p.at(point), p.line(a,b,color,width), p.arrow(a,b,color), p.path(points,stroke,fill) and p.label(point,text,color).\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Match key symbols to the drawing.** When a key explains unfamiliar marks, place each mark beside its short meaning. Give the key a distinct place and use consistent treatment for equivalent entries.\n- **Keep extra annotations that add evidence.** Use one shared explanation when the headings, scale, or marks already show the relationship. Add a repeated label, bracket, or inset when it helps answer an important question that the main view leaves unclear.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n- **Attach every sentence to what it explains.** Put text beside its mark, or inside one framed region with a heading. Keep a text block to two short lines. Leave no paragraph floating in open space.\n- **Give panel titles Title Case and separation.** Write each panel or chart title in Title Case. Separate neighboring titles with a frame, a rule, or clear space. Let text use the room it has.\n- **Keep compared colors far apart.** Give series or states that the reader compares clearly different colors. Never pair red with orange.\n- **Give each color one meaning.** A color names one role in a figure. Text takes that color only when it refers to that mark. Keep red for an error, a loss, or a warning.\n- **Draw computed curves smooth.** Sample a curve from a formula or simulation finely enough that no corner shows. Keep measured data at its own points.\n- **Put an event label on its moment.** Center a label for a moment on its marker line, or tie it to the line with a tick. Use a bracket for a span.\n- **Keep phrases at reading size.** Write a phrase or sentence at size 14 or larger. A single number or symbol can be smaller.\n- **Keep the headline on one line.** Write a headline of at most 50 characters.\n- **Typeset division as a fraction.** In an equation write $\\frac{a}{b}$. Use a slash only between two plain numbers, two single symbols, or units.\n- **State the worked example in plain words.** Say first what the thing is and what the reader will follow. Put each number on the part of the picture it belongs to. Keep a definition that needs symbols for the frame that uses it.\n- **Keep each equation whole and inside its frame.** Give an equation its own line inside its frame. Leave room above and below a sum, an integral or a fraction. Keep it typeset.\n",
+  "local": false,
+  "atMs": 2
+ },
+ {
+  "type": "modelText",
+  "atMs": 6379
+ },
+ {
+  "type": "rejected",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Fourier Ripples Narrow but Overshoot Stays",
+   "height": 488,
+   "program": "const b=colors.blue,n=colors.neutral,k=colors.black,o=colors.orange;\nfig.text(25,24,'A square wave jumps from −1 to +1 at $x=0$. Follow the first peak to its right.',19,k,'start');\nfig.guide([26,56],[57,56],n); fig.text(66,56,'Target Square Wave',15,n,'start');\nfig.line([267,56],[298,56],b,3); fig.text(308,56,'Fourier Sum',15,b,'start');\nfig.circle(466,56,4.5,o); fig.text(478,56,'First Peak',15,o,'start','bold');\nfig.text(975,56,'Same Zoom and Scale',15,n,'end');\nconst lo=-1.78,hi=1.78,ylo=-1.44,yhi=1.44;\nfunction sum(x,m){let s=0;for(let j=0;j<m;j++){let q=2*j+1;s+=Math.sin(q*x)/q;}return 4*s/Math.PI;}\nfor(const [i,m] of [1,3,9].entries()){\n const L=24+325*i, W=302;\n fig.rect({x:L,y:79,width:W,height:299,fill:'none',stroke:n.fill,rx:10});\n fig.text(L+W/2,99,m===1?'1 Nonzero Harmonic':m+' Nonzero Harmonics',18,k,'middle','bold');\n fig.text(L+W/2,122,['$\\u005c\\u005csin x$','$\\u005c\\u005csin x$ Through $\\u005c\\u005csin 5x$','Odd Terms Through $\\u005c\\u005csin 17x$'][i].replace(i===1?'$\\\\sin x$ Through $\\\\sin 5x$':'\\u0000',i===1?'Odd Terms Through $\\\\sin 5x$':''),14,n,'middle');\n const x0=L+39,x1=L+W-15,t=139,z=289, X=x=>x0+(x-lo)/(hi-lo)*(x1-x0),Y=y=>z-(y-ylo)/(yhi-ylo)*(z-t);\n fig.line([x0,Y(0)],[x1,Y(0)],n.fill,1.3);\n fig.guide([X(0),t],[X(0),z],n);\n fig.guide([x0,Y(-1)],[X(0),Y(-1)],n); fig.guide([X(0),Y(1)],[x1,Y(1)],n);\n for(const [y,label] of [[1,'+1'],[0,'0'],[-1,'−1']]) fig.text(x0-8,Y(y),label,13,n,'end');\n const pts=[];for(let j=0;j<=650;j++){const x=lo+(hi-lo)*j/650;pts.push([X(x),Y(sum(x,m))]);} fig.path(pts,b,'none',2.8);\n const p=Math.PI/(2*m),a=sum(p,m); fig.circle(X(p),Y(a),4.7,o);\n fig.line([x0,z],[x1,z],n,1);\n for(const x of [-1.5,0,1.5]){fig.line([X(x),z],[X(x),z+4],n,1);fig.text(X(x),z+14,x<0?'−1.5':String(x),13,n,'middle');}\n fig.text(x1,z+14,'$x$ (rad)',13,n,'end');\n const by=327;fig.line([X(0),by],[X(p),by],o,1.6);for(const x of [0,p])fig.line([X(x),by-4],[X(x),by+4],o,1.6);\n fig.text(L+14,351,'From Jump: '+p.toFixed(2)+' rad',15,o,'start');\n fig.text(L+W-14,351,'Above +1: '+(a-1).toFixed(3),15,o,'end','bold');\n}\nfig.rect({x:24,y:392,width:952,height:39,fill:o.fill,rx:8});\nfig.text(500,411,'The first peak moves toward the jump, but its overshoot tends to 0.179 (about 9% of the jump).',17,k,'middle');\nfig.text(500,457,'$S_m(x)=\\\\frac{4}{\\\\pi}\\\\sum_{j=0}^{m-1}\\\\frac{\\\\sin((2j+1)x)}{2j+1}$',19,b,'middle');"
+  },
+  "message": "\n$\\\\sin x$\n^\nParseException: Expected end of text, found '$'  (at char 0), (line:1, col:1)",
+  "atMs": 28797
+ },
+ {
+  "type": "retry",
+  "hard": [
+   "The renderer could not draw the program, so there is no figure. Reason: $\\\\sin x$ ^ ParseException: Expected end of text, found '$' (at char 0), (line:1, col:1)"
+  ],
+  "soft": [],
+  "state": "started",
+  "atMs": 28799
+ },
+ {
+  "type": "modelText",
+  "atMs": 31981
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Fourier Ripples Narrow but Overshoot Stays",
+   "height": 488,
+   "program": "const b=colors.blue,n=colors.neutral,k=colors.black,o=colors.orange;\nfig.text(25,24,'A square wave jumps from −1 to +1 at $x=0$. Follow the first peak to its right.',19,k,'start');\nfig.guide([26,57],[57,57],n); fig.text(66,57,'Target square wave',15,n,'start');\nfig.line([267,57],[298,57],b,2.8); fig.text(308,57,'Fourier sum',15,b,'start');\nfig.circle(466,57,4.7,o); fig.text(478,57,'First peak',15,o,'start','bold');\nfig.text(975,57,'Same scale in each panel · x in radians',15,n,'end');\nconst lo=-1.78,hi=1.78,ylo=-1.44,yhi=1.44;\nfunction sum(x,m){let s=0;for(let j=0;j<m;j++){const q=2*j+1;s+=Math.sin(q*x)/q;}return 4*s/Math.PI;}\nconst terms=[String.raw`$\\sin x$`,String.raw`Odd terms through $\\sin 5x$`,String.raw`Odd terms through $\\sin 17x$`];\nfor(const [i,m] of [1,3,9].entries()){\n const L=24+325*i,W=302;\n fig.rect({x:L,y:79,width:W,height:299,fill:'none',stroke:n.fill,rx:10});\n fig.text(L+W/2,100,m===1?'1 Nonzero Harmonic':m+' Nonzero Harmonics',18,k,'middle','bold');\n fig.text(L+W/2,123,terms[i],14,b,'middle');\n const x0=L+39,x1=L+W-15,t=139,z=289,X=x=>x0+(x-lo)/(hi-lo)*(x1-x0),Y=y=>z-(y-ylo)/(yhi-ylo)*(z-t);\n fig.line([x0,Y(0)],[x1,Y(0)],n.fill,1.3);\n fig.guide([X(0),t],[X(0),z],n);\n fig.guide([x0,Y(-1)],[X(0),Y(-1)],n); fig.guide([X(0),Y(1)],[x1,Y(1)],n);\n for(const [y,label] of [[1,'+1'],[0,'0'],[-1,'−1']]) fig.text(x0-8,Y(y),label,13,n,'end');\n const pts=[];for(let j=0;j<=650;j++){const x=lo+(hi-lo)*j/650;pts.push([X(x),Y(sum(x,m))]);} fig.path(pts,b,'none',2.8);\n const p=Math.PI/(2*m),a=sum(p,m); fig.circle(X(p),Y(a),4.7,o);\n fig.line([x0,z],[x1,z],n,1);\n for(const x of [-1.5,0,1.5]){fig.line([X(x),z],[X(x),z+4],n,1);fig.text(X(x),z+15,x<0?'−1.5':String(x),13,n,'middle');}\n const by=328;fig.line([X(0),by],[X(p),by],o,1.6);for(const x of [0,p])fig.line([X(x),by-4],[X(x),by+4],o,1.6);\n fig.text(L+14,352,'From jump: '+p.toFixed(2)+' rad',15,o,'start');\n fig.text(L+W-14,352,'Above +1: '+(a-1).toFixed(3),15,o,'end','bold');\n}\nfig.rect({x:24,y:390,width:952,height:40,fill:o.fill,rx:8});\nfig.text(500,410,'The first peak moves toward the jump, but its overshoot tends to 0.179 (about 9% of the jump).',17,k,'middle');\nfig.rect({x:24,y:437,width:952,height:44,fill:'none',stroke:n.fill,rx:8});\nfig.text(500,459,String.raw`$S_m(x)=\\frac{4}{\\pi}\\sum_{j=0}^{m-1}\\frac{\\sin((2j+1)x)}{2j+1}$`,18,b,'middle');",
+   "title": ""
+  },
+  "renderMs": 226.79316700001095,
+  "redraw": true,
+  "atMs": 53544
+ },
+ {
+  "type": "retry",
+  "hard": [
+   "The renderer could not draw the program, so there is no figure. Reason: $\\\\sin x$ ^ ParseException: Expected end of text, found '$' (at char 0), (line:1, col:1)"
+  ],
+  "soft": [],
+  "state": "finished",
+  "kept": "retry",
+  "usage": {
+   "input_tokens": 2786,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 1186,
+   "output_tokens_details": {
+    "reasoning_tokens": 107
+   },
+   "total_tokens": 3972,
+   "attribution": {
+    "items": {
+     "msg_0993422594420f52016b12c1be1b1887d2bef7a47a052770f2": {
+      "input_tokens": 1265,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 1265,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_0993422594420f52016b12c1c0f41887d2a15c20147c392f86": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1079,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 1079
+       }
+      ]
+     },
+     "rs_0993422594420f52016b12c1c0cb0087d2ae96da71a370f456": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 107
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1519,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "before": null,
+  "after": {
+   "hard": 0,
+   "soft": 0
+  },
+  "prompt": "{\"recent\": [\"The renderer could not draw the program, so there is no figure. Reason: $\\\\\\\\sin x$ ^ ParseException: Expected end of text, found '$' (at char 0), (line:1, col:1)\", \"The rejected command: {\\\"op\\\": \\\"panel\\\", \\\"id\\\": \\\"main\\\", \\\"kind\\\": \\\"vector\\\", \\\"headline\\\": \\\"Fourier Ripples Narrow but Overshoot Stays\\\", \\\"height\\\": 488, \\\"program\\\": \\\"const b=colors.blue,n=colors.neutral,k=colors.black,o=colors.orange;\\\\nfig.text(25,24,'A square wave jumps from −1 to +1 at $x=0$. Follow the first peak to its right.',19,k,'start');\\\\nfig.guide([26,56],[57,56],n); fig.text(66,56,'Target Square Wave',15,n,'start');\\\\nfig.line([267,56],[298,56],b,3); fig.text(308,56,'Fourier Sum',15,b,'start');\\\\nfig.circle(466,56,4.5,o); fig.text(478,56,'First Peak',15,o,'start','bold');\\\\nfig.text(975,56,'Same Zoom and Scale',15,n,'end');\\\\nconst lo=-1.78,hi=1.78,ylo=-1.44,yhi=1.44;\\\\nfunction sum(x,m){let s=0;for(let j=0;j<m;j++){let q=2*j+1;s+=Math.sin(q*x)/q;}return 4*s/Math.PI;}\\\\nfor(const [i,m] of [1,3,9].entries()){\\\\n const L=24+325*i, W=302;\\\\n fig.rect({x:L,y:79,width:W,height:299,fill:'none',stroke:n.fill,rx:10});\\\\n fig.text(L+W/2,99,m===1?'1 Nonzero Harmonic':m+' Nonzero Harmonics',18,k,'middle','bold');\\\\n fig.text(L+W/2,122,['$\\\\\\\\u005c\\\\\\\\u005csin x$','$\\\\\\\\u005c\\\\\\\\u005csin x$ Through $\\\\\\\\u005c\\\\\\\\u005csin 5x$','Odd Terms Through $\\\\\\\\u005c\\\\\\\\u005csin 17x$'][i].replace(i===1?'$\\\\\\\\\\\\\\\\sin x$ Through $\\\\\\\\\\\\\\\\sin 5x$':'\\\\\\\\u0000',i===1?'Odd Terms Through $\\\\\\\\\\\\\\\\sin 5x$':''),14,n,'middle');\\\\n const x0=L+39,x1=L+W-15,t=139,z=289, X=x=>x0+(x-lo)/(hi-lo)*(x1-x0),Y=y=>z-(y-ylo)/(yhi-ylo)*(z-t);\\\\n fig.line([x0,Y(0)],[x1,Y(0)],n.fill,1.3);\\\\n fig.guide([X(0),t],[X(0),z],n);\\\\n fig.guide([x0,Y(-1)],[X(0),Y(-1)],n); fig.guide([X(0),Y(1)],[x1,Y(1)],n);\\\\n for(const [y,label] of [[1,'+1'],[0,'0'],[-1,'−1']]) fig.text(x0-8,Y(y),label,13,n,'end');\\\\n const pts=[];for(let j=0;j<=650;j++){const x=lo+(hi-lo)*j/650;pts.push([X(x),Y(sum(x,m))]);} fig.path(pts,b,'none',2.8);\\\\n const p=Math.PI/(2*m),a=sum(p,m); fig.circle(X(p),Y(a),4.7,o);\\\\n fig.line([x0,z],[x1,z],n,1);\\\\n for(const x of [-1.5,0,1.5]){fig.line([X(x),z],[X(x),z+4],n,1);fig.text(X(x),z+14,x<0?'−1.5':String(x),13,n,'middle');}\\\\n fig.text(x1,z+14,'$x$ (rad)',13,n,'end');\\\\n const by=327;fig.line([X(0),by],[X(p),by],o,1.6);for(const x of [0,p])fig.line([X(x),by-4],[X(x),by+4],o,1.6);\\\\n fig.text(L+14,351,'From Jump: '+p.toFixed(2)+' rad',15,o,'start');\\\\n fig.text(L+W-14,351,'Above +1: '+(a-1).toFixed(3),15,o,'end','bold');\\\\n}\\\\nfig.rect({x:24,y:392,width:952,height:39,fill:o.fill,rx:8});\\\\nfig.text(500,411,'The first peak moves toward the jump, but its overshoot tends to 0.179 (about 9% of the jump).',17,k,'middle');\\\\nfig.text(500,457,'$S_m(x)=\\\\\\\\\\\\\\\\frac{4}{\\\\\\\\\\\\\\\\pi}\\\\\\\\\\\\\\\\sum_{j=0}^{m-1}\\\\\\\\\\\\\\\\frac{\\\\\\\\\\\\\\\\sin((2j+1)x)}{2j+1}$',19,b,'middle');\\\"}\"], \"scene\": [], \"text\": \"The machine check found the defects listed in recent. Correct them and send the complete figure again. Keep the parts that work.\", \"originalObjective\": \"Build a square wave from one, three, and nine nonzero Fourier harmonics. Zoom near a jump so I can compare what gets narrower and what persists.\", \"drawing_mode\": \"compact\"}",
+  "output": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Fourier Ripples Narrow but Overshoot Stays\",\n  \"height\": 488,\n  \"program\": \"const b=colors.blue,n=colors.neutral,k=colors.black,o=colors.orange;\\nfig.text(25,24,'A square wave jumps from −1 to +1 at $x=0$. Follow the first peak to its right.',19,k,'start');\\nfig.guide([26,57],[57,57],n); fig.text(66,57,'Target square wave',15,n,'start');\\nfig.line([267,57],[298,57],b,2.8); fig.text(308,57,'Fourier sum',15,b,'start');\\nfig.circle(466,57,4.7,o); fig.text(478,57,'First peak',15,o,'start','bold');\\nfig.text(975,57,'Same scale in each panel · x in radians',15,n,'end');\\nconst lo=-1.78,hi=1.78,ylo=-1.44,yhi=1.44;\\nfunction sum(x,m){let s=0;for(let j=0;j<m;j++){const q=2*j+1;s+=Math.sin(q*x)/q;}return 4*s/Math.PI;}\\nconst terms=[String.raw`$\\\\sin x$`,String.raw`Odd terms through $\\\\sin 5x$`,String.raw`Odd terms through $\\\\sin 17x$`];\\nfor(const [i,m] of [1,3,9].entries()){\\n const L=24+325*i,W=302;\\n fig.rect({x:L,y:79,width:W,height:299,fill:'none',stroke:n.fill,rx:10});\\n fig.text(L+W/2,100,m===1?'1 Nonzero Harmonic':m+' Nonzero Harmonics',18,k,'middle','bold');\\n fig.text(L+W/2,123,terms[i],14,b,'middle');\\n const x0=L+39,x1=L+W-15,t=139,z=289,X=x=>x0+(x-lo)/(hi-lo)*(x1-x0),Y=y=>z-(y-ylo)/(yhi-ylo)*(z-t);\\n fig.line([x0,Y(0)],[x1,Y(0)],n.fill,1.3);\\n fig.guide([X(0),t],[X(0),z],n);\\n fig.guide([x0,Y(-1)],[X(0),Y(-1)],n); fig.guide([X(0),Y(1)],[x1,Y(1)],n);\\n for(const [y,label] of [[1,'+1'],[0,'0'],[-1,'−1']]) fig.text(x0-8,Y(y),label,13,n,'end');\\n const pts=[];for(let j=0;j<=650;j++){const x=lo+(hi-lo)*j/650;pts.push([X(x),Y(sum(x,m))]);} fig.path(pts,b,'none',2.8);\\n const p=Math.PI/(2*m),a=sum(p,m); fig.circle(X(p),Y(a),4.7,o);\\n fig.line([x0,z],[x1,z],n,1);\\n for(const x of [-1.5,0,1.5]){fig.line([X(x),z],[X(x),z+4],n,1);fig.text(X(x),z+15,x<0?'−1.5':String(x),13,n,'middle');}\\n const by=328;fig.line([X(0),by],[X(p),by],o,1.6);for(const x of [0,p])fig.line([X(x),by-4],[X(x),by+4],o,1.6);\\n fig.text(L+14,352,'From jump: '+p.toFixed(2)+' rad',15,o,'start');\\n fig.text(L+W-14,352,'Above +1: '+(a-1).toFixed(3),15,o,'end','bold');\\n}\\nfig.rect({x:24,y:390,width:952,height:40,fill:o.fill,rx:8});\\nfig.text(500,410,'The first peak moves toward the jump, but its overshoot tends to 0.179 (about 9% of the jump).',17,k,'middle');\\nfig.rect({x:24,y:437,width:952,height:44,fill:'none',stroke:n.fill,rx:8});\\nfig.text(500,459,String.raw`$S_m(x)=\\\\frac{4}{\\\\pi}\\\\sum_{j=0}^{m-1}\\\\frac{\\\\sin((2j+1)x)}{2j+1}$`,18,b,'middle');\"\n}",
+  "atMs": 53544
+ },
+ {
+  "type": "done",
+  "charsPerSecond": 115,
+  "atMs": 53544
+ },
+ {
+  "type": "record",
+  "output": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Fourier Ripples Narrow but Overshoot Stays\",\n  \"height\": 488,\n  \"program\": \"const b=colors.blue,n=colors.neutral,k=colors.black,o=colors.orange;\\nfig.text(25,24,'A square wave jumps from −1 to +1 at $x=0$. Follow the first peak to its right.',19,k,'start');\\nfig.guide([26,56],[57,56],n); fig.text(66,56,'Target Square Wave',15,n,'start');\\nfig.line([267,56],[298,56],b,3); fig.text(308,56,'Fourier Sum',15,b,'start');\\nfig.circle(466,56,4.5,o); fig.text(478,56,'First Peak',15,o,'start','bold');\\nfig.text(975,56,'Same Zoom and Scale',15,n,'end');\\nconst lo=-1.78,hi=1.78,ylo=-1.44,yhi=1.44;\\nfunction sum(x,m){let s=0;for(let j=0;j<m;j++){let q=2*j+1;s+=Math.sin(q*x)/q;}return 4*s/Math.PI;}\\nfor(const [i,m] of [1,3,9].entries()){\\n const L=24+325*i, W=302;\\n fig.rect({x:L,y:79,width:W,height:299,fill:'none',stroke:n.fill,rx:10});\\n fig.text(L+W/2,99,m===1?'1 Nonzero Harmonic':m+' Nonzero Harmonics',18,k,'middle','bold');\\n fig.text(L+W/2,122,['$\\\\u005c\\\\u005csin x$','$\\\\u005c\\\\u005csin x$ Through $\\\\u005c\\\\u005csin 5x$','Odd Terms Through $\\\\u005c\\\\u005csin 17x$'][i].replace(i===1?'$\\\\\\\\sin x$ Through $\\\\\\\\sin 5x$':'\\\\u0000',i===1?'Odd Terms Through $\\\\\\\\sin 5x$':''),14,n,'middle');\\n const x0=L+39,x1=L+W-15,t=139,z=289, X=x=>x0+(x-lo)/(hi-lo)*(x1-x0),Y=y=>z-(y-ylo)/(yhi-ylo)*(z-t);\\n fig.line([x0,Y(0)],[x1,Y(0)],n.fill,1.3);\\n fig.guide([X(0),t],[X(0),z],n);\\n fig.guide([x0,Y(-1)],[X(0),Y(-1)],n); fig.guide([X(0),Y(1)],[x1,Y(1)],n);\\n for(const [y,label] of [[1,'+1'],[0,'0'],[-1,'−1']]) fig.text(x0-8,Y(y),label,13,n,'end');\\n const pts=[];for(let j=0;j<=650;j++){const x=lo+(hi-lo)*j/650;pts.push([X(x),Y(sum(x,m))]);} fig.path(pts,b,'none',2.8);\\n const p=Math.PI/(2*m),a=sum(p,m); fig.circle(X(p),Y(a),4.7,o);\\n fig.line([x0,z],[x1,z],n,1);\\n for(const x of [-1.5,0,1.5]){fig.line([X(x),z],[X(x),z+4],n,1);fig.text(X(x),z+14,x<0?'−1.5':String(x),13,n,'middle');}\\n fig.text(x1,z+14,'$x$ (rad)',13,n,'end');\\n const by=327;fig.line([X(0),by],[X(p),by],o,1.6);for(const x of [0,p])fig.line([X(x),by-4],[X(x),by+4],o,1.6);\\n fig.text(L+14,351,'From Jump: '+p.toFixed(2)+' rad',15,o,'start');\\n fig.text(L+W-14,351,'Above +1: '+(a-1).toFixed(3),15,o,'end','bold');\\n}\\nfig.rect({x:24,y:392,width:952,height:39,fill:o.fill,rx:8});\\nfig.text(500,411,'The first peak moves toward the jump, but its overshoot tends to 0.179 (about 9% of the jump).',17,k,'middle');\\nfig.text(500,457,'$S_m(x)=\\\\\\\\frac{4}{\\\\\\\\pi}\\\\\\\\sum_{j=0}^{m-1}\\\\\\\\frac{\\\\\\\\sin((2j+1)x)}{2j+1}$',19,b,'middle');\"\n}",
+  "usage": {
+   "input_tokens": 1576,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 1362,
+   "output_tokens_details": {
+    "reasoning_tokens": 243
+   },
+   "total_tokens": 2938,
+   "attribution": {
+    "items": {
+     "msg_05d19d0e6d16006b016b12c1a1913087d2bc4ee6b7595b0fd5": {
+      "input_tokens": 55,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 55,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_05d19d0e6d16006b016b12c1a7577487d2b96004a2fd796361": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1119,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 1119
+       }
+      ]
+     },
+     "rs_05d19d0e6d16006b016b12c1a7577887d2adc2bfa2002acd97": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 243
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1519,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "atMs": 53544
+ }
+]
