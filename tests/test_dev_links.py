@@ -61,6 +61,11 @@ class RecordTests(unittest.TestCase):
                     dev_links.point(slot, target, label)
             self.assertEqual(list(dev_links.slots()), ['1'])
 
+    def test_the_rooms_link_to_its_drawing_history_opens_in_the_same_tab(self):
+        # The reader: "my Open tabs are getting super cluttered". The history page has a link back to the room, and the room keeps the draft.
+        page = (Path(__file__).parents[1] / 'web/review.html').read_text()
+        self.assertIn('<a id="drawHistory">How each figure was drawn</a>', page)
+
     def test_the_server_gives_the_same_page_for_each_link_and_tells_where_the_links_point(self):
         with TemporaryDirectory() as temp, patch.object(dev_links, 'FILE', Path(temp) / 'links.json'), \
                 ThreadingHTTPServer(('127.0.0.1', 0), type('Quiet', (Handler,), dict(log_message=lambda *a: None))) as server:
