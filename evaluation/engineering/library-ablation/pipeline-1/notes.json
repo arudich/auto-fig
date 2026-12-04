@@ -1,0 +1,35 @@
+{
+ "title": "The Draw Turn as the Room Runs It: Does Every Prompt End with a Figure?",
+ "question": "With the first draw, the machine check and the automatic redraw as the review room runs them, how often does a turn end with no figure, and how often does the redraw step give no figure?",
+ "armLabels": {
+  "first": "First draw",
+  "auto": "Automatic redraw"
+ },
+ "armOrder": [
+  "first",
+  "auto"
+ ],
+ "missingCell": "No redraw: the machine check found nothing in the first draw.",
+ "plan": {
+  "recorded": "2026-12-04, before any draw of this study",
+  "readerRequest": [
+   "all of the places no figure got drawn at all. That seems like it's an issue to focus on.",
+   "once you feel like the system is robust, we can just make these spending the extra 6 seconds on redraws an automatic part of the pipeline and stop doing the comparison"
+  ],
+  "difficulty": "A reader who asks for a figure and gets none has nothing to read. A redraw that gives no figure leaves the flagged place as it was and costs the wait.",
+  "layer": "the whole draw turn: provider request, command reader, edit command, renderer, machine check, redraw step",
+  "whatChanged": "Since retry-3 (3ce0626): a redraw that gives no figure gets one more attempt with the reason; a program string followed by .replace(...) is read; an edit that changes nothing is passed over; a 502, 503 or 504 before any text gets one more request. On replay, 6 of the 8 lost redraws of retry-3 now draw. The other two are a formula that Sol wrote as '$\\\\lf loor$', which no reader of the reply can repair, and the 503.",
+  "cases": "Every distinct prompt drawn in the earlier library studies: 34, from eleven domains. All are development prompts that have been seen before. Each is drawn once, from the prompt, through the room's own /api/turn handler with Sol, as the room sends it.",
+  "criteria": [
+   "the turn ends with a figure",
+   "the first draw is rejected (no first figure)",
+   "the check flags the first draw (hard, softer)",
+   "the redraw step: an edit or a whole panel; a second attempt was needed; it gave no figure; kept the redraw or the first figure, and why",
+   "defects by the check before and after",
+   "seconds to the first figure and for the whole turn"
+  ],
+  "rule": "Robust enough to stop the comparisons: 34 of 34 turns end with a figure, and at most one redraw step ends with no redraw figure after its second attempt. If the rule is not met, each failure is diagnosed and repaired, and the failed prompts are drawn again together with a fresh draw of every other prompt.",
+  "limit": "One draw for each prompt and one drawer. The check counts defects; the reader has not judged these figures.",
+  "cost": "No Claude draws. 34 Sol first draws and their redraws."
+ }
+}
