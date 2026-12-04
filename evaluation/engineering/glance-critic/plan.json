@@ -1,0 +1,29 @@
+{
+ "title": "Can a Reviewer Predict the Reader's Glance From the Picture?",
+ "recorded": "2026-12-04, before any reviewer call",
+ "readerQuestion": "After a look of one to three seconds, does the figure make the reader want to read it? The reader has scored 112 figures from 1 to 5; 48 are below 5 and 44 have a note.",
+ "why": "The machine check finds mechanical defects. The reader's notes below 5 also name things the check does not measure: floating text, a busy or chaotic plot, title style. A count of the lines in each text block does not find them: it flags 0 of the 6 figures whose note says 'floating' and 3 of the 64 figures scored 5.",
+ "difficulty": "A reader decides in one look if a figure has a place to start and an order. A figure that fails that look is not read, whatever its details.",
+ "layer": "reviewer (glance_review.py). No drawer or renderer change in this study.",
+ "arms": {
+  "critic": "Sol 6.2 sees the exact PNG that the reader scored and nothing else: no prompt, no drawer, no contract, no note, no machine check. It gives a score from 1 to 5 and at most two visible causes.",
+  "flags": "Baseline: today's machine check flags the figure. Approximate, because 99 of the 112 scored pictures differ from today's rendering of the same commands.",
+  "words": "Baseline: the figure has more words than a limit. The limit is set on the development figures only."
+ },
+ "split": "By topic, frozen before any call: a topic is held out when SHA-256 of 'autofig-glance-critic-v1/TOPIC' is odd. Development: 12 topics, 70 figures, 37 below 5. Held out: 12 topics, 42 figures, 11 below 5. All 112 figures were seen by Claude in earlier work on the notes, so 'held out' means held out from the critic's instruction, not from Claude.",
+ "procedure": [
+  "Write the critic's instruction (instructions/v1.txt) before any call.",
+  "Run it on the development figures. Change the instruction at most two times (v2, v3), from development results only.",
+  "Freeze the last instruction. Run it once on the held-out figures and save every reply before any comparison with the reader's scores.",
+  "Compare. Keep failed calls in the record."
+ ],
+ "criteria": [
+  "Primary, held out: the call 'below 5' against the reader's 'below 5'. Report sensitivity, specificity and their mean (balanced accuracy).",
+  "Secondary: rank correlation of the critic's score with the reader's score.",
+  "For a held-out figure with a reader note: does a cause from the critic name the same visible thing as the note? This is Claude's reading and is kept apart from the counts.",
+  "Report no reply, a wrong call and a right call separately."
+ ],
+ "rule": "The critic advances to an experiment in the draw turn only if, on the held-out figures, its balanced accuracy is 0.70 or more, its sensitivity and specificity are each 0.60 or more, and its balanced accuracy is above both baselines. If not, it stays an on-demand tool and the result is recorded.",
+ "limits": "11 held-out figures are below 5, so sensitivity moves by 0.09 for each figure. One reader. Scores from repeated looks drift down. The figures come from older harness versions.",
+ "cost": "At most 252 Sol reviewer calls (3 development runs of 70 and one held-out run of 42). No Claude calls. No reader time."
+}
