@@ -518,6 +518,15 @@ def _path_points(d):
     return paths
 
 
+def _faint(node):
+    """A stroke the reader hardly sees through a label: a light color, or a mostly transparent one such as a contour line."""
+    try:
+        seen = float(node.get('opacity', 1)) * float(node.get('stroke-opacity', 1))
+    except ValueError:
+        seen = 1
+    return seen < .6 or _pale(node.get('stroke'))
+
+
 def _pale(color):
     """A grid-line color: every channel light. The browser's stroke check uses the same threshold."""
     color = (color or '').strip().lower()
@@ -562,7 +571,7 @@ def finish_svg(svg, width, height, *, trim):
             elif tag == 'line':
                 a = (number(node, 'x1') + dx, number(node, 'y1') + dy)
                 b = (number(node, 'x2') + dx, number(node, 'y2') + dy)
-                segments.append((a, b, _pale(node.get('stroke'))))
+                segments.append((a, b, _faint(node)))
                 tops.append(min(a[1], b[1]))
             elif tag in ('polyline', 'polygon'):
                 values = [float(v) for v in NUMBER.findall(node.get('points', ''))]
@@ -571,7 +580,7 @@ def finish_svg(svg, width, height, *, trim):
                     tops.append(min(y for _, y in points))
                 if stroked(node):
                     ends = points[1:] + points[:1] if tag == 'polygon' else points[1:]
-                    segments.extend((a, b, _pale(node.get('stroke'))) for a, b in zip(points, ends))
+                    segments.extend((a, b, _faint(node)) for a, b in zip(points, ends))
             elif tag == 'rect':
                 x, y, w, h = (number(node, key) for key in ('x', 'y', 'width', 'height'))
                 tops.append(y + dy)
@@ -591,7 +600,7 @@ def finish_svg(svg, width, height, *, trim):
                     covers.append((fills[-1][:4], index))
                 if stroked(node) and min(rx, ry) >= 12:   # A drawn ring is a stroke; a dot is a marker.
                     ring = [(cx + rx * math.cos(i * math.pi / 16), cy + ry * math.sin(i * math.pi / 16)) for i in range(33)]
-                    segments.extend((a, b, _pale(node.get('stroke'))) for a, b in zip(ring, ring[1:]))
+                    segments.extend((a, b, _faint(node)) for a, b in zip(ring, ring[1:]))
             elif tag == 'g':  # A typeset math label: its baseline is known, its height is not.
                 shift = re.search(r'translate\(\s*(\S+?)[ ,]+(\S+?)\s*\)', node[0].get('transform', '')) if len(node) else None
                 tops.append(float(shift.group(2)) + dy - 26 if shift else 0)
@@ -603,7 +612,7 @@ def finish_svg(svg, width, height, *, trim):
                     texts.append([node, box, clip, (x, y), (dx, dy)])
             else:
                 if tag == 'path' and stroked(node) and not node.get('transform'):
-                    pale = _pale(node.get('stroke'))
+                    pale = _faint(node)
                     for points in _path_points(node.get('d', '')):
                         segments.extend(((a[0] + dx, a[1] + dy), (b[0] + dx, b[1] + dy), pale) for a, b in zip(points, points[1:]))
                 measured = False

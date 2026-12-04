@@ -180,13 +180,19 @@ class VectorTests(unittest.TestCase):
             fig.rect({x:100,y:160,width:300,height:40,fill:colors.blue.fill});
             fig.line([250,140],[250,220],'#e5e7eb',1);
             fig.text(250,186,'5 pts',16,colors.black,'middle');
+            draw('polyline',{points:'420,250 700,252',stroke:colors.neutral.ink,'stroke-opacity':.26,'stroke-width':1,fill:'none'});
+            fig.text(520,254,'Start',15,colors.black,'start','bold');
+            draw('polyline',{points:'420,280 700,282',stroke:colors.neutral.ink,'stroke-opacity':.8,'stroke-width':1,fill:'none'});
+            fig.text(520,284,'Finish',15,colors.black,'start','bold');
         """))
         look={node.text:node for node in ElementTree.fromstring(svg).iter('{http://www.w3.org/2000/svg}text')}
         # Under its node the edge is hidden: the label is left as drawn. Over the node it is seen: outlined and reported.
         self.assertEqual((look['12'].get('paint-order'),look['13'].get('paint-order')),(None,'stroke'))
         # A pale grid line: the label keeps its outline, and the check does not report it.
         self.assertEqual((look['5 pts'].get('paint-order'),look['5 pts'].get('data-crossing')),('stroke','pale'))
-        self.assertEqual(layout_audit.audit(svg)['crossed'],['13'])
+        # pipeline-2: a contour drawn at a quarter of its ink ran through "Start". It is as faint as a grid line.
+        self.assertEqual((look['Start'].get('data-crossing'),look['Finish'].get('paint-order'),look['Finish'].get('data-crossing')),('pale','stroke',None))
+        self.assertEqual(layout_audit.audit(svg)['crossed'],['13','Finish'])
 
     def test_a_label_crossed_by_a_line_is_outlined_and_the_empty_top_band_is_trimmed(self):
         from vector_panel import vector_layout
