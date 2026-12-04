@@ -51,6 +51,22 @@ const frame=document.getElementById('f'),wait=ms=>new Promise(r=>setTimeout(r,ms
 </script>"""
 
 
+TRIES="""<!doctype html><meta charset=utf-8><iframe id=f src="/ablation.html?study=pilot" width=1500 height=900></iframe><script>
+const frame=document.getElementById('f'),wait=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{try{
+ let doc;
+ for(let i=0;i<200;i++){doc=frame.contentDocument;if(doc?.querySelectorAll('.prompt .cell img').length)break;await wait(50);}
+ const text=q=>[...doc.querySelectorAll(q)].map(n=>n.textContent);
+ const found={heads:text('.prompt .grid:not(.places) .head'),told:text('.tries'),strip:doc.querySelectorAll('.places .place').length,summary:text('#summary tr').slice(1)};
+ doc.querySelector('.tries button').click();
+ Object.assign(found,{allHeads:text('.prompt .grid:not(.places) .head'),allTold:text('.tries')});
+ doc.querySelector('.tries button').click();
+ found.again=text('.prompt .grid:not(.places) .head').length;
+ await fetch('/finished',{method:'POST',body:JSON.stringify(found)});
+}catch(e){await fetch('/finished',{method:'POST',body:JSON.stringify({error:e.message})})}})();
+</script>"""
+
+
 def browse(page,build):
     """Open PAGE beside a study store that BUILD fills, and return what the page reports."""
     finished=threading.Event();outcome=[]
@@ -133,6 +149,29 @@ class AblationBrowserTests(unittest.TestCase):
         self.assertEqual(found['pinned'],[True,False])   # The first draw stays in view when the redraws scroll.
         self.assertEqual((found['afterSwitch'],found['afterKey']),(['none','false'],'block'))
         self.assertEqual((found['zoomed'],found['afterPictureClick']),([True,2],False))
+
+    def test_redraws_with_the_same_check_result_are_shown_once_until_the_reader_asks_for_all(self):
+        # The reader: "why am I seeing many versions of "Fixed" images that look the same?  It's showing me many runs after
+        # the initial issue is fixed". The tries of one way of redrawing with one result are shown as one figure and a count.
+        flag=lambda label,box:dict(level='soft',kind='crossed',labels=[label],box=box,message='The label "'+label+'" is flagged.')
+        clean=dict(defects=[],places=[['Shadow',[.1,.4,.3,.5]]],headline=None,height=600)
+        def build(study):
+            (study/'notes.json').write_text(json.dumps(dict(armOrder=['first','edit-a','edit-b','edit-c','edit-d','whole-a'],
+                armGroups={'edit-a':'edit','edit-b':'edit','edit-c':'edit','edit-d':'edit','whole-a':'whole'},armLabels={'edit':'Edit','whole':'Whole'})))
+            save(study,'first',dict(defects=[flag('Shadow',[.1,.2,.3,.3])],places=[],headline=None,height=600))
+            for arm in ('edit-a','edit-b','edit-d','whole-a'):
+                save(study,arm,clean,retryOf='heap--first--sol.json')
+            save(study,'edit-c',dict(clean,defects=[flag('Shadow',[.1,.4,.3,.5])]),retryOf='heap--first--sol.json')
+        found=browse(TRIES,build)
+        self.assertNotIn('error',found)
+        # Edit tries A, B and D fixed the place: one figure. Try C left it flagged: its own figure. The other way keeps its own.
+        self.assertEqual(found['heads'],['FIRST','EDIT-A+2 more with the same result','EDIT-C','WHOLE-A'])
+        self.assertEqual(found['told'],['3 of 5 redraws are shown: for each way of redrawing, one for each different result of the machine check. '
+                                        'The other 2 got the same result as the one shown. Show all 5 redraws'])
+        self.assertEqual(found['strip'],4)   # The strip of cut-outs has the same columns.
+        self.assertIn('Edit4 of 43 of 4',found['summary'][1])   # The summary counts every try: four figures, three with the place fixed.
+        self.assertEqual(found['allHeads'],['FIRST','EDIT-A','EDIT-B','EDIT-C','EDIT-D','WHOLE-A'])
+        self.assertEqual((found['allTold'],found['again']),(['All 5 redraws are shown. Show one for each result'],4))
 
 
 if __name__=='__main__':

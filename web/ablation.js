@@ -9,6 +9,21 @@ const armName=a=>data?.notes?.armLabels?.[a]||ARMS[a]||a;
 const armsOf=runs=>[...new Set([...(data?.notes?.armOrder||[]),...Object.keys(ARMS),...runs.map(r=>r.arm)])].filter(a=>runs.some(r=>r.arm===a));
 // The summary can count several arms as one row, such as the tries of one redraw arm.
 const groupOf=arm=>data?.notes?.armGroups?.[arm]||arm;
+// Tries of one way of redrawing that end with the same result of the machine check look alike. The page shows one of each
+// result and counts the others, unless the reader asks for every try.
+let everyTry=localStorage.getItem('autofig-tries')==='all';
+const resultOf=run=>!run.figure?'none':run.outcome?JSON.stringify([run.outcome.then.map(t=>t.status),run.outcome.new.map(j=>run.marks[j].kind)]):null;
+function oneOfEach(arms,mine){
+  const seen={},more={},shown=[];
+  for(const arm of arms){
+    const run=mine.find(r=>r.arm===arm&&!r.replayOf), key=run?.retryOf&&data.notes.armGroups?.[arm]&&resultOf(run);
+    const id=key&&groupOf(arm)+' '+key;
+    if(id&&seen[id]){more[seen[id]]=(more[seen[id]]||0)+1;continue;}
+    if(id)seen[id]=arm;
+    shown.push(arm);
+  }
+  return {shown,more};
+}
 const GRADES={clear:'clear',harder:'harder to read',missing:'missing evidence',none:'no figure'};
 const median=v=>{const s=[...v].sort((a,b)=>a-b);return s.length?(s[(s.length-1)>>1]+s[s.length>>1])/2:null;};
 const fmt=n=>n==null?'—':Math.round(n).toLocaleString('en-US');
@@ -180,11 +195,27 @@ function prompts(){
       section.append(grid,judge(id,mine));
       return section;
     }
+    // One drawer and several tries of each way of redrawing: one figure for each different result.
+    const every=[...arms], {shown,more}=models.length===1&&!everyTry?oneOfEach(arms,mine):{shown:arms,more:{}};
+    const hidden=every.length-shown.length, redraws=every.filter(a=>mine.some(r=>r.arm===a&&r.retryOf)).length;
+    arms.splice(0,arms.length,...shown);
+    let tries='';
+    if(hidden||everyTry&&models.length===1&&oneOfEach(every,mine).shown.length<every.length){
+      const button=el('button',{type:'button',className:'link',textContent:everyTry?'Show one for each result':`Show all ${redraws} redraws`});
+      button.onclick=()=>{
+        const index=[...$('prompts').children].indexOf(section), top=section.getBoundingClientRect().top;
+        everyTry=!everyTry;localStorage.setItem('autofig-tries',everyTry?'all':'one');prompts();
+        scrollBy(0,$('prompts').children[index].getBoundingClientRect().top-top);
+      };
+      tries=el('p',{className:'fine tries'},everyTry?`All ${redraws} redraws are shown. `
+        :`${redraws-hidden} of ${redraws} redraws are shown: for each way of redrawing, one for each different result of the machine check. The other ${hidden} got the same result as the one shown. `,button);
+    }
     grid.style.setProperty('--arms',arms.length);
     // With many redraws the row scrolls sideways and the first draw stays in view beside them.
     const pinned=mine.find(r=>mine.some(q=>q.retryOf===r.run))?.arm;
     const pin=(node,arm)=>{if(arm===pinned)node.classList.add('pin');return node;};
-    grid.append(el('span',{className:'side'}),...arms.map(a=>pin(el('span',{className:'head',textContent:armName(a).toUpperCase()}),a)));
+    grid.append(el('span',{className:'side'}),...arms.map(a=>pin(el('span',{className:'head'},armName(a).toUpperCase(),
+      more[a]?el('em',{textContent:`+${more[a]} more with the same result`}):''),a)));
     for(const model of models){
       grid.append(el('span',{className:'side',textContent:MODELS[model]}),...arms.map(arm=>{
         return pin(pair(mine.find(r=>r.model===model&&r.arm===arm)),arm);
@@ -192,7 +223,7 @@ function prompts(){
     }
     const strip=models.length===1?places(arms,mine,pinned):'';
     const wide=el('div',{className:'scroller'+(arms.length>5?' many':'')},grid,strip);
-    section.append(wide,judge(id,mine));
+    section.append(tries,wide,judge(id,mine));
     return section;
   }));
 }
