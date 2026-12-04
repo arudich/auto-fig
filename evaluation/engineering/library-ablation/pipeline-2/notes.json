@@ -36,5 +36,28 @@
   ],
   "rule": "The same rule as pipeline-1: 34 of 34 turns end with a figure, and at most one redraw step ends with no redraw figure after its second attempt. In addition, every place the check flags must be a defect that can be seen in the cut-out; one that cannot is a new false report to repair.",
   "cost": "No Claude draws. 34 Sol first draws and their redraws."
+ },
+ "findings": [
+  "Every turn ended with a figure: 34 of 34. With the first sample that is 68 of 68.",
+  "First draws: 33 of 34 gave a figure (median 33 s to the first figure). One was rejected: Sol wrote \\max\\bigl(...\\bigr), and the typesetter does not know \\bigl. The redraw from the rejection drew the figure 22 s later. The cause is repaired (8c7354c): on replay that first draw gives a figure.",
+  "The check flagged 8 of the 33 first figures, at 17 places. The prediction of about 3 was wrong: it came from the first sample's figures, and these are new draws with more real defects.",
+  "Claude's reading of the 17 cut-outs, each with a mark that can be named. Clear, 12: a curve through two legend labels (clt), two formulas across the bottom border of their card and three pairs of labels that touch (em), three divisions written with a slash inside a fraction (eq-fourier-coefficient), a dashed line and a curve through 'True boundary' (jacobian), a sentence wider than its card (sb-qr). Slight but visible, 3: the end of an axis line touches a sentence in two places (eq-euler), and a formula sits on the pale border of its card (eq-normal-equations). Cannot be seen, 2: a contour drawn at a quarter of its ink through 'Start' (momentum), and a formula drawn at 88% of its size (eq-normal-equations).",
+  "The faint contour is repaired (b3a8381): a mostly transparent stroke through a label is no longer reported. With that repair the check flags 7 of the 33 first figures. The 88% formula is left as it is: one case is not enough to move the 90% limit.",
+  "Redraw steps: 9 (the 8 flagged figures and the 1 rejected draw). All 9 gave a figure at the first attempt. Eight were kept. One was set aside (clt): the curve leaves its plot and still runs through the legend after the redraw, so the first figure stayed. The 8 redraws of a flagged figure were edits: median 8.9 s.",
+  "Flagged places after the turn: 15 of 17 fixed, none new. Two final figures still have a flagged place: clt (the curve through the legend) and eq-normal-equations (the formula on the card border; its redraw was kept because it fixed the other finding).",
+  "Time: the whole turn took 33 s at the median and 88 s at the longest.",
+  "The rule recorded before the draws: 34 of 34 turns end with a figure (met); at most one redraw step with no figure (met, 0 of 9); every flagged place can be seen (not met: 15 of 17, with one cause repaired and one left)."
+ ],
+ "limits": [
+  "One draw for each prompt, one drawer (Sol), and prompts that were seen before.",
+  "The second attempt after an answer with no figure was not needed in either sample (22 redraw steps), so it is not tested live. It is tested with saved answers (tests/test_auto_retry.py).",
+  "Whether a defect 'can be seen' is Claude's reading of a cut-out. The reader has not judged these figures or their redraws.",
+  "The three slash redraws (eq-fourier-coefficient) replaced 1/2 in a denominator with a small stacked fraction. The check counts that as fixed. It may read worse; that is the reader's call, and it bears on the pending proposal to let a slash stand between a number and one symbol.",
+  "A redraw answers the check's findings only. Where the cause is elsewhere (clt: a curve that leaves its plot), moving the label does not fix it.",
+  "The pictures of 'momentum' are the ones the turn drew. Today's renderer draws the label 'Start' in another way, so the page does not outline that figure."
+ ],
+ "advancementOutcome": {
+  "rule": "Figures: met, 34 of 34 turns and 0 of 9 redraw steps with no figure. Visible findings: 15 of 17; one false report repaired (b3a8381), one left.",
+  "decision": "The automatic redraw stays in the room's draw turn. The comparison of redraw arms has stopped; this is the last study of it. Each room keeps the record of every draw, and its link 'How each figure was drawn' shows it."
  }
 }

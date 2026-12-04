@@ -1,0 +1,101 @@
+{
+ "prompt": "eq-fourier-coefficient",
+ "domain": "Signals and measurement",
+ "passage": "Make a storyboard that derives the size of the first sine wave inside a square wave. Show why multiplying the square wave by a sine and averaging picks out one frequency, why the other sines average to zero, and arrive at the coefficient 4/π. Then show the third and fifth harmonics with their coefficients. Use as many frames and rows as the story needs. Give each equation a picture that shows why it is true, and make each frame show what changed and why it matters.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:53:19.635934+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1643,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 2758,
+  "output_tokens_details": {
+   "reasoning_tokens": 476
+  },
+  "total_tokens": 4401,
+  "attribution": {
+   "items": {
+    "msg_0890f2827f3d3aa4016b12c58a8e3887d2a3fff56836b35aab": {
+     "input_tokens": 122,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 122,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0890f2827f3d3aa4016b12c595b29487d2a21c555bd9884d78": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 2282,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 2282
+      }
+     ]
+    },
+    "rs_0890f2827f3d3aa4016b12c59589dc87d29dc009b0f5e33e67": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 476
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "How a Sine Picks Out a Square-Wave Harmonic",
+   "height": 1300,
+   "program": "const P=Math.PI, T=2*P, K=colors.black, N=colors.neutral, B=colors.blue, A=colors.teal, V=colors.purple;\nconst txt=(x,y,s,z=16,c=K,a='start',b)=>fig.text(x,y,s,z,c,a,b);\nconst mid=(x,y,s,z=16,c=K,b)=>txt(x,y,s,z,c,'middle',b);\nconst heading=(y,n,s)=>{fig.circle(44,y,13,K.ink);mid(44,y,n,14,'white','bold');txt(67,y,s,21,K,'start','bold');};\nconst card=(x,y,w,h)=>fig.rect({x,y,width:w,height:h,fill:'white',stroke:N.ink,rx:12});\nconst rule=y=>fig.line([29,y],[971,y],N.ink,1);\nfunction plot(x,y,w,h,{ticks=true,lim=1.16}={}){const f=fig.frame([x,y,w,h],[0,T],[-lim,lim]);f.guide([P,-lim],[P,lim],N.ink);f.line([0,0],[T,0],N.ink,1);if(ticks){for(const [u,s] of [[0,'$0$'],[P,'$\\\\pi$'],[T,'$2\\\\pi$']]){const [xx,yy]=f.at(u,-lim);mid(xx,yy+11,s,14,N);}}return f;}\nfunction curve(f,fn,c,lo=0,hi=T){const pts=[];for(let i=0;i<=360;i++){let t=lo+(hi-lo)*i/360;pts.push([t,fn(t)]);}f.path(pts,c.ink,'none',2.5);}\nfunction lobes(f,fn,edges){for(let i=1;i<edges.length;i++){const a=edges[i-1],b=edges[i],c=fn((a+b)/2)>=0?A:V;f.band(fn,()=>0,a,b,c.fill);curve(f,fn,c,a,b);}}\nconst qsin=(n,t)=>(t<P?1:-1)*Math.sin(n*t);\nheading(24,'1','Multiply, Then Average');\ntxt(33,57,'Start with a square wave that flips from $+1$ to $-1$ halfway through a period. Follow the signed area after multiplying.',17);\nconst xs=[35,361,687], ww=278;\nmid(174,90,'Square Wave  $q(t)$',17,K,'bold');mid(500,90,'Sine Probe  $\\\\sin t$',17,B,'bold');mid(826,90,'Product  $q(t)\\\\sin t$',17,A,'bold');\nconst f0=plot(xs[0],111,ww,108);f0.path([[0,1],[P,1],[P,-1],[T,-1]],K.ink,'none',3);txt(42,106,'$+1$',14,K);txt(306,214,'$-1$',14,K,'end');\nconst f1=plot(xs[1],111,ww,108);curve(f1,Math.sin,B);\nconst f2=plot(xs[2],111,ww,108);lobes(f2,t=>qsin(1,t),[0,P,T]);for(const t of [P/2,3*P/2]){const [x,y]=f2.at(t,.43);mid(x,y,'$2$',17,A,'bold');}\nmid(337,163,'$\\\\times$',23);mid(663,163,'$=$',23);\nmid(174,252,'The sign flips at $\\\\pi$.',15);mid(500,252,'The second lobe is negative.',15,B);mid(826,252,'The sign flip turns it positive.',15,A);\nmid(255,288,'One hump: $\\\\int_0^\\\\pi \\\\sin t\\\\,dt=[-\\\\cos t]_0^\\\\pi=2$',18);\nmid(746,288,'Mean product: $\\\\frac{2+2}{2\\\\pi}=\\\\frac{2}{\\\\pi}$',20,A);\nrule(316);\nheading(345,'2','Why Only the Matching Sine Counts');\ntxt(33,376,'Multiply each sine in the wave by the same probe. Compare the signed areas over the same full period.',17);\ncard(30,400,456,339);card(514,400,456,339);\nmid(258,423,'Same Frequency',17,K,'bold');mid(742,423,'Different Frequencies',17,K,'bold');\nconst d=plot(54,446,408,76,{lim:1.12});lobes(d,t=>Math.sin(t)**2,[0,P,T]);\nconst cross=t=>Math.sin(t)*Math.sin(3*t);const e=plot(538,446,408,76,{lim:1.12});lobes(e,cross,Array.from({length:7},(_,i)=>i*P/3));\nmid(258,559,'$\\\\sin^2 t=\\\\frac{1-\\\\cos(2t)}{2}$',20);mid(742,559,'$\\\\sin t\\\\sin(3t)=\\\\frac{\\\\cos(2t)-\\\\cos(4t)}{2}$',20);\nfunction mini(x,y,w,fn,label,constant=false){txt(x+74,y+19,label,15,N,'end');const f=plot(x+86,y,w-86,38,{ticks:false,lim:1.1});if(constant){f.band(fn,()=>0,0,T,A.fill);curve(f,fn,A);}else{const v=fn(0);let edges=[0];for(let j=0;j<2*v;j++)edges.push((j+.5)*P/v);edges.push(T);lobes(f,fn,edges);}}\nconst c2=t=>Math.cos(2*t),c4=t=>Math.cos(4*t);c2.cycles=2;c4.cycles=4;\nfunction miniCos(x,y,w,n,label){txt(x+74,y+19,label,15,N,'end');const f=plot(x+86,y,w-86,38,{ticks:false});const edges=[0];for(let j=0;j<2*n;j++)edges.push((j+.5)*P/n);edges.push(T);lobes(f,t=>Math.cos(n*t),edges);}\nmini(54,586,408,()=>1,'$1$',true);miniCos(54,632,408,2,'$\\\\cos(2t)$');miniCos(538,586,408,2,'$\\\\cos(2t)$');miniCos(538,632,408,4,'$\\\\cos(4t)$');\nmid(258,692,'The cosine cancels; the constant stays.',15);mid(742,692,'Both cosines have equal + and − area.',15);\nmid(258,719,'Mean product  $=\\\\frac12$',19,A,'bold');mid(742,719,'Mean product  $=0$',19,N,'bold');\nmid(500,767,'In general, the cosine frequencies are $|m-n|$ and $m+n$. Only $m=n$ gives a constant.',16);\nfig.rect({x:30,y:790,width:940,height:74,fill:A.fill,rx:10});\ntxt(47,811,'Divide by the Probe’s Mean Square',16,K,'start','bold');\nmid(500,839,'$b_n=\\\\frac{\\\\mathrm{mean}[q(t)\\\\sin(nt)]}{1/2}$                     $b_1=\\\\frac{2/\\\\pi}{1/2}=\\\\frac{4}{\\\\pi}$',22,A);\nrule(882);\nheading(908,'3','Repeat With Faster Probes');\ntxt(33,937,'For odd $n$, each half-period has one extra positive lobe. Each lobe is $n$ times narrower than in the first probe.',16);\nfunction harmonic(x,n,name){const w=456, u=x+25, pw=406;card(x,961,w,316);mid(x+w/2,983,name,17,K,'bold');txt(u,1009,'Product',15,A,'start','bold');txt(x+w-25,1009,`Unpaired lobe area  $=\\\\frac{2}{${n}}$`,16,A,'end');const f=plot(u,1028,pw,66,{ticks:false});lobes(f,t=>qsin(n,t),Array.from({length:2*n+1},(_,i)=>i*P/n));for(let j=0;j<2;j++){const a=j*P+P/n,b=(j+1)*P;const xa=f.at(a,0)[0]+3,xb=f.at(b,0)[0]-3;fig.path([[xa,1095],[xa,1100],[xb,1100],[xb,1095]],N.ink,'none',1);mid((xa+xb)/2,1113,'cancel',14,N);const xx=f.at(j*P+P/(2*n),0)[0];mid(xx,1113,'kept',14,A);}\nmid(x+w/2,1145,`$b_${n}=\\\\frac{(2\\\\cdot 2/${n})/(2\\\\pi)}{1/2}=\\\\frac{4}{${n}\\\\pi}$`,21,A);\ntxt(u,1175,'Sine Inside the Square Wave',15,B,'start','bold');txt(x+w-25,1175,`$\\\\frac{4}{${n}\\\\pi}\\\\sin(${n}t)$`,19,B,'end');const g=plot(u,1192,pw,57,{lim:.5});curve(g,t=>4/(n*P)*Math.sin(n*t),B);}\nharmonic(30,3,'Third Harmonic');harmonic(514,5,'Fifth Harmonic');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 11841,
+ "totalMs": 58837,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"How a Sine Picks Out a Square-Wave Harmonic\",\n  \"height\": 1300,\n  \"program\": \"const P=Math.PI, T=2*P, K=colors.black, N=colors.neutral, B=colors.blue, A=colors.teal, V=colors.purple;\\nconst txt=(x,y,s,z=16,c=K,a='start',b)=>fig.text(x,y,s,z,c,a,b);\\nconst mid=(x,y,s,z=16,c=K,b)=>txt(x,y,s,z,c,'middle',b);\\nconst heading=(y,n,s)=>{fig.circle(44,y,13,K.ink);mid(44,y,n,14,'white','bold');txt(67,y,s,21,K,'start','bold');};\\nconst card=(x,y,w,h)=>fig.rect({x,y,width:w,height:h,fill:'white',stroke:N.ink,rx:12});\\nconst rule=y=>fig.line([29,y],[971,y],N.ink,1);\\nfunction plot(x,y,w,h,{ticks=true,lim=1.16}={}){const f=fig.frame([x,y,w,h],[0,T],[-lim,lim]);f.guide([P,-lim],[P,lim],N.ink);f.line([0,0],[T,0],N.ink,1);if(ticks){for(const [u,s] of [[0,'$0$'],[P,'$\\\\\\\\pi$'],[T,'$2\\\\\\\\pi$']]){const [xx,yy]=f.at(u,-lim);mid(xx,yy+11,s,14,N);}}return f;}\\nfunction curve(f,fn,c,lo=0,hi=T){const pts=[];for(let i=0;i<=360;i++){let t=lo+(hi-lo)*i/360;pts.push([t,fn(t)]);}f.path(pts,c.ink,'none',2.5);}\\nfunction lobes(f,fn,edges){for(let i=1;i<edges.length;i++){const a=edges[i-1],b=edges[i],c=fn((a+b)/2)>=0?A:V;f.band(fn,()=>0,a,b,c.fill);curve(f,fn,c,a,b);}}\\nconst qsin=(n,t)=>(t<P?1:-1)*Math.sin(n*t);\\nheading(24,'1','Multiply, Then Average');\\ntxt(33,57,'Start with a square wave that flips from $+1$ to $-1$ halfway through a period. Follow the signed area after multiplying.',17);\\nconst xs=[35,361,687], ww=278;\\nmid(174,90,'Square Wave  $q(t)$',17,K,'bold');mid(500,90,'Sine Probe  $\\\\\\\\sin t$',17,B,'bold');mid(826,90,'Product  $q(t)\\\\\\\\sin t$',17,A,'bold');\\nconst f0=plot(xs[0],111,ww,108);f0.path([[0,1],[P,1],[P,-1],[T,-1]],K.ink,'none',3);txt(42,106,'$+1$',14,K);txt(306,214,'$-1$',14,K,'end');\\nconst f1=plot(xs[1],111,ww,108);curve(f1,Math.sin,B);\\nconst f2=plot(xs[2],111,ww,108);lobes(f2,t=>qsin(1,t),[0,P,T]);for(const t of [P/2,3*P/2]){const [x,y]=f2.at(t,.43);mid(x,y,'$2$',17,A,'bold');}\\nmid(337,163,'$\\\\\\\\times$',23);mid(663,163,'$=$',23);\\nmid(174,252,'The sign flips at $\\\\\\\\pi$.',15);mid(500,252,'The second lobe is negative.',15,B);mid(826,252,'The sign flip turns it positive.',15,A);\\nmid(255,288,'One hump: $\\\\\\\\int_0^\\\\\\\\pi \\\\\\\\sin t\\\\\\\\,dt=[-\\\\\\\\cos t]_0^\\\\\\\\pi=2$',18);\\nmid(746,288,'Mean product: $\\\\\\\\frac{2+2}{2\\\\\\\\pi}=\\\\\\\\frac{2}{\\\\\\\\pi}$',20,A);\\nrule(316);\\nheading(345,'2','Why Only the Matching Sine Counts');\\ntxt(33,376,'Multiply each sine in the wave by the same probe. Compare the signed areas over the same full period.',17);\\ncard(30,400,456,339);card(514,400,456,339);\\nmid(258,423,'Same Frequency',17,K,'bold');mid(742,423,'Different Frequencies',17,K,'bold');\\nconst d=plot(54,446,408,76,{lim:1.12});lobes(d,t=>Math.sin(t)**2,[0,P,T]);\\nconst cross=t=>Math.sin(t)*Math.sin(3*t);const e=plot(538,446,408,76,{lim:1.12});lobes(e,cross,Array.from({length:7},(_,i)=>i*P/3));\\nmid(258,559,'$\\\\\\\\sin^2 t=\\\\\\\\frac{1-\\\\\\\\cos(2t)}{2}$',20);mid(742,559,'$\\\\\\\\sin t\\\\\\\\sin(3t)=\\\\\\\\frac{\\\\\\\\cos(2t)-\\\\\\\\cos(4t)}{2}$',20);\\nfunction mini(x,y,w,fn,label,constant=false){txt(x+74,y+19,label,15,N,'end');const f=plot(x+86,y,w-86,38,{ticks:false,lim:1.1});if(constant){f.band(fn,()=>0,0,T,A.fill);curve(f,fn,A);}else{const v=fn(0);let edges=[0];for(let j=0;j<2*v;j++)edges.push((j+.5)*P/v);edges.push(T);lobes(f,fn,edges);}}\\nconst c2=t=>Math.cos(2*t),c4=t=>Math.cos(4*t);c2.cycles=2;c4.cycles=4;\\nfunction miniCos(x,y,w,n,label){txt(x+74,y+19,label,15,N,'end');const f=plot(x+86,y,w-86,38,{ticks:false});const edges=[0];for(let j=0;j<2*n;j++)edges.push((j+.5)*P/n);edges.push(T);lobes(f,t=>Math.cos(n*t),edges);}\\nmini(54,586,408,()=>1,'$1$',true);miniCos(54,632,408,2,'$\\\\\\\\cos(2t)$');miniCos(538,586,408,2,'$\\\\\\\\cos(2t)$');miniCos(538,632,408,4,'$\\\\\\\\cos(4t)$');\\nmid(258,692,'The cosine cancels; the constant stays.',15);mid(742,692,'Both cosines have equal + and − area.',15);\\nmid(258,719,'Mean product  $=\\\\\\\\frac12$',19,A,'bold');mid(742,719,'Mean product  $=0$',19,N,'bold');\\nmid(500,767,'In general, the cosine frequencies are $|m-n|$ and $m+n$. Only $m=n$ gives a constant.',16);\\nfig.rect({x:30,y:790,width:940,height:74,fill:A.fill,rx:10});\\ntxt(47,811,'Divide by the Probe’s Mean Square',16,K,'start','bold');\\nmid(500,839,'$b_n=\\\\\\\\frac{\\\\\\\\mathrm{mean}[q(t)\\\\\\\\sin(nt)]}{1/2}$                     $b_1=\\\\\\\\frac{2/\\\\\\\\pi}{1/2}=\\\\\\\\frac{4}{\\\\\\\\pi}$',22,A);\\nrule(882);\\nheading(908,'3','Repeat With Faster Probes');\\ntxt(33,937,'For odd $n$, each half-period has one extra positive lobe. Each lobe is $n$ times narrower than in the first probe.',16);\\nfunction harmonic(x,n,name){const w=456, u=x+25, pw=406;card(x,961,w,316);mid(x+w/2,983,name,17,K,'bold');txt(u,1009,'Product',15,A,'start','bold');txt(x+w-25,1009,`Unpaired lobe area  $=\\\\\\\\frac{2}{${n}}$`,16,A,'end');const f=plot(u,1028,pw,66,{ticks:false});lobes(f,t=>qsin(n,t),Array.from({length:2*n+1},(_,i)=>i*P/n));for(let j=0;j<2;j++){const a=j*P+P/n,b=(j+1)*P;const xa=f.at(a,0)[0]+3,xb=f.at(b,0)[0]-3;fig.path([[xa,1095],[xa,1100],[xb,1100],[xb,1095]],N.ink,'none',1);mid((xa+xb)/2,1113,'cancel',14,N);const xx=f.at(j*P+P/(2*n),0)[0];mid(xx,1113,'kept',14,A);}\\nmid(x+w/2,1145,`$b_${n}=\\\\\\\\frac{(2\\\\\\\\cdot 2/${n})/(2\\\\\\\\pi)}{1/2}=\\\\\\\\frac{4}{${n}\\\\\\\\pi}$`,21,A);\\ntxt(u,1175,'Sine Inside the Square Wave',15,B,'start','bold');txt(x+w-25,1175,`$\\\\\\\\frac{4}{${n}\\\\\\\\pi}\\\\\\\\sin(${n}t)$`,19,B,'end');const g=plot(u,1192,pw,57,{lim:.5});curve(g,t=>4/(n*P)*Math.sin(n*t),B);}\\nharmonic(30,3,'Third Harmonic');harmonic(514,5,'Fifth Harmonic');\"\n}",
+ "replyOp": "panel",
+ "replyChars": 5516,
+ "codeChars": 5232,
+ "helpers": [
+  "circle",
+  "frame",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

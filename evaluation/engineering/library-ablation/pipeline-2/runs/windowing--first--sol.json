@@ -1,0 +1,101 @@
+{
+ "prompt": "windowing",
+ "domain": "Signals and measurement",
+ "passage": "Taking a finite segment of a sinusoid multiplies it by a window. A tapered window reduces distant spectral sidelobes but broadens the main lobe.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:55:36.352361+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1576,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1710,
+  "output_tokens_details": {
+   "reasoning_tokens": 395
+  },
+  "total_tokens": 3286,
+  "attribution": {
+   "items": {
+    "msg_0c5ecb9f08abcbc3016b12c635472087d29863de95094224cb": {
+     "input_tokens": 55,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 55,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0c5ecb9f08abcbc3016b12c63db66087d2a92e8893910acd61": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 1315,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 1315
+      }
+     ]
+    },
+    "rs_0c5ecb9f08abcbc3016b12c63db13c87d2838cc1cdd080f4c5": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 395
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Tapering Trades Width for Lower Sidelobes",
+   "height": 540,
+   "program": "const N=colors.neutral,K=colors.black; const sinc=x=>Math.abs(x)<1e-9?1:Math.sin(Math.PI*x)/(Math.PI*x); const win=(x,hann)=>hann?0.5*sinc(x)+0.25*(sinc(x-1)+sinc(x+1)):sinc(x); const db=(x,hann)=>20*Math.log10(Math.max(1e-12,Math.abs((win(x,hann)+win(x+20,hann))/win(0,hann)))); const tx=t=>53+(t+0.62)/1.24*316; const sx=x=>484+(x+8)/16*462; fig.text(52,22,'The Same 10-Cycle Sinusoid',20,K,'start','bold'); fig.text(52,48,'Multiply by a window of duration $T$.',16,N,'start'); fig.text(446,22,'Spectrum Near the Tone',20,K,'start','bold'); fig.text(446,48,'Magnitude in dB, relative to each tone peak',16,N,'start'); fig.line([423,15],[423,498],N.fill,2); for(let i=0;i<2;i++){ const hann=i===1,c=hann?colors.teal:colors.blue,top=68+i*222,mid=top+91,a=40; const sy=d=>top+65-d*1.33; fig.rect({x:34,y:top,width:371,height:207,fill:c.fill,rx:12}); fig.text(52,top+22,hann?'Hann Window':'Rectangular Window',18,c,'start','bold'); fig.line([53,mid],[369,mid],N.ink,1); const envelope=t=>hann?0.5+0.5*Math.cos(2*Math.PI*t):1; const env=[],signal=[[tx(-0.62),mid],[tx(-0.5),mid]]; for(let j=0;j<=600;j++){const t=-0.5+j/600; env.push([tx(t),mid-a*envelope(t)]); signal.push([tx(t),mid-a*envelope(t)*Math.cos(20*Math.PI*t)]);} signal.push([tx(0.5),mid],[tx(0.62),mid]); fig.path([[tx(-0.5),mid],...env,[tx(0.5),mid]],N.ink,'none',1.3); fig.path(signal,c.ink,'none',2.25); const ly=top+153; fig.line([tx(-0.5),ly],[tx(0.5),ly],N.ink,1); for(const t of [-0.5,0.5])fig.line([tx(t),ly-4],[tx(t),ly+4],N.ink,1); fig.text(tx(0),ly+15,'Same Duration $T$',15,K,'middle'); fig.line([61,top+188],[82,top+188],N.ink,1.3); fig.text(89,top+188,'Window',14,N,'start'); fig.line([181,top+188],[202,top+188],c.ink,2.25); fig.text(209,top+188,'Windowed Tone',14,c,'start'); for(const d of [0,-20,-40,-60,-80]){ fig.line([sx(-8),sy(d)],[sx(8),sy(d)],N.fill,1.4); fig.text(475,sy(d),String(d).replace('-','−'),13,N,'end'); } fig.line([sx(-8),sy(0)],[sx(-8),sy(-80)],N.ink,1); fig.line([sx(-8),sy(-80)],[sx(8),sy(-80)],N.ink,1); for(const x of [-8,-4,0,4,8]){fig.line([sx(x),sy(-80)],[sx(x),sy(-80)+4],N.ink,1); fig.text(sx(x),sy(-80)+15,String(x).replace('-','−'),13,N,'middle');} const n=hann?2:1, by=top+43; fig.guide([sx(-n),by],[sx(-n),sy(-80)],N.ink); fig.guide([sx(n),by],[sx(n),sy(-80)],N.ink); fig.line([sx(-n),by],[sx(n),by],c.ink,1.8); for(const x of [-n,n])fig.line([sx(x),by-4],[sx(x),by+4],c.ink,1.8); fig.text(sx(0),top+23,'Main Lobe: '+(2*n)+' Bins',17,c,'middle','bold'); const dots=[]; for(let j=0;j<=3200;j++){const x=-8+j/200; dots.push([sx(x),sy(Math.max(-80,db(x,hann)))]);} fig.path(dots,c.ink,'none',2.15); const mx=sx(5.5),my=sy(db(5.5,hann)); fig.guide([mx,sy(0)],[mx,sy(-80)],N.ink); fig.circle(mx,my,4.5,c); const yy=my-22; fig.line([mx,my-5],[mx,yy+8],c.ink,1); fig.rect({x:mx-91,y:yy-10,width:91,height:19,fill:colors.neutral.fill,rx:4}); fig.text(mx-5,yy,'+'+'5.5: −'+Math.round(-db(5.5,hann))+' dB',14,c,'end','bold'); } fig.text(715,522,'Offset From the Tone (Bins of Width $1/T$)',16,K,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 8816,
+ "totalMs": 35426,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Tapering Trades Width for Lower Sidelobes\",\n  \"height\": 540,\n  \"program\": \"const N=colors.neutral,K=colors.black; const sinc=x=>Math.abs(x)<1e-9?1:Math.sin(Math.PI*x)/(Math.PI*x); const win=(x,hann)=>hann?0.5*sinc(x)+0.25*(sinc(x-1)+sinc(x+1)):sinc(x); const db=(x,hann)=>20*Math.log10(Math.max(1e-12,Math.abs((win(x,hann)+win(x+20,hann))/win(0,hann)))); const tx=t=>53+(t+0.62)/1.24*316; const sx=x=>484+(x+8)/16*462; fig.text(52,22,'The Same 10-Cycle Sinusoid',20,K,'start','bold'); fig.text(52,48,'Multiply by a window of duration $T$.',16,N,'start'); fig.text(446,22,'Spectrum Near the Tone',20,K,'start','bold'); fig.text(446,48,'Magnitude in dB, relative to each tone peak',16,N,'start'); fig.line([423,15],[423,498],N.fill,2); for(let i=0;i<2;i++){ const hann=i===1,c=hann?colors.teal:colors.blue,top=68+i*222,mid=top+91,a=40; const sy=d=>top+65-d*1.33; fig.rect({x:34,y:top,width:371,height:207,fill:c.fill,rx:12}); fig.text(52,top+22,hann?'Hann Window':'Rectangular Window',18,c,'start','bold'); fig.line([53,mid],[369,mid],N.ink,1); const envelope=t=>hann?0.5+0.5*Math.cos(2*Math.PI*t):1; const env=[],signal=[[tx(-0.62),mid],[tx(-0.5),mid]]; for(let j=0;j<=600;j++){const t=-0.5+j/600; env.push([tx(t),mid-a*envelope(t)]); signal.push([tx(t),mid-a*envelope(t)*Math.cos(20*Math.PI*t)]);} signal.push([tx(0.5),mid],[tx(0.62),mid]); fig.path([[tx(-0.5),mid],...env,[tx(0.5),mid]],N.ink,'none',1.3); fig.path(signal,c.ink,'none',2.25); const ly=top+153; fig.line([tx(-0.5),ly],[tx(0.5),ly],N.ink,1); for(const t of [-0.5,0.5])fig.line([tx(t),ly-4],[tx(t),ly+4],N.ink,1); fig.text(tx(0),ly+15,'Same Duration $T$',15,K,'middle'); fig.line([61,top+188],[82,top+188],N.ink,1.3); fig.text(89,top+188,'Window',14,N,'start'); fig.line([181,top+188],[202,top+188],c.ink,2.25); fig.text(209,top+188,'Windowed Tone',14,c,'start'); for(const d of [0,-20,-40,-60,-80]){ fig.line([sx(-8),sy(d)],[sx(8),sy(d)],N.fill,1.4); fig.text(475,sy(d),String(d).replace('-','−'),13,N,'end'); } fig.line([sx(-8),sy(0)],[sx(-8),sy(-80)],N.ink,1); fig.line([sx(-8),sy(-80)],[sx(8),sy(-80)],N.ink,1); for(const x of [-8,-4,0,4,8]){fig.line([sx(x),sy(-80)],[sx(x),sy(-80)+4],N.ink,1); fig.text(sx(x),sy(-80)+15,String(x).replace('-','−'),13,N,'middle');} const n=hann?2:1, by=top+43; fig.guide([sx(-n),by],[sx(-n),sy(-80)],N.ink); fig.guide([sx(n),by],[sx(n),sy(-80)],N.ink); fig.line([sx(-n),by],[sx(n),by],c.ink,1.8); for(const x of [-n,n])fig.line([sx(x),by-4],[sx(x),by+4],c.ink,1.8); fig.text(sx(0),top+23,'Main Lobe: '+(2*n)+' Bins',17,c,'middle','bold'); const dots=[]; for(let j=0;j<=3200;j++){const x=-8+j/200; dots.push([sx(x),sy(Math.max(-80,db(x,hann)))]);} fig.path(dots,c.ink,'none',2.15); const mx=sx(5.5),my=sy(db(5.5,hann)); fig.guide([mx,sy(0)],[mx,sy(-80)],N.ink); fig.circle(mx,my,4.5,c); const yy=my-22; fig.line([mx,my-5],[mx,yy+8],c.ink,1); fig.rect({x:mx-91,y:yy-10,width:91,height:19,fill:colors.neutral.fill,rx:4}); fig.text(mx-5,yy,'+'+'5.5: −'+Math.round(-db(5.5,hann))+' dB',14,c,'end','bold'); } fig.text(715,522,'Offset From the Tone (Bins of Width $1/T$)',16,K,'middle');\"\n}",
+ "replyOp": "panel",
+ "replyChars": 3154,
+ "codeChars": 3006,
+ "helpers": [
+  "circle",
+  "guide",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

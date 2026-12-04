@@ -1,0 +1,212 @@
+[
+ {
+  "type": "context",
+  "provider": "direct",
+  "model": "gpt-6.2-sol",
+  "revision": "d86094b411f3",
+  "prompt": "{\"recent\": [], \"scene\": [], \"text\": \"Map a small square near a point through a nonlinear transformation. Compare the true boundary and the parallelogram predicted by the Jacobian.\", \"drawing_mode\": \"compact\"}",
+  "instructions": "Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a Title Case headline of at most 50 characters, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.\n\nSend one JSON object and stop: {\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Short Title Case Lesson\",\"height\":600,\"program\":\"JavaScript\"}. The renderer shows the headline above the figure, so the program starts with the evidence. Use Unicode in the headline and typeset math with $...$ in body labels.\n\nThe program draws on a canvas 1000 units wide and height units tall (180–1800). x increases rightward and y downward. w and h hold the canvas size. Colors: colors.blue, teal, orange, purple, red, neutral and black each have .ink for marks and text and .fill for tinted areas.\n\nDrawing calls. A color argument is a palette entry such as colors.orange, or its .ink or .fill.\n- fig.text(x,y,label,size,color,anchor,weight) centers the label vertically on y. anchor is \"start\", \"middle\" or \"end\". Pass weight \"bold\" for a title. A character is about 0.55·size wide. A phrase is drawn at size 14 or larger.\n- fig.textBox([left,top,width,height],text,{size,color,weight,align}) wraps and fits text inside its rectangle, centered vertically. align is left, center or right.\n- fig.line(a,b,color,width), fig.arrow(a,b,color) and the dashed fig.guide(a,b,color) join [x,y] points.\n- fig.rect({x,y,width,height,fill,stroke,rx}), fig.circle(x,y,r,color) for a disc, and fig.path(points,stroke,fill,width), where fill \"none\" leaves an open line.\n- const a=fig.box([left,top,width,height],label,color) draws a tinted rounded box with the label fitted inside, and const n=fig.node([x,y],label,color,r) a labeled circle. fig.link(a,b,color,label) draws an arrow between two boxes, nodes or points that stops at their edges, with an optional label beside it.\n- draw(tag,attrs,label) emits one literal SVG shape: path, polygon, polyline, rect, circle, ellipse, line or text.\n\nCharts: const f=fig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],title,xLabel,yLabel,xTicks,yTicks}) draws the heading, grid, ticks and axis labels inside its rectangle, which is at least 180 wide and 135 tall. It returns drawing in data coordinates: f.at(x,y) is the canvas point; f.line, f.arrow, f.guide and f.path take data points; f.curve(fn,lo,hi,color) plots a function; f.step(points,color) holds a value between events; f.band(a,b,lo,hi,fill) shades between two functions or levels. fig.frame([left,top,width,height],[xmin,xmax],[ymin,ymax]) returns the same drawing without axes.\n\nMatched views: add \"views\":[{\"label\":\"Before\"},{\"label\":\"After\"}] with two to four entries to run the program once per view, side by side under each label. Inside the program, view is the current entry, and w and h are the size of one view: w is 446, 288 or 209 for two, three or four views and h is height−36. Place every mark relative to w and h.\n\n3D: const p=fig.space3d([left,top,width,height],[[xmin,ymin,zmin],[xmax,ymax,zmax]]) is an equal-scale projection with p.at(point), p.line(a,b,color,width), p.arrow(a,b,color), p.path(points,stroke,fill) and p.label(point,text,color).\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Match key symbols to the drawing.** When a key explains unfamiliar marks, place each mark beside its short meaning. Give the key a distinct place and use consistent treatment for equivalent entries.\n- **Keep extra annotations that add evidence.** Use one shared explanation when the headings, scale, or marks already show the relationship. Add a repeated label, bracket, or inset when it helps answer an important question that the main view leaves unclear.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n- **Attach every sentence to what it explains.** Put text beside its mark, or inside one framed region with a heading. Keep a text block to two short lines. Leave no paragraph floating in open space.\n- **Give panel titles Title Case and separation.** Write each panel or chart title in Title Case. Separate neighboring titles with a frame, a rule, or clear space. Let text use the room it has.\n- **Keep compared colors far apart.** Give series or states that the reader compares clearly different colors. Never pair red with orange.\n- **Give each color one meaning.** A color names one role in a figure. Text takes that color only when it refers to that mark. Keep red for an error, a loss, or a warning.\n- **Draw computed curves smooth.** Sample a curve from a formula or simulation finely enough that no corner shows. Keep measured data at its own points.\n- **Put an event label on its moment.** Center a label for a moment on its marker line, or tie it to the line with a tick. Use a bracket for a span.\n- **Keep phrases at reading size.** Write a phrase or sentence at size 14 or larger. A single number or symbol can be smaller.\n- **Keep the headline on one line.** Write a headline of at most 50 characters.\n- **Typeset division as a fraction.** In an equation write $\\frac{a}{b}$. Use a slash only between two plain numbers, two single symbols, or units.\n- **State the worked example in plain words.** Say first what the thing is and what the reader will follow. Put each number on the part of the picture it belongs to. Keep a definition that needs symbols for the frame that uses it.\n- **Keep each equation whole and inside its frame.** Give an equation its own line inside its frame. Leave room above and below a sum, an integral or a fraction. Keep it typeset.\n",
+  "local": false,
+  "atMs": 2
+ },
+ {
+  "type": "modelText",
+  "atMs": 10975
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "How the Jacobian Maps a Square",
+   "height": 525,
+   "program": "const N=colors.neutral, K=colors.black, B=colors.blue, O=colors.orange;\nfig.text(52,29,'Input Square',23,K,'start','bold');\nfig.text(52,62,'Follow corner $A$ of a square centered at $p$.',16,K,'start');\nfig.text(52,93,'$p=(0,0),\\quad |x|,|y|\\leq\\frac{1}{2}$',18,K,'start');\nfig.text(509,29,'Two Images, One Set of Axes',23,K,'start','bold');\nfig.text(509,62,'$F(x,y)=(x,\\,y+x+x^2)$',19,B,'start');\nfig.text(509,93,'$DF(p)(x,y)=(x,\\,y+x)$',19,O,'start');\nfig.line([52,113],[415,113],N,1);\nfig.line([509,113],[948,113],N,1);\nconst s=150;\nconst L=(x,y)=>[211+s*x,321-s*y];\nconst R=(u,v)=>[675+s*u,321-s*v];\nconst corners=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5],[-.5,-.5]];\nconst source=corners.map(([x,y])=>L(x,y));\nconst exact=(x,y)=>R(x,y+x+x*x);\nconst linear=(x,y)=>R(x,y+x);\nconst curve=[];\nfor(let j=0;j<4;j++){const [x,y]=corners[j], [X,Y]=corners[j+1];for(let i=0;i<60;i++){const t=i/60;curve.push(exact(x+t*(X-x),y+t*(Y-y)));}}curve.push(curve[0]);\nfig.path(source,N,N.fill,1);\nfig.path(curve,B,B.fill,1);\nfunction axes(P,u,v){fig.arrow(P(-.97,0),P(1.07,0),N);fig.arrow(P(0,-.68),P(0,1.26),N);const [xx,xy]=P(1.12,0), [yx,yy]=P(.10,1.26);fig.text(xx,xy+2,u,17,N,'start');fig.text(yx,yy,v,17,N,'start');}\naxes(L,'$x$','$y$');axes(R,'$u$','$v$');\nfig.path(source,K,'none',2.4);\nfig.path(curve,B,'none',3.2);\nfunction dashed(pts){draw('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:O.ink,'stroke-width':2.7,'stroke-dasharray':'8 5','stroke-linejoin':'round'});}\ndashed(corners.map(([x,y])=>linear(x,y)));\nfig.circle(...L(0,0),3.5,K);fig.text(200,338,'$p$',16,K,'end');\nfig.circle(...R(0,0),3.5,K);fig.text(663,341,'$F(p)$',16,K,'end');\nfig.circle(...L(.5,.5),5,K);fig.text(300,233,'$A$',19,K,'start','bold');\nfig.arrow([397,303],[485,303],K);fig.text(441,282,'Apply $F$',16,K,'middle');\nconst a=exact(.5,.5), b=linear(.5,.5);\nfig.circle(...a,5,B);fig.circle(...b,5,O);\nfig.text(743,a[1]-5,'$F(A)$',17,B,'end');\nfig.text(779,b[1]+18,'Jacobian image of $A$',15,O,'start');\nfig.guide(a,[782,a[1]],N);fig.guide(b,[782,b[1]],N);\nfig.line([782,a[1]],[782,b[1]],K,1.4);\nfor(const y of [a[1],b[1]])fig.line([777,y],[787,y],K,1.4);\nfig.text(792,(a[1]+b[1])/2,'$\\frac{1}{4}$ higher',17,K,'start');\nfig.line([513,434],[548,434],B,3.2);fig.text(558,434,'True boundary',16,B,'start');\ndashed([[704,434],[739,434]]);fig.text(749,434,'Jacobian parallelogram',16,O,'start');\nfig.rect({x:52,y:468,width:896,height:43,fill:N.fill,rx:8});\nfig.text(500,489,'The Jacobian keeps the local tilt; the omitted $x^2$ term bends the top and bottom edges.',17,K,'middle');",
+   "title": ""
+  },
+  "renderMs": 228.2914590000047,
+  "atMs": 34247
+ },
+ {
+  "type": "retry",
+  "hard": [],
+  "soft": [
+   "A line or curve passes through the label \"True boundary\". Move the label off the line."
+  ],
+  "state": "started",
+  "atMs": 34256
+ },
+ {
+  "type": "modelText",
+  "atMs": 41151
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "How the Jacobian Maps a Square",
+   "height": 525,
+   "program": "const N=colors.neutral, K=colors.black, B=colors.blue, O=colors.orange;\nfig.text(52,29,'Input Square',23,K,'start','bold');\nfig.text(52,62,'Follow corner $A$ of a square centered at $p$.',16,K,'start');\nfig.text(52,93,'$p=(0,0),\\quad |x|,|y|\\leq\\frac{1}{2}$',18,K,'start');\nfig.text(509,29,'Two Images, One Set of Axes',23,K,'start','bold');\nfig.text(509,62,'$F(x,y)=(x,\\,y+x+x^2)$',19,B,'start');\nfig.text(509,93,'$DF(p)(x,y)=(x,\\,y+x)$',19,O,'start');\nfig.line([52,113],[415,113],N,1);\nfig.line([509,113],[948,113],N,1);\nconst s=150;\nconst L=(x,y)=>[211+s*x,321-s*y];\nconst R=(u,v)=>[675+s*u,321-s*v];\nconst corners=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5],[-.5,-.5]];\nconst source=corners.map(([x,y])=>L(x,y));\nconst exact=(x,y)=>R(x,y+x+x*x);\nconst linear=(x,y)=>R(x,y+x);\nconst curve=[];\nfor(let j=0;j<4;j++){const [x,y]=corners[j], [X,Y]=corners[j+1];for(let i=0;i<60;i++){const t=i/60;curve.push(exact(x+t*(X-x),y+t*(Y-y)));}}curve.push(curve[0]);\nfig.path(source,N,N.fill,1);\nfig.path(curve,B,B.fill,1);\nfunction axes(P,u,v){fig.arrow(P(-.97,0),P(1.07,0),N);fig.arrow(P(0,-.68),P(0,1.26),N);const [xx,xy]=P(1.12,0), [yx,yy]=P(.10,1.26);fig.text(xx,xy+2,u,17,N,'start');fig.text(yx,yy,v,17,N,'start');}\naxes(L,'$x$','$y$');axes(R,'$u$','$v$');\nfig.path(source,K,'none',2.4);\nfig.path(curve,B,'none',3.2);\nfunction dashed(pts){draw('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:O.ink,'stroke-width':2.7,'stroke-dasharray':'8 5','stroke-linejoin':'round'});}\ndashed(corners.map(([x,y])=>linear(x,y)));\nfig.circle(...L(0,0),3.5,K);fig.text(200,338,'$p$',16,K,'end');\nfig.circle(...R(0,0),3.5,K);fig.text(663,341,'$F(p)$',16,K,'end');\nfig.circle(...L(.5,.5),5,K);fig.text(300,233,'$A$',19,K,'start','bold');\nfig.arrow([397,303],[485,303],K);fig.text(441,282,'Apply $F$',16,K,'middle');\nconst a=exact(.5,.5), b=linear(.5,.5);\nfig.circle(...a,5,B);fig.circle(...b,5,O);\nfig.text(743,a[1]-5,'$F(A)$',17,B,'end');\nfig.text(779,b[1]+18,'Jacobian image of $A$',15,O,'start');\nfig.guide(a,[782,a[1]],N);fig.guide(b,[782,b[1]],N);\nfig.line([782,a[1]],[782,b[1]],K,1.4);\nfor(const y of [a[1],b[1]])fig.line([777,y],[787,y],K,1.4);\nfig.text(792,(a[1]+b[1])/2,'$\\frac{1}{4}$ higher',17,K,'start');\nfig.line([425,434],[460,434],B,3.2);fig.text(470,434,'True boundary',16,B,'start');\ndashed([[704,434],[739,434]]);fig.text(749,434,'Jacobian parallelogram',16,O,'start');\nfig.rect({x:52,y:468,width:896,height:43,fill:N.fill,rx:8});\nfig.text(500,489,'The Jacobian keeps the local tilt; the omitted $x^2$ term bends the top and bottom edges.',17,K,'middle');",
+   "title": ""
+  },
+  "renderMs": 140.5047080000088,
+  "redraw": true,
+  "atMs": 43396
+ },
+ {
+  "type": "retry",
+  "hard": [],
+  "soft": [
+   "A line or curve passes through the label \"True boundary\". Move the label off the line."
+  ],
+  "state": "finished",
+  "kept": "retry",
+  "usage": {
+   "input_tokens": 3101,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 389,
+   "output_tokens_details": {
+    "reasoning_tokens": 278
+   },
+   "total_tokens": 3490,
+   "attribution": {
+    "items": {
+     "msg_0cfdafc11570c545016b12c5dece7087d297cfcec6d25c2b3f": {
+      "input_tokens": 1251,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 1251,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_0cfdafc11570c545016b12c5e5539887d2960ef118b1d07288": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 111,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 111
+       }
+      ]
+     },
+     "rs_0cfdafc11570c545016b12c5e54e9887d2853c9c17468a2200": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 278
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1848,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "before": {
+   "hard": 0,
+   "soft": 1
+  },
+  "after": {
+   "hard": 0,
+   "soft": 0
+  },
+  "prompt": "{\"recent\": [\"A line or curve passes through the label \\\"True boundary\\\". Move the label off the line.\"], \"scene\": [{\"op\": \"panel\", \"id\": \"main\", \"kind\": \"vector\", \"headline\": \"How the Jacobian Maps a Square\", \"height\": 525, \"program\": \"const N=colors.neutral, K=colors.black, B=colors.blue, O=colors.orange;\\nfig.text(52,29,'Input Square',23,K,'start','bold');\\nfig.text(52,62,'Follow corner $A$ of a square centered at $p$.',16,K,'start');\\nfig.text(52,93,'$p=(0,0),\\\\quad |x|,|y|\\\\leq\\\\frac{1}{2}$',18,K,'start');\\nfig.text(509,29,'Two Images, One Set of Axes',23,K,'start','bold');\\nfig.text(509,62,'$F(x,y)=(x,\\\\,y+x+x^2)$',19,B,'start');\\nfig.text(509,93,'$DF(p)(x,y)=(x,\\\\,y+x)$',19,O,'start');\\nfig.line([52,113],[415,113],N,1);\\nfig.line([509,113],[948,113],N,1);\\nconst s=150;\\nconst L=(x,y)=>[211+s*x,321-s*y];\\nconst R=(u,v)=>[675+s*u,321-s*v];\\nconst corners=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5],[-.5,-.5]];\\nconst source=corners.map(([x,y])=>L(x,y));\\nconst exact=(x,y)=>R(x,y+x+x*x);\\nconst linear=(x,y)=>R(x,y+x);\\nconst curve=[];\\nfor(let j=0;j<4;j++){const [x,y]=corners[j], [X,Y]=corners[j+1];for(let i=0;i<60;i++){const t=i/60;curve.push(exact(x+t*(X-x),y+t*(Y-y)));}}curve.push(curve[0]);\\nfig.path(source,N,N.fill,1);\\nfig.path(curve,B,B.fill,1);\\nfunction axes(P,u,v){fig.arrow(P(-.97,0),P(1.07,0),N);fig.arrow(P(0,-.68),P(0,1.26),N);const [xx,xy]=P(1.12,0), [yx,yy]=P(.10,1.26);fig.text(xx,xy+2,u,17,N,'start');fig.text(yx,yy,v,17,N,'start');}\\naxes(L,'$x$','$y$');axes(R,'$u$','$v$');\\nfig.path(source,K,'none',2.4);\\nfig.path(curve,B,'none',3.2);\\nfunction dashed(pts){draw('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:O.ink,'stroke-width':2.7,'stroke-dasharray':'8 5','stroke-linejoin':'round'});}\\ndashed(corners.map(([x,y])=>linear(x,y)));\\nfig.circle(...L(0,0),3.5,K);fig.text(200,338,'$p$',16,K,'end');\\nfig.circle(...R(0,0),3.5,K);fig.text(663,341,'$F(p)$',16,K,'end');\\nfig.circle(...L(.5,.5),5,K);fig.text(300,233,'$A$',19,K,'start','bold');\\nfig.arrow([397,303],[485,303],K);fig.text(441,282,'Apply $F$',16,K,'middle');\\nconst a=exact(.5,.5), b=linear(.5,.5);\\nfig.circle(...a,5,B);fig.circle(...b,5,O);\\nfig.text(743,a[1]-5,'$F(A)$',17,B,'end');\\nfig.text(779,b[1]+18,'Jacobian image of $A$',15,O,'start');\\nfig.guide(a,[782,a[1]],N);fig.guide(b,[782,b[1]],N);\\nfig.line([782,a[1]],[782,b[1]],K,1.4);\\nfor(const y of [a[1],b[1]])fig.line([777,y],[787,y],K,1.4);\\nfig.text(792,(a[1]+b[1])/2,'$\\\\frac{1}{4}$ higher',17,K,'start');\\nfig.line([513,434],[548,434],B,3.2);fig.text(558,434,'True boundary',16,B,'start');\\ndashed([[704,434],[739,434]]);fig.text(749,434,'Jacobian parallelogram',16,O,'start');\\nfig.rect({x:52,y:468,width:896,height:43,fill:N.fill,rx:8});\\nfig.text(500,489,'The Jacobian keeps the local tilt; the omitted $x^2$ term bends the top and bottom edges.',17,K,'middle');\", \"title\": \"\"}], \"text\": \"The machine check found the defects listed in recent. Correct them and send the complete figure again. Keep the parts that work.\", \"originalObjective\": \"Map a small square near a point through a nonlinear transformation. Compare the true boundary and the parallelogram predicted by the Jacobian.\", \"drawing_mode\": \"compact\"}",
+  "output": "{\n  \"op\": \"editVector\",\n  \"id\": \"main\",\n  \"edits\": [\n    {\n      \"find\": \"fig.line([513,434],[548,434],B,3.2);fig.text(558,434,'True boundary',16,B,'start');\",\n      \"put\": \"fig.line([425,434],[460,434],B,3.2);fig.text(470,434,'True boundary',16,B,'start');\"\n    }\n  ]\n}",
+  "atMs": 43396
+ },
+ {
+  "type": "done",
+  "charsPerSecond": 118,
+  "atMs": 43396
+ },
+ {
+  "type": "record",
+  "output": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"How the Jacobian Maps a Square\",\n  \"height\": 525,\n  \"program\": \"const N=colors.neutral, K=colors.black, B=colors.blue, O=colors.orange;\\nfig.text(52,29,'Input Square',23,K,'start','bold');\\nfig.text(52,62,'Follow corner $A$ of a square centered at $p$.',16,K,'start');\\nfig.text(52,93,'$p=(0,0),\\\\quad |x|,|y|\\\\leq\\\\frac{1}{2}$',18,K,'start');\\nfig.text(509,29,'Two Images, One Set of Axes',23,K,'start','bold');\\nfig.text(509,62,'$F(x,y)=(x,\\\\,y+x+x^2)$',19,B,'start');\\nfig.text(509,93,'$DF(p)(x,y)=(x,\\\\,y+x)$',19,O,'start');\\nfig.line([52,113],[415,113],N,1);\\nfig.line([509,113],[948,113],N,1);\\nconst s=150;\\nconst L=(x,y)=>[211+s*x,321-s*y];\\nconst R=(u,v)=>[675+s*u,321-s*v];\\nconst corners=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5],[-.5,-.5]];\\nconst source=corners.map(([x,y])=>L(x,y));\\nconst exact=(x,y)=>R(x,y+x+x*x);\\nconst linear=(x,y)=>R(x,y+x);\\nconst curve=[];\\nfor(let j=0;j<4;j++){const [x,y]=corners[j], [X,Y]=corners[j+1];for(let i=0;i<60;i++){const t=i/60;curve.push(exact(x+t*(X-x),y+t*(Y-y)));}}curve.push(curve[0]);\\nfig.path(source,N,N.fill,1);\\nfig.path(curve,B,B.fill,1);\\nfunction axes(P,u,v){fig.arrow(P(-.97,0),P(1.07,0),N);fig.arrow(P(0,-.68),P(0,1.26),N);const [xx,xy]=P(1.12,0), [yx,yy]=P(.10,1.26);fig.text(xx,xy+2,u,17,N,'start');fig.text(yx,yy,v,17,N,'start');}\\naxes(L,'$x$','$y$');axes(R,'$u$','$v$');\\nfig.path(source,K,'none',2.4);\\nfig.path(curve,B,'none',3.2);\\nfunction dashed(pts){draw('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:O.ink,'stroke-width':2.7,'stroke-dasharray':'8 5','stroke-linejoin':'round'});}\\ndashed(corners.map(([x,y])=>linear(x,y)));\\nfig.circle(...L(0,0),3.5,K);fig.text(200,338,'$p$',16,K,'end');\\nfig.circle(...R(0,0),3.5,K);fig.text(663,341,'$F(p)$',16,K,'end');\\nfig.circle(...L(.5,.5),5,K);fig.text(300,233,'$A$',19,K,'start','bold');\\nfig.arrow([397,303],[485,303],K);fig.text(441,282,'Apply $F$',16,K,'middle');\\nconst a=exact(.5,.5), b=linear(.5,.5);\\nfig.circle(...a,5,B);fig.circle(...b,5,O);\\nfig.text(743,a[1]-5,'$F(A)$',17,B,'end');\\nfig.text(779,b[1]+18,'Jacobian image of $A$',15,O,'start');\\nfig.guide(a,[782,a[1]],N);fig.guide(b,[782,b[1]],N);\\nfig.line([782,a[1]],[782,b[1]],K,1.4);\\nfor(const y of [a[1],b[1]])fig.line([777,y],[787,y],K,1.4);\\nfig.text(792,(a[1]+b[1])/2,'$\\\\frac{1}{4}$ higher',17,K,'start');\\nfig.line([513,434],[548,434],B,3.2);fig.text(558,434,'True boundary',16,B,'start');\\ndashed([[704,434],[739,434]]);fig.text(749,434,'Jacobian parallelogram',16,O,'start');\\nfig.rect({x:52,y:468,width:896,height:43,fill:N.fill,rx:8});\\nfig.text(500,489,'The Jacobian keeps the local tilt; the omitted $x^2$ term bends the top and bottom edges.',17,K,'middle');\"\n}",
+  "usage": {
+   "input_tokens": 1571,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 1636,
+   "output_tokens_details": {
+    "reasoning_tokens": 476
+   },
+   "total_tokens": 3207,
+   "attribution": {
+    "items": {
+     "msg_020432428e983aeb016b12c5bc8e3487d2a0fb823c662f105e": {
+      "input_tokens": 50,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 50,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_020432428e983aeb016b12c5c71ea887d2be347ecd8fd02700": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1160,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 1160
+       }
+      ]
+     },
+     "rs_020432428e983aeb016b12c5c71eac87d2a5bea46180b074ba": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 476
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1519,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "atMs": 43396
+ }
+]

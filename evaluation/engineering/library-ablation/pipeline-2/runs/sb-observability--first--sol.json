@@ -1,0 +1,102 @@
+{
+ "prompt": "sb-observability",
+ "domain": "Dynamics and control",
+ "passage": "Make a storyboard that explains observability with two carts joined by a spring when only one position is measured. Show two different internal states whose measurements match for all time, why the sensor cannot tell them apart, what the observability test says about it, and how moving or adding a sensor fixes it. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:54:49.180722+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1638,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 2043,
+  "output_tokens_details": {
+   "reasoning_tokens": 465
+  },
+  "total_tokens": 3681,
+  "attribution": {
+   "items": {
+    "msg_00ef3efc8437ae50016b12c5ff2f1087d2a1ce935c05e7eaff": {
+     "input_tokens": 117,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 117,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_00ef3efc8437ae50016b12c609293887d2a8b71011a21547a0": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 1578,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 1578
+      }
+     ]
+    },
+    "rs_00ef3efc8437ae50016b12c609293c87d29d698f3587969de7": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 465
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "What Two Spring-Coupled Carts Can Hide",
+   "height": 1170,
+   "program": "const N=colors.neutral,B=colors.blue,P=colors.purple,T=colors.teal,K=colors.black; const tx=(x,y,s,z=16,c=K,a='start',b=false)=>fig.text(x,y,s,z,c.ink,a,b?'bold':undefined); const box=(x,y,width,height,fill='white')=>fig.rect({x,y,width,height,fill,stroke:N.fill,rx:14}); const tag=(n,y,s)=>{fig.circle(48,y,15,K.ink);fig.text(48,y,n,14,'white','middle','bold');tx(76,y,s,21,K,'start',true);}; const rule=(x,y,X)=>fig.line([x,y],[X,y],N.fill,2);\nbox(25,15,950,255);tag('1',43,'Start With Two Different Cart States');tx(49,76,'Each cart is 1 kg. The spring is 0.5 N/m. Both carts start at +0.25 m/s, with no external force.',16);tx(49,101,'Follow one position reading: the displacement of the spring’s midpoint, $q$.',16,T); \nconst setup=(ox,c,name,sgn)=>{box(ox,120,432,130,c.fill);tx(ox+17,141,name,16,c,'start',true);const mid=ox+216,L=mid-107+sgn*22,R=mid+107-sgn*22,y=185;fig.line([ox+23,205],[ox+409,205],N.ink,1);const a=L+27,b=R-27,pts=[[a,y]];for(let j=1;j<14;j++)pts.push([a+j*(b-a)/14,y+(j%2?6:-6)]);pts.push([b,y]);fig.path(pts,N.ink,'none',2);[L,R].forEach((x,i)=>{fig.rect({x:x-27,y:y-14,width:54,height:28,fill:'white',stroke:c.ink,rx:5});tx(x,y,'Cart '+(i+1),14,c,'middle',true);fig.circle(x-15,203,4,c.ink);fig.circle(x+15,203,4,c.ink);fig.arrow([x-13,161],[x+14,161],c.ink);});fig.circle(mid,y,5,T.ink);tx(mid,163,'$q=0$',15,T,'middle',true);tx(mid,229,sgn===1?'$x_1=+1$ m, $x_2=-1$ m  ·  Compressed':'$x_1=-1$ m, $x_2=+1$ m  ·  Stretched',15,c,'middle');};setup(49,B,'State A',1);setup(519,P,'State B',-1);\nbox(25,283,950,286);tag('2',311,'Watch the Midpoint Readings Overlap');const cfg={x:[0,6.283185307],y:[-1.2,2.8],xLabel:'Time (s)',yLabel:'Displacement (m)',xTicks:[0,2,4,6],yTicks:[-1,0,1,2]};const q=t=>.25*t;const end=2*Math.PI;const plot=(x,y)=>fig.axes([x,y,430,178],cfg);const key=(x,y,c,s)=>{fig.line([x,y],[x+22,y],c.ink,3);tx(x+30,y,s,14,c);};const f=plot(49,345);f.curve(q,0,end,T);key(98,547,T,'Midpoint $q$: A and B coincide');fig.line([507,350],[507,542],N.fill,2);tx(532,363,'The Spring Moves the Carts Equally and Oppositely',16,K,'start',true);tx(532,394,'$q=\\frac{x_1+x_2}{2}=0.25t$',20,T);tx(532,435,'The half-difference $r=\\frac{x_1-x_2}{2}$ oscillates:',16);tx(532,475,'A: $r=\\cos t$',18,B);tx(709,475,'B: $r=-\\cos t$',18,P);tx(532,514,'That motion cancels out of $q$ at every instant.',16);\nbox(25,582,950,189);tag('3',610,'Check What the Sensor Can Recover');tx(49,643,'State order: $(q,r,\\dot q,\\dot r)$. Here $\\ddot q=0$ and $\\ddot r=-r$.',17);rule(49,662,951);tx(49,685,'Midpoint Observability Test',16,T,'start',true);tx(49,715,'$q,\\ \\dot q,\\ \\ddot q,\\ q^{(3)}$ give only $q$ and $\\dot q$.',17);tx(49,744,'Rank 2 of 4: initial $r$ and $\\dot r$ are invisible.',16,K,'start',true);fig.line([507,676],[507,750],N.fill,2);tx(532,685,'The Two Initial States Pass as One',16,K,'start',true);tx(532,715,'$\\Delta(q,r,\\dot q,\\dot r)=(0,2,0,0)$',19);tx(532,744,'Their entire difference is in the hidden motion.',16);\nbox(25,784,950,367);tag('4',812,'Measure a Cart to Reveal the Hidden Motion');tx(49,843,'Same starts, same time scale. Cart 1 reads $x_1=q+r$, so A and B now leave different traces.',16);const alt=(x,add)=>{box(x,864,444,268,N.fill);tx(x+15,885,add?'Add a Cart 1 Sensor':'Move the Sensor to Cart 1',17,K,'start',true);const g=plot(x+5,898);if(add)g.curve(q,0,end,T);g.curve(t=>q(t)+Math.cos(t),0,end,B);g.curve(t=>q(t)-Math.cos(t),0,end,P);key(x+48,1084,B,'A: $x_1$');key(x+149,1084,P,'B: $x_1$');if(add)key(x+252,1084,T,'A and B: $q$');tx(x+15,1112,add?'Rank 4: $r=x_1-q$; slopes give both velocities.':'Rank 4: $\\ddot x_1=-r$; then $q=x_1-r$.',15,K,'start',true);};alt(43,false);alt(513,true);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 10328,
+ "totalMs": 42298,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"What Two Spring-Coupled Carts Can Hide\",\n  \"height\": 1170,\n  \"program\": \"const N=colors.neutral,B=colors.blue,P=colors.purple,T=colors.teal,K=colors.black; const tx=(x,y,s,z=16,c=K,a='start',b=false)=>fig.text(x,y,s,z,c.ink,a,b?'bold':undefined); const box=(x,y,width,height,fill='white')=>fig.rect({x,y,width,height,fill,stroke:N.fill,rx:14}); const tag=(n,y,s)=>{fig.circle(48,y,15,K.ink);fig.text(48,y,n,14,'white','middle','bold');tx(76,y,s,21,K,'start',true);}; const rule=(x,y,X)=>fig.line([x,y],[X,y],N.fill,2);\\nbox(25,15,950,255);tag('1',43,'Start With Two Different Cart States');tx(49,76,'Each cart is 1 kg. The spring is 0.5 N/m. Both carts start at +0.25 m/s, with no external force.',16);tx(49,101,'Follow one position reading: the displacement of the spring’s midpoint, $q$.',16,T); \\nconst setup=(ox,c,name,sgn)=>{box(ox,120,432,130,c.fill);tx(ox+17,141,name,16,c,'start',true);const mid=ox+216,L=mid-107+sgn*22,R=mid+107-sgn*22,y=185;fig.line([ox+23,205],[ox+409,205],N.ink,1);const a=L+27,b=R-27,pts=[[a,y]];for(let j=1;j<14;j++)pts.push([a+j*(b-a)/14,y+(j%2?6:-6)]);pts.push([b,y]);fig.path(pts,N.ink,'none',2);[L,R].forEach((x,i)=>{fig.rect({x:x-27,y:y-14,width:54,height:28,fill:'white',stroke:c.ink,rx:5});tx(x,y,'Cart '+(i+1),14,c,'middle',true);fig.circle(x-15,203,4,c.ink);fig.circle(x+15,203,4,c.ink);fig.arrow([x-13,161],[x+14,161],c.ink);});fig.circle(mid,y,5,T.ink);tx(mid,163,'$q=0$',15,T,'middle',true);tx(mid,229,sgn===1?'$x_1=+1$ m, $x_2=-1$ m  ·  Compressed':'$x_1=-1$ m, $x_2=+1$ m  ·  Stretched',15,c,'middle');};setup(49,B,'State A',1);setup(519,P,'State B',-1);\\nbox(25,283,950,286);tag('2',311,'Watch the Midpoint Readings Overlap');const cfg={x:[0,6.283185307],y:[-1.2,2.8],xLabel:'Time (s)',yLabel:'Displacement (m)',xTicks:[0,2,4,6],yTicks:[-1,0,1,2]};const q=t=>.25*t;const end=2*Math.PI;const plot=(x,y)=>fig.axes([x,y,430,178],cfg);const key=(x,y,c,s)=>{fig.line([x,y],[x+22,y],c.ink,3);tx(x+30,y,s,14,c);};const f=plot(49,345);f.curve(q,0,end,T);key(98,547,T,'Midpoint $q$: A and B coincide');fig.line([507,350],[507,542],N.fill,2);tx(532,363,'The Spring Moves the Carts Equally and Oppositely',16,K,'start',true);tx(532,394,'$q=\\\\frac{x_1+x_2}{2}=0.25t$',20,T);tx(532,435,'The half-difference $r=\\\\frac{x_1-x_2}{2}$ oscillates:',16);tx(532,475,'A: $r=\\\\cos t$',18,B);tx(709,475,'B: $r=-\\\\cos t$',18,P);tx(532,514,'That motion cancels out of $q$ at every instant.',16);\\nbox(25,582,950,189);tag('3',610,'Check What the Sensor Can Recover');tx(49,643,'State order: $(q,r,\\\\dot q,\\\\dot r)$. Here $\\\\ddot q=0$ and $\\\\ddot r=-r$.',17);rule(49,662,951);tx(49,685,'Midpoint Observability Test',16,T,'start',true);tx(49,715,'$q,\\\\ \\\\dot q,\\\\ \\\\ddot q,\\\\ q^{(3)}$ give only $q$ and $\\\\dot q$.',17);tx(49,744,'Rank 2 of 4: initial $r$ and $\\\\dot r$ are invisible.',16,K,'start',true);fig.line([507,676],[507,750],N.fill,2);tx(532,685,'The Two Initial States Pass as One',16,K,'start',true);tx(532,715,'$\\\\Delta(q,r,\\\\dot q,\\\\dot r)=(0,2,0,0)$',19);tx(532,744,'Their entire difference is in the hidden motion.',16);\\nbox(25,784,950,367);tag('4',812,'Measure a Cart to Reveal the Hidden Motion');tx(49,843,'Same starts, same time scale. Cart 1 reads $x_1=q+r$, so A and B now leave different traces.',16);const alt=(x,add)=>{box(x,864,444,268,N.fill);tx(x+15,885,add?'Add a Cart 1 Sensor':'Move the Sensor to Cart 1',17,K,'start',true);const g=plot(x+5,898);if(add)g.curve(q,0,end,T);g.curve(t=>q(t)+Math.cos(t),0,end,B);g.curve(t=>q(t)-Math.cos(t),0,end,P);key(x+48,1084,B,'A: $x_1$');key(x+149,1084,P,'B: $x_1$');if(add)key(x+252,1084,T,'A and B: $q$');tx(x+15,1112,add?'Rank 4: $r=x_1-q$; slopes give both velocities.':'Rank 4: $\\\\ddot x_1=-r$; then $q=x_1-r$.',15,K,'start',true);};alt(43,false);alt(513,true);\"\n}",
+ "replyOp": "panel",
+ "replyChars": 3822,
+ "codeChars": 3652,
+ "helpers": [
+  "arrow",
+  "axes",
+  "circle",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

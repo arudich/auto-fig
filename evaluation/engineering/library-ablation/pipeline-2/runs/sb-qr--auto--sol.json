@@ -1,0 +1,109 @@
+{
+ "prompt": "sb-qr",
+ "domain": "Linear algebra",
+ "passage": "Make a storyboard that explains QR factorization of a 2×2 matrix by Gram–Schmidt, geometrically. Go step by step: the two original columns as arrows, normalizing the first, removing its shadow from the second, normalizing what is left, reading the entries of R off those steps, and checking that Q times R rebuilds the original columns. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:54:38.744347+00:00",
+ "arm": "auto",
+ "retryOf": "sb-qr--first--sol.json",
+ "defects": [
+  "The label \"$Q=[\\,q_1\\;q_2\\,]$ has perpendicular unit columns.\" is 339 units wide and 15 units high. Its frame is 308 units wide and 290 units high. The label crosses the left border by 16 units and the right border by 15 units. From where the label starts, the frame has room for 318 units, about 46 characters at this size. Make the text that short, or put it on two lines inside the frame."
+ ],
+ "softDefects": [],
+ "usage": {
+  "input_tokens": 3950,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 253,
+  "output_tokens_details": {
+   "reasoning_tokens": 146
+  },
+  "total_tokens": 4203,
+  "attribution": {
+   "items": {
+    "msg_0e3bb9e9f19ff2af016b12c61917ec87d297e43afdf9f9bf5a": {
+     "input_tokens": 2100,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 2100,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0e3bb9e9f19ff2af016b12c61c83d887d2a78d9ea1fce64c7c": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 107,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 107
+      }
+     ]
+    },
+    "rs_0e3bb9e9f19ff2af016b12c61c7ed087d2ba9e9b1c537045bc": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 146
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1848,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "QR by Gram–Schmidt: Shadow and Remainder",
+   "height": 662,
+   "program": "const B=colors.blue,T=colors.teal,O=colors.orange,P=colors.purple,N=colors.neutral,K=colors.black;\nconst m=(s,...v)=>String.raw(s,...v);\nfig.text(22,22,m`Follow the columns of $A$: the second arrow splits into a shadow and a perpendicular remainder.`,18,K,'start');\nconst titles=['Start With Two Columns','Normalize the First Column','Remove the Shadow','Normalize the Remainder','Read the Entries of R','Rebuild Both Columns'];\nconst X=[20,346,672], Y=[46,352];\nfor(let i=0;i<6;i++){const x=X[i%3],y=Y[Math.floor(i/3)];fig.rect({x,y,width:308,height:290,fill:'#fff',stroke:N.fill,rx:12});fig.circle(x+24,y+25,13,K);fig.text(x+24,y+25,''+(i+1),14,'#fff','middle','bold');fig.text(x+46,y+25,titles[i],17,K,'start','bold');fig.line([x+14,y+46],[x+294,y+46],N.fill,1);}\nconst a=[2,2], b=[1,5], s=[3,3], u=[-2,2], z=[0,0], d=Math.SQRT1_2, q=[d,d], p=[-d,d];\nfunction board(i){const x=X[i%3],y=Y[Math.floor(i/3)], at=(v)=>[x+124+25*v[0],y+202-25*v[1]];const line=(a,b,c,w)=>fig.line(at(a),at(b),c,w);for(let k=-3;k<=6;k++)line([k,-.25],[k,5.5],N.fill,1);for(let k=1;k<=5;k++)line([-3.4,k],[6.2,k],N.fill,1);line([-3.4,0],[6.2,0],N.ink,1);line([0,-.25],[0,5.5],N.ink,1);return {arr:(a,b,c)=>fig.arrow(at(a),at(b),c),dash:(a,b,c)=>fig.guide(at(a),at(b),c),line,at,tag:(a,b,t,c,align='start')=>fig.text(x+a,y+b,t,15,c,align),eq:(b,t,c=K)=>fig.text(x+154,y+b,t,16,c,'middle')};}\nfunction corner(g){const f=.28;g.line([3-f,3-f],[3-2*f,3],N.ink,1.25);g.line([3-2*f,3],[3-f,3+f],N.ink,1.25);}\nlet g=board(0);g.arr(z,a,B);g.arr(z,b,P);g.tag(185,151,m`$a_1=(2,2)$`,B);g.tag(161,76,m`$a_2=(1,5)$`,P);g.eq(235,'Both arrows start at the origin.');g.eq(262,m`$A=\\begin{pmatrix}2&1\\\\2&5\\end{pmatrix}$`);\n g=board(1);g.dash(z,a,B);g.arr(z,b,P);g.arr(z,q,B);g.tag(184,149,m`$a_1$`,B);g.tag(157,75,m`$a_2$`,P);g.tag(145,197,m`$q_1$`,B);g.eq(234,m`$\\|a_1\\|=2\\sqrt{2}$`,B);g.eq(262,m`$q_1=\\frac{a_1}{2\\sqrt{2}}$ points the same way.`,B);\n g=board(2);g.arr(z,b,P);g.arr(z,s,O);g.arr(s,b,T);corner(g);g.tag(129,77,m`$a_2$`,P,'end');g.tag(204,119,m`$u=(-2,2)$`,T);g.tag(215,152,m`$s=(3,3)$`,O);g.eq(234,m`$s=(q_1^\\top a_2)q_1=3\\sqrt{2}\\,q_1$`,O);g.eq(262,m`$u=a_2-s$ is perpendicular to $q_1$.`,T);\n g=board(3);g.dash(s,b,T);g.dash(z,u,T);g.arr(z,q,B);g.arr(z,p,T);g.tag(173,83,'Slide to the origin',T);g.tag(67,144,m`$u$`,T,'end');g.tag(99,190,m`$q_2$`,T,'end');g.tag(149,191,m`$q_1$`,B);g.eq(234,m`$\\|u\\|=2\\sqrt{2},\\qquad q_2=\\frac{u}{2\\sqrt{2}}$`,T);g.eq(265,m`$Q=[\\,q_1\\;q_2\\,]$: unit columns at 90°`);\n const x=X[1],y=Y[1];function rtext(dx,dy,t,c=K,size=16,anchor='start'){fig.text(x+dx,y+dy,t,size,c,anchor);}rtext(154,68,m`Each column gives weights on $q_1$ and $q_2$.`,K,14,'middle');rtext(136,102,m`$a_1$`,B,16,'middle');rtext(219,102,m`$a_2$`,P,16,'middle');rtext(22,151,m`$R=$`,K,20);rtext(79,132,m`$q_1$`,B,15,'middle');rtext(79,170,m`$q_2$`,T,15,'middle');fig.path([[x+110,y+115],[x+101,y+115],[x+101,y+185],[x+110,y+185]],K,'none',1.5);fig.path([[x+246,y+115],[x+255,y+115],[x+255,y+185],[x+246,y+185]],K,'none',1.5);rtext(136,132,m`$2\\sqrt{2}$`,B,19,'middle');rtext(219,132,m`$3\\sqrt{2}$`,O,19,'middle');rtext(136,170,m`$0$`,K,19,'middle');rtext(219,170,m`$2\\sqrt{2}$`,T,19,'middle');rtext(34,210,m`$2\\sqrt{2}$   First arrow’s length`,B);rtext(34,232,m`$3\\sqrt{2}$   Shadow’s length`,O);rtext(34,254,m`$2\\sqrt{2}$   Remainder’s length`,T);rtext(34,276,m`$0$          No $q_2$ needed for $a_1$`,K);\n g=board(5);g.dash(z,b,P);g.arr(z,s,O);g.arr(s,b,T);g.arr(z,a,B);corner(g);g.tag(165,76,m`$a_2$`,P);g.tag(210,121,'Remainder',T);g.tag(205,156,'Shadow',O);g.tag(91,154,m`$a_1$`,B);g.eq(224,m`$2\\sqrt{2}\\,q_1=(2,2)=a_1$`,B);g.eq(248,m`$3\\sqrt{2}\\,q_1+2\\sqrt{2}\\,q_2=(1,5)=a_2$`,P);g.eq(273,m`$QR=[\\,a_1\\;a_2\\,]=A$`);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "kept": "retry",
+ "keptReason": null,
+ "before": {
+  "hard": 1,
+  "soft": 0
+ },
+ "after": {
+  "hard": 0,
+  "soft": 0
+ },
+ "instructionChars": 8130,
+ "attempts": [],
+ "totalMs": 6028,
+ "turnMs": 53365,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"editVector\",\n  \"id\": \"main\",\n  \"edits\": [\n    {\n      \"find\": \"g.eq(265,m`$Q=[\\\\,q_1\\\\;q_2\\\\,]$ has perpendicular unit columns.`);\",\n      \"put\": \"g.eq(265,m`$Q=[\\\\,q_1\\\\;q_2\\\\,]$: unit columns at 90°`);\"\n    }\n  ]\n}",
+ "replyOp": "editVector",
+ "replyChars": 227,
+ "codeChars": 3701,
+ "helpers": []
+}

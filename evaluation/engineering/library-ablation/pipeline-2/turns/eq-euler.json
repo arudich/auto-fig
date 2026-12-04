@@ -1,0 +1,214 @@
+[
+ {
+  "type": "context",
+  "provider": "direct",
+  "model": "gpt-6.2-sol",
+  "revision": "d86094b411f3",
+  "prompt": "{\"recent\": [], \"scene\": [], \"text\": \"Make a storyboard that derives Euler's identity, e^(iπ) + 1 = 0, with pictures that motivate each step. Start from what multiplying by i does to a point on the complex plane, show why e^(iθ) moves around the unit circle, and arrive at θ = π. Use as many frames and rows as the story needs. Give each equation a picture that shows why it is true, and make each frame show what changed and why it matters.\", \"drawing_mode\": \"compact\"}",
+  "instructions": "Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a Title Case headline of at most 50 characters, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.\n\nSend one JSON object and stop: {\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Short Title Case Lesson\",\"height\":600,\"program\":\"JavaScript\"}. The renderer shows the headline above the figure, so the program starts with the evidence. Use Unicode in the headline and typeset math with $...$ in body labels.\n\nThe program draws on a canvas 1000 units wide and height units tall (180–1800). x increases rightward and y downward. w and h hold the canvas size. Colors: colors.blue, teal, orange, purple, red, neutral and black each have .ink for marks and text and .fill for tinted areas.\n\nDrawing calls. A color argument is a palette entry such as colors.orange, or its .ink or .fill.\n- fig.text(x,y,label,size,color,anchor,weight) centers the label vertically on y. anchor is \"start\", \"middle\" or \"end\". Pass weight \"bold\" for a title. A character is about 0.55·size wide. A phrase is drawn at size 14 or larger.\n- fig.textBox([left,top,width,height],text,{size,color,weight,align}) wraps and fits text inside its rectangle, centered vertically. align is left, center or right.\n- fig.line(a,b,color,width), fig.arrow(a,b,color) and the dashed fig.guide(a,b,color) join [x,y] points.\n- fig.rect({x,y,width,height,fill,stroke,rx}), fig.circle(x,y,r,color) for a disc, and fig.path(points,stroke,fill,width), where fill \"none\" leaves an open line.\n- const a=fig.box([left,top,width,height],label,color) draws a tinted rounded box with the label fitted inside, and const n=fig.node([x,y],label,color,r) a labeled circle. fig.link(a,b,color,label) draws an arrow between two boxes, nodes or points that stops at their edges, with an optional label beside it.\n- draw(tag,attrs,label) emits one literal SVG shape: path, polygon, polyline, rect, circle, ellipse, line or text.\n\nCharts: const f=fig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],title,xLabel,yLabel,xTicks,yTicks}) draws the heading, grid, ticks and axis labels inside its rectangle, which is at least 180 wide and 135 tall. It returns drawing in data coordinates: f.at(x,y) is the canvas point; f.line, f.arrow, f.guide and f.path take data points; f.curve(fn,lo,hi,color) plots a function; f.step(points,color) holds a value between events; f.band(a,b,lo,hi,fill) shades between two functions or levels. fig.frame([left,top,width,height],[xmin,xmax],[ymin,ymax]) returns the same drawing without axes.\n\nMatched views: add \"views\":[{\"label\":\"Before\"},{\"label\":\"After\"}] with two to four entries to run the program once per view, side by side under each label. Inside the program, view is the current entry, and w and h are the size of one view: w is 446, 288 or 209 for two, three or four views and h is height−36. Place every mark relative to w and h.\n\n3D: const p=fig.space3d([left,top,width,height],[[xmin,ymin,zmin],[xmax,ymax,zmax]]) is an equal-scale projection with p.at(point), p.line(a,b,color,width), p.arrow(a,b,color), p.path(points,stroke,fill) and p.label(point,text,color).\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Match key symbols to the drawing.** When a key explains unfamiliar marks, place each mark beside its short meaning. Give the key a distinct place and use consistent treatment for equivalent entries.\n- **Keep extra annotations that add evidence.** Use one shared explanation when the headings, scale, or marks already show the relationship. Add a repeated label, bracket, or inset when it helps answer an important question that the main view leaves unclear.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n- **Attach every sentence to what it explains.** Put text beside its mark, or inside one framed region with a heading. Keep a text block to two short lines. Leave no paragraph floating in open space.\n- **Give panel titles Title Case and separation.** Write each panel or chart title in Title Case. Separate neighboring titles with a frame, a rule, or clear space. Let text use the room it has.\n- **Keep compared colors far apart.** Give series or states that the reader compares clearly different colors. Never pair red with orange.\n- **Give each color one meaning.** A color names one role in a figure. Text takes that color only when it refers to that mark. Keep red for an error, a loss, or a warning.\n- **Draw computed curves smooth.** Sample a curve from a formula or simulation finely enough that no corner shows. Keep measured data at its own points.\n- **Put an event label on its moment.** Center a label for a moment on its marker line, or tie it to the line with a tick. Use a bracket for a span.\n- **Keep phrases at reading size.** Write a phrase or sentence at size 14 or larger. A single number or symbol can be smaller.\n- **Keep the headline on one line.** Write a headline of at most 50 characters.\n- **Typeset division as a fraction.** In an equation write $\\frac{a}{b}$. Use a slash only between two plain numbers, two single symbols, or units.\n- **State the worked example in plain words.** Say first what the thing is and what the reader will follow. Put each number on the part of the picture it belongs to. Keep a definition that needs symbols for the frame that uses it.\n- **Keep each equation whole and inside its frame.** Give an equation its own line inside its frame. Leave room above and below a sum, an integral or a fraction. Keep it typeset.\n",
+  "local": false,
+  "atMs": 9
+ },
+ {
+  "type": "modelText",
+  "atMs": 9734
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Euler’s Identity From a Quarter Turn",
+   "height": 1008,
+   "program": "const N=colors.neutral,K=colors.black,B=colors.blue,P=colors.purple,T=colors.teal; const W=466,H=316; function card(index,title){const X=22+(index%2)*490,Y=10+Math.floor(index/2)*334; const pt=(x,y)=>[X+x,Y+y]; fig.rect({x:X,y:Y,width:W,height:H,fill:'white',stroke:N.fill,rx:15}); const text=(x,y,s,k=16,c=K,a='middle',b)=>fig.text(X+x,Y+y,s,k,c,a,b); const line=(x,y,u,v,c=N,d=1)=>fig.line(pt(x,y),pt(u,v),c,d); const arrow=(x,y,u,v,c)=>fig.arrow(pt(x,y),pt(u,v),c); const guide=(x,y,u,v,c=N)=>fig.guide(pt(x,y),pt(u,v),c); const dot=(x,y,r,c)=>fig.circle(X+x,Y+y,r,c); const arc=(x,y,r,a,b,c,d=2)=>{const q=Array.from({length:71},(_,j)=>{const t=a+(b-a)*j/70;return pt(x+r*Math.cos(t),y-r*Math.sin(t));});fig.path(q,c,'none',d);}; const ring=(x,y,r)=>arc(x,y,r,0,2*Math.PI,N,1.3); const axes=(x,y)=>{line(67,y,397,y);line(x,59,x,237);text(407,y,'Re',14,N,'start');text(x+9,61,'Im',14,N,'start');}; const eq=(s,c=N)=>{fig.rect({x:X+20,y:Y+264,width:426,height:39,fill:c.fill,rx:8});text(233,284,s,20,K);}; const note=(s)=>text(233,246,s,15); dot(29,28,15,K);text(29,28,String(index+1),14,'white','middle','bold');text(54,28,title,21,K,'start','bold');line(20,51,446,51,N,1);return {text,line,arrow,guide,dot,arc,ring,axes,eq,note};} function tip(c,x,y,r,t,color){c.arrow(x+r*Math.cos(t-.15),y-r*Math.sin(t-.15),x+r*Math.cos(t),y-r*Math.sin(t),color);} {const c=card(0,'Multiplication by $i$');c.axes(218,175);c.arrow(218,175,300,136,B);c.arrow(218,175,179,93,P);c.dot(218,175,3,K);const a=Math.atan2(39,82);c.arc(218,175,39,a,a+Math.PI/2,P);tip(c,218,175,39,a+Math.PI/2,P);c.text(241,132,'$90°$',15,P);c.text(310,125,'$z=(x,y)$',17,B,'start');c.text(168,80,'$iz=(-y,x)$',17,P,'end');c.note('Follow one rule: a quarter turn keeps length.');c.eq('$i(x+iy)=-y+ix$');} {const c=card(1,'The Quarter Turn Gives Velocity');c.axes(198,186);c.arrow(198,186,272,141,B);c.arrow(272,141,227,67,P);c.dot(272,141,4,B);c.text(286,149,'$z(\\\\theta)=e^{i\\\\theta}$',18,B,'start');c.text(276,91,'$iz(\\\\theta)$',18,P,'start');c.line(261,148,254,137,P,1.4);c.line(254,137,265,130,P,1.4);c.note('By the chain rule, velocity is the radius turned by $i$.');c.eq('$z\\'(\\\\theta)=i\\\\,z(\\\\theta)$');} {const c=card(2,'Sideways Motion Keeps Radius');const x=211,y=149,r=74,a=.49,u=x+r*Math.cos(a),v=y-r*Math.sin(a);c.axes(x,y);c.ring(x,y,r);c.arrow(x,y,u,v,B);c.arrow(u,v,u-25,v-47,P);c.dot(u,v,4,B);c.line(u-11,v+6,u-17,v-5,P,1.4);c.line(u-17,v-5,u-6,v-11,P,1.4);c.text(252,149,'$1$',17,B);c.dot(x+r,y,4,T);c.text(299,176,'$z(0)=1$',17,T,'start');c.text(304,109,'No outward component',15,P,'start');c.note('The quarter turn makes velocity perpendicular to the radius.');c.eq('$|z(\\\\theta)|=|z(0)|=1$');} {const c=card(3,'Arc Length Becomes Angle');const x=210,y=155,r=76;c.axes(x,y);c.ring(x,y,r);c.line(x,y,x+r*Math.cos(1),y-r*Math.sin(1),B,2);c.line(x,y,x+r,y,B,2);c.arc(x,y,28,0,1,B);c.arc(x,y,r,0,1,T,4);tip(c,x,y,r,1,T);c.dot(x+r,y,4,T);c.text(294,177,'$1$  Start',15,T,'start');c.text(246,146,'$1$',15,B);c.text(304,94,'1 unit of arc',16,T,'start');c.text(166,104,'1 radian',16,B,'end');c.guide(172,111,229,135,B);c.note('The quarter turn preserves speed at 1 unit per unit of $\\\\theta$.');c.eq('$\\\\mathrm{Angle}=\\\\frac{\\\\mathrm{arc\\\\ length}}{1}=\\\\theta$',T);} {const c=card(4,'π Radians Is Half a Turn');const x=233,y=166,r=89;c.axes(x,y);c.ring(x,y,r);c.arc(x,y,r,0,Math.PI,T,4);tip(c,x,y,r,1.55,T);tip(c,x,y,r,Math.PI,T);c.dot(x+r,y,5,T);c.dot(x-r,y,5,T);c.text(x+r+12,y+22,'$1$  Start',16,T,'start');c.text(x-r-12,y+22,'$-1$  End',16,T,'end');c.text(x,111,'$\\\\pi$ units of arc',17,T);c.note('From 1, half the unit circle lands at $-1$.');c.eq('$e^{i\\\\pi}=-1$',T);} {const c=card(5,'Adding One Returns to Zero');const y=169; c.arrow(69,y,399,y,N);c.text(404,y,'Re',14,N,'start');for(const [x,s] of [[121,'$-1$'],[233,'$0$'],[345,'$1$']]){c.line(x,y-5,x,y+5,N);c.text(x,194,s,18,x===345?N:K);}c.dot(121,y,5,T);c.dot(233,y,5,T);c.guide(121,121,121,161,T);c.guide(233,121,233,161,T);c.arrow(121,120,233,120,T);c.text(177,101,'$+1$',19,T,'middle','bold');c.text(121,218,'Half-Turn Endpoint',14,T);c.text(233,218,'Origin',14,T);c.note('Move one unit right from the half-turn endpoint.');c.eq('$e^{i\\\\pi}+1=0$',T);}",
+   "title": ""
+  },
+  "renderMs": 339.6517500000016,
+  "atMs": 45254
+ },
+ {
+  "type": "retry",
+  "hard": [],
+  "soft": [
+   "A line or curve passes through the label \"Follow one rule: a quarter turn keeps length.\". Move the label off the line.",
+   "A line or curve passes through the label \"The quarter turn makes velocity perpendicular to the radius.\". Move the label off the line."
+  ],
+  "state": "started",
+  "atMs": 45273
+ },
+ {
+  "type": "modelText",
+  "atMs": 47397
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Euler’s Identity From a Quarter Turn",
+   "height": 1008,
+   "program": "const N=colors.neutral,K=colors.black,B=colors.blue,P=colors.purple,T=colors.teal; const W=466,H=316; function card(index,title){const X=22+(index%2)*490,Y=10+Math.floor(index/2)*334; const pt=(x,y)=>[X+x,Y+y]; fig.rect({x:X,y:Y,width:W,height:H,fill:'white',stroke:N.fill,rx:15}); const text=(x,y,s,k=16,c=K,a='middle',b)=>fig.text(X+x,Y+y,s,k,c,a,b); const line=(x,y,u,v,c=N,d=1)=>fig.line(pt(x,y),pt(u,v),c,d); const arrow=(x,y,u,v,c)=>fig.arrow(pt(x,y),pt(u,v),c); const guide=(x,y,u,v,c=N)=>fig.guide(pt(x,y),pt(u,v),c); const dot=(x,y,r,c)=>fig.circle(X+x,Y+y,r,c); const arc=(x,y,r,a,b,c,d=2)=>{const q=Array.from({length:71},(_,j)=>{const t=a+(b-a)*j/70;return pt(x+r*Math.cos(t),y-r*Math.sin(t));});fig.path(q,c,'none',d);}; const ring=(x,y,r)=>arc(x,y,r,0,2*Math.PI,N,1.3); const axes=(x,y)=>{line(67,y,397,y);line(x,59,x,237);text(407,y,'Re',14,N,'start');text(x+9,61,'Im',14,N,'start');}; const eq=(s,c=N)=>{fig.rect({x:X+20,y:Y+264,width:426,height:39,fill:c.fill,rx:8});text(233,284,s,20,K);}; const note=(s)=>text(233,246,s,15); dot(29,28,15,K);text(29,28,String(index+1),14,'white','middle','bold');text(54,28,title,21,K,'start','bold');line(20,51,446,51,N,1);return {text,line,arrow,guide,dot,arc,ring,axes,eq,note};} function tip(c,x,y,r,t,color){c.arrow(x+r*Math.cos(t-.15),y-r*Math.sin(t-.15),x+r*Math.cos(t),y-r*Math.sin(t),color);} {const c=card(0,'Multiplication by $i$');c.axes(218,175);c.arrow(218,175,300,136,B);c.arrow(218,175,179,93,P);c.dot(218,175,3,K);const a=Math.atan2(39,82);c.arc(218,175,39,a,a+Math.PI/2,P);tip(c,218,175,39,a+Math.PI/2,P);c.text(241,132,'$90°$',15,P);c.text(310,125,'$z=(x,y)$',17,B,'start');c.text(168,80,'$iz=(-y,x)$',17,P,'end');c.text(233,251,'Follow one rule: a quarter turn keeps length.',15);c.eq('$i(x+iy)=-y+ix$');} {const c=card(1,'The Quarter Turn Gives Velocity');c.axes(198,186);c.arrow(198,186,272,141,B);c.arrow(272,141,227,67,P);c.dot(272,141,4,B);c.text(286,149,'$z(\\\\theta)=e^{i\\\\theta}$',18,B,'start');c.text(276,91,'$iz(\\\\theta)$',18,P,'start');c.line(261,148,254,137,P,1.4);c.line(254,137,265,130,P,1.4);c.note('By the chain rule, velocity is the radius turned by $i$.');c.eq('$z\\'(\\\\theta)=i\\\\,z(\\\\theta)$');} {const c=card(2,'Sideways Motion Keeps Radius');const x=211,y=149,r=74,a=.49,u=x+r*Math.cos(a),v=y-r*Math.sin(a);c.axes(x,y);c.ring(x,y,r);c.arrow(x,y,u,v,B);c.arrow(u,v,u-25,v-47,P);c.dot(u,v,4,B);c.line(u-11,v+6,u-17,v-5,P,1.4);c.line(u-17,v-5,u-6,v-11,P,1.4);c.text(252,149,'$1$',17,B);c.dot(x+r,y,4,T);c.text(299,176,'$z(0)=1$',17,T,'start');c.text(304,109,'No outward component',15,P,'start');c.text(233,251,'The quarter turn makes velocity perpendicular to the radius.',15);c.eq('$|z(\\\\theta)|=|z(0)|=1$');} {const c=card(3,'Arc Length Becomes Angle');const x=210,y=155,r=76;c.axes(x,y);c.ring(x,y,r);c.line(x,y,x+r*Math.cos(1),y-r*Math.sin(1),B,2);c.line(x,y,x+r,y,B,2);c.arc(x,y,28,0,1,B);c.arc(x,y,r,0,1,T,4);tip(c,x,y,r,1,T);c.dot(x+r,y,4,T);c.text(294,177,'$1$  Start',15,T,'start');c.text(246,146,'$1$',15,B);c.text(304,94,'1 unit of arc',16,T,'start');c.text(166,104,'1 radian',16,B,'end');c.guide(172,111,229,135,B);c.note('The quarter turn preserves speed at 1 unit per unit of $\\\\theta$.');c.eq('$\\\\mathrm{Angle}=\\\\frac{\\\\mathrm{arc\\\\ length}}{1}=\\\\theta$',T);} {const c=card(4,'π Radians Is Half a Turn');const x=233,y=166,r=89;c.axes(x,y);c.ring(x,y,r);c.arc(x,y,r,0,Math.PI,T,4);tip(c,x,y,r,1.55,T);tip(c,x,y,r,Math.PI,T);c.dot(x+r,y,5,T);c.dot(x-r,y,5,T);c.text(x+r+12,y+22,'$1$  Start',16,T,'start');c.text(x-r-12,y+22,'$-1$  End',16,T,'end');c.text(x,111,'$\\\\pi$ units of arc',17,T);c.note('From 1, half the unit circle lands at $-1$.');c.eq('$e^{i\\\\pi}=-1$',T);} {const c=card(5,'Adding One Returns to Zero');const y=169; c.arrow(69,y,399,y,N);c.text(404,y,'Re',14,N,'start');for(const [x,s] of [[121,'$-1$'],[233,'$0$'],[345,'$1$']]){c.line(x,y-5,x,y+5,N);c.text(x,194,s,18,x===345?N:K);}c.dot(121,y,5,T);c.dot(233,y,5,T);c.guide(121,121,121,161,T);c.guide(233,121,233,161,T);c.arrow(121,120,233,120,T);c.text(177,101,'$+1$',19,T,'middle','bold');c.text(121,218,'Half-Turn Endpoint',14,T);c.text(233,218,'Origin',14,T);c.note('Move one unit right from the half-turn endpoint.');c.eq('$e^{i\\\\pi}+1=0$',T);}",
+   "title": ""
+  },
+  "renderMs": 172.16016699999415,
+  "redraw": true,
+  "atMs": 50088
+ },
+ {
+  "type": "retry",
+  "hard": [],
+  "soft": [
+   "A line or curve passes through the label \"Follow one rule: a quarter turn keeps length.\". Move the label off the line.",
+   "A line or curve passes through the label \"The quarter turn makes velocity perpendicular to the radius.\". Move the label off the line."
+  ],
+  "state": "finished",
+  "kept": "retry",
+  "usage": {
+   "input_tokens": 3839,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 175,
+   "output_tokens_details": {
+    "reasoning_tokens": 46
+   },
+   "total_tokens": 4014,
+   "attribution": {
+    "items": {
+     "msg_0a8191b570754650016b12c5b7c56087d29c80dfd7a258e2ab": {
+      "input_tokens": 1989,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 1989,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_0a8191b570754650016b12c5b97c3487d29305018d4984a679": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 129,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 129
+       }
+      ]
+     },
+     "rs_0a8191b570754650016b12c5b97c3887d2959e916e493d93f2": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 46
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1848,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "before": {
+   "hard": 0,
+   "soft": 2
+  },
+  "after": {
+   "hard": 0,
+   "soft": 0
+  },
+  "prompt": "{\"recent\": [\"A line or curve passes through the label \\\"Follow one rule: a quarter turn keeps length.\\\". Move the label off the line.\", \"A line or curve passes through the label \\\"The quarter turn makes velocity perpendicular to the radius.\\\". Move the label off the line.\"], \"scene\": [{\"op\": \"panel\", \"id\": \"main\", \"kind\": \"vector\", \"headline\": \"Euler’s Identity From a Quarter Turn\", \"height\": 1008, \"program\": \"const N=colors.neutral,K=colors.black,B=colors.blue,P=colors.purple,T=colors.teal; const W=466,H=316; function card(index,title){const X=22+(index%2)*490,Y=10+Math.floor(index/2)*334; const pt=(x,y)=>[X+x,Y+y]; fig.rect({x:X,y:Y,width:W,height:H,fill:'white',stroke:N.fill,rx:15}); const text=(x,y,s,k=16,c=K,a='middle',b)=>fig.text(X+x,Y+y,s,k,c,a,b); const line=(x,y,u,v,c=N,d=1)=>fig.line(pt(x,y),pt(u,v),c,d); const arrow=(x,y,u,v,c)=>fig.arrow(pt(x,y),pt(u,v),c); const guide=(x,y,u,v,c=N)=>fig.guide(pt(x,y),pt(u,v),c); const dot=(x,y,r,c)=>fig.circle(X+x,Y+y,r,c); const arc=(x,y,r,a,b,c,d=2)=>{const q=Array.from({length:71},(_,j)=>{const t=a+(b-a)*j/70;return pt(x+r*Math.cos(t),y-r*Math.sin(t));});fig.path(q,c,'none',d);}; const ring=(x,y,r)=>arc(x,y,r,0,2*Math.PI,N,1.3); const axes=(x,y)=>{line(67,y,397,y);line(x,59,x,237);text(407,y,'Re',14,N,'start');text(x+9,61,'Im',14,N,'start');}; const eq=(s,c=N)=>{fig.rect({x:X+20,y:Y+264,width:426,height:39,fill:c.fill,rx:8});text(233,284,s,20,K);}; const note=(s)=>text(233,246,s,15); dot(29,28,15,K);text(29,28,String(index+1),14,'white','middle','bold');text(54,28,title,21,K,'start','bold');line(20,51,446,51,N,1);return {text,line,arrow,guide,dot,arc,ring,axes,eq,note};} function tip(c,x,y,r,t,color){c.arrow(x+r*Math.cos(t-.15),y-r*Math.sin(t-.15),x+r*Math.cos(t),y-r*Math.sin(t),color);} {const c=card(0,'Multiplication by $i$');c.axes(218,175);c.arrow(218,175,300,136,B);c.arrow(218,175,179,93,P);c.dot(218,175,3,K);const a=Math.atan2(39,82);c.arc(218,175,39,a,a+Math.PI/2,P);tip(c,218,175,39,a+Math.PI/2,P);c.text(241,132,'$90°$',15,P);c.text(310,125,'$z=(x,y)$',17,B,'start');c.text(168,80,'$iz=(-y,x)$',17,P,'end');c.note('Follow one rule: a quarter turn keeps length.');c.eq('$i(x+iy)=-y+ix$');} {const c=card(1,'The Quarter Turn Gives Velocity');c.axes(198,186);c.arrow(198,186,272,141,B);c.arrow(272,141,227,67,P);c.dot(272,141,4,B);c.text(286,149,'$z(\\\\\\\\theta)=e^{i\\\\\\\\theta}$',18,B,'start');c.text(276,91,'$iz(\\\\\\\\theta)$',18,P,'start');c.line(261,148,254,137,P,1.4);c.line(254,137,265,130,P,1.4);c.note('By the chain rule, velocity is the radius turned by $i$.');c.eq('$z\\\\'(\\\\\\\\theta)=i\\\\\\\\,z(\\\\\\\\theta)$');} {const c=card(2,'Sideways Motion Keeps Radius');const x=211,y=149,r=74,a=.49,u=x+r*Math.cos(a),v=y-r*Math.sin(a);c.axes(x,y);c.ring(x,y,r);c.arrow(x,y,u,v,B);c.arrow(u,v,u-25,v-47,P);c.dot(u,v,4,B);c.line(u-11,v+6,u-17,v-5,P,1.4);c.line(u-17,v-5,u-6,v-11,P,1.4);c.text(252,149,'$1$',17,B);c.dot(x+r,y,4,T);c.text(299,176,'$z(0)=1$',17,T,'start');c.text(304,109,'No outward component',15,P,'start');c.note('The quarter turn makes velocity perpendicular to the radius.');c.eq('$|z(\\\\\\\\theta)|=|z(0)|=1$');} {const c=card(3,'Arc Length Becomes Angle');const x=210,y=155,r=76;c.axes(x,y);c.ring(x,y,r);c.line(x,y,x+r*Math.cos(1),y-r*Math.sin(1),B,2);c.line(x,y,x+r,y,B,2);c.arc(x,y,28,0,1,B);c.arc(x,y,r,0,1,T,4);tip(c,x,y,r,1,T);c.dot(x+r,y,4,T);c.text(294,177,'$1$  Start',15,T,'start');c.text(246,146,'$1$',15,B);c.text(304,94,'1 unit of arc',16,T,'start');c.text(166,104,'1 radian',16,B,'end');c.guide(172,111,229,135,B);c.note('The quarter turn preserves speed at 1 unit per unit of $\\\\\\\\theta$.');c.eq('$\\\\\\\\mathrm{Angle}=\\\\\\\\frac{\\\\\\\\mathrm{arc\\\\\\\\ length}}{1}=\\\\\\\\theta$',T);} {const c=card(4,'π Radians Is Half a Turn');const x=233,y=166,r=89;c.axes(x,y);c.ring(x,y,r);c.arc(x,y,r,0,Math.PI,T,4);tip(c,x,y,r,1.55,T);tip(c,x,y,r,Math.PI,T);c.dot(x+r,y,5,T);c.dot(x-r,y,5,T);c.text(x+r+12,y+22,'$1$  Start',16,T,'start');c.text(x-r-12,y+22,'$-1$  End',16,T,'end');c.text(x,111,'$\\\\\\\\pi$ units of arc',17,T);c.note('From 1, half the unit circle lands at $-1$.');c.eq('$e^{i\\\\\\\\pi}=-1$',T);} {const c=card(5,'Adding One Returns to Zero');const y=169; c.arrow(69,y,399,y,N);c.text(404,y,'Re',14,N,'start');for(const [x,s] of [[121,'$-1$'],[233,'$0$'],[345,'$1$']]){c.line(x,y-5,x,y+5,N);c.text(x,194,s,18,x===345?N:K);}c.dot(121,y,5,T);c.dot(233,y,5,T);c.guide(121,121,121,161,T);c.guide(233,121,233,161,T);c.arrow(121,120,233,120,T);c.text(177,101,'$+1$',19,T,'middle','bold');c.text(121,218,'Half-Turn Endpoint',14,T);c.text(233,218,'Origin',14,T);c.note('Move one unit right from the half-turn endpoint.');c.eq('$e^{i\\\\\\\\pi}+1=0$',T);}\", \"title\": \"\"}], \"text\": \"The machine check found the defects listed in recent. Correct them and send the complete figure again. Keep the parts that work.\", \"originalObjective\": \"Make a storyboard that derives Euler's identity, e^(iπ) + 1 = 0, with pictures that motivate each step. Start from what multiplying by i does to a point on the complex plane, show why e^(iθ) moves around the unit circle, and arrive at θ = π. Use as many frames and rows as the story needs. Give each equation a picture that shows why it is true, and make each frame show what changed and why it matters.\", \"drawing_mode\": \"compact\"}",
+  "output": "{\n  \"op\": \"editVector\",\n  \"id\": \"main\",\n  \"edits\": [\n    {\n      \"find\": \"c.note('Follow one rule: a quarter turn keeps length.');\",\n      \"put\": \"c.text(233,251,'Follow one rule: a quarter turn keeps length.',15);\"\n    },\n    {\n      \"find\": \"c.note('The quarter turn makes velocity perpendicular to the radius.');\",\n      \"put\": \"c.text(233,251,'The quarter turn makes velocity perpendicular to the radius.',15);\"\n    }\n  ]\n}",
+  "atMs": 50089
+ },
+ {
+  "type": "done",
+  "charsPerSecond": 122,
+  "atMs": 50089
+ },
+ {
+  "type": "record",
+  "output": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Euler’s Identity From a Quarter Turn\",\"height\":1008,\"program\":\"const N=colors.neutral,K=colors.black,B=colors.blue,P=colors.purple,T=colors.teal; const W=466,H=316; function card(index,title){const X=22+(index%2)*490,Y=10+Math.floor(index/2)*334; const pt=(x,y)=>[X+x,Y+y]; fig.rect({x:X,y:Y,width:W,height:H,fill:'white',stroke:N.fill,rx:15}); const text=(x,y,s,k=16,c=K,a='middle',b)=>fig.text(X+x,Y+y,s,k,c,a,b); const line=(x,y,u,v,c=N,d=1)=>fig.line(pt(x,y),pt(u,v),c,d); const arrow=(x,y,u,v,c)=>fig.arrow(pt(x,y),pt(u,v),c); const guide=(x,y,u,v,c=N)=>fig.guide(pt(x,y),pt(u,v),c); const dot=(x,y,r,c)=>fig.circle(X+x,Y+y,r,c); const arc=(x,y,r,a,b,c,d=2)=>{const q=Array.from({length:71},(_,j)=>{const t=a+(b-a)*j/70;return pt(x+r*Math.cos(t),y-r*Math.sin(t));});fig.path(q,c,'none',d);}; const ring=(x,y,r)=>arc(x,y,r,0,2*Math.PI,N,1.3); const axes=(x,y)=>{line(67,y,397,y);line(x,59,x,237);text(407,y,'Re',14,N,'start');text(x+9,61,'Im',14,N,'start');}; const eq=(s,c=N)=>{fig.rect({x:X+20,y:Y+264,width:426,height:39,fill:c.fill,rx:8});text(233,284,s,20,K);}; const note=(s)=>text(233,246,s,15); dot(29,28,15,K);text(29,28,String(index+1),14,'white','middle','bold');text(54,28,title,21,K,'start','bold');line(20,51,446,51,N,1);return {text,line,arrow,guide,dot,arc,ring,axes,eq,note};} function tip(c,x,y,r,t,color){c.arrow(x+r*Math.cos(t-.15),y-r*Math.sin(t-.15),x+r*Math.cos(t),y-r*Math.sin(t),color);} {const c=card(0,'Multiplication by $i$');c.axes(218,175);c.arrow(218,175,300,136,B);c.arrow(218,175,179,93,P);c.dot(218,175,3,K);const a=Math.atan2(39,82);c.arc(218,175,39,a,a+Math.PI/2,P);tip(c,218,175,39,a+Math.PI/2,P);c.text(241,132,'$90°$',15,P);c.text(310,125,'$z=(x,y)$',17,B,'start');c.text(168,80,'$iz=(-y,x)$',17,P,'end');c.note('Follow one rule: a quarter turn keeps length.');c.eq('$i(x+iy)=-y+ix$');} {const c=card(1,'The Quarter Turn Gives Velocity');c.axes(198,186);c.arrow(198,186,272,141,B);c.arrow(272,141,227,67,P);c.dot(272,141,4,B);c.text(286,149,'$z(\\\\\\\\theta)=e^{i\\\\\\\\theta}$',18,B,'start');c.text(276,91,'$iz(\\\\\\\\theta)$',18,P,'start');c.line(261,148,254,137,P,1.4);c.line(254,137,265,130,P,1.4);c.note('By the chain rule, velocity is the radius turned by $i$.');c.eq('$z\\\\'(\\\\\\\\theta)=i\\\\\\\\,z(\\\\\\\\theta)$');} {const c=card(2,'Sideways Motion Keeps Radius');const x=211,y=149,r=74,a=.49,u=x+r*Math.cos(a),v=y-r*Math.sin(a);c.axes(x,y);c.ring(x,y,r);c.arrow(x,y,u,v,B);c.arrow(u,v,u-25,v-47,P);c.dot(u,v,4,B);c.line(u-11,v+6,u-17,v-5,P,1.4);c.line(u-17,v-5,u-6,v-11,P,1.4);c.text(252,149,'$1$',17,B);c.dot(x+r,y,4,T);c.text(299,176,'$z(0)=1$',17,T,'start');c.text(304,109,'No outward component',15,P,'start');c.note('The quarter turn makes velocity perpendicular to the radius.');c.eq('$|z(\\\\\\\\theta)|=|z(0)|=1$');} {const c=card(3,'Arc Length Becomes Angle');const x=210,y=155,r=76;c.axes(x,y);c.ring(x,y,r);c.line(x,y,x+r*Math.cos(1),y-r*Math.sin(1),B,2);c.line(x,y,x+r,y,B,2);c.arc(x,y,28,0,1,B);c.arc(x,y,r,0,1,T,4);tip(c,x,y,r,1,T);c.dot(x+r,y,4,T);c.text(294,177,'$1$  Start',15,T,'start');c.text(246,146,'$1$',15,B);c.text(304,94,'1 unit of arc',16,T,'start');c.text(166,104,'1 radian',16,B,'end');c.guide(172,111,229,135,B);c.note('The quarter turn preserves speed at 1 unit per unit of $\\\\\\\\theta$.');c.eq('$\\\\\\\\mathrm{Angle}=\\\\\\\\frac{\\\\\\\\mathrm{arc\\\\\\\\ length}}{1}=\\\\\\\\theta$',T);} {const c=card(4,'π Radians Is Half a Turn');const x=233,y=166,r=89;c.axes(x,y);c.ring(x,y,r);c.arc(x,y,r,0,Math.PI,T,4);tip(c,x,y,r,1.55,T);tip(c,x,y,r,Math.PI,T);c.dot(x+r,y,5,T);c.dot(x-r,y,5,T);c.text(x+r+12,y+22,'$1$  Start',16,T,'start');c.text(x-r-12,y+22,'$-1$  End',16,T,'end');c.text(x,111,'$\\\\\\\\pi$ units of arc',17,T);c.note('From 1, half the unit circle lands at $-1$.');c.eq('$e^{i\\\\\\\\pi}=-1$',T);} {const c=card(5,'Adding One Returns to Zero');const y=169; c.arrow(69,y,399,y,N);c.text(404,y,'Re',14,N,'start');for(const [x,s] of [[121,'$-1$'],[233,'$0$'],[345,'$1$']]){c.line(x,y-5,x,y+5,N);c.text(x,194,s,18,x===345?N:K);}c.dot(121,y,5,T);c.dot(233,y,5,T);c.guide(121,121,121,161,T);c.guide(233,121,233,161,T);c.arrow(121,120,233,120,T);c.text(177,101,'$+1$',19,T,'middle','bold');c.text(121,218,'Half-Turn Endpoint',14,T);c.text(233,218,'Origin',14,T);c.note('Move one unit right from the half-turn endpoint.');c.eq('$e^{i\\\\\\\\pi}+1=0$',T);}\"}",
+  "usage": {
+   "input_tokens": 1642,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 2194,
+   "output_tokens_details": {
+    "reasoning_tokens": 421
+   },
+   "total_tokens": 3836,
+   "attribution": {
+    "items": {
+     "msg_0afb00e190a004ae016b12c58a848c87d29978a0e4b45baf5a": {
+      "input_tokens": 121,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 121,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_0afb00e190a004ae016b12c593cb4c87d29b9c530b3bc0e736": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1773,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 1773
+       }
+      ]
+     },
+     "rs_0afb00e190a004ae016b12c593a26887d2ad3da9656e454cbe": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 421
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1519,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "atMs": 50089
+ }
+]

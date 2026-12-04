@@ -1,0 +1,105 @@
+{
+ "prompt": "rank-one",
+ "domain": "Linear algebra",
+ "passage": "What can one outer product represent in an image?",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:56:48.638678+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1554,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1557,
+  "output_tokens_details": {
+   "reasoning_tokens": 681
+  },
+  "total_tokens": 3111,
+  "attribution": {
+   "items": {
+    "msg_0509a9cadb4d70eb016b12c680b2f087d299238b0a79941c56": {
+     "input_tokens": 33,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 33,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0509a9cadb4d70eb016b12c68f052c87d2934f9410cb42dd92": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 876,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 876
+      }
+     ]
+    },
+    "rs_0509a9cadb4d70eb016b12c68b998c87d286dcbe5f6857b109": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_0509a9cadb4d70eb016b12c68f053087d283b2f531d07eb1b4": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 165
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "One Outer Product, One Image Layer",
+   "height": 550,
+   "program": "const X=432,Y=191,s=54; const u=[0,.25,1,.5,0],v=[0,.5,1,.5,0]; const blue=colors.blue,teal=colors.teal,orange=colors.orange,black=colors.black,neutral=colors.neutral; const gray=t=>{const n=Math.round(255*t);return `rgb(${n},${n},${n})`;}; const value=t=>`$${t}$`; fig.text(52,33,'A Grayscale Spot',24,black,'start','bold'); fig.text(52,65,'Follow the half-strength row from its gain to its pixels.',18,black,'start'); fig.text(567,105,'Horizontal Profile $v$',18,blue,'middle','bold'); fig.text(375,155,'Row Gain $u$',17,teal,'middle','bold'); for(let j=0;j<5;j++){fig.rect({x:X+j*s+2,y:125,width:s-4,height:37,fill:blue.fill,rx:5});fig.text(X+(j+.5)*s,144,value(v[j]),17,blue,'middle');} fig.arrow([567,168],[567,184],blue); for(let i=0;i<5;i++){const yy=Y+i*s;fig.rect({x:347,y:yy+6,width:56,height:42,fill:teal.fill,stroke:i===3?orange.ink:'none',rx:5});fig.text(375,yy+s/2,value(u[i]),17,teal,'middle',i===3?'bold':undefined);for(let j=0;j<5;j++){fig.rect({x:X+j*s,y:yy,width:s,height:s,fill:gray(u[i]*v[j])});}} fig.rect({x:X,y:Y,width:5*s,height:5*s,fill:'none',stroke:neutral.ink}); for(let k=1;k<5;k++){fig.line([X+k*s,Y],[X+k*s,Y+5*s],'#747474',0.65);fig.line([X,Y+k*s],[X+5*s,Y+k*s],'#747474',0.65);} const row=Y+3.5*s; fig.arrow([407,row],[428,row],orange); draw('rect',{x:X-1,y:Y+3*s+1,width:5*s+2,height:s-2,fill:'none',stroke:orange.ink,'stroke-width':3}); fig.line([X+5*s+2,row],[727,row],orange,2); fig.rect({x:727,y:335,width:238,height:112,fill:orange.fill,rx:9}); fig.text(745,358,'Half-Strength Row',17,orange,'start','bold'); fig.text(745,386,'Half as bright at every column:',15,black,'start'); fig.text(745,417,'$0.5v^{\\mathsf{T}}=[0,0.25,0.5,0.25,0]$',17,black,'start'); fig.text(52,244,'Pixel Brightness',18,black,'start','bold'); for(const [k,t] of [0,.5,1].entries()){fig.rect({x:52+k*58,y:265,width:58,height:23,fill:gray(t),stroke:neutral.ink});fig.text(81+k*58,306,value(t),15,black,'middle');} fig.rect({x:52,y:484,width:913,height:50,fill:neutral.fill,rx:8}); fig.text(72,509,'$I=uv^{\\mathsf{T}}\\qquad I_{ij}=u_i v_j$',20,black,'start'); fig.line([342,496],[342,522],neutral,1); fig.text(364,509,'Every row is the same horizontal profile scaled by its row gain.',17,black,'start');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 14693,
+ "totalMs": 32288,
+ "state": "finished",
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"One Outer Product, One Image Layer\",\"height\":550,\"program\":\"const X=432,Y=191,s=54; const u=[0,.25,1,.5,0],v=[0,.5,1,.5,0]; const blue=colors.blue,teal=colors.teal,orange=colors.orange,black=colors.black,neutral=colors.neutral; const gray=t=>{const n=Math.round(255*t);return `rgb(${n},${n},${n})`;}; const value=t=>`$${t}$`; fig.text(52,33,'A Grayscale Spot',24,black,'start','bold'); fig.text(52,65,'Follow the half-strength row from its gain to its pixels.',18,black,'start'); fig.text(567,105,'Horizontal Profile $v$',18,blue,'middle','bold'); fig.text(375,155,'Row Gain $u$',17,teal,'middle','bold'); for(let j=0;j<5;j++){fig.rect({x:X+j*s+2,y:125,width:s-4,height:37,fill:blue.fill,rx:5});fig.text(X+(j+.5)*s,144,value(v[j]),17,blue,'middle');} fig.arrow([567,168],[567,184],blue); for(let i=0;i<5;i++){const yy=Y+i*s;fig.rect({x:347,y:yy+6,width:56,height:42,fill:teal.fill,stroke:i===3?orange.ink:'none',rx:5});fig.text(375,yy+s/2,value(u[i]),17,teal,'middle',i===3?'bold':undefined);for(let j=0;j<5;j++){fig.rect({x:X+j*s,y:yy,width:s,height:s,fill:gray(u[i]*v[j])});}} fig.rect({x:X,y:Y,width:5*s,height:5*s,fill:'none',stroke:neutral.ink}); for(let k=1;k<5;k++){fig.line([X+k*s,Y],[X+k*s,Y+5*s],'#747474',0.65);fig.line([X,Y+k*s],[X+5*s,Y+k*s],'#747474',0.65);} const row=Y+3.5*s; fig.arrow([407,row],[428,row],orange); draw('rect',{x:X-1,y:Y+3*s+1,width:5*s+2,height:s-2,fill:'none',stroke:orange.ink,'stroke-width':3}); fig.line([X+5*s+2,row],[727,row],orange,2); fig.rect({x:727,y:335,width:238,height:112,fill:orange.fill,rx:9}); fig.text(745,358,'Half-Strength Row',17,orange,'start','bold'); fig.text(745,386,'Half as bright at every column:',15,black,'start'); fig.text(745,417,'$0.5v^{\\\\mathsf{T}}=[0,0.25,0.5,0.25,0]$',17,black,'start'); fig.text(52,244,'Pixel Brightness',18,black,'start','bold'); for(const [k,t] of [0,.5,1].entries()){fig.rect({x:52+k*58,y:265,width:58,height:23,fill:gray(t),stroke:neutral.ink});fig.text(81+k*58,306,value(t),15,black,'middle');} fig.rect({x:52,y:484,width:913,height:50,fill:neutral.fill,rx:8}); fig.text(72,509,'$I=uv^{\\\\mathsf{T}}\\\\qquad I_{ij}=u_i v_j$',20,black,'start'); fig.line([342,496],[342,522],neutral,1); fig.text(364,509,'Every row is the same horizontal profile scaled by its row gain.',17,black,'start');\"}",
+ "replyOp": "panel",
+ "replyChars": 2334,
+ "codeChars": 2215,
+ "helpers": [
+  "arrow",
+  "line",
+  "rect",
+  "text"
+ ]
+}

@@ -1,0 +1,212 @@
+[
+ {
+  "type": "context",
+  "provider": "direct",
+  "model": "gpt-6.2-sol",
+  "revision": "d86094b411f3",
+  "prompt": "{\"recent\": [], \"scene\": [], \"text\": \"Make a storyboard that explains QR factorization of a 2×2 matrix by Gram–Schmidt, geometrically. Go step by step: the two original columns as arrows, normalizing the first, removing its shadow from the second, normalizing what is left, reading the entries of R off those steps, and checking that Q times R rebuilds the original columns. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.\", \"drawing_mode\": \"compact\"}",
+  "instructions": "Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a Title Case headline of at most 50 characters, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.\n\nSend one JSON object and stop: {\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Short Title Case Lesson\",\"height\":600,\"program\":\"JavaScript\"}. The renderer shows the headline above the figure, so the program starts with the evidence. Use Unicode in the headline and typeset math with $...$ in body labels.\n\nThe program draws on a canvas 1000 units wide and height units tall (180–1800). x increases rightward and y downward. w and h hold the canvas size. Colors: colors.blue, teal, orange, purple, red, neutral and black each have .ink for marks and text and .fill for tinted areas.\n\nDrawing calls. A color argument is a palette entry such as colors.orange, or its .ink or .fill.\n- fig.text(x,y,label,size,color,anchor,weight) centers the label vertically on y. anchor is \"start\", \"middle\" or \"end\". Pass weight \"bold\" for a title. A character is about 0.55·size wide. A phrase is drawn at size 14 or larger.\n- fig.textBox([left,top,width,height],text,{size,color,weight,align}) wraps and fits text inside its rectangle, centered vertically. align is left, center or right.\n- fig.line(a,b,color,width), fig.arrow(a,b,color) and the dashed fig.guide(a,b,color) join [x,y] points.\n- fig.rect({x,y,width,height,fill,stroke,rx}), fig.circle(x,y,r,color) for a disc, and fig.path(points,stroke,fill,width), where fill \"none\" leaves an open line.\n- const a=fig.box([left,top,width,height],label,color) draws a tinted rounded box with the label fitted inside, and const n=fig.node([x,y],label,color,r) a labeled circle. fig.link(a,b,color,label) draws an arrow between two boxes, nodes or points that stops at their edges, with an optional label beside it.\n- draw(tag,attrs,label) emits one literal SVG shape: path, polygon, polyline, rect, circle, ellipse, line or text.\n\nCharts: const f=fig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],title,xLabel,yLabel,xTicks,yTicks}) draws the heading, grid, ticks and axis labels inside its rectangle, which is at least 180 wide and 135 tall. It returns drawing in data coordinates: f.at(x,y) is the canvas point; f.line, f.arrow, f.guide and f.path take data points; f.curve(fn,lo,hi,color) plots a function; f.step(points,color) holds a value between events; f.band(a,b,lo,hi,fill) shades between two functions or levels. fig.frame([left,top,width,height],[xmin,xmax],[ymin,ymax]) returns the same drawing without axes.\n\nMatched views: add \"views\":[{\"label\":\"Before\"},{\"label\":\"After\"}] with two to four entries to run the program once per view, side by side under each label. Inside the program, view is the current entry, and w and h are the size of one view: w is 446, 288 or 209 for two, three or four views and h is height−36. Place every mark relative to w and h.\n\n3D: const p=fig.space3d([left,top,width,height],[[xmin,ymin,zmin],[xmax,ymax,zmax]]) is an equal-scale projection with p.at(point), p.line(a,b,color,width), p.arrow(a,b,color), p.path(points,stroke,fill) and p.label(point,text,color).\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Match key symbols to the drawing.** When a key explains unfamiliar marks, place each mark beside its short meaning. Give the key a distinct place and use consistent treatment for equivalent entries.\n- **Keep extra annotations that add evidence.** Use one shared explanation when the headings, scale, or marks already show the relationship. Add a repeated label, bracket, or inset when it helps answer an important question that the main view leaves unclear.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n- **Attach every sentence to what it explains.** Put text beside its mark, or inside one framed region with a heading. Keep a text block to two short lines. Leave no paragraph floating in open space.\n- **Give panel titles Title Case and separation.** Write each panel or chart title in Title Case. Separate neighboring titles with a frame, a rule, or clear space. Let text use the room it has.\n- **Keep compared colors far apart.** Give series or states that the reader compares clearly different colors. Never pair red with orange.\n- **Give each color one meaning.** A color names one role in a figure. Text takes that color only when it refers to that mark. Keep red for an error, a loss, or a warning.\n- **Draw computed curves smooth.** Sample a curve from a formula or simulation finely enough that no corner shows. Keep measured data at its own points.\n- **Put an event label on its moment.** Center a label for a moment on its marker line, or tie it to the line with a tick. Use a bracket for a span.\n- **Keep phrases at reading size.** Write a phrase or sentence at size 14 or larger. A single number or symbol can be smaller.\n- **Keep the headline on one line.** Write a headline of at most 50 characters.\n- **Typeset division as a fraction.** In an equation write $\\frac{a}{b}$. Use a slash only between two plain numbers, two single symbols, or units.\n- **State the worked example in plain words.** Say first what the thing is and what the reader will follow. Put each number on the part of the picture it belongs to. Keep a definition that needs symbols for the frame that uses it.\n- **Keep each equation whole and inside its frame.** Give an equation its own line inside its frame. Leave room above and below a sum, an integral or a fraction. Keep it typeset.\n",
+  "local": false,
+  "atMs": 2
+ },
+ {
+  "type": "modelText",
+  "atMs": 10214
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "QR by Gram–Schmidt: Shadow and Remainder",
+   "height": 662,
+   "program": "const B=colors.blue,T=colors.teal,O=colors.orange,P=colors.purple,N=colors.neutral,K=colors.black;\nconst m=(s,...v)=>String.raw(s,...v);\nfig.text(22,22,m`Follow the columns of $A$: the second arrow splits into a shadow and a perpendicular remainder.`,18,K,'start');\nconst titles=['Start With Two Columns','Normalize the First Column','Remove the Shadow','Normalize the Remainder','Read the Entries of R','Rebuild Both Columns'];\nconst X=[20,346,672], Y=[46,352];\nfor(let i=0;i<6;i++){const x=X[i%3],y=Y[Math.floor(i/3)];fig.rect({x,y,width:308,height:290,fill:'#fff',stroke:N.fill,rx:12});fig.circle(x+24,y+25,13,K);fig.text(x+24,y+25,''+(i+1),14,'#fff','middle','bold');fig.text(x+46,y+25,titles[i],17,K,'start','bold');fig.line([x+14,y+46],[x+294,y+46],N.fill,1);}\nconst a=[2,2], b=[1,5], s=[3,3], u=[-2,2], z=[0,0], d=Math.SQRT1_2, q=[d,d], p=[-d,d];\nfunction board(i){const x=X[i%3],y=Y[Math.floor(i/3)], at=(v)=>[x+124+25*v[0],y+202-25*v[1]];const line=(a,b,c,w)=>fig.line(at(a),at(b),c,w);for(let k=-3;k<=6;k++)line([k,-.25],[k,5.5],N.fill,1);for(let k=1;k<=5;k++)line([-3.4,k],[6.2,k],N.fill,1);line([-3.4,0],[6.2,0],N.ink,1);line([0,-.25],[0,5.5],N.ink,1);return {arr:(a,b,c)=>fig.arrow(at(a),at(b),c),dash:(a,b,c)=>fig.guide(at(a),at(b),c),line,at,tag:(a,b,t,c,align='start')=>fig.text(x+a,y+b,t,15,c,align),eq:(b,t,c=K)=>fig.text(x+154,y+b,t,16,c,'middle')};}\nfunction corner(g){const f=.28;g.line([3-f,3-f],[3-2*f,3],N.ink,1.25);g.line([3-2*f,3],[3-f,3+f],N.ink,1.25);}\nlet g=board(0);g.arr(z,a,B);g.arr(z,b,P);g.tag(185,151,m`$a_1=(2,2)$`,B);g.tag(161,76,m`$a_2=(1,5)$`,P);g.eq(235,'Both arrows start at the origin.');g.eq(262,m`$A=\\begin{pmatrix}2&1\\\\2&5\\end{pmatrix}$`);\n g=board(1);g.dash(z,a,B);g.arr(z,b,P);g.arr(z,q,B);g.tag(184,149,m`$a_1$`,B);g.tag(157,75,m`$a_2$`,P);g.tag(145,197,m`$q_1$`,B);g.eq(234,m`$\\|a_1\\|=2\\sqrt{2}$`,B);g.eq(262,m`$q_1=\\frac{a_1}{2\\sqrt{2}}$ points the same way.`,B);\n g=board(2);g.arr(z,b,P);g.arr(z,s,O);g.arr(s,b,T);corner(g);g.tag(129,77,m`$a_2$`,P,'end');g.tag(204,119,m`$u=(-2,2)$`,T);g.tag(215,152,m`$s=(3,3)$`,O);g.eq(234,m`$s=(q_1^\\top a_2)q_1=3\\sqrt{2}\\,q_1$`,O);g.eq(262,m`$u=a_2-s$ is perpendicular to $q_1$.`,T);\n g=board(3);g.dash(s,b,T);g.dash(z,u,T);g.arr(z,q,B);g.arr(z,p,T);g.tag(173,83,'Slide to the origin',T);g.tag(67,144,m`$u$`,T,'end');g.tag(99,190,m`$q_2$`,T,'end');g.tag(149,191,m`$q_1$`,B);g.eq(234,m`$\\|u\\|=2\\sqrt{2},\\qquad q_2=\\frac{u}{2\\sqrt{2}}$`,T);g.eq(265,m`$Q=[\\,q_1\\;q_2\\,]$ has perpendicular unit columns.`);\n const x=X[1],y=Y[1];function rtext(dx,dy,t,c=K,size=16,anchor='start'){fig.text(x+dx,y+dy,t,size,c,anchor);}rtext(154,68,m`Each column gives weights on $q_1$ and $q_2$.`,K,14,'middle');rtext(136,102,m`$a_1$`,B,16,'middle');rtext(219,102,m`$a_2$`,P,16,'middle');rtext(22,151,m`$R=$`,K,20);rtext(79,132,m`$q_1$`,B,15,'middle');rtext(79,170,m`$q_2$`,T,15,'middle');fig.path([[x+110,y+115],[x+101,y+115],[x+101,y+185],[x+110,y+185]],K,'none',1.5);fig.path([[x+246,y+115],[x+255,y+115],[x+255,y+185],[x+246,y+185]],K,'none',1.5);rtext(136,132,m`$2\\sqrt{2}$`,B,19,'middle');rtext(219,132,m`$3\\sqrt{2}$`,O,19,'middle');rtext(136,170,m`$0$`,K,19,'middle');rtext(219,170,m`$2\\sqrt{2}$`,T,19,'middle');rtext(34,210,m`$2\\sqrt{2}$   First arrow’s length`,B);rtext(34,232,m`$3\\sqrt{2}$   Shadow’s length`,O);rtext(34,254,m`$2\\sqrt{2}$   Remainder’s length`,T);rtext(34,276,m`$0$          No $q_2$ needed for $a_1$`,K);\n g=board(5);g.dash(z,b,P);g.arr(z,s,O);g.arr(s,b,T);g.arr(z,a,B);corner(g);g.tag(165,76,m`$a_2$`,P);g.tag(210,121,'Remainder',T);g.tag(205,156,'Shadow',O);g.tag(91,154,m`$a_1$`,B);g.eq(224,m`$2\\sqrt{2}\\,q_1=(2,2)=a_1$`,B);g.eq(248,m`$3\\sqrt{2}\\,q_1+2\\sqrt{2}\\,q_2=(1,5)=a_2$`,P);g.eq(273,m`$QR=[\\,a_1\\;a_2\\,]=A$`);",
+   "title": ""
+  },
+  "renderMs": 309.9786250000136,
+  "atMs": 47254
+ },
+ {
+  "type": "retry",
+  "hard": [
+   "The label \"$Q=[\\,q_1\\;q_2\\,]$ has perpendicular unit columns.\" is 339 units wide and 15 units high. Its frame is 308 units wide and 290 units high. The label crosses the left border by 16 units and the right border by 15 units. From where the label starts, the frame has room for 318 units, about 46 characters at this size. Make the text that short, or put it on two lines inside the frame."
+  ],
+  "soft": [],
+  "state": "started",
+  "atMs": 47337
+ },
+ {
+  "type": "modelText",
+  "atMs": 51163
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "QR by Gram–Schmidt: Shadow and Remainder",
+   "height": 662,
+   "program": "const B=colors.blue,T=colors.teal,O=colors.orange,P=colors.purple,N=colors.neutral,K=colors.black;\nconst m=(s,...v)=>String.raw(s,...v);\nfig.text(22,22,m`Follow the columns of $A$: the second arrow splits into a shadow and a perpendicular remainder.`,18,K,'start');\nconst titles=['Start With Two Columns','Normalize the First Column','Remove the Shadow','Normalize the Remainder','Read the Entries of R','Rebuild Both Columns'];\nconst X=[20,346,672], Y=[46,352];\nfor(let i=0;i<6;i++){const x=X[i%3],y=Y[Math.floor(i/3)];fig.rect({x,y,width:308,height:290,fill:'#fff',stroke:N.fill,rx:12});fig.circle(x+24,y+25,13,K);fig.text(x+24,y+25,''+(i+1),14,'#fff','middle','bold');fig.text(x+46,y+25,titles[i],17,K,'start','bold');fig.line([x+14,y+46],[x+294,y+46],N.fill,1);}\nconst a=[2,2], b=[1,5], s=[3,3], u=[-2,2], z=[0,0], d=Math.SQRT1_2, q=[d,d], p=[-d,d];\nfunction board(i){const x=X[i%3],y=Y[Math.floor(i/3)], at=(v)=>[x+124+25*v[0],y+202-25*v[1]];const line=(a,b,c,w)=>fig.line(at(a),at(b),c,w);for(let k=-3;k<=6;k++)line([k,-.25],[k,5.5],N.fill,1);for(let k=1;k<=5;k++)line([-3.4,k],[6.2,k],N.fill,1);line([-3.4,0],[6.2,0],N.ink,1);line([0,-.25],[0,5.5],N.ink,1);return {arr:(a,b,c)=>fig.arrow(at(a),at(b),c),dash:(a,b,c)=>fig.guide(at(a),at(b),c),line,at,tag:(a,b,t,c,align='start')=>fig.text(x+a,y+b,t,15,c,align),eq:(b,t,c=K)=>fig.text(x+154,y+b,t,16,c,'middle')};}\nfunction corner(g){const f=.28;g.line([3-f,3-f],[3-2*f,3],N.ink,1.25);g.line([3-2*f,3],[3-f,3+f],N.ink,1.25);}\nlet g=board(0);g.arr(z,a,B);g.arr(z,b,P);g.tag(185,151,m`$a_1=(2,2)$`,B);g.tag(161,76,m`$a_2=(1,5)$`,P);g.eq(235,'Both arrows start at the origin.');g.eq(262,m`$A=\\begin{pmatrix}2&1\\\\2&5\\end{pmatrix}$`);\n g=board(1);g.dash(z,a,B);g.arr(z,b,P);g.arr(z,q,B);g.tag(184,149,m`$a_1$`,B);g.tag(157,75,m`$a_2$`,P);g.tag(145,197,m`$q_1$`,B);g.eq(234,m`$\\|a_1\\|=2\\sqrt{2}$`,B);g.eq(262,m`$q_1=\\frac{a_1}{2\\sqrt{2}}$ points the same way.`,B);\n g=board(2);g.arr(z,b,P);g.arr(z,s,O);g.arr(s,b,T);corner(g);g.tag(129,77,m`$a_2$`,P,'end');g.tag(204,119,m`$u=(-2,2)$`,T);g.tag(215,152,m`$s=(3,3)$`,O);g.eq(234,m`$s=(q_1^\\top a_2)q_1=3\\sqrt{2}\\,q_1$`,O);g.eq(262,m`$u=a_2-s$ is perpendicular to $q_1$.`,T);\n g=board(3);g.dash(s,b,T);g.dash(z,u,T);g.arr(z,q,B);g.arr(z,p,T);g.tag(173,83,'Slide to the origin',T);g.tag(67,144,m`$u$`,T,'end');g.tag(99,190,m`$q_2$`,T,'end');g.tag(149,191,m`$q_1$`,B);g.eq(234,m`$\\|u\\|=2\\sqrt{2},\\qquad q_2=\\frac{u}{2\\sqrt{2}}$`,T);g.eq(265,m`$Q=[\\,q_1\\;q_2\\,]$: unit columns at 90°`);\n const x=X[1],y=Y[1];function rtext(dx,dy,t,c=K,size=16,anchor='start'){fig.text(x+dx,y+dy,t,size,c,anchor);}rtext(154,68,m`Each column gives weights on $q_1$ and $q_2$.`,K,14,'middle');rtext(136,102,m`$a_1$`,B,16,'middle');rtext(219,102,m`$a_2$`,P,16,'middle');rtext(22,151,m`$R=$`,K,20);rtext(79,132,m`$q_1$`,B,15,'middle');rtext(79,170,m`$q_2$`,T,15,'middle');fig.path([[x+110,y+115],[x+101,y+115],[x+101,y+185],[x+110,y+185]],K,'none',1.5);fig.path([[x+246,y+115],[x+255,y+115],[x+255,y+185],[x+246,y+185]],K,'none',1.5);rtext(136,132,m`$2\\sqrt{2}$`,B,19,'middle');rtext(219,132,m`$3\\sqrt{2}$`,O,19,'middle');rtext(136,170,m`$0$`,K,19,'middle');rtext(219,170,m`$2\\sqrt{2}$`,T,19,'middle');rtext(34,210,m`$2\\sqrt{2}$   First arrow’s length`,B);rtext(34,232,m`$3\\sqrt{2}$   Shadow’s length`,O);rtext(34,254,m`$2\\sqrt{2}$   Remainder’s length`,T);rtext(34,276,m`$0$          No $q_2$ needed for $a_1$`,K);\n g=board(5);g.dash(z,b,P);g.arr(z,s,O);g.arr(s,b,T);g.arr(z,a,B);corner(g);g.tag(165,76,m`$a_2$`,P);g.tag(210,121,'Remainder',T);g.tag(205,156,'Shadow',O);g.tag(91,154,m`$a_1$`,B);g.eq(224,m`$2\\sqrt{2}\\,q_1=(2,2)=a_1$`,B);g.eq(248,m`$3\\sqrt{2}\\,q_1+2\\sqrt{2}\\,q_2=(1,5)=a_2$`,P);g.eq(273,m`$QR=[\\,a_1\\;a_2\\,]=A$`);",
+   "title": ""
+  },
+  "renderMs": 167.8704580000101,
+  "redraw": true,
+  "atMs": 53365
+ },
+ {
+  "type": "retry",
+  "hard": [
+   "The label \"$Q=[\\,q_1\\;q_2\\,]$ has perpendicular unit columns.\" is 339 units wide and 15 units high. Its frame is 308 units wide and 290 units high. The label crosses the left border by 16 units and the right border by 15 units. From where the label starts, the frame has room for 318 units, about 46 characters at this size. Make the text that short, or put it on two lines inside the frame."
+  ],
+  "soft": [],
+  "state": "finished",
+  "kept": "retry",
+  "usage": {
+   "input_tokens": 3950,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 253,
+   "output_tokens_details": {
+    "reasoning_tokens": 146
+   },
+   "total_tokens": 4203,
+   "attribution": {
+    "items": {
+     "msg_0e3bb9e9f19ff2af016b12c61917ec87d297e43afdf9f9bf5a": {
+      "input_tokens": 2100,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 2100,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_0e3bb9e9f19ff2af016b12c61c83d887d2a78d9ea1fce64c7c": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 107,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 107
+       }
+      ]
+     },
+     "rs_0e3bb9e9f19ff2af016b12c61c7ed087d2ba9e9b1c537045bc": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 146
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1848,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "before": {
+   "hard": 1,
+   "soft": 0
+  },
+  "after": {
+   "hard": 0,
+   "soft": 0
+  },
+  "prompt": "{\"recent\": [\"The label \\\"$Q=[\\\\,q_1\\\\;q_2\\\\,]$ has perpendicular unit columns.\\\" is 339 units wide and 15 units high. Its frame is 308 units wide and 290 units high. The label crosses the left border by 16 units and the right border by 15 units. From where the label starts, the frame has room for 318 units, about 46 characters at this size. Make the text that short, or put it on two lines inside the frame.\"], \"scene\": [{\"op\": \"panel\", \"id\": \"main\", \"kind\": \"vector\", \"headline\": \"QR by Gram–Schmidt: Shadow and Remainder\", \"height\": 662, \"program\": \"const B=colors.blue,T=colors.teal,O=colors.orange,P=colors.purple,N=colors.neutral,K=colors.black;\\nconst m=(s,...v)=>String.raw(s,...v);\\nfig.text(22,22,m`Follow the columns of $A$: the second arrow splits into a shadow and a perpendicular remainder.`,18,K,'start');\\nconst titles=['Start With Two Columns','Normalize the First Column','Remove the Shadow','Normalize the Remainder','Read the Entries of R','Rebuild Both Columns'];\\nconst X=[20,346,672], Y=[46,352];\\nfor(let i=0;i<6;i++){const x=X[i%3],y=Y[Math.floor(i/3)];fig.rect({x,y,width:308,height:290,fill:'#fff',stroke:N.fill,rx:12});fig.circle(x+24,y+25,13,K);fig.text(x+24,y+25,''+(i+1),14,'#fff','middle','bold');fig.text(x+46,y+25,titles[i],17,K,'start','bold');fig.line([x+14,y+46],[x+294,y+46],N.fill,1);}\\nconst a=[2,2], b=[1,5], s=[3,3], u=[-2,2], z=[0,0], d=Math.SQRT1_2, q=[d,d], p=[-d,d];\\nfunction board(i){const x=X[i%3],y=Y[Math.floor(i/3)], at=(v)=>[x+124+25*v[0],y+202-25*v[1]];const line=(a,b,c,w)=>fig.line(at(a),at(b),c,w);for(let k=-3;k<=6;k++)line([k,-.25],[k,5.5],N.fill,1);for(let k=1;k<=5;k++)line([-3.4,k],[6.2,k],N.fill,1);line([-3.4,0],[6.2,0],N.ink,1);line([0,-.25],[0,5.5],N.ink,1);return {arr:(a,b,c)=>fig.arrow(at(a),at(b),c),dash:(a,b,c)=>fig.guide(at(a),at(b),c),line,at,tag:(a,b,t,c,align='start')=>fig.text(x+a,y+b,t,15,c,align),eq:(b,t,c=K)=>fig.text(x+154,y+b,t,16,c,'middle')};}\\nfunction corner(g){const f=.28;g.line([3-f,3-f],[3-2*f,3],N.ink,1.25);g.line([3-2*f,3],[3-f,3+f],N.ink,1.25);}\\nlet g=board(0);g.arr(z,a,B);g.arr(z,b,P);g.tag(185,151,m`$a_1=(2,2)$`,B);g.tag(161,76,m`$a_2=(1,5)$`,P);g.eq(235,'Both arrows start at the origin.');g.eq(262,m`$A=\\\\begin{pmatrix}2&1\\\\\\\\2&5\\\\end{pmatrix}$`);\\n g=board(1);g.dash(z,a,B);g.arr(z,b,P);g.arr(z,q,B);g.tag(184,149,m`$a_1$`,B);g.tag(157,75,m`$a_2$`,P);g.tag(145,197,m`$q_1$`,B);g.eq(234,m`$\\\\|a_1\\\\|=2\\\\sqrt{2}$`,B);g.eq(262,m`$q_1=\\\\frac{a_1}{2\\\\sqrt{2}}$ points the same way.`,B);\\n g=board(2);g.arr(z,b,P);g.arr(z,s,O);g.arr(s,b,T);corner(g);g.tag(129,77,m`$a_2$`,P,'end');g.tag(204,119,m`$u=(-2,2)$`,T);g.tag(215,152,m`$s=(3,3)$`,O);g.eq(234,m`$s=(q_1^\\\\top a_2)q_1=3\\\\sqrt{2}\\\\,q_1$`,O);g.eq(262,m`$u=a_2-s$ is perpendicular to $q_1$.`,T);\\n g=board(3);g.dash(s,b,T);g.dash(z,u,T);g.arr(z,q,B);g.arr(z,p,T);g.tag(173,83,'Slide to the origin',T);g.tag(67,144,m`$u$`,T,'end');g.tag(99,190,m`$q_2$`,T,'end');g.tag(149,191,m`$q_1$`,B);g.eq(234,m`$\\\\|u\\\\|=2\\\\sqrt{2},\\\\qquad q_2=\\\\frac{u}{2\\\\sqrt{2}}$`,T);g.eq(265,m`$Q=[\\\\,q_1\\\\;q_2\\\\,]$ has perpendicular unit columns.`);\\n const x=X[1],y=Y[1];function rtext(dx,dy,t,c=K,size=16,anchor='start'){fig.text(x+dx,y+dy,t,size,c,anchor);}rtext(154,68,m`Each column gives weights on $q_1$ and $q_2$.`,K,14,'middle');rtext(136,102,m`$a_1$`,B,16,'middle');rtext(219,102,m`$a_2$`,P,16,'middle');rtext(22,151,m`$R=$`,K,20);rtext(79,132,m`$q_1$`,B,15,'middle');rtext(79,170,m`$q_2$`,T,15,'middle');fig.path([[x+110,y+115],[x+101,y+115],[x+101,y+185],[x+110,y+185]],K,'none',1.5);fig.path([[x+246,y+115],[x+255,y+115],[x+255,y+185],[x+246,y+185]],K,'none',1.5);rtext(136,132,m`$2\\\\sqrt{2}$`,B,19,'middle');rtext(219,132,m`$3\\\\sqrt{2}$`,O,19,'middle');rtext(136,170,m`$0$`,K,19,'middle');rtext(219,170,m`$2\\\\sqrt{2}$`,T,19,'middle');rtext(34,210,m`$2\\\\sqrt{2}$   First arrow’s length`,B);rtext(34,232,m`$3\\\\sqrt{2}$   Shadow’s length`,O);rtext(34,254,m`$2\\\\sqrt{2}$   Remainder’s length`,T);rtext(34,276,m`$0$          No $q_2$ needed for $a_1$`,K);\\n g=board(5);g.dash(z,b,P);g.arr(z,s,O);g.arr(s,b,T);g.arr(z,a,B);corner(g);g.tag(165,76,m`$a_2$`,P);g.tag(210,121,'Remainder',T);g.tag(205,156,'Shadow',O);g.tag(91,154,m`$a_1$`,B);g.eq(224,m`$2\\\\sqrt{2}\\\\,q_1=(2,2)=a_1$`,B);g.eq(248,m`$3\\\\sqrt{2}\\\\,q_1+2\\\\sqrt{2}\\\\,q_2=(1,5)=a_2$`,P);g.eq(273,m`$QR=[\\\\,a_1\\\\;a_2\\\\,]=A$`);\", \"title\": \"\"}], \"text\": \"The machine check found the defects listed in recent. Correct them and send the complete figure again. Keep the parts that work.\", \"originalObjective\": \"Make a storyboard that explains QR factorization of a 2×2 matrix by Gram–Schmidt, geometrically. Go step by step: the two original columns as arrows, normalizing the first, removing its shadow from the second, normalizing what is left, reading the entries of R off those steps, and checking that Q times R rebuilds the original columns. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.\", \"drawing_mode\": \"compact\"}",
+  "output": "{\n  \"op\": \"editVector\",\n  \"id\": \"main\",\n  \"edits\": [\n    {\n      \"find\": \"g.eq(265,m`$Q=[\\\\,q_1\\\\;q_2\\\\,]$ has perpendicular unit columns.`);\",\n      \"put\": \"g.eq(265,m`$Q=[\\\\,q_1\\\\;q_2\\\\,]$: unit columns at 90°`);\"\n    }\n  ]\n}",
+  "atMs": 53365
+ },
+ {
+  "type": "done",
+  "charsPerSecond": 105,
+  "atMs": 53365
+ },
+ {
+  "type": "record",
+  "output": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"QR by Gram–Schmidt: Shadow and Remainder\",\n  \"height\": 662,\n  \"program\": \"const B=colors.blue,T=colors.teal,O=colors.orange,P=colors.purple,N=colors.neutral,K=colors.black;\\nconst m=(s,...v)=>String.raw(s,...v);\\nfig.text(22,22,m`Follow the columns of $A$: the second arrow splits into a shadow and a perpendicular remainder.`,18,K,'start');\\nconst titles=['Start With Two Columns','Normalize the First Column','Remove the Shadow','Normalize the Remainder','Read the Entries of R','Rebuild Both Columns'];\\nconst X=[20,346,672], Y=[46,352];\\nfor(let i=0;i<6;i++){const x=X[i%3],y=Y[Math.floor(i/3)];fig.rect({x,y,width:308,height:290,fill:'#fff',stroke:N.fill,rx:12});fig.circle(x+24,y+25,13,K);fig.text(x+24,y+25,''+(i+1),14,'#fff','middle','bold');fig.text(x+46,y+25,titles[i],17,K,'start','bold');fig.line([x+14,y+46],[x+294,y+46],N.fill,1);}\\nconst a=[2,2], b=[1,5], s=[3,3], u=[-2,2], z=[0,0], d=Math.SQRT1_2, q=[d,d], p=[-d,d];\\nfunction board(i){const x=X[i%3],y=Y[Math.floor(i/3)], at=(v)=>[x+124+25*v[0],y+202-25*v[1]];const line=(a,b,c,w)=>fig.line(at(a),at(b),c,w);for(let k=-3;k<=6;k++)line([k,-.25],[k,5.5],N.fill,1);for(let k=1;k<=5;k++)line([-3.4,k],[6.2,k],N.fill,1);line([-3.4,0],[6.2,0],N.ink,1);line([0,-.25],[0,5.5],N.ink,1);return {arr:(a,b,c)=>fig.arrow(at(a),at(b),c),dash:(a,b,c)=>fig.guide(at(a),at(b),c),line,at,tag:(a,b,t,c,align='start')=>fig.text(x+a,y+b,t,15,c,align),eq:(b,t,c=K)=>fig.text(x+154,y+b,t,16,c,'middle')};}\\nfunction corner(g){const f=.28;g.line([3-f,3-f],[3-2*f,3],N.ink,1.25);g.line([3-2*f,3],[3-f,3+f],N.ink,1.25);}\\nlet g=board(0);g.arr(z,a,B);g.arr(z,b,P);g.tag(185,151,m`$a_1=(2,2)$`,B);g.tag(161,76,m`$a_2=(1,5)$`,P);g.eq(235,'Both arrows start at the origin.');g.eq(262,m`$A=\\\\begin{pmatrix}2&1\\\\\\\\2&5\\\\end{pmatrix}$`);\\n g=board(1);g.dash(z,a,B);g.arr(z,b,P);g.arr(z,q,B);g.tag(184,149,m`$a_1$`,B);g.tag(157,75,m`$a_2$`,P);g.tag(145,197,m`$q_1$`,B);g.eq(234,m`$\\\\|a_1\\\\|=2\\\\sqrt{2}$`,B);g.eq(262,m`$q_1=\\\\frac{a_1}{2\\\\sqrt{2}}$ points the same way.`,B);\\n g=board(2);g.arr(z,b,P);g.arr(z,s,O);g.arr(s,b,T);corner(g);g.tag(129,77,m`$a_2$`,P,'end');g.tag(204,119,m`$u=(-2,2)$`,T);g.tag(215,152,m`$s=(3,3)$`,O);g.eq(234,m`$s=(q_1^\\\\top a_2)q_1=3\\\\sqrt{2}\\\\,q_1$`,O);g.eq(262,m`$u=a_2-s$ is perpendicular to $q_1$.`,T);\\n g=board(3);g.dash(s,b,T);g.dash(z,u,T);g.arr(z,q,B);g.arr(z,p,T);g.tag(173,83,'Slide to the origin',T);g.tag(67,144,m`$u$`,T,'end');g.tag(99,190,m`$q_2$`,T,'end');g.tag(149,191,m`$q_1$`,B);g.eq(234,m`$\\\\|u\\\\|=2\\\\sqrt{2},\\\\qquad q_2=\\\\frac{u}{2\\\\sqrt{2}}$`,T);g.eq(265,m`$Q=[\\\\,q_1\\\\;q_2\\\\,]$ has perpendicular unit columns.`);\\n const x=X[1],y=Y[1];function rtext(dx,dy,t,c=K,size=16,anchor='start'){fig.text(x+dx,y+dy,t,size,c,anchor);}rtext(154,68,m`Each column gives weights on $q_1$ and $q_2$.`,K,14,'middle');rtext(136,102,m`$a_1$`,B,16,'middle');rtext(219,102,m`$a_2$`,P,16,'middle');rtext(22,151,m`$R=$`,K,20);rtext(79,132,m`$q_1$`,B,15,'middle');rtext(79,170,m`$q_2$`,T,15,'middle');fig.path([[x+110,y+115],[x+101,y+115],[x+101,y+185],[x+110,y+185]],K,'none',1.5);fig.path([[x+246,y+115],[x+255,y+115],[x+255,y+185],[x+246,y+185]],K,'none',1.5);rtext(136,132,m`$2\\\\sqrt{2}$`,B,19,'middle');rtext(219,132,m`$3\\\\sqrt{2}$`,O,19,'middle');rtext(136,170,m`$0$`,K,19,'middle');rtext(219,170,m`$2\\\\sqrt{2}$`,T,19,'middle');rtext(34,210,m`$2\\\\sqrt{2}$   First arrow’s length`,B);rtext(34,232,m`$3\\\\sqrt{2}$   Shadow’s length`,O);rtext(34,254,m`$2\\\\sqrt{2}$   Remainder’s length`,T);rtext(34,276,m`$0$          No $q_2$ needed for $a_1$`,K);\\n g=board(5);g.dash(z,b,P);g.arr(z,s,O);g.arr(s,b,T);g.arr(z,a,B);corner(g);g.tag(165,76,m`$a_2$`,P);g.tag(210,121,'Remainder',T);g.tag(205,156,'Shadow',O);g.tag(91,154,m`$a_1$`,B);g.eq(224,m`$2\\\\sqrt{2}\\\\,q_1=(2,2)=a_1$`,B);g.eq(248,m`$3\\\\sqrt{2}\\\\,q_1+2\\\\sqrt{2}\\\\,q_2=(1,5)=a_2$`,P);g.eq(273,m`$QR=[\\\\,a_1\\\\;a_2\\\\,]=A$`);\"\n}",
+  "usage": {
+   "input_tokens": 1653,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 2299,
+   "output_tokens_details": {
+    "reasoning_tokens": 458
+   },
+   "total_tokens": 3952,
+   "attribution": {
+    "items": {
+     "msg_0635cd3210bad5cc016b12c5e9d7ac87d2804f0a6b54a0907d": {
+      "input_tokens": 132,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 132,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_0635cd3210bad5cc016b12c5f3930487d2b03b31117e40d0e7": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1841,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 1841
+       }
+      ]
+     },
+     "rs_0635cd3210bad5cc016b12c5f3930887d2a2ba7eb5b957c672": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 458
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1519,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "atMs": 53365
+ }
+]

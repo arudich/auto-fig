@@ -1,0 +1,98 @@
+{
+ "prompt": "cache-stride",
+ "domain": "Systems and computation",
+ "passage": "Trace eight reads through a tiny direct-mapped cache. Choose addresses that keep evicting each other despite unused lines.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:55:27.326867+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1568,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1345,
+  "output_tokens_details": {
+   "reasoning_tokens": 516
+  },
+  "total_tokens": 2913,
+  "attribution": {
+   "items": {
+    "msg_0ba1dffbfedc1aaa016b12c633ae7c87d296c33cc54c2c8ca9": {
+     "input_tokens": 47,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 47,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0ba1dffbfedc1aaa016b12c63eab1087d2815193a7185743ee": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 829,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 829
+      }
+     ]
+    },
+    "rs_0ba1dffbfedc1aaa016b12c63e8c4487d2b32bbab9982d5281": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Two Blocks Fight for One Cache Line",
+   "height": 446,
+   "program": "const N=colors.neutral,B=colors.blue,P=colors.purple,R=colors.red,K=colors.black;\nfig.text(24,23,'Follow eight reads in an empty direct-mapped cache with 4 lines and 4 bytes per block.',19,K.ink,'start');\nfig.rect({x:24,y:45,width:952,height:44,rx:9,fill:N.fill});\nfig.text(43,67,'$\\\\mathrm{Line}=\\\\mathrm{block}\\\\bmod 4$',18,K.ink,'start');\nfig.line([311,55],[311,79],N.ink,1);\nfig.text(466,67,'$\\\\mathtt{0x00}\\\\;\\\\to\\\\;\\\\mathrm{Block}\\;0\\\\;\\\\to\\\\;\\\\mathrm{Line}\\;0$',18,B.ink,'middle');\nfig.text(800,67,'$\\\\mathtt{0x10}\\\\;\\\\to\\\\;\\\\mathrm{Block}\\;4\\\\;\\\\to\\\\;\\\\mathrm{Line}\\;0$',18,P.ink,'middle');\nconst xs=Array.from({length:8},(_,i)=>236+i*98);\nfor(const [y,label] of [[117,'Read'],[151,'Byte Address'],[185,'Result']]) fig.text(24,y,label,17,K.ink,'start','bold');\nfig.line([192,133],[969,133],N.ink,1);\nfig.line([24,208],[976,208],N.ink,1);\nfig.text(24,230,'Cache After Each Read',18,K.ink,'start','bold');\nfig.rect({x:24,y:249,width:952,height:52,rx:9,fill:N.fill});\nfig.text(42,275,'Line 0',17,K.ink,'start','bold');\nxs.forEach((x,i)=>{\n const c=i%2?P:B, addr=i%2?'0x10':'0x00', block=i%2?4:0;\n fig.text(x,117,String(i+1),17,K.ink,'middle','bold');\n fig.text(x,151,'$\\\\mathtt{'+addr+'}$',20,c.ink,'middle','bold');\n fig.text(x,185,i===0?'Cold Miss':'Miss',16,R.ink,'middle');\n fig.rect({x:x-36,y:258,width:72,height:34,rx:6,fill:c.fill,stroke:c.ink});\n fig.text(x,275,'Block '+block,16,c.ink,'middle','bold');\n if(i<7) fig.arrow([x+40,275],[xs[i+1]-41,275],N.ink);\n});\n[318,344,370].forEach((y,i)=>{\n fig.text(42,y,'Line '+(i+1),16,N.ink,'start');\n fig.rect({x:200,y:y-10,width:758,height:20,rx:5,fill:N.fill});\n fig.text(579,y,'Empty Throughout',14,N.ink,'middle');\n});\nfig.rect({x:24,y:399,width:952,height:35,rx:8,fill:R.fill});\nfig.text(42,416,'8 Misses · 7 Evictions',18,R.ink,'start','bold');\nfig.text(297,416,'After the first read, every read replaces the block in line 0.',18,K.ink,'start');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 11319,
+ "totalMs": 27955,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Two Blocks Fight for One Cache Line\",\n  \"height\": 446,\n  \"program\": \"const N=colors.neutral,B=colors.blue,P=colors.purple,R=colors.red,K=colors.black;\\nfig.text(24,23,'Follow eight reads in an empty direct-mapped cache with 4 lines and 4 bytes per block.',19,K.ink,'start');\\nfig.rect({x:24,y:45,width:952,height:44,rx:9,fill:N.fill});\\nfig.text(43,67,'$\\\\\\\\mathrm{Line}=\\\\\\\\mathrm{block}\\\\\\\\bmod 4$',18,K.ink,'start');\\nfig.line([311,55],[311,79],N.ink,1);\\nfig.text(466,67,'$\\\\\\\\mathtt{0x00}\\\\\\\\;\\\\\\\\to\\\\\\\\;\\\\\\\\mathrm{Block}\\\\;0\\\\\\\\;\\\\\\\\to\\\\\\\\;\\\\\\\\mathrm{Line}\\\\;0$',18,B.ink,'middle');\\nfig.text(800,67,'$\\\\\\\\mathtt{0x10}\\\\\\\\;\\\\\\\\to\\\\\\\\;\\\\\\\\mathrm{Block}\\\\;4\\\\\\\\;\\\\\\\\to\\\\\\\\;\\\\\\\\mathrm{Line}\\\\;0$',18,P.ink,'middle');\\nconst xs=Array.from({length:8},(_,i)=>236+i*98);\\nfor(const [y,label] of [[117,'Read'],[151,'Byte Address'],[185,'Result']]) fig.text(24,y,label,17,K.ink,'start','bold');\\nfig.line([192,133],[969,133],N.ink,1);\\nfig.line([24,208],[976,208],N.ink,1);\\nfig.text(24,230,'Cache After Each Read',18,K.ink,'start','bold');\\nfig.rect({x:24,y:249,width:952,height:52,rx:9,fill:N.fill});\\nfig.text(42,275,'Line 0',17,K.ink,'start','bold');\\nxs.forEach((x,i)=>{\\n const c=i%2?P:B, addr=i%2?'0x10':'0x00', block=i%2?4:0;\\n fig.text(x,117,String(i+1),17,K.ink,'middle','bold');\\n fig.text(x,151,'$\\\\\\\\mathtt{'+addr+'}$',20,c.ink,'middle','bold');\\n fig.text(x,185,i===0?'Cold Miss':'Miss',16,R.ink,'middle');\\n fig.rect({x:x-36,y:258,width:72,height:34,rx:6,fill:c.fill,stroke:c.ink});\\n fig.text(x,275,'Block '+block,16,c.ink,'middle','bold');\\n if(i<7) fig.arrow([x+40,275],[xs[i+1]-41,275],N.ink);\\n});\\n[318,344,370].forEach((y,i)=>{\\n fig.text(42,y,'Line '+(i+1),16,N.ink,'start');\\n fig.rect({x:200,y:y-10,width:758,height:20,rx:5,fill:N.fill});\\n fig.text(579,y,'Empty Throughout',14,N.ink,'middle');\\n});\\nfig.rect({x:24,y:399,width:952,height:35,rx:8,fill:R.fill});\\nfig.text(42,416,'8 Misses · 7 Evictions',18,R.ink,'start','bold');\\nfig.text(297,416,'After the first read, every read replaces the block in line 0.',18,K.ink,'start');\"\n}",
+ "replyOp": "panel",
+ "replyChars": 2126,
+ "codeChars": 1906,
+ "helpers": [
+  "arrow",
+  "rect",
+  "text"
+ ]
+}

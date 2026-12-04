@@ -1,0 +1,114 @@
+{
+ "prompt": "em",
+ "domain": "Statistical learning",
+ "passage": "Make a storyboard that explains expectation–maximization for a two-component Gaussian mixture on a handful of points on a line, and contrast it with k-means. Follow one ambiguous point through the steps: initial guesses, responsibilities, updated means and widths, a second round, and where k-means would have put the same point. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:58:15.865415+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1645,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 3570,
+  "output_tokens_details": {
+   "reasoning_tokens": 1344
+  },
+  "total_tokens": 5215,
+  "attribution": {
+   "items": {
+    "msg_02be95998d754295016b12c6a476ac87d2a9cac2496cb0f65c": {
+     "input_tokens": 124,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 124,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_02be95998d754295016b12c6c0574c87d2bf8fab51ee55f201": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 2226,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 2226
+      }
+     ]
+    },
+    "rs_02be95998d754295016b12c6afa90487d2b325247487a0f168": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_02be95998d754295016b12c6ba051c87d2bbe32adecf4a237e": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 518
+    },
+    "rs_02be95998d754295016b12c6c0387c87d2ae45043c09ea3fc6": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 310
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Gaussian EM Splits a Point’s Vote",
+   "height": 980,
+   "program": "const A=colors.blue,B=colors.orange,P=colors.purple,N=colors.neutral,K=colors.black; const xs=[-.5,0,.5,2,4,6,8], p=2; const init=[{pi:.5,m:0,s:1},{pi:.5,m:5,s:2.5}]; const g=(x,c)=>c.pi*Math.exp(-.5*((x-c.m)/c.s)**2)/(Math.sqrt(2*Math.PI)*c.s); const E=cs=>xs.map(x=>{const a=g(x,cs[0]),b=g(x,cs[1]);return [a/(a+b),b/(a+b)];}); const M=rs=>[0,1].map(j=>{const n=rs.reduce((s,r)=>s+r[j],0),m=xs.reduce((s,x,i)=>s+rs[i][j]*x,0)/n;return {pi:n/xs.length,m,s:Math.sqrt(xs.reduce((s,x,i)=>s+rs[i][j]*(x-m)**2,0)/n)};}); const r1=E(init), next=M(r1),r2=E(next),last=M(r2); const txt=(x,y,s,z=15,c=K,a='start',b)=>fig.text(x,y,s,z,c,a,b); const bold=(x,y,s,z=15,c=K,a='start')=>txt(x,y,s,z,c,a,'bold'); const pct=v=>Math.round(100*v)+'%'; const f=(v,d=2)=>v.toFixed(d); const raw=String.raw;\n bold(26,23,'Seven Points on a Line',17); txt(218,23,'−0.5,  0,  0.5,  2,  4,  6,  8'); bold(515,23,'Follow P at $x=2$',17,P); fig.line([26,70],[974,70],N.fill,1); fig.line([27,49],[55,49],A,3); txt(63,49,'Component A',14,A); fig.line([174,49],[202,49],B,3); txt(210,49,'Component B',14,B); fig.circle(328,49,4,P); txt(339,49,'Point P',14,P); txt(425,49,raw`Curve height = $\\pi$ × Gaussian density.  $\\pi$ = mixture share;  $\\sigma$ = width.`,14);\n const W=464,H=284, X=[26,510],Y=[80,379,678]; function panel(col,row,title){const x=X[col],y=Y[row];fig.rect({x,y,width:W,height:H,stroke:N.fill,rx:12});bold(x+16,y+24,title,18);return {x,y,u:t=>x+55+(t+2)*388/12,v:d=>y+153-96*d/.52};} function axis(q){const {y,u}=q;fig.line([u(-2),y+153],[u(10),y+153],N.ink,1);for(let t=-2;t<=10;t+=2){fig.line([u(t),y+153],[u(t),y+158],N.ink,1);txt(u(t),y+171,String(t),13,t===2?P:N.ink,'middle',t===2?'bold':undefined);}for(const t of xs)fig.circle(u(t),y+153,t===p?5:3.5,t===p?P:K);txt(u(10)+11,y+171,'$x$',14,N.ink);} function guide(q){const {y,u}=q;fig.guide([u(p),y+59],[u(p),y+151],P);bold(u(p),y+48,'P',14,P,'middle');} function plot(q,cs,mark=false){const {u,v}=q;guide(q);cs.forEach((c,j)=>{const color=j?B:A;fig.path(Array.from({length:241},(_,i)=>{const t=-2+i*.05;return [u(t),v(g(t,c))];}),color,'none',2.5);if(mark)fig.circle(u(p),v(g(p,c)),3.7,color);});axis(q);} function rule(q){fig.line([q.x+16,q.y+186],[q.x+W-16,q.y+186],N.fill,1);} function params(q,cs){cs.forEach((c,j)=>{const x=q.x+17+221*j;bold(x,q.y+207,j?'B':'A',16,j?B:A);txt(x+19,q.y+207,raw`$\\mu=${f(c.m)},\\;\\sigma=${f(c.s)},\\;\\pi=${f(c.pi)}$`,15,j?B:A);});} function resp(q,cs,rr){const {x,y}=q,r=rr[3],left=x+17,L=W-34,sa=L*r[0];txt(left,y+202,'At P, A height = '+f(g(p,cs[0]),4),14,A);txt(x+W-17,y+202,'B height = '+f(g(p,cs[1]),4),14,B,'end');fig.rect({x:left,y:y+216,width:sa,height:27,fill:A.fill,rx:4});fig.rect({x:left+sa,y:y+216,width:L-sa,height:27,fill:B.fill,rx:4});bold(left+sa/2,y+229.5,pct(r[0])+' A',15,A,'middle');bold(left+sa+(L-sa)/2,y+229.5,pct(r[1])+' B',15,B,'middle');}\n let q=panel(0,0,'1  ·  Start With Two Guesses');plot(q,init);rule(q);params(q,init);txt(q.x+17,q.y+239,'P is nearer A’s mean, but B’s wider curve is higher at P.',15);txt(q.x+17,q.y+261,'These are starting guesses, not assignments.',14,N.ink);\n q=panel(1,0,'2  ·  First E-Step: Split P’s Vote');plot(q,init,true);rule(q);resp(q,init,r1);txt(q.x+W/2,q.y+263,raw`$r_{P,B}=\\frac{${f(g(p,init[1]),4)}}{${f(g(p,init[0]),4)}+${f(g(p,init[1]),4)}}\\approx ${f(r1[3][1])}$`,16,K,'middle');\n q=panel(0,1,'3  ·  First M-Step: Refit Both Curves');plot(q,next);rule(q);params(q,next);txt(q.x+17,q.y+233,'Weight each point by its vote; P pulls on both means.',14);txt(q.x+26,q.y+260,raw`$\\mu=\\frac{\\sum_i r_i x_i}{\\sum_i r_i}$`,16);txt(q.x+207,q.y+260,raw`$\\sigma^2=\\frac{\\sum_i r_i(x_i-\\mu)^2}{\\sum_i r_i}$`,16);\n q=panel(1,1,'4  ·  Second E-Step: Recount P’s Vote');plot(q,next,true);rule(q);resp(q,next,r2);txt(q.x+17,q.y+262,'A narrowed; B now gets '+pct(r2[3][1])+' of P’s vote, up from '+pct(r1[3][1])+'.',15);\n q=panel(0,2,'5  ·  Second M-Step: Refit Again');plot(q,last);rule(q);params(q,last);txt(q.x+17,q.y+234,'Refit using P’s new split: '+pct(r2[3][0])+' for A and '+pct(r2[3][1])+' for B.',15);txt(q.x+17,q.y+260,raw`Each mixture share is the mean vote: $\\pi=\\frac{\\sum_i r_i}{7}$.`,15);\n q=panel(1,2,'6  ·  K-Means: Give P One Cluster');{const {x,y,u}=q;guide(q);const lane=(yy,m1,m2,label)=>{const t=(m1+m2)/2;txt(x+10,yy,label,14,N.ink);fig.rect({x:u(-2),y:yy-8,width:u(t)-u(-2),height:16,fill:A.fill,rx:3});fig.rect({x:u(t),y:yy-8,width:u(10)-u(t),height:16,fill:B.fill,rx:3});fig.line([u(t),yy-11],[u(t),yy+11],N.ink,1);[m1,m2].forEach((m,i)=>{const a=u(m);fig.path([[a,yy-5],[a+5,yy],[a,yy+5],[a-5,yy],[a,yy-5]],i?B:A,i?B:A,1);});fig.circle(u(p),yy,4.5,P);};lane(y+82,0,5,'Start');lane(y+123,.5,6,'Next');axis(q);rule(q);txt(x+17,y+205,'Same starting means: P is 2 from A and 3 from B.',15);txt(x+17,y+229,'P goes entirely to A. New means: A = 0.50, B = 6.00.',15);txt(x+17,y+253,'P stays in A; the cutoff moves from 2.50 to 3.25.',15);}\n for(let i=0;i<3;i++)fig.arrow([494,Y[i]+24],[506,Y[i]+24],N.ink);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 28267,
+ "totalMs": 73108,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Gaussian EM Splits a Point’s Vote\",\n  \"height\": 980,\n  \"program\": \"const A=colors.blue,B=colors.orange,P=colors.purple,N=colors.neutral,K=colors.black; const xs=[-.5,0,.5,2,4,6,8], p=2; const init=[{pi:.5,m:0,s:1},{pi:.5,m:5,s:2.5}]; const g=(x,c)=>c.pi*Math.exp(-.5*((x-c.m)/c.s)**2)/(Math.sqrt(2*Math.PI)*c.s); const E=cs=>xs.map(x=>{const a=g(x,cs[0]),b=g(x,cs[1]);return [a/(a+b),b/(a+b)];}); const M=rs=>[0,1].map(j=>{const n=rs.reduce((s,r)=>s+r[j],0),m=xs.reduce((s,x,i)=>s+rs[i][j]*x,0)/n;return {pi:n/xs.length,m,s:Math.sqrt(xs.reduce((s,x,i)=>s+rs[i][j]*(x-m)**2,0)/n)};}); const r1=E(init), next=M(r1),r2=E(next),last=M(r2); const txt=(x,y,s,z=15,c=K,a='start',b)=>fig.text(x,y,s,z,c,a,b); const bold=(x,y,s,z=15,c=K,a='start')=>txt(x,y,s,z,c,a,'bold'); const pct=v=>Math.round(100*v)+'%'; const f=(v,d=2)=>v.toFixed(d); const raw=String.raw;\\n bold(26,23,'Seven Points on a Line',17); txt(218,23,'−0.5,  0,  0.5,  2,  4,  6,  8'); bold(515,23,'Follow P at $x=2$',17,P); fig.line([26,70],[974,70],N.fill,1); fig.line([27,49],[55,49],A,3); txt(63,49,'Component A',14,A); fig.line([174,49],[202,49],B,3); txt(210,49,'Component B',14,B); fig.circle(328,49,4,P); txt(339,49,'Point P',14,P); txt(425,49,raw`Curve height = $\\\\pi$ × Gaussian density.  $\\\\pi$ = mixture share;  $\\\\sigma$ = width.`,14);\\n const W=464,H=284, X=[26,510],Y=[80,379,678]; function panel(col,row,title){const x=X[col],y=Y[row];fig.rect({x,y,width:W,height:H,stroke:N.fill,rx:12});bold(x+16,y+24,title,18);return {x,y,u:t=>x+55+(t+2)*388/12,v:d=>y+153-96*d/.52};} function axis(q){const {y,u}=q;fig.line([u(-2),y+153],[u(10),y+153],N.ink,1);for(let t=-2;t<=10;t+=2){fig.line([u(t),y+153],[u(t),y+158],N.ink,1);txt(u(t),y+171,String(t),13,t===2?P:N.ink,'middle',t===2?'bold':undefined);}for(const t of xs)fig.circle(u(t),y+153,t===p?5:3.5,t===p?P:K);txt(u(10)+11,y+171,'$x$',14,N.ink);} function guide(q){const {y,u}=q;fig.guide([u(p),y+59],[u(p),y+151],P);bold(u(p),y+48,'P',14,P,'middle');} function plot(q,cs,mark=false){const {u,v}=q;guide(q);cs.forEach((c,j)=>{const color=j?B:A;fig.path(Array.from({length:241},(_,i)=>{const t=-2+i*.05;return [u(t),v(g(t,c))];}),color,'none',2.5);if(mark)fig.circle(u(p),v(g(p,c)),3.7,color);});axis(q);} function rule(q){fig.line([q.x+16,q.y+186],[q.x+W-16,q.y+186],N.fill,1);} function params(q,cs){cs.forEach((c,j)=>{const x=q.x+17+221*j;bold(x,q.y+207,j?'B':'A',16,j?B:A);txt(x+19,q.y+207,raw`$\\\\mu=${f(c.m)},\\\\;\\\\sigma=${f(c.s)},\\\\;\\\\pi=${f(c.pi)}$`,15,j?B:A);});} function resp(q,cs,rr){const {x,y}=q,r=rr[3],left=x+17,L=W-34,sa=L*r[0];txt(left,y+202,'At P, A height = '+f(g(p,cs[0]),4),14,A);txt(x+W-17,y+202,'B height = '+f(g(p,cs[1]),4),14,B,'end');fig.rect({x:left,y:y+216,width:sa,height:27,fill:A.fill,rx:4});fig.rect({x:left+sa,y:y+216,width:L-sa,height:27,fill:B.fill,rx:4});bold(left+sa/2,y+229.5,pct(r[0])+' A',15,A,'middle');bold(left+sa+(L-sa)/2,y+229.5,pct(r[1])+' B',15,B,'middle');}\\n let q=panel(0,0,'1  ·  Start With Two Guesses');plot(q,init);rule(q);params(q,init);txt(q.x+17,q.y+239,'P is nearer A’s mean, but B’s wider curve is higher at P.',15);txt(q.x+17,q.y+261,'These are starting guesses, not assignments.',14,N.ink);\\n q=panel(1,0,'2  ·  First E-Step: Split P’s Vote');plot(q,init,true);rule(q);resp(q,init,r1);txt(q.x+W/2,q.y+263,raw`$r_{P,B}=\\\\frac{${f(g(p,init[1]),4)}}{${f(g(p,init[0]),4)}+${f(g(p,init[1]),4)}}\\\\approx ${f(r1[3][1])}$`,16,K,'middle');\\n q=panel(0,1,'3  ·  First M-Step: Refit Both Curves');plot(q,next);rule(q);params(q,next);txt(q.x+17,q.y+233,'Weight each point by its vote; P pulls on both means.',14);txt(q.x+26,q.y+260,raw`$\\\\mu=\\\\frac{\\\\sum_i r_i x_i}{\\\\sum_i r_i}$`,16);txt(q.x+207,q.y+260,raw`$\\\\sigma^2=\\\\frac{\\\\sum_i r_i(x_i-\\\\mu)^2}{\\\\sum_i r_i}$`,16);\\n q=panel(1,1,'4  ·  Second E-Step: Recount P’s Vote');plot(q,next,true);rule(q);resp(q,next,r2);txt(q.x+17,q.y+262,'A narrowed; B now gets '+pct(r2[3][1])+' of P’s vote, up from '+pct(r1[3][1])+'.',15);\\n q=panel(0,2,'5  ·  Second M-Step: Refit Again');plot(q,last);rule(q);params(q,last);txt(q.x+17,q.y+234,'Refit using P’s new split: '+pct(r2[3][0])+' for A and '+pct(r2[3][1])+' for B.',15);txt(q.x+17,q.y+260,raw`Each mixture share is the mean vote: $\\\\pi=\\\\frac{\\\\sum_i r_i}{7}$.`,15);\\n q=panel(1,2,'6  ·  K-Means: Give P One Cluster');{const {x,y,u}=q;guide(q);const lane=(yy,m1,m2,label)=>{const t=(m1+m2)/2;txt(x+10,yy,label,14,N.ink);fig.rect({x:u(-2),y:yy-8,width:u(t)-u(-2),height:16,fill:A.fill,rx:3});fig.rect({x:u(t),y:yy-8,width:u(10)-u(t),height:16,fill:B.fill,rx:3});fig.line([u(t),yy-11],[u(t),yy+11],N.ink,1);[m1,m2].forEach((m,i)=>{const a=u(m);fig.path([[a,yy-5],[a+5,yy],[a,yy+5],[a-5,yy],[a,yy-5]],i?B:A,i?B:A,1);});fig.circle(u(p),yy,4.5,P);};lane(y+82,0,5,'Start');lane(y+123,.5,6,'Next');axis(q);rule(q);txt(x+17,y+205,'Same starting means: P is 2 from A and 3 from B.',15);txt(x+17,y+229,'P goes entirely to A. New means: A = 0.50, B = 6.00.',15);txt(x+17,y+253,'P stays in A; the cutoff moves from 2.50 to 3.25.',15);}\\n for(let i=0;i<3;i++)fig.arrow([494,Y[i]+24],[506,Y[i]+24],N.ink);\"\n}",
+ "replyOp": "panel",
+ "replyChars": 5127,
+ "codeChars": 4956,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

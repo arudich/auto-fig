@@ -1,0 +1,101 @@
+{
+ "prompt": "dynamic-programming",
+ "domain": "Algorithms and data structures",
+ "passage": "A machine may accept nonoverlapping jobs with different payouts. Sorted by finish time, taking a job leaves the best compatible prefix; skipping it leaves the previous prefix.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:56:43.343336+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1577,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1138,
+  "output_tokens_details": {
+   "reasoning_tokens": 167
+  },
+  "total_tokens": 2715,
+  "attribution": {
+   "items": {
+    "msg_0c5ddaf08bbdd3d6016b12c66d8f7087d2a2041bdebc8b0114": {
+     "input_tokens": 56,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 56,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0c5ddaf08bbdd3d6016b12c6722fdc87d2802a40aa8c8e0bea": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 971,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 971
+      }
+     ]
+    },
+    "rs_0c5ddaf08bbdd3d6016b12c67206dc87d2b30bea4bf16decdf": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 167
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [],
+ "rejected": [
+  {
+   "command": {
+    "op": "panel",
+    "id": "main",
+    "kind": "vector",
+    "headline": "Take or Skip the Last Job",
+    "height": 540,
+    "program": "const N=colors.neutral,K=colors.black,B=colors.blue,T=colors.teal; const X=t=>254+78*t; const jobs=[{id:'A',s:0,f:2,p:4},{id:'B',s:1,f:4,p:7},{id:'C',s:4,f:6,p:5},{id:'D',s:2,f:8,p:9}]; fig.rect({x:36,y:14,width:928,height:237,fill:N.fill,rx:16}); fig.text(60,39,'One machine, four jobs',20,K,'start','bold'); fig.text(940,39,'Touching endpoints are allowed',16,N,'end'); fig.text(60,70,'Finish Order',14,N,'start','bold'); fig.text(181,70,'Payout',14,N,'middle','bold'); jobs.forEach((j,i)=>{const y=99+31*i; const c=i===3?T:B; fig.text(66,y,`${i+1}.  ${j.id}`,17,c,'start','bold'); fig.text(181,y,`${j.p} pts`,16,c,'middle'); fig.rect({x:X(j.s),y:y-9,width:X(j.f)-X(j.s),height:18,fill:c.ink,rx:4});}); fig.guide([X(2),79],[X(2),207],K); fig.line([X(0),207],[X(8),207],N,1); for(let t=0;t<=8;t++){fig.line([X(t),207],[X(t),213],N,1); fig.text(X(t),229,String(t),14,t===2?K:N,'middle',t===2?'bold':undefined);} fig.text(225,229,'Time',14,N,'end'); const card=(x,take)=>{const c=take?T:B; const title=take?'Take Job D':'Skip Job D'; fig.rect({x,y:269,width:452,height:199,fill:c.fill,rx:16}); fig.text(x+22,296,title,21,c,'start','bold'); fig.text(x+22,326,take?'Before D starts at 2, only A fits.':'Without D, all of A–C are eligible.',17,K,'start'); fig.text(x+22,351,take?'Best prefix: A earns 4 pts.':'Best prefix: B and C earn 12 pts.',17,K,'start'); const S=t=>x+24+50*t; fig.line([S(0),386],[S(8),386],N,1); for(const t of [0,2,4,6,8])fig.line([S(t),397],[S(t),403],N,1); const picked=take?[jobs[0],jobs[3]]:[jobs[1],jobs[2]]; picked.forEach(j=>{const jc=j.id==='D'?T:B; fig.rect({x:S(j.s)+1,y:373,width:S(j.f)-S(j.s)-2,height:26,fill:jc.ink,rx:4}); draw('text',{x:(S(j.s)+S(j.f))/2,y:391,'text-anchor':'middle','font-size':15,'font-weight':'bold',fill:'#fff'},j.id);}); for(const t of [0,2,4,6,8])fig.text(S(t),415,String(t),14,N,'middle'); fig.text(x+22,447,take?'$4+9=13$ pts':'$7+5=12$ pts',21,c,'start','bold'); if(take)fig.text(x+430,447,'Better Choice',16,T,'end','bold');}; card(36,true); card(512,false); fig.rect({x:36,y:484,width:928,height:42,fill:N.fill,rx:10}); fig.text(500,505,'$\\mathrm{Best}[j]=\\max\\bigl(\\mathrm{Best}[p(j)]+\\mathrm{payout}_j,\\;\\mathrm{Best}[j-1]\\bigr)$',20,K,'middle'); fig.text(938,505,'$p(j)$: last job that finishes by start of $j$',14,N,'end');"
+   },
+   "message": "\n\\mathrm{Best}[j]=\\max\\bigl(\\mathrm{Best}[p(j)]+\\mathrm{payout}_j,\\;\\mathrm{Best}[j-1]\\bigr)\n                     ^\nParseFatalException: Unknown symbol: \\bigl, found '\\'  (at char 21), (line:1, col:22)"
+  }
+ ],
+ "firstTextMs": 5125,
+ "totalMs": 24504,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Take or Skip the Last Job\",\n  \"height\": 540,\n  \"program\": \"const N=colors.neutral,K=colors.black,B=colors.blue,T=colors.teal; const X=t=>254+78*t; const jobs=[{id:'A',s:0,f:2,p:4},{id:'B',s:1,f:4,p:7},{id:'C',s:4,f:6,p:5},{id:'D',s:2,f:8,p:9}]; fig.rect({x:36,y:14,width:928,height:237,fill:N.fill,rx:16}); fig.text(60,39,'One machine, four jobs',20,K,'start','bold'); fig.text(940,39,'Touching endpoints are allowed',16,N,'end'); fig.text(60,70,'Finish Order',14,N,'start','bold'); fig.text(181,70,'Payout',14,N,'middle','bold'); jobs.forEach((j,i)=>{const y=99+31*i; const c=i===3?T:B; fig.text(66,y,`${i+1}.  ${j.id}`,17,c,'start','bold'); fig.text(181,y,`${j.p} pts`,16,c,'middle'); fig.rect({x:X(j.s),y:y-9,width:X(j.f)-X(j.s),height:18,fill:c.ink,rx:4});}); fig.guide([X(2),79],[X(2),207],K); fig.line([X(0),207],[X(8),207],N,1); for(let t=0;t<=8;t++){fig.line([X(t),207],[X(t),213],N,1); fig.text(X(t),229,String(t),14,t===2?K:N,'middle',t===2?'bold':undefined);} fig.text(225,229,'Time',14,N,'end'); const card=(x,take)=>{const c=take?T:B; const title=take?'Take Job D':'Skip Job D'; fig.rect({x,y:269,width:452,height:199,fill:c.fill,rx:16}); fig.text(x+22,296,title,21,c,'start','bold'); fig.text(x+22,326,take?'Before D starts at 2, only A fits.':'Without D, all of A–C are eligible.',17,K,'start'); fig.text(x+22,351,take?'Best prefix: A earns 4 pts.':'Best prefix: B and C earn 12 pts.',17,K,'start'); const S=t=>x+24+50*t; fig.line([S(0),386],[S(8),386],N,1); for(const t of [0,2,4,6,8])fig.line([S(t),397],[S(t),403],N,1); const picked=take?[jobs[0],jobs[3]]:[jobs[1],jobs[2]]; picked.forEach(j=>{const jc=j.id==='D'?T:B; fig.rect({x:S(j.s)+1,y:373,width:S(j.f)-S(j.s)-2,height:26,fill:jc.ink,rx:4}); draw('text',{x:(S(j.s)+S(j.f))/2,y:391,'text-anchor':'middle','font-size':15,'font-weight':'bold',fill:'#fff'},j.id);}); for(const t of [0,2,4,6,8])fig.text(S(t),415,String(t),14,N,'middle'); fig.text(x+22,447,take?'$4+9=13$ pts':'$7+5=12$ pts',21,c,'start','bold'); if(take)fig.text(x+430,447,'Better Choice',16,T,'end','bold');}; card(36,true); card(512,false); fig.rect({x:36,y:484,width:928,height:42,fill:N.fill,rx:10}); fig.text(500,505,'$\\\\mathrm{Best}[j]=\\\\max\\\\bigl(\\\\mathrm{Best}[p(j)]+\\\\mathrm{payout}_j,\\\\;\\\\mathrm{Best}[j-1]\\\\bigr)$',20,K,'middle'); fig.text(938,505,'$p(j)$: last job that finishes by start of $j$',14,N,'end');\"\n}",
+ "replyOp": "panel",
+ "replyChars": 2430,
+ "codeChars": 2430,
+ "helpers": [
+  "guide",
+  "line",
+  "rect",
+  "text"
+ ]
+}

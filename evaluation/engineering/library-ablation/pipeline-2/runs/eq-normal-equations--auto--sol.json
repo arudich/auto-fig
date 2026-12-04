@@ -1,0 +1,117 @@
+{
+ "prompt": "eq-normal-equations",
+ "domain": "Linear algebra",
+ "passage": "Make a storyboard that derives the normal equations of least squares from a projection. Fit a line to three points that do not lie on a line. Show the vector of measurements, the plane of everything the line can produce, the closest point in that plane, and why the leftover is perpendicular to the plane. Arrive at AᵀA x = Aᵀb and solve it. Use as many frames and rows as the story needs. Give each equation a picture that shows why it is true, and make each frame show what changed and why it matters. Carry the same three points through every frame.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:54:06.849728+00:00",
+ "arm": "auto",
+ "retryOf": "eq-normal-equations--first--sol.json",
+ "defects": [
+  "The label \"$Ax=au+mv,\\quad x=(a,m)^\\mathsf{T}$\" is 238 units wide and 18 units high. Its frame is 466 units wide and 280 units high. The label crosses the bottom border by 4 units. Move the label inside the frame, or give the frame the room."
+ ],
+ "softDefects": [
+  "The formula \"$q$ any other prediction\" is 150 units wide and 13 units high at its size. That was too wide for its frame, so the renderer drew it at 88% of its size. Give the formula that room and keep its size."
+ ],
+ "usage": {
+  "input_tokens": 4612,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 841,
+  "output_tokens_details": {
+   "reasoning_tokens": 664
+  },
+  "total_tokens": 5453,
+  "attribution": {
+   "items": {
+    "msg_0072749470808a70016b12c5ed34a087d28ce3f01e560f6cf2": {
+     "input_tokens": 2762,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 2762,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0072749470808a70016b12c5fb5fa487d2aabb299f09a39afb": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 177,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 177
+      }
+     ]
+    },
+    "rs_0072749470808a70016b12c5f8273087d2ae6b210dff200df2": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_0072749470808a70016b12c5fb36c087d2be2209827bdace88": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 148
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1848,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Least Squares Is a Projection",
+   "height": 938,
+   "program": "const B=colors.blue,T=colors.teal,P=colors.purple,R=colors.red,N=colors.neutral,K=colors.black; const L=22,D=512,W=466; function tx(x,y,s,n=16,c=K,a='start',b){fig.text(x,y,s,n,c,a,b);} function panel(x,y,h,num,title){fig.rect({x,y,width:W,height:h,fill:'none',stroke:N.fill,rx:12});fig.circle(x+25,y+25,13,N.fill);tx(x+25,y+25,num,14,K,'middle','bold');tx(x+48,y+25,title,21,K,'start','bold');} function ln(a,b,c=N,n=1){fig.line(a,b,c,n);} function dot(p,c,r=4.5){fig.circle(p[0],p[1],r,c);} function chart(x,y,fit){const X=t=>x+232+124*t,Y=s=>y+212-55*s;ln([x+70,Y(2.35)],[x+70,Y(-.29)]);fig.arrow([x+70,Y(-.29)],[x+423,Y(-.29)],N);tx(x+56,Y(2.4),'$y$',15);tx(x+430,Y(-.29),'$t$',15);for(let j=0;j<=2;j++){ln([x+66,Y(j)],[x+74,Y(j)]);tx(x+59,Y(j),String(j),14,N,'end');}for(let j=-1;j<=1;j++){ln([X(j),Y(-.29)],[X(j),Y(-.36)]);tx(X(j),Y(-.58),j===-1?'−1':String(j),14,N,'middle');}const data=[1,0,2];if(fit){ln([X(-1.22),Y(.39)],[X(1.23),Y(1.615)],T,2.5);for(let i=0;i<3;i++){let t=i-1,f=1+.5*t;fig.arrow([X(t),Y(f)],[X(t),Y(data[i])],R);dot([X(t),Y(f)],T,4);tx(X(t)+11,(Y(f)+Y(data[i]))/2,i===1?'$-1$':'$+\\\\frac{1}{2}$',15,R);} }for(let i=0;i<3;i++)dot([X(i-1),Y(data[i])],B,5);tx(X(0)+12,Y(0)+2,'$(0,0)$',15,B);if(!fit){tx(X(-1)+10,Y(1)-11,'$(-1,1)$',15,B);tx(X(1)+10,Y(2)-8,'$(1,2)$',15,B);} }\nfunction space(x,y){const at=(a,m,r=0)=>[x+102+113*a+65*m,y+174+40*a-46*m-82*r];const o=at(0,0),q=at(.52,-.24),p=at(1,.5),b=at(1,.5,1);fig.path([at(-.25,-.55),at(1.55,-.55),at(1.55,1.0),at(-.25,1.0),at(-.25,-.55)],T.ink,T.fill,1);return {at,o,q,p,b};}\npanel(L,10,280,'1','Stack the Three Heights');tx(L+22,63,'Fit a line to three points that do not line up.',16);chart(L,10,false);tx(L+233,271,'$b=(1,0,2)^\\\\mathsf{T}$   in left-to-right order',17,B,'middle');\npanel(D,10,280,'2','Sweep Out the Prediction Plane');tx(D+22,62,'A line $y=a+mt$ gives one height at each $t$.',16);{const {at,o,q,b}=space(D,10);const au=at(.52,0);fig.guide(au,q,P);fig.arrow(o,au,P);fig.arrow(o,at(0,.9),P);dot(o,N,3);tx(o[0]-8,o[1]+13,'$0$',14,N,'end');tx(au[0]+1,au[1]+15,'$u$',16,P);tx(D+155,144,'$v$',16,P);dot(q,T);tx(q[0]+8,q[1]+6,'$Ax$',16,T);dot(b,B,5);tx(b[0]+10,b[1]-4,'$b$',17,B);tx(D+310,210,'$\\\\operatorname{col}(A)$',16,T);tx(D+438,109,'$A=[u\\\\ v]=\\\\begin{pmatrix}1&-1\\\\\\\\1&0\\\\\\\\1&1\\\\end{pmatrix}$',17,K,'end');tx(D+233,257,'$Ax=au+mv,\\\\quad x=(a,m)^\\\\mathsf{T}$',18,K,'middle');}\npanel(L,300,294,'3','Drop to the Closest Point');{const {at,o,q,p,b}=space(L,306);tx(L+22,353,'Every move away from $p$ adds an in-plane leg.',16);dot(o,N,3);tx(o[0]-8,o[1]+13,'$0$',14,N,'end');fig.arrow(o,p,T);ln(p,q,T,2);fig.guide(b,q,N);fig.arrow(p,b,R);const da=-.48*.17,dm=-.74*.17;fig.path([at(1+da,.5+dm),at(1+da,.5+dm,.19),at(1,.5,.19)],K,'none',1.3);dot(q,T);dot(p,T,5);dot(b,B,5);tx(q[0]+1,q[1]+9,'$q$  any other prediction',14,T);tx(p[0]+10,p[1]+3,'$p=A\\\\hat{x}$',17,T);tx(b[0]+10,b[1]-4,'$b$',17,B);tx(b[0]+13,(b[1]+p[1])/2,'$r=b-p$',17,R);tx(L+233,571,'$\\\\|b-q\\\\|^2=\\\\|r\\\\|^2+\\\\|p-q\\\\|^2$',19,K,'middle');}\npanel(D,300,294,'4','Turn the Right Angle Into Zeros');tx(D+22,353,'The leftover must be perpendicular to both columns.',16);{const xx=[D+143,D+218,D+293];tx(D+27,382,'Sample $t$',14,N);['$-1$','$0$','$1$'].forEach((s,i)=>tx(xx[i],382,s,15,i===1?B:N,'middle'));ln([D+25,397],[D+440,397],N.fill,1.5);tx(D+28,417,'$r$',17,R);['$\\\\frac{1}{2}$','$-1$','$\\\\frac{1}{2}$'].forEach((s,i)=>tx(xx[i],417,s,18,R,'middle'));tx(D+28,455,'$u_i r_i$',16,P);tx(D+28,490,'$v_i r_i$',16,P);[['$1\\\\cdot\\\\frac{1}{2}$','$1\\\\cdot(-1)$','$1\\\\cdot\\\\frac{1}{2}$'],['$(-1)\\\\cdot\\\\frac{1}{2}$','$0\\\\cdot(-1)$','$1\\\\cdot\\\\frac{1}{2}$']].forEach((row,j)=>{let yy=455+j*35;row.forEach((s,i)=>tx(xx[i],yy,s,16,K,'middle'));fig.arrow([D+334,yy],[D+370,yy],N);tx(D+388,yy,'$0$',18,T,'middle');});tx(D+233,521,'At the solution, both rows sum to zero.',14,N,'middle');fig.rect({x:D+25,y:540,width:416,height:42,fill:T.fill,rx:7});tx(D+233,560,'$A^\\\\mathsf{T}(b-A\\\\hat{x})=0\\\\;\\\\Longrightarrow\\\\;A^\\\\mathsf{T}A\\\\hat{x}=A^\\\\mathsf{T}b$',18,K,'middle');}\npanel(L,604,320,'5','Solve the Two Equations');tx(L+22,657,'The columns are perpendicular, so the unknowns split.',16);tx(L+233,698,'$\\\\underbrace{\\\\begin{pmatrix}3&0\\\\\\\\0&2\\\\end{pmatrix}}_{A^\\\\mathsf{T}A}\\\\begin{pmatrix}\\\\hat a\\\\\\\\\\\\hat m\\\\end{pmatrix}=\\\\underbrace{\\\\begin{pmatrix}3\\\\\\\\1\\\\end{pmatrix}}_{A^\\\\mathsf{T}b}$',20,K,'middle');ln([L+25,739],[L+441,739],N.fill,1.5);tx(L+25,760,'$3\\\\hat a=u\\\\cdot b=1+0+2=3$',17);tx(L+25,824,'$2\\\\hat m=v\\\\cdot b=-1+0+2=1$',17);for(let j=0;j<2;j++){const count=3-j,yy=774+j*64,unit=j?'$\\\\hat m$':'$\\\\hat a$';for(let i=0;i<count;i++){fig.rect({x:L+25+i*64,y:yy,width:62,height:24,fill:T.fill,rx:3});tx(L+56+i*64,yy+12,unit,16,T,'middle');}fig.arrow([L+221,yy+12],[L+261,yy+12],N);tx(L+277,yy+12,j?'$\\\\hat m=\\\\frac{1}{2}$':'$\\\\hat a=1$',19,T);}tx(L+233,898,'$p=A\\\\hat{x}=(\\\\frac{1}{2},1,\\\\frac{3}{2})^\\\\mathsf{T}$',20,T,'middle');\npanel(D,604,320,'6','Put the Fit Back on the Data');tx(D+22,657,'$\\\\hat y=1+\\\\frac{1}{2}t$',21,T);tx(D+155,657,'Arrows go from prediction to measurement.',14,R);chart(D,609,true);fig.rect({x:D+23,y:872,width:420,height:37,fill:N.fill,rx:7});tx(D+233,891,'At $(0,0)$, the line predicts $1$: the leftover is $-1$.',16,K,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "kept": "retry",
+ "keptReason": null,
+ "before": {
+  "hard": 1,
+  "soft": 1
+ },
+ "after": {
+  "hard": 1,
+  "soft": 0
+ },
+ "instructionChars": 8130,
+ "attempts": [],
+ "totalMs": 17960,
+ "turnMs": 88403,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"editVector\",\n  \"id\": \"main\",\n  \"edits\": [\n    {\n      \"find\": \"tx(D+233,271,'$Ax=au+mv,\\\\\\\\quad x=(a,m)^\\\\\\\\mathsf{T}$',18,K,'middle');\",\n      \"put\": \"tx(D+233,257,'$Ax=au+mv,\\\\\\\\quad x=(a,m)^\\\\\\\\mathsf{T}$',18,K,'middle');\"\n    },\n    {\n      \"find\": \"tx(q[0]-9,q[1]+15,'$q$  any other prediction',14,T,'end');\",\n      \"put\": \"tx(q[0]+1,q[1]+9,'$q$  any other prediction',14,T);\"\n    }\n  ]\n}",
+ "replyOp": "editVector",
+ "replyChars": 404,
+ "codeChars": 5211,
+ "helpers": []
+}

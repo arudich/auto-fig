@@ -1,0 +1,100 @@
+{
+ "prompt": "jacobian",
+ "domain": "Geometry and analysis",
+ "passage": "Map a small square near a point through a nonlinear transformation. Compare the true boundary and the parallelogram predicted by the Jacobian.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:53:43.593604+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1571,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1636,
+  "output_tokens_details": {
+   "reasoning_tokens": 476
+  },
+  "total_tokens": 3207,
+  "attribution": {
+   "items": {
+    "msg_020432428e983aeb016b12c5bc8e3487d2a0fb823c662f105e": {
+     "input_tokens": 50,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 50,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_020432428e983aeb016b12c5c71ea887d2be347ecd8fd02700": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 1160,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 1160
+      }
+     ]
+    },
+    "rs_020432428e983aeb016b12c5c71eac87d2a5bea46180b074ba": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 476
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "How the Jacobian Maps a Square",
+   "height": 525,
+   "program": "const N=colors.neutral, K=colors.black, B=colors.blue, O=colors.orange;\nfig.text(52,29,'Input Square',23,K,'start','bold');\nfig.text(52,62,'Follow corner $A$ of a square centered at $p$.',16,K,'start');\nfig.text(52,93,'$p=(0,0),\\quad |x|,|y|\\leq\\frac{1}{2}$',18,K,'start');\nfig.text(509,29,'Two Images, One Set of Axes',23,K,'start','bold');\nfig.text(509,62,'$F(x,y)=(x,\\,y+x+x^2)$',19,B,'start');\nfig.text(509,93,'$DF(p)(x,y)=(x,\\,y+x)$',19,O,'start');\nfig.line([52,113],[415,113],N,1);\nfig.line([509,113],[948,113],N,1);\nconst s=150;\nconst L=(x,y)=>[211+s*x,321-s*y];\nconst R=(u,v)=>[675+s*u,321-s*v];\nconst corners=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5],[-.5,-.5]];\nconst source=corners.map(([x,y])=>L(x,y));\nconst exact=(x,y)=>R(x,y+x+x*x);\nconst linear=(x,y)=>R(x,y+x);\nconst curve=[];\nfor(let j=0;j<4;j++){const [x,y]=corners[j], [X,Y]=corners[j+1];for(let i=0;i<60;i++){const t=i/60;curve.push(exact(x+t*(X-x),y+t*(Y-y)));}}curve.push(curve[0]);\nfig.path(source,N,N.fill,1);\nfig.path(curve,B,B.fill,1);\nfunction axes(P,u,v){fig.arrow(P(-.97,0),P(1.07,0),N);fig.arrow(P(0,-.68),P(0,1.26),N);const [xx,xy]=P(1.12,0), [yx,yy]=P(.10,1.26);fig.text(xx,xy+2,u,17,N,'start');fig.text(yx,yy,v,17,N,'start');}\naxes(L,'$x$','$y$');axes(R,'$u$','$v$');\nfig.path(source,K,'none',2.4);\nfig.path(curve,B,'none',3.2);\nfunction dashed(pts){draw('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:O.ink,'stroke-width':2.7,'stroke-dasharray':'8 5','stroke-linejoin':'round'});}\ndashed(corners.map(([x,y])=>linear(x,y)));\nfig.circle(...L(0,0),3.5,K);fig.text(200,338,'$p$',16,K,'end');\nfig.circle(...R(0,0),3.5,K);fig.text(663,341,'$F(p)$',16,K,'end');\nfig.circle(...L(.5,.5),5,K);fig.text(300,233,'$A$',19,K,'start','bold');\nfig.arrow([397,303],[485,303],K);fig.text(441,282,'Apply $F$',16,K,'middle');\nconst a=exact(.5,.5), b=linear(.5,.5);\nfig.circle(...a,5,B);fig.circle(...b,5,O);\nfig.text(743,a[1]-5,'$F(A)$',17,B,'end');\nfig.text(779,b[1]+18,'Jacobian image of $A$',15,O,'start');\nfig.guide(a,[782,a[1]],N);fig.guide(b,[782,b[1]],N);\nfig.line([782,a[1]],[782,b[1]],K,1.4);\nfor(const y of [a[1],b[1]])fig.line([777,y],[787,y],K,1.4);\nfig.text(792,(a[1]+b[1])/2,'$\\frac{1}{4}$ higher',17,K,'start');\nfig.line([513,434],[548,434],B,3.2);fig.text(558,434,'True boundary',16,B,'start');\ndashed([[704,434],[739,434]]);fig.text(749,434,'Jacobian parallelogram',16,O,'start');\nfig.rect({x:52,y:468,width:896,height:43,fill:N.fill,rx:8});\nfig.text(500,489,'The Jacobian keeps the local tilt; the omitted $x^2$ term bends the top and bottom edges.',17,K,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 10975,
+ "totalMs": 34247,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"How the Jacobian Maps a Square\",\n  \"height\": 525,\n  \"program\": \"const N=colors.neutral, K=colors.black, B=colors.blue, O=colors.orange;\\nfig.text(52,29,'Input Square',23,K,'start','bold');\\nfig.text(52,62,'Follow corner $A$ of a square centered at $p$.',16,K,'start');\\nfig.text(52,93,'$p=(0,0),\\\\quad |x|,|y|\\\\leq\\\\frac{1}{2}$',18,K,'start');\\nfig.text(509,29,'Two Images, One Set of Axes',23,K,'start','bold');\\nfig.text(509,62,'$F(x,y)=(x,\\\\,y+x+x^2)$',19,B,'start');\\nfig.text(509,93,'$DF(p)(x,y)=(x,\\\\,y+x)$',19,O,'start');\\nfig.line([52,113],[415,113],N,1);\\nfig.line([509,113],[948,113],N,1);\\nconst s=150;\\nconst L=(x,y)=>[211+s*x,321-s*y];\\nconst R=(u,v)=>[675+s*u,321-s*v];\\nconst corners=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5],[-.5,-.5]];\\nconst source=corners.map(([x,y])=>L(x,y));\\nconst exact=(x,y)=>R(x,y+x+x*x);\\nconst linear=(x,y)=>R(x,y+x);\\nconst curve=[];\\nfor(let j=0;j<4;j++){const [x,y]=corners[j], [X,Y]=corners[j+1];for(let i=0;i<60;i++){const t=i/60;curve.push(exact(x+t*(X-x),y+t*(Y-y)));}}curve.push(curve[0]);\\nfig.path(source,N,N.fill,1);\\nfig.path(curve,B,B.fill,1);\\nfunction axes(P,u,v){fig.arrow(P(-.97,0),P(1.07,0),N);fig.arrow(P(0,-.68),P(0,1.26),N);const [xx,xy]=P(1.12,0), [yx,yy]=P(.10,1.26);fig.text(xx,xy+2,u,17,N,'start');fig.text(yx,yy,v,17,N,'start');}\\naxes(L,'$x$','$y$');axes(R,'$u$','$v$');\\nfig.path(source,K,'none',2.4);\\nfig.path(curve,B,'none',3.2);\\nfunction dashed(pts){draw('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:O.ink,'stroke-width':2.7,'stroke-dasharray':'8 5','stroke-linejoin':'round'});}\\ndashed(corners.map(([x,y])=>linear(x,y)));\\nfig.circle(...L(0,0),3.5,K);fig.text(200,338,'$p$',16,K,'end');\\nfig.circle(...R(0,0),3.5,K);fig.text(663,341,'$F(p)$',16,K,'end');\\nfig.circle(...L(.5,.5),5,K);fig.text(300,233,'$A$',19,K,'start','bold');\\nfig.arrow([397,303],[485,303],K);fig.text(441,282,'Apply $F$',16,K,'middle');\\nconst a=exact(.5,.5), b=linear(.5,.5);\\nfig.circle(...a,5,B);fig.circle(...b,5,O);\\nfig.text(743,a[1]-5,'$F(A)$',17,B,'end');\\nfig.text(779,b[1]+18,'Jacobian image of $A$',15,O,'start');\\nfig.guide(a,[782,a[1]],N);fig.guide(b,[782,b[1]],N);\\nfig.line([782,a[1]],[782,b[1]],K,1.4);\\nfor(const y of [a[1],b[1]])fig.line([777,y],[787,y],K,1.4);\\nfig.text(792,(a[1]+b[1])/2,'$\\\\frac{1}{4}$ higher',17,K,'start');\\nfig.line([513,434],[548,434],B,3.2);fig.text(558,434,'True boundary',16,B,'start');\\ndashed([[704,434],[739,434]]);fig.text(749,434,'Jacobian parallelogram',16,O,'start');\\nfig.rect({x:52,y:468,width:896,height:43,fill:N.fill,rx:8});\\nfig.text(500,489,'The Jacobian keeps the local tilt; the omitted $x^2$ term bends the top and bottom edges.',17,K,'middle');\"\n}",
+ "replyOp": "panel",
+ "replyChars": 2752,
+ "codeChars": 2568,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "line",
+  "text"
+ ]
+}

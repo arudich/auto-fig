@@ -1,0 +1,114 @@
+{
+ "prompt": "clt",
+ "domain": "Probability and inference",
+ "passage": "Make a storyboard that explains the central limit theorem with skewed sensor errors. Start from single errors, then show how the distribution of batch means changes as the batch grows, why the skew fades, how fast the spread shrinks, and what stays skewed no matter how large the batch is. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:57:45.095176+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1637,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 2988,
+  "output_tokens_details": {
+   "reasoning_tokens": 1091
+  },
+  "total_tokens": 4625,
+  "attribution": {
+   "items": {
+    "msg_07a426530ec029fb016b12c693b31087d28ce37f6f73f1b0ec": {
+     "input_tokens": 116,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 116,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_07a426530ec029fb016b12c6aa091c87d295d19bcb04044f74": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 1897,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 1897
+      }
+     ]
+    },
+    "rs_07a426530ec029fb016b12c69e6a9487d29a2e3724ded57e8b": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_07a426530ec029fb016b12c6a8c69c87d29aa3b3d668c2bd19": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 518
+    },
+    "rs_07a426530ec029fb016b12c6a9ea9087d280e95ce284bc8f6d": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 57
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Averaging Makes Sensor Errors Bell-Shaped",
+   "height": 1025,
+   "program": "const B=colors.blue,P=colors.purple,N=colors.neutral,K=colors.black;\nconst text=(x,y,s,z=16,c=K,a='start',b=false)=>fig.text(x,y,s,z,c,a,b?'bold':undefined);\nconst card=(x,y,width,height,fill=N.fill)=>fig.rect({x,y,width,height,rx:12,fill});\nconst dash=(pts,c,width=1.8)=>draw('path',{d:pts.map((p,i)=>(i?'L':'M')+p[0]+','+p[1]).join(' '),fill:'none',stroke:c,'stroke-width':width,'stroke-dasharray':'5 5'});\ncard(26,18,948,125);\ntext(47,43,'Start With One Sensor Reading',21,K,'start',true);\ntext(47,72,'Spike A reads 6 ms above the true value. Follow it as it is averaged with more readings.',17,P);\ntext(47,103,'Each error is an independent draw: an exponential wait averaging 2 ms, minus 2 ms.',16);\ntext(47,125,'That gives a mean error of 0 ms, a standard deviation of 2 ms, and a long right tail.',16);\n\ntext(39,175,'Batch Size',19,K,'start',true);\ntext(223,175,'Actual Batch Mean',19,K,'start',true);\ntext(614,175,'Batch Mean on a Common Spread',19,K,'start',true);\ntext(223,199,'Mean error (ms)  ·  $\\mathrm{SD}=\\frac{2}{\\sqrt n}$ ms',16);\ntext(614,199,'Distance from zero in standard deviations',16);\nfig.circle(51,222,4.5,P.ink);\ntext(64,222,'Spike A’s batch mean if the other errors sum to zero',14,P);\nfig.line([614,222],[637,222],B.ink,2.5);\ntext(644,222,'Exact density',14,B);\ndash([[774,222],[802,222]],N.ink);\ntext(810,222,'Standard normal',14,N);\n\nconst ns=[1,4,16,64];\nconst names=['One Reading','Four Readings','Sixteen Readings','Sixty-Four Readings'];\nconst sd=['2','1','0.5','0.25'];\nconst spike=['6','1.5','0.375','0.09375'];\nconst sk=['2','1','0.5','0.25'];\nfunction meanDensity(x,n,logFact){const t=n*(x+2)/2;if(t<0)return 0;if(t===0)return n===1?0.5:0;return Math.exp(Math.log(n/2)+(n-1)*Math.log(t)-t-logFact);}\nfunction curve(f,lo,hi,fn){return Array.from({length:281},(_,j)=>{const x=lo+(hi-lo)*j/280;return f.at(x,fn(x));});}\nfunction density(f,lo,hi,fn){const ps=curve(f,lo,hi,fn);fig.path([f.at(lo,0),...ps,f.at(hi,0),f.at(lo,0)],'none',B.fill,0);fig.path(ps,B.ink,'none',2.7);}\nfunction axis(f,lo,hi,ys,ticks,yTick){fig.line(f.at(lo,0),f.at(hi,0),N.ink,1);fig.line(f.at(lo,0),f.at(lo,ys),N.ink,0.8);fig.guide(f.at(0,0),f.at(0,ys),N.ink);for(const t of ticks){const [x,y]=f.at(t,0);fig.line([x,y],[x,y+4],N.ink,0.8);text(x,y+14,String(t).replace('-','−'),12,N,'middle');}const [x,y]=f.at(lo,yTick);fig.line([x-4,y],[x,y],N.ink,0.8);text(x-7,y,String(yTick),11,N,'end');}\nfor(let i=0;i<4;i++){\n  const n=ns[i],top=239+i*132,s=2/Math.sqrt(n);let lf=0;for(let j=2;j<n;j++)lf+=Math.log(j);\n  fig.line([26,top],[974,top],N.ink,0.65);\n  text(39,top+23,names[i],16,K,'start',true);\n  text(39,top+47,'$n='+n+'$  ·  SD '+sd[i]+' ms',15);\n  text(39,top+75,'Spike A: +'+spike[i]+' ms',14,P);\n  const a=fig.frame([223,top+13,333,88],[-3,7],[0,1.72]);\n  const z=fig.frame([614,top+13,333,88],[-3,5],[0,0.54]);\n  density(a,-2,7,x=>meanDensity(x,n,lf));\n  density(z,Math.max(-3,-2/s),5,x=>s*meanDensity(x*s,n,lf));\n  axis(a,-3,7,1.72,[-2,0,2,4,6],1.6);\n  axis(z,-3,5,0.54,[-3,-2,-1,0,1,2,3,4,5],0.4);\n  dash(curve(z,-3,5,x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)),N.ink);\n  const [px,py]=a.at(6/n,0);fig.circle(px,py,4.6,P.ink);\n  const [qx,qy]=z.at(3/Math.sqrt(n),0);fig.circle(qx,qy,4.6,P.ink);\n  card(836,top+10,108,23,N.fill);\n  text(890,top+22,'Skewness '+sk[i],14,K,'middle');\n}\n\ncard(26,777,465,229);\ntext(47,806,'Why the Skew Fades',20,K,'start',true);\ntext(47,839,'For independent errors, variances and third',16);\ntext(47,861,'central moments both add in the sum.',16);\ntext(47,897,'$\\mathrm{Skew}(\\bar E)=\\frac{2n}{n^{3/2}}=\\frac{2}{\\sqrt n}$',20);\nfig.line([47,924],[470,924],N.ink,0.65);\ntext(47,948,'Quadruple the batch: half the spread, half the skew.',15,K,'start',true);\ntext(47,976,'The mean gets closer to normal, not exactly normal.',15);\n\ncard(509,777,465,229);\ntext(530,806,'What Stays Skewed',20,K,'start',true);\ntext(530,839,'An individual error keeps its original right tail.',16);\nconst last=fig.frame([541,857,396,79],[-3,7],[0,0.58]);\ndensity(last,-2,7,x=>meanDensity(x,1,0));\nfig.line(last.at(-3,0),last.at(7,0),N.ink,1);\nconst zero=last.at(0,0),point=last.at(6,0);\nfig.line([zero[0],zero[1]],[zero[0],zero[1]+5],N.ink,1);text(zero[0],950,'0 ms',13,N,'middle');\nfig.guide(last.at(6,0),last.at(6,0.26),P.ink);fig.circle(point[0],point[1],4.6,P.ink);\ntext(point[0]-9,886,'Spike A: +6 ms',15,P,'end');\ntext(530,978,'A reading is at least 6 ms high 1.8% of the time, for any batch size.',14);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 22767,
+ "totalMs": 61098,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Averaging Makes Sensor Errors Bell-Shaped\",\n  \"height\": 1025,\n  \"program\": \"const B=colors.blue,P=colors.purple,N=colors.neutral,K=colors.black;\\nconst text=(x,y,s,z=16,c=K,a='start',b=false)=>fig.text(x,y,s,z,c,a,b?'bold':undefined);\\nconst card=(x,y,width,height,fill=N.fill)=>fig.rect({x,y,width,height,rx:12,fill});\\nconst dash=(pts,c,width=1.8)=>draw('path',{d:pts.map((p,i)=>(i?'L':'M')+p[0]+','+p[1]).join(' '),fill:'none',stroke:c,'stroke-width':width,'stroke-dasharray':'5 5'});\\ncard(26,18,948,125);\\ntext(47,43,'Start With One Sensor Reading',21,K,'start',true);\\ntext(47,72,'Spike A reads 6 ms above the true value. Follow it as it is averaged with more readings.',17,P);\\ntext(47,103,'Each error is an independent draw: an exponential wait averaging 2 ms, minus 2 ms.',16);\\ntext(47,125,'That gives a mean error of 0 ms, a standard deviation of 2 ms, and a long right tail.',16);\\n\\ntext(39,175,'Batch Size',19,K,'start',true);\\ntext(223,175,'Actual Batch Mean',19,K,'start',true);\\ntext(614,175,'Batch Mean on a Common Spread',19,K,'start',true);\\ntext(223,199,'Mean error (ms)  ·  $\\\\mathrm{SD}=\\\\frac{2}{\\\\sqrt n}$ ms',16);\\ntext(614,199,'Distance from zero in standard deviations',16);\\nfig.circle(51,222,4.5,P.ink);\\ntext(64,222,'Spike A’s batch mean if the other errors sum to zero',14,P);\\nfig.line([614,222],[637,222],B.ink,2.5);\\ntext(644,222,'Exact density',14,B);\\ndash([[774,222],[802,222]],N.ink);\\ntext(810,222,'Standard normal',14,N);\\n\\nconst ns=[1,4,16,64];\\nconst names=['One Reading','Four Readings','Sixteen Readings','Sixty-Four Readings'];\\nconst sd=['2','1','0.5','0.25'];\\nconst spike=['6','1.5','0.375','0.09375'];\\nconst sk=['2','1','0.5','0.25'];\\nfunction meanDensity(x,n,logFact){const t=n*(x+2)/2;if(t<0)return 0;if(t===0)return n===1?0.5:0;return Math.exp(Math.log(n/2)+(n-1)*Math.log(t)-t-logFact);}\\nfunction curve(f,lo,hi,fn){return Array.from({length:281},(_,j)=>{const x=lo+(hi-lo)*j/280;return f.at(x,fn(x));});}\\nfunction density(f,lo,hi,fn){const ps=curve(f,lo,hi,fn);fig.path([f.at(lo,0),...ps,f.at(hi,0),f.at(lo,0)],'none',B.fill,0);fig.path(ps,B.ink,'none',2.7);}\\nfunction axis(f,lo,hi,ys,ticks,yTick){fig.line(f.at(lo,0),f.at(hi,0),N.ink,1);fig.line(f.at(lo,0),f.at(lo,ys),N.ink,0.8);fig.guide(f.at(0,0),f.at(0,ys),N.ink);for(const t of ticks){const [x,y]=f.at(t,0);fig.line([x,y],[x,y+4],N.ink,0.8);text(x,y+14,String(t).replace('-','−'),12,N,'middle');}const [x,y]=f.at(lo,yTick);fig.line([x-4,y],[x,y],N.ink,0.8);text(x-7,y,String(yTick),11,N,'end');}\\nfor(let i=0;i<4;i++){\\n  const n=ns[i],top=239+i*132,s=2/Math.sqrt(n);let lf=0;for(let j=2;j<n;j++)lf+=Math.log(j);\\n  fig.line([26,top],[974,top],N.ink,0.65);\\n  text(39,top+23,names[i],16,K,'start',true);\\n  text(39,top+47,'$n='+n+'$  ·  SD '+sd[i]+' ms',15);\\n  text(39,top+75,'Spike A: +'+spike[i]+' ms',14,P);\\n  const a=fig.frame([223,top+13,333,88],[-3,7],[0,1.72]);\\n  const z=fig.frame([614,top+13,333,88],[-3,5],[0,0.54]);\\n  density(a,-2,7,x=>meanDensity(x,n,lf));\\n  density(z,Math.max(-3,-2/s),5,x=>s*meanDensity(x*s,n,lf));\\n  axis(a,-3,7,1.72,[-2,0,2,4,6],1.6);\\n  axis(z,-3,5,0.54,[-3,-2,-1,0,1,2,3,4,5],0.4);\\n  dash(curve(z,-3,5,x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)),N.ink);\\n  const [px,py]=a.at(6/n,0);fig.circle(px,py,4.6,P.ink);\\n  const [qx,qy]=z.at(3/Math.sqrt(n),0);fig.circle(qx,qy,4.6,P.ink);\\n  card(836,top+10,108,23,N.fill);\\n  text(890,top+22,'Skewness '+sk[i],14,K,'middle');\\n}\\n\\ncard(26,777,465,229);\\ntext(47,806,'Why the Skew Fades',20,K,'start',true);\\ntext(47,839,'For independent errors, variances and third',16);\\ntext(47,861,'central moments both add in the sum.',16);\\ntext(47,897,'$\\\\mathrm{Skew}(\\\\bar E)=\\\\frac{2n}{n^{3/2}}=\\\\frac{2}{\\\\sqrt n}$',20);\\nfig.line([47,924],[470,924],N.ink,0.65);\\ntext(47,948,'Quadruple the batch: half the spread, half the skew.',15,K,'start',true);\\ntext(47,976,'The mean gets closer to normal, not exactly normal.',15);\\n\\ncard(509,777,465,229);\\ntext(530,806,'What Stays Skewed',20,K,'start',true);\\ntext(530,839,'An individual error keeps its original right tail.',16);\\nconst last=fig.frame([541,857,396,79],[-3,7],[0,0.58]);\\ndensity(last,-2,7,x=>meanDensity(x,1,0));\\nfig.line(last.at(-3,0),last.at(7,0),N.ink,1);\\nconst zero=last.at(0,0),point=last.at(6,0);\\nfig.line([zero[0],zero[1]],[zero[0],zero[1]+5],N.ink,1);text(zero[0],950,'0 ms',13,N,'middle');\\nfig.guide(last.at(6,0),last.at(6,0.26),P.ink);fig.circle(point[0],point[1],4.6,P.ink);\\ntext(point[0]-9,886,'Spike A: +6 ms',15,P,'end');\\ntext(530,978,'A reading is at least 6 ms high 1.8% of the time, for any batch size.',14);\"\n}",
+ "replyOp": "panel",
+ "replyChars": 4659,
+ "codeChars": 4433,
+ "helpers": [
+  "circle",
+  "frame",
+  "guide",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

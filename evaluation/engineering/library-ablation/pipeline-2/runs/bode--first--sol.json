@@ -1,0 +1,101 @@
+{
+ "prompt": "bode",
+ "domain": "Dynamics and control",
+ "passage": "A first-order low-pass filter barely attenuates slow inputs. Far above its corner its gain decreases by about 20 dB per decade and phase approaches minus 90 degrees.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:55:37.881618+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1580,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1119,
+  "output_tokens_details": {
+   "reasoning_tokens": 238
+  },
+  "total_tokens": 2699,
+  "attribution": {
+   "items": {
+    "msg_0d59c9c2fc9abe8f016b12c642936c87d2a88f13ad6bc9fd5d": {
+     "input_tokens": 59,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 59,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0d59c9c2fc9abe8f016b12c648332087d2ad89a0fbc4663278": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 881,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 881
+      }
+     ]
+    },
+    "rs_0d59c9c2fc9abe8f016b12c6481ee887d28638ad1d2d0477a0": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 238
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "A Low-Pass Filter Passes Slow Signals",
+   "height": 500,
+   "program": "const N=colors.neutral.ink,K=colors.black.ink,B=colors.blue.ink,T=colors.teal.ink,P=colors.purple.ink; const X=t=>124+190*(t+2), G=v=>108-v*3.28, S=v=>324-v*1.27; const gain=t=>-10*Math.log10(1+10**(2*t)), phase=t=>-180/Math.PI*Math.atan(10**t); fig.text(38,24,'First-order RC filter: follow a sine wave as its frequency rises.',19,K,'start'); fig.rect({x:X(0)-13,y:79,width:26,height:363,fill:colors.purple.fill,rx:6}); fig.text(X(0),63,'Corner $f_c$',16,P,'middle','bold'); fig.text(38,77,'Gain (dB)',17,B,'start','bold'); fig.text(38,299,'Phase (°)',17,T,'start','bold'); for(const t of [-2,-1,0,1,2]){if(t!==0){fig.guide([X(t),101],[X(t),252],N);fig.guide([X(t),317],[X(t),439],N);}} for(const v of [0,-20,-40]){fig.line([124,G(v)],[884,G(v)],N,0.75);fig.text(110,G(v),String(v).replace('-','−'),14,N,'end');} for(const v of [0,-45,-90]){fig.line([124,S(v)],[884,S(v)],N,0.75);fig.text(110,S(v),String(v).replace('-','−'),14,N,'end');} fig.guide([X(0),79],[X(0),444],P); const plot=(fn,Y,c)=>fig.path(Array.from({length:321},(_,i)=>{const t=-2+i/80;return [X(t),Y(fn(t))];}),c,'none',3.6); plot(gain,G,B); plot(phase,S,T); fig.text(148,139,'Near 0 dB: almost no loss',16,B,'start'); fig.line([199,129],[199,112],B,1); for(const [Y,v,label] of [[G,gain(0),'−3 dB'],[S,phase(0),'−45°']]){fig.circle(X(0),Y(v),5,P);fig.text(X(0)+21,Y(v)-15,label,16,P,'start','bold');} const xa=X(1),xb=X(2),ya=G(gain(1)),yb=G(gain(2)); fig.line([xa,ya],[xb,ya],B,1.25);fig.line([xb,ya],[xb,yb],B,1.25); fig.circle(xa,ya,3.6,B);fig.circle(xb,yb,3.6,B);fig.text((xa+xb)/2,ya-14,'1 decade (10×)',15,B,'middle');fig.text(xb+13,(ya+yb)/2,'≈ −20 dB',16,B,'start','bold');fig.text(688,394,'Approaches −90°',16,T,'start');fig.line([807,404],[807,433],T,1); for(const [i,label] of ['0.01','0.1','1','10','100'].entries()){const x=X(i-2);fig.line([x,440],[x,448],i===2?P:N,1);fig.text(x,461,label,15,i===2?P:N,'middle',i===2?'bold':undefined);} fig.text(504,486,'Frequency Relative to Corner  $\\\\frac{f}{f_c}$  (Log Scale)',16,K,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 5974,
+ "totalMs": 23617,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"A Low-Pass Filter Passes Slow Signals\",\n  \"height\": 500,\n  \"program\": \"const N=colors.neutral.ink,K=colors.black.ink,B=colors.blue.ink,T=colors.teal.ink,P=colors.purple.ink; const X=t=>124+190*(t+2), G=v=>108-v*3.28, S=v=>324-v*1.27; const gain=t=>-10*Math.log10(1+10**(2*t)), phase=t=>-180/Math.PI*Math.atan(10**t); fig.text(38,24,'First-order RC filter: follow a sine wave as its frequency rises.',19,K,'start'); fig.rect({x:X(0)-13,y:79,width:26,height:363,fill:colors.purple.fill,rx:6}); fig.text(X(0),63,'Corner $f_c$',16,P,'middle','bold'); fig.text(38,77,'Gain (dB)',17,B,'start','bold'); fig.text(38,299,'Phase (°)',17,T,'start','bold'); for(const t of [-2,-1,0,1,2]){if(t!==0){fig.guide([X(t),101],[X(t),252],N);fig.guide([X(t),317],[X(t),439],N);}} for(const v of [0,-20,-40]){fig.line([124,G(v)],[884,G(v)],N,0.75);fig.text(110,G(v),String(v).replace('-','−'),14,N,'end');} for(const v of [0,-45,-90]){fig.line([124,S(v)],[884,S(v)],N,0.75);fig.text(110,S(v),String(v).replace('-','−'),14,N,'end');} fig.guide([X(0),79],[X(0),444],P); const plot=(fn,Y,c)=>fig.path(Array.from({length:321},(_,i)=>{const t=-2+i/80;return [X(t),Y(fn(t))];}),c,'none',3.6); plot(gain,G,B); plot(phase,S,T); fig.text(148,139,'Near 0 dB: almost no loss',16,B,'start'); fig.line([199,129],[199,112],B,1); for(const [Y,v,label] of [[G,gain(0),'−3 dB'],[S,phase(0),'−45°']]){fig.circle(X(0),Y(v),5,P);fig.text(X(0)+21,Y(v)-15,label,16,P,'start','bold');} const xa=X(1),xb=X(2),ya=G(gain(1)),yb=G(gain(2)); fig.line([xa,ya],[xb,ya],B,1.25);fig.line([xb,ya],[xb,yb],B,1.25); fig.circle(xa,ya,3.6,B);fig.circle(xb,yb,3.6,B);fig.text((xa+xb)/2,ya-14,'1 decade (10×)',15,B,'middle');fig.text(xb+13,(ya+yb)/2,'≈ −20 dB',16,B,'start','bold');fig.text(688,394,'Approaches −90°',16,T,'start');fig.line([807,404],[807,433],T,1); for(const [i,label] of ['0.01','0.1','1','10','100'].entries()){const x=X(i-2);fig.line([x,440],[x,448],i===2?P:N,1);fig.text(x,461,label,15,i===2?P:N,'middle',i===2?'bold':undefined);} fig.text(504,486,'Frequency Relative to Corner  $\\\\\\\\frac{f}{f_c}$  (Log Scale)',16,K,'middle');\"\n}",
+ "replyOp": "panel",
+ "replyChars": 2160,
+ "codeChars": 2014,
+ "helpers": [
+  "circle",
+  "guide",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

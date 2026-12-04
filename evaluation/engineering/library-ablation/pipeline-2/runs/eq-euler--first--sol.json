@@ -1,0 +1,102 @@
+{
+ "prompt": "eq-euler",
+ "domain": "Complex numbers",
+ "passage": "Make a storyboard that derives Euler's identity, e^(iπ) + 1 = 0, with pictures that motivate each step. Start from what multiplying by i does to a point on the complex plane, show why e^(iθ) moves around the unit circle, and arrive at θ = π. Use as many frames and rows as the story needs. Give each equation a picture that shows why it is true, and make each frame show what changed and why it matters.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:53:00.194853+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1642,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 2194,
+  "output_tokens_details": {
+   "reasoning_tokens": 421
+  },
+  "total_tokens": 3836,
+  "attribution": {
+   "items": {
+    "msg_0afb00e190a004ae016b12c58a848c87d29978a0e4b45baf5a": {
+     "input_tokens": 121,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 121,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0afb00e190a004ae016b12c593cb4c87d29b9c530b3bc0e736": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 1773,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 1773
+      }
+     ]
+    },
+    "rs_0afb00e190a004ae016b12c593a26887d2ad3da9656e454cbe": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 421
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Euler’s Identity From a Quarter Turn",
+   "height": 1008,
+   "program": "const N=colors.neutral,K=colors.black,B=colors.blue,P=colors.purple,T=colors.teal; const W=466,H=316; function card(index,title){const X=22+(index%2)*490,Y=10+Math.floor(index/2)*334; const pt=(x,y)=>[X+x,Y+y]; fig.rect({x:X,y:Y,width:W,height:H,fill:'white',stroke:N.fill,rx:15}); const text=(x,y,s,k=16,c=K,a='middle',b)=>fig.text(X+x,Y+y,s,k,c,a,b); const line=(x,y,u,v,c=N,d=1)=>fig.line(pt(x,y),pt(u,v),c,d); const arrow=(x,y,u,v,c)=>fig.arrow(pt(x,y),pt(u,v),c); const guide=(x,y,u,v,c=N)=>fig.guide(pt(x,y),pt(u,v),c); const dot=(x,y,r,c)=>fig.circle(X+x,Y+y,r,c); const arc=(x,y,r,a,b,c,d=2)=>{const q=Array.from({length:71},(_,j)=>{const t=a+(b-a)*j/70;return pt(x+r*Math.cos(t),y-r*Math.sin(t));});fig.path(q,c,'none',d);}; const ring=(x,y,r)=>arc(x,y,r,0,2*Math.PI,N,1.3); const axes=(x,y)=>{line(67,y,397,y);line(x,59,x,237);text(407,y,'Re',14,N,'start');text(x+9,61,'Im',14,N,'start');}; const eq=(s,c=N)=>{fig.rect({x:X+20,y:Y+264,width:426,height:39,fill:c.fill,rx:8});text(233,284,s,20,K);}; const note=(s)=>text(233,246,s,15); dot(29,28,15,K);text(29,28,String(index+1),14,'white','middle','bold');text(54,28,title,21,K,'start','bold');line(20,51,446,51,N,1);return {text,line,arrow,guide,dot,arc,ring,axes,eq,note};} function tip(c,x,y,r,t,color){c.arrow(x+r*Math.cos(t-.15),y-r*Math.sin(t-.15),x+r*Math.cos(t),y-r*Math.sin(t),color);} {const c=card(0,'Multiplication by $i$');c.axes(218,175);c.arrow(218,175,300,136,B);c.arrow(218,175,179,93,P);c.dot(218,175,3,K);const a=Math.atan2(39,82);c.arc(218,175,39,a,a+Math.PI/2,P);tip(c,218,175,39,a+Math.PI/2,P);c.text(241,132,'$90°$',15,P);c.text(310,125,'$z=(x,y)$',17,B,'start');c.text(168,80,'$iz=(-y,x)$',17,P,'end');c.note('Follow one rule: a quarter turn keeps length.');c.eq('$i(x+iy)=-y+ix$');} {const c=card(1,'The Quarter Turn Gives Velocity');c.axes(198,186);c.arrow(198,186,272,141,B);c.arrow(272,141,227,67,P);c.dot(272,141,4,B);c.text(286,149,'$z(\\\\theta)=e^{i\\\\theta}$',18,B,'start');c.text(276,91,'$iz(\\\\theta)$',18,P,'start');c.line(261,148,254,137,P,1.4);c.line(254,137,265,130,P,1.4);c.note('By the chain rule, velocity is the radius turned by $i$.');c.eq('$z\\'(\\\\theta)=i\\\\,z(\\\\theta)$');} {const c=card(2,'Sideways Motion Keeps Radius');const x=211,y=149,r=74,a=.49,u=x+r*Math.cos(a),v=y-r*Math.sin(a);c.axes(x,y);c.ring(x,y,r);c.arrow(x,y,u,v,B);c.arrow(u,v,u-25,v-47,P);c.dot(u,v,4,B);c.line(u-11,v+6,u-17,v-5,P,1.4);c.line(u-17,v-5,u-6,v-11,P,1.4);c.text(252,149,'$1$',17,B);c.dot(x+r,y,4,T);c.text(299,176,'$z(0)=1$',17,T,'start');c.text(304,109,'No outward component',15,P,'start');c.note('The quarter turn makes velocity perpendicular to the radius.');c.eq('$|z(\\\\theta)|=|z(0)|=1$');} {const c=card(3,'Arc Length Becomes Angle');const x=210,y=155,r=76;c.axes(x,y);c.ring(x,y,r);c.line(x,y,x+r*Math.cos(1),y-r*Math.sin(1),B,2);c.line(x,y,x+r,y,B,2);c.arc(x,y,28,0,1,B);c.arc(x,y,r,0,1,T,4);tip(c,x,y,r,1,T);c.dot(x+r,y,4,T);c.text(294,177,'$1$  Start',15,T,'start');c.text(246,146,'$1$',15,B);c.text(304,94,'1 unit of arc',16,T,'start');c.text(166,104,'1 radian',16,B,'end');c.guide(172,111,229,135,B);c.note('The quarter turn preserves speed at 1 unit per unit of $\\\\theta$.');c.eq('$\\\\mathrm{Angle}=\\\\frac{\\\\mathrm{arc\\\\ length}}{1}=\\\\theta$',T);} {const c=card(4,'π Radians Is Half a Turn');const x=233,y=166,r=89;c.axes(x,y);c.ring(x,y,r);c.arc(x,y,r,0,Math.PI,T,4);tip(c,x,y,r,1.55,T);tip(c,x,y,r,Math.PI,T);c.dot(x+r,y,5,T);c.dot(x-r,y,5,T);c.text(x+r+12,y+22,'$1$  Start',16,T,'start');c.text(x-r-12,y+22,'$-1$  End',16,T,'end');c.text(x,111,'$\\\\pi$ units of arc',17,T);c.note('From 1, half the unit circle lands at $-1$.');c.eq('$e^{i\\\\pi}=-1$',T);} {const c=card(5,'Adding One Returns to Zero');const y=169; c.arrow(69,y,399,y,N);c.text(404,y,'Re',14,N,'start');for(const [x,s] of [[121,'$-1$'],[233,'$0$'],[345,'$1$']]){c.line(x,y-5,x,y+5,N);c.text(x,194,s,18,x===345?N:K);}c.dot(121,y,5,T);c.dot(233,y,5,T);c.guide(121,121,121,161,T);c.guide(233,121,233,161,T);c.arrow(121,120,233,120,T);c.text(177,101,'$+1$',19,T,'middle','bold');c.text(121,218,'Half-Turn Endpoint',14,T);c.text(233,218,'Origin',14,T);c.note('Move one unit right from the half-turn endpoint.');c.eq('$e^{i\\\\pi}+1=0$',T);}",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 9734,
+ "totalMs": 45254,
+ "state": "finished",
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Euler’s Identity From a Quarter Turn\",\"height\":1008,\"program\":\"const N=colors.neutral,K=colors.black,B=colors.blue,P=colors.purple,T=colors.teal; const W=466,H=316; function card(index,title){const X=22+(index%2)*490,Y=10+Math.floor(index/2)*334; const pt=(x,y)=>[X+x,Y+y]; fig.rect({x:X,y:Y,width:W,height:H,fill:'white',stroke:N.fill,rx:15}); const text=(x,y,s,k=16,c=K,a='middle',b)=>fig.text(X+x,Y+y,s,k,c,a,b); const line=(x,y,u,v,c=N,d=1)=>fig.line(pt(x,y),pt(u,v),c,d); const arrow=(x,y,u,v,c)=>fig.arrow(pt(x,y),pt(u,v),c); const guide=(x,y,u,v,c=N)=>fig.guide(pt(x,y),pt(u,v),c); const dot=(x,y,r,c)=>fig.circle(X+x,Y+y,r,c); const arc=(x,y,r,a,b,c,d=2)=>{const q=Array.from({length:71},(_,j)=>{const t=a+(b-a)*j/70;return pt(x+r*Math.cos(t),y-r*Math.sin(t));});fig.path(q,c,'none',d);}; const ring=(x,y,r)=>arc(x,y,r,0,2*Math.PI,N,1.3); const axes=(x,y)=>{line(67,y,397,y);line(x,59,x,237);text(407,y,'Re',14,N,'start');text(x+9,61,'Im',14,N,'start');}; const eq=(s,c=N)=>{fig.rect({x:X+20,y:Y+264,width:426,height:39,fill:c.fill,rx:8});text(233,284,s,20,K);}; const note=(s)=>text(233,246,s,15); dot(29,28,15,K);text(29,28,String(index+1),14,'white','middle','bold');text(54,28,title,21,K,'start','bold');line(20,51,446,51,N,1);return {text,line,arrow,guide,dot,arc,ring,axes,eq,note};} function tip(c,x,y,r,t,color){c.arrow(x+r*Math.cos(t-.15),y-r*Math.sin(t-.15),x+r*Math.cos(t),y-r*Math.sin(t),color);} {const c=card(0,'Multiplication by $i$');c.axes(218,175);c.arrow(218,175,300,136,B);c.arrow(218,175,179,93,P);c.dot(218,175,3,K);const a=Math.atan2(39,82);c.arc(218,175,39,a,a+Math.PI/2,P);tip(c,218,175,39,a+Math.PI/2,P);c.text(241,132,'$90°$',15,P);c.text(310,125,'$z=(x,y)$',17,B,'start');c.text(168,80,'$iz=(-y,x)$',17,P,'end');c.note('Follow one rule: a quarter turn keeps length.');c.eq('$i(x+iy)=-y+ix$');} {const c=card(1,'The Quarter Turn Gives Velocity');c.axes(198,186);c.arrow(198,186,272,141,B);c.arrow(272,141,227,67,P);c.dot(272,141,4,B);c.text(286,149,'$z(\\\\\\\\theta)=e^{i\\\\\\\\theta}$',18,B,'start');c.text(276,91,'$iz(\\\\\\\\theta)$',18,P,'start');c.line(261,148,254,137,P,1.4);c.line(254,137,265,130,P,1.4);c.note('By the chain rule, velocity is the radius turned by $i$.');c.eq('$z\\\\'(\\\\\\\\theta)=i\\\\\\\\,z(\\\\\\\\theta)$');} {const c=card(2,'Sideways Motion Keeps Radius');const x=211,y=149,r=74,a=.49,u=x+r*Math.cos(a),v=y-r*Math.sin(a);c.axes(x,y);c.ring(x,y,r);c.arrow(x,y,u,v,B);c.arrow(u,v,u-25,v-47,P);c.dot(u,v,4,B);c.line(u-11,v+6,u-17,v-5,P,1.4);c.line(u-17,v-5,u-6,v-11,P,1.4);c.text(252,149,'$1$',17,B);c.dot(x+r,y,4,T);c.text(299,176,'$z(0)=1$',17,T,'start');c.text(304,109,'No outward component',15,P,'start');c.note('The quarter turn makes velocity perpendicular to the radius.');c.eq('$|z(\\\\\\\\theta)|=|z(0)|=1$');} {const c=card(3,'Arc Length Becomes Angle');const x=210,y=155,r=76;c.axes(x,y);c.ring(x,y,r);c.line(x,y,x+r*Math.cos(1),y-r*Math.sin(1),B,2);c.line(x,y,x+r,y,B,2);c.arc(x,y,28,0,1,B);c.arc(x,y,r,0,1,T,4);tip(c,x,y,r,1,T);c.dot(x+r,y,4,T);c.text(294,177,'$1$  Start',15,T,'start');c.text(246,146,'$1$',15,B);c.text(304,94,'1 unit of arc',16,T,'start');c.text(166,104,'1 radian',16,B,'end');c.guide(172,111,229,135,B);c.note('The quarter turn preserves speed at 1 unit per unit of $\\\\\\\\theta$.');c.eq('$\\\\\\\\mathrm{Angle}=\\\\\\\\frac{\\\\\\\\mathrm{arc\\\\\\\\ length}}{1}=\\\\\\\\theta$',T);} {const c=card(4,'π Radians Is Half a Turn');const x=233,y=166,r=89;c.axes(x,y);c.ring(x,y,r);c.arc(x,y,r,0,Math.PI,T,4);tip(c,x,y,r,1.55,T);tip(c,x,y,r,Math.PI,T);c.dot(x+r,y,5,T);c.dot(x-r,y,5,T);c.text(x+r+12,y+22,'$1$  Start',16,T,'start');c.text(x-r-12,y+22,'$-1$  End',16,T,'end');c.text(x,111,'$\\\\\\\\pi$ units of arc',17,T);c.note('From 1, half the unit circle lands at $-1$.');c.eq('$e^{i\\\\\\\\pi}=-1$',T);} {const c=card(5,'Adding One Returns to Zero');const y=169; c.arrow(69,y,399,y,N);c.text(404,y,'Re',14,N,'start');for(const [x,s] of [[121,'$-1$'],[233,'$0$'],[345,'$1$']]){c.line(x,y-5,x,y+5,N);c.text(x,194,s,18,x===345?N:K);}c.dot(121,y,5,T);c.dot(233,y,5,T);c.guide(121,121,121,161,T);c.guide(233,121,233,161,T);c.arrow(121,120,233,120,T);c.text(177,101,'$+1$',19,T,'middle','bold');c.text(121,218,'Half-Turn Endpoint',14,T);c.text(233,218,'Origin',14,T);c.note('Move one unit right from the half-turn endpoint.');c.eq('$e^{i\\\\\\\\pi}+1=0$',T);}\"}",
+ "replyOp": "panel",
+ "replyChars": 4344,
+ "codeChars": 4192,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

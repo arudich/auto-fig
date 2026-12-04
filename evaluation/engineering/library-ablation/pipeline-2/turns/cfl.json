@@ -1,0 +1,102 @@
+[
+ {
+  "type": "context",
+  "provider": "direct",
+  "model": "gpt-6.2-sol",
+  "revision": "d86094b411f3",
+  "prompt": "{\"recent\": [], \"scene\": [], \"text\": \"Why can an explicit advection solver need a smaller time step on a finer grid?\", \"drawing_mode\": \"compact\"}",
+  "instructions": "Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a Title Case headline of at most 50 characters, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.\n\nSend one JSON object and stop: {\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Short Title Case Lesson\",\"height\":600,\"program\":\"JavaScript\"}. The renderer shows the headline above the figure, so the program starts with the evidence. Use Unicode in the headline and typeset math with $...$ in body labels.\n\nThe program draws on a canvas 1000 units wide and height units tall (180–1800). x increases rightward and y downward. w and h hold the canvas size. Colors: colors.blue, teal, orange, purple, red, neutral and black each have .ink for marks and text and .fill for tinted areas.\n\nDrawing calls. A color argument is a palette entry such as colors.orange, or its .ink or .fill.\n- fig.text(x,y,label,size,color,anchor,weight) centers the label vertically on y. anchor is \"start\", \"middle\" or \"end\". Pass weight \"bold\" for a title. A character is about 0.55·size wide. A phrase is drawn at size 14 or larger.\n- fig.textBox([left,top,width,height],text,{size,color,weight,align}) wraps and fits text inside its rectangle, centered vertically. align is left, center or right.\n- fig.line(a,b,color,width), fig.arrow(a,b,color) and the dashed fig.guide(a,b,color) join [x,y] points.\n- fig.rect({x,y,width,height,fill,stroke,rx}), fig.circle(x,y,r,color) for a disc, and fig.path(points,stroke,fill,width), where fill \"none\" leaves an open line.\n- const a=fig.box([left,top,width,height],label,color) draws a tinted rounded box with the label fitted inside, and const n=fig.node([x,y],label,color,r) a labeled circle. fig.link(a,b,color,label) draws an arrow between two boxes, nodes or points that stops at their edges, with an optional label beside it.\n- draw(tag,attrs,label) emits one literal SVG shape: path, polygon, polyline, rect, circle, ellipse, line or text.\n\nCharts: const f=fig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],title,xLabel,yLabel,xTicks,yTicks}) draws the heading, grid, ticks and axis labels inside its rectangle, which is at least 180 wide and 135 tall. It returns drawing in data coordinates: f.at(x,y) is the canvas point; f.line, f.arrow, f.guide and f.path take data points; f.curve(fn,lo,hi,color) plots a function; f.step(points,color) holds a value between events; f.band(a,b,lo,hi,fill) shades between two functions or levels. fig.frame([left,top,width,height],[xmin,xmax],[ymin,ymax]) returns the same drawing without axes.\n\nMatched views: add \"views\":[{\"label\":\"Before\"},{\"label\":\"After\"}] with two to four entries to run the program once per view, side by side under each label. Inside the program, view is the current entry, and w and h are the size of one view: w is 446, 288 or 209 for two, three or four views and h is height−36. Place every mark relative to w and h.\n\n3D: const p=fig.space3d([left,top,width,height],[[xmin,ymin,zmin],[xmax,ymax,zmax]]) is an equal-scale projection with p.at(point), p.line(a,b,color,width), p.arrow(a,b,color), p.path(points,stroke,fill) and p.label(point,text,color).\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Match key symbols to the drawing.** When a key explains unfamiliar marks, place each mark beside its short meaning. Give the key a distinct place and use consistent treatment for equivalent entries.\n- **Keep extra annotations that add evidence.** Use one shared explanation when the headings, scale, or marks already show the relationship. Add a repeated label, bracket, or inset when it helps answer an important question that the main view leaves unclear.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n- **Attach every sentence to what it explains.** Put text beside its mark, or inside one framed region with a heading. Keep a text block to two short lines. Leave no paragraph floating in open space.\n- **Give panel titles Title Case and separation.** Write each panel or chart title in Title Case. Separate neighboring titles with a frame, a rule, or clear space. Let text use the room it has.\n- **Keep compared colors far apart.** Give series or states that the reader compares clearly different colors. Never pair red with orange.\n- **Give each color one meaning.** A color names one role in a figure. Text takes that color only when it refers to that mark. Keep red for an error, a loss, or a warning.\n- **Draw computed curves smooth.** Sample a curve from a formula or simulation finely enough that no corner shows. Keep measured data at its own points.\n- **Put an event label on its moment.** Center a label for a moment on its marker line, or tie it to the line with a tick. Use a bracket for a span.\n- **Keep phrases at reading size.** Write a phrase or sentence at size 14 or larger. A single number or symbol can be smaller.\n- **Keep the headline on one line.** Write a headline of at most 50 characters.\n- **Typeset division as a fraction.** In an equation write $\\frac{a}{b}$. Use a slash only between two plain numbers, two single symbols, or units.\n- **State the worked example in plain words.** Say first what the thing is and what the reader will follow. Put each number on the part of the picture it belongs to. Keep a definition that needs symbols for the frame that uses it.\n- **Keep each equation whole and inside its frame.** Give an equation its own line inside its frame. Leave room above and below a sum, an integral or a fraction. Keep it typeset.\n",
+  "local": false,
+  "atMs": 2
+ },
+ {
+  "type": "modelText",
+  "atMs": 7818
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Why Do Finer Grids Limit Advection Steps?",
+   "height": 424,
+   "program": "const B=colors.blue,T=colors.teal,N=colors.neutral,K=colors.black,R=colors.red; fig.text(42,24,'Follow a dye parcel to the update point at $u=1$ m/s.',20,K,'start','bold'); fig.text(42,52,'Same time step on both grids: $\\\\Delta t=0.75$ s. Same travel distance: $u\\\\Delta t=0.75$ m.',17,N,'start'); fig.arrow([320,83],[960,83],N); fig.text(960,67,'Position $x$ (m)',15,N,'end'); [320,480,640,800,960].forEach((x,i)=>{fig.line([x,79],[x,88],N,1);fig.text(x,100,String(i*0.5),14,N,'middle');}); fig.guide([800,109],[800,318],N); function row(y,fine){const a=fine?640:480; const nodes=fine?[320,480,640,800,960]:[480,800]; fig.text(42,y-42,fine?'Fine Grid':'Coarse Grid',20,K,'start','bold'); fig.text(42,y-15,fine?'$\\\\Delta x=0.5$ m':'$\\\\Delta x=1$ m',17,K,'start'); fig.text(42,y+14,fine?'Parcel starts outside reach':'Parcel starts inside reach',16,fine?R:T,'start','bold'); fig.rect({x:a,y:y-16,width:800-a,height:32,fill:T.fill,rx:4}); fig.line([320,y],[960,y],N,1); nodes.forEach(x=>fig.circle(x,y,4,K)); fig.line([a,y-16],[a,y+16],T,2); fig.arrow([560,y-29],[800,y-29],B); fig.circle(560,y-29,5,B); fig.line([560,y-24],[560,y],B,1); fig.text(550,y-45,'Parcel Start',15,B,'end','bold'); fig.text(812,y-29,'Update Point',15,K,'start','bold'); fig.text((a+800)/2,y+31,'One-Cell Upwind Reach',15,T,'middle');} row(166,false); fig.line([42,216],[958,216],N,1); row(276,true); fig.rect({x:42,y:337,width:916,height:74,fill:N.fill,rx:9}); fig.text(62,359,'For explicit first-order upwind, the parcel must start within one cell:',17,K,'start','bold'); fig.text(62,387,'$\\\\mathrm{CFL}=\\\\frac{u\\\\Delta t}{\\\\Delta x}\\\\leq 1$',20,K,'start'); fig.text(393,387,'Halve $\\\\Delta x$ → halve the time-step limit: 1 s → 0.5 s.',18,K,'start');",
+   "title": ""
+  },
+  "renderMs": 210.4005840000127,
+  "atMs": 20997
+ },
+ {
+  "type": "done",
+  "charsPerSecond": 144,
+  "atMs": 21006
+ },
+ {
+  "type": "record",
+  "output": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Why Do Finer Grids Limit Advection Steps?\",\n  \"height\": 424,\n  \"program\": \"const B=colors.blue,T=colors.teal,N=colors.neutral,K=colors.black,R=colors.red; fig.text(42,24,'Follow a dye parcel to the update point at $u=1$ m/s.',20,K,'start','bold'); fig.text(42,52,'Same time step on both grids: $\\\\\\\\Delta t=0.75$ s. Same travel distance: $u\\\\\\\\Delta t=0.75$ m.',17,N,'start'); fig.arrow([320,83],[960,83],N); fig.text(960,67,'Position $x$ (m)',15,N,'end'); [320,480,640,800,960].forEach((x,i)=>{fig.line([x,79],[x,88],N,1);fig.text(x,100,String(i*0.5),14,N,'middle');}); fig.guide([800,109],[800,318],N); function row(y,fine){const a=fine?640:480; const nodes=fine?[320,480,640,800,960]:[480,800]; fig.text(42,y-42,fine?'Fine Grid':'Coarse Grid',20,K,'start','bold'); fig.text(42,y-15,fine?'$\\\\\\\\Delta x=0.5$ m':'$\\\\\\\\Delta x=1$ m',17,K,'start'); fig.text(42,y+14,fine?'Parcel starts outside reach':'Parcel starts inside reach',16,fine?R:T,'start','bold'); fig.rect({x:a,y:y-16,width:800-a,height:32,fill:T.fill,rx:4}); fig.line([320,y],[960,y],N,1); nodes.forEach(x=>fig.circle(x,y,4,K)); fig.line([a,y-16],[a,y+16],T,2); fig.arrow([560,y-29],[800,y-29],B); fig.circle(560,y-29,5,B); fig.line([560,y-24],[560,y],B,1); fig.text(550,y-45,'Parcel Start',15,B,'end','bold'); fig.text(812,y-29,'Update Point',15,K,'start','bold'); fig.text((a+800)/2,y+31,'One-Cell Upwind Reach',15,T,'middle');} row(166,false); fig.line([42,216],[958,216],N,1); row(276,true); fig.rect({x:42,y:337,width:916,height:74,fill:N.fill,rx:9}); fig.text(62,359,'For explicit first-order upwind, the parcel must start within one cell:',17,K,'start','bold'); fig.text(62,387,'$\\\\\\\\mathrm{CFL}=\\\\\\\\frac{u\\\\\\\\Delta t}{\\\\\\\\Delta x}\\\\\\\\leq 1$',20,K,'start'); fig.text(393,387,'Halve $\\\\\\\\Delta x$ → halve the time-step limit: 1 s → 0.5 s.',18,K,'start');\"\n}",
+  "usage": {
+   "input_tokens": 1561,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 976,
+   "output_tokens_details": {
+    "reasoning_tokens": 274
+   },
+   "total_tokens": 2537,
+   "attribution": {
+    "items": {
+     "msg_07f220964c02127d016b12c67a675c87d28d525048aeb41896": {
+      "input_tokens": 40,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 40,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_07f220964c02127d016b12c681a40887d2aef4089fe7241ce2": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 702,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 702
+       }
+      ]
+     },
+     "rs_07f220964c02127d016b12c681a40c87d282a3b8ac2f3a9746": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 274
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1519,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "atMs": 21006
+ }
+]

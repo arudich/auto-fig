@@ -1,0 +1,99 @@
+{
+ "prompt": "bloom",
+ "domain": "Algorithms and data structures",
+ "passage": "Insert two keys into a small Bloom filter. Show one absent key that passes the membership test anyway.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:55:29.889353+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1564,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 836,
+  "output_tokens_details": {
+   "reasoning_tokens": 262
+  },
+  "total_tokens": 2400,
+  "attribution": {
+   "items": {
+    "msg_0f7a22a892879de6016b12c640749487d2b2e67734ba33db52": {
+     "input_tokens": 43,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 43,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0f7a22a892879de6016b12c6465a2887d294cd58b91c3413e2": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 574,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 574
+      }
+     ]
+    },
+    "rs_0f7a22a892879de6016b12c6463b6087d2acea53aa1513f5a6": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 262
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Why a Bloom Filter Can Say Yes",
+   "height": 415,
+   "program": "const B=colors.blue,P=colors.purple,N=colors.neutral,R=colors.red,K=colors.black; const xs=[220,332,444,556,668,780]; fig.text(500,24,'Start with six zero bits. Each key hashes to two slots.',22,K,'middle'); fig.text(500,54,'$h_1(k)=k\\\\bmod 6,\\\\qquad h_2(k)=\\\\lfloor k/6\\\\rfloor\\\\bmod 6$',19,N.ink,'middle'); for(const [a,b,k] of [[1,2,13],[3,4,27]]){const mid=(xs[a]+xs[b])/2; fig.rect({x:mid-102,y:81,width:204,height:44,rx:10,fill:B.fill}); fig.text(mid,103,'Insert '+k,21,B.ink,'middle','bold'); for(const i of [a,b]) fig.arrow([mid+(i===a?-28:28),125],[xs[i],168],B.ink); } fig.text(156,183,'Slot',16,N.ink,'end'); fig.text(156,213,'Bit',16,N.ink,'end'); xs.forEach((x,i)=>{const on=i>0&&i<5; fig.rect({x:x-47,y:169,width:94,height:65,rx:8,fill:on?B.fill:N.fill,stroke:on?B.ink:N.ink}); fig.text(x,183,String(i),15,N.ink,'middle'); fig.text(x,212,on?'1':'0',28,on?B.ink:N.ink,'middle','bold');}); fig.rect({x:177,y:291,width:646,height:110,rx:14,fill:P.fill}); fig.line([332,291],[332,260],P.ink,2); fig.arrow([332,260],[332,237],P.ink); fig.line([668,291],[668,260],P.ink,2); fig.arrow([668,260],[668,237],P.ink); fig.text(500,313,'Test 25 (Never Inserted)',22,P.ink,'middle','bold'); fig.text(500,344,'25 hashes to slots 1 and 4. Both bits are already 1.',19,K,'middle'); fig.text(500,376,'Possibly Present → False Positive',21,R.ink,'middle','bold');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 6370,
+ "totalMs": 17888,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Why a Bloom Filter Can Say Yes\",\n  \"height\": 415,\n  \"program\": \"const B=colors.blue,P=colors.purple,N=colors.neutral,R=colors.red,K=colors.black; const xs=[220,332,444,556,668,780]; fig.text(500,24,'Start with six zero bits. Each key hashes to two slots.',22,K,'middle'); fig.text(500,54,'$h_1(k)=k\\\\\\\\bmod 6,\\\\\\\\qquad h_2(k)=\\\\\\\\lfloor k/6\\\\\\\\rfloor\\\\\\\\bmod 6$',19,N.ink,'middle'); for(const [a,b,k] of [[1,2,13],[3,4,27]]){const mid=(xs[a]+xs[b])/2; fig.rect({x:mid-102,y:81,width:204,height:44,rx:10,fill:B.fill}); fig.text(mid,103,'Insert '+k,21,B.ink,'middle','bold'); for(const i of [a,b]) fig.arrow([mid+(i===a?-28:28),125],[xs[i],168],B.ink); } fig.text(156,183,'Slot',16,N.ink,'end'); fig.text(156,213,'Bit',16,N.ink,'end'); xs.forEach((x,i)=>{const on=i>0&&i<5; fig.rect({x:x-47,y:169,width:94,height:65,rx:8,fill:on?B.fill:N.fill,stroke:on?B.ink:N.ink}); fig.text(x,183,String(i),15,N.ink,'middle'); fig.text(x,212,on?'1':'0',28,on?B.ink:N.ink,'middle','bold');}); fig.rect({x:177,y:291,width:646,height:110,rx:14,fill:P.fill}); fig.line([332,291],[332,260],P.ink,2); fig.arrow([332,260],[332,237],P.ink); fig.line([668,291],[668,260],P.ink,2); fig.arrow([668,260],[668,237],P.ink); fig.text(500,313,'Test 25 (Never Inserted)',22,P.ink,'middle','bold'); fig.text(500,344,'25 hashes to slots 1 and 4. Both bits are already 1.',19,K,'middle'); fig.text(500,376,'Possibly Present → False Positive',21,R.ink,'middle','bold');\"\n}",
+ "replyOp": "panel",
+ "replyChars": 1505,
+ "codeChars": 1358,
+ "helpers": [
+  "arrow",
+  "line",
+  "rect",
+  "text"
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "prompt": "markov",
+ "domain": "Probability and inference",
+ "passage": "Water cycles between two tanks. Each minute a fixed fraction in each tank moves to the other. The total stays constant; the amounts can settle even though water continues to move.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:54:59.360943+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1579,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 924,
+  "output_tokens_details": {
+   "reasoning_tokens": 272
+  },
+  "total_tokens": 2503,
+  "attribution": {
+   "items": {
+    "msg_04b04f20cd1fe216016b12c61f3cbc87d2a28ccd247545403a": {
+     "input_tokens": 58,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 58,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_04b04f20cd1fe216016b12c626433887d2a8c016a09d44050c": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 652,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 652
+      }
+     ]
+    },
+    "rs_04b04f20cd1fe216016b12c62629c487d2a3e39fcfd2bb9d59": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 272
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Tank Levels Settle While Water Still Moves",
+   "height": 350,
+   "program": "const N=colors.neutral,K=colors.black,A=colors.blue,B=colors.teal;\nfig.text(500,23,'Two tanks share 120 L of water',22,K,'middle','bold');\nfig.text(500,51,'Each minute, Tank A sends a quarter of its water and Tank B sends half.',17,N,'middle');\nfunction tank(x,amount,name,c){\n  const y=132, width=90, height=110, fillHeight=amount*height/100;\n  fig.text(x+width/2,116,name,16,c,'middle','bold');\n  fig.rect({x,y,width,height,fill:N.fill,rx:5});\n  fig.rect({x:x+1,y:y+height-fillHeight,width:width-2,height:fillHeight-1,fill:c.fill});\n  fig.line([x+1,y+height-fillHeight],[x+width-1,y+height-fillHeight],c,2);\n  fig.rect({x,y,width,height,fill:'none',stroke:c.ink,rx:5});\n  fig.text(x+width/2,221,amount+' L',22,c,'middle','bold');\n}\nfunction card(x,title,a,b,out,back,summary,next){\n  fig.rect({x,y:76,width:442,height:258,fill:'none',stroke:N.fill,rx:13});\n  fig.text(x+221,96,title,19,K,'middle','bold');\n  tank(x+24,a,'Tank A',A); tank(x+328,b,'Tank B',B);\n  fig.arrow([x+123,160],[x+319,160],A);\n  fig.text(x+221,143,out+' L from A',16,A,'middle','bold');\n  fig.arrow([x+319,219],[x+123,219],B);\n  fig.text(x+221,202,back+' L from B',16,B,'middle','bold');\n  fig.rect({x:x+12,y:260,width:418,height:62,fill:N.fill,rx:8});\n  fig.text(x+221,280,summary,17,A,'middle','bold');\n  fig.text(x+221,304,next,16,K,'middle');\n}\ncard(28,'At the Start',40,80,10,40,'Tank A gains 30 L','Next minute: 70 L in A, 50 L in B');\nfig.arrow([482,183],[518,183],N);\ncard(530,'After Levels Settle',80,40,20,20,'Tank A gains 0 L overall','Next minute: still 80 L in A, 40 L in B');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 7537,
+ "totalMs": 20611,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Tank Levels Settle While Water Still Moves\",\n  \"height\": 350,\n  \"program\": \"const N=colors.neutral,K=colors.black,A=colors.blue,B=colors.teal;\\nfig.text(500,23,'Two tanks share 120 L of water',22,K,'middle','bold');\\nfig.text(500,51,'Each minute, Tank A sends a quarter of its water and Tank B sends half.',17,N,'middle');\\nfunction tank(x,amount,name,c){\\n  const y=132, width=90, height=110, fillHeight=amount*height/100;\\n  fig.text(x+width/2,116,name,16,c,'middle','bold');\\n  fig.rect({x,y,width,height,fill:N.fill,rx:5});\\n  fig.rect({x:x+1,y:y+height-fillHeight,width:width-2,height:fillHeight-1,fill:c.fill});\\n  fig.line([x+1,y+height-fillHeight],[x+width-1,y+height-fillHeight],c,2);\\n  fig.rect({x,y,width,height,fill:'none',stroke:c.ink,rx:5});\\n  fig.text(x+width/2,221,amount+' L',22,c,'middle','bold');\\n}\\nfunction card(x,title,a,b,out,back,summary,next){\\n  fig.rect({x,y:76,width:442,height:258,fill:'none',stroke:N.fill,rx:13});\\n  fig.text(x+221,96,title,19,K,'middle','bold');\\n  tank(x+24,a,'Tank A',A); tank(x+328,b,'Tank B',B);\\n  fig.arrow([x+123,160],[x+319,160],A);\\n  fig.text(x+221,143,out+' L from A',16,A,'middle','bold');\\n  fig.arrow([x+319,219],[x+123,219],B);\\n  fig.text(x+221,202,back+' L from B',16,B,'middle','bold');\\n  fig.rect({x:x+12,y:260,width:418,height:62,fill:N.fill,rx:8});\\n  fig.text(x+221,280,summary,17,A,'middle','bold');\\n  fig.text(x+221,304,next,16,K,'middle');\\n}\\ncard(28,'At the Start',40,80,10,40,'Tank A gains 30 L','Next minute: 70 L in A, 50 L in B');\\nfig.arrow([482,183],[518,183],N);\\ncard(530,'After Levels Settle',80,40,20,20,'Tank A gains 0 L overall','Next minute: still 80 L in A, 40 L in B');\"\n}",
+ "replyOp": "panel",
+ "replyChars": 1738,
+ "codeChars": 1563,
+ "helpers": [
+  "arrow",
+  "line",
+  "rect",
+  "text"
+ ]
+}

@@ -1,0 +1,208 @@
+[
+ {
+  "type": "context",
+  "provider": "direct",
+  "model": "gpt-6.2-sol",
+  "revision": "d86094b411f3",
+  "prompt": "{\"recent\": [], \"scene\": [], \"text\": \"A machine may accept nonoverlapping jobs with different payouts. Sorted by finish time, taking a job leaves the best compatible prefix; skipping it leaves the previous prefix.\", \"drawing_mode\": \"compact\"}",
+  "instructions": "Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a Title Case headline of at most 50 characters, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.\n\nSend one JSON object and stop: {\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Short Title Case Lesson\",\"height\":600,\"program\":\"JavaScript\"}. The renderer shows the headline above the figure, so the program starts with the evidence. Use Unicode in the headline and typeset math with $...$ in body labels.\n\nThe program draws on a canvas 1000 units wide and height units tall (180–1800). x increases rightward and y downward. w and h hold the canvas size. Colors: colors.blue, teal, orange, purple, red, neutral and black each have .ink for marks and text and .fill for tinted areas.\n\nDrawing calls. A color argument is a palette entry such as colors.orange, or its .ink or .fill.\n- fig.text(x,y,label,size,color,anchor,weight) centers the label vertically on y. anchor is \"start\", \"middle\" or \"end\". Pass weight \"bold\" for a title. A character is about 0.55·size wide. A phrase is drawn at size 14 or larger.\n- fig.textBox([left,top,width,height],text,{size,color,weight,align}) wraps and fits text inside its rectangle, centered vertically. align is left, center or right.\n- fig.line(a,b,color,width), fig.arrow(a,b,color) and the dashed fig.guide(a,b,color) join [x,y] points.\n- fig.rect({x,y,width,height,fill,stroke,rx}), fig.circle(x,y,r,color) for a disc, and fig.path(points,stroke,fill,width), where fill \"none\" leaves an open line.\n- const a=fig.box([left,top,width,height],label,color) draws a tinted rounded box with the label fitted inside, and const n=fig.node([x,y],label,color,r) a labeled circle. fig.link(a,b,color,label) draws an arrow between two boxes, nodes or points that stops at their edges, with an optional label beside it.\n- draw(tag,attrs,label) emits one literal SVG shape: path, polygon, polyline, rect, circle, ellipse, line or text.\n\nCharts: const f=fig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],title,xLabel,yLabel,xTicks,yTicks}) draws the heading, grid, ticks and axis labels inside its rectangle, which is at least 180 wide and 135 tall. It returns drawing in data coordinates: f.at(x,y) is the canvas point; f.line, f.arrow, f.guide and f.path take data points; f.curve(fn,lo,hi,color) plots a function; f.step(points,color) holds a value between events; f.band(a,b,lo,hi,fill) shades between two functions or levels. fig.frame([left,top,width,height],[xmin,xmax],[ymin,ymax]) returns the same drawing without axes.\n\nMatched views: add \"views\":[{\"label\":\"Before\"},{\"label\":\"After\"}] with two to four entries to run the program once per view, side by side under each label. Inside the program, view is the current entry, and w and h are the size of one view: w is 446, 288 or 209 for two, three or four views and h is height−36. Place every mark relative to w and h.\n\n3D: const p=fig.space3d([left,top,width,height],[[xmin,ymin,zmin],[xmax,ymax,zmax]]) is an equal-scale projection with p.at(point), p.line(a,b,color,width), p.arrow(a,b,color), p.path(points,stroke,fill) and p.label(point,text,color).\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Match key symbols to the drawing.** When a key explains unfamiliar marks, place each mark beside its short meaning. Give the key a distinct place and use consistent treatment for equivalent entries.\n- **Keep extra annotations that add evidence.** Use one shared explanation when the headings, scale, or marks already show the relationship. Add a repeated label, bracket, or inset when it helps answer an important question that the main view leaves unclear.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n- **Attach every sentence to what it explains.** Put text beside its mark, or inside one framed region with a heading. Keep a text block to two short lines. Leave no paragraph floating in open space.\n- **Give panel titles Title Case and separation.** Write each panel or chart title in Title Case. Separate neighboring titles with a frame, a rule, or clear space. Let text use the room it has.\n- **Keep compared colors far apart.** Give series or states that the reader compares clearly different colors. Never pair red with orange.\n- **Give each color one meaning.** A color names one role in a figure. Text takes that color only when it refers to that mark. Keep red for an error, a loss, or a warning.\n- **Draw computed curves smooth.** Sample a curve from a formula or simulation finely enough that no corner shows. Keep measured data at its own points.\n- **Put an event label on its moment.** Center a label for a moment on its marker line, or tie it to the line with a tick. Use a bracket for a span.\n- **Keep phrases at reading size.** Write a phrase or sentence at size 14 or larger. A single number or symbol can be smaller.\n- **Keep the headline on one line.** Write a headline of at most 50 characters.\n- **Typeset division as a fraction.** In an equation write $\\frac{a}{b}$. Use a slash only between two plain numbers, two single symbols, or units.\n- **State the worked example in plain words.** Say first what the thing is and what the reader will follow. Put each number on the part of the picture it belongs to. Keep a definition that needs symbols for the frame that uses it.\n- **Keep each equation whole and inside its frame.** Give an equation its own line inside its frame. Leave room above and below a sum, an integral or a fraction. Keep it typeset.\n",
+  "local": false,
+  "atMs": 2
+ },
+ {
+  "type": "modelText",
+  "atMs": 5125
+ },
+ {
+  "type": "rejected",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Take or Skip the Last Job",
+   "height": 540,
+   "program": "const N=colors.neutral,K=colors.black,B=colors.blue,T=colors.teal; const X=t=>254+78*t; const jobs=[{id:'A',s:0,f:2,p:4},{id:'B',s:1,f:4,p:7},{id:'C',s:4,f:6,p:5},{id:'D',s:2,f:8,p:9}]; fig.rect({x:36,y:14,width:928,height:237,fill:N.fill,rx:16}); fig.text(60,39,'One machine, four jobs',20,K,'start','bold'); fig.text(940,39,'Touching endpoints are allowed',16,N,'end'); fig.text(60,70,'Finish Order',14,N,'start','bold'); fig.text(181,70,'Payout',14,N,'middle','bold'); jobs.forEach((j,i)=>{const y=99+31*i; const c=i===3?T:B; fig.text(66,y,`${i+1}.  ${j.id}`,17,c,'start','bold'); fig.text(181,y,`${j.p} pts`,16,c,'middle'); fig.rect({x:X(j.s),y:y-9,width:X(j.f)-X(j.s),height:18,fill:c.ink,rx:4});}); fig.guide([X(2),79],[X(2),207],K); fig.line([X(0),207],[X(8),207],N,1); for(let t=0;t<=8;t++){fig.line([X(t),207],[X(t),213],N,1); fig.text(X(t),229,String(t),14,t===2?K:N,'middle',t===2?'bold':undefined);} fig.text(225,229,'Time',14,N,'end'); const card=(x,take)=>{const c=take?T:B; const title=take?'Take Job D':'Skip Job D'; fig.rect({x,y:269,width:452,height:199,fill:c.fill,rx:16}); fig.text(x+22,296,title,21,c,'start','bold'); fig.text(x+22,326,take?'Before D starts at 2, only A fits.':'Without D, all of A–C are eligible.',17,K,'start'); fig.text(x+22,351,take?'Best prefix: A earns 4 pts.':'Best prefix: B and C earn 12 pts.',17,K,'start'); const S=t=>x+24+50*t; fig.line([S(0),386],[S(8),386],N,1); for(const t of [0,2,4,6,8])fig.line([S(t),397],[S(t),403],N,1); const picked=take?[jobs[0],jobs[3]]:[jobs[1],jobs[2]]; picked.forEach(j=>{const jc=j.id==='D'?T:B; fig.rect({x:S(j.s)+1,y:373,width:S(j.f)-S(j.s)-2,height:26,fill:jc.ink,rx:4}); draw('text',{x:(S(j.s)+S(j.f))/2,y:391,'text-anchor':'middle','font-size':15,'font-weight':'bold',fill:'#fff'},j.id);}); for(const t of [0,2,4,6,8])fig.text(S(t),415,String(t),14,N,'middle'); fig.text(x+22,447,take?'$4+9=13$ pts':'$7+5=12$ pts',21,c,'start','bold'); if(take)fig.text(x+430,447,'Better Choice',16,T,'end','bold');}; card(36,true); card(512,false); fig.rect({x:36,y:484,width:928,height:42,fill:N.fill,rx:10}); fig.text(500,505,'$\\mathrm{Best}[j]=\\max\\bigl(\\mathrm{Best}[p(j)]+\\mathrm{payout}_j,\\;\\mathrm{Best}[j-1]\\bigr)$',20,K,'middle'); fig.text(938,505,'$p(j)$: last job that finishes by start of $j$',14,N,'end');"
+  },
+  "message": "\n\\mathrm{Best}[j]=\\max\\bigl(\\mathrm{Best}[p(j)]+\\mathrm{payout}_j,\\;\\mathrm{Best}[j-1]\\bigr)\n                     ^\nParseFatalException: Unknown symbol: \\bigl, found '\\'  (at char 21), (line:1, col:22)",
+  "atMs": 24504
+ },
+ {
+  "type": "retry",
+  "hard": [
+   "The renderer could not draw the program, so there is no figure. Reason: \\mathrm{Best}[j]=\\max\\bigl(\\mathrm{Best}[p(j)]+\\mathrm{payout}_j,\\;\\mathrm{Best}[j-1]\\bigr) ^ ParseFatalException: Unknown symbol: \\bigl, found '\\' (at char 21), (line:1, col:22)"
+  ],
+  "soft": [],
+  "state": "started",
+  "atMs": 24505
+ },
+ {
+  "type": "modelText",
+  "atMs": 26712
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Take or Skip the Last Job",
+   "height": 560,
+   "program": "const N=colors.neutral,K=colors.black,B=colors.blue,T=colors.teal; const X=t=>254+78*t; const jobs=[{id:'A',s:0,f:2,p:4},{id:'B',s:1,f:4,p:7},{id:'C',s:4,f:6,p:5},{id:'D',s:2,f:8,p:9}]; fig.rect({x:36,y:14,width:928,height:237,fill:N.fill,rx:16}); fig.text(60,39,'One Machine, Four Jobs',20,K,'start','bold'); fig.text(940,39,'Jobs may touch but not overlap',16,N,'end'); fig.text(60,70,'Finish Order',14,N,'start','bold'); fig.text(181,70,'Payout',14,N,'middle','bold'); fig.guide([X(2),79],[X(2),207],K); jobs.forEach((j,i)=>{const y=99+31*i; const c=j.id==='D'?T:B; fig.text(66,y,`${i+1}.  ${j.id}`,17,c,'start','bold'); fig.text(181,y,`${j.p} pts`,16,c,'middle'); fig.rect({x:X(j.s),y:y-9,width:X(j.f)-X(j.s),height:18,fill:c.ink,rx:4});}); fig.line([X(0),207],[X(8),207],N,1); for(let t=0;t<=8;t++){fig.line([X(t),207],[X(t),213],N,1); fig.text(X(t),229,String(t),14,t===2?K:N,'middle',t===2?'bold':undefined);} fig.text(225,229,'Time',14,N,'end'); const card=(x,take)=>{const c=take?T:B; fig.rect({x,y:269,width:452,height:199,fill:c.fill,rx:16}); fig.text(x+22,296,take?'Take Job D':'Skip Job D',21,T,'start','bold'); fig.text(x+22,326,take?'Only A finishes by D’s start at 2.':'Without D, choose among jobs A–C.',17,K,'start'); fig.text(x+22,351,take?'Best compatible prefix: A earns 4 pts.':'Best previous prefix: B and C earn 12 pts.',17,K,'start'); const S=t=>x+26+50*t; fig.line([S(0),386],[S(8),386],N,1); for(const t of [0,2,4,6,8])fig.line([S(t),397],[S(t),403],N,1); const picked=take?[jobs[0],jobs[3]]:[jobs[1],jobs[2]]; picked.forEach(j=>{const jc=j.id==='D'?T:B; fig.rect({x:S(j.s)+1,y:373,width:S(j.f)-S(j.s)-2,height:26,fill:jc.ink,rx:4}); draw('text',{x:(S(j.s)+S(j.f))/2,y:391,'text-anchor':'middle','font-size':15,'font-weight':'bold',fill:'#fff'},j.id);}); for(const t of [0,2,4,6,8])fig.text(S(t),415,String(t),14,N,'middle'); fig.text(x+22,447,take?'$4+9=13$ pts':'$7+5=12$ pts',21,K,'start','bold'); if(take)fig.text(x+430,447,'Better Choice',16,T,'end','bold');}; card(36,true); card(512,false); fig.rect({x:36,y:484,width:928,height:64,fill:N.fill,rx:10}); fig.text(500,503,'$\\mathrm{Best}[j]=\\max(\\mathrm{Best}[p(j)]+\\mathrm{payout}_j,\\;\\mathrm{Best}[j-1])$',20,K,'middle'); fig.text(500,530,'$p(j)$ is the index of the last earlier job that finishes by the start of job $j$ (or $0$ if none).',15,N,'middle');",
+   "title": ""
+  },
+  "renderMs": 190.0737079999999,
+  "redraw": true,
+  "atMs": 46263
+ },
+ {
+  "type": "retry",
+  "hard": [
+   "The renderer could not draw the program, so there is no figure. Reason: \\mathrm{Best}[j]=\\max\\bigl(\\mathrm{Best}[p(j)]+\\mathrm{payout}_j,\\;\\mathrm{Best}[j-1]\\bigr) ^ ParseFatalException: Unknown symbol: \\bigl, found '\\' (at char 21), (line:1, col:22)"
+  ],
+  "soft": [],
+  "state": "finished",
+  "kept": "retry",
+  "usage": {
+   "input_tokens": 2663,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 1037,
+   "output_tokens_details": {
+    "reasoning_tokens": 57
+   },
+   "total_tokens": 3700,
+   "attribution": {
+    "items": {
+     "msg_0e665ffe29e7722d016b12c685e2bc87d2a15e89d574b8683b": {
+      "input_tokens": 1142,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 1142,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_0e665ffe29e7722d016b12c687c4c087d28497cc0c622f17a3": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 980,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 980
+       }
+      ]
+     },
+     "rs_0e665ffe29e7722d016b12c687c4c487d2b7a8a364d66f1ad2": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 57
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1519,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "before": null,
+  "after": {
+   "hard": 0,
+   "soft": 0
+  },
+  "prompt": "{\"recent\": [\"The renderer could not draw the program, so there is no figure. Reason: \\\\mathrm{Best}[j]=\\\\max\\\\bigl(\\\\mathrm{Best}[p(j)]+\\\\mathrm{payout}_j,\\\\;\\\\mathrm{Best}[j-1]\\\\bigr) ^ ParseFatalException: Unknown symbol: \\\\bigl, found '\\\\' (at char 21), (line:1, col:22)\", \"The rejected command: {\\\"op\\\": \\\"panel\\\", \\\"id\\\": \\\"main\\\", \\\"kind\\\": \\\"vector\\\", \\\"headline\\\": \\\"Take or Skip the Last Job\\\", \\\"height\\\": 540, \\\"program\\\": \\\"const N=colors.neutral,K=colors.black,B=colors.blue,T=colors.teal; const X=t=>254+78*t; const jobs=[{id:'A',s:0,f:2,p:4},{id:'B',s:1,f:4,p:7},{id:'C',s:4,f:6,p:5},{id:'D',s:2,f:8,p:9}]; fig.rect({x:36,y:14,width:928,height:237,fill:N.fill,rx:16}); fig.text(60,39,'One machine, four jobs',20,K,'start','bold'); fig.text(940,39,'Touching endpoints are allowed',16,N,'end'); fig.text(60,70,'Finish Order',14,N,'start','bold'); fig.text(181,70,'Payout',14,N,'middle','bold'); jobs.forEach((j,i)=>{const y=99+31*i; const c=i===3?T:B; fig.text(66,y,`${i+1}.  ${j.id}`,17,c,'start','bold'); fig.text(181,y,`${j.p} pts`,16,c,'middle'); fig.rect({x:X(j.s),y:y-9,width:X(j.f)-X(j.s),height:18,fill:c.ink,rx:4});}); fig.guide([X(2),79],[X(2),207],K); fig.line([X(0),207],[X(8),207],N,1); for(let t=0;t<=8;t++){fig.line([X(t),207],[X(t),213],N,1); fig.text(X(t),229,String(t),14,t===2?K:N,'middle',t===2?'bold':undefined);} fig.text(225,229,'Time',14,N,'end'); const card=(x,take)=>{const c=take?T:B; const title=take?'Take Job D':'Skip Job D'; fig.rect({x,y:269,width:452,height:199,fill:c.fill,rx:16}); fig.text(x+22,296,title,21,c,'start','bold'); fig.text(x+22,326,take?'Before D starts at 2, only A fits.':'Without D, all of A–C are eligible.',17,K,'start'); fig.text(x+22,351,take?'Best prefix: A earns 4 pts.':'Best prefix: B and C earn 12 pts.',17,K,'start'); const S=t=>x+24+50*t; fig.line([S(0),386],[S(8),386],N,1); for(const t of [0,2,4,6,8])fig.line([S(t),397],[S(t),403],N,1); const picked=take?[jobs[0],jobs[3]]:[jobs[1],jobs[2]]; picked.forEach(j=>{const jc=j.id==='D'?T:B; fig.rect({x:S(j.s)+1,y:373,width:S(j.f)-S(j.s)-2,height:26,fill:jc.ink,rx:4}); draw('text',{x:(S(j.s)+S(j.f))/2,y:391,'text-anchor':'middle','font-size':15,'font-weight':'bold',fill:'#fff'},j.id);}); for(const t of [0,2,4,6,8])fig.text(S(t),415,String(t),14,N,'middle'); fig.text(x+22,447,take?'$4+9=13$ pts':'$7+5=12$ pts',21,c,'start','bold'); if(take)fig.text(x+430,447,'Better Choice',16,T,'end','bold');}; card(36,true); card(512,false); fig.rect({x:36,y:484,width:928,height:42,fill:N.fill,rx:10}); fig.text(500,505,'$\\\\\\\\mathrm{Best}[j]=\\\\\\\\max\\\\\\\\bigl(\\\\\\\\mathrm{Best}[p(j)]+\\\\\\\\mathrm{payout}_j,\\\\\\\\;\\\\\\\\mathrm{Best}[j-1]\\\\\\\\bigr)$',20,K,'middle'); fig.text(938,505,'$p(j)$: last job that finishes by start of $j$',14,N,'end');\\\"}\"], \"scene\": [], \"text\": \"The machine check found the defects listed in recent. Correct them and send the complete figure again. Keep the parts that work.\", \"originalObjective\": \"A machine may accept nonoverlapping jobs with different payouts. Sorted by finish time, taking a job leaves the best compatible prefix; skipping it leaves the previous prefix.\", \"drawing_mode\": \"compact\"}",
+  "output": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Take or Skip the Last Job\",\n  \"height\": 560,\n  \"program\": \"const N=colors.neutral,K=colors.black,B=colors.blue,T=colors.teal; const X=t=>254+78*t; const jobs=[{id:'A',s:0,f:2,p:4},{id:'B',s:1,f:4,p:7},{id:'C',s:4,f:6,p:5},{id:'D',s:2,f:8,p:9}]; fig.rect({x:36,y:14,width:928,height:237,fill:N.fill,rx:16}); fig.text(60,39,'One Machine, Four Jobs',20,K,'start','bold'); fig.text(940,39,'Jobs may touch but not overlap',16,N,'end'); fig.text(60,70,'Finish Order',14,N,'start','bold'); fig.text(181,70,'Payout',14,N,'middle','bold'); fig.guide([X(2),79],[X(2),207],K); jobs.forEach((j,i)=>{const y=99+31*i; const c=j.id==='D'?T:B; fig.text(66,y,`${i+1}.  ${j.id}`,17,c,'start','bold'); fig.text(181,y,`${j.p} pts`,16,c,'middle'); fig.rect({x:X(j.s),y:y-9,width:X(j.f)-X(j.s),height:18,fill:c.ink,rx:4});}); fig.line([X(0),207],[X(8),207],N,1); for(let t=0;t<=8;t++){fig.line([X(t),207],[X(t),213],N,1); fig.text(X(t),229,String(t),14,t===2?K:N,'middle',t===2?'bold':undefined);} fig.text(225,229,'Time',14,N,'end'); const card=(x,take)=>{const c=take?T:B; fig.rect({x,y:269,width:452,height:199,fill:c.fill,rx:16}); fig.text(x+22,296,take?'Take Job D':'Skip Job D',21,T,'start','bold'); fig.text(x+22,326,take?'Only A finishes by D’s start at 2.':'Without D, choose among jobs A–C.',17,K,'start'); fig.text(x+22,351,take?'Best compatible prefix: A earns 4 pts.':'Best previous prefix: B and C earn 12 pts.',17,K,'start'); const S=t=>x+26+50*t; fig.line([S(0),386],[S(8),386],N,1); for(const t of [0,2,4,6,8])fig.line([S(t),397],[S(t),403],N,1); const picked=take?[jobs[0],jobs[3]]:[jobs[1],jobs[2]]; picked.forEach(j=>{const jc=j.id==='D'?T:B; fig.rect({x:S(j.s)+1,y:373,width:S(j.f)-S(j.s)-2,height:26,fill:jc.ink,rx:4}); draw('text',{x:(S(j.s)+S(j.f))/2,y:391,'text-anchor':'middle','font-size':15,'font-weight':'bold',fill:'#fff'},j.id);}); for(const t of [0,2,4,6,8])fig.text(S(t),415,String(t),14,N,'middle'); fig.text(x+22,447,take?'$4+9=13$ pts':'$7+5=12$ pts',21,K,'start','bold'); if(take)fig.text(x+430,447,'Better Choice',16,T,'end','bold');}; card(36,true); card(512,false); fig.rect({x:36,y:484,width:928,height:64,fill:N.fill,rx:10}); fig.text(500,503,'$\\\\mathrm{Best}[j]=\\\\max(\\\\mathrm{Best}[p(j)]+\\\\mathrm{payout}_j,\\\\;\\\\mathrm{Best}[j-1])$',20,K,'middle'); fig.text(500,530,'$p(j)$ is the index of the last earlier job that finishes by the start of job $j$ (or $0$ if none).',15,N,'middle');\"\n}",
+  "atMs": 46264
+ },
+ {
+  "type": "done",
+  "charsPerSecond": 125,
+  "atMs": 46264
+ },
+ {
+  "type": "record",
+  "output": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Take or Skip the Last Job\",\n  \"height\": 540,\n  \"program\": \"const N=colors.neutral,K=colors.black,B=colors.blue,T=colors.teal; const X=t=>254+78*t; const jobs=[{id:'A',s:0,f:2,p:4},{id:'B',s:1,f:4,p:7},{id:'C',s:4,f:6,p:5},{id:'D',s:2,f:8,p:9}]; fig.rect({x:36,y:14,width:928,height:237,fill:N.fill,rx:16}); fig.text(60,39,'One machine, four jobs',20,K,'start','bold'); fig.text(940,39,'Touching endpoints are allowed',16,N,'end'); fig.text(60,70,'Finish Order',14,N,'start','bold'); fig.text(181,70,'Payout',14,N,'middle','bold'); jobs.forEach((j,i)=>{const y=99+31*i; const c=i===3?T:B; fig.text(66,y,`${i+1}.  ${j.id}`,17,c,'start','bold'); fig.text(181,y,`${j.p} pts`,16,c,'middle'); fig.rect({x:X(j.s),y:y-9,width:X(j.f)-X(j.s),height:18,fill:c.ink,rx:4});}); fig.guide([X(2),79],[X(2),207],K); fig.line([X(0),207],[X(8),207],N,1); for(let t=0;t<=8;t++){fig.line([X(t),207],[X(t),213],N,1); fig.text(X(t),229,String(t),14,t===2?K:N,'middle',t===2?'bold':undefined);} fig.text(225,229,'Time',14,N,'end'); const card=(x,take)=>{const c=take?T:B; const title=take?'Take Job D':'Skip Job D'; fig.rect({x,y:269,width:452,height:199,fill:c.fill,rx:16}); fig.text(x+22,296,title,21,c,'start','bold'); fig.text(x+22,326,take?'Before D starts at 2, only A fits.':'Without D, all of A–C are eligible.',17,K,'start'); fig.text(x+22,351,take?'Best prefix: A earns 4 pts.':'Best prefix: B and C earn 12 pts.',17,K,'start'); const S=t=>x+24+50*t; fig.line([S(0),386],[S(8),386],N,1); for(const t of [0,2,4,6,8])fig.line([S(t),397],[S(t),403],N,1); const picked=take?[jobs[0],jobs[3]]:[jobs[1],jobs[2]]; picked.forEach(j=>{const jc=j.id==='D'?T:B; fig.rect({x:S(j.s)+1,y:373,width:S(j.f)-S(j.s)-2,height:26,fill:jc.ink,rx:4}); draw('text',{x:(S(j.s)+S(j.f))/2,y:391,'text-anchor':'middle','font-size':15,'font-weight':'bold',fill:'#fff'},j.id);}); for(const t of [0,2,4,6,8])fig.text(S(t),415,String(t),14,N,'middle'); fig.text(x+22,447,take?'$4+9=13$ pts':'$7+5=12$ pts',21,c,'start','bold'); if(take)fig.text(x+430,447,'Better Choice',16,T,'end','bold');}; card(36,true); card(512,false); fig.rect({x:36,y:484,width:928,height:42,fill:N.fill,rx:10}); fig.text(500,505,'$\\\\mathrm{Best}[j]=\\\\max\\\\bigl(\\\\mathrm{Best}[p(j)]+\\\\mathrm{payout}_j,\\\\;\\\\mathrm{Best}[j-1]\\\\bigr)$',20,K,'middle'); fig.text(938,505,'$p(j)$: last job that finishes by start of $j$',14,N,'end');\"\n}",
+  "usage": {
+   "input_tokens": 1577,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 1138,
+   "output_tokens_details": {
+    "reasoning_tokens": 167
+   },
+   "total_tokens": 2715,
+   "attribution": {
+    "items": {
+     "msg_0c5ddaf08bbdd3d6016b12c66d8f7087d2a2041bdebc8b0114": {
+      "input_tokens": 56,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 56,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_0c5ddaf08bbdd3d6016b12c6722fdc87d2802a40aa8c8e0bea": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 971,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 971
+       }
+      ]
+     },
+     "rs_0c5ddaf08bbdd3d6016b12c67206dc87d2b30bea4bf16decdf": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 167
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1519,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "atMs": 46264
+ }
+]

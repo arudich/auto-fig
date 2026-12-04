@@ -1,0 +1,103 @@
+{
+ "prompt": "backpressure",
+ "domain": "Systems and computation",
+ "passage": "What happens when a bounded queue between two services fills?",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:53:59.492573+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1555,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 735,
+  "output_tokens_details": {
+   "reasoning_tokens": 119
+  },
+  "total_tokens": 2290,
+  "attribution": {
+   "items": {
+    "msg_0920487939106ee9016b12c5e813a087d287e21dd17b5b7dfa": {
+     "input_tokens": 34,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 34,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0920487939106ee9016b12c5eb30f487d2b9dc25c08f5f736d": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 616,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 616
+      }
+     ]
+    },
+    "rs_0920487939106ee9016b12c5eb082c87d2b306122266f31eb8": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 119
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "What Happens When a Bounded Queue Fills?",
+   "height": 415,
+   "program": "fig.rect({x:28,y:14,width:944,height:145,fill:colors.neutral.fill,rx:16}); fig.text(50,39,'Jobs Arrive Faster Than They Leave',21,colors.black,'start','bold'); const a=fig.box([50,67,172,68],'Service A',colors.blue); const b=fig.box([778,67,172,68],'Service B',colors.teal); fig.arrow([228,106],[385,106],colors.blue); fig.text(306,87,'Offers 5 jobs/s',16,colors.blue,'middle'); fig.arrow([615,106],[772,106],colors.teal); fig.text(693,87,'Takes 3 jobs/s',16,colors.teal,'middle'); fig.text(500,69,'Queue: 4 of 4 Slots Full',17,colors.purple,'middle','bold'); for(let i=0;i<4;i++){const x=396+i*54; fig.rect({x,y:84,width:46,height:44,fill:colors.purple.fill,stroke:colors.purple.ink,rx:6}); fig.circle(x+23,106,8,colors.purple.ink);} fig.line([500,159],[500,173],colors.neutral,2); fig.text(500,189,'Job J Arrives While the Queue Is Full',19,colors.black,'middle','bold'); fig.text(500,213,'The full-queue policy decides what happens to J.',16,colors.neutral.ink,'middle'); for(const y of [237,321]){fig.rect({x:28,y,width:944,height:70,fill:colors.neutral.fill,rx:12}); fig.node([263,y+35],'J',colors.blue,19); fig.arrow([289,y+35],[342,y+35],colors.blue);} fig.text(50,272,'Block the Sender',18,colors.black,'start','bold'); fig.box([352,250,231,44],'A waits for space',colors.blue); fig.arrow([592,272],[643,272],colors.teal); fig.textBox([660,242,285,60],'J enters when B frees a slot.',{size:17,color:colors.teal.ink,align:'left'}); fig.text(50,356,'Reject the Job',18,colors.black,'start','bold'); fig.box([352,334,231,44],'A gets a “queue full” error',colors.red); fig.arrow([592,356],[643,356],colors.red); fig.textBox([660,326,285,60],'J never enters on this attempt.',{size:17,color:colors.red.ink,align:'left'});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 3612,
+ "totalMs": 15894,
+ "state": "finished",
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"What Happens When a Bounded Queue Fills?\",\"height\":415,\"program\":\"fig.rect({x:28,y:14,width:944,height:145,fill:colors.neutral.fill,rx:16}); fig.text(50,39,'Jobs Arrive Faster Than They Leave',21,colors.black,'start','bold'); const a=fig.box([50,67,172,68],'Service A',colors.blue); const b=fig.box([778,67,172,68],'Service B',colors.teal); fig.arrow([228,106],[385,106],colors.blue); fig.text(306,87,'Offers 5 jobs/s',16,colors.blue,'middle'); fig.arrow([615,106],[772,106],colors.teal); fig.text(693,87,'Takes 3 jobs/s',16,colors.teal,'middle'); fig.text(500,69,'Queue: 4 of 4 Slots Full',17,colors.purple,'middle','bold'); for(let i=0;i<4;i++){const x=396+i*54; fig.rect({x,y:84,width:46,height:44,fill:colors.purple.fill,stroke:colors.purple.ink,rx:6}); fig.circle(x+23,106,8,colors.purple.ink);} fig.line([500,159],[500,173],colors.neutral,2); fig.text(500,189,'Job J Arrives While the Queue Is Full',19,colors.black,'middle','bold'); fig.text(500,213,'The full-queue policy decides what happens to J.',16,colors.neutral.ink,'middle'); for(const y of [237,321]){fig.rect({x:28,y,width:944,height:70,fill:colors.neutral.fill,rx:12}); fig.node([263,y+35],'J',colors.blue,19); fig.arrow([289,y+35],[342,y+35],colors.blue);} fig.text(50,272,'Block the Sender',18,colors.black,'start','bold'); fig.box([352,250,231,44],'A waits for space',colors.blue); fig.arrow([592,272],[643,272],colors.teal); fig.textBox([660,242,285,60],'J enters when B frees a slot.',{size:17,color:colors.teal.ink,align:'left'}); fig.text(50,356,'Reject the Job',18,colors.black,'start','bold'); fig.box([352,334,231,44],'A gets a “queue full” error',colors.red); fig.arrow([592,356],[643,356],colors.red); fig.textBox([660,326,285,60],'J never enters on this attempt.',{size:17,color:colors.red.ink,align:'left'});\"}",
+ "replyOp": "panel",
+ "replyChars": 1846,
+ "codeChars": 1724,
+ "helpers": [
+  "arrow",
+  "box",
+  "circle",
+  "line",
+  "node",
+  "rect",
+  "text",
+  "textBox"
+ ]
+}

@@ -1,0 +1,230 @@
+[
+ {
+  "type": "context",
+  "provider": "direct",
+  "model": "gpt-6.2-sol",
+  "revision": "d86094b411f3",
+  "prompt": "{\"recent\": [], \"scene\": [], \"text\": \"A narrow valley causes the steepest-descent direction to alternate across the valley. Momentum carries some previous velocity, so alternating components can cancel while persistent components accumulate.\", \"drawing_mode\": \"compact\"}",
+  "instructions": "Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a Title Case headline of at most 50 characters, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.\n\nSend one JSON object and stop: {\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Short Title Case Lesson\",\"height\":600,\"program\":\"JavaScript\"}. The renderer shows the headline above the figure, so the program starts with the evidence. Use Unicode in the headline and typeset math with $...$ in body labels.\n\nThe program draws on a canvas 1000 units wide and height units tall (180–1800). x increases rightward and y downward. w and h hold the canvas size. Colors: colors.blue, teal, orange, purple, red, neutral and black each have .ink for marks and text and .fill for tinted areas.\n\nDrawing calls. A color argument is a palette entry such as colors.orange, or its .ink or .fill.\n- fig.text(x,y,label,size,color,anchor,weight) centers the label vertically on y. anchor is \"start\", \"middle\" or \"end\". Pass weight \"bold\" for a title. A character is about 0.55·size wide. A phrase is drawn at size 14 or larger.\n- fig.textBox([left,top,width,height],text,{size,color,weight,align}) wraps and fits text inside its rectangle, centered vertically. align is left, center or right.\n- fig.line(a,b,color,width), fig.arrow(a,b,color) and the dashed fig.guide(a,b,color) join [x,y] points.\n- fig.rect({x,y,width,height,fill,stroke,rx}), fig.circle(x,y,r,color) for a disc, and fig.path(points,stroke,fill,width), where fill \"none\" leaves an open line.\n- const a=fig.box([left,top,width,height],label,color) draws a tinted rounded box with the label fitted inside, and const n=fig.node([x,y],label,color,r) a labeled circle. fig.link(a,b,color,label) draws an arrow between two boxes, nodes or points that stops at their edges, with an optional label beside it.\n- draw(tag,attrs,label) emits one literal SVG shape: path, polygon, polyline, rect, circle, ellipse, line or text.\n\nCharts: const f=fig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],title,xLabel,yLabel,xTicks,yTicks}) draws the heading, grid, ticks and axis labels inside its rectangle, which is at least 180 wide and 135 tall. It returns drawing in data coordinates: f.at(x,y) is the canvas point; f.line, f.arrow, f.guide and f.path take data points; f.curve(fn,lo,hi,color) plots a function; f.step(points,color) holds a value between events; f.band(a,b,lo,hi,fill) shades between two functions or levels. fig.frame([left,top,width,height],[xmin,xmax],[ymin,ymax]) returns the same drawing without axes.\n\nMatched views: add \"views\":[{\"label\":\"Before\"},{\"label\":\"After\"}] with two to four entries to run the program once per view, side by side under each label. Inside the program, view is the current entry, and w and h are the size of one view: w is 446, 288 or 209 for two, three or four views and h is height−36. Place every mark relative to w and h.\n\n3D: const p=fig.space3d([left,top,width,height],[[xmin,ymin,zmin],[xmax,ymax,zmax]]) is an equal-scale projection with p.at(point), p.line(a,b,color,width), p.arrow(a,b,color), p.path(points,stroke,fill) and p.label(point,text,color).\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Match key symbols to the drawing.** When a key explains unfamiliar marks, place each mark beside its short meaning. Give the key a distinct place and use consistent treatment for equivalent entries.\n- **Keep extra annotations that add evidence.** Use one shared explanation when the headings, scale, or marks already show the relationship. Add a repeated label, bracket, or inset when it helps answer an important question that the main view leaves unclear.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n- **Attach every sentence to what it explains.** Put text beside its mark, or inside one framed region with a heading. Keep a text block to two short lines. Leave no paragraph floating in open space.\n- **Give panel titles Title Case and separation.** Write each panel or chart title in Title Case. Separate neighboring titles with a frame, a rule, or clear space. Let text use the room it has.\n- **Keep compared colors far apart.** Give series or states that the reader compares clearly different colors. Never pair red with orange.\n- **Give each color one meaning.** A color names one role in a figure. Text takes that color only when it refers to that mark. Keep red for an error, a loss, or a warning.\n- **Draw computed curves smooth.** Sample a curve from a formula or simulation finely enough that no corner shows. Keep measured data at its own points.\n- **Put an event label on its moment.** Center a label for a moment on its marker line, or tie it to the line with a tick. Use a bracket for a span.\n- **Keep phrases at reading size.** Write a phrase or sentence at size 14 or larger. A single number or symbol can be smaller.\n- **Keep the headline on one line.** Write a headline of at most 50 characters.\n- **Typeset division as a fraction.** In an equation write $\\frac{a}{b}$. Use a slash only between two plain numbers, two single symbols, or units.\n- **State the worked example in plain words.** Say first what the thing is and what the reader will follow. Put each number on the part of the picture it belongs to. Keep a definition that needs symbols for the frame that uses it.\n- **Keep each equation whole and inside its frame.** Give an equation its own line inside its frame. Leave room above and below a sum, an integral or a fraction. Keep it typeset.\n",
+  "local": false,
+  "atMs": 2
+ },
+ {
+  "type": "modelText",
+  "atMs": 29706
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Momentum Dampens Valley Zigzags",
+   "height": 600,
+   "program": "fig.text(40,27,'Follow eight steps from the same start in a narrow valley.',19,colors.black,'start'); fig.guide([759,27],[800,27],colors.neutral); fig.text(812,27,'Valley floor',16,colors.neutral,'start');\nconst panels=[{left:40,title:'Steepest Descent',beta:0,color:colors.neutral},{left:523,title:'Descent With Momentum',beta:.55,color:colors.teal}];\nfor(const p of panels){\n const L=p.left,X=x=>L+38+368*x,Y=y=>218-102*y;\n fig.text(L,70,p.title,23,colors.black,'start','bold');\n fig.rect({x:L,y:91,width:437,height:254,fill:colors.neutral.fill,rx:10});\n const edge=(b,s)=>Array.from({length:81},(_,i)=>{const x=-.098+1.177*i/80;return [X(x),Y(s*Math.sqrt(Math.max(0,b*b-(.065/1.9)*(1-x)*(1-x))))];});\n fig.path(edge(.29,1).concat(edge(.29,-1).reverse()),'none',colors.teal.fill,0);\n for(const b of [.29,.55,.81,1.07])for(const s of [-1,1])draw('polyline',{points:edge(b,s).map(q=>q.join(',')).join(' '),stroke:colors.neutral.ink,'stroke-opacity':.26,'stroke-width':1,fill:'none'});\n fig.guide([L+3,Y(0)],[L+434,Y(0)],colors.neutral);\n let x=0,y=1,u=0,v=0;const pts=[[X(x),Y(y)]];\n for(let i=1;i<=8;i++){u=.065*(1-x)+p.beta*u;v=-1.9*y+p.beta*v;x+=u;y+=v;pts.push([X(x),Y(y)]);}\n fig.path(pts,p.color,'none',2.7);\n pts.forEach(([a,b],i)=>fig.circle(a,b,i===0?5.6:i===2?5.4:3.6,i===0?colors.black:p.color));\n fig.text(pts[0][0]+12,pts[0][1]-3,'Start',15,colors.black,'start','bold');\n const q=pts[2];fig.text(q[0]-14,q[1]+(p.beta?0:3),'2',15,p.color,'middle','bold');\n fig.text(L+217,366,'Along the valley',16,colors.neutral,'middle');fig.arrow([L+286,366],[L+326,366],colors.neutral);\n}\nfig.rect({x:40,y:394,width:920,height:188,fill:colors.neutral.fill,rx:12});\nfig.text(60,416,'Why Step 2 Changes With Momentum',20,colors.black,'start','bold');\nfig.text(310,446,'New Downhill Step',16,colors.blue,'middle','bold');\nfig.text(529,446,'Carried From Step 1',16,colors.orange,'middle','bold');\nfig.text(756,446,'Net Momentum Step',16,colors.teal,'middle','bold');\nfig.line([60,463],[940,463],colors.neutral,1);\nfig.line([60,520],[940,520],colors.neutral,1);\nfig.text(60,492,'Across the Valley',16,colors.black,'start','bold');\nfig.text(60,550,'Along the Valley',16,colors.black,'start','bold');\nfunction vec(x,y,dx,dy,c){fig.arrow([x-dx/2,y-dy/2],[x+dx/2,y+dy/2],c);fig.circle(x-dx/2,y-dy/2,2.5,c);}\nvec(310,492,0,-40,colors.blue);vec(529,492,0,24.4,colors.orange);vec(704,492,0,-15.6,colors.teal);\nvec(310,550,40,0,colors.blue);vec(529,550,23.5,0,colors.orange);vec(704,550,63.5,0,colors.teal);\nfig.text(750,492,'Less sideways motion',17,colors.teal,'start');\nfig.text(750,550,'More forward motion',17,colors.teal,'start');",
+   "title": ""
+  },
+  "renderMs": 174.5484169999827,
+  "atMs": 50461
+ },
+ {
+  "type": "retry",
+  "hard": [],
+  "soft": [
+   "A line or curve passes through the label \"Start\". Move the label off the line."
+  ],
+  "state": "started",
+  "atMs": 50464
+ },
+ {
+  "type": "modelText",
+  "atMs": 54620
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Momentum Dampens Valley Zigzags",
+   "height": 600,
+   "program": "fig.text(40,27,'Follow eight steps from the same start in a narrow valley.',19,colors.black,'start'); fig.guide([759,27],[800,27],colors.neutral); fig.text(812,27,'Valley floor',16,colors.neutral,'start');\nconst panels=[{left:40,title:'Steepest Descent',beta:0,color:colors.neutral},{left:523,title:'Descent With Momentum',beta:.55,color:colors.teal}];\nfor(const p of panels){\n const L=p.left,X=x=>L+38+368*x,Y=y=>218-102*y;\n fig.text(L,70,p.title,23,colors.black,'start','bold');\n fig.rect({x:L,y:91,width:437,height:254,fill:colors.neutral.fill,rx:10});\n const edge=(b,s)=>Array.from({length:81},(_,i)=>{const x=-.098+1.177*i/80;return [X(x),Y(s*Math.sqrt(Math.max(0,b*b-(.065/1.9)*(1-x)*(1-x))))];});\n fig.path(edge(.29,1).concat(edge(.29,-1).reverse()),'none',colors.teal.fill,0);\n for(const b of [.29,.55,.81,1.07])for(const s of [-1,1])draw('polyline',{points:edge(b,s).map(q=>q.join(',')).join(' '),stroke:colors.neutral.ink,'stroke-opacity':.26,'stroke-width':1,fill:'none'});\n fig.guide([L+3,Y(0)],[L+434,Y(0)],colors.neutral);\n let x=0,y=1,u=0,v=0;const pts=[[X(x),Y(y)]];\n for(let i=1;i<=8;i++){u=.065*(1-x)+p.beta*u;v=-1.9*y+p.beta*v;x+=u;y+=v;pts.push([X(x),Y(y)]);}\n fig.path(pts,p.color,'none',2.7);\n pts.forEach(([a,b],i)=>fig.circle(a,b,i===0?5.6:i===2?5.4:3.6,i===0?colors.black:p.color));\n fig.text(pts[0][0]+12,pts[0][1]+8,'Start',15,colors.black,'start','bold');\n const q=pts[2];fig.text(q[0]-14,q[1]+(p.beta?0:3),'2',15,p.color,'middle','bold');\n fig.text(L+217,366,'Along the valley',16,colors.neutral,'middle');fig.arrow([L+286,366],[L+326,366],colors.neutral);\n}\nfig.rect({x:40,y:394,width:920,height:188,fill:colors.neutral.fill,rx:12});\nfig.text(60,416,'Why Step 2 Changes With Momentum',20,colors.black,'start','bold');\nfig.text(310,446,'New Downhill Step',16,colors.blue,'middle','bold');\nfig.text(529,446,'Carried From Step 1',16,colors.orange,'middle','bold');\nfig.text(756,446,'Net Momentum Step',16,colors.teal,'middle','bold');\nfig.line([60,463],[940,463],colors.neutral,1);\nfig.line([60,520],[940,520],colors.neutral,1);\nfig.text(60,492,'Across the Valley',16,colors.black,'start','bold');\nfig.text(60,550,'Along the Valley',16,colors.black,'start','bold');\nfunction vec(x,y,dx,dy,c){fig.arrow([x-dx/2,y-dy/2],[x+dx/2,y+dy/2],c);fig.circle(x-dx/2,y-dy/2,2.5,c);}\nvec(310,492,0,-40,colors.blue);vec(529,492,0,24.4,colors.orange);vec(704,492,0,-15.6,colors.teal);\nvec(310,550,40,0,colors.blue);vec(529,550,23.5,0,colors.orange);vec(704,550,63.5,0,colors.teal);\nfig.text(750,492,'Less sideways motion',17,colors.teal,'start');\nfig.text(750,550,'More forward motion',17,colors.teal,'start');",
+   "title": ""
+  },
+  "renderMs": 153.93291699999168,
+  "redraw": true,
+  "atMs": 56793
+ },
+ {
+  "type": "retry",
+  "hard": [],
+  "soft": [
+   "A line or curve passes through the label \"Start\". Move the label off the line."
+  ],
+  "state": "finished",
+  "kept": "retry",
+  "usage": {
+   "input_tokens": 3008,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 268,
+   "output_tokens_details": {
+    "reasoning_tokens": 161
+   },
+   "total_tokens": 3276,
+   "attribution": {
+    "items": {
+     "msg_0d9e059059f5ba9e016b12c62a666c87d2818e14fde869001b": {
+      "input_tokens": 1158,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 1158,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_0d9e059059f5ba9e016b12c62e18dc87d29e191ceba2c0641f": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 107,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 107
+       }
+      ]
+     },
+     "rs_0d9e059059f5ba9e016b12c62e13c887d2979017abe6d48ba1": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 161
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1848,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "before": {
+   "hard": 0,
+   "soft": 1
+  },
+  "after": {
+   "hard": 0,
+   "soft": 0
+  },
+  "prompt": "{\"recent\": [\"A line or curve passes through the label \\\"Start\\\". Move the label off the line.\"], \"scene\": [{\"op\": \"panel\", \"id\": \"main\", \"kind\": \"vector\", \"headline\": \"Momentum Dampens Valley Zigzags\", \"height\": 600, \"program\": \"fig.text(40,27,'Follow eight steps from the same start in a narrow valley.',19,colors.black,'start'); fig.guide([759,27],[800,27],colors.neutral); fig.text(812,27,'Valley floor',16,colors.neutral,'start');\\nconst panels=[{left:40,title:'Steepest Descent',beta:0,color:colors.neutral},{left:523,title:'Descent With Momentum',beta:.55,color:colors.teal}];\\nfor(const p of panels){\\n const L=p.left,X=x=>L+38+368*x,Y=y=>218-102*y;\\n fig.text(L,70,p.title,23,colors.black,'start','bold');\\n fig.rect({x:L,y:91,width:437,height:254,fill:colors.neutral.fill,rx:10});\\n const edge=(b,s)=>Array.from({length:81},(_,i)=>{const x=-.098+1.177*i/80;return [X(x),Y(s*Math.sqrt(Math.max(0,b*b-(.065/1.9)*(1-x)*(1-x))))];});\\n fig.path(edge(.29,1).concat(edge(.29,-1).reverse()),'none',colors.teal.fill,0);\\n for(const b of [.29,.55,.81,1.07])for(const s of [-1,1])draw('polyline',{points:edge(b,s).map(q=>q.join(',')).join(' '),stroke:colors.neutral.ink,'stroke-opacity':.26,'stroke-width':1,fill:'none'});\\n fig.guide([L+3,Y(0)],[L+434,Y(0)],colors.neutral);\\n let x=0,y=1,u=0,v=0;const pts=[[X(x),Y(y)]];\\n for(let i=1;i<=8;i++){u=.065*(1-x)+p.beta*u;v=-1.9*y+p.beta*v;x+=u;y+=v;pts.push([X(x),Y(y)]);}\\n fig.path(pts,p.color,'none',2.7);\\n pts.forEach(([a,b],i)=>fig.circle(a,b,i===0?5.6:i===2?5.4:3.6,i===0?colors.black:p.color));\\n fig.text(pts[0][0]+12,pts[0][1]-3,'Start',15,colors.black,'start','bold');\\n const q=pts[2];fig.text(q[0]-14,q[1]+(p.beta?0:3),'2',15,p.color,'middle','bold');\\n fig.text(L+217,366,'Along the valley',16,colors.neutral,'middle');fig.arrow([L+286,366],[L+326,366],colors.neutral);\\n}\\nfig.rect({x:40,y:394,width:920,height:188,fill:colors.neutral.fill,rx:12});\\nfig.text(60,416,'Why Step 2 Changes With Momentum',20,colors.black,'start','bold');\\nfig.text(310,446,'New Downhill Step',16,colors.blue,'middle','bold');\\nfig.text(529,446,'Carried From Step 1',16,colors.orange,'middle','bold');\\nfig.text(756,446,'Net Momentum Step',16,colors.teal,'middle','bold');\\nfig.line([60,463],[940,463],colors.neutral,1);\\nfig.line([60,520],[940,520],colors.neutral,1);\\nfig.text(60,492,'Across the Valley',16,colors.black,'start','bold');\\nfig.text(60,550,'Along the Valley',16,colors.black,'start','bold');\\nfunction vec(x,y,dx,dy,c){fig.arrow([x-dx/2,y-dy/2],[x+dx/2,y+dy/2],c);fig.circle(x-dx/2,y-dy/2,2.5,c);}\\nvec(310,492,0,-40,colors.blue);vec(529,492,0,24.4,colors.orange);vec(704,492,0,-15.6,colors.teal);\\nvec(310,550,40,0,colors.blue);vec(529,550,23.5,0,colors.orange);vec(704,550,63.5,0,colors.teal);\\nfig.text(750,492,'Less sideways motion',17,colors.teal,'start');\\nfig.text(750,550,'More forward motion',17,colors.teal,'start');\", \"title\": \"\"}], \"text\": \"The machine check found the defects listed in recent. Correct them and send the complete figure again. Keep the parts that work.\", \"originalObjective\": \"A narrow valley causes the steepest-descent direction to alternate across the valley. Momentum carries some previous velocity, so alternating components can cancel while persistent components accumulate.\", \"drawing_mode\": \"compact\"}",
+  "output": "{\n  \"op\": \"editVector\",\n  \"id\": \"main\",\n  \"edits\": [\n    {\n      \"find\": \"fig.text(pts[0][0]+12,pts[0][1]-3,'Start',15,colors.black,'start','bold');\",\n      \"put\": \"fig.text(pts[0][0]+12,pts[0][1]+8,'Start',15,colors.black,'start','bold');\"\n    }\n  ]\n}",
+  "atMs": 56793
+ },
+ {
+  "type": "done",
+  "charsPerSecond": 133,
+  "atMs": 56793
+ },
+ {
+  "type": "record",
+  "output": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Momentum Dampens Valley Zigzags\",\"height\":600,\"program\":\"fig.text(40,27,'Follow eight steps from the same start in a narrow valley.',19,colors.black,'start'); fig.guide([759,27],[800,27],colors.neutral); fig.text(812,27,'Valley floor',16,colors.neutral,'start');\\nconst panels=[{left:40,title:'Steepest Descent',beta:0,color:colors.neutral},{left:523,title:'Descent With Momentum',beta:.55,color:colors.teal}];\\nfor(const p of panels){\\n const L=p.left,X=x=>L+38+368*x,Y=y=>218-102*y;\\n fig.text(L,70,p.title,23,colors.black,'start','bold');\\n fig.rect({x:L,y:91,width:437,height:254,fill:colors.neutral.fill,rx:10});\\n const edge=(b,s)=>Array.from({length:81},(_,i)=>{const x=-.098+1.177*i/80;return [X(x),Y(s*Math.sqrt(Math.max(0,b*b-(.065/1.9)*(1-x)*(1-x))))];});\\n fig.path(edge(.29,1).concat(edge(.29,-1).reverse()),'none',colors.teal.fill,0);\\n for(const b of [.29,.55,.81,1.07])for(const s of [-1,1])draw('polyline',{points:edge(b,s).map(q=>q.join(',')).join(' '),stroke:colors.neutral.ink,'stroke-opacity':.26,'stroke-width':1,fill:'none'});\\n fig.guide([L+3,Y(0)],[L+434,Y(0)],colors.neutral);\\n let x=0,y=1,u=0,v=0;const pts=[[X(x),Y(y)]];\\n for(let i=1;i<=8;i++){u=.065*(1-x)+p.beta*u;v=-1.9*y+p.beta*v;x+=u;y+=v;pts.push([X(x),Y(y)]);}\\n fig.path(pts,p.color,'none',2.7);\\n pts.forEach(([a,b],i)=>fig.circle(a,b,i===0?5.6:i===2?5.4:3.6,i===0?colors.black:p.color));\\n fig.text(pts[0][0]+12,pts[0][1]-3,'Start',15,colors.black,'start','bold');\\n const q=pts[2];fig.text(q[0]-14,q[1]+(p.beta?0:3),'2',15,p.color,'middle','bold');\\n fig.text(L+217,366,'Along the valley',16,colors.neutral,'middle');fig.arrow([L+286,366],[L+326,366],colors.neutral);\\n}\\nfig.rect({x:40,y:394,width:920,height:188,fill:colors.neutral.fill,rx:12});\\nfig.text(60,416,'Why Step 2 Changes With Momentum',20,colors.black,'start','bold');\\nfig.text(310,446,'New Downhill Step',16,colors.blue,'middle','bold');\\nfig.text(529,446,'Carried From Step 1',16,colors.orange,'middle','bold');\\nfig.text(756,446,'Net Momentum Step',16,colors.teal,'middle','bold');\\nfig.line([60,463],[940,463],colors.neutral,1);\\nfig.line([60,520],[940,520],colors.neutral,1);\\nfig.text(60,492,'Across the Valley',16,colors.black,'start','bold');\\nfig.text(60,550,'Along the Valley',16,colors.black,'start','bold');\\nfunction vec(x,y,dx,dy,c){fig.arrow([x-dx/2,y-dy/2],[x+dx/2,y+dy/2],c);fig.circle(x-dx/2,y-dy/2,2.5,c);}\\nvec(310,492,0,-40,colors.blue);vec(529,492,0,24.4,colors.orange);vec(704,492,0,-15.6,colors.teal);\\nvec(310,550,40,0,colors.blue);vec(529,550,23.5,0,colors.orange);vec(704,550,63.5,0,colors.teal);\\nfig.text(750,492,'Less sideways motion',17,colors.teal,'start');\\nfig.text(750,550,'More forward motion',17,colors.teal,'start');\"}",
+  "usage": {
+   "input_tokens": 1576,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 2477,
+   "output_tokens_details": {
+    "reasoning_tokens": 1433
+   },
+   "total_tokens": 4053,
+   "attribution": {
+    "items": {
+     "msg_02b6c64972ffb437016b12c5f7e21c87d2bdbeeccadbe2f3f5": {
+      "input_tokens": 55,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 55,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_02b6c64972ffb437016b12c615269887d28e0965ac5424580e": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1044,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 1044
+       }
+      ]
+     },
+     "rs_02b6c64972ffb437016b12c6028d1487d2aa99ffdd62109cd2": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 516
+     },
+     "rs_02b6c64972ffb437016b12c606cfac87d285a80fd3af335d60": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 211
+     },
+     "rs_02b6c64972ffb437016b12c611216087d29bf45f175a39f619": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 518
+     },
+     "rs_02b6c64972ffb437016b12c614fdb487d2ad59286025b10165": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 188
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1519,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "atMs": 56793
+ }
+]

@@ -1,0 +1,105 @@
+{
+ "prompt": "prefix-scan",
+ "domain": "Systems and computation",
+ "passage": "Compute an exclusive prefix sum on eight values. Make one leaf’s value traceable through the up-sweep and down-sweep.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:52:43.362440+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1570,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1555,
+  "output_tokens_details": {
+   "reasoning_tokens": 748
+  },
+  "total_tokens": 3125,
+  "attribution": {
+   "items": {
+    "msg_02755517e2fe1f75016b12c58aa7d887d283a1090bc1b4c29e": {
+     "input_tokens": 49,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 49,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_02755517e2fe1f75016b12c59b1cb887d2adf786e353b7f5b4": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 807,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 807
+      }
+     ]
+    },
+    "rs_02755517e2fe1f75016b12c59640d487d298aec5c2c861cc97": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_02755517e2fe1f75016b12c59ae48487d2b1a963f930a9f2f3": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 232
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Exclusive Prefix Sum on Eight Values",
+   "height": 530,
+   "program": "const N=colors.neutral,K=colors.black,O=colors.orange; const xs=[260,352,444,536,628,720,812,904]; const X=[xs,[306,490,674,858],[398,766],[582]]; const U=[[3,1,7,0,4,1,6,3],[4,7,5,9],[11,14],[25]]; const D=[[0,3,4,11,11,15,16,22],[0,4,11,16],[0,11],[0]]; const uy=[78,132,185,237],dy=[458,401,346,291]; const up=(r,i)=>i===Math.floor(2/2**r); const down=(r,i)=>i*2**r>2; function box(x,y,n,hot){const c=hot?O:N;fig.rect({x:x-23,y:y-15,width:46,height:30,rx:7,fill:c.fill,stroke:hot?O.ink:N.ink});fig.text(x,y,'$'+n+'$',18,hot?O.ink:K.ink,'middle','bold');} fig.text(32,27,'Eight input values',19,K.ink,'start','bold'); fig.text(235,27,'Follow the orange $7$.',17,O.ink,'start'); fig.text(32,78,'Input',18,K.ink,'start','bold'); fig.text(32,143,'Up-Sweep',19,K.ink,'start','bold'); fig.text(32,169,'Add each pair.',16,K.ink,'start'); fig.text(32,330,'Down-Sweep',19,K.ink,'start','bold'); fig.text(32,356,'Left: pass the prefix.',16,K.ink,'start'); fig.text(32,378,'Right: add the left sum.',16,K.ink,'start'); fig.text(32,458,'Exclusive Output',18,K.ink,'start','bold'); for(let r=0;r<3;r++){for(let i=0;i<X[r].length;i++){const x=X[r][i],p=X[r+1][Math.floor(i/2)];fig.line([x,uy[r]+15],[p,uy[r+1]-15],up(r,i)?O.ink:N.ink,up(r,i)?3.5:1.4);fig.arrow([p,dy[r+1]+15],[x,dy[r]-16],down(r,i)?O.ink:N.ink);}} fig.arrow([582,253],[582,274],N.ink); fig.text(620,264,'Reset the root to $0$',16,K.ink,'start'); for(let r=0;r<4;r++){for(let i=0;i<X[r].length;i++){box(X[r][i],uy[r],U[r][i],up(r,i));box(X[r][i],dy[r],D[r][i],down(r,i));}} fig.text(694,304,'$+11$ includes $7$',16,O.ink,'start','bold'); fig.text(539,420,'$+7$',16,O.ink,'start','bold'); fig.line([32,488],[968,488],N.ink,1); fig.text(32,509,'Each output sums only the inputs to its left.',16,K.ink,'start'); fig.text(500,509,'The orange $7$ appears only in outputs to its right.',16,O.ink,'start');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 17264,
+ "totalMs": 33248,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Exclusive Prefix Sum on Eight Values\",\n  \"height\": 530,\n  \"program\": \"const N=colors.neutral,K=colors.black,O=colors.orange; const xs=[260,352,444,536,628,720,812,904]; const X=[xs,[306,490,674,858],[398,766],[582]]; const U=[[3,1,7,0,4,1,6,3],[4,7,5,9],[11,14],[25]]; const D=[[0,3,4,11,11,15,16,22],[0,4,11,16],[0,11],[0]]; const uy=[78,132,185,237],dy=[458,401,346,291]; const up=(r,i)=>i===Math.floor(2/2**r); const down=(r,i)=>i*2**r>2; function box(x,y,n,hot){const c=hot?O:N;fig.rect({x:x-23,y:y-15,width:46,height:30,rx:7,fill:c.fill,stroke:hot?O.ink:N.ink});fig.text(x,y,'$'+n+'$',18,hot?O.ink:K.ink,'middle','bold');} fig.text(32,27,'Eight input values',19,K.ink,'start','bold'); fig.text(235,27,'Follow the orange $7$.',17,O.ink,'start'); fig.text(32,78,'Input',18,K.ink,'start','bold'); fig.text(32,143,'Up-Sweep',19,K.ink,'start','bold'); fig.text(32,169,'Add each pair.',16,K.ink,'start'); fig.text(32,330,'Down-Sweep',19,K.ink,'start','bold'); fig.text(32,356,'Left: pass the prefix.',16,K.ink,'start'); fig.text(32,378,'Right: add the left sum.',16,K.ink,'start'); fig.text(32,458,'Exclusive Output',18,K.ink,'start','bold'); for(let r=0;r<3;r++){for(let i=0;i<X[r].length;i++){const x=X[r][i],p=X[r+1][Math.floor(i/2)];fig.line([x,uy[r]+15],[p,uy[r+1]-15],up(r,i)?O.ink:N.ink,up(r,i)?3.5:1.4);fig.arrow([p,dy[r+1]+15],[x,dy[r]-16],down(r,i)?O.ink:N.ink);}} fig.arrow([582,253],[582,274],N.ink); fig.text(620,264,'Reset the root to $0$',16,K.ink,'start'); for(let r=0;r<4;r++){for(let i=0;i<X[r].length;i++){box(X[r][i],uy[r],U[r][i],up(r,i));box(X[r][i],dy[r],D[r][i],down(r,i));}} fig.text(694,304,'$+11$ includes $7$',16,O.ink,'start','bold'); fig.text(539,420,'$+7$',16,O.ink,'start','bold'); fig.line([32,488],[968,488],N.ink,1); fig.text(32,509,'Each output sums only the inputs to its left.',16,K.ink,'start'); fig.text(500,509,'The orange $7$ appears only in outputs to its right.',16,O.ink,'start');\"\n}",
+ "replyOp": "panel",
+ "replyChars": 1997,
+ "codeChars": 1854,
+ "helpers": [
+  "arrow",
+  "line",
+  "rect",
+  "text"
+ ]
+}

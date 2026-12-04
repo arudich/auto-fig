@@ -1,0 +1,108 @@
+{
+ "prompt": "phase-delay",
+ "domain": "Signals and measurement",
+ "passage": "What is group delay for a narrowband wave packet?",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:56:35.296324+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1555,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1582,
+  "output_tokens_details": {
+   "reasoning_tokens": 674
+  },
+  "total_tokens": 3137,
+  "attribution": {
+   "items": {
+    "msg_0d133f988fd4efe9016b12c6729ec087d2926fe27251ed0d79": {
+     "input_tokens": 34,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 34,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0d133f988fd4efe9016b12c680ea2c87d28f5cd86284eda15a": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 908,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 908
+      }
+     ]
+    },
+    "rs_0d133f988fd4efe9016b12c67da24887d2b9ddd07629038173": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_0d133f988fd4efe9016b12c680cb6487d2950b1a84f96467b8": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 158
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Group Delay Tracks the Envelope Peak",
+   "height": 486,
+   "program": "const N=colors.neutral,B=colors.blue,T=colors.teal,P=colors.purple,K=colors.black; const x=t=>163+93*t; fig.text(38,23,'A Narrowband Pulse Through a Filter',23,K,'start','bold'); fig.circle(802,23,5,K.ink); fig.text(816,23,'Envelope peak',17,K,'start'); const rows=[{t:3,y:86,c:B,label:'Input',phase:0},{t:5,y:183,c:T,label:'Output',phase:1.3}]; for(const r of rows){fig.guide([x(r.t),r.y-33],[x(r.t),284],r.c); fig.line([x(0),r.y],[x(8),r.y],N.fill,2); fig.text(40,r.y,r.label,21,r.c,'start','bold'); const upper=[],lower=[],wave=[]; for(let i=0;i<=960;i++){const t=i/120,u=t-r.t,a=33*Math.exp(-0.5*(u/0.81)**2); upper.push([x(t),r.y-a]); lower.push([x(t),r.y+a]); wave.push([x(t),r.y-a*Math.cos(2*Math.PI*3.8*u+r.phase)]);} fig.path(upper.concat(lower.slice().reverse()),'none',r.c.fill,0); fig.path(wave,N.ink,'none',1.25); fig.path(upper,r.c.ink,'none',2.5); fig.path(lower,r.c.ink,'none',2.5); fig.circle(x(r.t),r.y-33,5,r.c.ink);} fig.arrow([x(0),233],[x(8)+16,233],N); for(const t of [0,3,5,8]){const c=t===3?B:t===5?T:N; fig.line([x(t),229],[x(t),238],c.ink,1.6); fig.text(x(t),251,String(t),16,c,'middle',t===3||t===5?'bold':undefined);} fig.text(978,277,'Time (ms)',16,N,'end'); fig.line([x(3),284],[x(5),284],K.ink,1.6); for(const t of [3,5])fig.line([x(t),278],[x(t),290],K.ink,1.6); fig.text(x(4),306,'Group delay: $2\\\\,\\\\mathrm{ms}$',19,K,'middle','bold'); fig.rect({x:36,y:333,width:928,height:140,fill:N.fill,rx:12}); fig.text(57,352,'Filter phase $\\\\phi$',16,P,'start','bold'); fig.rect({x:197,y:368,width:96,height:70,fill:P.fill,rx:3}); fig.arrow([100,438],[382,438],N); fig.arrow([100,438],[100,367],N); const phase=[]; for(let i=0;i<=240;i++){const u=-1+2*i/240; phase.push([245+122*u,403+24*u+5*u*u]);} fig.path(phase,P.ink,'none',2.7); fig.guide([245,403],[245,439],P); fig.circle(245,403,4,P.ink); fig.text(245,453,'$\\\\omega_0$',16,P,'middle'); fig.text(390,443,'$\\\\omega$',16,N,'start'); fig.text(450,354,'Read the Local Phase Slope',19,K,'start','bold'); fig.text(450,399,'$\\\\tau_g=-\\\\left.\\\\frac{d\\\\phi}{d\\\\omega}\\\\right|_{\\\\omega=\\\\omega_0}$',25,P,'start'); fig.text(450,447,'Use the slope at $\\\\omega_0$ when phase is nearly linear across the band.',16,K,'start');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 14654,
+ "totalMs": 33017,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Group Delay Tracks the Envelope Peak\",\n  \"height\": 486,\n  \"program\": \"const N=colors.neutral,B=colors.blue,T=colors.teal,P=colors.purple,K=colors.black; const x=t=>163+93*t; fig.text(38,23,'A Narrowband Pulse Through a Filter',23,K,'start','bold'); fig.circle(802,23,5,K.ink); fig.text(816,23,'Envelope peak',17,K,'start'); const rows=[{t:3,y:86,c:B,label:'Input',phase:0},{t:5,y:183,c:T,label:'Output',phase:1.3}]; for(const r of rows){fig.guide([x(r.t),r.y-33],[x(r.t),284],r.c); fig.line([x(0),r.y],[x(8),r.y],N.fill,2); fig.text(40,r.y,r.label,21,r.c,'start','bold'); const upper=[],lower=[],wave=[]; for(let i=0;i<=960;i++){const t=i/120,u=t-r.t,a=33*Math.exp(-0.5*(u/0.81)**2); upper.push([x(t),r.y-a]); lower.push([x(t),r.y+a]); wave.push([x(t),r.y-a*Math.cos(2*Math.PI*3.8*u+r.phase)]);} fig.path(upper.concat(lower.slice().reverse()),'none',r.c.fill,0); fig.path(wave,N.ink,'none',1.25); fig.path(upper,r.c.ink,'none',2.5); fig.path(lower,r.c.ink,'none',2.5); fig.circle(x(r.t),r.y-33,5,r.c.ink);} fig.arrow([x(0),233],[x(8)+16,233],N); for(const t of [0,3,5,8]){const c=t===3?B:t===5?T:N; fig.line([x(t),229],[x(t),238],c.ink,1.6); fig.text(x(t),251,String(t),16,c,'middle',t===3||t===5?'bold':undefined);} fig.text(978,277,'Time (ms)',16,N,'end'); fig.line([x(3),284],[x(5),284],K.ink,1.6); for(const t of [3,5])fig.line([x(t),278],[x(t),290],K.ink,1.6); fig.text(x(4),306,'Group delay: $2\\\\\\\\,\\\\\\\\mathrm{ms}$',19,K,'middle','bold'); fig.rect({x:36,y:333,width:928,height:140,fill:N.fill,rx:12}); fig.text(57,352,'Filter phase $\\\\\\\\phi$',16,P,'start','bold'); fig.rect({x:197,y:368,width:96,height:70,fill:P.fill,rx:3}); fig.arrow([100,438],[382,438],N); fig.arrow([100,438],[100,367],N); const phase=[]; for(let i=0;i<=240;i++){const u=-1+2*i/240; phase.push([245+122*u,403+24*u+5*u*u]);} fig.path(phase,P.ink,'none',2.7); fig.guide([245,403],[245,439],P); fig.circle(245,403,4,P.ink); fig.text(245,453,'$\\\\\\\\omega_0$',16,P,'middle'); fig.text(390,443,'$\\\\\\\\omega$',16,N,'start'); fig.text(450,354,'Read the Local Phase Slope',19,K,'start','bold'); fig.text(450,399,'$\\\\\\\\tau_g=-\\\\\\\\left.\\\\\\\\frac{d\\\\\\\\phi}{d\\\\\\\\omega}\\\\\\\\right|_{\\\\\\\\omega=\\\\\\\\omega_0}$',25,P,'start'); fig.text(450,447,'Use the slope at $\\\\\\\\omega_0$ when phase is nearly linear across the band.',16,K,'start');\"\n}",
+ "replyOp": "panel",
+ "replyChars": 2364,
+ "codeChars": 2193,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}

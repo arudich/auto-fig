@@ -1,0 +1,108 @@
+[
+ {
+  "type": "context",
+  "provider": "direct",
+  "model": "gpt-6.2-sol",
+  "revision": "d86094b411f3",
+  "prompt": "{\"recent\": [], \"scene\": [], \"text\": \"Compute an exclusive prefix sum on eight values. Make one leaf’s value traceable through the up-sweep and down-sweep.\", \"drawing_mode\": \"compact\"}",
+  "instructions": "Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a Title Case headline of at most 50 characters, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.\n\nSend one JSON object and stop: {\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Short Title Case Lesson\",\"height\":600,\"program\":\"JavaScript\"}. The renderer shows the headline above the figure, so the program starts with the evidence. Use Unicode in the headline and typeset math with $...$ in body labels.\n\nThe program draws on a canvas 1000 units wide and height units tall (180–1800). x increases rightward and y downward. w and h hold the canvas size. Colors: colors.blue, teal, orange, purple, red, neutral and black each have .ink for marks and text and .fill for tinted areas.\n\nDrawing calls. A color argument is a palette entry such as colors.orange, or its .ink or .fill.\n- fig.text(x,y,label,size,color,anchor,weight) centers the label vertically on y. anchor is \"start\", \"middle\" or \"end\". Pass weight \"bold\" for a title. A character is about 0.55·size wide. A phrase is drawn at size 14 or larger.\n- fig.textBox([left,top,width,height],text,{size,color,weight,align}) wraps and fits text inside its rectangle, centered vertically. align is left, center or right.\n- fig.line(a,b,color,width), fig.arrow(a,b,color) and the dashed fig.guide(a,b,color) join [x,y] points.\n- fig.rect({x,y,width,height,fill,stroke,rx}), fig.circle(x,y,r,color) for a disc, and fig.path(points,stroke,fill,width), where fill \"none\" leaves an open line.\n- const a=fig.box([left,top,width,height],label,color) draws a tinted rounded box with the label fitted inside, and const n=fig.node([x,y],label,color,r) a labeled circle. fig.link(a,b,color,label) draws an arrow between two boxes, nodes or points that stops at their edges, with an optional label beside it.\n- draw(tag,attrs,label) emits one literal SVG shape: path, polygon, polyline, rect, circle, ellipse, line or text.\n\nCharts: const f=fig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],title,xLabel,yLabel,xTicks,yTicks}) draws the heading, grid, ticks and axis labels inside its rectangle, which is at least 180 wide and 135 tall. It returns drawing in data coordinates: f.at(x,y) is the canvas point; f.line, f.arrow, f.guide and f.path take data points; f.curve(fn,lo,hi,color) plots a function; f.step(points,color) holds a value between events; f.band(a,b,lo,hi,fill) shades between two functions or levels. fig.frame([left,top,width,height],[xmin,xmax],[ymin,ymax]) returns the same drawing without axes.\n\nMatched views: add \"views\":[{\"label\":\"Before\"},{\"label\":\"After\"}] with two to four entries to run the program once per view, side by side under each label. Inside the program, view is the current entry, and w and h are the size of one view: w is 446, 288 or 209 for two, three or four views and h is height−36. Place every mark relative to w and h.\n\n3D: const p=fig.space3d([left,top,width,height],[[xmin,ymin,zmin],[xmax,ymax,zmax]]) is an equal-scale projection with p.at(point), p.line(a,b,color,width), p.arrow(a,b,color), p.path(points,stroke,fill) and p.label(point,text,color).\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Match key symbols to the drawing.** When a key explains unfamiliar marks, place each mark beside its short meaning. Give the key a distinct place and use consistent treatment for equivalent entries.\n- **Keep extra annotations that add evidence.** Use one shared explanation when the headings, scale, or marks already show the relationship. Add a repeated label, bracket, or inset when it helps answer an important question that the main view leaves unclear.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n- **Attach every sentence to what it explains.** Put text beside its mark, or inside one framed region with a heading. Keep a text block to two short lines. Leave no paragraph floating in open space.\n- **Give panel titles Title Case and separation.** Write each panel or chart title in Title Case. Separate neighboring titles with a frame, a rule, or clear space. Let text use the room it has.\n- **Keep compared colors far apart.** Give series or states that the reader compares clearly different colors. Never pair red with orange.\n- **Give each color one meaning.** A color names one role in a figure. Text takes that color only when it refers to that mark. Keep red for an error, a loss, or a warning.\n- **Draw computed curves smooth.** Sample a curve from a formula or simulation finely enough that no corner shows. Keep measured data at its own points.\n- **Put an event label on its moment.** Center a label for a moment on its marker line, or tie it to the line with a tick. Use a bracket for a span.\n- **Keep phrases at reading size.** Write a phrase or sentence at size 14 or larger. A single number or symbol can be smaller.\n- **Keep the headline on one line.** Write a headline of at most 50 characters.\n- **Typeset division as a fraction.** In an equation write $\\frac{a}{b}$. Use a slash only between two plain numbers, two single symbols, or units.\n- **State the worked example in plain words.** Say first what the thing is and what the reader will follow. Put each number on the part of the picture it belongs to. Keep a definition that needs symbols for the frame that uses it.\n- **Keep each equation whole and inside its frame.** Give an equation its own line inside its frame. Leave room above and below a sum, an integral or a fraction. Keep it typeset.\n",
+  "local": false,
+  "atMs": 10
+ },
+ {
+  "type": "modelText",
+  "atMs": 17264
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Exclusive Prefix Sum on Eight Values",
+   "height": 530,
+   "program": "const N=colors.neutral,K=colors.black,O=colors.orange; const xs=[260,352,444,536,628,720,812,904]; const X=[xs,[306,490,674,858],[398,766],[582]]; const U=[[3,1,7,0,4,1,6,3],[4,7,5,9],[11,14],[25]]; const D=[[0,3,4,11,11,15,16,22],[0,4,11,16],[0,11],[0]]; const uy=[78,132,185,237],dy=[458,401,346,291]; const up=(r,i)=>i===Math.floor(2/2**r); const down=(r,i)=>i*2**r>2; function box(x,y,n,hot){const c=hot?O:N;fig.rect({x:x-23,y:y-15,width:46,height:30,rx:7,fill:c.fill,stroke:hot?O.ink:N.ink});fig.text(x,y,'$'+n+'$',18,hot?O.ink:K.ink,'middle','bold');} fig.text(32,27,'Eight input values',19,K.ink,'start','bold'); fig.text(235,27,'Follow the orange $7$.',17,O.ink,'start'); fig.text(32,78,'Input',18,K.ink,'start','bold'); fig.text(32,143,'Up-Sweep',19,K.ink,'start','bold'); fig.text(32,169,'Add each pair.',16,K.ink,'start'); fig.text(32,330,'Down-Sweep',19,K.ink,'start','bold'); fig.text(32,356,'Left: pass the prefix.',16,K.ink,'start'); fig.text(32,378,'Right: add the left sum.',16,K.ink,'start'); fig.text(32,458,'Exclusive Output',18,K.ink,'start','bold'); for(let r=0;r<3;r++){for(let i=0;i<X[r].length;i++){const x=X[r][i],p=X[r+1][Math.floor(i/2)];fig.line([x,uy[r]+15],[p,uy[r+1]-15],up(r,i)?O.ink:N.ink,up(r,i)?3.5:1.4);fig.arrow([p,dy[r+1]+15],[x,dy[r]-16],down(r,i)?O.ink:N.ink);}} fig.arrow([582,253],[582,274],N.ink); fig.text(620,264,'Reset the root to $0$',16,K.ink,'start'); for(let r=0;r<4;r++){for(let i=0;i<X[r].length;i++){box(X[r][i],uy[r],U[r][i],up(r,i));box(X[r][i],dy[r],D[r][i],down(r,i));}} fig.text(694,304,'$+11$ includes $7$',16,O.ink,'start','bold'); fig.text(539,420,'$+7$',16,O.ink,'start','bold'); fig.line([32,488],[968,488],N.ink,1); fig.text(32,509,'Each output sums only the inputs to its left.',16,K.ink,'start'); fig.text(500,509,'The orange $7$ appears only in outputs to its right.',16,O.ink,'start');",
+   "title": ""
+  },
+  "renderMs": 260.9799159999966,
+  "atMs": 33248
+ },
+ {
+  "type": "done",
+  "charsPerSecond": 125,
+  "atMs": 33257
+ },
+ {
+  "type": "record",
+  "output": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Exclusive Prefix Sum on Eight Values\",\n  \"height\": 530,\n  \"program\": \"const N=colors.neutral,K=colors.black,O=colors.orange; const xs=[260,352,444,536,628,720,812,904]; const X=[xs,[306,490,674,858],[398,766],[582]]; const U=[[3,1,7,0,4,1,6,3],[4,7,5,9],[11,14],[25]]; const D=[[0,3,4,11,11,15,16,22],[0,4,11,16],[0,11],[0]]; const uy=[78,132,185,237],dy=[458,401,346,291]; const up=(r,i)=>i===Math.floor(2/2**r); const down=(r,i)=>i*2**r>2; function box(x,y,n,hot){const c=hot?O:N;fig.rect({x:x-23,y:y-15,width:46,height:30,rx:7,fill:c.fill,stroke:hot?O.ink:N.ink});fig.text(x,y,'$'+n+'$',18,hot?O.ink:K.ink,'middle','bold');} fig.text(32,27,'Eight input values',19,K.ink,'start','bold'); fig.text(235,27,'Follow the orange $7$.',17,O.ink,'start'); fig.text(32,78,'Input',18,K.ink,'start','bold'); fig.text(32,143,'Up-Sweep',19,K.ink,'start','bold'); fig.text(32,169,'Add each pair.',16,K.ink,'start'); fig.text(32,330,'Down-Sweep',19,K.ink,'start','bold'); fig.text(32,356,'Left: pass the prefix.',16,K.ink,'start'); fig.text(32,378,'Right: add the left sum.',16,K.ink,'start'); fig.text(32,458,'Exclusive Output',18,K.ink,'start','bold'); for(let r=0;r<3;r++){for(let i=0;i<X[r].length;i++){const x=X[r][i],p=X[r+1][Math.floor(i/2)];fig.line([x,uy[r]+15],[p,uy[r+1]-15],up(r,i)?O.ink:N.ink,up(r,i)?3.5:1.4);fig.arrow([p,dy[r+1]+15],[x,dy[r]-16],down(r,i)?O.ink:N.ink);}} fig.arrow([582,253],[582,274],N.ink); fig.text(620,264,'Reset the root to $0$',16,K.ink,'start'); for(let r=0;r<4;r++){for(let i=0;i<X[r].length;i++){box(X[r][i],uy[r],U[r][i],up(r,i));box(X[r][i],dy[r],D[r][i],down(r,i));}} fig.text(694,304,'$+11$ includes $7$',16,O.ink,'start','bold'); fig.text(539,420,'$+7$',16,O.ink,'start','bold'); fig.line([32,488],[968,488],N.ink,1); fig.text(32,509,'Each output sums only the inputs to its left.',16,K.ink,'start'); fig.text(500,509,'The orange $7$ appears only in outputs to its right.',16,O.ink,'start');\"\n}",
+  "usage": {
+   "input_tokens": 1570,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 1555,
+   "output_tokens_details": {
+    "reasoning_tokens": 748
+   },
+   "total_tokens": 3125,
+   "attribution": {
+    "items": {
+     "msg_02755517e2fe1f75016b12c58aa7d887d283a1090bc1b4c29e": {
+      "input_tokens": 49,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 49,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_02755517e2fe1f75016b12c59b1cb887d2adf786e353b7f5b4": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 807,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 807
+       }
+      ]
+     },
+     "rs_02755517e2fe1f75016b12c59640d487d298aec5c2c861cc97": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 516
+     },
+     "rs_02755517e2fe1f75016b12c59ae48487d2b1a963f930a9f2f3": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 232
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1519,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "atMs": 33257
+ }
+]

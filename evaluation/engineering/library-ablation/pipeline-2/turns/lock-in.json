@@ -1,0 +1,114 @@
+[
+ {
+  "type": "context",
+  "provider": "direct",
+  "model": "gpt-6.2-sol",
+  "revision": "d86094b411f3",
+  "prompt": "{\"recent\": [], \"scene\": [], \"text\": \"Make a storyboard that explains how a lock-in amplifier recovers a weak periodic signal buried in much larger noise. Go step by step: the noisy input, multiplying by the reference, the low-pass filter, and what happens to a component at another frequency or at the wrong phase. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.\", \"drawing_mode\": \"compact\"}",
+  "instructions": "Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a Title Case headline of at most 50 characters, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.\n\nSend one JSON object and stop: {\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Short Title Case Lesson\",\"height\":600,\"program\":\"JavaScript\"}. The renderer shows the headline above the figure, so the program starts with the evidence. Use Unicode in the headline and typeset math with $...$ in body labels.\n\nThe program draws on a canvas 1000 units wide and height units tall (180–1800). x increases rightward and y downward. w and h hold the canvas size. Colors: colors.blue, teal, orange, purple, red, neutral and black each have .ink for marks and text and .fill for tinted areas.\n\nDrawing calls. A color argument is a palette entry such as colors.orange, or its .ink or .fill.\n- fig.text(x,y,label,size,color,anchor,weight) centers the label vertically on y. anchor is \"start\", \"middle\" or \"end\". Pass weight \"bold\" for a title. A character is about 0.55·size wide. A phrase is drawn at size 14 or larger.\n- fig.textBox([left,top,width,height],text,{size,color,weight,align}) wraps and fits text inside its rectangle, centered vertically. align is left, center or right.\n- fig.line(a,b,color,width), fig.arrow(a,b,color) and the dashed fig.guide(a,b,color) join [x,y] points.\n- fig.rect({x,y,width,height,fill,stroke,rx}), fig.circle(x,y,r,color) for a disc, and fig.path(points,stroke,fill,width), where fill \"none\" leaves an open line.\n- const a=fig.box([left,top,width,height],label,color) draws a tinted rounded box with the label fitted inside, and const n=fig.node([x,y],label,color,r) a labeled circle. fig.link(a,b,color,label) draws an arrow between two boxes, nodes or points that stops at their edges, with an optional label beside it.\n- draw(tag,attrs,label) emits one literal SVG shape: path, polygon, polyline, rect, circle, ellipse, line or text.\n\nCharts: const f=fig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],title,xLabel,yLabel,xTicks,yTicks}) draws the heading, grid, ticks and axis labels inside its rectangle, which is at least 180 wide and 135 tall. It returns drawing in data coordinates: f.at(x,y) is the canvas point; f.line, f.arrow, f.guide and f.path take data points; f.curve(fn,lo,hi,color) plots a function; f.step(points,color) holds a value between events; f.band(a,b,lo,hi,fill) shades between two functions or levels. fig.frame([left,top,width,height],[xmin,xmax],[ymin,ymax]) returns the same drawing without axes.\n\nMatched views: add \"views\":[{\"label\":\"Before\"},{\"label\":\"After\"}] with two to four entries to run the program once per view, side by side under each label. Inside the program, view is the current entry, and w and h are the size of one view: w is 446, 288 or 209 for two, three or four views and h is height−36. Place every mark relative to w and h.\n\n3D: const p=fig.space3d([left,top,width,height],[[xmin,ymin,zmin],[xmax,ymax,zmax]]) is an equal-scale projection with p.at(point), p.line(a,b,color,width), p.arrow(a,b,color), p.path(points,stroke,fill) and p.label(point,text,color).\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Match key symbols to the drawing.** When a key explains unfamiliar marks, place each mark beside its short meaning. Give the key a distinct place and use consistent treatment for equivalent entries.\n- **Keep extra annotations that add evidence.** Use one shared explanation when the headings, scale, or marks already show the relationship. Add a repeated label, bracket, or inset when it helps answer an important question that the main view leaves unclear.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n- **Attach every sentence to what it explains.** Put text beside its mark, or inside one framed region with a heading. Keep a text block to two short lines. Leave no paragraph floating in open space.\n- **Give panel titles Title Case and separation.** Write each panel or chart title in Title Case. Separate neighboring titles with a frame, a rule, or clear space. Let text use the room it has.\n- **Keep compared colors far apart.** Give series or states that the reader compares clearly different colors. Never pair red with orange.\n- **Give each color one meaning.** A color names one role in a figure. Text takes that color only when it refers to that mark. Keep red for an error, a loss, or a warning.\n- **Draw computed curves smooth.** Sample a curve from a formula or simulation finely enough that no corner shows. Keep measured data at its own points.\n- **Put an event label on its moment.** Center a label for a moment on its marker line, or tie it to the line with a tick. Use a bracket for a span.\n- **Keep phrases at reading size.** Write a phrase or sentence at size 14 or larger. A single number or symbol can be smaller.\n- **Keep the headline on one line.** Write a headline of at most 50 characters.\n- **Typeset division as a fraction.** In an equation write $\\frac{a}{b}$. Use a slash only between two plain numbers, two single symbols, or units.\n- **State the worked example in plain words.** Say first what the thing is and what the reader will follow. Put each number on the part of the picture it belongs to. Keep a definition that needs symbols for the frame that uses it.\n- **Keep each equation whole and inside its frame.** Give an equation its own line inside its frame. Leave room above and below a sum, an integral or a fraction. Keep it typeset.\n",
+  "local": false,
+  "atMs": 3
+ },
+ {
+  "type": "modelText",
+  "atMs": 29567
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "How a Lock-In Recovers a Buried Tone",
+   "height": 1054,
+   "program": "const C=colors, N=C.neutral, K=C.black, T=C.teal, O=C.orange, P=C.purple, B=C.blue;\nconst tx=(x,y,s,z=16,c=K,a='start',bold=false)=>fig.text(x,y,s,z,c,a,bold?'bold':undefined);\nconst rect=(x,y,width,height,fill,stroke,rx=12)=>fig.rect({x,y,width,height,fill,stroke,rx});\nfunction section(y,ht,n,title,sub){rect(22,y,956,ht,'none',N.ink);rect(40,y+13,34,30,B.fill,undefined,7);tx(57,y+28,n,15,B,'middle',true);tx(88,y+28,title,23,K,'start',true);tx(45,y+57,sub,16);}\nconst co=(f,t,phase=0)=>Math.cos(2*Math.PI*f*t/1000+phase);\nconst noise=t=>60*co(1300,t)+9*co(3470,t,.7)+7*co(5210,t,1.8)+5*co(6370,t,2.2)+4*co(8110,t,-.7);\nfunction curve(f,fn,c,width=2){const pts=[];for(let i=0;i<=1000;i++){const t=i/100;pts.push(f.at(t,fn(t)));}fig.path(pts,c,'none',width);}\nsection(10,286,'01','Find the Tone in the Noise','Follow a 2 µV tone at 1.0 kHz, buried under a 60 µV interferer at 1.3 kHz and other noise.');\nconst x=320, pw=624;\nconst strips=[{y:86,h:74,m:90,name:'Measured Input',note:'±90 µV scale',fn:t=>2*co(1000,t)+noise(t),c:N},{y:169,h:43,m:2.5,name:'Wanted Tone Alone',note:'2 µV peak · shown for comparison',fn:t=>2*co(1000,t),c:T},{y:222,h:42,m:1.25,name:'Reference',note:'1.0 kHz · unit peak · in phase',fn:t=>co(1000,t),c:P}];\nfor(const s of strips){tx(46,s.y+s.h/2-9,s.name,16,s.c,'start',true);tx(46,s.y+s.h/2+12,s.note,14,s.c);const f=fig.frame([x,s.y,pw,s.h],[0,10],[-s.m,s.m]);fig.guide(f.at(0,0),f.at(10,0),N);for(let i=0;i<=10;i+=2)fig.line(f.at(i,-s.m),f.at(i,s.m),N.fill,1);curve(f,s.fn,s.c);}\nfor(let i=0;i<=10;i+=2)tx(x+pw*i/10,279,i===10?'10 ms':String(i),14,N,i===10?'end':'middle');\nsection(308,206,'02','Multiply by the Reference','Multiply every input sample by the reference $r(t)=\\cos(2\\pi\\,1000t)$. Here $t$ is in seconds; voltages are in µV.');\nrect(45,382,438,116,T.fill,undefined);rect(497,382,458,116,O.fill,undefined);\ntx(61,401,'2 µV Wanted Tone',16,T,'start',true);tx(513,401,'60 µV Interferer',16,O,'start',true);\ntx(264,429,'$2\\cos(2\\pi\\,1000t)\\,r(t)=1+\\cos(2\\pi\\,2000t)$',17,K,'middle');\ntx(726,426,'$60\\cos(2\\pi\\,1300t)\\,r(t)$',17,K,'middle');\ntx(726,451,'$=30\\cos(2\\pi\\,300t)+30\\cos(2\\pi\\,2300t)$',17,K,'middle');\ntx(61,478,'Same frequency → 1 µV DC + a 2.0 kHz ripple',15,T);tx(513,478,'Different frequencies → 300 Hz and 2.3 kHz, no DC',15,O);\nsection(526,196,'03','Keep Only the Slow Part','An ideal 20 Hz low-pass passes DC and rejects the mixer terms above 20 Hz.');\nrect(45,601,439,104,B.fill,undefined);tx(61,623,'20 Hz Low-Pass',17,B,'start',true);tx(61,650,'Pass: 1 µV DC from the wanted tone',16,T);tx(61,677,'Reject: 300 Hz, 2.0 kHz, 2.3 kHz and other noise terms',14,K);\nfig.arrow([495,651],[527,651],B);tx(547,609,'Recovered Output',16,T,'start',true);tx(547,649,'1 µV',16,T,'start',true);tx(547,674,'0',14,N);fig.guide([605,674],[942,674],N);fig.line([605,649],[942,649],T,3);tx(942,692,'Time →',14,N,'end');tx(605,692,'Double the DC to recover the 2 µV peak.',14,T);\nsection(734,306,'04','Change the Frequency or Phase','Keep the same reference and 2 µV test amplitude. Compare the slow mixer term on the same voltage and time scales.');\nconst cards=[{title:'Matched: 1.0 kHz, 0°',fn:t=>1,eq:'$1\\,\\mu\\mathrm{V}$ DC',out:'1 µV Survives',c:T},{title:'Off Frequency: 1.2 kHz, 0°',fn:t=>co(200,t),eq:'200 Hz beat',out:'0 µV After Filtering',c:O},{title:'Off Phase: 1.0 kHz, 90°',fn:t=>0,eq:'$1\\,\\mu\\mathrm{V}\\cdot\\cos(90^\\circ)=0$',out:'0 µV In This Channel',c:P}];\nfor(let i=0;i<3;i++){const a=cards[i],l=45+306*i;rect(l,810,298,189,'none',N.fill,10);tx(l+149,831,a.title,16,K,'middle',true);const f=fig.frame([l+46,848,230,61],[0,10],[-1.3,1.3]);fig.guide(f.at(0,0),f.at(10,0),N);fig.line(f.at(0,-1.3),f.at(0,1.3),N,1);tx(l+39,f.at(0,1)[1],'+1 µV',12,N,'end');tx(l+39,f.at(0,-1)[1],'−1 µV',12,N,'end');curve(f,a.fn,a.c,2.5);tx(l+46,923,'0',14,N,'middle');tx(l+276,923,'10 ms',14,N,'end');tx(l+149,947,a.eq,16,K,'middle');rect(l+13,964,272,26,a.c.fill,undefined,6);tx(l+149,977,a.out,15,a.c,'middle',true);}\ntx(46,1020,'A second channel with a 90°-shifted reference would recover the phase-shifted tone.',15,K);",
+   "title": ""
+  },
+  "renderMs": 502.5444169999673,
+  "atMs": 64186
+ },
+ {
+  "type": "done",
+  "charsPerSecond": 116,
+  "atMs": 66269
+ },
+ {
+  "type": "record",
+  "output": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"How a Lock-In Recovers a Buried Tone\",\n  \"height\": 1054,\n  \"program\": \"const C=colors, N=C.neutral, K=C.black, T=C.teal, O=C.orange, P=C.purple, B=C.blue;\\nconst tx=(x,y,s,z=16,c=K,a='start',bold=false)=>fig.text(x,y,s,z,c,a,bold?'bold':undefined);\\nconst rect=(x,y,width,height,fill,stroke,rx=12)=>fig.rect({x,y,width,height,fill,stroke,rx});\\nfunction section(y,ht,n,title,sub){rect(22,y,956,ht,'none',N.ink);rect(40,y+13,34,30,B.fill,undefined,7);tx(57,y+28,n,15,B,'middle',true);tx(88,y+28,title,23,K,'start',true);tx(45,y+57,sub,16);}\\nconst co=(f,t,phase=0)=>Math.cos(2*Math.PI*f*t/1000+phase);\\nconst noise=t=>60*co(1300,t)+9*co(3470,t,.7)+7*co(5210,t,1.8)+5*co(6370,t,2.2)+4*co(8110,t,-.7);\\nfunction curve(f,fn,c,width=2){const pts=[];for(let i=0;i<=1000;i++){const t=i/100;pts.push(f.at(t,fn(t)));}fig.path(pts,c,'none',width);}\\nsection(10,286,'01','Find the Tone in the Noise','Follow a 2 µV tone at 1.0 kHz, buried under a 60 µV interferer at 1.3 kHz and other noise.');\\nconst x=320, pw=624;\\nconst strips=[{y:86,h:74,m:90,name:'Measured Input',note:'±90 µV scale',fn:t=>2*co(1000,t)+noise(t),c:N},{y:169,h:43,m:2.5,name:'Wanted Tone Alone',note:'2 µV peak · shown for comparison',fn:t=>2*co(1000,t),c:T},{y:222,h:42,m:1.25,name:'Reference',note:'1.0 kHz · unit peak · in phase',fn:t=>co(1000,t),c:P}];\\nfor(const s of strips){tx(46,s.y+s.h/2-9,s.name,16,s.c,'start',true);tx(46,s.y+s.h/2+12,s.note,14,s.c);const f=fig.frame([x,s.y,pw,s.h],[0,10],[-s.m,s.m]);fig.guide(f.at(0,0),f.at(10,0),N);for(let i=0;i<=10;i+=2)fig.line(f.at(i,-s.m),f.at(i,s.m),N.fill,1);curve(f,s.fn,s.c);}\\nfor(let i=0;i<=10;i+=2)tx(x+pw*i/10,279,i===10?'10 ms':String(i),14,N,i===10?'end':'middle');\\nsection(308,206,'02','Multiply by the Reference','Multiply every input sample by the reference $r(t)=\\\\cos(2\\\\pi\\\\,1000t)$. Here $t$ is in seconds; voltages are in µV.');\\nrect(45,382,438,116,T.fill,undefined);rect(497,382,458,116,O.fill,undefined);\\ntx(61,401,'2 µV Wanted Tone',16,T,'start',true);tx(513,401,'60 µV Interferer',16,O,'start',true);\\ntx(264,429,'$2\\\\cos(2\\\\pi\\\\,1000t)\\\\,r(t)=1+\\\\cos(2\\\\pi\\\\,2000t)$',17,K,'middle');\\ntx(726,426,'$60\\\\cos(2\\\\pi\\\\,1300t)\\\\,r(t)$',17,K,'middle');\\ntx(726,451,'$=30\\\\cos(2\\\\pi\\\\,300t)+30\\\\cos(2\\\\pi\\\\,2300t)$',17,K,'middle');\\ntx(61,478,'Same frequency → 1 µV DC + a 2.0 kHz ripple',15,T);tx(513,478,'Different frequencies → 300 Hz and 2.3 kHz, no DC',15,O);\\nsection(526,196,'03','Keep Only the Slow Part','An ideal 20 Hz low-pass passes DC and rejects the mixer terms above 20 Hz.');\\nrect(45,601,439,104,B.fill,undefined);tx(61,623,'20 Hz Low-Pass',17,B,'start',true);tx(61,650,'Pass: 1 µV DC from the wanted tone',16,T);tx(61,677,'Reject: 300 Hz, 2.0 kHz, 2.3 kHz and other noise terms',14,K);\\nfig.arrow([495,651],[527,651],B);tx(547,609,'Recovered Output',16,T,'start',true);tx(547,649,'1 µV',16,T,'start',true);tx(547,674,'0',14,N);fig.guide([605,674],[942,674],N);fig.line([605,649],[942,649],T,3);tx(942,692,'Time →',14,N,'end');tx(605,692,'Double the DC to recover the 2 µV peak.',14,T);\\nsection(734,306,'04','Change the Frequency or Phase','Keep the same reference and 2 µV test amplitude. Compare the slow mixer term on the same voltage and time scales.');\\nconst cards=[{title:'Matched: 1.0 kHz, 0°',fn:t=>1,eq:'$1\\\\,\\\\mu\\\\mathrm{V}$ DC',out:'1 µV Survives',c:T},{title:'Off Frequency: 1.2 kHz, 0°',fn:t=>co(200,t),eq:'200 Hz beat',out:'0 µV After Filtering',c:O},{title:'Off Phase: 1.0 kHz, 90°',fn:t=>0,eq:'$1\\\\,\\\\mu\\\\mathrm{V}\\\\cdot\\\\cos(90^\\\\circ)=0$',out:'0 µV In This Channel',c:P}];\\nfor(let i=0;i<3;i++){const a=cards[i],l=45+306*i;rect(l,810,298,189,'none',N.fill,10);tx(l+149,831,a.title,16,K,'middle',true);const f=fig.frame([l+46,848,230,61],[0,10],[-1.3,1.3]);fig.guide(f.at(0,0),f.at(10,0),N);fig.line(f.at(0,-1.3),f.at(0,1.3),N,1);tx(l+39,f.at(0,1)[1],'+1 µV',12,N,'end');tx(l+39,f.at(0,-1)[1],'−1 µV',12,N,'end');curve(f,a.fn,a.c,2.5);tx(l+46,923,'0',14,N,'middle');tx(l+276,923,'10 ms',14,N,'end');tx(l+149,947,a.eq,16,K,'middle');rect(l+13,964,272,26,a.c.fill,undefined,6);tx(l+149,977,a.out,15,a.c,'middle',true);}\\ntx(46,1020,'A second channel with a 90°-shifted reference would recover the phase-shifted tone.',15,K);\"\n}",
+  "usage": {
+   "input_tokens": 1634,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 3031,
+   "output_tokens_details": {
+    "reasoning_tokens": 1250
+   },
+   "total_tokens": 4665,
+   "attribution": {
+    "items": {
+     "msg_045a2d7d3cc32ad0016b12c6b331a887d2a9be61ba3b55e608": {
+      "input_tokens": 113,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 113,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_045a2d7d3cc32ad0016b12c6cdf1b887d2bfe9b3b3412e40d3": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1781,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 1781
+       }
+      ]
+     },
+     "rs_045a2d7d3cc32ad0016b12c6bf24d887d2a173a98a2eab9fbc": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 516
+     },
+     "rs_045a2d7d3cc32ad0016b12c6c980e087d2bce77f7063063f06": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 518
+     },
+     "rs_045a2d7d3cc32ad0016b12c6cdf1bc87d2b9c905c9e86654f6": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 216
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1519,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "atMs": 66269
+ }
+]

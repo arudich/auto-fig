@@ -1,0 +1,100 @@
+{
+ "prompt": "heap",
+ "domain": "Algorithms and data structures",
+ "passage": "When the minimum leaves a binary heap, the last item fills its slot. Swapping it with the smaller child repairs the heap order locally until both children are large enough.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:55:11.994692+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1578,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1075,
+  "output_tokens_details": {
+   "reasoning_tokens": 291
+  },
+  "total_tokens": 2653,
+  "attribution": {
+   "items": {
+    "msg_07c7c7f2a668bfe7016b12c6299a4c87d2928b8828bda7d75f": {
+     "input_tokens": 57,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 57,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_07c7c7f2a668bfe7016b12c630342887d2b6a55fe65a1857d5": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 784,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 784
+      }
+     ]
+    },
+    "rs_07c7c7f2a668bfe7016b12c630156c87d2ba1eab395744c5d1": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 291
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Repairing a Min-Heap After Removing Its Min",
+   "height": 388,
+   "program": "fig.text(26,29,'Follow the last item, 10, as it moves down the min-heap.',20,colors.black,'start','bold'); fig.circle(788,29,7,colors.purple.ink); fig.text(803,29,'Item to move',15,colors.purple,'start'); fig.circle(915,29,7,colors.teal.ink); fig.text(930,29,'Smaller child',14,colors.teal,'start'); const stages=[{title:'Remove the Minimum',a:[1,3,4,5,8,7,9,12,14,10],track:9,note:'Remove 1 from the root.',detail:'Move the last item, 10, to the root.'},{title:'Check the Root',a:[10,3,4,5,8,7,9,12,14],track:0,pick:1,note:'$3 < 4$ and $3 < 10$',detail:'Swap 10 with 3.'},{title:'Check One Level Down',a:[3,10,4,5,8,7,9,12,14],track:1,pick:3,note:'$5 < 8$ and $5 < 10$',detail:'Swap 10 with 5.'},{title:'Stop When Both Fit',a:[3,5,4,10,8,7,9,12,14],track:3,note:'$10 \\leq 12$ and $10 \\leq 14$',detail:'Both children are large enough.'}]; const xy=[[110,124],[64,176],[166,176],[40,228],[91,228],[144,228],[191,228],[22,280],[57,280],[91,280]]; stages.forEach((s,k)=>{const x=14+k*249; fig.rect({x,y:61,width:225,height:311,fill:'none',stroke:colors.neutral.fill,rx:13}); fig.text(x+112.5,86,s.title,17,colors.black,'middle','bold'); const pt=i=>[x+xy[i][0],xy[i][1]]; for(let i=1;i<s.a.length;i++){const p=Math.floor((i-1)/2);fig.line(pt(p),pt(i),i===s.pick?colors.teal.ink:colors.neutral.ink,i===s.pick?3:1.3);} s.a.forEach((v,i)=>{const [a,b]=pt(i); const c=i===s.track?colors.purple:i===s.pick?colors.teal:k===0&&i===0?colors.red:colors.neutral; draw('circle',{cx:a,cy:b,r:14,fill:c.fill,stroke:c.ink,'stroke-width':i===s.track||i===s.pick?2.5:1.15}); fig.text(a,b,String(v),15,c.ink,'middle','bold');}); fig.line([x+16,306],[x+209,306],colors.neutral.fill,1.5); fig.text(x+112.5,327,s.note,17,colors.black,'middle','bold'); fig.text(x+112.5,350,s.detail,14,colors.black,'middle'); if(k<3)fig.arrow([x+229,200],[x+245,200],colors.neutral.ink);});",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 7036,
+ "totalMs": 22804,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Repairing a Min-Heap After Removing Its Min\",\n  \"height\": 388,\n  \"program\": \"fig.text(26,29,'Follow the last item, 10, as it moves down the min-heap.',20,colors.black,'start','bold'); fig.circle(788,29,7,colors.purple.ink); fig.text(803,29,'Item to move',15,colors.purple,'start'); fig.circle(915,29,7,colors.teal.ink); fig.text(930,29,'Smaller child',14,colors.teal,'start'); const stages=[{title:'Remove the Minimum',a:[1,3,4,5,8,7,9,12,14,10],track:9,note:'Remove 1 from the root.',detail:'Move the last item, 10, to the root.'},{title:'Check the Root',a:[10,3,4,5,8,7,9,12,14],track:0,pick:1,note:'$3 < 4$ and $3 < 10$',detail:'Swap 10 with 3.'},{title:'Check One Level Down',a:[3,10,4,5,8,7,9,12,14],track:1,pick:3,note:'$5 < 8$ and $5 < 10$',detail:'Swap 10 with 5.'},{title:'Stop When Both Fit',a:[3,5,4,10,8,7,9,12,14],track:3,note:'$10 \\\\leq 12$ and $10 \\\\leq 14$',detail:'Both children are large enough.'}]; const xy=[[110,124],[64,176],[166,176],[40,228],[91,228],[144,228],[191,228],[22,280],[57,280],[91,280]]; stages.forEach((s,k)=>{const x=14+k*249; fig.rect({x,y:61,width:225,height:311,fill:'none',stroke:colors.neutral.fill,rx:13}); fig.text(x+112.5,86,s.title,17,colors.black,'middle','bold'); const pt=i=>[x+xy[i][0],xy[i][1]]; for(let i=1;i<s.a.length;i++){const p=Math.floor((i-1)/2);fig.line(pt(p),pt(i),i===s.pick?colors.teal.ink:colors.neutral.ink,i===s.pick?3:1.3);} s.a.forEach((v,i)=>{const [a,b]=pt(i); const c=i===s.track?colors.purple:i===s.pick?colors.teal:k===0&&i===0?colors.red:colors.neutral; draw('circle',{cx:a,cy:b,r:14,fill:c.fill,stroke:c.ink,'stroke-width':i===s.track||i===s.pick?2.5:1.15}); fig.text(a,b,String(v),15,c.ink,'middle','bold');}); fig.line([x+16,306],[x+209,306],colors.neutral.fill,1.5); fig.text(x+112.5,327,s.note,17,colors.black,'middle','bold'); fig.text(x+112.5,350,s.detail,14,colors.black,'middle'); if(k<3)fig.arrow([x+229,200],[x+245,200],colors.neutral.ink);});\"\n}",
+ "replyOp": "panel",
+ "replyChars": 2002,
+ "codeChars": 1850,
+ "helpers": [
+  "arrow",
+  "circle",
+  "line",
+  "rect",
+  "text"
+ ]
+}

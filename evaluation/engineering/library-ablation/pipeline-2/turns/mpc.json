@@ -1,0 +1,102 @@
+[
+ {
+  "type": "context",
+  "provider": "direct",
+  "model": "gpt-6.2-sol",
+  "revision": "d86094b411f3",
+  "prompt": "{\"recent\": [], \"scene\": [], \"text\": \"Use two consecutive planning instants. Show which control from the first predicted sequence is actually applied and what changes after a new measurement.\", \"drawing_mode\": \"compact\"}",
+  "instructions": "Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a Title Case headline of at most 50 characters, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.\n\nSend one JSON object and stop: {\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Short Title Case Lesson\",\"height\":600,\"program\":\"JavaScript\"}. The renderer shows the headline above the figure, so the program starts with the evidence. Use Unicode in the headline and typeset math with $...$ in body labels.\n\nThe program draws on a canvas 1000 units wide and height units tall (180–1800). x increases rightward and y downward. w and h hold the canvas size. Colors: colors.blue, teal, orange, purple, red, neutral and black each have .ink for marks and text and .fill for tinted areas.\n\nDrawing calls. A color argument is a palette entry such as colors.orange, or its .ink or .fill.\n- fig.text(x,y,label,size,color,anchor,weight) centers the label vertically on y. anchor is \"start\", \"middle\" or \"end\". Pass weight \"bold\" for a title. A character is about 0.55·size wide. A phrase is drawn at size 14 or larger.\n- fig.textBox([left,top,width,height],text,{size,color,weight,align}) wraps and fits text inside its rectangle, centered vertically. align is left, center or right.\n- fig.line(a,b,color,width), fig.arrow(a,b,color) and the dashed fig.guide(a,b,color) join [x,y] points.\n- fig.rect({x,y,width,height,fill,stroke,rx}), fig.circle(x,y,r,color) for a disc, and fig.path(points,stroke,fill,width), where fill \"none\" leaves an open line.\n- const a=fig.box([left,top,width,height],label,color) draws a tinted rounded box with the label fitted inside, and const n=fig.node([x,y],label,color,r) a labeled circle. fig.link(a,b,color,label) draws an arrow between two boxes, nodes or points that stops at their edges, with an optional label beside it.\n- draw(tag,attrs,label) emits one literal SVG shape: path, polygon, polyline, rect, circle, ellipse, line or text.\n\nCharts: const f=fig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],title,xLabel,yLabel,xTicks,yTicks}) draws the heading, grid, ticks and axis labels inside its rectangle, which is at least 180 wide and 135 tall. It returns drawing in data coordinates: f.at(x,y) is the canvas point; f.line, f.arrow, f.guide and f.path take data points; f.curve(fn,lo,hi,color) plots a function; f.step(points,color) holds a value between events; f.band(a,b,lo,hi,fill) shades between two functions or levels. fig.frame([left,top,width,height],[xmin,xmax],[ymin,ymax]) returns the same drawing without axes.\n\nMatched views: add \"views\":[{\"label\":\"Before\"},{\"label\":\"After\"}] with two to four entries to run the program once per view, side by side under each label. Inside the program, view is the current entry, and w and h are the size of one view: w is 446, 288 or 209 for two, three or four views and h is height−36. Place every mark relative to w and h.\n\n3D: const p=fig.space3d([left,top,width,height],[[xmin,ymin,zmin],[xmax,ymax,zmax]]) is an equal-scale projection with p.at(point), p.line(a,b,color,width), p.arrow(a,b,color), p.path(points,stroke,fill) and p.label(point,text,color).\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Match key symbols to the drawing.** When a key explains unfamiliar marks, place each mark beside its short meaning. Give the key a distinct place and use consistent treatment for equivalent entries.\n- **Keep extra annotations that add evidence.** Use one shared explanation when the headings, scale, or marks already show the relationship. Add a repeated label, bracket, or inset when it helps answer an important question that the main view leaves unclear.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n- **Attach every sentence to what it explains.** Put text beside its mark, or inside one framed region with a heading. Keep a text block to two short lines. Leave no paragraph floating in open space.\n- **Give panel titles Title Case and separation.** Write each panel or chart title in Title Case. Separate neighboring titles with a frame, a rule, or clear space. Let text use the room it has.\n- **Keep compared colors far apart.** Give series or states that the reader compares clearly different colors. Never pair red with orange.\n- **Give each color one meaning.** A color names one role in a figure. Text takes that color only when it refers to that mark. Keep red for an error, a loss, or a warning.\n- **Draw computed curves smooth.** Sample a curve from a formula or simulation finely enough that no corner shows. Keep measured data at its own points.\n- **Put an event label on its moment.** Center a label for a moment on its marker line, or tie it to the line with a tick. Use a bracket for a span.\n- **Keep phrases at reading size.** Write a phrase or sentence at size 14 or larger. A single number or symbol can be smaller.\n- **Keep the headline on one line.** Write a headline of at most 50 characters.\n- **Typeset division as a fraction.** In an equation write $\\frac{a}{b}$. Use a slash only between two plain numbers, two single symbols, or units.\n- **State the worked example in plain words.** Say first what the thing is and what the reader will follow. Put each number on the part of the picture it belongs to. Keep a definition that needs symbols for the frame that uses it.\n- **Keep each equation whole and inside its frame.** Give an equation its own line inside its frame. Leave room above and below a sum, an integral or a fraction. Keep it typeset.\n",
+  "local": false,
+  "atMs": 2
+ },
+ {
+  "type": "modelText",
+  "atMs": 4346
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Tank Control: Apply One Move, Then Replan",
+   "height": 394,
+   "program": "const N=colors.neutral,B=colors.blue,T=colors.teal,P=colors.purple,K=colors.black; const x=[224,396,568,740,912]; fig.text(30,24,'A pump plans three moves to bring a tank to 8 L.',20,K,'start','bold'); fig.text(30,51,'Circles show tank volume (L). Arrows show water added per interval (L).',16,N,'start'); for(let i=0;i<5;i++){fig.text(x[i],88,`$t=${i}$`,16,N,'middle'); fig.guide([x[i],106],[x[i],352],N);} fig.rect({x:22,y:109,width:956,height:114,fill:'none',stroke:N.fill,rx:12}); fig.rect({x:22,y:240,width:956,height:112,fill:'none',stroke:N.fill,rx:12}); fig.text(40,145,'First Plan',19,K,'start','bold'); fig.text(40,172,'At $t=0$',16,N,'start'); fig.text(40,279,'New Plan',19,K,'start','bold'); fig.text(40,306,'At $t=1$',16,N,'start'); function state(i,y,value,c){fig.circle(x[i],y,22,c.fill); draw('circle',{cx:x[i],cy:y,r:22,fill:'none',stroke:c.ink,'stroke-width':2}); fig.text(x[i],y,`$${value}$`,18,c,'middle','bold');} function move(i,y,label,c,applied){const m=(x[i]+x[i+1])/2;if(applied){fig.rect({x:m-57,y:y-45,width:114,height:25,fill:c.fill,rx:8});} fig.text(m,y-32,label,16,c,'middle',applied?'bold':undefined); if(applied)fig.line([x[i]+24,y],[x[i+1]-29,y],c,4); fig.arrow([x[i]+24,y],[x[i+1]-24,y],c);} const a=163,b=294; move(0,a,'$+2$ Applied',T,true); move(1,a,'$+2$',B,false); move(2,a,'$0$',B,false); state(0,a,4,P); state(1,a,6,B); state(2,a,8,B); state(3,a,8,B); fig.text(x[0],201,'Measured',15,P,'middle'); fig.text(x[1],201,'Expected',15,B,'middle'); fig.arrow([x[1],214],[x[1],269],P); fig.text(x[1]+17,234,'New reading: 5 L, not 6 L',17,P,'start','bold'); move(1,b,'$+3$ Applied',T,true); move(2,b,'$0$',B,false); move(3,b,'$0$',B,false); state(1,b,5,P); state(2,b,8,B); state(3,b,8,B); state(4,b,8,B); fig.text(x[1],332,'Measured',15,P,'middle'); fig.line([x[1]+24,332],[x[1]+83,332],N,1); fig.text(x[1]+93,332,'The next addition rises from 2 L to 3 L to still reach 8 L.',16,K,'start'); fig.line([685,374],[713,374],B,2); fig.text(723,374,'Planned only',15,B,'start'); fig.line([845,374],[873,374],T,4); fig.text(883,374,'Applied',15,T,'start');",
+   "title": ""
+  },
+  "renderMs": 187.76987500001496,
+  "atMs": 21239
+ },
+ {
+  "type": "done",
+  "charsPerSecond": 131,
+  "atMs": 21244
+ },
+ {
+  "type": "record",
+  "output": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Tank Control: Apply One Move, Then Replan\",\"height\":394,\"program\":\"const N=colors.neutral,B=colors.blue,T=colors.teal,P=colors.purple,K=colors.black; const x=[224,396,568,740,912]; fig.text(30,24,'A pump plans three moves to bring a tank to 8 L.',20,K,'start','bold'); fig.text(30,51,'Circles show tank volume (L). Arrows show water added per interval (L).',16,N,'start'); for(let i=0;i<5;i++){fig.text(x[i],88,`$t=${i}$`,16,N,'middle'); fig.guide([x[i],106],[x[i],352],N);} fig.rect({x:22,y:109,width:956,height:114,fill:'none',stroke:N.fill,rx:12}); fig.rect({x:22,y:240,width:956,height:112,fill:'none',stroke:N.fill,rx:12}); fig.text(40,145,'First Plan',19,K,'start','bold'); fig.text(40,172,'At $t=0$',16,N,'start'); fig.text(40,279,'New Plan',19,K,'start','bold'); fig.text(40,306,'At $t=1$',16,N,'start'); function state(i,y,value,c){fig.circle(x[i],y,22,c.fill); draw('circle',{cx:x[i],cy:y,r:22,fill:'none',stroke:c.ink,'stroke-width':2}); fig.text(x[i],y,`$${value}$`,18,c,'middle','bold');} function move(i,y,label,c,applied){const m=(x[i]+x[i+1])/2;if(applied){fig.rect({x:m-57,y:y-45,width:114,height:25,fill:c.fill,rx:8});} fig.text(m,y-32,label,16,c,'middle',applied?'bold':undefined); if(applied)fig.line([x[i]+24,y],[x[i+1]-29,y],c,4); fig.arrow([x[i]+24,y],[x[i+1]-24,y],c);} const a=163,b=294; move(0,a,'$+2$ Applied',T,true); move(1,a,'$+2$',B,false); move(2,a,'$0$',B,false); state(0,a,4,P); state(1,a,6,B); state(2,a,8,B); state(3,a,8,B); fig.text(x[0],201,'Measured',15,P,'middle'); fig.text(x[1],201,'Expected',15,B,'middle'); fig.arrow([x[1],214],[x[1],269],P); fig.text(x[1]+17,234,'New reading: 5 L, not 6 L',17,P,'start','bold'); move(1,b,'$+3$ Applied',T,true); move(2,b,'$0$',B,false); move(3,b,'$0$',B,false); state(1,b,5,P); state(2,b,8,B); state(3,b,8,B); state(4,b,8,B); fig.text(x[1],332,'Measured',15,P,'middle'); fig.line([x[1]+24,332],[x[1]+83,332],N,1); fig.text(x[1]+93,332,'The next addition rises from 2 L to 3 L to still reach 8 L.',16,K,'start'); fig.line([685,374],[713,374],B,2); fig.text(723,374,'Planned only',15,B,'start'); fig.line([845,374],[873,374],T,4); fig.text(883,374,'Applied',15,T,'start');\"}",
+  "usage": {
+   "input_tokens": 1570,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 1001,
+   "output_tokens_details": {
+    "reasoning_tokens": 157
+   },
+   "total_tokens": 2571,
+   "attribution": {
+    "items": {
+     "msg_0c66fb9bfc5def3e016b12c68f48c487d28316ea147ae24df0": {
+      "input_tokens": 49,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 49,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_0c66fb9bfc5def3e016b12c693211887d295c6112fb76b027c": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 844,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 844
+       }
+      ]
+     },
+     "rs_0c66fb9bfc5def3e016b12c693211c87d2bed0c0af499622a5": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 157
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1519,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "atMs": 21244
+ }
+]

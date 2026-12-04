@@ -1,0 +1,108 @@
+[
+ {
+  "type": "context",
+  "provider": "direct",
+  "model": "gpt-6.2-sol",
+  "revision": "d86094b411f3",
+  "prompt": "{\"recent\": [], \"scene\": [], \"text\": \"Make a storyboard that explains how the finite element method turns heat conduction in a rod into a matrix equation. Go step by step: split the rod into elements, the hat functions, one element's small stiffness matrix, assembling the elements into the global matrix through shared nodes, applying the end temperatures, and the solved temperature profile. Use as many frames and rows as the story needs. Carry one worked example with concrete numbers through every frame, and make each frame show what changed and why it matters.\", \"drawing_mode\": \"compact\"}",
+  "instructions": "Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a Title Case headline of at most 50 characters, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.\n\nSend one JSON object and stop: {\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Short Title Case Lesson\",\"height\":600,\"program\":\"JavaScript\"}. The renderer shows the headline above the figure, so the program starts with the evidence. Use Unicode in the headline and typeset math with $...$ in body labels.\n\nThe program draws on a canvas 1000 units wide and height units tall (180–1800). x increases rightward and y downward. w and h hold the canvas size. Colors: colors.blue, teal, orange, purple, red, neutral and black each have .ink for marks and text and .fill for tinted areas.\n\nDrawing calls. A color argument is a palette entry such as colors.orange, or its .ink or .fill.\n- fig.text(x,y,label,size,color,anchor,weight) centers the label vertically on y. anchor is \"start\", \"middle\" or \"end\". Pass weight \"bold\" for a title. A character is about 0.55·size wide. A phrase is drawn at size 14 or larger.\n- fig.textBox([left,top,width,height],text,{size,color,weight,align}) wraps and fits text inside its rectangle, centered vertically. align is left, center or right.\n- fig.line(a,b,color,width), fig.arrow(a,b,color) and the dashed fig.guide(a,b,color) join [x,y] points.\n- fig.rect({x,y,width,height,fill,stroke,rx}), fig.circle(x,y,r,color) for a disc, and fig.path(points,stroke,fill,width), where fill \"none\" leaves an open line.\n- const a=fig.box([left,top,width,height],label,color) draws a tinted rounded box with the label fitted inside, and const n=fig.node([x,y],label,color,r) a labeled circle. fig.link(a,b,color,label) draws an arrow between two boxes, nodes or points that stops at their edges, with an optional label beside it.\n- draw(tag,attrs,label) emits one literal SVG shape: path, polygon, polyline, rect, circle, ellipse, line or text.\n\nCharts: const f=fig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],title,xLabel,yLabel,xTicks,yTicks}) draws the heading, grid, ticks and axis labels inside its rectangle, which is at least 180 wide and 135 tall. It returns drawing in data coordinates: f.at(x,y) is the canvas point; f.line, f.arrow, f.guide and f.path take data points; f.curve(fn,lo,hi,color) plots a function; f.step(points,color) holds a value between events; f.band(a,b,lo,hi,fill) shades between two functions or levels. fig.frame([left,top,width,height],[xmin,xmax],[ymin,ymax]) returns the same drawing without axes.\n\nMatched views: add \"views\":[{\"label\":\"Before\"},{\"label\":\"After\"}] with two to four entries to run the program once per view, side by side under each label. Inside the program, view is the current entry, and w and h are the size of one view: w is 446, 288 or 209 for two, three or four views and h is height−36. Place every mark relative to w and h.\n\n3D: const p=fig.space3d([left,top,width,height],[[xmin,ymin,zmin],[xmax,ymax,zmax]]) is an equal-scale projection with p.at(point), p.line(a,b,color,width), p.arrow(a,b,color), p.path(points,stroke,fill) and p.label(point,text,color).\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Match key symbols to the drawing.** When a key explains unfamiliar marks, place each mark beside its short meaning. Give the key a distinct place and use consistent treatment for equivalent entries.\n- **Keep extra annotations that add evidence.** Use one shared explanation when the headings, scale, or marks already show the relationship. Add a repeated label, bracket, or inset when it helps answer an important question that the main view leaves unclear.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n- **Attach every sentence to what it explains.** Put text beside its mark, or inside one framed region with a heading. Keep a text block to two short lines. Leave no paragraph floating in open space.\n- **Give panel titles Title Case and separation.** Write each panel or chart title in Title Case. Separate neighboring titles with a frame, a rule, or clear space. Let text use the room it has.\n- **Keep compared colors far apart.** Give series or states that the reader compares clearly different colors. Never pair red with orange.\n- **Give each color one meaning.** A color names one role in a figure. Text takes that color only when it refers to that mark. Keep red for an error, a loss, or a warning.\n- **Draw computed curves smooth.** Sample a curve from a formula or simulation finely enough that no corner shows. Keep measured data at its own points.\n- **Put an event label on its moment.** Center a label for a moment on its marker line, or tie it to the line with a tick. Use a bracket for a span.\n- **Keep phrases at reading size.** Write a phrase or sentence at size 14 or larger. A single number or symbol can be smaller.\n- **Keep the headline on one line.** Write a headline of at most 50 characters.\n- **Typeset division as a fraction.** In an equation write $\\frac{a}{b}$. Use a slash only between two plain numbers, two single symbols, or units.\n- **State the worked example in plain words.** Say first what the thing is and what the reader will follow. Put each number on the part of the picture it belongs to. Keep a definition that needs symbols for the frame that uses it.\n- **Keep each equation whole and inside its frame.** Give an equation its own line inside its frame. Leave room above and below a sum, an integral or a fraction. Keep it typeset.\n",
+  "local": false,
+  "atMs": 2
+ },
+ {
+  "type": "modelText",
+  "atMs": 17066
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "How a Heated Rod Becomes a Matrix",
+   "height": 1318,
+   "program": "const B=colors.black,N=colors.neutral,P=colors.purple,A=colors.teal,C=colors.blue,D=colors.orange;\nconst txt=(x,y,s,z=17,c=B,a='start',b='normal')=>fig.text(x,y,s,z,c.ink,a,b);\nconst mid=(x,y,s,z=17,c=B,b='normal')=>txt(x,y,s,z,c,'middle',b);\nconst ln=(x1,y1,x2,y2,c=N,d=1)=>fig.line([x1,y1],[x2,y2],c.ink,d);\nconst dot=(x,y,c,r=5)=>fig.circle(x,y,r,c.ink);\nconst row=(y,hh,n,s)=>{fig.rect({x:20,y,width:960,height:hh,fill:N.fill,rx:12});fig.rect({x:37,y:y+12,width:31,height:27,fill:B.ink,rx:6});fig.text(52.5,y+25.5,n,15,'#ffffff','middle','bold');txt(82,y+26,s,22,B,'start','bold');};\nconst xs=[110,320,530];\nrow(8,181,'1','Split the Rod Into Elements');\ntxt(54,66,'A uniform 2 m rod conducts heat at steady state with no internal heating. Follow shared node 1.',18);\nln(110,118,320,118,A,8);ln(320,118,530,118,C,8);\nmid(215,96,'Element A · 1 m',16,A,'bold');mid(425,96,'Element B · 1 m',16,C,'bold');\nxs.forEach((x,i)=>{const c=i===1?P:D;dot(x,118,c,7);mid(x,143,'Node '+i,16,c,'bold');mid(x,166,'$x='+i+'$ m',15);});\ntxt(605,106,'Conductivity × area: $kA=2$ W·m/°C',17);\ntxt(605,132,'Fixed ends: $T_0=100$ °C, $T_2=20$ °C',17,D);\ntxt(605,158,'Both elements use the same unknown $T_1$.',17,P);\nrow(199,195,'2','Give Each Node a Hat Function');\nln(91,352,549,352,N,1);ln(91,352,91,252,N,1);\nmid(77,272,'$1$',14);mid(77,352,'$0$',14);\nfig.guide([320,272],[320,352],P.ink);\nfig.path([[110,272],[320,352],[530,352]],N.ink,'none',2);\nfig.path([[110,352],[320,352],[530,272]],N.ink,'none',2);\nfig.path([[110,352],[320,272],[530,352]],P.ink,'none',4);\nmid(110,254,'$N_0$',17,N);mid(320,254,'$N_1$',17,P,'bold');mid(530,254,'$N_2$',17,N);\nxs.forEach((x,i)=>{dot(x,352,i===1?P:N,4);mid(x,374,''+i,15,i===1?P:B);});txt(553,374,'$x$ (m)',15);\ntxt(605,267,'Each hat is 1 at its node and 0 at the others.',17);\ntxt(605,295,'The hat at node 1 spans both elements.',17,P);\ntxt(605,343,'$T_h(x)=100N_0(x)+T_1N_1(x)+20N_2(x)$',19);\ntxt(605,370,'The hats make temperature linear on each element.',16);\nrow(404,191,'3','Build One Element’s Stiffness Matrix');\ntxt(55,467,'Element A',17,A,'start','bold');\nln(110,508,320,508,A,6);dot(110,508,D,6);dot(320,508,P,6);\nmid(110,535,'Node 0',16,D);mid(320,535,'Node 1',16,P);\nmid(215,487,'$h_e=1$ m',16,A);\nmid(215,566,String.raw`Slopes: $N'_0=-1$, $N'_1=+1$ (m$^{-1}$)`,16);\nmid(686,461,String.raw`$K^{(e)}_{ij}=\\int_e kA\\,N'_iN'_j\\,dx$`,21);\nmid(686,515,String.raw`$K^{(e)}=\\frac{kA}{h_e}\\begin{bmatrix}1&-1\\\\-1&1\\end{bmatrix}=\\begin{bmatrix}2&-2\\\\-2&2\\end{bmatrix}$`,23);\nmid(686,567,'Units: W/°C. Element B has the same length and matrix.',16);\nrow(605,268,'4','Assemble Through Shared Node 1');\ntxt(54,661,'Place each local entry in the global row and column of its node pair. Then add.',17);\nconst mat=(x,c,arr,label)=>{mid(x,693,label,17,c,'bold');const yy=[747,778,809],xx=[x-41,x,x+41];xx.forEach((v,i)=>mid(v,721,''+i,14,i===1?P:N));yy.forEach((v,i)=>mid(x-88,v,''+i,14,i===1?P:N));fig.path([[x-54,733],[x-65,733],[x-65,823],[x-54,823]],c.ink,'none',2);fig.path([[x+54,733],[x+65,733],[x+65,823],[x+54,823]],c.ink,'none',2);fig.rect({x:x-15,y:764,width:30,height:28,rx:6,fill:P.fill});arr.forEach((r,i)=>r.forEach((v,j)=>mid(xx[j],yy[i],v<0?'−'+(-v):''+v,19,i===1&&j===1?P:v===0?N:c,i===1&&j===1?'bold':'normal')));};\nmat(202,A,[[2,-2,0],[-2,2,0],[0,0,0]],'A → Nodes 0, 1');\nmat(500,C,[[0,0,0],[0,2,-2],[0,-2,2]],'B → Nodes 1, 2');\nmat(798,B,[[2,-2,0],[-2,4,-2],[0,-2,2]],'Global Matrix $K$');\nmid(352,778,'+',29);mid(650,778,'=',29);\nmid(500,848,'At the shared node, the diagonal contributions add: $K_{11}=2+2=4$.',17,P);\nrow(883,186,'5','Apply the Fixed End Temperatures');\ntxt(54,940,'Set $T_0=100$ °C and $T_2=20$ °C.',18,D,'start','bold');\ntxt(54,970,'Only node 1 is unknown. Its row of $KT$ equals zero:',17);\ntxt(54,995,'with no source, the two element heat flows balance.',17);\nmid(730,943,'$-2T_0+4T_1-2T_2=0$',22);\nmid(730,983,'$4T_1=2(100)+2(20)=240$',22);\nmid(730,1030,String.raw`$T_1=\\frac{240}{4}=60$ °C`,23,P,'bold');\nrow(1079,230,'6','Read the Solved Temperature Profile');\nconst ys=[1154,1198,1242];\ntxt(53,1131,'$T$ (°C)',15);\nln(91,1143,91,1261,N,1);ln(91,1261,553,1261,N,1);\nys.forEach((y,i)=>{mid(69,y,['100','60','20'][i],14);fig.guide([91,y],[xs[i],y],i===1?P.ink:N.ink);fig.guide([xs[i],y],[xs[i],1261],i===1?P.ink:N.ink);});\nln(110,1154,320,1198,A,4);ln(320,1198,530,1242,C,4);\nxs.forEach((x,i)=>{dot(x,ys[i],i===1?P:D,6);mid(x,1280,''+i,15);});txt(551,1280,'$x$ (m)',15);\ntxt(605,1160,'Node 1 lands at 60 °C.',19,P,'start','bold');\ntxt(605,1192,'Each 1 m element drops by 40 °C.',17);\ntxt(605,1224,'The two segments form one straight line:',17);\ntxt(605,1258,'$T_h(x)=100-40x$   ($x$ in m, $T_h$ in °C)',19);",
+   "title": ""
+  },
+  "renderMs": 343.54991700001847,
+  "atMs": 60674
+ },
+ {
+  "type": "done",
+  "charsPerSecond": 112,
+  "atMs": 60711
+ },
+ {
+  "type": "record",
+  "output": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"How a Heated Rod Becomes a Matrix\",\n  \"height\": 1318,\n  \"program\": \"const B=colors.black,N=colors.neutral,P=colors.purple,A=colors.teal,C=colors.blue,D=colors.orange;\\nconst txt=(x,y,s,z=17,c=B,a='start',b='normal')=>fig.text(x,y,s,z,c.ink,a,b);\\nconst mid=(x,y,s,z=17,c=B,b='normal')=>txt(x,y,s,z,c,'middle',b);\\nconst ln=(x1,y1,x2,y2,c=N,d=1)=>fig.line([x1,y1],[x2,y2],c.ink,d);\\nconst dot=(x,y,c,r=5)=>fig.circle(x,y,r,c.ink);\\nconst row=(y,hh,n,s)=>{fig.rect({x:20,y,width:960,height:hh,fill:N.fill,rx:12});fig.rect({x:37,y:y+12,width:31,height:27,fill:B.ink,rx:6});fig.text(52.5,y+25.5,n,15,'#ffffff','middle','bold');txt(82,y+26,s,22,B,'start','bold');};\\nconst xs=[110,320,530];\\nrow(8,181,'1','Split the Rod Into Elements');\\ntxt(54,66,'A uniform 2 m rod conducts heat at steady state with no internal heating. Follow shared node 1.',18);\\nln(110,118,320,118,A,8);ln(320,118,530,118,C,8);\\nmid(215,96,'Element A · 1 m',16,A,'bold');mid(425,96,'Element B · 1 m',16,C,'bold');\\nxs.forEach((x,i)=>{const c=i===1?P:D;dot(x,118,c,7);mid(x,143,'Node '+i,16,c,'bold');mid(x,166,'$x='+i+'$ m',15);});\\ntxt(605,106,'Conductivity × area: $kA=2$ W·m/°C',17);\\ntxt(605,132,'Fixed ends: $T_0=100$ °C, $T_2=20$ °C',17,D);\\ntxt(605,158,'Both elements use the same unknown $T_1$.',17,P);\\nrow(199,195,'2','Give Each Node a Hat Function');\\nln(91,352,549,352,N,1);ln(91,352,91,252,N,1);\\nmid(77,272,'$1$',14);mid(77,352,'$0$',14);\\nfig.guide([320,272],[320,352],P.ink);\\nfig.path([[110,272],[320,352],[530,352]],N.ink,'none',2);\\nfig.path([[110,352],[320,352],[530,272]],N.ink,'none',2);\\nfig.path([[110,352],[320,272],[530,352]],P.ink,'none',4);\\nmid(110,254,'$N_0$',17,N);mid(320,254,'$N_1$',17,P,'bold');mid(530,254,'$N_2$',17,N);\\nxs.forEach((x,i)=>{dot(x,352,i===1?P:N,4);mid(x,374,''+i,15,i===1?P:B);});txt(553,374,'$x$ (m)',15);\\ntxt(605,267,'Each hat is 1 at its node and 0 at the others.',17);\\ntxt(605,295,'The hat at node 1 spans both elements.',17,P);\\ntxt(605,343,'$T_h(x)=100N_0(x)+T_1N_1(x)+20N_2(x)$',19);\\ntxt(605,370,'The hats make temperature linear on each element.',16);\\nrow(404,191,'3','Build One Element’s Stiffness Matrix');\\ntxt(55,467,'Element A',17,A,'start','bold');\\nln(110,508,320,508,A,6);dot(110,508,D,6);dot(320,508,P,6);\\nmid(110,535,'Node 0',16,D);mid(320,535,'Node 1',16,P);\\nmid(215,487,'$h_e=1$ m',16,A);\\nmid(215,566,String.raw`Slopes: $N'_0=-1$, $N'_1=+1$ (m$^{-1}$)`,16);\\nmid(686,461,String.raw`$K^{(e)}_{ij}=\\\\int_e kA\\\\,N'_iN'_j\\\\,dx$`,21);\\nmid(686,515,String.raw`$K^{(e)}=\\\\frac{kA}{h_e}\\\\begin{bmatrix}1&-1\\\\\\\\-1&1\\\\end{bmatrix}=\\\\begin{bmatrix}2&-2\\\\\\\\-2&2\\\\end{bmatrix}$`,23);\\nmid(686,567,'Units: W/°C. Element B has the same length and matrix.',16);\\nrow(605,268,'4','Assemble Through Shared Node 1');\\ntxt(54,661,'Place each local entry in the global row and column of its node pair. Then add.',17);\\nconst mat=(x,c,arr,label)=>{mid(x,693,label,17,c,'bold');const yy=[747,778,809],xx=[x-41,x,x+41];xx.forEach((v,i)=>mid(v,721,''+i,14,i===1?P:N));yy.forEach((v,i)=>mid(x-88,v,''+i,14,i===1?P:N));fig.path([[x-54,733],[x-65,733],[x-65,823],[x-54,823]],c.ink,'none',2);fig.path([[x+54,733],[x+65,733],[x+65,823],[x+54,823]],c.ink,'none',2);fig.rect({x:x-15,y:764,width:30,height:28,rx:6,fill:P.fill});arr.forEach((r,i)=>r.forEach((v,j)=>mid(xx[j],yy[i],v<0?'−'+(-v):''+v,19,i===1&&j===1?P:v===0?N:c,i===1&&j===1?'bold':'normal')));};\\nmat(202,A,[[2,-2,0],[-2,2,0],[0,0,0]],'A → Nodes 0, 1');\\nmat(500,C,[[0,0,0],[0,2,-2],[0,-2,2]],'B → Nodes 1, 2');\\nmat(798,B,[[2,-2,0],[-2,4,-2],[0,-2,2]],'Global Matrix $K$');\\nmid(352,778,'+',29);mid(650,778,'=',29);\\nmid(500,848,'At the shared node, the diagonal contributions add: $K_{11}=2+2=4$.',17,P);\\nrow(883,186,'5','Apply the Fixed End Temperatures');\\ntxt(54,940,'Set $T_0=100$ °C and $T_2=20$ °C.',18,D,'start','bold');\\ntxt(54,970,'Only node 1 is unknown. Its row of $KT$ equals zero:',17);\\ntxt(54,995,'with no source, the two element heat flows balance.',17);\\nmid(730,943,'$-2T_0+4T_1-2T_2=0$',22);\\nmid(730,983,'$4T_1=2(100)+2(20)=240$',22);\\nmid(730,1030,String.raw`$T_1=\\\\frac{240}{4}=60$ °C`,23,P,'bold');\\nrow(1079,230,'6','Read the Solved Temperature Profile');\\nconst ys=[1154,1198,1242];\\ntxt(53,1131,'$T$ (°C)',15);\\nln(91,1143,91,1261,N,1);ln(91,1261,553,1261,N,1);\\nys.forEach((y,i)=>{mid(69,y,['100','60','20'][i],14);fig.guide([91,y],[xs[i],y],i===1?P.ink:N.ink);fig.guide([xs[i],y],[xs[i],1261],i===1?P.ink:N.ink);});\\nln(110,1154,320,1198,A,4);ln(320,1198,530,1242,C,4);\\nxs.forEach((x,i)=>{dot(x,ys[i],i===1?P:D,6);mid(x,1280,''+i,15);});txt(551,1280,'$x$ (m)',15);\\ntxt(605,1160,'Node 1 lands at 60 °C.',19,P,'start','bold');\\ntxt(605,1192,'Each 1 m element drops by 40 °C.',17);\\ntxt(605,1224,'The two segments form one straight line:',17);\\ntxt(605,1258,'$T_h(x)=100-40x$   ($x$ in m, $T_h$ in °C)',19);\"\n}",
+  "usage": {
+   "input_tokens": 1643,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 2964,
+   "output_tokens_details": {
+    "reasoning_tokens": 795
+   },
+   "total_tokens": 4607,
+   "attribution": {
+    "items": {
+     "msg_03978569eb4a0f05016b12c5d00e1087d2a931620ded2ce479": {
+      "input_tokens": 122,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 122,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_03978569eb4a0f05016b12c5e0a5dc87d29361aebd217b00e1": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 2169,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 2169
+       }
+      ]
+     },
+     "rs_03978569eb4a0f05016b12c5daf2b887d2bd1cfdeccee5e118": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 516
+     },
+     "rs_03978569eb4a0f05016b12c5e0966487d2a67de5d340cc5510": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 279
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1519,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "atMs": 60711
+ }
+]

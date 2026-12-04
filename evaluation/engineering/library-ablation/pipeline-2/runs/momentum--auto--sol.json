@@ -1,0 +1,111 @@
+{
+ "prompt": "momentum",
+ "domain": "Numerical optimization",
+ "passage": "A narrow valley causes the steepest-descent direction to alternate across the valley. Momentum carries some previous velocity, so alternating components can cancel while persistent components accumulate.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:54:56.288405+00:00",
+ "arm": "auto",
+ "retryOf": "momentum--first--sol.json",
+ "defects": [],
+ "softDefects": [
+  "A line or curve passes through the label \"Start\". Move the label off the line."
+ ],
+ "usage": {
+  "input_tokens": 3008,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 268,
+  "output_tokens_details": {
+   "reasoning_tokens": 161
+  },
+  "total_tokens": 3276,
+  "attribution": {
+   "items": {
+    "msg_0d9e059059f5ba9e016b12c62a666c87d2818e14fde869001b": {
+     "input_tokens": 1158,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 1158,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0d9e059059f5ba9e016b12c62e18dc87d29e191ceba2c0641f": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 107,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 107
+      }
+     ]
+    },
+    "rs_0d9e059059f5ba9e016b12c62e13c887d2979017abe6d48ba1": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 161
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1848,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Momentum Dampens Valley Zigzags",
+   "height": 600,
+   "program": "fig.text(40,27,'Follow eight steps from the same start in a narrow valley.',19,colors.black,'start'); fig.guide([759,27],[800,27],colors.neutral); fig.text(812,27,'Valley floor',16,colors.neutral,'start');\nconst panels=[{left:40,title:'Steepest Descent',beta:0,color:colors.neutral},{left:523,title:'Descent With Momentum',beta:.55,color:colors.teal}];\nfor(const p of panels){\n const L=p.left,X=x=>L+38+368*x,Y=y=>218-102*y;\n fig.text(L,70,p.title,23,colors.black,'start','bold');\n fig.rect({x:L,y:91,width:437,height:254,fill:colors.neutral.fill,rx:10});\n const edge=(b,s)=>Array.from({length:81},(_,i)=>{const x=-.098+1.177*i/80;return [X(x),Y(s*Math.sqrt(Math.max(0,b*b-(.065/1.9)*(1-x)*(1-x))))];});\n fig.path(edge(.29,1).concat(edge(.29,-1).reverse()),'none',colors.teal.fill,0);\n for(const b of [.29,.55,.81,1.07])for(const s of [-1,1])draw('polyline',{points:edge(b,s).map(q=>q.join(',')).join(' '),stroke:colors.neutral.ink,'stroke-opacity':.26,'stroke-width':1,fill:'none'});\n fig.guide([L+3,Y(0)],[L+434,Y(0)],colors.neutral);\n let x=0,y=1,u=0,v=0;const pts=[[X(x),Y(y)]];\n for(let i=1;i<=8;i++){u=.065*(1-x)+p.beta*u;v=-1.9*y+p.beta*v;x+=u;y+=v;pts.push([X(x),Y(y)]);}\n fig.path(pts,p.color,'none',2.7);\n pts.forEach(([a,b],i)=>fig.circle(a,b,i===0?5.6:i===2?5.4:3.6,i===0?colors.black:p.color));\n fig.text(pts[0][0]+12,pts[0][1]+8,'Start',15,colors.black,'start','bold');\n const q=pts[2];fig.text(q[0]-14,q[1]+(p.beta?0:3),'2',15,p.color,'middle','bold');\n fig.text(L+217,366,'Along the valley',16,colors.neutral,'middle');fig.arrow([L+286,366],[L+326,366],colors.neutral);\n}\nfig.rect({x:40,y:394,width:920,height:188,fill:colors.neutral.fill,rx:12});\nfig.text(60,416,'Why Step 2 Changes With Momentum',20,colors.black,'start','bold');\nfig.text(310,446,'New Downhill Step',16,colors.blue,'middle','bold');\nfig.text(529,446,'Carried From Step 1',16,colors.orange,'middle','bold');\nfig.text(756,446,'Net Momentum Step',16,colors.teal,'middle','bold');\nfig.line([60,463],[940,463],colors.neutral,1);\nfig.line([60,520],[940,520],colors.neutral,1);\nfig.text(60,492,'Across the Valley',16,colors.black,'start','bold');\nfig.text(60,550,'Along the Valley',16,colors.black,'start','bold');\nfunction vec(x,y,dx,dy,c){fig.arrow([x-dx/2,y-dy/2],[x+dx/2,y+dy/2],c);fig.circle(x-dx/2,y-dy/2,2.5,c);}\nvec(310,492,0,-40,colors.blue);vec(529,492,0,24.4,colors.orange);vec(704,492,0,-15.6,colors.teal);\nvec(310,550,40,0,colors.blue);vec(529,550,23.5,0,colors.orange);vec(704,550,63.5,0,colors.teal);\nfig.text(750,492,'Less sideways motion',17,colors.teal,'start');\nfig.text(750,550,'More forward motion',17,colors.teal,'start');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "kept": "retry",
+ "keptReason": null,
+ "before": {
+  "hard": 0,
+  "soft": 1
+ },
+ "after": {
+  "hard": 0,
+  "soft": 0
+ },
+ "instructionChars": 8130,
+ "attempts": [],
+ "totalMs": 6329,
+ "turnMs": 56793,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"editVector\",\n  \"id\": \"main\",\n  \"edits\": [\n    {\n      \"find\": \"fig.text(pts[0][0]+12,pts[0][1]-3,'Start',15,colors.black,'start','bold');\",\n      \"put\": \"fig.text(pts[0][0]+12,pts[0][1]+8,'Start',15,colors.black,'start','bold');\"\n    }\n  ]\n}",
+ "replyOp": "editVector",
+ "replyChars": 252,
+ "codeChars": 2622,
+ "helpers": [
+  "text"
+ ]
+}

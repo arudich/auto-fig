@@ -1,0 +1,99 @@
+{
+ "prompt": "null-space",
+ "domain": "Linear algebra",
+ "passage": "Two motors contribute to the same output torque. Increasing one command while decreasing the other can leave that torque unchanged. A whole family of commands gives the same measured output.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:55:57.077428+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1577,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 1287,
+  "output_tokens_details": {
+   "reasoning_tokens": 293
+  },
+  "total_tokens": 2864,
+  "attribution": {
+   "items": {
+    "msg_0d2f59d4394da275016b12c652848887d2808503d3746179a0": {
+     "input_tokens": 56,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 56,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0d2f59d4394da275016b12c659474887d28fef049baeb4c7de": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 994,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 994
+      }
+     ]
+    },
+    "rs_0d2f59d4394da275016b12c6591e5487d28564081458045534": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 293
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Many Motor Commands, One Torque",
+   "height": 540,
+   "program": "const n=colors.neutral,k=colors.black,t=colors.teal,b=colors.blue,o=colors.orange;\nfig.text(50,25,'Two motors drive one shaft. Each command unit adds 1 N·m of torque.',20,k,'start');\nfig.line([50,49],[950,49],n.ink,1);\nfig.text(95,78,'Command Pairs',22,k,'start','bold');\nfig.text(95,108,'Motor 2 Command',17,o.ink,'start','bold');\nconst X=v=>135+54*v,Y=v=>452-51*v;\nfor(let i=0;i<=6;i++){fig.line([X(i),Y(0)],[X(i),Y(6)],n.fill,1.5);fig.line([X(0),Y(i)],[X(6),Y(i)],n.fill,1.5);fig.text(X(i),473,String(i),14,n.ink,'middle');if(i>0)fig.text(118,Y(i),String(i),14,n.ink,'end');}\nfig.line([X(0),Y(6)],[X(0),Y(0)],n.ink,1.5);fig.line([X(0),Y(0)],[X(6),Y(0)],n.ink,1.5);\nfig.text(297,507,'Motor 1 Command',17,b.ink,'middle','bold');\nfig.line([X(0),Y(6)],[X(6),Y(0)],t.ink,5);\nfig.text(326,151,'Every Point: 6 N·m',17,t.ink,'middle','bold');\nfig.line([254,158],[209,211],t.ink,1.25);\nfig.arrow([X(2)+9,Y(4)],[X(4),Y(4)],b.ink);\nfig.arrow([X(4),Y(4)+4],[X(4),Y(2)-11],o.ink);\nfig.text(303,230,'+2',16,b.ink,'middle','bold');\nfig.text(368,296,'−2',16,o.ink,'start','bold');\nfor(const [x,y] of [[2,4],[4,2]]){fig.circle(X(x),Y(y),10,t.ink);fig.circle(X(x),Y(y),4,'#ffffff');}\nfig.text(229,269,'A',18,k,'end','bold');fig.text(365,368,'B',18,k,'start','bold');\nfig.rect({x:520,y:65,width:430,height:402,fill:n.fill,rx:16});\nfig.text(549,102,'Torque at the Shaft',22,k,'start','bold');\nfig.circle(558,138,5,b.ink);fig.text(572,138,'Motor 1',16,b.ink,'start');\nfig.circle(684,138,5,o.ink);fig.text(698,138,'Motor 2',16,o.ink,'start');\nfig.text(888,177,'6 N·m',20,t.ink,'middle','bold');\nfig.guide([888,193],[888,356],t.ink);\nfor(const [label,y,a,c] of [['A',247,2,4],['B',327,4,2]]){fig.text(567,y,label,19,k,'middle','bold');fig.rect({x:600,y:y-19,width:a*48,height:38,fill:b.fill});fig.rect({x:600+a*48,y:y-19,width:c*48,height:38,fill:o.fill});fig.text(600+a*24,y,String(a),19,b.ink,'middle','bold');fig.text(600+a*48+c*24,y,String(c),19,o.ink,'middle','bold');fig.circle(888,y,5,t.ink);}\nfig.line([549,377],[921,377],n.ink,1);\nfig.text(735,404,'What One Motor Adds, the Other Gives Up',17,k,'middle','bold');\nfig.text(735,436,'$2+4=4+2=6\\\\;\\\\mathrm{N\\\\cdot m}$',21,t.ink,'middle');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 7416,
+ "totalMs": 27182,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Many Motor Commands, One Torque\",\n  \"height\": 540,\n  \"program\": \"const n=colors.neutral,k=colors.black,t=colors.teal,b=colors.blue,o=colors.orange;\\nfig.text(50,25,'Two motors drive one shaft. Each command unit adds 1 N·m of torque.',20,k,'start');\\nfig.line([50,49],[950,49],n.ink,1);\\nfig.text(95,78,'Command Pairs',22,k,'start','bold');\\nfig.text(95,108,'Motor 2 Command',17,o.ink,'start','bold');\\nconst X=v=>135+54*v,Y=v=>452-51*v;\\nfor(let i=0;i<=6;i++){fig.line([X(i),Y(0)],[X(i),Y(6)],n.fill,1.5);fig.line([X(0),Y(i)],[X(6),Y(i)],n.fill,1.5);fig.text(X(i),473,String(i),14,n.ink,'middle');if(i>0)fig.text(118,Y(i),String(i),14,n.ink,'end');}\\nfig.line([X(0),Y(6)],[X(0),Y(0)],n.ink,1.5);fig.line([X(0),Y(0)],[X(6),Y(0)],n.ink,1.5);\\nfig.text(297,507,'Motor 1 Command',17,b.ink,'middle','bold');\\nfig.line([X(0),Y(6)],[X(6),Y(0)],t.ink,5);\\nfig.text(326,151,'Every Point: 6 N·m',17,t.ink,'middle','bold');\\nfig.line([254,158],[209,211],t.ink,1.25);\\nfig.arrow([X(2)+9,Y(4)],[X(4),Y(4)],b.ink);\\nfig.arrow([X(4),Y(4)+4],[X(4),Y(2)-11],o.ink);\\nfig.text(303,230,'+2',16,b.ink,'middle','bold');\\nfig.text(368,296,'−2',16,o.ink,'start','bold');\\nfor(const [x,y] of [[2,4],[4,2]]){fig.circle(X(x),Y(y),10,t.ink);fig.circle(X(x),Y(y),4,'#ffffff');}\\nfig.text(229,269,'A',18,k,'end','bold');fig.text(365,368,'B',18,k,'start','bold');\\nfig.rect({x:520,y:65,width:430,height:402,fill:n.fill,rx:16});\\nfig.text(549,102,'Torque at the Shaft',22,k,'start','bold');\\nfig.circle(558,138,5,b.ink);fig.text(572,138,'Motor 1',16,b.ink,'start');\\nfig.circle(684,138,5,o.ink);fig.text(698,138,'Motor 2',16,o.ink,'start');\\nfig.text(888,177,'6 N·m',20,t.ink,'middle','bold');\\nfig.guide([888,193],[888,356],t.ink);\\nfor(const [label,y,a,c] of [['A',247,2,4],['B',327,4,2]]){fig.text(567,y,label,19,k,'middle','bold');fig.rect({x:600,y:y-19,width:a*48,height:38,fill:b.fill});fig.rect({x:600+a*48,y:y-19,width:c*48,height:38,fill:o.fill});fig.text(600+a*24,y,String(a),19,b.ink,'middle','bold');fig.text(600+a*48+c*24,y,String(c),19,o.ink,'middle','bold');fig.circle(888,y,5,t.ink);}\\nfig.line([549,377],[921,377],n.ink,1);\\nfig.text(735,404,'What One Motor Adds, the Other Gives Up',17,k,'middle','bold');\\nfig.text(735,436,'$2+4=4+2=6\\\\\\\\;\\\\\\\\mathrm{N\\\\\\\\cdot m}$',21,t.ink,'middle');\"\n}",
+ "replyOp": "panel",
+ "replyChars": 2345,
+ "codeChars": 2174,
+ "helpers": [
+  "circle",
+  "line",
+  "rect",
+  "text"
+ ]
+}

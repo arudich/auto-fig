@@ -1,0 +1,102 @@
+[
+ {
+  "type": "context",
+  "provider": "direct",
+  "model": "gpt-6.2-sol",
+  "revision": "d86094b411f3",
+  "prompt": "{\"recent\": [], \"scene\": [], \"text\": \"Taking a finite segment of a sinusoid multiplies it by a window. A tapered window reduces distant spectral sidelobes but broadens the main lobe.\", \"drawing_mode\": \"compact\"}",
+  "instructions": "Draw one polished, standalone figure. Pick the example that makes the idea click. Plan the reader's path from the first evidence to the consequential change or relationship. If two views are alternatives, give the reader the same entry point, axis and reading direction in both. Carry one named observation through to each outcome. Set the lesson in a Title Case headline of at most 50 characters, with space around bold labels. Use the picture for relationships, and short words or equations where the picture needs them.\n\nSend one JSON object and stop: {\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Short Title Case Lesson\",\"height\":600,\"program\":\"JavaScript\"}. The renderer shows the headline above the figure, so the program starts with the evidence. Use Unicode in the headline and typeset math with $...$ in body labels.\n\nThe program draws on a canvas 1000 units wide and height units tall (180–1800). x increases rightward and y downward. w and h hold the canvas size. Colors: colors.blue, teal, orange, purple, red, neutral and black each have .ink for marks and text and .fill for tinted areas.\n\nDrawing calls. A color argument is a palette entry such as colors.orange, or its .ink or .fill.\n- fig.text(x,y,label,size,color,anchor,weight) centers the label vertically on y. anchor is \"start\", \"middle\" or \"end\". Pass weight \"bold\" for a title. A character is about 0.55·size wide. A phrase is drawn at size 14 or larger.\n- fig.textBox([left,top,width,height],text,{size,color,weight,align}) wraps and fits text inside its rectangle, centered vertically. align is left, center or right.\n- fig.line(a,b,color,width), fig.arrow(a,b,color) and the dashed fig.guide(a,b,color) join [x,y] points.\n- fig.rect({x,y,width,height,fill,stroke,rx}), fig.circle(x,y,r,color) for a disc, and fig.path(points,stroke,fill,width), where fill \"none\" leaves an open line.\n- const a=fig.box([left,top,width,height],label,color) draws a tinted rounded box with the label fitted inside, and const n=fig.node([x,y],label,color,r) a labeled circle. fig.link(a,b,color,label) draws an arrow between two boxes, nodes or points that stops at their edges, with an optional label beside it.\n- draw(tag,attrs,label) emits one literal SVG shape: path, polygon, polyline, rect, circle, ellipse, line or text.\n\nCharts: const f=fig.axes([left,top,width,height],{x:[xmin,xmax],y:[ymin,ymax],title,xLabel,yLabel,xTicks,yTicks}) draws the heading, grid, ticks and axis labels inside its rectangle, which is at least 180 wide and 135 tall. It returns drawing in data coordinates: f.at(x,y) is the canvas point; f.line, f.arrow, f.guide and f.path take data points; f.curve(fn,lo,hi,color) plots a function; f.step(points,color) holds a value between events; f.band(a,b,lo,hi,fill) shades between two functions or levels. fig.frame([left,top,width,height],[xmin,xmax],[ymin,ymax]) returns the same drawing without axes.\n\nMatched views: add \"views\":[{\"label\":\"Before\"},{\"label\":\"After\"}] with two to four entries to run the program once per view, side by side under each label. Inside the program, view is the current entry, and w and h are the size of one view: w is 446, 288 or 209 for two, three or four views and h is height−36. Place every mark relative to w and h.\n\n3D: const p=fig.space3d([left,top,width,height],[[xmin,ymin,zmin],[xmax,ymax,zmax]]) is an equal-scale projection with p.at(point), p.line(a,b,color,width), p.arrow(a,b,color), p.path(points,stroke,fill) and p.label(point,text,color).\n\n# Plotting Standards\n\n- **Give titles a subject and a purpose.** Name the real-world subject or operation in the main headline. Use a finding, descriptive phrase, or instruction for headings. Use a question when the brief asks for one.\n- **Explain decisive evidence in place.** Label key quantities and unfamiliar marks where readers encounter them or in a clearly matched key. Include the population, units, reference quantity, or meaning of the encoding that the reader needs to interpret the evidence.\n- **Match key symbols to the drawing.** When a key explains unfamiliar marks, place each mark beside its short meaning. Give the key a distinct place and use consistent treatment for equivalent entries.\n- **Keep extra annotations that add evidence.** Use one shared explanation when the headings, scale, or marks already show the relationship. Add a repeated label, bracket, or inset when it helps answer an important question that the main view leaves unclear.\n- **Keep source credits in metadata by default.** Preserve citations with the review or export metadata. Put credit on the artwork when requested or needed for attribution. Keep study, estimate series, timeframe, and other identifying context visible when it affects interpretation.\n- **Attach every sentence to what it explains.** Put text beside its mark, or inside one framed region with a heading. Keep a text block to two short lines. Leave no paragraph floating in open space.\n- **Give panel titles Title Case and separation.** Write each panel or chart title in Title Case. Separate neighboring titles with a frame, a rule, or clear space. Let text use the room it has.\n- **Keep compared colors far apart.** Give series or states that the reader compares clearly different colors. Never pair red with orange.\n- **Give each color one meaning.** A color names one role in a figure. Text takes that color only when it refers to that mark. Keep red for an error, a loss, or a warning.\n- **Draw computed curves smooth.** Sample a curve from a formula or simulation finely enough that no corner shows. Keep measured data at its own points.\n- **Put an event label on its moment.** Center a label for a moment on its marker line, or tie it to the line with a tick. Use a bracket for a span.\n- **Keep phrases at reading size.** Write a phrase or sentence at size 14 or larger. A single number or symbol can be smaller.\n- **Keep the headline on one line.** Write a headline of at most 50 characters.\n- **Typeset division as a fraction.** In an equation write $\\frac{a}{b}$. Use a slash only between two plain numbers, two single symbols, or units.\n- **State the worked example in plain words.** Say first what the thing is and what the reader will follow. Put each number on the part of the picture it belongs to. Keep a definition that needs symbols for the frame that uses it.\n- **Keep each equation whole and inside its frame.** Give an equation its own line inside its frame. Leave room above and below a sum, an integral or a fraction. Keep it typeset.\n",
+  "local": false,
+  "atMs": 2
+ },
+ {
+  "type": "modelText",
+  "atMs": 8816
+ },
+ {
+  "type": "command",
+  "command": {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Tapering Trades Width for Lower Sidelobes",
+   "height": 540,
+   "program": "const N=colors.neutral,K=colors.black; const sinc=x=>Math.abs(x)<1e-9?1:Math.sin(Math.PI*x)/(Math.PI*x); const win=(x,hann)=>hann?0.5*sinc(x)+0.25*(sinc(x-1)+sinc(x+1)):sinc(x); const db=(x,hann)=>20*Math.log10(Math.max(1e-12,Math.abs((win(x,hann)+win(x+20,hann))/win(0,hann)))); const tx=t=>53+(t+0.62)/1.24*316; const sx=x=>484+(x+8)/16*462; fig.text(52,22,'The Same 10-Cycle Sinusoid',20,K,'start','bold'); fig.text(52,48,'Multiply by a window of duration $T$.',16,N,'start'); fig.text(446,22,'Spectrum Near the Tone',20,K,'start','bold'); fig.text(446,48,'Magnitude in dB, relative to each tone peak',16,N,'start'); fig.line([423,15],[423,498],N.fill,2); for(let i=0;i<2;i++){ const hann=i===1,c=hann?colors.teal:colors.blue,top=68+i*222,mid=top+91,a=40; const sy=d=>top+65-d*1.33; fig.rect({x:34,y:top,width:371,height:207,fill:c.fill,rx:12}); fig.text(52,top+22,hann?'Hann Window':'Rectangular Window',18,c,'start','bold'); fig.line([53,mid],[369,mid],N.ink,1); const envelope=t=>hann?0.5+0.5*Math.cos(2*Math.PI*t):1; const env=[],signal=[[tx(-0.62),mid],[tx(-0.5),mid]]; for(let j=0;j<=600;j++){const t=-0.5+j/600; env.push([tx(t),mid-a*envelope(t)]); signal.push([tx(t),mid-a*envelope(t)*Math.cos(20*Math.PI*t)]);} signal.push([tx(0.5),mid],[tx(0.62),mid]); fig.path([[tx(-0.5),mid],...env,[tx(0.5),mid]],N.ink,'none',1.3); fig.path(signal,c.ink,'none',2.25); const ly=top+153; fig.line([tx(-0.5),ly],[tx(0.5),ly],N.ink,1); for(const t of [-0.5,0.5])fig.line([tx(t),ly-4],[tx(t),ly+4],N.ink,1); fig.text(tx(0),ly+15,'Same Duration $T$',15,K,'middle'); fig.line([61,top+188],[82,top+188],N.ink,1.3); fig.text(89,top+188,'Window',14,N,'start'); fig.line([181,top+188],[202,top+188],c.ink,2.25); fig.text(209,top+188,'Windowed Tone',14,c,'start'); for(const d of [0,-20,-40,-60,-80]){ fig.line([sx(-8),sy(d)],[sx(8),sy(d)],N.fill,1.4); fig.text(475,sy(d),String(d).replace('-','−'),13,N,'end'); } fig.line([sx(-8),sy(0)],[sx(-8),sy(-80)],N.ink,1); fig.line([sx(-8),sy(-80)],[sx(8),sy(-80)],N.ink,1); for(const x of [-8,-4,0,4,8]){fig.line([sx(x),sy(-80)],[sx(x),sy(-80)+4],N.ink,1); fig.text(sx(x),sy(-80)+15,String(x).replace('-','−'),13,N,'middle');} const n=hann?2:1, by=top+43; fig.guide([sx(-n),by],[sx(-n),sy(-80)],N.ink); fig.guide([sx(n),by],[sx(n),sy(-80)],N.ink); fig.line([sx(-n),by],[sx(n),by],c.ink,1.8); for(const x of [-n,n])fig.line([sx(x),by-4],[sx(x),by+4],c.ink,1.8); fig.text(sx(0),top+23,'Main Lobe: '+(2*n)+' Bins',17,c,'middle','bold'); const dots=[]; for(let j=0;j<=3200;j++){const x=-8+j/200; dots.push([sx(x),sy(Math.max(-80,db(x,hann)))]);} fig.path(dots,c.ink,'none',2.15); const mx=sx(5.5),my=sy(db(5.5,hann)); fig.guide([mx,sy(0)],[mx,sy(-80)],N.ink); fig.circle(mx,my,4.5,c); const yy=my-22; fig.line([mx,my-5],[mx,yy+8],c.ink,1); fig.rect({x:mx-91,y:yy-10,width:91,height:19,fill:colors.neutral.fill,rx:4}); fig.text(mx-5,yy,'+'+'5.5: −'+Math.round(-db(5.5,hann))+' dB',14,c,'end','bold'); } fig.text(715,522,'Offset From the Tone (Bins of Width $1/T$)',16,K,'middle');",
+   "title": ""
+  },
+  "renderMs": 435.96658299998126,
+  "atMs": 35426
+ },
+ {
+  "type": "done",
+  "charsPerSecond": 119,
+  "atMs": 35434
+ },
+ {
+  "type": "record",
+  "output": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Tapering Trades Width for Lower Sidelobes\",\n  \"height\": 540,\n  \"program\": \"const N=colors.neutral,K=colors.black; const sinc=x=>Math.abs(x)<1e-9?1:Math.sin(Math.PI*x)/(Math.PI*x); const win=(x,hann)=>hann?0.5*sinc(x)+0.25*(sinc(x-1)+sinc(x+1)):sinc(x); const db=(x,hann)=>20*Math.log10(Math.max(1e-12,Math.abs((win(x,hann)+win(x+20,hann))/win(0,hann)))); const tx=t=>53+(t+0.62)/1.24*316; const sx=x=>484+(x+8)/16*462; fig.text(52,22,'The Same 10-Cycle Sinusoid',20,K,'start','bold'); fig.text(52,48,'Multiply by a window of duration $T$.',16,N,'start'); fig.text(446,22,'Spectrum Near the Tone',20,K,'start','bold'); fig.text(446,48,'Magnitude in dB, relative to each tone peak',16,N,'start'); fig.line([423,15],[423,498],N.fill,2); for(let i=0;i<2;i++){ const hann=i===1,c=hann?colors.teal:colors.blue,top=68+i*222,mid=top+91,a=40; const sy=d=>top+65-d*1.33; fig.rect({x:34,y:top,width:371,height:207,fill:c.fill,rx:12}); fig.text(52,top+22,hann?'Hann Window':'Rectangular Window',18,c,'start','bold'); fig.line([53,mid],[369,mid],N.ink,1); const envelope=t=>hann?0.5+0.5*Math.cos(2*Math.PI*t):1; const env=[],signal=[[tx(-0.62),mid],[tx(-0.5),mid]]; for(let j=0;j<=600;j++){const t=-0.5+j/600; env.push([tx(t),mid-a*envelope(t)]); signal.push([tx(t),mid-a*envelope(t)*Math.cos(20*Math.PI*t)]);} signal.push([tx(0.5),mid],[tx(0.62),mid]); fig.path([[tx(-0.5),mid],...env,[tx(0.5),mid]],N.ink,'none',1.3); fig.path(signal,c.ink,'none',2.25); const ly=top+153; fig.line([tx(-0.5),ly],[tx(0.5),ly],N.ink,1); for(const t of [-0.5,0.5])fig.line([tx(t),ly-4],[tx(t),ly+4],N.ink,1); fig.text(tx(0),ly+15,'Same Duration $T$',15,K,'middle'); fig.line([61,top+188],[82,top+188],N.ink,1.3); fig.text(89,top+188,'Window',14,N,'start'); fig.line([181,top+188],[202,top+188],c.ink,2.25); fig.text(209,top+188,'Windowed Tone',14,c,'start'); for(const d of [0,-20,-40,-60,-80]){ fig.line([sx(-8),sy(d)],[sx(8),sy(d)],N.fill,1.4); fig.text(475,sy(d),String(d).replace('-','−'),13,N,'end'); } fig.line([sx(-8),sy(0)],[sx(-8),sy(-80)],N.ink,1); fig.line([sx(-8),sy(-80)],[sx(8),sy(-80)],N.ink,1); for(const x of [-8,-4,0,4,8]){fig.line([sx(x),sy(-80)],[sx(x),sy(-80)+4],N.ink,1); fig.text(sx(x),sy(-80)+15,String(x).replace('-','−'),13,N,'middle');} const n=hann?2:1, by=top+43; fig.guide([sx(-n),by],[sx(-n),sy(-80)],N.ink); fig.guide([sx(n),by],[sx(n),sy(-80)],N.ink); fig.line([sx(-n),by],[sx(n),by],c.ink,1.8); for(const x of [-n,n])fig.line([sx(x),by-4],[sx(x),by+4],c.ink,1.8); fig.text(sx(0),top+23,'Main Lobe: '+(2*n)+' Bins',17,c,'middle','bold'); const dots=[]; for(let j=0;j<=3200;j++){const x=-8+j/200; dots.push([sx(x),sy(Math.max(-80,db(x,hann)))]);} fig.path(dots,c.ink,'none',2.15); const mx=sx(5.5),my=sy(db(5.5,hann)); fig.guide([mx,sy(0)],[mx,sy(-80)],N.ink); fig.circle(mx,my,4.5,c); const yy=my-22; fig.line([mx,my-5],[mx,yy+8],c.ink,1); fig.rect({x:mx-91,y:yy-10,width:91,height:19,fill:colors.neutral.fill,rx:4}); fig.text(mx-5,yy,'+'+'5.5: −'+Math.round(-db(5.5,hann))+' dB',14,c,'end','bold'); } fig.text(715,522,'Offset From the Tone (Bins of Width $1/T$)',16,K,'middle');\"\n}",
+  "usage": {
+   "input_tokens": 1576,
+   "input_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_30m_tokens": 0,
+     "ttl_12h_tokens": 0
+    }
+   },
+   "output_tokens": 1710,
+   "output_tokens_details": {
+    "reasoning_tokens": 395
+   },
+   "total_tokens": 3286,
+   "attribution": {
+    "items": {
+     "msg_0c5ecb9f08abcbc3016b12c635472087d29863de95094224cb": {
+      "input_tokens": 55,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0,
+      "content": [
+       {
+        "input_tokens": 55,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 0
+       }
+      ]
+     },
+     "msg_0c5ecb9f08abcbc3016b12c63db66087d2a92e8893910acd61": {
+      "input_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 1315,
+      "content": [
+       {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "output_tokens": 1315
+       }
+      ]
+     },
+     "rs_0c5ecb9f08abcbc3016b12c63db13c87d2838cc1cdd080f4c5": {
+      "input_tokens": 2,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 395
+     }
+    },
+    "request_fields": {
+     "instructions": {
+      "input_tokens": 1519,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "output_tokens": 0
+     }
+    }
+   }
+  },
+  "atMs": 35434
+ }
+]

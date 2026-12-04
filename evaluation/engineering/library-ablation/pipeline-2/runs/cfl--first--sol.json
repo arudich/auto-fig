@@ -1,0 +1,101 @@
+{
+ "prompt": "cfl",
+ "domain": "Physical and computational engineering",
+ "passage": "Why can an explicit advection solver need a smaller time step on a finer grid?",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:56:30.848655+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1561,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 976,
+  "output_tokens_details": {
+   "reasoning_tokens": 274
+  },
+  "total_tokens": 2537,
+  "attribution": {
+   "items": {
+    "msg_07f220964c02127d016b12c67a675c87d28d525048aeb41896": {
+     "input_tokens": 40,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 40,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_07f220964c02127d016b12c681a40887d2aef4089fe7241ce2": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 702,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 702
+      }
+     ]
+    },
+    "rs_07f220964c02127d016b12c681a40c87d282a3b8ac2f3a9746": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 274
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Why Do Finer Grids Limit Advection Steps?",
+   "height": 424,
+   "program": "const B=colors.blue,T=colors.teal,N=colors.neutral,K=colors.black,R=colors.red; fig.text(42,24,'Follow a dye parcel to the update point at $u=1$ m/s.',20,K,'start','bold'); fig.text(42,52,'Same time step on both grids: $\\\\Delta t=0.75$ s. Same travel distance: $u\\\\Delta t=0.75$ m.',17,N,'start'); fig.arrow([320,83],[960,83],N); fig.text(960,67,'Position $x$ (m)',15,N,'end'); [320,480,640,800,960].forEach((x,i)=>{fig.line([x,79],[x,88],N,1);fig.text(x,100,String(i*0.5),14,N,'middle');}); fig.guide([800,109],[800,318],N); function row(y,fine){const a=fine?640:480; const nodes=fine?[320,480,640,800,960]:[480,800]; fig.text(42,y-42,fine?'Fine Grid':'Coarse Grid',20,K,'start','bold'); fig.text(42,y-15,fine?'$\\\\Delta x=0.5$ m':'$\\\\Delta x=1$ m',17,K,'start'); fig.text(42,y+14,fine?'Parcel starts outside reach':'Parcel starts inside reach',16,fine?R:T,'start','bold'); fig.rect({x:a,y:y-16,width:800-a,height:32,fill:T.fill,rx:4}); fig.line([320,y],[960,y],N,1); nodes.forEach(x=>fig.circle(x,y,4,K)); fig.line([a,y-16],[a,y+16],T,2); fig.arrow([560,y-29],[800,y-29],B); fig.circle(560,y-29,5,B); fig.line([560,y-24],[560,y],B,1); fig.text(550,y-45,'Parcel Start',15,B,'end','bold'); fig.text(812,y-29,'Update Point',15,K,'start','bold'); fig.text((a+800)/2,y+31,'One-Cell Upwind Reach',15,T,'middle');} row(166,false); fig.line([42,216],[958,216],N,1); row(276,true); fig.rect({x:42,y:337,width:916,height:74,fill:N.fill,rx:9}); fig.text(62,359,'For explicit first-order upwind, the parcel must start within one cell:',17,K,'start','bold'); fig.text(62,387,'$\\\\mathrm{CFL}=\\\\frac{u\\\\Delta t}{\\\\Delta x}\\\\leq 1$',20,K,'start'); fig.text(393,387,'Halve $\\\\Delta x$ → halve the time-step limit: 1 s → 0.5 s.',18,K,'start');",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 7818,
+ "totalMs": 20997,
+ "state": "finished",
+ "rawOutput": "{\n  \"op\": \"panel\",\n  \"id\": \"main\",\n  \"kind\": \"vector\",\n  \"headline\": \"Why Do Finer Grids Limit Advection Steps?\",\n  \"height\": 424,\n  \"program\": \"const B=colors.blue,T=colors.teal,N=colors.neutral,K=colors.black,R=colors.red; fig.text(42,24,'Follow a dye parcel to the update point at $u=1$ m/s.',20,K,'start','bold'); fig.text(42,52,'Same time step on both grids: $\\\\\\\\Delta t=0.75$ s. Same travel distance: $u\\\\\\\\Delta t=0.75$ m.',17,N,'start'); fig.arrow([320,83],[960,83],N); fig.text(960,67,'Position $x$ (m)',15,N,'end'); [320,480,640,800,960].forEach((x,i)=>{fig.line([x,79],[x,88],N,1);fig.text(x,100,String(i*0.5),14,N,'middle');}); fig.guide([800,109],[800,318],N); function row(y,fine){const a=fine?640:480; const nodes=fine?[320,480,640,800,960]:[480,800]; fig.text(42,y-42,fine?'Fine Grid':'Coarse Grid',20,K,'start','bold'); fig.text(42,y-15,fine?'$\\\\\\\\Delta x=0.5$ m':'$\\\\\\\\Delta x=1$ m',17,K,'start'); fig.text(42,y+14,fine?'Parcel starts outside reach':'Parcel starts inside reach',16,fine?R:T,'start','bold'); fig.rect({x:a,y:y-16,width:800-a,height:32,fill:T.fill,rx:4}); fig.line([320,y],[960,y],N,1); nodes.forEach(x=>fig.circle(x,y,4,K)); fig.line([a,y-16],[a,y+16],T,2); fig.arrow([560,y-29],[800,y-29],B); fig.circle(560,y-29,5,B); fig.line([560,y-24],[560,y],B,1); fig.text(550,y-45,'Parcel Start',15,B,'end','bold'); fig.text(812,y-29,'Update Point',15,K,'start','bold'); fig.text((a+800)/2,y+31,'One-Cell Upwind Reach',15,T,'middle');} row(166,false); fig.line([42,216],[958,216],N,1); row(276,true); fig.rect({x:42,y:337,width:916,height:74,fill:N.fill,rx:9}); fig.text(62,359,'For explicit first-order upwind, the parcel must start within one cell:',17,K,'start','bold'); fig.text(62,387,'$\\\\\\\\mathrm{CFL}=\\\\\\\\frac{u\\\\\\\\Delta t}{\\\\\\\\Delta x}\\\\\\\\leq 1$',20,K,'start'); fig.text(393,387,'Halve $\\\\\\\\Delta x$ → halve the time-step limit: 1 s → 0.5 s.',18,K,'start');\"\n}",
+ "replyOp": "panel",
+ "replyChars": 1894,
+ "codeChars": 1726,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "line",
+  "rect",
+  "text"
+ ]
+}

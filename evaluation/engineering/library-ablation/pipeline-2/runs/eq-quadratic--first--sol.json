@@ -1,0 +1,108 @@
+{
+ "prompt": "eq-quadratic",
+ "domain": "Algebra and geometry",
+ "passage": "Make a storyboard that derives the quadratic formula by completing the square with areas. Start from x² + bx = c as a square and a rectangle, rearrange the pieces, add the missing corner, and solve for x. Then show where the general formula for ax² + bx + c = 0 comes from. Use as many frames and rows as the story needs. Give each equation a picture that shows why it is true, and make each frame show what changed and why it matters. Carry one worked example with concrete numbers beside the general symbols.",
+ "model": "gpt-6.2-sol",
+ "effort": "default",
+ "harnessRevision": "d86094b411f3",
+ "started": "2026-12-04T13:53:45.376781+00:00",
+ "arm": "first",
+ "instructionChars": 6507,
+ "instructionsSha256": "571c4b53de7ac40d95108f95e0c8d214d4ceeaab36ea9e6821d6c29f81aaed19",
+ "usage": {
+  "input_tokens": 1655,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 3028,
+  "output_tokens_details": {
+   "reasoning_tokens": 642
+  },
+  "total_tokens": 4683,
+  "attribution": {
+   "items": {
+    "msg_05bc760551500ed9016b12c5abba6487d2ae358b650243a058": {
+     "input_tokens": 134,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 134,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_05bc760551500ed9016b12c5b9544887d2b009a81f97aeee5a": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 2386,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 2386
+      }
+     ]
+    },
+    "rs_05bc760551500ed9016b12c5b6b08887d2b3587b968a0e359a": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 516
+    },
+    "rs_05bc760551500ed9016b12c5b9544887d2aeca18633054b084": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 126
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 1519,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "commands": [
+  {
+   "op": "panel",
+   "id": "main",
+   "kind": "vector",
+   "headline": "Derive the Quadratic Formula With Areas",
+   "height": 1100,
+   "program": "const N=colors.neutral,K=colors.black,B=colors.blue,T=colors.teal,O=colors.orange,P=colors.purple; const txt=(x,y,s,z=16,c=K,a='start',b)=>fig.text(x,y,s,z,c.ink,a,b); const mid=(x,y,s,z=16,c=K)=>txt(x,y,s,z,c,'middle'); const rule=(x,y,X,Y,c=N)=>fig.line([x,y],[X,Y],c.ink,1); const tile=(x,y,W,H,c)=>fig.rect({x,y,width:W,height:H,fill:c.fill,stroke:c.ink,rx:0}); const card=(x,y,W,H)=>fig.rect({x,y,width:W,height:H,fill:'none',stroke:N.fill,rx:12}); const heading=(x,y,s)=>txt(x,y,s,19,K,'start','bold'); const eq=(x,y,s,z=21)=>mid(x,y,s,z); const bracket=(x,X,y,s,c=K)=>{rule(x,y,X,y,c);rule(x,y-4,x,y+4,c);rule(X,y-4,X,y+4,c);mid((x+X)/2,y-13,s,15,c);}; const axis=(l,r,y)=>{fig.arrow([l,y],[r,y],N.ink);}; const dot=(x,y,c=P)=>fig.circle(x,y,4,c.ink); const tick=(x,y)=>rule(x,y-5,x,y+5); txt(28,22,'Follow an area of 21: a square and a rectangle 6 units wide. The drawings use the positive solution.',17); [24,354,684].forEach(x=>card(x,48,292,292)); heading(40,70,'1  Split the Rectangle'); heading(370,70,'2  Move One Half'); heading(700,70,'3  Fill the Corner'); txt(40,94,'Cut the width $b$ into two equal strips.',15); txt(370,94,'Turn one strip and place it below.',15); txt(700,94,'Add the same area to both sides.',15); const A=73,Y=148,S=72,U=48; tile(A,Y,S,S,B); tile(A+S,Y,2*U,S,T); fig.guide([A+S+U,Y],[A+S+U,Y+S],T.ink); bracket(A,A+S,136,'$x$',B); bracket(A+S,A+S+2*U,136,'$b$',T); mid(A+36,171,'$x^2$',19,B); mid(A+36,197,'9',16,B); mid(A+S+U,171,'$bx$',19,T); mid(A+S+U,197,'12 + 6',15,T); mid(A+S+U,197,'',15,T); const patch=()=>{tile(A+S+4,184,2*U-8,26,T);fig.guide([A+S+U,184],[A+S+U,210],T.ink);mid(A+S+24,197,'6',15,T);mid(A+S+72,197,'6',15,T);}; patch(); const build=(x,y,complete)=>{tile(x,y,S,S,B);tile(x+S,y,U,S,T);tile(x,y+S,S,U,T);if(complete){tile(x+S,y+S,U,U,O);}else{fig.guide([x+S,y+S+U],[x+S+U,y+S+U],O.ink);fig.guide([x+S+U,y+S+U],[x+S+U,y+S],O.ink);} }; build(440,140,false); mid(476,174,'9',18,B); mid(536,174,'6',17,T); mid(476,236,'6',17,T); mid(536,237,'?',21,O); bracket(440,512,130,'$x$',B); bracket(512,560,130,'$\\\\frac{b}{2}$',T); fig.path([[574,174],[592,174],[604,188],[604,234],[579,243]],T.ink,'none',1.5); fig.arrow([579,243],[565,243],T.ink); build(770,140,true); bracket(770,890,130,'$x+\\\\frac{b}{2}$'); mid(806,174,'9',18,B); mid(866,174,'6',17,T); mid(806,236,'6',17,T); mid(866,236,'4',17,O); fig.arrow([320,208],[350,208],N.ink); fig.arrow([650,208],[680,208],N.ink); eq(170,286,'$x^2+bx=c$'); eq(170,318,'$x^2+6x=21$',18); eq(500,286,'$x^2+2\\\\left(\\\\frac{b}{2}\\\\right)x=c$'); eq(500,318,'$9+6+6=21$',18); eq(830,286,'$\\\\left(x+\\\\frac{b}{2}\\\\right)^2=c+\\\\left(\\\\frac{b}{2}\\\\right)^2$',19); eq(830,318,'$(x+3)^2=21+4=25$',18); card(24,360,952,204); heading(42,384,'4  Read the Side, Then Allow Both Signs'); txt(42,410,'The corner makes a square. Its side gives the magnitude, not the sign, of the shifted variable.',16); const rx=42,ry=447; tile(rx,ry,44,44,B); tile(rx+44,ry,29,44,T); tile(rx,ry+44,44,29,T); tile(rx+44,ry+44,29,29,O); mid(rx+36,ry+36,'25',16,B); mid(rx+36,534,'Side: 5',15); mid(320,447,'$R=\\\\sqrt{c+\\\\left(\\\\frac{b}{2}\\\\right)^2}$',19); axis(166,478,482); tick(320,482); dot(220,482); dot(420,482); mid(220,465,'$-R$',15,P); mid(420,465,'$R$',15,P); mid(220,502,'$-5$',16,P); mid(320,502,'$0$',15,N); mid(420,502,'$5$',16,P); mid(320,532,'Positions of $x+\\\\frac{b}{2}$',16); fig.arrow([481,482],[532,482],N.ink); mid(508,462,'Undo',14); eq(744,470,'$x=-\\\\frac{b}{2}\\\\pm\\\\sqrt{c+\\\\left(\\\\frac{b}{2}\\\\right)^2}$',21); eq(744,515,'$x=-3\\\\pm5$, so $x=2$ or $-8$',18); heading(27,600,'Apply the Same Corner to Any Quadratic'); txt(28,625,'Now $c$ is the constant on the left. Follow the same area example, starting with every term doubled.',16); txt(405,655,'General Case',15,N,'middle','bold'); txt(805,655,'Same Example',15,N,'middle','bold'); card(24,671,952,106); heading(43,692,'5  Normalize'); txt(43,723,'Move the constant;',15); txt(43,745,'divide by $a\\\\ne0$.',15); eq(430,690,'$ax^2+bx+c=0$',19); eq(804,690,'$2x^2+12x-42=0$',19); fig.arrow([430,706],[430,729],N.ink); fig.arrow([804,706],[804,729],N.ink); eq(430,752,'$x^2+\\\\frac{b}{a}x=-\\\\frac{c}{a}$',20); eq(804,752,'$x^2+6x=21$',19); card(24,786,952,145); heading(43,806,'6  Complete and Scale'); const mini=(x,y,s,t)=>{tile(x,y,s,s,B);tile(x+s,y,t,s,T);tile(x,y+s,s,t,T);tile(x+s,y+s,t,t,O);}; mini(46,846,22,14); mini(137,837,37,24); fig.arrow([90,865],[127,865],N.ink); mid(110,915,'Scale side by $|2a|$',15); eq(430,817,'$\\\\left(x+\\\\frac{b}{2a}\\\\right)^2=-\\\\frac{c}{a}+\\\\left(\\\\frac{b}{2a}\\\\right)^2$',20); eq(804,817,'$(x+3)^2=25$',19); fig.arrow([430,841],[430,871],N.ink); fig.arrow([804,841],[804,871],N.ink); mid(509,856,'Area × $4a^2$',15); mid(873,856,'Area × 16',15); eq(430,900,'$(2ax+b)^2=b^2-4ac$',21); eq(804,900,'$(4x+12)^2=400$',19); card(24,940,952,120); heading(43,960,'7  Read Both Signs and Isolate $x$'); const l=67,r=318,cy=1010; axis(l,r,cy); tick(193,cy); dot(111,cy); dot(275,cy); mid(111,992,'$-\\\\sqrt{D}$',15,P); mid(275,992,'$\\\\sqrt{D}$',15,P); mid(111,1030,'$-20$',15,P); mid(193,1030,'$0$',15,N); mid(275,1030,'$20$',15,P); mid(193,1050,'Positions of $2ax+b$',14); eq(523,994,'$D=b^2-4ac$',17); eq(523,1032,'$x=\\\\frac{-b\\\\pm\\\\sqrt{b^2-4ac}}{2a}$',25); eq(805,994,'$4x+12=\\\\pm20$',18); eq(805,1032,'$x=2$ or $x=-8$',19); txt(29,1081,'Areas show positive lengths; the algebra also handles signed coefficients. If $D<0$, there are no real roots.',15);",
+   "title": ""
+  }
+ ],
+ "rejected": [],
+ "firstTextMs": 14026,
+ "totalMs": 61978,
+ "state": "finished",
+ "rawOutput": "{\"op\":\"panel\",\"id\":\"main\",\"kind\":\"vector\",\"headline\":\"Derive the Quadratic Formula With Areas\",\"height\":1100,\"program\":\"const N=colors.neutral,K=colors.black,B=colors.blue,T=colors.teal,O=colors.orange,P=colors.purple; const txt=(x,y,s,z=16,c=K,a='start',b)=>fig.text(x,y,s,z,c.ink,a,b); const mid=(x,y,s,z=16,c=K)=>txt(x,y,s,z,c,'middle'); const rule=(x,y,X,Y,c=N)=>fig.line([x,y],[X,Y],c.ink,1); const tile=(x,y,W,H,c)=>fig.rect({x,y,width:W,height:H,fill:c.fill,stroke:c.ink,rx:0}); const card=(x,y,W,H)=>fig.rect({x,y,width:W,height:H,fill:'none',stroke:N.fill,rx:12}); const heading=(x,y,s)=>txt(x,y,s,19,K,'start','bold'); const eq=(x,y,s,z=21)=>mid(x,y,s,z); const bracket=(x,X,y,s,c=K)=>{rule(x,y,X,y,c);rule(x,y-4,x,y+4,c);rule(X,y-4,X,y+4,c);mid((x+X)/2,y-13,s,15,c);}; const axis=(l,r,y)=>{fig.arrow([l,y],[r,y],N.ink);}; const dot=(x,y,c=P)=>fig.circle(x,y,4,c.ink); const tick=(x,y)=>rule(x,y-5,x,y+5); txt(28,22,'Follow an area of 21: a square and a rectangle 6 units wide. The drawings use the positive solution.',17); [24,354,684].forEach(x=>card(x,48,292,292)); heading(40,70,'1  Split the Rectangle'); heading(370,70,'2  Move One Half'); heading(700,70,'3  Fill the Corner'); txt(40,94,'Cut the width $b$ into two equal strips.',15); txt(370,94,'Turn one strip and place it below.',15); txt(700,94,'Add the same area to both sides.',15); const A=73,Y=148,S=72,U=48; tile(A,Y,S,S,B); tile(A+S,Y,2*U,S,T); fig.guide([A+S+U,Y],[A+S+U,Y+S],T.ink); bracket(A,A+S,136,'$x$',B); bracket(A+S,A+S+2*U,136,'$b$',T); mid(A+36,171,'$x^2$',19,B); mid(A+36,197,'9',16,B); mid(A+S+U,171,'$bx$',19,T); mid(A+S+U,197,'12 + 6',15,T); mid(A+S+U,197,'',15,T); const patch=()=>{tile(A+S+4,184,2*U-8,26,T);fig.guide([A+S+U,184],[A+S+U,210],T.ink);mid(A+S+24,197,'6',15,T);mid(A+S+72,197,'6',15,T);}; patch(); const build=(x,y,complete)=>{tile(x,y,S,S,B);tile(x+S,y,U,S,T);tile(x,y+S,S,U,T);if(complete){tile(x+S,y+S,U,U,O);}else{fig.guide([x+S,y+S+U],[x+S+U,y+S+U],O.ink);fig.guide([x+S+U,y+S+U],[x+S+U,y+S],O.ink);} }; build(440,140,false); mid(476,174,'9',18,B); mid(536,174,'6',17,T); mid(476,236,'6',17,T); mid(536,237,'?',21,O); bracket(440,512,130,'$x$',B); bracket(512,560,130,'$\\\\\\\\frac{b}{2}$',T); fig.path([[574,174],[592,174],[604,188],[604,234],[579,243]],T.ink,'none',1.5); fig.arrow([579,243],[565,243],T.ink); build(770,140,true); bracket(770,890,130,'$x+\\\\\\\\frac{b}{2}$'); mid(806,174,'9',18,B); mid(866,174,'6',17,T); mid(806,236,'6',17,T); mid(866,236,'4',17,O); fig.arrow([320,208],[350,208],N.ink); fig.arrow([650,208],[680,208],N.ink); eq(170,286,'$x^2+bx=c$'); eq(170,318,'$x^2+6x=21$',18); eq(500,286,'$x^2+2\\\\\\\\left(\\\\\\\\frac{b}{2}\\\\\\\\right)x=c$'); eq(500,318,'$9+6+6=21$',18); eq(830,286,'$\\\\\\\\left(x+\\\\\\\\frac{b}{2}\\\\\\\\right)^2=c+\\\\\\\\left(\\\\\\\\frac{b}{2}\\\\\\\\right)^2$',19); eq(830,318,'$(x+3)^2=21+4=25$',18); card(24,360,952,204); heading(42,384,'4  Read the Side, Then Allow Both Signs'); txt(42,410,'The corner makes a square. Its side gives the magnitude, not the sign, of the shifted variable.',16); const rx=42,ry=447; tile(rx,ry,44,44,B); tile(rx+44,ry,29,44,T); tile(rx,ry+44,44,29,T); tile(rx+44,ry+44,29,29,O); mid(rx+36,ry+36,'25',16,B); mid(rx+36,534,'Side: 5',15); mid(320,447,'$R=\\\\\\\\sqrt{c+\\\\\\\\left(\\\\\\\\frac{b}{2}\\\\\\\\right)^2}$',19); axis(166,478,482); tick(320,482); dot(220,482); dot(420,482); mid(220,465,'$-R$',15,P); mid(420,465,'$R$',15,P); mid(220,502,'$-5$',16,P); mid(320,502,'$0$',15,N); mid(420,502,'$5$',16,P); mid(320,532,'Positions of $x+\\\\\\\\frac{b}{2}$',16); fig.arrow([481,482],[532,482],N.ink); mid(508,462,'Undo',14); eq(744,470,'$x=-\\\\\\\\frac{b}{2}\\\\\\\\pm\\\\\\\\sqrt{c+\\\\\\\\left(\\\\\\\\frac{b}{2}\\\\\\\\right)^2}$',21); eq(744,515,'$x=-3\\\\\\\\pm5$, so $x=2$ or $-8$',18); heading(27,600,'Apply the Same Corner to Any Quadratic'); txt(28,625,'Now $c$ is the constant on the left. Follow the same area example, starting with every term doubled.',16); txt(405,655,'General Case',15,N,'middle','bold'); txt(805,655,'Same Example',15,N,'middle','bold'); card(24,671,952,106); heading(43,692,'5  Normalize'); txt(43,723,'Move the constant;',15); txt(43,745,'divide by $a\\\\\\\\ne0$.',15); eq(430,690,'$ax^2+bx+c=0$',19); eq(804,690,'$2x^2+12x-42=0$',19); fig.arrow([430,706],[430,729],N.ink); fig.arrow([804,706],[804,729],N.ink); eq(430,752,'$x^2+\\\\\\\\frac{b}{a}x=-\\\\\\\\frac{c}{a}$',20); eq(804,752,'$x^2+6x=21$',19); card(24,786,952,145); heading(43,806,'6  Complete and Scale'); const mini=(x,y,s,t)=>{tile(x,y,s,s,B);tile(x+s,y,t,s,T);tile(x,y+s,s,t,T);tile(x+s,y+s,t,t,O);}; mini(46,846,22,14); mini(137,837,37,24); fig.arrow([90,865],[127,865],N.ink); mid(110,915,'Scale side by $|2a|$',15); eq(430,817,'$\\\\\\\\left(x+\\\\\\\\frac{b}{2a}\\\\\\\\right)^2=-\\\\\\\\frac{c}{a}+\\\\\\\\left(\\\\\\\\frac{b}{2a}\\\\\\\\right)^2$',20); eq(804,817,'$(x+3)^2=25$',19); fig.arrow([430,841],[430,871],N.ink); fig.arrow([804,841],[804,871],N.ink); mid(509,856,'Area × $4a^2$',15); mid(873,856,'Area × 16',15); eq(430,900,'$(2ax+b)^2=b^2-4ac$',21); eq(804,900,'$(4x+12)^2=400$',19); card(24,940,952,120); heading(43,960,'7  Read Both Signs and Isolate $x$'); const l=67,r=318,cy=1010; axis(l,r,cy); tick(193,cy); dot(111,cy); dot(275,cy); mid(111,992,'$-\\\\\\\\sqrt{D}$',15,P); mid(275,992,'$\\\\\\\\sqrt{D}$',15,P); mid(111,1030,'$-20$',15,P); mid(193,1030,'$0$',15,N); mid(275,1030,'$20$',15,P); mid(193,1050,'Positions of $2ax+b$',14); eq(523,994,'$D=b^2-4ac$',17); eq(523,1032,'$x=\\\\\\\\frac{-b\\\\\\\\pm\\\\\\\\sqrt{b^2-4ac}}{2a}$',25); eq(805,994,'$4x+12=\\\\\\\\pm20$',18); eq(805,1032,'$x=2$ or $x=-8$',19); txt(29,1081,'Areas show positive lengths; the algebra also handles signed coefficients. If $D<0$, there are no real roots.',15);\"}",
+ "replyOp": "panel",
+ "replyChars": 5621,
+ "codeChars": 5421,
+ "helpers": [
+  "arrow",
+  "circle",
+  "guide",
+  "line",
+  "path",
+  "rect",
+  "text"
+ ]
+}
