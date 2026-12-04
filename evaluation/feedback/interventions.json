@@ -1235,5 +1235,24 @@
       "evaluation/engineering/library-ablation/retry-3/notes.json",
       "evaluation/feedback/style-proposals/2026-12-02-glance.md"
     ]
+  },
+  {
+    "id": "redraw-robust",
+    "themes": [
+      "process",
+      "editing",
+      "legibility"
+    ],
+    "layer": "Draw turn, command reader, renderer, machine check, room record",
+    "change": "A redraw that gives no figure is asked for once more. Three kinds of lost answer and three kinds of rejected formula are read. The check reports a line through a label only when it can be seen: not a pale line, a faint one, or one under a filled shape. Each room shows how its figures were drawn.",
+    "sample": "34 prompts drawn once through the room's own turn with Sol (pipeline-1), and again after the check repair (pipeline-2).",
+    "signal": "Turns that end with a figure; redraw steps with no figure; flagged places that can be seen in the cut-out; seconds.",
+    "result": "pipeline-1: 34 of 34 turns ended with a figure; 13 of 13 redraw steps gave a figure and were kept; 20 of 21 'line through a label' reports could not be seen. pipeline-2, after that repair: 34 of 34 turns ended with a figure; 9 of 9 redraw steps gave a figure and 8 were kept; 15 of 17 flagged places can be seen in the cut-out, and one of the two other causes is repaired. The second attempt was not needed in either sample.",
+    "decision": "Keep the automatic redraw in the turn and stop the comparison of redraw arms. The reader has not judged a redraw.",
+    "sources": [
+      "evaluation/engineering/library-ablation/pipeline-1/notes.json",
+      "evaluation/engineering/library-ablation/pipeline-2/notes.json",
+      "evaluation/feedback/style-proposals/2026-12-02-glance.md"
+    ]
   }
 ]
