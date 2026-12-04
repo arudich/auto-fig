@@ -958,6 +958,15 @@ class VectorTests(unittest.TestCase):
         nodes=list(ElementTree.fromstring(figures.render(panel)).iter())
         self.assertEqual(len([n for n in nodes if n.get('aria-label')]),3)
 
+    def test_a_bracket_with_a_size_set_by_hand_is_typeset_at_its_usual_size(self):
+        # pipeline-2: one first draw gave no figure. Sol wrote \max\bigl(...\bigr) in a recurrence. A big operator keeps its name.
+        panel=dict(kind='vector',height=260,program=r"""
+            fig.text(40,60,'$\\mathrm{Best}[j]=\\max\\bigl(\\mathrm{Best}[p(j)]+w_j,\;\\mathrm{Best}[j-1]\\bigr)$',20);
+            fig.text(40,120,'$P\\Bigl(A\\,\\Bigm|\\,B\\Bigr)=\\biggl\\{\\frac{1}{2}\\biggr\\}$',20);
+            fig.text(40,200,'$\\bigcup_i A_i=\\big[0,1\\big]$',20);""")
+        nodes=list(ElementTree.fromstring(figures.render(panel)).iter())
+        self.assertEqual(len([n for n in nodes if n.get('aria-label')]),3)
+
     def test_tex_spacing_and_brace_commands_in_math_labels_keep_their_backslash(self):
         # Claude and Sol wrote \, and \; with a single backslash. They were drawn as commas and semicolons.
         panel=dict(kind='vector',height=200,program=r"""

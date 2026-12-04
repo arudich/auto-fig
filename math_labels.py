@@ -45,6 +45,8 @@ LOWERED_RUN = re.compile('[₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎]+')
 
 DOUBLED_COMMAND = re.compile(r'\\\\(?=[A-Za-z])')   # Two backslashes before a command name, as in \\sin.
 BARE_PERCENT = re.compile(r'(?<!\\)%')
+# \bigl( and its relatives set the size of one bracket by hand. The typesetter does not know them; the bracket itself stays.
+SIZED_BRACKET = re.compile(r'\\(?:big|Big|bigg|Bigg)[lrm]?(?![A-Za-z])')
 
 
 def _math(fragment):
@@ -53,6 +55,7 @@ def _math(fragment):
         fragment = DOUBLED_COMMAND.sub(lambda _: '\\', fragment)
     # JavaScript reads '\%' as '%', and TeX reads a bare % as the start of a comment. In a label it is a percent sign.
     fragment = BARE_PERCENT.sub(lambda _: r'\%', fragment)
+    fragment = SIZED_BRACKET.sub('', fragment)
     fragment = RAISED_RUN.sub(lambda m: '^{' + m[0].translate(RAISED) + '}', fragment)
     fragment = LOWERED_RUN.sub(lambda m: '_{' + m[0].translate(LOWERED) + '}', fragment)
     fragment = RELATION_ALIAS.sub(lambda m: '\\' + RELATION_NAMES[m[1]], fragment)
