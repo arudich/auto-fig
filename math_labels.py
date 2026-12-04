@@ -43,7 +43,16 @@ RAISED_RUN = re.compile('[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿ]+')
 LOWERED_RUN = re.compile('[₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎]+')
 
 
+DOUBLED_COMMAND = re.compile(r'\\\\(?=[A-Za-z])')   # Two backslashes before a command name, as in \\sin.
+BARE_PERCENT = re.compile(r'(?<!\\)%')
+
+
 def _math(fragment):
+    # A drawer that escapes a backslash once too often writes \\sin. Only a row environment has a use for \\.
+    if r'\begin' not in fragment:
+        fragment = DOUBLED_COMMAND.sub(lambda _: '\\', fragment)
+    # JavaScript reads '\%' as '%', and TeX reads a bare % as the start of a comment. In a label it is a percent sign.
+    fragment = BARE_PERCENT.sub(lambda _: r'\%', fragment)
     fragment = RAISED_RUN.sub(lambda m: '^{' + m[0].translate(RAISED) + '}', fragment)
     fragment = LOWERED_RUN.sub(lambda m: '_{' + m[0].translate(LOWERED) + '}', fragment)
     fragment = RELATION_ALIAS.sub(lambda m: '\\' + RELATION_NAMES[m[1]], fragment)

@@ -925,6 +925,16 @@ class VectorTests(unittest.TestCase):
                           r'$S_N(x)=\frac{4}{\pi}\sum_{k=0}^{N-1}\frac{\sin((2k+1)x)}{2k+1}$',
                           r'$\frac{\Delta T}{\overline{\Delta T}}=1$'])
 
+    def test_a_doubled_backslash_before_a_command_and_a_bare_percent_sign_are_typeset(self):
+        # pipeline-1: two first draws gave no figure. Sol wrote '$\u005c\u005csin x$', which is \\sin, and '$50\%\times50\%$',
+        # which JavaScript reads as 50%\times50%. A matrix keeps its row breaks.
+        panel=dict(kind='vector',height=260,program=r"""
+            fig.text(40,60,'$\u005c\u005csin x$ Through $\u005c\u005csin 5x$',20);
+            fig.text(40,120,'$50\%\times50\%=25\%$',20);
+            fig.text(40,200,'$\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}$',20);""")
+        nodes=list(ElementTree.fromstring(figures.render(panel)).iter())
+        self.assertEqual(len([n for n in nodes if n.get('aria-label')]),3)
+
     def test_tex_spacing_and_brace_commands_in_math_labels_keep_their_backslash(self):
         # Claude and Sol wrote \, and \; with a single backslash. They were drawn as commas and semicolons.
         panel=dict(kind='vector',height=200,program=r"""
