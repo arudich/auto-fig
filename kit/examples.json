@@ -1,0 +1,44 @@
+[
+  {
+    "name": "correlation-two-scatterplots",
+    "source": "evaluation/engineering/library-ablation/pilot-5/runs/correlation--studio--sol.json",
+    "need": "Two charts compared side by side on the same scales",
+    "shows": "Two framed scatterplots share one x range and one y range. Each carries its Pearson r in a tinted tag under its title and a one-line caption under a rule. A single line above both states what a dot is and that the scales match; a band below states the lesson.",
+    "uses": "A seeded random generator that redraws until r is near zero, a correlation computed in the program, one loop over a list of two panels that calls fig.axes and places dots with f.at, fig.rect for the tags and frames, fig.text."
+  },
+  {
+    "name": "bode-two-aligned-plots",
+    "source": "evaluation/engineering/library-ablation/pilot-4/runs/bode--studio--sol.json",
+    "need": "Two quantities against one shared, logarithmic horizontal axis",
+    "shows": "Gain above phase, one frequency axis for both. A shaded band marks the slow inputs in both plots, and one dashed vertical line marks the corner through both, with the corner's value labeled on each curve. Region headings above the plots name what happens to slow and fast inputs.",
+    "uses": "Its own mappings from log-frequency and value to canvas (one x mapping shared by both plots), the transfer function sampled into fig.path, fig.rect for the shared band, fig.guide for the corner, fig.circle and fig.text at the marks."
+  },
+  {
+    "name": "prefix-scan-tree",
+    "source": "evaluation/engineering/library-ablation/pilot-4/runs/prefix-scan--studio--sol.json",
+    "need": "An algorithm on a data structure, with one value tracked through every step",
+    "shows": "The up-sweep tree above the down-sweep tree, each in a tinted region with a heading and a one-line rule. One input element and every node it reaches are orange in both trees, and the down-sweep labels the edges where it adds a sum. Index rows above and below tie the leaves to array positions.",
+    "uses": "The tree values as arrays per level, node positions computed from the level, one membership flag that colors the tracked path, fig.rect and fig.text for nodes and regions, fig.arrow for edges."
+  },
+  {
+    "name": "voronoi-boundary-geometry",
+    "source": "evaluation/engineering/library-ablation/pilot-3/runs/voronoi--studio--sol.json",
+    "need": "A geometric fact shown by construction",
+    "shows": "Two stations, the two regions tinted by the nearer station, and the boundary between them. One point P on the boundary has equal-length segments to both stations, marked with tick marks; the midpoint and the right angle are marked where the boundary crosses the segment between the stations. One sentence below states the property.",
+    "uses": "Three named points that every mark is placed from, fig.rect for the regions, fig.line and fig.guide for segments, short fig.line ticks for equal lengths, fig.path for the right-angle mark, fig.circle, fig.text."
+  },
+  {
+    "name": "job-scheduling-recurrence",
+    "source": "evaluation/engineering/library-ablation/pilot-4/runs/dynamic-programming--studio--claude.json",
+    "need": "A recurrence shown at its decisive step, with a table and a timeline",
+    "shows": "Jobs as bars on a time axis sorted by finish time, with p(j) and the best payout in columns beside each row. A dashed line at the last job's start shows which earlier jobs are compatible, and that prefix is tinted. Two boxes below compare taking and skipping the last job, and one line states the result.",
+    "uses": "Job data in one array with time-to-x and row-to-y mappings, the recurrence values in arrays, fig.rect for bars and the tinted prefix, fig.guide at the decisive time, fig.box for the two choices, fig.text for the table columns."
+  },
+  {
+    "name": "motor-commands-same-torque",
+    "source": "evaluation/engineering/library-ablation/pilot-3/runs/null-space--studio--sol.json",
+    "need": "A worked example tied to the set of all solutions",
+    "shows": "On the left, two command settings as equation rows that sum to the same torque, with the change between them. On the right, a plot of all commands with that torque as one line, with the two settings as labeled dots in the same colors as their rows and the equation in a tinted callout.",
+    "uses": "Rows drawn from a small data list, matching color entries between each row and its dot, a plot drawn by hand with fig.line and fig.arrow, fig.circle, fig.rect, typeset numbers and an equation in labels."
+  }
+]

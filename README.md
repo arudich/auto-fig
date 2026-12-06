@@ -26,6 +26,10 @@ The [grader experiments](evaluation/grader/README.md) test automated recommendat
 
 The drawer receives [drawing guidance](drawing.md) and a [compact API reference](drawing-api.md). Add reusable Matplotlib primitives in `figures.py`.
 
+## Portable skill
+
+[skills/auto-fig](skills/auto-fig/README.md) packages the drawing library for any agent and any drawing model, outside this app: the workflow and style guide, the drawing contract, worked examples, and `scripts/autofig.py`, which renders a figure to PNG and runs the machine check with its own copy of the renderer. Its generated files come from this project's sources: after changing the renderer, `drawing-core.md`, `drawing-data.md`, `drawing-standards.md`, `kit/` or an example, run `.venv/bin/python skill_kit.py build`. The tests fail while the copy is out of date. To publish the folder alone, run `git subtree push --prefix skills/auto-fig skill main`.
+
 ## Inference transports for development
 
 | Setting | Credential source | Runtime |
