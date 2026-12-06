@@ -25,3 +25,7 @@ Try it: `.venv/bin/python scripts/autofig.py render examples/voronoi-boundary-ge
 - `MAINTAINING.md`: how to change the skill without making its parts disagree
 
 The skill is generated from the Auto Fig project, where its renderer, drawing contract and standards are developed and tested against a reader's judgments.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

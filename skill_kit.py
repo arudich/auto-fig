@@ -2,6 +2,7 @@
 
     .venv/bin/python skill_kit.py build    write every generated file
     .venv/bin/python skill_kit.py check    list generated files that differ from their sources (exit 1 if any)
+    .venv/bin/python skill_kit.py publish  push the committed skill folder to the public repository (remote "skill")
 
 The skill carries a copy of the renderer and the machine check, the drawing contract that the review room
 gives its drawer, the plotting standards and worked examples. Hand-written files (SKILL.md, MAINTAINING.md,
@@ -9,8 +10,10 @@ README.md, references/library-usage.md, references/review-examples.md) are not t
 """
 import ast
 import json
+import os
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
@@ -116,10 +119,41 @@ def build():
     return files
 
 
+def git(*args, env=None):
+    return subprocess.run(['git', *args], cwd=ROOT, check=True, capture_output=True, text=True, env=env).stdout.strip()
+
+
+def publish(remote='skill', branch='main', replace=False):
+    """Push the committed skills/auto-fig as one new commit on the public repository.
+
+    The commit carries the account's GitHub login and no-reply address, never the address in this project's
+    commits, which stays private. REPLACE starts the public history again from this commit.
+    """
+    differ, extra = stale()
+    if differ or extra or git('status', '--porcelain', '--', 'skills/auto-fig'):
+        raise SystemExit('Build the skill and commit it first.')
+    account = json.loads(subprocess.run(['gh', 'api', 'user'], check=True, capture_output=True, text=True).stdout)
+    name, email = account['login'], f"{account['id']}+{account['login']}@users.noreply.github.com"
+    env = dict(os.environ, GIT_AUTHOR_NAME=name, GIT_AUTHOR_EMAIL=email, GIT_COMMITTER_NAME=name, GIT_COMMITTER_EMAIL=email)
+    tree, source = git('rev-parse', 'HEAD:skills/auto-fig'), git('rev-parse', '--short', 'HEAD')
+    parent = []
+    if not replace:
+        git('fetch', remote, branch)
+        head = git('rev-parse', f'{remote}/{branch}')
+        if git('rev-parse', head + '^{tree}') == tree:
+            return 'The public skill is already current.'
+        parent = ['-p', head]
+    commit = git('commit-tree', tree, *parent, '-m', f'Update the skill from Auto Fig {source}', env=env)
+    git('push', *(['--force'] if replace else []), remote, f'{commit}:refs/heads/{branch}')
+    return f'Published {commit[:12]} to {remote}/{branch}.'
+
+
 if __name__ == '__main__':
-    action = sys.argv[1] if len(sys.argv) == 2 else ''
+    action = sys.argv[1] if len(sys.argv) >= 2 else ''
     if action == 'build':
         print(f'Wrote {len(build())} generated files in {SKILL.relative_to(ROOT)}.')
+    elif action == 'publish' or sys.argv[1:] == ['publish', '--replace']:
+        print(publish(replace='--replace' in sys.argv))
     elif action == 'check':
         differ, extra = stale()
         for path in differ:
