@@ -1,0 +1,12 @@
+{
+ "question": "Should the machine check report a label that a dark line or curve comes within a few units of without crossing it?",
+ "difficulty": "A label that touches a line reads as struck through or as attached to the wrong mark. The check reports only strokes that cross the label's measured box, and the browser draws some glyphs a little wider than that box.",
+ "layer": "Rendering boundary: finish_svg in vector_panel.py, reported by layout_audit as a softer defect.",
+ "source": "Found 2026-12-06 while choosing worked examples for the portable skill: two reader-scored figures with a visible touch that today's check passes. storyboard-1/sb-lock-in--studio--claude: 'τ = 100 ms' 1.2 units from the y-axis (dark #4f6472). pilot-4/jacobian--studio--sol: the axis letter 'x' about 1 unit from the start of the 'Map the Boundary' arrow. Two unrelated pictures: a chart label beside an axis, and a diagram label beside an arrow.",
+ "candidate": "A label is 'touching' when a stroke that is not faint passes through its measured box grown by MARGIN units on every side, does not pass through the box itself, and is not hidden under an opaque shape that holds the label. MARGIN 2.5.",
+ "procedure": "Apply the candidate, as a measurement only, to the final figure of every saved run with one vector panel in evaluation/engineering/library-ablation. Count flagged figures and labels. Cut out every flagged label from today's rendering, or a sample of 40 if more, and judge each by eye: touch visible, near but clear, or intended (a leader or arrow that should end at the label).",
+ "criteria": "Precision: share of inspected flags where a touch is visible. Recall on the two source cases. Count of flagged figures among reader glance scores of 5 and below 5, descriptive only.",
+ "rule": "Add the candidate as a softer defect only if both source cases are flagged and at least 80% of inspected flags show a visible touch. Otherwise record the result and keep the check unchanged. A softer defect triggers the room's automatic redraw, so a low-precision rule costs a redraw on figures that do not need one.",
+ "cost": "No model calls. Local rendering only.",
+ "recorded": "2026-12-06, before the measurement"
+}
