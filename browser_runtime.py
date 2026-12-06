@@ -15,12 +15,16 @@ def browser_blocked():
 def browser_unavailable():
     if browser_blocked():
         return 'Run browser exports and tests outside the restricted macOS worker.'
-    return 'Install Chrome, Chromium, or Chrome Headless Shell for browser exports and tests.'
+    return ('Install Chrome, Chromium, or Chrome Headless Shell for browser exports and tests, '
+            'or set AUTOFIG_BROWSER to the path of a Chromium-based browser.')
 
 
 def browser_executable():
     if browser_blocked():
         return None
+    chosen = os.environ.get('AUTOFIG_BROWSER')   # A Chromium-based browser that the search below does not know.
+    if chosen:
+        return shutil.which(chosen)
     for name in ('chrome-headless-shell', 'headless_shell'):
         executable = shutil.which(name)
         if executable:
@@ -32,6 +36,7 @@ def browser_executable():
         for path in sorted(shells, key=lambda item: (len(item.parts[-3]), item.parts[-3]), reverse=True):
             if shutil.which(str(path)):
                 return str(path)
-    return next((executable for name in ('chromium', 'google-chrome', 'chromium-browser',
-                 '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+    return next((executable for name in ('chromium', 'google-chrome', 'google-chrome-stable', 'chromium-browser',
+                 '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+                 '/Applications/Chromium.app/Contents/MacOS/Chromium')
                  if (executable := shutil.which(name))), None)
