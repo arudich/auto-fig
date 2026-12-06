@@ -24,6 +24,7 @@ import auth
 import claude_auth
 import figures
 import dev_links
+from drawing_command import with_string_calls
 import draw_history
 import library_ablation
 import model_compare
@@ -104,40 +105,6 @@ def command_events(command, displayed, vector_edits, vector_data, dataset):
         elif resolved['op']=='delete':
             displayed.pop(resolved['id'],None)
         yield event
-
-
-STRING_CALL = re.compile(r'\s*\.\s*(replaceAll|replace)\s*\(\s*("(?:[^"\\]|\\.)*")\s*,\s*("(?:[^"\\]|\\.)*")\s*\)')
-
-
-def with_string_calls(buffer, at):
-    """Return BUFFER with a string value that is followed by JavaScript string calls replaced by their result.
-
-    A drawer can end a program string with .replace("a","b") or .replaceAll("a","b"), as it would in JavaScript.
-    JSON has no calls, so the command could not be read. AT is where the JSON reader stopped. None: nothing to repair.
-    """
-    end = len(buffer[:at].rstrip())
-    calls, after = [], end
-    while True:
-        call = STRING_CALL.match(buffer, after)
-        if not call:
-            break
-        calls.append(call)
-        after = call.end()
-    if not calls or end < 2 or buffer[end - 1] != '"':
-        return None
-    start = end - 2
-    while start >= 0 and not (buffer[start] == '"' and (start - len(buffer[:start].rstrip('\\'))) % 2 == 0):
-        start -= 1   # A quote inside the string has an odd number of backslashes before it.
-    if start < 0:
-        return None
-    try:
-        value = json.loads(buffer[start:end])
-        for call in calls:
-            find, put = json.loads(call[2]), json.loads(call[3])
-            value = value.replace(find, put) if call[1] == 'replaceAll' else value.replace(find, put, 1)
-    except ValueError:
-        return None
-    return buffer[:start] + json.dumps(value) + buffer[after:]
 
 
 def events(chunks, report_progress=False, scene=(), *, vector_data=None, payload_kind=None, dataset=None, recover_commands=False):
